@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 208 feature families, **113** have primary examples, **67** have strict offline cases and **95** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **113** have primary examples, **69** have strict offline cases and **95** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -65,8 +65,8 @@ Example links open the first case in each group. Vector includes independent exp
 | SNMP | V | [local-readback 87](#source-87) | [Path](../schema/search.md#match-sonic-snmp) | [Vector 2](../../fixtures/typed/sonic.json#L1092) · [Strict 1](../../fixtures/research/sonic.json#L346) | v2c/v3, views, groups, contexts, trap targets, informs and source |
 | NetFlow and IPFIX | ? | — | — | — | Records, exporters, caches, sampling, templates and direction |
 | sFlow | P | [local-readback 230](#source-230) · [local-readback 231](#source-231) | [Path](../schema/search.md#match-sonic-sflow) | [Inspect 2](../../fixtures/research/sonic.json#L409) | Collectors, polling, agent ID, ingress/egress and sample rates |
-| SPAN and ERSPAN | P | [local-readback 40](#source-40) | [Path](../schema/search.md#match-sonic-span-and-erspan) | [Inspect 1](../../fixtures/research/sonic.json#L129) | Local, remote, tunnel session ID, filtering, truncation and replication |
-| Packet capture | P | [local-readback 310](#source-310) | — | [Inspect 1](../../fixtures/research/sonic.json#L899) | Embedded capture, direction, circular buffer, ACL and export |
+| SPAN and ERSPAN | P | [local-readback 40](#source-40) | [Path](../schema/search.md#match-sonic-span-and-erspan) | [Strict 1](../../fixtures/research/sonic.json#L129) | Local, remote, tunnel session ID, filtering, truncation and replication |
+| Packet capture | P | [local-readback 310](#source-310) | — | [Strict 1](../../fixtures/research/sonic.json#L899) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | ? | — | — | — | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | [local-readback 232](#source-232) | — | [Inspect 1](../../fixtures/research/sonic.json#L423) | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | — | — | [Plan 1](../../fixtures/hardware/sonic.json#L93) | Power budget, sensors, fan thresholds and failure notifications |
@@ -117,7 +117,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | P | [local-readback 283](#source-283) · [local-readback 288](#source-288) · [local-readback 289](#source-289) | — | [Inspect 3](../../fixtures/research/sonic.json#L780) | Sticky/static secure MAC, aging, violation actions and recovery |
 | 802.1X and MAB | P | [local-mismatch 399](#source-399) · [local-readback 400](#source-400) | — | [Inspect 4](../../fixtures/research/sonic.json#L1340) | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
-| DHCP snooping | P | — | — | — | Trust, rate limits, Option 82, bindings and persistence |
+| DHCP snooping | P | [caveat 496](#source-496) | — | — | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | P | — | — | — | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | ? | — | — | — | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
 
@@ -1670,3 +1670,9 @@ sonic-wan-bundle-partner. Exact supplied fields. No carrier, tag forwarding, ope
 **caveat** · [Community SONiC VS cbd805516](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py)
 
 No RIP process mapping found in the reviewed frrcfgd handlers or the separately pinned SONiC YANG path index. FRR documentation alone cannot establish support in this distribution. Confirm the image, daemon and configuration workflow.
+
+### Source 496
+
+**caveat** · [Community SONiC pinned YANG 07b0b1a](https://github.com/sonic-net/SONiC/issues/2446)
+
+The pinned YANG index did not establish a DHCP snooping CONFIG_DB table. The linked issue tracks design review. Verify schema availability on the target build.

@@ -74,6 +74,41 @@ def validate(cfg):
             raise ConfigError("Noncanonical log target")
         if ("transport" in row) != ("port" in row):
             raise ConfigError("Syslog port and transport must be supplied together")
+    _validate_vyos_recovery(cfg)
+
+
+def _validate_vyos_recovery(cfg):
+    action = cfg.get("vyos-commit-confirm-action")
+    if "vyos-commit-confirm-action" in cfg and action not in ("reload", "reboot"):
+        raise ConfigError("Invalid VyOS commit-confirm action")
+    revisions = cfg.get("vyos-commit-revisions")
+    if revisions is not None and (type(revisions) is not int or not 1 <= revisions <= 65535):
+        raise ConfigError("Invalid VyOS commit revision count")
+    watchdog = cfg.get("vyos-watchdog")
+    if watchdog is None:
+        return
+    if (
+        not isinstance(watchdog, dict)
+        or not watchdog
+        or watchdog.keys()
+        - {
+            "module",
+            "timeout",
+            "shutdown-timeout",
+            "reboot-timeout",
+        }
+    ):
+        raise ConfigError("Invalid VyOS watchdog settings")
+    if "module" in watchdog and (
+        not isinstance(watchdog["module"], str)
+        or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", watchdog["module"])
+    ):
+        raise ConfigError("Invalid VyOS watchdog module")
+    for field, low in (("timeout", 1), ("shutdown-timeout", 60), ("reboot-timeout", 60)):
+        if field in watchdog and (
+            type(watchdog[field]) is not int or not low <= watchdog[field] <= 65535
+        ):
+            raise ConfigError("Invalid VyOS watchdog timeout")
 
 
 def log_target(cfg, host, **attrs):
@@ -208,6 +243,28 @@ def vyos(cfg, fields):
             append_unique(cfg, "name-server", ip(value))
         case ("set", "system", "time-zone", value):
             store(cfg, "time-zone", {"name": value})
+        case ("set", "system", "config-management", "commit-revisions", value):
+            store(cfg, "vyos-commit-revisions", decimal(value, 65535))
+            if cfg["vyos-commit-revisions"] < 1:
+                raise ConfigError("Invalid VyOS commit revision count")
+        case ("set", "system", "config-management", "commit-confirm", "action", value):
+            if value not in {"reload", "reboot"}:
+                return False
+            store(cfg, "vyos-commit-confirm-action", value)
+        case ("set", "system", "watchdog", "module", value):
+            if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", value):
+                return False
+            store(cfg.setdefault("vyos-watchdog", {}), "module", value)
+        case ("set", "system", "watchdog", field, value) if field in {
+            "timeout",
+            "shutdown-timeout",
+            "reboot-timeout",
+        }:
+            low = 1 if field == "timeout" else 60
+            number = decimal(value, 65535)
+            if number < low:
+                raise ConfigError("Invalid VyOS watchdog timeout")
+            store(cfg.setdefault("vyos-watchdog", {}), field, number)
         case ("set", "service", "snmp", ("contact" | "location") as key, value):
             store(cfg, "snmp-" + key, text_value(value))
         case ("set", "service", "ssh", "port", value):
@@ -232,6 +289,10 @@ def vyos(cfg, fields):
 def lines(platform, cfg):
     out = []
     vy = platform == "vyos"
+    _validate_vyos_recovery(cfg)
+    recovery_fields = {"vyos-commit-confirm-action", "vyos-commit-revisions", "vyos-watchdog"}
+    if not vy and cfg.keys() & recovery_fields:
+        raise ConfigError("VyOS recovery settings require the VyOS profile")
     if "cdp-enabled" in cfg:
         if platform not in CDP:
             raise ConfigError("No CDP mapping on this profile")
@@ -305,6 +366,19 @@ def lines(platform, cfg):
         if "lldp-" + key in cfg:
             out.append(f"lldp {key} {cfg['lldp-' + key]}")
     if vy:
+        if "vyos-commit-revisions" in cfg:
+            out.append(
+                f"set system config-management commit-revisions {cfg['vyos-commit-revisions']}"
+            )
+        if "vyos-commit-confirm-action" in cfg:
+            out.append(
+                "set system config-management commit-confirm action "
+                + cfg["vyos-commit-confirm-action"]
+            )
+        watchdog = cfg.get("vyos-watchdog", {})
+        for field in ("module", "timeout", "shutdown-timeout", "reboot-timeout"):
+            if field in watchdog:
+                out.append(f"set system watchdog {field} {watchdog[field]}")
         if cfg.get("vyos-lldp-service"):
             out.append("set service lldp")
         if cfg.get("vyos-lldp-cdp"):

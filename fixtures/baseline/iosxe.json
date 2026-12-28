@@ -3985,6 +3985,37 @@
       }
     }
   },
+  "iosxe-rip-conditional-default": {
+    "native_sha256": "4917ef83be988bc01354e36d49a265b6dfc37967360a4d807e68dbf4b26f29ee",
+    "statements": 5,
+    "syntax_sha256": "d6fffa1f168d1f4cfa406e686340d10e7a58b09fca34664a82388d4ef7310e41",
+    "typed": {
+      "opennv-rosetta:device": {
+        "rip": {
+          "profile": "iosxe",
+          "rip-process": [
+            {
+              "auto-summary": false,
+              "default-originate": {
+                "mode": "route-map",
+                "route-map": "LAB-HAS-UPLINK"
+              },
+              "family": "ipv4",
+              "id": "default",
+              "rip-network": [
+                {
+                  "address": "192.0.2.0"
+                }
+              ],
+              "syntax": "classic",
+              "version": 2,
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-rip-ethernet-extranet": {
     "native_sha256": "a5176bb5769625acb2509603b15cd4762b6132dd1809baaa8a15bae16da95ce4",
     "statements": 17,
@@ -4015,6 +4046,230 @@
               "id": "default",
               "rip-interface": [
                 {
+                  "distribute-list-in": "PARTNER-IN",
+                  "distribute-list-out": "PARTNER-OUT",
+                  "name": "GigabitEthernet1",
+                  "receive-version": "2",
+                  "send-version": "2"
+                }
+              ],
+              "rip-network": [
+                {
+                  "address": "192.0.2.0"
+                },
+                {
+                  "address": "203.0.113.0"
+                }
+              ],
+              "rip-passive-interface": [
+                {
+                  "name": "default",
+                  "passive": true
+                },
+                {
+                  "name": "GigabitEthernet1",
+                  "passive": false
+                }
+              ],
+              "syntax": "classic",
+              "version": 2,
+              "vrf": "default"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "PARTNER-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "PARTNER-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-rip-ethernet-metrics": {
+    "native_sha256": "5431cce452377124be639e42d23301a3f02b91aea39a3792865c4da74e0d263d",
+    "statements": 10,
+    "syntax_sha256": "89510c172ec9f201247b61f12eb05c3bab6bd3461e72e89bc478c27ead439ecd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "sequence": 10,
+                  "source": {
+                    "address": "198.51.100.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-REMOTE",
+              "platform": "iosxe",
+              "type": "standard"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "Partner Ethernet",
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "iosxe",
+          "rip-process": [
+            {
+              "auto-summary": false,
+              "family": "ipv4",
+              "id": "default",
+              "offset-out": {
+                "access-list": "0",
+                "metric": 1
+              },
+              "rip-interface": [
+                {
+                  "name": "GigabitEthernet1",
+                  "offset-in": {
+                    "access-list": "LAB-REMOTE",
+                    "metric": 2
+                  }
+                }
+              ],
+              "rip-network": [
+                {
+                  "address": "192.0.2.0"
+                }
+              ],
+              "syntax": "classic",
+              "version": 2,
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-rip-ethernet-timers": {
+    "native_sha256": "4bfd1051ce0df2951be4ac208184df74f841e2ac4fe5984e715f82e5f468aa72",
+    "statements": 10,
+    "syntax_sha256": "bf0046738cf2219e50104b2c829a72d9cc4c45ceb66d2cbe9bde758bdfce8674",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "iosxe",
+          "rip-process": [
+            {
+              "basic-timers": {
+                "flush": 90,
+                "holddown": 45,
+                "invalid": 45,
+                "update": 15
+              },
+              "family": "ipv4",
+              "id": "default",
+              "output-delay": 10,
+              "rip-interface": [
+                {
+                  "name": "GigabitEthernet1",
+                  "receive-version": "2",
+                  "send-version": "2"
+                }
+              ],
+              "rip-network": [
+                {
+                  "address": "192.0.2.0"
+                }
+              ],
+              "rip-passive-interface": [
+                {
+                  "name": "default",
+                  "passive": true
+                },
+                {
+                  "name": "GigabitEthernet1",
+                  "passive": false
+                }
+              ],
+              "syntax": "classic",
+              "version": 2,
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-rip-partner-key-reference": {
+    "native_sha256": "1e5417bc3509cbccb93362848eba6d0c2b29738c03eb783ab138fd312b032341",
+    "statements": 19,
+    "syntax_sha256": "c233ba845e713e5a8d1c50ed0c9e2a96060c2464dae081ef22bd37712a37fd6a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/30"
+                ],
+                "description": "Partner Ethernet handoff",
+                "enabled": true,
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "iosxe",
+          "rip-process": [
+            {
+              "auto-summary": false,
+              "family": "ipv4",
+              "id": "default",
+              "rip-interface": [
+                {
+                  "authentication-key-chain": "LAB-PARTNER",
+                  "authentication-mode": "md5",
                   "distribute-list-in": "PARTNER-IN",
                   "distribute-list-out": "PARTNER-OUT",
                   "name": "GigabitEthernet1",

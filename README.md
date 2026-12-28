@@ -32,7 +32,10 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [BGP templates](docs/bgp-templates.md) covers peer groups, inherited sessions and address-family policy references.
 - [BGP neighbor controls](docs/bgp-controls.md) documents prefix limits, restart units, route reflection and peer policy bindings.
 - [Multicast](docs/multicast.md) describes PIM, RP selection, membership, snooping, MSDP and selected multicast VPN configuration.
-- [RIP and RIPng](docs/rip.md) covers process state, timers, interfaces and VRF boundaries.
+- [RIP and RIPng](docs/rip.md) covers process state, timers, partner filters, external authentication references, metrics and default export.
+- [Recovery settings](docs/recovery.md) covers VyOS history, unconfirmed commits and watchdogs alongside switch hardware cases.
+- [EOS switch hardware](docs/eos-chassis.md) covers redundancy and CPU mirroring.
+- [SONiC mirror sessions](docs/sonic-mirror.md) describes the supported CONFIG_DB fields and outstanding hardware checks.
 - [QoS](docs/qos.md) covers classification, policy actions, trust, shaping and attachments.
 - [Console and management lines](docs/console.md) covers serial settings, timeouts, access controls and offline review.
 - [BFD](docs/bfd.md) distinguishes timer settings, protocol bindings and explicit peers.

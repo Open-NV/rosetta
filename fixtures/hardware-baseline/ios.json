@@ -159,6 +159,12 @@
     "syntax_sha256": "86421594b37d88e22c046c9ce3215652c9c4f634ea02b73f058916ec6a5f6bee",
     "typed": null
   },
+  "ios-switch-stack-license-level": {
+    "native_sha256": "9a496a159fdc360772ae0de439b67da0752fb2b785f4f4dd3bbcfe65cf8ba808",
+    "statements": 1,
+    "syntax_sha256": "ec3d823c67b4293ee5ad0aec65b8de76f19b7918b4082beaf6a901c34248af23",
+    "typed": null
+  },
   "ios-vss-supervisor-standby": {
     "native_sha256": "0370cbec531d94ed42dfef43d432e775df91c5657730b3a41238fffb7197fb12",
     "statements": 2,

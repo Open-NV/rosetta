@@ -68,6 +68,72 @@ def _iface(value):
     return value
 
 
+_TIMERS = ("update", "invalid", "holddown", "flush")
+_OFFSETS = ("offset-in", "offset-out")
+_AUTH = ("authentication-mode", "authentication-key-chain")
+
+
+def _number(value, low, high):
+    return type(value) is int and low <= value <= high
+
+
+def _check_offsets(row, syntax):
+    for key in _OFFSETS:
+        if key not in row:
+            continue
+        item = row[key]
+        if (
+            syntax != "classic"
+            or not isinstance(item, dict)
+            or set(item) != {"access-list", "metric"}
+            or not _number(item["metric"], 0, 16)
+        ):
+            _fail("Invalid RIP offset")
+        name = _name(item["access-list"])
+        if name[0].isdigit() and (
+            not re.fullmatch(r"0|[1-9][0-9]{0,3}", name)
+            or not (int(name) <= 99 or 1300 <= int(name) <= 1999)
+        ):
+            _fail("Expected standard IPv4 ACL for RIP offset")
+
+
+def _classic_settings(row, syntax):
+    _check_offsets(row, syntax)
+    if syntax != "classic" and {"basic-timers", "output-delay", "default-originate"} & row.keys():
+        _fail("IOS RIP process setting outside classic IPv4 profile")
+    if "basic-timers" in row:
+        timers = row["basic-timers"]
+        if (
+            not isinstance(timers, dict)
+            or set(timers) != set(_TIMERS)
+            or any(not _number(timers[k], 0 if k == "holddown" else 1, 65535) for k in _TIMERS)
+        ):
+            _fail("Invalid RIP timer tuple")
+    if "output-delay" in row and not _number(row["output-delay"], 8, 50):
+        _fail("Invalid RIP output delay")
+    if "default-originate" in row:
+        origin = row["default-originate"]
+        if not isinstance(origin, dict) or origin.get("mode") not in (
+            "unconditional",
+            "on-passive",
+            "route-map",
+        ):
+            _fail("Invalid RIP default origination")
+        if origin["mode"] == "route-map":
+            if set(origin) != {"mode", "route-map"}:
+                _fail("Expected RIP default route map")
+            _name(origin["route-map"])
+        elif set(origin) != {"mode"}:
+            _fail("Unexpected RIP default route map")
+
+
+def _render_offsets(row, suffix=""):
+    for key in _OFFSETS:
+        if key in row:
+            item = row[key]
+            yield f"offset-list {item['access-list']} {key[7:]} {item['metric']}{suffix}"
+
+
 def _process(rows, ident, family, syntax, vrf="default"):
     for row in rows:
         if (row["id"], row["family"], row["vrf"]) == (ident, family, vrf):
@@ -145,8 +211,15 @@ class Projection:
         # Protocol attachments beneath the main parser's interface header.
         if self.platform in CLASSIC | {MANAGED} and head.startswith("interface "):
             name = head[len("interface ") :]
+            if (
+                self.platform in CLASSIC
+                and len(tail) == 1
+                and (m := re.fullmatch(r"ip rip authentication (mode|key-chain) (\S+)", tail[0]))
+            ):
+                _attach(self._get("default", "ipv4"), name, **{"authentication-" + m[1]: m[2]})
+                return True
             if len(tail) == 1 and (
-                m := re.fullmatch(r"ip rip (send|receive) version ([12])", tail[0])
+                m := re.fullmatch(r"ip rip (send|receive) version (1 2|[12])", tail[0])
             ):
                 row = self._get(
                     "default", "ipv4", syntax="classic" if self.platform in CLASSIC else "managed"
@@ -260,6 +333,31 @@ class Projection:
         if len(tail) != 1:
             return False
         cmd = tail[0]
+        if self.platform in CLASSIC:
+            if m := re.fullmatch(
+                r"timers basic ([0-9]{1,5}) ([0-9]{1,5}) ([0-9]{1,5}) ([0-9]{1,5})", cmd
+            ):
+                _put(row, "basic-timers", dict(zip(_TIMERS, map(int, m.groups()), strict=True)))
+                return True
+            if m := re.fullmatch(r"output-delay ([0-9]{1,2})", cmd):
+                _put(row, "output-delay", int(m[1]))
+                return True
+            if m := re.fullmatch(
+                r"default-information originate(?: (on-passive)| route-map (\S+))?", cmd
+            ):
+                value = {"mode": m[1] or "unconditional"}
+                if m[2]:
+                    value = {"mode": "route-map", "route-map": _name(m[2])}
+                _put(row, "default-originate", value)
+                return True
+            if m := re.fullmatch(r"offset-list (\S+) (in|out) ([0-9]{1,2})(?: (.+))?", cmd):
+                key = "offset-" + m[2]
+                item = {"access-list": _name(m[1]), "metric": int(m[3])}
+                if m[4]:
+                    _attach(row, m[4], **{key: item})
+                else:
+                    _put(row, key, item)
+                return True
         if self.platform in CLASSIC and (
             m := re.fullmatch(r"distribute-list prefix (\S+) (in|out) (.+)", cmd)
         ):
@@ -404,6 +502,10 @@ def validate(data):
             "syntax",
             "version",
             "auto-summary",
+            "basic-timers",
+            "output-delay",
+            "default-originate",
+            *_OFFSETS,
             "rip-network",
             "rip-passive-interface",
             "rip-interface",
@@ -494,6 +596,7 @@ def validate(data):
                 or not 5 <= row[key] <= 2147483647
             ):
                 _fail("EOS RIP timer out of range")
+        _classic_settings(row, syntax)
         if "rip-network" in row:
             if not isinstance(row["rip-network"], list) or not row["rip-network"]:
                 _fail("Invalid RIP network list")
@@ -559,6 +662,8 @@ def validate(data):
                     "send-version",
                     "receive-version",
                     "passive",
+                    *_OFFSETS,
+                    *_AUTH,
                     "distribute-list-in",
                     "distribute-list-out",
                 }:
@@ -572,11 +677,21 @@ def validate(data):
                 for key in ("send-version", "receive-version"):
                     if key in link and (
                         not isinstance(link[key], str)
-                        or link[key] not in ({"1", "2", "1 2"} if syntax == "xr" else {"1", "2"})
+                        or link[key]
+                        not in ({"1", "2", "1 2"} if syntax in {"xr", "classic"} else {"1", "2"})
                         or syntax not in {"classic", "managed", "xr", "set"}
                         or (family == "ipv6" and syntax == "set")
                     ):
                         _fail("Invalid RIP interface version")
+                _check_offsets(link, syntax)
+                if set(_AUTH) & link.keys():
+                    if syntax != "classic" or link.get("authentication-mode", "md5") not in (
+                        "md5",
+                        "text",
+                    ):
+                        _fail("Unsupported RIP authentication")
+                    if "authentication-key-chain" in link:
+                        _name(link["authentication-key-chain"])
                 if "passive" in link and (
                     not isinstance(link["passive"], bool) or not link["passive"] or syntax != "nxos"
                 ):
@@ -655,7 +770,22 @@ def render(platform, data):
                 body.append(
                     ("" if item["passive"] else "no ") + f"passive-interface {item['name']}"
                 )
+            if "basic-timers" in row:
+                body.append(
+                    "timers basic " + " ".join(str(row["basic-timers"][k]) for k in _TIMERS)
+                )
+            if "output-delay" in row:
+                body.append(f"output-delay {row['output-delay']}")
+            if origin := row.get("default-originate"):
+                suffix = {
+                    "unconditional": "",
+                    "on-passive": " on-passive",
+                    "route-map": " route-map " + origin.get("route-map", ""),
+                }
+                body.append("default-information originate" + suffix[origin["mode"]])
+            body.extend(_render_offsets(row))
             for link in row.get("rip-interface", []):
+                body.extend(_render_offsets(link, " " + link["name"]))
                 for key, direction in (
                     ("distribute-list-in", "in"),
                     ("distribute-list-out", "out"),
@@ -667,12 +797,17 @@ def render(platform, data):
             for line in body:
                 lines.append(" " + line)
             for link in row.get("rip-interface", []):
-                if not ({"send-version", "receive-version"} & link.keys()):
+                if not ({"send-version", "receive-version", *_AUTH} & link.keys()):
                     continue
                 lines.append(f"interface {link['name']}")
                 for key in ("send-version", "receive-version"):
                     if key in link:
                         lines.append(f" ip rip {key.split('-')[0]} version {link[key]}")
+                for key in _AUTH:
+                    if key in link:
+                        lines.append(
+                            f" ip rip authentication {key.removeprefix('authentication-')} {link[key]}"
+                        )
             continue
         if syntax == "ripng":
             lines.append(f"ipv6 router rip {row['id']}")

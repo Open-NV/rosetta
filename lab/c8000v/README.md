@@ -104,3 +104,15 @@ full mode. A different order or extra line requires separate review.
 ```sh
 python -m lab.c8000v.replay /path/to/c8000v-readback-verified.txt
 ```
+
+## Autonomous IOS XE Ethernet and RIPv2
+
+The `rip` mode uses the [partner handoff fixture](rip.cfg) and a second isolated interface for the local /24. Each NIC has its own disconnected QEMU hub. The input ends with the exact `iosxe-rip-ethernet-extranet` example in [the research set](../../fixtures/research/iosxe.json). The [offline console tests](../../tests/opennv/test_c8000v_rip_runner.py) simulate successful and rejected commands, missing lines, misplaced subcommands and invalid streams.
+
+After building the runner, choose an empty private cache location for this trial.
+
+```sh
+ROSETTA_CACHE_DIR="$HOME/Library/Caches/opennv-rosetta/c8000v-rip" bash lab/c8000v/run.sh rip
+```
+
+The runner checks the hostname, addresses, interface version settings, prefix lists, networks, passive exception and inbound and outbound policy bindings against 19 selected lines in a single streamed running configuration. It permits reordered blocks and requires a final end marker and prompt. Two explicit `no shutdown` commands are outside the projection. Explicit shutdown fails the readback. The runner retains no raw configuration and never writes startup configuration. A successful check would establish only the selected running configuration. Controller delivery, partner route exchange, traffic and restart behavior require separate tests.

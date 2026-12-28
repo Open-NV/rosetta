@@ -4,7 +4,7 @@
 
 Lab target — [IOSv](https://developer.cisco.com/docs/modeling-labs/iosv/) and [IOSvL2](https://developer.cisco.com/docs/modeling-labs/iosvl2/) separately.
 
-Of 208 feature families, **148** have primary examples, **88** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **149** have primary examples, **88** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -46,7 +46,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Configuration transactions | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L192) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | [documented 2](#source-2) | — | [Inspect 1](../../fixtures/research/ios.json#L941) | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L1186) | DHCP options, identity, bootstrap, template assignment, image drift |
-| Licensing | P | — | — | — | Entitlements, evaluation tags, feature gates and offline registration |
+| Licensing | P | — | — | [Plan 1](../../fixtures/hardware/ios.json#L210) | Entitlements, evaluation tags, feature gates and offline registration |
 
 ## API
 
@@ -154,7 +154,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Policy-based routing | V | — | — | [Inspect 1](../../fixtures/research/ios.json#L514) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | — | — | [Strict 1](../../fixtures/research/ios.json#L563) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | X | [excluded 8](#source-8) | — | [Strict 1](../../fixtures/research/ios.json#L584) · [Plan 1](../../fixtures/hardware/ios.json#L93) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
-| RIP and RIPng | V | [documented 4](#source-4) | — | [Vector 4](../../fixtures/typed/ios.json#L3237) · [Strict 2](../../fixtures/research/ios.json#L521) | Versions, default origination, authentication, passive interfaces, per-partner prefix filters, offset and timers |
+| RIP and RIPng | V | [documented 4](#source-4) | — | [Vector 4](../../fixtures/typed/ios.json#L3237) · [Strict 6](../../fixtures/research/ios.json#L521) | Versions, default origination, authentication, passive interfaces, per-partner prefix filters, offset and timers |
 | EIGRP | V | [documented 4](#source-4) | — | [Strict 3](../../fixtures/research/ios.json#L528) | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | T | [vendor-pass 7](#source-7) | — | [Vector 7](../../fixtures/typed/ios.json#L565) · [Strict 1](../../fixtures/research/ios.json#L38) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | V | — | — | [Vector 5](../../fixtures/typed/ios.json#L460) · [Strict 1](../../fixtures/research/ios.json#L549) | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |

@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 208 feature families, **150** have primary examples, **76** have strict offline cases and **43** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **152** have primary examples, **76** have strict offline cases and **43** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -65,7 +65,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NetFlow and IPFIX | P | — | — | [Inspect 2](../../fixtures/research/eos.json#L1151) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | P | — | [Path](../schema/search.md#match-eos-sflow) | [Inspect 1](../../fixtures/research/eos.json#L192) | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L696) | Local, remote, tunnel session ID, filtering, truncation and replication |
-| Packet capture | P | — | — | — | Embedded capture, direction, circular buffer, ACL and export |
+| Packet capture | P | — | — | [Plan 1](../../fixtures/hardware/eos.json#L174) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L710) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L1123) | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | — | — | [Inspect 1](../../fixtures/research/eos.json#L1130) | Power budget, sensors, fan thresholds and failure notifications |
@@ -308,7 +308,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Device resource behavior | H | — | — | [Plan 1](../../fixtures/hardware/eos.json#L147) | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
-| Failure and upgrade behavior | P | — | — | — | Boot order, concurrent management, failover, restart, rollback and route convergence |
+| Failure and upgrade behavior | P | — | — | [Plan 1](../../fixtures/hardware/eos.json#L165) | Boot order, concurrent management, failover, restart, rollback and route convergence |
 
 ## Services
 

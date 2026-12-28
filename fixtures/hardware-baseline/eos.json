@@ -41,6 +41,19 @@
     "syntax_sha256": "18009bfb9456cbb13df7b56eea179aa56be6a2cafb36e760f2534b46dad13253",
     "typed": null
   },
+  "eos-dual-supervisor-sso": {
+    "native_sha256": "60dfe8f72bc210d330726627e6d3d6c9a296ce599450e76e75656c0379bf91fe",
+    "statements": 2,
+    "syntax_sha256": "ba1fc63c0d98b8b4ead06fc38cd91fe6c66ddeb7ce89aae5766cf44ed0d472cc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-chassis": {
+          "profile": "eos",
+          "redundancy-protocol": "sso"
+        }
+      }
+    }
+  },
   "eos-hw-egress-queue-ecn-delay-threshold": {
     "native_sha256": "c50e011f6eee2f3edb8c2e2ffa8718232084ea9c61e037900e657470f998cd63",
     "statements": 3,
@@ -159,6 +172,29 @@
               "name": "LAB-SECURE"
             }
           ]
+        }
+      }
+    }
+  },
+  "eos-mirror-to-cpu": {
+    "native_sha256": "6da90252781a2bfc637ed36b6fbe86732403e20e97e3734c5be8657d6bb83987",
+    "statements": 2,
+    "syntax_sha256": "cf9cc00f215f55dc3a822eacfcdcf6849cd1262c20de987ed22afb64bfaa3cae",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-chassis": {
+          "cpu-mirror-session": [
+            {
+              "name": "LAB-OBSERVE",
+              "source": [
+                {
+                  "direction": "rx",
+                  "interface": "Ethernet3"
+                }
+              ]
+            }
+          ],
+          "profile": "eos"
         }
       }
     }

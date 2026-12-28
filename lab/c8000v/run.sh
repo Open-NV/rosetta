@@ -19,6 +19,7 @@ Commands:
   build    build the arm64 runner image from the local Dockerfile
   start    create and start the isolated named container
   full     start once with the isolated streaming full-config readback mode
+  rip      check two isolated Ethernet ports and RIPv2 prefix filters
   status   inspect only the recorded container after ownership checks
   cleanup  stop and remove only the recorded container after ownership checks
   help     print this help
@@ -129,6 +130,8 @@ start_container() {
   local -a readback_env=(-e ROSETTA_C8000V_READBACK=)
   if [[ "$readback_mode" == 'full' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=full)
+  elif [[ "$readback_mode" == 'rip' ]]; then
+    readback_env=(-e ROSETTA_C8000V_READBACK=rip)
   elif [[ "$readback_mode" != 'scoped' ]]; then
     echo 'Unsupported C8000V readback mode.' >&2
     exit 2
@@ -193,6 +196,7 @@ case "$command_name" in
   build) build_image ;;
   start) start_container scoped ;;
   full) start_container full ;;
+  rip) start_container rip ;;
   status)
     need_cmd docker
     if [[ ! -s "$CONTAINER_PATH" ]]; then

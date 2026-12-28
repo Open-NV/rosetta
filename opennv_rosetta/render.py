@@ -18,6 +18,7 @@ from . import (
     dhcpv6,
     eigrp,
     encapsulation,
+    eos_chassis,
     fhrp,
     filter_native,
     isis,
@@ -33,6 +34,7 @@ from . import (
     sdwan,
     sonic,
     sonic_frr,
+    sonic_mirror,
     sonic_qos,
     sonic_routes,
     sonic_services,
@@ -409,11 +411,23 @@ def _vyos(system, interfaces, vlans, routing):
 
 
 def _sonic(
-    system, interfaces, vlans, routing, vrfs, members, rules, filters, overlays, qos, services
+    system,
+    interfaces,
+    vlans,
+    routing,
+    vrfs,
+    members,
+    rules,
+    filters,
+    overlays,
+    qos,
+    services,
+    mirroring,
 ):
     result = sonic_qos.render(qos)
     result.update(sonic_vrrp.render(routing.get("sonic-vrrp", [])))
     result.update(sonic_frr.render(routing.get("sonic-frr", {})))
+    result.update(sonic_mirror.render(mirroring) if mirroring else {})
     if "bmp" in routing:
         result.update(bmp.render(routing["bmp"]))
     if filters:
@@ -632,6 +646,8 @@ def translate(platform, candidate):
         raise ConfigError("FRR management rows require the SONiC renderer")
     if "sonic-qos" in device and platform != "sonic":
         raise ConfigError("QoS maps require the SONiC renderer")
+    if "sonic-mirroring" in device and platform != "sonic":
+        raise ConfigError("Mirror sessions require the SONiC renderer")
     if "sd-wan" in device and platform != "iosxe_sdwan":
         raise ConfigError("SD-WAN data requires the managed IOS XE target")
     protection = device.get("l2-protection")
@@ -677,6 +693,7 @@ def translate(platform, candidate):
             device.get("overlays", {}),
             device.get("sonic-qos", {}),
             device.get("sonic-services", {}),
+            device.get("sonic-mirroring", {}),
         )
     elif platform == "vyos":
         result = "".join(
@@ -753,6 +770,8 @@ def translate(platform, candidate):
     from . import profiles
 
     result = profiles.render(platform, device, voice_cli + result)
+    if chassis := device.get("eos-chassis"):
+        result += eos_chassis.render(platform, chassis)
     if fdb := device.get("static-fdb"):
         result += static_fdb.render(
             fdb,

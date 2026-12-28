@@ -51,7 +51,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | NETCONF | C | — | — | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L724) | Capabilities, candidate, edit-config, locks, error handling and rollback |
-| RESTCONF | C | — | [Path](../schema/search.md#match-iosxe_sdwan-restconf) | — | Data paths, media types, PATCH, DELETE and errors |
+| RESTCONF | C | [caveat 490](#source-490) | [Path](../schema/search.md#match-iosxe_sdwan-restconf) | — | Data paths, media types, PATCH, DELETE and errors |
 | gNMI and OpenConfig | C | — | — | — | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | C | [documented 295](#source-295) | — | — | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
 | Telemetry | C | — | — | — | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
@@ -997,3 +997,9 @@ Configuration group preview response fields. Synthetic envelope regression tests
 **documented** · [Ethernet handoff guidance](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html)
 
 Cisco IOS XE Catalyst SD-WAN Release 17.x cEdge only. This uses the explicitly documented sdwan tunnel-interface hierarchy on physical GigabitEthernet1 to declare an Ethernet WAN transport TLOC with biz-internet color and IPsec encapsulation. It omits the separate physical underlay IP assignment, which must be configured using the platform-supported VPN 0 interface method. This does not apply to autonomous IOS XE or vEdge. Verify model, VPN 0, transport reachability, and manager compatibility.
+
+### Source 490
+
+**caveat** · [Catalyst SD-WAN qualified CLI 17.2.1v](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html)
+
+The qualified ip http commands configure HTTPS and local authentication. Router-side RESTCONF availability still needs cEdge-specific evidence.

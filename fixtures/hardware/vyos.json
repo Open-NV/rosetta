@@ -61,5 +61,14 @@
     "native": "set vpp settings interface eth2 num-rx-queues 2\nset vpp settings interface eth2 num-tx-queues 2\nset vpp settings interface eth2 num-rx-desc 1024\nset vpp settings interface eth2 num-tx-desc 1024",
     "scope": "VyOS rolling 1.5.x VPP dataplane on a validated DPDK NIC, for example Intel E810 PCI ID 8086:1592",
     "verification": "On hardware, VPP reports eth2 initialized with the requested RX/TX queues and descriptor counts. PCI/driver recognition, isolated CPU workers, and hugepages require the bare-metal NIC host."
+  },
+  {
+    "id": "vyos-recovery-hardware-watchdog",
+    "feature": "Failure and upgrade behavior",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/watchdog.html",
+    "assumption": "This example assumes an iTCO-capable board with firmware support, a verified kernel driver, and no competing watchdog owner. A reset can interrupt all forwarding.",
+    "native": "set system watchdog module iTCO_wdt\nset system watchdog timeout 30\nset system watchdog shutdown-timeout 300\nset system watchdog reboot-timeout 240\n",
+    "scope": "VyOS rolling on a compatible physical x86 router with out-of-band recovery",
+    "verification": "Verify the device node, driver and active runtime interval. Exercise shutdown and boot limits, reset cause and restoration of service only in a disposable hardware lab."
   }
 ]

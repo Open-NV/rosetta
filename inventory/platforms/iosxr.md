@@ -52,7 +52,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | NETCONF | V | — | [Path](../schema/search.md#match-iosxr-netconf) | [Inspect 1](../../fixtures/research/iosxr.json#L836) | Capabilities, candidate, edit-config, locks, error handling and rollback |
-| RESTCONF | P | — | [Path](../schema/search.md#match-iosxr-restconf) | — | Data paths, media types, PATCH, DELETE and errors |
+| RESTCONF | P | [caveat 495](#source-495) | [Path](../schema/search.md#match-iosxr-restconf) | — | Data paths, media types, PATCH, DELETE and errors |
 | gNMI and OpenConfig | V | — | [Path](../schema/search.md#match-iosxr-gnmi-and-openconfig) | [Inspect 1](../../fixtures/research/iosxr.json#L843) | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | V | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L1270) | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
 | Telemetry | V | — | [Path](../schema/search.md#match-iosxr-telemetry) | [Inspect 4](../../fixtures/research/iosxr.json#L73) | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
@@ -356,3 +356,9 @@ IOS XR 7.x routed Ethernet VLAN subinterface with a single dot1q attachment VLAN
 **documented** · [Ethernet handoff guidance](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-26xx/m-implement-point-to-point-layer-2-services.html)
 
 IOS XR ASR 9000 L2VPN point-to-point Ethernet service where a VLAN-matched EFP is attached to an xconnect and remote PE over MPLS pseudowire. Requires a supported line card, a reachable MPLS/LDP core and reciprocal remote configuration with matching pseudowire ID. 192.0.2.2 and ID 120 are lab documentation values.
+
+### Source 495
+
+**caveat** · [NCS 5500 IOS XR 7.11.x System Security Guide](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/security/711x/configuration/guide/b-system-security-cg-ncs5500-711x/configuring-aaa-services.html)
+
+Cisco lists RESTCONF as a future capability in this NCS 5500 guide. Verify support separately for other platforms and later releases.

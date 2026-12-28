@@ -1,6 +1,6 @@
 # RIP and RIPng configuration
 
-The typed RIP projection keeps each process' protocol family, native grammar, and VRF scope. It translates only within the source platform profile. Its first supported controls are process version, network selection, auto-summary, passive interfaces, interface enablement/version, and a small set of platform-specific controls documented below. Authentication and key material are intentionally outside this model.
+The typed RIP projection keeps each process' protocol family, native grammar, and VRF scope. It translates only within the source platform profile. Its first supported controls are process version, network selection, auto-summary, passive interfaces, interface enablement/version, and a small set of platform-specific controls documented below. IOS and autonomous IOS XE can preserve authentication modes and key-chain names. Key material stays outside the model.
 
 ## Platform boundaries
 
@@ -45,6 +45,19 @@ router rip
 The typed representation stores these as `distribute-list-in` and `distribute-list-out` on the corresponding `rip-interface`. The prefix-list definition is a separate object; `check_references` reports an unresolved reference unless the candidate also contains that IPv4 prefix list. Each interface can carry at most one name per direction. This support is restricted to classic IOS/standalone IOS XE IPv4 RIP and does not claim support in IOS XE SD-WAN, IOS XR, NX-OS, EOS, or VyOS.
 
 Cisco documents the `distribute-list prefix` syntax and interface argument in the [IOS IP Routing Protocol-Independent Command Reference](https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html). The [IOS XE 17.x routing guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=168) documents routing update filtering in router configuration mode. Confirm the exact feature set and command behavior on the target release.
+
+## IOS and autonomous IOS XE partner policy
+
+The [classic IOS cases](../fixtures/research/ios.json) and [standalone IOS XE cases](../fixtures/research/iosxe.json) separate the exact [Ethernet partner filters](ethernet-wan.md) from metric, timing, authentication and default export variants. Avoid combining the default-export example with an agreement that permits just one partner subnet. The [RIP command reference](https://www.cisco.com/c/en/us/td/docs/ios/iproute_rip/command/reference/irr_book/irr_rip.html) describes these commands. Verify the exact target image.
+
+| Control | What the offline checks retain | What still needs verification |
+| --- | --- | --- |
+| Authentication | Explicit mode and the name of an external key chain on each interface. Key material stays outside the model. | Review both peers, key lifetimes, authentication policy and link protection. An unresolved key chain always blocks the closed-world check. The [IOS XE guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irr-cfg-info-prot-0.pdf#page=23) illustrates existing settings. Their presence does not establish adequate protection. |
+| Metric offsets | A standard IPv4 ACL name or number, direction and metric, independently at the process and interface. ACL 0 matches all. The profile accepts 0–16. | Check effective route selection, overlapping scopes and the unreachable metric. An offset alone cannot enforce prefix authorization. |
+| Basic timers | Update, invalid, holddown and flush in seconds. Each value is bounded to 65535. Only holddown may be zero. Output delay is a separate value from 8 to 50 milliseconds. | Compare both peers and measure convergence. The device report flags invalid or holddown intervals below three updates and flush intervals no greater than invalid. |
+| Default origination | Unconditional, passive-only and route-map forms. A missing route map blocks the reference check. | Check every export policy and withdraw the upstream route in a lab. Passive-only origination can advertise a default on passive links. The device report always flags default export for review. |
+
+The isolated [C8000V RIP runner](../lab/c8000v/rip.cfg) adds a second connected network to the basic autonomous XE fixture. It omits the optional authentication, metric, default and timer variations above. Its readback checks cannot establish route exchange.
 
 ## Community SONiC
 

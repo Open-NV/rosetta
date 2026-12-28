@@ -190,6 +190,14 @@ Classify applications only. This subset is not full AVC, intrusion prevention or
 
 **Verification required**  Use controlled traffic for known protocols and compare discovery packet counts with the test generator.
 
+### ios-switch-stack-license-level
+
+**Licensing** · Classic IOS 15.0(1)SE on a Catalyst 3750-X stack with member 2 · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_1_se/command/reference/3750xcr/cli1.html)
+
+A pre-existing entitlement and the corresponding image are required. This boot-level request is scoped to a single Ethernet switch stack member. No activation or licensing operation is performed.
+
+**Verification required**  Check running and next-boot license levels, member inventory and entitlement. Any reload and post-boot feature check requires an isolated licensed switch with rollback access.
+
 ## [iosxe](../fixtures/hardware/iosxe.json)
 
 ### iosxe-c9300-ptp-boundary
@@ -1320,6 +1328,22 @@ Use an isolated spare chassis with sufficient power and cooling. Line card slot 
 
 **Verification required**  Check the module inventory, actual power draw and port initialization against the installed lab line card.
 
+### eos-dual-supervisor-sso
+
+**Failure and upgrade behavior** · EOS modular dual-supervisor system, subject to release-specific feature support · [Reference](https://www.arista.com/en/um-eos/eos-switch-booting-commands)
+
+Requires a chassis and pair of supervisor modules supporting stateful switchover. Review software compatibility and state synchronization before a switchover.
+
+**Verification required**  Confirm both roles and standby readiness. Compare control sessions, routes, forwarding loss and recovery under a controlled switchover with continuous test traffic.
+
+### eos-mirror-to-cpu
+
+**Packet capture** · Arista EOS switch with CPU mirror support and an isolated Ethernet3 · [Reference](https://www.arista.com/en/um-eos/eos-data-transfer)
+
+Mirror only synthetic lab traffic. Mirroring to the CPU can exhaust resources or expose packet data on a busy system. Capture tools and their outputs stay outside the configuration.
+
+**Verification required**  Verify direction, CPU mirror destination and packet counts using low-rate synthetic frames. Observe CPU load and dropped frames and remove the session after testing.
+
 ## [sonic](../fixtures/hardware/sonic.json)
 
 ### sonic-hw-breakout-4x25
@@ -1515,3 +1539,11 @@ This is Linux kernel flowtable hardware offload, not VPP. Every interface in the
 The interface must be an Ethernet device supported by VyOS VPP/DPDK. Queue count must fit enabled worker cores and NIC capabilities. Hugepages and CPU isolation are configured and rebooted in a separate prior step. They cannot be introduced in the same commit as VPP configuration. No unsupported-NIC bypass is used.
 
 **Verification required**  On hardware, VPP reports eth2 initialized with the requested RX/TX queues and descriptor counts. PCI/driver recognition, isolated CPU workers, and hugepages require the bare-metal NIC host.
+
+### vyos-recovery-hardware-watchdog
+
+**Failure and upgrade behavior** · VyOS rolling on a compatible physical x86 router with out-of-band recovery · [Reference](https://docs.vyos.io/en/rolling/configuration/system/watchdog.html)
+
+This example assumes an iTCO-capable board with firmware support, a verified kernel driver, and no competing watchdog owner. A reset can interrupt all forwarding.
+
+**Verification required**  Verify the device node, driver and active runtime interval. Exercise shutdown and boot limits, reset cause and restoration of service only in a disposable hardware lab.

@@ -1641,3 +1641,14 @@ sonic-wan-tagged-down|Ethernet WAN
 sonic-wan-tagged-v6|Ethernet WAN
 sonic-wan-tagged-partner|Ethernet WAN
 sonic-wan-bundle-partner|Ethernet WAN
+vyos-recovery-reload|Failure and upgrade behavior
+vyos-recovery-reboot|Failure and upgrade behavior
+vyos-recovery-software-watchdog|Failure and upgrade behavior
+ios-rip-partner-key-reference|RIP and RIPng
+ios-rip-ethernet-metrics|RIP and RIPng
+ios-rip-ethernet-timers|RIP and RIPng
+ios-rip-conditional-default|RIP and RIPng
+iosxe-rip-partner-key-reference|RIP and RIPng
+iosxe-rip-ethernet-metrics|RIP and RIPng
+iosxe-rip-ethernet-timers|RIP and RIPng
+iosxe-rip-conditional-default|RIP and RIPng

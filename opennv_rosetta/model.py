@@ -156,6 +156,7 @@ def validate(candidate):
         neighbor_discovery,
         ospfv3,
         sonic_frr,
+        sonic_mirror,
         sonic_qos,
         sonic_routes,
         sonic_services,
@@ -188,6 +189,10 @@ def validate(candidate):
     from . import profiles
 
     profiles.validate(device)
+    if "eos-chassis" in device:
+        from . import eos_chassis
+
+        eos_chassis.validate(device["eos-chassis"])
     validate_management(system)
     if "aaa-servers" in device:
         from .aaa_servers import from_candidate
@@ -199,6 +204,8 @@ def validate(candidate):
     sonic_frr.validate(device.get("routing", {}).get("sonic-frr", {}))
     sonic_qos.validate(device.get("sonic-qos", {}))
     sonic_services.from_candidate(device.get("sonic-services", {}))
+    if "sonic-mirroring" in device:
+        sonic_mirror.validate(device["sonic-mirroring"])
     relay = device.get("dhcp-relay")
     if relay:
         relay_model = {
@@ -465,6 +472,9 @@ KEYS = {
     "qos-interface-setting": ("interface",),
     "line": ("name",),
     "remote-console-port": ("name",),
+    "session": ("name",),
+    "cpu-mirror-session": ("name",),
+    "source": ("interface",),
     "rip-process": ("id", "family", "vrf"),
     "rip-network": ("address",),
     "rip-passive-interface": ("name",),
@@ -606,6 +616,15 @@ def merge(candidate, running):
             raise ConfigError("Review replacement of tunnel endpoints separately")
         if member == "dhcpv6" and old != new:
             raise ConfigError("Replace DHCPv6 relay as a reviewed unit")
+        if (
+            member in {"vyos-watchdog", "vyos-commit-confirm-action", "redundancy-protocol"}
+            and old != new
+        ):
+            raise ConfigError("Review recovery behavior changes separately")
+        if member in {"session", "cpu-mirror-session"} and isinstance(new, list):
+            prior = {s["name"]: s for s in old}
+            if any(s["name"] in prior and s != prior[s["name"]] for s in new):
+                raise ConfigError("Review replacement of mirror sessions separately")
         if member == "static-fdb" and old != new:
             raise ConfigError("Review static forwarding changes as a unit")
         if member == "l2-protection" and old != new:

@@ -43,6 +43,14 @@ module opennv-rosetta {
       enum GCM-AES-XPN-256;
     }
   }
+  grouping classic-rip-offset {
+    leaf access-list {
+      type string { length "1..32"; pattern '[a-zA-Z][a-zA-Z0-9_.-]*|[0-9]{1,4}'; }
+      mandatory true;
+      description "Standard IPv4 ACL, or 0 for all routes.";
+    }
+    leaf metric { type uint8 { range "0..16"; } mandatory true; }
+  }
   grouping eigrp-settings {
     leaf router-id { type ip-literal; }
     leaf autonomous-system { type uint16 { range "1..65535"; } }
@@ -165,6 +173,37 @@ module opennv-rosetta {
   }
 
   container device {
+    container eos-chassis {
+      presence "Explicit EOS supervisor redundancy or CPU mirror configuration.";
+      must "profile = 'eos' and (redundancy-protocol or cpu-mirror-session)";
+      description
+        "EOS hardware-specific configuration. SSO requires a supported modular
+         chassis with redundant supervisors. CPU mirroring consumes supervisor
+         resources and has platform-specific capacity and forwarding limits.";
+      leaf profile { type enumeration { enum eos; } mandatory true; }
+      leaf redundancy-protocol {
+        type enumeration { enum rpr; enum simplex; enum sso; }
+        description "Supervisor protocol; SSO state and traffic behavior need physical review.";
+      }
+      list cpu-mirror-session {
+        key "name";
+        leaf name { type identifier; }
+        list source {
+          key "interface";
+          min-elements 1;
+          leaf interface {
+            type string {
+              length "1..32";
+              pattern '(Ethernet[0-9]+(/[0-9]+){0,2}|Port-Channel[0-9]+)';
+            }
+          }
+          leaf direction {
+            type enumeration { enum rx; enum tx; enum both; }
+            mandatory true;
+          }
+        }
+      }
+    }
     container multicast {
       presence "Multicast protocols on the originating operating profile";
       leaf profile { type cli-profile; mandatory true; }
@@ -326,6 +365,36 @@ module opennv-rosetta {
         leaf redistribute-static-map { type identifier; }
         leaf timeout { type uint16 { range "1..65535"; } }
         leaf garbage-collection { type uint16 { range "1..65535"; } }
+        container basic-timers {
+          presence "Explicit IOS RIP timer tuple in seconds.";
+          must "../syntax = 'classic'";
+          leaf update { type uint16 { range "1..65535"; } mandatory true; }
+          leaf invalid { type uint16 { range "1..65535"; } mandatory true; }
+          leaf holddown { type uint16; mandatory true; }
+          leaf flush { type uint16 { range "1..65535"; } mandatory true; }
+        }
+        leaf output-delay {
+          type uint8 { range "8..50"; }
+          units milliseconds;
+          must "../syntax = 'classic'";
+        }
+        container default-originate {
+          presence "Explicit request to advertise a default route.";
+          must "../syntax = 'classic'";
+          leaf mode { type enumeration { enum unconditional; enum on-passive; enum route-map; } mandatory true; }
+          leaf route-map { type identifier; }
+          must "(mode = 'route-map') = boolean(route-map)";
+        }
+        container offset-in {
+          presence "Explicit inbound metric adjustment.";
+          must "../syntax = 'classic'";
+          uses classic-rip-offset;
+        }
+        container offset-out {
+          presence "Explicit outbound metric adjustment.";
+          must "../syntax = 'classic'";
+          uses classic-rip-offset;
+        }
         list rip-network {
           key address;
           leaf address { type string { length "3..49"; } }
@@ -342,6 +411,25 @@ module opennv-rosetta {
           leaf send-version { type string { pattern '(1|2|1 2)'; } }
           leaf receive-version { type string { pattern '(1|2|1 2)'; } }
           leaf passive { type boolean; }
+          leaf authentication-mode {
+            type enumeration { enum md5; enum text; }
+            must "../../syntax = 'classic'";
+          }
+          leaf authentication-key-chain {
+            type string { length "1..32"; pattern '[a-zA-Z0-9][a-zA-Z0-9_.-]*'; }
+            must "../../syntax = 'classic'";
+            description "External key chain name only.";
+          }
+          container offset-in {
+            presence "Explicit inbound metric adjustment.";
+            must "../../syntax = 'classic'";
+            uses classic-rip-offset;
+          }
+          container offset-out {
+            presence "Explicit outbound metric adjustment.";
+            must "../../syntax = 'classic'";
+            uses classic-rip-offset;
+          }
           leaf distribute-list-in {
             type identifier;
             must "(../../../profile = 'ios' or ../../../profile = 'iosxe') and ../../family = 'ipv4' and ../../syntax = 'classic'";
@@ -981,6 +1069,36 @@ module opennv-rosetta {
     }
     container system {
       container config {
+        leaf vyos-commit-confirm-action {
+          type enumeration { enum reload; enum reboot; }
+          description "VyOS commit-confirm fallback action; profile scoped.";
+        }
+        leaf vyos-commit-revisions {
+          type uint16 { range "1..65535"; }
+          description "Number of VyOS configuration backup revisions to retain.";
+        }
+        container vyos-watchdog {
+          presence "Explicit VyOS watchdog configuration.";
+          must "module or timeout or shutdown-timeout or reboot-timeout";
+          leaf module {
+            type string {
+              length "1..64";
+              pattern '[A-Za-z0-9][A-Za-z0-9_-]*';
+            }
+          }
+          leaf timeout {
+            type uint16 { range "1..65535"; }
+            units seconds;
+          }
+          leaf shutdown-timeout {
+            type uint16 { range "60..65535"; }
+            units seconds;
+          }
+          leaf reboot-timeout {
+            type uint16 { range "60..65535"; }
+            units seconds;
+          }
+        }
         leaf-list nxos-feature {
           type enumeration {
             enum bgp; enum eigrp; enum ospf; enum ospfv3; enum isis; enum lacp;
@@ -1165,6 +1283,30 @@ module opennv-rosetta {
       }
       leaf rest-server-port { type uint16 { range "1..65535"; } }
       leaf timezone { type string { length "1..128"; } }
+    }
+    container sonic-mirroring {
+      presence "Explicit SONiC source-bound SPAN or ERSPAN sessions.";
+      leaf profile { type enumeration { enum sonic; } mandatory true; }
+      list session {
+        key name;
+        min-elements 1;
+        must "not(destination-port) or source-port != destination-port";
+        leaf name {
+          type string { length "1..32"; pattern '[A-Za-z0-9][-A-Za-z0-9_]{0,31}'; }
+        }
+        leaf type { type enumeration { enum span; enum erspan; } mandatory true; }
+        leaf source-port { type identifier; mandatory true; }
+        leaf destination-port { type identifier; }
+        leaf source-address { type ip-literal; }
+        leaf destination-address { type ip-literal; }
+        leaf gre-type {
+          type string { length "1..6"; pattern '(0[xX][0-9A-Fa-f]{1,4}|0|[1-9][0-9]{0,4})'; }
+        }
+        leaf direction { type enumeration { enum rx; enum tx; enum both; } mandatory true; }
+        leaf dscp { type uint8 { range "0..63"; } }
+        leaf ttl { type uint8; }
+        must "type = 'span' and destination-port and not(source-address or destination-address or gre-type or dscp or ttl) or type = 'erspan' and source-address and destination-address and gre-type and dscp and ttl and not(destination-port)";
+      }
     }
     container sonic-qos {
       description "Explicit SONiC CONFIG_DB classification and queue mappings.";

@@ -31,6 +31,8 @@ ios,research,ios-igmp-snooping,snooping-vlan,1
 ios,research,ios-management-aaa-session-auth,aaa-new-model,1
 ios,research,ios-msdp,multicast-interface,1
 ios,research,ios-relay6-link-local,dhcpv6-outgoing-interface,1
+ios,research,ios-rip-conditional-default,rip-default-route-map,1
+ios,research,ios-rip-partner-key-reference,rip-external-key-chain,1
 ios,research,ios-v4-local-preference,route-map-prefix-list,1
 ios,research,ios-v6-add-community,route-map-prefix-list,1
 iosxe,typed,aclbind-ipv4-in,interface-acl,1
@@ -84,6 +86,8 @@ iosxe,research,iosxe-policy-inheritance-sequence,bgp-template-route-map,2
 iosxe,research,iosxe-qos-marking,qos-policy-class-map,1
 iosxe,research,iosxe-qos-policing,qos-policy-class-map,1
 iosxe,research,iosxe-relay6-link-local,dhcpv6-outgoing-interface,1
+iosxe,research,iosxe-rip-conditional-default,rip-default-route-map,1
+iosxe,research,iosxe-rip-partner-key-reference,rip-external-key-chain,1
 iosxe,research,iosxe-route-map-local-pref,route-map-prefix-list,1
 iosxe,research,iosxe-v4-local-preference,route-map-prefix-list,1
 iosxe,research,iosxe-v6-add-community,route-map-prefix-list,1

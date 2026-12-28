@@ -160,5 +160,23 @@
     "native": "power enable module linecard 4",
     "scope": "Modular Arista EOS chassis with a compatible line card in slot 4",
     "verification": "Check the module inventory, actual power draw and port initialization against the installed lab line card."
+  },
+  {
+    "id": "eos-dual-supervisor-sso",
+    "feature": "Failure and upgrade behavior",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-booting-commands",
+    "assumption": "Requires a chassis and pair of supervisor modules supporting stateful switchover. Review software compatibility and state synchronization before a switchover.",
+    "native": "redundancy\n   protocol sso\n",
+    "scope": "EOS modular dual-supervisor system, subject to release-specific feature support",
+    "verification": "Confirm both roles and standby readiness. Compare control sessions, routes, forwarding loss and recovery under a controlled switchover with continuous test traffic."
+  },
+  {
+    "id": "eos-mirror-to-cpu",
+    "feature": "Packet capture",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Mirror only synthetic lab traffic. Mirroring to the CPU can exhaust resources or expose packet data on a busy system. Capture tools and their outputs stay outside the configuration.",
+    "native": "monitor session LAB-OBSERVE source ethernet 3 rx\nmonitor session LAB-OBSERVE destination cpu\n",
+    "scope": "Arista EOS switch with CPU mirror support and an isolated Ethernet3",
+    "verification": "Verify direction, CPU mirror destination and packet counts using low-rate synthetic frames. Observe CPU load and dropped frames and remove the session after testing."
   }
 ]

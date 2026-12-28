@@ -19,7 +19,7 @@ rm -f "$capture"
 
 case "${ROSETTA_C8000V_READBACK:-scoped}" in
     scoped) readback_heading='Matched lines from actual show running-config serial output:' ;;
-    full) readback_heading='Allowlisted lines matched while streaming full show running-config output:' ;;
+    full|rip) readback_heading='Allowlisted lines matched while streaming full show running-config output:' ;;
     *) echo 'Unsupported C8000V readback mode.' >&2; exit 2 ;;
 esac
 
@@ -34,6 +34,15 @@ if [ "${ROSETTA_C8000V_READBACK:-scoped}" = full ]; then
         echo 'Full readback did not contain exactly eight allowlisted lines.' >&2
         exit 1
     }
+fi
+if [ "${ROSETTA_C8000V_READBACK:-scoped}" = rip ]; then
+    # Expect validated line identity and parent context before writing the artifact.
+    [ "$(printf '%s\n' "$readback" | wc -l | tr -d ' ')" = 19 ] || {
+        echo 'Unexpected number of selected RIPv2 readback lines.' >&2
+        exit 1
+    }
+    echo 'C8000V Ethernet and RIP configuration projection matched.'
+    exit 0
 fi
 for expected_line in \
     'hostname ROSETTA-C8000V' \

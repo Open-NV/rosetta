@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [161](../fixtures/typed/ios.json) | [206](../fixtures/research/ios.json) | 137 | 0 | 131 |
-| iosxe | [165](../fixtures/typed/iosxe.json) | [229](../fixtures/research/iosxe.json) | 129 | 0 | 141 |
+| ios | [161](../fixtures/typed/ios.json) | [210](../fixtures/research/ios.json) | 141 | 0 | 131 |
+| iosxe | [165](../fixtures/typed/iosxe.json) | [233](../fixtures/research/iosxe.json) | 133 | 0 | 141 |
 | iosxe_sdwan | [195](../fixtures/typed/iosxe_sdwan.json) | [138](../fixtures/research/iosxe_sdwan.json) | 108 | 0 | 73 |
 | nxos | [145](../fixtures/typed/nxos.json) | [229](../fixtures/research/nxos.json) | 133 | 0 | 135 |
 | iosxr | [104](../fixtures/typed/iosxr.json) | [201](../fixtures/research/iosxr.json) | 75 | 29 | 125 |
 | eos | [127](../fixtures/typed/eos.json) | [194](../fixtures/research/eos.json) | 101 | 0 | 138 |
-| sonic | [95](../fixtures/typed/sonic.json) | [241](../fixtures/research/sonic.json) | 174 | 0 | 104 |
-| vyos | [96](../fixtures/typed/vyos.json) | [204](../fixtures/research/vyos.json) | 98 | 0 | 136 |
+| sonic | [95](../fixtures/typed/sonic.json) | [241](../fixtures/research/sonic.json) | 176 | 0 | 104 |
+| vyos | [96](../fixtures/typed/vyos.json) | [207](../fixtures/research/vyos.json) | 103 | 0 | 137 |
 
 ## ios
 
@@ -225,6 +225,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-rip-ethernet-extranet | rip-and-ripng | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html) |
 | ios-ipoe-dhcp-isg-subscriber | bng-and-service-policies | Inspect only | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/isg/configuration/15-2s/isg-acess-ip-sess.html) |
 | ios-remote-access-flexvpn-ipv4-ethernet | remote-access | Inspect only | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/sec_conn_ike2vpn/configuration/15-mt/sec-cfg-flex-serv.html) |
+| ios-rip-partner-key-reference | rip-and-ripng | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_rip/command/reference/irr_book/irr_rip.html) |
+| ios-rip-ethernet-metrics | rip-and-ripng | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_rip/command/reference/irr_book/irr_rip.html) |
+| ios-rip-ethernet-timers | rip-and-ripng | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_rip/command/reference/irr_book/irr_rip.html) |
+| ios-rip-conditional-default | rip-and-ripng | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_rip/command/reference/irr_book/irr_rip.html) |
 
 ## iosxe
 
@@ -459,6 +463,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-rip-ethernet-extranet | rip-and-ripng | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html) |
 | iosxe-ipoe-dhcp-isg-subscriber | bng-and-service-policies | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m_isg-acess-ip-sess-0.html) |
 | iosxe-remote-access-flexvpn-ipv6-ethernet | remote-access | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-flex-serv-0.html) |
+| iosxe-rip-partner-key-reference | rip-and-ripng | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irr-cfg-info-prot-0.pdf#page=23) |
+| iosxe-rip-ethernet-metrics | rip-and-ripng | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_rip/command/reference/irr_book/irr_rip.html) |
+| iosxe-rip-ethernet-timers | rip-and-ripng | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_rip/command/reference/irr_book/irr_rip.html) |
+| iosxe-rip-conditional-default | rip-and-ripng | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_rip/command/reference/irr_book/irr_rip.html) |
 
 ## iosxe_sdwan
 
@@ -1264,7 +1272,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-vlan-ipv6 | vlan-ipv6 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
 | sonic-portchannel-l3-v6 | portchannel-ipv6 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
 | sonic-acl-ipv6 | acl-ipv6 | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/acl/acl.md) |
-| sonic-mirror-session | port-mirroring | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
+| sonic-mirror-session | port-mirroring | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
 | sonic-loopback-v6 | loopback-ipv6 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
 | sonic-stp-global | spanning-tree | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/user-manual/SONiC-User-Manual.md) |
 | sonic-dhcp-relay | dhcpv4-relay | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/yang-models/sonic-dhcpv4-relay.yang) |
@@ -1374,7 +1382,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-local-auth-order | aaa-method-lists | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-system-aaa.yang) |
 | sonic-gnmi-save-disabled | configuration-transactions | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-gnmi.yang) |
 | sonic-fdb-sync-fpm | bridging-and-fdb | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-fdb-sync.yang) |
-| sonic-erspan-capture | packet-capture | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mirror-session.yang) |
+| sonic-erspan-capture | packet-capture | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mirror-session.yang) |
 | sonic-fast-linkup-port | link-detection | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-fast-linkup.yang) |
 | sonic-static-route-bfd-v4 | bfd | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
 | sonic-static-route-bfd-v6 | bfd | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
@@ -1624,7 +1632,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-more-qos-mark-dscp | marking-and-trust | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/trafficpolicy/) |
 | vyos-more-qos-limiter | policing | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/trafficpolicy/) |
 | vyos-more-neighbor-discovery-ra | neighbor-discovery | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
-| vyos-more-config-archive-revisions | configuration-transactions | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/) |
+| vyos-more-config-archive-revisions | configuration-transactions | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/) |
 | vyos-more-nat-subscriber-limit | carrier-grade-nat | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/nat/cgnat.html) |
 | vyos-more-ip-no-forwarding | global-ipv4-routing | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/ip.html) |
 | vyos-more-ipv6-no-forwarding | global-ipv6-unicast-routing | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/ipv6.html) |
@@ -1660,7 +1668,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-sflow-ingress-egress-drop-monitor | sflow | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/sflow.html) |
 | vyos-anycast-gateway-pseudo-ethernet | anycast-gateway | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/pseudo-ethernet.html) |
 | vyos-evpn-multihoming-uplink-tracking | evpn-multihoming | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
-| vyos-config-tree-retain-commit-history | vyos-configuration-tree | Inspect only | [Source](https://docs.vyos.io/en/rolling/cli.html) |
+| vyos-config-tree-retain-commit-history | vyos-configuration-tree | Typed | [Source](https://docs.vyos.io/en/rolling/cli.html) |
 | vyos-resource-conntrack-capacity | device-resource-behavior | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/conntrack.html) |
 | vyos-macsec-software-traffic | macsec-forwarding | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/macsec.html) |
 | vyos-tacacs-disabled-server-endpoint | tacacs | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/login.html) |
@@ -1696,3 +1704,6 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-wan-routed-physical-31 | ethernet-wan | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
 | vyos-wan-dot1q-vif-31 | ethernet-wan | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
 | vyos-remote-access-ikev2-x509-ethernet | remote-access | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/vpn/ipsec/remoteaccess_ipsec.html) |
+| vyos-recovery-reload | failure-and-upgrade-behavior | Typed | [Source](https://docs.vyos.io/en/rolling/cli.html) |
+| vyos-recovery-reboot | failure-and-upgrade-behavior | Typed | [Source](https://docs.vyos.io/en/rolling/cli.html) |
+| vyos-recovery-software-watchdog | failure-and-upgrade-behavior | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/watchdog.html) |

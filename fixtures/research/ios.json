@@ -1440,5 +1440,33 @@
     "source": "https://www.cisco.com/en/US/docs/ios-xml/ios/sec_conn_ike2vpn/configuration/15-mt/sec-cfg-flex-serv.html",
     "assumption": "FlexVPN over Ethernet with certificate references and a separate address pool. Requires an approved IPsec transform set, AAA policy, trusted certificates and client identity restrictions. Verify platform support and routing to the client address pool.",
     "native": "aaa new-model\n!\naaa authorization network RA-AUTHZ local\n!\ncrypto pki certificate map RA-CERTMAP 1\n subject-name co lab-client\n!\ncrypto ikev2 authorization policy RA-AUTH\n pool RA-POOL\n!\ncrypto ikev2 profile RA-IKE\n match certificate RA-CERTMAP\n authentication local rsa-sig\n authentication remote rsa-sig\n pki trustpoint RA-TP\n aaa authorization group cert list RA-AUTHZ RA-AUTH\n virtual-template 10\n!\ncrypto ipsec profile RA-IPSEC\n set transform-set RA-TS\n set ikev2-profile RA-IKE\n!\ninterface Ethernet0/0\n ip address 192.0.2.1 255.255.255.252\n no shutdown\n!\ninterface Virtual-Template10 type tunnel\n ip unnumbered Ethernet0/0\n tunnel mode ipsec ipv4\n tunnel protection ipsec profile RA-IPSEC\n!\nip local pool RA-POOL 198.51.100.10 198.51.100.50\n"
+  },
+  {
+    "id": "ios-rip-partner-key-reference",
+    "feature": "rip-and-ripng",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_rip/command/reference/irr_book/irr_rip.html",
+    "assumption": "Inventory example for an existing version 2 peer. The external chain is a reference only. Review permitted authentication methods, independent link protection, time windows and both peers before use. The reference is unresolved offline.",
+    "native": "ip prefix-list PARTNER-IN seq 10 permit 203.0.113.0/24\nip prefix-list PARTNER-OUT seq 10 permit 198.51.100.0/24\ninterface GigabitEthernet0/1\n description Partner Ethernet handoff\n ip address 192.0.2.1 255.255.255.252\n ip rip send version 2\n ip rip receive version 2\n ip rip authentication mode md5\n ip rip authentication key-chain LAB-PARTNER\n no shutdown\n!\nrouter rip\n version 2\n no auto-summary\n passive-interface default\n no passive-interface GigabitEthernet0/1\n network 192.0.2.0\n network 198.51.100.0\n distribute-list prefix PARTNER-IN in GigabitEthernet0/1\n distribute-list prefix PARTNER-OUT out GigabitEthernet0/1\n"
+  },
+  {
+    "id": "ios-rip-ethernet-metrics",
+    "feature": "rip-and-ripng",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_rip/command/reference/irr_book/irr_rip.html",
+    "assumption": "A standard IPv4 ACL selects remote networks for the inbound offset on one Ethernet link. ACL 0 applies the outbound adjustment globally. Verify route preference and reachability on every affected peer. An offset does not filter unauthorized prefixes.",
+    "native": "ip access-list standard LAB-REMOTE\n 10 permit 203.0.113.0 0.0.0.255\ninterface GigabitEthernet0/1\n description Partner Ethernet\nrouter rip\n version 2\n network 192.0.2.0\n offset-list LAB-REMOTE in 2 GigabitEthernet0/1\n offset-list 0 out 1\n no auto-summary\n"
+  },
+  {
+    "id": "ios-rip-ethernet-timers",
+    "feature": "rip-and-ripng",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_rip/command/reference/irr_book/irr_rip.html",
+    "assumption": "The four timers are in seconds. The interpacket delay is in milliseconds. Test only with matching peer timers, measured convergence and adequate bandwidth. The partner interface and addressing must already exist.",
+    "native": "interface GigabitEthernet0/1\n ip rip send version 2\n ip rip receive version 2\nrouter rip\n version 2\n network 192.0.2.0\n passive-interface default\n no passive-interface GigabitEthernet0/1\n timers basic 15 45 45 90\n output-delay 10\n"
+  },
+  {
+    "id": "ios-rip-conditional-default",
+    "feature": "rip-and-ripng",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_rip/command/reference/irr_book/irr_rip.html",
+    "assumption": "A separately verified route map must condition export on a usable upstream. Check its references and the peer contract. Exercise withdrawal when upstream reachability is lost. This example is independent of the exact-prefix handoff.",
+    "native": "router rip\n version 2\n network 192.0.2.0\n default-information originate route-map LAB-HAS-UPLINK\n no auto-summary\n"
   }
 ]

@@ -132,7 +132,7 @@ Example links open the first case in each group. Vector includes independent exp
 | IPv6 addressing | V | — | — | [Vector 2](../../fixtures/typed/nxos.json#L1872) · [Strict 1](../../fixtures/research/nxos.json#L857) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | — | — | [Strict 4](../../fixtures/research/nxos.json#L1249) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
 | VRF and route leaking | V | — | [Path](../schema/search.md#match-nxos-vrf-and-route-leaking) | [Vector 5](../../fixtures/typed/nxos.json#L1914) · [Strict 1](../../fixtures/research/nxos.json#L199) | RD, import/export RTs, address families, shared services, default VRF |
-| DHCP server | X | [excluded 15](#source-15) | — | — | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
+| DHCP server | X | [excluded 15](#source-15) · [caveat 491](#source-491) | — | — | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | — | — | [Vector 1](../../fixtures/typed/nxos.json#L2913) · [Strict 5](../../fixtures/research/nxos.json#L80) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | P | — | — | [Strict 2](../../fixtures/research/nxos.json#L1550) · [Inspect 2](../../fixtures/research/nxos.json#L864) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
 | DNS proxy and forwarding | ? | — | — | — | Listen addresses, conditional forwarding, cache and static mappings |
@@ -161,7 +161,7 @@ Example links open the first case in each group. Vector includes independent exp
 | OSPF areas | V | — | — | [Strict 2](../../fixtures/research/nxos.json#L948) · [Inspect 2](../../fixtures/research/nxos.json#L962) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | V | — | — | [Inspect 1](../../fixtures/research/nxos.json#L955) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
 | IS-IS | V | [caveat 18](#source-18) | [Path](../schema/search.md#match-nxos-is-is) | [Inspect 4](../../fixtures/research/nxos.json#L969) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
-| IGP fast reroute | P | — | — | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
+| IGP fast reroute | P | [caveat 492](#source-492) · [caveat 493](#source-493) | — | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | — | [Path](../schema/search.md#match-nxos-redistribution) | [Strict 2](../../fixtures/research/nxos.json#L1088) · [Inspect 2](../../fixtures/research/nxos.json#L990) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | — | — | [Vector 7](../../fixtures/typed/nxos.json#L1003) · [Strict 4](../../fixtures/research/nxos.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
 | Community sets | V | — | — | [Strict 2](../../fixtures/research/nxos.json#L1221) | Standard, expanded, extended, large, regex, exact and additive |
@@ -186,7 +186,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Route reflection | V | — | — | [Strict 2](../../fixtures/research/nxos.json#L465) | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | P | — | — | [Inspect 1](../../fixtures/research/nxos.json#L1319) | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | P | — | [Path](../schema/search.md#match-nxos-bgp-monitoring) | [Strict 2](../../fixtures/research/nxos.json#L1326) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
-| FlowSpec | P | — | — | — | Match components, address families, validation, actions and TCAM distribution |
+| FlowSpec | P | [caveat 494](#source-494) | — | — | Match components, address families, validation, actions and TCAM distribution |
 | Link state | P | — | — | [Inspect 1](../../fixtures/research/nxos.json#L1333) | BGP-LS, topology export, traffic engineering attributes and policy |
 
 ## Multicast
@@ -417,3 +417,27 @@ Synthetic untagged point-to-point handoff for Nexus 9000 NX-OS 10.4(x). The inte
 **documented** · [Ethernet handoff guidance](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-104x/m_configuring_layer_3_interfaces_9x.pdf)
 
 Synthetic single-tag routed handoff for Nexus 9000 NX-OS 10.4(x). Cisco documents dot1Q encapsulation and IP addressing on routed subinterfaces. Verify SKU, port mode, and subinterface limits. The /31 is a point-to-point prefix.
+
+### Source 491
+
+**caveat** · [Nexus 9000 NX-OS Security Configuration Guide 10.4(x)](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-104x/m-configuring-dhcp.html)
+
+The relay command points to an external DHCP server. The guide also covers the client and snooping roles. The separate server exclusion applies to the CML 9500v image.
+
+### Source 492
+
+**caveat** · [Nexus 9000 NX-OS Unicast Routing Guide 10.7(x)](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html)
+
+The OSPF chapter covers SPF optimizations and BFD failure detection. A precomputed OSPF LFA repair path needs separate verification.
+
+### Source 493
+
+**caveat** · [Nexus 9000 NX-OS VXLAN Guide 10.7(x)](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_vpc_multihoming.html)
+
+The Layer 2 Fast Reroute example covers EVPN multihoming and host paths. IGP repair support remains unresolved.
+
+### Source 494
+
+**caveat** · [Nexus 9000 NX-OS Unicast Routing Guide 10.7(x)](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide.pdf)
+
+The reviewed 10.7 unicast guide did not provide a FlowSpec configuration example or a release and platform support table. Applicability remains open.

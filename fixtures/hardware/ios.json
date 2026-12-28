@@ -205,5 +205,14 @@
     "native": "interface GigabitEthernet0/2\n ip nbar protocol-discovery",
     "scope": "NBAR-enabled classic IOS router on a supported interface",
     "verification": "Use controlled traffic for known protocols and compare discovery packet counts with the test generator."
+  },
+  {
+    "id": "ios-switch-stack-license-level",
+    "feature": "Licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_1_se/command/reference/3750xcr/cli1.html",
+    "assumption": "A pre-existing entitlement and the corresponding image are required. This boot-level request is scoped to a single Ethernet switch stack member. No activation or licensing operation is performed.",
+    "native": "license boot level ipservices switch 2\n",
+    "scope": "Classic IOS 15.0(1)SE on a Catalyst 3750-X stack with member 2",
+    "verification": "Check running and next-boot license levels, member inventory and entitlement. Any reload and post-boot feature check requires an isolated licensed switch with rollback access."
   }
 ]

@@ -1020,7 +1020,15 @@
     "native_sha256": "7aa7e8ae5ae95b6b711dd70cefc97201e867a40642e752c13e3ab8995079dfef",
     "statements": 1,
     "syntax_sha256": "82938ea559b15e0c4cd63b174f45f9cd82a095fd07ed20b3ae7c32eb808ca752",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-commit-revisions": 30
+          }
+        }
+      }
+    }
   },
   "vyos-container-log-policy-placeholder": {
     "native_sha256": "f410a788109a8934d47fbcaa41d7dec44456a659a224e8fddaddb019a71e2321",
@@ -1525,7 +1533,15 @@
     "native_sha256": "ac431cd2c3f37764037538fd645d043261b8d127a8f37beaf0397b9232384ef9",
     "statements": 1,
     "syntax_sha256": "b989a003bee5433fdfadfd9361b090d13f99cafb4fe70db3e08246f155f89bea",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-commit-revisions": 20
+          }
+        }
+      }
+    }
   },
   "vyos-more-console-serial": {
     "native_sha256": "a0743fc227e0fdc6101dd00e2914fbdb0a9a2bda8c79d32874923125ab505767",
@@ -2676,6 +2692,55 @@
     "statements": 2,
     "syntax_sha256": "cd688be4a7fb0e5b324fbe64fdd842a9322f911e551ddd03c01d0e46b26662f8",
     "typed": null
+  },
+  "vyos-recovery-reboot": {
+    "native_sha256": "19fbf441ba4bf1323a679e4c894a5b8f8b6aa1fd7384e5bd073b313d8869eaa3",
+    "statements": 2,
+    "syntax_sha256": "cc2e795a5db9417101427286478a74ec3b60bf83e485705c0512aa6466ed6312",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-commit-confirm-action": "reboot",
+            "vyos-commit-revisions": 40
+          }
+        }
+      }
+    }
+  },
+  "vyos-recovery-reload": {
+    "native_sha256": "2bf4a6b43a326f2d5b49e2b86861940270a286ac9345b68b4b287810e2f8b814",
+    "statements": 2,
+    "syntax_sha256": "e8daf4f04b92b03b9de3db028acdcbeac33b948fd5d3f1d02fc0d54629eee468",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-commit-confirm-action": "reload",
+            "vyos-commit-revisions": 25
+          }
+        }
+      }
+    }
+  },
+  "vyos-recovery-software-watchdog": {
+    "native_sha256": "a4c9ff91c39848bbf54fc4b5703fef91c5ae4ceeff4d8b62a636f20af16a9e68",
+    "statements": 4,
+    "syntax_sha256": "fcfe41e8c3953c6df3d512628e6364ab635a0044185611decf2860c2cfc7d106",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-watchdog": {
+              "module": "softdog",
+              "reboot-timeout": 300,
+              "shutdown-timeout": 240,
+              "timeout": 45
+            }
+          }
+        }
+      }
+    }
   },
   "vyos-relay6-hops": {
     "native_sha256": "e2799267adc055a05b5d314e097b6c53b53678ec5b49de97acfde55400568ce8",

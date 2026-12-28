@@ -291,7 +291,25 @@ def check_references(
             ref("rip-nxos-feature", index, "rip" in nxos_features)
         if process["vrf"] != "default":
             ref("rip-vrf", index, process["vrf"] in vrfs)
+        if "route-map" in process.get("default-originate", {}):
+            ref(
+                "rip-default-route-map",
+                index,
+                process["default-originate"]["route-map"] in route_maps,
+            )
+        for scope in [process, *process.get("rip-interface", [])]:
+            for key in ("offset-in", "offset-out"):
+                if key in scope and (acl := scope[key]["access-list"]) != "0":
+                    definition = acl_rows.get((rip["profile"], "ipv4", acl))
+                    ref(
+                        "rip-offset-standard-acl",
+                        index,
+                        definition is not None and definition["type"] == "standard",
+                    )
         for interface in process.get("rip-interface", []):
+            if "authentication-key-chain" in interface:
+                # Key provisioning and key material are outside the candidate.
+                ref("rip-external-key-chain", index, False)
             ref("rip-interface", index, interface["name"] in interface_names)
             for direction in ("in", "out"):
                 field = "distribute-list-" + direction

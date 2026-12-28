@@ -35,6 +35,25 @@
     "syntax_sha256": "cf0a9f49ef00bbaa32011099bbaab516ba5027a3202cfa1c1ba2e4c8a7ef0f49",
     "typed": null
   },
+  "vyos-recovery-hardware-watchdog": {
+    "native_sha256": "a297f896776c7c9bec5ee326a34287dd3d6b507a8d508c64c229f790a73a3954",
+    "statements": 4,
+    "syntax_sha256": "6df211edc26011fedf81147a65f1e83ee17b4949471fcf650013b876d5d1e701",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vyos-watchdog": {
+              "module": "iTCO_wdt",
+              "reboot-timeout": 240,
+              "shutdown-timeout": 300,
+              "timeout": 30
+            }
+          }
+        }
+      }
+    }
+  },
   "vyos-vpp-dpdk-queue-resources": {
     "native_sha256": "d84433db76b5ad0196730ba7ac104cd63aa0646230effd3fff831c7ce15e9ba6",
     "statements": 4,

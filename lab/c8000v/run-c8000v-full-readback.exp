@@ -1,5 +1,5 @@
 #!/usr/bin/expect -f
-# Sourced only when ROSETTA_C8000V_READBACK=full.
+# Streaming console helpers for full and RIP projections.
 
 proc full_mismatch {reason} {
     puts stderr "C8000V full-readback mismatch: category=$reason"
@@ -159,6 +159,16 @@ proc full_readback {} {
     set full_seen(loopback) 0
     set full_seen(route) 0
 
+    stream_projection full_line full_complete
+}
+
+proc full_complete {} {
+    global full_end_seen
+    if {!$full_end_seen} { full_mismatch "missing-end-marker" }
+}
+
+proc stream_projection {consumer complete} {
+    global readback_timeout_seconds timeout sent_commands capture full_command full_lines terms_prompt_pattern
     checked_command "terminal length 0" {ROSETTA-C8000V# *$} "disable terminal pagination for full readback"
     puts stderr "C8000V stage: verifying full running-config with the value-filtered stream parser"
     set_stage_timeout "full running-config readback" $readback_timeout_seconds "streaming allowlisted configuration"
@@ -169,11 +179,11 @@ proc full_readback {} {
             exit 2
         }
         -re {([^\r\n]*)[\r\n]+} {
-            full_line $expect_out(1,string)
+            $consumer $expect_out(1,string)
             exp_continue -continue_timer
         }
         -re {^(\x1b\[[0-9;]*m)*ROSETTA-C8000V#[ \t]*(\x1b\[[0-9;]*m)*$} {
-            if {!$full_end_seen} { full_mismatch "missing-end-marker" }
+            $complete
         }
         timeout { puts stderr "C8000V stage: timed out during full running-config readback"; exit 124 }
         eof { qemu_failure "full running-config readback" }

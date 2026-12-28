@@ -51,12 +51,32 @@ def _check(profile, text, implicit_vrfs):
         return InputCheck(count, False, ("invalid-or-unsupported-configuration",), ()), None
 
     device = candidate[ROOT]
+    for process in device.get("rip", {}).get("rip-process", []):
+        if "default-originate" in process:
+            issues.add("rip-default-export-review-required")
+        if timers := process.get("basic-timers"):
+            if (
+                min(timers["invalid"], timers["holddown"]) < 3 * timers["update"]
+                or timers["flush"] <= timers["invalid"]
+            ):
+                issues.add("rip-timer-review-required")
+        if any(
+            "authentication-mode" in port or "authentication-key-chain" in port
+            for port in process.get("rip-interface", [])
+        ):
+            issues.add("rip-authentication-review-required")
     if profile == "eos" and "static-fdb" in device:
         ports = {entry["interface"] for entry in device["static-fdb"]["entry"]}
         for row in device["interfaces"]["interface"]:
             cfg = row["config"]
             if row["name"] in ports and (cfg.get("routed") is not False or "mode" not in cfg):
                 issues.add("eos-fdb-port-state-unverified")
+    if profile == "eos" and "eos-chassis" in device:
+        chassis = device["eos-chassis"]
+        if "redundancy-protocol" in chassis:
+            issues.add("eos-supervisor-redundancy-hardware-review-required")
+        if "cpu-mirror-session" in chassis:
+            issues.add("eos-cpu-mirroring-hardware-review-required")
     if "ios-netconf" in device.get("system", {}).get("config", {}):
         issues.add("ios-netconf-access-review-required")
     if "console" in device:
@@ -69,6 +89,11 @@ def _check(profile, text, implicit_vrfs):
     if access.get("account-privilege") or access.get("operator-membership"):
         issues.add("incomplete-account-metadata")
     if profile == "vyos":
+        system = device.get("system", {}).get("config", {})
+        if system.get("vyos-commit-confirm-action"):
+            issues.add("vyos-confirmed-commit-fallback-review-required")
+        if "vyos-watchdog" in system:
+            issues.add("vyos-watchdog-device-support-review-required")
         for instance in device.get("multicast", {}).get("multicast-instance", []):
             for link in instance.get("multicast-link", []):
                 if "response-milliseconds" in link:
@@ -78,6 +103,8 @@ def _check(profile, text, implicit_vrfs):
         if not vyos_paths.validate(text).valid or not vyos_paths.validate(rendered).valid:
             issues.add("vyos-unverified-path")
     if profile == "sonic":
+        if device.get("sonic-mirroring", {}).get("session"):
+            issues.add("sonic-mirror-capability-review-required")
         for source in (text, rendered):
             try:
                 paths = sonic_paths.validate(source)

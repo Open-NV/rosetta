@@ -897,7 +897,26 @@
     "native_sha256": "f80c630ce9718589c57b166042f3d11b10a29b17f03b28c1e0723d901abad033",
     "statements": 1,
     "syntax_sha256": "4736576284966e37ef43c815a485fc05e2b5653e84cba474bbc37dfccb12a3b0",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-mirroring": {
+          "profile": "sonic",
+          "session": [
+            {
+              "destination-address": "198.51.100.90",
+              "direction": "rx",
+              "dscp": 10,
+              "gre-type": "0x88BE",
+              "name": "LAB_ERSPAN",
+              "source-address": "192.0.2.8",
+              "source-port": "Ethernet8",
+              "ttl": 32,
+              "type": "erspan"
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-evpn-mh-delay": {
     "native_sha256": "c233053c1d2dd647e4d85e35e120deaf9a030eb5cf27957ee86eb66b598fe6d2",
@@ -2360,7 +2379,22 @@
     "native_sha256": "755d98e3749efceef56b0790e144f9286ae8c8f8bdeef469ac70eedad63c3cf1",
     "statements": 1,
     "syntax_sha256": "c885367544f8957f598dcd2c7443d4cbfe88cc2c37e5e84a606883ca50e9c421",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-mirroring": {
+          "profile": "sonic",
+          "session": [
+            {
+              "destination-port": "Ethernet12",
+              "direction": "both",
+              "name": "LAB_SPAN",
+              "source-port": "Ethernet8",
+              "type": "span"
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-more-console-port-log-policy": {
     "native_sha256": "6b64927d5d64ba1bf1fdb566dd8e6e256dbf95af9f89957f2542c944eb24e255",

@@ -1426,5 +1426,26 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/vpn/ipsec/remoteaccess_ipsec.html",
     "assumption": "IKEv2 remote access over Ethernet with separate IPv4 and IPv6 pools. Requires trusted CA and server certificate objects and existing compatible IKE and ESP groups. Verify client identity, traffic selectors and pool reachability on the target release.",
     "native": "set interfaces ethernet eth0 address '192.0.2.1/24'\nset vpn ipsec remote-access pool RA-POOL-V4 prefix '198.51.100.0/24'\nset vpn ipsec remote-access pool RA-POOL-V6 prefix '2001:db8:100::/64'\nset vpn ipsec remote-access connection RA authentication local-id '192.0.2.1'\nset vpn ipsec remote-access connection RA authentication server-mode 'x509'\nset vpn ipsec remote-access connection RA authentication x509 ca-certificate 'lab-ca'\nset vpn ipsec remote-access connection RA authentication x509 certificate 'lab-server'\nset vpn ipsec remote-access connection RA esp-group 'RA-ESP'\nset vpn ipsec remote-access connection RA ike-group 'RA-IKE'\nset vpn ipsec remote-access connection RA local-address '192.0.2.1'\nset vpn ipsec remote-access connection RA pool 'RA-POOL-V4'\nset vpn ipsec remote-access connection RA pool 'RA-POOL-V6'\n"
+  },
+  {
+    "id": "vyos-recovery-reload",
+    "feature": "failure-and-upgrade-behavior",
+    "source": "https://docs.vyos.io/en/rolling/cli.html",
+    "assumption": "This configures the fallback for an unconfirmed commit. Reload restores the last completed configuration. Reboot starts from the saved configuration. Check that a known good revision is available before any timeout experiment.",
+    "native": "set system config-management commit-revisions 25\nset system config-management commit-confirm action reload\n"
+  },
+  {
+    "id": "vyos-recovery-reboot",
+    "feature": "failure-and-upgrade-behavior",
+    "source": "https://docs.vyos.io/en/rolling/cli.html",
+    "assumption": "This configures the fallback for an unconfirmed commit. Reload restores the last completed configuration. Reboot starts from the saved configuration. Check that a known good revision is available before any timeout experiment.",
+    "native": "set system config-management commit-revisions 40\nset system config-management commit-confirm action reboot\n"
+  },
+  {
+    "id": "vyos-recovery-software-watchdog",
+    "feature": "failure-and-upgrade-behavior",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/watchdog.html",
+    "assumption": "The guest kernel must provide softdog and an available watchdog device. Inspect the driver and check that all three timeouts are honored. This offline fragment does not arm a device.",
+    "native": "set system watchdog module softdog\nset system watchdog timeout 45\nset system watchdog shutdown-timeout 240\nset system watchdog reboot-timeout 300\n"
   }
 ]

@@ -19,6 +19,7 @@ from . import (
     dhcpv6,
     eigrp,
     encapsulation,
+    eos_chassis,
     fhrp,
     filter_native,
     isis,
@@ -32,6 +33,7 @@ from . import (
     sdwan,
     sonic,
     sonic_frr,
+    sonic_mirror,
     sonic_qos,
     sonic_routes,
     sonic_services,
@@ -104,6 +106,7 @@ class Projection:
     peer_families: dict = field(default_factory=dict)
     members: list = field(default_factory=list)
     sonic_vrrp_rows: list = field(default_factory=list)
+    sonic_mirror_rows: list = field(default_factory=list)
     frr: dict = field(default_factory=dict)
     qos: dict = field(default_factory=dict)
     nvgre: dict = field(default_factory=dict)
@@ -118,12 +121,14 @@ class Projection:
     templates: bgp_templates.Templates = field(default_factory=bgp_templates.Templates)
     fdb_config: static_fdb.Projection = field(init=False)
     l2_protection: l2_protection.Projection = field(init=False)
+    eos_chassis_config: eos_chassis.Projection = field(init=False)
 
     def __post_init__(self):
         self.fdb_config = static_fdb.Projection.create(self.platform)
         self.isis_config = isis.Projection(self.platform)
         self.dhcpv6_config = dhcpv6.Projection(self.platform)
         self.l2_protection = l2_protection.Projection(self.platform)
+        self.eos_chassis_config = eos_chassis.Projection(self.platform)
         self.relay_parser = (
             dhcp_relay.RelayParser(self.platform) if self.platform in dhcp_relay.PROFILES else None
         )
@@ -340,6 +345,8 @@ class Projection:
             for name, extension in extensions.items()
             if (value := extension.data()) is not None
         }
+        if chassis := self.eos_chassis_config.data():
+            device["eos-chassis"] = chassis
         if protection := self.l2_protection.data():
             device["l2-protection"] = protection
         if bfd_data := self.bfd_config.data():
@@ -415,6 +422,11 @@ class Projection:
             candidate = sonic_services.to_candidate(profile)
             if candidate:
                 device["sonic-services"] = candidate
+        if self.sonic_mirror_rows:
+            device["sonic-mirroring"] = {
+                "profile": "sonic",
+                "session": self.sonic_mirror_rows,
+            }
         if self.routes:
             device["routing"] = {"static-route": self.routes}
         if telephony := self.telephony.data(self.platform):
@@ -1042,6 +1054,8 @@ class Projection:
             return False
         if self.dhcpv6_config.sonic(table, key, fields):
             return True
+        if sonic_mirror.consume(self.sonic_mirror_rows, table, key, fields):
+            return True
         if self.translations.sonic(table, key, fields):
             return True
         if table in {"POLICER", "REST_SERVER", "DEVICE_METADATA"}:
@@ -1218,6 +1232,8 @@ def parse(platform, text):
         statements = sorted(statements, key=lambda s: s.parents[0] != "ACL_TABLE_TYPE")
     for index, stmt in enumerate(statements):
         if any(extension.consume(stmt) for extension in extensions.values()):
+            continue
+        if project.eos_chassis_config.consume(stmt):
             continue
         if aaa_servers.is_statement(platform, stmt):
             continue

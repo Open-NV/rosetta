@@ -1,0 +1,86 @@
+# Private, snapshot-only experiment with two disconnected Ethernet segments.
+# rip.cfg is part of the runner build, never an input from a device.
+proc rip_readback {} {
+    global full_command full_lines rip_parent rip_need rip_seen rip_banner rip_end
+    set full_command "show running-config"
+    set full_lines {}
+    set rip_end 0
+    set rip_banner ""
+    set rip_need {}
+    set rip_seen {}
+    set rip_parent ""
+    set global_prompt {ROSETTA-C8000V\(config\)# *$}
+    set prompt $global_prompt
+    set source [open [file join [file dirname [info script]] rip.cfg] r]
+    set rows [split [string trimright [read $source]] "\n"]
+    close $source
+    foreach line $rows {
+        if {$line eq "!"} {
+            checked_command exit $global_prompt "leave Ethernet interface"
+            set prompt $global_prompt
+            set rip_parent ""
+            continue
+        }
+        if {$line ne " no shutdown"} {
+            lappend rip_need [list $rip_parent $line]
+        }
+        if {$line eq "hostname ROSETTA-C8000V"} { continue }
+        if {[string match "interface *" $line]} {
+            set rip_parent $line
+            set prompt {ROSETTA-C8000V\(config-if\)# *$}
+        } elseif {$line eq "router rip"} {
+            set rip_parent $line
+            set prompt {ROSETTA-C8000V\(config-router\)# *$}
+        }
+        checked_command [string trim $line] $prompt "Ethernet/RIP command [llength $::sent_commands]"
+    }
+    set rip_parent ""
+    checked_command end {ROSETTA-C8000V# *$} "return to privileged EXEC"
+    stream_projection rip_line rip_complete
+}
+
+proc rip_line {raw} {
+    global full_lines rip_parent rip_need rip_seen rip_banner rip_end
+    if {[catch {full_clean_line $raw} line]} { full_mismatch "control-sequence" }
+    if {$line eq ""} { return }
+    if {$rip_end} { full_mismatch "data-after-end" }
+    if {$rip_banner ne ""} {
+        if {$line eq $rip_banner} { set rip_banner "" }
+        return
+    }
+    if {[regexp -nocase {(% invalid input|% incomplete command|% ambiguous command|% error|unknown command|--more--|press any key)} $line]} {
+        full_mismatch "cli-error-or-pagination"
+    }
+    if {[regexp {^banner[ \t]+[^ \t]+[ \t]+(.+)$} $line -> delimiter]} {
+        set rip_parent ""
+        set rip_banner $delimiter
+        return
+    }
+    if {$line eq "end"} { set rip_end 1; return }
+    if {![regexp {^[ \t]} $line]} { set rip_parent "" }
+    set key [list $rip_parent $line]
+    if {$key in $rip_need} {
+        if {$key in $rip_seen} { full_mismatch "duplicate-rip-target" }
+        lappend rip_seen $key
+        lappend full_lines $line
+        if {[string match "interface *" $line] || $line eq "router rip"} { set rip_parent $line }
+        return
+    }
+    # Interface defaults such as speed and negotiation aren't part of this
+    # projection. Reject conflicting routing statements or explicit shutdown.
+    if {$rip_parent eq "router rip" ||
+        ($rip_parent ne "" && [regexp {^[ \t]+(no +)?(ip +(address|rip)|description|shutdown)( |$)} $line] && $line ne " no shutdown") ||
+        [regexp {^(hostname |ip prefix-list PARTNER-(IN|OUT) |router rip( |$))} $line]} {
+        full_mismatch "unexpected-rip-target-after-[llength $rip_seen]-matches"
+    }
+}
+
+proc rip_complete {} {
+    global rip_banner rip_end rip_seen rip_need
+    if {!$rip_end || $rip_banner ne ""} { full_mismatch "missing-end-marker" }
+    foreach key $rip_need {
+        if {$key ni $rip_seen} {
+            full_mismatch "missing-rip-row-[lsearch -exact $rip_need $key]-of-[llength $rip_need]"
+        }
+    }
+}
