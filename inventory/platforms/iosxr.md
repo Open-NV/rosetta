@@ -263,7 +263,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Shaping and scheduling | P | — | [Path](../schema/search.md#match-iosxr-shaping-and-scheduling) | [Strict 1](../../fixtures/research/iosxr.json#L766) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
 | Buffers and WRED | H | — | [Path](../schema/search.md#match-iosxr-buffers-and-wred) | [Strict 12](../../fixtures/research/iosxr.json#L2089) · [Plan 1](../../fixtures/hardware/iosxr.json#L93) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
 | Lossless Ethernet | H | — | [Path](../schema/search.md#match-iosxr-lossless-ethernet) | [Plan 2](../../fixtures/hardware/iosxr.json#L30) | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
-| TCAM and hardware profiles | H | — | [Path](../schema/search.md#match-iosxr-tcam-and-hardware-profiles) | [Plan 1](../../fixtures/hardware/iosxr.json#L102) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
+| TCAM and hardware profiles | H | [caveat 812](#source-812) | [Path](../schema/search.md#match-iosxr-tcam-and-hardware-profiles) | [Plan 2](../../fixtures/hardware/iosxr.json#L102) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 
 ## SD-WAN
 
@@ -308,7 +308,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Device resource behavior | H | — | — | [Plan 1](../../fixtures/hardware/iosxr.json#L138) | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
+| Device resource behavior | H | [caveat 813](#source-813) | — | [Plan 3](../../fixtures/hardware/iosxr.json#L138) | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
 | Failure and upgrade behavior | P | — | — | [Strict 1](../../fixtures/research/iosxr.json#L1277) | Boot order, concurrent management, failover, restart, rollback and route convergence |
 
 ## Services
@@ -452,3 +452,15 @@ ServiceApp bindings and IPv4 pools use a VSM placement. Neither the XRd candidat
 **caveat** · [ASR 9000 CGv6 command reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/cgnat/command/reference/b-cgnat-cr-asr9000/b-cgnat-cr-asr9000_chapter_01.html)
 
 Stateful NAT64 permits up to eight IPv4 pools per instance and documents a default IPv6 prefix. Verify effective configuration, platform and resources separately.
+
+### Source 812
+
+**caveat** · [NCS 5500 ACL user-defined keys](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/ip-addresses/b-ip-addresses-cr-ncs5500/access-list-commands.html)
+
+Match exact qualifier order to the line card, address family and installed filters. Verify reload requirements and programming.
+
+### Source 813
+
+**caveat** · [Cisco 8000 LPM profile](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/m-cisco-express-forwarding-commands.pdf#page=25)
+
+Route-scale modes depend on the hardware and release. Review classification capacity and resulting FIB, including IPv6 lengths, after reload.

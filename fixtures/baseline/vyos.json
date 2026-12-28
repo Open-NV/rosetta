@@ -2146,6 +2146,60 @@
       }
     }
   },
+  "vyos-conntrack-sizing-expected": {
+    "native_sha256": "c3be89bc98976f223488e01052313cbe16a612dda1984d30941ac60fa4a45c01",
+    "statements": 1,
+    "syntax_sha256": "a2dd5061db6d16e36ec5b972b9121de9fdb516781d78777e3f21bf59967de9cf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "expect-table-size": 1024,
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-conntrack-sizing-hash-only": {
+    "native_sha256": "6f21f509aa0fe1b14cbbee1a375a3b3952b55aed9f2e0888c19329eafa9ce5ac",
+    "statements": 1,
+    "syntax_sha256": "cc45ad425735a955bc7f6580577977660d671d334106ed09fec3c006b19244ae",
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "hash-size": 65536,
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-conntrack-sizing-limits": {
+    "native_sha256": "03b7acd5542b4b4a3c9c36d2c51c0d53ab3407d6597d080183dd218a96792835",
+    "statements": 3,
+    "syntax_sha256": "ede84ca513e95d975597f063fce435f55ed004b0a88adecdcac96fbbe8a5968a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "expect-table-size": 3072,
+          "hash-size": 49152,
+          "profile": "vyos",
+          "table-size": 196608
+        }
+      }
+    }
+  },
+  "vyos-conntrack-sizing-table-only": {
+    "native_sha256": "964d48bac153e1e4afab47e5f01ea5d320851e862130b10985ace49a5ec6213e",
+    "statements": 1,
+    "syntax_sha256": "7435230e29213af19777abc726d5a4608efb8da4da88fa33ee08b375bf75ecd3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "profile": "vyos",
+          "table-size": 262144
+        }
+      }
+    }
+  },
   "vyos-container-log-policy-placeholder": {
     "native_sha256": "f410a788109a8934d47fbcaa41d7dec44456a659a224e8fddaddb019a71e2321",
     "statements": 1,
@@ -8088,7 +8142,16 @@
     "native_sha256": "8498c526dd46b314343c35a35dc54fd32e06dacdd97b49193f98ded74f11639a",
     "statements": 3,
     "syntax_sha256": "8d86e0c120205e4ecfa089c449bc817079cad879ba746a8a574a8c0db142428a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "expect-table-size": 4096,
+          "hash-size": 131072,
+          "profile": "vyos",
+          "table-size": 524288
+        }
+      }
+    }
   },
   "vyos-ring-asymmetric": {
     "native_sha256": "761ecef80e3f97ea5034a33c23a656c20ba2578bcd2c393127db173238fa115f",

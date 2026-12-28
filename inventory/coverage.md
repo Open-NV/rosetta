@@ -9,11 +9,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios | [179](../fixtures/typed/ios.json) | [301](../fixtures/research/ios.json) | 279 | 0 | 143 |
 | iosxe | [192](../fixtures/typed/iosxe.json) | [359](../fixtures/research/iosxe.json) | 317 | 0 | 155 |
 | iosxe_sdwan | [200](../fixtures/typed/iosxe_sdwan.json) | [212](../fixtures/research/iosxe_sdwan.json) | 194 | 0 | 91 |
-| nxos | [172](../fixtures/typed/nxos.json) | [320](../fixtures/research/nxos.json) | 283 | 0 | 142 |
+| nxos | [172](../fixtures/typed/nxos.json) | [322](../fixtures/research/nxos.json) | 285 | 0 | 142 |
 | iosxr | [135](../fixtures/typed/iosxr.json) | [419](../fixtures/research/iosxr.json) | 330 | 51 | 136 |
-| eos | [160](../fixtures/typed/eos.json) | [295](../fixtures/research/eos.json) | 261 | 0 | 151 |
+| eos | [160](../fixtures/typed/eos.json) | [297](../fixtures/research/eos.json) | 263 | 0 | 151 |
 | sonic | [119](../fixtures/typed/sonic.json) | [357](../fixtures/research/sonic.json) | 350 | 0 | 170 |
-| vyos | [147](../fixtures/typed/vyos.json) | [332](../fixtures/research/vyos.json) | 305 | 0 | 161 |
+| vyos | [147](../fixtures/typed/vyos.json) | [336](../fixtures/research/vyos.json) | 310 | 0 | 161 |
 
 ## ios
 
@@ -1226,6 +1226,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-boot-both-sups | boot-and-upgrade | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_b_cmds.html) |
 | nxos-boot-individual-sups | boot-and-upgrade | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_b_cmds.html) |
 | nxos-rmon-local-error-log | counters-and-thresholds | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x/m-configuring-rmon-10x.html) |
+| nxos-rip-ethernet-extranet-tagged-left | rip-and-ripng | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_layer_3_interfaces_9x.html) |
+| nxos-rip-ethernet-extranet-tagged-right | rip-and-ripng | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_layer_3_interfaces_9x.html) |
 
 ## iosxr
 
@@ -1950,6 +1952,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-ip-counters-layer3-disable-in | counters-and-thresholds | Typed | [Source](https://www.arista.com/en/um-eos/eos-ingress-and-egress-per-port-for-ipv4-and-ipv6-counters) |
 | eos-ip-counters-layer3-disable-out | counters-and-thresholds | Typed | [Source](https://www.arista.com/en/um-eos/eos-ingress-and-egress-per-port-for-ipv4-and-ipv6-counters) |
 | eos-ip-counters-layer3-pair | counters-and-thresholds | Typed | [Source](https://www.arista.com/en/um-eos/eos-ingress-and-egress-per-port-for-ipv4-and-ipv6-counters) |
+| eos-rip-extranet-host | rip-and-ripng | Typed | [Source](https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip) |
+| eos-rip-extranet-host-tagged | rip-and-ripng | Typed | [Source](https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip) |
 
 ## sonic
 
@@ -2486,7 +2490,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-anycast-gateway-pseudo-ethernet | anycast-gateway | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/pseudo-ethernet.html) |
 | vyos-evpn-multihoming-uplink-tracking | evpn-multihoming | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
 | vyos-config-tree-retain-commit-history | vyos-configuration-tree | Typed | [Source](https://docs.vyos.io/en/rolling/cli.html) |
-| vyos-resource-conntrack-capacity | device-resource-behavior | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/conntrack.html) |
+| vyos-resource-conntrack-capacity | device-resource-behavior | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/conntrack.html) |
 | vyos-macsec-software-traffic | macsec-forwarding | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/macsec.html) |
 | vyos-tacacs-disabled-server-endpoint | tacacs | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/login.html) |
 | vyos-tls-syslog-name-validation | tls-and-trust | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/syslog.html) |
@@ -2649,3 +2653,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-monitoring-events | event-automation | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_monitoring_network_event.xml.in) |
 | vyos-monitoring-tenant | telemetry | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/monitoring.html) |
 | vyos-monitoring-vpp-stats | vyos-vpp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/monitoring.html) |
+| vyos-conntrack-sizing-limits | device-resource-behavior | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/conntrack.html) |
+| vyos-conntrack-sizing-hash-only | device-resource-behavior | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/conntrack.html) |
+| vyos-conntrack-sizing-expected | device-resource-behavior | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/conntrack.html) |
+| vyos-conntrack-sizing-table-only | device-resource-behavior | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/conntrack.html) |

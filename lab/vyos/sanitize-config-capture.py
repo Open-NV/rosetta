@@ -52,6 +52,15 @@ PHASES: dict[str, dict[str, Any]] = {
         "count": 3,
         "strict_prefixes": ("set service monitoring ",),
     },
+    "conntrack": {
+        "candidate": "conntrack.set",
+        "raw": "conntrack.raw.txt",
+        "fixture": "conntrack/candidate.set",
+        "start": "ROSETTA_CONNTRACK_READBACK_START",
+        "end": "ROSETTA_CONNTRACK_READBACK_END",
+        "count": 3,
+        "strict_prefixes": ("set system conntrack ",),
+    },
     "segment": {
         "candidate": "segment.set",
         "raw": "segment.raw.txt",
@@ -461,6 +470,7 @@ def main() -> int:
         "mgmt",
         "v3links",
         "monitoring",
+        "conntrack",
         *EDGE_PHASES,
     }:
         prefix = f"ROSETTA_{phase.upper()}_INITIAL_"
@@ -476,11 +486,15 @@ def main() -> int:
             return 1
         for line in source[initial_show:last].splitlines():
             tokens = normalize(line)
-            if phase == "monitoring" and (
-                line.strip().startswith("set service monitoring ")
-                or tokens[:3] == ("set", "service", "monitoring")
+            scoped_prefix = {
+                "monitoring": ("set", "service", "monitoring"),
+                "conntrack": ("set", "system", "conntrack"),
+            }.get(phase)
+            if scoped_prefix and (
+                line.strip().startswith(" ".join(scoped_prefix) + " ")
+                or tokens[: len(scoped_prefix)] == scoped_prefix
             ):
-                print("The candidate overlaps boot monitoring configuration.", file=sys.stderr)
+                print(f"The candidate overlaps boot {phase} configuration.", file=sys.stderr)
                 return 1
             if tokens in allowed:
                 print("The candidate overlaps the boot configuration.", file=sys.stderr)
@@ -678,6 +692,15 @@ def main() -> int:
                 "node_exporter_listener_behavior_asserted": False,
                 "network_event_delivery_asserted": False,
                 "external_collector_contacted": False,
+            }
+        )
+    if phase == "conntrack":
+        provenance.update(
+            {
+                "readback_scope": "exact three system conntrack sizing statements; unrelated configuration discarded",
+                "connection_tracking_behavior_asserted": False,
+                "test_traffic_generated": False,
+                "forwarding_or_capacity_asserted": False,
             }
         )
     if phase == "ipsec":

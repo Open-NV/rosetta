@@ -15,6 +15,8 @@ from .rip import CLASSIC, major_network
 _ETHERNET = re.compile(
     r"(?:Fast|Gigabit|TenGigabit|FortyGigabit|HundredGig)?Ethernet(?:0|[1-9][0-9]*)(?:/(?:0|[1-9][0-9]*)){0,3}"
 )
+_EOS_ETHERNET = re.compile(r"Ethernet[1-9][0-9]{0,2}(?:/[1-9][0-9]{0,2}){0,2}")
+_EOS_LOOPBACK = re.compile(r"Loopback(0|[1-9][0-9]{0,3})")
 _NEXUS_ETHERNET = re.compile(r"Ethernet[1-9][0-9]{0,2}/[1-9][0-9]{0,2}(?:/[1-9][0-9]{0,2})?")
 _XR_NUM = r"(?:0|[1-9][0-9]{0,3})"
 _XR_ETHERNET = re.compile(
@@ -70,23 +72,21 @@ def _require(condition):
 
 
 def _physical_pattern(platform):
-    return {"iosxr": _XR_ETHERNET, "nxos": _NEXUS_ETHERNET}.get(platform, _ETHERNET)
+    return {"iosxr": _XR_ETHERNET, "nxos": _NEXUS_ETHERNET, "eos": _EOS_ETHERNET}.get(
+        platform, _ETHERNET
+    )
 
 
 def _partner(data):
     keys = {"platform", "interface", "address", "export"}
     _require(isinstance(data, dict) and data.keys() in (keys, keys | {"vlan"}))
     _require(
-        data["platform"] in CLASSIC | {"vyos", "iosxr", "nxos"}
+        data["platform"] in CLASSIC | {"vyos", "iosxr", "nxos", "eos"}
         and isinstance(data["interface"], str)
     )
     physical, _, unit = data["interface"].partition(".")
     ethernet = _physical_pattern(data["platform"])
     vlan = data.get("vlan")
-    if data["platform"] == "nxos":
-        # Start with routed physical Ethernet handoffs. NX-OS dot1q subinterfaces
-        # need a separately documented and closed interface projection.
-        _require(vlan is None)
     if "vlan" in data:
         _require(type(vlan) is int and 1 <= vlan <= 4094)
         if data["platform"] == "vyos":
@@ -94,8 +94,11 @@ def _partner(data):
             _require(match and int(match[2]) == vlan)
         else:
             _require(ethernet.fullmatch(physical))
-            # Cisco's subinterface number is local; encapsulation is the on-wire VID.
+            # The subinterface number is local. Encapsulation selects the on-wire VID.
             _require(re.fullmatch("[1-9][0-9]{0,4}", unit) and int(unit) <= 65535)
+            if data["platform"] == "nxos":
+                # Nexus 9000 NX-OS 10.7(x) routed physical subinterfaces.
+                _require(int(unit) <= 4094 and 2 <= vlan <= 4093)
     elif data["platform"] == "vyos":
         _require(_VYOS_ETHERNET.fullmatch(data["interface"]))
     else:
@@ -110,8 +113,11 @@ def _partner(data):
     _require(isinstance(values, list) and values)
     exports = frozenset(IPv4Network(x) for x in values)
     _require(len(exports) == len(values) and {str(n) for n in exports} == set(values))
-    # Each export in this narrow profile has a distinct local Ethernet subnet.
-    _require(all(8 <= n.prefixlen <= 31 for n in exports))
+    if data["platform"] == "eos":
+        # No other multiaccess link should receive RIP on this profile.
+        _require(all(n.prefixlen == 32 for n in exports))
+    else:
+        _require(all(8 <= n.prefixlen <= 31 for n in exports))
     return _Partner(data["platform"], data["interface"], link, exports, vlan)
 
 
@@ -128,6 +134,8 @@ def _agreement(text):
 
 
 def _interface_addresses(device, partner, issues):
+    if partner.platform == "eos":
+        return _eos_addresses(device, partner, issues)
     if partner.platform == "vyos":
         local = set()
         handoff = None
@@ -204,7 +212,8 @@ def _interface_addresses(device, partner, issues):
         if cfg.get("enabled") is not True:
             issues.add("interface-not-explicitly-enabled")
         allowed = {"name", "description", "enabled"}
-        if partner.platform == "nxos":
+        if partner.platform == "nxos" and not (name == partner.interface and parent):
+            # no switchport belongs on the physical parent and the LANs.
             allowed.add("routed")
             _require(cfg.get("routed") is True)
         if name == parent:
@@ -238,6 +247,113 @@ def _interface_addresses(device, partner, issues):
     return local
 
 
+def _eos_addresses(device, partner, issues):
+    """Only the handoff can exchange updates. All EOS exports are local hosts."""
+    local = set()
+    handoff = None
+    parent = partner.interface.split(".")[0] if partner.vlan is not None else None
+    seen = set()
+    for port in device["interfaces"]["interface"]:
+        name, cfg = port["name"], port["config"]
+        _require(name not in seen)
+        seen.add(name)
+        allowed = {"name", "description", "enabled"}
+        if cfg.get("enabled") is not True:
+            issues.add("interface-not-explicitly-enabled")
+        if name == parent or (name == partner.interface and parent is None):
+            allowed.add("routed")
+            _require(cfg.get("routed") is True)
+        if name == parent:
+            _require(cfg.keys() <= allowed)
+            continue
+        allowed.add("address")
+        (address,) = cfg["address"]
+        ip = IPv4Interface(address)
+        if name == partner.interface:
+            handoff = ip
+            if parent:
+                allowed.add("dot1q")
+                if cfg.get("dot1q") != {"outer-id": partner.vlan}:
+                    issues.add("handoff-vlan-mismatch")
+        else:
+            _require(_EOS_LOOPBACK.fullmatch(name) and ip.network.prefixlen == 32)
+            _require(ip.network not in local)
+            local.add(ip.network)
+        _require(cfg.keys() <= allowed)
+    if parent and parent not in seen:
+        issues.add("handoff-parent-missing")
+    if handoff != partner.address:
+        issues.add("handoff-address-or-port-mismatch")
+    if local != partner.exports:
+        issues.add("connected-export-mismatch")
+    return local
+
+
+def _eos_exchange(device, process, partner, peer, issues):
+    """Require exactly two process-level maps, each with one exact permit clause."""
+    _require(
+        process.keys()
+        == {
+            "id",
+            "family",
+            "vrf",
+            "syntax",
+            "enabled",
+            "rip-network",
+            "update-interval",
+            "expiration-time",
+            "deletion-time",
+            "distribute-route-map-in",
+            "distribute-route-map-out",
+        }
+    )
+    _require(
+        (process["id"], process["vrf"], process["family"], process["syntax"])
+        == ("default", "default", "ipv4", "eos")
+    )
+    _require(process["enabled"] is True)
+    expected = {str(p) for p in partner.exports | {partner.address.network}}
+    networks = process["rip-network"]
+    if len(networks) != len(expected) or {n["address"] for n in networks} != expected:
+        issues.add("rip-network-selection-mismatch")
+    policy = device["routing-policy"]
+    _require(policy.keys() == {"prefix-list", "route-map"})
+    maps = {m["name"]: m for m in policy["route-map"]}
+    lists = {p["name"]: p for p in policy["prefix-list"]}
+    for objects, key in ((maps, "route-map"), (lists, "prefix-list")):
+        _require(len(policy[key]) == len({n.casefold() for n in objects}) == 2)
+    used_maps = set()
+    used_lists = set()
+    for direction, prefixes in (("in", peer.exports), ("out", partner.exports)):
+        name = process["distribute-route-map-" + direction]
+        used_maps.add(name)
+        route_map = maps[name]
+        _require(route_map.keys() == {"name", "statement"})
+        (clause,) = route_map["statement"]
+        _require(
+            clause.keys() == {"sequence", "action", "match-ipv4-prefix-list"}
+            and clause["action"] == "permit"
+        )
+        ref = clause["match-ipv4-prefix-list"]
+        used_lists.add(ref)
+        prefix_list = lists[ref]
+        _require(
+            prefix_list.keys() == {"name", "family", "rule"} and prefix_list["family"] == "ipv4"
+        )
+        rules = prefix_list["rule"]
+        if (
+            len(rules) != len(prefixes)
+            or any(
+                r.keys() != {"sequence", "action", "prefix"} or r["action"] != "permit"
+                for r in rules
+            )
+            or {r["prefix"] for r in rules} != {str(n) for n in prefixes}
+        ):
+            issues.add("import-policy-mismatch" if direction == "in" else "export-policy-mismatch")
+    _require(used_lists == set(lists) and used_maps == set(maps))
+    return _Timers(process["update-interval"], process["expiration-time"])
+
+
 def _nxos_exchange(device, process, partner, peer):
     """Require a closed NX-OS RIP instance with exact Ethernet filter direction."""
     _require(
@@ -247,7 +363,8 @@ def _nxos_exchange(device, process, partner, peer):
         and process["vrf"] == "default"
         and process["syntax"] == "nxos"
     )
-    ports = {row["name"] for row in device["interfaces"]["interface"]}
+    # The unnumbered physical parent must have no RIP configuration.
+    ports = _local_ports(device, partner) | {partner.interface}
     links = {row["name"]: row for row in process["rip-interface"]}
     _require(len(links) == len(process["rip-interface"]) and set(links) == ports)
     _require(partner.interface in links)
@@ -464,6 +581,15 @@ def _side(text, partner, peer) -> tuple[set[str], _Timers | None]:
             or set(report.issues) != {"nxos-rip-route-filter-review-required"}
         ):
             return {"device-check-failed"}, None
+    elif partner.platform == "eos":
+        # Resolve only the global route-map review in this limited profile.
+        # Never exempt the observed per-interface filter mismatch.
+        if (
+            not report.round_trip
+            or report.unresolved
+            or set(report.issues) != {"eos-rip-filter-precedence-and-match-review-required"}
+        ):
+            return {"device-check-failed"}, None
     elif not report.passed:
         return {"device-check-failed"}, None
     device = parse(partner.platform, text)[ROOT]
@@ -473,10 +599,17 @@ def _side(text, partner, peer) -> tuple[set[str], _Timers | None]:
     if partner.platform == "nxos":
         _require(system_config.keys() <= {"hostname", "nxos-feature"})
         _require(system_config.get("nxos-feature") == ["rip"])
+    elif partner.platform == "eos":
+        _require(
+            system_config.keys() <= {"hostname", "ipv4-routing"}
+            and system_config.get("ipv4-routing") is True
+        )
     else:
         _require(system_config.keys() <= {"hostname"})
     local_networks = _interface_addresses(device, partner, issues)
     (process,) = device["rip"]["rip-process"]
+    if partner.platform == "eos":
+        return issues, _eos_exchange(device, process, partner, peer, issues)
     if partner.platform == "nxos":
         _nxos_exchange(device, process, partner, peer)
         return issues, _CISCO_DEFAULTS

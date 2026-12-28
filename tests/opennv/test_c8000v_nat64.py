@@ -43,6 +43,12 @@ while True:
                 if case=="omit" and "v6v4 static" in text: continue
                 if case=="wrong-interface" and "GigabitEthernet1" in text:
                     text="interface GigabitEthernet3"
+                if case.startswith("form-") and text.strip().startswith("permit ipv6 "):
+                    assert text.endswith(" sequence 10")
+                    text=text.removesuffix(" sequence 10")
+                    form=case.removeprefix("form-")
+                    prefix={"unnumbered":"","prefix":"sequence 10 ","bare":"10 ","other":"11 "}[form]
+                    text=" "+prefix+text.strip()
                 print(text.replace("DB8","db8"))
             if case=="extra":print("nat64 unknown NEVER-EXPORT")
             if case=="duplicate":print("nat64 prefix stateful 2001:db8:64::/96")
@@ -85,7 +91,17 @@ while True:
         "wrong-interface",
     ],
 )
-def test_scoped_probe(tmp_path, case):
+@pytest.mark.parametrize("numbered", [False, True])
+def test_scoped_probe(tmp_path, case, numbered):
+    _run_probe(tmp_path, case, numbered)
+
+
+@pytest.mark.parametrize("form", ["unnumbered", "prefix", "bare", "other"])
+def test_alternative_spellings_never_earn_exact_match(tmp_path, form):
+    _run_probe(tmp_path, "form-" + form, True)
+
+
+def _run_probe(tmp_path, case, numbered):
     if not shutil.which("expect"):
         pytest.skip("requires Tcl Expect")
     mock = tmp_path / "qemu-system-x86_64"
@@ -103,6 +119,7 @@ def test_scoped_probe(tmp_path, case):
             "CASE": case,
             "ROSETTA_C8000V_SETTLE": "0",
             "ROSETTA_C8000V_READBACK": "nat64",
+            "ROSETTA_C8000V_NAT64_NUMBERED": "1" if numbered else "0",
         },
     )
     assert "NEVER-EXPORT" not in result.stdout + result.stderr
@@ -111,7 +128,21 @@ def test_scoped_probe(tmp_path, case):
         return
     assert result.returncode == 0, result.stderr
     assert "NEVER-EXPORT" not in path.read_text()
-    record = verify(path.read_bytes())
+    with pytest.raises(ValueError):
+        verify(path.read_bytes(), numbered=not numbered)
+    record = verify(path.read_bytes(), numbered=numbered)
+    if case.startswith("form-"):
+        form = case.removeprefix("form-")
+        assert record["alternate_ace"] == ("none" if form == "other" else form)
+        assert record["unmodeled"] == 1 and record["after"] == "11111111011110"
+        for bad in ("unknown", "prefix 10", "", "none\nsecret"):
+            with pytest.raises(ValueError):
+                verify(
+                    path.read_bytes().rsplit(b" ", 1)[0] + b" " + bad.encode() + b"\n",
+                    numbered=True,
+                )
+    elif numbered:
+        assert record["alternate_ace"] == "none"
     assert record["before"] == "01001000000000"
     assert record["outcomes"][-1] == ("accepted" if case == "allowed" else "invalid")
     if case == "reject-interface":
@@ -168,3 +199,12 @@ def test_malformed_evidence_rejected(before, after):
         bad = bad.replace("before 1000", "before 0010")
     with pytest.raises(ValueError):
         verify(bad.encode())
+
+
+def test_numbered_plan_changes_only_the_permit_sequence():
+    from opennv_rosetta import parse, translate
+
+    c = (LAB / "nat64-numbered.cfg").read_text()
+    assert c == (LAB / "nat64.cfg").read_text().replace("::/64 any\n", "::/64 any sequence 10\n")
+    model = parse("iosxe", c)
+    assert parse("iosxe", translate("iosxe", model)) == model

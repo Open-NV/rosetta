@@ -17,7 +17,8 @@ module opennv-rosetta {
        Add selected IOS, autonomous IOS XE and IOS XR stateful NAT64
        settings and constrain managed IOS XE NAT64 pool identifiers.
        Add selected Cisco zone firewall, RMON, XR IP SLA, managed
-       memory, EOS counter and VyOS exporter and event settings.";
+       memory, EOS counter and VyOS exporter and event settings. Add
+       selected hardware profiles, capacity alerts and connection table sizes.";
   }
   revision 2026-12-27 {
     description "Initial OpenNV common configuration profile.";
@@ -6561,6 +6562,95 @@ module opennv-rosetta {
         leaf source { type string; mandatory true; }
         leaf destination { type string; mandatory true; }
         leaf policy { type string; mandatory true; }
+      }
+    }
+    container resource-controls {
+      presence "Resource templates, allocations, sizing or thresholds";
+      description
+        "Source-profile declarations. Active hardware state, reload effects,
+         supported models and entitlements require separate verification.";
+      leaf profile {
+        type enumeration {
+          enum ios; enum iosxe; enum iosxe_sdwan; enum iosxr;
+          enum nxos; enum eos; enum vyos;
+        }
+        mandatory true;
+      }
+      leaf sdm-template {
+        when "../profile = 'ios' or ../profile = 'iosxe'";
+        type enumeration {
+          enum access; enum default; enum routing; enum vlan;
+          enum "dual-ipv4-and-ipv6 default"; enum "dual-ipv4-and-ipv6 vlan";
+          enum "dual-ipv4-and-ipv6 routing"; enum indirect-ipv4-and-ipv6-routing;
+          enum core; enum distribution; enum nat;
+        }
+        description "Platform-specific SDM preference including dual-stack variant.";
+      }
+      leaf qfp-monitor-load {
+        when "../profile = 'iosxe_sdwan'";
+        type uint16;
+        description "Raw CLI value. The release and platform determine the unit.";
+      }
+      leaf routing-template {
+        when "../profile = 'nxos'";
+        type enumeration { enum dual-stack-host-scale; enum lpm-heavy; enum internet-peering; }
+      }
+      list egress-region {
+        when "../profile = 'nxos'";
+        key "region";
+        ordered-by user;
+        leaf region {
+          type enumeration {
+            enum e-racl; enum e-qos; enum e-qos-lite; enum e-ipv6-qos;
+            enum e-mac-qos; enum egr-l2-qos; enum egr-l3-vlan-qos;
+          }
+        }
+        leaf entries {
+          type uint16 { range "256 | 512 | 768"; }
+          mandatory true;
+          description "Logical entries before slice-width accounting.";
+        }
+      }
+      choice xr-target {
+        when "profile = 'iosxr'";
+        leaf lpm-mode {
+          type enumeration { enum tcam-banks; enum "wide-entries shortened"; enum full-scale; }
+        }
+        list acl-format {
+          key "location family";
+          ordered-by user;
+          leaf location { type string; }
+          leaf family { type enumeration { enum ipv4; enum ipv6; } }
+          leaf-list qualifier { type string; ordered-by user; min-elements 1; }
+          leaf common-acl { type boolean; mandatory true; }
+        }
+      }
+      choice eos-target {
+        when "profile = 'eos'";
+        leaf tcam-copy { type string; description "Name of the copy of the default profile."; }
+        list capacity-alert {
+          key "table slice";
+          ordered-by user;
+          leaf table { type enumeration { enum IFP; enum EFP; } }
+          leaf slice { type uint8 { range "0..15"; } }
+          leaf threshold {
+            type uint8 { range "0 | 91..99"; }
+            mandatory true;
+            description "A value of zero suppresses capacity warnings for this slice.";
+          }
+        }
+      }
+      leaf table-size {
+        when "../profile = 'vyos'";
+        type uint32 { range "1..50000000"; }
+      }
+      leaf hash-size {
+        when "../profile = 'vyos'";
+        type uint32 { range "1024..50000000"; }
+      }
+      leaf expect-table-size {
+        when "../profile = 'vyos'";
+        type uint32 { range "1..50000000"; }
       }
     }
     container eos-counters {

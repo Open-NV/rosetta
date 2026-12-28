@@ -1,4 +1,4 @@
-# The two sealed files are the only possible command inputs. Preserve only
+# Each mode selects a sealed pair of command files. Preserve only
 # command outcomes and exact scoped presence, never device output.
 proc translation_fail {reason} {
     puts stderr "C8000V stage: stopped at NAT64 $reason"
@@ -43,6 +43,7 @@ proc translation_frame {phase keys} {
     set ends 0
     set hosts 0
     set unmodeled 0
+    set alternate none
     set banner ""
     set block ""
     set matches {}
@@ -116,6 +117,20 @@ proc translation_frame {phase keys} {
                 }
             } elseif {[regexp -nocase {^nat64( |$)} $line] || $block eq "ipv6 access-list LAB-NAT64"} {
                 if {$phase eq "pre"} { translation_fail preexisting }
+                # Keep the exact-match bit clear for alternate ACE spellings.
+                # Only store an enum for one of these fixed, scoped patterns.
+                if {$block eq "ipv6 access-list LAB-NAT64" && [string index $raw 0] in {" " "\t"}} {
+                    set form none
+                    switch -exact -- $line {
+                        "permit ipv6 2001:DB8:6100::/64 any" { set form unnumbered }
+                        "sequence 10 permit ipv6 2001:DB8:6100::/64 any" { set form prefix }
+                        "10 permit ipv6 2001:DB8:6100::/64 any" { set form bare }
+                    }
+                    if {$form ne "none"} {
+                        if {$alternate ne "none"} { translation_fail "multiple-aces-$phase" }
+                        set alternate $form
+                    }
+                }
                 incr unmodeled
             }
             exp_continue -continue_timer
@@ -127,7 +142,7 @@ proc translation_frame {phase keys} {
     if {$frame != 1 || $ends != 1 || $hosts != 1 || $banner ne ""} { translation_fail "incomplete-$phase" }
     set bits ""
     foreach key [dict keys $keys] { append bits [dict exists $matches $key] }
-    return [list $bits $unmodeled]
+    return [list $bits $unmodeled $alternate]
 }
 
 proc translation_probe {} {
@@ -135,6 +150,10 @@ proc translation_probe {} {
     set files {
         nat64.cfg ae16c417e4de5836af6e32bcf3601e542b8a1e116dad86ce446afa02e1737113
         nat64-pool-variant.cfg d68a39df87bff95e078539b03bad7115c69715fa582ccb477bc6e63f960be4b7
+    }
+    set numbered [expr {[info exists ::env(ROSETTA_C8000V_NAT64_NUMBERED)] && $::env(ROSETTA_C8000V_NAT64_NUMBERED) eq "1"}]
+    if {$numbered} {
+        set files [lreplace $files 0 1 nat64-numbered.cfg f9501a8b17cefb1055d2d84433dc1047007239ec4a5e932afe94ecf892e2432c]
     }
     set commands {}
     set keys {}
@@ -181,7 +200,7 @@ proc translation_probe {} {
         lappend outcomes $result
     }
     checked_command "end" {ROSETTA-C8000V# *$} "end NAT64 configuration"
-    lassign [translation_frame post $keys] after extras
+    lassign [translation_frame post $keys] after extras alternate
     set fd [open "$capture.part" w]
     puts $fd "C8000V NAT64 projection v1"
     foreach {file digest} $files { puts $fd "$file $digest" }
@@ -189,6 +208,7 @@ proc translation_probe {} {
     puts $fd "outcomes [join $outcomes]"
     puts $fd "after $after"
     puts $fd "unmodeled $extras"
+    if {$numbered} { puts $fd "alternate-ace $alternate" }
     close $fd
     file rename -force -- "$capture.part" $capture
 }

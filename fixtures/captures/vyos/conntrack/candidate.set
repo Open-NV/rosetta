@@ -1,0 +1,3 @@
+set system conntrack table-size 196608
+set system conntrack hash-size 49152
+set system conntrack expect-table-size 3072

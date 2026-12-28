@@ -152,7 +152,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Policy-based routing | P | [local-mismatch 533](#source-533) · [local-mismatch 536](#source-536) · [local-mismatch 538](#source-538) · [local-readback 539](#source-539) · [local-readback 540](#source-540) | [Path](../schema/search.md#match-eos-policy-based-routing) | [Vector 6](../../fixtures/typed/eos.json#L3041) · [Strict 2](../../fixtures/research/eos.json#L808) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | — | — | [Strict 2](../../fixtures/research/eos.json#L815) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | V | [local-readback 380](#source-380) · [local-readback 387](#source-387) | [Path](../schema/search.md#match-eos-bfd) | [Strict 1](../../fixtures/research/eos.json#L822) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles and protocol binding |
-| RIP and RIPng | V | [local-readback 416](#source-416) · [local-rejection 417](#source-417) · [local-readback 419](#source-419) · [local-readback 477](#source-477) · [local-incomplete 486](#source-486) · [local-incomplete 487](#source-487) · [local-readback 488](#source-488) · [local-control-plane 489](#source-489) · [local-rejection 765](#source-765) · [local-readback 766](#source-766) · [local-readback 767](#source-767) · [local-control-plane 768](#source-768) · [local-mismatch 769](#source-769) · [local-readback 770](#source-770) · [local-mismatch 771](#source-771) · [local-readback 772](#source-772) · [local-mismatch 773](#source-773) | — | [Vector 3](../../fixtures/typed/eos.json#L3865) · [Strict 4](../../fixtures/research/eos.json#L1319) · [Inspect 1](../../fixtures/research/eos.json#L829) | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offset and timers |
+| RIP and RIPng | V | [local-readback 416](#source-416) · [local-rejection 417](#source-417) · [local-readback 419](#source-419) · [local-readback 477](#source-477) · [local-incomplete 486](#source-486) · [local-incomplete 487](#source-487) · [local-readback 488](#source-488) · [local-control-plane 489](#source-489) · [local-rejection 765](#source-765) · [local-readback 766](#source-766) · [local-readback 767](#source-767) · [local-control-plane 768](#source-768) · [local-mismatch 769](#source-769) · [local-readback 770](#source-770) · [local-mismatch 771](#source-771) · [local-readback 772](#source-772) · [local-mismatch 773](#source-773) | — | [Vector 3](../../fixtures/typed/eos.json#L3865) · [Strict 6](../../fixtures/research/eos.json#L1319) · [Inspect 1](../../fixtures/research/eos.json#L829) | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offset and timers |
 | EIGRP | ? | — | — | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) | [Path](../schema/search.md#match-eos-ospfv2) | [Vector 4](../../fixtures/typed/eos.json#L618) · [Strict 1](../../fixtures/research/eos.json#L101) · [Inspect 1](../../fixtures/research/eos.json#L143) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | V | [local-incomplete 757](#source-757) · [local-incomplete 758](#source-758) · [local-mismatch 759](#source-759) · [local-readback 760](#source-760) | — | [Vector 5](../../fixtures/typed/eos.json#L513) · [Strict 8](../../fixtures/research/eos.json#L836) | IPv4 and IPv6 families, instances, areas, link cost, network type, timers, priority, inheritance, passive, MTU, BFD and IPsec authentication |
@@ -262,7 +262,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Shaping and scheduling | P | [local-readback 416](#source-416) | [Path](../schema/search.md#match-eos-shaping-and-scheduling) | [Strict 1](../../fixtures/research/eos.json#L605) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
 | Buffers and WRED | H | [local-mismatch 714](#source-714) · [local-rejection 715](#source-715) · [local-rejection 716](#source-716) | [Path](../schema/search.md#match-eos-buffers-and-wred) | [Strict 7](../../fixtures/research/eos.json#L612) · [Plan 1](../../fixtures/hardware/eos.json#L138) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
 | Lossless Ethernet | H | — | [Path](../schema/search.md#match-eos-lossless-ethernet) | [Inspect 1](../../fixtures/research/eos.json#L619) · [Plan 2](../../fixtures/hardware/eos.json#L12) | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
-| TCAM and hardware profiles | H | — | — | [Plan 2](../../fixtures/hardware/eos.json#L21) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
+| TCAM and hardware profiles | H | [caveat 814](#source-814) | — | [Plan 4](../../fixtures/hardware/eos.json#L21) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 
 ## SD-WAN
 
@@ -307,7 +307,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Device resource behavior | H | — | — | [Plan 1](../../fixtures/hardware/eos.json#L147) | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
+| Device resource behavior | H | [caveat 814](#source-814) | — | [Plan 1](../../fixtures/hardware/eos.json#L147) | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
 | Failure and upgrade behavior | P | — | — | [Plan 1](../../fixtures/hardware/eos.json#L165) | Boot order, concurrent management, failover, restart, rollback and route convergence |
 
 ## Services
@@ -1243,3 +1243,9 @@ The IPv6 router advertisement option communicates the NAT64 prefix. Advertising 
 **local-rejection** · [cEOSarm-lab 4.35.8M routed IP counters](../../fixtures/captures/eos/counters/trial-1.json)
 
 Both configured ingress and egress Layer 3 IP counter commands were unavailable on this image. Neither counter line appeared. Use supported ASICs for packet accounting.
+
+### Source 814
+
+**caveat** · [EOS Strata capacity logging](https://www.arista.com/en/um-eos/eos-system-event-logging)
+
+Per-slice warning controls require actual ASIC table labels. A zero threshold suppresses warnings. Verify the logging path separately from capacity.

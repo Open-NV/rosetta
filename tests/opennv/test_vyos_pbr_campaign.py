@@ -228,7 +228,7 @@ def test_runner_mode_is_literal_and_uses_one_isolated_port():
     expect = RUNNER.read_text(encoding="utf-8")
     assert '"pbr"' in container
     assert (
-        "|access|pbr|fabric|edge-services|mgmt|nat64|cgnat|filter|ipsec|bgppolicy|monitoring)"
+        "|access|pbr|fabric|edge-services|mgmt|nat64|cgnat|filter|ipsec|bgppolicy|monitoring|conntrack)"
         in shell
     )
     assert "    pbr)" in run and "lab/vyos/pbr/validate.py" in run

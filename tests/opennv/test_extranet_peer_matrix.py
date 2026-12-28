@@ -14,17 +14,21 @@ import pytest
 from opennv_rosetta.extranet import check_extranet
 
 ROOT = Path(__file__).parents[2]
-PROFILES = ("ios", "iosxe", "iosxr", "vyos", "nxos")
+PROFILES = ("ios", "iosxe", "iosxr", "vyos", "nxos", "eos")
 
 
 @cache
-def endpoint(profile, tagged, left):
+def endpoint(profile, tagged, left, peer):
     """Keep the source dialect and assign independent local and remote prefixes."""
     suffix = "-tagged" if tagged else ""
-    if profile == "nxos":
+    if profile == "eos":
+        folder = ROOT / "docs/examples/extranet-eos"
+        agreement = folder / f"agreement{suffix}.json"
+        source = folder / f"eos{suffix}.cfg"
+    elif profile == "nxos":
         folder = ROOT / "docs/examples/extranet-nxos"
-        agreement = folder / "agreement.json"
-        source = folder / "right.cfg"
+        agreement = folder / f"agreement{suffix}.json"
+        source = folder / f"right{suffix}.cfg"
     elif profile == "iosxr":
         folder = ROOT / "docs/examples/extranet-xr"
         agreement = folder / f"agreement{suffix}.json"
@@ -44,12 +48,17 @@ def endpoint(profile, tagged, left):
     assert end["platform"] == profile
     native = source.read_text()
     export = "198.51.100.0/24" if left else "203.0.113.0/24"
+    if profile == "eos":
+        export = export.replace(".0/24", ".1/32")
     if end["export"] != [export]:
         native = (
             native.replace("198.51.100.", "SWAP.")
             .replace("203.0.113.", "198.51.100.")
             .replace("SWAP.", "203.0.113.")
         )
+    if peer == "eos":
+        target = "203.0.113.0/24" if left else "198.51.100.0/24"
+        native = native.replace(target, target.replace(".0/24", ".1/32"))
     address = "192.0.2.1" if left else "192.0.2.2"
     native = native.replace(end["address"].split("/")[0], address)
     if left:
@@ -58,13 +67,16 @@ def endpoint(profile, tagged, left):
     return {**end, "address": address + "/30", "export": [export]}, native
 
 
-def changes(profile, tagged, left, text):
+def changes(profile, tagged, left, text, peer_prefix):
     """Mutate one partner only while keeping the independent agreement fixed."""
-    peer_prefix = "203.0.113.0/24" if left else "198.51.100.0/24"
     yield "unagreed-import", text.replace(peer_prefix, "198.18.10.0/24")
     if profile == "nxos":
         # IPv4 RIP on NX-OS does not offer a version-1 mode.
         yield "inactive-process", text.replace("feature rip\n", "")
+    elif profile == "eos":
+        yield "inactive-process", text.removesuffix(" no shutdown\n") + " shutdown\n"
+        yield "short-expiry", text.replace("timers 30 180", "timers 30 5")
+        yield "slow-updates", text.replace("timers 30 180", "timers 61 180")
     else:
         yield (
             "wrong-version",
@@ -73,11 +85,12 @@ def changes(profile, tagged, left, text):
             ),
         )
     yield (
-        "missing-lan-guard",
+        "missing-import-map" if profile == "eos" else "missing-lan-guard",
         "".join(
             line
             for line in text.splitlines(keepends=True)
             if "route-policy BLOCK in" not in line
+            and "distribute-list in route-map" not in line
             and "ip rip route-filter prefix-list RIP-LOCAL-BLOCK in" not in line
             and not ("distribute-list" in line and "RIP-LOCAL-BLOCK" in line)
         ),
@@ -93,10 +106,8 @@ def changes(profile, tagged, left, text):
 
 def cases():
     for a, b, tagged in product(PROFILES, PROFILES, (False, True)):
-        if tagged and "nxos" in (a, b):
-            continue
-        left, ltext = endpoint(a, tagged, True)
-        right, rtext = endpoint(b, tagged, False)
+        left, ltext = endpoint(a, tagged, True, b)
+        right, rtext = endpoint(b, tagged, False, a)
         agreement = json.dumps({"left": left, "right": right})
         name = f"{a}-{b}-" + ("vlan217" if tagged else "untagged")
         yield pytest.param(agreement, ltext, rtext, None, id=f"{name}-original")
@@ -108,7 +119,8 @@ def cases():
             id=f"{name}-crlf",
         )
         for side, profile, text in [("left", a, ltext), ("right", b, rtext)]:
-            for change, modified in changes(profile, tagged, side == "left", text):
+            (import_prefix,) = (right if side == "left" else left)["export"]
+            for change, modified in changes(profile, tagged, side == "left", text, import_prefix):
                 assert modified.strip() != text.strip(), (name, side, change)
                 sender = (modified, rtext) if side == "left" else (ltext, modified)
                 # A slow sender puts the other router's timeout at risk.
@@ -126,3 +138,32 @@ def test_ethernet_rip_partner_pair(agreement, left, right, affected):
     else:
         assert not result.passed_agreement_checks
         assert any(code.startswith(affected + "-") for code in result.issues), result.issues
+
+
+def point_to_point(profile, tagged, left, peer):
+    end, native = endpoint(profile, tagged, left, peer)
+    original = end["address"].split("/")[0]
+    local = "192.0.2.10" if left else "192.0.2.11"
+    candidate = native.replace(original + "/30", local + "/31").replace(
+        original + " 255.255.255.252", local + " 255.255.255.254"
+    )
+    if profile in {"vyos", "eos"}:
+        candidate = candidate.replace("192.0.2.0/30", "192.0.2.10/31")
+    assert candidate != native
+    return {**end, "address": local + "/31"}, candidate
+
+
+@pytest.mark.parametrize("a,b,tagged", tuple(product(PROFILES, PROFILES, (False, True))))
+def test_point_to_point_ethernet_masks_and_duplicate_endpoint(a, b, tagged):
+    left, ltext = point_to_point(a, tagged, True, b)
+    right, rtext = point_to_point(b, tagged, False, a)
+    agreement = json.dumps({"left": left, "right": right})
+    result = check_extranet(agreement, ltext, rtext)
+    assert result.passed_agreement_checks and not result.issues
+    for replacement in ("192.0.2.10", "192.0.2.12"):
+        modified = rtext.replace("192.0.2.11", replacement)
+        assert modified != rtext
+        failure = check_extranet(agreement, ltext, modified)
+        assert not failure.passed_agreement_checks and any(
+            c.startswith("right-") for c in failure.issues
+        )

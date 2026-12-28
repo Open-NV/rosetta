@@ -183,7 +183,7 @@
     "id": "ios-c3750-routing-sdm",
     "feature": "Device resource behavior",
     "source": "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-3750-series-switches/68461-high-cpu-utilization-cat3750.html",
-    "assumption": "The routing template changes the division of hardware resources. Activation may require a restart on this platform.",
+    "assumption": "The routing template changes the division of hardware resources. Activation may require a restart on this platform. Confirm the installed feature set. Exclude LAN Base for routing profiles.",
     "native": "sdm prefer routing",
     "scope": "Catalyst 3750 classic IOS with switch database management",
     "verification": "Compare active SDM template and route, host and MAC table capacities before and after a lab activation."
@@ -304,5 +304,59 @@
     "native": "switch virtual domain 42\n switch 2\n switch 1 priority 200\n switch 2 priority 100",
     "scope": "Catalyst 6500 VSS Supervisor 6T lab running IOS 15.5SY",
     "verification": "Verify distinct switch numbers, shared domain and election preference on both chassis before a controlled lab drill."
+  },
+  {
+    "id": "ios-resources-default",
+    "feature": "TCAM and hardware profiles",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swsdm.html",
+    "assumption": "Choose one alternative per test. Use a routing-capable image. LAN Base must not select routing templates even where help displays them. Entries assigned to one table reduce capacity available to others.",
+    "native": "sdm prefer default",
+    "scope": "Catalyst 3750-X, IOS 15.0(2)SE with IP Services and matching stack membership",
+    "verification": "Record active and preferred templates, then compare the allocated IPv4, IPv6, policy and MAC capacities on an isolated lab switch after reload. Check that every stack member accepts the choice."
+  },
+  {
+    "id": "ios-resources-vlan",
+    "feature": "TCAM and hardware profiles",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swsdm.html",
+    "assumption": "Choose one alternative per test. Use a routing-capable image. LAN Base must not select routing templates even where help displays them. Entries assigned to one table reduce capacity available to others.",
+    "native": "sdm prefer vlan",
+    "scope": "Catalyst 3750-X, IOS 15.0(2)SE with IP Services and matching stack membership",
+    "verification": "Record active and preferred templates, then compare the allocated IPv4, IPv6, policy and MAC capacities on an isolated lab switch after reload. Check that every stack member accepts the choice."
+  },
+  {
+    "id": "ios-resources-dual-ipv4-and-ipv6-default",
+    "feature": "TCAM and hardware profiles",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swsdm.html",
+    "assumption": "Choose one alternative per test. Use a routing-capable image. LAN Base must not select routing templates even where help displays them. Entries assigned to one table reduce capacity available to others.",
+    "native": "sdm prefer dual-ipv4-and-ipv6 default",
+    "scope": "Catalyst 3750-X, IOS 15.0(2)SE with IP Services and matching stack membership",
+    "verification": "Record active and preferred templates, then compare the allocated IPv4, IPv6, policy and MAC capacities on an isolated lab switch after reload. Check that every stack member accepts the choice."
+  },
+  {
+    "id": "ios-resources-dual-ipv4-and-ipv6-routing",
+    "feature": "TCAM and hardware profiles",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swsdm.html",
+    "assumption": "Choose one alternative per test. Use a routing-capable image. LAN Base must not select routing templates even where help displays them. Entries assigned to one table reduce capacity available to others.",
+    "native": "sdm prefer dual-ipv4-and-ipv6 routing",
+    "scope": "Catalyst 3750-X, IOS 15.0(2)SE with IP Services and matching stack membership",
+    "verification": "Record active and preferred templates, then compare the allocated IPv4, IPv6, policy and MAC capacities on an isolated lab switch after reload. Check that every stack member accepts the choice."
+  },
+  {
+    "id": "ios-resources-dual-ipv4-and-ipv6-vlan",
+    "feature": "TCAM and hardware profiles",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swsdm.html",
+    "assumption": "Choose one alternative per test. Use a routing-capable image. LAN Base must not select routing templates even where help displays them. Entries assigned to one table reduce capacity available to others.",
+    "native": "sdm prefer dual-ipv4-and-ipv6 vlan",
+    "scope": "Catalyst 3750-X, IOS 15.0(2)SE with IP Services and matching stack membership",
+    "verification": "Record active and preferred templates, then compare the allocated IPv4, IPv6, policy and MAC capacities on an isolated lab switch after reload. Check that every stack member accepts the choice."
+  },
+  {
+    "id": "ios-resources-indirect-ipv4-and-ipv6-routing",
+    "feature": "TCAM and hardware profiles",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swsdm.html",
+    "assumption": "Choose one alternative per test. Use a routing-capable image. LAN Base must not select routing templates even where help displays them. Entries assigned to one table reduce capacity available to others.",
+    "native": "sdm prefer indirect-ipv4-and-ipv6-routing",
+    "scope": "Catalyst 3750-X, IOS 15.0(2)SE with IP Services and matching stack membership",
+    "verification": "Record active and preferred templates, then compare the allocated IPv4, IPv6, policy and MAC capacities on an isolated lab switch after reload. Check that every stack member accepts the choice."
   }
 ]

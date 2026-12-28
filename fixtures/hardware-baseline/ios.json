@@ -81,7 +81,14 @@
     "native_sha256": "acdabf9c61dbb7597e2bc250772ea30a88089e1ddd8abe7804df22d9e6cdfab9",
     "statements": 1,
     "syntax_sha256": "2a0cb0b676439a7cff1f2caf5fc0d0148dcbe1565204b02952f15e8d6ca46062",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "profile": "ios",
+          "sdm-template": "access"
+        }
+      }
+    }
   },
   "ios-3750x-stack-priority": {
     "native_sha256": "3f2932eb6857d3043477173d1c61c35e49c10119c7c7c138c779565727863663",
@@ -122,7 +129,14 @@
     "native_sha256": "39182fa3fa728aa0929cb25575c3803eb7962084cb6bde8a5eaf42e7ecbad6d8",
     "statements": 1,
     "syntax_sha256": "bc83219f33556da5164099dc192e5a3111f2fb3cda597d0a0e1187693a144864",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "profile": "ios",
+          "sdm-template": "routing"
+        }
+      }
+    }
   },
   "ios-c3750x-partner-auto": {
     "native_sha256": "4cd9fcf3d562faed8804aa5c507843862d961d4d0ef34b5c7c123d8ac4f44930",
@@ -629,6 +643,84 @@
               "name": "GigabitEthernet1/0/8"
             }
           ]
+        }
+      }
+    }
+  },
+  "ios-resources-default": {
+    "native_sha256": "d1bfb7b05687d2f2680bfbabca3bf89af6000e1d34e6c7bc86d37dae4a242751",
+    "statements": 1,
+    "syntax_sha256": "5d4f8047d09cc597f80ad3555369605ae6415e210bb54f0bbe1f5f415c279dde",
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "profile": "ios",
+          "sdm-template": "default"
+        }
+      }
+    }
+  },
+  "ios-resources-dual-ipv4-and-ipv6-default": {
+    "native_sha256": "8f25e5621a02dfc04b3b5526b223a23f85ad64f14bc7f1a5943b16808022b64b",
+    "statements": 1,
+    "syntax_sha256": "f3d9f7c34ac3cf6d156217e0bf28e7847d6a55bc47569c80605a387e286fcafe",
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "profile": "ios",
+          "sdm-template": "dual-ipv4-and-ipv6 default"
+        }
+      }
+    }
+  },
+  "ios-resources-dual-ipv4-and-ipv6-routing": {
+    "native_sha256": "12fae3cd1ed95f98af2f40533ca73c69da7666921736971cf6e07527204ba4ea",
+    "statements": 1,
+    "syntax_sha256": "f3a551a306716dd7018c7c49209a225349bdcc4949a8eb9e6acb11f5346b749d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "profile": "ios",
+          "sdm-template": "dual-ipv4-and-ipv6 routing"
+        }
+      }
+    }
+  },
+  "ios-resources-dual-ipv4-and-ipv6-vlan": {
+    "native_sha256": "6d15339b30073ef090e6f8fe338f69a6610300963e86580a26e3f30349b1a51b",
+    "statements": 1,
+    "syntax_sha256": "3c6fb8cd77c0153a9a2b17477742a25a110c1e68abb77efcd64277b147c4034c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "profile": "ios",
+          "sdm-template": "dual-ipv4-and-ipv6 vlan"
+        }
+      }
+    }
+  },
+  "ios-resources-indirect-ipv4-and-ipv6-routing": {
+    "native_sha256": "be08d84c72988fa2bafbe815381fa398d5964e0a8d3c3e1fe54f0a0d94a5aba5",
+    "statements": 1,
+    "syntax_sha256": "ec05e12a27cb3f9a84bd9a5364dd80525a12a6d398cc8b0dc74c1fd0313193bc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "profile": "ios",
+          "sdm-template": "indirect-ipv4-and-ipv6-routing"
+        }
+      }
+    }
+  },
+  "ios-resources-vlan": {
+    "native_sha256": "a095bff148a9d81fdeaa335210468f33deff5cb156530660890920ca2777ea5e",
+    "statements": 1,
+    "syntax_sha256": "a7046bb89da11985f6abbbfad661b4f75af807c9935e95a72d396b5178424674",
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "profile": "ios",
+          "sdm-template": "vlan"
         }
       }
     }

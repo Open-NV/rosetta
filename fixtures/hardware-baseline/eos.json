@@ -209,7 +209,14 @@
     "native_sha256": "5035041eaba5572650234546477682ce0ec2c2e10e3f05afc19ab89a938999e9",
     "statements": 2,
     "syntax_sha256": "fe313425b72a2189b60a9cdc01ca38f074a83136485854f56774b5016dfb4fce",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "profile": "eos",
+          "tcam-copy": "LAB-COPIED-DEFAULT"
+        }
+      }
+    }
   },
   "eos-chassis-linecard-power": {
     "native_sha256": "c9885cdd114ece2704734881c22873c71812675d8313f50cc3a3064fcd6e87bb",
@@ -805,13 +812,39 @@
     "native_sha256": "a0fe365d1db7fdd71928807cda5403bb49410d9ebd5d5284826b5cc1ca31c71e",
     "statements": 1,
     "syntax_sha256": "0de0cb3ed02b902a43daa437571833f2dce431a260aa69f9f25d78c6edadb4ae",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "capacity-alert": [
+            {
+              "slice": 2,
+              "table": "EFP",
+              "threshold": 99
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-hw-tcam-ifp-alert-threshold": {
     "native_sha256": "8a695e78c7320f4360f115d8a23c5a604b56729703e360d3dcc5f976bcb5001f",
     "statements": 1,
     "syntax_sha256": "4a7e79d90b58461c5437336f0cfb27c4d75dca3c4d6d9afa8fd61b7d5863ae99",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "capacity-alert": [
+            {
+              "slice": 5,
+              "table": "IFP",
+              "threshold": 95
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-independent-pause-direction": {
     "native_sha256": "1b9559975136d8ced575c5777bb7edaadcfd6dd66f4ba52f017fae5147bf76d7",
@@ -1672,6 +1705,44 @@
               "name": "Ethernet49/1"
             }
           ]
+        }
+      }
+    }
+  },
+  "eos-resources-efp-95": {
+    "native_sha256": "592e3a3f961cbae08065fa22a2e6243d4e5b6a455787ad8cf0ab0ebfe6087091",
+    "statements": 1,
+    "syntax_sha256": "307abe8d91d5e3b2b25706b6a50225e5876b6c3748b4b66fa5d7103039172fdc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "capacity-alert": [
+            {
+              "slice": 2,
+              "table": "EFP",
+              "threshold": 95
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-resources-ifp-0": {
+    "native_sha256": "b7b25a6246e8035cc1c359a56747e769a09a96a86e4a5979878291b0a44c762a",
+    "statements": 1,
+    "syntax_sha256": "8d132b321da3bfadeab5462f18d651ecbdff41bda0af21bb4b86af6c43e2ead3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "capacity-alert": [
+            {
+              "slice": 5,
+              "table": "IFP",
+              "threshold": 0
+            }
+          ],
+          "profile": "eos"
         }
       }
     }

@@ -105,7 +105,7 @@ def test_nxos_rejects_unreviewed_extra_policy_or_process_configuration(extra):
     assert result.issues
 
 
-def test_nxos_rejects_tagged_handoff_until_its_subinterface_projection_is_scoped():
+def test_vlan_without_matching_subinterface_is_invalid():
     tagged = agreement(right={"vlan": 217})
     result = check_extranet(tagged, LEFT, RIGHT)
     assert not result.passed_agreement_checks
@@ -144,3 +144,71 @@ def test_nxos_rip_contract_does_not_ignore_policy_or_attachment_changes(before, 
     assert not check_extranet(
         agreement(), LEFT, RIGHT.replace(before, after, 1)
     ).passed_agreement_checks
+
+
+TAGGED = json.loads((FOLDER / "agreement-tagged.json").read_text())
+TAG_LEFT = (FOLDER / "left-tagged.cfg").read_text()
+TAG_RIGHT = (FOLDER / "right-tagged.cfg").read_text()
+
+
+def test_nexus_distinct_units_same_wire_vlan():
+    examples = {
+        row["id"]: row["native"]
+        for row in json.loads((ROOT / "fixtures/research/nxos.json").read_text())
+    }
+    assert TAG_LEFT == examples["nxos-rip-ethernet-extranet-tagged-left"]
+    assert TAG_RIGHT == examples["nxos-rip-ethernet-extranet-tagged-right"]
+    assert TAGGED["left"]["interface"] != TAGGED["right"]["interface"]
+    assert check_extranet(json.dumps(TAGGED), TAG_LEFT, TAG_RIGHT).passed_agreement_checks
+
+
+@pytest.mark.parametrize(
+    "unit,vid,valid",
+    [
+        (1, 2, True),
+        (4094, 4093, True),
+        (4095, 217, False),
+        (0, 217, False),
+        (910, 1, False),
+        (911, 4094, False),
+        (911, True, False),
+    ],
+)
+def test_nexus_subinterface_bounds(unit, vid, valid):
+    a = json.loads(json.dumps(TAGGED))
+    a["left"]["interface"] = f"Ethernet1/30.{unit}"
+    for end in a.values():
+        end["vlan"] = vid
+    left = TAG_LEFT.replace(".911", f".{unit}").replace("dot1q 217", f"dot1q {vid}")
+    right = TAG_RIGHT.replace("dot1q 217", f"dot1q {vid}")
+    result = check_extranet(json.dumps(a), left, right)
+    assert result.passed_agreement_checks is valid
+    if not valid:
+        assert result.issues == ("invalid-agreement",)
+
+
+@pytest.mark.parametrize(
+    "old,new",
+    [
+        (" no switchport\n", ""),
+        (" no shutdown\n", " shutdown\n"),
+        ("interface Ethernet1/30\n no switchport\n no shutdown\n", ""),
+        (" no switchport\n", " no switchport\n ip address 192.0.2.21/30\n"),
+        (" no switchport\n", " no switchport\n ip router rip PARTNER\n"),
+        (" encapsulation dot1q 217", " encapsulation dot1q 218"),
+        (" encapsulation dot1q 217", " encapsulation dot1q 217 native"),
+        (" encapsulation dot1q 217", " no switchport\n encapsulation dot1q 217"),
+        (" encapsulation dot1q 217", ""),
+        ("Ethernet1/30.912", "Ethernet1/30.911"),
+        ("ip router rip PARTNER", "ip router rip DIFFERENT"),
+        ("PARTNER-IN in", "PARTNER-OUT in"),
+        ("ip rip passive-interface", ""),
+        ("ip rip route-filter prefix-list RIP-LOCAL-BLOCK in", ""),
+    ],
+)
+def test_tagged_nexus_prevents_extra_and_unguarded_rip_attachments(old, new):
+    candidate = TAG_RIGHT.replace(old, new, 1)
+    assert candidate != TAG_RIGHT
+    result = check_extranet(json.dumps(TAGGED), TAG_LEFT, candidate)
+    assert not result.passed_agreement_checks
+    assert any(code.startswith("right-") for code in result.issues)

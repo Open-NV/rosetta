@@ -341,3 +341,20 @@ results leave effective ACL selection and traffic translation open.
 ```sh
 python lab/c8000v/replay_nat64.py fixtures/captures/iosxe/c8000v-nat64/readback.txt
 ```
+
+### Numbered ACL comparison
+
+The [first runner revision](https://github.com/Open-NV/rosetta/tree/2c5ba5e45230e494921d11092e6562c285f8bac3/lab/c8000v)
+preserves the exact launch inputs for trial 1. The [second plan](nat64-numbered.cfg)
+changes one command by appending `sequence 10` to the IPv6 permit.
+Cisco documents this [optional sequence field](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_ip6-acls-xe.html).
+The [NAT64 guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-stateful-nat64.html) uses a client prefix distinct from
+the synthesis prefix. Both plans keep that separation.
+
+Use `bash lab/c8000v/run.sh build` then `bash lab/c8000v/run.sh nat64-numbered`
+only on a licensed, isolated lab host with the prerequisites above.
+
+[Trial 2](../../fixtures/captures/iosxe/c8000v-nat64/trial-2.json) reached
+the ACL entry. The runner stopped on an unexpected prompt at the following
+exit. It never collected a final readback. That attempt cannot distinguish
+a command problem from a console synchronization problem.

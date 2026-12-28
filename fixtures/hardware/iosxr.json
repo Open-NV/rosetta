@@ -358,5 +358,32 @@
     "native": "redundancy iccp group 10\n member neighbor 192.0.2.1\n backbone interface TenGigE0/0/0/9\n isolation recovery-delay 30\n mlacp system mac 0200.0000.0010\n mlacp system priority 10\n mlacp node 2\n!\ninterface Bundle-Ether10\n mac-address 0200.0000.0011\n mlacp iccp-group 10\n mlacp port-priority 20\n bundle wait-while 100\n lacp switchover suppress-flaps 300\n no shutdown\n!\ninterface TenGigE0/0/0/0\n bundle id 10 mode active\n no shutdown\n!\ninterface TenGigE0/0/0/9\n ipv4 address 192.0.2.2 255.255.255.252\n no shutdown\n!\nmpls ldp\n router-id 192.0.2.2\n interface TenGigE0/0/0/9\n!\n",
     "scope": "Cisco ASR 9000 pair running IOS XR 26.x with mLACP-capable Ethernet line cards",
     "verification": "Compare peer LDP sessions and group state, then check DHD partner identity, selected links, packet loss on isolation and recovery."
+  },
+  {
+    "id": "iosxr-resources-wide-entries-shortened",
+    "feature": "Device resource behavior",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/m-cisco-express-forwarding-commands.pdf#page=25",
+    "assumption": "One 8000-family LPM profile per device. Verify release and hardware support and account for competing packet classification resources. Do not assume support on the 8010.",
+    "native": "hw-module profile route scale lpm wide-entries shortened",
+    "scope": "Cisco 8000 IOS XR 24.1.1 or later on eligible hardware",
+    "verification": "Review the pre-change FIB distribution and available ACL resources. After the lab reload verify effective mode, IPv4 and IPv6 prefix lengths, installed entries and classifier behavior."
+  },
+  {
+    "id": "iosxr-resources-full-scale",
+    "feature": "Device resource behavior",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/m-cisco-express-forwarding-commands.pdf#page=25",
+    "assumption": "One 8000-family LPM profile per device. Verify release and hardware support and account for competing packet classification resources. Do not assume support on the 8010.",
+    "native": "hw-module profile route scale lpm full-scale",
+    "scope": "Cisco 8700 K100 fixed platform, supported IOS XR 25.2.1 release or later",
+    "verification": "Review the pre-change FIB distribution and available ACL resources. After the lab reload verify effective mode, IPv4 and IPv6 prefix lengths, installed entries and classifier behavior."
+  },
+  {
+    "id": "iosxr-resources-ipv6-common",
+    "feature": "TCAM and hardware profiles",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/ip-addresses/b-ip-addresses-cr-ncs5500/access-list-commands.html",
+    "assumption": "The selected qualifier order follows the IPv6 common ACL example. Physical line-card location is synthetic. Avoid mixing this NCS profile with Cisco 8000 route-scale controls.",
+    "native": "hw-module profile tcam format access-list ipv6 src-addr src-port dst-addr next-hdr tcp-flags payload-length common-acl location 0/7/CPU0",
+    "scope": "NCS 5500 IOS XR with a compatible ingress user-defined ACL key on the selected line card",
+    "verification": "Confirm location and reload requirements. Verify the active key and each programmed classifier after activation. Exercise allowed and denied IPv6 traffic in the intended direction."
   }
 ]

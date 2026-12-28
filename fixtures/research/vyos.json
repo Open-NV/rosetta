@@ -2322,5 +2322,33 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/service/monitoring.html",
     "assumption": "VPP exporter requires separately enabled VPP and a free local port. Per-node statistics require separate enablement. The exporter has no configurable listen address. This fragment alone cannot establish that VPP is running.",
     "native": "set service monitoring prometheus vpp-exporter port 9482\nset service monitoring prometheus vpp-exporter stat-group system\nset service monitoring prometheus vpp-exporter stat-group interfaces\nset service monitoring prometheus vpp-exporter stat-group buffer-pools\nset service monitoring prometheus vpp-exporter stat-group nodes\nset service monitoring prometheus vpp-exporter stat-group nat44\nset service monitoring prometheus vpp-exporter stat-group acl\n"
+  },
+  {
+    "id": "vyos-conntrack-sizing-limits",
+    "feature": "device-resource-behavior",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/conntrack.html",
+    "assumption": "Rolling syntax for sizing connection tracking. A hash bucket count is independent of the connection limit. Confirm available memory, kernel limits, existing state and activation on the selected image before load testing.",
+    "native": "set system conntrack table-size 196608\nset system conntrack hash-size 49152\nset system conntrack expect-table-size 3072"
+  },
+  {
+    "id": "vyos-conntrack-sizing-hash-only",
+    "feature": "device-resource-behavior",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/conntrack.html",
+    "assumption": "Rolling syntax for sizing connection tracking. A hash bucket count is independent of the connection limit. Confirm available memory, kernel limits, existing state and activation on the selected image before load testing.",
+    "native": "set system conntrack hash-size 65536"
+  },
+  {
+    "id": "vyos-conntrack-sizing-expected",
+    "feature": "device-resource-behavior",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/conntrack.html",
+    "assumption": "Rolling syntax for sizing connection tracking. A hash bucket count is independent of the connection limit. Confirm available memory, kernel limits, existing state and activation on the selected image before load testing.",
+    "native": "set system conntrack expect-table-size 1024"
+  },
+  {
+    "id": "vyos-conntrack-sizing-table-only",
+    "feature": "device-resource-behavior",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/conntrack.html",
+    "assumption": "Rolling syntax for sizing connection tracking. A hash bucket count is independent of the connection limit. Confirm available memory, kernel limits, existing state and activation on the selected image before load testing.",
+    "native": "set system conntrack table-size 262144"
   }
 ]

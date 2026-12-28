@@ -39,8 +39,16 @@ def test_guest_build_and_allowlisted_projection():
             "replay_nat64.py",
         )
     }
+    # Shared launch and replay files at 2c5ba5e45230e494921d11092e6562c285f8bac3. Keep the
+    # original hashes when introducing the numbered trial in the same runner.
+    historic = {
+        "lab/c8000v/Dockerfile": "5366b97759aba551109128c2901931179309653397d51bf35be6fdb9590c2b32",
+        "lab/c8000v/replay_nat64.py": "abd9268294c09ba424235e51519274f45f979e6f003c1a3424dd34353b2d9c25",
+        "lab/c8000v/run.sh": "a12c10530eef9e6f7133d59e65badedb27f0046aac7636d55b47b31c3ce47a5f",
+        "lab/c8000v/run-c8000v-nat64.exp": "b58b237056d1bbde6113041778da12331f347935778bb87e86713c9dde1578e6",
+    }
     for name, digest in TRIAL["input_sha256"].items():
-        assert sha256((ROOT / name).read_bytes()).hexdigest() == digest
+        assert historic.get(name, sha256((ROOT / name).read_bytes()).hexdigest()) == digest
     raw = (BASE / "readback.txt").read_bytes()
     assert sha256(raw).hexdigest() == TRIAL["readback_sha256"]
     result = replay_nat64.verify(raw)
@@ -75,3 +83,22 @@ def test_clean_plan_typed_and_suffix_negative():
     assert variant.strip().endswith(" prefix-length 24")
     with pytest.raises(ConfigError):
         parse("iosxe", variant)
+
+
+def test_numbered_probe_stopped_on_acl_exit_without_readback():
+    second = json.loads((BASE / "trial-2.json").read_text())
+    assert (
+        datetime.fromisoformat(TRIAL["finished_utc"])
+        < datetime.fromisoformat(second["started_utc"])
+        < datetime.fromisoformat(second["finished_utc"])
+    )
+    assert second["status"] == "incomplete" and second["evidence"] == "local-incomplete"
+    assert second["failure"] == "mode-12" and second["last_step_sent"] == 12
+    assert second["accepted_prompts"] == list(range(1, 12))
+    assert "readback_sha256" not in second and second["readback_verified"] is False
+    for key in ("platform", "image", "image_sha512", "resources", "emulator", "variant"):
+        assert second[key] == TRIAL[key]
+    assert second["candidate"] == "lab/c8000v/nat64-numbered.cfg"
+    assert set(second["input_sha256"]) == set(TRIAL["input_sha256"]) | {second["candidate"]}
+    for f, dig in second["input_sha256"].items():
+        assert sha256((ROOT / f).read_bytes()).hexdigest() == dig

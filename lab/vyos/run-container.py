@@ -60,6 +60,7 @@ def main() -> int:
         "aaa",
         "aaa-radius",
         "monitoring",
+        "conntrack",
         "dhcp-rpki",
         "dhcp-lease",
         "dns-probe",
@@ -120,6 +121,7 @@ def main() -> int:
             "aaa",
             "aaa-radius",
             "monitoring",
+            "conntrack",
         }
         else None
     )
@@ -264,7 +266,12 @@ def main() -> int:
             scratch_file.chmod(0o600)
             if config_phase == "monitoring":
                 subprocess.run(
-                    [sys.executable,str(Path(__file__).parent/"monitoring/validate.py"),str(scratch_file)],
+                    [sys.executable, str(Path(__file__).parent / "monitoring/validate.py"), str(scratch_file)],
+                    check=True,
+                )
+            elif config_phase == "conntrack":
+                subprocess.run(
+                    [sys.executable, str(Path(__file__).parent / "conntrack/validate.py"), str(scratch_file)],
                     check=True,
                 )
         password = getpass.getpass("VyOS live ISO console password (hidden input): ")

@@ -292,7 +292,14 @@
     "native_sha256": "14723793c9339e15ca7ac893a1d0c32ea0a4fba5ed1added19dbb1d7e524d109",
     "statements": 1,
     "syntax_sha256": "6676ceaf8330889bc7289cc2cdce13b8daad0429c60e0192ff5e4da3089c6941",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "lpm-mode": "tcam-banks",
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-asr9k-dai-ipsg": {
     "native_sha256": "8121792b72c7f8d8147eeadb5726a7d1c42b603ee809c50284d0f623fc632253",
@@ -1185,7 +1192,29 @@
     "native_sha256": "5c69e4e7f618c6961d9c3885a117248efdd9775cfb3480520b0dce77fa99e8fa",
     "statements": 1,
     "syntax_sha256": "7060572a5f23f1b2cd8053a09bd19ccc3668031b8a1e2b0f180cc6eaf09d457b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "acl-format": [
+            {
+              "common-acl": true,
+              "family": "ipv4",
+              "location": "0/7/CPU0",
+              "qualifier": [
+                "src-addr",
+                "dst-addr",
+                "src-port",
+                "dst-port",
+                "proto",
+                "tcp-flags",
+                "frag-bit"
+              ]
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-ncs6000-standard-fec": {
     "native_sha256": "7c74e6560feb0d0e6c38a87abb262113d81c672b8dd4cfb287edfe4ab948adc8",
@@ -1206,6 +1235,59 @@
               "name": "HundredGigE0/0/0/0"
             }
           ]
+        }
+      }
+    }
+  },
+  "iosxr-resources-full-scale": {
+    "native_sha256": "2ad03c36d894bba08b211ce94876484d18c4a46097532b5403748bc5d11ae53f",
+    "statements": 1,
+    "syntax_sha256": "9d806cd7255f50f1ba5a524f80e8abd66cfda34710b492fdfaf279d508a5678a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "lpm-mode": "full-scale",
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-resources-ipv6-common": {
+    "native_sha256": "546a9bf66e167ed2a4da52463027d24a4588cd52a5911ca1b4d1264c798f0575",
+    "statements": 1,
+    "syntax_sha256": "60e3d60872a0dd9900e80b3c4b1f4485c0b30e9e02aebff6aac0ff542c8eff0f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "acl-format": [
+            {
+              "common-acl": true,
+              "family": "ipv6",
+              "location": "0/7/CPU0",
+              "qualifier": [
+                "src-addr",
+                "src-port",
+                "dst-addr",
+                "next-hdr",
+                "tcp-flags",
+                "payload-length"
+              ]
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-resources-wide-entries-shortened": {
+    "native_sha256": "6a52b1c26491919ae93a0e3952046ed4d47fa2903dea2cf7360bf372392b029d",
+    "statements": 1,
+    "syntax_sha256": "602d4441ad2fd0eed56c3fb4f202989dc78b79e7187cb1be781c917583663585",
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "lpm-mode": "wide-entries shortened",
+          "profile": "iosxr"
         }
       }
     }

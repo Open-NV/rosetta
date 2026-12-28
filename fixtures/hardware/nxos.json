@@ -21,7 +21,7 @@
     "id": "nxos-n9k-tcam-egress-racl",
     "feature": "TCAM and hardware profiles",
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x.pdf#page=72",
-    "assumption": "Egress RACL region sizes depend on the ASIC and competing allocations. Changes can require a reload.",
+    "assumption": "Egress RACL region sizes depend on the ASIC and competing allocations. Changes can require a reload. Assume static, direct region commands. Reducing the egress RACL space can affect installed filters. Exclude NFE2 and dynamic TCAM.",
     "native": "hardware access-list tcam region e-racl 256",
     "scope": "Cisco Nexus 9300 supported fixed-system profile, NX-OS 10.7(x)",
     "verification": "Inspect the configured and active e-racl sizes before and after a lab reload. Confirm egress filter installation and counters."
@@ -147,7 +147,7 @@
     "id": "nxos-n9k-dual-host-scale",
     "feature": "Device resource behavior",
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ipv4-93x.pdf#page=21",
-    "assumption": "Check template eligibility, competing table allocations and reload requirements. Do not assume all SKUs share a limit.",
+    "assumption": "Check template eligibility, competing table allocations and reload requirements. Do not assume all SKUs share a limit. Check both IPv4 and IPv6 allocations. Exclude border gateways and verify save and reload requirements.",
     "native": "system routing template-dual-stack-host-scale",
     "scope": "Nexus 9000, NX-OS 10.7(x), eligible forwarding ASIC",
     "verification": "Check active forwarding mode after activation and measure concurrent IPv4 ARP and IPv6 ND occupancy against the SKU scale guide."
@@ -367,5 +367,77 @@
     "native": "poweroff module 3",
     "scope": "Cisco Nexus 7000, NX-OS global configuration, I/O module number 1 through 18",
     "verification": "Parse module poweroff intent offline. Do not infer that an installed module is expendable or that its dependent traffic is protected."
+  },
+  {
+    "id": "nxos-resources-egr-l2-qos",
+    "feature": "TCAM and hardware profiles",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x.pdf#page=72",
+    "assumption": "Each alternative reduces egress RACL allocation first. Assume four 256-entry egress slices. This QoS region is double wide. Static carving requires available slices. Dynamic TCAM and template-only systems are out of scope.",
+    "native": "hardware access-list tcam region e-racl 256\nhardware access-list tcam region egr-l2-qos 256",
+    "scope": "Nexus 9300 static egress TCAM with direct region commands and matching ACL/QoS hardware, NX-OS 10.7(x)",
+    "verification": "Record all active and configured regions. Check default and reserved entries, validate slice width and remaining ACL usage, then verify hardware programming after the required lab reload. Exercise both existing filters and the intended QoS policy."
+  },
+  {
+    "id": "nxos-resources-egr-l3-vlan-qos",
+    "feature": "TCAM and hardware profiles",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x.pdf#page=72",
+    "assumption": "Each alternative reduces egress RACL allocation first. Assume four 256-entry egress slices. This QoS region is double wide. Static carving requires available slices. Dynamic TCAM and template-only systems are out of scope.",
+    "native": "hardware access-list tcam region e-racl 256\nhardware access-list tcam region egr-l3-vlan-qos 256",
+    "scope": "Nexus 9300 static egress TCAM with direct region commands and matching ACL/QoS hardware, NX-OS 10.7(x)",
+    "verification": "Record all active and configured regions. Check default and reserved entries, validate slice width and remaining ACL usage, then verify hardware programming after the required lab reload. Exercise both existing filters and the intended QoS policy."
+  },
+  {
+    "id": "nxos-resources-e-qos-lite",
+    "feature": "TCAM and hardware profiles",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x.pdf#page=72",
+    "assumption": "Each alternative reduces egress RACL allocation first. Assume four 256-entry egress slices. Use a single slice for this lite region. Static carving requires available slices. Dynamic TCAM and template-only systems are out of scope.",
+    "native": "hardware access-list tcam region e-racl 256\nhardware access-list tcam region e-qos-lite 256",
+    "scope": "Nexus 9300 static egress TCAM with direct region commands and matching ACL/QoS hardware, NX-OS 10.7(x)",
+    "verification": "Record all active and configured regions. Check default and reserved entries, validate slice width and remaining ACL usage, then verify hardware programming after the required lab reload. Exercise both existing filters and the intended QoS policy."
+  },
+  {
+    "id": "nxos-resources-e-qos",
+    "feature": "TCAM and hardware profiles",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x.pdf#page=72",
+    "assumption": "Each alternative reduces egress RACL allocation first. Assume four 256-entry egress slices. This QoS region is double wide. Static carving requires available slices. Dynamic TCAM and template-only systems are out of scope.",
+    "native": "hardware access-list tcam region e-racl 256\nhardware access-list tcam region e-qos 256",
+    "scope": "Nexus 9300 static egress TCAM with direct region commands and matching ACL/QoS hardware, NX-OS 10.7(x)",
+    "verification": "Record all active and configured regions. Check default and reserved entries, validate slice width and remaining ACL usage, then verify hardware programming after the required lab reload. Exercise both existing filters and the intended QoS policy."
+  },
+  {
+    "id": "nxos-resources-e-ipv6-qos",
+    "feature": "TCAM and hardware profiles",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x.pdf#page=72",
+    "assumption": "Each alternative reduces egress RACL allocation first. Assume four 256-entry egress slices. This QoS region is double wide. Static carving requires available slices. Dynamic TCAM and template-only systems are out of scope.",
+    "native": "hardware access-list tcam region e-racl 256\nhardware access-list tcam region e-ipv6-qos 256",
+    "scope": "Nexus 9300 static egress TCAM with direct region commands and matching ACL/QoS hardware, NX-OS 10.7(x)",
+    "verification": "Record all active and configured regions. Check default and reserved entries, validate slice width and remaining ACL usage, then verify hardware programming after the required lab reload. Exercise both existing filters and the intended QoS policy."
+  },
+  {
+    "id": "nxos-resources-e-mac-qos",
+    "feature": "TCAM and hardware profiles",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x.pdf#page=72",
+    "assumption": "Each alternative reduces egress RACL allocation first. Assume four 256-entry egress slices. This QoS region is double wide. Static carving requires available slices. Dynamic TCAM and template-only systems are out of scope.",
+    "native": "hardware access-list tcam region e-racl 256\nhardware access-list tcam region e-mac-qos 256",
+    "scope": "Nexus 9300 static egress TCAM with direct region commands and matching ACL/QoS hardware, NX-OS 10.7(x)",
+    "verification": "Record all active and configured regions. Check default and reserved entries, validate slice width and remaining ACL usage, then verify hardware programming after the required lab reload. Exercise both existing filters and the intended QoS policy."
+  },
+  {
+    "id": "nxos-resources-lpm-heavy",
+    "feature": "Device resource behavior",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ipv4-93x.pdf#page=21",
+    "assumption": "Mode and hardware support vary by ASIC. This is a separate choice from dual-host scale. Verify the IPv4 and IPv6 split for the exact line card and release.",
+    "native": "system routing template-lpm-heavy",
+    "scope": "NX-OS 10.7(x) Nexus 9000 supporting this template, excluding 9200 for IPv4 LPM-heavy",
+    "verification": "Check mode eligibility, slot inventory, post-reload active profile and route, host and neighbor utilization in both families."
+  },
+  {
+    "id": "nxos-resources-internet-peering",
+    "feature": "Device resource behavior",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ipv4-93x.pdf#page=21",
+    "assumption": "Mode and hardware support vary by ASIC. This is a separate choice from dual-host scale. Verify the IPv4 and IPv6 split for the exact line card and release.",
+    "native": "system routing template-internet-peering",
+    "scope": "NX-OS 10.7(x) Nexus 9000 supporting this template, excluding 9200 for IPv4 LPM-heavy",
+    "verification": "Check mode eligibility, slot inventory, post-reload active profile and route, host and neighbor utilization in both families."
   }
 ]

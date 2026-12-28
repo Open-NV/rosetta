@@ -644,7 +644,14 @@
     "native_sha256": "e7a8bc3484dd087cf7bb33842b833612cf4e08d67e5f831199443be5fe346f0a",
     "statements": 1,
     "syntax_sha256": "b4c1c73f6a1dc758118da7f95e561622facdf797cc3926414c8ed4fec9b4a111",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "profile": "nxos",
+          "routing-template": "dual-stack-host-scale"
+        }
+      }
+    }
   },
   "nxos-n9k-entity-alerts": {
     "native_sha256": "cc0bc956a2266d7eafed649108f2fd4ff61198512a951f3fdfcbe82d96072018",
@@ -942,7 +949,19 @@
     "native_sha256": "cf1140eea9e0cbad1a004538b440e4789dad8ec07fa993911c4d39be02a4eb28",
     "statements": 1,
     "syntax_sha256": "c2513204643c61b640e2c7a7a56b687f0c7ccb3e41448459f6815df65f8dfac8",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "egress-region": [
+            {
+              "entries": 256,
+              "region": "e-racl"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
   },
   "nxos-n9k-vpc-domain-priority": {
     "native_sha256": "dfd13996acfabfff6e0c39038ad4b9603893590644e518d130b2a7e642227ca2",
@@ -1090,6 +1109,164 @@
               "poe"
             ]
           }
+        }
+      }
+    }
+  },
+  "nxos-resources-e-ipv6-qos": {
+    "native_sha256": "d53cf460e0a9ff49e1dfab398324614952b7d4c581f63eb420e9a69e8a1a85a4",
+    "statements": 2,
+    "syntax_sha256": "be87d214733273a67fc38880d464e24f088bc0f92038278bdaecaee4c2c67931",
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "egress-region": [
+            {
+              "entries": 256,
+              "region": "e-racl"
+            },
+            {
+              "entries": 256,
+              "region": "e-ipv6-qos"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-resources-e-mac-qos": {
+    "native_sha256": "7137f3c32e485064dd082d2bf0568d803af0a968e2b3c1be68d03f4a923db095",
+    "statements": 2,
+    "syntax_sha256": "aec8325bfbaa408e729fcdb263be84d8fe40e657d14a51f52d70be5a6d3dcf40",
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "egress-region": [
+            {
+              "entries": 256,
+              "region": "e-racl"
+            },
+            {
+              "entries": 256,
+              "region": "e-mac-qos"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-resources-e-qos": {
+    "native_sha256": "71c12b9518a730d4a0e520fb4bf8ec70ab68ee697f05baa19f8faa9b95225522",
+    "statements": 2,
+    "syntax_sha256": "7870d8298efe82fc75378cbb27aa4036363b82c6d2732f7e90b4507f33e10297",
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "egress-region": [
+            {
+              "entries": 256,
+              "region": "e-racl"
+            },
+            {
+              "entries": 256,
+              "region": "e-qos"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-resources-e-qos-lite": {
+    "native_sha256": "d1cf9f6339e261a761d3bab53dc37d8cef7f1e88db10cea9625ddfff4bf61389",
+    "statements": 2,
+    "syntax_sha256": "b4022a23b42d29b44f014040682bbf994b553846ac79e657e34bb4ffb78f313b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "egress-region": [
+            {
+              "entries": 256,
+              "region": "e-racl"
+            },
+            {
+              "entries": 256,
+              "region": "e-qos-lite"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-resources-egr-l2-qos": {
+    "native_sha256": "5ae335458c720b337294487f7585f39063ecb392b35940a0eb3e40aaa233c05a",
+    "statements": 2,
+    "syntax_sha256": "8919a9a9054d9c736f525e3d1a72fd223fdf8ce86e35c02eb1d997987b13cc65",
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "egress-region": [
+            {
+              "entries": 256,
+              "region": "e-racl"
+            },
+            {
+              "entries": 256,
+              "region": "egr-l2-qos"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-resources-egr-l3-vlan-qos": {
+    "native_sha256": "a54f2e5df2a81b5bdc72938d1006b9e7bb268bad07e12d5031c2051f71ef1e5c",
+    "statements": 2,
+    "syntax_sha256": "8580461776e6a119462e2447945321e54cc373105bf15ecb63c8b089310f23c2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "egress-region": [
+            {
+              "entries": 256,
+              "region": "e-racl"
+            },
+            {
+              "entries": 256,
+              "region": "egr-l3-vlan-qos"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-resources-internet-peering": {
+    "native_sha256": "4ddd93bf823dc6c49a34dde6f4e109172d3f2baf861914c751808ecacc14d648",
+    "statements": 1,
+    "syntax_sha256": "bab845ed2dc2a0b1a10e94d531a461a48860e86b5135f134adaf71a67d68cdb3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "profile": "nxos",
+          "routing-template": "internet-peering"
+        }
+      }
+    }
+  },
+  "nxos-resources-lpm-heavy": {
+    "native_sha256": "b9579d82d3d00af5247166d4895959b09f5c66694b413e08b25c68d81eb74498",
+    "statements": 1,
+    "syntax_sha256": "b6d8a13defc85a462c5f9171f229dc00f2a175049213e7c3ac30cd76244eaaf0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "profile": "nxos",
+          "routing-template": "lpm-heavy"
         }
       }
     }

@@ -170,7 +170,7 @@ Policy definition only. Verify weighted queueing prerequisites before any lab at
 
 **Device resource behavior** · Catalyst 3750 classic IOS with switch database management · [Reference](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-3750-series-switches/68461-high-cpu-utilization-cat3750.html)
 
-The routing template changes the division of hardware resources. Activation may require a restart on this platform.
+The routing template changes the division of hardware resources. Activation may require a restart on this platform. Confirm the installed feature set. Exclude LAN Base for routing profiles.
 
 **Verification required**  Compare active SDM template and route, host and MAC table capacities before and after a lab activation.
 
@@ -277,6 +277,54 @@ Paired synthetic election preferences in a single VSS domain. The local member d
 Paired synthetic election preferences in a single VSS domain. The local member differs on the two chassis. Domain conversion, links, dual-active detection and reload are separate operations.
 
 **Verification required**  Verify distinct switch numbers, shared domain and election preference on both chassis before a controlled lab drill.
+
+### ios-resources-default
+
+**TCAM and hardware profiles** · Catalyst 3750-X, IOS 15.0(2)SE with IP Services and matching stack membership · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swsdm.html)
+
+Choose one alternative per test. Use a routing-capable image. LAN Base must not select routing templates even where help displays them. Entries assigned to one table reduce capacity available to others.
+
+**Verification required**  Record active and preferred templates, then compare the allocated IPv4, IPv6, policy and MAC capacities on an isolated lab switch after reload. Check that every stack member accepts the choice.
+
+### ios-resources-vlan
+
+**TCAM and hardware profiles** · Catalyst 3750-X, IOS 15.0(2)SE with IP Services and matching stack membership · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swsdm.html)
+
+Choose one alternative per test. Use a routing-capable image. LAN Base must not select routing templates even where help displays them. Entries assigned to one table reduce capacity available to others.
+
+**Verification required**  Record active and preferred templates, then compare the allocated IPv4, IPv6, policy and MAC capacities on an isolated lab switch after reload. Check that every stack member accepts the choice.
+
+### ios-resources-dual-ipv4-and-ipv6-default
+
+**TCAM and hardware profiles** · Catalyst 3750-X, IOS 15.0(2)SE with IP Services and matching stack membership · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swsdm.html)
+
+Choose one alternative per test. Use a routing-capable image. LAN Base must not select routing templates even where help displays them. Entries assigned to one table reduce capacity available to others.
+
+**Verification required**  Record active and preferred templates, then compare the allocated IPv4, IPv6, policy and MAC capacities on an isolated lab switch after reload. Check that every stack member accepts the choice.
+
+### ios-resources-dual-ipv4-and-ipv6-routing
+
+**TCAM and hardware profiles** · Catalyst 3750-X, IOS 15.0(2)SE with IP Services and matching stack membership · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swsdm.html)
+
+Choose one alternative per test. Use a routing-capable image. LAN Base must not select routing templates even where help displays them. Entries assigned to one table reduce capacity available to others.
+
+**Verification required**  Record active and preferred templates, then compare the allocated IPv4, IPv6, policy and MAC capacities on an isolated lab switch after reload. Check that every stack member accepts the choice.
+
+### ios-resources-dual-ipv4-and-ipv6-vlan
+
+**TCAM and hardware profiles** · Catalyst 3750-X, IOS 15.0(2)SE with IP Services and matching stack membership · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swsdm.html)
+
+Choose one alternative per test. Use a routing-capable image. LAN Base must not select routing templates even where help displays them. Entries assigned to one table reduce capacity available to others.
+
+**Verification required**  Record active and preferred templates, then compare the allocated IPv4, IPv6, policy and MAC capacities on an isolated lab switch after reload. Check that every stack member accepts the choice.
+
+### ios-resources-indirect-ipv4-and-ipv6-routing
+
+**TCAM and hardware profiles** · Catalyst 3750-X, IOS 15.0(2)SE with IP Services and matching stack membership · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swsdm.html)
+
+Choose one alternative per test. Use a routing-capable image. LAN Base must not select routing templates even where help displays them. Entries assigned to one table reduce capacity available to others.
+
+**Verification required**  Record active and preferred templates, then compare the allocated IPv4, IPv6, policy and MAC capacities on an isolated lab switch after reload. Check that every stack member accepts the choice.
 
 ## [iosxe](../fixtures/hardware/iosxe.json)
 
@@ -420,7 +468,7 @@ Only select the core template on the listed SKUs. Verify activation and reload r
 
 **Device resource behavior** · NAT template capable Catalyst 9500, IOS XE 17.13.x · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-13/configuration_guide/sys_mgmt/b_1713_sys_mgmt_9500_cg.pdf#page=158)
 
-This is an alternative to the core template. Hardware allocation changes and activation may require a reload.
+This is an alternative to the core template. Hardware allocation changes and activation may require a reload. Check Network Advantage and the exact model. Exclude C9500X for this standard NAT template.
 
 **Verification required**  Confirm the active template and measure simultaneous translation, route and ACL use within the verified lab limits.
 
@@ -576,6 +624,14 @@ This synthetic boundary case exercises the documented upper per-interface SVL id
 
 **Verification required**  show stackwise-virtual link reports FortyGigabitEthernet1/1/1 as an SVL port. show stackwise-virtual dual-active-detection reports TenGigabitEthernet1/0/40 as DAD.
 
+### iosxe-resources-distribution
+
+**TCAM and hardware profiles** · Catalyst 9500 with IOS XE 17.13.x, excluding C9500X · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-13/configuration_guide/sys_mgmt/b_1713_sys_mgmt_9500_cg.pdf#page=158)
+
+Use a standard distribution profile only on a supported base or High Performance model. The Catalyst 9500X does not offer this standard template.
+
+**Verification required**  Verify preferred and active profiles separately and check post-reload FIB and ACL allocations against the actual model and licensed features.
+
 ## [iosxe_sdwan](../fixtures/hardware/iosxe_sdwan.json)
 
 ### iosxe-sdwan-c8200-system-identity
@@ -686,7 +742,7 @@ The named class is an existing test class. The policy is not attached. Queue sup
 
 **Device resource behavior** · QFP-equipped cEdge and compatible SD-WAN Manager CLI template · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html)
 
-Verify the percentage form and platform monitoring support. A monitoring threshold is distinct from tested forwarding capacity.
+Verify the percentage form and platform monitoring support. A monitoring threshold is distinct from tested forwarding capacity. Preserve the raw CLI token because the percent and packet-rate domains overlap.
 
 **Verification required**  Check device preview and installed alarm threshold, then compare utilization notifications with a bounded lab traffic ramp.
 
@@ -1386,6 +1442,22 @@ Two explicit members, each with its own MKA reference. The port-channel and poli
 
 **Verification required**  Compare the Manager preview and running settings. Inspect MKA state on both physical ports, confirm protected traffic and verify handling of loss, reordering and restoration without collecting keys.
 
+### iosxe-sdwan-resources-qfp-75
+
+**Device resource behavior** · Catalyst SD-WAN QFP-equipped cEdge, qualified global command reference from IOS XE 17.2.1v · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html)
+
+The qualified CLI example uses a percentage. Preserve the raw token and confirm units on the release because the documented numeric domains overlap.
+
+**Verification required**  Compare Manager preview, running configuration, effective unit and alert behavior under a bounded device workload. This is an alarm setting only.
+
+### iosxe-sdwan-resources-qfp-60535
+
+**Device resource behavior** · Catalyst SD-WAN QFP-equipped cEdge, qualified global command reference from IOS XE 17.2.1v · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html)
+
+The qualified CLI example uses a packet rate. Do not normalize this value to a percentage.
+
+**Verification required**  Compare Manager preview, running configuration, effective unit and alert behavior under a bounded device workload. This is an alarm setting only.
+
 ## [nxos](../fixtures/hardware/nxos.json)
 
 ### nxos-n9k-pfc-on
@@ -1408,7 +1480,7 @@ The parent port and optic must support the selected lane map. Exact breakout for
 
 **TCAM and hardware profiles** · Cisco Nexus 9300 supported fixed-system profile, NX-OS 10.7(x) · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x.pdf#page=72)
 
-Egress RACL region sizes depend on the ASIC and competing allocations. Changes can require a reload.
+Egress RACL region sizes depend on the ASIC and competing allocations. Changes can require a reload. Assume static, direct region commands. Reducing the egress RACL space can affect installed filters. Exclude NFE2 and dynamic TCAM.
 
 **Verification required**  Inspect the configured and active e-racl sizes before and after a lab reload. Confirm egress filter installation and counters.
 
@@ -1520,7 +1592,7 @@ Existing SNMP destination and access policy are prerequisites. Entity notificati
 
 **Device resource behavior** · Nexus 9000, NX-OS 10.7(x), eligible forwarding ASIC · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ipv4-93x.pdf#page=21)
 
-Check template eligibility, competing table allocations and reload requirements. Do not assume all SKUs share a limit.
+Check template eligibility, competing table allocations and reload requirements. Do not assume all SKUs share a limit. Check both IPv4 and IPv6 allocations. Exclude border gateways and verify save and reload requirements.
 
 **Verification required**  Check active forwarding mode after activation and measure concurrent IPv4 ARP and IPv6 ND occupancy against the SKU scale guide.
 
@@ -1715,6 +1787,70 @@ Synthetic negated form for parser polarity coverage. No resulting default mode i
 Synthetic offline grammar sample only. Powering off a populated module can interrupt service. Module 3 is a synthetic slot within the documented module-number range.
 
 **Verification required**  Parse module poweroff intent offline. Do not infer that an installed module is expendable or that its dependent traffic is protected.
+
+### nxos-resources-egr-l2-qos
+
+**TCAM and hardware profiles** · Nexus 9300 static egress TCAM with direct region commands and matching ACL/QoS hardware, NX-OS 10.7(x) · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x.pdf#page=72)
+
+Each alternative reduces egress RACL allocation first. Assume four 256-entry egress slices. This QoS region is double wide. Static carving requires available slices. Dynamic TCAM and template-only systems are out of scope.
+
+**Verification required**  Record all active and configured regions. Check default and reserved entries, validate slice width and remaining ACL usage, then verify hardware programming after the required lab reload. Exercise both existing filters and the intended QoS policy.
+
+### nxos-resources-egr-l3-vlan-qos
+
+**TCAM and hardware profiles** · Nexus 9300 static egress TCAM with direct region commands and matching ACL/QoS hardware, NX-OS 10.7(x) · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x.pdf#page=72)
+
+Each alternative reduces egress RACL allocation first. Assume four 256-entry egress slices. This QoS region is double wide. Static carving requires available slices. Dynamic TCAM and template-only systems are out of scope.
+
+**Verification required**  Record all active and configured regions. Check default and reserved entries, validate slice width and remaining ACL usage, then verify hardware programming after the required lab reload. Exercise both existing filters and the intended QoS policy.
+
+### nxos-resources-e-qos-lite
+
+**TCAM and hardware profiles** · Nexus 9300 static egress TCAM with direct region commands and matching ACL/QoS hardware, NX-OS 10.7(x) · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x.pdf#page=72)
+
+Each alternative reduces egress RACL allocation first. Assume four 256-entry egress slices. Use a single slice for this lite region. Static carving requires available slices. Dynamic TCAM and template-only systems are out of scope.
+
+**Verification required**  Record all active and configured regions. Check default and reserved entries, validate slice width and remaining ACL usage, then verify hardware programming after the required lab reload. Exercise both existing filters and the intended QoS policy.
+
+### nxos-resources-e-qos
+
+**TCAM and hardware profiles** · Nexus 9300 static egress TCAM with direct region commands and matching ACL/QoS hardware, NX-OS 10.7(x) · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x.pdf#page=72)
+
+Each alternative reduces egress RACL allocation first. Assume four 256-entry egress slices. This QoS region is double wide. Static carving requires available slices. Dynamic TCAM and template-only systems are out of scope.
+
+**Verification required**  Record all active and configured regions. Check default and reserved entries, validate slice width and remaining ACL usage, then verify hardware programming after the required lab reload. Exercise both existing filters and the intended QoS policy.
+
+### nxos-resources-e-ipv6-qos
+
+**TCAM and hardware profiles** · Nexus 9300 static egress TCAM with direct region commands and matching ACL/QoS hardware, NX-OS 10.7(x) · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x.pdf#page=72)
+
+Each alternative reduces egress RACL allocation first. Assume four 256-entry egress slices. This QoS region is double wide. Static carving requires available slices. Dynamic TCAM and template-only systems are out of scope.
+
+**Verification required**  Record all active and configured regions. Check default and reserved entries, validate slice width and remaining ACL usage, then verify hardware programming after the required lab reload. Exercise both existing filters and the intended QoS policy.
+
+### nxos-resources-e-mac-qos
+
+**TCAM and hardware profiles** · Nexus 9300 static egress TCAM with direct region commands and matching ACL/QoS hardware, NX-OS 10.7(x) · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x.pdf#page=72)
+
+Each alternative reduces egress RACL allocation first. Assume four 256-entry egress slices. This QoS region is double wide. Static carving requires available slices. Dynamic TCAM and template-only systems are out of scope.
+
+**Verification required**  Record all active and configured regions. Check default and reserved entries, validate slice width and remaining ACL usage, then verify hardware programming after the required lab reload. Exercise both existing filters and the intended QoS policy.
+
+### nxos-resources-lpm-heavy
+
+**Device resource behavior** · NX-OS 10.7(x) Nexus 9000 supporting this template, excluding 9200 for IPv4 LPM-heavy · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ipv4-93x.pdf#page=21)
+
+Mode and hardware support vary by ASIC. This is a separate choice from dual-host scale. Verify the IPv4 and IPv6 split for the exact line card and release.
+
+**Verification required**  Check mode eligibility, slot inventory, post-reload active profile and route, host and neighbor utilization in both families.
+
+### nxos-resources-internet-peering
+
+**Device resource behavior** · NX-OS 10.7(x) Nexus 9000 supporting this template, excluding 9200 for IPv4 LPM-heavy · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ipv4-93x.pdf#page=21)
+
+Mode and hardware support vary by ASIC. This is a separate choice from dual-host scale. Verify the IPv4 and IPv6 split for the exact line card and release.
+
+**Verification required**  Check mode eligibility, slot inventory, post-reload active profile and route, host and neighbor utilization in both families.
 
 ## [iosxr](../fixtures/hardware/iosxr.json)
 
@@ -2037,6 +2173,30 @@ Synthetic directly connected LDP router IDs, reciprocal ICCP peers, matching sys
 Synthetic directly connected LDP router IDs, reciprocal ICCP peers, matching system and bundle MACs, distinct nodes and one active Ethernet member per attachment point. The dual-homed partner and traffic tests are external.
 
 **Verification required**  Compare peer LDP sessions and group state, then check DHD partner identity, selected links, packet loss on isolation and recovery.
+
+### iosxr-resources-wide-entries-shortened
+
+**Device resource behavior** · Cisco 8000 IOS XR 24.1.1 or later on eligible hardware · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/m-cisco-express-forwarding-commands.pdf#page=25)
+
+One 8000-family LPM profile per device. Verify release and hardware support and account for competing packet classification resources. Do not assume support on the 8010.
+
+**Verification required**  Review the pre-change FIB distribution and available ACL resources. After the lab reload verify effective mode, IPv4 and IPv6 prefix lengths, installed entries and classifier behavior.
+
+### iosxr-resources-full-scale
+
+**Device resource behavior** · Cisco 8700 K100 fixed platform, supported IOS XR 25.2.1 release or later · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/m-cisco-express-forwarding-commands.pdf#page=25)
+
+One 8000-family LPM profile per device. Verify release and hardware support and account for competing packet classification resources. Do not assume support on the 8010.
+
+**Verification required**  Review the pre-change FIB distribution and available ACL resources. After the lab reload verify effective mode, IPv4 and IPv6 prefix lengths, installed entries and classifier behavior.
+
+### iosxr-resources-ipv6-common
+
+**TCAM and hardware profiles** · NCS 5500 IOS XR with a compatible ingress user-defined ACL key on the selected line card · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/ip-addresses/b-ip-addresses-cr-ncs5500/access-list-commands.html)
+
+The selected qualifier order follows the IPv6 common ACL example. Physical line-card location is synthetic. Avoid mixing this NCS profile with Cisco 8000 route-scale controls.
+
+**Verification required**  Confirm location and reload requirements. Verify the active key and each programmed classifier after activation. Exercise allowed and denied IPv6 traffic in the intended direction.
 
 ## [eos](../fixtures/hardware/eos.json)
 
@@ -2399,6 +2559,22 @@ Independent IPv4 heartbeat subnet. A synthetic 300-second MLAG holdoff, 320-seco
 Independent IPv4 heartbeat subnet. A synthetic 300-second MLAG holdoff, 320-second non-MLAG holdoff and LACP standby mode need platform verification. The peer trunk explicitly carries the service VLANs and the isolated SVI.
 
 **Verification required**  Verify reciprocal control and heartbeat reachability, active LACP negotiation, VLAN isolation, dual-primary behavior and recovery after a supervised reload with test traffic.
+
+### eos-resources-ifp-0
+
+**TCAM and hardware profiles** · EOS on supported Strata-based 7050X hardware with matching slice inventory · [Reference](https://www.arista.com/en/um-eos/eos-system-event-logging)
+
+This affects notification behavior only. Zero suppresses warnings and lower severity for this slice. Use separate monitoring during the lab check.
+
+**Verification required**  Compare configured thresholds and per-slice warning delivery before and after the test. Confirm other slices continue to report. Restore alerting after the test.
+
+### eos-resources-efp-95
+
+**TCAM and hardware profiles** · EOS on supported Strata-based 7050X hardware with matching slice inventory · [Reference](https://www.arista.com/en/um-eos/eos-system-event-logging)
+
+This affects notification behavior only. The threshold is synthetic and assumes a supported slice on this Strata ASIC.
+
+**Verification required**  Compare configured thresholds and per-slice warning delivery before and after the test. Confirm other slices continue to report. Restore alerting after the test.
 
 ## [sonic](../fixtures/hardware/sonic.json)
 

@@ -110,7 +110,10 @@ def test_config_runner_dispatches_exact_phase_without_weakening_defaults():
     shell = (LAB / "run-container.sh").read_text(encoding="utf-8")
     exp = RUNNER.read_text(encoding="utf-8")
     python_runner = (LAB / "run-container.py").read_text(encoding="utf-8")
-    assert "fabric|edge-services|mgmt|nat64|cgnat|filter|ipsec|bgppolicy|monitoring)" in shell
+    assert (
+        "fabric|edge-services|mgmt|nat64|cgnat|filter|ipsec|bgppolicy|monitoring|conntrack)"
+        in shell
+    )
     assert "edge-services" in exp and "ROSETTA_[string toupper $phase]_READBACK_START" in exp
     assert '"edge-services"' in python_runner
     assert "edge-services/candidate.set" in python_runner

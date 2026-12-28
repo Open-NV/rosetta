@@ -81,7 +81,7 @@ def test_launcher_dispatch_is_offline_config_readback_only():
     wrapper = (LAB / "run-vyos-config.exp").read_text()
     sanitizer = SANITIZE.read_text()
     assert "monitoring)" in run
-    assert "|monitoring)" in container
+    assert "|monitoring|conntrack)" in container
     assert "bgppolicy monitoring" in wrapper
     assert '"monitoring": {' in sanitizer
     assert "show configuration commands" in wrapper

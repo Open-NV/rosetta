@@ -154,7 +154,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Policy-based routing | P | — | [Path](../schema/search.md#match-nxos-policy-based-routing) | [Vector 4](../../fixtures/typed/nxos.json#L3549) · [Strict 2](../../fixtures/research/nxos.json#L885) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-ecmp-and-hashing) | [Strict 2](../../fixtures/research/nxos.json#L899) · [Inspect 2](../../fixtures/research/nxos.json#L983) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | P | — | [Path](../schema/search.md#match-nxos-bfd) | [Strict 2](../../fixtures/research/nxos.json#L906) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles and protocol binding |
-| RIP and RIPng | P | [documented 384](#source-384) · [caveat 783](#source-783) | — | [Strict 13](../../fixtures/research/nxos.json#L913) | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offset and timers |
+| RIP and RIPng | P | [documented 384](#source-384) · [caveat 783](#source-783) · [caveat 807](#source-807) | — | [Strict 15](../../fixtures/research/nxos.json#L913) | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offset and timers |
 | EIGRP | V | — | [Path](../schema/search.md#match-nxos-eigrp) | [Strict 4](../../fixtures/research/nxos.json#L927) | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | V | [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-ospfv2) | [Vector 3](../../fixtures/typed/nxos.json#L793) · [Strict 1](../../fixtures/research/nxos.json#L45) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | V | [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-ospfv3) | [Vector 5](../../fixtures/typed/nxos.json#L688) · [Strict 7](../../fixtures/research/nxos.json#L941) | IPv4 and IPv6 families, instances, areas, link cost, network type, timers, priority, inheritance, passive, MTU, BFD and IPsec authentication |
@@ -264,7 +264,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Shaping and scheduling | P | — | [Path](../schema/search.md#match-nxos-shaping-and-scheduling) | [Strict 1](../../fixtures/research/nxos.json#L675) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
 | Buffers and WRED | H | — | — | [Strict 7](../../fixtures/research/nxos.json#L689) · [Plan 1](../../fixtures/hardware/nxos.json#L30) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
 | Lossless Ethernet | H | — | — | [Inspect 1](../../fixtures/research/nxos.json#L682) · [Plan 2](../../fixtures/hardware/nxos.json#L3) | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
-| TCAM and hardware profiles | H | — | — | [Plan 1](../../fixtures/hardware/nxos.json#L21) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
+| TCAM and hardware profiles | H | [caveat 810](#source-810) | — | [Plan 7](../../fixtures/hardware/nxos.json#L21) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 
 ## SD-WAN
 
@@ -309,7 +309,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Device resource behavior | H | — | — | [Plan 1](../../fixtures/hardware/nxos.json#L147) | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
+| Device resource behavior | H | [caveat 811](#source-811) | — | [Plan 3](../../fixtures/hardware/nxos.json#L147) | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
 | Failure and upgrade behavior | P | — | — | [Inspect 1](../../fixtures/research/nxos.json#L1473) | Boot order, concurrent management, failover, restart, rollback and route convergence |
 
 ## Services
@@ -465,3 +465,21 @@ This NAT implementation is limited to IPv4 unicast. It cannot be used to infer N
 **caveat** · [Nexus 9000 NX-OS 10.5(x) interfaces guide](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-105x.pdf#page=407)
 
 The NAT chapter limits translation to IPv4 unicast. Scope any exclusion to this implementation. The 9300v lab does not qualify hardware NAT.
+
+### Source 807
+
+**caveat** · [Nexus 9000 NX-OS 10.7(x) Layer 3 subinterfaces](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_layer_3_interfaces_9x.html)
+
+The Ethernet subinterface guide distinguishes unit and VLAN ranges. Check the RIP instance, supported hardware and release, reciprocal filters and withdrawal over the actual tagged link.
+
+### Source 810
+
+**caveat** · [Nexus 9000 10.7(x) static egress](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ip-acls.html)
+
+Account for width, supervisor and other allocations. Dynamic TCAM and template-only ASICs need separate qualification. No simulator allocation proof.
+
+### Source 811
+
+**caveat** · [Nexus 9000 10.7(x) host scale](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ipv4-93x.pdf#page=21)
+
+Check ASIC and slot eligibility, IPv4 and IPv6 capacity and required reload. Exclude dual-stack host scale on border gateways.

@@ -2063,5 +2063,19 @@
     "source": "https://www.arista.com/en/um-eos/eos-ingress-and-egress-per-port-for-ipv4-and-ipv6-counters",
     "assumption": "EOS 4.37.1F on DCS-7280SR, DCS-7280CR, or DCS-7500-R. Explicitly enables both routed Layer 3 directions. The EOS guide states DCS-7300X, DCS-7250X, DCS-7050X, and DCS-7060X collect routed IP counters by default, while the configured layer3 form is supported only on the 7280SR/CR and 7500-R families.",
     "native": "hardware counter feature ip in layer3\nhardware counter feature ip out layer3"
+  },
+  {
+    "id": "eos-rip-extranet-host",
+    "feature": "rip-and-ripng",
+    "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+    "assumption": "Synthetic partner configuration combining global policy, a single routed Ethernet handoff and one loopback host. The global filter trial used different timers and prefixes. Check the actual EOS release, host advertisement, implicit deny, VLAN support and withdrawal with a peer.",
+    "native": "ip routing\ninterface Ethernet1\n no switchport\n ip address 192.0.2.2/30\n no shutdown\ninterface Loopback101\n ip address 203.0.113.1/32\n no shutdown\nip prefix-list EOS-RIP-G-IN seq 10 permit 198.51.100.0/24\nroute-map EOS-RIP-G-IN permit 10\n match ip address prefix-list EOS-RIP-G-IN\nip prefix-list EOS-RIP-G-OUT seq 10 permit 203.0.113.1/32\nroute-map EOS-RIP-G-OUT permit 10\n match ip address prefix-list EOS-RIP-G-OUT\nrouter rip\n network 192.0.2.0/30\n network 203.0.113.1/32\n timers 30 180 120\n distribute-list in route-map EOS-RIP-G-IN\n distribute-list out route-map EOS-RIP-G-OUT\n no shutdown\n"
+  },
+  {
+    "id": "eos-rip-extranet-host-tagged",
+    "feature": "rip-and-ripng",
+    "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+    "assumption": "Synthetic partner configuration combining global policy, a single routed Ethernet handoff and one loopback host. The global filter trial used different timers and prefixes. Check the actual EOS release, host advertisement, implicit deny, VLAN support and withdrawal with a peer.",
+    "native": "ip routing\ninterface Ethernet1\n no switchport\n no shutdown\ninterface Ethernet1.310\n encapsulation dot1q vlan 217\n ip address 192.0.2.2/30\n no shutdown\ninterface Loopback101\n ip address 203.0.113.1/32\n no shutdown\nip prefix-list EOS-RIP-G-IN seq 10 permit 198.51.100.0/24\nroute-map EOS-RIP-G-IN permit 10\n match ip address prefix-list EOS-RIP-G-IN\nip prefix-list EOS-RIP-G-OUT seq 10 permit 203.0.113.1/32\nroute-map EOS-RIP-G-OUT permit 10\n match ip address prefix-list EOS-RIP-G-OUT\nrouter rip\n network 192.0.2.0/30\n network 203.0.113.1/32\n timers 30 180 120\n distribute-list in route-map EOS-RIP-G-IN\n distribute-list out route-map EOS-RIP-G-OUT\n no shutdown\n"
   }
 ]

@@ -2594,3 +2594,11 @@ vyos-monitoring-frr-routing|Counters and thresholds
 vyos-monitoring-events|Event automation
 vyos-monitoring-tenant|Telemetry
 vyos-monitoring-vpp-stats|VyOS VPP
+nxos-rip-ethernet-extranet-tagged-left|RIP and RIPng
+nxos-rip-ethernet-extranet-tagged-right|RIP and RIPng
+eos-rip-extranet-host|RIP and RIPng
+eos-rip-extranet-host-tagged|RIP and RIPng
+vyos-conntrack-sizing-limits|Device resource behavior
+vyos-conntrack-sizing-hash-only|Device resource behavior
+vyos-conntrack-sizing-expected|Device resource behavior
+vyos-conntrack-sizing-table-only|Device resource behavior

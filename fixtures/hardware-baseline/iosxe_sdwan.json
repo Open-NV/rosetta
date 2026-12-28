@@ -1818,7 +1818,14 @@
     "native_sha256": "dc4533e6abd047b387b06489afe45b964befa5f36453f0c995c1212d05f173db",
     "statements": 1,
     "syntax_sha256": "ae12ca011c4ae773013286cd0aca6ffdc34c0930bd0920d47a4920439c1dfe4b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "profile": "iosxe_sdwan",
+          "qfp-monitor-load": 80
+        }
+      }
+    }
   },
   "iosxe-sdwan-qos-control": {
     "native_sha256": "fe35743b6ad0b992f2648174fe0374a08fb31ca738a1fb4cace030e02ac404ad",
@@ -1855,6 +1862,32 @@
             }
           ],
           "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-resources-qfp-60535": {
+    "native_sha256": "53cfb5ec58569a8d7e17ec984b853d593aee54f6d87a6b400b2c952c7bda020d",
+    "statements": 1,
+    "syntax_sha256": "907471175478ae307f9a0afe25f5fea1c716d47ecedc9599eb78f99685e272c8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "profile": "iosxe_sdwan",
+          "qfp-monitor-load": 60535
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-resources-qfp-75": {
+    "native_sha256": "a0dccc26bd107d263aeb4e4f8dc57e43411bb94755443f02cbf20f292998d5f9",
+    "statements": 1,
+    "syntax_sha256": "b7cdc34e3b739c0b96caa4348653d6b742eab9da38cb081c1eff280bc21185d2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "profile": "iosxe_sdwan",
+          "qfp-monitor-load": 75
         }
       }
     }

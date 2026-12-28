@@ -7216,6 +7216,240 @@
       }
     }
   },
+  "eos-rip-extranet-host": {
+    "native_sha256": "ca488cb6ba7e17ef2855fd3b6145ad489425ffdcd3dfa02c0b61be006811b2eb",
+    "statements": 21,
+    "syntax_sha256": "d649df953ad833b3f494615233d327961582ca4bb469cc1cd324fc039f6e27bb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/30"
+                ],
+                "enabled": true,
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/32"
+                ],
+                "enabled": true,
+                "name": "Loopback101"
+              },
+              "name": "Loopback101"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "eos",
+          "rip-process": [
+            {
+              "deletion-time": 120,
+              "distribute-route-map-in": "EOS-RIP-G-IN",
+              "distribute-route-map-out": "EOS-RIP-G-OUT",
+              "enabled": true,
+              "expiration-time": 180,
+              "family": "ipv4",
+              "id": "default",
+              "rip-network": [
+                {
+                  "address": "192.0.2.0/30"
+                },
+                {
+                  "address": "203.0.113.1/32"
+                }
+              ],
+              "syntax": "eos",
+              "update-interval": 30,
+              "vrf": "default"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "EOS-RIP-G-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "EOS-RIP-G-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.1/32",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "EOS-RIP-G-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "EOS-RIP-G-IN",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "name": "EOS-RIP-G-OUT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "EOS-RIP-G-OUT",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  "eos-rip-extranet-host-tagged": {
+    "native_sha256": "622d4432e7109ec583cb1200efbccbcc5e7e9455d531f9c23b7d2d7ec6f50930",
+    "statements": 24,
+    "syntax_sha256": "4e8032abd82a6cf497a336504f4300cd65aafb7a02a9f9d6606864ff15f0e235",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/30"
+                ],
+                "dot1q": {
+                  "outer-id": 217
+                },
+                "enabled": true,
+                "name": "Ethernet1.310"
+              },
+              "name": "Ethernet1.310"
+            },
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/32"
+                ],
+                "enabled": true,
+                "name": "Loopback101"
+              },
+              "name": "Loopback101"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "eos",
+          "rip-process": [
+            {
+              "deletion-time": 120,
+              "distribute-route-map-in": "EOS-RIP-G-IN",
+              "distribute-route-map-out": "EOS-RIP-G-OUT",
+              "enabled": true,
+              "expiration-time": 180,
+              "family": "ipv4",
+              "id": "default",
+              "rip-network": [
+                {
+                  "address": "192.0.2.0/30"
+                },
+                {
+                  "address": "203.0.113.1/32"
+                }
+              ],
+              "syntax": "eos",
+              "update-interval": 30,
+              "vrf": "default"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "EOS-RIP-G-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "EOS-RIP-G-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.1/32",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "EOS-RIP-G-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "EOS-RIP-G-IN",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "name": "EOS-RIP-G-OUT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "EOS-RIP-G-OUT",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
   "eos-rip-global-directional-maps": {
     "native_sha256": "bfa64a9410ea230ed90d0bacd77ac0273d5704dfa65f5e5b29f99ecaaa7fafe3",
     "statements": 14,

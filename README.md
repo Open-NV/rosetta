@@ -47,7 +47,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [VPN route target check](docs/vpn-pair.md) compares explicit export and import directions, including one-way partner agreements. [VyOS VPN policy](docs/vyos-vpn.md) covers its VRF-specific settings.
 - [Ethernet pair checks](docs/ethernet-controls.md#compare-two-handoff-configurations) compare the configured rate, duplex, negotiation, FEC and pause directions at opposite ends.
 - [RIPv2 lab results](lab/eos/rip/README.md#observed-filter-behavior-on-ceosarm-lab-4358m) flag a cEOS interface-filter mismatch. The [VyOS passive port trial](lab/vyos/rip_guard/) checked local imports before and after adding explicit filters.
-- [Partner route checks](docs/ethernet-wan.md#checking-an-extranet-agreement) compare both sides of a RIPv2 extranet against an independent exchange agreement. Examples cover [IOS with autonomous XE](fixtures/devices/extranet/), [IOS with IOS XR](docs/examples/extranet-xr/) [two Nexus switches](docs/examples/extranet-nxos/) and autonomous XE with VyOS on [untagged](docs/examples/extranet-vyos/) or [single-tagged Ethernet](docs/examples/extranet-vyos-tagged/).
+- [Partner route checks](docs/ethernet-wan.md#checking-an-extranet-agreement) compare both sides of a RIPv2 extranet against an independent exchange agreement. Examples cover [IOS with autonomous XE](fixtures/devices/extranet/), [IOS with IOS XR](docs/examples/extranet-xr/), [two Nexus switches](docs/examples/extranet-nxos/), [IOS with EOS](docs/examples/extranet-eos/) and autonomous XE with VyOS on [untagged](docs/examples/extranet-vyos/) or [single-tagged Ethernet](docs/examples/extranet-vyos-tagged/).
 - [Managed XE application visibility](docs/sdwan-coverage.md) covers Cloud OnRamp telemetry and documented limits.
 - [SONiC distribution scope](docs/sonic-coverage.md) distinguishes community CONFIG_DB from vendor MAC ACLs and [Dell DHCP snooping and PTP examples](docs/sonic-distribution.md).
 - [Cisco TrustSec](docs/trustsec-adapter.md) covers manual Ethernet security group tags and selected monitoring settings.
@@ -106,6 +106,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [EOS spanning tree](docs/eos-spanning-tree.md) covers MST priorities, port types and BPDU Guard.
 - [IOS XR Ethernet bundles](docs/xr-bundles.md) and [VyOS bonding](docs/vyos-bonds.md) cover member links and thresholds.
 - [NX-OS management routes](docs/nxos-vrf-routes.md) covers IPv4 next hops inside the management VRF.
+- [Hardware profiles and capacity alerts](docs/resource-controls.md) cover SDM, egress TCAM budgets, XR classifier keys, routing scale, EOS slice alerts, QFP loads and VyOS connection limits.
 - [EOS switch hardware](docs/eos-chassis.md) covers redundancy and CPU mirroring.
 - [SONiC mirror sessions](docs/sonic-mirror.md) describes the supported CONFIG_DB fields and outstanding hardware checks.
 - [QoS](docs/qos.md) covers classification, policy actions, trust, shaping and attachments.
@@ -168,6 +169,17 @@ make explorer
 ```
 
 The [offline regression workflow](.github/workflows/ci.yml) runs the suite and installed-wheel checks on Python 3.11, 3.12 and 3.13. It accepts pushes, pull requests and a manual **Run workflow** request from the Actions tab. It uses synthetic consoles and saved evidence, with no guest image downloads or device access.
+
+The [installed-wheel replay](tools/test_wheel.py) checks every primary example and compares all research and hardware inputs against the checked-in baselines. It reports primary cases separately. The remaining total is split between typed round trips, IOS XR sessions with explicit commit boundaries and native-only examples. Native-only means the source text and syntax fingerprint can be reproduced while translation is still open.
+
+To repeat the package check, install the built wheel in a fresh environment and run the script with that environment’s Python from the checkout. The script changes to an empty temporary directory and refuses an editable source import.
+
+```sh
+python -m build --wheel
+python -m venv .lab-cache/wheel-venv
+.lab-cache/wheel-venv/bin/python -m pip install dist/*.whl
+.lab-cache/wheel-venv/bin/python -I tools/test_wheel.py
+```
 
 Open `inventory/explorer.html` in your browser. This local report works offline. Filter by platform, lab requirement or evidence, then open a row to review configurations, assumptions and sources. Run `make explorer` again after updating cases.
 

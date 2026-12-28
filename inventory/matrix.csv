@@ -172,7 +172,7 @@ ios,QoS,Policing,P,,,,ios-qos-police,,,
 ios,QoS,Shaping and scheduling,P,,,,ios-qos-shape,,,ios-3750x-egress-queue-shape
 ios,QoS,Buffers and WRED,H,,,,ios-qos-wred-default ios-qos-wred-dscp ios-qos-wred-precedence,,,ios-egress-dscp-wred
 ios,QoS,Lossless Ethernet,?,,,,,,,
-ios,QoS,TCAM and hardware profiles,H,,,,,,,ios-3750x-sdm-access-profile
+ios,QoS,TCAM and hardware profiles,H,Catalyst 3750-X IOS 15.0(2)SE (caveat),808,,,,,ios-3750x-sdm-access-profile ios-resources-default ios-resources-dual-ipv4-and-ipv6-default ios-resources-dual-ipv4-and-ipv6-routing ios-resources-dual-ipv4-and-ipv6-vlan ios-resources-indirect-ipv4-and-ipv6-routing ios-resources-vlan
 ios,SD-WAN,Mode and onboarding,-,,,,,,,
 ios,SD-WAN,Controller connections,-,,,,,,,
 ios,SD-WAN,Transport VPN,-,,,,,,,
@@ -196,7 +196,7 @@ ios,Platform,SONiC persistence,-,,,,,,,
 ios,Platform,SONiC ASIC namespaces,-,,,,,,,
 ios,Platform,VyOS configuration tree,-,,,,,,,
 ios,Platform,VyOS VPP,-,,,,,,,
-ios,Scale,Device resource behavior,H,,,,,,,ios-c3750-routing-sdm
+ios,Scale,Device resource behavior,H,Catalyst 3750-X IOS 15.0(2)SE (caveat),808,,,,,ios-c3750-routing-sdm
 ios,Scale,Failure and upgrade behavior,P,,,,ios-persistent-config-archive,,,
 ios,Services,Voice and SIP,P,,,voice-peer-751 voice-peer-752 voice-peer-753,ios-sip-target-voip,,,
 ios,Services,Application hosting,?,,,,,,,
@@ -297,7 +297,7 @@ iosxe,IP,FHRP VRRP,V,,,vrrp-1 vrrp-255,iosxe-vrrp-v2-timer-priority iosxe-vrrpv3
 iosxe,IP,FHRP GLBP,P,,,glbp-host-dependent glbp-round-robin glbp-weighted,iosxe-glbp-host-dependent iosxe-glbp-weighted-forwarder-track,,,
 iosxe,IP,Anycast gateway,P,,,,iosxe-evpn-bdi-dual-stack iosxe-evpn-distributed-anycast-gateway,,,
 iosxe,IP,NAT44,T,CML Catalyst 8000V (vendor-pass),12,,iosxe-nat-overload iosxe-nat44-host-only iosxe-nat44-pool-pat iosxe-nat44-static-two-ports,,,
-iosxe,IP,NAT64 and NPTv6,P,Autonomous IOS XE 17.x stateful NAT64 (caveat) / Catalyst 8000V 17.18.5 NAT64 trial 1 (local-readback) / Catalyst 8000V 17.18.5 NAT64 trial 1 (local-mismatch) / Catalyst 8000V 17.18.5 NAT64 trial 1 (local-rejection),793 802 803 804,,iosxe-17-nat64-dynamic-pat iosxe-17-nat64-static-v6v4 iosxe-17-nat64-vrf-aware-pat iosxe-nat64-ethernet-translation iosxe-nat64-ethernet-vrf-tagged iosxe-nat64-synthesis-32 iosxe-nat64-synthesis-40 iosxe-nat64-synthesis-48 iosxe-nat64-synthesis-56 iosxe-nat64-synthesis-64 iosxe-nat64-synthesis-96,,iosxe-nat64-prefix,
+iosxe,IP,NAT64 and NPTv6,P,Autonomous IOS XE 17.x stateful NAT64 (caveat) / Catalyst 8000V 17.18.5 NAT64 trial 1 (local-readback) / Catalyst 8000V 17.18.5 NAT64 trial 1 (local-mismatch) / Catalyst 8000V 17.18.5 NAT64 trial 1 (local-rejection) / Catalyst 8000V 17.18.5 NAT64 trial 2 (local-incomplete),793 802 803 804 816,,iosxe-17-nat64-dynamic-pat iosxe-17-nat64-static-v6v4 iosxe-17-nat64-vrf-aware-pat iosxe-nat64-ethernet-translation iosxe-nat64-ethernet-vrf-tagged iosxe-nat64-synthesis-32 iosxe-nat64-synthesis-40 iosxe-nat64-synthesis-48 iosxe-nat64-synthesis-56 iosxe-nat64-synthesis-64 iosxe-nat64-synthesis-96,,iosxe-nat64-prefix,
 iosxe,IP,Carrier-grade NAT,H,,,,,,,iosxe-asr-cgn-mode
 iosxe,IP,Reverse path validation,V,Catalyst 8000V 17.18.5 trial 9 (local-readback),530,,iosxe-rpf-check,,,
 iosxe,IP,ICMP and path discovery,V,CML Catalyst 8000V (vendor-pass) / CML Catalyst 8000V (caveat),12 13,icmp-df-logging icmp-disabled icmp-general icmp-independent icmp-logging-only icmp-logging-packets,iosxe-icmp-rate-limit,,,
@@ -380,7 +380,7 @@ iosxe,QoS,Policing,P,,,,iosxe-qos-policing,,,
 iosxe,QoS,Shaping and scheduling,P,,,,iosxe-qos-shaping,,,
 iosxe,QoS,Buffers and WRED,H,,,,iosxe-qos-dscp-queue-limit iosxe-qos-wred-af11-threshold iosxe-qos-wred-dscp-mode iosxe-qos-wred-ef-threshold iosxe-wred-two-dscp-thresholds,,,iosxe-c9300-egress-queue-view iosxe-lab-c9300-wred-policy
 iosxe,QoS,Lossless Ethernet,H,,,,,,,iosxe-c9500-receive-pause
-iosxe,QoS,TCAM and hardware profiles,H,,,,,,,iosxe-c9500-sdm-core
+iosxe,QoS,TCAM and hardware profiles,H,Catalyst 9500 IOS XE 17.13 (caveat),809,,,,,iosxe-c9500-sdm-core iosxe-resources-distribution
 iosxe,SD-WAN,Mode and onboarding,-,,,,,,,
 iosxe,SD-WAN,Controller connections,-,,,,,,,
 iosxe,SD-WAN,Transport VPN,-,,,,,,,
@@ -404,7 +404,7 @@ iosxe,Platform,SONiC persistence,-,,,,,,,
 iosxe,Platform,SONiC ASIC namespaces,-,,,,,,,
 iosxe,Platform,VyOS configuration tree,-,,,,,,,
 iosxe,Platform,VyOS VPP,-,,,,,,,
-iosxe,Scale,Device resource behavior,H,,,,,,,iosxe-c9500-sdm-nat
+iosxe,Scale,Device resource behavior,H,Catalyst 9500 IOS XE 17.13 (caveat),809,,,,,iosxe-c9500-sdm-nat
 iosxe,Scale,Failure and upgrade behavior,P,,,,iosxe-persistent-config-archive,,,
 iosxe,Services,Voice and SIP,P,,,voice-peer-751 voice-peer-752 voice-peer-753,iosxe-sip-target-voip,,,
 iosxe,Services,Application hosting,P,,,,,,iosxe-host-app-management,
@@ -612,7 +612,7 @@ iosxe_sdwan,Platform,SONiC persistence,-,,,,,,,
 iosxe_sdwan,Platform,SONiC ASIC namespaces,-,,,,,,,
 iosxe_sdwan,Platform,VyOS configuration tree,-,,,,,,,
 iosxe_sdwan,Platform,VyOS VPP,-,,,,,,,
-iosxe_sdwan,Scale,Device resource behavior,H,cEdge qualified CLI guide (documented),135,,,,,iosxe-sdwan-qfp-threshold
+iosxe_sdwan,Scale,Device resource behavior,H,cEdge qualified CLI guide (documented),135,,,,,iosxe-sdwan-qfp-threshold iosxe-sdwan-resources-qfp-60535 iosxe-sdwan-resources-qfp-75
 iosxe_sdwan,Scale,Failure and upgrade behavior,C,cEdge qualified CLI guide (documented),201,,iosxe-sdwan-confirm-20 iosxe-sdwan-confirm-5 iosxe-sdwan-confirm-60,,,
 iosxe_sdwan,Services,Voice and SIP,C,cEdge qualified CLI guide (documented),204,voice-peer-751 voice-peer-752 voice-peer-753,iosxe-sdwan-sip-codec-list iosxe-sdwan-sip-target,,,iosxe-sdwan-voice-outbound
 iosxe_sdwan,Services,Application hosting,C,cEdge qualified CLI guide (documented),108,,,,,iosxe-sdwan-iox-enable
@@ -721,7 +721,7 @@ nxos,Routing,Static routes,V,,,static-0 static-1 static-2 static-3 static-4-null
 nxos,Routing,Policy-based routing,P,,,pbr-binding-ipv4 pbr-binding-ipv6 pbr-ipv4-direct pbr-ipv6-direct,nxos-pbr-ipv4-next-hop nxos-pbr-ipv6-next-hop,,,
 nxos,Routing,ECMP and hashing,P,9300v Lite 10.7(x) (documented),17,,nxos-ecmp-bgp-maxpaths nxos-eigrp-maximum-paths,,nxos-isis-ecmp-path-limit nxos-ospf-maximum-paths,
 nxos,Routing,BFD,P,,,,nxos-bfd-interface-profile nxos-bfd-short-interface,,,
-nxos,Routing,RIP and RIPng,P,Nexus 9300 and 9500 NX-OS 10.7(x) (documented) / Nexus 9000 NX-OS 10.7(x) RIP (caveat),384 783,,nxos-rip-dual-stack-filter-kinds nxos-rip-dual-stack-map-import nxos-rip-ethernet-extranet-left nxos-rip-ethernet-extranet-right nxos-rip-ipv4-process nxos-rip-maximum-paths nxos-rip-passive-interface nxos-rip-redistribution-filter nxos-rip-v4-map-pair nxos-rip-v4-prefix-pair nxos-rip-v6-map-pair nxos-rip-v6-prefix-pair nxos-ripng-interface-multipath,,,
+nxos,Routing,RIP and RIPng,P,Nexus 9300 and 9500 NX-OS 10.7(x) (documented) / Nexus 9000 NX-OS 10.7(x) RIP (caveat) / Nexus 9000 NX-OS 10.7(x) Layer 3 subinterfaces (caveat),384 783 807,,nxos-rip-dual-stack-filter-kinds nxos-rip-dual-stack-map-import nxos-rip-ethernet-extranet-left nxos-rip-ethernet-extranet-right nxos-rip-ethernet-extranet-tagged-left nxos-rip-ethernet-extranet-tagged-right nxos-rip-ipv4-process nxos-rip-maximum-paths nxos-rip-passive-interface nxos-rip-redistribution-filter nxos-rip-v4-map-pair nxos-rip-v4-prefix-pair nxos-rip-v6-map-pair nxos-rip-v6-prefix-pair nxos-ripng-interface-multipath,,,
 nxos,Routing,EIGRP,V,,,,nxos-eigrp-interface-enable nxos-eigrp-ipv6-link nxos-eigrp-passive-interface nxos-eigrp-process-id,,,
 nxos,Routing,OSPFv2,V,9300v Lite 10.7(x) (documented),17,ospf-id-0 ospf-id-1 ospf-participation,nxos-ospf-feature,,,
 nxos,Routing,OSPFv3,V,9300v Lite 10.7(x) (documented),17,ospfv3-area-0 ospfv3-area-1 ospfv3-area-2 ospfv3-router-0 ospfv3-router-1,nxos-ospfv3-broadcast-baseline nxos-ospfv3-broadcast-priority nxos-ospfv3-interface-cost nxos-ospfv3-ipv6-interface nxos-ospfv3-point-to-point-boundary-values nxos-ospfv3-point-to-point-command-reference-form nxos-ospfv3-point-to-point-fast-timers,,,
@@ -796,7 +796,7 @@ nxos,QoS,Policing,P,,,,nxos-qos-policing,,,
 nxos,QoS,Shaping and scheduling,P,,,,nxos-qos-shaping-scheduling,,,
 nxos,QoS,Buffers and WRED,H,,,,nxos-qos-wred nxos-queue-wred-1024 nxos-queue-wred-256 nxos-queue-wred-512 nxos-queue-wred-64 nxos-queue-wred-768 nxos-queue-wred-pair,,,nxos-n9k-wred-queue-policy
 nxos,QoS,Lossless Ethernet,H,,,,,,nxos-qos-lossless,nxos-n9k-pfc-dcbx-auto nxos-n9k-pfc-on
-nxos,QoS,TCAM and hardware profiles,H,,,,,,,nxos-n9k-tcam-egress-racl
+nxos,QoS,TCAM and hardware profiles,H,Nexus 9000 10.7(x) static egress (caveat),810,,,,,nxos-n9k-tcam-egress-racl nxos-resources-e-ipv6-qos nxos-resources-e-mac-qos nxos-resources-e-qos nxos-resources-e-qos-lite nxos-resources-egr-l2-qos nxos-resources-egr-l3-vlan-qos
 nxos,SD-WAN,Mode and onboarding,-,,,,,,,
 nxos,SD-WAN,Controller connections,-,,,,,,,
 nxos,SD-WAN,Transport VPN,-,,,,,,,
@@ -820,7 +820,7 @@ nxos,Platform,SONiC persistence,-,,,,,,,
 nxos,Platform,SONiC ASIC namespaces,-,,,,,,,
 nxos,Platform,VyOS configuration tree,-,,,,,,,
 nxos,Platform,VyOS VPP,-,,,,,,,
-nxos,Scale,Device resource behavior,H,,,,,,,nxos-n9k-dual-host-scale
+nxos,Scale,Device resource behavior,H,Nexus 9000 10.7(x) host scale (caveat),811,,,,,nxos-n9k-dual-host-scale nxos-resources-internet-peering nxos-resources-lpm-heavy
 nxos,Scale,Failure and upgrade behavior,P,,,,,,nxos-bgp-graceful-restart-issu,
 nxos,Services,Voice and SIP,-,,,,,,,
 nxos,Services,Application hosting,P,,,,,,nxos-app-hosting-declaration,
@@ -1004,7 +1004,7 @@ iosxr,QoS,Policing,P,,,,iosxr-qos-police-policy,,,
 iosxr,QoS,Shaping and scheduling,P,,,,iosxr-qos-egress-shape-policy-map,,,
 iosxr,QoS,Buffers and WRED,H,,,,iosxr-wred-default-units iosxr-wred-dscp-af11 iosxr-wred-dscp-byte-thresholds iosxr-wred-dscp-default iosxr-wred-dscp-ef iosxr-wred-dscp-high-mark iosxr-wred-gigabytes iosxr-wred-kilobytes iosxr-wred-megabytes iosxr-wred-microseconds iosxr-wred-milliseconds iosxr-wred-three-dscp-values,,,iosxr-asr9k-dscp-thresholds
 iosxr,QoS,Lossless Ethernet,H,,,,,,,iosxr-cisco8000-pfc iosxr-ncs5500-pfc-100g-interface
-iosxr,QoS,TCAM and hardware profiles,H,,,,,,,iosxr-ncs5500-tcam-ipv4-qualifiers
+iosxr,QoS,TCAM and hardware profiles,H,NCS 5500 ACL user-defined keys (caveat),812,,,,,iosxr-ncs5500-tcam-ipv4-qualifiers iosxr-resources-ipv6-common
 iosxr,SD-WAN,Mode and onboarding,-,,,,,,,
 iosxr,SD-WAN,Controller connections,-,,,,,,,
 iosxr,SD-WAN,Transport VPN,-,,,,,,,
@@ -1028,7 +1028,7 @@ iosxr,Platform,SONiC persistence,-,,,,,,,
 iosxr,Platform,SONiC ASIC namespaces,-,,,,,,,
 iosxr,Platform,VyOS configuration tree,-,,,,,,,
 iosxr,Platform,VyOS VPP,-,,,,,,,
-iosxr,Scale,Device resource behavior,H,,,,,,,iosxr-8k-lpm-banks
+iosxr,Scale,Device resource behavior,H,Cisco 8000 LPM profile (caveat),813,,,,,iosxr-8k-lpm-banks iosxr-resources-full-scale iosxr-resources-wide-entries-shortened
 iosxr,Scale,Failure and upgrade behavior,P,,,,iosxr-nsr-process-failure-switchover,,,
 iosxr,Services,Voice and SIP,-,,,,,,,
 iosxr,Services,Application hosting,P,,,,,,iosxr-appmgr-peer-addresses,
@@ -1137,7 +1137,7 @@ eos,Routing,Static routes,V,EOS IPv4 static routing (documented) / cEOSarm-lab 4
 eos,Routing,Policy-based routing,P,cEOSarm-lab 4.35.8M PBR trial 1 (local-mismatch) / cEOSarm-lab 4.35.8M PBR trial 2 (local-mismatch) / cEOSarm-lab 4.35.8M PBR trial 3 (local-mismatch) / cEOSarm-lab 4.35.8M PBR trial 4 (local-readback) / cEOSarm-lab 4.35.8M PBR trial 5 (local-readback),533 536 538 539 540,pbr-ipv4-auto pbr-ipv4-explicit pbr-ipv4-input pbr-ipv6-auto pbr-ipv6-explicit pbr-ipv6-input,eos-pbr-class-and-policy eos-pbr-ipv6-policy,,,
 eos,Routing,ECMP and hashing,P,,,,eos-bgp-ecmp-limit eos-bgp-maximum-paths-aspath-relax,,,
 eos,Routing,BFD,V,cEOSarm-lab 4.35.8M routing features trial 1 (local-readback) / cEOSarm-lab 4.35.8M routing features trial 2 (local-readback),380 387,,eos-bfd-profile-intervals,,,
-eos,Routing,RIP and RIPng,V,cEOSarm-lab 4.35.8M services trial 1 (local-readback) / cEOSarm-lab 4.35.8M services trial 1 (local-rejection) / cEOSarm-lab 4.35.8M compatibility trial 1 (local-readback) / cEOSarm-lab 4.35.8M Ethernet WAN trial 1 (local-readback) / cEOSarm-lab 4.35.8M RIPv2 trial 1 (local-incomplete) / cEOSarm-lab 4.35.8M RIPv2 trial 2 (local-incomplete) / cEOSarm-lab 4.35.8M RIPv2 trial 3 (local-readback) / cEOSarm-lab 4.35.8M RIPv2 trial 3 (local-control-plane) / cEOSarm-lab 4.35.8M RIP filters trial 1 (local-rejection) / cEOSarm-lab 4.35.8M RIP filters trial 2 (local-readback) / cEOSarm-lab 4.35.8M RIPv2 global maps A (local-readback) / cEOSarm-lab 4.35.8M RIPv2 global maps A (local-control-plane) / cEOSarm-lab 4.35.8M RIPv2 interface trials B and C (local-mismatch) / cEOSarm-lab 4.35.8M RIPv2 conflicting maps B (local-readback) / cEOSarm-lab 4.35.8M RIPv2 conflicting maps B (local-mismatch) / cEOSarm-lab 4.35.8M RIPv2 interface-only maps C (local-readback) / cEOSarm-lab 4.35.8M RIPv2 interface-only maps C (local-mismatch),416 417 419 477 486 487 488 489 765 766 767 768 769 770 771 772 773,rip-wan-default rip-wan-partner rip-wan-partner-b,eos-rip-ethernet-directional-maps eos-rip-explicit-timers eos-rip-global-directional-maps eos-rip-per-interface-precedence,,eos-rip-v2-interface,
+eos,Routing,RIP and RIPng,V,cEOSarm-lab 4.35.8M services trial 1 (local-readback) / cEOSarm-lab 4.35.8M services trial 1 (local-rejection) / cEOSarm-lab 4.35.8M compatibility trial 1 (local-readback) / cEOSarm-lab 4.35.8M Ethernet WAN trial 1 (local-readback) / cEOSarm-lab 4.35.8M RIPv2 trial 1 (local-incomplete) / cEOSarm-lab 4.35.8M RIPv2 trial 2 (local-incomplete) / cEOSarm-lab 4.35.8M RIPv2 trial 3 (local-readback) / cEOSarm-lab 4.35.8M RIPv2 trial 3 (local-control-plane) / cEOSarm-lab 4.35.8M RIP filters trial 1 (local-rejection) / cEOSarm-lab 4.35.8M RIP filters trial 2 (local-readback) / cEOSarm-lab 4.35.8M RIPv2 global maps A (local-readback) / cEOSarm-lab 4.35.8M RIPv2 global maps A (local-control-plane) / cEOSarm-lab 4.35.8M RIPv2 interface trials B and C (local-mismatch) / cEOSarm-lab 4.35.8M RIPv2 conflicting maps B (local-readback) / cEOSarm-lab 4.35.8M RIPv2 conflicting maps B (local-mismatch) / cEOSarm-lab 4.35.8M RIPv2 interface-only maps C (local-readback) / cEOSarm-lab 4.35.8M RIPv2 interface-only maps C (local-mismatch),416 417 419 477 486 487 488 489 765 766 767 768 769 770 771 772 773,rip-wan-default rip-wan-partner rip-wan-partner-b,eos-rip-ethernet-directional-maps eos-rip-explicit-timers eos-rip-extranet-host eos-rip-extranet-host-tagged eos-rip-global-directional-maps eos-rip-per-interface-precedence,,eos-rip-v2-interface,
 eos,Routing,EIGRP,?,,,,,,,
 eos,Routing,OSPFv2,V,cEOSarm-lab 4.35.8M campaign trial 3 (local-readback) / cEOSarm-lab 4.35.8M campaign trial 5 (local-readback),214 302,ospf-id-0 ospf-id-1 ospf-participation ospf-passive-exception,eos-ospf-interface,,eos-ospf-authentication,
 eos,Routing,OSPFv3,V,cEOSarm-lab 4.35.8M OSPFv3 trial 1 (local-incomplete) / cEOSarm-lab 4.35.8M OSPFv3 trial 2 (local-incomplete) / cEOSarm-lab 4.35.8M OSPFv3 trial 3 (local-mismatch) / cEOSarm-lab 4.35.8M OSPFv3 trial 4 (local-readback),757 758 759 760,ospfv3-area-0 ospfv3-area-1 ospfv3-area-2 ospfv3-router-0 ospfv3-router-1,eos-ospfv3-broadcast-baseline eos-ospfv3-broadcast-high-priority eos-ospfv3-broadcast-priority eos-ospfv3-ethernet-priority-alternate eos-ospfv3-interface eos-ospfv3-passive-interface eos-ospfv3-point-to-point-fast-timers eos-ospfv3-point-to-point-wide-timers,,,
@@ -1212,7 +1212,7 @@ eos,QoS,Policing,P,,,,eos-qos-police,,,
 eos,QoS,Shaping and scheduling,P,cEOSarm-lab 4.35.8M services trial 1 (local-readback),416,,eos-qos-port-shaping,,,
 eos,QoS,Buffers and WRED,H,cEOSarm 4.35.8M queue trial 1 (local-mismatch) / cEOSarm 4.35.8M queue trial 2 (local-rejection) / cEOSarm 4.35.8M queue trial 3 (local-rejection),714 715 716,,eos-qos-queue-shaping eos-queue-ecn-delay-mixed-units-one-port eos-queue-ecn-delay-q2-20ms eos-queue-ecn-delay-q3-10ms eos-queue-ecn-delay-q4-25ms eos-queue-ecn-delay-q5-50ms eos-queue-ecn-delay-q6-100ms,,,eos-hw-egress-queue-ecn-delay-threshold
 eos,QoS,Lossless Ethernet,H,,,,,,eos-qos-pfc,eos-7050-pfc-priority eos-dcs7050-pfc-priority5
-eos,QoS,TCAM and hardware profiles,H,,,,,,,eos-7280-tcam-copy eos-hw-tcam-ifp-alert-threshold
+eos,QoS,TCAM and hardware profiles,H,EOS Strata capacity logging (caveat),814,,,,,eos-7280-tcam-copy eos-hw-tcam-ifp-alert-threshold eos-resources-efp-95 eos-resources-ifp-0
 eos,SD-WAN,Mode and onboarding,-,,,,,,,
 eos,SD-WAN,Controller connections,-,,,,,,,
 eos,SD-WAN,Transport VPN,-,,,,,,,
@@ -1236,7 +1236,7 @@ eos,Platform,SONiC persistence,-,,,,,,,
 eos,Platform,SONiC ASIC namespaces,-,,,,,,,
 eos,Platform,VyOS configuration tree,-,,,,,,,
 eos,Platform,VyOS VPP,-,,,,,,,
-eos,Scale,Device resource behavior,H,,,,,,,eos-hw-resource-capacity-efp-alert
+eos,Scale,Device resource behavior,H,EOS Strata capacity logging (caveat),814,,,,,eos-hw-resource-capacity-efp-alert
 eos,Scale,Failure and upgrade behavior,P,,,,,,,eos-dual-supervisor-sso
 eos,Services,Voice and SIP,-,,,,,,,
 eos,Services,Application hosting,P,,,,,,eos-guest-kvm-definition,
@@ -1652,7 +1652,7 @@ vyos,Platform,SONiC persistence,-,,,,,,,
 vyos,Platform,SONiC ASIC namespaces,-,,,,,,,
 vyos,Platform,VyOS configuration tree,V,,,,vyos-config-tree-retain-commit-history,,,
 vyos,Platform,VyOS VPP,P,,,,vyos-monitoring-vpp-stats,,,vyos-vpp-dpdk-queue-resources
-vyos,Scale,Device resource behavior,P,,,,,,vyos-resource-conntrack-capacity,
+vyos,Scale,Device resource behavior,P,VyOS rolling system conntrack (caveat),815,,vyos-conntrack-sizing-expected vyos-conntrack-sizing-hash-only vyos-conntrack-sizing-limits vyos-conntrack-sizing-table-only vyos-resource-conntrack-capacity,,,
 vyos,Scale,Failure and upgrade behavior,P,VyOS rolling 2026.12.24-0014 bond trial 1 (local-readback) / VyOS rolling 2026.12.24-0014 active-backup trial 1 (local-incomplete) / VyOS rolling 2026.12.24-0014 active-backup trial 2 (local-readback) / VyOS rolling 2026.12.24-0014 active-backup trial 2 (local-software-forwarding),501 505 506 507,,vyos-recovery-reboot vyos-recovery-reload vyos-recovery-software-watchdog,,,vyos-recovery-hardware-watchdog
 vyos,Services,Voice and SIP,-,,,,,,,
 vyos,Services,Application hosting,P,,,,,,vyos-container-log-policy-placeholder,

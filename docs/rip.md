@@ -79,7 +79,7 @@ The [Nexus 9000 command reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-
 
 Each `route-filter-in` or `route-filter-out` contains one prefix-list or route-map name. Rosetta resolves the port and address family against an explicit `ip router rip` or `ipv6 router rip` attachment regardless of statement order. Missing or ambiguous attachments fail. Direct list references must resolve in the same address family. Review policy contents, case-insensitive name collisions and observed accepted and denied updates separately.
 
-The [six synthetic examples](../fixtures/research/nxos.json) combine IPv4, IPv6 and dual-stack input with direct lists and route maps. These examples have offline checks. They have no live Nexus exchange evidence. A separate [paired Ethernet example](ethernet-wan.md#nx-os-partner-policies) checks exact permit sets and passive LAN receive guards for IPv4 on untagged NX-OS links.
+The [six synthetic examples](../fixtures/research/nxos.json) combine IPv4, IPv6 and dual-stack input with direct lists and route maps. These examples have offline checks. They have no live Nexus exchange evidence. A separate [paired Ethernet example](ethernet-wan.md#nx-os-partner-policies) checks exact permit sets and passive LAN receive guards for IPv4 on untagged and single-tagged NX-OS links. The [EOS partner profile](ethernet-wan.md#eos-host-advertisements) restricts exports to loopback hosts and requires exact global policies.
 
 ## IOS XR Ethernet partner filters
 

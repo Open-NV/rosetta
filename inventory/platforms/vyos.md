@@ -4,7 +4,7 @@
 
 Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
 
-Of 208 feature families, **141** have primary examples, **128** have strict offline cases and **85** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **141** have primary examples, **129** have strict offline cases and **85** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -308,7 +308,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Device resource behavior | P | — | — | [Inspect 1](../../fixtures/research/vyos.json#L1186) | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
+| Device resource behavior | P | [caveat 815](#source-815) | — | [Strict 5](../../fixtures/research/vyos.json#L1186) | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
 | Failure and upgrade behavior | P | [local-readback 501](#source-501) · [local-incomplete 505](#source-505) · [local-readback 506](#source-506) · [local-software-forwarding 507](#source-507) | — | [Strict 3](../../fixtures/research/vyos.json#L1431) · [Plan 1](../../fixtures/hardware/vyos.json#L66) | Boot order, concurrent management, failover, restart, rollback and route convergence |
 
 ## Services
@@ -920,3 +920,9 @@ Eleven scoped settings matched after commit. Both address families, request sour
 **local-readback** · [VyOS rolling 2026.12.24-0014 monitoring trial 1](../../fixtures/captures/vyos/monitoring/provenance.json)
 
 All three settings matched after commit. Node Exporter was configured for loopback and a link event was selected. No scrape, link transition, event delivery or forwarding check.
+
+### Source 815
+
+**caveat** · [VyOS rolling system conntrack](https://docs.vyos.io/en/rolling/configuration/system/conntrack.html)
+
+Table, bucket and expectation limits are distinct settings. Check memory, platform defaults and live state under load.

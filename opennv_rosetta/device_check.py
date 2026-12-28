@@ -7,6 +7,7 @@ from dataclasses import dataclass
 
 from . import (
     nat64_checks,
+    resource_controls,
     sonic_management,
     sonic_ops,
     sonic_paths,
@@ -134,6 +135,8 @@ def _check(profile, text, implicit_vrfs):
         issues.add("ios-te-reservations-labels-and-forwarding-review-required")
     system = device.get("system", {}).get("config", {})
     issues.update(nat64_checks.review(device))
+    if "resource-controls" in device:
+        issues.update(resource_controls.review(device["resource-controls"]))
     if "vyos-monitoring" in device:
         issues.update(vyos_monitoring.review(device["vyos-monitoring"], device))
     if "sdwan-low-watermark" in system:

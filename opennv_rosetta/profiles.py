@@ -43,6 +43,7 @@ from . import (
     pfc,
     private_vlan,
     qos,
+    resource_controls,
     rip,
     rmon,
     rpki,
@@ -95,6 +96,7 @@ from . import (
 from .model import ConfigError
 
 FEATURES = {
+    "resource-controls": resource_controls,
     "rmon": rmon,
     "eos-counters": eos_counters,
     "cisco-zones": zones,

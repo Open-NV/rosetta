@@ -27,6 +27,7 @@ Commands:
   servers  check DHCP server scope, then probe one BGP RPKI cache command
   ipsec    verify only the independently allowlisted non-secret IKEv2 proposal and policy
   ospfv3   verify isolated classic and process-scoped OSPFv3 interface configuration
+  nat64-numbered  test the same plan with an explicitly numbered IPv6 permit entry
   nat64    probe two isolated Ethernet attachments, scoped NAT64 mappings and a pool variant
   aaa      probe isolated TACACS+/RADIUS named endpoints and ordered groups
   aaa-enabled   repeat the same probe with aaa new-model in the disposable guest
@@ -168,6 +169,8 @@ start_container() {
   elif [[ "$readback_mode" == 'ipsec' ]]; then
     rm -f "$CAPTURE_DIR/c8000v-ipsec-status.txt"
     readback_env=(-e ROSETTA_C8000V_READBACK=ipsec)
+  elif [[ "$readback_mode" == 'nat64-numbered' ]]; then
+    readback_env=(-e ROSETTA_C8000V_READBACK=nat64 -e ROSETTA_C8000V_NAT64_NUMBERED=1)
   elif [[ "$readback_mode" == 'nat64' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=nat64)
   elif [[ "$readback_mode" == 'ospfv3' ]]; then
@@ -341,8 +344,12 @@ PY
   local capture_file="$CAPTURE_DIR/c8000v-readback-verified.txt"
   docker cp "$OWNED_CID:/captures/c8000v-readback-verified.txt" "$capture_file" >/dev/null
   chmod 600 "$capture_file"
-  if [[ "$readback_mode" == 'nat64' ]]; then
-    python3 "$SCRIPT_DIR/replay_nat64.py" "$capture_file" || return 1
+  if [[ "$readback_mode" == 'nat64' || "$readback_mode" == 'nat64-numbered' ]]; then
+    if [[ "$readback_mode" == 'nat64-numbered' ]]; then
+      python3 "$SCRIPT_DIR/replay_nat64.py" --numbered "$capture_file" || return 1
+    else
+      python3 "$SCRIPT_DIR/replay_nat64.py" "$capture_file" || return 1
+    fi
     echo 'C8000V NAT64 evidence verified. Inspect each command outcome and match bit.'
     return 0
   fi
@@ -381,6 +388,7 @@ case "$command_name" in
   ipsec) start_container ipsec ;;
   ospfv3) start_container ospfv3 ;;
   nat64) start_container nat64 ;;
+  nat64-numbered) start_container nat64-numbered ;;
   aaa) start_container aaa ;;
   aaa-enabled) start_container aaa-enabled ;;
   status)

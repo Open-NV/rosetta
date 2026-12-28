@@ -264,7 +264,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Shaping and scheduling | P | — | — | [Strict 1](../../fixtures/research/ios.json#L794) · [Plan 1](../../fixtures/hardware/ios.json#L39) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
 | Buffers and WRED | H | — | — | [Strict 3](../../fixtures/research/ios.json#L1711) · [Plan 1](../../fixtures/hardware/ios.json#L174) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
 | Lossless Ethernet | ? | — | — | — | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
-| TCAM and hardware profiles | H | — | — | [Plan 1](../../fixtures/hardware/ios.json#L12) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
+| TCAM and hardware profiles | H | [caveat 808](#source-808) | — | [Plan 7](../../fixtures/hardware/ios.json#L12) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 
 ## SD-WAN
 
@@ -309,7 +309,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Device resource behavior | H | — | — | [Plan 1](../../fixtures/hardware/ios.json#L183) | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
+| Device resource behavior | H | [caveat 808](#source-808) | — | [Plan 1](../../fixtures/hardware/ios.json#L183) | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
 | Failure and upgrade behavior | P | — | — | [Strict 1](../../fixtures/research/ios.json#L1193) | Boot order, concurrent management, failover, restart, rollback and route convergence |
 
 ## Services
@@ -453,3 +453,9 @@ The IOS 15S guide documents BMP collectors and peer monitoring. IOSv acceptance 
 **caveat** · [Classic IOS 15.4(2)T stateful NAT64](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-mt/nat-15-mt-book.pdf#page=123)
 
 The guide covers IPv6 to IPv4 stateful mapping. Do not share the same interface with NAT44. Verify IOSv support, return routing and DNS64 separately.
+
+### Source 808
+
+**caveat** · [Catalyst 3750-X IOS 15.0(2)SE](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swsdm.html)
+
+Select one SDM preference. LAN Base excludes routing templates. Confirm stack, activation and allocation after reload.

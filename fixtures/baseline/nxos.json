@@ -7325,6 +7325,248 @@
       }
     }
   },
+  "nxos-rip-ethernet-extranet-tagged-left": {
+    "native_sha256": "ef90bacfb3dbc3dbb368c837468854f57dcae25768881ea2b8336acf259d8098",
+    "statements": 23,
+    "syntax_sha256": "9115a1fb2fb6a11a0d02ec74bbbdbe384c967ec43bc94693702e33cb6a46a794",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "Ethernet1/30",
+                "routed": true
+              },
+              "name": "Ethernet1/30"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "dot1q": {
+                  "outer-id": 217
+                },
+                "enabled": true,
+                "name": "Ethernet1/30.911"
+              },
+              "name": "Ethernet1/30.911"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "enabled": true,
+                "name": "Ethernet1/31",
+                "routed": true
+              },
+              "name": "Ethernet1/31"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "nxos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "PARTNER",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "Ethernet1/30.911",
+                  "route-filter-in": {
+                    "prefix-list": "PARTNER-IN"
+                  },
+                  "route-filter-out": {
+                    "prefix-list": "PARTNER-OUT"
+                  }
+                },
+                {
+                  "enabled": true,
+                  "name": "Ethernet1/31",
+                  "passive": true,
+                  "route-filter-in": {
+                    "prefix-list": "RIP-LOCAL-BLOCK"
+                  }
+                }
+              ],
+              "syntax": "nxos",
+              "vrf": "default"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "PARTNER-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "PARTNER-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "RIP-LOCAL-BLOCK",
+              "rule": [
+                {
+                  "action": "deny",
+                  "le": 32,
+                  "prefix": "0.0.0.0/0",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "rip"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-rip-ethernet-extranet-tagged-right": {
+    "native_sha256": "aeb5c54b8079d582fd2771f217a1cb492609111186717d944764857b5220f776",
+    "statements": 23,
+    "syntax_sha256": "c705f739066e8d2cbd2f9250ec19249d66a49ece36333a29e66f43edd3534b66",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "Ethernet1/30",
+                "routed": true
+              },
+              "name": "Ethernet1/30"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/30"
+                ],
+                "dot1q": {
+                  "outer-id": 217
+                },
+                "enabled": true,
+                "name": "Ethernet1/30.912"
+              },
+              "name": "Ethernet1/30.912"
+            },
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/24"
+                ],
+                "enabled": true,
+                "name": "Ethernet1/31",
+                "routed": true
+              },
+              "name": "Ethernet1/31"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "nxos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "PARTNER",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "Ethernet1/30.912",
+                  "route-filter-in": {
+                    "prefix-list": "PARTNER-IN"
+                  },
+                  "route-filter-out": {
+                    "prefix-list": "PARTNER-OUT"
+                  }
+                },
+                {
+                  "enabled": true,
+                  "name": "Ethernet1/31",
+                  "passive": true,
+                  "route-filter-in": {
+                    "prefix-list": "RIP-LOCAL-BLOCK"
+                  }
+                }
+              ],
+              "syntax": "nxos",
+              "vrf": "default"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "PARTNER-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "PARTNER-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "RIP-LOCAL-BLOCK",
+              "rule": [
+                {
+                  "action": "deny",
+                  "le": 32,
+                  "prefix": "0.0.0.0/0",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "rip"
+            ]
+          }
+        }
+      }
+    }
+  },
   "nxos-rip-ipv4-process": {
     "native_sha256": "2be7ec2dfa7dbe4b5d6badc4489870d4422bcbeec370e90e198ab17490824649",
     "statements": 4,

@@ -571,13 +571,27 @@
     "native_sha256": "2eb5562254fe1fd11ca533fc43fb3722a2667926dae6a89155f6333e2a42856c",
     "statements": 1,
     "syntax_sha256": "ce51559eaf981abfc7be315d5fee24b18615adb9d1dfe9a57f15fad8dbf6a74c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "profile": "iosxe",
+          "sdm-template": "core"
+        }
+      }
+    }
   },
   "iosxe-c9500-sdm-nat": {
     "native_sha256": "f216fc69b47cf0cbef20c6cbf6dc8800a168a32685226bc34516e96116ccf3b4",
     "statements": 1,
     "syntax_sha256": "3509132f50c9a126ab0f084e873af2d65c3fdc5a08fb8e43f20c866dc92c2341",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "profile": "iosxe",
+          "sdm-template": "nat"
+        }
+      }
+    }
   },
   "iosxe-c9500-svl-link-id-255-dad": {
     "native_sha256": "8baeb47a483b9ec57e3303f8120063b995342f344c759526b2d57ded5308f679",
@@ -940,6 +954,19 @@
               "name": "GigabitEthernet1/0/12"
             }
           ]
+        }
+      }
+    }
+  },
+  "iosxe-resources-distribution": {
+    "native_sha256": "a893c1dd7ed7d3559b63484ddc481428a50c35b169944919630f52114d79deb1",
+    "statements": 1,
+    "syntax_sha256": "26f6349e5010fc5af37e8e9dbb378400e8f091af284c39cf6404bdd26ce1d0ff",
+    "typed": {
+      "opennv-rosetta:device": {
+        "resource-controls": {
+          "profile": "iosxe",
+          "sdm-template": "distribution"
         }
       }
     }

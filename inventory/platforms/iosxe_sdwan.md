@@ -307,7 +307,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Device resource behavior | H | [documented 135](#source-135) | — | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L120) | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
+| Device resource behavior | H | [documented 135](#source-135) | — | [Plan 3](../../fixtures/hardware/iosxe_sdwan.json#L120) | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
 | Failure and upgrade behavior | C | [documented 201](#source-201) | — | [Strict 3](../../fixtures/research/iosxe_sdwan.json#L598) | Boot order, concurrent management, failover, restart, rollback and route convergence |
 
 ## Services

@@ -403,5 +403,23 @@
     "assumption": "Independent IPv4 heartbeat subnet. A synthetic 300-second MLAG holdoff, 320-second non-MLAG holdoff and LACP standby mode need platform verification. The peer trunk explicitly carries the service VLANs and the isolated SVI.",
     "verification": "Verify reciprocal control and heartbeat reachability, active LACP negotiation, VLAN isolation, dual-primary behavior and recovery after a supervised reload with test traffic.",
     "native": "vlan 4094\n name LAB-PEER\ninterface Vlan4094\n ip address 192.0.2.2/30\ninterface Port-Channel100\n switchport mode trunk\n switchport trunk allowed vlan 120,130,4094\ninterface Ethernet1\n channel-group 100 mode active\ninterface Ethernet2\n channel-group 100 mode active\ninterface Port-Channel120\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n mlag 120\ninterface Ethernet3\n channel-group 120 mode active\ninterface Ethernet4\n no switchport\n ip address 198.51.100.2/30\n no shutdown\nmlag configuration\n domain-id LAB-PAIR\n local-interface Vlan4094\n peer-address 192.0.2.1\n peer-link Port-Channel100\n peer-address heartbeat 198.51.100.1\n reload-delay mlag 300\n reload-delay non-mlag 320\n reload-delay mode lacp standby\n"
+  },
+  {
+    "id": "eos-resources-ifp-0",
+    "feature": "TCAM and hardware profiles",
+    "source": "https://www.arista.com/en/um-eos/eos-system-event-logging",
+    "assumption": "This affects notification behavior only. Zero suppresses warnings and lower severity for this slice. Use separate monitoring during the lab check.",
+    "native": "hardware capacity alert table IFP feature Slice-5 threshold 0",
+    "scope": "EOS on supported Strata-based 7050X hardware with matching slice inventory",
+    "verification": "Compare configured thresholds and per-slice warning delivery before and after the test. Confirm other slices continue to report. Restore alerting after the test."
+  },
+  {
+    "id": "eos-resources-efp-95",
+    "feature": "TCAM and hardware profiles",
+    "source": "https://www.arista.com/en/um-eos/eos-system-event-logging",
+    "assumption": "This affects notification behavior only. The threshold is synthetic and assumes a supported slice on this Strata ASIC.",
+    "native": "hardware capacity alert table EFP feature Slice-2 threshold 95",
+    "scope": "EOS on supported Strata-based 7050X hardware with matching slice inventory",
+    "verification": "Compare configured thresholds and per-slice warning delivery before and after the test. Confirm other slices continue to report. Restore alerting after the test."
   }
 ]

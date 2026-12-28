@@ -10,6 +10,10 @@ PLANS = {
     "nat64.cfg": "ae16c417e4de5836af6e32bcf3601e542b8a1e116dad86ce446afa02e1737113",
     "nat64-pool-variant.cfg": "d68a39df87bff95e078539b03bad7115c69715fa582ccb477bc6e63f960be4b7",
 }
+NUMBERED_PLANS = {
+    "nat64-numbered.cfg": "f9501a8b17cefb1055d2d84433dc1047007239ec4a5e932afe94ecf892e2432c",
+    "nat64-pool-variant.cfg": PLANS["nat64-pool-variant.cfg"],
+}
 STATUSES = {"accepted", "invalid", "ambiguous", "incomplete", "diagnostic", "skipped"}
 PARENTS = {2: 5, 6: 9, 10: 12}
 MATCHED_COMMANDS = tuple(n for n in range(1, 18) if n not in PARENTS.values())
@@ -20,13 +24,14 @@ def require(valid):
         raise ValueError("Invalid NAT64 projection")
 
 
-def verify(raw: bytes):
+def verify(raw: bytes, *, numbered: bool = False):
     require(
         0 < len(raw) <= 1024 and raw.endswith(b"\n") and all(c == 10 or 32 <= c <= 126 for c in raw)
     )
     rows = raw.decode("ascii").splitlines()
-    require(len(rows) == 7 and rows[0] == "C8000V NAT64 projection v1")
-    for n, (name, digest) in enumerate(PLANS.items(), 1):
+    plans = NUMBERED_PLANS if numbered else PLANS
+    require(len(rows) == (8 if numbered else 7) and rows[0] == "C8000V NAT64 projection v1")
+    for n, (name, digest) in enumerate(plans.items(), 1):
         require(
             hashlib.sha256((LAB / name).read_bytes()).hexdigest() == digest
             and rows[n] == f"{name} {digest}"
@@ -53,7 +58,16 @@ def verify(raw: bytes):
             require(parent in new)
     for n in new - old:
         require(outcomes[n] in {"accepted", "diagnostic"})
+    details = {}
+    if numbered:
+        require(re.fullmatch(r"alternate-ace (none|unnumbered|prefix|bare)", rows[7]))
+        form = rows[7].split()[1]
+        if form != "none":
+            require(10 in new and 11 not in new and int(rows[6].split()[1]) > 0)
+            require(outcomes[11] in {"accepted", "diagnostic"})
+        details["alternate_ace"] = form
     return {
+        **details,
         "before": before,
         "after": after,
         "outcomes": outcomes[1:],
@@ -64,10 +78,13 @@ def verify(raw: bytes):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path)
+    parser.add_argument(
+        "--numbered", action="store_true", help="Require the explicit IPv6 ACL sequence plan"
+    )
     args = parser.parse_args()
     try:
         with args.input.open("rb") as stream:
-            result = verify(stream.read(1025))
+            result = verify(stream.read(1025), numbered=args.numbered)
     except (ValueError, OSError):
         parser.exit(1, "NAT64 projection failed verification\n")
     print(

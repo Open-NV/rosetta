@@ -120,7 +120,7 @@
     "id": "iosxe-sdwan-qfp-threshold",
     "feature": "Device resource behavior",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html",
-    "assumption": "Verify the percentage form and platform monitoring support. A monitoring threshold is distinct from tested forwarding capacity.",
+    "assumption": "Verify the percentage form and platform monitoring support. A monitoring threshold is distinct from tested forwarding capacity. Preserve the raw CLI token because the percent and packet-rate domains overlap.",
     "native": "platform qfp utilization monitor load 80",
     "scope": "QFP-equipped cEdge and compatible SD-WAN Manager CLI template",
     "verification": "Check device preview and installed alarm threshold, then compare utilization notifications with a bounded lab traffic ramp."
@@ -907,5 +907,23 @@
     "native": "interface GigabitEthernet0/1/2\n no ip address\n channel-group 12 mode active\n macsec\n mka pre-shared-key key-chain LAB-MEMBER-2\ninterface GigabitEthernet0/1/3\n no ip address\n channel-group 12 mode active\n macsec\n mka pre-shared-key key-chain LAB-MEMBER-3\n",
     "scope": "Eligible C8300 C-NIM Ethernet member ports with MACsec licensing, managed IOS XE 17.12.1a and Manager 20.12.1. Verify module, channel and port combination against the deployed release.",
     "verification": "Compare the Manager preview and running settings. Inspect MKA state on both physical ports, confirm protected traffic and verify handling of loss, reordering and restoration without collecting keys."
+  },
+  {
+    "id": "iosxe-sdwan-resources-qfp-75",
+    "feature": "Device resource behavior",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html",
+    "assumption": "The qualified CLI example uses a percentage. Preserve the raw token and confirm units on the release because the documented numeric domains overlap.",
+    "native": "platform qfp utilization monitor load 75",
+    "scope": "Catalyst SD-WAN QFP-equipped cEdge, qualified global command reference from IOS XE 17.2.1v",
+    "verification": "Compare Manager preview, running configuration, effective unit and alert behavior under a bounded device workload. This is an alarm setting only."
+  },
+  {
+    "id": "iosxe-sdwan-resources-qfp-60535",
+    "feature": "Device resource behavior",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html",
+    "assumption": "The qualified CLI example uses a packet rate. Do not normalize this value to a percentage.",
+    "native": "platform qfp utilization monitor load 60535",
+    "scope": "Catalyst SD-WAN QFP-equipped cEdge, qualified global command reference from IOS XE 17.2.1v",
+    "verification": "Compare Manager preview, running configuration, effective unit and alert behavior under a bounded device workload. This is an alarm setting only."
   }
 ]

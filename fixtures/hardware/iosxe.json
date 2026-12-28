@@ -156,7 +156,7 @@
     "id": "iosxe-c9500-sdm-nat",
     "feature": "Device resource behavior",
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-13/configuration_guide/sys_mgmt/b_1713_sys_mgmt_9500_cg.pdf#page=158",
-    "assumption": "This is an alternative to the core template. Hardware allocation changes and activation may require a reload.",
+    "assumption": "This is an alternative to the core template. Hardware allocation changes and activation may require a reload. Check Network Advantage and the exact model. Exclude C9500X for this standard NAT template.",
     "native": "sdm prefer nat",
     "scope": "NAT template capable Catalyst 9500, IOS XE 17.13.x",
     "verification": "Confirm the active template and measure simultaneous translation, route and ACL use within the verified lab limits."
@@ -331,5 +331,14 @@
     "native": "interface FortyGigabitEthernet1/1/1\n stackwise-virtual link 255\ninterface TenGigabitEthernet1/0/40\n stackwise-virtual dual-active-detection",
     "scope": "Cisco Catalyst 9500 C9500-40X with a supported 40G uplink module and fixed 10G port, IOS XE 17.13 or later. A single switch member only.",
     "verification": "show stackwise-virtual link reports FortyGigabitEthernet1/1/1 as an SVL port. show stackwise-virtual dual-active-detection reports TenGigabitEthernet1/0/40 as DAD."
+  },
+  {
+    "id": "iosxe-resources-distribution",
+    "feature": "TCAM and hardware profiles",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-13/configuration_guide/sys_mgmt/b_1713_sys_mgmt_9500_cg.pdf#page=158",
+    "assumption": "Use a standard distribution profile only on a supported base or High Performance model. The Catalyst 9500X does not offer this standard template.",
+    "native": "sdm prefer distribution",
+    "scope": "Catalyst 9500 with IOS XE 17.13.x, excluding C9500X",
+    "verification": "Verify preferred and active profiles separately and check post-reload FIB and ACL allocations against the actual model and licensed features."
   }
 ]
