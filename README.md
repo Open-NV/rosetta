@@ -17,6 +17,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 
 - [Feature inventory and lab requirements](inventory/README.md) compares IOS, autonomous IOS XE, managed Catalyst SD-WAN IOS XE, Nexus NX-OS, IOS XR, Arista EOS, community SONiC and VyOS.
 - [Autonomous IOS XE OTV](docs/iosxe-otv.md) includes two-site and redundant-server checks. [Nexus fabric extenders](docs/nxos-fex.md) covers parent-specific activation and physical qualification.
+- [WireGuard and OpenVPN](docs/vyos-vpn-templates.md) covers VyOS Ethernet underlays, peer checks and external credentials. [NTP over PTP](lab/vyos/ntpptp/) keeps encapsulated time service separate from native PTP.
 - [VyOS Ethernet offload](docs/vyos-offload.md) compares committed settings with the driver's effective flags. [Ethernet supplicant references](docs/vyos-ethernet-eapol.md) covers certificate and trust-chain dependencies.
 - [Ethernet tunnels](docs/ethernet-overlays.md) include Geneve and GRETAP packet checks with a negative control. [DMVPN and NHRP](docs/nhrp.md) covers Ethernet hub and spoke examples.
 - [FlowSpec and BGP monitoring](docs/flowspec.md) and [IS-IS on NX-OS and EOS](docs/nexus-isis.md) distinguish native configuration from observed behavior.

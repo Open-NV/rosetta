@@ -556,12 +556,29 @@ def _vyos(system, interfaces, vlans, routing):
     lines = []
     if "hostname" in system:
         lines.append(f"set system host-name {system['hostname']}")
+    if "ntp-ptp" in system:
+        lines.append("set service ntp ptp")
+    if "ntp-ptp-port" in system:
+        lines.append(f"set service ntp ptp port {system['ntp-ptp-port']}")
     lines.extend(management.lines("vyos", system))
     lines.extend(fhrp.global_lines("vyos", system))
     attributes = _ntp_options(system)
     for server in system.get("ntp-server", []):
-        suffix = " prefer" if attributes.get(server, {}).get("prefer") else ""
-        lines.append(f"set service ntp server {server}{suffix}")
+        options = attributes.get(server, {})
+        if set(options) - {"prefer", "ptp"}:
+            raise ConfigError("NTP server options are outside the VyOS profile")
+        if not options:
+            lines.append(f"set service ntp server {server}")
+        else:
+            emitted = False
+            if options.get("ptp"):
+                lines.append(f"set service ntp server {server} ptp")
+                emitted = True
+            if options.get("prefer"):
+                lines.append(f"set service ntp server {server} prefer")
+                emitted = True
+            if not emitted:
+                lines.append(f"set service ntp server {server}")
     for row in interfaces:
         name = row["name"]
         cfg = row["config"]
@@ -879,12 +896,22 @@ def normalized(data, field=None):
     return data
 
 
+def _check_ntp_target(platform, system):
+    has_ntp_ptp = any(key in system for key in ("ntp-ptp", "ntp-ptp-port")) or any(
+        "ptp" in row.get("config", {}) for row in system.get("ntp-options", [])
+    )
+    if has_ntp_ptp and platform != "vyos":
+        raise ConfigError("NTP over PTP is supported only for VyOS")
+
+
 def translate(platform, candidate):
     from . import profiles
 
     if platform not in PLATFORMS:
         raise ConfigError("Unknown platform")
     device = validate(candidate)[ROOT]
+    system_config = device.get("system", {}).get("config", {})
+    _check_ntp_target(platform, system_config)
     if platform != "eos" and any(
         "eos-isis-passive" in row["config"]
         for row in device.get("interfaces", {}).get("interface", [])

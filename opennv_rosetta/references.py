@@ -112,7 +112,23 @@ def check_references(
                 row["join-interface"].replace(" ", "").casefold()
                 in {s.casefold() for s in interface_names},
             )
-    vyos_offload.references(device, interface_names, ref)
+    wg_interfaces = device.get("vyos-wireguard", {}).get("interface", [])
+    for index, tunnel in enumerate(device.get("vyos-openvpn", {}).get("interface", []), 1):
+        tls = tunnel.get("tls", {})
+        for key in ("ca-certificate", "certificate", "dh-params", "auth-key", "crypt-key"):
+            if key in tls:
+                ref("vyos-openvpn-external-" + key, index, False)
+    wg_peers = 0
+    for index, link in enumerate(wg_interfaces, 1):
+        ref("vyos-wireguard-external-private-key", index, False)
+        if "vrf" in link:
+            ref("vyos-wireguard-vrf", index, link["vrf"] in vrfs)
+        for peer in link.get("wireguard-peer", []):
+            wg_peers += 1
+            ref("vyos-wireguard-external-peer-key", wg_peers, False)
+            if "preshared-key-reference" in peer:
+                ref("vyos-wireguard-external-preshared-key", wg_peers, False)
+    vyos_offload.references(device, interface_names | {link["name"] for link in wg_interfaces}, ref)
     cli_interfaces = {name.casefold() for name in interface_names}
     for index, proc in enumerate(device.get("routing", {}).get("isis-process", []), 1):
         if proc.get("profile") in {"nxos", "eos"}:

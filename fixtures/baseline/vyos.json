@@ -6336,6 +6336,123 @@
       }
     }
   },
+  "vyos-ntp-mixed-transport-peers": {
+    "native_sha256": "d0fd8fee421f98a013fa7a35de0b60bdf3dd084f751f26f264fce2b7539fddfc",
+    "statements": 3,
+    "syntax_sha256": "32ee8d745e6537902e63bb2f1b568e50b8038e713a0192bdc7fe905efdc1239a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-options": [
+              {
+                "address": "192.0.2.123",
+                "config": {
+                  "ptp": true
+                }
+              }
+            ],
+            "ntp-ptp": true,
+            "ntp-server": [
+              "192.0.2.123",
+              "192.0.2.124"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-ptp-basic-upstream": {
+    "native_sha256": "cc874dc066e2d369649ccf00e11a473a76a2463113081cae33db90a77045be7b",
+    "statements": 2,
+    "syntax_sha256": "2d0209903efca490b01ccfcafc799d8086a8dfc8382265ade3869e6b97238c58",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-options": [
+              {
+                "address": "192.0.2.123",
+                "config": {
+                  "ptp": true
+                }
+              }
+            ],
+            "ntp-ptp": true,
+            "ntp-server": [
+              "192.0.2.123"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-ptp-custom-port": {
+    "native_sha256": "2f395e13a6924f601b771f81ba507e576b13e2006c8dcaacd00fb3226d5283c8",
+    "statements": 3,
+    "syntax_sha256": "86be6bc729eb3b28cd8ad93f421582813750b95419bb7a5101f4b8be73d6492b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-options": [
+              {
+                "address": "192.0.2.123",
+                "config": {
+                  "ptp": true
+                }
+              }
+            ],
+            "ntp-ptp": true,
+            "ntp-ptp-port": 10319,
+            "ntp-server": [
+              "192.0.2.123"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-ptp-preferred-upstream": {
+    "native_sha256": "5f2876c62aa54997d43dee62379a8f0931a05a15b0cac39fa1d155bbd45d4e1a",
+    "statements": 3,
+    "syntax_sha256": "f844ab47b980debbe42acd68c738124b6a48338354494477f5ce762ee1e3ec6b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-options": [
+              {
+                "address": "192.0.2.123",
+                "config": {
+                  "prefer": true,
+                  "ptp": true
+                }
+              }
+            ],
+            "ntp-ptp": true,
+            "ntp-server": [
+              "192.0.2.123"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-ntp-ptp-server-listen-transport": {
+    "native_sha256": "6fd3e831047299ca2c4387f16e372104447904e2a9ef3c8f496c88598c393449",
+    "statements": 1,
+    "syntax_sha256": "ddc58da9b2164456991e29d8731319c10f87f783171f9502c85747beef6185c1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-ptp": true
+          }
+        }
+      }
+    }
+  },
   "vyos-offload-flow-steering": {
     "native_sha256": "6754414eaa7b7bb4a52ccefc746365c0c1df22eed389438f1024d46295ef6ede",
     "statements": 2,
@@ -6541,17 +6658,221 @@
     "syntax_sha256": "c6a2160fac66d0941249266986f51c85feab2599c7ae9e32e975841ec65f2b55",
     "typed": null
   },
+  "vyos-openvpn-client-negotiation": {
+    "native_sha256": "7f2229944b34c864e124bcdbe7bcd8fd11f59c67faefe8b524e14a5a300231dc",
+    "statements": 6,
+    "syntax_sha256": "50a8a4a411b7123a73ca1a9f88ce7c7e107388e922d1bf456bbeda5c9397575d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-openvpn": {
+          "interface": [
+            {
+              "data-ciphers": [
+                "aes256gcm",
+                "chacha20poly1305"
+              ],
+              "mode": "client",
+              "name": "vtun3",
+              "protocol": "tcp-active",
+              "remote-host": [
+                "vpn-a.example.test",
+                "vpn-b.example.test"
+              ]
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
   "vyos-openvpn-client-udp": {
     "native_sha256": "6f8a8bb6cc95863bd3db16108926823fecefca0248a6ca255a54bc5254e6b6e4",
     "statements": 5,
     "syntax_sha256": "cd006404d00c15c159382006a5853dca509072c112c97bb1acf3a5c648e406f2",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-openvpn": {
+          "interface": [
+            {
+              "mode": "client",
+              "name": "vtun10",
+              "persistent-tunnel": true,
+              "protocol": "udp",
+              "remote-host": [
+                "192.0.2.100"
+              ],
+              "remote-port": 1194
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-openvpn-fingerprint-tls-auth-ref": {
+    "native_sha256": "dd8b02d9258d5d84ea5296150f0639b77beb5d078e4940b8c3f34e89ba3269c7",
+    "statements": 5,
+    "syntax_sha256": "df7264c971a6f933ca47613f71afe8c93643230a437715f5feeb346f24717ad6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-openvpn": {
+          "interface": [
+            {
+              "mode": "site-to-site",
+              "name": "vtun5",
+              "tls": {
+                "auth-key": "TLS-AUTH-REF",
+                "certificate": "BRANCH-CERT",
+                "peer-fingerprint": [
+                  "CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD"
+                ],
+                "role": "passive"
+              }
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-openvpn-keepalive-mtu": {
+    "native_sha256": "054de16e48f87b9dd00ecba298b9845658ee568f9152a86521f3f5478330c81c",
+    "statements": 5,
+    "syntax_sha256": "1c557bc5dfee20fda14477d2feca86212fef54f1ec8f9a475238cb2ecde1bc5b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-openvpn": {
+          "interface": [
+            {
+              "keep-alive": {
+                "failure-count": 3,
+                "interval": 10
+              },
+              "mode": "client",
+              "mtu": 1400,
+              "name": "vtun4",
+              "persistent-tunnel": true
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-openvpn-s2s-tls": {
+    "native_sha256": "da567028ad9b980c888112685ffb2697238465195ff4e9e263e6d9329fe21d32",
+    "statements": 7,
+    "syntax_sha256": "dc50cf112d321d6e02e0651250c79a98ae11afdeb1c35e4b7068d3fc9d4ba991",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-openvpn": {
+          "interface": [
+            {
+              "data-ciphers-fallback": "aes256",
+              "mode": "site-to-site",
+              "name": "vtun1",
+              "protocol": "udp",
+              "remote-host": [
+                "vpn.example.test"
+              ],
+              "tls": {
+                "certificate": "EDGE-CERT",
+                "peer-fingerprint": [
+                  "AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB"
+                ],
+                "role": "active"
+              }
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-openvpn-server-pool": {
+    "native_sha256": "0d992428c3b1522063bf767a24bff050b5f2ec0b93e29697cdfa71f6c5863fee",
+    "statements": 6,
+    "syntax_sha256": "31c4264bfa38279e5ae8ae9adb8882885d4447846cd8b960eab0d34b33756a76",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-openvpn": {
+          "interface": [
+            {
+              "mode": "server",
+              "name": "vtun7",
+              "reject-unconfigured-clients": true,
+              "server-max-connections": 64,
+              "server-push-route": [
+                "10.50.0.0/16"
+              ],
+              "server-subnet": [
+                "10.40.0.0/24"
+              ],
+              "server-topology": "subnet"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-openvpn-server-tun-pool": {
     "native_sha256": "6828ae2adc1dcf19593a0b330edc24a9a378e6a433380810c83318c8c8533bc2",
     "statements": 8,
     "syntax_sha256": "cd309c9464d767dd7109f95db93f6f155e0caf181c25e520996ef43b8d261518",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-openvpn": {
+          "interface": [
+            {
+              "local-port": 1194,
+              "mode": "server",
+              "name": "vtun20",
+              "protocol": "udp",
+              "server-subnet": [
+                "10.23.0.0/24"
+              ],
+              "server-topology": "subnet",
+              "tls": {
+                "ca-certificate": [
+                  "lab-ca"
+                ],
+                "certificate": "lab-server-cert",
+                "role": "passive"
+              }
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-openvpn-tls-ca-references": {
+    "native_sha256": "cdc1efeac23e01b60955909c9b3d0fba8ba6b524139288ee3a190e049cb2edf6",
+    "statements": 6,
+    "syntax_sha256": "4fc8f5e533d605ae7780e43236745afa84726fe4e689cba86db46d46af8464a4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-openvpn": {
+          "interface": [
+            {
+              "mode": "server",
+              "name": "vtun9",
+              "tls": {
+                "ca-certificate": [
+                  "ROOT-CA",
+                  "ISSUING-CA"
+                ],
+                "certificate": "SERVER-CERT",
+                "dh-params": "SERVER-DH",
+                "tls-version-min": "1.2"
+              }
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-operator-show-membership": {
     "native_sha256": "9519ae587268c8639b492f5114ae0a62d4b0966e2b7497528d68b68519130360",
@@ -10452,6 +10773,477 @@
     "native_sha256": "ab27db136bd61634c2e6d90fe016835ae7f7c3b3173d880d9a0027183f85ae3c",
     "statements": 7,
     "syntax_sha256": "90631099d1aeacd4028ca3458dfde617c34bdc9f1454ce66118ab339248ceda9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-wireguard": {
+          "interface": [
+            {
+              "address": [
+                "10.10.0.1/24"
+              ],
+              "name": "wg0",
+              "port": 51820,
+              "private-key-reference": "LAB_WG_PRIVATE_KEY",
+              "wireguard-peer": [
+                {
+                  "address": "198.51.100.20",
+                  "allowed-ips": [
+                    "10.10.0.2/32"
+                  ],
+                  "name": "LAB",
+                  "port": 51820,
+                  "public-key-reference": "LAB_WG_PEER_PUBLIC_KEY"
+                }
+              ]
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-wireguard-default-route": {
+    "native_sha256": "3c8d1eacc8be6e5141f7d8c336303205805484847c2c32006f470d708295342e",
+    "statements": 9,
+    "syntax_sha256": "9eaa93eb4535814f12cff241dd0d6acd1f6bc37108e786525f97d3c325e26caf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-wireguard": {
+          "interface": [
+            {
+              "address": [
+                "192.0.2.1/24"
+              ],
+              "fwmark": 512,
+              "name": "wg20",
+              "per-client-thread": true,
+              "private-key-reference": "LAB_WG_HUB_PRIVATE_KEY",
+              "wireguard-peer": [
+                {
+                  "address": "203.0.113.1",
+                  "allowed-ips": [
+                    "0.0.0.0/0",
+                    "::/0"
+                  ],
+                  "name": "WEST",
+                  "port": 51820,
+                  "public-key-reference": "LAB_WG_WEST_PUBLIC_KEY"
+                }
+              ]
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-wireguard-dual-stack-dns": {
+    "native_sha256": "bed6436e46695c830a31fd5621ad79893afb51f6da16736f42582849fff9fd9e",
+    "statements": 12,
+    "syntax_sha256": "c336b502a6d31f0120b8f155c9359e9ed6161572749d59a90414a67535e4cae4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-wireguard": {
+          "interface": [
+            {
+              "address": [
+                "192.0.2.1/24",
+                "2001:db8:1::1/64"
+              ],
+              "max-dns-retry": 5,
+              "mtu": 1420,
+              "name": "wg01",
+              "port": 51821,
+              "private-key-reference": "LAB_WG_HUB_PRIVATE_KEY",
+              "wireguard-peer": [
+                {
+                  "allowed-ips": [
+                    "192.0.2.2/32",
+                    "2001:db8:1::2/128"
+                  ],
+                  "host-name": "edge.example.net",
+                  "name": "EAST",
+                  "persistent-keepalive": 20,
+                  "port": 50001,
+                  "public-key-reference": "LAB_WG_EAST_PUBLIC_KEY"
+                }
+              ]
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-wireguard-hub-spokes": {
+    "native_sha256": "7a3f896aac0777803c23ffaac1f746ae39384c1535ab120f2f393656918ff310",
+    "statements": 12,
+    "syntax_sha256": "ac4924bf6ec531259e5d6bf1f6c4c9e2c06c08be7a4da9ae6d05c675509817be",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-wireguard": {
+          "interface": [
+            {
+              "address": [
+                "192.0.2.1/24"
+              ],
+              "description": "Roaming sites",
+              "name": "wg12",
+              "port": 51820,
+              "private-key-reference": "LAB_WG_HUB_PRIVATE_KEY",
+              "wireguard-peer": [
+                {
+                  "allowed-ips": [
+                    "192.0.2.2/32",
+                    "198.51.100.0/25"
+                  ],
+                  "description": "First site",
+                  "name": "EAST",
+                  "public-key-reference": "LAB_WG_EAST_PUBLIC_KEY"
+                },
+                {
+                  "allowed-ips": [
+                    "192.0.2.3/32",
+                    "198.51.100.128/25"
+                  ],
+                  "disable": true,
+                  "name": "WEST",
+                  "public-key-reference": "LAB_WG_WEST_PUBLIC_KEY"
+                }
+              ]
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-wireguard-staged-minimal": {
+    "native_sha256": "05363c3a639e06fcd0993204c7b43e94c87458b8fa9591de219b060dfe6427ee",
+    "statements": 1,
+    "syntax_sha256": "8ad89bf8ccd6658724bf5548c0878b903eef58dd5581d25f0bc7826c0199ab53",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-wireguard": {
+          "interface": [
+            {
+              "name": "wg22",
+              "private-key-reference": "LAB_WG_HUB_PRIVATE_KEY"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-wireguard-staged-vrf": {
+    "native_sha256": "1791a8df84df8be4d871c6da77b80ec16a4bba4ecd6976ffdf9c42e911b6ae06",
+    "statements": 4,
+    "syntax_sha256": "71e9ad4a656e7d6815cf355057b5361ebe94ad3351b49f8e02cee8217691e701",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-wireguard": {
+          "interface": [
+            {
+              "disable": true,
+              "name": "wg21",
+              "port": 51999,
+              "private-key-reference": "LAB_WG_HUB_PRIVATE_KEY",
+              "vrf": "LABVPN"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-wireguard-v4-fixed-east": {
+    "native_sha256": "0526bce1db1481c11c8e366423093461cafebd5979c20cda9fb272ffb9c4388c",
+    "statements": 10,
+    "syntax_sha256": "f4687d2432a609323fdfe9fdc7303affce0f3d7f70ebb44c9cebf366644e9bff",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "vyos-wireguard": {
+          "interface": [
+            {
+              "address": [
+                "198.51.100.1/30"
+              ],
+              "mtu": 1400,
+              "name": "wg0",
+              "port": 51001,
+              "private-key-reference": "LAB_WG_EAST_PRIVATE_KEY",
+              "wireguard-peer": [
+                {
+                  "address": "192.0.2.2",
+                  "allowed-ips": [
+                    "198.51.100.2/32"
+                  ],
+                  "name": "WEST",
+                  "persistent-keepalive": 25,
+                  "port": 51002,
+                  "public-key-reference": "LAB_WG_WEST_PUBLIC_KEY"
+                }
+              ]
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-wireguard-v4-fixed-west": {
+    "native_sha256": "bb95509006fdceec70b416aad114a7eb5c5860b9ff3422d7635cbaf83111f0b6",
+    "statements": 10,
+    "syntax_sha256": "e69e866fddd9b7c575695338721ad1a0f26f5b00943e90b25727a8bec6601a38",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/30"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "vyos-wireguard": {
+          "interface": [
+            {
+              "address": [
+                "198.51.100.2/30"
+              ],
+              "mtu": 1400,
+              "name": "wg0",
+              "port": 51002,
+              "private-key-reference": "LAB_WG_WEST_PRIVATE_KEY",
+              "wireguard-peer": [
+                {
+                  "address": "192.0.2.1",
+                  "allowed-ips": [
+                    "198.51.100.1/32"
+                  ],
+                  "name": "EAST",
+                  "persistent-keepalive": 25,
+                  "port": 51001,
+                  "public-key-reference": "LAB_WG_EAST_PUBLIC_KEY"
+                }
+              ]
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-wireguard-v4-roaming-east": {
+    "native_sha256": "123d7d7bfebfd7f5042c14b705557f6e50e2073c79c912cab51e25824402b57f",
+    "statements": 11,
+    "syntax_sha256": "b5bf82f4d52e6a61e25c1a9314574add8104086d57dd4efbcb72339adb308049",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "vyos-wireguard": {
+          "interface": [
+            {
+              "address": [
+                "198.51.100.1/30"
+              ],
+              "mtu": 1400,
+              "name": "wg0",
+              "port": 51001,
+              "private-key-reference": "LAB_WG_EAST_PRIVATE_KEY",
+              "wireguard-peer": [
+                {
+                  "address": "192.0.2.2",
+                  "allowed-ips": [
+                    "198.51.100.2/32"
+                  ],
+                  "name": "WEST",
+                  "persistent-keepalive": 25,
+                  "port": 51002,
+                  "preshared-key-reference": "LAB_WG_PAIR_PRESHARED_KEY",
+                  "public-key-reference": "LAB_WG_WEST_PUBLIC_KEY"
+                }
+              ]
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-wireguard-v4-roaming-west": {
+    "native_sha256": "664e1b14a735ca614b3f1d0fbe0494221a4befacadcfa9ad5023145125402b4d",
+    "statements": 8,
+    "syntax_sha256": "4cb7393f3d86b085b54ad26fd3c511388f350558a2996210cbf507d57b3ae45d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/30"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "vyos-wireguard": {
+          "interface": [
+            {
+              "address": [
+                "198.51.100.2/30"
+              ],
+              "mtu": 1400,
+              "name": "wg0",
+              "port": 51002,
+              "private-key-reference": "LAB_WG_WEST_PRIVATE_KEY",
+              "wireguard-peer": [
+                {
+                  "allowed-ips": [
+                    "198.51.100.1/32"
+                  ],
+                  "name": "EAST",
+                  "preshared-key-reference": "LAB_WG_PAIR_PRESHARED_KEY",
+                  "public-key-reference": "LAB_WG_EAST_PUBLIC_KEY"
+                }
+              ]
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-wireguard-v6-fixed-east": {
+    "native_sha256": "5ab90e26f39a128943f9cf08428cb9c42c0659fbfb8f0d5b3bf984c54cf96b04",
+    "statements": 11,
+    "syntax_sha256": "5311b953ef72596993add2d576975b5285209d9fa33f2ca5436b421fc7cd8b60",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:10::1/126"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "vyos-wireguard": {
+          "interface": [
+            {
+              "address": [
+                "2001:db8:20::1/126"
+              ],
+              "mtu": 1400,
+              "name": "wg0",
+              "port": 51001,
+              "private-key-reference": "LAB_WG_EAST_PRIVATE_KEY",
+              "wireguard-peer": [
+                {
+                  "address": "2001:db8:10::2",
+                  "allowed-ips": [
+                    "2001:db8:20::2/128"
+                  ],
+                  "name": "WEST",
+                  "persistent-keepalive": 25,
+                  "port": 51002,
+                  "preshared-key-reference": "LAB_WG_PAIR_PRESHARED_KEY",
+                  "public-key-reference": "LAB_WG_WEST_PUBLIC_KEY"
+                }
+              ]
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-wireguard-v6-fixed-west": {
+    "native_sha256": "e6ffd43f253dcf04cd5ab6ccee08d92e338b60ea90acb5ae60cb1fc355d050f1",
+    "statements": 11,
+    "syntax_sha256": "45fb3ae9cdb5f67994b34358dd8ae93d9de3240819ed09e0e4cf315dc3a69f42",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:10::2/126"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "vyos-wireguard": {
+          "interface": [
+            {
+              "address": [
+                "2001:db8:20::2/126"
+              ],
+              "mtu": 1400,
+              "name": "wg0",
+              "port": 51002,
+              "private-key-reference": "LAB_WG_WEST_PRIVATE_KEY",
+              "wireguard-peer": [
+                {
+                  "address": "2001:db8:10::1",
+                  "allowed-ips": [
+                    "2001:db8:20::1/128"
+                  ],
+                  "name": "EAST",
+                  "persistent-keepalive": 25,
+                  "port": 51001,
+                  "preshared-key-reference": "LAB_WG_PAIR_PRESHARED_KEY",
+                  "public-key-reference": "LAB_WG_EAST_PUBLIC_KEY"
+                }
+              ]
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
   }
 }

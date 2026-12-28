@@ -13,7 +13,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr | [135](../fixtures/typed/iosxr.json) | [419](../fixtures/research/iosxr.json) | 330 | 51 | 136 |
 | eos | [160](../fixtures/typed/eos.json) | [297](../fixtures/research/eos.json) | 263 | 0 | 151 |
 | sonic | [119](../fixtures/typed/sonic.json) | [367](../fixtures/research/sonic.json) | 360 | 0 | 171 |
-| vyos | [147](../fixtures/typed/vyos.json) | [363](../fixtures/research/vyos.json) | 338 | 0 | 163 |
+| vyos | [147](../fixtures/typed/vyos.json) | [385](../fixtures/research/vyos.json) | 363 | 0 | 164 |
 
 ## ios
 
@@ -2359,7 +2359,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-bfd | bfd | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bfd.html) |
 | vyos-vrrp | vrrp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/highavailability/index.html) |
 | vyos-vxlan | vxlan | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/vxlan.html) |
-| vyos-wireguard | wireguard | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html) |
+| vyos-wireguard | wireguard | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html) |
 | vyos-dhcp-relay | dhcp-relay | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |
 | vyos-dhcpv6-relay | dhcpv6-relay | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |
 | vyos-dns-forwarding | dns-forwarding | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dns.html) |
@@ -2425,8 +2425,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-evpn-bgp-vni-route-target | evpn | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-ipsec-route-based-peer | ipsec-and-ike | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/vpn/ipsec/site2site_ipsec.html) |
 | vyos-ipsec-policy-tunnel-description | ipsec-and-ike | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/vpn/ipsec/site2site_ipsec.html) |
-| vyos-openvpn-client-udp | openvpn-and-sstp | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/openvpn.html) |
-| vyos-openvpn-server-tun-pool | openvpn-and-sstp | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/openvpn.html) |
+| vyos-openvpn-client-udp | openvpn-and-sstp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/openvpn.html) |
+| vyos-openvpn-server-tun-pool | openvpn-and-sstp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/openvpn.html) |
 | vyos-dns-forwarding-restricted | dns-proxy-and-forwarding | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dns.html) |
 | vyos-dhcp-server-small-scope | dhcp-server | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-server.html) |
 | vyos-ssh-limited-listener | ssh | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/ssh.html) |
@@ -2703,3 +2703,25 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-flowtable-ipv6-udp | hardware-flow-offload | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html) |
 | vyos-flowtable-tunnel | hardware-flow-offload | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html) |
 | vyos-flowtable-wireguard | hardware-flow-offload | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html) |
+| vyos-wireguard-v4-fixed-east | wireguard | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html) |
+| vyos-wireguard-v6-fixed-east | wireguard | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html) |
+| vyos-wireguard-v4-roaming-east | wireguard | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html) |
+| vyos-wireguard-v4-fixed-west | wireguard | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html) |
+| vyos-wireguard-v6-fixed-west | wireguard | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html) |
+| vyos-wireguard-v4-roaming-west | wireguard | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html) |
+| vyos-wireguard-dual-stack-dns | wireguard | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html) |
+| vyos-wireguard-hub-spokes | wireguard | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html) |
+| vyos-wireguard-default-route | wireguard | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html) |
+| vyos-wireguard-staged-vrf | wireguard | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html) |
+| vyos-wireguard-staged-minimal | wireguard | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html) |
+| vyos-ntp-ptp-basic-upstream | ntp-over-ptp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/ntp.html) |
+| vyos-ntp-ptp-custom-port | ntp-over-ptp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/ntp.html) |
+| vyos-ntp-ptp-preferred-upstream | ntp-over-ptp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/ntp.html) |
+| vyos-ntp-mixed-transport-peers | ntp-over-ptp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/ntp.html) |
+| vyos-ntp-ptp-server-listen-transport | ntp-over-ptp | Typed | [Source](https://docs.vyos.io/en/1.6/configuration/service/ntp.html) |
+| vyos-openvpn-s2s-tls | openvpn-and-sstp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/openvpn-examples.html) |
+| vyos-openvpn-server-pool | openvpn-and-sstp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/openvpn.html) |
+| vyos-openvpn-client-negotiation | openvpn-and-sstp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/openvpn.html) |
+| vyos-openvpn-tls-ca-references | openvpn-and-sstp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/openvpn.html) |
+| vyos-openvpn-keepalive-mtu | openvpn-and-sstp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/openvpn.html) |
+| vyos-openvpn-fingerprint-tls-auth-ref | openvpn-and-sstp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/openvpn-examples.html) |

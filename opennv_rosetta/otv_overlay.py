@@ -92,7 +92,9 @@ def _attachment(device, otv, overlay, issues):
     local = otv.get("site-bridge-domain")
     if local is None or not any(bd == local for _, bd in pairs):
         issues.add("site-hello-attachment-missing")
-    services = {(x["vlan"], x["bridge-domain"]) for x in overlay.get("service-instance", [])}
+    services = {
+        (x["vlan"], x["bridge-domain"]) for x in overlay.get("overlay-service-instance", [])
+    }
     if not services or not services <= pairs:
         issues.add("extended-service-attachment-missing")
     if any(bd == local for _, bd in services):

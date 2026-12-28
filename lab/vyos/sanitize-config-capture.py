@@ -43,6 +43,15 @@ PHASES: dict[str, dict[str, Any]] = {
         "end": "ROSETTA_BGPCONTROLS_READBACK_END",
         "count": 15,
     },
+    "ntpptp": {
+        "candidate": "ntpptp.set",
+        "raw": "ntpptp.raw.txt",
+        "fixture": None,
+        "start": "ROSETTA_NTPPTP_READBACK_START",
+        "end": "ROSETTA_NTPPTP_READBACK_END",
+        "count": 4,
+        "strict_prefixes": ("set service ntp ",),
+    },
     "monitoring": {
         "candidate": "monitoring.set",
         "raw": "monitoring.raw.txt",
@@ -556,6 +565,7 @@ def main() -> int:
         "mgmt",
         "v3links",
         "monitoring",
+        "ntpptp",
         "conntrack",
         *EDGE_PHASES,
     }:
@@ -572,6 +582,29 @@ def main() -> int:
             return 1
         for line in source[initial_show:last].splitlines():
             tokens = normalize(line)
+            if phase == "ntpptp" and (
+                tokens[:3] == ("set", "service", "ntp")
+                or line.strip().startswith("set service ntp ")
+            ):
+                # The live ISO may already have NTP defaults. Only unchanged
+                # defaults outside our transport and selected servers are safe.
+                if (
+                    len(tokens) < 4
+                    or tokens in boot_defaults
+                    or tokens[3] == "ptp"
+                    or (
+                        tokens[3] == "server"
+                        and (
+                            len(tokens) < 5
+                            or tokens[4] in {"192.0.2.123", "192.0.2.124"}
+                            or "ptp" in tokens[5:]
+                        )
+                    )
+                ):
+                    print("Ambiguous initial NTP transport configuration.", file=sys.stderr)
+                    return 1
+                boot_defaults.add(tokens)
+                continue
             scoped_prefix = {
                 "monitoring": ("set", "service", "monitoring"),
                 "conntrack": ("set", "system", "conntrack"),
@@ -782,6 +815,17 @@ def main() -> int:
             {
                 "readback_scope": "Host name, one dual-stack Ethernet port, BGP neighbors, AF attachments and local routing policies",
                 "peer_exchange_asserted": False,
+            }
+        )
+    if phase == "ntpptp":
+        provenance.update(
+            {
+                "readback_scope": "Four explicit NTP settings. All unrelated initial NTP statements were retained unchanged and excluded.",
+                "native_ptp_asserted": False,
+                "clock_synchronization_asserted": False,
+                "timestamp_accuracy_asserted": False,
+                "peer_reachability_asserted": False,
+                "packet_encapsulation_asserted": False,
             }
         )
     if phase == "monitoring":

@@ -1,0 +1,4 @@
+set service ntp ptp
+set service ntp server 192.0.2.123 ptp
+set service ntp server 192.0.2.123 prefer
+set service ntp server 192.0.2.124

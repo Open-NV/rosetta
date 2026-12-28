@@ -22,7 +22,9 @@ module opennv-rosetta {
        probes and connection table sizes. Add managed ordinary clock,
        EOS SyncE and IOS XR TrustSec hardware activation settings.
        Add VyOS Ethernet offload and flowtable enrollment controls,
-       Ethernet supplicant references, NX-OS FEX and IOS XE OTV.";
+       Ethernet supplicant references, NX-OS FEX and IOS XE OTV.
+       Add VyOS NTP transport options and bounded WireGuard and OpenVPN
+       configuration with external key and certificate references.";
   }
   revision 2026-12-27 {
     description "Initial OpenNV common configuration profile.";
@@ -1950,7 +1952,7 @@ module opennv-rosetta {
                not(adjacency-server or use-adjacency-server)) or
               ((adjacency-server or use-adjacency-server) and join-interface and
                not(control-group or data-group)) or
-              (service-instance and not(control-group or data-group or join-interface
+              (overlay-service-instance and not(control-group or data-group or join-interface
                or vpn-name or isis-timers or adjacency-server or use-adjacency-server))";
         leaf id { type uint16 { range "0..512"; } }
         leaf vpn-name { type string { pattern '[A-Za-z0-9][A-Za-z0-9_.-]{0,19}'; } }
@@ -1971,7 +1973,7 @@ module opennv-rosetta {
         leaf join-interface { type string; }
         leaf enabled { type boolean; }
         leaf no-ip-address { type boolean; must ". = 'true'"; }
-        list service-instance {
+        list overlay-service-instance {
           key "id";
           unique "vlan";
           leaf id { type uint16 { range "1..8000"; } }
@@ -2007,6 +2009,115 @@ module opennv-rosetta {
         must "ca-certificate or certificate";
       }
     }
+    container vyos-openvpn {
+      presence "Bounded VyOS OpenVPN intent and PKI references";
+      leaf profile {
+        type enumeration { enum vyos; }
+        mandatory true;
+      }
+      list interface {
+        min-elements 1;
+        key "name";
+        leaf name {
+          type string { pattern 'vtun(0|[1-9][0-9]{0,5})'; }
+        }
+        leaf mode {
+          type enumeration { enum site-to-site; enum client; enum server; }
+          mandatory true;
+        }
+        leaf device-type { type enumeration { enum tun; enum tap; } }
+        leaf description { type string { length "1..200"; } }
+        leaf protocol { type enumeration { enum udp; enum tcp-active; enum tcp-passive; } }
+        leaf local-host { type string; }
+        leaf local-port { type uint16 { range "1..65535"; } }
+        leaf-list remote-host { type string; ordered-by user; }
+        leaf remote-port { type uint16 { range "1..65535"; } }
+        leaf local-address { type string; }
+        leaf-list remote-address { type string; ordered-by user; }
+        leaf mtu { type uint16 { range "68..16000"; } }
+        leaf persistent-tunnel { type boolean; }
+        leaf cipher {
+          type enumeration { enum aes128; enum aes128gcm; enum aes192; enum aes192gcm; enum aes256; enum aes256gcm; }
+        }
+        leaf-list data-ciphers {
+          ordered-by user;
+          type enumeration { enum aes128; enum aes128gcm; enum aes192; enum aes192gcm; enum aes256; enum aes256gcm; enum chacha20poly1305; }
+        }
+        leaf data-ciphers-fallback {
+          type enumeration { enum aes128; enum aes128gcm; enum aes192; enum aes192gcm; enum aes256; enum aes256gcm; enum chacha20poly1305; }
+        }
+        leaf hash { type enumeration { enum md5; enum sha1; enum sha256; enum sha384; enum sha512; } }
+        container keep-alive {
+          presence "Set OpenVPN keep-alive values";
+          leaf interval { type uint16 { range "0..600"; } }
+          leaf failure-count { type uint16 { range "0..1000"; } }
+        }
+        container tls {
+          presence "Set typed TLS references and peer parameters";
+          leaf certificate { type string { pattern '[A-Za-z0-9][A-Za-z0-9_.-]{0,63}'; } }
+          leaf-list ca-certificate { type string { pattern '[A-Za-z0-9][A-Za-z0-9_.-]{0,63}'; } }
+          leaf dh-params { type string { pattern '[A-Za-z0-9][A-Za-z0-9_.-]{0,63}'; } }
+          leaf auth-key { type string { pattern '[A-Za-z0-9][A-Za-z0-9_.-]{0,63}'; } }
+          leaf crypt-key { type string { pattern '[A-Za-z0-9][A-Za-z0-9_.-]{0,63}'; } }
+          leaf-list peer-fingerprint {
+            type string { pattern '[0-9A-Fa-f]{2}(:[0-9A-Fa-f]{2}){31}'; }
+          }
+          leaf role { type enumeration { enum active; enum passive; } }
+          leaf tls-version-min { type enumeration { enum '1.0'; enum '1.1'; enum '1.2'; enum '1.3'; } }
+        }
+        leaf-list server-subnet { type string; ordered-by user; }
+        leaf-list server-push-route { type string; ordered-by user; }
+        leaf server-topology { type enumeration { enum subnet; enum point-to-point; enum net30; } }
+        leaf server-max-connections { type uint16 { range "1..4096"; } }
+        leaf reject-unconfigured-clients { type boolean; }
+        leaf disable { type boolean; }
+      }
+    }
+
+    container vyos-wireguard {
+      presence "WireGuard intent with synthetic external key references";
+      leaf profile { type enumeration { enum vyos; } mandatory true; }
+      list interface {
+        key "name";
+        min-elements 1;
+        leaf name { type string { pattern 'wg[0-9]{1,13}'; } }
+        leaf private-key-reference {
+          type string { pattern 'LAB_WG_([A-Z0-9]{1,16}_){0,4}PRIVATE_KEY'; }
+          mandatory true;
+        }
+        leaf description { type string { length "1..128"; } }
+        leaf-list address { type string; ordered-by user; }
+        leaf disable { type boolean; must ". = 'true'"; }
+        leaf per-client-thread { type boolean; must ". = 'true'"; }
+        leaf port { type uint16 { range "1..65535"; } }
+        leaf mtu { type uint16 { range "68..16000"; } }
+        leaf fwmark { type uint32; }
+        leaf max-dns-retry { type uint8 { range "1..15"; } }
+        leaf vrf { type string { length "1..15"; } }
+        list wireguard-peer {
+          key "name";
+          unique "public-key-reference";
+          must "(port and ((address and not(host-name)) or
+                (host-name and not(address)))) or not(port or address or host-name)";
+          leaf name { type string { pattern '[A-Za-z0-9][A-Za-z0-9_-]{0,99}'; } }
+          leaf description { type string { length "1..128"; } }
+          leaf disable { type boolean; must ". = 'true'"; }
+          leaf address { type string; }
+          leaf host-name { type string; }
+          leaf port { type uint16 { range "1..65535"; } }
+          leaf persistent-keepalive { type uint16 { range "1..65535"; } }
+          leaf public-key-reference {
+            type string { pattern 'LAB_WG_([A-Z0-9]{1,16}_){0,4}PUBLIC_KEY'; }
+            mandatory true;
+          }
+          leaf preshared-key-reference {
+            type string { pattern 'LAB_WG_([A-Z0-9]{1,16}_){0,4}PRESHARED_KEY'; }
+          }
+          leaf-list allowed-ips { type string; ordered-by user; min-elements 1; }
+        }
+      }
+    }
+
     container vyos-offload {
       presence "Explicit kernel NIC or firewall flowtable configuration";
       must "ethernet or flowtable or state-policy-target";
@@ -5556,10 +5667,23 @@ module opennv-rosetta {
         }
         leaf hostname { type identifier; }
         leaf-list ntp-server { type ip-literal; ordered-by user; }
+        leaf ntp-ptp {
+          type boolean;
+          must ". = 'true'";
+          description "VyOS NTP packet encapsulation over PTP.";
+        }
+        leaf ntp-ptp-port {
+          type uint16 { range "1..65535"; }
+          must "../ntp-ptp";
+        }
         list ntp-options {
           key "address";
           leaf address { type leafref { path "../../ntp-server"; } }
           container config {
+            leaf ptp {
+              type boolean;
+              must ". = 'true' and ../../../ntp-ptp";
+            }
             leaf prefer { type boolean; }
             leaf vrf { type identifier; }
             leaf version { type uint8 { range "1..4"; } }

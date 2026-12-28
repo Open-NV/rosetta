@@ -28,7 +28,7 @@ def test_overlay_join_and_service_classifier_keep_separate_ownership():
     assert parse("iosxe", rendered) == model
     d = model[ROOT]
     (overlay,) = d["xe-otv"]["overlay-interface"]
-    assert overlay["service-instance"] == [{"id": 20, "vlan": 20, "bridge-domain": 20}]
+    assert overlay["overlay-service-instance"] == [{"id": 20, "vlan": 20, "bridge-domain": 20}]
     assert overlay["no-ip-address"] is True
     assert d["ethernet-services"]["no-ipv4-interface"] == ["GigabitEthernet0/0/0"]
     assert rendered.splitlines().count(" service instance 20 ethernet") == 2

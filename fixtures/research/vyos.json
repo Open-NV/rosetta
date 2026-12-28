@@ -2539,5 +2539,159 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html",
     "assumption": "Software flowtable with an Ethernet path and an external logical tunnel. Confirm tunnel creation, bidirectional ingress, path MTU, enrollment and return traffic. No credentials or peer settings are included.",
     "native": "set interfaces ethernet eth0 address 192.0.2.1/30\nset firewall flowtable EDGE interface eth0\nset firewall flowtable EDGE interface wg0\nset firewall flowtable EDGE offload software\n"
+  },
+  {
+    "id": "vyos-wireguard-v4-fixed-east",
+    "feature": "wireguard",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html",
+    "assumption": "Synthetic external key references only. A rendered template requires separate provisioning of all credentials, routing and policy verification. Assume one directly connected Ethernet underlay, static port and a single opposite peer. A roaming responder omits the remote endpoint.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.1/30\nset interfaces wireguard wg0 address 198.51.100.1/30\nset interfaces wireguard wg0 port 51001\nset interfaces wireguard wg0 mtu 1400\nset interfaces wireguard wg0 private-key ${LAB_WG_EAST_PRIVATE_KEY}\nset interfaces wireguard wg0 peer WEST public-key ${LAB_WG_WEST_PUBLIC_KEY}\nset interfaces wireguard wg0 peer WEST allowed-ips 198.51.100.2/32\nset interfaces wireguard wg0 peer WEST address 192.0.2.2\nset interfaces wireguard wg0 peer WEST port 51002\nset interfaces wireguard wg0 peer WEST persistent-keepalive 25\n"
+  },
+  {
+    "id": "vyos-wireguard-v6-fixed-east",
+    "feature": "wireguard",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html",
+    "assumption": "Synthetic external key references only. A rendered template requires separate provisioning of all credentials, routing and policy verification. Assume one directly connected Ethernet underlay, static port and a single opposite peer. A roaming responder omits the remote endpoint.",
+    "native": "set interfaces ethernet eth0 address 2001:db8:10::1/126\nset interfaces wireguard wg0 address 2001:db8:20::1/126\nset interfaces wireguard wg0 port 51001\nset interfaces wireguard wg0 mtu 1400\nset interfaces wireguard wg0 private-key ${LAB_WG_EAST_PRIVATE_KEY}\nset interfaces wireguard wg0 peer WEST public-key ${LAB_WG_WEST_PUBLIC_KEY}\nset interfaces wireguard wg0 peer WEST allowed-ips 2001:db8:20::2/128\nset interfaces wireguard wg0 peer WEST preshared-key ${LAB_WG_PAIR_PRESHARED_KEY}\nset interfaces wireguard wg0 peer WEST address 2001:db8:10::2\nset interfaces wireguard wg0 peer WEST port 51002\nset interfaces wireguard wg0 peer WEST persistent-keepalive 25\n"
+  },
+  {
+    "id": "vyos-wireguard-v4-roaming-east",
+    "feature": "wireguard",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html",
+    "assumption": "Synthetic external key references only. A rendered template requires separate provisioning of all credentials, routing and policy verification. Assume one directly connected Ethernet underlay, static port and a single opposite peer. A roaming responder omits the remote endpoint.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.1/30\nset interfaces wireguard wg0 address 198.51.100.1/30\nset interfaces wireguard wg0 port 51001\nset interfaces wireguard wg0 mtu 1400\nset interfaces wireguard wg0 private-key ${LAB_WG_EAST_PRIVATE_KEY}\nset interfaces wireguard wg0 peer WEST public-key ${LAB_WG_WEST_PUBLIC_KEY}\nset interfaces wireguard wg0 peer WEST allowed-ips 198.51.100.2/32\nset interfaces wireguard wg0 peer WEST preshared-key ${LAB_WG_PAIR_PRESHARED_KEY}\nset interfaces wireguard wg0 peer WEST address 192.0.2.2\nset interfaces wireguard wg0 peer WEST port 51002\nset interfaces wireguard wg0 peer WEST persistent-keepalive 25\n"
+  },
+  {
+    "id": "vyos-wireguard-v4-fixed-west",
+    "feature": "wireguard",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html",
+    "assumption": "Synthetic external key references only. A rendered template requires separate provisioning of all credentials, routing and policy verification. Assume one directly connected Ethernet underlay, static port and a single opposite peer. A roaming responder omits the remote endpoint.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.2/30\nset interfaces wireguard wg0 address 198.51.100.2/30\nset interfaces wireguard wg0 port 51002\nset interfaces wireguard wg0 mtu 1400\nset interfaces wireguard wg0 private-key ${LAB_WG_WEST_PRIVATE_KEY}\nset interfaces wireguard wg0 peer EAST public-key ${LAB_WG_EAST_PUBLIC_KEY}\nset interfaces wireguard wg0 peer EAST allowed-ips 198.51.100.1/32\nset interfaces wireguard wg0 peer EAST address 192.0.2.1\nset interfaces wireguard wg0 peer EAST port 51001\nset interfaces wireguard wg0 peer EAST persistent-keepalive 25\n"
+  },
+  {
+    "id": "vyos-wireguard-v6-fixed-west",
+    "feature": "wireguard",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html",
+    "assumption": "Synthetic external key references only. A rendered template requires separate provisioning of all credentials, routing and policy verification. Assume one directly connected Ethernet underlay, static port and a single opposite peer. A roaming responder omits the remote endpoint.",
+    "native": "set interfaces ethernet eth0 address 2001:db8:10::2/126\nset interfaces wireguard wg0 address 2001:db8:20::2/126\nset interfaces wireguard wg0 port 51002\nset interfaces wireguard wg0 mtu 1400\nset interfaces wireguard wg0 private-key ${LAB_WG_WEST_PRIVATE_KEY}\nset interfaces wireguard wg0 peer EAST public-key ${LAB_WG_EAST_PUBLIC_KEY}\nset interfaces wireguard wg0 peer EAST allowed-ips 2001:db8:20::1/128\nset interfaces wireguard wg0 peer EAST preshared-key ${LAB_WG_PAIR_PRESHARED_KEY}\nset interfaces wireguard wg0 peer EAST address 2001:db8:10::1\nset interfaces wireguard wg0 peer EAST port 51001\nset interfaces wireguard wg0 peer EAST persistent-keepalive 25\n"
+  },
+  {
+    "id": "vyos-wireguard-v4-roaming-west",
+    "feature": "wireguard",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html",
+    "assumption": "Synthetic external key references only. A rendered template requires separate provisioning of all credentials, routing and policy verification. Assume one directly connected Ethernet underlay, static port and a single opposite peer. A roaming responder omits the remote endpoint.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.2/30\nset interfaces wireguard wg0 address 198.51.100.2/30\nset interfaces wireguard wg0 port 51002\nset interfaces wireguard wg0 mtu 1400\nset interfaces wireguard wg0 private-key ${LAB_WG_WEST_PRIVATE_KEY}\nset interfaces wireguard wg0 peer EAST public-key ${LAB_WG_EAST_PUBLIC_KEY}\nset interfaces wireguard wg0 peer EAST allowed-ips 198.51.100.1/32\nset interfaces wireguard wg0 peer EAST preshared-key ${LAB_WG_PAIR_PRESHARED_KEY}\n"
+  },
+  {
+    "id": "vyos-wireguard-dual-stack-dns",
+    "feature": "wireguard",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html",
+    "assumption": "Synthetic external key references only. A rendered template requires separate provisioning of all credentials, routing and policy verification. The remote name needs a resolver and working underlay reachability. Leading zeros are part of the interface name.",
+    "native": "set interfaces wireguard wg01 private-key ${LAB_WG_HUB_PRIVATE_KEY}\nset interfaces wireguard wg01 port 51821\nset interfaces wireguard wg01 address 192.0.2.1/24\nset interfaces wireguard wg01 address 2001:db8:1::1/64\nset interfaces wireguard wg01 max-dns-retry 5\nset interfaces wireguard wg01 mtu 1420\nset interfaces wireguard wg01 peer EAST public-key ${LAB_WG_EAST_PUBLIC_KEY}\nset interfaces wireguard wg01 peer EAST allowed-ips 192.0.2.2/32\nset interfaces wireguard wg01 peer EAST allowed-ips 2001:db8:1::2/128\nset interfaces wireguard wg01 peer EAST host-name edge.example.net\nset interfaces wireguard wg01 peer EAST port 50001\nset interfaces wireguard wg01 peer EAST persistent-keepalive 20\n"
+  },
+  {
+    "id": "vyos-wireguard-hub-spokes",
+    "feature": "wireguard",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html",
+    "assumption": "Synthetic external key references only. A rendered template requires separate provisioning of all credentials, routing and policy verification. Two roaming peers with disjoint routed prefixes. One peer is disabled.",
+    "native": "set interfaces wireguard wg12 private-key ${LAB_WG_HUB_PRIVATE_KEY}\nset interfaces wireguard wg12 address 192.0.2.1/24\nset interfaces wireguard wg12 description 'Roaming sites'\nset interfaces wireguard wg12 port 51820\nset interfaces wireguard wg12 peer EAST public-key ${LAB_WG_EAST_PUBLIC_KEY}\nset interfaces wireguard wg12 peer EAST allowed-ips 192.0.2.2/32\nset interfaces wireguard wg12 peer EAST description 'First site'\nset interfaces wireguard wg12 peer EAST allowed-ips 198.51.100.0/25\nset interfaces wireguard wg12 peer WEST public-key ${LAB_WG_WEST_PUBLIC_KEY}\nset interfaces wireguard wg12 peer WEST allowed-ips 192.0.2.3/32\nset interfaces wireguard wg12 peer WEST allowed-ips 198.51.100.128/25\nset interfaces wireguard wg12 peer WEST disable\n"
+  },
+  {
+    "id": "vyos-wireguard-default-route",
+    "feature": "wireguard",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html",
+    "assumption": "Synthetic external key references only. A rendered template requires separate provisioning of all credentials, routing and policy verification. Review routing recursion and the effects of both default prefixes. A mark alone does not install policy routes.",
+    "native": "set interfaces wireguard wg20 private-key ${LAB_WG_HUB_PRIVATE_KEY}\nset interfaces wireguard wg20 address 192.0.2.1/24\nset interfaces wireguard wg20 fwmark 512\nset interfaces wireguard wg20 per-client-thread\nset interfaces wireguard wg20 peer WEST public-key ${LAB_WG_WEST_PUBLIC_KEY}\nset interfaces wireguard wg20 peer WEST allowed-ips 0.0.0.0/0\nset interfaces wireguard wg20 peer WEST allowed-ips ::/0\nset interfaces wireguard wg20 peer WEST address 203.0.113.1\nset interfaces wireguard wg20 peer WEST port 51820\n"
+  },
+  {
+    "id": "vyos-wireguard-staged-vrf",
+    "feature": "wireguard",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html",
+    "assumption": "Synthetic external key references only. A rendered template requires separate provisioning of all credentials, routing and policy verification. This standalone disabled interface needs an external routing instance. No peer is defined.",
+    "native": "set interfaces wireguard wg21 private-key ${LAB_WG_HUB_PRIVATE_KEY}\nset interfaces wireguard wg21 vrf LABVPN\nset interfaces wireguard wg21 port 51999\nset interfaces wireguard wg21 disable\n"
+  },
+  {
+    "id": "vyos-wireguard-staged-minimal",
+    "feature": "wireguard",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html",
+    "assumption": "Synthetic external key references only. A rendered template requires separate provisioning of all credentials, routing and policy verification. This minimal template makes no claim of connectivity. It has neither a peer nor an address.",
+    "native": "set interfaces wireguard wg22 private-key ${LAB_WG_HUB_PRIVATE_KEY}\n"
+  },
+  {
+    "id": "vyos-ntp-ptp-basic-upstream",
+    "feature": "ntp-over-ptp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/ntp.html",
+    "assumption": "192.0.2.123 is a synthetic TEST-NET upstream and both ends support NTP-over-PTP. This is transport configuration, not native PTP clock configuration.",
+    "native": "set service ntp ptp\nset service ntp server 192.0.2.123 ptp"
+  },
+  {
+    "id": "vyos-ntp-ptp-custom-port",
+    "feature": "ntp-over-ptp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/ntp.html",
+    "assumption": "A non-default UDP port is synthetic and must match the other NTP endpoint. No live server is contacted.",
+    "native": "set service ntp ptp\nset service ntp ptp port 10319\nset service ntp server 192.0.2.123 ptp"
+  },
+  {
+    "id": "vyos-ntp-ptp-preferred-upstream",
+    "feature": "ntp-over-ptp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/ntp.html",
+    "assumption": "The server’s PTP transport and preference are independent native leaves. The address is synthetic and no selection behavior is implied.",
+    "native": "set service ntp ptp\nset service ntp server 192.0.2.123 ptp\nset service ntp server 192.0.2.123 prefer"
+  },
+  {
+    "id": "vyos-ntp-mixed-transport-peers",
+    "feature": "ntp-over-ptp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/ntp.html",
+    "assumption": "Only the first synthetic server uses NTP-over-PTP. The second remains ordinary NTP. A real configuration needs endpoint compatibility and reachability checks.",
+    "native": "set service ntp ptp\nset service ntp server 192.0.2.123 ptp\nset service ntp server 192.0.2.124"
+  },
+  {
+    "id": "vyos-ntp-ptp-server-listen-transport",
+    "feature": "ntp-over-ptp",
+    "source": "https://docs.vyos.io/en/1.6/configuration/service/ntp.html",
+    "assumption": "The transport service can be enabled separately from an upstream association. This synthetic case does not assert synchronization or timestamp quality.",
+    "native": "set service ntp ptp"
+  },
+  {
+    "id": "vyos-openvpn-s2s-tls",
+    "feature": "openvpn-and-sstp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/openvpn-examples.html",
+    "assumption": "Synthetic addresses and an opaque PKI reference. No certificate or key bytes are included.",
+    "native": "set interfaces openvpn vtun1 mode site-to-site\nset interfaces openvpn vtun1 protocol udp\nset interfaces openvpn vtun1 encryption data-ciphers-fallback aes256\nset interfaces openvpn vtun1 remote-host vpn.example.test\nset interfaces openvpn vtun1 tls certificate EDGE-CERT\nset interfaces openvpn vtun1 tls peer-fingerprint AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB\nset interfaces openvpn vtun1 tls role active"
+  },
+  {
+    "id": "vyos-openvpn-server-pool",
+    "feature": "openvpn-and-sstp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/openvpn.html",
+    "assumption": "Documentation examples are scoped to VyOS interface-based OpenVPN. Sample prefixes are documentation ranges.",
+    "native": "set interfaces openvpn vtun7 mode server\nset interfaces openvpn vtun7 server subnet 10.40.0.0/24\nset interfaces openvpn vtun7 server push-route 10.50.0.0/16\nset interfaces openvpn vtun7 server topology subnet\nset interfaces openvpn vtun7 server max-connections 64\nset interfaces openvpn vtun7 server reject-unconfigured-clients"
+  },
+  {
+    "id": "vyos-openvpn-client-negotiation",
+    "feature": "openvpn-and-sstp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/openvpn.html",
+    "assumption": "Client data-ciphers support is documented. Endpoints are synthetic reserved names.",
+    "native": "set interfaces openvpn vtun3 mode client\nset interfaces openvpn vtun3 protocol tcp-active\nset interfaces openvpn vtun3 remote-host vpn-a.example.test\nset interfaces openvpn vtun3 remote-host vpn-b.example.test\nset interfaces openvpn vtun3 encryption data-ciphers aes256gcm\nset interfaces openvpn vtun3 encryption data-ciphers chacha20poly1305"
+  },
+  {
+    "id": "vyos-openvpn-tls-ca-references",
+    "feature": "openvpn-and-sstp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/openvpn.html",
+    "assumption": "Names refer to existing VyOS PKI objects. The fixture contains no key or certificate material.",
+    "native": "set interfaces openvpn vtun9 mode server\nset interfaces openvpn vtun9 tls certificate SERVER-CERT\nset interfaces openvpn vtun9 tls ca-certificate ROOT-CA\nset interfaces openvpn vtun9 tls ca-certificate ISSUING-CA\nset interfaces openvpn vtun9 tls dh-params SERVER-DH\nset interfaces openvpn vtun9 tls tls-version-min 1.2"
+  },
+  {
+    "id": "vyos-openvpn-keepalive-mtu",
+    "feature": "openvpn-and-sstp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/openvpn.html",
+    "assumption": "MTU range follows pinned XML constraints. practical tunnel MTU depends on encapsulation and path MTU.",
+    "native": "set interfaces openvpn vtun4 mode client\nset interfaces openvpn vtun4 persistent-tunnel\nset interfaces openvpn vtun4 keep-alive interval 10\nset interfaces openvpn vtun4 keep-alive failure-count 3\nset interfaces openvpn vtun4 mtu 1400"
+  },
+  {
+    "id": "vyos-openvpn-fingerprint-tls-auth-ref",
+    "feature": "openvpn-and-sstp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/openvpn-examples.html",
+    "assumption": "TLS auth-key references a pre-existing PKI shared-secret object. No secret contents are provided.",
+    "native": "set interfaces openvpn vtun5 mode site-to-site\nset interfaces openvpn vtun5 tls certificate BRANCH-CERT\nset interfaces openvpn vtun5 tls auth-key TLS-AUTH-REF\nset interfaces openvpn vtun5 tls peer-fingerprint CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD\nset interfaces openvpn vtun5 tls role passive"
   }
 ]

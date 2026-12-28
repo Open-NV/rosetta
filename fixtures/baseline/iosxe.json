@@ -6964,7 +6964,7 @@
               "id": 1,
               "join-interface": "GigabitEthernet0/0/2",
               "no-ip-address": true,
-              "service-instance": [
+              "overlay-service-instance": [
                 {
                   "bridge-domain": 20,
                   "id": 20,
@@ -7102,7 +7102,7 @@
           "overlay-interface": [
             {
               "id": 8,
-              "service-instance": [
+              "overlay-service-instance": [
                 {
                   "bridge-domain": 220,
                   "id": 220,
@@ -7185,7 +7185,7 @@
               "id": 1,
               "join-interface": "GigabitEthernet0/0/0",
               "no-ip-address": true,
-              "service-instance": [
+              "overlay-service-instance": [
                 {
                   "bridge-domain": 200,
                   "id": 10,
@@ -7260,7 +7260,7 @@
               "id": 1,
               "join-interface": "GigabitEthernet0/0/0",
               "no-ip-address": true,
-              "service-instance": [
+              "overlay-service-instance": [
                 {
                   "bridge-domain": 200,
                   "id": 10,
@@ -7341,7 +7341,7 @@
               "id": 1,
               "join-interface": "GigabitEthernet0/0/0",
               "no-ip-address": true,
-              "service-instance": [
+              "overlay-service-instance": [
                 {
                   "bridge-domain": 200,
                   "id": 10,
@@ -7421,7 +7421,7 @@
               "id": 1,
               "join-interface": "GigabitEthernet0/0/0",
               "no-ip-address": true,
-              "service-instance": [
+              "overlay-service-instance": [
                 {
                   "bridge-domain": 200,
                   "id": 10,
@@ -7493,7 +7493,7 @@
               "id": 1,
               "join-interface": "GigabitEthernet0/0/0",
               "no-ip-address": true,
-              "service-instance": [
+              "overlay-service-instance": [
                 {
                   "bridge-domain": 200,
                   "id": 10,
@@ -7571,7 +7571,7 @@
               "id": 1,
               "join-interface": "GigabitEthernet0/0/0",
               "no-ip-address": true,
-              "service-instance": [
+              "overlay-service-instance": [
                 {
                   "bridge-domain": 200,
                   "id": 10,

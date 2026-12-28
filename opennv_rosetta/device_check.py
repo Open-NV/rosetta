@@ -19,6 +19,7 @@ from . import (
     vyos_monitoring,
     vyos_offload,
     vyos_paths,
+    vyos_wireguard,
 )
 from .model import PLATFORMS, ROOT, ConfigError
 from .native import decode_json, inspect
@@ -138,6 +139,35 @@ def _check(profile, text, implicit_vrfs):
         issues.add("ios-te-reservations-labels-and-forwarding-review-required")
     system = device.get("system", {}).get("config", {})
     issues.update(nat64_checks.review(device))
+    if system.get("ntp-ptp"):
+        issues.add("vyos-ntp-transport-and-timestamp-review-required")
+    if "vyos-openvpn" in device:
+        issues.add("vyos-openvpn-pki-cipher-policy-and-tunnel-review-required")
+        for link in device["vyos-openvpn"]["interface"]:
+            tls = link.get("tls", {})
+            if "certificate" not in tls or not (
+                "ca-certificate" in tls or "peer-fingerprint" in tls
+            ):
+                issues.add("vyos-openvpn-trust-or-identity-unconfirmed")
+            if {"auth-key", "crypt-key"} <= tls.keys():
+                issues.add("vyos-openvpn-control-channel-options-review-required")
+            if link.get("hash") in {"md5", "sha1"} or tls.get("tls-version-min") in {"1.0", "1.1"}:
+                issues.add("vyos-openvpn-security-policy-review-required")
+            if (
+                link["mode"] == "site-to-site"
+                and not {"local-address", "remote-address"} <= link.keys()
+            ):
+                issues.add("vyos-openvpn-addresses-or-bridge-unconfirmed")
+            if link["mode"] == "site-to-site" and not (
+                {"cipher", "data-ciphers-fallback"} & link.keys()
+            ):
+                issues.add("vyos-openvpn-site-cipher-unconfirmed")
+            if link["mode"] == "server" and not link.get("server-subnet"):
+                issues.add("vyos-openvpn-server-network-unconfirmed")
+            if link["mode"] == "client" and not link.get("remote-host"):
+                issues.add("vyos-openvpn-missing-remote-host")
+    if "vyos-wireguard" in device:
+        issues.update(vyos_wireguard.review(device["vyos-wireguard"]))
     if "vyos-eapol" in device:
         issues.add("vyos-eapol-pki-and-supplicant-review-required")
         for port in device["vyos-eapol"]["ethernet-eapol"]:

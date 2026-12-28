@@ -21,6 +21,22 @@ class ConfigError(ValueError):
     """Invalid, ambiguous or unsupported data. Diagnostics omit raw configuration."""
 
 
+def validate_ntp_ptp(system):
+    """Check the constrained NTP-over-PTP options shared by VyOS validation."""
+    if "ntp-ptp" in system and system["ntp-ptp"] is not True:
+        raise ConfigError("NTP over PTP enablement must be explicitly true")
+    if "ntp-ptp-port" in system and (
+        type(system["ntp-ptp-port"]) is not int or not 1 <= system["ntp-ptp-port"] <= 65535
+    ):
+        raise ConfigError("NTP over PTP port is outside the valid range")
+    if "ntp-ptp-port" in system and "ntp-ptp" not in system:
+        raise ConfigError("NTP over PTP port requires NTP over PTP enablement")
+    for options in system.get("ntp-options", []):
+        config = options.get("config", {})
+        if "ptp" in config and (config["ptp"] is not True or "ntp-ptp" not in system):
+            raise ConfigError("An NTP server PTP option requires NTP over PTP enablement")
+
+
 _NON_ETHERNET_INTERFACE = re.compile(
     r"(?i)(?:serial|async|bri|isdn|atm|pos|sonet|hssi|dialer|"
     r"multilink|cellular|wireless|wlan|wifi|wwan|dot11radio|"
@@ -218,6 +234,7 @@ def validate(candidate):
     for server in system.get("ntp-server", []):
         if ip(server) != server:
             raise ConfigError("Use canonical NTP addresses")
+    validate_ntp_ptp(system)
     for options in system.get("ntp-options", []):
         if not options.get("config") or options["address"] not in system.get("ntp-server", []):
             raise ConfigError("NTP options require an associated server and attributes")
@@ -842,6 +859,13 @@ KEYS = {
     "eos-patch": ("name",),
     "vlan-mapping": ("customer-vlan",),
     "service-instance": ("interface", "id"),
+    "overlay-interface": ("id",),
+    "overlay-service-instance": ("id",),
+    "ethernet-eapol": ("interface",),
+    "flowtable": ("name",),
+    "wireguard-peer": ("name",),
+    "fex": ("id",),
+    "uplink": ("name",),
     "patch-connector": ("name",),
     "rip-process": ("id", "family", "vrf"),
     "rip-network": ("address",),

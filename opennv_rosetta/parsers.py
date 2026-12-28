@@ -368,9 +368,28 @@ class Projection:
 
     def ntp(self, server, **options):
         addr = ip(server)
-        append(self.system, "ntp-server", addr)
+        servers = self.system.setdefault("ntp-server", [])
+        if self.platform == "vyos":
+            if addr in servers and not options:
+                raise ConfigError("Duplicate NTP server")
+            if addr not in servers:
+                servers.append(addr)
+        else:
+            append(self.system, "ntp-server", addr)
         if options:
-            append(self.system, "ntp-options", {"address": addr, "config": options})
+            if self.platform == "vyos":
+                rows = self.system.setdefault("ntp-options", [])
+                row = next((item for item in rows if item["address"] == addr), None)
+                if row is None:
+                    row = {"address": addr, "config": {}}
+                    rows.append(row)
+                config = row["config"]
+                for key, value in options.items():
+                    if key in config:
+                        raise ConfigError(f"Duplicate NTP option {key}")
+                    config[key] = value
+            else:
+                append(self.system, "ntp-options", {"address": addr, "config": options})
 
     def ntp_cli(self, line):
         if self.platform == "iosxe_sdwan" and (
@@ -1266,6 +1285,15 @@ class Projection:
                 self.ntp(server)
             case ("set", "service", "ntp", "server", server, "prefer"):
                 self.ntp(server, prefer=True)
+            case ("set", "service", "ntp", "server", server, "ptp"):
+                self.ntp(server, ptp=True)
+            case ("set", "service", "ntp", "ptp"):
+                assign(self.system, "ntp-ptp", True)
+            case ("set", "service", "ntp", "ptp", "port", port):
+                value = number(port)
+                if not 1 <= value <= 65535:
+                    raise ConfigError("NTP PTP transport port is outside the valid range")
+                assign(self.system, "ntp-ptp-port", value)
             case (
                 "set",
                 "protocols",

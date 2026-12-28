@@ -111,7 +111,7 @@ def validate(data):
             "join-interface",
             "enabled",
             "no-ip-address",
-            "service-instance",
+            "overlay-service-instance",
             "isis-timers",
         }
         if not isinstance(row, dict) or set(row) - keys or "id" not in row:
@@ -123,7 +123,7 @@ def validate(data):
         if unicast or multicast:
             _iface(row.get("join-interface"))
         elif (
-            "service-instance" not in row
+            "overlay-service-instance" not in row
             or {"join-interface", "vpn-name", "isis-timers"} & row.keys()
         ):
             _fail("Incomplete OTV control plane")
@@ -156,8 +156,8 @@ def validate(data):
             or len(row["description"]) > 200
         ):
             _fail("OTV description must contain 1 through 200 characters")
-        if "service-instance" in row:
-            _validate_services(row["service-instance"])
+        if "overlay-service-instance" in row:
+            _validate_services(row["overlay-service-instance"])
         if "no-ip-address" in row and row["no-ip-address"] is not True:
             _fail("Expected explicit no ip address")
         if "enabled" in row and type(row["enabled"]) is not bool:
@@ -268,7 +268,7 @@ class Projection:
             if row is None:
                 _fail("Missing overlay parent")
             if len(parents) == 2 and (instance := HEADER.fullmatch(parents[1])):
-                services = row.get("service-instance", [])
+                services = row.get("overlay-service-instance", [])
                 if not services or services[-1]["id"] != int(instance[1]):
                     _fail("Wrong OTV service parent")
                 if match := ENCAP.fullmatch(cmd):
@@ -286,7 +286,7 @@ class Projection:
             if len(parents) > 1:
                 _fail("Unexpected nested OTV interface context")
             if service := HEADER.fullmatch(cmd):
-                row.setdefault("service-instance", []).append({"id": int(service[1])})
+                row.setdefault("overlay-service-instance", []).append({"id": int(service[1])})
                 return True
             if cmd in ("shutdown", "no shutdown", "no ip address"):
                 key = "no-ip-address" if cmd == "no ip address" else "enabled"
@@ -409,7 +409,7 @@ def interface_commands(profile, data):
                 lines.append(f"otv isis {command} {timers[key]}")
         if timers.get("hello-padding") is False:
             lines.append("no otv isis hello padding")
-        for entry in row.get("service-instance", []):
+        for entry in row.get("overlay-service-instance", []):
             lines.extend(
                 [
                     f"service instance {entry['id']} ethernet",

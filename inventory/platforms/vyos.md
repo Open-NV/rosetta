@@ -4,7 +4,7 @@
 
 Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
 
-Of 208 feature families, **141** have primary examples, **132** have strict offline cases and **87** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **141** have primary examples, **134** have strict offline cases and **87** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -29,7 +29,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Domain and resolver | V | [local-readback 208](#source-208) | [Path](../schema/search.md#match-vyos-domain-and-resolver) | [Vector 2](../../fixtures/typed/vyos.json#L1028) · [Strict 1](../../fixtures/research/vyos.json#L318) | Domain suffix, search order, VRF, v4/v6, source interface |
 | Banners | V | — | [Path](../schema/search.md#match-vyos-banners) | [Strict 1](../../fixtures/research/vyos.json#L339) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
 | Clock | V | — | [Path](../schema/search.md#match-vyos-clock) | [Strict 1](../../fixtures/research/vyos.json#L325) | Time zone, DST recurrence, UTC offset and local logging |
-| NTP | V | [local-readback 22](#source-22) · [local-readback 208](#source-208) | [Path](../schema/search.md#match-vyos-ntp) | [Vector 3](../../fixtures/typed/vyos.json#L1113) · [Strict 1](../../fixtures/research/vyos.json#L164) | Server, peer, prefer, polling, version, source VRF and authentication |
+| NTP | V | [local-readback 22](#source-22) · [local-readback 208](#source-208) · [documented 839](#source-839) · [local-readback 844](#source-844) | [Path](../schema/search.md#match-vyos-ntp) | [Vector 3](../../fixtures/typed/vyos.json#L1113) · [Strict 6](../../fixtures/research/vyos.json#L164) | Server, peer, prefer, polling, version, source VRF and authentication |
 | PTP and SyncE | ? | [platform-limit 823](#source-823) | [Path](../schema/search.md#match-vyos-ptp-and-synce) | — | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
 | Management VRF | V | [local-readback 625](#source-625) · [local-readback 626](#source-626) · [local-control-plane 627](#source-627) | — | [Strict 1](../../fixtures/research/vyos.json#L955) | Out-of-band address, IPv6, gateway, source selection and leakage |
 | Console and VTY | P | — | [Path](../schema/search.md#match-vyos-console-and-vty) | [Vector 3](../../fixtures/typed/vyos.json#L3266) · [Strict 1](../../fixtures/research/vyos.json#L689) | Line ranges, timeout, access-class, transport and terminal settings |
@@ -51,9 +51,9 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| NETCONF | ? | — | — | — | Capabilities, candidate, edit-config, locks, error handling and rollback |
-| RESTCONF | - | — | — | — | Data paths, media types, PATCH, DELETE and errors |
-| gNMI and OpenConfig | ? | — | — | — | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
+| NETCONF | ? | [caveat 840](#source-840) | — | — | Capabilities, candidate, edit-config, locks, error handling and rollback |
+| RESTCONF | - | [caveat 842](#source-842) | — | — | Data paths, media types, PATCH, DELETE and errors |
+| gNMI and OpenConfig | ? | [caveat 841](#source-841) | — | — | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | V | — | — | [Inspect 1](../../fixtures/research/vyos.json#L703) | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
 | Telemetry | P | [local-readback 806](#source-806) | — | [Strict 2](../../fixtures/research/vyos.json#L969) | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
 
@@ -243,8 +243,8 @@ Example links open the first case in each group. Vector includes independent exp
 | MACsec forwarding | P | [local-incomplete 348](#source-348) · [local-incomplete 349](#source-349) · [local-incomplete 350](#source-350) · [local-incomplete 351](#source-351) · [local-incomplete 354](#source-354) · [local-incomplete 364](#source-364) · [local-incomplete 365](#source-365) · [local-incomplete 366](#source-366) · [local-software-forwarding 368](#source-368) · [local-incomplete 606](#source-606) · [local-software-forwarding 609](#source-609) | — | [Strict 1](../../fixtures/research/vyos.json#L1193) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
 | IPsec and IKE | V | [local-readback 633](#source-633) | [Path](../schema/search.md#match-vyos-ipsec-and-ike) | [Strict 3](../../fixtures/research/vyos.json#L584) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
 | Remote access | V | — | [Path](../schema/search.md#match-vyos-remote-access) | [Inspect 2](../../fixtures/research/vyos.json#L962) | L2TP, SSL, user pools, split routing, accounting and policy |
-| WireGuard | V | — | [Path](../schema/search.md#match-vyos-wireguard) | [Inspect 1](../../fixtures/research/vyos.json#L136) | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
-| OpenVPN and SSTP | V | — | [Path](../schema/search.md#match-vyos-openvpn-and-sstp) | [Inspect 2](../../fixtures/research/vyos.json#L598) | Client/server, pool, PKI references, transport and tunnel options |
+| WireGuard | V | [documented 837](#source-837) | [Path](../schema/search.md#match-vyos-wireguard) | [Strict 12](../../fixtures/research/vyos.json#L136) | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
+| OpenVPN and SSTP | V | [documented 838](#source-838) | [Path](../schema/search.md#match-vyos-openvpn-and-sstp) | [Strict 8](../../fixtures/research/vyos.json#L598) | Client/server, pool, PKI references, transport and tunnel options |
 | TrustSec | - | — | — | — | SGT classification, exchange, inline tagging, SGACL and counters |
 
 ## Access
@@ -974,3 +974,45 @@ All seven committed settings returned. Both IP families showed LABFLOW bound to 
 **local-mismatch** · [VyOS 2026.12.24-0014 rolling virtio driver trial 2](../../fixtures/captures/vyos/offload/repeat/provenance.json)
 
 Only GRO became active. Scatter-gather and TSO stayed off. GSO was requested but inactive both before and after commit. These virtual driver states do not qualify physical acceleration.
+
+### Source 837
+
+**documented** · [VyOS rolling WireGuard interface](https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html)
+
+Keep synthetic key reference names external. Verify each peer's identity, allowed prefixes, reachability, routes and path MTU on an isolated link. No real keys are contained in the examples.
+
+### Source 838
+
+**documented** · [VyOS rolling OpenVPN interfaces](https://docs.vyos.io/en/rolling/configuration/interfaces/openvpn.html)
+
+OpenVPN only. Resolve PKI names outside Rosetta. Check the mode, device type, local and remote addressing, negotiation, policy and state on both peers. This source does not establish SSTP support.
+
+### Source 839
+
+**documented** · [VyOS rolling NTP encapsulation](https://docs.vyos.io/en/rolling/configuration/service/ntp.html)
+
+NTP over PTP requires transport support at both ends. Ordinary and encapsulated upstreams can coexist. Test timestamp accuracy and NIC support separately.
+
+### Source 840
+
+**caveat** · [VyOS NETCONF tracker](https://vyos.dev/T4074)
+
+The upstream request describes a NETCONF server. Verify the actual release and its CLI before adding activation syntax. No such server path was found in the pinned CLI index.
+
+### Source 841
+
+**caveat** · [VyOS OpenConfig tracker](https://vyos.dev/T5765)
+
+The upstream issue describes desired gNMI integration. The pinned CLI does not establish a gNMI server or path mapping.
+
+### Source 842
+
+**caveat** · [VyOS RESTCONF tracker](https://vyos.dev/T5784)
+
+This request is for a YANG-based RESTCONF API. The existing VyOS HTTP API uses different operations and cannot establish RESTCONF support.
+
+### Source 844
+
+**local-readback** · [VyOS 2026.12.24-0014 rolling NTP encapsulation](../../fixtures/captures/vyos/ntpptp/trial-1.json)
+
+Four settings matched after commit including encapsulation, preferred upstream and ordinary upstream. There was no peer, synchronization, native PTP or timestamp accuracy measurement.

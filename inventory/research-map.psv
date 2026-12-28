@@ -2648,3 +2648,25 @@ iosxe-otv-unicast-client-redundant|OTV
 iosxe-otv-unicast-client-alternate-site|OTV
 vyos-flowtable-tunnel|Hardware flow offload
 vyos-flowtable-wireguard|Hardware flow offload
+vyos-wireguard-v4-fixed-east|WireGuard
+vyos-wireguard-v6-fixed-east|WireGuard
+vyos-wireguard-v4-roaming-east|WireGuard
+vyos-wireguard-v4-fixed-west|WireGuard
+vyos-wireguard-v6-fixed-west|WireGuard
+vyos-wireguard-v4-roaming-west|WireGuard
+vyos-wireguard-dual-stack-dns|WireGuard
+vyos-wireguard-hub-spokes|WireGuard
+vyos-wireguard-default-route|WireGuard
+vyos-wireguard-staged-vrf|WireGuard
+vyos-wireguard-staged-minimal|WireGuard
+vyos-ntp-ptp-basic-upstream|NTP
+vyos-ntp-ptp-custom-port|NTP
+vyos-ntp-ptp-preferred-upstream|NTP
+vyos-ntp-mixed-transport-peers|NTP
+vyos-ntp-ptp-server-listen-transport|NTP
+vyos-openvpn-s2s-tls|OpenVPN and SSTP
+vyos-openvpn-server-pool|OpenVPN and SSTP
+vyos-openvpn-client-negotiation|OpenVPN and SSTP
+vyos-openvpn-tls-ca-references|OpenVPN and SSTP
+vyos-openvpn-keepalive-mtu|OpenVPN and SSTP
+vyos-openvpn-fingerprint-tls-auth-ref|OpenVPN and SSTP

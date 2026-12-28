@@ -151,13 +151,13 @@ def test_documented_ranges_and_boolean_types():
     data["site-bridge-domain"] = 4096
     data["site-identifier"] = "0xFFFFFFFF"
     row = data["overlay-interface"][0]
-    row["service-instance"][0]["id"] = 8000
+    row["overlay-service-instance"][0]["id"] = 8000
     validate(data)
     with pytest.raises(ConfigError):
         validate({**data, "site-bridge-domain": 4097})
     for bad in [False, 1, None]:
         with pytest.raises(ConfigError):
             validate({**data, "overlay-interface": [{**row, "adjacency-server": bad}]})
-    row["service-instance"][0]["id"] = 8001
+    row["overlay-service-instance"][0]["id"] = 8001
     with pytest.raises(ConfigError):
         validate(data)

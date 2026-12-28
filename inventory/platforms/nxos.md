@@ -132,7 +132,7 @@ Example links open the first case in each group. Vector includes independent exp
 | IPv6 addressing | V | — | — | [Vector 2](../../fixtures/typed/nxos.json#L1872) · [Strict 1](../../fixtures/research/nxos.json#L857) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | — | — | [Strict 4](../../fixtures/research/nxos.json#L1249) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
 | VRF and route leaking | V | — | [Path](../schema/search.md#match-nxos-vrf-and-route-leaking) | [Vector 5](../../fixtures/typed/nxos.json#L1914) · [Strict 1](../../fixtures/research/nxos.json#L199) | RD, import/export RTs, address families, shared services, default VRF |
-| DHCP server | X | [excluded 15](#source-15) · [caveat 491](#source-491) · [caveat 636](#source-636) | — | — | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
+| DHCP server | X | [excluded 15](#source-15) · [caveat 491](#source-491) · [caveat 636](#source-636) · [caveat 843](#source-843) | — | — | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | — | — | [Vector 1](../../fixtures/typed/nxos.json#L2913) · [Strict 5](../../fixtures/research/nxos.json#L80) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | P | — | — | [Strict 2](../../fixtures/research/nxos.json#L1550) · [Inspect 2](../../fixtures/research/nxos.json#L864) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
 | DNS proxy and forwarding | ? | — | — | — | Listen addresses, conditional forwarding, cache and static mappings |
@@ -495,3 +495,9 @@ FEX association needs a supported parent, compatible extender and a working fabr
 **documented** · [Nexus 6000 static Ethernet fabric links](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus6000/sw/command/reference/fex/7x/n6k-fex-cr/n6k-fex_cmds_p.html)
 
 Use the parent-specific feature activation, verify the allowed static link count on the actual parent and extender and qualify host redistribution during link failure.
+
+### Source 843
+
+**caveat** · [Nexus 9000 NX-OS 10.7(x) hosted server boundary](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html)
+
+The switch can relay DHCPv4 to a separate local Guest Shell or host-networked container process on selected physical ToR systems. This is not a native server-pool command or a Nexus 9000v qualification.
