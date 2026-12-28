@@ -1,0 +1,97 @@
+{
+  "opennv-rosetta:device": {
+    "ios-te": {
+      "profile": "iosxe",
+      "rsvp-interface": [
+        "GigabitEthernet1"
+      ],
+      "rsvp-bandwidth": [
+        {
+          "interface": "GigabitEthernet1",
+          "kilobits": 1000
+        }
+      ],
+      "rsvp-te-enabled": true,
+      "sr-mpls-enabled": true,
+      "tunnel": [
+        {
+          "name": "Tunnel120",
+          "mode": "mpls-te",
+          "unnumbered": "Loopback120",
+          "destination": "192.0.2.12",
+          "bandwidth": 500,
+          "path-option": [
+            {
+              "preference": 1,
+              "kind": "dynamic"
+            }
+          ]
+        },
+        {
+          "name": "Tunnel121",
+          "mode": "mpls-te",
+          "unnumbered": "Loopback120",
+          "destination": "192.0.2.13",
+          "path-option": [
+            {
+              "preference": 1,
+              "kind": "dynamic-sr"
+            }
+          ]
+        }
+      ]
+    },
+    "interfaces": {
+      "interface": [
+        {
+          "name": "Loopback120",
+          "config": {
+            "name": "Loopback120",
+            "address": [
+              "192.0.2.120/32"
+            ]
+          }
+        },
+        {
+          "name": "GigabitEthernet1",
+          "config": {
+            "name": "GigabitEthernet1",
+            "address": [
+              "198.51.100.0/31"
+            ]
+          }
+        },
+        {
+          "name": "Tunnel120",
+          "config": {
+            "name": "Tunnel120"
+          }
+        },
+        {
+          "name": "Tunnel121",
+          "config": {
+            "name": "Tunnel121"
+          }
+        }
+      ]
+    },
+    "routing": {
+      "ospfv2-process": [
+        {
+          "id": "120",
+          "router-id": "192.0.2.120",
+          "ios-lfa": {
+            "ios-lfa-area": [
+              {
+                "area-id": 0,
+                "prefix-priority": "high",
+                "remote-tunnel": "mpls-ldp"
+              }
+            ]
+          },
+          "iosxe-sr-mpls": true
+        }
+      ]
+    }
+  }
+}

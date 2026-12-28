@@ -90,7 +90,33 @@ def check_references(
             ref("eos-ipsec-external-authentication-material", index, False)
     interfaces = device.get("interfaces", {}).get("interface", [])
     interface_names = {row["name"] for row in interfaces}
+    for index, proc in enumerate(device.get("routing", {}).get("isis-process", []), 1):
+        if proc.get("profile") == "vyos" and (
+            "vyos-segment" in device or proc.get("vyos-distribute-link-state")
+        ):
+            ref("vyos-isis-routing-interface", index, bool(proc.get("interface")))
+    te = device.get("ios-te", {})
+    for index, tunnel in enumerate(te.get("tunnel", []), 1):
+        if "unnumbered" in tunnel:
+            ref("ios-te-unnumbered-source", index, tunnel["unnumbered"] in interface_names)
+        options = {opt["kind"] for opt in tunnel.get("path-option", [])}
+        if options & {"dynamic", "explicit"}:
+            ref("ios-te-rsvp-activation", index, bool(te.get("rsvp-te-enabled")))
+        if options & {"dynamic-sr", "explicit-sr"}:
+            ref("ios-te-sr-activation", index, bool(te.get("sr-mpls-enabled")))
+    for index, process in enumerate(device.get("routing", {}).get("ospfv2-process", []), 1):
+        if process.get("iosxe-sr-mpls"):
+            ref("ios-te-ospf-sr-activation", index, bool(te.get("sr-mpls-enabled")))
     cli_interfaces = {name.casefold() for name in interface_names}
+    xr_te = device.get("xr-te", {})
+    interface_by_name = {row["name"]: row for row in interfaces}
+    for index, tunnel in enumerate(xr_te.get("rsvp-tunnel", []), 1):
+        if tunnel["kind"] != "numbered":
+            continue
+        source = interface_by_name.get(tunnel["unnumbered"])
+        addresses = source.get("config", {}).get("address", []) if source else []
+        has_ipv4 = any("/" in address and "." in address for address in addresses)
+        ref("xr-te-unnumbered-source", index, has_ipv4)
     for index, sub in enumerate(device.get("telemetry", {}).get("mdt-subscription", []), 1):
         if "source-interface" in sub:
             ref(
@@ -224,9 +250,10 @@ def check_references(
     agent = sampling.get("agent-interface") or sampling.get("sonic-global", {}).get("agent-id")
     if agent:
         ref("sflow-agent-interface", 1, agent in interface_names)
-    from . import eos_carrier
+    from . import eos_carrier, eos_segment
 
     eos_carrier.references(device, ref)
+    eos_segment.references(device, ref)
     circuits = device.get("cisco-l2vpn", {})
     service_instances = {
         (r["interface"].casefold(), r["id"])

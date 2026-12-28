@@ -177,6 +177,14 @@ class Projection:
 
     def bgp_af(self, name, line):
         af = self.family(name)
+        if name == "link-state":
+            return False
+        if name == "link-state-link-state":
+            if not re.fullmatch(r"neighbor (\S+) activate", line):
+                return False
+            if self.platform != "iosxe":
+                raise ConfigError("Global BGP Link-State AF requires autonomous IOS XE")
+            af["profile"] = "iosxe"
         if bgp_paths.family_cli(af, self.platform, line):
             return True
         version = 4 if name == "ipv4-unicast" else 6
@@ -226,6 +234,8 @@ class Projection:
         ):
             addr = ip(m[1])
             peers = af.setdefault("peer", {})
+            if name == "link-state-link-state" and addr in peers:
+                raise ConfigError("Duplicate BGP Link-State peer activation")
             peer = peers.setdefault(addr, {"address": addr, "config": {}})
             if m[2] == "activate":
                 assign(peer["config"], "activate", True)
@@ -243,6 +253,10 @@ class Projection:
     def peer_family(self, profile, address, name, line=None):
         address = ip(address)
         key = (profile, address, name)
+        if name in {"link-state-link-state", "link-state"} and (
+            key in self.peer_families or line is not None
+        ):
+            raise ConfigError("Duplicate BGP Link-State neighbor address family")
         row = self.peer_families.setdefault(
             key,
             {"profile": profile, "name": name, "config": {"activate": True}},
@@ -1042,8 +1056,14 @@ class Projection:
                     )
                     return True
                 if af := family_header(os, line):
+                    if af == "link-state-link-state" and os != "iosxe":
+                        return False
+                    if af in {"link-state", "link-state-link-state"} and af in self.families:
+                        raise ConfigError("Duplicate global BGP Link-State family")
                     self.open_family = s.parents
-                    self.family(af)
+                    row = self.family(af)
+                    if af in {"link-state", "link-state-link-state"}:
+                        row["profile"] = os
                     return True
                 if bgp_paths.process_cli(self.bgp, os, line):
                     return True
@@ -1203,6 +1223,10 @@ class Projection:
             case ("set", "protocols", "bgp", "neighbor", peer, "remote-as", asn):
                 return self.peer(peer, {"remote-as": number(asn)})
             case ("set", "protocols", "bgp", "neighbor", peer, "address-family", family, *control):
+                if family == "link-state" and not control:
+                    if ("vyos", ip(peer), family) in self.peer_families:
+                        raise ConfigError("Duplicate VyOS BGP link-state activation")
+                    return self.peer_family("vyos", peer, family)
                 if family not in bgp_controls.FAMILIES or not control:
                     return False
                 return self.peer_family("vyos", peer, family, " ".join(control))
@@ -1549,12 +1573,16 @@ def parse(platform, text):
         if platform == "eos"
         else set()
     )
+    if "ios-te" in extensions:
+        extensions["ios-te"].prepare(statements)
     if "flow-export" in extensions:
         extensions["flow-export"].prepare(statements)
     if "xr-services" in extensions:
         extensions["xr-services"].prepare(statements)
     if "private-vlan" in extensions:
         extensions["private-vlan"].prepare(statements)
+    if "nxos-segment" in extensions:
+        extensions["nxos-segment"].prepare(statements)
     if platform == "sonic":
         extensions["sonic-mac"].prepare(statements)
         extensions["sonic-bgp"].prepare(statements)

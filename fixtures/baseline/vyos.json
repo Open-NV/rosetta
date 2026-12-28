@@ -2959,6 +2959,123 @@
       }
     }
   },
+  "vyos-isis-tilfa-level1-link": {
+    "native_sha256": "a6a591b867a4821ca07f67af914159366167cce1c496550f1422a9d12e33bd40",
+    "statements": 3,
+    "syntax_sha256": "9ccc508b454c8dc61fa706f93c7a5dfa22315dd85c33876ecd7d8defb6d220d8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "isis-process": [
+            {
+              "id": "default",
+              "interface": [
+                {
+                  "enabled": true,
+                  "name": "eth1",
+                  "network-type": "point-to-point"
+                }
+              ],
+              "net": [
+                "49.0001.1920.0200.2010.00"
+              ],
+              "profile": "vyos"
+            }
+          ]
+        },
+        "vyos-segment": {
+          "profile": "vyos",
+          "segment-list": [],
+          "ti-lfa": [
+            {
+              "interface": "eth1",
+              "level": "level-1",
+              "link-fallback": false,
+              "node-protection": false
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-isis-tilfa-level2-fallback": {
+    "native_sha256": "c3a9a863ed83e7de079c6568951c5e0a03635dc6eb84379e82b8a1b729b8631e",
+    "statements": 3,
+    "syntax_sha256": "a123c3ea75c7716f228497da09513f0469fc3ce3638b96bce433839056eaae9a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "isis-process": [
+            {
+              "id": "default",
+              "interface": [
+                {
+                  "enabled": true,
+                  "name": "eth1",
+                  "network-type": "point-to-point"
+                }
+              ],
+              "net": [
+                "49.0001.1920.0200.2010.00"
+              ],
+              "profile": "vyos"
+            }
+          ]
+        },
+        "vyos-segment": {
+          "profile": "vyos",
+          "segment-list": [],
+          "ti-lfa": [
+            {
+              "interface": "eth1",
+              "level": "level-2",
+              "link-fallback": true,
+              "node-protection": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-isis-tilfa-level2-node": {
+    "native_sha256": "66bb415e2dd51fb7bd29b3592f7b998bc043c03ebb57f63765ce84e6002d4730",
+    "statements": 3,
+    "syntax_sha256": "2fd6c6ad5b894f7306775520ef892cfeceb26508ffea62f5f5cb9c31db4f13b5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "isis-process": [
+            {
+              "id": "default",
+              "interface": [
+                {
+                  "enabled": true,
+                  "name": "eth1",
+                  "network-type": "point-to-point"
+                }
+              ],
+              "net": [
+                "49.0001.1920.0200.2010.00"
+              ],
+              "profile": "vyos"
+            }
+          ]
+        },
+        "vyos-segment": {
+          "profile": "vyos",
+          "segment-list": [],
+          "ti-lfa": [
+            {
+              "interface": "eth1",
+              "level": "level-2",
+              "link-fallback": false,
+              "node-protection": true
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-lldp": {
     "native_sha256": "e16189cba7b21c303fbcf0471a5ca3096c3500cd42b3d91741f59cc18fb94029",
     "statements": 2,
@@ -2993,6 +3110,151 @@
                 "name": "lo"
               },
               "name": "lo"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-ls-collector-v6": {
+    "native_sha256": "de5ca6e8024a45957d4a8b5317eacdfc87f16eafac690019382ad52f328859e1",
+    "statements": 3,
+    "syntax_sha256": "0c1c8a98e6ee7c74854d8bbfa0201009e7045aa056af68a600455ac0c78c763d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8::2",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true
+                    },
+                    "name": "link-state",
+                    "profile": "vyos"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-ls-dual-collector": {
+    "native_sha256": "211ad36e1ac778b4a4825f20340b6caf639cdc46ed32793b82c9a72ca34e0931",
+    "statements": 5,
+    "syntax_sha256": "66061fe5334e6261ed4eef1dff637e241d84383df36a5e17d6e0cb35b7b8a2e2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64512
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true
+                    },
+                    "name": "link-state",
+                    "profile": "vyos"
+                  }
+                ]
+              },
+              {
+                "address": "2001:db8::2",
+                "config": {
+                  "remote-as": 64512
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true
+                    },
+                    "name": "link-state",
+                    "profile": "vyos"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-ls-isis-to-bgp": {
+    "native_sha256": "fd94c7a834494ceed7fd21d80db848a797b403b242a5bf025c6dfd85f124e233",
+    "statements": 5,
+    "syntax_sha256": "5f1f38276ceebc5fe91922576cf82c73647717890bb2a332a28102ecac06d3c4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.3",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true
+                    },
+                    "name": "link-state",
+                    "profile": "vyos"
+                  }
+                ]
+              }
+            ]
+          },
+          "isis-process": [
+            {
+              "id": "default",
+              "net": [
+                "49.0001.1920.0200.2001.00"
+              ],
+              "profile": "vyos",
+              "vyos-distribute-link-state": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-ls-source": {
+    "native_sha256": "6f13d04ca1f94f53f8cc149485db25732c57e280bafc88a4e1d14f3f58357867",
+    "statements": 2,
+    "syntax_sha256": "991a17c262deab6c097b5855951fc067bb0cd4f6cb43804ffaf2e6b3e1cc9268",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "isis-process": [
+            {
+              "id": "default",
+              "net": [
+                "49.0001.1920.0200.2001.00"
+              ],
+              "profile": "vyos",
+              "vyos-distribute-link-state": true
             }
           ]
         }
@@ -4567,7 +4829,34 @@
     "native_sha256": "a179518ae61fc34b73ae2bcf91abcd01e1f1bb0ae25bc5703053351d2fe6e089",
     "statements": 3,
     "syntax_sha256": "5cd83b03ddbdf346c6f9c7cb4fd31b2fb52ee0263f66d3813dd86487cb3137a3",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true
+                    },
+                    "name": "link-state",
+                    "profile": "vyos"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "vyos-phase3-dmvpn-nhrp-hub": {
     "native_sha256": "6142dac48e559cb7f9a6d75208cca30da9f46083dae454ebf396aedfb5ae9a59",
@@ -6443,11 +6732,433 @@
       }
     }
   },
+  "vyos-sr-isis-prefix-absolute-no-php": {
+    "native_sha256": "7d0c8a0da051eef42c5148483b7168fc398d9226baf6280431ff8da4937c342a",
+    "statements": 5,
+    "syntax_sha256": "cec3f959c76d7f363eeb69d59f202a670fb090e002d3a856104855dbb212965d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "isis-process": [
+            {
+              "id": "default",
+              "net": [
+                "49.0001.1920.0200.2010.00"
+              ],
+              "profile": "vyos"
+            }
+          ]
+        },
+        "vyos-segment": {
+          "global-block": {
+            "high-label-value": 23999,
+            "low-label-value": 16000
+          },
+          "prefix-sid": [
+            {
+              "flag": "no-php-flag",
+              "kind": "absolute",
+              "prefix": "2001:db8:60::/128",
+              "value": 16060
+            }
+          ],
+          "profile": "vyos",
+          "segment-list": []
+        }
+      }
+    }
+  },
+  "vyos-sr-isis-prefix-index-null": {
+    "native_sha256": "444738221c1ed6c8b63fb20c19ae088d4f5b19386709df7aa916635438be377a",
+    "statements": 5,
+    "syntax_sha256": "e2cb3399e8a721fa8b329c75389f311851d59c2284372fd2824421725fd73663",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "isis-process": [
+            {
+              "id": "default",
+              "net": [
+                "49.0001.1920.0200.2010.00"
+              ],
+              "profile": "vyos"
+            }
+          ]
+        },
+        "vyos-segment": {
+          "global-block": {
+            "high-label-value": 23999,
+            "low-label-value": 16000
+          },
+          "prefix-sid": [
+            {
+              "flag": "explicit-null",
+              "kind": "index",
+              "prefix": "192.0.2.61/32",
+              "value": 61
+            }
+          ],
+          "profile": "vyos",
+          "segment-list": []
+        }
+      }
+    }
+  },
+  "vyos-sr-isis-srlb-separated": {
+    "native_sha256": "cd4fac9af4f8917230194a058e6cfa8e11b014da621694b68029113b7eb32669",
+    "statements": 5,
+    "syntax_sha256": "e322368522c9307a1def0f2ce73ff4ee4fc5f5bf7c6905be9ed57500deae87a9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "isis-process": [
+            {
+              "id": "default",
+              "net": [
+                "49.0001.1920.0200.2010.00"
+              ],
+              "profile": "vyos"
+            }
+          ]
+        },
+        "vyos-segment": {
+          "global-block": {
+            "high-label-value": 23999,
+            "low-label-value": 16000
+          },
+          "local-block": {
+            "high-label-value": 15999,
+            "low-label-value": 15000
+          },
+          "profile": "vyos",
+          "segment-list": []
+        }
+      }
+    }
+  },
+  "vyos-sr-isissrgb-basic": {
+    "native_sha256": "9453c75eee7cb487b78ce4bbcf1df336a973454f0a84851a49d3a03e40223914",
+    "statements": 5,
+    "syntax_sha256": "01d30331f31d63971efe0f30cbae5fdc3d9d08b80e2c07b584a0f01b8cd0c948",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "isis-process": [
+            {
+              "id": "default",
+              "net": [
+                "49.0001.1920.0200.2010.00"
+              ],
+              "profile": "vyos"
+            }
+          ]
+        },
+        "vyos-segment": {
+          "global-block": {
+            "high-label-value": 23999,
+            "low-label-value": 16000
+          },
+          "maximum-label-depth": 8,
+          "prefix-sid": [
+            {
+              "kind": "index",
+              "prefix": "192.0.2.60/32",
+              "value": 60
+            }
+          ],
+          "profile": "vyos",
+          "segment-list": []
+        }
+      }
+    }
+  },
+  "vyos-sr-isissrgb-low-range": {
+    "native_sha256": "25732fb63389c381180162da39592d2bf8bf572d3f249f4163e33b90137cc64a",
+    "statements": 4,
+    "syntax_sha256": "31c323c4bd2e3607b0556457fab8b17936956b47f1560ccc9abae1b2136104f7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "isis-process": [
+            {
+              "id": "default",
+              "net": [
+                "49.0001.1920.0200.2010.00"
+              ],
+              "profile": "vyos"
+            }
+          ]
+        },
+        "vyos-segment": {
+          "global-block": {
+            "high-label-value": 599,
+            "low-label-value": 550
+          },
+          "prefix-sid": [
+            {
+              "kind": "index",
+              "prefix": "198.51.100.1/32",
+              "value": 1
+            }
+          ],
+          "profile": "vyos",
+          "segment-list": []
+        }
+      }
+    }
+  },
   "vyos-sr-mpls-isis-label-block": {
     "native_sha256": "f0316f33c39e2a99b526754662779d02ea88b92f28e140566e6242cc57e9ab80",
     "statements": 4,
     "syntax_sha256": "c086c5892c5c142c68e0a7087660c1562b3e3d16cb47344ce31b2ace89fae4df",
     "typed": null
+  },
+  "vyos-sr-passive-ethernet-prefix": {
+    "native_sha256": "4cdbf1ca255fb86b6c1f524fe7b4ae496b331f0dee922f1b34f77547ed0570d1",
+    "statements": 7,
+    "syntax_sha256": "fa22876a62f654e9c74db21a4f81190325ea41fbbbcb4a619aca4014075b73a3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.60/32"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "id": "default",
+              "interface": [
+                {
+                  "enabled": true,
+                  "name": "eth0",
+                  "passive": true
+                }
+              ],
+              "net": [
+                "49.0001.1920.0200.2010.00"
+              ],
+              "profile": "vyos"
+            }
+          ]
+        },
+        "vyos-segment": {
+          "global-block": {
+            "high-label-value": 23999,
+            "low-label-value": 16000
+          },
+          "maximum-label-depth": 8,
+          "prefix-sid": [
+            {
+              "kind": "index",
+              "prefix": "192.0.2.60/32",
+              "value": 60
+            }
+          ],
+          "profile": "vyos",
+          "segment-list": []
+        }
+      }
+    }
+  },
+  "vyos-sr-te-adjacency-v4": {
+    "native_sha256": "f26a33dab700ad0908a435023682881f10302ae74a00dbc97fa635f6143ee0e3",
+    "statements": 4,
+    "syntax_sha256": "b407ff540c4b063e380255869a30f2a1f7cfda0e7e2d770ac0f8a23b1f11999e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "isis-process": [
+            {
+              "id": "default",
+              "net": [
+                "49.0001.1920.0200.2010.00"
+              ],
+              "profile": "vyos"
+            }
+          ]
+        },
+        "vyos-segment": {
+          "database-import-protocol": "isis",
+          "profile": "vyos",
+          "segment-list": [
+            {
+              "name": "V4-ADJ",
+              "segment": [
+                {
+                  "destination-identifier": "192.0.2.2",
+                  "index": 10,
+                  "nai-family": "ipv4",
+                  "nai-kind": "adjacency",
+                  "source-identifier": "192.0.2.1"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-sr-te-adjacency-v6": {
+    "native_sha256": "7f3b0db1569bf46a275c963df8d7e8c3748af0006e97ad2ebb5ebce1685938b4",
+    "statements": 4,
+    "syntax_sha256": "c6b9902ce7845f53d09877d22c58b99309aa932e06818dde80a2480921f4cc86",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "isis-process": [
+            {
+              "id": "default",
+              "net": [
+                "49.0001.1920.0200.2010.00"
+              ],
+              "profile": "vyos"
+            }
+          ]
+        },
+        "vyos-segment": {
+          "database-import-protocol": "isis",
+          "profile": "vyos",
+          "segment-list": [
+            {
+              "name": "V6-ADJ",
+              "segment": [
+                {
+                  "destination-identifier": "2001:db8:1::2",
+                  "index": 20,
+                  "nai-family": "ipv6",
+                  "nai-kind": "adjacency",
+                  "source-identifier": "2001:db8:1::1"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-sr-te-label-list": {
+    "native_sha256": "e0717c95192e666a5d39efc7c3f0615c1330b250930c8453db49d0ce2a648fab",
+    "statements": 4,
+    "syntax_sha256": "1eb6b2dcff5cea6916980a4f94695a824a661a964731cd16d0fa81bc7a6dfd2e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "isis-process": [
+            {
+              "id": "default",
+              "net": [
+                "49.0001.1920.0200.2010.00"
+              ],
+              "profile": "vyos"
+            }
+          ]
+        },
+        "vyos-segment": {
+          "database-import-protocol": "isis",
+          "profile": "vyos",
+          "segment-list": [
+            {
+              "name": "LAB-PATH",
+              "segment": [
+                {
+                  "index": 10,
+                  "mpls-label": 16010
+                },
+                {
+                  "index": 20,
+                  "mpls-label": 16020
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-sr-te-prefix-v4-spf": {
+    "native_sha256": "e0c90d80fe31153b9d382542cc21b3136b4116a2351f9a4985c0e5f8826f2282",
+    "statements": 3,
+    "syntax_sha256": "9899bfb7ad46849cadf56d91d5577cb9a7dc7520e4d1dca43a4929aca243ba49",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "isis-process": [
+            {
+              "id": "default",
+              "net": [
+                "49.0001.1920.0200.2010.00"
+              ],
+              "profile": "vyos"
+            }
+          ]
+        },
+        "vyos-segment": {
+          "database-import-protocol": "isis",
+          "profile": "vyos",
+          "segment-list": [
+            {
+              "name": "V4-PREFIX",
+              "segment": [
+                {
+                  "algorithm": "spf",
+                  "index": 10,
+                  "nai-family": "ipv4",
+                  "nai-kind": "prefix",
+                  "prefix-identifier": "198.51.100.10/32"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-sr-te-prefix-v6-strict": {
+    "native_sha256": "0a1153cf168cd79c4a46b2ce2f33b0b965cabce1045a514bf6ab42f7dbbf74c7",
+    "statements": 3,
+    "syntax_sha256": "21696fe97953f12e97c50c9bb9fc45606f7757fb0e03306ff6eefa8f45644105",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "isis-process": [
+            {
+              "id": "default",
+              "net": [
+                "49.0001.1920.0200.2010.00"
+              ],
+              "profile": "vyos"
+            }
+          ]
+        },
+        "vyos-segment": {
+          "database-import-protocol": "isis",
+          "profile": "vyos",
+          "segment-list": [
+            {
+              "name": "V6-PREFIX",
+              "segment": [
+                {
+                  "algorithm": "strict-spf",
+                  "index": 20,
+                  "nai-family": "ipv6",
+                  "nai-kind": "prefix",
+                  "prefix-identifier": "2001:db8:20::/64"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-sr-te-segment-list": {
     "native_sha256": "491ab6212b8a459b3c2b31583aea73e8cb829ca04b33e38137af634d95cfb3e2",
@@ -6455,11 +7166,101 @@
     "syntax_sha256": "1ba1801acba932bf54204fc16b0aab5defeb9016d3c364b3540670d9f4deb5cb",
     "typed": null
   },
+  "vyos-sr-te-single-label-list": {
+    "native_sha256": "cb5c91a0a5cf9bb2ab3248975455374e0bc042d275e3378d73699a5ef8d0d84c",
+    "statements": 1,
+    "syntax_sha256": "a9491076c343a35e3d9041f91e50521dee1d7ba868277d2aa0536cd2518d9c5e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-segment": {
+          "profile": "vyos",
+          "segment-list": [
+            {
+              "name": "ONE-HOP",
+              "segment": [
+                {
+                  "index": 0,
+                  "mpls-label": 16042
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-srv6-static-interface": {
+    "native_sha256": "f6af611e8f3b9b53ed059a8dbc56d8abd6b31a22d37dc5ae8cad45d3ebae8ffa",
+    "statements": 1,
+    "syntax_sha256": "e7f0072ac786a6e0ce8e964b82d51d653aab987cbcfb189c81a89a2b81ab5e1c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-segment": {
+          "profile": "vyos",
+          "segment-list": [],
+          "srv6-static-route": [
+            {
+              "destination": "2001:db8:200::/48",
+              "segments": [
+                "2001:db8:bbbb::7",
+                "2002::5"
+              ],
+              "via": "eth2",
+              "via-kind": "interface"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-srv6-static-next-hop": {
+    "native_sha256": "ddbff7b27793f58b5cdc8ce4ad015ac9449f8617855d21f864805514ee4a3dc7",
+    "statements": 1,
+    "syntax_sha256": "df634750cb5a62a89e14c6756986d37f00aa424163032e5a30a331cfdd2396af",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-segment": {
+          "profile": "vyos",
+          "segment-list": [],
+          "srv6-static-route": [
+            {
+              "destination": "2001:db8:310::/48",
+              "segments": [
+                "2001:db8:31::7",
+                "2001:db8:32::8"
+              ],
+              "via": "2001:db8:1::2",
+              "via-kind": "next-hop"
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-srv6-static-segment-route": {
     "native_sha256": "16ca84dedd7668d7caae4335cd0276176de8bf68d1a81d5fcce540455d7b53ef",
     "statements": 1,
     "syntax_sha256": "9168b787bf6937ac15d18fb7776d010dfee2794dda8a5a2702b74c0689f6462c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-segment": {
+          "profile": "vyos",
+          "segment-list": [],
+          "srv6-static-route": [
+            {
+              "destination": "2001:db8:100::/48",
+              "segments": [
+                "2001:db8:aaaa::7",
+                "2002::4",
+                "2002::3"
+              ],
+              "via": "2001:db8:1::2",
+              "via-kind": "next-hop"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-ssh-limited-listener": {
     "native_sha256": "8c46f709955d131f4c60fd9e4e946066a628b1d50d1c229330372e7cdb19db63",

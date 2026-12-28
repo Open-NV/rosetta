@@ -1,0 +1,131 @@
+# The parent reached privileged EXEC, configured the synthetic hostname,
+# and disabled terminal echo in Expect. Never log or save raw console lines.
+proc te_command {command expected key} {
+    global terms_prompt_pattern command_timeout_seconds timeout
+    set_stage_timeout "TE command" $command_timeout_seconds $key
+    set result accepted
+    send -- "$command\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { exit 2 }
+        -nocase -re {(% invalid input|% incomplete command|% ambiguous command|unknown command)} {
+            if {$result ne "accepted"} { exit 1 }
+            set result rejected
+            exp_continue -continue_timer
+        }
+        -nocase -re {(% error|% authorization|% not authorized|% failed|% permission|% inconsistent|% cannot|% not supported)} {
+            set result error
+            exp_continue -continue_timer
+        }
+        -re {ROSETTA-C8000V(\(config[-a-zA-Z0-9_]*\))?# *$} {
+            if {$result eq "accepted" && ![regexp $expected $expect_out(0,string)]} { exit 1 }
+        }
+        timeout { puts stderr "C8000V stage: TE command timeout $key"; exit 124 }
+        eof { qemu_failure "TE configuration" }
+    }
+    return $result
+}
+
+proc te_line {raw} {
+    global te_parent te_seen te_allow te_end te_banner
+    regsub -all {\x1b\[[0-9;]*m} $raw "" line
+    regsub {[ \t]+$} $line "" line
+    if {[regexp {[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]} $line]} { error "control sequence" }
+    if {$line eq ""} { return }
+    if {$te_end} { error "data after end" }
+    if {$te_banner ne ""} {
+        if {$line eq $te_banner} { set te_banner "" }
+        return
+    }
+    if {[regexp {^banner[ \t]+[^ \t]+[ \t]+(.+)$} $line -> delimiter]} {
+        set te_banner $delimiter
+        set te_parent ""
+        return
+    }
+    if {[regexp -nocase {(% invalid input|% incomplete command|% ambiguous command|% error|unknown command|--more--|press any key)} $line]} {
+        error "failed show response"
+    }
+    if {$line eq "end"} { set te_end 1; return }
+    if {![regexp {^[ \t]} $line]} {
+        set te_parent $line
+        set key "|$line"
+    } elseif {[regexp {^ ([^ \t].*)$} $line -> child]} {
+        set key "$te_parent|$child"
+    } else {
+        return
+    }
+    if {[info exists te_allow($key)]} {
+        if {[info exists te_seen($key)]} { error "duplicate selected line" }
+        set te_seen($key) 1
+    }
+}
+
+proc te_run {} {
+    global capture terms_prompt_pattern readback_timeout_seconds timeout
+    global te_parent te_end te_banner te_allow te_seen
+    set path [file join [file dirname [info script]] te.psv]
+    set f [open $path r]
+    set rows [split [string trimright [read $f]] "\n"]
+    close $f
+    set global_mode {ROSETTA-C8000V\(config\)# *$}
+    set exec_mode {ROSETTA-C8000V# *$}
+    checked_command end $exec_mode "leave setup"
+    checked_command "terminal length 0" $exec_mode "disable pagination"
+    checked_command "terminal width 200" $exec_mode "avoid line wrapping"
+    foreach row $rows {
+        if {[llength [split $row "|"]] != 3} { exit 1 }
+        lassign [split $row "|"] id parent command
+        set key "$parent|$command"
+        if {![regexp {^[a-z0-9-]+$} $id] || ![regexp {^[A-Za-z0-9 ./-]+$} $command] ||
+            [info exists te_allow($key)] || [info exists result($id)]} { exit 1 }
+        set te_allow($key) 1
+        checked_command "configure terminal" $global_mode "enter TE probe"
+        set expected $global_mode
+        if {$parent ne ""} {
+            if {[regexp {^interface (Loopback120|GigabitEthernet1|Tunnel12[01])$} $parent]} {
+                set expected {ROSETTA-C8000V\(config-if\)# *$}
+            } elseif {$parent eq "router ospf 120"} {
+                set expected {ROSETTA-C8000V\(config-router\)# *$}
+            } else { exit 1 }
+            checked_command $parent $expected "enter TE parent"
+        }
+        if {$key eq "|segment-routing mpls"} {
+            set expected {ROSETTA-C8000V\(config(-[a-zA-Z0-9_-]+)?\)# *$}
+        }
+        set result($id) [te_command $command $expected $id]
+        puts stderr "C8000V stage: TE $id $result($id)"
+        checked_command end $exec_mode "close TE probe"
+    }
+    if {[info exists ::env(ROSETTA_C8000V_SETTLE)] && $::env(ROSETTA_C8000V_SETTLE) eq "1"} { after 15000 }
+    set te_end 0
+    set te_banner ""
+    set te_parent ""
+    set_stage_timeout "TE readback" $readback_timeout_seconds "traffic engineering"
+    send -- "show running-config\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { exit 2 }
+        -re {([^\r\n]*)[\r\n]+} {
+            if {[catch {te_line $expect_out(1,string)}]} { puts stderr "C8000V stage: TE readback invalid"; exit 1 }
+            exp_continue -continue_timer
+        }
+        -re {^(\x1b\[[0-9;]*m)*ROSETTA-C8000V#[ \t]*(\x1b\[[0-9;]*m)*$} {
+            if {!$te_end || $te_banner ne ""} { exit 1 }
+        }
+        timeout { puts stderr "C8000V stage: TE readback timeout"; exit 124 }
+        eof { qemu_failure "TE readback" }
+    }
+    if {![info exists te_seen(|hostname\ ROSETTA-C8000V)]} { exit 1 }
+    set out [open "$capture.part" w 0600]
+    foreach row $rows {
+        lassign [split $row "|"] id parent command
+        set key "$parent|$command"
+        set present [info exists te_seen($key)]
+        if {$present && $result($id) ne "accepted"} { exit 1 }
+        puts $out "$id|$result($id)|$present"
+    }
+    close $out
+    file rename "$capture.part" $capture
+    puts stderr "C8000V stage: TE projection complete"
+}
+
+set te_allow(|hostname\ ROSETTA-C8000V) 1
+te_run

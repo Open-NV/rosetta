@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from . import redistribution
+from . import eos_segment, redistribution
 from .model import ConfigError
 
 PROFILES = {"ios", "iosxe", "nxos", "eos", "iosxr", "vyos"}
@@ -111,6 +111,8 @@ class Projection:
         if len(full) == 1:
             return True
 
+        if self.profile == "eos" and eos_segment.isis_consume(process, full[1:]):
+            return True
         # IOS/IOS XE, NX-OS and EOS process-level commands.
         if len(full) == 2:
             command = full[1]
@@ -286,6 +288,9 @@ class Projection:
             return False
         process = _process(self.processes, self.profile, "default")
         tail = fields[3:]
+        if tail == ("distribute", "link-state"):
+            _put(process, "vyos-distribute-link-state", True)
+            return True
         if len(tail) == 2 and tail[0] == "net":
             net, system_id = _net(tail[1])
             if any(_net(old)[1] != system_id for old in process["net"]):
@@ -326,7 +331,7 @@ class Projection:
         return False
 
 
-def settings(profile: str, processes: list[dict]) -> list[str]:
+def settings(profile: str, processes: list[dict], *, xr_sr=()) -> list[str]:
     """Render only the profile-bound statements represented by this model."""
     if any(row.get("profile") != profile for row in processes):
         raise ConfigError("Cross-profile IS-IS rendering is not lossless")
@@ -341,6 +346,8 @@ def settings(profile: str, processes: list[dict]) -> list[str]:
                 out.append(f"set protocols isis level {level}")
             if process.get("metric-style") == "wide":
                 out.append("set protocols isis metric-style wide")
+            if process.get("vyos-distribute-link-state"):
+                out.append("set protocols isis distribute link-state")
             for row in process.get("interface", []):
                 base = f"set protocols isis interface {row['name']}"
                 if row.get("circuit-type"):
@@ -361,11 +368,17 @@ def settings(profile: str, processes: list[dict]) -> list[str]:
             out.append(f"{indent}is-type {native_level}")
         if profile in {"ios", "iosxe"} and process.get("metric-style") == "wide":
             out.append(f"{indent}metric-style wide")
+        if profile == "eos":
+            out.extend(eos_segment.isis_lines(process))
         out.extend(redistribution.lines(profile, process, isis=True))
         if profile in {"eos", "nxos", "iosxr"}:
             for af in process.get("address-family", []):
                 native_af = af.replace("-", " ")
                 out.append(f"{indent}address-family {native_af}")
+                if profile == "iosxr" and (name, af) in xr_sr:
+                    out.append("    segment-routing mpls")
+                if profile == "eos":
+                    out.extend(eos_segment.repair_lines(process, af))
                 if profile == "iosxr" and process.get("metric-style") == "wide":
                     out.append("    metric-style wide")
         if profile in {"ios", "iosxe", "eos"}:
@@ -429,7 +442,12 @@ def validate(processes: list[dict], *, nxos_feature: bool = False) -> None:
         if profile not in PROFILES or process["id"] in seen_ids:
             raise ConfigError("Invalid IS-IS profile or duplicate process")
         seen_ids.add(process["id"])
+        if "vyos-distribute-link-state" in process and (
+            profile != "vyos" or process["vyos-distribute-link-state"] is not True
+        ):
+            raise ConfigError("Expected a VyOS IS-IS distribution flag")
         redistribution.validate(process, isis=True)
+        eos_segment.validate_isis(process)
         if profile != processes[0]["profile"]:
             raise ConfigError("Mixed IS-IS native profiles")
         nets = process.get("net", [])

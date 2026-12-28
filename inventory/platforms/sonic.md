@@ -4,15 +4,15 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 208 feature families, **116** have primary examples, **113** have strict offline cases and **104** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **117** have primary examples, **114** have strict offline cases and **105** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | V | 57 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 61 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
-| H | 14 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
+| P | 54 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| H | 13 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | N | 1 | The cited platform source expressly limits support. Check the exact vendor distribution and release. |
-| ? | 35 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 43 | Unresolved applicability or lab path. Do not assume support. |
 | - | 40 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -33,25 +33,25 @@ Example links open the first case in each group. Vector includes independent exp
 | PTP and SyncE | H | [caveat 562](#source-562) | — | — | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
 | Management VRF | V | [local-readback 222](#source-222) · [local-readback 622](#source-622) | — | [Strict 2](../../fixtures/research/sonic.json#L353) | Out-of-band address, IPv6, gateway, source selection and leakage |
 | Console and VTY | P | [local-readback 259](#source-259) · [local-readback 260](#source-260) · [local-readback 261](#source-261) · [documented 575](#source-575) | [Path](../schema/search.md#match-sonic-console-and-vty) | [Vector 4](../../fixtures/typed/sonic.json#L2383) · [Strict 3](../../fixtures/research/sonic.json#L612) | Line ranges, timeout, access-class, transport and terminal settings |
-| Local users and RBAC | P | — | — | — | Privilege, groups, command roles, password references and SSH keys |
+| Local users and RBAC | P | [local-readback 713](#source-713) | — | [Strict 9](../../fixtures/research/sonic.json#L2439) | Privilege, groups, command roles, password references and SSH keys |
 | AAA method lists | P | [local-readback 223](#source-223) · [local-readback 310](#source-310) | [Path](../schema/search.md#match-sonic-aaa-method-lists) | [Strict 2](../../fixtures/research/sonic.json#L360) | Login, exec, commands, accounting, named/default and fallback |
 | RADIUS | V | [local-readback 224](#source-224) | [Path](../schema/search.md#match-sonic-radius) | [Strict 1](../../fixtures/research/sonic.json#L367) | Servers, groups, ports, retransmit, source, VRF and failover |
 | TACACS+ | V | [local-readback 225](#source-225) | [Path](../schema/search.md#match-sonic-tacacs) | [Strict 1](../../fixtures/research/sonic.json#L374) | Legacy hosts, named groups, deadtime and command authorization |
 | SSH | V | [local-readback 226](#source-226) · [local-readback 294](#source-294) · [local-readback 622](#source-622) | [Path](../schema/search.md#match-sonic-ssh) | [Strict 4](../../fixtures/research/sonic.json#L381) | Version, source filtering, idle timeout, host key references and algorithms |
 | TLS and trust | P | [local-readback 284](#source-284) · [local-readback 622](#source-622) | — | [Strict 2](../../fixtures/research/sonic.json#L787) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
-| File services | P | — | — | — | SCP, SFTP and TFTP source, VRF and permissions |
+| File services | ? | [caveat 701](#source-701) | — | — | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | [local-readback 676](#source-676) · [local-readback 677](#source-677) | — | [Strict 2](../../fixtures/research/sonic.json#L2264) · [Plan 2](../../fixtures/hardware/sonic.json#L66) | Standby supervisor, SSO, NSF and switchover on redundant hardware |
 | Boot and upgrade | P | [local-readback 682](#source-682) · [local-readback 683](#source-683) · [local-readback 684](#source-684) · [local-readback 685](#source-685) · [local-readback 686](#source-686) · [local-readback 687](#source-687) | — | [Strict 6](../../fixtures/research/sonic.json#L2341) | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | V | [local-readback 310](#source-310) | — | [Strict 1](../../fixtures/research/sonic.json#L885) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | P | [local-readback 688](#source-688) · [local-readback 689](#source-689) · [local-readback 690](#source-690) · [local-readback 691](#source-691) · [local-readback 692](#source-692) · [local-readback 693](#source-693) · [local-readback 694](#source-694) · [local-readback 695](#source-695) | — | [Strict 8](../../fixtures/research/sonic.json#L2383) | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | [local-readback 262](#source-262) · [local-readback 263](#source-263) · [local-readback 264](#source-264) · [local-readback 634](#source-634) | [Path](../schema/search.md#match-sonic-zero-touch-provisioning) | [Strict 5](../../fixtures/research/sonic.json#L633) | DHCP options, identity, bootstrap, template assignment, image drift |
-| Licensing | P | — | — | — | Entitlements, evaluation tags, feature gates and offline registration |
+| Licensing | ? | [caveat 702](#source-702) | — | — | Entitlements, evaluation tags, feature gates and offline registration |
 
 ## API
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| NETCONF | P | [caveat 301](#source-301) | — | — | Capabilities, candidate, edit-config, locks, error handling and rollback |
+| NETCONF | ? | [caveat 301](#source-301) · [caveat 703](#source-703) | — | — | Capabilities, candidate, edit-config, locks, error handling and rollback |
 | RESTCONF | P | [local-readback 346](#source-346) | — | [Strict 1](../../fixtures/research/sonic.json#L1214) | Data paths, media types, PATCH, DELETE and errors |
 | gNMI and OpenConfig | V | [local-readback 227](#source-227) · [local-readback 622](#source-622) | [Path](../schema/search.md#match-sonic-gnmi-and-openconfig) | [Strict 3](../../fixtures/research/sonic.json#L388) | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | V | [local-readback 229](#source-229) · [local-readback 622](#source-622) | — | [Strict 2](../../fixtures/research/sonic.json#L402) | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
@@ -118,7 +118,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Port security | P | [local-readback 283](#source-283) · [local-readback 288](#source-288) · [local-readback 289](#source-289) | — | [Strict 3](../../fixtures/research/sonic.json#L780) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
 | 802.1X and MAB | P | [local-mismatch 399](#source-399) · [local-readback 400](#source-400) | — | [Strict 4](../../fixtures/research/sonic.json#L1340) | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
 | DHCP snooping | P | [caveat 496](#source-496) | — | — | Trust, rate limits, Option 82, bindings and persistence |
-| ARP inspection and IP source guard | P | — | — | — | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
+| ARP inspection and IP source guard | ? | [caveat 704](#source-704) | — | — | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | ? | — | — | — | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
 
 ## IP
@@ -142,7 +142,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NAT44 | P | [local-readback 240](#source-240) · [local-readback 241](#source-241) · [local-readback 371](#source-371) · [local-readback 372](#source-372) · [local-readback 373](#source-373) · [local-readback 374](#source-374) | [Path](../schema/search.md#match-sonic-nat44) | [Strict 6](../../fixtures/research/sonic.json#L479) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | ? | — | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | — | — | Port blocks, deterministic mappings, HA, session logging and scale |
-| Reverse path validation | P | — | — | — | Strict/loose, default exception, VRF and asymmetric path tests |
+| Reverse path validation | ? | [caveat 704](#source-704) | — | — | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | V | — | — | — | Redirects, unreachables, rate limits, fragmentation and PMTUD |
 
 ## Routing
@@ -193,7 +193,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | IGMP and MLD | P | [local-readback 338](#source-338) · [local-readback 339](#source-339) · [local-readback 340](#source-340) | — | [Strict 3](../../fixtures/research/sonic.json#L1172) | Version, source filters, joins, querier, timers, last member and groups |
-| Snooping | P | — | — | — | VLAN overrides, static router ports, fast leave, querier and flooding |
+| Snooping | ? | [caveat 705](#source-705) | — | — | VLAN overrides, static router ports, fast leave, querier and flooding |
 | PIM | P | [local-readback 335](#source-335) · [local-readback 336](#source-336) · [local-readback 337](#source-337) | — | [Strict 3](../../fixtures/research/sonic.json#L1151) | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
 | MSDP and anycast RP | ? | — | — | — | Peers, mesh groups, SA filtering, RP fallback and source address |
 | VPN multicast | ? | — | — | — | MDT, mVPN, ingress replication, P-tunnels and selective forwarding |
@@ -208,10 +208,10 @@ Example links open the first case in each group. Vector includes independent exp
 | L2VPN | ? | — | — | — | xconnect, pseudowire class, control word, redundancy and VPWS |
 | VPLS | ? | — | — | — | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
 | L3VPN | P | [local-readback 250](#source-250) | — | [Strict 1](../../fixtures/research/sonic.json#L549) | VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export |
-| SR-MPLS | P | — | — | — | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
+| SR-MPLS | P | [local-syntax 712](#source-712) | — | — | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
 | SRv6 | P | [local-readback 247](#source-247) · [local-readback 634](#source-634) | — | [Strict 3](../../fixtures/research/sonic.json#L528) | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |
 | SR policy and PCEP | ? | — | — | — | Color, binding SID, preference, segment lists, dynamic path and failover |
-| Ethernet OAM | H | — | — | — | CFM maintenance levels, MEP, CCM, Y.1731 delay, loss and faults |
+| Ethernet OAM | ? | [caveat 706](#source-706) | — | — | CFM maintenance levels, MEP, CCM, Y.1731 delay, loss and faults |
 
 ## Overlay
 
@@ -225,7 +225,7 @@ Example links open the first case in each group. Vector includes independent exp
 | DC interconnect | ? | — | — | — | Multisite, border gateway, split horizon, VNI translation and storm control |
 | LISP and fabric access | - | — | — | — | EID, RLOC, map resolver/server, instance IDs and policy groups |
 | OTV | - | — | — | — | Join interface, internal VLAN, adjacency server and AED election |
-| GENEVE and GRETAP | P | — | — | — | Encapsulation, bridge membership, UDP, learning, MTU and mappings |
+| GENEVE and GRETAP | ? | [caveat 707](#source-707) | — | — | Encapsulation, bridge membership, UDP, learning, MTU and mappings |
 
 ## Security
 
@@ -1976,3 +1976,57 @@ Event-driven diagnostics settings stored. No trigger, archive generation, retent
 **local-readback** · [SONiC VS 70edc086 CONFIG_DB restart and events](../../fixtures/captures/sonic/campaigns/sonic-restart-events-14/sonic-techsupport-feature-mixed-overrides.json)
 
 Event-driven diagnostics settings stored. No trigger, archive generation, retention, cleanup or resource threshold tested.
+
+### Source 701
+
+**caveat** · [Community user manual](https://github.com/sonic-net/SONiC/blob/master/doc/user-manual/SONiC-User-Manual.md)
+
+SCP transfer of a configuration file is a documented operation. Portable service controls and VRF binding remain unresolved.
+
+### Source 702
+
+**caveat** · [Community SONiC and SAI](https://github.com/sonic-net/SONiC/wiki/FAQ)
+
+Confirm vendor SDK and distribution requirements separately. A portable entitlement configuration was not established.
+
+### Source 703
+
+**caveat** · [Separately built SONiC NETCONF service](https://github.com/sonic-net/sonic-netconf-server)
+
+Verify the component build and image packaging before testing management RPCs. A build recipe alone cannot qualify the pinned VS image.
+
+### Source 704
+
+**caveat** · [Community schema review 07b0b1a](https://github.com/sonic-net/sonic-buildimage/tree/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models)
+
+The pinned community schema review did not identify these controls. Verify the distribution, classifier implementation and persistent configuration first.
+
+### Source 705
+
+**caveat** · [IGMP and MLD snooping development](https://github.com/sonic-net/SONiC/issues/2528)
+
+Upstream issue tracking and downstream builds cannot establish released community support. IGMP query settings are separate.
+
+### Source 706
+
+**caveat** · [Community EVPN tunnel design](https://github.com/sonic-net/SONiC/blob/master/doc/vxlan/EVPN/EVPN_VXLAN_HLD.md)
+
+Tunnel status and statistics do not establish Ethernet CFM endpoints or Y.1731 measurements. Verify the SKU and a supported control surface.
+
+### Source 707
+
+**caveat** · [Community tunnel YANG 07b0b1a](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-tunnel.yang)
+
+The generic table models IP-in-IP. Separate VXLAN and NVGRE tables and Linux kernel interfaces do not establish a native Geneve or GRETAP service.
+
+### Source 712
+
+**local-syntax** · [SONiC VS master.1318746-cbd805516 packaged FRR](../../fixtures/captures/sonic/segment/vtysh.json)
+
+The vtysh dry run accepted four IS-IS segment-routing fragments and rejected both deliberately invalid controls. No CONFIG_DB, daemon startup, label programming or forwarding was tested.
+
+### Source 713
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 password policy](../../fixtures/captures/sonic/campaigns/sonic-passwh-9/manifest.json)
+
+Nine global PASSW_HARDENING policy configurations matched the isolated CONFIG_DB readback. No account, credential, authorization decision or policy enforcement was tested.

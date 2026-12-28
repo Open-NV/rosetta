@@ -1825,5 +1825,103 @@
     "native": "feature-set mpls\nfeature mpls ldp\nfeature mpls l2vpn\nl2vpn feature evc\nsystem bridge-domain 546-547\ninterface Ethernet2/9\n no switchport\n service instance 26 ethernet\n  encapsulation dot1q 546\n service instance 27 ethernet\n  encapsulation dot1q 547\nl2vpn vfi context LAB-VPLS-546\n vpn 546\n member 192.0.2.56 encapsulation mpls\nl2vpn vfi context LAB-VPLS-547\n vpn 547\n member 192.0.2.56 encapsulation mpls\nbridge-domain 546\n member vfi LAB-VPLS-546\n member Ethernet2/9 service instance 26\nbridge-domain 547\n member vfi LAB-VPLS-547\n member Ethernet2/9 service instance 27\n",
     "assumption": "Nexus 7000 two independent dot1q EFP services on one physical Ethernet port, each bound to a different VFI via its reserved bridge-domain ID. Requires EFP/bridge-domain capable line cards (excluding M3/F4 per release guide), MPLS Services license, remote PW parameters and isolation checks.",
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/mpls/config/cisco_mpls_config_guide_8x/mp_l2vpn_vpls.html"
+  },
+  {
+    "id": "nxos-srgb",
+    "feature": "segment-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/label-switching/cisco-n9000-series-nx-os-label-switching-configuration-guide-release-10-7-x/segment-routing-configuration/segment-routing-configurations.html",
+    "assumption": "SR-MPLS custom SRGB. N9K release and MPLS feature-set prerequisites apply. Requires the MPLS feature set and feature mpls segment-routing to be installed/enabled first.",
+    "native": "feature mpls segment-routing\ninterface Ethernet1/1\n no switchport\n ip address 192.0.2.2/31\n no shutdown\nsegment-routing\n mpls\n  global-block 17000 24999\n"
+  },
+  {
+    "id": "nxos-srgb-alt",
+    "feature": "segment-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/label-switching/cisco-n9000-series-nx-os-label-switching-configuration-guide-release-10-7-x/segment-routing-configuration/segment-routing-configurations.html",
+    "assumption": "Alternate contiguous SRGB for a synthetic Ethernet routed fabric. Requires the MPLS feature set and feature mpls segment-routing to be installed/enabled first.",
+    "native": "feature mpls segment-routing\ninterface Ethernet1/2\n no switchport\n ip address 192.0.2.4/31\n no shutdown\nsegment-routing\n mpls\n  global-block 20000 27999\n"
+  },
+  {
+    "id": "nxos-srv6-locator-a",
+    "feature": "segment-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/srv6/cisco-nexus-9000-series-nx-os-srv6-configuration-guide-105x.pdf",
+    "assumption": "SRv6 locator only on documented GX and later supported platform/releases.",
+    "native": "interface Ethernet1/3\n no switchport\n ip address 192.0.2.6/31\n no shutdown\nsegment-routing\n srv6\n  locators\n   locator lab-a\n    prefix 2001:db8:100::/64\n"
+  },
+  {
+    "id": "nxos-srv6-locator-b",
+    "feature": "segment-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/srv6/cisco-nexus-9000-series-nx-os-srv6-configuration-guide-105x.pdf",
+    "assumption": "Distinct SRv6 locator prefix on supported platform/release.",
+    "native": "interface Ethernet1/4\n no switchport\n ip address 192.0.2.8/31\n no shutdown\nsegment-routing\n srv6\n  locators\n   locator lab-b\n    prefix 2001:db8:200::/64\n"
+  },
+  {
+    "id": "nxos-srte-pcc",
+    "feature": "segment-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/label-switching/cisco-n9000-series-nx-os-label-switching-configuration-guide-release-10-7-x/ospf-segment-routing-configuration/segment-routing-for-traffic-engineering-configurations.html",
+    "assumption": "SRTE PCC source with Ethernet routed transport. Requires the MPLS feature set and feature mpls segment-routing to be installed/enabled first.",
+    "native": "feature mpls segment-routing\ninterface Ethernet1/5\n no switchport\n ip address 192.0.2.10/31\n no shutdown\nsegment-routing\n traffic-engineering\n  pcc\n   source-address ipv4 192.0.2.10\n"
+  },
+  {
+    "id": "nxos-srte-pce-primary",
+    "feature": "segment-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/label-switching/cisco-n9000-series-nx-os-label-switching-configuration-guide-release-10-7-x/ospf-segment-routing-configuration/segment-routing-for-traffic-engineering-configurations.html",
+    "assumption": "PCC and primary PCE, lower precedence wins. Requires the MPLS feature set and feature mpls segment-routing to be installed/enabled first.",
+    "native": "feature mpls segment-routing\ninterface Ethernet1/6\n no switchport\n ip address 192.0.2.12/31\n no shutdown\nsegment-routing\n traffic-engineering\n  pcc\n   source-address ipv4 192.0.2.10\n  pce-address ipv4 192.0.2.20 precedence 10\n"
+  },
+  {
+    "id": "nxos-srte-pce-backup",
+    "feature": "segment-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/label-switching/cisco-n9000-series-nx-os-label-switching-configuration-guide-release-10-7-x/ospf-segment-routing-configuration/segment-routing-for-traffic-engineering-configurations.html",
+    "assumption": "PCC and backup PCE precedence. Requires the MPLS feature set and feature mpls segment-routing to be installed/enabled first.",
+    "native": "feature mpls segment-routing\ninterface Ethernet1/7\n no switchport\n ip address 192.0.2.14/31\n no shutdown\nsegment-routing\n traffic-engineering\n  pcc\n   source-address ipv4 192.0.2.11\n  pce-address ipv4 192.0.2.21 precedence 20\n"
+  },
+  {
+    "id": "nxos-srte-policy-one",
+    "feature": "segment-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/label-switching/cisco-n9000-series-nx-os-label-switching-configuration-guide-release-10-7-x/ospf-segment-routing-configuration/segment-routing-for-traffic-engineering-configurations.html",
+    "assumption": "Explicit single-label candidate path. Requires the MPLS feature set and feature mpls segment-routing to be installed/enabled first.",
+    "native": "feature mpls segment-routing\ninterface Ethernet1/8\n no switchport\n ip address 192.0.2.16/31\n no shutdown\nsegment-routing\n traffic-engineering\n  policy LAB-ONE\n   color 101 endpoint 198.51.100.1\n   candidate-paths\n    preference 100\n     explicit segment-list LAB-ONE\n      index 1 mpls label 16010\n"
+  },
+  {
+    "id": "nxos-srte-policy-two",
+    "feature": "segment-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/label-switching/cisco-n9000-series-nx-os-label-switching-configuration-guide-release-10-7-x/ospf-segment-routing-configuration/segment-routing-for-traffic-engineering-configurations.html",
+    "assumption": "Explicit ordered two-label candidate path. Requires the MPLS feature set and feature mpls segment-routing to be installed/enabled first.",
+    "native": "feature mpls segment-routing\ninterface Ethernet1/9\n no switchport\n ip address 192.0.2.18/31\n no shutdown\nsegment-routing\n traffic-engineering\n  policy LAB-TWO\n   color 102 endpoint 198.51.100.2\n   candidate-paths\n    preference 200\n     explicit segment-list LAB-TWO\n      index 1 mpls label 16020\n      index 2 mpls label 16021\n"
+  },
+  {
+    "id": "nxos-srte-policy-three",
+    "feature": "segment-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/label-switching/cisco-n9000-series-nx-os-label-switching-configuration-guide-release-10-7-x/ospf-segment-routing-configuration/segment-routing-for-traffic-engineering-configurations.html",
+    "assumption": "Explicit ordered three-label path. Requires the MPLS feature set and feature mpls segment-routing to be installed/enabled first.",
+    "native": "feature mpls segment-routing\ninterface Ethernet1/10\n no switchport\n ip address 192.0.2.20/31\n no shutdown\nsegment-routing\n traffic-engineering\n  policy LAB-THREE\n   color 103 endpoint 198.51.100.3\n   candidate-paths\n    preference 300\n     explicit segment-list LAB-THREE\n      index 1 mpls label 17010\n      index 2 mpls label 17020\n      index 3 mpls label 17030\n"
+  },
+  {
+    "id": "nxos-srte-pce-policy",
+    "feature": "segment-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/label-switching/cisco-n9000-series-nx-os-label-switching-configuration-guide-release-10-7-x/ospf-segment-routing-configuration/segment-routing-for-traffic-engineering-configurations.html",
+    "assumption": "PCE is separately configured. This policy candidate is explicit. Requires the MPLS feature set and feature mpls segment-routing to be installed/enabled first.",
+    "native": "feature mpls segment-routing\ninterface Ethernet1/11\n no switchport\n ip address 192.0.2.22/31\n no shutdown\nsegment-routing\n traffic-engineering\n  pcc\n   source-address ipv4 192.0.2.12\n  pce-address ipv4 192.0.2.22 precedence 5\n  policy LAB-HYBRID\n   color 104 endpoint 198.51.100.4\n   candidate-paths\n    preference 50\n     explicit segment-list LAB-HYBRID\n      index 1 mpls label 18010\n"
+  },
+  {
+    "id": "nxos-srgb-srte-policy",
+    "feature": "segment-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/label-switching/cisco-n9000-series-nx-os-label-switching-configuration-guide-release-10-7-x/ospf-segment-routing-configuration/segment-routing-for-traffic-engineering-configurations.html",
+    "assumption": "Combined SRGB and explicit SRTE policy. Verify platform and release. Requires the MPLS feature set and feature mpls segment-routing to be installed/enabled first.",
+    "native": "feature mpls segment-routing\ninterface Ethernet1/12\n no switchport\n ip address 192.0.2.24/31\n no shutdown\nsegment-routing\n mpls\n  global-block 18000 25999\n traffic-engineering\n  policy LAB-EDGE\n   color 105 endpoint 198.51.100.5\n   candidate-paths\n    preference 10\n     explicit segment-list LAB-EDGE\n      index 1 mpls label 18010\n      index 2 mpls label 18011\n"
+  },
+  {
+    "id": "nxos-srte-pcep-ondemand",
+    "feature": "segment-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/label-switching/cisco-n9000-series-nx-os-label-switching-configuration-guide-release-10-7-x/ospf-segment-routing-configuration/segment-routing-for-traffic-engineering-configurations.html",
+    "assumption": "Dynamic PCEP on-demand color example. Release 9.3(3) support is limited to documented GX platforms. Synthetic Ethernet routed link. PCE and forwarding not verified. Requires the MPLS feature set and feature mpls segment-routing to be installed/enabled first.",
+    "native": "feature mpls segment-routing\ninterface Ethernet1/13\n no switchport\n ip address 192.0.2.26/31\n no shutdown\nsegment-routing\n traffic-engineering\n  encapsulation mpls source ipv4 192.0.2.1\n  pcc\n   source-address ipv4 192.0.2.1\n   pce-address ipv4 192.0.2.2 precedence 10\n  on-demand color 1001\n   candidate-paths\n    preference 100\n     dynamic\n      pcep\n"
+  },
+  {
+    "id": "nxos-bgp-link-state-peer",
+    "feature": "link-state",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/label-switching/cisco-n9000-series-nx-os-label-switching-configuration-guide-release-10-7-x/segment-routing-with-bgp-egress-peer-engineering/configure-the-bgp-link-state-address-family.html",
+    "assumption": "NX-OS 10.7 Nexus 9000 BGP Link-State AF example. Controller peer and AS are synthetic. Feature exchange is not verified.",
+    "native": "interface Ethernet1/14\n no switchport\n ip address 192.0.2.28/31\n no shutdown\nrouter bgp 64512\n address-family link-state\n neighbor 192.0.2.50\n  remote-as 64513\n  address-family link-state\n"
   }
 ]

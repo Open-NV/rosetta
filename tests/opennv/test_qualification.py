@@ -93,7 +93,10 @@ def test_supplemental_cases_are_discoverable_with_independent_evidence_boundarie
             dell.update((row["feature"], key) for key in row["distribution_case_ids"].split())
         if row["frr_file_examples"]:
             assert row["platform"] == "sonic" and row["primary_case"] == "missing"
-            if row["feature"] == "RIP and RIPng":
+            if row["feature"] == "SR-MPLS":
+                assert row["frr_file_examples"] == "lab/sonic/segment/cases.json"
+                assert row["lab_plan"] in {"P", "?"}
+            elif row["feature"] == "RIP and RIPng":
                 assert row["lab_plan"] == "?"
             else:
                 assert row["feature"] in {"OSPFv3", "IS-IS", "Policy-based routing"}
@@ -111,6 +114,7 @@ def test_supplemental_cases_are_discoverable_with_independent_evidence_boundarie
         "lab/sonic/rip/cases.json",
         "lab/sonic/rip/dual-stack-partner.cfg",
         "lab/sonic/split/cases.json",
+        "lab/sonic/segment/cases.json",
     }
     assert {
         r["feature"] for r in rows if r["frr_file_examples"] == "lab/sonic/split/cases.json"

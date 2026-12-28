@@ -1,0 +1,189 @@
+{
+  "opennv-rosetta:device": {
+    "eos-segment": {
+      "profile": "eos",
+      "eos-node-sid": [
+        {
+          "interface": "Loopback77",
+          "family": "ipv4",
+          "index": 77,
+          "disposition": "explicit-null"
+        },
+        {
+          "interface": "Loopback78",
+          "family": "ipv6",
+          "index": 78,
+          "disposition": "no-php"
+        }
+      ],
+      "eos-link-repair": [
+        {
+          "interface": "Ethernet1",
+          "scope": "level-2",
+          "protection": "node-protection"
+        }
+      ],
+      "rsvp-enabled": true,
+      "srv6-default": {
+        "local-address": "2001:db8:ffff::1"
+      },
+      "eos-sr-policy": [
+        {
+          "endpoint": "192.0.2.20",
+          "color": 100,
+          "binding-sid": 16020,
+          "eos-candidate": [
+            {
+              "preference": 100,
+              "eos-label-stack": [
+                {
+                  "position": 1,
+                  "eos-stack-entry": [
+                    {
+                      "depth": 1,
+                      "label": 16001
+                    },
+                    {
+                      "depth": 2,
+                      "label": 16021
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "endpoint": "2001:db8::44",
+          "color": 200,
+          "binding-sid": 16044,
+          "eos-candidate": [
+            {
+              "preference": 110,
+              "explicit-null": "ipv6",
+              "eos-label-stack": [
+                {
+                  "position": 1,
+                  "eos-stack-entry": [
+                    {
+                      "depth": 1,
+                      "label": 16011
+                    },
+                    {
+                      "depth": 2,
+                      "label": 16022
+                    }
+                  ],
+                  "weight": 7
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "eos-te-af": [
+        {
+          "family": "link-state",
+          "active-peer": [
+            "192.0.2.44"
+          ]
+        },
+        {
+          "family": "ipv4-sr-te",
+          "active-peer": [
+            "192.0.2.45"
+          ]
+        }
+      ]
+    },
+    "mpls": {
+      "profile": "eos",
+      "forwarding": true
+    },
+    "system": {
+      "config": {
+        "ipv4-routing": true
+      }
+    },
+    "interfaces": {
+      "interface": [
+        {
+          "name": "Loopback77",
+          "config": {
+            "name": "Loopback77",
+            "address": [
+              "192.0.2.77/32"
+            ]
+          }
+        },
+        {
+          "name": "Loopback78",
+          "config": {
+            "name": "Loopback78",
+            "address": [
+              "2001:db8:77::78/128"
+            ]
+          }
+        },
+        {
+          "name": "Ethernet1",
+          "config": {
+            "name": "Ethernet1",
+            "routed": true
+          }
+        }
+      ]
+    },
+    "routing": {
+      "isis-process": [
+        {
+          "id": "EOS-ISIS-LAB",
+          "profile": "eos",
+          "net": [
+            "49.0001.1920.0000.0077.00"
+          ],
+          "level": "level-2-only",
+          "address-family": [
+            "ipv4-unicast"
+          ],
+          "eos-af-repair": [
+            {
+              "family": "ipv4-unicast",
+              "scope": "both",
+              "protection": "link-protection"
+            }
+          ],
+          "eos-segment-routing": {
+            "enabled": true,
+            "eos-prefix-sid": [
+              {
+                "kind": "prefix-segment",
+                "prefix": "192.0.2.0/24",
+                "index": 50
+              }
+            ]
+          }
+        }
+      ],
+      "bgp": {
+        "config": {
+          "local-as": 64512
+        },
+        "neighbor": [
+          {
+            "address": "192.0.2.44",
+            "config": {
+              "remote-as": 64513
+            }
+          },
+          {
+            "address": "192.0.2.45",
+            "config": {
+              "remote-as": 64514
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -12,6 +12,7 @@ set awaiting_enable 0
 set unsaved_option 0
 set initial_setup 0
 set enable_tried 0
+set echoed_prompt 0
 set sent_commands {}
 set matched_lines {}
 log_user 0
@@ -149,6 +150,7 @@ expect {
         exp_continue -continue_timer
     }
     -re {Would you like to enter the initial configuration dialog\? \[yes/no\]:} {
+        puts stderr "C8000V stage: factory setup dialog observed"
         set initial_setup 1
         send -- "no\r"
         exp_continue -continue_timer
@@ -161,7 +163,15 @@ expect {
         send -- "\r"
         exp_continue -continue_timer
     }
-    -re {([A-Za-z0-9_.-]+)> *$} {
+    -re {(?:^|[\r\n])(?:\x1b\[[0-9;]*m)*(Router|C8000[Vv])> *$} {
+        # Boot output can contain angle-bracketed identifiers. Only the
+        # factory prompt on its own line can trigger the single enable request.
+        if {$enable_tried && $awaiting_enable && !$echoed_prompt && $expect_out(1,string) eq $base_name} {
+            set echoed_prompt 1
+            puts stderr "C8000V stage: waiting for enable response after duplicate prompt"
+            exp_continue -continue_timer
+        }
+        puts stderr "C8000V stage: factory user prompt observed"
         set base_name $expect_out(1,string)
         if {$enable_tried} {puts stderr "Repeated enable prompt"; exit 2}
         set enable_tried 1
@@ -169,7 +179,7 @@ expect {
         send -- "enable\r"
         exp_continue -continue_timer
     }
-    -re {([A-Za-z0-9_.-]+)# *$} { set base_name $expect_out(1,string) }
+    -re {(?:^|[\r\n])(?:\x1b\[[0-9;]*m)*(Router|C8000[Vv])# *$} { set base_name $expect_out(1,string) }
     timeout { puts stderr "C8000V stage: timed out during boot waiting for the privileged IOS XE prompt"; exit 124 }
     eof { qemu_failure "boot" }
 }
@@ -205,6 +215,10 @@ proc checked_command {command expected_prompt description} {
 puts stderr "C8000V stage: applying synthetic IOS XE configuration"
 checked_command "configure terminal" "${base_name}\\(config\\)# *$" "enter global configuration"
 checked_command "hostname ROSETTA-C8000V" {ROSETTA-C8000V\(config\)# *$} "set hostname"
+if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "te"} {
+    source [file join [file dirname [info script]] run-c8000v-te.exp]
+    exit 0
+}
 if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "ipsec"} {
     source [file join [file dirname [info script]] run-c8000v-full-readback.exp]
     source [file join [file dirname [info script]] run-c8000v-ipsec.exp]

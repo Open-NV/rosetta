@@ -1,0 +1,19 @@
+loopback|interface Loopback120|ip address 192.0.2.120 255.255.255.255
+ethernet|interface GigabitEthernet1|ip address 198.51.100.0 255.255.255.254
+te-global||mpls traffic-eng tunnels
+te-port|interface GigabitEthernet1|mpls traffic-eng tunnels
+bandwidth|interface GigabitEthernet1|ip rsvp bandwidth 1000
+ospf-id|router ospf 120|router-id 192.0.2.120
+ospf-repair|router ospf 120|fast-reroute per-prefix enable area 0 prefix-priority high
+ospf-remote|router ospf 120|fast-reroute per-prefix remote-lfa area 0 tunnel mpls-ldp
+tunnel-mode|interface Tunnel120|tunnel mode mpls traffic-eng
+tunnel-source|interface Tunnel120|ip unnumbered Loopback120
+tunnel-dest|interface Tunnel120|tunnel destination 192.0.2.12
+tunnel-bw|interface Tunnel120|tunnel mpls traffic-eng bandwidth 500
+tunnel-dynamic|interface Tunnel120|tunnel mpls traffic-eng path-option 1 dynamic
+sr-global||segment-routing mpls
+sr-ospf|router ospf 120|segment-routing mpls
+sr-mode|interface Tunnel121|tunnel mode mpls traffic-eng
+sr-source|interface Tunnel121|ip unnumbered Loopback120
+sr-dest|interface Tunnel121|tunnel destination 192.0.2.13
+sr-path|interface Tunnel121|tunnel mpls traffic-eng path-option 1 dynamic segment-routing

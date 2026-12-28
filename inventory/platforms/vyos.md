@@ -4,7 +4,7 @@
 
 Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
 
-Of 208 feature families, **141** have primary examples, **113** have strict offline cases and **74** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **141** have primary examples, **118** have strict offline cases and **75** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -159,8 +159,8 @@ Example links open the first case in each group. Vector includes independent exp
 | OSPFv3 | V | [local-readback 314](#source-314) | [Path](../schema/search.md#match-vyos-ospfv3) | [Vector 5](../../fixtures/typed/vyos.json#L331) · [Strict 2](../../fixtures/research/vyos.json#L101) | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
 | OSPF areas | V | [local-readback 615](#source-615) | [Path](../schema/search.md#match-vyos-ospf-areas) | [Strict 1](../../fixtures/research/vyos.json#L486) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | V | [local-readback 615](#source-615) | [Path](../schema/search.md#match-vyos-ospf-convergence) | [Strict 2](../../fixtures/research/vyos.json#L815) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
-| IS-IS | V | [local-readback 379](#source-379) | [Path](../schema/search.md#match-vyos-is-is) | [Strict 1](../../fixtures/research/vyos.json#L108) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
-| IGP fast reroute | P | — | [Path](../schema/search.md#match-vyos-igp-fast-reroute) | [Inspect 1](../../fixtures/research/vyos.json#L836) | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
+| IS-IS | V | [local-readback 379](#source-379) · [local-readback 711](#source-711) | [Path](../schema/search.md#match-vyos-is-is) | [Strict 1](../../fixtures/research/vyos.json#L108) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
+| IGP fast reroute | P | — | [Path](../schema/search.md#match-vyos-igp-fast-reroute) | [Strict 3](../../fixtures/research/vyos.json#L1907) · [Inspect 1](../../fixtures/research/vyos.json#L836) | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | — | [Path](../schema/search.md#match-vyos-redistribution) | [Vector 2](../../fixtures/typed/vyos.json#L1937) · [Strict 3](../../fixtures/research/vyos.json#L829) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | [local-readback 208](#source-208) · [local-readback 309](#source-309) · [local-readback 646](#source-646) | [Path](../schema/search.md#match-vyos-prefix-sets) | [Vector 7](../../fixtures/typed/vyos.json#L712) · [Strict 4](../../fixtures/research/vyos.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
 | Community sets | V | [local-readback 309](#source-309) | [Path](../schema/search.md#match-vyos-community-sets) | [Strict 1](../../fixtures/research/vyos.json#L843) | Standard, expanded, extended, large, regex, exact and additive |
@@ -186,7 +186,7 @@ Example links open the first case in each group. Vector includes independent exp
 | RPKI | V | [local-readback 574](#source-574) · [local-readback 582](#source-582) | [Path](../schema/search.md#match-vyos-rpki) | [Vector 1](../../fixtures/typed/vyos.json#L1985) · [Strict 3](../../fixtures/research/vyos.json#L444) | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | V | — | [Path](../schema/search.md#match-vyos-bgp-monitoring) | [Strict 6](../../fixtures/research/vyos.json#L451) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
 | FlowSpec | P | [documented 219](#source-219) | — | [Inspect 1](../../fixtures/research/vyos.json#L1067) | Match components, address families, validation, actions and TCAM distribution |
-| Link state | P | [documented 219](#source-219) | — | [Inspect 1](../../fixtures/research/vyos.json#L1074) | BGP-LS, topology export, traffic engineering attributes and policy |
+| Link state | P | [documented 219](#source-219) | — | [Strict 5](../../fixtures/research/vyos.json#L1074) | BGP-LS, topology export, traffic engineering attributes and policy |
 
 ## Multicast
 
@@ -208,9 +208,9 @@ Example links open the first case in each group. Vector includes independent exp
 | L2VPN | N | [platform-limit 218](#source-218) | — | — | xconnect, pseudowire class, control word, redundancy and VPWS |
 | VPLS | ? | — | — | — | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
 | L3VPN | P | [documented 219](#source-219) · [documented 220](#source-220) | — | [Vector 4](../../fixtures/typed/vyos.json#L2051) · [Strict 1](../../fixtures/research/vyos.json#L465) | VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export |
-| SR-MPLS | V | — | — | [Inspect 1](../../fixtures/research/vyos.json#L556) | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
-| SRv6 | V | — | [Path](../schema/search.md#match-vyos-srv6) | [Inspect 1](../../fixtures/research/vyos.json#L570) | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |
-| SR policy and PCEP | P | — | — | [Inspect 1](../../fixtures/research/vyos.json#L563) | Color, binding SID, preference, segment lists, dynamic path and failover |
+| SR-MPLS | V | [local-readback 711](#source-711) | — | [Strict 6](../../fixtures/research/vyos.json#L1816) · [Inspect 1](../../fixtures/research/vyos.json#L556) | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
+| SRv6 | V | — | [Path](../schema/search.md#match-vyos-srv6) | [Strict 3](../../fixtures/research/vyos.json#L570) | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |
+| SR policy and PCEP | P | — | — | [Strict 6](../../fixtures/research/vyos.json#L1851) · [Inspect 1](../../fixtures/research/vyos.json#L563) | Color, binding SID, preference, segment lists, dynamic path and failover |
 | Ethernet OAM | ? | — | — | — | CFM maintenance levels, MEP, CCM, Y.1731 delay, loss and faults |
 
 ## Overlay
@@ -806,3 +806,9 @@ Cumulative readback incomplete for Priority Queue and limiter. Check case-sensit
 **local-readback** · [Rolling 2026.12.24-0014 QoS trial 3](../../fixtures/captures/vyos/qos/trial-3/trial.json)
 
 All 15 statements matched independently by port. The guest reported cake, sfq, prio and ingress. No traffic or rate measurement.
+
+### Source 711
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 segment routing](../../fixtures/captures/vyos/segment/provenance.json)
+
+Seven statements committed and matched on passive Ethernet, including a NET, SRGB, maximum label depth and a Prefix-SID index. No adjacency, label programming or forwarding was checked.

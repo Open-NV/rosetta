@@ -13,11 +13,13 @@ from . import (
     dhcp_scopes,
     dns,
     eos_ptp,
+    eos_segment,
     eos_vxlan,
     ethernet_breakout,
     ethernet_oam,
     ethernet_services,
     flow_export,
+    ios_te,
     ipsec_policy,
     ipv6_fhs,
     mac_acl,
@@ -26,6 +28,7 @@ from . import (
     multicast,
     multichassis,
     nxos_l2vpn,
+    nxos_segment,
     pbr_policy,
     pfc,
     private_vlan,
@@ -58,14 +61,17 @@ from . import (
     vyos_management,
     vyos_nat,
     vyos_qos,
+    vyos_segment,
     vyos_vpn,
     vyos_vxlan,
     xr_evpn,
     xr_mab,
     xr_mirror,
     xr_mstp,
+    xr_segment,
     xr_services,
     xr_storm,
+    xr_te,
 )
 from .model import ConfigError
 
@@ -73,6 +79,7 @@ FEATURES = {
     "cisco-l2vpn": cisco_l2vpn,
     "trust-profiles": trust_profiles,
     "ipsec": ipsec_policy,
+    "ios-te": ios_te,
     "mirroring": mirroring,
     "sdwan-l2vpn": sdwan_l2vpn,
     "rpki": rpki,
@@ -84,6 +91,7 @@ FEATURES = {
     "cisco-ptp": cisco_ptp,
     "eos-vxlan": eos_vxlan,
     "eos-ptp": eos_ptp,
+    "eos-segment": eos_segment,
     "vyos-vxlan": vyos_vxlan,
     "vyos-bgp-policy": vyos_bgp_policy,
     "pfc": pfc,
@@ -120,19 +128,23 @@ FEATURES = {
     # pending headers before attachment-specific commands are dispatched.
     "multicast": multicast,
     "nxos-l2vpn": nxos_l2vpn,
+    "nxos-segment": nxos_segment,
     "vyos-bridge-filter": vyos_bridge_filter,
     "vyos-ipsec": vyos_ipsec,
     "vyos-firewall-base": vyos_firewall_base,
     "vyos-management": vyos_management,
     "vyos-nat": vyos_nat,
     "vyos-qos": vyos_qos,
+    "vyos-segment": vyos_segment,
     "vyos-vpn": vyos_vpn,
     "xr-evpn": xr_evpn,
     "xr-mab": xr_mab,
     "xr-mirroring": xr_mirror,
     "xr-mstp": xr_mstp,
     "xr-services": xr_services,
+    "xr-segment": xr_segment,
     "xr-storm": xr_storm,
+    "xr-te": xr_te,
     "multi-chassis": multichassis,
     "ipv6-first-hop-security": ipv6_fhs,
 }
@@ -147,8 +159,13 @@ def projections(platform):
 
 
 def validate(device):
+    eos_segment.validate_device(device)
     for key, module in FEATURES.items():
         if key in device:
+            if key == "xr-te":
+                module.validate_device(device[key], device)
+            if key == "xr-segment":
+                module.validate_device(device[key], device)
             if key == "mirroring" and device[key].get("profile") == "eos":
                 cpu = {
                     s["name"] for s in device.get("eos-chassis", {}).get("cpu-mirror-session", [])
@@ -178,15 +195,18 @@ def validate(device):
                 )
             elif key == "pbr-policy":
                 pbr_policy.validate(device[key], device.get("access-lists", {}))
-            elif key in {"mpls", "nxos-l2vpn"}:
+            elif key in {"mpls", "nxos-l2vpn", "nxos-segment"}:
                 module.validate(device[key])
                 module.validate_device(device)
-            elif key == "cisco-l2vpn":
+            elif key in {"ios-te", "cisco-l2vpn"}:
                 module.validate(device[key])
                 module.validate_device(device[key], device)
             elif key == "vyos-bgp-policy":
                 module.validate(device[key])
                 module.validate_device(device)
+            elif key == "vyos-segment":
+                module.validate(device[key])
+                module.validate_device(device[key], device)
             else:
                 module.validate(device[key])
                 if key == "sonic-bgp":
@@ -196,6 +216,7 @@ def validate(device):
 # Definitions for these subtrees have to follow ACLs and precede the port
 # stanzas. VyOS emits a flat command set through render() as usual.
 EMBEDDED = (
+    "ios-te",
     "cisco-l2vpn",
     "ethernet-services",
     "sdwan-l2vpn",
@@ -203,6 +224,7 @@ EMBEDDED = (
     "pfc",
     "cisco-ptp",
     "eos-ptp",
+    "eos-segment",
     "ipv6-first-hop-security",
     "rpki",
     "ethernet-oam",
@@ -233,6 +255,9 @@ def render(profile, device, native):
             raise ConfigError("Profile-bound configuration cannot change platforms")
         if key in {"sdwan-l2vpn", "cisco-l2vpn"}:
             native += module.render_bridges(profile, data)
+            continue
+        if key == "xr-segment" and profile == "iosxr":
+            native += module.render(profile, data, include_isis=False)
             continue
         if key == "dhcp-scopes" and profile == "eos" and "dhcp server" in native.splitlines():
             # Both address families share one server parent. Keep global

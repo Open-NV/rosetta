@@ -86,6 +86,7 @@ Run a single command on an idle lab host. Wait for cleanup of `opennv-rosetta-la
 | `lab/vyos/run.sh discovery` | [VyOS rolling](../fixtures/captures/vyos/discovery/) matched 11 Ethernet, LLDP, CDP and PIMv6 statements after commit. |
 | `lab/vyos/run.sh multicast` | [VyOS rolling](../fixtures/captures/vyos/multicast/) compared initial and final configuration around a commit for both address families and IPv4 RIP. The original timer failure is retained separately. |
 | `lab/eos/run.sh campaign-multicast` | [Six cEOS cases](../fixtures/captures/eos/multicast/) checked nested protocol, interface and VLAN settings. |
+| `lab/eos/run.sh campaign-segment` | [IS-IS, TI-LFA, RSVP, SRv6 and BGP-LS](../docs/eos-segment.md) compares 12 scoped configuration cases. |
 | `lab/eos/run.sh campaign-services` | [RIP, QoS and management](../fixtures/captures/eos/services/) includes the unsupported RIP passive form and an older PIM alias. |
 | `lab/eos/run.sh campaign-compat` | [Canonicalization and QoS](../fixtures/captures/eos/compat/) checks the expanded hierarchy and captures the outcomes of CLI mode and action checks. |
 
@@ -126,3 +127,10 @@ all 13 statements on a fresh, signed ISO. The guest had no remote peer.
 Catalyst 8000V 17.18.5 [trial 15](../fixtures/captures/iosxe/c8000v-trial-15/result.json)
 rejected the first IKEv2 proposal command. Do not infer acceptance from
 the successful offline parse. No policy or peer negotiation was tested.
+
+## Segment routing and traffic engineering
+
+- [EOS segment routing](../docs/eos-segment.md) records all three readback attempts, including the two harness mismatches.
+- [Autonomous XE traffic engineering](../docs/ios-te.md#catalyst-8000v-171805-observations) records one incomplete boot and a second run with eight matches and eleven rejected commands.
+- [VyOS IS-IS segment routing](../docs/vyos-segment.md#isolated-commit-and-readback) covers seven settings on passive Ethernet.
+- [SONiC packaged FRR](sonic/segment/) records six parser results for experimental IS-IS SR-MPLS commands.

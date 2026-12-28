@@ -108,6 +108,8 @@ def _cli(
     mac_filters=None,
     sampling=None,
     embedded=(),
+    xr_sr=(),
+    xr_repairs=(),
 ):
     wan = overlay.get("config", {})
     lines = []
@@ -404,8 +406,8 @@ def _cli(
     lines.extend(sdwan.lines(overlay, flow_commands=flow_commands))
     lines.extend(xr_gateway.lines(os, routing.get("xr-gateway", [])))
     lines.extend(eigrp.settings(os, routing.get("eigrp-process", [])))
-    lines.extend(isis.settings(os, routing.get("isis-process", [])))
-    for ospf_line in ospf.settings(os, routing.get("ospfv2-process", [])):
+    lines.extend(isis.settings(os, routing.get("isis-process", []), xr_sr=xr_sr))
+    for ospf_line in ospf.settings(os, routing.get("ospfv2-process", []), xr_repairs=xr_repairs):
         lines.append(ospf_line)
         lines.extend(bfd_processes.pop(ospf_line, []))
     if isis_links:
@@ -449,6 +451,8 @@ def _cli(
             if os != "iosxr" or cfg["iosxr-graceful-restart"] is not True:
                 raise ConfigError("BGP graceful restart is bound to IOS XR")
         lines.append(f"router bgp {cfg['local-as']}")
+        if os == "nxos" and any(af["name"] == "link-state" for af in bgp.get("afi-safi", [])):
+            lines.append(" address-family link-state")
         monitored = {}
         if monitoring and not xr:
             lines.extend(bmp.render(monitoring))
@@ -618,6 +622,9 @@ def _vyos(system, interfaces, vlans, routing):
             for af in peer.get("neighbor-afi-safi", []):
                 if af["profile"] != "vyos":
                     raise ConfigError("Wrong VyOS BGP peer family profile")
+                if af["name"] == "link-state":
+                    lines.append(base + "address-family link-state")
+                    continue
                 lines.extend(
                     bgp_controls.lines(
                         "vyos", af["config"], base + "address-family " + af["name"] + " "
@@ -1011,6 +1018,14 @@ def translate(platform, candidate):
             device.get("mac-acl"),
             device.get("sflow"),
             profiles.embedded(platform, device),
+            xr_sr={
+                (row["instance"], row["family"] + "-unicast")
+                for row in device.get("xr-segment", {}).get("isis", [])
+            },
+            xr_repairs={
+                (row["process"], row["area"], row["interface"])
+                for row in device.get("xr-te", {}).get("lfa", [])
+            },
         )
     if management_apis := device.get("management-apis"):
         api_cli = netconf.render(platform, management_apis)

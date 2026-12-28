@@ -868,11 +868,98 @@
       }
     }
   },
+  "nxos-bgp-link-state-peer": {
+    "native_sha256": "ebd7d78f46b1b4eb5f5153502bc399d83468d5fa82af268a60f74c69c643904b",
+    "statements": 9,
+    "syntax_sha256": "263cd7de2d269da629cd776396d098fbc3259842de2ea2b022437df89400f551",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.28/31"
+                ],
+                "enabled": true,
+                "name": "Ethernet1/14",
+                "routed": true
+              },
+              "name": "Ethernet1/14"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "link-state",
+                "profile": "nxos"
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.50",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true
+                    },
+                    "name": "link-state",
+                    "profile": "nxos"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "nxos-bgp-link-state-peer-af": {
     "native_sha256": "9b3fc2e92180621eb49f4bf5b45076e72b936cf8478a3734a4dc4c8aea93949e",
     "statements": 5,
     "syntax_sha256": "f85cab4c316df3609e0414a806ea69a9936b0020e14ff380d5edbcba0cb63977",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "link-state",
+                "profile": "nxos"
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.50",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true
+                    },
+                    "name": "link-state",
+                    "profile": "nxos"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-bgp-origination": {
     "native_sha256": "73f24fd444eac9bc88a5b5fb7e1915c719f9d64e816e2d31498eaba05c4cdbcb",
@@ -6244,19 +6331,563 @@
     "native_sha256": "3a8f1a895549e1f68e8c76493262600c901e8a604676f4bfcc62a8becf175f18",
     "statements": 1,
     "syntax_sha256": "c087ca36af1452240c1546009eca5bfa93807fc29bc7c668c662b52f59936c1e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "nxos-segment": {
+          "profile": "nxos",
+          "sr-mpls-enabled": true
+        }
+      }
+    }
+  },
+  "nxos-srgb": {
+    "native_sha256": "adf5e5c8f37278244354d22aef7f0e1dbba1e69b1329f972ad938d6b3f9595dd",
+    "statements": 8,
+    "syntax_sha256": "381f223fd512573cfd328bc38c5c24876aaeb20eeade8eefd32d76ad6f05de7c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/31"
+                ],
+                "enabled": true,
+                "name": "Ethernet1/1",
+                "routed": true
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "nxos-segment": {
+          "profile": "nxos",
+          "sr-mpls-enabled": true,
+          "srgb": {
+            "end": 24999,
+            "start": 17000
+          }
+        }
+      }
+    }
+  },
+  "nxos-srgb-alt": {
+    "native_sha256": "cb56616f69a0c34deff03651d39f4858451721b25f828070b649770266dd3c1a",
+    "statements": 8,
+    "syntax_sha256": "76b423674a42a8b2477859f64d322a1b6b9a960c3a0861c863a5d702bde98f53",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.4/31"
+                ],
+                "enabled": true,
+                "name": "Ethernet1/2",
+                "routed": true
+              },
+              "name": "Ethernet1/2"
+            }
+          ]
+        },
+        "nxos-segment": {
+          "profile": "nxos",
+          "sr-mpls-enabled": true,
+          "srgb": {
+            "end": 27999,
+            "start": 20000
+          }
+        }
+      }
+    }
+  },
+  "nxos-srgb-srte-policy": {
+    "native_sha256": "3dedfced34dd2f3b9733a864f518fd566d6c95120018d546824d24e72c77b142",
+    "statements": 16,
+    "syntax_sha256": "b4a8c7f5e018e8875dd4f44437ef6e571ef42b5fb0bacd6b78bce2fe885fa3b8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.24/31"
+                ],
+                "enabled": true,
+                "name": "Ethernet1/12",
+                "routed": true
+              },
+              "name": "Ethernet1/12"
+            }
+          ]
+        },
+        "nxos-segment": {
+          "policy": [
+            {
+              "color": 105,
+              "endpoint": "198.51.100.5",
+              "name": "LAB-EDGE",
+              "preference": 10,
+              "segment-list": "LAB-EDGE",
+              "segments": [
+                18010,
+                18011
+              ]
+            }
+          ],
+          "profile": "nxos",
+          "sr-mpls-enabled": true,
+          "srgb": {
+            "end": 25999,
+            "start": 18000
+          }
+        }
+      }
+    }
   },
   "nxos-srte-dynamic-pcep": {
     "native_sha256": "53f7b296ba387f659a60a0c72332955b036073fba1fa1d48191669ab6441968e",
     "statements": 11,
     "syntax_sha256": "d58e7b3987a3e3723af44377f623e186e156b58a95cf0338139df00acc1ffd70",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "nxos-segment": {
+          "dynamic-policy": [
+            {
+              "color": 1001,
+              "path-computation": "pcep",
+              "preference": 100
+            }
+          ],
+          "pcc": {
+            "source": "192.0.2.1"
+          },
+          "pce": [
+            {
+              "address": "192.0.2.2",
+              "precedence": 10,
+              "scope": "pcc"
+            }
+          ],
+          "profile": "nxos",
+          "te-source": "192.0.2.1"
+        }
+      }
+    }
+  },
+  "nxos-srte-pcc": {
+    "native_sha256": "870dd21e372c13400f236c0f7020eb2f05674b3f26be801fd3a4c7d10de0cf27",
+    "statements": 9,
+    "syntax_sha256": "ad85d35405eec82d9c56e77295244cf331bc98e3132afcff0251a42d91f39f2f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.10/31"
+                ],
+                "enabled": true,
+                "name": "Ethernet1/5",
+                "routed": true
+              },
+              "name": "Ethernet1/5"
+            }
+          ]
+        },
+        "nxos-segment": {
+          "pcc": {
+            "source": "192.0.2.10"
+          },
+          "profile": "nxos",
+          "sr-mpls-enabled": true
+        }
+      }
+    }
+  },
+  "nxos-srte-pce-backup": {
+    "native_sha256": "f83e09ade6119d3ef456cc93d963cc6d4c9b52a70a63b1f0a64ccf1207aabd72",
+    "statements": 10,
+    "syntax_sha256": "af76dcd9bb346ef6277f7c10d083114a8d56367ab0a2b7f5978e92c0ff848546",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.14/31"
+                ],
+                "enabled": true,
+                "name": "Ethernet1/7",
+                "routed": true
+              },
+              "name": "Ethernet1/7"
+            }
+          ]
+        },
+        "nxos-segment": {
+          "pcc": {
+            "source": "192.0.2.11"
+          },
+          "pce": [
+            {
+              "address": "192.0.2.21",
+              "precedence": 20,
+              "scope": "te"
+            }
+          ],
+          "profile": "nxos",
+          "sr-mpls-enabled": true
+        }
+      }
+    }
+  },
+  "nxos-srte-pce-policy": {
+    "native_sha256": "1832e81708dcba39aa308b23fdb353fdf66bea29627a21784b42442689d1b6dc",
+    "statements": 16,
+    "syntax_sha256": "e7da45c608578524fba6e90be8668b2d8b5cce894d9ee19580f2e6bb3c510511",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.22/31"
+                ],
+                "enabled": true,
+                "name": "Ethernet1/11",
+                "routed": true
+              },
+              "name": "Ethernet1/11"
+            }
+          ]
+        },
+        "nxos-segment": {
+          "pcc": {
+            "source": "192.0.2.12"
+          },
+          "pce": [
+            {
+              "address": "192.0.2.22",
+              "precedence": 5,
+              "scope": "te"
+            }
+          ],
+          "policy": [
+            {
+              "color": 104,
+              "endpoint": "198.51.100.4",
+              "name": "LAB-HYBRID",
+              "preference": 50,
+              "segment-list": "LAB-HYBRID",
+              "segments": [
+                18010
+              ]
+            }
+          ],
+          "profile": "nxos",
+          "sr-mpls-enabled": true
+        }
+      }
+    }
+  },
+  "nxos-srte-pce-primary": {
+    "native_sha256": "93583917ef21faa385f291fd89fd32cb48348577e0975188f9f2c4bbff33306c",
+    "statements": 10,
+    "syntax_sha256": "6cf001e92603239ac3baca71c2ed921f0c15276d7e693e818721bdac1767c1f6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.12/31"
+                ],
+                "enabled": true,
+                "name": "Ethernet1/6",
+                "routed": true
+              },
+              "name": "Ethernet1/6"
+            }
+          ]
+        },
+        "nxos-segment": {
+          "pcc": {
+            "source": "192.0.2.10"
+          },
+          "pce": [
+            {
+              "address": "192.0.2.20",
+              "precedence": 10,
+              "scope": "te"
+            }
+          ],
+          "profile": "nxos",
+          "sr-mpls-enabled": true
+        }
+      }
+    }
+  },
+  "nxos-srte-pcep-ondemand": {
+    "native_sha256": "76f6d20238425a532c04e8a5d4ff8125fa1e32baf81af417564b0ba52ed30409",
+    "statements": 16,
+    "syntax_sha256": "f82518600c818cae45f48e63ec93be308d388aac3c19f8a1dfb7e7ac591f2718",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.26/31"
+                ],
+                "enabled": true,
+                "name": "Ethernet1/13",
+                "routed": true
+              },
+              "name": "Ethernet1/13"
+            }
+          ]
+        },
+        "nxos-segment": {
+          "dynamic-policy": [
+            {
+              "color": 1001,
+              "path-computation": "pcep",
+              "preference": 100
+            }
+          ],
+          "pcc": {
+            "source": "192.0.2.1"
+          },
+          "pce": [
+            {
+              "address": "192.0.2.2",
+              "precedence": 10,
+              "scope": "pcc"
+            }
+          ],
+          "profile": "nxos",
+          "sr-mpls-enabled": true,
+          "te-source": "192.0.2.1"
+        }
+      }
+    }
+  },
+  "nxos-srte-policy-one": {
+    "native_sha256": "bc3bd7a93c57534b5e77fe1d4f1696944bd3ca13d1fdcee32a1395bbf27664c1",
+    "statements": 13,
+    "syntax_sha256": "4327d885647ed0ace1d558fb57a3c9619eb4a86c95de84e449cc6b892f569339",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.16/31"
+                ],
+                "enabled": true,
+                "name": "Ethernet1/8",
+                "routed": true
+              },
+              "name": "Ethernet1/8"
+            }
+          ]
+        },
+        "nxos-segment": {
+          "policy": [
+            {
+              "color": 101,
+              "endpoint": "198.51.100.1",
+              "name": "LAB-ONE",
+              "preference": 100,
+              "segment-list": "LAB-ONE",
+              "segments": [
+                16010
+              ]
+            }
+          ],
+          "profile": "nxos",
+          "sr-mpls-enabled": true
+        }
+      }
+    }
+  },
+  "nxos-srte-policy-three": {
+    "native_sha256": "d532331c7106f9875d70fd65522a89eaf6e10b844eb79637746a83a2286a501c",
+    "statements": 15,
+    "syntax_sha256": "43a0f0550793c06eb56e808f5f84f3975011d588dd593add2062fc6689b61903",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.20/31"
+                ],
+                "enabled": true,
+                "name": "Ethernet1/10",
+                "routed": true
+              },
+              "name": "Ethernet1/10"
+            }
+          ]
+        },
+        "nxos-segment": {
+          "policy": [
+            {
+              "color": 103,
+              "endpoint": "198.51.100.3",
+              "name": "LAB-THREE",
+              "preference": 300,
+              "segment-list": "LAB-THREE",
+              "segments": [
+                17010,
+                17020,
+                17030
+              ]
+            }
+          ],
+          "profile": "nxos",
+          "sr-mpls-enabled": true
+        }
+      }
+    }
+  },
+  "nxos-srte-policy-two": {
+    "native_sha256": "47edae0e4849dc9fae32d9d29c9410d8c3dccecf927b966817199236d3ace01d",
+    "statements": 14,
+    "syntax_sha256": "2a4ab2b049830c1d27d204472f8f7a355201fcad4e12d28b2a908e3ad6b490b1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.18/31"
+                ],
+                "enabled": true,
+                "name": "Ethernet1/9",
+                "routed": true
+              },
+              "name": "Ethernet1/9"
+            }
+          ]
+        },
+        "nxos-segment": {
+          "policy": [
+            {
+              "color": 102,
+              "endpoint": "198.51.100.2",
+              "name": "LAB-TWO",
+              "preference": 200,
+              "segment-list": "LAB-TWO",
+              "segments": [
+                16020,
+                16021
+              ]
+            }
+          ],
+          "profile": "nxos",
+          "sr-mpls-enabled": true
+        }
+      }
+    }
   },
   "nxos-srv6-locator": {
     "native_sha256": "fec9e3ed1f03c5c4b116adf459cb643d73d4b25bfc63fe45d64b21c7b9351def",
     "statements": 5,
     "syntax_sha256": "76eefa1166cc988b89f7c5d607b749c706cf120e56dcc329e1e518b8e0788dc9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "nxos-segment": {
+          "locator": [
+            {
+              "name": "rosetta-lab",
+              "prefix": "2001:db8:100::/64"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-srv6-locator-a": {
+    "native_sha256": "318dfcec555b6a1f0446b3c3a1162c16b9a4033c30ba0252ceab625d2bf1b054",
+    "statements": 9,
+    "syntax_sha256": "d80d5b5a4a0c77c9c885423f8287d5cfd0b2ab8b511adb4ca21e26b6c23d20d8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.6/31"
+                ],
+                "enabled": true,
+                "name": "Ethernet1/3",
+                "routed": true
+              },
+              "name": "Ethernet1/3"
+            }
+          ]
+        },
+        "nxos-segment": {
+          "locator": [
+            {
+              "name": "lab-a",
+              "prefix": "2001:db8:100::/64"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-srv6-locator-b": {
+    "native_sha256": "2a434204d90fac50a3654039441189118be96b35835cb032b2fa3bfcce24c05c",
+    "statements": 9,
+    "syntax_sha256": "734fee09f1eb337a1a4127e2659a622aab40948339c1c97467e355780a9e4c6e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.8/31"
+                ],
+                "enabled": true,
+                "name": "Ethernet1/4",
+                "routed": true
+              },
+              "name": "Ethernet1/4"
+            }
+          ]
+        },
+        "nxos-segment": {
+          "locator": [
+            {
+              "name": "lab-b",
+              "prefix": "2001:db8:200::/64"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
   },
   "nxos-ssh-source-management": {
     "native_sha256": "a3a03589068810709a76b50207942758655d45a8eff1c1f46dc114fee1a9badd",

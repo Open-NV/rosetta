@@ -51,6 +51,7 @@ ios,research,ios-rip-conditional-default,rip-default-route-map,1
 ios,research,ios-rip-partner-key-reference,rip-external-key-chain,1
 ios,research,ios-span-vlan-rx,mirror-destination-interface,1
 ios,research,ios-span-vlan-rx,mirror-source-vlan,1
+ios,research,ios-te-rsvp-tunnel-explicit,ios-te-unnumbered-source,1
 ios,research,ios-v4-local-preference,route-map-prefix-list,1
 ios,research,ios-v6-add-community,route-map-prefix-list,1
 ios,hardware,ios-lab-hardware-span-session,mirror-destination-interface,1
@@ -131,10 +132,15 @@ iosxe,research,iosxe-relay6-link-local,dhcpv6-outgoing-interface,1
 iosxe,research,iosxe-rip-conditional-default,rip-default-route-map,1
 iosxe,research,iosxe-rip-partner-key-reference,rip-external-key-chain,1
 iosxe,research,iosxe-route-map-local-pref,route-map-prefix-list,1
+iosxe,research,iosxe-rsvp-te-tunnel,ios-te-rsvp-activation,1
+iosxe,research,iosxe-rsvp-te-tunnel,ios-te-unnumbered-source,1
 iosxe,research,iosxe-span-local,mirror-destination-interface,1
 iosxe,research,iosxe-span-local,mirror-source-interface,1
 iosxe,research,iosxe-span-two-ingress-sources,mirror-destination-interface,1
 iosxe,research,iosxe-span-two-ingress-sources,mirror-source-interface,1
+iosxe,research,iosxe-sr-te-ospf,ios-te-sr-activation,1
+iosxe,research,iosxe-sr-te-ospf,ios-te-unnumbered-source,1
+iosxe,research,iosxe-te-rsvp-tunnel-dynamic,ios-te-unnumbered-source,1
 iosxe,research,iosxe-v4-local-preference,route-map-prefix-list,1
 iosxe,research,iosxe-v6-add-community,route-map-prefix-list,1
 iosxe,research,iosxe-vrf-interface,interface-vrf,1
@@ -352,6 +358,7 @@ iosxr,research,iosxr-mld-interface-group-cap,multicast-interface,1
 iosxr,research,iosxr-mpls-ldp-interface-transport-address,mpls-interface,1
 iosxr,research,iosxr-mpls-ldp-link-interface,mpls-interface,1
 iosxr,research,iosxr-mpls-ldp-vrf-router-id,mpls-vrf,1
+iosxr,research,iosxr-mpls-te-numbered-tunnel-dynamic,xr-te-unnumbered-source,1
 iosxr,research,iosxr-msdp-peer-originator-id,multicast-interface,1
 iosxr,research,iosxr-nat44-cgn-pool-map,nat-inside-vrf,1
 iosxr,research,iosxr-nat44-cgn-pool-map,nat-outside-vrf,1
@@ -368,6 +375,7 @@ iosxr,research,iosxr-relay6-single,dhcpv6-relay-interface,1
 iosxr,research,iosxr-rip-v2-interface,rip-interface,1
 iosxr,research,iosxr-route-policy,route-policy-prefix-set,1
 iosxr,research,iosxr-rpki-bind-source,rpki-source-interface,1
+iosxr,research,iosxr-rsvp-numbered-fallback,xr-te-unnumbered-source,1
 iosxr,research,iosxr-sflow-sampler,sflow-exporter-source,1
 iosxr,research,iosxr-storm-control-broadcast,storm-attachment-circuit,1
 iosxr,research,iosxr-stp-bridge-domain-protection,xr-mstp-interface,1
@@ -418,6 +426,13 @@ eos,research,eos-bgp-evpn,evpn-vlan-vni,1
 eos,research,eos-bgp-mpls-vrf,vpn-bgp-vrf,1
 eos,research,eos-bgp-peer-template,bgp-template-source-interface,1
 eos,research,eos-bgp-policy-attachment,bgp-neighbor-route-map,1
+eos,research,eos-core-absolute-sid,eos-isis-sr-activation,1
+eos,research,eos-core-dual-family-sid,eos-isis-sr-activation,1
+eos,research,eos-core-interface-opt-out,eos-isis-sr-activation,1
+eos,research,eos-core-isis-full,eos-sr-mpls-forwarding,1
+eos,research,eos-core-isis-interface,eos-isis-sr-activation,1
+eos,research,eos-core-loopback-sid,eos-isis-sr-activation,1
+eos,research,eos-core-loopback-v6,eos-isis-sr-activation,1
 eos,research,eos-explicit-deny-sequence,route-map-prefix-list,1
 eos,research,eos-gre-tunnel,gre-source-interface,1
 eos,research,eos-igmp-snooping,snooping-vlan,1
@@ -427,6 +442,7 @@ eos,research,eos-ldp-pseudowire,eos-pseudowire-endpoint,1
 eos,research,eos-management-vrf-http-api,eos-http-api-vrf,1
 eos,research,eos-mgmt-ssh-access-list,eos-ssh-ipv4-acl,1
 eos,research,eos-netconf-vrf-context,netconf-ssh-vrf,1
+eos,research,eos-rsvp-enable,eos-sr-mpls-forwarding,1
 eos,research,eos-span-filtered-local-mirror,mirror-destination-interface,1
 eos,research,eos-span-filtered-local-mirror,mirror-source-interface,1
 eos,research,eos-span-gre-egress,mirror-source-interface,1
@@ -550,6 +566,8 @@ vyos,research,vyos-dhcp4-two-ranges-and-exclusion,dhcp-serving-interface,1
 vyos,research,vyos-explicit-deny-sequence,route-map-prefix-list,1
 vyos,research,vyos-igmp-proxy-upstream-downstream,multicast-interface,1
 vyos,research,vyos-igmp-proxy-upstream-downstream,multicast-interface,2
+vyos,research,vyos-ls-isis-to-bgp,vyos-isis-routing-interface,1
+vyos,research,vyos-ls-source,vyos-isis-routing-interface,1
 vyos,research,vyos-macsec-software-traffic,macsec-source-interface,1
 vyos,research,vyos-mld-interval-count,multicast-interface,1
 vyos,research,vyos-mld-join-multiple-sources,multicast-interface,1
@@ -599,6 +617,16 @@ vyos,research,vyos-sflow-dual-stack-export,sflow-interface,1
 vyos,research,vyos-sflow-ingress-egress-drop-monitor,sflow-agent-interface,1
 vyos,research,vyos-sflow-ingress-egress-drop-monitor,sflow-interface,1
 vyos,research,vyos-source-nat,nat-interface,1
+vyos,research,vyos-sr-isis-prefix-absolute-no-php,vyos-isis-routing-interface,1
+vyos,research,vyos-sr-isis-prefix-index-null,vyos-isis-routing-interface,1
+vyos,research,vyos-sr-isis-srlb-separated,vyos-isis-routing-interface,1
+vyos,research,vyos-sr-isissrgb-basic,vyos-isis-routing-interface,1
+vyos,research,vyos-sr-isissrgb-low-range,vyos-isis-routing-interface,1
+vyos,research,vyos-sr-te-adjacency-v4,vyos-isis-routing-interface,1
+vyos,research,vyos-sr-te-adjacency-v6,vyos-isis-routing-interface,1
+vyos,research,vyos-sr-te-label-list,vyos-isis-routing-interface,1
+vyos,research,vyos-sr-te-prefix-v4-spf,vyos-isis-routing-interface,1
+vyos,research,vyos-sr-te-prefix-v6-strict,vyos-isis-routing-interface,1
 vyos,research,vyos-tls-syslog-name-validation,syslog-external-ca-certificate,1
 vyos,research,vyos-v4-local-preference,route-map-prefix-list,1
 vyos,research,vyos-v6-add-community,route-map-prefix-list,1

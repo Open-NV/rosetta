@@ -2434,5 +2434,68 @@
     "source": "https://github.com/sonic-net/SONiC/blob/master/doc/auto-techsupport/auto_techsupport_and_coredump_mgmt.md",
     "assumption": "Two illustrative feature rows use names shown in the primary design. Feature overrides are configuration only; global/feature interval interaction requires runtime validation.",
     "native": "{\n  \"AUTO_TECHSUPPORT_FEATURE\": {\n    \"database\": {\n      \"state\": \"enabled\",\n      \"available_mem_threshold\": \"12.50\",\n      \"rate_limit_interval\": \"900\"\n    },\n    \"snmp\": {\n      \"state\": \"disabled\",\n      \"available_mem_threshold\": \"10.00\",\n      \"rate_limit_interval\": \"0\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-passwh-baseline",
+    "feature": "local-users-rbac",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-passwh.yang",
+    "assumption": "Full set of synthetic policy fields with boolean switches encoded as strings. No enforcement or recommended security level is implied.",
+    "native": "{\n  \"PASSW_HARDENING\": {\n    \"POLICIES\": {\n      \"state\": \"enabled\",\n      \"expiration\": \"180\",\n      \"expiration_warning\": \"15\",\n      \"history_cnt\": \"10\",\n      \"len_min\": \"14\",\n      \"reject_user_passw_match\": \"true\",\n      \"lower_class\": \"true\",\n      \"upper_class\": \"true\",\n      \"digits_class\": \"true\",\n      \"special_class\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-passwh-expiration-disabled",
+    "feature": "local-users-rbac",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-passwh.yang",
+    "assumption": "Minus one exercises the signed expiration and warning values. No enforcement or recommended security level is implied.",
+    "native": "{\n  \"PASSW_HARDENING\": {\n    \"POLICIES\": {\n      \"state\": \"enabled\",\n      \"expiration\": \"-1\",\n      \"expiration_warning\": \"-1\",\n      \"history_cnt\": \"10\",\n      \"len_min\": \"14\",\n      \"reject_user_passw_match\": \"true\",\n      \"lower_class\": \"true\",\n      \"upper_class\": \"true\",\n      \"digits_class\": \"true\",\n      \"special_class\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-passwh-minimal-length",
+    "feature": "local-users-rbac",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-passwh.yang",
+    "assumption": "Minimum permitted length boundary for parser testing only. No enforcement or recommended security level is implied.",
+    "native": "{\n  \"PASSW_HARDENING\": {\n    \"POLICIES\": {\n      \"state\": \"enabled\",\n      \"expiration\": \"180\",\n      \"expiration_warning\": \"15\",\n      \"history_cnt\": \"10\",\n      \"len_min\": \"1\",\n      \"reject_user_passw_match\": \"true\",\n      \"lower_class\": \"true\",\n      \"upper_class\": \"true\",\n      \"digits_class\": \"true\",\n      \"special_class\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-passwh-max-length",
+    "feature": "local-users-rbac",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-passwh.yang",
+    "assumption": "Maximum permitted length boundary for parser testing only. No enforcement or recommended security level is implied.",
+    "native": "{\n  \"PASSW_HARDENING\": {\n    \"POLICIES\": {\n      \"state\": \"enabled\",\n      \"expiration\": \"180\",\n      \"expiration_warning\": \"15\",\n      \"history_cnt\": \"10\",\n      \"len_min\": \"32\",\n      \"reject_user_passw_match\": \"true\",\n      \"lower_class\": \"true\",\n      \"upper_class\": \"true\",\n      \"digits_class\": \"true\",\n      \"special_class\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-passwh-history-min",
+    "feature": "local-users-rbac",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-passwh.yang",
+    "assumption": "Minimum history count tests the lower bound separately from length. No enforcement or recommended security level is implied.",
+    "native": "{\n  \"PASSW_HARDENING\": {\n    \"POLICIES\": {\n      \"state\": \"enabled\",\n      \"expiration\": \"180\",\n      \"expiration_warning\": \"15\",\n      \"history_cnt\": \"1\",\n      \"len_min\": \"14\",\n      \"reject_user_passw_match\": \"true\",\n      \"lower_class\": \"true\",\n      \"upper_class\": \"true\",\n      \"digits_class\": \"true\",\n      \"special_class\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-passwh-history-max",
+    "feature": "local-users-rbac",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-passwh.yang",
+    "assumption": "Maximum history count tests the upper bound separately from length. No enforcement or recommended security level is implied.",
+    "native": "{\n  \"PASSW_HARDENING\": {\n    \"POLICIES\": {\n      \"state\": \"enabled\",\n      \"expiration\": \"180\",\n      \"expiration_warning\": \"15\",\n      \"history_cnt\": \"100\",\n      \"len_min\": \"14\",\n      \"reject_user_passw_match\": \"true\",\n      \"lower_class\": \"true\",\n      \"upper_class\": \"true\",\n      \"digits_class\": \"true\",\n      \"special_class\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-passwh-complexity-selective",
+    "feature": "local-users-rbac",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-passwh.yang",
+    "assumption": "Mixed boolean values test individual complexity switches. No enforcement or recommended security level is implied.",
+    "native": "{\n  \"PASSW_HARDENING\": {\n    \"POLICIES\": {\n      \"state\": \"enabled\",\n      \"expiration\": \"180\",\n      \"expiration_warning\": \"15\",\n      \"history_cnt\": \"10\",\n      \"len_min\": \"14\",\n      \"reject_user_passw_match\": \"true\",\n      \"lower_class\": \"false\",\n      \"upper_class\": \"true\",\n      \"digits_class\": \"true\",\n      \"special_class\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-passwh-disabled",
+    "feature": "local-users-rbac",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-passwh.yang",
+    "assumption": "Disabled policy with explicit retained fields tests state preservation only. No enforcement or recommended security level is implied.",
+    "native": "{\n  \"PASSW_HARDENING\": {\n    \"POLICIES\": {\n      \"state\": \"disabled\",\n      \"expiration\": \"180\",\n      \"expiration_warning\": \"15\",\n      \"history_cnt\": \"10\",\n      \"len_min\": \"14\",\n      \"reject_user_passw_match\": \"true\",\n      \"lower_class\": \"true\",\n      \"upper_class\": \"true\",\n      \"digits_class\": \"true\",\n      \"special_class\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-passwh-expiration-max",
+    "feature": "local-users-rbac",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-passwh.yang",
+    "assumption": "Upper limits of both expiration and warning fields. No enforcement or recommended security level is implied.",
+    "native": "{\n  \"PASSW_HARDENING\": {\n    \"POLICIES\": {\n      \"state\": \"enabled\",\n      \"expiration\": \"365\",\n      \"expiration_warning\": \"30\",\n      \"history_cnt\": \"10\",\n      \"len_min\": \"14\",\n      \"reject_user_passw_match\": \"true\",\n      \"lower_class\": \"true\",\n      \"upper_class\": \"true\",\n      \"digits_class\": \"true\",\n      \"special_class\": \"true\"\n    }\n  }\n}\n"
   }
 ]

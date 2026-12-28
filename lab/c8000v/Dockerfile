@@ -15,6 +15,7 @@ COPY run-c8000v.exp /lab/run-c8000v.exp
 COPY ipsec.cfg run-c8000v-ipsec.exp /lab/
 COPY run-c8000v-full-readback.exp /lab/run-c8000v-full-readback.exp
 COPY fabric.cfg fabric-nve-probe.cfg run-c8000v-fabric.exp /lab/
+COPY te.psv run-c8000v-te.exp /lab/
 COPY run-c8000v-servers.exp /lab/run-c8000v-servers.exp
 COPY servers/ /lab/servers/
 RUN chmod 0555 /lab/run-container.sh /lab/run-c8000v.exp /lab/run-c8000v-full-readback.exp /lab/run-c8000v-fabric.exp /lab/run-c8000v-servers.exp

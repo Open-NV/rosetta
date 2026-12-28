@@ -4,7 +4,7 @@
 
 Lab target — [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset.
 
-Of 208 feature families, **158** have primary examples, **118** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **158** have primary examples, **122** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -187,7 +187,7 @@ Example links open the first case in each group. Vector includes independent exp
 | RPKI | P | — | — | [Vector 4](../../fixtures/typed/nxos.json#L3264) · [Strict 3](../../fixtures/research/nxos.json#L1319) | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | P | — | [Path](../schema/search.md#match-nxos-bgp-monitoring) | [Strict 2](../../fixtures/research/nxos.json#L1326) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
 | FlowSpec | ? | [caveat 494](#source-494) | — | — | Match components, address families, validation, actions and TCAM distribution |
-| Link state | P | — | — | [Inspect 1](../../fixtures/research/nxos.json#L1333) | BGP-LS, topology export, traffic engineering attributes and policy |
+| Link state | P | — | — | [Strict 2](../../fixtures/research/nxos.json#L1333) | BGP-LS, topology export, traffic engineering attributes and policy |
 
 ## Multicast
 
@@ -209,9 +209,9 @@ Example links open the first case in each group. Vector includes independent exp
 | L2VPN | P | — | — | [Strict 5](../../fixtures/research/nxos.json#L1354) | xconnect, pseudowire class, control word, redundancy and VPWS |
 | VPLS | H | [documented 299](#source-299) | — | [Strict 4](../../fixtures/research/nxos.json#L1802) · [Plan 1](../../fixtures/hardware/nxos.json#L210) | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
 | L3VPN | P | — | — | [Vector 4](../../fixtures/typed/nxos.json#L3355) · [Strict 7](../../fixtures/research/nxos.json#L521) | VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export |
-| SR-MPLS | P | — | — | [Inspect 1](../../fixtures/research/nxos.json#L528) | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
-| SRv6 | P | — | [Path](../schema/search.md#match-nxos-srv6) | [Inspect 1](../../fixtures/research/nxos.json#L1368) | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |
-| SR policy and PCEP | P | — | [Path](../schema/search.md#match-nxos-sr-policy-and-pcep) | [Inspect 1](../../fixtures/research/nxos.json#L1445) | Color, binding SID, preference, segment lists, dynamic path and failover |
+| SR-MPLS | P | — | — | [Strict 3](../../fixtures/research/nxos.json#L528) | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
+| SRv6 | P | — | [Path](../schema/search.md#match-nxos-srv6) | [Strict 3](../../fixtures/research/nxos.json#L1368) | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |
+| SR policy and PCEP | P | — | [Path](../schema/search.md#match-nxos-sr-policy-and-pcep) | [Strict 10](../../fixtures/research/nxos.json#L1445) | Color, binding SID, preference, segment lists, dynamic path and failover |
 | Ethernet OAM | H | — | — | [Plan 2](../../fixtures/hardware/nxos.json#L156) | CFM maintenance levels, MEP, CCM, Y.1731 delay, loss and faults |
 
 ## Overlay

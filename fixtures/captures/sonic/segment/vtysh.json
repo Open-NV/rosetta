@@ -1,0 +1,57 @@
+{
+  "captured_utc": "2026-12-28T13:12:16.495183+00:00",
+  "results": {
+    "segment-isis-srgb-prefix-index": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "segment-isis-srgb-local-block-msd": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "segment-isis-ipv6-prefix-sid": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "segment-isis-absolute-label-prefix-sid": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "segment-isis-invalid-child-control": {
+      "exit": 2,
+      "unknown_command": true,
+      "diagnostic": true
+    },
+    "segment-isis-invalid-prefix-option-control": {
+      "exit": 2,
+      "unknown_command": true,
+      "diagnostic": true
+    }
+  },
+  "matched": true,
+  "build": "master.1318746-cbd805516",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "archive_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "cases_sha256": "7674b1498a41a09f80d5181d98b82741b7e75612e12cd8ebd1685a1c8c55ec26",
+  "network": "none",
+  "cpu_limit": 0.5,
+  "memory_mib": 512,
+  "read_only_root": true,
+  "image_user": "frr",
+  "entrypoint": "python3 isolated mode",
+  "command": "vtysh -C -f",
+  "mode": "experimental-sr-mpls-frr-syntax-only",
+  "config_db_applied": false,
+  "routing_daemons_started": false,
+  "traffic_generated": false,
+  "daemons": {
+    "isisd": {
+      "executable": true,
+      "packaged_setting": "no"
+    }
+  }
+}

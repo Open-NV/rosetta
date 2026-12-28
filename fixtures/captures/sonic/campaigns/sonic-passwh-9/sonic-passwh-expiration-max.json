@@ -1,0 +1,65 @@
+{
+  "schema": "opennv-rosetta-sonic-configdb-capture/v1",
+  "case_id": "sonic-passwh-expiration-max",
+  "status": "passed",
+  "input_sha256": "ca01f40cc30fcecc5f35040f6e2604ebf1bb3712761fefd1d3a2185140fce280",
+  "artifact": {
+    "endpoint": "https://sonic-build.azurewebsites.net/api/sonic/artifacts?branchName=master&platform=vs&target=target/docker-sonic-vs.gz",
+    "branch": "master",
+    "target": "docker-sonic-vs.gz",
+    "sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+    "image_tag": "docker-sonic-vs:latest",
+    "platform_notice": "linux/amd64 image run under linux/arm64 host emulation",
+    "build_label": "master.1318746-cbd805516",
+    "config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934"
+  },
+  "provenance": {
+    "source_repository": "sonic-net/sonic-buildimage",
+    "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+    "db_config_source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/platform/vs/docker-sonic-vs/database_config.json",
+    "database": "CONFIG_DB",
+    "redis_database_id": 4,
+    "redis_socket": "/var/run/redis/redis.sock",
+    "isolated_container": {
+      "network": "none",
+      "cpus": 1,
+      "memory_bytes": 3221225472
+    },
+    "campaign_id": "sonic-passwh-9",
+    "source_fixture_id": "sonic-passwh-expiration-max",
+    "normalization": "JSON parser types preserved; no coercion"
+  },
+  "expected_config": {
+    "PASSW_HARDENING": {
+      "POLICIES": {
+        "state": "enabled",
+        "expiration": "365",
+        "expiration_warning": "30",
+        "history_cnt": "10",
+        "len_min": "14",
+        "reject_user_passw_match": "true",
+        "lower_class": "true",
+        "upper_class": "true",
+        "digits_class": "true",
+        "special_class": "true"
+      }
+    }
+  },
+  "sanitized_readback_config": {
+    "PASSW_HARDENING": {
+      "POLICIES": {
+        "state": "enabled",
+        "expiration": "365",
+        "expiration_warning": "30",
+        "history_cnt": "10",
+        "len_min": "14",
+        "reject_user_passw_match": "true",
+        "lower_class": "true",
+        "upper_class": "true",
+        "digits_class": "true",
+        "special_class": "true"
+      }
+    }
+  },
+  "issues": []
+}

@@ -233,3 +233,7 @@ tools. It did not restart daemons, upgrade the image, trigger diagnostics,
 read logs or core files, or verify retention and deletion behavior. Check
 the available services, diagnostic data policy and operational effects on
 the specific release before enabling these settings.
+
+## Global password policy
+
+The [nine-case plan](campaign-passwh-9.json) produced [nine matching CONFIG_DB readbacks](../../fixtures/captures/sonic/campaigns/sonic-passwh-9/manifest.json) on master.1318746-cbd805516. The probe checks storage of the global policy in an isolated Redis instance. It creates no accounts and performs no login or authorization tests. See the [field limits and remaining assumptions](../../docs/sonic-passwh.md).

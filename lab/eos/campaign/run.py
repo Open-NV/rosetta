@@ -352,6 +352,20 @@ MODES = {
     "pim-v4": r"\(config-router-pim-sparse-ipv4\)#",
     "msdp": r"\(config-router-msdp\)#",
     "msdp-peer": r"\(config-router-msdp-peer-192\.0\.2\.20\)#",
+    "isis-sr": r"\(config-router-isis-sr-mpls\)#",
+    "ti-lfa": r"\(config-(?:router-)?isis-af(?:-ipv4(?:-unicast)?)?\)#",
+    "rsvp": r"\(config-mpls-rsvp\)#",
+    "srv6": r"\(config-router-srv6\)#",
+    "srv6-vrf": r"\(config-router-srv6-vrf-default\)#",
+    "te": r"\(config-te\)#",
+    "te-sr": r"\(config-te-sr\)#",
+    "te-policy": r"\(config-te-sr-policy\)#",
+    "te-path": r"\(config-te-sr-policy-path\)#",
+    "te-stack": r"\(config-te-sr-policy-path-(?:segment-list|sl|label-stack|segment(?:-list)?-mpls|stack)\)#",
+    "af-link2": r"\(config-router-bgp-af-(?:linkstate|bgp-ls|link-state|ls|link-state-link-state)\)#",
+    "te-seglist": r"\(config-te-sr-policy-path-seglist\)#",
+    "af-link": r"\(config-router-bgp-af-(?:link-state|ls)\)#",
+    "af-srte": r"\(config-router-bgp-af-(?:ipv4-)?srte\)#",
     "pw-mode": r"\(config-mpls-ldp-pw\)#",
     "pw-lab": r"\(config-mpls-ldp-pw-LABPW\)#",
     "patch-wire": r"\(config-patch-LABPATCH-pw-LABPW\)#",
@@ -542,6 +556,12 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = SWITCH_CASE_SET_PATH.with_name("pvlan-v1.json")
     elif case_set_id == "eos-servers-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("servers-v1.json")
+    elif case_set_id == "eos-segment-v3":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("segment-v3.json")
+    elif case_set_id == "eos-segment-v2":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("segment-v2.json")
+    elif case_set_id == "eos-segment-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("segment-v1.json")
     elif case_set_id == "eos-carrier-v4":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("carrier-v4.json")
     elif case_set_id == "eos-carrier-v3":
@@ -951,6 +971,9 @@ def run_campaign(
             "eos-pvlan-v1",
             "eos-servers-v1",
             "eos-dhcpv6-server-v1",
+            "eos-segment-v1",
+            "eos-segment-v2",
+            "eos-segment-v3",
             "eos-carrier-v1",
             "eos-dhcpv6-server-v2",
             "eos-fabric-v1",

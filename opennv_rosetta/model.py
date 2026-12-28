@@ -568,7 +568,13 @@ def validate(candidate):
     }
     if len(export_profiles) > 1:
         raise ConfigError("Cannot combine different IGP redistribution profiles")
+    ls_instances = set()
     for process in routing.get("ospfv2-process", []):
+        if "iosxe-bgp-ls" in process:
+            instance = process["iosxe-bgp-ls"].get("instance-id", 0)
+            if instance in ls_instances:
+                raise ConfigError("Duplicate IOS XE topology distribution instance")
+            ls_instances.add(instance)
         redistribution.validate(process)
         if timers := process.get("iosxr-spf-throttle"):
             if timers["hold"] > timers["max-wait"]:
@@ -850,6 +856,10 @@ KEYS = {
     "network-match": ("prefix",),
     "area": ("id",),
     "area-interface": ("name",),
+    "rsvp": ("interface",),
+    "te-interface": ("interface",),
+    "rsvp-tunnel": ("kind", "id"),
+    "lfa": ("process", "area", "interface"),
     "policy": ("name",),
     "vyos-af-policy": ("family", "kind", "direction"),
     "server-pool": ("profile", "name"),
@@ -894,6 +904,29 @@ KEYS = {
     "vrf-afi-safi": ("profile", "vrf", "name"),
     "peer": ("address",),
     "nvgre-endpoint": ("name",),
+    "eos-prefix-sid": ("kind", "prefix"),
+    "eos-af-repair": ("family", "scope"),
+    "eos-node-sid": ("interface", "family"),
+    "eos-link-repair": ("interface", "scope"),
+    "eos-sr-policy": ("endpoint", "color"),
+    "eos-candidate": ("preference",),
+    "eos-label-stack": ("position",),
+    "eos-stack-entry": ("depth",),
+    "eos-te-af": ("family",),
+    "srgb": ("first",),
+    "isis": ("instance", "family"),
+    "locator": ("name",),
+    "segment-list": ("name",),
+    "segment": ("index",),
+    "pce": ("precedence",),
+    "dynamic-policy": ("color",),
+    "prefix-sid": ("prefix",),
+    "srv6-static-route": ("destination", "via-kind", "via"),
+    "ti-lfa": ("interface", "level"),
+    "rsvp-bandwidth": ("interface",),
+    "explicit-path": ("name",),
+    "path-option": ("preference",),
+    "hop": ("sequence",),
     "ios-lfa-area": ("area-id",),
     "nvgre-map": ("endpoint", "name"),
     "ntp-options": ("address",),

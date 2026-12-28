@@ -2050,3 +2050,123 @@ sonic-techsupport-feature-disabled-swss|Event automation
 sonic-techsupport-feature-enabled-bgp|Event automation
 sonic-techsupport-feature-memory-disabled-zero|Event automation
 sonic-techsupport-feature-mixed-overrides|Event automation
+ios-te-rsvp-global|RSVP-TE
+ios-te-rsvp-ethernet-link|RSVP-TE
+ios-te-rsvp-bandwidth-variants|RSVP-TE
+ios-te-explicit-strict-hop|RSVP-TE
+ios-te-explicit-loose-hop|RSVP-TE
+ios-te-explicit-multi-hop|RSVP-TE
+ios-te-rsvp-tunnel-explicit|RSVP-TE
+iosxe-te-rsvp-tunnel-dynamic|RSVP-TE
+iosxe-te-rsvp-backup-option|RSVP-TE
+iosxe-sr-mpls-global|SR-MPLS
+iosxe-sr-ospf-process|SR-MPLS
+iosxe-sr-te-dynamic-path|SR policy and PCEP
+iosxe-sr-te-explicit-path|SR policy and PCEP
+iosxe-ospf-remote-lfa|IGP fast reroute
+iosxe-srgb-short|SR-MPLS
+iosxe-srgb-qualified|SR-MPLS
+iosxe-ospf-repair-dependency|IGP fast reroute
+iosxe-te-ospf-autoroute|RSVP-TE
+iosxe-te-named-interarea|RSVP-TE
+eos-core-isis-full|SR-MPLS
+eos-core-loopback-sid|SR-MPLS
+eos-core-loopback-v6|SR-MPLS
+eos-core-isis-interface|IGP fast reroute
+eos-core-policy|SR policy and PCEP
+eos-core-policy-weighted|SR policy and PCEP
+eos-core-link-state|Link state
+eos-core-bgp-srte|SR policy and PCEP
+eos-core-proxy-and-prefix|SR-MPLS
+eos-core-explicit-shutdown|SR-MPLS
+eos-core-absolute-sid|SR-MPLS
+eos-core-dual-family-sid|SR-MPLS
+eos-core-repair-levels|IGP fast reroute
+eos-core-interface-opt-out|IGP fast reroute
+eos-core-dual-stack-repair|IGP fast reroute
+eos-core-ipv6-disabled|SRv6
+eos-core-rsvp-explicit|RSVP-TE
+eos-core-srte-v6-peer|SR policy and PCEP
+eos-core-srte-multipath|SR policy and PCEP
+eos-core-srte-repeat-label|SR policy and PCEP
+nxos-srgb|SR-MPLS
+nxos-srgb-alt|SR-MPLS
+nxos-srv6-locator-a|SRv6
+nxos-srv6-locator-b|SRv6
+nxos-srte-pcc|SR policy and PCEP
+nxos-srte-pce-primary|SR policy and PCEP
+nxos-srte-pce-backup|SR policy and PCEP
+nxos-srte-policy-one|SR policy and PCEP
+nxos-srte-policy-two|SR policy and PCEP
+nxos-srte-policy-three|SR policy and PCEP
+nxos-srte-pce-policy|SR policy and PCEP
+nxos-srgb-srte-policy|SR policy and PCEP
+nxos-srte-pcep-ondemand|SR policy and PCEP
+nxos-bgp-link-state-peer|Link state
+iosxr-sr-global-block-default|SR-MPLS
+iosxr-sr-global-block-high-range|SR-MPLS
+iosxr-sr-isis-ipv4|SR-MPLS
+iosxr-sr-isis-ipv6|SR-MPLS
+iosxr-sr-isis-dual-stack|SR-MPLS
+iosxr-srv6-locator-core|SRv6
+iosxr-srv6-locator-edge|SRv6
+iosxr-srte-explicit-two-segment|SR policy and PCEP
+iosxr-srte-explicit-v6-endpoint|SR policy and PCEP
+iosxr-srte-dynamic-primary|SR policy and PCEP
+iosxr-srte-dynamic-backup-policy|SR policy and PCEP
+iosxr-srte-ipv6-endpoint-mpls-explicit|SR policy and PCEP
+iosxr-srte-binding-sid-explicit-path|SR policy and PCEP
+iosxr-srte-binding-sid-dynamic-pcep|SR policy and PCEP
+iosxr-srte-binding-sid-stitch-label|SR policy and PCEP
+vyos-sr-isissrgb-basic|SR-MPLS
+vyos-sr-isissrgb-low-range|SR-MPLS
+vyos-sr-isis-srlb-separated|SR-MPLS
+vyos-sr-isis-prefix-index-null|SR-MPLS
+vyos-sr-isis-prefix-absolute-no-php|SR-MPLS
+vyos-sr-te-label-list|SR policy and PCEP
+vyos-sr-te-single-label-list|SR policy and PCEP
+vyos-sr-te-adjacency-v4|SR policy and PCEP
+vyos-sr-te-adjacency-v6|SR policy and PCEP
+vyos-sr-te-prefix-v4-spf|SR policy and PCEP
+vyos-sr-te-prefix-v6-strict|SR policy and PCEP
+vyos-srv6-static-next-hop|SRv6
+vyos-srv6-static-interface|SRv6
+vyos-isis-tilfa-level1-link|IGP fast reroute
+vyos-isis-tilfa-level2-node|IGP fast reroute
+vyos-isis-tilfa-level2-fallback|IGP fast reroute
+vyos-ls-collector-v6|Link state
+vyos-ls-dual-collector|Link state
+vyos-ls-source|Link state
+vyos-ls-isis-to-bgp|Link state
+iosxe-link-state-implicit|Link state
+iosxe-link-state-two-collectors|Link state
+iosxe-link-state-min-boundary|Link state
+iosxe-link-state-max-boundary|Link state
+iosxe-link-state-two-sources|Link state
+iosxr-link-state-two-collectors|Link state
+iosxr-link-state-internal|Link state
+iosxr-link-state-unicast-mixed|Link state
+iosxr-link-state-four-byte-as|Link state
+iosxr-link-state-unrelated-peer|Link state
+iosxr-rsvp-core-a|RSVP-TE
+iosxr-rsvp-core-b|RSVP-TE
+iosxr-rsvp-edge-a|RSVP-TE
+iosxr-mpls-te-link-enable|RSVP-TE
+iosxr-mpls-te-numbered-tunnel-dynamic-source|RSVP-TE
+iosxr-rsvp-numbered-fallback|RSVP-TE
+iosxr-rsvp-named-dynamic|RSVP-TE
+iosxr-rsvp-named-backup-dynamic|RSVP-TE
+iosxr-ospf-lfa-area0-router-id|IGP fast reroute
+iosxr-ospf-lfa-area10-b|IGP fast reroute
+iosxr-ospf-lfa-multiple-links|IGP fast reroute
+iosxr-ospf-lfa-second-process|IGP fast reroute
+vyos-sr-passive-ethernet-prefix|SR-MPLS
+sonic-passwh-baseline|Local users and RBAC
+sonic-passwh-expiration-disabled|Local users and RBAC
+sonic-passwh-minimal-length|Local users and RBAC
+sonic-passwh-max-length|Local users and RBAC
+sonic-passwh-history-min|Local users and RBAC
+sonic-passwh-history-max|Local users and RBAC
+sonic-passwh-complexity-selective|Local users and RBAC
+sonic-passwh-disabled|Local users and RBAC
+sonic-passwh-expiration-max|Local users and RBAC

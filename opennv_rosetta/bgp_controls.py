@@ -200,6 +200,11 @@ def validate(bgp):
         for af in peer.get("neighbor-afi-safi", []):
             profile = af["profile"]
             cfg = af["config"]
+            if af["name"] in {"link-state", "link-state-link-state"}:
+                platforms = {"nxos", "vyos"} if af["name"] == "link-state" else {"iosxr"}
+                if profile not in platforms or cfg != {"activate": True}:
+                    raise ConfigError("Expected profile-specific BGP link-state activation")
+                continue
             if profile in {"sonic", "vyos"} and (
                 set(cfg) - {"activate", "peer-controls"}
                 or (profile == "vyos" and "peer-controls" not in cfg)

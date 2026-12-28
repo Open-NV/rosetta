@@ -46,6 +46,7 @@ MANAGER_EXAMPLES = {
     ),
 }
 FRR_EXAMPLES = {
+    "SR-MPLS": ("lab/sonic/segment/cases.json",),
     "RIP and RIPng": ("lab/sonic/rip/cases.json", "lab/sonic/rip/dual-stack-partner.cfg"),
     **{
         feature: ("lab/sonic/split/cases.json",)
@@ -213,7 +214,7 @@ def build(csv_data, operations=None):
             "",
             "Missing, native only and typed example partition the working set. The CSV indexes [SONiC PAC setup commands](../docs/sonic-pac.md), [SONiC host files](../docs/sonic-host.md), [IOS XR ZTP host files](../docs/iosxr-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.",
             "",
-            "The final three CSV columns point to [Manager preview examples](../fixtures/manager/), [Cyber Vision profiles and bindings](../docs/cybervision.md), [Dell Enterprise SONiC case IDs](../fixtures/distribution/sonic-dell.json) and FRR files for [RIP](../docs/frr-rip.md) or [OSPFv3, IS-IS and PBR](../docs/frr-split.md). These include negative cases. They do not count as successful device readbacks or native community SONiC configuration. Use the linked tests to check the expected outcome.",
+            "The final three CSV columns point to [Manager preview examples](../fixtures/manager/), [Cyber Vision profiles and bindings](../docs/cybervision.md), [Dell Enterprise SONiC case IDs](../fixtures/distribution/sonic-dell.json) and FRR files for [RIP](../docs/frr-rip.md), [OSPFv3, IS-IS and PBR](../docs/frr-split.md) or [experimental IS-IS SR-MPLS](../lab/sonic/segment/). These include negative cases. They do not count as successful device readbacks or native community SONiC configuration. Use the linked tests to check the expected outcome.",
             "",
             "Local columns overlap each other and the example counts. A local syntax check exercises the packaged CLI parser only and leaves native device support open. An incomplete lab attempt records a reached step or timeout and contributes no readback. A local commit alone leaves readback open. Software forwarding covers measured traffic on a virtual link and leaves hardware validation open. A configuration readback may be limited to a database row. A control-plane check may cover just one peer and family. Negative history retains mismatches and rejections even after later trials succeed. Evidence lines point to the original records. A readback from one example and a typed result from another cannot be combined into an end-to-end claim.",
             "",

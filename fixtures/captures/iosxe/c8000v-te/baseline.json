@@ -1,0 +1,43 @@
+{
+  "opennv-rosetta:device": {
+    "ios-te": {
+      "profile": "iosxe",
+      "rsvp-bandwidth": [
+        {
+          "interface": "GigabitEthernet1",
+          "kilobits": 1000
+        }
+      ]
+    },
+    "interfaces": {
+      "interface": [
+        {
+          "name": "Loopback120",
+          "config": {
+            "name": "Loopback120",
+            "address": [
+              "192.0.2.120/32"
+            ]
+          }
+        },
+        {
+          "name": "GigabitEthernet1",
+          "config": {
+            "name": "GigabitEthernet1",
+            "address": [
+              "198.51.100.0/31"
+            ]
+          }
+        }
+      ]
+    },
+    "routing": {
+      "ospfv2-process": [
+        {
+          "id": "120",
+          "router-id": "192.0.2.120"
+        }
+      ]
+    }
+  }
+}

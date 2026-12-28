@@ -1811,5 +1811,152 @@
     "native": "set qos policy limiter DATA class 20 match BULK ip dscp AF11\nset qos policy limiter DATA class 20 bandwidth 8mbit\nset qos policy limiter DATA class 20 burst 32k\nset qos policy limiter DATA class 20 exceed drop\nset qos policy limiter DATA default bandwidth 90mbit\nset qos interface eth2 ingress DATA\n",
     "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/qos.xml.in",
     "assumption": "Verify matched and default classes, burst interpretation and drops separately under congestion. No implicit conversion of burst units."
+  },
+  {
+    "id": "vyos-sr-isissrgb-basic",
+    "feature": "sr-mpls",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/segment-routing.html",
+    "assumption": "Synthetic IS-IS SR-MPLS global block and MSD with one loopback Prefix-SID index. Requires consistent domain-wide SRGB and label allocation. Native path spellings align with the pinned interface-definition source https://github.com/vyos/vyos-1x/tree/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions.",
+    "native": "set protocols isis net '49.0001.1920.0200.2010.00'\nset protocols isis segment-routing global-block low-label-value '16000'\nset protocols isis segment-routing global-block high-label-value '23999'\nset protocols isis segment-routing maximum-label-depth '8'\nset protocols isis segment-routing prefix '192.0.2.60/32' index value '60'\n"
+  },
+  {
+    "id": "vyos-sr-isissrgb-low-range",
+    "feature": "sr-mpls",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/segment-routing.html",
+    "assumption": "Synthetic smaller SRGB bounds chosen for a closed lab and one Prefix-SID. Ensure all nodes share this block and no reserved-label conflict exists. Native path spellings align with the pinned interface-definition source https://github.com/vyos/vyos-1x/tree/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions.",
+    "native": "set protocols isis net '49.0001.1920.0200.2010.00'\nset protocols isis segment-routing global-block low-label-value '550'\nset protocols isis segment-routing global-block high-label-value '599'\nset protocols isis segment-routing prefix '198.51.100.1/32' index value '1'\n"
+  },
+  {
+    "id": "vyos-sr-isis-srlb-separated",
+    "feature": "sr-mpls",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/segment-routing.html",
+    "assumption": "Synthetic global and local blocks are disjoint and each within the documented maximum range width. Adj-SID allocation is not inferred. Native path spellings align with the pinned interface-definition source https://github.com/vyos/vyos-1x/tree/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions.",
+    "native": "set protocols isis net '49.0001.1920.0200.2010.00'\nset protocols isis segment-routing global-block low-label-value '16000'\nset protocols isis segment-routing global-block high-label-value '23999'\nset protocols isis segment-routing local-block low-label-value '15000'\nset protocols isis segment-routing local-block high-label-value '15999'\n"
+  },
+  {
+    "id": "vyos-sr-isis-prefix-index-null",
+    "feature": "sr-mpls",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/segment-routing.html",
+    "assumption": "Synthetic indexed Prefix-SID with explicit-null behavior on a documentation prefix. Domain-wide index/SRGB consistency is external. Native path spellings align with the pinned interface-definition source https://github.com/vyos/vyos-1x/tree/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions.",
+    "native": "set protocols isis net '49.0001.1920.0200.2010.00'\nset protocols isis segment-routing global-block low-label-value '16000'\nset protocols isis segment-routing global-block high-label-value '23999'\nset protocols isis segment-routing prefix '192.0.2.61/32' index value '61'\nset protocols isis segment-routing prefix '192.0.2.61/32' index explicit-null\n"
+  },
+  {
+    "id": "vyos-sr-isis-prefix-absolute-no-php",
+    "feature": "sr-mpls",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/segment-routing.html",
+    "assumption": "Synthetic absolute Prefix-SID and no-PHP flag variant. Verify uniqueness and consistent label programming across the SR domain. Native path spellings align with the pinned interface-definition source https://github.com/vyos/vyos-1x/tree/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions.",
+    "native": "set protocols isis net '49.0001.1920.0200.2010.00'\nset protocols isis segment-routing global-block low-label-value '16000'\nset protocols isis segment-routing global-block high-label-value '23999'\nset protocols isis segment-routing prefix '2001:db8:60::/128' absolute value '16060'\nset protocols isis segment-routing prefix '2001:db8:60::/128' absolute no-php-flag\n"
+  },
+  {
+    "id": "vyos-sr-te-label-list",
+    "feature": "sr-te-segment-list",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/segment-routing.html",
+    "assumption": "Named ordered list of two literal MPLS labels. VyOS defines a list but has no traffic-to-policy binding in this documented implementation. Native path spellings align with the pinned interface-definition source https://github.com/vyos/vyos-1x/tree/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions.",
+    "native": "set protocols isis net '49.0001.1920.0200.2010.00'\nset protocols segment-routing traffic-engineering database-import-protocol 'isis'\nset protocols segment-routing traffic-engineering segment-list 'LAB-PATH' index '10' mpls label '16010'\nset protocols segment-routing traffic-engineering segment-list 'LAB-PATH' index '20' mpls label '16020'\n"
+  },
+  {
+    "id": "vyos-sr-te-single-label-list",
+    "feature": "sr-te-segment-list",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/segment-routing.html",
+    "assumption": "One-segment SR-TE label list using a synthetic label. Segment validity depends on peer SRGB and topology. Native path spellings align with the pinned interface-definition source https://github.com/vyos/vyos-1x/tree/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions.",
+    "native": "set protocols segment-routing traffic-engineering segment-list 'ONE-HOP' index '0' mpls label '16042'\n"
+  },
+  {
+    "id": "vyos-sr-te-adjacency-v4",
+    "feature": "sr-te-segment-list",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/segment-routing.html",
+    "assumption": "IPv4 adjacency NAI with paired source and destination addresses at one ordered list index. Endpoint and link must exist in the TED. Native path spellings align with the pinned interface-definition source https://github.com/vyos/vyos-1x/tree/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions.",
+    "native": "set protocols isis net '49.0001.1920.0200.2010.00'\nset protocols segment-routing traffic-engineering database-import-protocol 'isis'\nset protocols segment-routing traffic-engineering segment-list 'V4-ADJ' index '10' nai adjacency ipv4 source-identifier '192.0.2.1'\nset protocols segment-routing traffic-engineering segment-list 'V4-ADJ' index '10' nai adjacency ipv4 destination-identifier '192.0.2.2'\n"
+  },
+  {
+    "id": "vyos-sr-te-adjacency-v6",
+    "feature": "sr-te-segment-list",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/segment-routing.html",
+    "assumption": "IPv6 adjacency NAI variant with both identifiers. The NAI family and adjacency must resolve from the selected TED. Native path spellings align with the pinned interface-definition source https://github.com/vyos/vyos-1x/tree/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions.",
+    "native": "set protocols isis net '49.0001.1920.0200.2010.00'\nset protocols segment-routing traffic-engineering database-import-protocol 'isis'\nset protocols segment-routing traffic-engineering segment-list 'V6-ADJ' index '20' nai adjacency ipv6 source-identifier '2001:db8:1::1'\nset protocols segment-routing traffic-engineering segment-list 'V6-ADJ' index '20' nai adjacency ipv6 destination-identifier '2001:db8:1::2'\n"
+  },
+  {
+    "id": "vyos-sr-te-prefix-v4-spf",
+    "feature": "sr-te-segment-list",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/segment-routing.html",
+    "assumption": "IPv4 prefix NAI with required SPF algorithm at index 10. Resolution requires corresponding IGP prefix SID in the imported TED. Native path spellings align with the pinned interface-definition source https://github.com/vyos/vyos-1x/tree/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions.",
+    "native": "set protocols isis net '49.0001.1920.0200.2010.00'\nset protocols segment-routing traffic-engineering database-import-protocol 'isis'\nset protocols segment-routing traffic-engineering segment-list 'V4-PREFIX' index '10' nai prefix ipv4 prefix-identifier '198.51.100.10/32' algorithm spf\n"
+  },
+  {
+    "id": "vyos-sr-te-prefix-v6-strict",
+    "feature": "sr-te-segment-list",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/segment-routing.html",
+    "assumption": "IPv6 prefix NAI with strict-SPF algorithm. Prefix and algorithm resolution are topology-dependent. Native path spellings align with the pinned interface-definition source https://github.com/vyos/vyos-1x/tree/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions.",
+    "native": "set protocols isis net '49.0001.1920.0200.2010.00'\nset protocols segment-routing traffic-engineering database-import-protocol 'isis'\nset protocols segment-routing traffic-engineering segment-list 'V6-PREFIX' index '20' nai prefix ipv6 prefix-identifier '2001:db8:20::/64' algorithm strict-spf\n"
+  },
+  {
+    "id": "vyos-srv6-static-next-hop",
+    "feature": "srv6",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "Two ordered segment addresses use a routed IPv6 next hop. Verify underlay reachability and MTU.",
+    "native": "set protocols static route6 '2001:db8:310::/48' next-hop '2001:db8:1::2' segments '2001:db8:31::7/2001:db8:32::8'\n"
+  },
+  {
+    "id": "vyos-srv6-static-interface",
+    "feature": "srv6",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "Synthetic interface-based IPv6 static SRv6 route with two SIDs. The interface and SID behaviors must be provisioned separately. Native path spellings align with the pinned interface-definition source https://github.com/vyos/vyos-1x/tree/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions.",
+    "native": "set protocols static route6 '2001:db8:200::/48' interface 'eth2' segments '2001:db8:bbbb::7/2002::5'\n"
+  },
+  {
+    "id": "vyos-isis-tilfa-level1-link",
+    "feature": "igp-fast-reroute",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/isis.html",
+    "assumption": "Level-1 TI-LFA link-protection default on a synthetic Ethernet IS-IS interface. Requires backup-path eligibility in the topology. Native path spellings align with the pinned interface-definition source https://github.com/vyos/vyos-1x/tree/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions.",
+    "native": "set protocols isis net '49.0001.1920.0200.2010.00'\nset protocols isis interface 'eth1' network point-to-point\nset protocols isis interface 'eth1' fast-reroute ti-lfa level-1\n"
+  },
+  {
+    "id": "vyos-isis-tilfa-level2-node",
+    "feature": "igp-fast-reroute",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/isis.html",
+    "assumption": "Level-2 TI-LFA node-protection variant. Verify FRR version, installed support and actual node-disjoint repair coverage. Native path spellings align with the pinned interface-definition source https://github.com/vyos/vyos-1x/tree/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions.",
+    "native": "set protocols isis net '49.0001.1920.0200.2010.00'\nset protocols isis interface 'eth1' network point-to-point\nset protocols isis interface 'eth1' fast-reroute ti-lfa level-2 node-protection\n"
+  },
+  {
+    "id": "vyos-isis-tilfa-level2-fallback",
+    "feature": "igp-fast-reroute",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/isis.html",
+    "assumption": "Level-2 TI-LFA node protection with link fallback if node protection is unavailable. A fallback does not guarantee any repair path exists. Native path spellings align with the pinned interface-definition source https://github.com/vyos/vyos-1x/tree/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions.",
+    "native": "set protocols isis net '49.0001.1920.0200.2010.00'\nset protocols isis interface 'eth1' network point-to-point\nset protocols isis interface 'eth1' fast-reroute ti-lfa level-2 node-protection link-fallback\n"
+  },
+  {
+    "id": "vyos-ls-collector-v6",
+    "feature": "link-state",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/include/bgp/neighbor-afi-link-state.xml.i",
+    "assumption": "IPv6 transport to an external peer with a separate AS. Configuration path only. No session or export was measured.",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp neighbor 2001:db8::2 remote-as 64513\nset protocols bgp neighbor 2001:db8::2 address-family link-state\n"
+  },
+  {
+    "id": "vyos-ls-dual-collector",
+    "feature": "link-state",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/include/bgp/neighbor-afi-link-state.xml.i",
+    "assumption": "Two internal collectors use separate IPv4 and IPv6 transports. Configuration path only. No session or export was measured.",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp neighbor 192.0.2.2 remote-as 64512\nset protocols bgp neighbor 192.0.2.2 address-family link-state\nset protocols bgp neighbor 2001:db8::2 remote-as 64512\nset protocols bgp neighbor 2001:db8::2 address-family link-state\n"
+  },
+  {
+    "id": "vyos-ls-source",
+    "feature": "link-state",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/include/isis/protocol-common-config.xml.i#L52-L64",
+    "assumption": "Enable IS-IS distribution to external services independently of any BGP session. Configuration path only. No session or export was measured.",
+    "native": "set protocols isis net 49.0001.1920.0200.2001.00\nset protocols isis distribute link-state\n"
+  },
+  {
+    "id": "vyos-ls-isis-to-bgp",
+    "feature": "link-state",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/include/isis/protocol-common-config.xml.i#L52-L64",
+    "assumption": "Topology distribution and a BGP Link-State neighbor appear in one device. Verify visibility and filtering on a collector. Configuration path only. No session or export was measured.",
+    "native": "set protocols isis net 49.0001.1920.0200.2001.00\nset protocols isis distribute link-state\nset protocols bgp system-as 64512\nset protocols bgp neighbor 192.0.2.3 remote-as 64513\nset protocols bgp neighbor 192.0.2.3 address-family link-state\n"
+  },
+  {
+    "id": "vyos-sr-passive-ethernet-prefix",
+    "feature": "sr-mpls",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/segment-routing.html",
+    "assumption": "A passive IS-IS Ethernet interface holds the synthetic /32. The release validator requires an IS-IS interface and an index that fits the configured SRGB. No adjacency or label installation is assumed.",
+    "native": "set interfaces ethernet eth0 address '192.0.2.60/32'\nset protocols isis interface eth0 passive\nset protocols isis net '49.0001.1920.0200.2010.00'\nset protocols isis segment-routing global-block low-label-value '16000'\nset protocols isis segment-routing global-block high-label-value '23999'\nset protocols isis segment-routing maximum-label-depth '8'\nset protocols isis segment-routing prefix '192.0.2.60/32' index value '60'\n"
   }
 ]

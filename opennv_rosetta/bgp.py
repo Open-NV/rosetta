@@ -51,6 +51,19 @@ def render_peer_families(platform, peer):
     for row in peer.get("neighbor-afi-safi", []):
         if platform not in {"iosxr", "nxos"} or row["profile"] != platform:
             raise ConfigError("BGP neighbor address family is bound to another native profile")
+        if row["name"] == "link-state-link-state":
+            if platform != "iosxr":
+                raise ConfigError("Nested link-state link-state requires IOS XR")
+            if row["config"] != {"activate": True}:
+                raise ConfigError("BGP Link-State peer family only supports activation")
+            yield "  address-family link-state link-state"
+            yield "  !"
+            continue
+        if row["name"] == "link-state":
+            if platform != "nxos" or row["config"] != {"activate": True}:
+                raise ConfigError("Nexus Link-State family requires activation only")
+            yield "  address-family link-state"
+            continue
         family = row["name"].split("-")[0]
         lines = [f"  address-family {family} unicast"]
         cfg = row["config"]
@@ -76,6 +89,10 @@ def validate_session(peer, local_as):
 
 
 def family_header(platform, command):
+    if platform == "nxos" and command == "address-family link-state":
+        return "link-state"
+    if platform in {"iosxe", "iosxr"} and command == "address-family link-state link-state":
+        return "link-state-link-state"
     match = re.fullmatch(r"address-family ipv([46])( unicast)?", command)
     if not match or (platform in {"nxos", "iosxr"} and not match[2]):
         return None
@@ -116,6 +133,21 @@ def render_families(platform, bgp):
         if af.get("profile") and af["profile"] != platform:
             raise ConfigError("BGP address family is bound to another native profile")
         name = af["name"]
+        if name == "link-state":
+            if platform != "nxos" or af.get("profile") != "nxos":
+                raise ConfigError("Nexus global BGP-LS requires NX-OS")
+            # The global family precedes all Nexus neighbor stanzas.
+            continue
+        if name == "link-state-link-state":
+            if platform != "iosxe" or af.get("profile") != "iosxe":
+                raise ConfigError("Global BGP Link-State AF requires autonomous IOS XE")
+            lines.append(" address-family link-state link-state")
+            for peer in af.get("peer", []):
+                if peer.get("config") != {"activate": True}:
+                    raise ConfigError("BGP Link-State peer AF only supports activation")
+                lines.append(f"  neighbor {peer['address']} activate")
+            lines.append(" exit-address-family")
+            continue
         if platform == "vyos":
             lines.extend(bgp_paths.family_lines(af, platform))
             for prefix in af.get("network", []):
@@ -222,6 +254,16 @@ def validate_bgp(bgp):
             if row["profile"] == "nxos" and any(k.startswith("route-policy-") for k in cfg):
                 raise ConfigError("NX-OS neighbor address family requires route-map")
     neighbors = {r["address"] for r in bgp.get("neighbor", [])}
+    if any(
+        af["profile"] == "nxos" and af["name"] == "link-state"
+        for peer in bgp.get("neighbor", [])
+        for af in peer.get("neighbor-afi-safi", [])
+    ):
+        if not any(
+            af["name"] == "link-state" and af.get("profile") == "nxos"
+            for af in bgp.get("afi-safi", [])
+        ):
+            raise ConfigError("A Nexus link-state peer requires global family activation")
     nested_families = {
         (peer["address"], row["name"])
         for peer in bgp.get("neighbor", [])
@@ -231,6 +273,19 @@ def validate_bgp(bgp):
         if ip(prefix, "network", 4) != prefix:
             raise ConfigError("Implicit BGP networks must be canonical IPv4 prefixes")
     for family in bgp.get("afi-safi", []):
+        if family["name"] == "link-state":
+            if family != {"name": "link-state", "profile": "nxos"}:
+                raise ConfigError("Nexus topology family only supports activation")
+            continue
+        if family["name"] == "link-state-link-state":
+            if set(family) - {"name", "profile", "peer"}:
+                raise ConfigError("Unsupported IOS XE topology export option")
+            if family.get("profile") != "iosxe":
+                raise ConfigError("Global BGP Link-State AF requires autonomous IOS XE")
+            for peer in family.get("peer", []):
+                if peer.get("config") != {"activate": True} or peer["address"] not in neighbors:
+                    raise ConfigError("BGP Link-State activation requires a configured neighbor")
+            continue
         if family.get("redistribute-omp") or family.get("redistribute-omp-route-map"):
             if family.get("profile") != "iosxe_sdwan" or family["name"] != "ipv4-unicast":
                 raise ConfigError("OMP redistribution is supported only in cEdge IPv4 BGP")

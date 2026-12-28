@@ -1,0 +1,51 @@
+{
+  "opennv-rosetta:device": {
+    "vyos-segment": {
+      "profile": "vyos",
+      "global-block": {
+        "low-label-value": 16000,
+        "high-label-value": 23999
+      },
+      "maximum-label-depth": 8,
+      "prefix-sid": [
+        {
+          "prefix": "192.0.2.60/32",
+          "kind": "index",
+          "value": 60
+        }
+      ],
+      "segment-list": []
+    },
+    "interfaces": {
+      "interface": [
+        {
+          "name": "eth0",
+          "config": {
+            "name": "eth0",
+            "address": [
+              "192.0.2.60/32"
+            ]
+          }
+        }
+      ]
+    },
+    "routing": {
+      "isis-process": [
+        {
+          "id": "default",
+          "profile": "vyos",
+          "net": [
+            "49.0001.1920.0200.2010.00"
+          ],
+          "interface": [
+            {
+              "name": "eth0",
+              "enabled": true,
+              "passive": true
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -3547,7 +3547,37 @@
     "native_sha256": "efbe37732d7d67e7c1d96a48344fefa78f1e8fb840a366c93fa13292d82c93bc",
     "statements": 5,
     "syntax_sha256": "59cf55898d3bacb1a0a758774ffe8b6758bbcfa4fa6dc18c6ee4e986ae194467",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0"
+              },
+              "name": "GigabitEthernet0/0"
+            }
+          ]
+        },
+        "ios-te": {
+          "profile": "ios",
+          "rsvp-bandwidth": [
+            {
+              "interface": "GigabitEthernet0/0",
+              "kilobits": 1000
+            }
+          ],
+          "rsvp-interface": [
+            "GigabitEthernet0/0"
+          ],
+          "rsvp-te-enabled": true
+        },
+        "mpls": {
+          "cef-enabled": true,
+          "profile": "ios"
+        }
+      }
+    }
   },
   "ios-msdp": {
     "native_sha256": "64a5ec3e27ef152437c7615e53235e87de47e374edc18dada3b1ac791bd32a3d",
@@ -6384,6 +6414,215 @@
             {
               "address": "192.0.2.20",
               "protocol": "tacacs-plus"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-te-explicit-loose-hop": {
+    "native_sha256": "02b8d54eb2bd3e1ebe911d4d6781fa767680eed23fe6307a0ae5ba2742aa30ec",
+    "statements": 2,
+    "syntax_sha256": "b47745f03cdc87ac1dd6137d6c0aab1ad226319be18316ad8b2807736cc8b968",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-te": {
+          "explicit-path": [
+            {
+              "hop": [
+                {
+                  "address": "192.0.2.6",
+                  "kind": "loose",
+                  "sequence": 1
+                }
+              ],
+              "name": "LAB-LOOSE"
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-te-explicit-multi-hop": {
+    "native_sha256": "fb059e83dcb2673de78e5f3cc860df02ecdc3d1ee29fc1b088610684bd0d836f",
+    "statements": 3,
+    "syntax_sha256": "56c9cb94e26f72b8a60ff478be0e2c96507373a8d0ed665f462c2e0c129147a0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-te": {
+          "explicit-path": [
+            {
+              "hop": [
+                {
+                  "address": "192.0.2.2",
+                  "kind": "strict",
+                  "sequence": 1
+                },
+                {
+                  "address": "192.0.2.6",
+                  "kind": "loose",
+                  "sequence": 2
+                }
+              ],
+              "name": "LAB-EAST"
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-te-explicit-strict-hop": {
+    "native_sha256": "a7338ff4bf299ec6c73225f137626b5c9501c73e256b898e6a6bd7b8f4259b0f",
+    "statements": 2,
+    "syntax_sha256": "31974605b20fae0c6e5a17e08cebd852a6195fdad984aa08a0f89f56a3a5afbc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-te": {
+          "explicit-path": [
+            {
+              "hop": [
+                {
+                  "address": "192.0.2.2",
+                  "kind": "strict",
+                  "sequence": 1
+                }
+              ],
+              "name": "LAB-STRICT"
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-te-rsvp-bandwidth-variants": {
+    "native_sha256": "9db92ddb2062fde44a7009a9b4d996091eccead071c1c66bacaea72b5371c325",
+    "statements": 4,
+    "syntax_sha256": "22037352cf0d11e620c2e91c432aa99fbeec1e82883f70aaee9a7d30dc897d39",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigabitEthernet0/0/0"
+              },
+              "name": "TenGigabitEthernet0/0/0"
+            }
+          ]
+        },
+        "ios-te": {
+          "profile": "ios",
+          "rsvp-bandwidth": [
+            {
+              "interface": "TenGigabitEthernet0/0/0",
+              "kilobits": 40000
+            }
+          ],
+          "rsvp-interface": [
+            "TenGigabitEthernet0/0/0"
+          ],
+          "rsvp-te-enabled": true
+        }
+      }
+    }
+  },
+  "ios-te-rsvp-ethernet-link": {
+    "native_sha256": "4329f41e225c80c52a46efc29b017f11ddd7985e078fb223b92e8f518d8eea4a",
+    "statements": 4,
+    "syntax_sha256": "e89760fcba98f2705c1585aa9e12825527fdab5311e6b7e058c9ee8e9114831c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0"
+              },
+              "name": "GigabitEthernet0/0"
+            }
+          ]
+        },
+        "ios-te": {
+          "profile": "ios",
+          "rsvp-bandwidth": [
+            {
+              "interface": "GigabitEthernet0/0",
+              "kilobits": 10000
+            }
+          ],
+          "rsvp-interface": [
+            "GigabitEthernet0/0"
+          ],
+          "rsvp-te-enabled": true
+        }
+      }
+    }
+  },
+  "ios-te-rsvp-global": {
+    "native_sha256": "eaf85bb664a7d53b0a7ce0ffcb97e5d30c9cc1444c2fdbc741c293db8ad47cd1",
+    "statements": 2,
+    "syntax_sha256": "0e62c3e08a99571a2efc3c2b88aa689787c40001fc8164a1f7e3415a7c0c890d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-te": {
+          "profile": "ios",
+          "rsvp-te-enabled": true
+        },
+        "mpls": {
+          "cef-enabled": true,
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-te-rsvp-tunnel-explicit": {
+    "native_sha256": "54c7aeb3e580570a5a359ddee0dd613e47b8a4b2c5541febf4fe4614cc82c3da",
+    "statements": 9,
+    "syntax_sha256": "15db8ab2c57b24c2f0a1a2559beb9ddd1625321771d0a1d13bafbafaf6d87c09",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Tunnel10"
+              },
+              "name": "Tunnel10"
+            }
+          ]
+        },
+        "ios-te": {
+          "explicit-path": [
+            {
+              "hop": [
+                {
+                  "address": "192.0.2.2",
+                  "kind": "strict",
+                  "sequence": 1
+                }
+              ],
+              "name": "LAB-PATH"
+            }
+          ],
+          "profile": "ios",
+          "rsvp-te-enabled": true,
+          "tunnel": [
+            {
+              "bandwidth": 5000,
+              "destination": "192.0.2.9",
+              "mode": "mpls-te",
+              "name": "Tunnel10",
+              "path-option": [
+                {
+                  "kind": "explicit",
+                  "path": "LAB-PATH",
+                  "preference": 1
+                }
+              ],
+              "unnumbered": "Loopback0"
             }
           ]
         }

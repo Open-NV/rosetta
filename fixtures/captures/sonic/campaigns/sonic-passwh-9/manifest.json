@@ -1,0 +1,57 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-passwh-9",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 9,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-passwh-baseline",
+      "status": "passed",
+      "input_sha256": "c76ef24a5e05e4df039879bbf79dee2f5ed304d757d8bdb87cee3d3104fd8981"
+    },
+    {
+      "case_id": "sonic-passwh-expiration-disabled",
+      "status": "passed",
+      "input_sha256": "7e3d2c008c23a908d9955d62243cee9c96ebc1675c85c23a94ca52950e538d39"
+    },
+    {
+      "case_id": "sonic-passwh-minimal-length",
+      "status": "passed",
+      "input_sha256": "7a1db7e006b56aca17e3815de6cc51ee5ccee1fefc92573613634114cbea5617"
+    },
+    {
+      "case_id": "sonic-passwh-max-length",
+      "status": "passed",
+      "input_sha256": "17e6ce068a70ff1e60817583b05efb8f037266795ddafe5f2626c1723aca3921"
+    },
+    {
+      "case_id": "sonic-passwh-history-min",
+      "status": "passed",
+      "input_sha256": "cd0c0972247f2d88c297c3708cca594d60b0dead42255d1c4317d5983ffd2619"
+    },
+    {
+      "case_id": "sonic-passwh-history-max",
+      "status": "passed",
+      "input_sha256": "c9ca50542dad08c6045a0a57d57830c951db0ede8cf269dcb67fd7bdb87ba97e"
+    },
+    {
+      "case_id": "sonic-passwh-complexity-selective",
+      "status": "passed",
+      "input_sha256": "c7e801bfa4bfd8919ab85202c3887056e76c36b800c2eb7614c649dd4c715a5f"
+    },
+    {
+      "case_id": "sonic-passwh-disabled",
+      "status": "passed",
+      "input_sha256": "33e21e5a1e85cd43f3d0cae78f8bf4a9435af8492bc57dee537a84670c04761c"
+    },
+    {
+      "case_id": "sonic-passwh-expiration-max",
+      "status": "passed",
+      "input_sha256": "ca01f40cc30fcecc5f35040f6e2604ebf1bb3712761fefd1d3a2185140fce280"
+    }
+  ]
+}

@@ -1149,7 +1149,34 @@
     "native_sha256": "d61f4c437ed20d29dd55eb1271fe7767940ee14752665c7550bdc16d3bc2236d",
     "statements": 4,
     "syntax_sha256": "012b12c2f9181e99898f6dbd2bdf70191ad9233a6319043ad05ded2023b750c4",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.70",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true
+                    },
+                    "name": "link-state-link-state",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxr-bgp-max-prefix": {
     "native_sha256": "1739fd74f1480045b762312a1c7dec3a11092b5848a4aa62e532d12956f55335",
@@ -3922,6 +3949,208 @@
     "syntax_sha256": "bfed87c6ee500d6d50ea7e2d76a3e3f74a5502b2d95812d5e68a56724bfe701b",
     "typed": null
   },
+  "iosxr-link-state-four-byte-as": {
+    "native_sha256": "d713f91c93fc13b4595abcd0b850460243b493577bbc8e488318f8e98a9b3e00",
+    "statements": 4,
+    "syntax_sha256": "e6c86e8cce420e26643775cacc25cd99b322ffb538b00f4d40d91050093ee603",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 4200000040
+            },
+            "neighbor": [
+              {
+                "address": "10.0.0.10",
+                "config": {
+                  "remote-as": 4200000041
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true
+                    },
+                    "name": "link-state-link-state",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-link-state-internal": {
+    "native_sha256": "c36e4a95fe4ae5e2b5dbe51c0758fc3706e15f543af742fa3502723cecaa8e6c",
+    "statements": 4,
+    "syntax_sha256": "1aca8c47fd7662002ff92aaab047a54737fa86c186431e1caa18f440d907c1a4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 65001
+            },
+            "neighbor": [
+              {
+                "address": "10.0.0.71",
+                "config": {
+                  "remote-as": 65001
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true
+                    },
+                    "name": "link-state-link-state",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-link-state-two-collectors": {
+    "native_sha256": "697f4bd242e30d04540632a102fe4ee1a129558375c121aae7dbfcfdab9fdbf7",
+    "statements": 7,
+    "syntax_sha256": "e2ec03dd1461b6cb68cadf86eb4f23086f89e37ee994ef4744571c3e3714ec23",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "10.0.0.70",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true
+                    },
+                    "name": "link-state-link-state",
+                    "profile": "iosxr"
+                  }
+                ]
+              },
+              {
+                "address": "10.0.0.71",
+                "config": {
+                  "remote-as": 64512
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true
+                    },
+                    "name": "link-state-link-state",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-link-state-unicast-mixed": {
+    "native_sha256": "3fc2d6e2412df0442e6f08d1102b5f464e56ffb6b8675dfb6e9dd9d0ade7d4bf",
+    "statements": 5,
+    "syntax_sha256": "e50600aa6c64d251192d6d6e68fa3cc8b308b1cd754b5f98f70f80b18110425a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64520
+            },
+            "neighbor": [
+              {
+                "address": "10.0.0.8",
+                "config": {
+                  "remote-as": 64520
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true
+                    },
+                    "name": "ipv4-unicast",
+                    "profile": "iosxr"
+                  },
+                  {
+                    "config": {
+                      "activate": true
+                    },
+                    "name": "link-state-link-state",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-link-state-unrelated-peer": {
+    "native_sha256": "d2bf0ee51f9643a885ab8d4a468fe6a7a58bc581ab24d042d256ebfce15cacae",
+    "statements": 7,
+    "syntax_sha256": "a5c74682c9ca49ddc7d8c75ff7cf82405b082a775c4ced65f070e36752def4ff",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64540
+            },
+            "neighbor": [
+              {
+                "address": "10.0.0.4",
+                "config": {
+                  "remote-as": 64540
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true
+                    },
+                    "name": "link-state-link-state",
+                    "profile": "iosxr"
+                  }
+                ]
+              },
+              {
+                "address": "10.0.0.5",
+                "config": {
+                  "remote-as": 64541
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true
+                    },
+                    "name": "ipv4-unicast",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "iosxr-local-user-taskgroup": {
     "native_sha256": "cd780a26b7f43e88884ff72d182408d9bff589ff570a09cc098e7cf47198d1d9",
     "statements": 3,
@@ -4330,13 +4559,47 @@
     "native_sha256": "9dd01c5aab24266c88f795024dc4743476591a6040dce788eb3d5c196f76fa6d",
     "statements": 2,
     "syntax_sha256": "5925c3908620a04a3055859ebb6dd969951c289b15af25d42b1fe25938072cbe",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-te": {
+          "lfa": [],
+          "profile": "iosxr",
+          "rsvp": [],
+          "rsvp-tunnel": [],
+          "te-interface": [
+            {
+              "interface": "TenGigE0/0/0/1"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-mpls-te-link-bandwidth": {
     "native_sha256": "ff152d26dd2c6bb4996ef5834d758b1d0a2a8ba07fbae5b3979079f04c7c98d5",
     "statements": 3,
     "syntax_sha256": "21440c6f39cc3d47b97e604cfe8ff1a7338ac82e03add1c6fce39082e8ce8322",
     "typed": null
+  },
+  "iosxr-mpls-te-link-enable": {
+    "native_sha256": "a58108e3c25c434609ab8cfebff04fef008663f18357eaf4134d95fcc02d15a2",
+    "statements": 2,
+    "syntax_sha256": "5925c3908620a04a3055859ebb6dd969951c289b15af25d42b1fe25938072cbe",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-te": {
+          "lfa": [],
+          "profile": "iosxr",
+          "rsvp": [],
+          "rsvp-tunnel": [],
+          "te-interface": [
+            {
+              "interface": "TenGigE0/0/0/1"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-mpls-te-named-tunnel-explicit": {
     "native_sha256": "da450d16ebaa36f46d63d84b410f1242e175b149c4056a298e296393dee79fd7",
@@ -4348,7 +4611,70 @@
     "native_sha256": "6edc06c7abf834ac280c7937044c79fedce5a6cf3a25278eb08bf8b2cc876566",
     "statements": 4,
     "syntax_sha256": "2a7e9446a93d5869fe8388d5059887437e745dc195009fce6b4b1e85694a8c3d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-te": {
+          "lfa": [],
+          "profile": "iosxr",
+          "rsvp": [],
+          "rsvp-tunnel": [
+            {
+              "destination": "192.0.2.2",
+              "id": "101",
+              "kind": "numbered",
+              "path-option": [
+                {
+                  "preference": 1
+                }
+              ],
+              "unnumbered": "Loopback0"
+            }
+          ],
+          "te-interface": []
+        }
+      }
+    }
+  },
+  "iosxr-mpls-te-numbered-tunnel-dynamic-source": {
+    "native_sha256": "423d89be9d1fd486a396bbff01210931a65fbaf61f0c0abc08b40a347010a18c",
+    "statements": 6,
+    "syntax_sha256": "5e8d958b6a9c18fa6c9e14a6f11d4382e17d0eb2719ad3aba1bb880dcae3ea8c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/32"
+                ],
+                "name": "Loopback0"
+              },
+              "name": "Loopback0"
+            }
+          ]
+        },
+        "xr-te": {
+          "lfa": [],
+          "profile": "iosxr",
+          "rsvp": [],
+          "rsvp-tunnel": [
+            {
+              "destination": "192.0.2.2",
+              "id": "101",
+              "kind": "numbered",
+              "path-option": [
+                {
+                  "preference": 1
+                }
+              ],
+              "unnumbered": "Loopback0"
+            }
+          ],
+          "te-interface": []
+        }
+      }
+    }
   },
   "iosxr-mpls-te-router-id": {
     "native_sha256": "294f811021d74024b47d5f2a14b1cd9ea9198d086c024baf6d9e3fff14ddf881",
@@ -4744,7 +5070,205 @@
     "native_sha256": "612272e303cb7af82c4404e9e85328f30d0730b007bd9e2f8fe3c93d29c7a63d",
     "statements": 4,
     "syntax_sha256": "04c7d09d363f3f5346d58be75d0d98facc76c572da0aded6753bb1142850e7f0",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "area": [
+                {
+                  "area-interface": [
+                    {
+                      "name": "TenGigE0/0/0/11"
+                    }
+                  ],
+                  "id": 0
+                }
+              ],
+              "id": "LAB-OSPF"
+            }
+          ]
+        },
+        "xr-te": {
+          "lfa": [
+            {
+              "area": 0,
+              "interface": "TenGigE0/0/0/11",
+              "process": "LAB-OSPF"
+            }
+          ],
+          "profile": "iosxr",
+          "rsvp": [],
+          "rsvp-tunnel": [],
+          "te-interface": []
+        }
+      }
+    }
+  },
+  "iosxr-ospf-lfa-area0-router-id": {
+    "native_sha256": "b203e785e43dee5688ca1726208b8ad339a38a31470d4cff9d308f06c77379c9",
+    "statements": 5,
+    "syntax_sha256": "8f3b8acf153f9ab5ae7aa8a5680aea25be2b796a896a5ed499762f295c2f9a68",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "area": [
+                {
+                  "area-interface": [
+                    {
+                      "name": "TenGigE0/0/0/11"
+                    }
+                  ],
+                  "id": 0
+                }
+              ],
+              "id": "LAB-OSPF",
+              "router-id": "192.0.2.11"
+            }
+          ]
+        },
+        "xr-te": {
+          "lfa": [
+            {
+              "area": 0,
+              "interface": "TenGigE0/0/0/11",
+              "process": "LAB-OSPF"
+            }
+          ],
+          "profile": "iosxr",
+          "rsvp": [],
+          "rsvp-tunnel": [],
+          "te-interface": []
+        }
+      }
+    }
+  },
+  "iosxr-ospf-lfa-area10-b": {
+    "native_sha256": "efb2dd06917c150db3038d6343dbcdc242f471f8ca41cfb6dc6a5fac0e2c3996",
+    "statements": 4,
+    "syntax_sha256": "5941f94052bbf4b3c231f0ef5a1ec0d3580c7bef9d91cd4deb55fadcdbcc2113",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "area": [
+                {
+                  "area-interface": [
+                    {
+                      "name": "HundredGigE0/0/0/2"
+                    }
+                  ],
+                  "id": 10
+                }
+              ],
+              "id": "EDGE-OSPF"
+            }
+          ]
+        },
+        "xr-te": {
+          "lfa": [
+            {
+              "area": 10,
+              "interface": "HundredGigE0/0/0/2",
+              "process": "EDGE-OSPF"
+            }
+          ],
+          "profile": "iosxr",
+          "rsvp": [],
+          "rsvp-tunnel": [],
+          "te-interface": []
+        }
+      }
+    }
+  },
+  "iosxr-ospf-lfa-multiple-links": {
+    "native_sha256": "7baa3be1b3fca7558fb65fe563ab38c21f0f242599f9b4dfc2cd452fd01e7085",
+    "statements": 6,
+    "syntax_sha256": "331fdac72489c9a8b31000516e72625928e7cf030377602db9c1ec43685be38a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "area": [
+                {
+                  "area-interface": [
+                    {
+                      "name": "TenGigE0/0/0/4"
+                    },
+                    {
+                      "name": "TenGigE0/0/0/5"
+                    }
+                  ],
+                  "id": 20
+                }
+              ],
+              "id": "CORE"
+            }
+          ]
+        },
+        "xr-te": {
+          "lfa": [
+            {
+              "area": 20,
+              "interface": "TenGigE0/0/0/4",
+              "process": "CORE"
+            },
+            {
+              "area": 20,
+              "interface": "TenGigE0/0/0/5",
+              "process": "CORE"
+            }
+          ],
+          "profile": "iosxr",
+          "rsvp": [],
+          "rsvp-tunnel": [],
+          "te-interface": []
+        }
+      }
+    }
+  },
+  "iosxr-ospf-lfa-second-process": {
+    "native_sha256": "154c4281a23d7623ad26038665acba1efd6b1f5a105674c2853283ebc6686d33",
+    "statements": 4,
+    "syntax_sha256": "ffead1322b6d9fa9914cff6e4fe48cd85190e1ed76914c6121b6e5e967715db0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "area": [
+                {
+                  "area-interface": [
+                    {
+                      "name": "TenGigE0/0/0/6"
+                    }
+                  ],
+                  "id": 100
+                }
+              ],
+              "id": "BACKBONE"
+            }
+          ]
+        },
+        "xr-te": {
+          "lfa": [
+            {
+              "area": 100,
+              "interface": "TenGigE0/0/0/6",
+              "process": "BACKBONE"
+            }
+          ],
+          "profile": "iosxr",
+          "rsvp": [],
+          "rsvp-tunnel": [],
+          "te-interface": []
+        }
+      }
+    }
   },
   "iosxr-ospf-redistribute-connected": {
     "native_sha256": "c0af5ea9cdc7e95c6f52f8c6b1b0b35b5771806c9f02c1af8fb50986d66ded3e",
@@ -5579,6 +6103,166 @@
       }
     }
   },
+  "iosxr-rsvp-core-a": {
+    "native_sha256": "63f9a66d1d2443863e27b445b343230ea8b3fad2f71a00c62a49f896ba77ac17",
+    "statements": 3,
+    "syntax_sha256": "6379bb34b0e0575b715216856d9131178422f0e385f496d374a2bd6f8866a894",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-te": {
+          "lfa": [],
+          "profile": "iosxr",
+          "rsvp": [
+            {
+              "flow": 2000,
+              "interface": "TenGigE0/0/0/1",
+              "sub-pool": 1000,
+              "total": 10000
+            }
+          ],
+          "rsvp-tunnel": [],
+          "te-interface": []
+        }
+      }
+    }
+  },
+  "iosxr-rsvp-core-b": {
+    "native_sha256": "fb4aab84d5c58f4c243f94c70373de6b308c556dc97654eb37544e598e134cc9",
+    "statements": 3,
+    "syntax_sha256": "59b11e72a7a2ec627512bdbfab288122beaf43eaef775b1363dda16962619c8e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-te": {
+          "lfa": [],
+          "profile": "iosxr",
+          "rsvp": [
+            {
+              "flow": 10000,
+              "interface": "HundredGigE0/0/0/0",
+              "sub-pool": 5000,
+              "total": 100000
+            }
+          ],
+          "rsvp-tunnel": [],
+          "te-interface": []
+        }
+      }
+    }
+  },
+  "iosxr-rsvp-edge-a": {
+    "native_sha256": "532b9966add101369c9f10be3d5ee119cb98fdcf09223323492950513f7f2b8e",
+    "statements": 3,
+    "syntax_sha256": "76d70cfc8268b23ef405c9c13cc70d917b9148dc70df8ef3cf16da06dcbb5de6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-te": {
+          "lfa": [],
+          "profile": "iosxr",
+          "rsvp": [
+            {
+              "flow": 1000,
+              "interface": "TenGigE0/0/0/2",
+              "sub-pool": 500,
+              "total": 10000
+            }
+          ],
+          "rsvp-tunnel": [],
+          "te-interface": []
+        }
+      }
+    }
+  },
+  "iosxr-rsvp-named-backup-dynamic": {
+    "native_sha256": "82f74afa4c276ed911c156217ba6ec44dde8b005f081d512048c137da4442945",
+    "statements": 10,
+    "syntax_sha256": "1bf14cba0e20a2bc3033c47c57bbe73f3676cb91893d7134e858333888be6c79",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-te": {
+          "lfa": [],
+          "profile": "iosxr",
+          "rsvp": [],
+          "rsvp-tunnel": [
+            {
+              "destination": "192.0.2.30",
+              "id": "LAB-TO-PE3",
+              "kind": "named",
+              "path-option": [
+                {
+                  "name": "PRIMARY",
+                  "preference": 10
+                },
+                {
+                  "name": "BACKUP",
+                  "preference": 20
+                }
+              ]
+            }
+          ],
+          "te-interface": []
+        }
+      }
+    }
+  },
+  "iosxr-rsvp-named-dynamic": {
+    "native_sha256": "c96e4e033aa79669d99617cf95ce2406786c678f8f123d83256d8070c94c86cd",
+    "statements": 7,
+    "syntax_sha256": "f1e4d73b6cbc36f6259d0241284f04e047ea2bef5a86ee96931186de1d273ed2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-te": {
+          "lfa": [],
+          "profile": "iosxr",
+          "rsvp": [],
+          "rsvp-tunnel": [
+            {
+              "destination": "192.0.2.20",
+              "id": "LAB-TO-PE2",
+              "kind": "named",
+              "path-option": [
+                {
+                  "name": "BEST",
+                  "preference": 10
+                }
+              ]
+            }
+          ],
+          "te-interface": []
+        }
+      }
+    }
+  },
+  "iosxr-rsvp-numbered-fallback": {
+    "native_sha256": "bd9b1fe79024f2b9e84d7ac46d5dfeacaedee509ca34c1d9c202ae52b220b464",
+    "statements": 5,
+    "syntax_sha256": "3d3d126d5a85a2cf78ecd884abc31dbdc0029c46338af3ea0082a531ff5f491b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-te": {
+          "lfa": [],
+          "profile": "iosxr",
+          "rsvp": [],
+          "rsvp-tunnel": [
+            {
+              "destination": "192.0.2.3",
+              "id": "102",
+              "kind": "numbered",
+              "path-option": [
+                {
+                  "preference": 1
+                },
+                {
+                  "preference": 20
+                }
+              ],
+              "unnumbered": "Loopback0"
+            }
+          ],
+          "te-interface": []
+        }
+      }
+    }
+  },
   "iosxr-sflow-sampler": {
     "native_sha256": "88baddf8afe5f058a024f6e26e54a7d6448d1f9d9a8d931108a82f0fe882b407",
     "statements": 22,
@@ -5653,6 +6337,173 @@
     "syntax_sha256": "d50007417a2b7da57185b6f87a9c843d6848a3627397b1eb7b75482be33e561c",
     "typed": null
   },
+  "iosxr-sr-global-block-default": {
+    "native_sha256": "1dd334fd667002bdb0f8845d9e818a6a6de944e5cd9ae3bec0d9360e654a75fa",
+    "statements": 1,
+    "syntax_sha256": "4c7614d1ed2d6436412ecd28f6aaefca29865b5f03d8e356410ce5141986774f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-segment": {
+          "isis": [],
+          "locator": [],
+          "policy": [],
+          "profile": "iosxr",
+          "segment-list": [],
+          "srgb": [
+            {
+              "first": 16000,
+              "last": 23999
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-sr-global-block-high-range": {
+    "native_sha256": "cba51175e87f2a06a1d5125cb14bd2b739d8ce97641e666fbe1bfe2761888fa5",
+    "statements": 1,
+    "syntax_sha256": "804c8ad7df223bde57de6bf50c2e78431213c41d0fd5435b127552d79bda1d97",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-segment": {
+          "isis": [],
+          "locator": [],
+          "policy": [],
+          "profile": "iosxr",
+          "segment-list": [],
+          "srgb": [
+            {
+              "first": 20000,
+              "last": 23999
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-sr-isis-dual-stack": {
+    "native_sha256": "bcbb501ff618e57e8db95186d00fe18336a8bfab6e06c0a0a737897d4378b29e",
+    "statements": 6,
+    "syntax_sha256": "b6f6319856c9ec36f232675365212ecd2133ec3f1f9d6f4af60b620718bb01aa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "isis-process": [
+            {
+              "address-family": [
+                "ipv4-unicast",
+                "ipv6-unicast"
+              ],
+              "id": "FABRIC",
+              "net": [
+                "49.0001.0000.0000.0001.00"
+              ],
+              "profile": "iosxr"
+            }
+          ]
+        },
+        "xr-segment": {
+          "isis": [
+            {
+              "family": "ipv4",
+              "instance": "FABRIC",
+              "sr-mpls": true
+            },
+            {
+              "family": "ipv6",
+              "instance": "FABRIC",
+              "sr-mpls": true
+            }
+          ],
+          "locator": [],
+          "policy": [],
+          "profile": "iosxr",
+          "segment-list": [],
+          "srgb": []
+        }
+      }
+    }
+  },
+  "iosxr-sr-isis-ipv4": {
+    "native_sha256": "80b57938a6275c1e3e36f16e2d77baea8f037b07ee29eb1eee6c07e62c72ac01",
+    "statements": 4,
+    "syntax_sha256": "dee38d73f5c27fdcf19938c21aaaec21732e29df9365ff94af6ac8c231cef868",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "isis-process": [
+            {
+              "address-family": [
+                "ipv4-unicast"
+              ],
+              "id": "CORE",
+              "net": [
+                "49.0001.0000.0000.0001.00"
+              ],
+              "profile": "iosxr"
+            }
+          ]
+        },
+        "xr-segment": {
+          "isis": [
+            {
+              "family": "ipv4",
+              "instance": "CORE",
+              "sr-mpls": true
+            }
+          ],
+          "locator": [],
+          "policy": [],
+          "profile": "iosxr",
+          "segment-list": [],
+          "srgb": []
+        }
+      }
+    }
+  },
+  "iosxr-sr-isis-ipv6": {
+    "native_sha256": "c61bcbac96df0a7cafe00478611a41d95b82e7275185a49ac5826989f547ce11",
+    "statements": 6,
+    "syntax_sha256": "6ba80fc3b4437f8c11c17798b4b97a31a71334e6eeeb899fdcbbf82175c23d52",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "isis-process": [
+            {
+              "address-family": [
+                "ipv4-unicast",
+                "ipv6-unicast"
+              ],
+              "id": "CORE6",
+              "net": [
+                "49.0001.0000.0000.0006.00"
+              ],
+              "profile": "iosxr"
+            }
+          ]
+        },
+        "xr-segment": {
+          "isis": [
+            {
+              "family": "ipv4",
+              "instance": "CORE6",
+              "sr-mpls": true
+            },
+            {
+              "family": "ipv6",
+              "instance": "CORE6",
+              "sr-mpls": true
+            }
+          ],
+          "locator": [],
+          "policy": [],
+          "profile": "iosxr",
+          "segment-list": [],
+          "srgb": []
+        }
+      }
+    }
+  },
   "iosxr-sr-mapping-server-prefix-sid": {
     "native_sha256": "92c781db99ab9a8308ec4bb92a202cff773aeeecd2e45078086700ef0c0fd924",
     "statements": 5,
@@ -5681,13 +6532,53 @@
     "native_sha256": "8efd8396d91391bf85cff07713518c1b1b4d7cba52e85425584bc288bff7fc10",
     "statements": 8,
     "syntax_sha256": "624dfc7a3a9133f4c96b66ad9ef3d4256e076ce1774991500e17ffe1d070e9c7",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-segment": {
+          "isis": [],
+          "locator": [],
+          "policy": [
+            {
+              "binding-sid": 16003,
+              "color": 103,
+              "endpoint": "192.0.2.5",
+              "name": "LAB-POLICY-103",
+              "path-kind": "dynamic",
+              "preference": 100
+            }
+          ],
+          "profile": "iosxr",
+          "segment-list": [],
+          "srgb": []
+        }
+      }
+    }
   },
   "iosxr-sr-policy-dynamic-pcep": {
     "native_sha256": "4574f075e6feb0d0e589ca50792840997f545d8bc79cf134165042469dc6d9f2",
     "statements": 8,
     "syntax_sha256": "1bde36e049e16e0577fa5373e413de4ff41a4468f7f5ecd6bf62664e71004ae7",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-segment": {
+          "isis": [],
+          "locator": [],
+          "policy": [
+            {
+              "color": 102,
+              "endpoint": "192.0.2.4",
+              "name": "LAB-PCEP-102",
+              "path-kind": "dynamic",
+              "pcep": true,
+              "preference": 100
+            }
+          ],
+          "profile": "iosxr",
+          "segment-list": [],
+          "srgb": []
+        }
+      }
+    }
   },
   "iosxr-sr-policy-explicit-segment-list": {
     "native_sha256": "613df4435b8965977d39ccc5eee510ec1d8961523f4e2112e240facda0807d05",
@@ -5695,11 +6586,304 @@
     "syntax_sha256": "3f34d373ac2574bf4cf2b3cabaf27a6f4f01420446dcd7cef58f262233e33209",
     "typed": null
   },
+  "iosxr-srte-binding-sid-dynamic-pcep": {
+    "native_sha256": "bf29a1e0e2f719083c001d86c709de6e94a66d17c02696abec9f5c64f54ddf94",
+    "statements": 9,
+    "syntax_sha256": "771e3a8bc2994a0a23b27821ece6b094d795718fa7c5e1fa10b749f6997cbb0b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-segment": {
+          "isis": [],
+          "locator": [],
+          "policy": [
+            {
+              "binding-sid": 15004,
+              "color": 411,
+              "endpoint": "2001:db8:411::1",
+              "name": "STITCH-B",
+              "path-kind": "dynamic",
+              "pcep": true,
+              "preference": 200
+            }
+          ],
+          "profile": "iosxr",
+          "segment-list": [],
+          "srgb": []
+        }
+      }
+    }
+  },
+  "iosxr-srte-binding-sid-explicit-path": {
+    "native_sha256": "5a09a91c405e81d08ddf90f5f2bfe676cd087eb222b4b736a23f04ba62a25ab4",
+    "statements": 10,
+    "syntax_sha256": "1fd26f215b7b4fe46f41a8f54fc19842a9b61fece77da997eaffc633ab2bc126",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-segment": {
+          "isis": [],
+          "locator": [],
+          "policy": [
+            {
+              "binding-sid": 15003,
+              "color": 410,
+              "endpoint": "192.0.2.10",
+              "name": "STITCH-A",
+              "path-kind": "explicit",
+              "preference": 100,
+              "segment-list": "STITCH-A"
+            }
+          ],
+          "profile": "iosxr",
+          "segment-list": [
+            {
+              "name": "STITCH-A",
+              "segment": [
+                {
+                  "index": 10,
+                  "label": 16003
+                }
+              ]
+            }
+          ],
+          "srgb": []
+        }
+      }
+    }
+  },
+  "iosxr-srte-binding-sid-stitch-label": {
+    "native_sha256": "76d4c50cd0856b692076c21c61d25c95af70c1280acca076866423a986ce47a3",
+    "statements": 11,
+    "syntax_sha256": "fff7e2423c1b3ba3cc8bdd4781ab37d3b9ec176e4d6e15f55e788697cbbb9b60",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-segment": {
+          "isis": [],
+          "locator": [],
+          "policy": [
+            {
+              "binding-sid": 15005,
+              "color": 412,
+              "endpoint": "198.51.100.10",
+              "name": "STITCH-C",
+              "path-kind": "explicit",
+              "preference": 100,
+              "segment-list": "STITCH-C"
+            }
+          ],
+          "profile": "iosxr",
+          "segment-list": [
+            {
+              "name": "STITCH-C",
+              "segment": [
+                {
+                  "index": 10,
+                  "label": 15003
+                },
+                {
+                  "index": 20,
+                  "label": 16010
+                }
+              ]
+            }
+          ],
+          "srgb": []
+        }
+      }
+    }
+  },
+  "iosxr-srte-dynamic-backup-policy": {
+    "native_sha256": "a44770fc13a8c26f9769a43d6c5e96170c797fbf33f03e8d49944528e75f0e09",
+    "statements": 8,
+    "syntax_sha256": "7974a7ecae26cecb912417660c21b8793cb0369ed6807d508b132169a4d73fd7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-segment": {
+          "isis": [],
+          "locator": [],
+          "policy": [
+            {
+              "color": 302,
+              "endpoint": "198.51.100.30",
+              "name": "BACKUP-CORE",
+              "path-kind": "dynamic",
+              "pcep": true,
+              "preference": 20
+            }
+          ],
+          "profile": "iosxr",
+          "segment-list": [],
+          "srgb": []
+        }
+      }
+    }
+  },
+  "iosxr-srte-dynamic-primary": {
+    "native_sha256": "b9f7ddb0821986b160ddd9c2eb13a0dbdea2bb1e97255ef8a62c928d0bc55750",
+    "statements": 8,
+    "syntax_sha256": "cc1b30a6903a5624ee5cc8d43733f1c3989449e439e1768cc003b01eeff16afc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-segment": {
+          "isis": [],
+          "locator": [],
+          "policy": [
+            {
+              "color": 301,
+              "endpoint": "192.0.2.30",
+              "name": "DYNAMIC-CORE",
+              "path-kind": "dynamic",
+              "pcep": true,
+              "preference": 100
+            }
+          ],
+          "profile": "iosxr",
+          "segment-list": [],
+          "srgb": []
+        }
+      }
+    }
+  },
+  "iosxr-srte-explicit-two-segment": {
+    "native_sha256": "3bb0967089819a9e28c48b27eb39299c4c1113bc33a42fa127458f0531920091",
+    "statements": 10,
+    "syntax_sha256": "1149cf826d5c93e488a05b290926ea07a4ac8cfbea3075711384e09413527941",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-segment": {
+          "isis": [],
+          "locator": [],
+          "policy": [
+            {
+              "color": 101,
+              "endpoint": "192.0.2.3",
+              "name": "PE1-PE3",
+              "path-kind": "explicit",
+              "preference": 100,
+              "segment-list": "SRTE_EXPLICIT_TWO_SEGMEN"
+            }
+          ],
+          "profile": "iosxr",
+          "segment-list": [
+            {
+              "name": "SRTE_EXPLICIT_TWO_SEGMEN",
+              "segment": [
+                {
+                  "index": 10,
+                  "label": 16024
+                },
+                {
+                  "index": 20,
+                  "label": 16025
+                }
+              ]
+            }
+          ],
+          "srgb": []
+        }
+      }
+    }
+  },
+  "iosxr-srte-explicit-v6-endpoint": {
+    "native_sha256": "43854f1e6e07ce80a33ade0a67aafaa8bcd0d91e04d4d1371b454076fcc0f991",
+    "statements": 10,
+    "syntax_sha256": "2ecca6c82b8a3649789c232ad712ff6c75a95e5f8a6f3753f0070e14759d0a2a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-segment": {
+          "isis": [],
+          "locator": [],
+          "policy": [
+            {
+              "color": 202,
+              "endpoint": "2001:db8:ff::2",
+              "name": "V6-EDGE",
+              "path-kind": "explicit",
+              "preference": 200,
+              "segment-list": "SRTE_EXPLICIT_V6_ENDPOIN"
+            }
+          ],
+          "profile": "iosxr",
+          "segment-list": [
+            {
+              "name": "SRTE_EXPLICIT_V6_ENDPOIN",
+              "segment": [
+                {
+                  "index": 10,
+                  "label": 16026
+                },
+                {
+                  "index": 20,
+                  "label": 16027
+                }
+              ]
+            }
+          ],
+          "srgb": []
+        }
+      }
+    }
+  },
+  "iosxr-srte-ipv6-endpoint-mpls-explicit": {
+    "native_sha256": "2640f44d375832a436c1fc95a6c158696d1d7752c237c58dfc6c89ec043cb0f8",
+    "statements": 10,
+    "syntax_sha256": "37c597983352338d4a4ce63eacfcdcfdf9a4dfdfbea4cd867cd6690673435f69",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-segment": {
+          "isis": [],
+          "locator": [],
+          "policy": [
+            {
+              "color": 450,
+              "endpoint": "2001:db8:ff::2",
+              "name": "SRV6-EDGE",
+              "path-kind": "explicit",
+              "preference": 150,
+              "segment-list": "SRV6_TE_POLICY_EXPLICIT"
+            }
+          ],
+          "profile": "iosxr",
+          "segment-list": [
+            {
+              "name": "SRV6_TE_POLICY_EXPLICIT",
+              "segment": [
+                {
+                  "index": 10,
+                  "label": 16032
+                },
+                {
+                  "index": 20,
+                  "label": 16033
+                }
+              ]
+            }
+          ],
+          "srgb": []
+        }
+      }
+    }
+  },
   "iosxr-srv6-global-locator": {
     "native_sha256": "8dbc7353dd19e7c08310ee7ba91911fc097d5268960ea2dc8500ae0beb126e26",
     "statements": 4,
     "syntax_sha256": "ffa754f4cb6cd7dadb9c03ff5565a15087b58935b1d3aa12ef35d98feb4ec760",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-segment": {
+          "isis": [],
+          "locator": [
+            {
+              "name": "LAB-LOC1",
+              "prefix": "2001:db8:100::/64"
+            }
+          ],
+          "policy": [],
+          "profile": "iosxr",
+          "segment-list": [],
+          "srgb": []
+        }
+      }
+    }
   },
   "iosxr-srv6-isis-locator-advertisement": {
     "native_sha256": "31fa3301f34f4b6afece429fcfc836beccf38133c7ac066c3a8b7933b954b839",
@@ -5712,6 +6896,50 @@
     "statements": 8,
     "syntax_sha256": "7a7e0c74b82916c3bf0f01d243ffc77673e2beac6aad51aed267161fec1f3ab1",
     "typed": null
+  },
+  "iosxr-srv6-locator-core": {
+    "native_sha256": "3951e4e0a7eff0213a6814a9c093aca9b801a1131a4f9e99ae36c8a47d2720c7",
+    "statements": 4,
+    "syntax_sha256": "d7a5ae1679ae5cb94c274239143db426d7bf4b9fbfc5fd5b3616a1068a28abce",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-segment": {
+          "isis": [],
+          "locator": [
+            {
+              "name": "CORE",
+              "prefix": "2001:db8:100::/48"
+            }
+          ],
+          "policy": [],
+          "profile": "iosxr",
+          "segment-list": [],
+          "srgb": []
+        }
+      }
+    }
+  },
+  "iosxr-srv6-locator-edge": {
+    "native_sha256": "ee4eef6aa230f5053a71b81adf95f1b4c31a0a5338cdc81b14953bf081bd83f6",
+    "statements": 4,
+    "syntax_sha256": "b1e9bb766442fa3979a03b5878d88f2432be6cf80c702ba5dd1916629f11ebb3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-segment": {
+          "isis": [],
+          "locator": [
+            {
+              "name": "EDGE",
+              "prefix": "2001:db8:200::/48"
+            }
+          ],
+          "policy": [],
+          "profile": "iosxr",
+          "segment-list": [],
+          "srgb": []
+        }
+      }
+    }
   },
   "iosxr-srv6-te-explicit-policy": {
     "native_sha256": "bbe25342237acbac5ed401df08fead5216eb561f0cdc3ea7b1dbafb8a898a262",

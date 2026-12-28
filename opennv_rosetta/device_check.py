@@ -72,8 +72,31 @@ def _check(profile, text, implicit_vrfs):
         return InputCheck(count, False, ("invalid-or-unsupported-configuration",), ()), None
 
     device = candidate[ROOT]
+    if "xr-te" in device:
+        issues.add("xr-te-reservation-topology-and-repair-review-required")
+    if profile == "vyos":
+        routing = device.get("routing", {})
+        if any(r.get("vyos-distribute-link-state") for r in routing.get("isis-process", [])) or any(
+            af["name"] == "link-state"
+            for peer in routing.get("bgp", {}).get("neighbor", [])
+            for af in peer.get("neighbor-afi-safi", [])
+        ):
+            issues.add("vyos-link-state-export-and-collector-review-required")
     if "ethernet-services" in device:
         issues.add("ethernet-service-classifier-rewrite-and-bridge-review-required")
+    if profile in {"iosxe", "iosxr", "nxos"}:
+        routing = device.get("routing", {})
+        bgp = routing.get("bgp", {})
+        if (
+            any("iosxe-bgp-ls" in proc for proc in routing.get("ospfv2-process", []))
+            or any(af["name"].startswith("link-state") for af in bgp.get("afi-safi", []))
+            or any(
+                af["name"].startswith("link-state")
+                for peer in bgp.get("neighbor", [])
+                for af in peer.get("neighbor-afi-safi", [])
+            )
+        ):
+            issues.add("bgp-link-state-export-and-collector-review-required")
     if "cisco-l2vpn" in device:
         issues.add("mpls-pseudowire-peer-and-l2vpn-service-impact-review-required")
     port_configs = [row["config"] for row in device.get("interfaces", {}).get("interface", [])]
@@ -83,6 +106,10 @@ def _check(profile, text, implicit_vrfs):
         for cfg in port_configs
     ):
         issues.add("qinq-port-roles-tpid-and-frame-size-review-required")
+    if "ios-te" in device or any(
+        "iosxe-sr-mpls" in r for r in device.get("routing", {}).get("ospfv2-process", [])
+    ):
+        issues.add("ios-te-reservations-labels-and-forwarding-review-required")
     system = device.get("system", {}).get("config", {})
     if profile == "iosxe_sdwan" and (
         "managed-switching" in system or any("managed-switching" in cfg for cfg in port_configs)
@@ -231,6 +258,8 @@ def _check(profile, text, implicit_vrfs):
         issues.add("telemetry-transport-authentication-and-access-review-required")
     if "ipv6-first-hop-security" in device:
         issues.add("ipv6-first-hop-enforcement-review-required")
+    if "xr-segment" in device:
+        issues.add("iosxr-segment-routing-label-and-forwarding-review-required")
     if "xr-mirroring" in device:
         issues.add("mirror-session-capability-and-data-exposure-review-required")
         issues.add("mirror-remote-destination-review-required")
@@ -274,6 +303,27 @@ def _check(profile, text, implicit_vrfs):
             issues.add("nxos-vpls-peer-mesh-and-split-horizon-review-required")
         if nexus_l2vpn.keys() & {"nx-l2vpn-efp", "nx-vpls-bridge-domain"}:
             issues.add("nxos-n7k-efp-bridge-domain-capability-review-required")
+    if vyos_segment := device.get("vyos-segment"):
+        if vyos_segment.keys() & {
+            "global-block",
+            "local-block",
+            "prefix-sid",
+            "maximum-label-depth",
+        }:
+            issues.add("vyos-sr-mpls-label-plan-and-underlay-review-required")
+        if vyos_segment.get("segment-list") or vyos_segment.get("database-import-protocol"):
+            issues.add("vyos-sr-te-ted-and-segment-list-review-required")
+        if vyos_segment.get("srv6-static-route"):
+            issues.add("vyos-srv6-static-route-sid-reachability-review-required")
+        if vyos_segment.get("ti-lfa"):
+            issues.add("vyos-ti-lfa-interface-and-failure-testing-review-required")
+    if "nxos-segment" in device:
+        issues.add("nxos-segment-routing-platform-release-and-underlay-review-required")
+        issues.add("nxos-segment-routing-label-allocation-and-forwarding-review-required")
+        if device["nxos-segment"].get("locator"):
+            issues.add("nxos-srv6-platform-and-mpls-coexistence-review-required")
+        if device["nxos-segment"].get("pce"):
+            issues.add("nxos-srte-pce-reachability-and-policy-review-required")
     if "rpki" in device or origin_maps(device):
         issues.add("rpki-cache-reachability-and-origin-policy-review-required")
     if device.get("dhcpv6", {}).keys() & {"server-pool", "eos-global-dns-server"}:
@@ -334,6 +384,11 @@ def _check(profile, text, implicit_vrfs):
         for cfg in port_configs
     ) and "udld" not in system.get("nxos-feature", []):
         issues.add("nxos-udld-feature-missing")
+    if "eos-segment" in device or any(
+        set(p) & {"eos-segment-routing", "eos-af-repair"}
+        for p in device.get("routing", {}).get("isis-process", [])
+    ):
+        issues.add("eos-segment-labels-paths-and-failure-recovery-review-required")
     if device.get("mpls", {}).keys() & {"eos-pseudowire", "eos-patch"}:
         issues.add("eos-patch-endpoint-mtu-and-ldp-review-required")
     if device.get("mpls", {}).get("eos-patch") and (

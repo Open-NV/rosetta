@@ -23,6 +23,7 @@ Commands:
   ethernet check Ethernet first and record individual uRPF/MPLS/LDP parser outcomes
   mpls     check isolated Ethernet /31 uRPF and MPLS/LDP configuration
   fabric   verify BGP EVPN first, then probe IOS XE NVE/VNI syntax
+  te       probe Ethernet RSVP, OSPF repairs and segment routing in one disposable boot
   servers  check DHCP server scope, then probe one BGP RPKI cache command
   ipsec    verify only the independently allowlisted non-secret IKEv2 proposal and policy
   status   inspect only the recorded container after ownership checks
@@ -155,6 +156,9 @@ start_container() {
     readback_env=(-e ROSETTA_C8000V_READBACK=mpls)
   elif [[ "$readback_mode" == 'fabric' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=fabric)
+  elif [[ "$readback_mode" == 'te' ]]; then
+    readback_env=(-e ROSETTA_C8000V_READBACK=te)
+    test ! -e "$CAPTURE_DIR/c8000v-te.psv" || { echo 'Use a fresh cache for TE.' >&2; exit 1; }
   elif [[ "$readback_mode" == 'servers' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=servers)
   elif [[ "$readback_mode" == 'ipsec' ]]; then
@@ -211,6 +215,13 @@ PY
     start_status=0
   else
     start_status=$?
+  fi
+  if [[ "$readback_mode" == 'te' ]]; then
+    [[ "$start_status" == 0 ]] || return "$start_status"
+    docker cp "$OWNED_CID:/captures/c8000v-te.psv" "$CAPTURE_DIR/c8000v-te.psv"
+    chmod 600 "$CAPTURE_DIR/c8000v-te.psv"
+    python3 "$SCRIPT_DIR/replay_te.py" "$CAPTURE_DIR/c8000v-te.psv"
+    return $?
   fi
   if [[ "$readback_mode" == 'fabric' ]]; then
     local base_file="$CAPTURE_DIR/c8000v-fabric-base.txt"
@@ -316,6 +327,7 @@ case "$command_name" in
   mpls) start_container mpls ;;
   ethernet) start_container ethernet ;;
   fabric) start_container fabric ;;
+  te) start_container te ;;
   servers) start_container servers ;;
   ipsec) start_container ipsec ;;
   status)

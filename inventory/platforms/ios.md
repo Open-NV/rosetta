@@ -4,7 +4,7 @@
 
 Lab target — [IOSv](https://developer.cisco.com/docs/modeling-labs/iosv/) and [IOSvL2](https://developer.cisco.com/docs/modeling-labs/iosvl2/) separately.
 
-Of 208 feature families, **149** have primary examples, **113** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **149** have primary examples, **114** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -205,7 +205,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | MPLS forwarding | V | [documented 5](#source-5) | — | [Strict 1](../../fixtures/research/ios.json#L703) | Label range, MTU, TTL, explicit/implicit null and forwarding state |
 | LDP | V | — | — | [Strict 1](../../fixtures/research/ios.json#L710) | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
-| RSVP-TE | V | [documented 5](#source-5) | — | [Inspect 1](../../fixtures/research/ios.json#L1004) | Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities |
+| RSVP-TE | V | [documented 5](#source-5) | — | [Strict 8](../../fixtures/research/ios.json#L1004) | Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities |
 | L2VPN | V | [documented 5](#source-5) | — | [Strict 3](../../fixtures/research/ios.json#L1011) | xconnect, pseudowire class, control word, redundancy and VPWS |
 | VPLS | X | [excluded 8](#source-8) | — | [Strict 2](../../fixtures/research/ios.json#L1053) · [Plan 1](../../fixtures/hardware/ios.json#L192) | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
 | L3VPN | V | [documented 5](#source-5) | — | [Vector 2](../../fixtures/typed/ios.json#L3317) · [Strict 4](../../fixtures/research/ios.json#L857) | VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export |

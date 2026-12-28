@@ -30,7 +30,8 @@ from pathlib import Path
 
 defaults=Path('/etc/frr/daemons').read_text().splitlines()
 flags={}
-for name in ('ospf6d','isisd','pbrd'):
+names=json.loads(sys.argv[2]) if len(sys.argv)>2 else ('ospf6d','isisd','pbrd')
+for name in names:
     choices=[s for s in defaults if s in (name+'=yes',name+'=no')]
     flags[name]={
         'executable':os.access('/usr/lib/frr/'+name,os.X_OK),
@@ -69,11 +70,11 @@ def require(ok):
         raise ValueError("Unexpected probe boundary or report")
 
 
-def verify_container(container, run):
+def verify_container(container, run, name=NAME, owner=OWNER):
     (row,) = json.loads(docker("inspect", container))
     host = row["HostConfig"]
-    require(row["Name"] == "/" + NAME and row["Id"] == container and row["Image"] == IMAGE)
-    require(row["Config"]["Labels"].get(OWNER) == run)
+    require(row["Name"] == "/" + name and row["Id"] == container and row["Image"] == IMAGE)
+    require(row["Config"]["Labels"].get(owner) == run)
     require(row["Config"]["User"] == "frr" and row["Config"]["Entrypoint"] == ["/usr/bin/python3"])
     require(host["PidsLimit"] == 32 and not host["CapAdd"] and not host["Devices"])
     require("no-new-privileges" in host["SecurityOpt"])
@@ -83,10 +84,9 @@ def verify_container(container, run):
     require(set(host["Tmpfs"]) == {"/tmp"} and host["CapDrop"] == ["ALL"])
 
 
-def check_report(report, size):
+def check_report(report, size, daemons=FEATURE_DAEMONS):
     require(
-        set(report) == {"daemons", "results"}
-        and set(report["daemons"]) == set(FEATURE_DAEMONS.values())
+        set(report) == {"daemons", "results"} and set(report["daemons"]) == set(daemons.values())
     )
     for daemon in report["daemons"].values():
         require(
@@ -106,22 +106,33 @@ def accepted(case, result):
     return result == {"exit": 2, "diagnostic": True, "unknown_command": True}
 
 
-def probe():
-    raw = CASES.read_bytes()
-    require(hashlib.sha256(raw).hexdigest() == CASES_SHA)
+def run_profile(
+    cases_path=CASES,
+    cases_sha=CASES_SHA,
+    expected_count=9,
+    feature_daemons=FEATURE_DAEMONS,
+    name=NAME,
+    owner=OWNER,
+    mode="split-frr-file-syntax-only",
+):
+    raw = Path(cases_path).read_bytes()
+    require(hashlib.sha256(raw).hexdigest() == cases_sha)
     cases = json.loads(raw)
-    require(len(cases) == 9 and len({case["id"] for case in cases}) == len(cases))
+    require(len(cases) == expected_count and len({case["id"] for case in cases}) == len(cases))
     require(
         all(
-            case["feature"] in FEATURE_DAEMONS and isinstance(case["native"], str) for case in cases
+            case["feature"] in feature_daemons and isinstance(case["native"], str) for case in cases
         )
     )
     require(
         re.fullmatch(r"sha256:[a-f0-9]{64}", IMAGE)
         and IMAGE == "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934"
     )
-    require(not docker("ps", "--all", "--filter", "name=^/" + NAME + "$", "--format", "{{.ID}}"))
+    require(not docker("ps", "--all", "--filter", "name=^/" + name + "$", "--format", "{{.ID}}"))
     run = uuid.uuid4().hex
+    guest_args = [json.dumps([case["native"] for case in cases])]
+    if feature_daemons != FEATURE_DAEMONS:
+        guest_args.append(json.dumps(sorted(set(feature_daemons.values()))))
     cid = docker(
         "create",
         "--pull",
@@ -129,9 +140,9 @@ def probe():
         "--platform",
         "linux/amd64",
         "--name",
-        NAME,
+        name,
         "--label",
-        OWNER + "=" + run,
+        owner + "=" + run,
         "--network",
         "none",
         "--cpus",
@@ -159,17 +170,17 @@ def probe():
         "-I",
         "-c",
         GUEST,
-        json.dumps([case["native"] for case in cases]),
+        *guest_args,
     )
     require(re.fullmatch(r"[a-f0-9]{64}", cid))
     report = None
     try:
-        verify_container(cid, run)
+        verify_container(cid, run, name, owner)
         report = json.loads(docker("start", "--attach", cid, timeout=100))
-        check_report(report, len(cases))
+        check_report(report, len(cases), feature_daemons)
     finally:
         (row,) = json.loads(docker("inspect", cid))
-        require(row["Id"] == cid and row["Config"]["Labels"].get(OWNER) == run)
+        require(row["Id"] == cid and row["Config"]["Labels"].get(owner) == run)
         docker("rm", "--force", cid)
     results = report.pop("results")
     matched = all(accepted(case, result) for case, result in zip(cases, results, strict=True))
@@ -180,7 +191,7 @@ def probe():
         "build": PIN["build_label"],
         "image_config_id": IMAGE,
         "archive_sha256": PIN["artifact_sha256"],
-        "cases_sha256": CASES_SHA,
+        "cases_sha256": cases_sha,
         "network": "none",
         "cpu_limit": 0.5,
         "memory_mib": 512,
@@ -188,12 +199,16 @@ def probe():
         "image_user": "frr",
         "entrypoint": "python3 isolated mode",
         "command": "vtysh -C -f",
-        "mode": "split-frr-file-syntax-only",
+        "mode": mode,
         "config_db_applied": False,
         "routing_daemons_started": False,
         "traffic_generated": False,
         **report,
     }
+
+
+def probe():
+    return run_profile(cases_path=CASES, cases_sha=CASES_SHA)
 
 
 if __name__ == "__main__":

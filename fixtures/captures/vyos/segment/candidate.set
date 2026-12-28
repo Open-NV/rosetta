@@ -1,0 +1,7 @@
+set interfaces ethernet eth0 address '192.0.2.60/32'
+set protocols isis interface eth0 passive
+set protocols isis net '49.0001.1920.0200.2010.00'
+set protocols isis segment-routing global-block low-label-value '16000'
+set protocols isis segment-routing global-block high-label-value '23999'
+set protocols isis segment-routing maximum-label-depth '8'
+set protocols isis segment-routing prefix '192.0.2.60/32' index value '60'

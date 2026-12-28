@@ -1,0 +1,402 @@
+{
+  "case_set_id": "eos-segment-v3",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "EOS-ISIS-LAB",
+    "Loopback77",
+    "router traffic-engineering",
+    "router srv6",
+    "192.0.2.44",
+    "192.0.2.45",
+    "Loopback78"
+  ],
+  "cases": [
+    {
+      "id": "enable-routing",
+      "source": "https://www.arista.com/en/um-eos/eos-is-is",
+      "assumption": "Routing is required before SR-MPLS. No external uplink.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip routing",
+          "mode": "global",
+          "retries": 6,
+          "retry_delay": 15
+        }
+      ],
+      "expected": [
+        "ip routing"
+      ]
+    },
+    {
+      "id": "enable-mpls",
+      "source": "https://www.arista.com/en/um-eos/eos-is-is",
+      "assumption": "Check global MPLS acceptance. Do not infer supported forwarding.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "mpls ip",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "mpls ip"
+      ]
+    },
+    {
+      "id": "isis-full",
+      "source": "https://www.arista.com/en/um-eos/eos-is-is",
+      "assumption": "One complete IS-IS process with NET, family repair and prefix SID. No other IS-IS router is present.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router isis EOS-ISIS-LAB",
+          "mode": "isis"
+        },
+        {
+          "command": "net 49.0001.1920.0000.0077.00",
+          "mode": "isis"
+        },
+        {
+          "command": "is-type level-2",
+          "mode": "isis"
+        },
+        {
+          "command": "address-family ipv4 unicast",
+          "mode": "ti-lfa"
+        },
+        {
+          "command": "fast-reroute ti-lfa mode link-protection",
+          "mode": "ti-lfa"
+        },
+        {
+          "command": "exit",
+          "mode": "isis"
+        },
+        {
+          "command": "segment-routing mpls",
+          "mode": "isis-sr"
+        },
+        {
+          "command": "no shutdown",
+          "mode": "isis-sr"
+        },
+        {
+          "command": "prefix-segment 192.0.2.0/24 index 50",
+          "mode": "isis-sr"
+        }
+      ],
+      "expected": [
+        "router isis EOS-ISIS-LAB",
+        "   net 49.0001.1920.0000.0077.00",
+        "   is-type level-2",
+        "   address-family ipv4 unicast",
+        "      fast-reroute ti-lfa mode link-protection",
+        "   segment-routing mpls",
+        "      no shutdown",
+        "      prefix-segment 192.0.2.0/24 index 50"
+      ]
+    },
+    {
+      "id": "loopback-sid",
+      "source": "https://www.arista.com/en/um-eos/eos-is-is",
+      "assumption": "A node index on an isolated numbered loopback with explicit null.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Loopback77",
+          "mode": "interface"
+        },
+        {
+          "command": "ip address 192.0.2.77/32",
+          "mode": "interface"
+        },
+        {
+          "command": "node-segment ipv4 index 77 explicit-null",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Loopback77",
+        "   ip address 192.0.2.77/32",
+        "   node-segment ipv4 index 77 explicit-null"
+      ]
+    },
+    {
+      "id": "loopback-v6",
+      "source": "https://www.arista.com/en/um-eos/eos-is-is",
+      "assumption": "Use an IPv6 index on a second local loopback. No route advertisement is claimed.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Loopback78",
+          "mode": "interface"
+        },
+        {
+          "command": "ipv6 address 2001:db8:77::78/128",
+          "mode": "interface"
+        },
+        {
+          "command": "node-segment ipv6 index 78 no-php",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Loopback78",
+        "   ipv6 address 2001:db8:77::78/128",
+        "   node-segment ipv6 index 78 no-php"
+      ]
+    },
+    {
+      "id": "isis-interface",
+      "source": "https://www.arista.com/en/um-eos/eos-is-is",
+      "assumption": "An interface-specific node-protection override for Level 2.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "no switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "isis fast-reroute ti-lfa mode node-protection level-2",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   isis fast-reroute ti-lfa mode node-protection level-2"
+      ]
+    },
+    {
+      "id": "rsvp",
+      "source": "https://www.arista.com/en/um-eos/eos-rsvp-te-overview",
+      "assumption": "Administrative activation only. No LSP or reservation.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "mpls rsvp",
+          "mode": "rsvp"
+        },
+        {
+          "command": "no shutdown",
+          "mode": "rsvp"
+        }
+      ],
+      "expected": [
+        "mpls rsvp",
+        "   no shutdown"
+      ]
+    },
+    {
+      "id": "srv6-default",
+      "source": "https://www.arista.com/en/um-eos/eos-segment-routing-over-ipv6-srv6",
+      "assumption": "Local outer IPv6 source in the default VRF.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router srv6",
+          "mode": "srv6"
+        },
+        {
+          "command": "vrf default",
+          "mode": "srv6-vrf"
+        },
+        {
+          "command": "local address 2001:db8:ffff::1",
+          "mode": "srv6-vrf"
+        }
+      ],
+      "expected": [
+        "router srv6",
+        "   vrf default",
+        "      local address 2001:db8:ffff::1"
+      ]
+    },
+    {
+      "id": "policy",
+      "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
+      "assumption": "Use a single static path with a binding label and an ordered two-label stack.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router traffic-engineering",
+          "mode": "te"
+        },
+        {
+          "command": "segment-routing",
+          "mode": "te-sr"
+        },
+        {
+          "command": "policy endpoint 192.0.2.20 color 100",
+          "mode": "te-policy"
+        },
+        {
+          "command": "binding-sid 16020",
+          "mode": "te-policy"
+        },
+        {
+          "command": "path-group preference 100",
+          "mode": "te-path"
+        },
+        {
+          "command": "segment-list label-stack 16001 16021",
+          "mode": "te-seglist"
+        }
+      ],
+      "expected": [
+        "router traffic-engineering",
+        "   segment-routing",
+        "      policy endpoint 192.0.2.20 color 100",
+        "         binding-sid 16020",
+        "         path-group preference 100",
+        "            segment-list label-stack 16001 16021"
+      ]
+    },
+    {
+      "id": "policy-weighted",
+      "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
+      "assumption": "IPv6 endpoint with explicit null and a weighted label stack. Test the stored representation separately from the input.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router traffic-engineering",
+          "mode": "te"
+        },
+        {
+          "command": "segment-routing",
+          "mode": "te-sr"
+        },
+        {
+          "command": "policy endpoint 2001:db8::44 color 200",
+          "mode": "te-policy"
+        },
+        {
+          "command": "binding-sid 16044",
+          "mode": "te-policy"
+        },
+        {
+          "command": "path-group preference 110",
+          "mode": "te-path"
+        },
+        {
+          "command": "explicit-null ipv6",
+          "mode": "te-path"
+        },
+        {
+          "command": "segment-list label-stack 16011 16022 weight 7",
+          "mode": "te-seglist"
+        }
+      ],
+      "expected": [
+        "router traffic-engineering",
+        "   segment-routing",
+        "      policy endpoint 2001:db8::44 color 200",
+        "         binding-sid 16044",
+        "         path-group preference 110",
+        "            explicit-null ipv6",
+        "            segment-list label-stack 16011 16022 weight 7"
+      ]
+    },
+    {
+      "id": "link-state",
+      "source": "https://www.arista.com/assets/data/pdf/user-manual/CloudEOS_vEOS_Router_Config_Guide.pdf#page=106",
+      "assumption": "WAN router syntax tested on cEOS. No peer reachability.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.44 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "address-family link-state",
+          "mode": "fabric-af"
+        },
+        {
+          "command": "neighbor 192.0.2.44 activate",
+          "mode": "fabric-af"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.44 remote-as 64513",
+        "   address-family link-state",
+        "      neighbor 192.0.2.44 activate"
+      ]
+    },
+    {
+      "id": "bgp-srte",
+      "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
+      "assumption": "No controller, policy distribution or neighbor establishment.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.45 remote-as 64514",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "address-family ipv4 sr-te",
+          "mode": "af-srte"
+        },
+        {
+          "command": "neighbor 192.0.2.45 activate",
+          "mode": "af-srte"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.45 remote-as 64514",
+        "   address-family ipv4 sr-te",
+        "      neighbor 192.0.2.45 activate"
+      ]
+    }
+  ]
+}

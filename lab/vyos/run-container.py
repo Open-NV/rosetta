@@ -25,6 +25,7 @@ def main() -> int:
         "policy",
         "ospfv3",
         "bgpcontrols",
+        "segment",
         "igp",
         "multicast",
         "discovery",
@@ -85,6 +86,7 @@ def main() -> int:
             "policy",
             "ospfv3",
             "bgpcontrols",
+            "segment",
             "igp",
             "multicast",
             "discovery",
@@ -181,12 +183,23 @@ def main() -> int:
                 )
             elif config_phase == "dhcp-rpki":
                 candidate = Path(__file__).parent / "dhcp-rpki/candidate.set"
+            elif config_phase == "segment":
+                candidate = Path(__file__).parent / "segment/candidate.set"
             else:
                 candidate = (
                     Path(__file__).resolve().parents[2]
                     / "fixtures/captures/vyos"
                     / config_phase
                     / "candidate.set"
+                )
+            if config_phase == "segment":
+                subprocess.run(
+                    [
+                        sys.executable,
+                        str(Path(__file__).parent / "segment/preflight.py"),
+                        str(candidate),
+                    ],
+                    check=True,
                 )
             scratch_file = scratch_dir / f"{config_phase}.set"
             shutil.copyfile(candidate, scratch_file)

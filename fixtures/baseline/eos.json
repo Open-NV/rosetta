@@ -1211,6 +1211,773 @@
     "syntax_sha256": "2b51bc83d24d55e0d178bf4e969e3bfd82b284419577d2ab4a121cd90532110c",
     "typed": null
   },
+  "eos-core-absolute-sid": {
+    "native_sha256": "0a0068df636437bee59e1c6393323b1ac4f957c99a4bc06b8dcd572534d99d71",
+    "statements": 4,
+    "syntax_sha256": "ba54e5145653434ac5067dc2c6cac08fb37eb544dcefd82f7f70823097d26f53",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-segment": {
+          "eos-node-sid": [
+            {
+              "family": "ipv4",
+              "interface": "Loopback11",
+              "label": 900011
+            }
+          ],
+          "eos-srgb": {
+            "base": 900000,
+            "size": 65536
+          },
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.11/32"
+                ],
+                "name": "Loopback11"
+              },
+              "name": "Loopback11"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-core-bgp-srte": {
+    "native_sha256": "fe137a70b12590e26175e40689dcfab3cd116024170ca8537fe4791d066bee5d",
+    "statements": 4,
+    "syntax_sha256": "3785a8a317fa5e2d0d62d091b063b707c97110f34aacaaf561dc503b42d56fed",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-segment": {
+          "eos-te-af": [
+            {
+              "active-peer": [
+                "192.0.2.45"
+              ],
+              "family": "ipv4-sr-te"
+            }
+          ],
+          "profile": "eos"
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.45",
+                "config": {
+                  "remote-as": 64514
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "eos-core-dual-family-sid": {
+    "native_sha256": "5b047c0175f421c4c35fae87bbf54015c15e3c18a6b40b85cf03f880b281b90f",
+    "statements": 6,
+    "syntax_sha256": "3935006e1b6229eb2d22e4c97e44ba02c6ee3f5a2c8e773a3b74c3869d52f2d0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-segment": {
+          "eos-node-sid": [
+            {
+              "disposition": "no-php",
+              "family": "ipv4",
+              "index": 12,
+              "interface": "Loopback12"
+            },
+            {
+              "disposition": "explicit-null",
+              "family": "ipv6",
+              "index": 13,
+              "interface": "Loopback12"
+            }
+          ],
+          "eos-srgb": {
+            "base": 900000,
+            "size": 65536
+          },
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.12/32",
+                  "2001:db8::12/128"
+                ],
+                "name": "Loopback12"
+              },
+              "name": "Loopback12"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-core-dual-stack-repair": {
+    "native_sha256": "5303745914c8dfbe66079e2fb6a65310a7ac0d5405df7521042c635ce50b5496",
+    "statements": 10,
+    "syntax_sha256": "aa0a1ebd25ca7c942af293e618cf13982003a6c2017f39c92b3d815e30ef6fd1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "mpls": {
+          "forwarding": true,
+          "profile": "eos"
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "address-family": [
+                "ipv4-unicast",
+                "ipv6-unicast"
+              ],
+              "eos-af-repair": [
+                {
+                  "family": "ipv4-unicast",
+                  "protection": "link-protection",
+                  "scope": "both"
+                },
+                {
+                  "family": "ipv6-unicast",
+                  "protection": "node-protection",
+                  "scope": "both"
+                }
+              ],
+              "eos-segment-routing": {
+                "enabled": true
+              },
+              "id": "SPINE",
+              "net": [
+                "49.0001.1920.0000.0011.00"
+              ],
+              "profile": "eos"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  "eos-core-explicit-shutdown": {
+    "native_sha256": "739eeb25acddb8e4b8f55b5323a3f71d0d41de1534a48108e985a042627f9448",
+    "statements": 7,
+    "syntax_sha256": "3140cad85be9fb5a15f3f32673d4189585c82b20c669bb1e32a33d18e95aa8f5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "mpls": {
+          "forwarding": true,
+          "profile": "eos"
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "address-family": [
+                "ipv4-unicast"
+              ],
+              "eos-segment-routing": {
+                "enabled": false
+              },
+              "id": "SPINE",
+              "net": [
+                "49.0001.1920.0000.0011.00"
+              ],
+              "profile": "eos"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  "eos-core-interface-opt-out": {
+    "native_sha256": "c44c77e11bcf35400ccfc8fe164eae261fb93efc142ffc0b42d24ed8507b12d9",
+    "statements": 3,
+    "syntax_sha256": "3da6ece79fc1a9d19259e51bf6232437e25066ab3147598b23a0bdccc8460a8f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-segment": {
+          "eos-link-repair": [
+            {
+              "interface": "Ethernet4",
+              "protection": "disabled",
+              "scope": "both"
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet4",
+                "routed": true
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-core-ipv6-disabled": {
+    "native_sha256": "1104194e25d01d7af69abe1f57886e39058b9810ab8222486a0d9f192cd403b9",
+    "statements": 3,
+    "syntax_sha256": "fd3de5f726c14277d80305ea508d0c1a7e20215a07e47d3ef87a72a45d4f2316",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-segment": {
+          "profile": "eos",
+          "srv6-default": {
+            "disabled": true
+          }
+        }
+      }
+    }
+  },
+  "eos-core-isis-full": {
+    "native_sha256": "b2efd8851726e5ef1b7fff496600fc346f6e415b5148882120db705be5fb4386",
+    "statements": 8,
+    "syntax_sha256": "f4db5631fdbc675d2dc4836472a08b09112025e69e2274b896bd5da56323adeb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "isis-process": [
+            {
+              "address-family": [
+                "ipv4-unicast"
+              ],
+              "eos-af-repair": [
+                {
+                  "family": "ipv4-unicast",
+                  "protection": "link-protection",
+                  "scope": "both"
+                }
+              ],
+              "eos-segment-routing": {
+                "enabled": true,
+                "eos-prefix-sid": [
+                  {
+                    "index": 50,
+                    "kind": "prefix-segment",
+                    "prefix": "192.0.2.0/24"
+                  }
+                ]
+              },
+              "id": "EOS-ISIS-LAB",
+              "level": "level-2-only",
+              "net": [
+                "49.0001.1920.0000.0077.00"
+              ],
+              "profile": "eos"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-core-isis-interface": {
+    "native_sha256": "c237aaded596d30dfa1a8f1db4269e8ab96dd06c7707b34af5ed615a56496652",
+    "statements": 3,
+    "syntax_sha256": "e51b0786feae736f3bdf4c501c06e203a9ba00222427f4a5e2b98af936f19f81",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-segment": {
+          "eos-link-repair": [
+            {
+              "interface": "Ethernet1",
+              "protection": "node-protection",
+              "scope": "level-2"
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-core-link-state": {
+    "native_sha256": "c3d7b509545b0c085b456df60abd342662a1dfe74a2fd2ec8ce6ad0f407fdc22",
+    "statements": 4,
+    "syntax_sha256": "798d8f904120010c22e9e860eca21b9f74afdfc9e38130a1e65871d1bcae9d01",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-segment": {
+          "eos-te-af": [
+            {
+              "active-peer": [
+                "192.0.2.44"
+              ],
+              "family": "link-state"
+            }
+          ],
+          "profile": "eos"
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.44",
+                "config": {
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "eos-core-loopback-sid": {
+    "native_sha256": "c036ec3dd47d14dae3cbc800da75f194440f22c86c0430fa75c4c68e2dcd2c6a",
+    "statements": 3,
+    "syntax_sha256": "f43774d0eacb59cd305db1a8d5fb11f710121a0c261512b47c91aba4d87aa974",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-segment": {
+          "eos-node-sid": [
+            {
+              "disposition": "explicit-null",
+              "family": "ipv4",
+              "index": 77,
+              "interface": "Loopback77"
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.77/32"
+                ],
+                "name": "Loopback77"
+              },
+              "name": "Loopback77"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-core-loopback-v6": {
+    "native_sha256": "811be6ceff947ed119c48ede42f89a679972a4b88e540cd523337cb42bc10680",
+    "statements": 3,
+    "syntax_sha256": "7bb28518323e8636195192286a7fbdd8d32b1f62b0eb49fc6326f40883559d7b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-segment": {
+          "eos-node-sid": [
+            {
+              "disposition": "no-php",
+              "family": "ipv6",
+              "index": 78,
+              "interface": "Loopback78"
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:77::78/128"
+                ],
+                "name": "Loopback78"
+              },
+              "name": "Loopback78"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-core-policy": {
+    "native_sha256": "b9b3843c9e6343da2595c65bf3f194fa5fe47d22eb84098f76a5b362a45d6e4a",
+    "statements": 6,
+    "syntax_sha256": "4f655ac5d0da6b1adbe8cfdf3a3524f703dfdf3044bc5e024f3a4b6b9ef2b57c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-segment": {
+          "eos-sr-policy": [
+            {
+              "binding-sid": 16020,
+              "color": 100,
+              "endpoint": "192.0.2.20",
+              "eos-candidate": [
+                {
+                  "eos-label-stack": [
+                    {
+                      "eos-stack-entry": [
+                        {
+                          "depth": 1,
+                          "label": 16001
+                        },
+                        {
+                          "depth": 2,
+                          "label": 16021
+                        }
+                      ],
+                      "position": 1
+                    }
+                  ],
+                  "preference": 100
+                }
+              ]
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-core-policy-weighted": {
+    "native_sha256": "1082671a98bd13b281ecb31e9ec7e284838cd9f99a739875e558d396031e4b51",
+    "statements": 7,
+    "syntax_sha256": "cafd010694afc8fbb8b71f8b301ffb1820a0aae4e5b73f077afaedf769db7a06",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-segment": {
+          "eos-sr-policy": [
+            {
+              "binding-sid": 16044,
+              "color": 200,
+              "endpoint": "2001:db8::44",
+              "eos-candidate": [
+                {
+                  "eos-label-stack": [
+                    {
+                      "eos-stack-entry": [
+                        {
+                          "depth": 1,
+                          "label": 16011
+                        },
+                        {
+                          "depth": 2,
+                          "label": 16022
+                        }
+                      ],
+                      "position": 1,
+                      "weight": 7
+                    }
+                  ],
+                  "explicit-null": "ipv6",
+                  "preference": 110
+                }
+              ]
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-core-proxy-and-prefix": {
+    "native_sha256": "515f630290a76729a464bf421e2c5591e79e946eb612e8e437c8d24567f83edd",
+    "statements": 10,
+    "syntax_sha256": "ae45b61312ccdedb15d8bd3a5a37d81cef7ba32b6fadd11bbbf2e203c53d0194",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-segment": {
+          "eos-srgb": {
+            "base": 900000,
+            "size": 65536
+          },
+          "profile": "eos"
+        },
+        "mpls": {
+          "forwarding": true,
+          "profile": "eos"
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "address-family": [
+                "ipv4-unicast"
+              ],
+              "eos-segment-routing": {
+                "enabled": true,
+                "eos-prefix-sid": [
+                  {
+                    "index": 201,
+                    "kind": "prefix-segment",
+                    "prefix": "198.51.100.0/24"
+                  },
+                  {
+                    "index": 110,
+                    "kind": "proxy-node-segment",
+                    "prefix": "192.0.2.110/32"
+                  }
+                ]
+              },
+              "id": "SPINE",
+              "net": [
+                "49.0001.1920.0000.0011.00"
+              ],
+              "profile": "eos"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  "eos-core-repair-levels": {
+    "native_sha256": "981bbb51d04d8dcccb51d612bd69819802e960089af834b55d55fe08065e0e0b",
+    "statements": 9,
+    "syntax_sha256": "bdb71c07631c1629d4a5d4bf57a24244121764a738a6856c8f26da5a1fdbba16",
+    "typed": {
+      "opennv-rosetta:device": {
+        "mpls": {
+          "forwarding": true,
+          "profile": "eos"
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "address-family": [
+                "ipv4-unicast"
+              ],
+              "eos-af-repair": [
+                {
+                  "family": "ipv4-unicast",
+                  "protection": "link-protection",
+                  "scope": "level-1"
+                },
+                {
+                  "family": "ipv4-unicast",
+                  "protection": "node-protection",
+                  "scope": "level-2"
+                }
+              ],
+              "eos-segment-routing": {
+                "enabled": true
+              },
+              "id": "SPINE",
+              "net": [
+                "49.0001.1920.0000.0011.00"
+              ],
+              "profile": "eos"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  "eos-core-rsvp-explicit": {
+    "native_sha256": "cbe9d377d097e504a9d683c6888da4c557590b2b9e45851ad16eb13412332ca0",
+    "statements": 4,
+    "syntax_sha256": "9c8bd97c245c6075404b002861511d59e421129c6ad2fbcece499b6cb31fa0f4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-segment": {
+          "profile": "eos",
+          "rsvp-enabled": true
+        },
+        "mpls": {
+          "forwarding": true,
+          "profile": "eos"
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  "eos-core-srte-multipath": {
+    "native_sha256": "fff13d8c7a23dbee37415951c6cedce1f7c669c7817a045104402969c1a79269",
+    "statements": 9,
+    "syntax_sha256": "722aadf8762582b0a467998cc67f9531f9ff9e04cd7672cf1b06ad91ab464f71",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-segment": {
+          "eos-sr-policy": [
+            {
+              "binding-sid": 16020,
+              "color": 100,
+              "endpoint": "192.0.2.20",
+              "eos-candidate": [
+                {
+                  "eos-label-stack": [
+                    {
+                      "eos-stack-entry": [
+                        {
+                          "depth": 1,
+                          "label": 16001
+                        },
+                        {
+                          "depth": 2,
+                          "label": 16021
+                        }
+                      ],
+                      "position": 1
+                    },
+                    {
+                      "eos-stack-entry": [
+                        {
+                          "depth": 1,
+                          "label": 16003
+                        },
+                        {
+                          "depth": 2,
+                          "label": 16002
+                        }
+                      ],
+                      "position": 2,
+                      "weight": 3
+                    }
+                  ],
+                  "preference": 100
+                },
+                {
+                  "eos-label-stack": [
+                    {
+                      "eos-stack-entry": [
+                        {
+                          "depth": 1,
+                          "label": 16004
+                        },
+                        {
+                          "depth": 2,
+                          "label": 16021
+                        }
+                      ],
+                      "position": 1
+                    }
+                  ],
+                  "preference": 90
+                }
+              ]
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-core-srte-repeat-label": {
+    "native_sha256": "b3d23dbb197f0d3e28de352d2041a96ed006bf1c464d1ebb6495f6389640f8f5",
+    "statements": 6,
+    "syntax_sha256": "906ea922e8859e24fb597f670902751ce62ae797074674793bf08064de71231a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-segment": {
+          "eos-sr-policy": [
+            {
+              "binding-sid": 16020,
+              "color": 100,
+              "endpoint": "192.0.2.20",
+              "eos-candidate": [
+                {
+                  "eos-label-stack": [
+                    {
+                      "eos-stack-entry": [
+                        {
+                          "depth": 1,
+                          "label": 16001
+                        },
+                        {
+                          "depth": 2,
+                          "label": 16002
+                        },
+                        {
+                          "depth": 3,
+                          "label": 16001
+                        }
+                      ],
+                      "position": 1
+                    }
+                  ],
+                  "preference": 100
+                }
+              ]
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-core-srte-v6-peer": {
+    "native_sha256": "25fb00866b4a06b0734bd129e547c6241a437c9081c23867b09e8b3aa08d8075",
+    "statements": 4,
+    "syntax_sha256": "09a9029dcf4d7cf18a83259f554ec6815f2e80b23cb021c8073e7f7abfbccf80",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-segment": {
+          "eos-te-af": [
+            {
+              "active-peer": [
+                "192.0.2.45"
+              ],
+              "family": "ipv6-sr-te"
+            }
+          ],
+          "profile": "eos"
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.45",
+                "config": {
+                  "remote-as": 64514
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "eos-dci-multidomain-vrf": {
     "native_sha256": "57abe56919f702be585a40bad460e8ba27e2e1d2654afc86caea0a707f8b19f4",
     "statements": 16,
@@ -5194,7 +5961,14 @@
     "native_sha256": "cd5593a27fe9896de0a9bb124a2ed2a7eb98f2967727804cd90b75836b4a54a5",
     "statements": 2,
     "syntax_sha256": "dcd20660b30815bd619bbe0019579705917135439e953497285966f6cb20b4a5",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-segment": {
+          "profile": "eos",
+          "rsvp-enabled": true
+        }
+      }
+    }
   },
   "eos-select-boot-image": {
     "native_sha256": "e43497ace722de1f99a2ae178a6e58cd6fb95caa708571ddb666347b66158684",
@@ -5376,13 +6150,55 @@
     "native_sha256": "9b89e45cdf913a5c0ce5f6d991429022866129ce54df349dae61d5fd66121770",
     "statements": 6,
     "syntax_sha256": "4f467e788f196bf475e4cec1c1cd84f8b6883ccf0c9be0d7baabdad400e02d35",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-segment": {
+          "eos-sr-policy": [
+            {
+              "binding-sid": 16020,
+              "color": 100,
+              "endpoint": "192.0.2.20",
+              "eos-candidate": [
+                {
+                  "eos-label-stack": [
+                    {
+                      "eos-stack-entry": [
+                        {
+                          "depth": 1,
+                          "label": 16001
+                        },
+                        {
+                          "depth": 2,
+                          "label": 16020
+                        }
+                      ],
+                      "position": 1
+                    }
+                  ],
+                  "preference": 100
+                }
+              ]
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-srv6-default-vrf-local-address": {
     "native_sha256": "9d6998f9874d5b3cc9edd90c9d1fd5a332e64120e1306893fa9ba09ba625af75",
     "statements": 3,
     "syntax_sha256": "a04fbd6b96c9bc103c191702ab28aebfb38019a06366a327580ae3081a77b150",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-segment": {
+          "profile": "eos",
+          "srv6-default": {
+            "local-address": "2001:db8:ffff::1"
+          }
+        }
+      }
+    }
   },
   "eos-ssh-session-limit": {
     "native_sha256": "05f06ad7a7a819d10bb979b8ae8230971478566b0882cb074989b295b7bf7736",

@@ -53,19 +53,19 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | TACACS+ | V | V | C | V | V | V | V | P | Legacy hosts, named groups, deadtime and command authorization |
 | SSH | V | V | C | V | V | V | V | V | Version, source filtering, idle timeout, host key references and algorithms |
 | TLS and trust | P | P | C | P | P | P | P | P | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
-| File services | V | V | C | V | V | V | P | P | SCP, SFTP and TFTP source, VRF and permissions |
+| File services | V | V | C | V | V | V | ? | P | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | H | H | H | H | H | H | - | Standby supervisor, SSO, NSF and switchover on redundant hardware |
 | Boot and upgrade | P | P | C | P | P | P | P | P | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | P | V | C | V | V | V | V | V | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | V | C | V | P | V | P | V | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | P | C | P | P | P | P | P | DHCP options, identity, bootstrap, template assignment, image drift |
-| Licensing | P | P | C | P | P | P | P | - | Entitlements, evaluation tags, feature gates and offline registration |
+| Licensing | P | P | C | P | P | P | ? | - | Entitlements, evaluation tags, feature gates and offline registration |
 
 ## API
 
 | Feature | IOS | XE | XE SD-WAN | NX-OS | XR | EOS | SONiC | VyOS | Variations to check |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| NETCONF | P | T | C | V | V | V | P | ? | Capabilities, candidate, edit-config, locks, error handling and rollback |
+| NETCONF | P | T | C | V | V | V | ? | ? | Capabilities, candidate, edit-config, locks, error handling and rollback |
 | RESTCONF | ? | T | P | V | P | V | P | - | Data paths, media types, PATCH, DELETE and errors |
 | gNMI and OpenConfig | ? | V | ? | V | V | V | V | ? | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | - | P | C | V | V | V | V | V | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
@@ -132,7 +132,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Port security | T | P | C | T | P | P | P | ? | Learned MAC limits, secure MAC, aging, violation actions and recovery |
 | 802.1X and MAB | P | P | C | P | H | P | P | P | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
 | DHCP snooping | T | P | ? | P | P | P | P | ? | Trust, rate limits, Option 82, bindings and persistence |
-| ARP inspection and IP source guard | V | P | ? | P | P | P | P | ? | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
+| ARP inspection and IP source guard | V | P | ? | P | P | P | ? | ? | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | P | P | ? | P | ? | P | ? | P | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
 
 ## IP
@@ -156,7 +156,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | NAT44 | T | T | C | P | P | P | P | V | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | P | P | C | ? | P | ? | ? | V | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | H | ? | ? | H | ? | ? | P | Port blocks, deterministic mappings, HA, session logging and scale |
-| Reverse path validation | V | V | C | P | V | P | P | V | Strict/loose, default exception, VRF and asymmetric path tests |
+| Reverse path validation | V | V | C | P | V | P | ? | V | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | V | V | C | V | V | V | V | V | Redirects, unreachables, rate limits, fragmentation and PMTUD |
 
 ## Routing
@@ -207,7 +207,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Feature | IOS | XE | XE SD-WAN | NX-OS | XR | EOS | SONiC | VyOS | Variations to check |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | IGMP and MLD | V | V | C | V | V | V | P | V | Version, source filters, joins, querier, timers, last member and groups |
-| Snooping | P | P | ? | P | P | P | P | P | VLAN overrides, static router ports, fast leave, querier and flooding |
+| Snooping | P | P | ? | P | P | P | ? | P | VLAN overrides, static router ports, fast leave, querier and flooding |
 | PIM | V | V | C | V | V | V | P | V | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
 | MSDP and anycast RP | V | V | C | V | V | V | ? | ? | Peers, mesh groups, SA filtering, RP fallback and source address |
 | VPN multicast | P | P | C | P | P | P | ? | N | MDT, mVPN, ingress replication, P-tunnels and selective forwarding |
@@ -225,7 +225,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | SR-MPLS | ? | P | ? | P | V | V | P | V | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
 | SRv6 | ? | P | ? | P | V | V | P | V | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |
 | SR policy and PCEP | ? | P | ? | P | V | V | ? | P | Color, binding SID, preference, segment lists, dynamic path and failover |
-| Ethernet OAM | H | H | H | H | H | H | H | ? | CFM maintenance levels, MEP, CCM, Y.1731 delay, loss and faults |
+| Ethernet OAM | H | H | H | H | H | H | ? | ? | CFM maintenance levels, MEP, CCM, Y.1731 delay, loss and faults |
 
 ## Overlay
 
@@ -239,7 +239,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | DC interconnect | ? | ? | ? | P | P | P | ? | ? | Multisite, border gateway, split horizon, VNI translation and storm control |
 | LISP and fabric access | P | P | C | ? | ? | ? | - | - | EID, RLOC, map resolver/server, instance IDs and policy groups |
 | OTV | X | P | ? | P | - | - | - | - | Join interface, internal VLAN, adjacency server and AED election |
-| GENEVE and GRETAP | ? | ? | ? | ? | ? | ? | P | V | Encapsulation, bridge membership, UDP, learning, MTU and mappings |
+| GENEVE and GRETAP | ? | ? | ? | ? | ? | ? | ? | V | Encapsulation, bridge membership, UDP, learning, MTU and mappings |
 
 ## Security
 
@@ -256,7 +256,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | MACsec policy | P | P | C | P | P | P | P | V | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
 | MACsec forwarding | H | H | H | H | H | H | H | P | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
 | IPsec and IKE | V | V | C | X | P | P | ? | V | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
-| Remote access | P | P | C | - | P | - | - | V | L2TP, SSL, user pools, split routing, accounting and policy |
+| Remote access | P | P | C | - | ? | - | - | V | L2TP, SSL, user pools, split routing, accounting and policy |
 | WireGuard | - | - | - | - | - | - | ? | V | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
 | OpenVPN and SSTP | - | - | - | - | - | - | - | V | Client/server, pool, PKI references, transport and tunnel options |
 | TrustSec | H | H | C | H | ? | ? | - | - | SGT classification, exchange, inline tagging, SGACL and counters |

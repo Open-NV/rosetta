@@ -13,6 +13,10 @@ from opennv_rosetta import ROOT, ConfigError, parse, translate
 NESTED = {"nexus-peers": "nxos", "xr-peers": "iosxr"}
 PROFILES = {
     **NESTED,
+    "nxos-link-state": "nxos",
+    "xr-link-state": "iosxr",
+    "vyos-link-state": "vyos",
+    "iosxe-explicit-paths": "iosxe",
     "eos-rip-networks": "eos",
     "iosxe-rip-partners": "iosxe",
     "ios-rip-passive": "ios",
@@ -28,6 +32,27 @@ PROFILES = {
     "sonic-fg-members": "sonic",
 }
 CASES = {
+    "nxos-link-state": (
+        "router bgp 64501\n address-family link-state",
+        " neighbor {addr}\n  remote-as 64512\n  address-family link-state",
+        ("routing", "bgp", "neighbor"),
+    ),
+    "xr-link-state": (
+        "router bgp 64501",
+        " neighbor {addr}\n  remote-as 64512\n  address-family link-state link-state\n  !",
+        ("routing", "bgp", "neighbor"),
+    ),
+    "vyos-link-state": (
+        "set protocols bgp system-as 64501",
+        "set protocols bgp neighbor {addr} remote-as 64512\n"
+        "set protocols bgp neighbor {addr} address-family link-state",
+        ("routing", "bgp", "neighbor"),
+    ),
+    "iosxe-explicit-paths": (
+        "",
+        "ip explicit-path name OPT{index}\n next-address strict {addr}",
+        ("ios-te", "explicit-path"),
+    ),
     "vyos-vrf-routes": (
         "set vrf name MGMT table 1001",
         "set vrf name MGMT protocols static route {addr}/32 next-hop 192.0.2.2",

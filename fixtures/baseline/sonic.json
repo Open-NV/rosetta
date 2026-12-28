@@ -6755,6 +6755,222 @@
       }
     }
   },
+  "sonic-passwh-baseline": {
+    "native_sha256": "c76ef24a5e05e4df039879bbf79dee2f5ed304d757d8bdb87cee3d3104fd8981",
+    "statements": 1,
+    "syntax_sha256": "726cda86a762c8e59fcf56b1c6683547d14580b23679f92b2cce8ab1ec74c220",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "password-hardening": {
+            "digits-required": true,
+            "expiration": 180,
+            "expiration-warning": 15,
+            "history-count": 10,
+            "lowercase-required": true,
+            "minimum-length": 14,
+            "reject-username-password-match": true,
+            "special-required": true,
+            "state": "enabled",
+            "uppercase-required": true
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-passwh-complexity-selective": {
+    "native_sha256": "c7e801bfa4bfd8919ab85202c3887056e76c36b800c2eb7614c649dd4c715a5f",
+    "statements": 1,
+    "syntax_sha256": "276ebe036abb5b84e268d6d69a16f2c53aa6a8ba659c168ca6b778317f404824",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "password-hardening": {
+            "digits-required": true,
+            "expiration": 180,
+            "expiration-warning": 15,
+            "history-count": 10,
+            "lowercase-required": false,
+            "minimum-length": 14,
+            "reject-username-password-match": true,
+            "special-required": false,
+            "state": "enabled",
+            "uppercase-required": true
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-passwh-disabled": {
+    "native_sha256": "33e21e5a1e85cd43f3d0cae78f8bf4a9435af8492bc57dee537a84670c04761c",
+    "statements": 1,
+    "syntax_sha256": "4704fb70fc2f62b200b5576014d97449ef53b0bb4e6bc33be47de8f4e37eceda",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "password-hardening": {
+            "digits-required": true,
+            "expiration": 180,
+            "expiration-warning": 15,
+            "history-count": 10,
+            "lowercase-required": true,
+            "minimum-length": 14,
+            "reject-username-password-match": true,
+            "special-required": true,
+            "state": "disabled",
+            "uppercase-required": true
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-passwh-expiration-disabled": {
+    "native_sha256": "7e3d2c008c23a908d9955d62243cee9c96ebc1675c85c23a94ca52950e538d39",
+    "statements": 1,
+    "syntax_sha256": "cbc5cc180decff94b874c7c01f81a4459dab5a20c4e77626cc7efac2f9be59a6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "password-hardening": {
+            "digits-required": true,
+            "expiration": -1,
+            "expiration-warning": -1,
+            "history-count": 10,
+            "lowercase-required": true,
+            "minimum-length": 14,
+            "reject-username-password-match": true,
+            "special-required": true,
+            "state": "enabled",
+            "uppercase-required": true
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-passwh-expiration-max": {
+    "native_sha256": "ca01f40cc30fcecc5f35040f6e2604ebf1bb3712761fefd1d3a2185140fce280",
+    "statements": 1,
+    "syntax_sha256": "083d0a36f6d50c466ee4bad875ebf17e28aecf8683b2d49d95b922256270bc8d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "password-hardening": {
+            "digits-required": true,
+            "expiration": 365,
+            "expiration-warning": 30,
+            "history-count": 10,
+            "lowercase-required": true,
+            "minimum-length": 14,
+            "reject-username-password-match": true,
+            "special-required": true,
+            "state": "enabled",
+            "uppercase-required": true
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-passwh-history-max": {
+    "native_sha256": "c9ca50542dad08c6045a0a57d57830c951db0ede8cf269dcb67fd7bdb87ba97e",
+    "statements": 1,
+    "syntax_sha256": "faf53037388c9ee9b4079b3f887103ea646bf66204ca4c24236f71fe1e1a3065",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "password-hardening": {
+            "digits-required": true,
+            "expiration": 180,
+            "expiration-warning": 15,
+            "history-count": 100,
+            "lowercase-required": true,
+            "minimum-length": 14,
+            "reject-username-password-match": true,
+            "special-required": true,
+            "state": "enabled",
+            "uppercase-required": true
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-passwh-history-min": {
+    "native_sha256": "cd0c0972247f2d88c297c3708cca594d60b0dead42255d1c4317d5983ffd2619",
+    "statements": 1,
+    "syntax_sha256": "5e75566fdfa2a2dd42eca2f23c3a76d2a8539cdaac45cd7acb0cf62378ddbd8b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "password-hardening": {
+            "digits-required": true,
+            "expiration": 180,
+            "expiration-warning": 15,
+            "history-count": 1,
+            "lowercase-required": true,
+            "minimum-length": 14,
+            "reject-username-password-match": true,
+            "special-required": true,
+            "state": "enabled",
+            "uppercase-required": true
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-passwh-max-length": {
+    "native_sha256": "17e6ce068a70ff1e60817583b05efb8f037266795ddafe5f2626c1723aca3921",
+    "statements": 1,
+    "syntax_sha256": "fb03e398ae8f01befcee5eed13ed31bcc4f45402c06d50704c543382379dac69",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "password-hardening": {
+            "digits-required": true,
+            "expiration": 180,
+            "expiration-warning": 15,
+            "history-count": 10,
+            "lowercase-required": true,
+            "minimum-length": 32,
+            "reject-username-password-match": true,
+            "special-required": true,
+            "state": "enabled",
+            "uppercase-required": true
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-passwh-minimal-length": {
+    "native_sha256": "7a1db7e006b56aca17e3815de6cc51ee5ccee1fefc92573613634114cbea5617",
+    "statements": 1,
+    "syntax_sha256": "e1f00e47f9587c754e775710c6d1f1830abbb9619fded9eb2e2c41b81a061d17",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "password-hardening": {
+            "digits-required": true,
+            "expiration": 180,
+            "expiration-warning": 15,
+            "history-count": 10,
+            "lowercase-required": true,
+            "minimum-length": 1,
+            "reject-username-password-match": true,
+            "special-required": true,
+            "state": "enabled",
+            "uppercase-required": true
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
   "sonic-policer-bytes-sr-tcm-profile": {
     "native_sha256": "c5ad5417f71a7f417d7bb7275204b691133e48f96b93b0a371c358aa341e5d39",
     "statements": 1,

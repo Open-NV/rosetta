@@ -75,8 +75,8 @@ def lfa_command(process, line):
 
 
 def lfa_lines(platform, cfg):
-    if platform != "ios":
-        raise ConfigError("Classic OSPF LFA requires IOS")
+    if platform not in {"ios", "iosxe"}:
+        raise ConfigError("OSPF LFA requires IOS or autonomous IOS XE")
     for row in [cfg, *cfg.get("ios-lfa-area", [])]:
         scope = f" area {row['area-id']}" if "area-id" in row else ""
         if "prefix-priority" in row:
@@ -105,6 +105,20 @@ def timer_lines(cfg):
 
 
 def convergence(platform, process, line):
+    if platform == "iosxe" and (
+        m := re.fullmatch(
+            r"distribute link-state(?: instance-id ([0-9]{1,10}))?(?: throttle ([0-9]{1,4}))?", line
+        )
+    ):
+        if "iosxe-bgp-ls" in process:
+            raise ConfigError("Duplicate OSPF link-state distribution")
+        values = {}
+        if m[1] is not None:
+            values["instance-id"] = int(m[1])
+        if m[2] is not None:
+            values["throttle"] = int(m[2])
+        process["iosxe-bgp-ls"] = values
+        return True
     if platform in {"ios", "iosxe"} and (
         m := re.fullmatch(
             r"area (\S+) (?:(nssa|stub)( no-redistribution)?( no-summary)?|default-cost (0|[1-9][0-9]{0,7}))",
@@ -168,6 +182,12 @@ def convergence(platform, process, line):
 
 
 def convergence_lines(platform, process):
+    if "iosxe-bgp-ls" in process:
+        if platform != "iosxe":
+            raise ConfigError("OSPF BGP-LS distribution requires autonomous IOS XE")
+        cfg = process["iosxe-bgp-ls"]
+        suffix = "".join(f" {key} {cfg[key]}" for key in ("instance-id", "throttle") if key in cfg)
+        yield " distribute link-state" + suffix
     for row in process.get("ios-ospf-area", []):
         if platform not in {"ios", "iosxe"}:
             raise ConfigError("Stub or NSSA options require IOS or autonomous IOS XE")
@@ -227,7 +247,10 @@ def cli(platform, processes, statement):
         ):
             insert(process, "iosxr-mpls-te-router-id", ip(m[1], family=4))
             return True
-        if platform == "ios" and lfa_command(process, tail[0]):
+        if platform == "iosxe" and tail[0] == "segment-routing mpls":
+            insert(process, "iosxe-sr-mpls", True)
+            return True
+        if platform in {"ios", "iosxe"} and lfa_command(process, tail[0]):
             return True
         if m := re.fullmatch(r"router-id (\S+)", tail[0]):
             insert(process, "router-id", ip(m[1], family=4))
@@ -319,7 +342,7 @@ def interface_line(platform, cfg):
     raise ConfigError("Target has different OSPF interface participation semantics")
 
 
-def settings(platform, processes):
+def settings(platform, processes, *, xr_repairs=()):
     lines = []
     vy = platform == "vyos"
     for process in processes:
@@ -368,6 +391,10 @@ def settings(platform, processes):
                 raise ConfigError("Target requires different OSPF selection syntax")
         lines.extend(convergence_lines(platform, process))
         lines.extend(redistribution.lines(platform, process))
+        if "iosxe-sr-mpls" in process:
+            if platform != "iosxe" or process["iosxe-sr-mpls"] is not True:
+                raise ConfigError("OSPF segment routing requires autonomous IOS XE")
+            lines.append(" segment-routing mpls")
         if "ios-lfa" in process:
             lines.extend(lfa_lines(platform, process["ios-lfa"]))
         for block in process.get("area", []):
@@ -376,6 +403,8 @@ def settings(platform, processes):
             lines.append(f" area {block['id']}")
             for link in block.get("area-interface", []):
                 lines.append(f"  interface {link['name']}")
+                if (process["id"], block["id"], link["name"]) in xr_repairs:
+                    lines.append("   fast-reroute per-link enable")
                 if "cost" in link:
                     lines.append(f"   cost {link['cost']}")
                 if link.get("point-to-point"):

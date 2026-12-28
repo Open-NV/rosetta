@@ -1629,5 +1629,145 @@
     "native": "vlan 301\ninterface Ethernet2\n switchport mode trunk\n switchport trunk allowed vlan 301\n switchport dot1q ethertype 0x9100\n",
     "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
     "assumption": "Documented EOS switch syntax. The last command was unavailable on cEOSarm 4.35.8M. Confirm switch family and hardware TPID or priority-tag support before any deployment. Typed grammar alone does not establish acceptance."
+  },
+  {
+    "id": "eos-core-isis-full",
+    "feature": "isis-sr-mpls",
+    "source": "https://www.arista.com/en/um-eos/eos-is-is",
+    "assumption": "One complete IS-IS process with NET, family repair and prefix SID. No other IS-IS router is present. Matched the selected running configuration on cEOSarm 4.35.8M. No forwarding result.",
+    "native": "router isis EOS-ISIS-LAB\n   net 49.0001.1920.0000.0077.00\n   is-type level-2\n   address-family ipv4 unicast\n      fast-reroute ti-lfa mode link-protection\n   segment-routing mpls\n      no shutdown\n      prefix-segment 192.0.2.0/24 index 50\n"
+  },
+  {
+    "id": "eos-core-loopback-sid",
+    "feature": "isis-sr-mpls",
+    "source": "https://www.arista.com/en/um-eos/eos-is-is",
+    "assumption": "A node index on an isolated numbered loopback with explicit null. Matched the selected running configuration on cEOSarm 4.35.8M. No forwarding result.",
+    "native": "interface Loopback77\n   ip address 192.0.2.77/32\n   node-segment ipv4 index 77 explicit-null\n"
+  },
+  {
+    "id": "eos-core-loopback-v6",
+    "feature": "isis-sr-mpls",
+    "source": "https://www.arista.com/en/um-eos/eos-is-is",
+    "assumption": "Use an IPv6 index on a second local loopback. No route advertisement is claimed. Matched the selected running configuration on cEOSarm 4.35.8M. No forwarding result.",
+    "native": "interface Loopback78\n   ipv6 address 2001:db8:77::78/128\n   node-segment ipv6 index 78 no-php\n"
+  },
+  {
+    "id": "eos-core-isis-interface",
+    "feature": "isis-ti-lfa",
+    "source": "https://www.arista.com/en/um-eos/eos-is-is",
+    "assumption": "An interface-specific node-protection override for Level 2. Matched the selected running configuration on cEOSarm 4.35.8M. No forwarding result.",
+    "native": "interface Ethernet1\n   no switchport\n   isis fast-reroute ti-lfa mode node-protection level-2\n"
+  },
+  {
+    "id": "eos-core-policy",
+    "feature": "sr-te",
+    "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
+    "assumption": "Use a single static path with a binding label and an ordered two-label stack. Matched the selected running configuration on cEOSarm 4.35.8M. No forwarding result.",
+    "native": "router traffic-engineering\n   segment-routing\n      policy endpoint 192.0.2.20 color 100\n         binding-sid 16020\n         path-group preference 100\n            segment-list label-stack 16001 16021\n"
+  },
+  {
+    "id": "eos-core-policy-weighted",
+    "feature": "sr-te",
+    "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
+    "assumption": "IPv6 endpoint with explicit null and a weighted label stack. Test the stored representation separately from the input. Matched the selected running configuration on cEOSarm 4.35.8M. No forwarding result.",
+    "native": "router traffic-engineering\n   segment-routing\n      policy endpoint 2001:db8::44 color 200\n         binding-sid 16044\n         path-group preference 110\n            explicit-null ipv6\n            segment-list label-stack 16011 16022 weight 7\n"
+  },
+  {
+    "id": "eos-core-link-state",
+    "feature": "bgp-link-state",
+    "source": "https://www.arista.com/assets/data/pdf/user-manual/CloudEOS_vEOS_Router_Config_Guide.pdf#page=106",
+    "assumption": "WAN router syntax tested on cEOS. No peer reachability. Matched the selected running configuration on cEOSarm 4.35.8M. No forwarding result.",
+    "native": "router bgp 64512\n   neighbor 192.0.2.44 remote-as 64513\n   address-family link-state\n      neighbor 192.0.2.44 activate\n"
+  },
+  {
+    "id": "eos-core-bgp-srte",
+    "feature": "sr-te",
+    "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
+    "assumption": "No controller, policy distribution or neighbor establishment. Matched the selected running configuration on cEOSarm 4.35.8M. No forwarding result.",
+    "native": "router bgp 64512\n   neighbor 192.0.2.45 remote-as 64514\n   address-family ipv4 sr-te\n      neighbor 192.0.2.45 activate\n"
+  },
+  {
+    "id": "eos-core-proxy-and-prefix",
+    "feature": "isis-sr-mpls",
+    "source": "https://www.arista.com/en/um-eos/eos-is-is",
+    "assumption": "Separate indices within the documented default block. Confirm route origination and mapping-server support elsewhere.",
+    "native": "mpls label range isis-sr 900000 65536\nip routing\nmpls ip\nrouter isis SPINE\n   net 49.0001.1920.0000.0011.00\n   address-family ipv4 unicast\n   segment-routing mpls\n      no shutdown\n      prefix-segment 198.51.100.0/24 index 201\n      proxy-node-segment 192.0.2.110/32 index 110\n"
+  },
+  {
+    "id": "eos-core-explicit-shutdown",
+    "feature": "isis-sr-mpls",
+    "source": "https://www.arista.com/en/um-eos/eos-is-is",
+    "assumption": "Retain explicit administrative disablement as a configured value. An image may omit its default in readback.",
+    "native": "ip routing\nmpls ip\nrouter isis SPINE\n   net 49.0001.1920.0000.0011.00\n   address-family ipv4 unicast\n   segment-routing mpls\n      shutdown\n"
+  },
+  {
+    "id": "eos-core-absolute-sid",
+    "feature": "isis-sr-mpls",
+    "source": "https://www.arista.com/en/um-eos/eos-is-is",
+    "assumption": "The absolute label is inside the declared IS-IS block. A valid domain-wide allocation still requires other routers.",
+    "native": "mpls label range isis-sr 900000 65536\ninterface Loopback11\n   ip address 192.0.2.11/32\n   node-segment ipv4 label 900011\n"
+  },
+  {
+    "id": "eos-core-dual-family-sid",
+    "feature": "isis-sr-mpls",
+    "source": "https://www.arista.com/en/um-eos/eos-is-is",
+    "assumption": "Independent IPv4 and IPv6 indices and dispositions. The local policy preserves both without implying dual-stack advertisement.",
+    "native": "mpls label range isis-sr 900000 65536\ninterface Loopback12\n   ip address 192.0.2.12/32\n   ipv6 address 2001:db8::12/128\n   node-segment ipv4 index 12 no-php\n   node-segment ipv6 index 13 explicit-null\n"
+  },
+  {
+    "id": "eos-core-repair-levels",
+    "feature": "isis-ti-lfa",
+    "source": "https://www.arista.com/en/um-eos/eos-is-is",
+    "assumption": "Exercise per-level IPv4 repairs. Check eligible paths, topology and hardware support separately.",
+    "native": "ip routing\nmpls ip\nrouter isis SPINE\n   net 49.0001.1920.0000.0011.00\n   address-family ipv4 unicast\n      fast-reroute ti-lfa mode link-protection level-1\n      fast-reroute ti-lfa mode node-protection level-2\n   segment-routing mpls\n      no shutdown\n"
+  },
+  {
+    "id": "eos-core-interface-opt-out",
+    "feature": "isis-ti-lfa",
+    "source": "https://www.arista.com/en/um-eos/eos-is-is",
+    "assumption": "Explicit per-link opt-out. A missing global process remains a review item.",
+    "native": "interface Ethernet4\n   no switchport\n   isis fast-reroute ti-lfa mode disabled\n"
+  },
+  {
+    "id": "eos-core-dual-stack-repair",
+    "feature": "isis-ti-lfa",
+    "source": "https://www.arista.com/en/um-eos/eos-is-is",
+    "assumption": "Model two family-specific preferences. Confirm IPv6 protection on the target release and check repair paths.",
+    "native": "ip routing\nmpls ip\nrouter isis SPINE\n   net 49.0001.1920.0000.0011.00\n   address-family ipv4 unicast\n      fast-reroute ti-lfa mode link-protection\n   address-family ipv6 unicast\n      fast-reroute ti-lfa mode node-protection\n   segment-routing mpls\n      no shutdown\n"
+  },
+  {
+    "id": "eos-core-ipv6-disabled",
+    "feature": "srv6",
+    "source": "https://www.arista.com/en/um-eos/eos-segment-routing-over-ipv6-srv6",
+    "assumption": "Documented administrative disablement in the default VRF. Confirm inactive state and hardware support separately.",
+    "native": "router srv6\n   vrf default\n      disabled\n"
+  },
+  {
+    "id": "eos-core-rsvp-explicit",
+    "feature": "rsvp-te",
+    "source": "https://www.arista.com/en/um-eos/eos-rsvp-te-overview",
+    "assumption": "Explicit global RSVP activation and forwarding prerequisite. No individual tunnels, interfaces or reservation state asserted.",
+    "native": "ip routing\nmpls ip\nmpls rsvp\n   no shutdown\n"
+  },
+  {
+    "id": "eos-core-srte-v6-peer",
+    "feature": "sr-te",
+    "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
+    "assumption": "IPv6 endpoints with BGP transport on an IPv4 neighbor. Verify family negotiation and actual distribution separately.",
+    "native": "router bgp 64512\n   neighbor 192.0.2.45 remote-as 64514\n   address-family ipv6 sr-te\n      neighbor 192.0.2.45 activate\n"
+  },
+  {
+    "id": "eos-core-srte-multipath",
+    "feature": "sr-te",
+    "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
+    "assumption": "Exercise multiple stacks and a second preference. Validate BSID ownership, path selection and hardware depth separately.",
+    "native": "router traffic-engineering\n   segment-routing\n      policy endpoint 192.0.2.20 color 100\n         binding-sid 16020\n         path-group preference 100\n            segment-list label-stack 16001 16021\n            segment-list label-stack 16003 16002 weight 3\n         path-group preference 90\n            segment-list label-stack 16004 16021\n"
+  },
+  {
+    "id": "eos-core-srte-repeat-label",
+    "feature": "sr-te",
+    "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
+    "assumption": "A repeated label at distinct stack depths must not be collapsed. Verify label meaning and loop freedom at all hops before any use.",
+    "native": "router traffic-engineering\n   segment-routing\n      policy endpoint 192.0.2.20 color 100\n         binding-sid 16020\n         path-group preference 100\n            segment-list label-stack 16001 16002 16001\n"
   }
 ]

@@ -1,0 +1,28 @@
+{
+  "profile": "iosxe",
+  "image": "Catalyst 8000V 17.18.05",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "platform": "QEMU TCG, 1 vCPU, isolated Ethernet",
+  "plan_sha256": "81c95069aefce7e2aac1fb91094ddb35af5c23c1dfeab5a0788db50f7e729699",
+  "attempts": [
+    {
+      "trial": 1,
+      "phase": "boot",
+      "outcome": "Repeated enable prompt",
+      "configuration_sent": false
+    },
+    {
+      "trial": 2,
+      "phase": "scoped running configuration",
+      "counts": {
+        "matched": 8,
+        "rejected": 11
+      },
+      "results_sha256": "f087413f5e2fc59e97199219d733cc6828649d1f2b89eb3c9c411560f27f36c6"
+    }
+  ],
+  "readback": "Exact selected statements in plan order, grouped by parent",
+  "peer_established": false,
+  "forwarding_tested": false,
+  "failover_tested": false
+}

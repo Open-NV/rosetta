@@ -255,3 +255,27 @@ python3 lab/c8000v/replay_ipsec.py --status "$ROSETTA_CACHE_DIR/captures/c8000v-
 
 A valid status file can describe a rejection. Only a complete status plus
 the separately verified readback constitutes a successful configuration trial.
+
+## Traffic engineering on autonomous IOS XE
+
+The [probe plan](te.psv) records the command ID, parent mode and exact text
+for each of 19 commands. Each runs in a fresh configuration context in the
+same disposable guest. Earlier commands remain active. The probe checks
+Ethernet and loopback addressing, MPLS traffic engineering, RSVP bandwidth,
+OSPF repairs, two TE tunnels and SR-MPLS activation.
+
+Use a fresh private cache and the locally licensed image described above.
+
+```sh
+export ROSETTA_CACHE_DIR="$(mktemp -d)"
+bash lab/c8000v/run.sh build && bash lab/c8000v/run.sh te
+python3 lab/c8000v/replay_te.py "$ROSETTA_CACHE_DIR/captures/c8000v-te.psv"
+```
+
+The [replay tool](replay_te.py) checks the plan digest and requires one result
+per ID in order. Each row holds an observed CLI status and a flag for an
+exact scoped match in the running configuration. Commands with an accepted
+prompt but no exact readback can reflect normalization, omissions or defaults.
+A reconstructed excerpt groups matches by parent in plan order. The runner
+never publishes the complete startup or running configuration. No peer, path
+computation, reservation, fast reroute or packet forwarding is tested.

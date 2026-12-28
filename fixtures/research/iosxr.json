@@ -562,8 +562,8 @@
   {
     "id": "iosxr-sr-policy-binding-sid",
     "feature": "sr-policy-and-pcep",
-    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/79x/b-segment-routing-cg-cisco8000-79x.pdf#page=127",
-    "assumption": "IOS XR 8000 7.9.x. Static MPLS binding SID for synthetic policy. Requires a valid SR policy and unused SID in the configured label space. Validate label ownership and collision controls.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/79x/b-segment-routing-cg-cisco8000-79x.pdf#page=155",
+    "assumption": "IOS XR 8000 7.9.x explicit MPLS binding SID on an SR-TE policy. The example allocates the SID from the SRLB. Verify SRLB ownership, policy state and platform support before use.",
     "native": "segment-routing\n traffic-eng\n  policy LAB-POLICY-103\n   binding-sid mpls 16003\n   color 103 end-point ipv4 192.0.2.5\n   candidate-paths\n    preference 100\n     dynamic\n    !\n   !\n  !\n !\n!\n"
   },
   {
@@ -1860,5 +1860,229 @@
     "native": "interface HundredGigE0/0/0/1.100 l2transport\n encapsulation dot1q 100 exact\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group CAMPUS\n  bridge-domain LAB-FDB\n   interface HundredGigE0/0/0/1.100\n   vfi LAB-VFI\n    neighbor 192.0.2.2 pw-id 100\n     static-mac-address 0200.0000.0003\n   neighbor 192.0.2.3 pw-id 101\n    static-mac-address 0200.0000.0004\n",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/lxvpn/command/reference/b-lxvpn-cr-asr9000/multipoint-layer-2-services-commands.html",
     "assumption": "ASR 9000 documents static individual MAC entries within VFI and bridge-domain pseudowire neighbor submodes. Remote MPLS pseudowires need independent peer and transport provisioning and device validation."
+  },
+  {
+    "id": "iosxr-sr-global-block-default",
+    "feature": "segment-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/25xx/configuration/guide/b-segment-routing-cg-cisco8000-25xx/configuring-sr-global-block-and-sr-local-block.html",
+    "assumption": "Synthetic SRGB. Deploy consistently across the SR-MPLS domain and verify platform label resources.",
+    "native": "segment-routing global-block 16000 23999\n"
+  },
+  {
+    "id": "iosxr-sr-global-block-high-range",
+    "feature": "segment-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/25xx/configuration/guide/b-segment-routing-cg-cisco8000-25xx/configuring-sr-global-block-and-sr-local-block.html",
+    "assumption": "Illustrative alternate SRGB bounds. All nodes and label consumers must agree.",
+    "native": "segment-routing global-block 20000 23999\n"
+  },
+  {
+    "id": "iosxr-sr-isis-ipv4",
+    "feature": "segment-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/25xx/configuration/guide/b-segment-routing-cg-cisco8000-25xx/configuring-segment-routing-for-is-is-protocol.html",
+    "assumption": "Requires wide metrics, MPLS forwarding support and an enabled IS-IS IPv4 unicast topology.",
+    "native": "router isis CORE\n net 49.0001.0000.0000.0001.00\n address-family ipv4 unicast\n  segment-routing mpls\n"
+  },
+  {
+    "id": "iosxr-sr-isis-ipv6",
+    "feature": "segment-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/25xx/configuration/guide/b-segment-routing-cg-cisco8000-25xx/configuring-segment-routing-for-is-is-protocol.html",
+    "assumption": "IPv4 and IPv6 address families are enabled because the shared XR profile requires IPv4 IS-IS. IPv6 SR-MPLS activation is the additional behavior here.",
+    "native": "router isis CORE6\n net 49.0001.0000.0000.0006.00\n address-family ipv4 unicast\n  segment-routing mpls\n address-family ipv6 unicast\n  segment-routing mpls\n"
+  },
+  {
+    "id": "iosxr-sr-isis-dual-stack",
+    "feature": "segment-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/25xx/configuration/guide/b-segment-routing-cg-cisco8000-25xx/configuring-segment-routing-for-is-is-protocol.html",
+    "assumption": "Both address families use one IS-IS instance. Surrounding topology and wide metric configuration are prerequisites.",
+    "native": "router isis FABRIC\n net 49.0001.0000.0000.0001.00\n address-family ipv4 unicast\n  segment-routing mpls\n address-family ipv6 unicast\n  segment-routing mpls\n"
+  },
+  {
+    "id": "iosxr-srv6-locator-core",
+    "feature": "segment-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/SRv6/srv6-config-guide-cisco8000/enable-traffic-steering-with-srv6-locators/configure-srv6-locators.html",
+    "assumption": "Synthetic /48 locator. SID allocation, underlay advertisement and hardware support require separate release-specific configuration and review.",
+    "native": "segment-routing srv6\n locators\n  locator CORE\n   prefix 2001:db8:100::/48\n"
+  },
+  {
+    "id": "iosxr-srv6-locator-edge",
+    "feature": "segment-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/SRv6/srv6-config-guide-cisco8000/enable-traffic-steering-with-srv6-locators/configure-srv6-locators.html",
+    "assumption": "Separate synthetic locator. Verify locator length and micro-segment behavior against the selected forwarding architecture.",
+    "native": "segment-routing srv6\n locators\n  locator EDGE\n   prefix 2001:db8:200::/48\n"
+  },
+  {
+    "id": "iosxr-srte-explicit-two-segment",
+    "feature": "segment-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/711x/configuration/guide/b-segment-routing-cg-cisco8000-711x.pdf#page=139",
+    "assumption": "Uses an ordered named MPLS label segment list. Verify labels against the SRGB and domain, then qualify policy steering and hardware support.",
+    "native": "segment-routing\n traffic-eng\n  segment-list SRTE_EXPLICIT_TWO_SEGMEN\n   index 10 mpls label 16024\n   index 20 mpls label 16025\n  policy PE1-PE3\n   color 101 end-point ipv4 192.0.2.3\n   candidate-paths\n    preference 100\n     explicit segment-list SRTE_EXPLICIT_TWO_SEGMEN\n"
+  },
+  {
+    "id": "iosxr-srte-explicit-v6-endpoint",
+    "feature": "segment-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/segment-routing/26xx/b-segment-routing-cg-26xx-ncs560/configure-sr-te-policies.html",
+    "assumption": "Uses an ordered named MPLS label segment list. Verify labels against the SRGB and domain, then qualify policy steering and hardware support.",
+    "native": "segment-routing\n traffic-eng\n  segment-list SRTE_EXPLICIT_V6_ENDPOIN\n   index 10 mpls label 16026\n   index 20 mpls label 16027\n  policy V6-EDGE\n   color 202 end-point ipv6 2001:db8:ff::2\n   candidate-paths\n    preference 200\n     explicit segment-list SRTE_EXPLICIT_V6_ENDPOIN\n"
+  },
+  {
+    "id": "iosxr-srte-dynamic-primary",
+    "feature": "segment-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/segment-routing/26xx/b-segment-routing-cg-26xx-ncs560/configure-sr-te-policies.html",
+    "assumption": "Dynamic candidate path requests PCEP. A configured/reachable PCE, matching policy capability and populated topology database are external prerequisites. Verify negotiation and installed path on the target release.",
+    "native": "segment-routing\n traffic-eng\n  policy DYNAMIC-CORE\n   color 301 end-point ipv4 192.0.2.30\n   candidate-paths\n    preference 100\n     dynamic\n      pcep\n"
+  },
+  {
+    "id": "iosxr-srte-dynamic-backup-policy",
+    "feature": "segment-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/711x/configuration/guide/b-segment-routing-cg-cisco8000-711x.pdf#page=139",
+    "assumption": "Dynamic candidate path requests PCEP. A configured/reachable PCE, matching policy capability and populated topology database are external prerequisites. Verify negotiation and installed path on the target release.",
+    "native": "segment-routing\n traffic-eng\n  policy BACKUP-CORE\n   color 302 end-point ipv4 198.51.100.30\n   candidate-paths\n    preference 20\n     dynamic\n      pcep\n"
+  },
+  {
+    "id": "iosxr-srte-ipv6-endpoint-mpls-explicit",
+    "feature": "segment-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/segment-routing/26xx/b-segment-routing-cg-26xx-ncs560/configure-sr-te-policies.html",
+    "assumption": "IPv6-endpoint SR-TE policy using an MPLS explicit label list. It does not configure SRv6 behaviors or locator-based SIDs. Verify policy and dataplane support.",
+    "native": "segment-routing\n traffic-eng\n  segment-list SRV6_TE_POLICY_EXPLICIT\n   index 10 mpls label 16032\n   index 20 mpls label 16033\n  policy SRV6-EDGE\n   color 450 end-point ipv6 2001:db8:ff::2\n   candidate-paths\n    preference 150\n     explicit segment-list SRV6_TE_POLICY_EXPLICIT\n"
+  },
+  {
+    "id": "iosxr-srte-binding-sid-explicit-path",
+    "feature": "sr-policy-and-pcep",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/79x/b-segment-routing-cg-cisco8000-79x.pdf#page=155",
+    "assumption": "IOS XR 8000 7.9.x explicit MPLS binding SID on a policy with an explicit label path. Confirm SID allocation from the local SRLB and path reachability.",
+    "native": "segment-routing\n traffic-eng\n  segment-list STITCH-A\n   index 10 mpls label 16003\n  policy STITCH-A\n   binding-sid mpls 15003\n   color 410 end-point ipv4 192.0.2.10\n   candidate-paths\n    preference 100\n     explicit segment-list STITCH-A\n"
+  },
+  {
+    "id": "iosxr-srte-binding-sid-dynamic-pcep",
+    "feature": "sr-policy-and-pcep",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/79x/b-segment-routing-cg-cisco8000-79x.pdf#page=155",
+    "assumption": "IOS XR 8000 7.9.x MPLS binding SID on a dynamic PCEP candidate. Confirm the SID is in the local SRLB and PCC/PCE operation is healthy.",
+    "native": "segment-routing\n traffic-eng\n  policy STITCH-B\n   binding-sid mpls 15004\n   color 411 end-point ipv6 2001:db8:411::1\n   candidate-paths\n    preference 200\n     dynamic\n      pcep\n"
+  },
+  {
+    "id": "iosxr-srte-binding-sid-stitch-label",
+    "feature": "sr-policy-and-pcep",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/79x/b-segment-routing-cg-cisco8000-79x.pdf#page=155",
+    "assumption": "IOS XR 8000 7.9.x policy stitching uses a remote policy binding SID as an MPLS segment in an explicit path. The local policy has its own binding SID. Confirm both policies and label reachability.",
+    "native": "segment-routing\n traffic-eng\n  segment-list STITCH-C\n   index 10 mpls label 15003\n   index 20 mpls label 16010\n  policy STITCH-C\n   binding-sid mpls 15005\n   color 412 end-point ipv4 198.51.100.10\n   candidate-paths\n    preference 100\n     explicit segment-list STITCH-C\n"
+  },
+  {
+    "id": "iosxr-link-state-two-collectors",
+    "feature": "link-state",
+    "native": "router bgp 64512\n neighbor 10.0.0.70\n  remote-as 64513\n  address-family link-state link-state\n neighbor 10.0.0.71\n  remote-as 64512\n  address-family link-state link-state\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-bgp-link-state-mechanisms-and-update-groups/bgp-link-state.html",
+    "assumption": "External and internal controller peer examples. Confirm domain and policy requirements."
+  },
+  {
+    "id": "iosxr-link-state-internal",
+    "feature": "link-state",
+    "native": "router bgp 65001\n neighbor 10.0.0.71\n  remote-as 65001\n  address-family link-state link-state\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-bgp-link-state-mechanisms-and-update-groups/bgp-link-state.html",
+    "assumption": "Internal topology peer with matching AS numbers. Verify reachability and exchange."
+  },
+  {
+    "id": "iosxr-link-state-unicast-mixed",
+    "feature": "link-state",
+    "native": "router bgp 64520\n neighbor 10.0.0.8\n  remote-as 64520\n  address-family ipv4 unicast\n  address-family link-state link-state\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-bgp-link-state-mechanisms-and-update-groups/bgp-link-state.html",
+    "assumption": "An existing unicast peer gains a second family. Verify filters independently."
+  },
+  {
+    "id": "iosxr-link-state-four-byte-as",
+    "feature": "link-state",
+    "native": "router bgp 4200000040\n neighbor 10.0.0.10\n  remote-as 4200000041\n  address-family link-state link-state\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-bgp-link-state-mechanisms-and-update-groups/bgp-link-state.html",
+    "assumption": "Two private four-byte AS numbers. Review domain distinguisher and collector capability separately."
+  },
+  {
+    "id": "iosxr-link-state-unrelated-peer",
+    "feature": "link-state",
+    "native": "router bgp 64540\n neighbor 10.0.0.4\n  remote-as 64540\n  address-family link-state link-state\n neighbor 10.0.0.5\n  remote-as 64541\n  address-family ipv4 unicast\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-bgp-link-state-mechanisms-and-update-groups/bgp-link-state.html",
+    "assumption": "Only the internal neighbor is intended to participate in topology exchange."
+  },
+  {
+    "id": "iosxr-rsvp-core-a",
+    "feature": "rsvp-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/mpls/26xx/configuration/mpls/b-mpls-cg-cisco8000-26xx/implementing-RSVP-MPLS-TE.pdf",
+    "assumption": "Synthetic Ethernet interface and Mbps reservation. Confirm interface capacity, RSVP neighbor state and coordinated reservable-bandwidth policy on every hop.",
+    "native": "rsvp\n interface TenGigE0/0/0/1\n  bandwidth 10000 mbps 2000 mbps sub-pool 1000 mbps\n"
+  },
+  {
+    "id": "iosxr-rsvp-core-b",
+    "feature": "rsvp-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/mpls/26xx/configuration/mpls/b-mpls-cg-cisco8000-26xx/implementing-RSVP-MPLS-TE.pdf",
+    "assumption": "Synthetic Ethernet interface and Mbps reservation. Confirm interface capacity, RSVP neighbor state and coordinated reservable-bandwidth policy on every hop.",
+    "native": "rsvp\n interface HundredGigE0/0/0/0\n  bandwidth 100000 mbps 10000 mbps sub-pool 5000 mbps\n"
+  },
+  {
+    "id": "iosxr-rsvp-edge-a",
+    "feature": "rsvp-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/mpls/26xx/configuration/mpls/b-mpls-cg-cisco8000-26xx/implementing-RSVP-MPLS-TE.pdf",
+    "assumption": "Synthetic Ethernet interface and Mbps reservation. Confirm interface capacity, RSVP neighbor state and coordinated reservable-bandwidth policy on every hop.",
+    "native": "rsvp\n interface TenGigE0/0/0/2\n  bandwidth 10000 mbps 1000 mbps sub-pool 500 mbps\n"
+  },
+  {
+    "id": "iosxr-mpls-te-link-enable",
+    "feature": "rsvp-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/25xx/mpls/configuration/guide/b-mpls-cg-asr9000-25xx/implementing-mpls-te.html",
+    "assumption": "Enables MPLS-TE on a synthetic Ethernet core link. RSVP must also be configured on that link and the IGP must advertise TE attributes.",
+    "native": "mpls traffic-eng\n interface TenGigE0/0/0/1\n"
+  },
+  {
+    "id": "iosxr-mpls-te-numbered-tunnel-dynamic-source",
+    "feature": "rsvp-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/25xx/mpls/configuration/guide/b-mpls-cg-asr9000-25xx/implementing-mpls-te.html",
+    "assumption": "Locally defined unnumbered source and dynamic TE option. Check reachability, label path and head-end resources.",
+    "native": "interface Loopback0\n ipv4 address 192.0.2.1 255.255.255.255\n!\ninterface tunnel-te 101\n ipv4 unnumbered Loopback0\n destination 192.0.2.2\n path-option 1 dynamic\n"
+  },
+  {
+    "id": "iosxr-rsvp-numbered-fallback",
+    "feature": "rsvp-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/25xx/mpls/configuration/guide/b-mpls-cg-asr9000-25xx/implementing-mpls-te.html",
+    "assumption": "Two dynamic path options with lower preference value preferred. Verify path selection and whether the candidate topology has usable alternatives. Source Loopback0 is intentionally external to this fragment. Closed-world device review should report the unresolved unnumbered-source reference.",
+    "native": "interface tunnel-te 102\n ipv4 unnumbered Loopback0\n destination 192.0.2.3\n path-option 1 dynamic\n path-option 20 dynamic\n"
+  },
+  {
+    "id": "iosxr-rsvp-named-dynamic",
+    "feature": "rsvp-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/25xx/mpls/configuration/guide/b-mpls-cg-asr9000-25xx/implementing-mpls-te.html",
+    "assumption": "Named tunnel with a dynamic named path option. Tunnel name and destination are synthetic. Confirm supported release and destination reachability.",
+    "native": "mpls traffic-eng\n named-tunnels\n  tunnel-te LAB-TO-PE2\n   destination 192.0.2.20\n   path-option BEST\n    preference 10\n    computation dynamic\n"
+  },
+  {
+    "id": "iosxr-rsvp-named-backup-dynamic",
+    "feature": "rsvp-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/25xx/mpls/configuration/guide/b-mpls-cg-asr9000-25xx/implementing-mpls-te.html",
+    "assumption": "Named tunnel has preferred and fallback dynamic path options. Lower preference number wins. Confirm the intended fallback and policy.",
+    "native": "mpls traffic-eng\n named-tunnels\n  tunnel-te LAB-TO-PE3\n   destination 192.0.2.30\n   path-option PRIMARY\n    preference 10\n    computation dynamic\n   path-option BACKUP\n    preference 20\n    computation dynamic\n"
+  },
+  {
+    "id": "iosxr-ospf-lfa-area0-router-id",
+    "feature": "igp-fast-reroute",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/78x/b-routing-cg-cisco8000-78x.pdf#page=196",
+    "assumption": "Mixed OSPF process/router-id and per-link LFA example. Synthetic process and area. Verify LFA alternate coverage against the real topology.",
+    "native": "router ospf LAB-OSPF\n router-id 192.0.2.11\n area 0\n  interface TenGigE0/0/0/11\n   fast-reroute per-link enable\n"
+  },
+  {
+    "id": "iosxr-ospf-lfa-area10-b",
+    "feature": "igp-fast-reroute",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/78x/b-routing-cg-cisco8000-78x.pdf#page=196",
+    "assumption": "Synthetic OSPF area/interface. Per-link LFA only protects links for which a valid alternate is computed. Verify coverage and BFD behavior for the platform and topology.",
+    "native": "router ospf EDGE-OSPF\n area 10\n  interface HundredGigE0/0/0/2\n   fast-reroute per-link enable\n"
+  },
+  {
+    "id": "iosxr-ospf-lfa-multiple-links",
+    "feature": "igp-fast-reroute",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/78x/b-routing-cg-cisco8000-78x.pdf#page=196",
+    "assumption": "Enables per-link LFA on two synthetic Ethernet interfaces in one OSPF area. Compute and inspect alternates for each protected link.",
+    "native": "router ospf CORE\n area 20\n  interface TenGigE0/0/0/4\n   fast-reroute per-link enable\n  interface TenGigE0/0/0/5\n   fast-reroute per-link enable\n"
+  },
+  {
+    "id": "iosxr-ospf-lfa-second-process",
+    "feature": "igp-fast-reroute",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/78x/b-routing-cg-cisco8000-78x.pdf#page=196",
+    "assumption": "Synthetic OSPF area/interface. Per-link LFA only protects links for which a valid alternate is computed. Verify coverage and BFD behavior for the platform and topology.",
+    "native": "router ospf BACKBONE\n area 100\n  interface TenGigE0/0/0/6\n   fast-reroute per-link enable\n"
   }
 ]

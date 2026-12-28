@@ -9,6 +9,7 @@ PROFILES = {"sonic"}
 # Each tuple identifies a singleton CONFIG_DB row and its model container.
 _ROWS = {
     ("MGMT_VRF_CONFIG", "vrf_global"): "management-vrf",
+    ("PASSW_HARDENING", "POLICIES"): "password-hardening",
     ("SSH_SERVER", "POLICIES"): "ssh",
     ("GNMI", "gnmi"): "gnmi",
     ("GNMI", "certs"): "gnmi-certificates",
@@ -30,6 +31,18 @@ _GRPC = {
 _CERTIFICATES = {"ca-crt": "path", "server-crt": "path", "server-key": "path"}
 _FIELDS = {
     "management-vrf": {"enabled": bool},
+    "password-hardening": {
+        "state": {"enabled", "disabled"},
+        "expiration": (-1, 365),
+        "expiration-warning": (-1, 30),
+        "history-count": (1, 100),
+        "minimum-length": (1, 32),
+        "reject-username-password-match": bool,
+        "lowercase-required": bool,
+        "uppercase-required": bool,
+        "digits-required": bool,
+        "special-required": bool,
+    },
     "ssh": {
         "authentication-retries": (1, 100),
         "login-timeout": (1, 600),
@@ -47,7 +60,7 @@ _FIELDS = {
     "rest-certificates": _CERTIFICATES,
 }
 _PATH = re.compile(r"(?:/[A-Za-z0-9_-]+)+\.(?:cer|crt|pem|key)")
-_NUM = re.compile(r"(?:0|[1-9][0-9]{0,9})")
+_NUM = re.compile(r"(?:-1|0|[1-9][0-9]{0,9})")
 
 
 def _require(condition):
@@ -56,7 +69,18 @@ def _require(condition):
 
 
 def _field(key):
-    return "mgmtVrfEnabled" if key == "enabled" else key.replace("-", "_")
+    if key == "enabled":
+        return "mgmtVrfEnabled"
+    return {
+        "expiration-warning": "expiration_warning",
+        "history-count": "history_cnt",
+        "minimum-length": "len_min",
+        "reject-username-password-match": "reject_user_passw_match",
+        "lowercase-required": "lower_class",
+        "uppercase-required": "upper_class",
+        "digits-required": "digits_class",
+        "special-required": "special_class",
+    }.get(key, key.replace("-", "_"))
 
 
 def _number(raw):
@@ -145,6 +169,8 @@ def issues(data):
                 result.add("sonic-certificate-extension-schema-review-required")
     if data.get("ssh", {}).get("permit-root-login") == "yes":
         result.add("sonic-ssh-root-access-review-required")
+    if data.get("password-hardening"):
+        result.add("sonic-password-hardening-enforcement-unverified")
     return result
 
 

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "segment-isis-srgb-prefix-index",
+    "feature": "IS-IS",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/stable-10.3/isisd.html#segment-routing",
+    "assumption": "FRR stable 10.3 documents experimental IS-IS SR-MPLS; Ethernet0 and loopback prefix are synthetic. Parser acceptance does not establish daemon enablement, label programming, or SONiC integration.",
+    "native": "interface Ethernet0\n ip router isis LAB\n isis network point-to-point\n!\nrouter isis LAB\n net 49.0001.0000.0000.0001.00\n is-type level-2-only\n segment-routing on\n segment-routing global-block 16000 23999\n segment-routing prefix 192.0.2.1/32 index 101\n!\n"
+  },
+  {
+    "id": "segment-isis-srgb-local-block-msd",
+    "feature": "IS-IS",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/stable-10.3/isisd.html#segment-routing",
+    "assumption": "FRR stable 10.3 documents optional local-block and node-msd syntax. Values are synthetic; actual MPLS stack-depth support depends on dataplane and hardware.",
+    "native": "interface Ethernet0\n ip router isis LAB\n!\nrouter isis LAB\n net 49.0001.0000.0000.0002.00\n segment-routing on\n segment-routing global-block 16000 23999 local-block 15000 15999\n segment-routing node-msd 8\n!\n"
+  },
+  {
+    "id": "segment-isis-ipv6-prefix-sid",
+    "feature": "IS-IS",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/stable-10.3/isisd.html#segment-routing",
+    "assumption": "FRR stable 10.3 documents IPv6 prefix SID syntax in the SR-MPLS section. This tests parser syntax only and does not assert deployed support.",
+    "native": "interface Ethernet0\n ipv6 router isis LAB6\n!\nrouter isis LAB6\n net 49.0001.0000.0000.0003.00\n segment-routing on\n segment-routing prefix 2001:db8:100::1/128 index 102 explicit-null\n!\n"
+  },
+  {
+    "id": "segment-isis-absolute-label-prefix-sid",
+    "feature": "IS-IS",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/stable-10.3/isisd.html#segment-routing",
+    "assumption": "FRR stable 10.3 allows absolute labels or indexes for prefix SIDs. Label and prefix are synthetic and are not validated against a network-wide SRGB plan.",
+    "native": "interface Ethernet0\n ip router isis LAB\n!\nrouter isis LAB\n net 49.0001.0000.0000.0004.00\n segment-routing on\n segment-routing prefix 192.0.2.4/32 absolute 16004 no-php-flag\n!\n"
+  },
+  {
+    "id": "segment-isis-invalid-child-control",
+    "feature": "IS-IS",
+    "expect_syntax": false,
+    "source": "https://docs.frrouting.org/en/stable-10.3/isisd.html#segment-routing",
+    "assumption": "Deliberate unknown FRR subcommand verifies the parser rejects an unsupported child. No operational state is touched.",
+    "native": "router isis LAB\n net 49.0001.0000.0000.0005.00\n segment-routing rosetta-invalid\n!\n"
+  },
+  {
+    "id": "segment-isis-invalid-prefix-option-control",
+    "feature": "IS-IS",
+    "expect_syntax": false,
+    "source": "https://docs.frrouting.org/en/stable-10.3/isisd.html#segment-routing",
+    "assumption": "Deliberate unknown FRR subcommand verifies a negative syntax result; parser result does not test FRR runtime behavior.",
+    "native": "router isis LAB\n net 49.0001.0000.0000.0006.00\n segment-routing prefix 192.0.2.6/32 index 106 rosetta-invalid\n!\n"
+  }
+]

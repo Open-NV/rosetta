@@ -1,0 +1,654 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-segment-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "enable-routing",
+      "expected_readback": [
+        "ip routing"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip routing",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ip routing"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "enable-mpls",
+      "expected_readback": [
+        "mpls ip"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "mpls ip",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "mpls ip"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "isis-sr",
+      "expected_readback": [
+        "router isis EOS-ISIS-LAB",
+        "   segment-routing mpls",
+        "      no shutdown"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router isis EOS-ISIS-LAB",
+          "mode": "isis",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "segment-routing mpls",
+          "mode": "isis-sr",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "no shutdown",
+          "mode": "isis-sr",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router isis EOS-ISIS-LAB",
+        "   segment-routing mpls",
+        "      no shutdown"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "isis-prefix",
+      "expected_readback": [
+        "router isis EOS-ISIS-LAB",
+        "   segment-routing mpls",
+        "      prefix-segment 192.0.2.0/24 index 50"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router isis EOS-ISIS-LAB",
+          "mode": "isis",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "segment-routing mpls",
+          "mode": "isis-sr",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "prefix-segment 192.0.2.0/24 index 50",
+          "mode": "isis-sr",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router isis EOS-ISIS-LAB",
+        "   segment-routing mpls",
+        "      prefix-segment 192.0.2.0/24 index 50"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "loopback-sid",
+      "expected_readback": [
+        "interface Loopback77",
+        "   ip address 192.0.2.77/32",
+        "   node-segment ipv4 index 77 explicit-null"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Loopback77",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ip address 192.0.2.77/32",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "node-segment ipv4 index 77 explicit-null",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Loopback77",
+        "   ip address 192.0.2.77/32",
+        "   node-segment ipv4 index 77 explicit-null"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "isis-repair",
+      "expected_readback": [
+        "router isis EOS-ISIS-LAB",
+        "   address-family ipv4 unicast",
+        "      fast-reroute ti-lfa mode link-protection"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router isis EOS-ISIS-LAB",
+          "mode": "isis",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "address-family ipv4 unicast",
+          "mode": "ti-lfa",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "fast-reroute ti-lfa mode link-protection",
+          "mode": "ti-lfa",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router isis EOS-ISIS-LAB",
+        "   address-family ipv4 unicast",
+        "      fast-reroute ti-lfa mode link-protection"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "isis-interface",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   isis fast-reroute ti-lfa mode node-protection level-2"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "no switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "isis fast-reroute ti-lfa mode node-protection level-2",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   isis fast-reroute ti-lfa mode node-protection level-2"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "rsvp",
+      "expected_readback": [
+        "mpls rsvp",
+        "   no shutdown"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "mpls rsvp",
+          "mode": "rsvp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "no shutdown",
+          "mode": "rsvp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "mpls rsvp",
+        "   no shutdown"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "srv6-default",
+      "expected_readback": [
+        "router srv6",
+        "   vrf default",
+        "      local address 2001:db8:ffff::1"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router srv6",
+          "mode": "srv6",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "vrf default",
+          "mode": "srv6-vrf",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "local address 2001:db8:ffff::1",
+          "mode": "srv6-vrf",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router srv6",
+        "   vrf default",
+        "      local address 2001:db8:ffff::1"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "policy",
+      "expected_readback": [
+        "router traffic-engineering",
+        "   segment-routing",
+        "      policy endpoint 192.0.2.20 color 100",
+        "         binding-sid 16020",
+        "         path-group preference 100",
+        "            segment-list label-stack 16001 16021"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router traffic-engineering",
+          "mode": "te",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "segment-routing",
+          "mode": "te-sr",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "policy endpoint 192.0.2.20 color 100",
+          "mode": "te-policy",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "binding-sid 16020",
+          "mode": "te-policy",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "path-group preference 100",
+          "mode": "te-path",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "segment-list label-stack 16001 16021",
+          "mode": "te-path",
+          "status": "unexpected_prompt",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "unexpected_prompt",
+      "readback": [
+        "router traffic-engineering",
+        "   segment-routing",
+        "      policy endpoint 192.0.2.20 color 100",
+        "         binding-sid 16020",
+        "         path-group preference 100",
+        "            segment-list label-stack 16001 16021"
+      ],
+      "missing": [],
+      "failed_command_index": 6,
+      "failed_command": "segment-list label-stack 16001 16021",
+      "failure_category": "unexpected_prompt",
+      "status": "prompt_mismatch"
+    },
+    {
+      "id": "link-state",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.44 remote-as 64513",
+        "   address-family link-state",
+        "      neighbor 192.0.2.44 activate"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 192.0.2.44 remote-as 64513",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "address-family link-state",
+          "mode": "af-link",
+          "status": "unexpected_prompt",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "neighbor 192.0.2.44 activate",
+          "mode": "af-link",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "unexpected_prompt",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.44 remote-as 64513"
+      ],
+      "missing": [
+        "   address-family link-state",
+        "      neighbor 192.0.2.44 activate"
+      ],
+      "failed_command_index": 3,
+      "failed_command": "address-family link-state",
+      "failure_category": "unexpected_prompt",
+      "status": "prompt_mismatch"
+    },
+    {
+      "id": "bgp-srte",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.45 remote-as 64514",
+        "   address-family ipv4 sr-te",
+        "      neighbor 192.0.2.45 activate"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 192.0.2.45 remote-as 64514",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "address-family ipv4 sr-te",
+          "mode": "af-srte",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "neighbor 192.0.2.45 activate",
+          "mode": "af-srte",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.45 remote-as 64514",
+        "   address-family ipv4 sr-te",
+        "      neighbor 192.0.2.45 activate"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-28T12:20:36.696902+00:00"
+}

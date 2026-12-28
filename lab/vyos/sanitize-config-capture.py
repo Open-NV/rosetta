@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import shlex
@@ -41,6 +42,15 @@ PHASES: dict[str, dict[str, Any]] = {
         "start": "ROSETTA_BGPCONTROLS_READBACK_START",
         "end": "ROSETTA_BGPCONTROLS_READBACK_END",
         "count": 15,
+    },
+    "segment": {
+        "candidate": "segment.set",
+        "raw": "segment.raw.txt",
+        "fixture": None,
+        "start": "ROSETTA_SEGMENT_READBACK_START",
+        "end": "ROSETTA_SEGMENT_READBACK_END",
+        "count": 7,
+        "strict_prefixes": ("set protocols ", "set interfaces ethernet eth0 "),
     },
     "igp": {
         "candidate": "igp.set",
@@ -330,6 +340,7 @@ def main() -> int:
     # unchanged defaults from a bounded initial readback. Never export a MAC.
     boot_defaults = set()
     if phase in {
+        "segment",
         "igp",
         "multicast",
         "discovery",
@@ -360,7 +371,8 @@ def main() -> int:
                 return 1
             allowed_boot_ports = {"eth0", "eth1"} if phase == "access" else {"eth0"}
             if (
-                phase in {"access", "pbr", "fabric", "edge-services", "mgmt", *EDGE_PHASES}
+                phase
+                in {"segment", "access", "pbr", "fabric", "edge-services", "mgmt", *EDGE_PHASES}
                 and tokens[:3] == ("set", "interfaces", "ethernet")
                 and len(tokens) == 4
                 and tokens[3] in allowed_boot_ports
@@ -415,7 +427,7 @@ def main() -> int:
     # both exact candidate addresses and the complete scoped readback first.
     bare_eth0 = ("set", "interfaces", "ethernet", "eth0")
     populated = (
-        phase in {"pbr", "fabric", "edge-services", "mgmt", *EDGE_PHASES}
+        phase in {"segment", "pbr", "fabric", "edge-services", "mgmt", *EDGE_PHASES}
         and bare_eth0 in boot_defaults
         and observed.keys() == allowed.keys()
         and sum(tokens[:5] == (*bare_eth0, "address") for tokens in observed)
@@ -460,7 +472,7 @@ def main() -> int:
             ["eth0", "eth1"]
             if phase == "access"
             else ["eth0"]
-            if phase in {"pbr", "fabric", "edge-services", "mgmt", *EDGE_PHASES}
+            if phase in {"segment", "pbr", "fabric", "edge-services", "mgmt", *EDGE_PHASES}
             else ["eth0", "lo"]
             if phase in {"ospfv3", "igp", "multicast", "discovery", "wan", "links"}
             else []
@@ -540,6 +552,24 @@ def main() -> int:
                 "bare_ethernet_parent_replaced_by_addresses": populated,
                 "pbr_forwarding_asserted": False,
                 "next_hop_reachability_asserted": False,
+            }
+        )
+    if phase == "segment":
+        provenance.update(
+            {
+                "candidate_sha256": hashlib.sha256(candidate_path.read_bytes()).hexdigest(),
+                "source_case": "vyos-sr-passive-ethernet-prefix",
+                "source_url": "https://docs.vyos.io/en/rolling/configuration/protocols/segment-routing.html",
+            }
+        )
+        provenance.update(
+            {
+                "readback_scope": "Ethernet address, passive IS-IS interface, NET, SRGB, maximum label depth and prefix SID",
+                "isis_adjacency_asserted": False,
+                "prefix_origination_asserted": False,
+                "label_programming_asserted": False,
+                "forwarding_asserted": False,
+                "traffic_generated": False,
             }
         )
     if phase == "mgmt":

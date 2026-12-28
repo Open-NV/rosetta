@@ -1951,5 +1951,124 @@
     "native": "interface GigabitEthernet0/1\n service instance 101 ethernet\n  encapsulation dot1q 125 second-dot1q 25\n  rewrite ingress tag pop 2 symmetric\n  bridge-domain 200",
     "assumption": "IOS XE 17.1.1 ASR 920 EFP example with illustrative interface, VLAN tags, bridge domain and symmetric rewrite; verify platform and release feature support.",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr920/configuration/guide/ce/17-1-1/b-ce-xe-17-1-asr920/b-ce-xe-17-1-asr920_chapter_010.html"
+  },
+  {
+    "id": "iosxe-te-rsvp-tunnel-dynamic",
+    "feature": "mpls-rsvp-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/mpls/b-mpls/m_mp-te-enhance-xe.html",
+    "assumption": "Autonomous IOS XE tunnel selects a dynamically computed RSVP-TE path. Topology and TE database are prerequisites.",
+    "native": "mpls traffic-eng tunnels\ninterface Tunnel11\n ip unnumbered Loopback0\n tunnel destination 198.51.100.11\n tunnel mode mpls traffic-eng\n tunnel mpls traffic-eng path-option 1 dynamic\n"
+  },
+  {
+    "id": "iosxe-te-rsvp-backup-option",
+    "feature": "mpls-rsvp-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/mpls/b-mpls/m_mp-te-enhance-xe.html",
+    "assumption": "Preference 1 is explicit and preference 20 is dynamic fallback. Active path selection depends on signaling and route constraints.",
+    "native": "mpls traffic-eng tunnels\nip explicit-path name LAB-PRIMARY\n next-address strict 198.51.100.2\ninterface Tunnel12\n tunnel mode mpls traffic-eng\n tunnel destination 198.51.100.12\n tunnel mpls traffic-eng path-option 1 explicit name LAB-PRIMARY\n tunnel mpls traffic-eng path-option 20 dynamic\n"
+  },
+  {
+    "id": "iosxe-sr-mpls-global",
+    "feature": "segment-routing-mpls-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/seg_routing/configuration/xe-16-8/segrt-xe-16-8-book.pdf#page=116",
+    "assumption": "Autonomous IOS XE SR-MPLS global enablement only. SID allocation and OSPF participation are additional prerequisites.",
+    "native": "segment-routing mpls\n"
+  },
+  {
+    "id": "iosxe-sr-ospf-process",
+    "feature": "segment-routing-mpls-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/seg_routing/configuration/xe-16-8/segrt-xe-16-8-book.pdf#page=116",
+    "assumption": "OSPF process 10 is enabled for segment routing. Other SR and OSPF prerequisites are outside this fragment.",
+    "native": "segment-routing mpls\nrouter ospf 10\n segment-routing mpls\n"
+  },
+  {
+    "id": "iosxe-sr-te-dynamic-path",
+    "feature": "segment-routing-mpls-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/seg_routing/configuration/xe-16-8/segrt-xe-16-8-book.pdf#page=116",
+    "assumption": "Tunnel path-option selects a dynamically computed SR-TE LSP. IOS XE release/platform must support SR-TE.",
+    "native": "segment-routing mpls\nrouter ospf 10\n segment-routing mpls\ninterface Tunnel20\n tunnel mode mpls traffic-eng\n tunnel destination 198.51.100.20\n tunnel mpls traffic-eng path-option 1 dynamic segment-routing\n"
+  },
+  {
+    "id": "iosxe-sr-te-explicit-path",
+    "feature": "segment-routing-mpls-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/seg_routing/configuration/xe-16-8/segrt-xe-16-8-book.pdf#page=116",
+    "assumption": "Named explicit path is selected for an SR-TE path-option. This example does not model all segment/SID constraints.",
+    "native": "segment-routing mpls\nip explicit-path name LAB-SR\n next-address strict 192.0.2.2\ninterface Tunnel21\n tunnel mode mpls traffic-eng\n tunnel destination 198.51.100.21\n tunnel mpls traffic-eng path-option 1 explicit name LAB-SR segment-routing\n"
+  },
+  {
+    "id": "iosxe-ospf-remote-lfa",
+    "feature": "ospf-fast-reroute",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-ipfrr-lfa.html",
+    "assumption": "OSPF IPv4 remote LFA requests MPLS-LDP tunneling in area 0. Repair eligibility, LDP, and forwarding-plane support must be verified.",
+    "native": "router ospf 10\n fast-reroute per-prefix remote-lfa area 0 tunnel mpls-ldp\n"
+  },
+  {
+    "id": "iosxe-srgb-short",
+    "feature": "segment-routing-mpls-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/seg_routing/configuration/xe-17/segrt-xe-17-book/m_intro-seg-routing.html",
+    "assumption": "Short global-block form follows the IOS XE context help. Verify accepted spelling and label reservations on the target.",
+    "native": "segment-routing mpls\n global-block 32000 39999\n"
+  },
+  {
+    "id": "iosxe-srgb-qualified",
+    "feature": "segment-routing-mpls-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/seg_routing/configuration/xe-17/segrt-xe-17-book/m_intro-seg-routing.html",
+    "assumption": "Qualified syntax follows the IOS XE 17 example. Model the documented spelling separately until a device confirms the canonical output.",
+    "native": "segment-routing mpls\n segment-routing global-block 45000 55000\n"
+  },
+  {
+    "id": "iosxe-ospf-repair-dependency",
+    "feature": "ospf-fast-reroute",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-ipfrr-lfa.html",
+    "assumption": "Local per-prefix protection and LDP repair share a single area. Verify topology and label bindings independently.",
+    "native": "router ospf 120\n router-id 192.0.2.120\n fast-reroute per-prefix enable area 0.0.0.7 prefix-priority high\n fast-reroute per-prefix remote-lfa area 7 tunnel mpls-ldp\n"
+  },
+  {
+    "id": "iosxe-te-ospf-autoroute",
+    "feature": "mpls-rsvp-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/mpls/b-mpls/m_mp-te-enhance-xe.html",
+    "assumption": "Unnumbered tunnel with autoroute and dynamic path. Reservation, IGP advertisements and forwarding require a connected lab.",
+    "native": "mpls traffic-eng tunnels\ninterface Loopback120\n ip address 192.0.2.120 255.255.255.255\ninterface Tunnel120\n ip unnumbered Loopback120\n tunnel mode mpls traffic-eng\n tunnel destination 192.0.2.121\n tunnel mpls traffic-eng autoroute announce\n tunnel mpls traffic-eng path-option 10 dynamic\n"
+  },
+  {
+    "id": "iosxe-te-named-interarea",
+    "feature": "mpls-rsvp-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/mpls/mpls/m_mp-te-interarea-tun_xe.html",
+    "assumption": "Exercise interarea loose waypoints and the default strict hop. An explicit path is useful only with a matching topology.",
+    "native": "mpls traffic-eng tunnels\nip explicit-path name PARTNER\n next-address loose 198.51.100.1\n next-address 198.51.100.2\ninterface Tunnel34\n tunnel mode mpls traffic-eng\n tunnel destination 198.51.100.2\n tunnel mpls traffic-eng path-option 10 explicit name PARTNER\n"
+  },
+  {
+    "id": "iosxe-link-state-implicit",
+    "feature": "link-state",
+    "native": "router ospf 22\n distribute link-state\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_segment-routing-bgp-ls.html",
+    "assumption": "Use both OSPF defaults. Check that another process does not use the default distribution instance."
+  },
+  {
+    "id": "iosxe-link-state-two-collectors",
+    "feature": "link-state",
+    "native": "router ospf 20\n distribute link-state instance-id 34 throttle 6\nrouter bgp 64513\n neighbor 192.0.2.3 remote-as 64513\n neighbor 192.0.2.4 remote-as 64513\n address-family link-state link-state\n  neighbor 192.0.2.3 activate\n  neighbor 192.0.2.4 activate\n exit-address-family\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_segment-routing-bgp-ls.html",
+    "assumption": "Two internal peers receive explicit topology-family activation. Verify export scope and peer capabilities."
+  },
+  {
+    "id": "iosxe-link-state-min-boundary",
+    "feature": "link-state",
+    "native": "router ospf 1\n distribute link-state instance-id 32 throttle 1\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_segment-routing-bgp-ls.html",
+    "assumption": "The XE 17.x OSPF limits differ from those for IS-IS. The throttle is in seconds."
+  },
+  {
+    "id": "iosxe-link-state-max-boundary",
+    "feature": "link-state",
+    "native": "router ospf 100\n distribute link-state instance-id 4294967295 throttle 3600\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_segment-routing-bgp-ls.html",
+    "assumption": "Upper bounds from the XE OSPF chapter. This represents an unusually long delay for a boundary test."
+  },
+  {
+    "id": "iosxe-link-state-two-sources",
+    "feature": "link-state",
+    "native": "router ospf 7\n distribute link-state instance-id 77 throttle 20\nrouter ospf 8\n distribute link-state instance-id 78\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_segment-routing-bgp-ls.html",
+    "assumption": "Each OSPF process has its own instance identifier. Check controller support for both domains."
   }
 ]

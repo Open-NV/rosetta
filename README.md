@@ -18,6 +18,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [Feature inventory and lab requirements](inventory/README.md) compares IOS, autonomous IOS XE, managed Catalyst SD-WAN IOS XE, Nexus NX-OS, IOS XR, Arista EOS, community SONiC and VyOS.
 - [Managed IOS XE LAN switching](docs/managed-lan-switching.md) covers Ethernet bundles, VLANs, trunks, SVIs and spanning-tree controls on supported cEdge modules.
 - [EOS management services](docs/eos-management-services.md) covers SSH limits, service ACLs and HTTP Commands API scope.
+- [SONiC password policy](docs/sonic-passwh.md) models global complexity and expiration fields without user credentials.
 - [SONiC management](docs/sonic-management.md) and [switching](docs/sonic-switching.md) cover CONFIG_DB management services, STP, MCLAG, FDB synchronization and fine-grained ECMP.
 - [VyOS management routing](docs/vyos-management.md) covers SSH binding, dual-stack VRF routes, forwarding and IPv6 discovery settings.
 - [Fleet comparison](docs/fleet.md) checks pairs of complete configurations serially and reports drift and missing coverage.
@@ -27,6 +28,9 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [Managed Ethernet L2VPN](docs/sdwan-coverage.md#ethernet-l2vpn) covers point-to-point and multipoint services, tagged bridge membership and packet handling.
 - [Manager Cyber Vision](docs/cybervision.md) checks documented SD-WAN Ethernet monitoring profiles and device-specific variables.
 - [Traffic mirroring](docs/mirroring.md) covers selected SPAN, ERSPAN and VyOS port bindings. [TLS and trust profiles](docs/trust-profiles.md) cover declarative settings and certificate review checks.
+- [Traffic engineering for IOS and autonomous IOS XE](docs/ios-te.md) and [IOS XR](docs/xr-te.md) covers selected RSVP-TE paths, reservation settings and OSPF repairs.
+- Segment routing examples for [EOS](docs/eos-segment.md), [NX-OS](docs/nxos-segment.md), [IOS XR](docs/xr-segment.md) and [VyOS](docs/vyos-segment.md) distinguish supported configuration from connected forwarding tests.
+- [BGP Link-State](docs/cisco-link-state.md) covers topology distribution and peer activation. The [SONiC packaged FRR probe](lab/sonic/segment/) checks experimental IS-IS SR-MPLS syntax separately.
 - [OSPFv2 area and timer settings](docs/ospfv2-convergence.md) cover ABR controls, managed startup metrics, interface overrides and XR scheduling.
 - [Route redistribution](docs/redistribution.md) covers selected OSPF, IS-IS and RIP export policies and [SONiC exports into BGP](docs/sonic-redistribution.md).
 - [RPKI cache clients](docs/rpki.md) cover endpoint settings and dependencies for five profiles.
