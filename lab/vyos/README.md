@@ -139,6 +139,10 @@ The syntax references are the [VyOS VRF guide](https://docs.vyos.io/en/rolling/c
 
 [Trial 2](../../fixtures/captures/vyos/mgmt/trial-2/provenance.json) repeated the candidate in a fresh guest. The first trial compared the selected interface and VRF only. The repeat expanded rejection to any extra Ethernet interface, VRF or static route. After eight seconds it checked the exact IPv4 and IPv6 prefixes in kernel table 1001 and the main table. Each prefix had one expected next hop on eth0 in table 1001 and no exact entry in the main table. Both global forwarding settings were zero. One IPv4 TCP socket listened on the configured address and port 22. The checks store booleans only. A mismatch remains false in the evidence and a malformed or missing response fails capture.
 
+## Platform prerequisites
+
+The [update, REST and container trials](platform.md) isolate configuration prerequisites on fresh guests.
+
 ## NTP transport
 
 The [NTP over PTP phase](ntpptp/) checks ordinary and encapsulated upstream settings together on a private hub. There is no external peer or timing measurement.

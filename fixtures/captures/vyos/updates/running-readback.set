@@ -1,0 +1,2 @@
+set system update-check auto-check
+set system update-check url 'https://updates.example.invalid/version.json'

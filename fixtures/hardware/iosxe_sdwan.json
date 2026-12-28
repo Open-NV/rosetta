@@ -219,10 +219,10 @@
     "id": "iosxe-sdwan-service-vrf-chain",
     "feature": "Service insertion",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-service-insertion-commands.html",
-    "assumption": "Service VPN 111 is assumed to exist. This defines a chain without any service instance or traffic policy.",
+    "assumption": "Historical negative example. FILTER-A is outside the documented SC1 through SC16 range. This fragment also lacks a service endpoint. Preserve the native text and reject typed translation.",
     "native": "sdwan\n service-chain FILTER-A\n  service-chain-description branch-filter\n  service-chain-vrf 111",
     "scope": "Managed Catalyst IOS XE 17.13.1a qualification, chain definition",
-    "verification": "Compare the chain name, description and VRF at both ends. Verify service health before any policy attachment."
+    "verification": "Compare with the SC1 positive examples. Confirm rejection of the label and incomplete structure in a release-matched Manager preview."
   },
   {
     "id": "iosxe-sdwan-tls-proxy-floor",
@@ -979,5 +979,554 @@
     "native": "ptp clock ordinary domain 0\n clock-port slave slaveport\n",
     "scope": "Catalyst SD-WAN Manager CLI template for a supported IOS XE cEdge. Ordinary clock domain 0. Verify clock hardware and the port binding.",
     "verification": "Confirm intended clock and port hierarchy in SD-WAN Manager preview and on an onboarded supported cEdge. Do not infer clock state or timing hardware capability from configuration acceptance."
+  },
+  {
+    "id": "iosxe-sdwan-slp-transport-cslu",
+    "feature": "Licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-smart-licensing.html",
+    "assumption": "Transport selection only. Confirm software and service compatibility, destination trust, privacy and reporting obligations. No account, server or authorization is configured.",
+    "native": "license smart transport cslu",
+    "scope": "Catalyst SD-WAN 17.5.1a and later, CLI template.",
+    "verification": "Review device template preview and the effective transport on a managed edge. Check reporting with an approved test account separately."
+  },
+  {
+    "id": "iosxe-sdwan-management-line-console-minutes",
+    "feature": "Console and VTY",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-line-commands.html",
+    "assumption": "No AAA or management access authorization is implied. Timeout seconds may be explicit or omitted.",
+    "native": "line console 0\n exec-timeout 10",
+    "scope": "Managed IOS XE 17.10.1a and later, selected line commands.",
+    "verification": "Review the template and preserve a recovery channel. Check SSH restrictions, idle disconnect and out-of-band access on a lab router."
+  },
+  {
+    "id": "iosxe-sdwan-management-line-console-precise",
+    "feature": "Console and VTY",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-line-commands.html",
+    "assumption": "No AAA or management access authorization is implied. Timeout seconds may be explicit or omitted.",
+    "native": "line console 0\n exec-timeout 0 45\n transport output ssh",
+    "scope": "Managed IOS XE 17.10.1a and later, selected line commands.",
+    "verification": "Review the template and preserve a recovery channel. Check SSH restrictions, idle disconnect and out-of-band access on a lab router."
+  },
+  {
+    "id": "iosxe-sdwan-management-line-console-seconds",
+    "feature": "Console and VTY",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-line-commands.html",
+    "assumption": "No AAA or management access authorization is implied. Timeout seconds may be explicit or omitted.",
+    "native": "line console 0\n exec-timeout 10 0",
+    "scope": "Managed IOS XE 17.10.1a and later, selected line commands.",
+    "verification": "Review the template and preserve a recovery channel. Check SSH restrictions, idle disconnect and out-of-band access on a lab router."
+  },
+  {
+    "id": "iosxe-sdwan-management-line-vty-in",
+    "feature": "Console and VTY",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-line-commands.html",
+    "assumption": "No AAA or management access authorization is implied. Timeout seconds may be explicit or omitted.",
+    "native": "line vty 0 4\n transport input ssh",
+    "scope": "Managed IOS XE 17.10.1a and later, selected line commands.",
+    "verification": "Review the template and preserve a recovery channel. Check SSH restrictions, idle disconnect and out-of-band access on a lab router."
+  },
+  {
+    "id": "iosxe-sdwan-management-line-vty-out",
+    "feature": "Console and VTY",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-line-commands.html",
+    "assumption": "No AAA or management access authorization is implied. Timeout seconds may be explicit or omitted.",
+    "native": "line vty 0 4\n transport output ssh",
+    "scope": "Managed IOS XE 17.10.1a and later, selected line commands.",
+    "verification": "Review the template and preserve a recovery channel. Check SSH restrictions, idle disconnect and out-of-band access on a lab router."
+  },
+  {
+    "id": "iosxe-sdwan-management-line-vty-both",
+    "feature": "Console and VTY",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-line-commands.html",
+    "assumption": "No AAA or management access authorization is implied. Timeout seconds may be explicit or omitted.",
+    "native": "line vty 0 4\n exec-timeout 5 30\n transport input ssh\n transport output ssh",
+    "scope": "Managed IOS XE 17.10.1a and later, selected line commands.",
+    "verification": "Review the template and preserve a recovery channel. Check SSH restrictions, idle disconnect and out-of-band access on a lab router."
+  },
+  {
+    "id": "iosxe-sdwan-management-line-paired",
+    "feature": "Console and VTY",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-line-commands.html",
+    "assumption": "No AAA or management access authorization is implied. Timeout seconds may be explicit or omitted.",
+    "native": "line console 0\n exec-timeout 15\nline vty 0 4\n exec-timeout 4 0\n transport input ssh",
+    "scope": "Managed IOS XE 17.10.1a and later, selected line commands.",
+    "verification": "Review the template and preserve a recovery channel. Check SSH restrictions, idle disconnect and out-of-band access on a lab router."
+  },
+  {
+    "id": "iosxe-sdwan-trustpoint-self",
+    "feature": "TLS and trust",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-crypto-commands.html",
+    "assumption": "The command syntax and the worked example differ on self-signed enrollment spelling. Disabled revocation is a negative control. No certificates are provisioned.",
+    "native": "crypto pki trustpoint LAB-PKI\n enrollment self",
+    "scope": "Managed IOS XE 17.18.1a, qualified trustpoint metadata.",
+    "verification": "Verify preview, supported spelling, CA policy and revocation outcomes with a lab CA and a revoked certificate."
+  },
+  {
+    "id": "iosxe-sdwan-trustpoint-selfsigned",
+    "feature": "TLS and trust",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-crypto-commands.html",
+    "assumption": "The command syntax and the worked example differ on self-signed enrollment spelling. Disabled revocation is a negative control. No certificates are provisioned.",
+    "native": "crypto pki trustpoint LAB-PKI\n enrollment selfsigned",
+    "scope": "Managed IOS XE 17.18.1a, qualified trustpoint metadata.",
+    "verification": "Verify preview, supported spelling, CA policy and revocation outcomes with a lab CA and a revoked certificate."
+  },
+  {
+    "id": "iosxe-sdwan-trustpoint-crl",
+    "feature": "TLS and trust",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-crypto-commands.html",
+    "assumption": "The command syntax and the worked example differ on self-signed enrollment spelling. Disabled revocation is a negative control. No certificates are provisioned.",
+    "native": "crypto pki trustpoint LAB-PKI\n revocation-check crl",
+    "scope": "Managed IOS XE 17.18.1a, qualified trustpoint metadata.",
+    "verification": "Verify preview, supported spelling, CA policy and revocation outcomes with a lab CA and a revoked certificate."
+  },
+  {
+    "id": "iosxe-sdwan-trustpoint-revocation-off",
+    "feature": "TLS and trust",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-crypto-commands.html",
+    "assumption": "The command syntax and the worked example differ on self-signed enrollment spelling. Disabled revocation is a negative control. No certificates are provisioned.",
+    "native": "crypto pki trustpoint LAB-PKI\n revocation-check none",
+    "scope": "Managed IOS XE 17.18.1a, qualified trustpoint metadata.",
+    "verification": "Verify preview, supported spelling, CA policy and revocation outcomes with a lab CA and a revoked certificate."
+  },
+  {
+    "id": "iosxe-sdwan-trustpoint-strict-crl",
+    "feature": "TLS and trust",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-crypto-commands.html",
+    "assumption": "The command syntax and the worked example differ on self-signed enrollment spelling. Disabled revocation is a negative control. No certificates are provisioned.",
+    "native": "crypto pki trustpoint LAB-PKI\n ca-check-strict\n revocation-check crl",
+    "scope": "Managed IOS XE 17.18.1a, qualified trustpoint metadata.",
+    "verification": "Verify preview, supported spelling, CA policy and revocation outcomes with a lab CA and a revoked certificate."
+  },
+  {
+    "id": "iosxe-sdwan-trustpoint-strict-self",
+    "feature": "TLS and trust",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-crypto-commands.html",
+    "assumption": "The command syntax and the worked example differ on self-signed enrollment spelling. Disabled revocation is a negative control. No certificates are provisioned.",
+    "native": "crypto pki trustpoint LAB-PKI\n ca-check-strict\n enrollment selfsigned",
+    "scope": "Managed IOS XE 17.18.1a, qualified trustpoint metadata.",
+    "verification": "Verify preview, supported spelling, CA policy and revocation outcomes with a lab CA and a revoked certificate."
+  },
+  {
+    "id": "iosxe-sdwan-manual-notify-plain",
+    "feature": "Event automation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-event-commands.html",
+    "assumption": "Literal review notification only. No automatic event trigger or command execution.",
+    "native": "event manager applet CHECK\n event none\n action 1.0 syslog msg \"Check extranet route\"",
+    "scope": "Managed IOS XE 17.7.1a and later, manual applet with syslog action.",
+    "verification": "Review the Manager template and check the message with a controlled manual invocation on a lab device."
+  },
+  {
+    "id": "iosxe-sdwan-manual-notify-label",
+    "feature": "Event automation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-event-commands.html",
+    "assumption": "Literal review notification only. No automatic event trigger or command execution.",
+    "native": "event manager applet BRANCH\n event none\n action 2.0 syslog msg \"Review branch tracker\"",
+    "scope": "Managed IOS XE 17.7.1a and later, manual applet with syslog action.",
+    "verification": "Review the Manager template and check the message with a controlled manual invocation on a lab device."
+  },
+  {
+    "id": "iosxe-sdwan-managed-tags-device-min",
+    "feature": "TrustSec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-cisco-trustsec.html",
+    "assumption": "Synthetic tag boundaries include reserved values for review. The target policy and identity sources must be checked separately.",
+    "native": "cts sgt 1",
+    "scope": "Managed IOS XE 17.5.1a and later, host binding or device tag.",
+    "verification": "Check effective bindings on an isolated edge, port behavior, tag propagation and permitted and denied traffic."
+  },
+  {
+    "id": "iosxe-sdwan-managed-tags-device-max",
+    "feature": "TrustSec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-cisco-trustsec.html",
+    "assumption": "Synthetic tag boundaries include reserved values for review. The target policy and identity sources must be checked separately.",
+    "native": "cts sgt 65533",
+    "scope": "Managed IOS XE 17.5.1a and later, host binding or device tag.",
+    "verification": "Check effective bindings on an isolated edge, port behavior, tag propagation and permitted and denied traffic."
+  },
+  {
+    "id": "iosxe-sdwan-managed-tags-source",
+    "feature": "TrustSec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-cisco-trustsec.html",
+    "assumption": "Synthetic tag boundaries include reserved values for review. The target policy and identity sources must be checked separately.",
+    "native": "cts role-based sgt-map 192.0.2.44 sgt 42",
+    "scope": "Managed IOS XE 17.5.1a and later, host binding or device tag.",
+    "verification": "Check effective bindings on an isolated edge, port behavior, tag propagation and permitted and denied traffic."
+  },
+  {
+    "id": "iosxe-sdwan-managed-tags-limits",
+    "feature": "TrustSec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-cisco-trustsec.html",
+    "assumption": "Synthetic tag boundaries include reserved values for review. The target policy and identity sources must be checked separately.",
+    "native": "cts role-based sgt-map 192.0.2.50 sgt 0\ncts role-based sgt-map 192.0.2.51 sgt 65535",
+    "scope": "Managed IOS XE 17.5.1a and later, host binding or device tag.",
+    "verification": "Check effective bindings on an isolated edge, port behavior, tag propagation and permitted and denied traffic."
+  },
+  {
+    "id": "iosxe-sdwan-managed-tags-combined",
+    "feature": "TrustSec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-cisco-trustsec.html",
+    "assumption": "Synthetic tag boundaries include reserved values for review. The target policy and identity sources must be checked separately.",
+    "native": "cts sgt 71\ncts role-based sgt-map 192.0.2.55 sgt 72\ninterface GigabitEthernet0/0/1\n cts manual",
+    "scope": "Managed IOS XE 17.5.1a and later, host binding or device tag.",
+    "verification": "Check effective bindings on an isolated edge, port behavior, tag propagation and permitted and denied traffic."
+  },
+  {
+    "id": "iosxe-sdwan-edge-police-min",
+    "feature": "Policing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html",
+    "assumption": "The maximum rate depends on the actual port. Check minimum granularity and capacity. No binding or meter state is assumed.",
+    "native": "policy\n policer TEST\n  rate 8\n  burst 15000\n  exceed drop",
+    "scope": "Managed IOS XE 17.2.1v and later, unattached policer definitions.",
+    "verification": "Validate the deployed meter, burst handling, drops and remark counters at an appropriate port rate."
+  },
+  {
+    "id": "iosxe-sdwan-edge-police-remark",
+    "feature": "Policing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html",
+    "assumption": "The maximum rate depends on the actual port. Check minimum granularity and capacity. No binding or meter state is assumed.",
+    "native": "policy\n policer TEST\n  rate 8000000\n  burst 16000\n  exceed remark",
+    "scope": "Managed IOS XE 17.2.1v and later, unattached policer definitions.",
+    "verification": "Validate the deployed meter, burst handling, drops and remark counters at an appropriate port rate."
+  },
+  {
+    "id": "iosxe-sdwan-edge-police-gigabit",
+    "feature": "Policing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html",
+    "assumption": "The maximum rate depends on the actual port. Check minimum granularity and capacity. No binding or meter state is assumed.",
+    "native": "policy\n policer TEST\n  rate 1000000000\n  burst 10000000\n  exceed drop",
+    "scope": "Managed IOS XE 17.2.1v and later, unattached policer definitions.",
+    "verification": "Validate the deployed meter, burst handling, drops and remark counters at an appropriate port rate."
+  },
+  {
+    "id": "iosxe-sdwan-edge-police-ten-gigabit",
+    "feature": "Policing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html",
+    "assumption": "The maximum rate depends on the actual port. Check minimum granularity and capacity. No binding or meter state is assumed.",
+    "native": "policy\n policer TEST\n  rate 10000000000\n  burst 2000000\n  exceed remark",
+    "scope": "Managed IOS XE 17.2.1v and later, unattached policer definitions.",
+    "verification": "Validate the deployed meter, burst handling, drops and remark counters at an appropriate port rate."
+  },
+  {
+    "id": "iosxe-sdwan-local-filter-implicit",
+    "feature": "Localized policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html",
+    "assumption": "Unattached local policy only. Preserve default-action omission and resolve referenced policers in the same fragment.",
+    "native": "policy\n access-list FROM-PARTNER\n  sequence 10\n   match\n    source-ip 192.0.2.0/24\n   action accept\n    count CUSTOMER",
+    "scope": "Managed IOS XE 17.2.1v and later, IPv4 local ACL definitions.",
+    "verification": "Review effective order and implicit disposition, then attach in an isolated VPN and test positive, negative and default traffic and counters."
+  },
+  {
+    "id": "iosxe-sdwan-local-filter-explicit",
+    "feature": "Localized policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html",
+    "assumption": "Unattached local policy only. Preserve default-action omission and resolve referenced policers in the same fragment.",
+    "native": "policy\n access-list INBOUND\n  sequence 65535\n   match\n    destination-ip 198.51.100.50/32\n   action drop\n  default-action accept",
+    "scope": "Managed IOS XE 17.2.1v and later, IPv4 local ACL definitions.",
+    "verification": "Review effective order and implicit disposition, then attach in an isolated VPN and test positive, negative and default traffic and counters."
+  },
+  {
+    "id": "iosxe-sdwan-local-filter-ref",
+    "feature": "Localized policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html",
+    "assumption": "Unattached local policy only. Preserve default-action omission and resolve referenced policers in the same fragment.",
+    "native": "policy\n access-list CUSTOMER\n  sequence 0\n   match\n    source-ip 192.0.2.40/32\n    destination-ip 198.51.100.0/24\n   action accept\n    policer RATE\n  default-action drop\n policer RATE\n  rate 2500000\n  burst 32000\n  exceed drop",
+    "scope": "Managed IOS XE 17.2.1v and later, IPv4 local ACL definitions.",
+    "verification": "Review effective order and implicit disposition, then attach in an isolated VPN and test positive, negative and default traffic and counters."
+  },
+  {
+    "id": "iosxe-sdwan-local-filter-order",
+    "feature": "Localized policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html",
+    "assumption": "Unattached local policy only. Preserve default-action omission and resolve referenced policers in the same fragment.",
+    "native": "policy\n access-list ORDERED\n  sequence 20\n   match\n    source-ip 192.0.2.0/24\n   action drop\n    log\n  sequence 10\n   match\n    source-ip 192.0.2.5/32\n   action accept\n    count PARTNER\n  default-action drop",
+    "scope": "Managed IOS XE 17.2.1v and later, IPv4 local ACL definitions.",
+    "verification": "Review effective order and implicit disposition, then attach in an isolated VPN and test positive, negative and default traffic and counters."
+  },
+  {
+    "id": "iosxe-sdwan-proxy-disabled",
+    "feature": "TLS inspection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ssl-proxy-commands.html",
+    "assumption": "Local settings only. No certificate or interception policy is installed. Open failure mode and disabled revocation are negative controls for review.",
+    "native": "sslproxy\n no enable",
+    "scope": "Managed IOS XE, global SSL proxy settings.",
+    "verification": "Check release qualification and template ownership. Use an isolated client and lab CA to measure negotiation, rejected certificates and policy exceptions."
+  },
+  {
+    "id": "iosxe-sdwan-proxy-enabled",
+    "feature": "TLS inspection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ssl-proxy-commands.html",
+    "assumption": "Local settings only. No certificate or interception policy is installed. Open failure mode and disabled revocation are negative controls for review.",
+    "native": "sslproxy\n enable",
+    "scope": "Managed IOS XE, global SSL proxy settings.",
+    "verification": "Check release qualification and template ownership. Use an isolated client and lab CA to measure negotiation, rejected certificates and policy exceptions."
+  },
+  {
+    "id": "iosxe-sdwan-proxy-closed",
+    "feature": "TLS inspection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ssl-proxy-commands.html",
+    "assumption": "Local settings only. No certificate or interception policy is installed. Open failure mode and disabled revocation are negative controls for review.",
+    "native": "sslproxy\n settings failure-mode close",
+    "scope": "Managed IOS XE, global SSL proxy settings.",
+    "verification": "Check release qualification and template ownership. Use an isolated client and lab CA to measure negotiation, rejected certificates and policy exceptions."
+  },
+  {
+    "id": "iosxe-sdwan-proxy-open",
+    "feature": "TLS inspection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ssl-proxy-commands.html",
+    "assumption": "Local settings only. No certificate or interception policy is installed. Open failure mode and disabled revocation are negative controls for review.",
+    "native": "sslproxy\n settings failure-mode open",
+    "scope": "Managed IOS XE, global SSL proxy settings.",
+    "verification": "Check release qualification and template ownership. Use an isolated client and lab CA to measure negotiation, rejected certificates and policy exceptions."
+  },
+  {
+    "id": "iosxe-sdwan-proxy-ocsp",
+    "feature": "TLS inspection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ssl-proxy-commands.html",
+    "assumption": "Local settings only. No certificate or interception policy is installed. Open failure mode and disabled revocation are negative controls for review.",
+    "native": "sslproxy\n settings certificate-revocation-check ocsp\n settings unknown-status drop",
+    "scope": "Managed IOS XE, global SSL proxy settings.",
+    "verification": "Check release qualification and template ownership. Use an isolated client and lab CA to measure negotiation, rejected certificates and policy exceptions."
+  },
+  {
+    "id": "iosxe-sdwan-proxy-no-revocation",
+    "feature": "TLS inspection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ssl-proxy-commands.html",
+    "assumption": "Local settings only. No certificate or interception policy is installed. Open failure mode and disabled revocation are negative controls for review.",
+    "native": "sslproxy\n settings certificate-revocation-check none",
+    "scope": "Managed IOS XE, global SSL proxy settings.",
+    "verification": "Check release qualification and template ownership. Use an isolated client and lab CA to measure negotiation, rejected certificates and policy exceptions."
+  },
+  {
+    "id": "iosxe-sdwan-proxy-strict",
+    "feature": "TLS inspection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ssl-proxy-commands.html",
+    "assumption": "Local settings only. No certificate or interception policy is installed. Open failure mode and disabled revocation are negative controls for review.",
+    "native": "sslproxy\n enable\n settings minimum-tls-ver tlsv1.2\n settings expired-certificate drop\n settings untrusted-certificate drop\n settings unsupported-protocol-versions drop\n settings unsupported-cipher-suites drop",
+    "scope": "Managed IOS XE, global SSL proxy settings.",
+    "verification": "Check release qualification and template ownership. Use an isolated client and lab CA to measure negotiation, rejected certificates and policy exceptions."
+  },
+  {
+    "id": "iosxe-sdwan-proxy-exception",
+    "feature": "TLS inspection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ssl-proxy-commands.html",
+    "assumption": "Local settings only. No certificate or interception policy is installed. Open failure mode and disabled revocation are negative controls for review.",
+    "native": "sslproxy\n no enable\n settings unsupported-cipher-suites no-decrypt\n settings unsupported-protocol-versions no-decrypt",
+    "scope": "Managed IOS XE, global SSL proxy settings.",
+    "verification": "Check release qualification and template ownership. Use an isolated client and lab CA to measure negotiation, rejected certificates and policy exceptions."
+  },
+  {
+    "id": "iosxe-sdwan-appqoe-disable",
+    "feature": "Application optimization",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-appqoe-commands.html",
+    "assumption": "Disable command only, with no service chain or controller policy.",
+    "native": "sdwan\n no appqoe tcpopt enable",
+    "scope": "Managed IOS XE Catalyst SD-WAN TCP optimization.",
+    "verification": "Verify the Manager preview, endpoint state and traffic policy on both peers."
+  },
+  {
+    "id": "iosxe-sdwan-service-chain-type-firewall",
+    "feature": "Service insertion",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-service-insertion-commands.html",
+    "assumption": "The configured VPN, endpoint reachability and central policy are external. Split Ethernet type and port follows the example shape. The grammar and examples differ. No traffic is steered by this fragment alone.",
+    "native": "sdwan\n service-chain SC1\n  service-chain-description branch-1\n  service-chain-vrf 101\n  service firewall\n   sequence 100\n   service-transport-ha-pair 1\n    active tx ipv4 192.0.2.1 GigabitEthernet 1",
+    "scope": "Managed IOS XE 17.13.1a and later. One HA pair per service, Ethernet only.",
+    "verification": "Confirm accepted interface spelling and Manager preview. Inspect tracking, numeric service order and actual forwarding before and after primary failure."
+  },
+  {
+    "id": "iosxe-sdwan-service-chain-type-intrusion-detection",
+    "feature": "Service insertion",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-service-insertion-commands.html",
+    "assumption": "The configured VPN, endpoint reachability and central policy are external. Split Ethernet type and port follows the example shape. The grammar and examples differ. No traffic is steered by this fragment alone.",
+    "native": "sdwan\n service-chain SC2\n  service-chain-description branch-2\n  service-chain-vrf 101\n  service intrusion-detection\n   sequence 100\n   service-transport-ha-pair 1\n    active tx ipv4 192.0.2.2 GigabitEthernet 1",
+    "scope": "Managed IOS XE 17.13.1a and later. One HA pair per service, Ethernet only.",
+    "verification": "Confirm accepted interface spelling and Manager preview. Inspect tracking, numeric service order and actual forwarding before and after primary failure."
+  },
+  {
+    "id": "iosxe-sdwan-service-chain-type-intrusion-detection-prevention",
+    "feature": "Service insertion",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-service-insertion-commands.html",
+    "assumption": "The configured VPN, endpoint reachability and central policy are external. Split Ethernet type and port follows the example shape. The grammar and examples differ. No traffic is steered by this fragment alone.",
+    "native": "sdwan\n service-chain SC3\n  service-chain-description branch-3\n  service-chain-vrf 101\n  service intrusion-detection-prevention\n   sequence 100\n   service-transport-ha-pair 1\n    active tx ipv4 192.0.2.3 GigabitEthernet 1",
+    "scope": "Managed IOS XE 17.13.1a and later. One HA pair per service, Ethernet only.",
+    "verification": "Confirm accepted interface spelling and Manager preview. Inspect tracking, numeric service order and actual forwarding before and after primary failure."
+  },
+  {
+    "id": "iosxe-sdwan-service-chain-type-netsvc1",
+    "feature": "Service insertion",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-service-insertion-commands.html",
+    "assumption": "The configured VPN, endpoint reachability and central policy are external. Split Ethernet type and port follows the example shape. The grammar and examples differ. No traffic is steered by this fragment alone.",
+    "native": "sdwan\n service-chain SC4\n  service-chain-description branch-4\n  service-chain-vrf 101\n  service netsvc1\n   sequence 100\n   service-transport-ha-pair 1\n    active tx ipv4 192.0.2.4 GigabitEthernet 1",
+    "scope": "Managed IOS XE 17.13.1a and later. One HA pair per service, Ethernet only.",
+    "verification": "Confirm accepted interface spelling and Manager preview. Inspect tracking, numeric service order and actual forwarding before and after primary failure."
+  },
+  {
+    "id": "iosxe-sdwan-service-chain-type-netsvc10",
+    "feature": "Service insertion",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-service-insertion-commands.html",
+    "assumption": "The configured VPN, endpoint reachability and central policy are external. Split Ethernet type and port follows the example shape. The grammar and examples differ. No traffic is steered by this fragment alone.",
+    "native": "sdwan\n service-chain SC5\n  service-chain-description branch-5\n  service-chain-vrf 101\n  service netsvc10\n   sequence 100\n   service-transport-ha-pair 1\n    active tx ipv4 192.0.2.5 GigabitEthernet 1",
+    "scope": "Managed IOS XE 17.13.1a and later. One HA pair per service, Ethernet only.",
+    "verification": "Confirm accepted interface spelling and Manager preview. Inspect tracking, numeric service order and actual forwarding before and after primary failure."
+  },
+  {
+    "id": "iosxe-sdwan-service-chain-type-netsvc2",
+    "feature": "Service insertion",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-service-insertion-commands.html",
+    "assumption": "The configured VPN, endpoint reachability and central policy are external. Split Ethernet type and port follows the example shape. The grammar and examples differ. No traffic is steered by this fragment alone.",
+    "native": "sdwan\n service-chain SC6\n  service-chain-description branch-6\n  service-chain-vrf 101\n  service netsvc2\n   sequence 100\n   service-transport-ha-pair 1\n    active tx ipv4 192.0.2.6 GigabitEthernet 1",
+    "scope": "Managed IOS XE 17.13.1a and later. One HA pair per service, Ethernet only.",
+    "verification": "Confirm accepted interface spelling and Manager preview. Inspect tracking, numeric service order and actual forwarding before and after primary failure."
+  },
+  {
+    "id": "iosxe-sdwan-service-chain-type-netsvc3",
+    "feature": "Service insertion",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-service-insertion-commands.html",
+    "assumption": "The configured VPN, endpoint reachability and central policy are external. Split Ethernet type and port follows the example shape. The grammar and examples differ. No traffic is steered by this fragment alone.",
+    "native": "sdwan\n service-chain SC7\n  service-chain-description branch-7\n  service-chain-vrf 101\n  service netsvc3\n   sequence 100\n   service-transport-ha-pair 1\n    active tx ipv4 192.0.2.7 GigabitEthernet 1",
+    "scope": "Managed IOS XE 17.13.1a and later. One HA pair per service, Ethernet only.",
+    "verification": "Confirm accepted interface spelling and Manager preview. Inspect tracking, numeric service order and actual forwarding before and after primary failure."
+  },
+  {
+    "id": "iosxe-sdwan-service-chain-type-netsvc4",
+    "feature": "Service insertion",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-service-insertion-commands.html",
+    "assumption": "The configured VPN, endpoint reachability and central policy are external. Split Ethernet type and port follows the example shape. The grammar and examples differ. No traffic is steered by this fragment alone.",
+    "native": "sdwan\n service-chain SC8\n  service-chain-description branch-8\n  service-chain-vrf 101\n  service netsvc4\n   sequence 100\n   service-transport-ha-pair 1\n    active tx ipv4 192.0.2.8 GigabitEthernet 1",
+    "scope": "Managed IOS XE 17.13.1a and later. One HA pair per service, Ethernet only.",
+    "verification": "Confirm accepted interface spelling and Manager preview. Inspect tracking, numeric service order and actual forwarding before and after primary failure."
+  },
+  {
+    "id": "iosxe-sdwan-service-chain-type-netsvc5",
+    "feature": "Service insertion",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-service-insertion-commands.html",
+    "assumption": "The configured VPN, endpoint reachability and central policy are external. Split Ethernet type and port follows the example shape. The grammar and examples differ. No traffic is steered by this fragment alone.",
+    "native": "sdwan\n service-chain SC9\n  service-chain-description branch-9\n  service-chain-vrf 101\n  service netsvc5\n   sequence 100\n   service-transport-ha-pair 1\n    active tx ipv4 192.0.2.9 GigabitEthernet 1",
+    "scope": "Managed IOS XE 17.13.1a and later. One HA pair per service, Ethernet only.",
+    "verification": "Confirm accepted interface spelling and Manager preview. Inspect tracking, numeric service order and actual forwarding before and after primary failure."
+  },
+  {
+    "id": "iosxe-sdwan-service-chain-type-netsvc6",
+    "feature": "Service insertion",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-service-insertion-commands.html",
+    "assumption": "The configured VPN, endpoint reachability and central policy are external. Split Ethernet type and port follows the example shape. The grammar and examples differ. No traffic is steered by this fragment alone.",
+    "native": "sdwan\n service-chain SC10\n  service-chain-description branch-10\n  service-chain-vrf 101\n  service netsvc6\n   sequence 100\n   service-transport-ha-pair 1\n    active tx ipv4 192.0.2.10 GigabitEthernet 1",
+    "scope": "Managed IOS XE 17.13.1a and later. One HA pair per service, Ethernet only.",
+    "verification": "Confirm accepted interface spelling and Manager preview. Inspect tracking, numeric service order and actual forwarding before and after primary failure."
+  },
+  {
+    "id": "iosxe-sdwan-service-chain-type-netsvc7",
+    "feature": "Service insertion",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-service-insertion-commands.html",
+    "assumption": "The configured VPN, endpoint reachability and central policy are external. Split Ethernet type and port follows the example shape. The grammar and examples differ. No traffic is steered by this fragment alone.",
+    "native": "sdwan\n service-chain SC11\n  service-chain-description branch-11\n  service-chain-vrf 101\n  service netsvc7\n   sequence 100\n   service-transport-ha-pair 1\n    active tx ipv4 192.0.2.11 GigabitEthernet 1",
+    "scope": "Managed IOS XE 17.13.1a and later. One HA pair per service, Ethernet only.",
+    "verification": "Confirm accepted interface spelling and Manager preview. Inspect tracking, numeric service order and actual forwarding before and after primary failure."
+  },
+  {
+    "id": "iosxe-sdwan-service-chain-type-netsvc8",
+    "feature": "Service insertion",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-service-insertion-commands.html",
+    "assumption": "The configured VPN, endpoint reachability and central policy are external. Split Ethernet type and port follows the example shape. The grammar and examples differ. No traffic is steered by this fragment alone.",
+    "native": "sdwan\n service-chain SC12\n  service-chain-description branch-12\n  service-chain-vrf 101\n  service netsvc8\n   sequence 100\n   service-transport-ha-pair 1\n    active tx ipv4 192.0.2.12 GigabitEthernet 1",
+    "scope": "Managed IOS XE 17.13.1a and later. One HA pair per service, Ethernet only.",
+    "verification": "Confirm accepted interface spelling and Manager preview. Inspect tracking, numeric service order and actual forwarding before and after primary failure."
+  },
+  {
+    "id": "iosxe-sdwan-service-chain-type-netsvc9",
+    "feature": "Service insertion",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-service-insertion-commands.html",
+    "assumption": "The configured VPN, endpoint reachability and central policy are external. Split Ethernet type and port follows the example shape. The grammar and examples differ. No traffic is steered by this fragment alone.",
+    "native": "sdwan\n service-chain SC13\n  service-chain-description branch-13\n  service-chain-vrf 101\n  service netsvc9\n   sequence 100\n   service-transport-ha-pair 1\n    active tx ipv4 192.0.2.13 GigabitEthernet 1",
+    "scope": "Managed IOS XE 17.13.1a and later. One HA pair per service, Ethernet only.",
+    "verification": "Confirm accepted interface spelling and Manager preview. Inspect tracking, numeric service order and actual forwarding before and after primary failure."
+  },
+  {
+    "id": "iosxe-sdwan-service-chain-ipv6",
+    "feature": "Service insertion",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-service-insertion-commands.html",
+    "assumption": "The configured VPN, endpoint reachability and central policy are external. Split Ethernet type and port follows the example shape. The grammar and examples differ. No traffic is steered by this fragment alone.",
+    "native": "sdwan\n service-chain SC16\n  service-chain-description branch-16\n  service-chain-vrf 101\n  no service-chain-enable\n  no track-enable\n  service netsvc10\n   sequence 65535\n   service-transport-ha-pair 1\n    active tx ipv6 2001:db8:1::2 TenGigabitEthernet 0/0/1",
+    "scope": "Managed IOS XE 17.13.1a and later. One HA pair per service, Ethernet only.",
+    "verification": "Confirm accepted interface spelling and Manager preview. Inspect tracking, numeric service order and actual forwarding before and after primary failure."
+  },
+  {
+    "id": "iosxe-sdwan-service-chain-ha",
+    "feature": "Service insertion",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-service-insertion-commands.html",
+    "assumption": "The configured VPN, endpoint reachability and central policy are external. Split Ethernet type and port follows the example shape. The grammar and examples differ. No traffic is steered by this fragment alone.",
+    "native": "sdwan\n service-chain SC1\n  service-chain-description branch-1\n  service-chain-vrf 101\n  service-chain-enable\n  service firewall\n   sequence 1\n   service-transport-ha-pair 1\n    active tx ipv4 192.0.2.50 GigabitEthernet 1\n    active rx ipv4 192.0.2.51 GigabitEthernet 2\n    backup tx ipv4 192.0.2.52 GigabitEthernet 3\n    backup rx ipv4 192.0.2.53 GigabitEthernet 4",
+    "scope": "Managed IOS XE 17.13.1a and later. One HA pair per service, Ethernet only.",
+    "verification": "Confirm accepted interface spelling and Manager preview. Inspect tracking, numeric service order and actual forwarding before and after primary failure."
+  },
+  {
+    "id": "iosxe-sdwan-service-chain-tracked",
+    "feature": "Service insertion",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-service-insertion-commands.html",
+    "assumption": "The configured VPN, endpoint reachability and central policy are external. Split Ethernet type and port follows the example shape. The grammar and examples differ. No traffic is steered by this fragment alone.",
+    "native": "sdwan\n service-chain SC2\n  service-chain-description branch-2\n  service-chain-vrf 101\n  track-enable\n  service intrusion-detection\n   sequence 500\n   service-transport-ha-pair 1\n    active tx ipv4 192.0.2.50 GigabitEthernet 1 endpoint-tracker LAB-TRACK\n    active rx ipv4 192.0.2.51 GigabitEthernet 2",
+    "scope": "Managed IOS XE 17.13.1a and later. One HA pair per service, Ethernet only.",
+    "verification": "Confirm accepted interface spelling and Manager preview. Inspect tracking, numeric service order and actual forwarding before and after primary failure."
+  },
+  {
+    "id": "iosxe-sdwan-service-chain-four-ordered",
+    "feature": "Service insertion",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-service-insertion-commands.html",
+    "assumption": "The configured VPN, endpoint reachability and central policy are external. Split Ethernet type and port follows the example shape. The grammar and examples differ. No traffic is steered by this fragment alone.",
+    "native": "sdwan\n service-chain SC15\n  service-chain-description branch-15\n  service-chain-vrf 101\n  no service-chain-enable\n  service netsvc1\n   sequence 40\n   service-transport-ha-pair 1\n    active tx ipv4 198.51.100.4 GigabitEthernet 4\n  service firewall\n   sequence 20\n   service-transport-ha-pair 1\n    active tx ipv4 198.51.100.2 GigabitEthernet 2\n  service netsvc3\n   sequence 30\n   service-transport-ha-pair 1\n    active tx ipv4 198.51.100.3 GigabitEthernet 3\n  service intrusion-detection\n   sequence 10\n   service-transport-ha-pair 1\n    active tx ipv4 198.51.100.1 GigabitEthernet 1",
+    "scope": "Managed IOS XE 17.13.1a and later. One HA pair per service, Ethernet only.",
+    "verification": "Confirm accepted interface spelling and Manager preview. Inspect tracking, numeric service order and actual forwarding before and after primary failure."
+  },
+  {
+    "id": "iosxe-sdwan-service-chain-two-vpns",
+    "feature": "Service insertion",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-service-insertion-commands.html",
+    "assumption": "The configured VPN, endpoint reachability and central policy are external. Split Ethernet type and port follows the example shape. The grammar and examples differ. No traffic is steered by this fragment alone.",
+    "native": "sdwan\n service-chain SC1\n  service-chain-description branch-1\n  service-chain-vrf 101\n  service firewall\n   sequence 10\n   service-transport-ha-pair 1\n    active tx ipv4 192.0.2.50 GigabitEthernet 1\n    active rx ipv4 192.0.2.51 GigabitEthernet 2\n service-chain SC2\n  service-chain-description branch-2\n  service-chain-vrf 102\n  service netsvc2\n   sequence 20\n   service-transport-ha-pair 1\n    active tx ipv4 203.0.113.10 GigabitEthernet 3",
+    "scope": "Managed IOS XE 17.13.1a and later. One HA pair per service, Ethernet only.",
+    "verification": "Confirm accepted interface spelling and Manager preview. Inspect tracking, numeric service order and actual forwarding before and after primary failure."
+  },
+  {
+    "id": "iosxe-sdwan-interface-control-ingress",
+    "feature": "Control-plane policing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-qos-policy.html",
+    "assumption": "Use the worked example spelling. The reference synopsis also shows a service-policy keyword. Policy definitions are external and punctuation needs release validation.",
+    "native": "interface GigabitEthernet1\n control-plane input policy_1",
+    "scope": "Managed IOS XE 17.9.1a and later, interface control traffic.",
+    "verification": "Preview both directions and validate referenced policies, routing adjacencies and control-plane counters on the target."
+  },
+  {
+    "id": "iosxe-sdwan-interface-control-egress",
+    "feature": "Control-plane policing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-qos-policy.html",
+    "assumption": "Use the worked example spelling. The reference synopsis also shows a service-policy keyword. Policy definitions are external and punctuation needs release validation.",
+    "native": "interface GigabitEthernet1\n control-plane output policy_2",
+    "scope": "Managed IOS XE 17.9.1a and later, interface control traffic.",
+    "verification": "Preview both directions and validate referenced policies, routing adjacencies and control-plane counters on the target."
+  },
+  {
+    "id": "iosxe-sdwan-interface-control-subinterface",
+    "feature": "Control-plane policing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-qos-policy.html",
+    "assumption": "Use the worked example spelling. The reference synopsis also shows a service-policy keyword. Policy definitions are external and punctuation needs release validation.",
+    "native": "interface GigabitEthernet0/0/2.101\n control-plane input FILTER101",
+    "scope": "Managed IOS XE 17.9.1a and later, interface control traffic.",
+    "verification": "Preview both directions and validate referenced policies, routing adjacencies and control-plane counters on the target."
+  },
+  {
+    "id": "iosxe-sdwan-interface-control-both",
+    "feature": "Control-plane policing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-qos-policy.html",
+    "assumption": "Use the worked example spelling. The reference synopsis also shows a service-policy keyword. Policy definitions are external and punctuation needs release validation.",
+    "native": "interface TenGigabitEthernet0/0/0\n control-plane input FILTERIN\n control-plane output FILTEROUT",
+    "scope": "Managed IOS XE 17.9.1a and later, interface control traffic.",
+    "verification": "Preview both directions and validate referenced policies, routing adjacencies and control-plane counters on the target."
+  },
+  {
+    "id": "iosxe-sdwan-interface-control-data",
+    "feature": "Control-plane policing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-qos-policy.html",
+    "assumption": "Use the worked example spelling. The reference synopsis also shows a service-policy keyword. Policy definitions are external and punctuation needs release validation.",
+    "native": "interface GigabitEthernet2\n service-policy input DATA\n control-plane input CONTROL",
+    "scope": "Managed IOS XE 17.9.1a and later, interface control traffic.",
+    "verification": "Preview both directions and validate referenced policies, routing adjacencies and control-plane counters on the target."
   }
 ]

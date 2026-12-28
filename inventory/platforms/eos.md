@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 208 feature families, **152** have primary examples, **128** have strict offline cases and **83** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **152** have primary examples, **129** have strict offline cases and **83** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -235,7 +235,7 @@ Example links open the first case in each group. Vector includes independent exp
 | IPv6 ACLs | V | [local-readback 216](#source-216) · [local-readback 302](#source-302) | — | [Vector 4](../../fixtures/typed/eos.json#L200) · [Strict 3](../../fixtures/research/eos.json#L150) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
 | MAC ACLs | P | [local-readback 526](#source-526) | — | [Vector 2](../../fixtures/typed/eos.json#L3765) · [Strict 1](../../fixtures/research/eos.json#L563) | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
 | ACL bindings | P | [local-rejection 215](#source-215) · [local-rejection 217](#source-217) · [local-rejection 303](#source-303) · [local-rejection 308](#source-308) · [local-readback 311](#source-311) · [local-rejection 312](#source-312) · [local-readback 526](#source-526) · [local-readback 624](#source-624) | [Path](../schema/search.md#match-eos-acl-bindings) | [Vector 4](../../fixtures/typed/eos.json#L148) · [Inspect 1](../../fixtures/research/eos.json#L570) | Routed, bridged, management, control plane, ingress/egress and detach order |
-| Control-plane policing | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L577) | Class maps, system policies, ACL match, exception rates and punt paths |
+| Control-plane policing | P | [local-incomplete 851](#source-851) · [local-incomplete 852](#source-852) · [local-incomplete 853](#source-853) · [local-incomplete 854](#source-854) · [local-rejection 855](#source-855) | — | [Vector 1](../../fixtures/typed/eos.json#L4057) · [Strict 6](../../fixtures/research/eos.json#L2082) · [Inspect 1](../../fixtures/research/eos.json#L577) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | ? | — | — | — | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | - | — | — | — | IDS/IPS, URL filtering, app classification, update feeds and inspection |
 | MACsec policy | P | — | [Path](../schema/search.md#match-eos-macsec-policy) | [Vector 6](../../fixtures/typed/eos.json#L397) · [Inspect 2](../../fixtures/research/eos.json#L87) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
@@ -1255,3 +1255,33 @@ Per-slice warning controls require actual ASIC table labels. A zero threshold su
 **caveat** · [EOS 4.37.0F synchronous Ethernet](https://www.arista.com/en/um-eos/eos-ethernet-ports)
 
 Network option and Ethernet input priorities require a consistent reference topology. Verify source selection, clock lock and failover on supported timing hardware.
+
+### Source 851
+
+**local-incomplete** · [cEOSarm 4.35.8M CoPP trial 1](../../fixtures/captures/eos/copp/trial-1.json)
+
+The CoPP policy header was accepted. All three class selections returned an unexpected prompt and no rates were sent.
+
+### Source 852
+
+**local-incomplete** · [cEOSarm 4.35.8M CoPP trial 2](../../fixtures/captures/eos/copp/trial-2.json)
+
+ARP, LLDP and BPDU class selections left the CLI at the policy prompt. No minimum or maximum command was attempted.
+
+### Source 853
+
+**local-incomplete** · [cEOSarm 4.35.8M CoPP trial 3](../../fixtures/captures/eos/copp/trial-3.json)
+
+The prompt still did not change. Bounded diagnostics recorded platform and not supported for each class. The original three prompt mismatches are retained.
+
+### Source 854
+
+**local-incomplete** · [cEOSarm 4.35.8M CoPP trial 4](../../fixtures/captures/eos/copp/trial-4.json)
+
+The policy header did not reach its expected prompt on this fresh boot. The runner skipped class selection and the two rate commands for every case.
+
+### Source 855
+
+**local-rejection** · [cEOSarm 4.35.8M CoPP trial 5](../../fixtures/captures/eos/copp/trial-5.json)
+
+All three class selections returned an explicit unsupported platform response at the policy prompt. Bandwidth and shape commands were never sent. No observation of ASIC behavior.

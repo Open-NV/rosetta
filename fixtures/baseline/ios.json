@@ -4131,11 +4131,173 @@
       }
     }
   },
+  "ios-lisp-itr-dual": {
+    "native_sha256": "e9f9b8163299c2fa518541db71c0dd718d9e6ef63541db1da67703852fccd3eb",
+    "statements": 5,
+    "syntax_sha256": "806d3ed2fb9712b9474782591e37ff2bd99fda71bff602383b30384faa08ac3e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "lisp-itr": {
+          "lisp-address-family": [
+            {
+              "afi": "ipv4",
+              "itr": true,
+              "map-resolver": [
+                "192.0.2.53"
+              ]
+            },
+            {
+              "afi": "ipv6",
+              "itr": true,
+              "map-resolver": [
+                "2001:db8::53"
+              ]
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-lisp-itr-v4-over-v6": {
+    "native_sha256": "4ea2245d0b96256197c44f9b66c4a78754d414f6343d2ee20b5030f04bca4506",
+    "statements": 3,
+    "syntax_sha256": "b0cb5c49b264f15d3b517fd5e5cc64e2365af413807222c3c5eb01bae57b8733",
+    "typed": {
+      "opennv-rosetta:device": {
+        "lisp-itr": {
+          "lisp-address-family": [
+            {
+              "afi": "ipv4",
+              "itr": true,
+              "map-resolver": [
+                "2001:db8:100::20"
+              ]
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-lisp-itr-v4-role": {
+    "native_sha256": "a6758d7d3cd5ffe8cbbe98e7ceca2147de7d5d7351a631c835b768f46b0df500",
+    "statements": 2,
+    "syntax_sha256": "7530e14b79ccf94d36728687c2bb89932240ac947ae7282b46ffcc71d8bfa16e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "lisp-itr": {
+          "lisp-address-family": [
+            {
+              "afi": "ipv4",
+              "itr": true
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-lisp-itr-v4-two": {
+    "native_sha256": "78a442102b5bea842652e7d984d32a9e84adecff499d840c3928a7d1150061c9",
+    "statements": 4,
+    "syntax_sha256": "4b66d49c9c5fad43067aa9afe1241736cf91d024f2b8d0ccfebc65b71beb1ba2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "lisp-itr": {
+          "lisp-address-family": [
+            {
+              "afi": "ipv4",
+              "itr": true,
+              "map-resolver": [
+                "192.0.2.54",
+                "192.0.2.53"
+              ]
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-lisp-itr-v6-over-v4": {
+    "native_sha256": "a7efbe5a05c8d38a880cc13e775423292515ff48c9a32b776c8652d18400f37c",
+    "statements": 3,
+    "syntax_sha256": "f0af850b2df0fa66dfacb8d6560c1acd25c241d1250be7b987af0ff2a7daf680",
+    "typed": {
+      "opennv-rosetta:device": {
+        "lisp-itr": {
+          "lisp-address-family": [
+            {
+              "afi": "ipv6",
+              "itr": true,
+              "map-resolver": [
+                "192.0.2.11"
+              ]
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-lisp-itr-v6-resolver": {
+    "native_sha256": "0fa884299e067bdb2a88b8d447a5cde7b8ba70e03aec282d59d360d1999a850d",
+    "statements": 2,
+    "syntax_sha256": "1c03788b136b8d6be51e7aee0a1553812c226cfa1987f06f8fe739de141fe4f7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "lisp-itr": {
+          "lisp-address-family": [
+            {
+              "afi": "ipv6",
+              "map-resolver": [
+                "2001:db8::53"
+              ]
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-lisp-itr-v6-role": {
+    "native_sha256": "838bd8478ce6a4bf65f532ec61c17869628f71b9e3773fb29c91fa8941fdccc1",
+    "statements": 2,
+    "syntax_sha256": "808a14ab7b5b23348a33869c614e67bbe6f6b55384e65105750db6acd851929d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "lisp-itr": {
+          "lisp-address-family": [
+            {
+              "afi": "ipv6",
+              "itr": true
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
   "ios-lisp-map-resolver": {
     "native_sha256": "b20171d7dab64deba4e424e0dbe913e228a4c8a79f1c4771b1d932b3e532f86d",
     "statements": 2,
     "syntax_sha256": "0a897342ba57da981901dfc4c33eec53167bfa89c297ef549c51ab4499c44bfe",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "lisp-itr": {
+          "lisp-address-family": [
+            {
+              "afi": "ipv4",
+              "map-resolver": [
+                "192.0.2.57"
+              ]
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
   },
   "ios-local-operator-privilege": {
     "native_sha256": "63fe864c40c6d42b18600359f4da85e910eddf4fc13d56e32e02e36ce02d80c4",

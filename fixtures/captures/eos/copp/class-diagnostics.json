@@ -1,0 +1,32 @@
+{
+  "report": "trial-3.json",
+  "report_sha256": "d11ad03958c5a4c82f6d5fb51d5f3db29f3f28812f8d04ff9300d63c73030eb3",
+  "captured_utc": "2026-12-28T23:08:30.419076+00:00",
+  "scope": "Only the policy prompt context and the matched diagnostic terms are kept. The report retains its original prompt classifications.",
+  "class_selection": [
+    {
+      "case_id": "class-arp",
+      "prompt": "copp-policy",
+      "matched_terms": [
+        "not supported",
+        "platform"
+      ]
+    },
+    {
+      "case_id": "class-lldp",
+      "prompt": "copp-policy",
+      "matched_terms": [
+        "not supported",
+        "platform"
+      ]
+    },
+    {
+      "case_id": "class-bpdu",
+      "prompt": "copp-policy",
+      "matched_terms": [
+        "not supported",
+        "platform"
+      ]
+    }
+  ]
+}

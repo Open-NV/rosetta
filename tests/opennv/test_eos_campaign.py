@@ -277,3 +277,45 @@ def test_eos_filter_checks_require_both_global_and_route_map_scope(case_id):
     assert campaign.filter_readback(native, expected) == (expected, [])
     wrong = "unrelated\n   " + native.replace(expected[1], "route-map WRONG permit 20")
     assert campaign.filter_readback(wrong, expected) == ([], expected)
+
+
+@pytest.mark.parametrize(
+    ("prompt", "response", "failure"),
+    [
+        ("(config-pmap-copp-system-policy)#", "% Invalid input", "cli_rejected"),
+        (
+            "(config-pmap-copp-system-policy)#",
+            "% Feature not supported on this platform",
+            "cli_rejected",
+        ),
+        ("(config-pmap-copp-system-policy)#", "platform\nnot supported", "unexpected_prompt"),
+        ("(config-pmap-copp-system-policy)#", "", "unexpected_prompt"),
+        ("(config-pmap-c-copp-system-policy-copp-system-arp)#", "", "unexpected_prompt"),
+        ("(config-pmap-c-copp-system-policy-copp-system-lldp)#", "", None),
+    ],
+)
+def test_copp_class_change_requires_correct_prompt_and_actual_error(prompt, response, failure):
+    class FakePty:
+        master = os.open(os.devnull, os.O_WRONLY)
+
+        def wait_prompt(self, timeout):
+            return "ROSETTA" + prompt, response
+
+    cli = campaign.CampaignCli.__new__(campaign.CampaignCli)
+    cli.pty = FakePty()
+    cli.deadline = time.monotonic() + 20
+    cli.hostname = "ROSETTA"
+    try:
+        if failure:
+            with pytest.raises(campaign.StepError) as caught:
+                cli.command("class copp-system-lldp", "copp-lldp")
+            assert caught.value.category == failure
+            if failure == "cli_rejected":
+                assert caught.value.reason == (
+                    "unsupported_platform" if "not supported" in response else "invalid_input"
+                )
+        else:
+            cli.command("class copp-system-lldp", "copp-lldp")
+        assert cli.last_attempts == 1
+    finally:
+        os.close(cli.pty.master)

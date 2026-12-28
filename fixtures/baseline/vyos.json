@@ -2200,11 +2200,81 @@
       }
     }
   },
+  "vyos-container-log-file": {
+    "native_sha256": "156157672c4e4f9a5dcd3c00c24882bea0e3fc76e4e4185c7f45ae1ebd317cee",
+    "statements": 1,
+    "syntax_sha256": "5e875c1eaf091fef8f9364a9355b155450ffc288d839b505a8ed43ce6feaf34b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-platform": {
+          "container": [
+            {
+              "log-driver": "k8s-file",
+              "name": "lab-1"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-container-log-journal": {
+    "native_sha256": "068ea999f7842f9bf6f9cc2295a29208889702cb243ed425fc697ade967bbb80",
+    "statements": 1,
+    "syntax_sha256": "09195102c88cf31b70454985ae163b25498c47295b80ee4191cd3bdbdbda5f4e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-platform": {
+          "container": [
+            {
+              "log-driver": "journald",
+              "name": "edge-events"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-container-log-mixed": {
+    "native_sha256": "5c7a8d9cd88c74151a1984b37de68a87b7565f9cd7641ae40f603a52ec72743c",
+    "statements": 2,
+    "syntax_sha256": "3ec386b7449b08c74271f85f76f560bb51bbfc02cebcf9bbdc2de7e5d6271ad0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-platform": {
+          "container": [
+            {
+              "log-driver": "journald",
+              "name": "lab-1"
+            },
+            {
+              "log-driver": "none",
+              "name": "lab-2"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
   "vyos-container-log-policy-placeholder": {
     "native_sha256": "f410a788109a8934d47fbcaa41d7dec44456a659a224e8fddaddb019a71e2321",
     "statements": 1,
     "syntax_sha256": "663ff2b86c1e17facb1ca56dc5e8869aa6a89f0cfc6783fb700365ca546e7b0c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-platform": {
+          "container": [
+            {
+              "log-driver": "none",
+              "name": "lab-placeholder"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-dhcp-relay": {
     "native_sha256": "69f44985b977b046430a4d47065e1e67eedab39c64d3a3d1a54b9d9ad6735fc7",
@@ -4245,6 +4315,37 @@
       }
     }
   },
+  "vyos-https-api-parent-and-strict": {
+    "native_sha256": "e515365eff11fb361a8af07a4802d59e5fc9ab36fe079d66260c3859665335b4",
+    "statements": 2,
+    "syntax_sha256": "0faec376093d128ae2c42f5e13cca687d5efe122bf6ba13b03eac8614ba1649d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-platform": {
+          "https-api": {
+            "rest": true,
+            "strict": true
+          },
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-https-api-rest": {
+    "native_sha256": "15cbdde8eb8d569153d87de619225aa4d6e52da27761dedd0e5c7518a70dc933",
+    "statements": 1,
+    "syntax_sha256": "b1aa9c838e75a0fea7a44bb148f1ab5dbdfeb0f378496c0cda48708485ebd892",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-platform": {
+          "https-api": {
+            "rest": true
+          },
+          "profile": "vyos"
+        }
+      }
+    }
+  },
   "vyos-igmp-proxy-upstream-downstream": {
     "native_sha256": "556d119f6fd6c0ccac0f7a29badbce5128ae11064bb320865e5186eabbf0fe8b",
     "statements": 4,
@@ -5989,7 +6090,16 @@
     "native_sha256": "31f23fe93af0872abbada349e72d66ab13493bdad22987f589ec5fdb9a8cd691",
     "statements": 1,
     "syntax_sha256": "3953daa23eafae57603d1de491b8285f9ef9caa7500a77495f49b20deee89ba9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-platform": {
+          "https-api": {
+            "strict": true
+          },
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-more-routed-ethernet-mtu": {
     "native_sha256": "655dbe589e47773a3ae63daf198487356e0b0b36744fb4a4b59d60db7056dbdb",
@@ -10327,11 +10437,82 @@
       }
     }
   },
+  "vyos-update-check": {
+    "native_sha256": "979da4bc4919a668ad006c9c5cf31dfa0c65e1cca261951d1e15491e176767ea",
+    "statements": 1,
+    "syntax_sha256": "6da3f35c2a53416451655a2492f262dc69ae1326c06920c84d01c3b8652dca8d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-platform": {
+          "profile": "vyos",
+          "update-check": {
+            "auto-check": true
+          }
+        }
+      }
+    }
+  },
   "vyos-update-check-rolling-url": {
     "native_sha256": "7c445d24791fe955a2f2c837767ae70972d4721dee949aa9465fd73c17f134ca",
     "statements": 2,
     "syntax_sha256": "5d2cef80803d78d92df3e052c3e92cbb53efcf1adb20f02da3fd9380ea33a9d7",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-platform": {
+          "profile": "vyos",
+          "update-check": {
+            "auto-check": true,
+            "url": "https://raw.githubusercontent.com/vyos/vyos-nightly-build/rolling/version.json"
+          }
+        }
+      }
+    }
+  },
+  "vyos-update-lab": {
+    "native_sha256": "c84e8f51ff342a2064726ec3d9a0be4dc06ffedb1a40613bddf97c1db6abe154",
+    "statements": 2,
+    "syntax_sha256": "c315e152ed6a58e5e1a3c26d27f148e53ede690d38bd441effdffde2e5ddfea0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-platform": {
+          "profile": "vyos",
+          "update-check": {
+            "auto-check": true,
+            "url": "https://updates.example.invalid/version.json"
+          }
+        }
+      }
+    }
+  },
+  "vyos-update-url-only": {
+    "native_sha256": "de8135b5b0babeaad6837becd14628873acf73504f537b2cac636167763cb177",
+    "statements": 1,
+    "syntax_sha256": "af3e00fa2bc9035b3c1f6780fc98a550dbc6e94503c421c528e67b0c20c6b9a1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-platform": {
+          "profile": "vyos",
+          "update-check": {
+            "url": "https://updates.example.invalid/rolling.json"
+          }
+        }
+      }
+    }
+  },
+  "vyos-update-url-port": {
+    "native_sha256": "7d1b866b37a757eb310321d6a8f87764ab73cf3763fe7a80e7d72c7fb42d1980",
+    "statements": 1,
+    "syntax_sha256": "c27ae4bbaf631d19bc939406f52786dec0abe841bd492de0687091a733a02c3c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-platform": {
+          "profile": "vyos",
+          "update-check": {
+            "url": "https://lab.example.invalid:8443/releases/latest.json"
+          }
+        }
+      }
+    }
   },
   "vyos-v4-local-preference": {
     "native_sha256": "d92829a6d5d727960d6ead7770d718a8b40368b083c329690ee25c7c3da05a67",

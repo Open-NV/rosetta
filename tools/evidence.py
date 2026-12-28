@@ -13,6 +13,17 @@ from opennv_rosetta import PLATFORMS
 BASE = Path(__file__).resolve().parents[1]
 
 VECTOR_FEATURE = {
+    "lisp": "LISP and fabric access",
+    "licensing": "Licensing",
+    "hosting": "Application hosting",
+    "vendorapi": "Vendor APIs",
+    "updates": "Boot and upgrade",
+    "appqoe": "Application optimization",
+    "tlsproxy": "TLS inspection",
+    "insertion": "Service insertion",
+    "policing": "Policing",
+    "localpolicy": "Localized policy",
+    "punt": "Control-plane policing",
     "evpn": "EVPN",
     "vxlan": "VXLAN",
     "esi": "EVPN multihoming",

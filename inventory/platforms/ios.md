@@ -4,7 +4,7 @@
 
 Lab target — [IOSv](https://developer.cisco.com/docs/modeling-labs/iosv/) and [IOSvL2](https://developer.cisco.com/docs/modeling-labs/iosvl2/) separately.
 
-Of 208 feature families, **151** have primary examples, **129** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **151** have primary examples, **131** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -46,7 +46,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Configuration transactions | P | — | — | [Strict 5](../../fixtures/research/ios.json#L192) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | [documented 2](#source-2) | — | [Strict 4](../../fixtures/research/ios.json#L941) | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L1186) | DHCP options, identity, bootstrap, template assignment, image drift |
-| Licensing | P | — | — | [Plan 1](../../fixtures/hardware/ios.json#L210) | Entitlements, evaluation tags, feature gates and offline registration |
+| Licensing | P | — | — | [Vector 1](../../fixtures/typed/ios.json#L3970) · [Plan 10](../../fixtures/hardware/ios.json#L210) | Entitlements, evaluation tags, feature gates and offline registration |
 
 ## API
 
@@ -224,7 +224,7 @@ Example links open the first case in each group. Vector includes independent exp
 | EVPN | ? | — | — | — | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
 | EVPN multihoming | ? | — | — | — | ESI, DF election, aliasing, mass withdrawal and split horizon |
 | DC interconnect | ? | — | — | — | Multisite, border gateway, split horizon, VNI translation and storm control |
-| LISP and fabric access | P | [caveat 6](#source-6) | — | [Inspect 1](../../fixtures/research/ios.json#L1158) | EID, RLOC, map resolver/server, instance IDs and policy groups |
+| LISP and fabric access | P | [caveat 6](#source-6) | — | [Vector 2](../../fixtures/typed/ios.json#L3932) · [Strict 8](../../fixtures/research/ios.json#L1158) | EID, RLOC, map resolver/server, instance IDs and policy groups |
 | OTV | X | [excluded 8](#source-8) | — | [Plan 1](../../fixtures/hardware/ios.json#L120) | Join interface, internal VLAN, adjacency server and AED election |
 | GENEVE and GRETAP | ? | — | — | — | Encapsulation, bridge membership, UDP, learning, MTU and mappings |
 

@@ -276,9 +276,17 @@ iosxe_sdwan,hardware,iosxe-sdwan-ha-group-control-data,sdwan-ha-data-interface,1
 iosxe_sdwan,hardware,iosxe-sdwan-ha-service-vpns,sdwan-ha-service-vpn,1
 iosxe_sdwan,hardware,iosxe-sdwan-ha-two-groups,sdwan-ha-service-vpn,1
 iosxe_sdwan,hardware,iosxe-sdwan-ha-two-groups,sdwan-ha-service-vpn,2
+iosxe_sdwan,hardware,iosxe-sdwan-interface-control-both,qos-service-policy,1
+iosxe_sdwan,hardware,iosxe-sdwan-interface-control-both,qos-service-policy,2
+iosxe_sdwan,hardware,iosxe-sdwan-interface-control-data,qos-service-policy,1
+iosxe_sdwan,hardware,iosxe-sdwan-interface-control-data,qos-service-policy,2
+iosxe_sdwan,hardware,iosxe-sdwan-interface-control-egress,qos-service-policy,1
+iosxe_sdwan,hardware,iosxe-sdwan-interface-control-ingress,qos-service-policy,1
+iosxe_sdwan,hardware,iosxe-sdwan-interface-control-subinterface,qos-service-policy,1
 iosxe_sdwan,hardware,iosxe-sdwan-ip-rp,managed-rp-candidate-interface,1
 iosxe_sdwan,hardware,iosxe-sdwan-ip-rp,managed-rp-candidate-vrf,1
 iosxe_sdwan,hardware,iosxe-sdwan-l3-pbr,pbr-route-map,1
+iosxe_sdwan,hardware,iosxe-sdwan-qos-control,qos-service-policy,1
 nxos,typed,aclbind-ipv4-in,interface-acl,1
 nxos,typed,aclbind-ipv4-out,interface-acl,1
 nxos,typed,aclbind-ipv6-in,interface-acl,1

@@ -4,7 +4,7 @@
 
 Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
 
-Of 208 feature families, **141** have primary examples, **134** have strict offline cases and **87** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **141** have primary examples, **137** have strict offline cases and **90** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -41,7 +41,7 @@ Example links open the first case in each group. Vector includes independent exp
 | TLS and trust | P | — | — | [Strict 1](../../fixtures/research/vyos.json#L1207) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | P | — | [Path](../schema/search.md#match-vyos-file-services) | [Strict 2](../../fixtures/research/vyos.json#L654) | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | - | — | — | — | Standby supervisor, SSO, NSF, BGP NSR, switchover, redundant power feeds and managed application HA |
-| Boot and upgrade | P | — | — | [Inspect 1](../../fixtures/research/vyos.json#L1319) | Image variables, install/boot modes, rollback, ISSU, warm restart |
+| Boot and upgrade | P | [local-readback 845](#source-845) | — | [Vector 1](../../fixtures/typed/vyos.json#L3547) · [Strict 5](../../fixtures/research/vyos.json#L1319) | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | V | — | [Path](../schema/search.md#match-vyos-configuration-transactions) | [Strict 1](../../fixtures/research/vyos.json#L927) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | [local-readback 806](#source-806) | [Path](../schema/search.md#match-vyos-event-automation) | [Strict 2](../../fixtures/research/vyos.json#L710) · [Inspect 1](../../fixtures/research/vyos.json#L983) | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | — | — | — | DHCP options, identity, bootstrap, template assignment, image drift |
@@ -54,7 +54,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NETCONF | ? | [caveat 840](#source-840) | — | — | Capabilities, candidate, edit-config, locks, error handling and rollback |
 | RESTCONF | - | [caveat 842](#source-842) | — | — | Data paths, media types, PATCH, DELETE and errors |
 | gNMI and OpenConfig | ? | [caveat 841](#source-841) | — | — | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
-| Vendor APIs | V | — | — | [Inspect 1](../../fixtures/research/vyos.json#L703) | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
+| Vendor APIs | V | [local-rejection 846](#source-846) · [local-readback 848](#source-848) | — | [Vector 2](../../fixtures/typed/vyos.json#L3518) · [Strict 3](../../fixtures/research/vyos.json#L703) | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
 | Telemetry | P | [local-readback 806](#source-806) | — | [Strict 2](../../fixtures/research/vyos.json#L969) | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
 
 ## Visibility
@@ -316,7 +316,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Voice and SIP | - | — | — | — | Dial peers, codec ordering, SIP registration, media binding and survivability |
-| Application hosting | P | — | — | [Inspect 1](../../fixtures/research/vyos.json#L1221) | Resource allocation, virtual NICs, start policy and application attachment |
+| Application hosting | P | [local-rejection 847](#source-847) · [local-rejection 849](#source-849) · [local-readback 850](#source-850) | — | [Vector 3](../../fixtures/typed/vyos.json#L3467) · [Strict 4](../../fixtures/research/vyos.json#L1221) | Resource allocation, virtual NICs, start policy and application attachment |
 | TLS inspection | ? | — | — | — | Trustpoint references, profile selection, exceptions and verification of consent |
 
 ## Image and platform evidence
@@ -1016,3 +1016,39 @@ This request is for a YANG-based RESTCONF API. The existing VyOS HTTP API uses d
 **local-readback** · [VyOS 2026.12.24-0014 rolling NTP encapsulation](../../fixtures/captures/vyos/ntpptp/trial-1.json)
 
 Four settings matched after commit including encapsulation, preferred upstream and ordinary upstream. There was no peer, synchronization, native PTP or timestamp accuracy measurement.
+
+### Source 845
+
+**local-readback** · [VyOS 2026.12.24-0014 rolling update checks](../../fixtures/captures/vyos/updates/trial-1.json)
+
+Both explicit update-check settings matched after commit. The isolated guest had no update service or external connectivity. No download, installation or reboot was tested.
+
+### Source 846
+
+**local-rejection** · [VyOS 2026.12.24-0014 rolling REST without authentication](../../fixtures/captures/vyos/reststrict/trial-1.json)
+
+The isolated REST strict setting reached commit and failed. The fresh guest required an HTTPS API key or an alternative authentication method.
+
+### Source 847
+
+**local-rejection** · [VyOS 2026.12.24-0014 rolling log driver without an image](../../fixtures/captures/vyos/containerlog/trial-1.json)
+
+The log driver reached commit. VyOS required an image for the placeholder definition. No workload was started.
+
+### Source 848
+
+**local-readback** · [VyOS 2026.12.24-0014 rolling REST with temporary authentication](../../fixtures/captures/vyos/restauth/trial-1.json)
+
+The same REST strict command committed and was read back with a temporary API key. The key was excluded from logging and export. No API request, authorization behavior or restart was tested.
+
+### Source 849
+
+**local-rejection** · [VyOS 2026.12.24-0014 rolling disabled container log driver](../../fixtures/captures/vyos/containeridle/trial-1.json)
+
+Adding a reserved image reference and disabling the definition passed the image field check. VyOS warned the image was absent locally and rejected commit because the definition had no network. No workload was started.
+
+### Source 850
+
+**local-readback** · [VyOS 2026.12.24-0014 rolling disabled definition on a guest-only bridge](../../fixtures/captures/vyos/containerbridge/trial-1.json)
+
+The log driver matched on a disabled definition with a guest-only bridge and reserved image reference. The guest warned that no image was present. No workload was started or logs collected.

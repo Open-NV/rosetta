@@ -8,10 +8,12 @@ from . import (
     cisco_boot,
     cisco_dhcp,
     cisco_l2vpn,
+    cisco_licensing,
     cisco_nve,
     cisco_ptp,
     cisco_trustsec,
     console,
+    control_plane_rates,
     dc_queues,
     dhcp_scopes,
     dns,
@@ -30,10 +32,13 @@ from . import (
     flowspec,
     ios_nat64,
     ios_te,
+    iox,
     ipsec_policy,
     ipv6_fhs,
+    lisp_itr,
     mac_acl,
     managed_ha,
+    managed_services,
     mirroring,
     mpls,
     multicast,
@@ -81,6 +86,7 @@ from . import (
     vyos_nat,
     vyos_offload,
     vyos_openvpn,
+    vyos_platform,
     vyos_qos,
     vyos_segment,
     vyos_vpn,
@@ -115,10 +121,16 @@ FEATURES = {
     "xr-config-groups": xr_config_groups,
     "xr-bootz": xr_bootz,
     "cisco-boot": cisco_boot,
+    "cisco-licensing": cisco_licensing,
+    "vyos-platform": vyos_platform,
     "eos-boot": eos_boot,
     "chassis-control": chassis_control,
     "stackwise-ports": stackwise_ports,
+    "iox": iox,
+    "lisp-itr": lisp_itr,
+    "control-plane-rates": control_plane_rates,
     "managed-ha": managed_ha,
+    "managed-services": managed_services,
     "xr-iccp": xr_iccp,
     "cisco-l2vpn": cisco_l2vpn,
     "trust-profiles": trust_profiles,
@@ -313,6 +325,10 @@ EMBEDDED = (
 
 
 def embedded(profile, device):
+    if profile == "iosxe_sdwan":
+        for key in ("qos", "cisco-trustsec"):
+            if key in device:
+                yield FEATURES[key], device[key]
     for key in EMBEDDED:
         if key in device:
             data = device[key]
@@ -328,6 +344,21 @@ def render(profile, device, native):
         data = device[key]
         if data["profile"] != profile:
             raise ConfigError("Profile-bound configuration cannot change platforms")
+        if key in {"qos", "cisco-trustsec"} and profile == "iosxe_sdwan":
+            continue
+        if key == "managed-services":
+            services = module.render_definitions(profile, data)
+            base = native.splitlines(keepends=True)
+            if services.startswith("sdwan\n") and "sdwan\n" in base:
+                # Share the overlay header. SSL proxy is a separate global context.
+                sections = services.splitlines(keepends=True)[1:]
+                cut = sections.index("sslproxy\n") if "sslproxy\n" in sections else len(sections)
+                index = base.index("sdwan\n") + 1
+                base[index:index] = sections[:cut]
+                native = "".join(base + sections[cut:])
+            else:
+                native += services
+            continue
         if key == "xr-reactions" and "active-probes" in device:
             # Both syntaxes own one XR IP SLA root. Keep the operation first.
             parent, separator, children = module.render(profile, data).partition("\n")

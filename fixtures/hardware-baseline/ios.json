@@ -125,6 +125,138 @@
     "syntax_sha256": "26bcc93116bdfaaf710d9d7c48ba2e932a02310d679f08745eed4464af64633a",
     "typed": null
   },
+  "ios-boot-level-ipbase-1": {
+    "native_sha256": "aba169744d930389fb413e291c4d6c8df2100d5c3455180785fd434435abea63",
+    "statements": 1,
+    "syntax_sha256": "891fb363e503e2737ceaf03eada083173596ef7b6d1f7479128128b33cdaab8b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "control": "boot-level",
+          "level": "ipbase",
+          "profile": "ios",
+          "switch": 1
+        }
+      }
+    }
+  },
+  "ios-boot-level-ipbase-9": {
+    "native_sha256": "718c1c3b4b440394f3ef1e31228795bc5483a31e9e8e23286f45b5afa85d7bea",
+    "statements": 1,
+    "syntax_sha256": "dabab125734f01a19838df1494a8fa41c181e2b5f27fa27377db8108e6abfb0f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "control": "boot-level",
+          "level": "ipbase",
+          "profile": "ios",
+          "switch": 9
+        }
+      }
+    }
+  },
+  "ios-boot-level-ipbase-local": {
+    "native_sha256": "e5448da66c85b3724da7d0d91fbc581301140429809be0cdfc2e1445059c0b77",
+    "statements": 1,
+    "syntax_sha256": "709936780cd725c1bbec46cd7968dd0d94d81d564f25e9c526cf0b1060478bb7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "control": "boot-level",
+          "level": "ipbase",
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-boot-level-ipservices-1": {
+    "native_sha256": "e82d483cf885614a5ecbdcbf6c39ca2a3b2ccf96b1ceb8ee32e30df96e533235",
+    "statements": 1,
+    "syntax_sha256": "4f7db2c766076590c5e589b8ec57fc8c8b8d345b42864412f8997c761162204d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "control": "boot-level",
+          "level": "ipservices",
+          "profile": "ios",
+          "switch": 1
+        }
+      }
+    }
+  },
+  "ios-boot-level-ipservices-9": {
+    "native_sha256": "88573e678d82d0bff15c83522af07ea5bf589f7709714db051be941541a1af5a",
+    "statements": 1,
+    "syntax_sha256": "2fa5f57a950cd0315efe056d9cae353c8475cbf9e7701108260308bff55b5725",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "control": "boot-level",
+          "level": "ipservices",
+          "profile": "ios",
+          "switch": 9
+        }
+      }
+    }
+  },
+  "ios-boot-level-ipservices-local": {
+    "native_sha256": "4c559d1302f761614dc9518d7ea7cd2e9b201c03317b5cb6924880ec9dd0a866",
+    "statements": 1,
+    "syntax_sha256": "01bef72811490b4df6fb8f3bca59d0bb4cfe33fcac0aa83c725f8f309d14d4c4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "control": "boot-level",
+          "level": "ipservices",
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-boot-level-lanbase-1": {
+    "native_sha256": "d8fb713d0ec605995f8034ad57b1cc441f76c5b619ccf70eb8adfce9a3cb0485",
+    "statements": 1,
+    "syntax_sha256": "9f6d2dfd06ed8dd2a358b11130db771dcabc76fd31df33c413884630183ec65c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "control": "boot-level",
+          "level": "lanbase",
+          "profile": "ios",
+          "switch": 1
+        }
+      }
+    }
+  },
+  "ios-boot-level-lanbase-9": {
+    "native_sha256": "447d7c1be95236186757c10ba145a3a90b085a65b2299efd34b64fe6c5542226",
+    "statements": 1,
+    "syntax_sha256": "785471eae89e359d5e1cbcdd1a3d1ee424616d0eab5b079d9dbc216e33720320",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "control": "boot-level",
+          "level": "lanbase",
+          "profile": "ios",
+          "switch": 9
+        }
+      }
+    }
+  },
+  "ios-boot-level-lanbase-local": {
+    "native_sha256": "d4ff5836041b2b8fcf2acdc23c4ffb355950e41b2eaf8707ecd320b9b47ac13a",
+    "statements": 1,
+    "syntax_sha256": "07269a31fc0f254a5704f40a080f67c32aceec376492c0812e7952a69d194992",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "control": "boot-level",
+          "level": "lanbase",
+          "profile": "ios"
+        }
+      }
+    }
+  },
   "ios-c3750-routing-sdm": {
     "native_sha256": "39182fa3fa728aa0929cb25575c3803eb7962084cb6bde8a5eaf42e7ecbad6d8",
     "statements": 1,
@@ -729,7 +861,16 @@
     "native_sha256": "9a496a159fdc360772ae0de439b67da0752fb2b785f4f4dd3bbcfe65cf8ba808",
     "statements": 1,
     "syntax_sha256": "ec3d823c67b4293ee5ad0aec65b8de76f19b7918b4082beaf6a901c34248af23",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "control": "boot-level",
+          "level": "ipservices",
+          "profile": "ios",
+          "switch": 2
+        }
+      }
+    }
   },
   "ios-vss-election-chassis-1": {
     "native_sha256": "f09862ff83fda499c5ec963cf23614c9ec26626a4f245ad775e8f7820398c296",

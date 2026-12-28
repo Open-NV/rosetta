@@ -161,6 +161,10 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [BGP monitoring](docs/bmp.md) covers BMP collectors, monitored peers and table settings.
 - [BGP in VRFs](docs/bgp-vrf.md) covers scoped routing policies and managed service VPNs. The [cEOS peer trial](fixtures/captures/eos/peer/) covers default-VRF eBGP exchange and withdrawal.
 - [Image qualification](lab/README.md) records lab boundaries and actual evidence. [Contributing](CONTRIBUTING.md) describes the regression workflow.
+- [IOS and IOS XE LISP](docs/lisp-itr.md), [IOx](docs/iox.md), [IOS XR and EOS control-plane rates](docs/control-plane-rates.md) and [managed QoS](docs/qos.md) describe model boundaries and release-specific checks.
+- [Managed edge access](docs/managed-edge.md), [TrustSec](docs/managed-trustsec.md), [local policy](docs/managed-policy.md) and [managed services](docs/managed-services.md) cover selected Catalyst SD-WAN commands. Validate template ownership, dependencies and policy effects in Manager.
+- [Cisco licensing controls](docs/cisco-licensing.md) preserve release-specific transport settings and IOS boot levels. They do not verify entitlement.
+- [VyOS platform settings](docs/vyos-platform.md) cover update checks, REST strict mode and container logging. The [isolated trials](lab/vyos/platform.md) separate commit results from runtime behavior.
 
 ## Try it offline
 

@@ -4065,5 +4065,186 @@
         }
       }
     }
+  },
+  {
+    "id": "licensing-transport-off",
+    "native": "license smart transport off\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "profile": "iosxe_sdwan",
+          "control": "smart-transport",
+          "transport": "off"
+        }
+      }
+    }
+  },
+  {
+    "id": "licensing-transport-smart",
+    "native": "license smart transport smart\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "profile": "iosxe_sdwan",
+          "control": "smart-transport",
+          "transport": "smart"
+        }
+      }
+    }
+  },
+  {
+    "id": "hosting-iox-enable",
+    "native": "iox\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "iox": {
+          "profile": "iosxe_sdwan",
+          "enabled": true
+        }
+      }
+    }
+  },
+  {
+    "id": "appqoe-tcpopt-true",
+    "native": "sdwan\n appqoe tcpopt enable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "managed-services": {
+          "profile": "iosxe_sdwan",
+          "appqoe": {
+            "tcp-optimization": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "appqoe-tcpopt-false",
+    "native": "sdwan\n no appqoe tcpopt enable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "managed-services": {
+          "profile": "iosxe_sdwan",
+          "appqoe": {
+            "tcp-optimization": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "tlsproxy-settings-only",
+    "native": "sslproxy\n settings minimum-tls-ver tlsv1.2\n settings failure-mode close\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "managed-services": {
+          "profile": "iosxe_sdwan",
+          "ssl-proxy": {
+            "minimum-tls-version": "tlsv1.2",
+            "failure-mode": "close"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "tlsproxy-disabled",
+    "native": "sslproxy\n no enable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "managed-services": {
+          "profile": "iosxe_sdwan",
+          "ssl-proxy": {
+            "enabled": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "insertion-firewall",
+    "native": "sdwan\n service-chain SC5\n  service-chain-description branch\n  service-chain-vrf 105\n  service firewall\n   sequence 20\n   service-transport-ha-pair 1\n    active tx ipv4 192.0.2.24 GigabitEthernet 2\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "managed-services": {
+          "profile": "iosxe_sdwan",
+          "service-chain": [
+            {
+              "name": "SC5",
+              "vrf": "105",
+              "description": "branch",
+              "chain-service": [
+                {
+                  "type": "firewall",
+                  "sequence": 20,
+                  "pair-count": 1,
+                  "chain-endpoint": [
+                    {
+                      "role": "active",
+                      "direction": "tx",
+                      "family": "ipv4",
+                      "address": "192.0.2.24",
+                      "interface-type": "GigabitEthernet",
+                      "interface-name": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "policing-uint64",
+    "native": "policy\n policer RATE\n  burst 18000\n  rate 4294967296\n  exceed drop\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "managed-policy": {
+            "profile": "iosxe_sdwan",
+            "policer": [
+              {
+                "name": "RATE",
+                "rate": "4294967296",
+                "burst": 18000,
+                "exceed": "drop"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "localpolicy-implicit",
+    "native": "policy\n access-list PARTNER\n  sequence 7\n   match\n    source-ip 192.0.2.4/32\n   action drop\n    log\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "managed-policy": {
+            "profile": "iosxe_sdwan",
+            "access-list": [
+              {
+                "name": "PARTNER",
+                "policy-sequence": [
+                  {
+                    "number": 7,
+                    "match": {
+                      "source-ip": "192.0.2.4/32"
+                    },
+                    "action": {
+                      "type": "drop",
+                      "log": true
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
   }
 ]

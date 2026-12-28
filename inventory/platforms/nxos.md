@@ -4,7 +4,7 @@
 
 Lab target — [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset.
 
-Of 208 feature families, **158** have primary examples, **132** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **158** have primary examples, **133** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -46,7 +46,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Configuration transactions | V | — | — | [Inspect 1](../../fixtures/research/nxos.json#L1291) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | — | — | [Strict 4](../../fixtures/research/nxos.json#L752) | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | — | — | [Inspect 1](../../fixtures/research/nxos.json#L1431) | DHCP options, identity, bootstrap, template assignment, image drift |
-| Licensing | P | — | [Path](../schema/search.md#match-nxos-licensing) | [Inspect 1](../../fixtures/research/nxos.json#L1410) | Entitlements, evaluation tags, feature gates and offline registration |
+| Licensing | P | — | [Path](../schema/search.md#match-nxos-licensing) | [Vector 2](../../fixtures/typed/nxos.json#L3874) · [Strict 4](../../fixtures/research/nxos.json#L1410) | Entitlements, evaluation tags, feature gates and offline registration |
 
 ## API
 

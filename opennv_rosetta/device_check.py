@@ -6,6 +6,11 @@ import json
 from dataclasses import dataclass
 
 from . import (
+    cisco_licensing,
+    control_plane_rates,
+    iox,
+    managed_policy,
+    managed_services,
     nat64_checks,
     nxos_fex,
     resource_controls,
@@ -149,6 +154,21 @@ def _check(profile, text, implicit_vrfs):
         issues.add("sonic-route-map-attachment-and-advertisement-review-required")
     if system.get("ntp-ptp"):
         issues.add("vyos-ntp-transport-and-timestamp-review-required")
+    if settings := device.get("control-plane-rates"):
+        issues.update(control_plane_rates.review(settings))
+    if settings := device.get("iox"):
+        issues.update(iox.review(settings))
+    if "lisp-itr" in device:
+        issues.add("lisp-itr-map-resolver-and-underlay-review-required")
+    if licensing := device.get("cisco-licensing"):
+        issues.update(cisco_licensing.review(licensing))
+    if settings := device.get("vyos-platform"):
+        if "update-check" in settings:
+            issues.add("vyos-update-source-and-egress-review-required")
+        if "https-api" in settings:
+            issues.add("vyos-api-access-and-credentials-review-required")
+        if "container" in settings:
+            issues.add("vyos-container-image-and-runtime-review-required")
     if "vyos-openvpn" in device:
         issues.add("vyos-openvpn-pki-cipher-policy-and-tunnel-review-required")
         for link in device["vyos-openvpn"]["interface"]:
@@ -223,7 +243,10 @@ def _check(profile, text, implicit_vrfs):
         if profile == "iosxe_sdwan":
             issues.add("sdwan-zone-manager-preview-and-vpn-review-required")
     if "eem-applet" in device:
-        issues.add("eem-syslog-matching-and-feedback-review-required")
+        if profile == "iosxe_sdwan":
+            issues.add("managed-eem-manual-activation-and-notification-review-required")
+        else:
+            issues.add("eem-syslog-matching-and-feedback-review-required")
     if "config-archive" in device:
         issues.add("configuration-history-storage-and-access-review-required")
     if (
@@ -537,6 +560,26 @@ def _check(profile, text, implicit_vrfs):
         if trust.get("nxapi", {}).get("certificate") == "sudi":
             issues.add("nxapi-sudi-certificate-replacement-review-required")
     if profile == "iosxe_sdwan":
+        if device.keys() & {
+            "console",
+            "eem-applet",
+            "trust-profiles",
+            "cisco-trustsec",
+            "cisco-licensing",
+            "iox",
+            "managed-services",
+        }:
+            issues.add("managed-release-template-ownership-and-rollback-review-required")
+        if any(
+            b["target-kind"] == "interface-control-plane"
+            for b in device.get("qos", {}).get("qos-service-policy-binding", [])
+        ):
+            issues.add("managed-interface-control-policy-template-syntax-and-punt-review-required")
+        if services := device.get("managed-services"):
+            issues.update(managed_services.review(services))
+        if local := device.get("sd-wan", {}).get("managed-policy"):
+            issues.update(managed_policy.review(local))
+            issues.add("managed-release-template-ownership-and-rollback-review-required")
         managed_vpns = device.get("sd-wan", {}).get("multicast-vpn", [])
         multicast_instances = device.get("multicast", {}).get("multicast-instance", [])
         if managed_vpns or any(

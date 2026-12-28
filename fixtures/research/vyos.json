@@ -2693,5 +2693,68 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/openvpn-examples.html",
     "assumption": "TLS auth-key references a pre-existing PKI shared-secret object. No secret contents are provided.",
     "native": "set interfaces openvpn vtun5 mode site-to-site\nset interfaces openvpn vtun5 tls certificate BRANCH-CERT\nset interfaces openvpn vtun5 tls auth-key TLS-AUTH-REF\nset interfaces openvpn vtun5 tls peer-fingerprint CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD\nset interfaces openvpn vtun5 tls role passive"
+  },
+  {
+    "id": "vyos-update-check",
+    "feature": "boot-and-upgrade",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/updates.html",
+    "assumption": "Reserved illustrative destinations only. Check egress and metadata trust separately. These settings never imply installation or successful retrieval.",
+    "native": "set system update-check auto-check"
+  },
+  {
+    "id": "vyos-update-url-only",
+    "feature": "boot-and-upgrade",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/updates.html",
+    "assumption": "Reserved illustrative destinations only. Check egress and metadata trust separately. These settings never imply installation or successful retrieval.",
+    "native": "set system update-check url 'https://updates.example.invalid/rolling.json'"
+  },
+  {
+    "id": "vyos-update-url-port",
+    "feature": "boot-and-upgrade",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/updates.html",
+    "assumption": "Reserved illustrative destinations only. Check egress and metadata trust separately. These settings never imply installation or successful retrieval.",
+    "native": "set system update-check url https://lab.example.invalid:8443/releases/latest.json"
+  },
+  {
+    "id": "vyos-update-lab",
+    "feature": "boot-and-upgrade",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/updates.html",
+    "assumption": "Reserved illustrative destinations only. Check egress and metadata trust separately. These settings never imply installation or successful retrieval.",
+    "native": "set system update-check auto-check\nset system update-check url 'https://updates.example.invalid/version.json'\n"
+  },
+  {
+    "id": "vyos-https-api-rest",
+    "feature": "vendor-apis",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/https.html",
+    "assumption": "The XML accepts these paths. A clean guest requires external authentication prerequisites at commit. No credential, client reachability or API request is included.",
+    "native": "set service https api rest"
+  },
+  {
+    "id": "vyos-https-api-parent-and-strict",
+    "feature": "vendor-apis",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/https.html",
+    "assumption": "The XML accepts these paths. A clean guest requires external authentication prerequisites at commit. No credential, client reachability or API request is included.",
+    "native": "set service https api rest\nset service https api rest strict"
+  },
+  {
+    "id": "vyos-container-log-journal",
+    "feature": "application-hosting",
+    "source": "https://docs.vyos.io/en/rolling/configuration/container/index.html",
+    "assumption": "A log-driver setting requires a separately managed image. The isolated guest rejected a standalone log driver. Confirm image trust and runtime policy before deployment.",
+    "native": "set container name edge-events log-driver journald"
+  },
+  {
+    "id": "vyos-container-log-file",
+    "feature": "application-hosting",
+    "source": "https://docs.vyos.io/en/rolling/configuration/container/index.html",
+    "assumption": "A log-driver setting requires a separately managed image. The isolated guest rejected a standalone log driver. Confirm image trust and runtime policy before deployment.",
+    "native": "set container name lab-1 log-driver 'k8s-file'"
+  },
+  {
+    "id": "vyos-container-log-mixed",
+    "feature": "application-hosting",
+    "source": "https://docs.vyos.io/en/rolling/configuration/container/index.html",
+    "assumption": "A log-driver setting requires a separately managed image. The isolated guest rejected a standalone log driver. Confirm image trust and runtime policy before deployment.",
+    "native": "set container name lab-2 log-driver none\nset container name lab-1 log-driver journald"
   }
 ]

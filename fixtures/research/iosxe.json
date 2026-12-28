@@ -2574,5 +2574,89 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-adj-server.html",
     "assumption": "Synthetic single-VLAN site for the XE primary/secondary adjacency example. The address order is significant and each server uses the server command. The join is on an assumed isolated 1600-byte Ethernet segment. Check release, license, site service, path MTU, replication and remote learning on eligible equipment.",
     "native": "otv site bridge-domain 1\notv site-identifier 0x4\ninterface GigabitEthernet0/0/0\n no shutdown\n mtu 1600\n ip address 192.0.2.4 255.255.255.248\ninterface GigabitEthernet0/0/1\n no ip address\n no shutdown\n service instance 1 ethernet\n  encapsulation dot1q 1\n  bridge-domain 1\n service instance 10 ethernet\n  encapsulation dot1q 100\n  bridge-domain 200\ninterface Overlay1\n no ip address\n no shutdown\n otv join-interface GigabitEthernet0/0/0\n otv use-adjacency-server 192.0.2.1 192.0.2.2 unicast-only\n service instance 10 ethernet\n  encapsulation dot1q 100\n  bridge-domain 200\n"
+  },
+  {
+    "id": "iosxe-slp-transport-automatic",
+    "feature": "licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sl_using_policy/b-sl-using-policy/task_library.html",
+    "assumption": "Transport selection only. Confirm software and service compatibility, destination trust, privacy and reporting obligations. No account, server or authorization is configured.",
+    "native": "license smart transport automatic"
+  },
+  {
+    "id": "iosxe-slp-transport-callhome",
+    "feature": "licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sl_using_policy/b-sl-using-policy/task_library.html",
+    "assumption": "Transport selection only. Confirm software and service compatibility, destination trust, privacy and reporting obligations. No account, server or authorization is configured.",
+    "native": "license smart transport callhome"
+  },
+  {
+    "id": "iosxe-slp-transport-cslu",
+    "feature": "licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sl_using_policy/b-sl-using-policy/task_library.html",
+    "assumption": "Transport selection only. Confirm software and service compatibility, destination trust, privacy and reporting obligations. No account, server or authorization is configured.",
+    "native": "license smart transport cslu"
+  },
+  {
+    "id": "iosxe-slp-transport-smart",
+    "feature": "licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sl_using_policy/b-sl-using-policy/task_library.html",
+    "assumption": "Transport selection only. Confirm software and service compatibility, destination trust, privacy and reporting obligations. No account, server or authorization is configured.",
+    "native": "license smart transport smart"
+  },
+  {
+    "id": "iosxe-lisp-itr-v4-role",
+    "feature": "lisp-and-fabric-access",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irl-cfg-lisp.html",
+    "assumption": "Classic router LISP syntax. Resolver address order is explicit. The EID family and resolver address family are independent. Check mixed-family support, RLOC reachability and mapping behavior on this image.",
+    "native": "router lisp\n ipv4 itr\n"
+  },
+  {
+    "id": "iosxe-lisp-itr-v6-role",
+    "feature": "lisp-and-fabric-access",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_lisp/command/ip-lisp-cr-book/lisp-rtr-ipv6-config-cmds.html",
+    "assumption": "Classic router LISP syntax. Resolver address order is explicit. The EID family and resolver address family are independent. Check mixed-family support, RLOC reachability and mapping behavior on this image.",
+    "native": "router lisp\n ipv6 itr\n"
+  },
+  {
+    "id": "iosxe-lisp-itr-v4-two",
+    "feature": "lisp-and-fabric-access",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irl-cfg-lisp.html",
+    "assumption": "Classic router LISP syntax. Resolver address order is explicit. The EID family and resolver address family are independent. Check mixed-family support, RLOC reachability and mapping behavior on this image.",
+    "native": "router lisp\n ipv4 itr\n ipv4 itr map-resolver 192.0.2.54\n ipv4 itr map-resolver 192.0.2.53\n"
+  },
+  {
+    "id": "iosxe-lisp-itr-v6-resolver",
+    "feature": "lisp-and-fabric-access",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_lisp/command/ip-lisp-cr-book/lisp-rtr-ipv6-config-cmds.html",
+    "assumption": "Classic router LISP syntax. Resolver address order is explicit. The EID family and resolver address family are independent. Check mixed-family support, RLOC reachability and mapping behavior on this image.",
+    "native": "router lisp\n ipv6 itr map-resolver 2001:db8::53\n"
+  },
+  {
+    "id": "iosxe-lisp-itr-v6-over-v4",
+    "feature": "lisp-and-fabric-access",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_lisp/command/ip-lisp-cr-book/lisp-rtr-ipv6-config-cmds.html",
+    "assumption": "Classic router LISP syntax. Resolver address order is explicit. The EID family and resolver address family are independent. Check mixed-family support, RLOC reachability and mapping behavior on this image.",
+    "native": "router lisp\n ipv6 itr\n ipv6 itr map-resolver 192.0.2.11\n"
+  },
+  {
+    "id": "iosxe-lisp-itr-v4-over-v6",
+    "feature": "lisp-and-fabric-access",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irl-cfg-lisp.html",
+    "assumption": "Classic router LISP syntax. Resolver address order is explicit. The EID family and resolver address family are independent. Check mixed-family support, RLOC reachability and mapping behavior on this image.",
+    "native": "router lisp\n ipv4 itr\n ipv4 itr map-resolver 2001:db8:100::20\n"
+  },
+  {
+    "id": "iosxe-lisp-itr-dual",
+    "feature": "lisp-and-fabric-access",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irl-cfg-lisp.html",
+    "assumption": "Classic router LISP syntax. Resolver address order is explicit. The EID family and resolver address family are independent. Check mixed-family support, RLOC reachability and mapping behavior on this image.",
+    "native": "router lisp\n ipv4 itr\n ipv4 itr map-resolver 192.0.2.53\n ipv6 itr\n ipv6 itr map-resolver 2001:db8::53\n"
+  },
+  {
+    "id": "iosxe-iox-service-enable",
+    "feature": "application-hosting",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/command/1713/b_1713_programmability_cr/programmability.html",
+    "assumption": "Global IOx enablement only. Confirm platform resources and release support before use. No application package, resource assignment or operational start is included.",
+    "native": "iox\n"
   }
 ]

@@ -4330,5 +4330,81 @@
         }
       }
     }
+  },
+  {
+    "id": "lisp-ipv4-resolver-only",
+    "native": "router lisp\n ipv4 itr map-resolver 2001:db8:4::43\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "lisp-itr": {
+          "profile": "iosxe",
+          "lisp-address-family": [
+            {
+              "afi": "ipv4",
+              "map-resolver": [
+                "2001:db8:4::43"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "lisp-ipv6-resolver-only",
+    "native": "router lisp\n ipv6 itr map-resolver 192.0.2.66\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "lisp-itr": {
+          "profile": "iosxe",
+          "lisp-address-family": [
+            {
+              "afi": "ipv6",
+              "map-resolver": [
+                "192.0.2.66"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "licensing-transport-automatic",
+    "native": "license smart transport automatic\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "profile": "iosxe",
+          "control": "smart-transport",
+          "transport": "automatic"
+        }
+      }
+    }
+  },
+  {
+    "id": "licensing-transport-cslu",
+    "native": "license smart transport cslu\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "profile": "iosxe",
+          "control": "smart-transport",
+          "transport": "cslu"
+        }
+      }
+    }
+  },
+  {
+    "id": "hosting-iox-enable",
+    "native": "iox\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "iox": {
+          "profile": "iosxe",
+          "enabled": true
+        }
+      }
+    }
   }
 ]

@@ -1,0 +1,209 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-copp-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "class-arp",
+      "expected_readback": [
+        "policy-map type copp copp-system-policy",
+        "   class copp-system-arp",
+        "      bandwidth pps 2000",
+        "      shape pps 4000"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "policy-map type copp copp-system-policy",
+          "mode": "copp-policy",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "class copp-system-arp",
+          "mode": "copp-arp",
+          "status": "cli_rejected",
+          "attempts": 1,
+          "cli_reason": "unsupported_platform"
+        },
+        {
+          "index": 3,
+          "command": "bandwidth pps 2000",
+          "mode": "copp-arp",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 4,
+          "command": "shape pps 4000",
+          "mode": "copp-arp",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [],
+      "missing": [
+        "policy-map type copp copp-system-policy",
+        "   class copp-system-arp",
+        "      bandwidth pps 2000",
+        "      shape pps 4000"
+      ],
+      "failed_command_index": 2,
+      "failed_command": "class copp-system-arp",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    },
+    {
+      "id": "class-lldp",
+      "expected_readback": [
+        "policy-map type copp copp-system-policy",
+        "   class copp-system-lldp",
+        "      bandwidth pps 2100",
+        "      shape pps 4100"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "policy-map type copp copp-system-policy",
+          "mode": "copp-policy",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "class copp-system-lldp",
+          "mode": "copp-lldp",
+          "status": "cli_rejected",
+          "attempts": 1,
+          "cli_reason": "unsupported_platform"
+        },
+        {
+          "index": 3,
+          "command": "bandwidth pps 2100",
+          "mode": "copp-lldp",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 4,
+          "command": "shape pps 4100",
+          "mode": "copp-lldp",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [],
+      "missing": [
+        "policy-map type copp copp-system-policy",
+        "   class copp-system-lldp",
+        "      bandwidth pps 2100",
+        "      shape pps 4100"
+      ],
+      "failed_command_index": 2,
+      "failed_command": "class copp-system-lldp",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    },
+    {
+      "id": "class-bpdu",
+      "expected_readback": [
+        "policy-map type copp copp-system-policy",
+        "   class copp-system-bpdu",
+        "      bandwidth pps 1800",
+        "      shape pps 3600"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "policy-map type copp copp-system-policy",
+          "mode": "copp-policy",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "class copp-system-bpdu",
+          "mode": "copp-bpdu",
+          "status": "cli_rejected",
+          "attempts": 1,
+          "cli_reason": "unsupported_platform"
+        },
+        {
+          "index": 3,
+          "command": "bandwidth pps 1800",
+          "mode": "copp-bpdu",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 4,
+          "command": "shape pps 3600",
+          "mode": "copp-bpdu",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [],
+      "missing": [
+        "policy-map type copp copp-system-policy",
+        "   class copp-system-bpdu",
+        "      bandwidth pps 1800",
+        "      shape pps 3600"
+      ],
+      "failed_command_index": 2,
+      "failed_command": "class copp-system-bpdu",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-28T23:10:23.260752+00:00"
+}

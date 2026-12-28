@@ -6,7 +6,7 @@ import re
 
 from .model import ConfigError
 
-PROFILES = {"ios", "iosxe", "nxos"}
+PROFILES = {"ios", "iosxe", "iosxe_sdwan", "nxos"}
 _PRIORITIES = {
     "emergencies",
     "alerts",
@@ -46,7 +46,11 @@ def cli(profile, applets, statement):
         if profile == "nxos"
         else r'event syslog pattern "([^"]+)"(?: occurs ([1-9][0-9]?))?'
     )
-    if m := re.fullmatch(trigger, tail[0]):
+    if profile == "iosxe_sdwan" and tail[0] == "event none":
+        if "manual" in row:
+            raise ConfigError("Repeated manual event")
+        row["manual"] = True
+    elif m := re.fullmatch(trigger, tail[0]):
         if "pattern" in row:
             raise ConfigError("Duplicate EEM syslog detector")
         pattern, count = m.groups()[::-1] if profile == "nxos" else m.groups()
@@ -71,8 +75,11 @@ def validate(applets):
     names = set()
     source = None
     for row in applets:
-        required = {"profile", "name", "pattern", "eem-notification"}
-        if not isinstance(row, dict) or not required <= row.keys() <= required | {"occurs"}:
+        if not isinstance(row, dict):
+            raise ConfigError("Invalid EEM applet")
+        managed = row.get("profile") == "iosxe_sdwan"
+        required = {"profile", "name", "manual" if managed else "pattern", "eem-notification"}
+        if not required <= row.keys() <= required | (set() if managed else {"occurs"}):
             raise ConfigError("Invalid EEM applet")
         profile = row["profile"]
         if not isinstance(profile, str) or profile not in PROFILES or source not in (None, profile):
@@ -82,15 +89,19 @@ def validate(applets):
             not isinstance(row["name"], str)
             or not _NAME.fullmatch(row["name"])
             or row["name"] in names
-            or not isinstance(row["pattern"], str)
-            or not _PATTERN.fullmatch(row["pattern"])
+            or (managed and row["manual"] is not True)
+            or (
+                not managed
+                and (not isinstance(row["pattern"], str) or not _PATTERN.fullmatch(row["pattern"]))
+            )
         ):
             raise ConfigError("Expected a unique EEM name and literal syslog text")
         names.add(row["name"])
         count = row.get("occurs", 1)
         if type(count) is not int or not 1 <= count <= (65000 if profile == "nxos" else 32):
             raise ConfigError("Unsupported EEM detector count")
-        patterns.add(row["pattern"])
+        if not managed:
+            patterns.add(row["pattern"])
         actions = row["eem-notification"]
         if not isinstance(actions, list) or not actions:
             raise ConfigError("Missing EEM notification")
@@ -103,7 +114,9 @@ def validate(applets):
             }:
                 raise ConfigError("Invalid EEM action")
             if "priority" in action and (
-                not isinstance(action["priority"], str) or action["priority"] not in _PRIORITIES
+                managed
+                or not isinstance(action["priority"], str)
+                or action["priority"] not in _PRIORITIES
             ):
                 raise ConfigError("Unsupported EEM notification priority")
             label = action["label"]
@@ -129,9 +142,12 @@ def lines(profile, applets):
         if row["profile"] != profile:
             raise ConfigError("EEM applets require their source profile")
         yield "event manager applet " + row["name"]
-        pattern = f' pattern "{row["pattern"]}"'
-        count = f" occurs {row['occurs']}" if "occurs" in row else ""
-        yield " event syslog" + (count + pattern if profile == "nxos" else pattern + count)
+        if row.get("manual"):
+            yield " event none"
+        else:
+            pattern = f' pattern "{row["pattern"]}"'
+            count = f" occurs {row['occurs']}" if "occurs" in row else ""
+            yield " event syslog" + (count + pattern if profile == "nxos" else pattern + count)
         for action in row["eem-notification"]:
             priority = " priority " + action["priority"] if "priority" in action else ""
             yield f' action {action["label"]} syslog{priority} msg "{action["message"]}"'

@@ -2252,5 +2252,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_layer_3_interfaces_9x.html",
     "assumption": "Synthetic NX-OS 10.7(x) routed subinterface with a local unit distinct from VLAN 217. Combines the Layer 3 guide with the RIP interface and filter commands in the companion untagged case. Confirm subinterface RIP and passive LAN filters on the target SKU and release. No Nexus guest or data-plane result.",
     "native": "feature rip\nip prefix-list PARTNER-IN seq 10 permit 198.51.100.0/24\nip prefix-list PARTNER-OUT seq 10 permit 203.0.113.0/24\nip prefix-list RIP-LOCAL-BLOCK seq 10 deny 0.0.0.0/0 le 32\nrouter rip PARTNER\n address-family ipv4 unicast\ninterface Ethernet1/30\n no switchport\n no shutdown\ninterface Ethernet1/30.912\n encapsulation dot1q 217\n ip address 192.0.2.2/30\n no shutdown\n ip router rip PARTNER\n ip rip route-filter prefix-list PARTNER-IN in\n ip rip route-filter prefix-list PARTNER-OUT out\ninterface Ethernet1/31\n no switchport\n ip address 203.0.113.1/24\n no shutdown\n ip router rip PARTNER\n ip rip passive-interface\n ip rip route-filter prefix-list RIP-LOCAL-BLOCK in\n"
+  },
+  {
+    "id": "nxos-slp-transport-callhome",
+    "feature": "licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/sw/nx-os/licensing/guide/cisco-nexus-nx-os-smart-licensing-using-policy-user-guide/m-tasks-slp.html",
+    "assumption": "Transport selection only. Confirm software and service compatibility, destination trust, privacy and reporting obligations. No account, server or authorization is configured.",
+    "native": "license smart transport callhome"
+  },
+  {
+    "id": "nxos-slp-transport-cslu",
+    "feature": "licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/sw/nx-os/licensing/guide/cisco-nexus-nx-os-smart-licensing-using-policy-user-guide/m-tasks-slp.html",
+    "assumption": "Transport selection only. Confirm software and service compatibility, destination trust, privacy and reporting obligations. No account, server or authorization is configured.",
+    "native": "license smart transport cslu"
+  },
+  {
+    "id": "nxos-slp-transport-smart",
+    "feature": "licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/sw/nx-os/licensing/guide/cisco-nexus-nx-os-smart-licensing-using-policy-user-guide/m-tasks-slp.html",
+    "assumption": "Transport selection only. Confirm software and service compatibility, destination trust, privacy and reporting obligations. No account, server or authorization is configured.",
+    "native": "license smart transport smart"
   }
 ]

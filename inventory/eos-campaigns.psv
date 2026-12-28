@@ -16,6 +16,11 @@ compat/trial-1.json|c2ace81644a8b40cf33eb65c5227ecf64f954af1362314fc4fbc6b8494a8
 compat/trial-2.json|1b0d7e4b7d1d277f81a17d0dc256260eb8011c78c333aa7c2b476c7983b5b91f|current-plan|4|1|1|0|4|0|0|0|4|
 compat/trial-3.json|3e82893e408d5c3beb5b9552bad612e55587ed6f8d1037f256909963598f5641|current-plan|4|1|1|0|4|0|0|0|4|
 compat/trial-4.json|d140e1541bfe904cf62c33f7e6a6f0abb450d78042f867e88dc4041163ffbbfd|current-plan|5|1|0|0|5|0|0|0|4|
+copp/trial-1.json|8f6a937fa2d26a1773aa87bc0f425e06301849b42601fb4210b3e1fc4e65c4a5|current-plan|0|0|3|0|0|0|0|0|0|
+copp/trial-2.json|95fa26c29410597dc82921cee015d4359250621e0be02093ca734d55ccfb967a|current-plan|0|0|3|0|0|0|0|0|0|
+copp/trial-3.json|d11ad03958c5a4c82f6d5fb51d5f3db29f3f28812f8d04ff9300d63c73030eb3|current-plan|0|0|3|0|0|0|0|0|0|
+copp/trial-4.json|43a70fdc74cbd3a9836a75b6fae9b186776b0d10c0d1d187d7bdbdc8d7f51a3c|current-plan|0|0|3|0|0|0|0|0|0|
+copp/trial-5.json|d1b249e43a660b1af82f5698aa3dd7cfa2753f8a1f6d859d3b8a9056330645e2|current-plan|0|3|0|0|0|0|0|0|0|
 counters/trial-1.json|ae85645cf84b57e99f50c1ce3fb541a116cfd8cfa5875d26a690f980e4b8dc8c|current-plan|0|2|0|0|0|0|0|0|0|
 dhcpv6/trial-1.json|86a50208d35a77a3a2ddf44b964999938d61b5ca3a8562edd1b984582c6ed2d0|current-plan|0|0|2|0|0|0|0|0|0|
 dhcpv6/trial-2.json|ee14deb126d4a06d639a03f0c435247934e8a52ede5c2577529792809e34c182|current-plan|3|0|0|0|3|0|0|0|0|

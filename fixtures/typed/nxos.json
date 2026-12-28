@@ -3869,5 +3869,31 @@
         }
       }
     }
+  },
+  {
+    "id": "licensing-transport-callhome",
+    "native": "license smart transport callhome\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "profile": "nxos",
+          "control": "smart-transport",
+          "transport": "callhome"
+        }
+      }
+    }
+  },
+  {
+    "id": "licensing-transport-off",
+    "native": "license smart transport off\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "profile": "nxos",
+          "control": "smart-transport",
+          "transport": "off"
+        }
+      }
+    }
   }
 ]

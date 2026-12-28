@@ -26,7 +26,11 @@ module opennv-rosetta {
        Add VyOS NTP transport options and bounded WireGuard and OpenVPN
        configuration with external key and certificate references.
        Model SONiC resolver options, NTP pools and explicit route-map
-       MED and inline community actions.";
+       MED and inline community actions. Add selected Cisco licensing,
+       managed line, trustpoint, TrustSec, EEM, local policy and service
+       settings and VyOS update, HTTPS API and container logging options.
+       Add IOS and IOS XE LISP ITR settings, IOS XE IOx enablement,
+       managed interface policy, IOS XR LPTS and EOS CoPP rates.";
   }
   revision 2026-12-27 {
     description "Initial OpenNV common configuration profile.";
@@ -2359,7 +2363,7 @@ module opennv-rosetta {
     container cisco-trustsec {
       presence "Bounded Cisco TrustSec manual SGT or monitor-mode configuration.";
       leaf profile {
-        type enumeration { enum ios; enum iosxe; enum nxos; }
+        type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; }
         mandatory true;
       }
       leaf monitor-enabled {
@@ -2373,18 +2377,32 @@ module opennv-rosetta {
         type enumeration { enum all; }
         description "Keep the procedure's all spelling distinct from enable in the worked example.";
       }
+      leaf device-sgt {
+        when "../profile = 'iosxe_sdwan'";
+        type uint16 { range "1..65533"; }
+        description "SGT assigned to packets sent from this device.";
+      }
+      list ipv4-sgt-map {
+        when "../profile = 'iosxe_sdwan'";
+        key source-ip;
+        ordered-by user;
+        leaf source-ip { type ip-literal; }
+        leaf sgt { type uint16 { range "0..65535"; } mandatory true; }
+      }
+      must "profile = 'iosxe' or device-sgt or ipv4-sgt-map or manual-interface";
       list manual-interface {
-        when "../profile = 'ios' or ../profile = 'nxos'";
+        when "../profile = 'ios' or ../profile = 'nxos' or ../profile = 'iosxe_sdwan'";
         key interface-name;
-        min-elements 1;
         ordered-by user;
         leaf interface-name { type string; }
+        leaf manual { when "../../profile = 'iosxe_sdwan'"; type boolean; must ". = 'true'"; mandatory true; }
         leaf sgt {
+          when "../../profile != 'iosxe_sdwan'";
           type uint16 { range "1..65533"; }
           must "../../profile != 'nxos' or (. >= 2 and . <= 65519)";
           mandatory true;
         }
-        leaf trusted { type boolean; must ". = 'true'"; }
+        leaf trusted { when "../../profile != 'iosxe_sdwan'"; type boolean; must ". = 'true'"; }
       }
     }
     container cisco-nve {
@@ -3418,17 +3436,21 @@ module opennv-rosetta {
     container trust-profiles {
       presence "Explicit profile-scoped TLS and trust configuration.";
       leaf profile {
-        type enumeration { enum ios; enum iosxe; enum iosxr; enum nxos; enum eos; enum vyos; }
+        type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum iosxr; enum nxos; enum eos; enum vyos; }
         mandatory true;
       }
       list trustpoint {
-        when "../profile = 'ios' or ../profile = 'iosxe' or ../profile = 'iosxr'";
+        when "../profile = 'ios' or ../profile = 'iosxe' or ../profile = 'iosxr' or ../profile = 'iosxe_sdwan'";
         key name;
         min-elements 1;
         leaf name { type identifier; }
         leaf enrollment {
-          type enumeration { enum terminal; enum url; }
-          mandatory true;
+          type enumeration { enum terminal; enum url; enum self; enum selfsigned; }
+        }
+        leaf ca-check-strict {
+          when "../../profile = 'iosxe_sdwan'";
+          type boolean;
+          must ". = 'true'";
         }
         leaf url {
           when "../enrollment = 'url'";
@@ -3439,7 +3461,8 @@ module opennv-rosetta {
         leaf revocation-check {
           type enumeration { enum none; enum crl; enum ocsp; }
         }
-        must "(enrollment = 'url' and url) or (enrollment = 'terminal' and not(url))";
+        must "../profile = 'iosxe_sdwan' or (enrollment = 'url' and url) or (enrollment = 'terminal' and not(url))";
+        must "../profile != 'iosxe_sdwan' or ((enrollment or ca-check-strict or revocation-check) and (not(enrollment) or enrollment = 'self' or enrollment = 'selfsigned') and not(subject-name) and not(revocation-check = 'ocsp'))";
       }
       container nxapi {
         when "../profile = 'nxos'";
@@ -3677,6 +3700,7 @@ module opennv-rosetta {
             type enumeration {
                 enum ios;
                 enum iosxe;
+                enum iosxe_sdwan;
                 enum nxos;
                 enum iosxr;
                 enum eos;
@@ -3691,11 +3715,11 @@ module opennv-rosetta {
             leaf name { type string; }
             leaf exec-timeout-minutes {
                 type uint16 { range "0..1440"; }
-                must "../../profile = 'ios' or ../../profile = 'iosxe' or ../../profile = 'nxos' or ../../profile = 'iosxr'";
+                must "../../profile = 'ios' or ../../profile = 'iosxe' or ../../profile = 'iosxe_sdwan' or ../../profile = 'nxos' or ../../profile = 'iosxr'";
             }
             leaf exec-timeout-seconds {
                 type uint8 { range "0..59"; }
-                must "../../profile = 'ios' or ../../profile = 'iosxe' or ../../profile = 'iosxr'";
+                must "../../profile = 'ios' or ../../profile = 'iosxe' or ../../profile = 'iosxe_sdwan' or ../../profile = 'iosxr'";
             }
             leaf idle-timeout-minutes {
                 type uint32 { range "1..86400"; }
@@ -3724,8 +3748,14 @@ module opennv-rosetta {
             leaf-list transport-input {
                 type enumeration { enum ssh; }
                 max-elements 1;
-                must "(../../profile = 'ios' or ../../profile = 'iosxe') and starts-with(../name, 'vty:')";
+                must "((../../profile = 'ios' or ../../profile = 'iosxe') and starts-with(../name, 'vty:')) or (../../profile = 'iosxe_sdwan' and ../name = 'vty:0-4')";
             }
+            leaf-list transport-output {
+                type enumeration { enum ssh; }
+                max-elements 1;
+                must "../../profile = 'iosxe_sdwan'";
+            }
+            must "../profile != 'iosxe_sdwan' or ((name = 'console:0' or name = 'vty:0-4') and (exec-timeout-minutes or transport-input or transport-output))";
             leaf access-class {
                 type string { pattern '[A-Za-z0-9][A-Za-z0-9_.-]{0,63}'; }
                 must "(../../profile = 'ios' or ../../profile = 'iosxe') and starts-with(../name, 'vty:')";
@@ -3742,7 +3772,7 @@ module opennv-rosetta {
             must "not(exec-timeout-minutes = 0 and (not(exec-timeout-seconds) or exec-timeout-seconds = 0))";
             must "not(access-class) or access-class-direction = 'in'";
             must "not(access-class-direction) or access-class";
-            must "not(exec-timeout-minutes) or ((../profile = 'ios' or ../profile = 'iosxe') and (name = 'console:0' or starts-with(name, 'vty:')) or ../profile = 'nxos' and (name = 'console' or name = 'vty') or ../profile = 'iosxr' and (name = 'console' or name = 'default'))";
+            must "not(exec-timeout-minutes) or ((../profile = 'ios' or ../profile = 'iosxe' or ../profile = 'iosxe_sdwan') and (name = 'console:0' or starts-with(name, 'vty:')) or ../profile = 'nxos' and (name = 'console' or name = 'vty') or ../profile = 'iosxr' and (name = 'console' or name = 'default'))";
         }
         list remote-console-port {
             key "name";
@@ -3857,7 +3887,8 @@ module opennv-rosetta {
       list qos-service-policy-binding {
         key "target-kind target direction policy-name";
         ordered-by user;
-        leaf target-kind { type enumeration { enum control-plane; enum interface; } }
+        leaf target-kind { type enumeration { enum control-plane; enum interface; enum interface-control-plane; } }
+        must "target-kind != 'interface-control-plane' or ../profile = 'iosxe_sdwan'";
         leaf target { type string; }
         leaf direction { type enumeration { enum input; enum output; } }
         leaf policy-name { type string; }
@@ -4205,13 +4236,15 @@ module opennv-rosetta {
     }
     list eem-applet {
       key "name";
-      description "Literal syslog detector and notification-only Cisco EEM applet.";
+      description "Manual or literal syslog trigger for a notification-only Cisco EEM applet.";
       leaf name { type identifier; }
       leaf profile {
-        type enumeration { enum ios; enum iosxe; enum nxos; }
+        type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; }
         mandatory true;
       }
-      leaf pattern { type string { length "2..120"; } mandatory true; }
+      leaf pattern { type string { length "2..120"; } }
+      leaf manual { type boolean; must ". = 'true'"; }
+      must "(profile = 'iosxe_sdwan' and manual and not(pattern) and not(occurs) and not(eem-notification/priority)) or (profile != 'iosxe_sdwan' and pattern and not(manual))";
       leaf occurs { type uint16 { range "1..65000"; } }
       list eem-notification {
         key "label";
@@ -4407,6 +4440,51 @@ module opennv-rosetta {
     }
 
 
+    container cisco-licensing {
+      presence "Explicit Cisco boot license level or reporting transport.";
+      leaf profile {
+        type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; enum iosxr; }
+        mandatory true;
+      }
+      leaf control { type enumeration { enum boot-level; enum smart-transport; } mandatory true; }
+      must "(profile = 'ios' and control = 'boot-level') or (profile != 'ios' and control = 'smart-transport')";
+      leaf level {
+        when "../control = 'boot-level'";
+        type enumeration { enum ipbase; enum ipservices; enum lanbase; }
+        mandatory true;
+      }
+      leaf switch {
+        when "../control = 'boot-level'";
+        type uint8 { range "1..9"; }
+      }
+      leaf transport {
+        when "../control = 'smart-transport'";
+        type enumeration { enum automatic; enum callhome; enum cslu; enum off; enum smart; }
+        mandatory true;
+        must "../profile = 'iosxe' or (. = 'callhome' and ../profile = 'nxos') or . = 'off' or . = 'smart' or . = 'cslu'";
+      }
+    }
+    container vyos-platform {
+      presence "VyOS update metadata, REST mode and workload logging.";
+      leaf profile { type enumeration { enum vyos; } mandatory true; }
+      must "update-check or https-api or container";
+      container update-check {
+        leaf auto-check { type boolean; must ". = 'true'"; }
+        leaf url { type string { length "1..2048"; } }
+      }
+      container https-api {
+        leaf rest { type boolean; must ". = 'true'"; }
+        leaf strict { type boolean; must ". = 'true'"; }
+      }
+      list container {
+        key "name";
+        leaf name { type string { pattern '[-A-Za-z0-9]+'; } }
+        leaf log-driver {
+          type enumeration { enum k8s-file; enum journald; enum none; }
+          mandatory true;
+        }
+      }
+    }
     container cisco-boot {
       presence "Ordered local boot variables.";
       leaf profile {
@@ -8161,6 +8239,146 @@ module opennv-rosetta {
         }
       }
     }
+    container iox {
+      presence "Cisco IOx services are explicitly enabled on the selected IOS XE profile.";
+      leaf profile {
+        type enumeration { enum iosxe; enum iosxe_sdwan; }
+        mandatory true;
+      }
+      leaf enabled {
+        type boolean;
+        mandatory true;
+        must ". = 'true'";
+      }
+    }
+    container lisp-itr {
+      presence "Bounded IOS or IOS XE LISP ITR role and map-resolver settings.";
+      leaf profile {
+        type enumeration { enum ios; enum iosxe; }
+        mandatory true;
+      }
+      list lisp-address-family {
+        key afi;
+        must "itr or map-resolver";
+        min-elements 1;
+        leaf afi { type enumeration { enum ipv4; enum ipv6; } }
+        leaf itr {
+          type boolean;
+          must ". = 'true'";
+          description "Explicit ITR enablement for this EID address family.";
+        }
+        leaf-list map-resolver {
+          type ip-literal;
+          ordered-by user;
+          max-elements 2;
+          description "One or two map-resolver RLOCs used for this EID address family.";
+        }
+      }
+    }
+    container control-plane-rates {
+      presence "Explicit IOS XR LPTS or EOS CoPP rate configuration.";
+      leaf profile {
+        type enumeration { enum iosxr; enum eos; }
+        mandatory true;
+      }
+      list iosxr-lpts-flow {
+        key "scope flow";
+        leaf scope {
+          type string { length "1..32"; }
+          description "global or a validated IOS XR rack/slot/module/CPU node-id.";
+        }
+        leaf flow {
+          type enumeration {
+            enum bgp-default; enum fragment; enum icmp-default; enum isis-default;
+            enum ldp-udp; enum ospf-mc-default; enum ospf-uc-default;
+            enum raw-default; enum rsvp-default; enum tcp-default; enum udp-default;
+            enum hsrp; enum vrrp;
+          }
+        }
+        leaf rate-pps { type uint32 { range "0..50000"; } mandatory true; }
+      }
+      list eos-copp-class {
+        key name;
+        leaf name { type string { length "1..63"; pattern "[A-Za-z0-9][A-Za-z0-9_.-]*"; } }
+        leaf bandwidth { type uint32 { range "1..100000"; } }
+        leaf shape { type uint32 { range "1..100000"; } }
+        must "bandwidth or shape";
+        must "not(bandwidth and shape) or bandwidth <= shape";
+      }
+      must "(profile = 'iosxr' and iosxr-lpts-flow and not(eos-copp-class)) or (profile = 'eos' and eos-copp-class and not(iosxr-lpts-flow))";
+    }
+    container managed-services {
+      description
+        "Native IOS XE Catalyst SD-WAN AppQoE, service-chain and SSL proxy
+         settings. Does not represent Manager policies or certificate values.";
+      presence "Explicit managed services configuration.";
+      leaf profile { type enumeration { enum iosxe_sdwan; } mandatory true; }
+      container appqoe {
+        presence "Explicit AppQoE TCP optimization setting.";
+        leaf tcp-optimization { type boolean; mandatory true; }
+      }
+      list service-chain {
+        key name;
+        max-elements 16;
+        leaf name { type string { pattern 'SC([1-9]|1[0-6])'; } }
+        leaf description { type string { length "1..64"; } }
+        leaf vrf { type string { length "1..32"; pattern '[A-Za-z0-9][A-Za-z0-9_.-]*'; } mandatory true; }
+        leaf enabled { type boolean; }
+        leaf tracking { type boolean; }
+        list chain-service {
+          key type;
+          unique sequence;
+          min-elements 1;
+          max-elements 4;
+          leaf type {
+            type enumeration {
+              enum firewall;
+              enum intrusion-detection;
+              enum intrusion-detection-prevention;
+              enum netsvc1; enum netsvc2; enum netsvc3; enum netsvc4; enum netsvc5;
+              enum netsvc6; enum netsvc7; enum netsvc8; enum netsvc9; enum netsvc10;
+            }
+          }
+          leaf sequence { type uint16 { range "1..65535"; } mandatory true; }
+          leaf pair-count { mandatory true; type uint8 { range "1"; } }
+          list chain-endpoint {
+            key "role direction";
+            min-elements 1;
+            leaf role { type enumeration { enum active; enum backup; } }
+            leaf direction { type enumeration { enum tx; enum rx; } }
+            leaf family { mandatory true; type enumeration { enum ipv4; enum ipv6; } }
+            leaf address { mandatory true; type string { length "2..45"; pattern '[0-9a-fA-F:.]+'; } }
+            leaf interface-type {
+              mandatory true;
+              type enumeration {
+                enum Ethernet; enum FastEthernet; enum FiveGigabitEthernet;
+                enum FortyGigabitEthernet; enum GigabitEthernet; enum HundredGigabitEthernet;
+                enum TenGigabitEthernet; enum TwentyFiveGigE; enum TwoGigabitEthernet;
+              }
+            }
+            leaf interface-name { mandatory true; type string { pattern '(0|[1-9][0-9]*)(/(0|[1-9][0-9]*)){0,3}'; } }
+            leaf endpoint-tracker { type string { length "1..64"; pattern '[A-Za-z0-9][A-Za-z0-9_.-]*'; } }
+          }
+
+        }
+      }
+      container ssl-proxy {
+        presence "Explicit local SSL proxy configuration.";
+        leaf enabled { type boolean; }
+        leaf minimum-tls-version { type enumeration { enum tlsv1; enum tlsv1.1; enum tlsv1.2; } }
+        leaf failure-mode { type enumeration { enum close; enum open; } }
+        leaf certificate-revocation-check { type enumeration { enum none; enum ocsp; } }
+        leaf expired-certificate { type enumeration { enum decrypt; enum drop; } }
+        leaf unknown-status { type enumeration { enum decrypt; enum drop; } }
+        leaf untrusted-certificate { type enumeration { enum decrypt; enum drop; } }
+        leaf unsupported-cipher-suites { type enumeration { enum drop; enum no-decrypt; } }
+        leaf unsupported-protocol-versions { type enumeration { enum drop; enum no-decrypt; } }
+      }
+      must "appqoe or service-chain or ssl-proxy";
+      must "not(appqoe/tcp-optimization = 'true' and service-chain)" {
+        error-message "AppQoE and service chains cannot coexist on one IOS XE SD-WAN device.";
+      }
+    }
     container sd-wan {
       presence "Controller-managed IOS XE candidate, for offline preview only.";
       typedef hash-algorithm {
@@ -8171,6 +8389,46 @@ module opennv-rosetta {
       leaf port-channel-hash {
         type enumeration { enum sdwan; }
         description "Explicit transport port-channel selection of the SD-WAN hash.";
+      }
+      container managed-policy {
+        presence "Explicit local IOS XE Catalyst SD-WAN policers and IPv4 access lists.";
+        leaf profile { type enumeration { enum iosxe_sdwan; } mandatory true; }
+        list policer {
+          key "name";
+          leaf name { type string { length "1..63"; pattern '[A-Za-z0-9_][A-Za-z0-9_.-]*'; } }
+          leaf rate { type uint64 { range "8..10000000000"; } mandatory true; }
+          leaf burst { type uint32 { range "15000..10000000"; } mandatory true; }
+          leaf exceed { type enumeration { enum drop; enum remark; } mandatory true; }
+        }
+        list access-list {
+          key "name";
+          leaf name { type string { length "1..63"; pattern '[A-Za-z0-9_][A-Za-z0-9_.-]*'; } }
+          list policy-sequence {
+            min-elements 1;
+            key "number";
+            ordered-by system;
+            leaf number { type uint16 { range "0..65535"; } }
+            container match {
+              presence "At least one supported IPv4 address match.";
+              leaf source-ip { type prefix; must "not(contains(., ':'))"; }
+              leaf destination-ip { type prefix; must "not(contains(., ':'))"; }
+              must "source-ip or destination-ip";
+            }
+            container action {
+              presence "Explicit local ACL action.";
+              leaf type { type enumeration { enum accept; enum drop; } mandatory true; }
+              leaf log { type boolean; must ". = 'true'"; }
+              leaf count { type string { length "1..63"; pattern '[A-Za-z0-9_][A-Za-z0-9_.-]*'; } }
+              leaf policer {
+                type leafref { path "../../../../policer/name"; }
+                must "../type = 'accept'";
+              }
+            }
+            must "action";
+          }
+          leaf default-action { type enumeration { enum accept; enum drop; } }
+        }
+        must "policer or access-list";
       }
       container app-visibility {
         presence "Cisco IOS XE Catalyst SD-WAN application visibility policy.";

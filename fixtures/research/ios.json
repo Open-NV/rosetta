@@ -2105,5 +2105,54 @@
     "source": "https://www.cisco.com/en/US/docs/ios-xml/ios/sec_data_zbf/configuration/15-1s/sec-zone-pol-fw.html",
     "assumption": "Routed Ethernet ports bound to the existing directional inspection policy. No live flows, zone default or return-path behavior is inferred.",
     "native": "zone security LAB-INSIDE\nzone security LAB-OUTSIDE\nclass-map type inspect match-any LAB-TCP\n match protocol tcp\npolicy-map type inspect LAB-INSPECT\n class type inspect LAB-TCP\n  inspect\n class class-default\n  drop\nzone-pair security LAB-IN-OUT source LAB-INSIDE destination LAB-OUTSIDE\n service-policy type inspect LAB-INSPECT\ninterface GigabitEthernet0/0\n zone-member security LAB-INSIDE\ninterface GigabitEthernet0/1\n zone-member security LAB-OUTSIDE\n"
+  },
+  {
+    "id": "ios-lisp-itr-v4-role",
+    "feature": "lisp-and-fabric-access",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_lisp/command/ip-lisp-cr-book/lisp-rtr-ipv4-config-cmds.html",
+    "assumption": "Classic router LISP syntax. Resolver address order is explicit. The EID family and resolver address family are independent. Check mixed-family support, RLOC reachability and mapping behavior on this image.",
+    "native": "router lisp\n ipv4 itr\n"
+  },
+  {
+    "id": "ios-lisp-itr-v6-role",
+    "feature": "lisp-and-fabric-access",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_lisp/command/ip-lisp-cr-book/lisp-rtr-ipv6-config-cmds.html",
+    "assumption": "Classic router LISP syntax. Resolver address order is explicit. The EID family and resolver address family are independent. Check mixed-family support, RLOC reachability and mapping behavior on this image.",
+    "native": "router lisp\n ipv6 itr\n"
+  },
+  {
+    "id": "ios-lisp-itr-v4-two",
+    "feature": "lisp-and-fabric-access",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_lisp/command/ip-lisp-cr-book/lisp-rtr-ipv4-config-cmds.html",
+    "assumption": "Classic router LISP syntax. Resolver address order is explicit. The EID family and resolver address family are independent. Check mixed-family support, RLOC reachability and mapping behavior on this image.",
+    "native": "router lisp\n ipv4 itr\n ipv4 itr map-resolver 192.0.2.54\n ipv4 itr map-resolver 192.0.2.53\n"
+  },
+  {
+    "id": "ios-lisp-itr-v6-resolver",
+    "feature": "lisp-and-fabric-access",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_lisp/command/ip-lisp-cr-book/lisp-rtr-ipv6-config-cmds.html",
+    "assumption": "Classic router LISP syntax. Resolver address order is explicit. The EID family and resolver address family are independent. Check mixed-family support, RLOC reachability and mapping behavior on this image.",
+    "native": "router lisp\n ipv6 itr map-resolver 2001:db8::53\n"
+  },
+  {
+    "id": "ios-lisp-itr-v6-over-v4",
+    "feature": "lisp-and-fabric-access",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_lisp/command/ip-lisp-cr-book/lisp-rtr-ipv6-config-cmds.html",
+    "assumption": "Classic router LISP syntax. Resolver address order is explicit. The EID family and resolver address family are independent. Check mixed-family support, RLOC reachability and mapping behavior on this image.",
+    "native": "router lisp\n ipv6 itr\n ipv6 itr map-resolver 192.0.2.11\n"
+  },
+  {
+    "id": "ios-lisp-itr-v4-over-v6",
+    "feature": "lisp-and-fabric-access",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_lisp/command/ip-lisp-cr-book/lisp-rtr-ipv4-config-cmds.html",
+    "assumption": "Classic router LISP syntax. Resolver address order is explicit. The EID family and resolver address family are independent. Check mixed-family support, RLOC reachability and mapping behavior on this image.",
+    "native": "router lisp\n ipv4 itr\n ipv4 itr map-resolver 2001:db8:100::20\n"
+  },
+  {
+    "id": "ios-lisp-itr-dual",
+    "feature": "lisp-and-fabric-access",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_lisp/command/ip-lisp-cr-book/lisp-rtr-ipv4-config-cmds.html",
+    "assumption": "Classic router LISP syntax. Resolver address order is explicit. The EID family and resolver address family are independent. Check mixed-family support, RLOC reachability and mapping behavior on this image.",
+    "native": "router lisp\n ipv4 itr\n ipv4 itr map-resolver 192.0.2.53\n ipv6 itr\n ipv6 itr map-resolver 2001:db8::53\n"
   }
 ]

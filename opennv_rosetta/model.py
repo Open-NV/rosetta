@@ -794,6 +794,15 @@ KEYS = {
     "qos-action": ("kind",),
     "dscp-entry": ("value",),
     "vyos-ring-buffer": ("interface",),
+    "container": ("name",),
+    "lisp-address-family": ("afi",),
+    "iosxr-lpts-flow": ("scope", "flow"),
+    "eos-copp-class": ("name",),
+    "service-chain": ("name",),
+    "chain-service": ("type",),
+    "chain-endpoint": ("role", "direction"),
+    "policy-sequence": ("number",),
+    "ipv4-sgt-map": ("source-ip",),
     "queue": ("id",),
     "qos-service-policy-binding": ("target-kind", "target", "direction", "policy-name"),
     "qos-interface-setting": ("interface",),
@@ -1059,6 +1068,8 @@ def merge(candidate, running):
         # local list keys need not match similarly named lists elsewhere.
         if member in FEATURES and old == new:
             return old
+        if member in {"managed-policy", "managed-services"} and old != new:
+            raise ConfigError("Review managed policy and service changes as a unit")
         if member in {"redistribute-omp", "stub"} and isinstance(new, dict):
             return new
         if (

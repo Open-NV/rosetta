@@ -577,7 +577,7 @@
     "id": "eos-copp-lldp",
     "feature": "control-plane-policing",
     "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
-    "assumption": "EOS control-plane policy example edits the built-in LLDP class. Class names and supported bandwidth/shape controls vary by ASIC family. Review current hardware defaults before changing CoPP.",
+    "assumption": "Historical negative input. The EOS traffic management manual represents the minimum and maximum with separate bandwidth pps and shape pps commands. This combined spelling is rejected by Rosetta. It has no device result.",
     "native": "policy-map type copp copp-system-policy\n   class copp-system-lldp\n      bandwidth 2000 4000\n"
   },
   {
@@ -2077,5 +2077,47 @@
     "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
     "assumption": "Synthetic partner configuration combining global policy, a single routed Ethernet handoff and one loopback host. The global filter trial used different timers and prefixes. Check the actual EOS release, host advertisement, implicit deny, VLAN support and withdrawal with a peer.",
     "native": "ip routing\ninterface Ethernet1\n no switchport\n no shutdown\ninterface Ethernet1.310\n encapsulation dot1q vlan 217\n ip address 192.0.2.2/30\n no shutdown\ninterface Loopback101\n ip address 203.0.113.1/32\n no shutdown\nip prefix-list EOS-RIP-G-IN seq 10 permit 198.51.100.0/24\nroute-map EOS-RIP-G-IN permit 10\n match ip address prefix-list EOS-RIP-G-IN\nip prefix-list EOS-RIP-G-OUT seq 10 permit 203.0.113.1/32\nroute-map EOS-RIP-G-OUT permit 10\n match ip address prefix-list EOS-RIP-G-OUT\nrouter rip\n network 192.0.2.0/30\n network 203.0.113.1/32\n timers 30 180 120\n distribute-list in route-map EOS-RIP-G-IN\n distribute-list out route-map EOS-RIP-G-OUT\n no shutdown\n"
+  },
+  {
+    "id": "eos-copp-class-arp",
+    "feature": "control-plane-policing",
+    "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
+    "assumption": "Separate minimum and maximum packet rates for an illustrative built-in class. Verify CLI and configuration presence only. Physical policer effects and effective ASIC rates require separate qualification.",
+    "native": "policy-map type copp copp-system-policy\n   class copp-system-arp\n      bandwidth pps 2000\n      shape pps 4000\n"
+  },
+  {
+    "id": "eos-copp-class-lldp",
+    "feature": "control-plane-policing",
+    "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
+    "assumption": "Separate minimum and maximum packet rates for an illustrative built-in class. Verify CLI and configuration presence only. Physical policer effects and effective ASIC rates require separate qualification.",
+    "native": "policy-map type copp copp-system-policy\n   class copp-system-lldp\n      bandwidth pps 2100\n      shape pps 4100\n"
+  },
+  {
+    "id": "eos-copp-class-bpdu",
+    "feature": "control-plane-policing",
+    "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
+    "assumption": "Separate minimum and maximum packet rates for an illustrative built-in class. Verify CLI and configuration presence only. Physical policer effects and effective ASIC rates require separate qualification.",
+    "native": "policy-map type copp copp-system-policy\n   class copp-system-bpdu\n      bandwidth pps 1800\n      shape pps 3600\n"
+  },
+  {
+    "id": "eos-copp-min-only",
+    "feature": "control-plane-policing",
+    "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
+    "assumption": "Static class availability and hardware quantization vary. Only explicitly configured limits are represented. Check the effective system policy and counter changes separately.",
+    "native": "policy-map type copp copp-system-policy\n class copp-system-arp\n  bandwidth pps 1234\n"
+  },
+  {
+    "id": "eos-copp-max-only",
+    "feature": "control-plane-policing",
+    "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
+    "assumption": "Static class availability and hardware quantization vary. Only explicitly configured limits are represented. Check the effective system policy and counter changes separately.",
+    "native": "policy-map type copp copp-system-policy\n class copp-system-bpdu\n  shape pps 4200\n"
+  },
+  {
+    "id": "eos-copp-dual",
+    "feature": "control-plane-policing",
+    "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
+    "assumption": "Static class availability and hardware quantization vary. Only explicitly configured limits are represented. Check the effective system policy and counter changes separately.",
+    "native": "policy-map type copp copp-system-policy\n class copp-system-arp\n  shape pps 4100\n  bandwidth pps 1800\n class copp-system-lldp\n  shape pps 2400\n"
   }
 ]

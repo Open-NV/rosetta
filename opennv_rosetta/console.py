@@ -7,7 +7,7 @@ import shlex
 
 from .model import ConfigError
 
-PROFILES = {"ios", "iosxe", "nxos", "iosxr", "eos", "vyos", "sonic"}
+PROFILES = {"ios", "iosxe", "iosxe_sdwan", "nxos", "iosxr", "eos", "vyos", "sonic"}
 _UINT = re.compile(r"(?:0|[1-9][0-9]{0,4})\Z")
 _NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:/-]{0,63}\Z")
 _SSH_LIMITS = {"ssh-connection-limit": 100, "ssh-per-host-limit": 20}
@@ -24,6 +24,8 @@ def _int(value, low, high):
 
 
 def _line_name(profile, header):
+    if profile == "iosxe_sdwan":
+        return {"line console 0": "console:0", "line vty 0 4": "vty:0-4"}.get(header)
     if profile in {"ios", "iosxe"}:
         if match := re.fullmatch(r"line console 0", header):
             return "console:0"
@@ -100,7 +102,7 @@ class Projection:
                 _fail()
             values = {"exec-timeout-minutes": minutes, "exec-timeout-seconds": seconds}
         elif match := re.fullmatch(r"exec-timeout ([0-9]{1,4})", line):
-            if self.platform != "nxos":
+            if self.platform not in {"nxos", "iosxe_sdwan"}:
                 _fail()
             minutes = int(match[1])
             if not 1 <= minutes <= 1440:
@@ -136,7 +138,9 @@ class Projection:
         ):
             key = "ssh-ipv4-access-list" if match[1] == "ip" else "ssh-ipv6-access-list"
             values = {key: match[2]}
-        elif self.platform in {"ios", "iosxe"} and line == "transport input ssh":
+        elif self.platform == "iosxe_sdwan" and line == "transport output ssh":
+            values = {"transport-output": ["ssh"]}
+        elif self.platform in {"ios", "iosxe", "iosxe_sdwan"} and line == "transport input ssh":
             if not name.startswith("vty:"):
                 _fail()
             values = {"transport-input": ["ssh"]}
@@ -284,6 +288,7 @@ def validate(data):
             "exec-timeout-seconds",
             "idle-timeout-minutes",
             "transport-input",
+            "transport-output",
             "access-class",
             "access-class-direction",
             "session-limit",
@@ -306,7 +311,7 @@ def validate(data):
                 _fail()
         seen.append(name)
         if "exec-timeout-minutes" in row:
-            if profile not in {"ios", "iosxe", "nxos", "iosxr"}:
+            if profile not in {"ios", "iosxe", "iosxe_sdwan", "nxos", "iosxr"}:
                 _fail()
             _int(row["exec-timeout-minutes"], 0, 1440)
             seconds = row.get("exec-timeout-seconds", 0)
@@ -321,9 +326,14 @@ def validate(data):
             if profile != "eos" or name not in {"management-console", "management-ssh"}:
                 _fail()
             _int(row["idle-timeout-minutes"], 1, 86400)
+        if profile == "iosxe_sdwan" and len(row) == 1:
+            _fail()
+        if "transport-output" in row:
+            if profile != "iosxe_sdwan" or row["transport-output"] != ["ssh"]:
+                _fail()
         if "transport-input" in row:
             if (
-                profile not in {"ios", "iosxe"}
+                profile not in {"ios", "iosxe", "iosxe_sdwan"}
                 or not name.startswith("vty:")
                 or row["transport-input"] != ["ssh"]
             ):
@@ -405,7 +415,7 @@ def validate(data):
 
 
 def _header(profile, name):
-    if profile in {"ios", "iosxe"}:
+    if profile in {"ios", "iosxe", "iosxe_sdwan"}:
         if name == "console:0":
             return "line console 0"
         if match := re.fullmatch(r"vty:([0-9]+)-([0-9]+)", name):
@@ -468,7 +478,7 @@ def render(platform, data):
         lines.append(_header(platform, name))
         if "exec-timeout-minutes" in row:
             timeout = str(row["exec-timeout-minutes"])
-            if platform != "nxos":
+            if platform != "nxos" and (platform != "iosxe_sdwan" or "exec-timeout-seconds" in row):
                 timeout += " " + str(row.get("exec-timeout-seconds", 0))
             lines.append(f" exec-timeout {timeout}")
         if "idle-timeout-minutes" in row:
@@ -483,6 +493,8 @@ def render(platform, data):
                 lines.append(f" {keyword} access-group {row[key]} in")
         if "transport-input" in row:
             lines.append(" transport input ssh")
+        if "transport-output" in row:
+            lines.append(" transport output ssh")
         if "access-class" in row:
             lines.append(f" access-class {row['access-class']} in")
     return "\n".join(lines) + ("\n" if lines else "")

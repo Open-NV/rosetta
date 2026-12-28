@@ -5948,7 +5948,15 @@
     "native_sha256": "8a751af32ca3a29ab4801eac5ca72bb977930b513b8db40efd5c85468392bd56",
     "statements": 1,
     "syntax_sha256": "bfed87c6ee500d6d50ea7e2d76a3e3f74a5502b2d95812d5e68a56724bfe701b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "control": "smart-transport",
+          "profile": "iosxr",
+          "transport": "off"
+        }
+      }
+    }
   },
   "iosxr-link-state-four-byte-as": {
     "native_sha256": "d713f91c93fc13b4595abcd0b850460243b493577bbc8e488318f8e98a9b3e00",
@@ -6324,11 +6332,110 @@
       }
     }
   },
+  "iosxr-lpts-bgp": {
+    "native_sha256": "f20366841d9506dad6dab90c321d4095b4a602701a33d8c0e69a1f9c0f60cacd",
+    "statements": 2,
+    "syntax_sha256": "39abd84e579a9145ed8c386bd75899711eb8e3407c31fd3033c542ace92df3db",
+    "typed": {
+      "opennv-rosetta:device": {
+        "control-plane-rates": {
+          "iosxr-lpts-flow": [
+            {
+              "flow": "bgp-default",
+              "rate-pps": 4000,
+              "scope": "global"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-lpts-combined": {
+    "native_sha256": "b261adca947354f9d287b040194c7038ea7df9e7292aefcf8684a5e6c95356c8",
+    "statements": 3,
+    "syntax_sha256": "17c8c739e39017d70f69acac47e0862b2c9e01a49014f207cca5f9b8d806cb18",
+    "typed": {
+      "opennv-rosetta:device": {
+        "control-plane-rates": {
+          "iosxr-lpts-flow": [
+            {
+              "flow": "bgp-default",
+              "rate-pps": 4000,
+              "scope": "global"
+            },
+            {
+              "flow": "ospf-uc-default",
+              "rate-pps": 3000,
+              "scope": "global"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
   "iosxr-lpts-control-plane-flow": {
     "native_sha256": "ead6024cec0b80a1ae680829b7a4d9c81c63a280c6cc7fdd648ede98f2134dc1",
     "statements": 2,
     "syntax_sha256": "bd5338f261628d785b8584c089e02417fb01f0b51ef3763834220a247e1aa97c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "control-plane-rates": {
+          "iosxr-lpts-flow": [
+            {
+              "flow": "ospf-uc-default",
+              "rate-pps": 1000,
+              "scope": "global"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-lpts-node": {
+    "native_sha256": "e6ccc3e9937234eb3fa66f3288a8e2d6a97583e02841a03d5f3e49d25e483be3",
+    "statements": 2,
+    "syntax_sha256": "26be9b9645a00ba458a05d3fcc68606e1c614cc84d54a007b3bc0fa336e1f919",
+    "typed": {
+      "opennv-rosetta:device": {
+        "control-plane-rates": {
+          "iosxr-lpts-flow": [
+            {
+              "flow": "ospf-uc-default",
+              "rate-pps": 3000,
+              "scope": "0/0/CPU0"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-lpts-override": {
+    "native_sha256": "b48c77b53b2eb721ef5ae224c76066db9554d158897a0b34f492c88cf1717a50",
+    "statements": 4,
+    "syntax_sha256": "15456674f34f2ab057b5cc132577f04e8714099556fc7dfdef7f2ade0c07f06f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "control-plane-rates": {
+          "iosxr-lpts-flow": [
+            {
+              "flow": "bgp-default",
+              "rate-pps": 4000,
+              "scope": "0/0/CPU0"
+            },
+            {
+              "flow": "bgp-default",
+              "rate-pps": 3000,
+              "scope": "global"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-mac-acl-interface": {
     "native_sha256": "66bb0fbdd8225283a2b9e2e23fe617c2c76bafe215d3d23c352eb862f22bd2d8",
@@ -10222,6 +10329,34 @@
             "name": "LAB-SFLOW-SAMP",
             "numerator": 1
           }
+        }
+      }
+    }
+  },
+  "iosxr-slp-transport-cslu": {
+    "native_sha256": "2868536e1886cd6d6ba95069c914755c69a82b859ed9dd17b872454395965734",
+    "statements": 1,
+    "syntax_sha256": "ea8a8cc91ef0d8c2441e21c3ea34c9110c6fa16485a579c0b94390974d7d69cf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "control": "smart-transport",
+          "profile": "iosxr",
+          "transport": "cslu"
+        }
+      }
+    }
+  },
+  "iosxr-slp-transport-smart": {
+    "native_sha256": "01956a1bff15220c0145916bf06f2a548dbe240b316d366f7f021b006ee284d7",
+    "statements": 1,
+    "syntax_sha256": "5786853adcd0904dc6a3354f320789a544076017c56e8837367ad5150cee4494",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "control": "smart-transport",
+          "profile": "iosxr",
+          "transport": "smart"
         }
       }
     }

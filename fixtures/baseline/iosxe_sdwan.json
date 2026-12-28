@@ -1553,7 +1553,29 @@
     "native_sha256": "700a95d4d25221faba528eaac65291a2d8e5bfb12d9b0c96543488e8dbb89676",
     "statements": 2,
     "syntax_sha256": "c6f19cd6c0f33fe905a813b3c46e65959493a8d211c0a000ac900c1c33fdda56",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-trustsec": {
+          "manual-interface": [
+            {
+              "interface-name": "GigabitEthernet0/1/2",
+              "manual": true
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/1/2"
+              },
+              "name": "GigabitEthernet0/1/2"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-dhcp-service-vpn-option": {
     "native_sha256": "1deaeaac02a46d7022552f28f08e0260276ae36acafcfcb44b92503a93a2b9ed",
@@ -3802,7 +3824,19 @@
     "native_sha256": "1c3151a57e18a37da6c8af27a4bc148575125d5dedc78ac11bdfb91648a8428d",
     "statements": 2,
     "syntax_sha256": "f93d7490e7620ab0a4f300d91ac4aea409bd8210d3284ac246a5484d7f136b9a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "trust-profiles": {
+          "profile": "iosxe_sdwan",
+          "trustpoint": [
+            {
+              "ca-check-strict": true,
+              "name": "LAB-ISSUER"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-port-protection": {
     "native_sha256": "26c20985abfb03375838acdee07334977ae50304e29eec427682cac4285aa4fa",
@@ -4767,7 +4801,15 @@
     "native_sha256": "e7591d3f541dcb18882797096d728e6f9033c87ea8898507a0b12cc60ecffdb7",
     "statements": 1,
     "syntax_sha256": "bfed87c6ee500d6d50ea7e2d76a3e3f74a5502b2d95812d5e68a56724bfe701b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "control": "smart-transport",
+          "profile": "iosxe_sdwan",
+          "transport": "off"
+        }
+      }
+    }
   },
   "iosxe-sdwan-ssm-map-dns": {
     "native_sha256": "66951449f16ca2f22b2cc1cea4b88ed36e37d2c79a17ccebe69d81a00e3df9b5",

@@ -1578,11 +1578,127 @@
     "syntax_sha256": "bf1bb056b7b037142b2fa9ea41ea07ecb9ed34c2876aed3df4fbbfa326fef20e",
     "typed": null
   },
+  "eos-copp-class-arp": {
+    "native_sha256": "988eb8bbe7b27cacda26fd6d8efa56a6b1dde66cace9368ffa1c061a5739c45d",
+    "statements": 4,
+    "syntax_sha256": "71504e4348456eaf2af92ab34f3b68201811bba1e9386214785670251b36fdfb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "control-plane-rates": {
+          "eos-copp-class": [
+            {
+              "bandwidth": 2000,
+              "name": "copp-system-arp",
+              "shape": 4000
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-copp-class-bpdu": {
+    "native_sha256": "a0232cde304abcf32009c7c663e15416861953564a6044cd0679b18e79ed0ad1",
+    "statements": 4,
+    "syntax_sha256": "f4639fa40f9494f2ae89b4cabb1ee572dfe99d40ee823dcbedd52fdf9218a7dd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "control-plane-rates": {
+          "eos-copp-class": [
+            {
+              "bandwidth": 1800,
+              "name": "copp-system-bpdu",
+              "shape": 3600
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-copp-class-lldp": {
+    "native_sha256": "7ffa01e73b4c5872bf8e4ab6df9f1af6f0c6bfdd57afcd8ce05d01e6d4ec201f",
+    "statements": 4,
+    "syntax_sha256": "787f45e4ebf014e6be090f12f9d6c04b67638c2d11ab2a920237663293f76c60",
+    "typed": {
+      "opennv-rosetta:device": {
+        "control-plane-rates": {
+          "eos-copp-class": [
+            {
+              "bandwidth": 2100,
+              "name": "copp-system-lldp",
+              "shape": 4100
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-copp-dual": {
+    "native_sha256": "5b840e65b6a41ea51eb45a7e935fbc1da82fc2eb007cc74ed2f5208853e57a5f",
+    "statements": 6,
+    "syntax_sha256": "c17ceb2386a03ba27acdff0ebc84520aa905c42265015c8b01263a3eaadede81",
+    "typed": {
+      "opennv-rosetta:device": {
+        "control-plane-rates": {
+          "eos-copp-class": [
+            {
+              "bandwidth": 1800,
+              "name": "copp-system-arp",
+              "shape": 4100
+            },
+            {
+              "name": "copp-system-lldp",
+              "shape": 2400
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
   "eos-copp-lldp": {
     "native_sha256": "f6d5c2f4ab607fa9dde065d4eaad74590b258192e285ba81d1b52a8df64a56b1",
     "statements": 3,
     "syntax_sha256": "2b51bc83d24d55e0d178bf4e969e3bfd82b284419577d2ab4a121cd90532110c",
     "typed": null
+  },
+  "eos-copp-max-only": {
+    "native_sha256": "4ce49d831ef497eabcff398775e492f3b892ce5656139a4279f6597a65992aea",
+    "statements": 3,
+    "syntax_sha256": "6573c4d78fb437660556077513a34b604b643b0c73486154fe6c91655fe57c7e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "control-plane-rates": {
+          "eos-copp-class": [
+            {
+              "name": "copp-system-bpdu",
+              "shape": 4200
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-copp-min-only": {
+    "native_sha256": "67dd030a08ca7caef8f006b9da6f79acaa8494bf0976f8d8c82d0fabdbea9457",
+    "statements": 3,
+    "syntax_sha256": "7c063839da90970faf88a9f9f43eb9a100c3a1deb836a896e1ca360d1f01cd2f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "control-plane-rates": {
+          "eos-copp-class": [
+            {
+              "bandwidth": 1234,
+              "name": "copp-system-arp"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-core-absolute-sid": {
     "native_sha256": "0a0068df636437bee59e1c6393323b1ac4f957c99a4bc06b8dcd572534d99d71",

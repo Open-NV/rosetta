@@ -333,6 +333,10 @@ MODES = {
     "pbr-6-action": r"\(config-pmap-c-(?:(?i:pbr)-)?PBRP6-PBRC6\)#",
     "qos-acl": r"\(config-acl-LAB-QOS-ACL\)#",
     "qos-map": r"\(config-cmap-qos-LAB-CLASS\)#",
+    "copp-policy": r"\(config-pmap-(?:copp-)?copp-system-policy\)#",
+    "copp-arp": r"\(config-pmap-c-(?:copp-)?copp-system-policy-copp-system-arp\)#",
+    "copp-lldp": r"\(config-pmap-c-(?:copp-)?copp-system-policy-copp-system-lldp\)#",
+    "copp-bpdu": r"\(config-pmap-c-(?:copp-)?copp-system-policy-copp-system-bpdu\)#",
     "qos-policy": r"\(config-pmap-quality-of-service-LAB-POLICY\)#",
     "qos-class": r"\(config-pmap-c-quality-of-service-LAB-POLICY-LAB-CLASS\)#",
     "rip-partner": r"\(config-router-rip(?:-router-rip)?-vrf-PARTNER\)#",
@@ -432,6 +436,7 @@ class StepError(CampaignError):
 
 
 CLI_REASONS = {
+    "not supported on this platform": "unsupported_platform",
     "invalid input": "invalid_input",
     "incomplete command": "incomplete_command",
     "ambiguous command": "ambiguous_command",
@@ -562,6 +567,8 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = SWITCH_CASE_SET_PATH.with_name("rip-peer-v1.json")
     elif case_set_id == "eos-stp-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("stp-v1.json")
+    elif case_set_id == "eos-copp-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("copp-v1.json")
     elif case_set_id == "eos-counters-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("counters-v1.json")
     elif case_set_id == "eos-mlag-v1":
@@ -920,6 +927,21 @@ class CampaignCli:
             except TimeoutError as exc:
                 raise StepError("prompt_timeout") from exc
             error = CLI_ERROR_RE.search(response)
+            if mode in {"copp-arp", "copp-lldp", "copp-bpdu"} and not prompt_matches(
+                self.hostname, prompt, mode
+            ):
+                # Identify only explicit errors at the policy prompt. Do not
+                # treat a prompt change alone as proof of unsupported syntax.
+                if prompt_matches(self.hostname, prompt, "copp-policy"):
+                    if error:
+                        raise StepError("cli_rejected", cli_error_reason(response))
+                    # An unsupported platform leaves the CLI at the policy
+                    # prompt. Do not send rate commands in that context.
+                    if any(
+                        "not supported" in line.lower() and "platform" in line.lower()
+                        for line in response.splitlines()
+                    ):
+                        raise StepError("cli_rejected", "unsupported_platform")
             if error:
                 reason = cli_error_reason(response)
                 if not prompt_matches(self.hostname, prompt, mode):
@@ -1036,6 +1058,7 @@ def run_campaign(
             "eos-stp-v1",
             "eos-mlag-v1",
             "eos-counters-v1",
+            "eos-copp-v1",
             "eos-rip-peer-v1",
             "eos-l2-services-v1",
             "eos-switch-targets-v1",

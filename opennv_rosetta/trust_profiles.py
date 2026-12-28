@@ -16,7 +16,7 @@ from urllib.parse import urlsplit
 from .model import ConfigError
 from .native import Statement
 
-PROFILES = {"ios", "iosxe", "iosxr", "nxos", "eos", "vyos"}
+PROFILES = {"ios", "iosxe", "iosxe_sdwan", "iosxr", "nxos", "eos", "vyos"}
 _NAME = re.compile(r"[A-Za-z][A-Za-z0-9_.-]{0,62}")
 _DOMAIN = re.compile(
     r"(?=.{1,253}\Z)(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)*[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\Z"
@@ -77,6 +77,21 @@ def _trustpoint_header(profile: str, line: str) -> str | None:
 
 
 def _validate_trustpoint(profile: str, row: dict) -> None:
+    if profile == "iosxe_sdwan":
+        _require(
+            isinstance(row, dict)
+            and {"name"}
+            < row.keys()
+            <= {"name", "enrollment", "ca-check-strict", "revocation-check"}
+        )
+        _name(row["name"])
+        if "ca-check-strict" in row:
+            _require(row["ca-check-strict"] is True)
+        if "enrollment" in row:
+            _require(row["enrollment"] in ("self", "selfsigned"))
+        if "revocation-check" in row:
+            _require(row["revocation-check"] in ("none", "crl"))
+        return
     allowed = {"name", "enrollment", "url", "subject-name", "revocation-check"}
     _require(isinstance(row, dict) and set(row) <= allowed)
     _require(set(row) >= {"name", "enrollment"})
@@ -99,7 +114,7 @@ def validate(data: dict) -> None:
     _require(isinstance(data, dict) and isinstance(data.get("profile"), str))
     profile = data["profile"]
     _require(profile in PROFILES)
-    if profile in {"ios", "iosxe", "iosxr"}:
+    if profile in {"ios", "iosxe", "iosxr", "iosxe_sdwan"}:
         _require(set(data) <= {"profile", "trustpoint"})
         rows = data.get("trustpoint")
         _require(isinstance(rows, list) and bool(rows))
@@ -217,6 +232,15 @@ class Projection:
                 (item for item in self.config.get("trustpoint", []) if item["name"] == header), None
             )
             _require(row is not None, "Trustpoint child has no declared parent")
+            if self.profile == "iosxe_sdwan" and line == "ca-check-strict":
+                _once(row, "ca-check-strict", True)
+                return True
+            if self.profile == "iosxe_sdwan" and line in {
+                "enrollment self",
+                "enrollment selfsigned",
+            }:
+                _once(row, "enrollment", line.split()[1])
+                return True
             if line == "enrollment terminal":
                 _once(row, "enrollment", "terminal")
                 return True
@@ -362,7 +386,7 @@ class Projection:
     def consume(self, statement: Statement) -> bool:
         if not isinstance(statement, Statement):
             return False
-        if self.profile in {"ios", "iosxe", "iosxr"}:
+        if self.profile in {"ios", "iosxe", "iosxr", "iosxe_sdwan"}:
             return self._trustpoint(statement)
         if self.profile == "nxos":
             return self._nxos(statement)
@@ -393,15 +417,18 @@ def render(profile: str, data: dict) -> str:
         profile == data["profile"], "Profile-bound trust configuration cannot change platforms"
     )
     lines: list[str] = []
-    if profile in {"ios", "iosxe", "iosxr"}:
+    if profile in {"ios", "iosxe", "iosxr", "iosxe_sdwan"}:
         header = "crypto ca trustpoint" if profile == "iosxr" else "crypto pki trustpoint"
         for row in data["trustpoint"]:
             lines.append(f"{header} {row['name']}\n")
-            lines.append(
-                f" enrollment {row['enrollment']}"
-                + (f" {row['url']}" if row["enrollment"] == "url" else "")
-                + "\n"
-            )
+            if "enrollment" in row:
+                lines.append(
+                    f" enrollment {row['enrollment']}"
+                    + (f" {row['url']}" if row["enrollment"] == "url" else "")
+                    + "\n"
+                )
+            if row.get("ca-check-strict"):
+                lines.append(" ca-check-strict\n")
             if "subject-name" in row:
                 lines.append(f" subject-name {row['subject-name']}\n")
             if "revocation-check" in row:

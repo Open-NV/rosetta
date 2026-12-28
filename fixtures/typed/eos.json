@@ -4052,5 +4052,23 @@
         }
       }
     }
+  },
+  {
+    "id": "punt-arp-limits",
+    "native": "policy-map type copp copp-system-policy\n class copp-system-arp\n  shape pps 5000\n  bandwidth pps 2400\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "control-plane-rates": {
+          "profile": "eos",
+          "eos-copp-class": [
+            {
+              "name": "copp-system-arp",
+              "bandwidth": 2400,
+              "shape": 5000
+            }
+          ]
+        }
+      }
+    }
   }
 ]

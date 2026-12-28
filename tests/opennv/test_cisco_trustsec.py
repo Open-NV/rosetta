@@ -144,3 +144,85 @@ def test_global_monitor_spellings_do_not_collapse_without_device_evidence():
     explicit["opennv-rosetta:device"]["cisco-trustsec"]["monitor-keyword"] = "all\nextra"
     with pytest.raises(ConfigError):
         translate("iosxe", explicit)
+
+
+def test_managed_iosxe_trustsec_reference_fixture_and_typed_round_trip():
+    rows = json.loads((ROOT / "fixtures/research/iosxe_sdwan.json").read_text())
+    case = next(row for row in rows if row["id"] == "iosxe-sdwan-cts-manual")
+    expected = {
+        "profile": "iosxe_sdwan",
+        "manual-interface": [{"interface-name": "GigabitEthernet0/1/2", "manual": True}],
+    }
+    model = parse("iosxe_sdwan", case["native"])
+    assert model["opennv-rosetta:device"]["cisco-trustsec"] == expected
+    assert parse("iosxe_sdwan", translate("iosxe_sdwan", model)) == model
+
+
+@pytest.mark.parametrize(
+    "native,expected",
+    [
+        (
+            "cts sgt 1234\n",
+            {"profile": "iosxe_sdwan", "device-sgt": 1234},
+        ),
+        (
+            "cts role-based sgt-map 10.10.1.1 sgt 77\n",
+            {
+                "profile": "iosxe_sdwan",
+                "ipv4-sgt-map": [{"source-ip": "10.10.1.1", "sgt": 77}],
+            },
+        ),
+        (
+            "cts sgt 65533\ncts role-based sgt-map 192.0.2.9 sgt 0\n"
+            "interface GigabitEthernet0/1/2\n cts manual\n",
+            {
+                "profile": "iosxe_sdwan",
+                "device-sgt": 65533,
+                "ipv4-sgt-map": [{"source-ip": "192.0.2.9", "sgt": 0}],
+                "manual-interface": [{"interface-name": "GigabitEthernet0/1/2", "manual": True}],
+            },
+        ),
+    ],
+)
+def test_managed_iosxe_trustsec_documented_global_variants(native, expected):
+    model = parse("iosxe_sdwan", native)
+    assert model["opennv-rosetta:device"]["cisco-trustsec"] == expected
+    assert parse("iosxe_sdwan", translate("iosxe_sdwan", model)) == model
+
+
+@pytest.mark.parametrize(
+    "native",
+    [
+        "cts sgt 0\n",
+        "cts sgt 65534\n",
+        "cts sgt 12 extra\n",
+        "cts role-based sgt-map 10.10.1.1 sgt 65536\n",
+        "cts role-based sgt-map 010.10.1.1 sgt 77\n",
+        "cts role-based sgt-map 10.10.1.1/24 sgt 77\n",
+        "cts role-based sgt-map vrf BLUE 10.10.1.1 sgt 77\n",
+        "cts role-based sgt-map 10.10.1.1 sgt 77\ncts role-based sgt-map 10.10.1.1 sgt 78\n",
+        "interface GigabitEthernet0/1/2\n cts manual\n cts manual\n",
+        "interface Serial0/0/0\n cts manual\n",
+        "cts role-based monitor enable\n",
+    ],
+)
+def test_managed_iosxe_trustsec_unqualified_or_conflicting_variants_fail(native):
+    with pytest.raises(ConfigError):
+        parse("iosxe_sdwan", native)
+
+
+def test_managed_iosxe_trustsec_profile_and_model_validation():
+    from opennv_rosetta.cisco_trustsec import validate
+
+    model = parse("iosxe_sdwan", "cts sgt 42\n")
+    with pytest.raises(ConfigError):
+        translate("iosxe", model)
+    with pytest.raises(ConfigError):
+        validate(
+            {
+                "profile": "iosxe_sdwan",
+                "ipv4-sgt-map": [{"source-ip": "10.0.0.1", "sgt": True}],
+            }
+        )
+    with pytest.raises(ConfigError):
+        validate({"profile": "iosxe_sdwan", "device-sgt": 4, "monitor-enabled": True})

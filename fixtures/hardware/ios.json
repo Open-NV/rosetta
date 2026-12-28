@@ -358,5 +358,86 @@
     "native": "sdm prefer indirect-ipv4-and-ipv6-routing",
     "scope": "Catalyst 3750-X, IOS 15.0(2)SE with IP Services and matching stack membership",
     "verification": "Record active and preferred templates, then compare the allocated IPv4, IPv6, policy and MAC capacities on an isolated lab switch after reload. Check that every stack member accepts the choice."
+  },
+  {
+    "id": "ios-boot-level-lanbase-local",
+    "feature": "Licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_1_se/command/reference/3750xcr/cli1.html",
+    "assumption": "Boot-level selection only. The switch number is a member selector. Check the image, device family, stack role and purchased tier before any change.",
+    "native": "license boot level lanbase",
+    "scope": "Catalyst 3750-X or 3560-X, IOS 15.0(1)SE. Select a compatible stack member when specified.",
+    "verification": "Compare current and next boot levels on the selected member. Validate separately on an isolated and entitled lab stack after a planned reload."
+  },
+  {
+    "id": "ios-boot-level-lanbase-1",
+    "feature": "Licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_1_se/command/reference/3750xcr/cli1.html",
+    "assumption": "Boot-level selection only. The switch number is a member selector. Check the image, device family, stack role and purchased tier before any change.",
+    "native": "license boot level lanbase switch 1",
+    "scope": "Catalyst 3750-X or 3560-X, IOS 15.0(1)SE. Select a compatible stack member when specified.",
+    "verification": "Compare current and next boot levels on the selected member. Validate separately on an isolated and entitled lab stack after a planned reload."
+  },
+  {
+    "id": "ios-boot-level-lanbase-9",
+    "feature": "Licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_1_se/command/reference/3750xcr/cli1.html",
+    "assumption": "Boot-level selection only. The switch number is a member selector. Check the image, device family, stack role and purchased tier before any change.",
+    "native": "license boot level lanbase switch 9",
+    "scope": "Catalyst 3750-X or 3560-X, IOS 15.0(1)SE. Select a compatible stack member when specified.",
+    "verification": "Compare current and next boot levels on the selected member. Validate separately on an isolated and entitled lab stack after a planned reload."
+  },
+  {
+    "id": "ios-boot-level-ipbase-local",
+    "feature": "Licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_1_se/command/reference/3750xcr/cli1.html",
+    "assumption": "Boot-level selection only. The switch number is a member selector. Check the image, device family, stack role and purchased tier before any change.",
+    "native": "license boot level ipbase",
+    "scope": "Catalyst 3750-X or 3560-X, IOS 15.0(1)SE. Select a compatible stack member when specified.",
+    "verification": "Compare current and next boot levels on the selected member. Validate separately on an isolated and entitled lab stack after a planned reload."
+  },
+  {
+    "id": "ios-boot-level-ipbase-1",
+    "feature": "Licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_1_se/command/reference/3750xcr/cli1.html",
+    "assumption": "Boot-level selection only. The switch number is a member selector. Check the image, device family, stack role and purchased tier before any change.",
+    "native": "license boot level ipbase switch 1",
+    "scope": "Catalyst 3750-X or 3560-X, IOS 15.0(1)SE. Select a compatible stack member when specified.",
+    "verification": "Compare current and next boot levels on the selected member. Validate separately on an isolated and entitled lab stack after a planned reload."
+  },
+  {
+    "id": "ios-boot-level-ipbase-9",
+    "feature": "Licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_1_se/command/reference/3750xcr/cli1.html",
+    "assumption": "Boot-level selection only. The switch number is a member selector. Check the image, device family, stack role and purchased tier before any change.",
+    "native": "license boot level ipbase switch 9",
+    "scope": "Catalyst 3750-X or 3560-X, IOS 15.0(1)SE. Select a compatible stack member when specified.",
+    "verification": "Compare current and next boot levels on the selected member. Validate separately on an isolated and entitled lab stack after a planned reload."
+  },
+  {
+    "id": "ios-boot-level-ipservices-local",
+    "feature": "Licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_1_se/command/reference/3750xcr/cli1.html",
+    "assumption": "Boot-level selection only. The switch number is a member selector. Check the image, device family, stack role and purchased tier before any change.",
+    "native": "license boot level ipservices",
+    "scope": "Catalyst 3750-X or 3560-X, IOS 15.0(1)SE. Select a compatible stack member when specified.",
+    "verification": "Compare current and next boot levels on the selected member. Validate separately on an isolated and entitled lab stack after a planned reload."
+  },
+  {
+    "id": "ios-boot-level-ipservices-1",
+    "feature": "Licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_1_se/command/reference/3750xcr/cli1.html",
+    "assumption": "Boot-level selection only. The switch number is a member selector. Check the image, device family, stack role and purchased tier before any change.",
+    "native": "license boot level ipservices switch 1",
+    "scope": "Catalyst 3750-X or 3560-X, IOS 15.0(1)SE. Select a compatible stack member when specified.",
+    "verification": "Compare current and next boot levels on the selected member. Validate separately on an isolated and entitled lab stack after a planned reload."
+  },
+  {
+    "id": "ios-boot-level-ipservices-9",
+    "feature": "Licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_1_se/command/reference/3750xcr/cli1.html",
+    "assumption": "Boot-level selection only. The switch number is a member selector. Check the image, device family, stack role and purchased tier before any change.",
+    "native": "license boot level ipservices switch 9",
+    "scope": "Catalyst 3750-X or 3560-X, IOS 15.0(1)SE. Select a compatible stack member when specified.",
+    "verification": "Compare current and next boot levels on the selected member. Validate separately on an isolated and entitled lab stack after a planned reload."
   }
 ]

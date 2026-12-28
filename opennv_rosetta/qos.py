@@ -611,6 +611,29 @@ class Projection:
 
         # Interface and control-plane attachment/settings. The main parser owns
         # these parent stanzas; this module consumes only selected children.
+        if (
+            self.platform == "iosxe_sdwan"
+            and len(parents) == 1
+            and parents[0].startswith("interface ")
+            and line.startswith("control-plane ")
+        ):
+            # Preserve the interface command shown in the qualified CLI examples.
+            # The global control-plane service-policy is a different attachment.
+            match = re.fullmatch(r"control-plane (input|output) (\S+)", line)
+            if not match:
+                raise ConfigError("Unsupported managed interface control-plane command")
+            target = _name(parents[0][10:])
+            key = ("interface-control-plane", target, match[1])
+            if key in self.bindings:
+                raise ConfigError("Duplicate managed interface control policy")
+            self.bindings[key] = {
+                "target-kind": key[0],
+                "target": target,
+                "direction": match[1],
+                "policy-name": _name(match[2]),
+                "policy-type": "class-based",
+            }
+            return True
         if line.startswith("service-policy "):
             target = None
             target_kind = None
@@ -873,7 +896,11 @@ def validate(data: dict) -> None:
             raise ConfigError("Invalid QoS service-policy binding")
         if not isinstance(row["target-kind"], str) or not isinstance(row["direction"], str):
             raise ConfigError("Invalid QoS binding scope")
-        if row["target-kind"] not in {"interface", "control-plane"} or row["direction"] not in {
+        if row["target-kind"] not in {
+            "interface",
+            "control-plane",
+            "interface-control-plane",
+        } or row["direction"] not in {
             "input",
             "output",
         }:
@@ -886,6 +913,16 @@ def validate(data: dict) -> None:
             raise ConfigError("Unsupported control-plane QoS binding")
         if row["target-kind"] == "interface":
             _name(row["target"])
+        if row["target-kind"] == "interface-control-plane":
+            if (
+                platform != "iosxe_sdwan"
+                or not re.fullmatch(
+                    r"(?:GigabitEthernet|TenGigabitEthernet)[0-9]+(?:/[0-9]+){0,3}(?:\.[0-9]+)?",
+                    _name(row["target"]),
+                )
+                or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,39}", _name(row["policy-name"]))
+            ):
+                raise ConfigError("Unsupported managed interface control policy")
         if not isinstance(row["policy-type"], str):
             raise ConfigError("Invalid QoS binding policy type")
         binding_key = (row["target-kind"], row["target"], row["direction"])
@@ -1164,7 +1201,28 @@ def _validate_action(platform: str, action: dict) -> None:
             raise ConfigError("Unsupported IOS XR policer fields")
 
 
-def render(platform: str, data: dict) -> str:
+def interface_commands(platform, data):
+    """Attach managed policies to the declared port, preserving each direction."""
+    if platform != "iosxe_sdwan" or data["profile"] != platform:
+        raise ConfigError("Expected managed QoS attachments")
+    ports = {}
+    for row in data["qos-service-policy-binding"]:
+        if row["target-kind"] == "control-plane":
+            continue
+        keyword = (
+            "control-plane" if row["target-kind"] == "interface-control-plane" else "service-policy"
+        )
+        ports.setdefault(row["target"], []).append(
+            f"{keyword} {row['direction']} {row['policy-name']}"
+        )
+    return ports
+
+
+def render_definitions(platform, data):
+    return render(platform, data, include_ports=False)
+
+
+def render(platform: str, data: dict, *, include_ports=True) -> str:
     validate(data)
     if platform not in PROFILES:
         raise ConfigError("QoS is not supported for this profile")
@@ -1208,6 +1266,12 @@ def render(platform: str, data: dict) -> str:
         if platform == "iosxr":
             lines.append("end-policy-map")
     for binding in data["qos-service-policy-binding"]:
+        if not include_ports and binding["target-kind"] != "control-plane":
+            continue
+        if binding["target-kind"] == "interface-control-plane":
+            lines.append(f"interface {binding['target']}")
+            lines.append(f" control-plane {binding['direction']} {binding['policy-name']}")
+            continue
         if binding["target-kind"] == "interface":
             lines.append(f"interface {binding['target']}")
             indent = "  " if platform == "eos" else " "

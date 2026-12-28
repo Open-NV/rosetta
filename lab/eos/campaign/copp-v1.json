@@ -1,0 +1,108 @@
+{
+  "case_set_id": "eos-copp-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "policy-map type copp copp-system-policy"
+  ],
+  "cases": [
+    {
+      "id": "class-arp",
+      "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
+      "assumption": "Separate minimum and maximum packet rates for an illustrative built-in class. Verify CLI and configuration presence only. Physical policer effects and effective ASIC rates require separate qualification.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "policy-map type copp copp-system-policy",
+          "mode": "copp-policy"
+        },
+        {
+          "command": "class copp-system-arp",
+          "mode": "copp-arp"
+        },
+        {
+          "command": "bandwidth pps 2000",
+          "mode": "copp-arp"
+        },
+        {
+          "command": "shape pps 4000",
+          "mode": "copp-arp"
+        }
+      ],
+      "expected": [
+        "policy-map type copp copp-system-policy",
+        "   class copp-system-arp",
+        "      bandwidth pps 2000",
+        "      shape pps 4000"
+      ]
+    },
+    {
+      "id": "class-lldp",
+      "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
+      "assumption": "Separate minimum and maximum packet rates for an illustrative built-in class. Verify CLI and configuration presence only. Physical policer effects and effective ASIC rates require separate qualification.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "policy-map type copp copp-system-policy",
+          "mode": "copp-policy"
+        },
+        {
+          "command": "class copp-system-lldp",
+          "mode": "copp-lldp"
+        },
+        {
+          "command": "bandwidth pps 2100",
+          "mode": "copp-lldp"
+        },
+        {
+          "command": "shape pps 4100",
+          "mode": "copp-lldp"
+        }
+      ],
+      "expected": [
+        "policy-map type copp copp-system-policy",
+        "   class copp-system-lldp",
+        "      bandwidth pps 2100",
+        "      shape pps 4100"
+      ]
+    },
+    {
+      "id": "class-bpdu",
+      "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
+      "assumption": "Separate minimum and maximum packet rates for an illustrative built-in class. Verify CLI and configuration presence only. Physical policer effects and effective ASIC rates require separate qualification.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "policy-map type copp copp-system-policy",
+          "mode": "copp-policy"
+        },
+        {
+          "command": "class copp-system-bpdu",
+          "mode": "copp-bpdu"
+        },
+        {
+          "command": "bandwidth pps 1800",
+          "mode": "copp-bpdu"
+        },
+        {
+          "command": "shape pps 3600",
+          "mode": "copp-bpdu"
+        }
+      ],
+      "expected": [
+        "policy-map type copp copp-system-policy",
+        "   class copp-system-bpdu",
+        "      bandwidth pps 1800",
+        "      shape pps 3600"
+      ]
+    }
+  ]
+}

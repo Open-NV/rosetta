@@ -8408,11 +8408,61 @@
       }
     }
   },
+  "nxos-slp-transport-callhome": {
+    "native_sha256": "a9fe1d39f70beb3a338de104a0cc7eee45e516ac68e616c36f013365a45fa757",
+    "statements": 1,
+    "syntax_sha256": "2b93092f353636f3dc69fa5d6cbcbdf4cf7f5c872117500233b483c316dc5bab",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "control": "smart-transport",
+          "profile": "nxos",
+          "transport": "callhome"
+        }
+      }
+    }
+  },
+  "nxos-slp-transport-cslu": {
+    "native_sha256": "2868536e1886cd6d6ba95069c914755c69a82b859ed9dd17b872454395965734",
+    "statements": 1,
+    "syntax_sha256": "ea8a8cc91ef0d8c2441e21c3ea34c9110c6fa16485a579c0b94390974d7d69cf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "control": "smart-transport",
+          "profile": "nxos",
+          "transport": "cslu"
+        }
+      }
+    }
+  },
+  "nxos-slp-transport-smart": {
+    "native_sha256": "01956a1bff15220c0145916bf06f2a548dbe240b316d366f7f021b006ee284d7",
+    "statements": 1,
+    "syntax_sha256": "5786853adcd0904dc6a3354f320789a544076017c56e8837367ad5150cee4494",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "control": "smart-transport",
+          "profile": "nxos",
+          "transport": "smart"
+        }
+      }
+    }
+  },
   "nxos-smart-license-offline-transport": {
     "native_sha256": "e7591d3f541dcb18882797096d728e6f9033c87ea8898507a0b12cc60ecffdb7",
     "statements": 1,
     "syntax_sha256": "bfed87c6ee500d6d50ea7e2d76a3e3f74a5502b2d95812d5e68a56724bfe701b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "control": "smart-transport",
+          "profile": "nxos",
+          "transport": "off"
+        }
+      }
+    }
   },
   "nxos-snmp-community": {
     "native_sha256": "b44b429e64004872c4c263942f76118c78a23bca5f833652264ee22ea1cd986f",

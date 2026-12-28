@@ -6,7 +6,8 @@
 
 | Profile | Supported native scope | Notes |
 | --- | --- | --- |
-| IOS and IOS XE | `crypto pki trustpoint`, enrollment terminal or URL, subject name, revocation check | Enrollment and authentication actions are rejected. IOS XE 17 documentation includes `revocation-check none`. Rosetta preserves and flags this setting because it disables revocation checking. |
+| [Managed IOS XE](managed-edge.md) | Strict CA checking, selected revocation and self-signed enrollment settings | Keep Manager ownership and release checks separate. |
+| IOS and autonomous IOS XE | `crypto pki trustpoint`, enrollment terminal or URL, subject name, revocation check | Enrollment and authentication actions are rejected. IOS XE 17 documentation includes `revocation-check none`. Rosetta preserves and flags this setting because it disables revocation checking. |
 | IOS XR | `crypto ca trustpoint`, enrollment URL, subject name | Only the trustpoint skeleton is modeled. Enrollment methods and certificate state remain platform-specific. |
 | NX-OS | NX-API enablement, SUDI selection, TLS 1.2/1.3 protocol list | TLS 1.3 starts in Nexus 9000 NX-OS 10.2(4)M. SUDI server certificates are not supported with TLS 1.3. NX-API certificate installation and client CA policy are not represented. |
 | EOS | HTTP Commands API HTTPS client-certificate request | `protocol https certificate` requests a client X.509 certificate. This projection does not define trust anchors, accepted issuers, or service availability. |

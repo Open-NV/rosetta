@@ -13,6 +13,8 @@ from opennv_rosetta import ROOT, ConfigError, parse, translate
 NESTED = {"nexus-peers": "nxos", "xr-peers": "iosxr"}
 PROFILES = {
     **NESTED,
+    "managed-host-tags": "iosxe_sdwan",
+    "managed-policers": "iosxe_sdwan",
     "nxos-link-state": "nxos",
     "xr-link-state": "iosxr",
     "vyos-link-state": "vyos",
@@ -34,6 +36,16 @@ PROFILES = {
     "sonic-fg-members": "sonic",
 }
 CASES = {
+    "managed-host-tags": (
+        "",
+        "cts role-based sgt-map {addr} sgt 70",
+        ("cisco-trustsec", "ipv4-sgt-map"),
+    ),
+    "managed-policers": (
+        "policy",
+        " policer EDGE-{index:06d}\n  burst 16000\n  rate 10000000\n  exceed drop",
+        ("sd-wan", "managed-policy", "policer"),
+    ),
     "ios-firewall-classes": (
         "",
         "class-map type inspect match-any HTTP-{index}\n match protocol http",

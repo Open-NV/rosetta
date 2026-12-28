@@ -203,3 +203,22 @@ The [archive and runner record](../../../fixtures/captures/eos/counters/provenan
 binds the result to the two-case plan. This negative result applies
 only to that guest. Verify the ASIC and dedicated ARP prerequisite in
 [the qualification notes](../../../docs/counters-and-events.md).
+
+## System control-plane classes
+
+The [CoPP plan](copp-v1.json) selects ARP, LLDP and BPDU under the built-in
+policy. Each selection must reach the expected class before either rate
+command is sent. Run `bash lab/eos/run.sh campaign-copp` with the verified
+archive and imported image. A nonzero exit is expected on cEOSarm 4.35.8M.
+
+The [first](../../../fixtures/captures/eos/copp/trial-1.json) and
+[second](../../../fixtures/captures/eos/copp/trial-2.json) runs did not
+reach any class prompt. The [third run](../../../fixtures/captures/eos/copp/trial-3.json)
+also produced [bounded diagnostics](../../../fixtures/captures/eos/copp/class-diagnostics.json)
+showing the platform limitation. The [fourth](../../../fixtures/captures/eos/copp/trial-4.json)
+stopped each case at the policy header. These original classifications remain
+unchanged. In the [fifth run](../../../fixtures/captures/eos/copp/trial-5.json)
+the runner recognized an explicit unsupported-platform response for each
+class selection. Every attempted case returned to exec mode. No rate step
+ran. These observations cover only the selected image and classes. Use a
+supported switch to validate [hardware rates](../../../docs/control-plane-rates.md).

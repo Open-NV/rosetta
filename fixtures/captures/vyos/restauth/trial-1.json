@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-12-28T22:51:38Z",
+  "input_sha256": {
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/vyos/run.sh": "0fb015d3e21ef4d8d72494e06e0540dd1ad83680bb0f3e2f90321271f092264e",
+    "lab/vyos/run-container.sh": "72bf3816ba3409588d2ede4a76ba67c5051fe870f05834d455ab9ada73705afc",
+    "lab/vyos/run-container.py": "59b161aa057793672510a9266c3d23c10af8b44cb1a2005fad4291f2248edf24",
+    "lab/vyos/run-vyos-config.exp": "551334fb2ba51dd7cc68b5257c5bf608be3399dee76eb26ee0b8943d6b0dab6c",
+    "lab/vyos/sanitize-config-capture.py": "15a7ac6cd69f1554886f7a2a8290fb1241ef53ae260fdd779606b0c690820a40",
+    "lab/vyos/validate-platform.py": "8ba13f27ac92b98709a32d925316942787beb69bf852d974504fe48e72989721",
+    "lab/vyos/restauth/candidate.set": "f8da68a9f79e7eec36a7f948d2e717902c34c1cf6e9865ccdafaf20fc085a991"
+  },
+  "capture_time_utc": "2026-12-28T22:55:47.732687+00:00",
+  "output_sha256": {
+    "provenance.json": "6c15653efda396a05a84d8ed1d16d9e040c155fcf8d48d986226b862cdd9b875",
+    "running-readback.set": "f8da68a9f79e7eec36a7f948d2e717902c34c1cf6e9865ccdafaf20fc085a991"
+  }
+}

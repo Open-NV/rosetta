@@ -2,6 +2,7 @@
 
 import re
 
+from . import managed_policy
 from .model import ConfigError, ip
 from .policy import clause, qualifiers, validate_rule
 
@@ -207,7 +208,11 @@ def parse_statement(state, stmt):
         if not parents:
             state["policy-seen"] = True
             return True
-        return app_visibility(state, parents, line) or prefix_object(state, parents, line)
+        return (
+            app_visibility(state, parents, line)
+            or prefix_object(state, parents, line)
+            or managed_policy.consume(state, stmt)
+        )
     if not parents:
         if line == "port-channel load-balance-hash-algo sdwan":
             set_once(state, "port-channel-hash", "sdwan")
@@ -299,8 +304,10 @@ def data(state, *, flow_visibility=False):
     for key in ("port-channel-hash", "ipv4-algorithm", "ipv6-algorithm"):
         if key in state:
             wan[key] = state[key]
+    if local := managed_policy.data(state):
+        wan["managed-policy"] = local
     if state.get("policy-seen") and not (
-        flow_visibility or "prefix-object" in state or "app-visibility" in state
+        local or flow_visibility or "prefix-object" in state or "app-visibility" in state
     ):
         raise ConfigError("Empty cEdge policy fragment")
     if "prefix-object" in state:
@@ -330,6 +337,8 @@ def data(state, *, flow_visibility=False):
 
 
 def validate_wan(wan):
+    if "managed-policy" in wan:
+        managed_policy.validate(wan["managed-policy"])
     if "multicast-vpn" in wan and not wan["multicast-vpn"]:
         raise ConfigError("Expected managed service VPN multicast settings")
     for row in wan.get("multicast-vpn", []):
@@ -410,9 +419,16 @@ def toggle(command, enabled):
 
 def lines(wan, *, flow_commands=()):
     result = []
-    if wan.get("prefix-object") or wan.get("app-visibility") or flow_commands:
+    if (
+        wan.get("prefix-object")
+        or wan.get("app-visibility")
+        or flow_commands
+        or wan.get("managed-policy")
+    ):
         result.append("policy")
         result.extend(flow_commands)
+    if local := wan.get("managed-policy"):
+        result.extend(managed_policy.lines(local))
     if groups := wan.get("prefix-object"):
         result.append(" lists")
         for group in groups:

@@ -28,7 +28,7 @@ if {$phase eq "policy"} {
     set raw_file "$work/bgpcontrols.raw.txt"
     set readback_start "ROSETTA_BGPCONTROLS_READBACK_START"
     set readback_end "ROSETTA_BGPCONTROLS_READBACK_END"
-} elseif {$phase in {ntpptp offload transit v3links rings segment igp multicast discovery wan links access pbr fabric edge-services mgmt nat64 cgnat filter ipsec bgppolicy monitoring conntrack}} {
+} elseif {$phase in {updates reststrict restauth containerlog containeridle containerbridge ntpptp offload transit v3links rings segment igp multicast discovery wan links access pbr fabric edge-services mgmt nat64 cgnat filter ipsec bgppolicy monitoring conntrack}} {
     set candidate_file "$work/$phase.set"
     set raw_file "$work/$phase.raw.txt"
     set readback_start "ROSETTA_[string toupper $phase]_READBACK_START"
@@ -101,7 +101,7 @@ set op_prompt {vyos@[^\r\n]+\$ *$}
 set cfg_prompt {vyos@[^\r\n]+# *$}
 issue "set terminal length 0" $op_prompt
 log_file -a -noappend $raw_file
-if {$phase in {ntpptp offload transit v3links rings segment igp multicast discovery wan links bond access pbr fabric edge-services mgmt nat64 cgnat filter ipsec bgppolicy monitoring conntrack}} {
+if {$phase in {updates reststrict restauth containerlog containeridle containerbridge ntpptp offload transit v3links rings segment igp multicast discovery wan links bond access pbr fabric edge-services mgmt nat64 cgnat filter ipsec bgppolicy monitoring conntrack}} {
     send_log "\nROSETTA_[string toupper $phase]_INITIAL_START\n"
     issue "show configuration commands" $op_prompt
     send_log "\nROSETTA_[string toupper $phase]_INITIAL_END\n"
@@ -125,11 +125,37 @@ while {[gets $source_file command] >= 0} {
     issue $command $cfg_prompt
 }
 close $source_file
+if {$phase eq "restauth"} {
+    # Avoid recording the command, any echo, the commit or an unfiltered readback.
+    log_file
+    set temporary [exec sh -c {od -An -N24 -tx1 /dev/urandom | tr -d ' \n'}]
+    if {![regexp {^[0-9a-f]{48}$} $temporary]} { exit 1 }
+    issue "set service https api keys id rosetta-lab key '$temporary'" $cfg_prompt
+    unset temporary
+}
+
+if {$phase in {containeridle containerbridge}} {
+    # No registry route or running workload. Only read the log driver back.
+    issue "set container name lab-placeholder disable" $cfg_prompt
+    issue "set container name lab-placeholder image 'registry.example.invalid/lab/placeholder:1'" $cfg_prompt
+}
+if {$phase eq "containerbridge"} {
+    issue "set container network LABNET prefix '192.0.2.0/24'" $cfg_prompt
+    issue "set container network LABNET type bridge" $cfg_prompt
+    issue "set container name lab-placeholder network LABNET address '192.0.2.10'" $cfg_prompt
+}
 issue "commit" $cfg_prompt
+if {$phase eq "restauth"} { log_file -a $raw_file }
 issue "run show version" $cfg_prompt
 issue "exit" $op_prompt
 send_log "\n$readback_start\n"
-issue "show configuration commands" $op_prompt
+if {$phase eq "restauth"} {
+    issue {show configuration commands | match 'api rest'} $op_prompt
+} elseif {$phase in {containeridle containerbridge}} {
+    issue {show configuration commands | match 'log-driver'} $op_prompt
+} else {
+    issue "show configuration commands" $op_prompt
+}
 send_log "\n$readback_end\n"
 if {$phase eq "offload"} {
     issue {echo NIC1BEGIN; sudo ethtool -k eth0 && echo NIC1END} $op_prompt

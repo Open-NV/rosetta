@@ -2682,3 +2682,46 @@ sonic-route-map-actions-metric-min|Route maps
 sonic-route-map-actions-metric-max|Route maps
 sonic-route-map-actions-inline|Route maps
 sonic-route-map-actions-combined|Route maps
+iosxe-slp-transport-automatic|Licensing
+iosxe-slp-transport-callhome|Licensing
+iosxe-slp-transport-cslu|Licensing
+iosxe-slp-transport-smart|Licensing
+nxos-slp-transport-callhome|Licensing
+nxos-slp-transport-cslu|Licensing
+nxos-slp-transport-smart|Licensing
+iosxr-slp-transport-cslu|Licensing
+iosxr-slp-transport-smart|Licensing
+vyos-update-check|Boot and upgrade
+vyos-update-url-only|Boot and upgrade
+vyos-update-url-port|Boot and upgrade
+vyos-update-lab|Boot and upgrade
+vyos-https-api-rest|Vendor APIs
+vyos-https-api-parent-and-strict|Vendor APIs
+vyos-container-log-journal|Application hosting
+vyos-container-log-file|Application hosting
+vyos-container-log-mixed|Application hosting
+ios-lisp-itr-v4-role|LISP and fabric access
+ios-lisp-itr-v6-role|LISP and fabric access
+ios-lisp-itr-v4-two|LISP and fabric access
+ios-lisp-itr-v6-resolver|LISP and fabric access
+ios-lisp-itr-v6-over-v4|LISP and fabric access
+ios-lisp-itr-v4-over-v6|LISP and fabric access
+ios-lisp-itr-dual|LISP and fabric access
+iosxe-lisp-itr-v4-role|LISP and fabric access
+iosxe-lisp-itr-v6-role|LISP and fabric access
+iosxe-lisp-itr-v4-two|LISP and fabric access
+iosxe-lisp-itr-v6-resolver|LISP and fabric access
+iosxe-lisp-itr-v6-over-v4|LISP and fabric access
+iosxe-lisp-itr-v4-over-v6|LISP and fabric access
+iosxe-lisp-itr-dual|LISP and fabric access
+iosxe-iox-service-enable|Application hosting
+eos-copp-class-arp|Control-plane policing
+eos-copp-class-lldp|Control-plane policing
+eos-copp-class-bpdu|Control-plane policing
+eos-copp-min-only|Control-plane policing
+eos-copp-max-only|Control-plane policing
+eos-copp-dual|Control-plane policing
+iosxr-lpts-bgp|Control-plane policing
+iosxr-lpts-node|Control-plane policing
+iosxr-lpts-override|Control-plane policing
+iosxr-lpts-combined|Control-plane policing

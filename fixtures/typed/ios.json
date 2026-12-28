@@ -3927,5 +3927,57 @@
         }
       }
     }
+  },
+  {
+    "id": "lisp-ipv4-resolver-only",
+    "native": "router lisp\n ipv4 itr map-resolver 2001:db8:4::43\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "lisp-itr": {
+          "profile": "ios",
+          "lisp-address-family": [
+            {
+              "afi": "ipv4",
+              "map-resolver": [
+                "2001:db8:4::43"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "lisp-ipv6-resolver-only",
+    "native": "router lisp\n ipv6 itr map-resolver 192.0.2.66\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "lisp-itr": {
+          "profile": "ios",
+          "lisp-address-family": [
+            {
+              "afi": "ipv6",
+              "map-resolver": [
+                "192.0.2.66"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "licensing-boot-member",
+    "native": "license boot level ipbase switch 6\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "profile": "ios",
+          "control": "boot-level",
+          "level": "ipbase",
+          "switch": 6
+        }
+      }
+    }
   }
 ]

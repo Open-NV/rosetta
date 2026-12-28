@@ -1364,6 +1364,167 @@ def fabric_vectors(platform, case):
             )
 
 
+def platform_service_vectors(platform, case):
+    """Independent expectations for command omission, references and profile ownership."""
+
+    def bound(key, block, tag, commands):
+        return case(tag, commands, **{key: {"profile": platform, **block}})
+
+    if platform in {"ios", "iosxe"}:
+        for afi, resolver in [("ipv4", "2001:db8:4::43"), ("ipv6", "192.0.2.66")]:
+            yield bound(
+                "lisp-itr",
+                {"lisp-address-family": [{"afi": afi, "map-resolver": [resolver]}]},
+                f"lisp-{afi}-resolver-only",
+                f"router lisp\n {afi} itr map-resolver {resolver}",
+            )
+    if platform == "ios":
+        yield bound(
+            "cisco-licensing",
+            {"control": "boot-level", "level": "ipbase", "switch": 6},
+            "licensing-boot-member",
+            "license boot level ipbase switch 6",
+        )
+    for transport in {
+        "iosxe": ["automatic", "cslu"],
+        "iosxe_sdwan": ["off", "smart"],
+        "nxos": ["callhome", "off"],
+        "iosxr": ["cslu", "smart"],
+    }.get(platform, []):
+        yield bound(
+            "cisco-licensing",
+            {"control": "smart-transport", "transport": transport},
+            f"licensing-transport-{transport}",
+            f"license smart transport {transport}",
+        )
+    if platform in {"iosxe", "iosxe_sdwan"}:
+        yield bound("iox", {"enabled": True}, "hosting-iox-enable", "iox")
+    if platform == "vyos":
+        for name, driver in [("metrics", "none"), ("alerts", "journald"), ("audit", "k8s-file")]:
+            yield bound(
+                "vyos-platform",
+                {"container": [{"name": name, "log-driver": driver}]},
+                f"hosting-log-{name}",
+                f"set container name {name} log-driver {driver}",
+            )
+        yield bound(
+            "vyos-platform",
+            {"https-api": {"strict": True}},
+            "vendorapi-strict-only",
+            "set service https api rest strict",
+        )
+        yield bound(
+            "vyos-platform",
+            {"https-api": {"rest": True, "strict": True}},
+            "vendorapi-explicit-parent",
+            "set service https api rest\nset service https api rest strict",
+        )
+        yield bound(
+            "vyos-platform",
+            {
+                "update-check": {
+                    "auto-check": True,
+                    "url": "https://updates.example.invalid/status.json",
+                }
+            },
+            "updates-metadata",
+            "set system update-check url 'https://updates.example.invalid/status.json'\nset system update-check auto-check",
+        )
+    if platform == "iosxe_sdwan":
+        for enabled in [True, False]:
+            negation = "" if enabled else "no "
+            yield bound(
+                "managed-services",
+                {"appqoe": {"tcp-optimization": enabled}},
+                f"appqoe-tcpopt-{str(enabled).lower()}",
+                f"sdwan\n {negation}appqoe tcpopt enable",
+            )
+        yield bound(
+            "managed-services",
+            {"ssl-proxy": {"minimum-tls-version": "tlsv1.2", "failure-mode": "close"}},
+            "tlsproxy-settings-only",
+            "sslproxy\n settings minimum-tls-ver tlsv1.2\n settings failure-mode close",
+        )
+        yield bound(
+            "managed-services",
+            {"ssl-proxy": {"enabled": False}},
+            "tlsproxy-disabled",
+            "sslproxy\n no enable",
+        )
+        yield bound(
+            "managed-services",
+            {
+                "service-chain": [
+                    {
+                        "name": "SC5",
+                        "vrf": "105",
+                        "description": "branch",
+                        "chain-service": [
+                            {
+                                "type": "firewall",
+                                "sequence": 20,
+                                "pair-count": 1,
+                                "chain-endpoint": [
+                                    {
+                                        "role": "active",
+                                        "direction": "tx",
+                                        "family": "ipv4",
+                                        "address": "192.0.2.24",
+                                        "interface-type": "GigabitEthernet",
+                                        "interface-name": "2",
+                                    }
+                                ],
+                            }
+                        ],
+                    }
+                ]
+            },
+            "insertion-firewall",
+            "sdwan\n service-chain SC5\n  service-chain-description branch\n  service-chain-vrf 105\n  service firewall\n   sequence 20\n   service-transport-ha-pair 1\n    active tx ipv4 192.0.2.24 GigabitEthernet 2",
+        )
+        rate = {"name": "RATE", "rate": "4294967296", "burst": 18000, "exceed": "drop"}
+        yield case(
+            "policing-uint64",
+            "policy\n policer RATE\n  burst 18000\n  rate 4294967296\n  exceed drop",
+            **{"sd-wan": {"managed-policy": {"profile": platform, "policer": [rate]}}},
+        )
+        seq = {
+            "number": 7,
+            "match": {"source-ip": "192.0.2.4/32"},
+            "action": {"type": "drop", "log": True},
+        }
+        yield case(
+            "localpolicy-implicit",
+            "policy\n access-list PARTNER\n  sequence 7\n   match\n    source-ip 192.0.2.4/32\n   action drop\n    log",
+            **{
+                "sd-wan": {
+                    "managed-policy": {
+                        "profile": platform,
+                        "access-list": [{"name": "PARTNER", "policy-sequence": [seq]}],
+                    }
+                }
+            },
+        )
+    if platform == "eos":
+        yield bound(
+            "control-plane-rates",
+            {"eos-copp-class": [{"name": "copp-system-arp", "bandwidth": 2400, "shape": 5000}]},
+            "punt-arp-limits",
+            "policy-map type copp copp-system-policy\n class copp-system-arp\n  shape pps 5000\n  bandwidth pps 2400",
+        )
+    if platform == "iosxr":
+        yield bound(
+            "control-plane-rates",
+            {
+                "iosxr-lpts-flow": [
+                    {"scope": "0/2/CPU0", "flow": "ospf-uc-default", "rate-pps": 3100}
+                ]
+            },
+            "punt-node-ospf",
+            "lpts pifib hardware police location 0/2/CPU0\n flow ospf unicast default rate 3100",
+        )
+
+
 def vectors(platform):
     port = PORTS[platform]
     xr = platform == "iosxr"
@@ -3012,6 +3173,7 @@ def vectors(platform):
     yield from access_vectors(platform, port, case)
     yield from rip_vectors(platform, port, case)
     yield from extension_vectors(platform, port, case)
+    yield from platform_service_vectors(platform, case)
 
 
 def write():

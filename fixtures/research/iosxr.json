@@ -2931,5 +2931,47 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-monitoring/711x/configuration/guide/b-system-monitoring-cg-cisco8k-711x/implementing-ip-service-level-agreements.html",
     "assumption": "Two synthetic ICMP echo operations under one IP SLA root. Timeout triggers the second operation. Confirm its pending state, schedule and lifetime separately.",
     "native": "ipsla\n operation 101\n  type icmp echo\n  destination address 192.0.2.10\n  frequency 30\n  timeout 1000\n operation 102\n  type icmp echo\n  destination address 192.0.2.11\n  frequency 30\n  timeout 1000\n reaction operation 101\n  react timeout\n   action trigger\n   threshold type immediate\n reaction trigger 101 102\n"
+  },
+  {
+    "id": "iosxr-slp-transport-cslu",
+    "feature": "licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/licensing/article/ios-xr-smart-licensing-using-policy.html",
+    "assumption": "Transport selection only. Confirm software and service compatibility, destination trust, privacy and reporting obligations. No account, server or authorization is configured.",
+    "native": "license smart transport cslu"
+  },
+  {
+    "id": "iosxr-slp-transport-smart",
+    "feature": "licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/licensing/article/ios-xr-smart-licensing-using-policy.html",
+    "assumption": "Transport selection only. Confirm software and service compatibility, destination trust, privacy and reporting obligations. No account, server or authorization is configured.",
+    "native": "license smart transport smart"
+  },
+  {
+    "id": "iosxr-lpts-bgp",
+    "feature": "control-plane-policing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/local-packet-transport-services/lpts-policers.html",
+    "assumption": "Cisco 8000 LPTS fixed flows. Check global and per-node rate selection and system defaults on the exact release and line card. Inspect control traffic and hardware counters before adjusting limits.",
+    "native": "lpts pifib hardware police\n flow bgp default rate 4000\n"
+  },
+  {
+    "id": "iosxr-lpts-node",
+    "feature": "control-plane-policing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/local-packet-transport-services/lpts-policers.html",
+    "assumption": "Cisco 8000 LPTS fixed flows. Check global and per-node rate selection and system defaults on the exact release and line card. Inspect control traffic and hardware counters before adjusting limits.",
+    "native": "lpts pifib hardware police location 0/0/CPU0\n flow ospf unicast default rate 3000\n"
+  },
+  {
+    "id": "iosxr-lpts-override",
+    "feature": "control-plane-policing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/local-packet-transport-services/lpts-policers.html",
+    "assumption": "Cisco 8000 LPTS fixed flows. Check global and per-node rate selection and system defaults on the exact release and line card. Inspect control traffic and hardware counters before adjusting limits.",
+    "native": "lpts pifib hardware police\n flow bgp default rate 3000\nlpts pifib hardware police location 0/0/CPU0\n flow bgp default rate 4000\n"
+  },
+  {
+    "id": "iosxr-lpts-combined",
+    "feature": "control-plane-policing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/local-packet-transport-services/lpts-policers.html",
+    "assumption": "Cisco 8000 LPTS fixed flows. Check global and per-node rate selection and system defaults on the exact release and line card. Inspect control traffic and hardware counters before adjusting limits.",
+    "native": "lpts pifib hardware police\n flow ospf unicast default rate 3000\n flow bgp default rate 4000\n"
   }
 ]

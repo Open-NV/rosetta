@@ -1393,7 +1393,7 @@ def check_references(
                 index,
                 policy["policy-type"] == binding["policy-type"],
             )
-        if binding["target-kind"] == "interface":
+        if binding["target-kind"] in {"interface", "interface-control-plane"}:
             ref("qos-interface", index, binding["target"] in interface_names)
     for index, setting in enumerate(qos.get("qos-interface-setting", []), start=1):
         ref("qos-interface", index, setting["interface"] in interface_names)

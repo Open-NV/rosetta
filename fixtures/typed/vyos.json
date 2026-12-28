@@ -3462,5 +3462,100 @@
         }
       }
     }
+  },
+  {
+    "id": "hosting-log-metrics",
+    "native": "set container name metrics log-driver none\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-platform": {
+          "profile": "vyos",
+          "container": [
+            {
+              "name": "metrics",
+              "log-driver": "none"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "hosting-log-alerts",
+    "native": "set container name alerts log-driver journald\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-platform": {
+          "profile": "vyos",
+          "container": [
+            {
+              "name": "alerts",
+              "log-driver": "journald"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "hosting-log-audit",
+    "native": "set container name audit log-driver k8s-file\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-platform": {
+          "profile": "vyos",
+          "container": [
+            {
+              "name": "audit",
+              "log-driver": "k8s-file"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vendorapi-strict-only",
+    "native": "set service https api rest strict\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-platform": {
+          "profile": "vyos",
+          "https-api": {
+            "strict": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "vendorapi-explicit-parent",
+    "native": "set service https api rest\nset service https api rest strict\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-platform": {
+          "profile": "vyos",
+          "https-api": {
+            "rest": true,
+            "strict": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "updates-metadata",
+    "native": "set system update-check url 'https://updates.example.invalid/status.json'\nset system update-check auto-check\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-platform": {
+          "profile": "vyos",
+          "update-check": {
+            "auto-check": true,
+            "url": "https://updates.example.invalid/status.json"
+          }
+        }
+      }
+    }
   }
 ]

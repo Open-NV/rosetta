@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-12-28T22:47:35Z",
+  "input_sha256": {
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/vyos/run.sh": "1b83f858d748f1ef79e1cd5c4e0f1c274fcaebc5a4d02f5da6dc9c061eefae8b",
+    "lab/vyos/run-container.sh": "19b2e1f83d4e81926afb3460b0d1674d3e2bde294096d6f35416602ee8237c92",
+    "lab/vyos/run-container.py": "7345f7cd3104ba39bbb131c10574fc24fb7bc9b614db92858fa6533ef6225835",
+    "lab/vyos/run-vyos-config.exp": "c484804ec676ca302470b613a7d90efd9fdea7da49b48e565ab54db28b832ba4",
+    "lab/vyos/sanitize-config-capture.py": "c5a7a70055e2caa4b63bf9c990fb80bb44247c0f6bef77395294e4ccf54cc60f",
+    "lab/vyos/validate-platform.py": "e449f00361b0791e0c8551ec3194027baba1cc4440c324344b443e597dabae5a",
+    "lab/vyos/containerlog/candidate.set": "f410a788109a8934d47fbcaa41d7dec44456a659a224e8fddaddb019a71e2321"
+  },
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "observed_utc": "2026-12-28T22:51:17.727838+00:00",
+  "phase": "containerlog",
+  "outcome": "commit-rejected",
+  "exit_code": 1,
+  "commit_readback_confirmed": false,
+  "diagnosis": "The log driver reached commit. VyOS required an image for the placeholder definition. No workload was started.",
+  "transcript_sha256": "1827efbaaef6ecd293ed26f816c6428a8265f2283960c5bc222d74e1dfda3d80"
+}

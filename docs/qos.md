@@ -28,6 +28,20 @@ YANG leaf is string-typed. The CLI parser validates numeric ranges before
 creating those values. Percentages and priority levels are likewise range
 checked and rendered in their source platform's syntax.
 
+### Interface control traffic on managed IOS XE
+
+The [17.9.1a qualified examples](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-qos-policy.html)
+show `control-plane input NAME` and `control-plane output NAME` under an
+interface. The syntax table also shows a `service-policy` keyword. This model
+follows the example spelling on GigabitEthernet and TenGigabitEthernet
+ports and subinterfaces. It preserves interface, direction and policy name as
+an `interface-control-plane` binding, separate from ordinary forwarding and
+global control-plane policy. Names allow up to 40 characters, including the
+example underscore and an assumed hyphen for the historical LAB-PUNT case.
+Confirm punctuation, exact template syntax and the policy reference on the
+target release. Inspect control packet counters and routing adjacencies under
+a controlled load before relying on the attachment.
+
 ## Validation boundary
 
 The typed validator checks the source profile, closed object shapes, unique

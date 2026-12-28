@@ -30,7 +30,7 @@ def test_all_archived_pairs_match_or_have_explicit_exceptions():
             assert row.candidate_round_trip and row.observed_round_trip, row.record
     # A lower bound catches lost directories or accidental changes to the discovery rules.
     totals = summary(rows)
-    for name, n in {"sonic": 358, "vyos": 49, "iosxe": 3, "eos": 2}.items():
+    for name, n in {"sonic": 358, "vyos": 52, "iosxe": 3, "eos": 2}.items():
         assert totals[name]["total"] >= n
     assert not any("c8000v-trial-11/" in row.record for row in rows)
 

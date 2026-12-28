@@ -26,6 +26,12 @@ def main() -> int:
         "policy",
         "ospfv3",
         "bgpcontrols",
+        "updates",
+        "reststrict",
+        "restauth",
+        "containerlog",
+        "containerbridge",
+        "containeridle",
         "ntpptp",
         "offload",
         "rings",
@@ -100,6 +106,12 @@ def main() -> int:
             "policy",
             "ospfv3",
             "bgpcontrols",
+            "updates",
+            "reststrict",
+            "restauth",
+            "containerlog",
+            "containerbridge",
+            "containeridle",
             "ntpptp",
             "offload",
             "rings",
@@ -223,6 +235,12 @@ def main() -> int:
             elif config_phase == "edge-services":
                 candidate = Path(__file__).parent / "edge-services/candidate.set"
             elif config_phase in {
+                "updates",
+                "reststrict",
+                "restauth",
+                "containerlog",
+                "containerbridge",
+                "containeridle",
                 "ntpptp",
                 "offload",
                 "rings",
@@ -270,19 +288,48 @@ def main() -> int:
             scratch_file = scratch_dir / f"{config_phase}.set"
             shutil.copyfile(candidate, scratch_file)
             scratch_file.chmod(0o600)
-            if config_phase in {"ntpptp", "offload"}:
+            if config_phase in {
+                "updates",
+                "reststrict",
+                "restauth",
+                "containerlog",
+                "containerbridge",
+                "containeridle",
+            }:
                 subprocess.run(
-                    [sys.executable, str(Path(__file__).parent / config_phase / "validate.py"), str(scratch_file)],
+                    [
+                        sys.executable,
+                        str(Path(__file__).parent / "validate-platform.py"),
+                        config_phase,
+                        str(scratch_file),
+                    ],
+                    check=True,
+                )
+            elif config_phase in {"ntpptp", "offload"}:
+                subprocess.run(
+                    [
+                        sys.executable,
+                        str(Path(__file__).parent / config_phase / "validate.py"),
+                        str(scratch_file),
+                    ],
                     check=True,
                 )
             elif config_phase == "monitoring":
                 subprocess.run(
-                    [sys.executable, str(Path(__file__).parent / "monitoring/validate.py"), str(scratch_file)],
+                    [
+                        sys.executable,
+                        str(Path(__file__).parent / "monitoring/validate.py"),
+                        str(scratch_file),
+                    ],
                     check=True,
                 )
             elif config_phase == "conntrack":
                 subprocess.run(
-                    [sys.executable, str(Path(__file__).parent / "conntrack/validate.py"), str(scratch_file)],
+                    [
+                        sys.executable,
+                        str(Path(__file__).parent / "conntrack/validate.py"),
+                        str(scratch_file),
+                    ],
                     check=True,
                 )
         password = getpass.getpass("VyOS live ISO console password (hidden input): ")

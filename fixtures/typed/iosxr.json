@@ -3111,5 +3111,49 @@
         }
       }
     }
+  },
+  {
+    "id": "licensing-transport-cslu",
+    "native": "license smart transport cslu\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "profile": "iosxr",
+          "control": "smart-transport",
+          "transport": "cslu"
+        }
+      }
+    }
+  },
+  {
+    "id": "licensing-transport-smart",
+    "native": "license smart transport smart\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "cisco-licensing": {
+          "profile": "iosxr",
+          "control": "smart-transport",
+          "transport": "smart"
+        }
+      }
+    }
+  },
+  {
+    "id": "punt-node-ospf",
+    "native": "lpts pifib hardware police location 0/2/CPU0\n flow ospf unicast default rate 3100\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "control-plane-rates": {
+          "profile": "iosxr",
+          "iosxr-lpts-flow": [
+            {
+              "scope": "0/2/CPU0",
+              "flow": "ospf-uc-default",
+              "rate-pps": 3100
+            }
+          ]
+        }
+      }
+    }
   }
 ]

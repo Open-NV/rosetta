@@ -43,6 +43,63 @@ PHASES: dict[str, dict[str, Any]] = {
         "end": "ROSETTA_BGPCONTROLS_READBACK_END",
         "count": 15,
     },
+    "updates": {
+        "candidate": "updates.set",
+        "raw": "updates.raw.txt",
+        "fixture": None,
+        "start": "ROSETTA_UPDATES_READBACK_START",
+        "end": "ROSETTA_UPDATES_READBACK_END",
+        "count": 2,
+        "strict_prefixes": ("set system update-check ",),
+    },
+    "reststrict": {
+        "candidate": "reststrict.set",
+        "raw": "reststrict.raw.txt",
+        "fixture": None,
+        "start": "ROSETTA_RESTSTRICT_READBACK_START",
+        "end": "ROSETTA_RESTSTRICT_READBACK_END",
+        "count": 1,
+        "strict_prefixes": ("set service https ",),
+    },
+    "restauth": {
+        "candidate": "restauth.set",
+        "raw": "restauth.raw.txt",
+        "query": "show configuration commands | match 'api rest'",
+        "fixture": None,
+        "start": "ROSETTA_RESTAUTH_READBACK_START",
+        "end": "ROSETTA_RESTAUTH_READBACK_END",
+        "count": 1,
+        "strict_prefixes": ("set service https ",),
+    },
+    "containerlog": {
+        "candidate": "containerlog.set",
+        "raw": "containerlog.raw.txt",
+        "fixture": None,
+        "start": "ROSETTA_CONTAINERLOG_READBACK_START",
+        "end": "ROSETTA_CONTAINERLOG_READBACK_END",
+        "count": 1,
+        "strict_prefixes": ("set container ",),
+    },
+    "containeridle": {
+        "candidate": "containeridle.set",
+        "raw": "containeridle.raw.txt",
+        "query": "show configuration commands | match 'log-driver'",
+        "fixture": None,
+        "start": "ROSETTA_CONTAINERIDLE_READBACK_START",
+        "end": "ROSETTA_CONTAINERIDLE_READBACK_END",
+        "count": 1,
+        "strict_prefixes": ("set container ",),
+    },
+    "containerbridge": {
+        "candidate": "containerbridge.set",
+        "raw": "containerbridge.raw.txt",
+        "query": "show configuration commands | match 'log-driver'",
+        "fixture": None,
+        "start": "ROSETTA_CONTAINERBRIDGE_READBACK_START",
+        "end": "ROSETTA_CONTAINERBRIDGE_READBACK_END",
+        "count": 1,
+        "strict_prefixes": ("set container ",),
+    },
     "ntpptp": {
         "candidate": "ntpptp.set",
         "raw": "ntpptp.raw.txt",
@@ -544,6 +601,16 @@ def main() -> int:
         )
         return 1
 
+    if "query" in spec:
+        window = source[start_index:end_index]
+        queries = [
+            line[line.index("show configuration commands") :].strip()
+            for line in window.splitlines()
+            if "show configuration commands" in line
+        ]
+        if queries != [spec["query"]]:
+            print("The bounded readback query did not match the plan.", file=sys.stderr)
+            return 1
     allowed = {normalize(line): line for line in expected}
     if len(expected) != spec["count"] or len(allowed) != len(expected) or () in allowed:
         print("The literal phase allowlist or statement count is invalid.", file=sys.stderr)
@@ -566,6 +633,12 @@ def main() -> int:
         "v3links",
         "monitoring",
         "ntpptp",
+        "updates",
+        "reststrict",
+        "restauth",
+        "containerlog",
+        "containerbridge",
+        "containeridle",
         "conntrack",
         *EDGE_PHASES,
     }:
@@ -606,6 +679,12 @@ def main() -> int:
                 boot_defaults.add(tokens)
                 continue
             scoped_prefix = {
+                "updates": ("set", "system", "update-check"),
+                "restauth": ("set", "service", "https"),
+                "reststrict": ("set", "service", "https"),
+                "containerbridge": ("set", "container"),
+                "containeridle": ("set", "container"),
+                "containerlog": ("set", "container"),
                 "monitoring": ("set", "service", "monitoring"),
                 "conntrack": ("set", "system", "conntrack"),
             }.get(phase)
@@ -775,7 +854,7 @@ def main() -> int:
         "qemu_network": "internal hub only; no host uplink",
         "persistence": "Live ISO only; configuration was not installed or saved across reboot",
         "commit_readback_confirmed": True,
-        "readback_command": "show configuration commands",
+        "readback_command": spec.get("query", "show configuration commands"),
         "readback_statement_count": spec["count"],
         "raw_transcript_removed_after_sanitization": True,
     }
@@ -816,6 +895,45 @@ def main() -> int:
                 "readback_scope": "Host name, one dual-stack Ethernet port, BGP neighbors, AF attachments and local routing policies",
                 "peer_exchange_asserted": False,
             }
+        )
+    if phase in {
+        "updates",
+        "reststrict",
+        "restauth",
+        "containerlog",
+        "containeridle",
+        "containerbridge",
+    }:
+        provenance.update(
+            {
+                "readback_scope": {
+                    "restauth": "REST strict switch with a temporary guest-local credential.",
+                    "containerbridge": "Log driver only. The guest definition was disabled with a reserved image reference.",
+                    "containeridle": "Log driver only. The guest definition was disabled with a reserved image reference.",
+                    "updates": "Isolated update-check settings with a reserved destination.",
+                    "reststrict": "REST strict switch only, without API credentials.",
+                    "containerlog": "Log driver on an inert container definition, without an image.",
+                }[phase],
+                "update_retrieval_tested": False,
+                "api_request_tested": False,
+                "workload_execution_tested": False,
+                "startup_persistence_tested": False,
+            }
+        )
+    if phase == "restauth":
+        provenance["prerequisites"] = ["One random in-memory API key, omitted. No API requests."]
+    if phase in {"containeridle", "containerbridge"}:
+        provenance["prerequisites"] = [
+            "set container name lab-placeholder disable",
+            "set container name lab-placeholder image 'registry.example.invalid/lab/placeholder:1'",
+        ]
+    if phase == "containerbridge":
+        provenance["prerequisites"].extend(
+            [
+                "set container network LABNET prefix '192.0.2.0/24'",
+                "set container network LABNET type bridge",
+                "set container name lab-placeholder network LABNET address '192.0.2.10'",
+            ]
         )
     if phase == "ntpptp":
         provenance.update(
