@@ -296,7 +296,7 @@ def require_profile(platform, system, interfaces):
     _require(system.get("ethernet", {}).get("profile", platform) == platform)
     for row in interfaces:
         cfg = row["config"]
-        for key in ("ethernet", "urpf", "storm-control"):
+        for key in ("ethernet", "urpf", "storm-control", "port-security"):
             _require(cfg.get(key, {}).get("profile", platform) == platform)
         if SONIC_SWITCHES & cfg.keys():
             _require(platform == "sonic")

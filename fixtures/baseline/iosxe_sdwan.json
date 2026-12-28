@@ -1534,7 +1534,18 @@
     "native_sha256": "d69f56492cd4eaa5544235ac292db0f8989b5a75a83756760ea26965cd460e96",
     "statements": 1,
     "syntax_sha256": "eaf06e304a775a0ef189908f530dd90e3875b78267df8304481e1c5bfeccfe5d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe_sdwan",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
   },
   "iosxe-sdwan-eigrp-omp-redistribute-metric": {
     "native_sha256": "9b83d01222c3164475ec3474552f26564639bf1440cd27c101cec112c6d9d948",
@@ -2291,7 +2302,29 @@
     "native_sha256": "26c20985abfb03375838acdee07334977ae50304e29eec427682cac4285aa4fa",
     "statements": 4,
     "syntax_sha256": "7de345e1cf0e214404267a3e1f8d25df4c2a2ce6947a0eb110a36ea9ca52d69f",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 125,
+                "mode": "access",
+                "name": "GigabitEthernet0/1/3",
+                "port-security": {
+                  "command-order": [
+                    "enable"
+                  ],
+                  "enabled": true,
+                  "profile": "iosxe_sdwan"
+                }
+              },
+              "name": "GigabitEthernet0/1/3"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-processor-threshold": {
     "native_sha256": "759e148e435c9cefc66d84850eb185ab63fe3b6d67a9777774333b0ea06fe4bf",

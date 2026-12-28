@@ -1270,13 +1270,69 @@
     "native_sha256": "ea291ab82dc360527ba20f0ea264baf4e02b52312028bcc0836fcc996d6ca1f6",
     "statements": 3,
     "syntax_sha256": "25cd135023e3982375d43506f4dbe32379769dad1da557e50f407a31a5c0c595",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sflow": {
+          "agent-address": "192.0.2.10",
+          "collector": [
+            {
+              "address": "198.51.100.10",
+              "datagram-size": 1024,
+              "id": 1,
+              "port": 6343
+            },
+            {
+              "address": "198.51.100.11",
+              "datagram-size": 1400,
+              "id": 2,
+              "port": 6344
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
   },
   "ios-c1000-sflow-interface-sampling": {
     "native_sha256": "94104b71708fdeece92bae241089ff21f1bc82c5dad09d746f2340cbb17c93d1",
     "statements": 4,
     "syntax_sha256": "746a0889251829fbaf149b625acaf98414bc55baf3c6fa0afe228d19cbd6771a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/15"
+              },
+              "name": "GigabitEthernet1/0/15"
+            }
+          ]
+        },
+        "sflow": {
+          "interface": [
+            {
+              "counter-sampling": {
+                "collector-id": 1,
+                "interval": 30
+              },
+              "input": {
+                "collector-id": 1,
+                "header-size": 128,
+                "rate": 512
+              },
+              "name": "GigabitEthernet1/0/15",
+              "output": {
+                "collector-id": 1,
+                "header-size": 256,
+                "rate": 1024
+              }
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
   },
   "ios-catalyst6500-vss-deferred-activation": {
     "native_sha256": "73a1d00942387698b2066260bb3171efee1af2a1b3b52c883495074a011ea548",
@@ -1603,7 +1659,33 @@
     "native_sha256": "c19fd762792ee9c1a16f10fe4400376945d5124d519467ae9331102806eda15b",
     "statements": 4,
     "syntax_sha256": "24b5347713d8d43ecc065e870a9aa86ae3e0ef945baaa3eeab178e02c5afd49e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1x": {
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "ios"
+                },
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "ios",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
   },
   "ios-eem-syslog-marker": {
     "native_sha256": "920f1f31c94a3ddc5a71090bb4442a8342e91255d7ab08fbb8976b5cfff91a6a",
@@ -2578,11 +2660,67 @@
     "syntax_sha256": "c2b6e920873ca3dc5218ff20fbfb3b3a754e2d14b6eadfb36ed561b3613d4390",
     "typed": null
   },
+  "ios-mab-global-and-access": {
+    "native_sha256": "e089c4a50530a0bb6af5d70197532858846c07b4eb19de41a034d5b2d9afbcbe",
+    "statements": 5,
+    "syntax_sha256": "5110a5a9083ceaecc00414bc98cfece63960ae197d105e08d8231097b9a64a25",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1x": {
+                  "mab": true,
+                  "port-control": "auto",
+                  "profile": "ios"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/8"
+              },
+              "name": "GigabitEthernet1/0/8"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "ios",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
+  },
   "ios-mac-acl": {
     "native_sha256": "61ae89d8f9afaa7fba41ac159c13698291329197c75984c03e3ca9f137c466f1",
     "statements": 2,
     "syntax_sha256": "32c90d97d2166ec55e15f6b1df10b11379ad60ca53c0765da80c3640282976fe",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "mac-acl": {
+          "access-list": [
+            {
+              "mac-rule": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "kind": "any"
+                  },
+                  "position": 1,
+                  "source": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "name": "LAB-MAC"
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
   },
   "ios-management-aaa-session-auth": {
     "native_sha256": "d8be6fc4ac8eedc477e86af276c980e5b89aae78415f23a9d0ab37ab9e5913cf",
@@ -3687,7 +3825,32 @@
     "native_sha256": "bea2010eb3413624e49aae0d3891e43494309c6772267e9506da831280f2e876",
     "statements": 5,
     "syntax_sha256": "a72d1f3b4ad3a6403f87fad71119d55f1f9ca126b0c59e02f163f4963f489a24",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "access",
+                "name": "GigabitEthernet1/0/10",
+                "port-security": {
+                  "command-order": [
+                    "enable",
+                    "maximum",
+                    "violation"
+                  ],
+                  "enabled": true,
+                  "maximum": 2,
+                  "profile": "ios",
+                  "violation": "restrict"
+                }
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-pvlan": {
     "native_sha256": "8d8bb75dc1b34a5953d6da17954c886a2d1bac827fa7c698aa439b555b102c6b",

@@ -22,6 +22,9 @@ ios,typed,rip-extranet-out,rip-prefix-list,1
 ios,typed,rip-extranet-in-out,rip-interface,1
 ios,typed,rip-extranet-in-out,rip-prefix-list,1
 ios,research,ios-bgp-peer-af,bgp-route-map,1
+ios,research,ios-c1000-sflow-interface-sampling,sflow-counter-sampling-collector,1
+ios,research,ios-c1000-sflow-interface-sampling,sflow-input-collector,1
+ios,research,ios-c1000-sflow-interface-sampling,sflow-output-collector,1
 ios,research,ios-console-vty-session-limits,console-access-class,2
 ios,research,ios-dai,snooping-vlan,1
 ios,research,ios-dhcp-snooping,snooping-vlan,1
@@ -181,6 +184,7 @@ nxos,research,nxos-relay6-egress,dhcpv6-outgoing-interface,1
 nxos,research,nxos-relay6-vrf,dhcpv6-server-vrf,1
 nxos,research,nxos-rip-redistribution-filter,rip-nxos-feature,1
 nxos,research,nxos-rip-redistribution-filter,rip-route-map,1
+nxos,research,nxos-sflow-collector-interface,sflow-data-source,1
 nxos,research,nxos-v4-local-preference,route-map-prefix-list,1
 nxos,research,nxos-v6-add-community,route-map-prefix-list,1
 nxos,hardware,nxos-n9k-vpc-domain-priority,vpc-feature,1
@@ -215,6 +219,7 @@ iosxr,research,iosxr-relay6-shared,dhcpv6-relay-interface,2
 iosxr,research,iosxr-relay6-single,dhcpv6-relay-interface,1
 iosxr,research,iosxr-rip-v2-interface,rip-interface,1
 iosxr,research,iosxr-route-policy,route-policy-prefix-set,1
+iosxr,research,iosxr-sflow-sampler,sflow-exporter-source,1
 iosxr,research,iosxr-storm-control-broadcast,storm-attachment-circuit,1
 iosxr,research,iosxr-v4-destination-local-preference,route-policy-prefix-set,1
 iosxr,research,iosxr-v6-destination-community,route-policy-prefix-set,1
@@ -258,6 +263,13 @@ sonic,typed,vrf,interface-vrf,1
 sonic,typed,dhcp-relay-profile,dhcp-relay-interface,1
 sonic,research,sonic-aaa-auth-order,aaa-radius-servers,1
 sonic,research,sonic-dhcp-relay,dhcp-relay-interface,1
+sonic,research,sonic-netberg-mac-acl-destination-v6,sonic-mac-binding,1
+sonic,research,sonic-netberg-mac-acl-source-match,sonic-mac-binding,1
+sonic,research,sonic-pac-db-example,sonic-pac-port,1
+sonic,research,sonic-pac-db-example-strings,sonic-pac-port,1
+sonic,research,sonic-pac-db-fields,sonic-pac-port,1
+sonic,research,sonic-pac-db-fields-strings,sonic-pac-port,1
+sonic,research,sonic-sflow-port,sflow-session-port,1
 sonic,research,sonic-static-explicit-default,static-route-vrf,1
 sonic,research,sonic-static-vrf-ecmp,static-route-vrf,1
 sonic,research,sonic-static-vrf-ecmp,static-route-vrf,2
@@ -305,6 +317,10 @@ vyos,research,vyos-pim-rp-groups,multicast-interface,1
 vyos,research,vyos-pim6-interface-priority,multicast-interface,1
 vyos,research,vyos-pim6-static-rp-groups,multicast-interface,1
 vyos,research,vyos-rip-network-auth-and-timers,rip-interface,1
+vyos,research,vyos-sflow-dual-stack-export,sflow-agent-interface,1
+vyos,research,vyos-sflow-dual-stack-export,sflow-interface,1
+vyos,research,vyos-sflow-ingress-egress-drop-monitor,sflow-agent-interface,1
+vyos,research,vyos-sflow-ingress-egress-drop-monitor,sflow-interface,1
 vyos,research,vyos-source-nat,nat-interface,1
 vyos,research,vyos-v4-local-preference,route-map-prefix-list,1
 vyos,research,vyos-v6-add-community,route-map-prefix-list,1

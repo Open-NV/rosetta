@@ -352,6 +352,242 @@ module opennv-rosetta {
         leaf disabled { type boolean; }
       }
     }
+    container mac-acl {
+      presence "Explicit typed Ethernet MAC access control lists.";
+      leaf profile {
+        type enumeration { enum ios; enum iosxe; enum nxos; enum eos; enum iosxr; }
+        mandatory true;
+      }
+      list access-list {
+        key "name";
+        leaf name { type string { length "1..32"; } }
+        list mac-rule {
+          key "position";
+          ordered-by user;
+          leaf position { type uint32 { range "1..4294967295"; } }
+          leaf sequence { type uint32 { range "1..4294967295"; } }
+          leaf action { type enumeration { enum permit; enum deny; } mandatory true; }
+          container source {
+            must "(kind = 'host' and address) or (kind = 'any' and not(address))";
+            leaf kind { type enumeration { enum any; enum host; } mandatory true; }
+            leaf address {
+              when "../kind = 'host'";
+              type string { pattern "[0-9A-Fa-f]{4}(\\.[0-9A-Fa-f]{4}){2}"; }
+            }
+          }
+          container destination {
+            must "(kind = 'host' and address) or (kind = 'any' and not(address))";
+            leaf kind { type enumeration { enum any; enum host; } mandatory true; }
+            leaf address {
+              when "../kind = 'host'";
+              type string { pattern "[0-9A-Fa-f]{4}(\\.[0-9A-Fa-f]{4}){2}"; }
+            }
+          }
+          leaf ethertype { type uint16; }
+        }
+      }
+      list mac-binding {
+        key "interface";
+        leaf interface { type string; }
+        leaf access-list { type string; mandatory true; }
+        leaf direction { type enumeration { enum in; } mandatory true; }
+      }
+    }
+    container sflow {
+        presence "Explicit platform sFlow configuration.";
+        leaf profile {
+            type enumeration { enum ios; enum eos; enum nxos; enum iosxr; enum sonic; enum vyos; }
+            mandatory true;
+        }
+
+        leaf agent-address { type string { length "1..64"; } }
+        list collector {
+            key "id";
+            leaf id { type uint8 { range "1..2"; } }
+            leaf address { type string { length "1..64"; } mandatory true; }
+            leaf port { type uint16 { range "1..65535"; } mandatory true; }
+            leaf datagram-size { type uint16 { range "1024..9000"; } mandatory true; }
+        }
+        leaf polling-interval { type uint16 { range "1..3600"; } }
+        leaf sample-rate { type uint32 { range "1..4294967295"; } }
+        leaf enabled { type boolean; }
+        list eos-collector {
+            key "address";
+            leaf address { type string { length "1..64"; } }
+        }
+        container nxos-collector {
+            presence "NX-OS sFlow collector.";
+            leaf address { type string { length "1..64"; } mandatory true; }
+            leaf vrf { type string { length "1..32"; } mandatory true; }
+        }
+        leaf-list data-source { type string { length "1..64"; } }
+        container exporter {
+            presence "IOS XR sFlow exporter map.";
+            leaf name { type string { length "1..32"; } mandatory true; }
+            leaf version { type enumeration { enum sflow-v5; } mandatory true; }
+            leaf packet-length { type uint16 { range "200..9000"; } mandatory true; }
+            leaf port { type uint16 { range "1..65535"; } mandatory true; }
+            leaf source-interface { type string { length "1..64"; } mandatory true; }
+            leaf source-address { type string { length "1..64"; } mandatory true; }
+            leaf destination { type string { length "1..64"; } mandatory true; }
+        }
+        container sampler {
+            presence "IOS XR sampler map.";
+            leaf name { type string { length "1..32"; } mandatory true; }
+            leaf numerator { type uint32 { range "1..1000000"; } mandatory true; }
+            leaf denominator { type uint32 { range "1..1000000000"; } mandatory true; }
+        }
+        container monitor {
+            presence "IOS XR monitor map.";
+            leaf name { type string { length "1..32"; } mandatory true; }
+            leaf record { type enumeration { enum sflow; } mandatory true; }
+            leaf exporter { type string { length "1..32"; } mandatory true; }
+            container options {
+                presence "Explicit sFlow monitor options.";
+                leaf extended-router { type boolean; }
+                leaf extended-gateway { type boolean; }
+                leaf counter-polling-interval { type uint32 { range "1..86400"; } }
+                leaf input-ifindex { type enumeration { enum physical; } }
+                leaf output-ifindex { type enumeration { enum physical; } }
+                leaf sample-header-size { type uint16 { range "128..343"; } }
+            }
+        }
+        container hardware {
+            presence "IOS XR hardware sFlow profile selection.";
+            leaf location { type string { length "1..32"; } mandatory true; }
+        }
+        list interface {
+            key "name";
+            leaf name { type string { length "1..64"; } }
+            container input {
+                presence "IOS ingress packet sampling.";
+                leaf collector-id { type uint8 { range "1..2"; } mandatory true; }
+                leaf rate { type uint32 { range "256..1073741823"; } mandatory true; }
+                leaf header-size { type uint16 { range "18..512"; } mandatory true; }
+            }
+            container output {
+                presence "IOS egress packet sampling.";
+                leaf collector-id { type uint8 { range "1..2"; } mandatory true; }
+                leaf rate { type uint32 { range "256..1073741823"; } mandatory true; }
+                leaf header-size { type uint16 { range "18..512"; } mandatory true; }
+            }
+            container counter-sampling {
+                presence "IOS interface counter sampling.";
+                leaf collector-id { type uint8 { range "1..2"; } mandatory true; }
+                leaf interval { type uint32 { range "2..86400"; } mandatory true; }
+            }
+            container attachment {
+                presence "IOS XR monitor and sampler attachment.";
+                leaf monitor { type string { length "1..32"; } mandatory true; }
+                leaf sampler { type string { length "1..32"; } mandatory true; }
+                leaf direction { type enumeration { enum ingress; } mandatory true; }
+            }
+        }
+
+        container sonic-global {
+            presence "SONiC global sFlow CONFIG_DB row.";
+            leaf admin-state { type enumeration { enum up; enum down; } }
+            leaf polling-interval { type string { pattern "0|[1-9][0-9]{0,2}"; } }
+            leaf sample-direction { type enumeration { enum rx; enum tx; enum both; } }
+            leaf agent-id { type string { length "1..64"; } }
+            leaf drop-monitor-limit { type string { pattern "0|[1-9][0-9]{0,2}"; } }
+        }
+        list sonic-collector {
+            key "name";
+            max-elements 2;
+            leaf name { type string { length "1..64"; } }
+            leaf collector-ip { type string { length "1..64"; } mandatory true; }
+            leaf collector-port { type string { pattern "[1-9][0-9]{0,4}"; } }
+            leaf collector-vrf { type enumeration { enum default; enum mgmt; } }
+        }
+        list sonic-session {
+            key "port";
+            leaf port { type string { length "1..64"; } }
+            leaf admin-state { type enumeration { enum up; enum down; } }
+            leaf sample-rate { type string { pattern "[1-9][0-9]{0,6}"; } }
+            leaf sample-direction { type enumeration { enum rx; enum tx; enum both; } }
+        }
+
+        leaf agent-interface { type string { length "1..64"; } }
+        leaf sampling-rate { type uint32 { range "1..4294967295"; } }
+        leaf polling { type uint32 { range "1..86400"; } }
+        leaf enable-egress { type boolean; }
+        leaf drop-monitor-limit { type uint16 { range "1..65535"; } }
+        list vyos-server {
+            key "address";
+            leaf address { type string { length "1..64"; } }
+            leaf port { type uint16 { range "1..65535"; } mandatory true; }
+        }
+    }
+    container sonic-mac {
+        presence "Explicit Netberg SONiC MAC-qualified ACL configuration.";
+        leaf profile {
+            type enumeration { enum sonic; }
+            mandatory true;
+        }
+        list table {
+            key "name";
+            leaf name { type string { pattern "[A-Za-z][A-Za-z0-9_-]{0,62}"; } }
+            leaf type { type enumeration { enum L3; enum L3V6; } mandatory true; }
+            leaf stage { type enumeration { enum INGRESS; enum EGRESS; } mandatory true; }
+            leaf-list ports {
+                type string { pattern "(Ethernet[0-9]+|PortChannel[1-9][0-9]{0,3})"; }
+                min-elements 1;
+            }
+            leaf description { type string { length "1..255"; } }
+            list mac-entry {
+                key "name";
+                leaf name { type string { pattern "[A-Za-z][A-Za-z0-9_-]{0,62}"; } }
+                leaf priority { type uint16 { range "1..65535"; } mandatory true; }
+                leaf action { type enumeration { enum drop; enum forward; } mandatory true; }
+                leaf ip-type {
+                    type enumeration {
+                        enum ANY; enum IP; enum IPV4; enum IPV4ANY;
+                        enum IPV6ANY; enum NON_IPv4; enum NON_IPv6;
+                    }
+                }
+                choice mac-match {
+                    mandatory true;
+                    leaf source-mac { type string { pattern "([0-9a-f]{2}:){5}[0-9a-f]{2}"; } }
+                    leaf destination-mac { type string { pattern "([0-9a-f]{2}:){5}[0-9a-f]{2}"; } }
+                }
+            }
+        }
+    }
+    container sonic-access {
+      presence "SONiC access-port settings as encoded in CONFIG_DB.";
+      leaf profile { type enumeration { enum sonic; } mandatory true; }
+      container move-guard {
+        presence "MAC_MOVE_GUARD global row.";
+        leaf action { type enumeration { enum DISABLE_PORT; enum DISABLE_LEARN_ON_MAC_WITH_ACL; } }
+        leaf enabled { type boolean; }
+        leaf action-interval { type uint32 { range "1..86400"; } }
+        leaf detect-interval { type uint32 { range "1..3600"; } }
+        leaf threshold { type uint32 { range "1..1000000"; } }
+      }
+      leaf system-auth-control {
+        type enumeration { enum enable; enum true; enum false; }
+        description "Literal control spelling in the source document.";
+      }
+      list pac-port {
+        key "interface";
+        leaf interface { type identifier; }
+        leaf-list method-list { type enumeration { enum dot1x; enum mab; } ordered-by user; }
+        leaf-list priority-list { type enumeration { enum dot1x; enum mab; } ordered-by user; }
+        leaf port-pae-role { type enumeration { enum authenticator; enum none; } }
+        leaf port-control-mode {
+          type enumeration { enum auto; enum force_authorized; enum force_unauthorized; }
+        }
+        leaf host-control-mode {
+          type enumeration { enum multi_auth; enum multi-auth; enum multi-host; enum single-auth; }
+        }
+        leaf reauth-period { type uint32 { range "1..max"; } units seconds; }
+        leaf reauth-period-encoding { type enumeration { enum string; enum number; } }
+        leaf reauth-enable { type boolean; }
+        leaf max-users-per-port { type uint8 { range "1..99"; } }
+        leaf max-users-per-port-encoding { type enumeration { enum string; enum number; } }
+      }
+    }
     container sonic-storm-control {
       presence "Explicit SONiC port storm rates.";
       leaf profile { type enumeration { enum sonic; } mandatory true; }
@@ -425,6 +661,77 @@ module opennv-rosetta {
             leaf operation-id { type uint32 { range "1..2147483647"; } mandatory true; }
             leaf mode { type enumeration { enum reachability; } mandatory true; }
         }
+    }
+    container vyos-bridge-filter {
+      presence "Explicit VyOS bridge-layer MAC filter rules.";
+      leaf profile {
+        type enumeration { enum vyos; }
+        mandatory true;
+      }
+      list filter-set {
+        key hook;
+        ordered-by user;
+        min-elements 1;
+        leaf hook {
+          type enumeration { enum forward; enum input; enum output; enum prerouting; }
+        }
+        leaf default-action {
+          type enumeration { enum accept; enum drop; }
+          mandatory true;
+        }
+        list bridge-rule {
+          key number;
+          ordered-by user;
+          min-elements 1;
+          leaf number { type uint32 { range "1..999999"; } }
+          leaf action {
+            type enumeration { enum accept; enum drop; }
+            mandatory true;
+          }
+          leaf source-mac-address {
+            type string { pattern '[0-9a-f]{2}(:[0-9a-f]{2}){5}'; }
+          }
+          leaf source-mac-address-mask {
+            type string { pattern '[0-9a-f]{2}(:[0-9a-f]{2}){5}'; }
+            must "../source-mac-address";
+            must ". != '00:00:00:00:00:00'";
+          }
+          leaf destination-mac-address {
+            type string { pattern '[0-9a-f]{2}(:[0-9a-f]{2}){5}'; }
+          }
+          leaf destination-mac-address-mask {
+            type string { pattern '[0-9a-f]{2}(:[0-9a-f]{2}){5}'; }
+            must "../destination-mac-address";
+            must ". != '00:00:00:00:00:00'";
+          }
+          leaf-list command-order {
+            type enumeration {
+              enum action;
+              enum source-mac-address;
+              enum source-mac-address-mask;
+              enum destination-mac-address;
+              enum destination-mac-address-mask;
+            }
+            ordered-by user;
+            min-elements 2;
+          }
+          must "source-mac-address or destination-mac-address";
+        }
+      }
+    }
+    container xr-services {
+      presence "Explicit Layer 2 bindings to IOS XR Ethernet flow points.";
+      leaf profile { type enumeration { enum iosxr; } mandatory true; }
+      list ethernet-service {
+        key "interface";
+        min-elements 1;
+        leaf interface { type string; }
+        leaf kind { type enumeration { enum bridge; enum pseudowire; } mandatory true; }
+        leaf group { type identifier; mandatory true; }
+        leaf name { type identifier; mandatory true; }
+        leaf neighbor { type string; }
+        leaf pw-id { type uint32 { range "1..4294967295"; } }
+      }
     }
     container xr-storm {
       presence "Profile-scoped IOS XR L2VPN attachment-circuit storm control.";
@@ -1310,13 +1617,26 @@ module opennv-rosetta {
             mandatory true;
           }
         }
+        container dot1x {
+          presence "Explicit system-wide 802.1X authenticator enablement.";
+          leaf profile {
+            type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; enum eos; }
+            mandatory true;
+          }
+          leaf system-auth-control { type boolean; mandatory true; }
+          leaf feature-enabled {
+            when "../profile = 'nxos'";
+            type boolean;
+            description "NX-OS feature dot1x prerequisite.";
+          }
+        }
         leaf-list nxos-feature {
           type enumeration {
             enum bgp; enum eigrp; enum ospf; enum ospfv3; enum isis; enum lacp;
             enum pim; enum msdp; enum rip; enum mvpn; enum "mpls l3vpn";
             enum vpc; enum interface-vlan; enum dhcp; enum macsec; enum nat;
             enum hsrp; enum vrrpv3; enum glbp;
-            enum telemetry; enum nxapi; enum lldp; enum bfd; enum tunnel; enum udld;
+            enum telemetry; enum nxapi; enum lldp; enum bfd; enum tunnel; enum udld; enum port-security;
           }
           ordered-by user;
           description "Explicit NX-OS feature activation in dependency order.";
@@ -1680,6 +2000,37 @@ module opennv-rosetta {
               leaf decrement { type uint8 { range "1..255"; } mandatory true; }
             }
           }
+          container dot1x {
+            presence "Explicit 802.1X authenticator or MAB configuration on an Ethernet interface.";
+            leaf profile {
+              type enumeration { enum ios; enum iosxe; enum nxos; enum eos; }
+              mandatory true;
+            }
+            leaf port-control {
+              type enumeration { enum auto; }
+              mandatory true;
+            }
+            leaf pae {
+              type enumeration { enum authenticator; }
+            }
+            leaf host-mode {
+              when "../profile = 'nxos'";
+              type enumeration { enum single-host; enum multi-host; enum multi-auth; enum multi-domain; }
+            }
+            leaf mab { type boolean; }
+            leaf-list method-order {
+              ordered-by user;
+              type enumeration { enum dot1x; enum mab; }
+            }
+          }
+          container xr-efp {
+            presence "IOS XR l2transport Ethernet flow point.";
+            leaf match { type enumeration { enum untagged; enum dot1q; } mandatory true; }
+            leaf outer-id { type uint16 { range "1..4094"; } }
+            leaf outer-end { type uint16 { range "1..4094"; } }
+            leaf inner-id { type uint16 { range "1..4094"; } }
+            leaf pop { type uint8 { range "1..2"; } description "Symmetric ingress tag removal."; }
+          }
           container dot1q {
             presence "Explicit layer-3 subinterface encapsulation.";
             description "Outer and optional inner wire tags, independent of the subinterface number.";
@@ -1769,6 +2120,36 @@ module opennv-rosetta {
               leaf falling { type string { length "1..16"; } }
             }
             leaf action { type enumeration { enum trap; enum shutdown; } }
+          }
+          container port-security {
+            presence "Explicit Ethernet interface port-security controls.";
+            leaf profile {
+              type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum eos; enum nxos; }
+              mandatory true;
+            }
+            leaf enabled { type boolean; mandatory true; }
+            leaf maximum {
+              type uint16 { range "1..1025"; }
+              must "../profile != 'iosxe_sdwan'";
+            }
+            leaf maximum-form {
+              type enumeration { enum plain; enum mac-address; }
+              must "../profile = 'eos' and ../maximum";
+            }
+            leaf sticky { type boolean; must "../profile != 'eos'"; }
+            leaf violation {
+              type enumeration { enum protect; enum restrict; enum shutdown; }
+              must "../profile != 'iosxe_sdwan' and (../profile != 'eos' or . != 'restrict')";
+            }
+            leaf violation-log {
+              type boolean;
+              must "../profile = 'eos' and ../violation = 'protect'";
+            }
+            leaf-list command-order {
+              type enumeration { enum enable; enum maximum; enum sticky; enum violation; }
+              ordered-by user;
+              min-elements 1;
+            }
           }
           leaf sonic-mpls-enabled { type boolean; }
           leaf sonic-fast-linkup { type boolean; }

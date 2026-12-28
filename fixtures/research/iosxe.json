@@ -1629,5 +1629,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_rip/command/reference/irr_book/irr_rip.html",
     "assumption": "A separately verified route map must condition export on a usable upstream. Check its references and the peer contract. Exercise withdrawal when upstream reachability is lost. This example is independent of the exact-prefix handoff.",
     "native": "router rip\n version 2\n network 192.0.2.0\n default-information originate route-map LAB-HAS-UPLINK\n no auto-summary\n"
+  },
+  {
+    "id": "iosxe-mab-global-and-access",
+    "feature": "security-mab",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-8/configuration_guide/cts/b_178_cts_9300_cg.pdf#page=112",
+    "assumption": "Catalyst access port with system authentication control and explicit MAB. Assumes independently configured RADIUS and authorization. Verify client handling on the target software release.",
+    "native": "dot1x system-auth-control\ninterface GigabitEthernet1/0/8\n switchport mode access\n authentication port-control auto\n mab\n"
+  },
+  {
+    "id": "iosxe-auth-mab-dot1x-order",
+    "feature": "security-dot1x",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-8/configuration_guide/cts/b_178_cts_9300_cg.pdf#page=112",
+    "assumption": "Catalyst classic authentication command set. Both configured methods are explicit. Assumes RADIUS and separate authorization policy. Validate ordering, priority, fallback and IBNS configuration mode.",
+    "native": "dot1x system-auth-control\ninterface GigabitEthernet1/0/19\n switchport mode access\n authentication port-control auto\n mab\n dot1x pae authenticator\n authentication order mab dot1x\n"
   }
 ]

@@ -17,6 +17,7 @@ from . import (
     bmp,
     dhcp_relay,
     dhcpv6,
+    dot1x,
     eigrp,
     encapsulation,
     eos_chassis,
@@ -32,6 +33,7 @@ from . import (
     neighbor_discovery,
     ospf,
     ospfv3,
+    port_security,
     sdwan,
     sonic,
     sonic_frr,
@@ -50,6 +52,7 @@ from . import (
     vyos_macsec,
     xr_bundle,
     xr_gateway,
+    xr_services,
 )
 from .bgp import PEER_ACTIVATION, family_header, network_prefix, session_options, vrf_family_header
 from .instances import declaration
@@ -509,6 +512,8 @@ class Projection:
         os = self.platform
         xr = os == "iosxr"
         legacy = os in {"ios", "iosxe", "iosxe_sdwan"}
+        if not s.parents and os in dot1x.PROFILES and dot1x.global_command(os, line, self.system):
+            return True
         if ethernet.global_command(os, s, self.system):
             return True
         if self.fdb_config.cli(s):
@@ -624,11 +629,16 @@ class Projection:
                 self.vrf_route(m[1], m[2], m[3], 6)
             elif os == "nxos" and (m := re.fullmatch(r"feature (\S+|mpls l3vpn)", line)):
                 append(self.system, "nxos-feature", m[1])
+            elif xr and (m := re.fullmatch(r"interface (\S+) l2transport", line)):
+                if m[1] in self.interfaces or not xr_services.PORT.fullmatch(m[1]):
+                    raise ConfigError("Duplicate or unsupported XR Ethernet flow point")
+                self.interface(m[1])["xr-efp"] = {}
             elif m := re.fullmatch(r"interface (.+)", line):
                 name = ospfv3.interface_name(os, m[1])
                 if not re.fullmatch(r"\S+", name) or name.lower() == "range":
                     return False
-                self.interface(name)
+                if "xr-efp" in self.interface(name):
+                    raise ConfigError("Conflicting Layer 2 and routed XR interface sections")
             elif (m := re.fullmatch(r"vlan (\d+)", line)) and os in {"ios", "iosxe", "nxos", "eos"}:
                 self.vlan(m[1])
             elif not xr and line.startswith("ntp server "):
@@ -671,10 +681,22 @@ class Projection:
                     return True
             return False
         if len(s.parents) == 1 and parent.startswith("interface "):
-            interface_name = ospfv3.interface_name(os, parent[10:])
+            header = parent[10:].removesuffix(" l2transport") if xr else parent[10:]
+            interface_name = ospfv3.interface_name(os, header)
             if interface_name not in self.interfaces:
                 return False
             cfg = self.interfaces[interface_name]
+            if "xr-efp" in cfg and xr_services.consume(cfg, line):
+                return True
+            if (
+                os in dot1x.PROFILES
+                and os in dot1x.INTERFACE_PROFILES
+                and not line.startswith("authentication linksec ")
+                and dot1x.consume(os, interface_name, line, cfg)
+            ):
+                return True
+            if port_security.consume(os, interface_name, line, cfg):
+                return True
             if storm_control.consume(os, interface_name, line, cfg):
                 return True
             if ethernet.consume(os, interface_name, line, cfg) or urpf.consume(
@@ -1296,6 +1318,8 @@ def parse(platform, text):
     )
     process = {"sonic": project.sonic, "vyos": project.vyos}.get(platform, project.cli)
     statements = snapshot.statements
+    if platform == "sonic":
+        extensions["sonic-mac"].prepare(statements)
     if platform == "sonic" and any(s.parents[0] == "ACL_TABLE_TYPE" for s in statements):
         # JSON object ordering cannot determine whether a custom type resolves.
         statements = sorted(statements, key=lambda s: s.parents[0] != "ACL_TABLE_TYPE")

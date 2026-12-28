@@ -1363,5 +1363,12 @@
     "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
     "assumption": "EOS 4.37.1F guide with a synthetic object name. The 4.35.8M cEOS trial rejected this spelling. Verify installed feature support and a consumer before testing link transitions.",
     "native": "track LINK-LAB interface ethernet 3 line-protocol\n"
+  },
+  {
+    "id": "eos-dot1x-authenticator-edge",
+    "feature": "802-1x-and-mab",
+    "source": "https://www.arista.com/en/um-eos/eos-control-plane-security",
+    "assumption": "EOS authenticator on a synthetic Ethernet access port. Check RADIUS reachability, supported switch families, hardware enforcement and successful supplicant authorization.",
+    "native": "dot1x system-auth-control\ninterface Ethernet3\n switchport mode access\n dot1x pae authenticator\n dot1x port-control auto\n"
   }
 ]

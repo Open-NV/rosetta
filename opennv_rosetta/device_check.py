@@ -85,6 +85,20 @@ def _check(profile, text, implicit_vrfs):
         or any("storm-control" in cfg for cfg in port_configs)
     ):
         issues.add("storm-control-hardware-review-required")
+    if "xr-services" in device or any("xr-efp" in cfg for cfg in port_configs):
+        issues.add("xr-ethernet-service-and-peer-review-required")
+    if "vyos-bridge-filter" in device:
+        issues.add("bridge-filter-attachment-and-traffic-review-required")
+    if "dot1x" in system:
+        issues.add("dot1x-aaa-and-access-policy-review-required")
+    if "mac-acl" in device:
+        issues.add("mac-acl-policy-and-hardware-review-required")
+    if "sflow" in device:
+        issues.add("sflow-export-and-sampling-review-required")
+    if any("port-security" in cfg for cfg in port_configs):
+        issues.add("port-security-learning-and-violation-review-required")
+        if profile == "nxos" and "port-security" not in system.get("nxos-feature", []):
+            issues.add("nxos-port-security-feature-missing")
     if "active-probes" in device:
         issues.add("probe-target-and-schedule-review-required")
     if mc := device.get("multi-chassis"):
@@ -166,6 +180,13 @@ def _check(profile, text, implicit_vrfs):
         if not vyos_paths.validate(text).valid or not vyos_paths.validate(rendered).valid:
             issues.add("vyos-unverified-path")
     if profile == "sonic":
+        if "sonic-mac" in device:
+            issues.add("sonic-mac-acl-distribution-and-hardware-review-required")
+        if access := device.get("sonic-access"):
+            if "move-guard" in access:
+                issues.add("sonic-mac-move-enforcement-unverified")
+            if "pac-port" in access or "system-auth-control" in access:
+                issues.add("sonic-pac-release-and-dialect-unverified")
         if device.get("sonic-mirroring", {}).get("session"):
             issues.add("sonic-mirror-capability-review-required")
         for source in (text, rendered):

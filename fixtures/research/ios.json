@@ -1468,5 +1468,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_rip/command/reference/irr_book/irr_rip.html",
     "assumption": "A separately verified route map must condition export on a usable upstream. Check its references and the peer contract. Exercise withdrawal when upstream reachability is lost. This example is independent of the exact-prefix handoff.",
     "native": "router rip\n version 2\n network 192.0.2.0\n default-information originate route-map LAB-HAS-UPLINK\n no auto-summary\n"
+  },
+  {
+    "id": "ios-mab-global-and-access",
+    "feature": "security-mab",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_4_e/configurationguide/b_1524e_consolidated_2960p_2960c_cg/b_1524e_consolidated_2960p_2960c_cg_chapter_01011.pdf#page=71",
+    "assumption": "Catalyst access port with system authentication control and explicit MAB. Assumes independently configured RADIUS and authorization. Verify client handling on the target software release.",
+    "native": "dot1x system-auth-control\ninterface GigabitEthernet1/0/8\n switchport mode access\n authentication port-control auto\n mab\n"
   }
 ]

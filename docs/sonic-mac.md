@@ -1,0 +1,9 @@
+# SONiC MAC-qualified ACLs
+
+`sonic_mac.py` models a narrow Netberg SONiC CONFIG_DB subset for ACL rules that match one source or destination MAC address. It supports only `L3` and `L3V6` table types, ingress or egress stage, physical Ethernet or port-channel bindings, `DROP`/`FORWARD` packet actions, priority, and the optional `IP_TYPE` selector. It does not model generic SONiC IP ACL rules, custom ACL table types, MAC masks, counters, redirection, mirroring, or non-IP Ethernet selectors beyond the documented `IP_TYPE` values.
+
+The examples are based on [Netberg's SONiC ACL guide](https://netbergtw.com/top-support/netberg-sonic/access-control-lists-acls/), which names Aurora 721 and Netberg SONiC `sonic-broadcom-202311.n0`. The guide says L3 and L3V6 tables support `SRC_MAC` and `DST_MAC`, with `PACKET_ACTION` as the supported MAC ACL action. The two repository examples use synthetic locally administered unicast addresses: one source-MAC L3 rule with `IP_TYPE=IP`, and one destination-MAC L3V6 rule with `IP_TYPE=IPV6ANY`.
+
+The selected table rows must be routed to this projection only when one of their ACL_RULE rows contains `SRC_MAC` or `DST_MAC`. The normal IP ACL projection must continue to receive tables and rules without those fields. This boundary is important because the samples use ordinary `L3`/`L3V6` table types rather than a distinct MAC table type. Rules in a selected MAC table must fit the supported subset or parsing fails closed.
+
+The model proves only syntax and typed CONFIG_DB round-trip shape. It does not establish that another SONiC distribution or ASIC supports the qualifier combination, that rule priority is available, or that packets match as intended. Confirm platform-specific ACL capabilities and counters on the exact hardware and release before use.

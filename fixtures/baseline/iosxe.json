@@ -600,6 +600,44 @@
     "syntax_sha256": "d57a6b48ec4445c4d652c96786b61215296e5e40afcf2d878eaae2c06891dd8f",
     "typed": null
   },
+  "iosxe-auth-mab-dot1x-order": {
+    "native_sha256": "e53a6b5e1add7c8c3161b6e8f02b6ca2e9d0950c10a3714dfc83c273a5d1f3a1",
+    "statements": 7,
+    "syntax_sha256": "f0cff67a2cf883b267e42943d2274ae458eed6020a23847ef87004ecd815bea7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1x": {
+                  "mab": true,
+                  "method-order": [
+                    "mab",
+                    "dot1x"
+                  ],
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/19"
+              },
+              "name": "GigabitEthernet1/0/19"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
+  },
   "iosxe-auth-method-order": {
     "native_sha256": "b390d8a80aae520e298d29396f84a10245b5d5a0126b0a072c58a21bde6ff10b",
     "statements": 2,
@@ -1573,7 +1611,34 @@
     "native_sha256": "fa796cb61003da8a92dfbf446b3439a07735478ae1b7399542f5c7fb548fe23d",
     "statements": 5,
     "syntax_sha256": "b9e137b35432754d0658e6aaf8ee66f1d69abb3300750f7099af2cefe272cc0d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1x": {
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
   },
   "iosxe-dot1x-radius": {
     "native_sha256": "d59b42d3f2874696e49b0d8d1344a13065c0518bdd2aabf3e3d5a1a12269d8ed",
@@ -2638,11 +2703,95 @@
     "syntax_sha256": "fff6ccacaea9a8c67a851f17fc2542642b71b1b6f5553c85d8e66fb847adf6bf",
     "typed": null
   },
+  "iosxe-mab-global-and-access": {
+    "native_sha256": "e089c4a50530a0bb6af5d70197532858846c07b4eb19de41a034d5b2d9afbcbe",
+    "statements": 5,
+    "syntax_sha256": "5110a5a9083ceaecc00414bc98cfece63960ae197d105e08d8231097b9a64a25",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1x": {
+                  "mab": true,
+                  "port-control": "auto",
+                  "profile": "iosxe"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/8"
+              },
+              "name": "GigabitEthernet1/0/8"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
+  },
   "iosxe-mac-acl": {
     "native_sha256": "fa0fe8a99a85695828448b1597ed1f68ea0d14f49fc2d1f02acf0ed43d888359",
     "statements": 5,
     "syntax_sha256": "97506d72042cca2ea547a622af10ae56c45f02978c01c4b4cf9591dd3120d4e0",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/20"
+              },
+              "name": "GigabitEthernet1/0/20"
+            }
+          ]
+        },
+        "mac-acl": {
+          "access-list": [
+            {
+              "mac-rule": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "kind": "any"
+                  },
+                  "position": 1,
+                  "source": {
+                    "address": "0011.2233.4455",
+                    "kind": "host"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "kind": "any"
+                  },
+                  "position": 2,
+                  "source": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "name": "LAB-L2"
+            }
+          ],
+          "mac-binding": [
+            {
+              "access-list": "LAB-L2",
+              "direction": "in",
+              "interface": "GigabitEthernet1/0/20"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-macsec-physical-link": {
     "native_sha256": "2621921e63cba51ef1668a7ffba1bab4e7bdf12d9efbe7365009f8630a02977c",
@@ -3661,7 +3810,34 @@
     "native_sha256": "c3da7e7b8bbbf33fddff710f03c11995b10f71f7536c21d8d9bbe6f312f8e28a",
     "statements": 6,
     "syntax_sha256": "5d2cf6ceb661185a4f9a8fffe45054f4d9904a712ca98d10e77afd7cc1209faa",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "access",
+                "name": "GigabitEthernet1/0/16",
+                "port-security": {
+                  "command-order": [
+                    "enable",
+                    "maximum",
+                    "sticky",
+                    "violation"
+                  ],
+                  "enabled": true,
+                  "maximum": 2,
+                  "profile": "iosxe",
+                  "sticky": true,
+                  "violation": "restrict"
+                }
+              },
+              "name": "GigabitEthernet1/0/16"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-prefix-limit-default-af": {
     "native_sha256": "16071f7c67f1e1989a2bf9b4b088f14178da2b170bc06f81cd7906ed30d37074",

@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab.
 
-Of 208 feature families, **135** have primary examples, **73** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **135** have primary examples, **75** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -114,8 +114,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Fabric extenders | - | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | - | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
-| Port security | C | [documented 192](#source-192) | [Path](../schema/search.md#match-iosxe_sdwan-port-security) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L584) | Sticky/static secure MAC, aging, violation actions and recovery |
-| 802.1X and MAB | C | [documented 191](#source-191) | [Path](../schema/search.md#match-iosxe_sdwan-802-1x-and-mab) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L577) | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
+| Port security | C | [documented 192](#source-192) | [Path](../schema/search.md#match-iosxe_sdwan-port-security) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L584) | Sticky/static secure MAC, aging, violation actions and recovery |
+| 802.1X and MAB | C | [documented 191](#source-191) | [Path](../schema/search.md#match-iosxe_sdwan-802-1x-and-mab) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L3922) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L577) | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
 | DHCP snooping | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-dhcp-snooping) | — | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-arp-inspection-and-ip-source-guard) | — | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | ? | — | — | — | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
@@ -152,7 +152,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Policy-based routing | C | [documented 146](#source-146) | [Path](../schema/search.md#match-iosxe_sdwan-policy-based-routing) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L525) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | C | [documented 156](#source-156) | — | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L399) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | C | — | [Path](../schema/search.md#match-iosxe_sdwan-bfd) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L192) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
-| RIP and RIPng | C | [documented 184](#source-184) | [Path](../schema/search.md#match-iosxe_sdwan-rip-and-ripng) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L3922) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L451) | Versions, default origination, authentication, passive interfaces, per-partner prefix filters, offset and timers |
+| RIP and RIPng | C | [documented 184](#source-184) | [Path](../schema/search.md#match-iosxe_sdwan-rip-and-ripng) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L3938) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L451) | Versions, default origination, authentication, passive interfaces, per-partner prefix filters, offset and timers |
 | EIGRP | C | [documented 127](#source-127) | [Path](../schema/search.md#match-iosxe_sdwan-eigrp) | [Strict 7](../../fixtures/research/iosxe_sdwan.json#L437) | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | C | [documented 162](#source-162) | [Path](../schema/search.md#match-iosxe_sdwan-ospfv2) | [Vector 6](../../fixtures/typed/iosxe_sdwan.json#L2075) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L94) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | C | — | [Path](../schema/search.md#match-iosxe_sdwan-ospfv3) | [Vector 5](../../fixtures/typed/iosxe_sdwan.json#L1967) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L689) | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
@@ -191,7 +191,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| IGMP and MLD | C | [documented 160](#source-160) | [Path](../schema/search.md#match-iosxe_sdwan-igmp-and-mld) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L3957) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L549) | Version, source filters, joins, querier, timers, last member and groups |
+| IGMP and MLD | C | [documented 160](#source-160) | [Path](../schema/search.md#match-iosxe_sdwan-igmp-and-mld) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L3973) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L549) | Version, source filters, joins, querier, timers, last member and groups |
 | Snooping | C | [caveat 515](#source-515) | [Path](../schema/search.md#match-iosxe_sdwan-snooping) | — | VLAN overrides, static router ports, fast leave, querier and flooding |
 | PIM | C | [documented 159](#source-159) | [Path](../schema/search.md#match-iosxe_sdwan-pim) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L435) | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
 | MSDP and anycast RP | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-msdp-and-anycast-rp) | — | Peers, mesh groups, SA filtering, RP fallback and source address |

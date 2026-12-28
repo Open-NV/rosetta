@@ -29,7 +29,13 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [Combined device configurations](fixtures/devices/) test interactions across system, interface, routing and policy settings on all eight profiles.
 - [Access lists and packet filters](docs/access-lists.md) describes same-platform policy parsing and interface bindings.
 - [SONiC counter polling](docs/sonic-flex.md) covers polling intervals, enable and delay settings, bulk reads and 30 database comparisons.
-- [SONiC port access control](docs/sonic-pac.md) covers offline 802.1X and MAB command replay.
+- [SONiC port access control](docs/sonic-pac.md) covers CLI replay, two CONFIG_DB encodings and MAC move guard.
+- [Ethernet MAC ACLs](docs/mac-acl.md) covers ordered rules and ingress bindings, including IOS XR Ethernet services.
+- [802.1X and MAB](docs/dot1x.md) covers global enablement and supported authenticator settings.
+- [IOS XR Ethernet services](docs/xr-ethernet-services.md) covers EFPs, symmetric tag removal, bridge domains and Ethernet pseudowires.
+- [VyOS bridge filters](docs/vyos-bridge-filter.md) and [SONiC MAC matches](docs/sonic-mac.md) cover platform-specific filtering.
+- [Port security](docs/port-security.md) covers limits, learning and violation actions.
+- [sFlow](docs/sflow.md) covers collectors, sampling and export settings on six profiles.
 - [Ethernet controls](docs/ethernet-controls.md) covers speed, duplex, negotiation, pause, FEC, optical monitoring and link detection.
 - [Storm control](docs/storm-control.md) covers interface rates and bridge attachments.
 - [Reverse-path validation](docs/urpf.md) describes strict and loose checks and their routing dependencies.

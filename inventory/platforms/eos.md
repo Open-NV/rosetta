@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 208 feature families, **152** have primary examples, **86** have strict offline cases and **51** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **152** have primary examples, **90** have strict offline cases and **51** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -31,7 +31,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NTP | V | [local-readback 51](#source-51) | [Path](../schema/search.md#match-eos-ntp) | [Vector 3](../../fixtures/typed/eos.json#L1399) · [Strict 1](../../fixtures/research/eos.json#L178) | Server, peer, prefer, polling, version, source VRF and authentication |
 | PTP and SyncE | H | — | — | [Plan 1](../../fixtures/hardware/eos.json#L3) | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
 | Management VRF | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L626) | Out-of-band address, IPv6, gateway, source selection and leakage |
-| Console and VTY | V | [local-readback 416](#source-416) | — | [Vector 3](../../fixtures/typed/eos.json#L2601) · [Strict 1](../../fixtures/research/eos.json#L633) | Line ranges, timeout, access-class, transport and terminal settings |
+| Console and VTY | V | [local-readback 416](#source-416) | — | [Vector 3](../../fixtures/typed/eos.json#L2717) · [Strict 1](../../fixtures/research/eos.json#L633) | Line ranges, timeout, access-class, transport and terminal settings |
 | Local users and RBAC | V | — | [Path](../schema/search.md#match-eos-local-users-and-rbac) | [Strict 1](../../fixtures/research/eos.json#L640) | Privilege, groups, command roles, password references and SSH keys |
 | AAA method lists | V | — | [Path](../schema/search.md#match-eos-aaa-method-lists) | [Strict 1](../../fixtures/research/eos.json#L647) | Login, exec, commands, accounting, named/default and fallback |
 | RADIUS | V | — | [Path](../schema/search.md#match-eos-radius) | [Strict 1](../../fixtures/research/eos.json#L654) | Servers, groups, ports, retransmit, source, VRF and failover |
@@ -63,7 +63,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Syslog | V | — | — | [Strict 1](../../fixtures/research/eos.json#L332) · [Inspect 1](../../fixtures/research/eos.json#L185) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
 | SNMP | V | — | — | [Vector 2](../../fixtures/typed/eos.json#L1258) · [Strict 1](../../fixtures/research/eos.json#L353) | v2c/v3, views, groups, contexts, trap targets, informs and source |
 | NetFlow and IPFIX | P | — | — | [Inspect 2](../../fixtures/research/eos.json#L1151) | Records, exporters, caches, sampling, templates and direction |
-| sFlow | P | — | [Path](../schema/search.md#match-eos-sflow) | [Inspect 1](../../fixtures/research/eos.json#L192) | Collectors, polling, agent ID, ingress/egress and sample rates |
+| sFlow | P | — | [Path](../schema/search.md#match-eos-sflow) | [Vector 3](../../fixtures/typed/eos.json#L2600) · [Strict 1](../../fixtures/research/eos.json#L192) | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L696) | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | P | — | — | [Plan 1](../../fixtures/hardware/eos.json#L174) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | P | [local-rejection 512](#source-512) · [local-mismatch 521](#source-521) · [local-readback 522](#source-522) | — | [Strict 2](../../fixtures/research/eos.json#L710) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
@@ -114,8 +114,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Fabric extenders | ? | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
-| Port security | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L157) | Sticky/static secure MAC, aging, violation actions and recovery |
-| 802.1X and MAB | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L752) | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
+| Port security | P | — | — | [Strict 1](../../fixtures/research/eos.json#L157) | Sticky/static secure MAC, aging, violation actions and recovery |
+| 802.1X and MAB | P | — | — | [Vector 1](../../fixtures/typed/eos.json#L2526) · [Strict 2](../../fixtures/research/eos.json#L752) | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
 | DHCP snooping | P | [local-mismatch 392](#source-392) · [local-readback 395](#source-395) | — | [Strict 2](../../fixtures/research/eos.json#L759) | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | P | [local-rejection 393](#source-393) | — | [Strict 2](../../fixtures/research/eos.json#L1235) · [Inspect 1](../../fixtures/research/eos.json#L766) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L1109) | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
@@ -152,7 +152,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Policy-based routing | P | — | [Path](../schema/search.md#match-eos-policy-based-routing) | [Inspect 2](../../fixtures/research/eos.json#L808) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | — | — | [Strict 2](../../fixtures/research/eos.json#L815) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | V | [local-readback 380](#source-380) · [local-readback 387](#source-387) | [Path](../schema/search.md#match-eos-bfd) | [Strict 1](../../fixtures/research/eos.json#L822) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
-| RIP and RIPng | V | [local-readback 416](#source-416) · [local-rejection 417](#source-417) · [local-readback 419](#source-419) · [local-readback 477](#source-477) · [local-incomplete 486](#source-486) · [local-incomplete 487](#source-487) · [local-readback 488](#source-488) · [local-control-plane 489](#source-489) | — | [Vector 3](../../fixtures/typed/eos.json#L2526) · [Strict 1](../../fixtures/research/eos.json#L1319) · [Inspect 1](../../fixtures/research/eos.json#L829) | Versions, default origination, authentication, passive interfaces, per-partner prefix filters, offset and timers |
+| RIP and RIPng | V | [local-readback 416](#source-416) · [local-rejection 417](#source-417) · [local-readback 419](#source-419) · [local-readback 477](#source-477) · [local-incomplete 486](#source-486) · [local-incomplete 487](#source-487) · [local-readback 488](#source-488) · [local-control-plane 489](#source-489) | — | [Vector 3](../../fixtures/typed/eos.json#L2642) · [Strict 1](../../fixtures/research/eos.json#L1319) · [Inspect 1](../../fixtures/research/eos.json#L829) | Versions, default origination, authentication, passive interfaces, per-partner prefix filters, offset and timers |
 | EIGRP | ? | — | — | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) | [Path](../schema/search.md#match-eos-ospfv2) | [Vector 4](../../fixtures/typed/eos.json#L618) · [Strict 1](../../fixtures/research/eos.json#L101) · [Inspect 1](../../fixtures/research/eos.json#L143) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | V | — | — | [Vector 5](../../fixtures/typed/eos.json#L513) · [Strict 2](../../fixtures/research/eos.json#L836) | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
@@ -193,7 +193,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | IGMP and MLD | V | [local-readback 413](#source-413) | — | [Strict 2](../../fixtures/research/eos.json#L444) | Version, source filters, joins, querier, timers, last member and groups |
 | Snooping | P | [local-readback 413](#source-413) | — | [Strict 2](../../fixtures/research/eos.json#L451) | VLAN overrides, static router ports, fast leave, querier and flooding |
-| PIM | V | [local-readback 413](#source-413) · [local-mismatch 418](#source-418) · [local-readback 419](#source-419) | [Path](../schema/search.md#match-eos-pim) | [Vector 3](../../fixtures/typed/eos.json#L2652) · [Strict 5](../../fixtures/research/eos.json#L458) | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
+| PIM | V | [local-readback 413](#source-413) · [local-mismatch 418](#source-418) · [local-readback 419](#source-419) | [Path](../schema/search.md#match-eos-pim) | [Vector 3](../../fixtures/typed/eos.json#L2768) · [Strict 5](../../fixtures/research/eos.json#L458) | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
 | MSDP and anycast RP | V | [local-readback 413](#source-413) | [Path](../schema/search.md#match-eos-msdp-and-anycast-rp) | [Strict 2](../../fixtures/research/eos.json#L465) | Peers, mesh groups, SA filtering, RP fallback and source address |
 | VPN multicast | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L1165) | MDT, mVPN, ingress replication, P-tunnels and selective forwarding |
 
@@ -233,7 +233,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Standard IPv4 ACLs | V | — | — | [Strict 2](../../fixtures/research/eos.json#L276) | Numbered, named, wildcard, host, remark, sequence and ordered actions |
 | Extended IPv4 ACLs | V | [local-readback 216](#source-216) · [local-readback 302](#source-302) · [local-readback 419](#source-419) | — | [Vector 4](../../fixtures/typed/eos.json#L3) · [Strict 3](../../fixtures/research/eos.json#L66) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
 | IPv6 ACLs | V | [local-readback 216](#source-216) · [local-readback 302](#source-302) | — | [Vector 4](../../fixtures/typed/eos.json#L200) · [Strict 3](../../fixtures/research/eos.json#L150) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
-| MAC ACLs | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L563) | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
+| MAC ACLs | P | — | — | [Vector 2](../../fixtures/typed/eos.json#L2542) · [Strict 1](../../fixtures/research/eos.json#L563) | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
 | ACL bindings | P | [local-rejection 215](#source-215) · [local-rejection 217](#source-217) · [local-rejection 303](#source-303) · [local-rejection 308](#source-308) · [local-readback 311](#source-311) · [local-rejection 312](#source-312) | [Path](../schema/search.md#match-eos-acl-bindings) | [Vector 4](../../fixtures/typed/eos.json#L148) · [Inspect 1](../../fixtures/research/eos.json#L570) | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L577) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | ? | — | — | — | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |

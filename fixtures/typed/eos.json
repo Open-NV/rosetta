@@ -2523,6 +2523,122 @@
     }
   },
   {
+    "id": "dot1x-system",
+    "native": "dot1x system-auth-control\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "eos",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "macacl-permit",
+    "native": "mac access-list EDGE\n 20 permit any any\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "mac-acl": {
+          "profile": "eos",
+          "access-list": [
+            {
+              "name": "EDGE",
+              "mac-rule": [
+                {
+                  "position": 1,
+                  "action": "permit",
+                  "source": {
+                    "kind": "any"
+                  },
+                  "destination": {
+                    "kind": "any"
+                  },
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macacl-deny",
+    "native": "mac access-list EDGE\n 20 deny any any\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "mac-acl": {
+          "profile": "eos",
+          "access-list": [
+            {
+              "name": "EDGE",
+              "mac-rule": [
+                {
+                  "position": 1,
+                  "action": "deny",
+                  "source": {
+                    "kind": "any"
+                  },
+                  "destination": {
+                    "kind": "any"
+                  },
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "sflow-rate-256",
+    "native": "sflow sample 256\nsflow polling-interval 60\nsflow run\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sflow": {
+          "profile": "eos",
+          "enabled": true,
+          "sample-rate": 256,
+          "polling-interval": 60
+        }
+      }
+    }
+  },
+  {
+    "id": "sflow-rate-1024",
+    "native": "sflow sample 1024\nsflow polling-interval 60\nsflow run\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sflow": {
+          "profile": "eos",
+          "enabled": true,
+          "sample-rate": 1024,
+          "polling-interval": 60
+        }
+      }
+    }
+  },
+  {
+    "id": "sflow-rate-4096",
+    "native": "sflow sample 4096\nsflow polling-interval 60\nsflow run\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sflow": {
+          "profile": "eos",
+          "enabled": true,
+          "sample-rate": 4096,
+          "polling-interval": 60
+        }
+      }
+    }
+  },
+  {
     "id": "rip-wan-default",
     "native": "router rip\n   no shutdown\n   network 198.51.100.0/31\n",
     "expected": {

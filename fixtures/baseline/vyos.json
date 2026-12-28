@@ -1564,7 +1564,30 @@
     "native_sha256": "dd8e0cf42d8ed64d0dde6e944ad797118bd549dbb6fb3e52aec65a1d915b5ebb",
     "statements": 3,
     "syntax_sha256": "91911c3d0848f12f04c50209c39eef18bf3a2f102a9c9641613ccea48cbd33b0",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "filter-set": [
+            {
+              "bridge-rule": [
+                {
+                  "action": "accept",
+                  "command-order": [
+                    "action",
+                    "source-mac-address"
+                  ],
+                  "number": 10,
+                  "source-mac-address": "02:00:00:00:12:34"
+                }
+              ],
+              "default-action": "drop",
+              "hook": "forward"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-more-bridge-native-vlan": {
     "native_sha256": "107a39f466704159d662314ec661f3429bffe2ff49f314b48e04e7bbc273117e",
@@ -3067,13 +3090,58 @@
     "native_sha256": "1d03bae2d32969f2a72af8c4463115807fb7acdae188796d32621d15aa390217",
     "statements": 6,
     "syntax_sha256": "3dc24bb9009c40065391309e488378e16aa02dd029e1eb194f533451fa48338a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sflow": {
+          "agent-interface": "lo",
+          "interface": [
+            {
+              "name": "eth0"
+            }
+          ],
+          "polling": 60,
+          "profile": "vyos",
+          "sampling-rate": 2048,
+          "vyos-server": [
+            {
+              "address": "192.0.2.50",
+              "port": 6343
+            },
+            {
+              "address": "2001:db8:50::50",
+              "port": 6343
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-sflow-ingress-egress-drop-monitor": {
     "native_sha256": "c39c9c3a0dc304b362d98c1fa3901e4365c9707f0037cbcfac7747344e83c0c7",
     "statements": 6,
     "syntax_sha256": "61ff35eee1d573cad06606e588fe3a480786a4046ba9feac45e32a134101b439",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sflow": {
+          "agent-interface": "lo",
+          "drop-monitor-limit": 25,
+          "enable-egress": true,
+          "interface": [
+            {
+              "name": "eth1"
+            }
+          ],
+          "profile": "vyos",
+          "sampling-rate": 4096,
+          "vyos-server": [
+            {
+              "address": "192.0.2.60",
+              "port": 6343
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-snmp": {
     "native_sha256": "88c0bb97d492ab19a71927062627c942ef0a8727e3690c5157cdb741846a5104",

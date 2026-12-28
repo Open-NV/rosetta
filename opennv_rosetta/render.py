@@ -16,6 +16,7 @@ from . import (
     bmp,
     dhcp_relay,
     dhcpv6,
+    dot1x,
     eigrp,
     encapsulation,
     eos_chassis,
@@ -26,14 +27,17 @@ from . import (
     isis,
     l2_protection,
     local_access,
+    mac_acl,
     management,
     nat44,
     neighbor_discovery,
     ospf,
     ospfv3,
     policy,
+    port_security,
     route_map,
     sdwan,
+    sflow,
     sonic,
     sonic_frr,
     sonic_mirror,
@@ -51,6 +55,7 @@ from . import (
     vyos_macsec,
     xr_bundle,
     xr_gateway,
+    xr_services,
 )
 from .bgp import (
     PEER_ACTIVATION,
@@ -85,6 +90,8 @@ def _cli(
     lists,
     protection,
     label_settings=None,
+    mac_filters=None,
+    sampling=None,
 ):
     wan = overlay.get("config", {})
     lines = []
@@ -124,9 +131,17 @@ def _cli(
     )
     lines.extend(globals_)
     lines.extend(management.lines(os, system))
+    mac_ports = {entry["interface"] for entry in (mac_filters or {}).get("mac-binding", [])}
+    sample_ports = (
+        {entry["name"] for entry in (sampling or {}).get("interface", [])}
+        if os in {"ios", "iosxr"}
+        else set()
+    )
     label_ports = set()
     if label_settings and os in {"ios", "iosxe"}:
         label_ports = {entry["name"] for entry in label_settings.get("interface", [])}
+    if "dot1x" in system:
+        lines.extend(dot1x.global_lines(os, system).splitlines())
     lines.extend(ethernet.global_lines(system))
     lines.extend(eos_tracking.lines(system))
     lines.extend(fhrp.global_lines(os, system))
@@ -165,13 +180,11 @@ def _cli(
         lines.append("!")
     for row in interfaces:
         cfg = row["config"]
-        lines.append("interface " + row["name"])
+        lines.append("interface " + row["name"] + (" l2transport" if "xr-efp" in cfg else ""))
+        if "xr-efp" in cfg:
+            lines.extend(xr_services.lines(cfg["xr-efp"]))
         if "storm-control" in cfg:
             lines.extend(" " + command for command in storm_control.lines(os, row["name"], cfg))
-        if row["name"] in label_ports:
-            lines.append(" mpls ip")
-        if "urpf" in cfg:
-            lines.extend(" " + command for command in urpf.lines(os, row["name"], cfg))
         if "ethernet" in cfg:
             lines.extend(" " + line for line in ethernet.lines(cfg["ethernet"]))
         if "ip-tunnel" in cfg:
@@ -229,6 +242,17 @@ def _cli(
             lines.append(f" switchport trunk native vlan {cfg['native-vlan']}")
         if "trunk-allowed" in cfg:
             lines.extend(trunk_commands(cfg["trunk-allowed"]))
+        if "dot1x" in cfg:
+            lines.extend(dot1x.lines(os, row["name"], cfg).splitlines())
+        if "port-security" in cfg:
+            lines.extend(" " + line for line in port_security.lines(os, row["name"], cfg))
+        if row["name"] in mac_ports:
+            lines.extend(
+                " " + line.rstrip("\n")
+                for line in mac_acl.interface_lines(os, row["name"], mac_filters)
+            )
+        if row["name"] in sample_ports:
+            lines.extend(" " + line for line in sflow.interface_lines(os, row["name"], sampling))
         lines.extend(protected_ports.get(row["name"], ()))
         lines.extend(xr_bundle.interface_lines(os, row["name"], cfg))
         if portfast := cfg.get("eos-portfast"):
@@ -270,6 +294,10 @@ def _cli(
                 command = "ipv4" if xr else "ip"
                 lines.append(f" {command} address {pair}" + (" secondary" if seen else ""))
                 seen = True
+        if row["name"] in label_ports:
+            lines.append(" mpls ip")
+        if "urpf" in cfg:
+            lines.extend(" " + command for command in urpf.lines(os, row["name"], cfg))
         if "ospfv3" in cfg:
             lines.extend(ospfv3.interface_lines(os, cfg["ospfv3"]))
         lines.extend(fhrp.interface_lines(os, cfg))
@@ -668,6 +696,8 @@ def translate(platform, candidate):
         device.get("routing", {}),
     )
     ethernet.require_profile(platform, args[0], args[1])
+    if platform != "iosxr" and any("xr-efp" in row["config"] for row in args[1]):
+        raise ConfigError("IOS XR Ethernet flow points require an IOS XR renderer")
     if platform != "eos" and (
         "eos-spanning-tree" in args[0]
         or "eos-track" in args[0]
@@ -786,6 +816,8 @@ def translate(platform, candidate):
             lists,
             protection,
             device.get("mpls"),
+            device.get("mac-acl"),
+            device.get("sflow"),
         )
     if translation:
         if platform == "sonic":

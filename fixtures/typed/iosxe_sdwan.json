@@ -3919,6 +3919,22 @@
     }
   },
   {
+    "id": "dot1x-system",
+    "native": "dot1x system-auth-control\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe_sdwan",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "rip-ipv6-partner",
     "native": "ipv6 router rip PARTNER\ninterface GigabitEthernet2\n ipv6 rip PARTNER enable\n",
     "expected": {

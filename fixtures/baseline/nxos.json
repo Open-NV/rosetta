@@ -1740,6 +1740,41 @@
     "syntax_sha256": "6ad740fc194a351a8b978070e0d633ec07bb217853190beeddbb1f707afa3e0c",
     "typed": null
   },
+  "nxos-dot1x-feature-multi-auth": {
+    "native_sha256": "67acd1e631e2b8e27a9fdc7eddd7fcdc75b8e87e07c6f489f7e3b4c535741780",
+    "statements": 7,
+    "syntax_sha256": "217cc52c4347bb6cb1ba1499a5d549ea1b37c0425ea4cbb276cc892cb270ddc9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1x": {
+                  "host-mode": "multi-auth",
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "nxos"
+                },
+                "mode": "access",
+                "name": "Ethernet1/10"
+              },
+              "name": "Ethernet1/10"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "feature-enabled": true,
+              "profile": "nxos",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
+  },
   "nxos-dot1x-host-mode": {
     "native_sha256": "264d407f51f70951bcbe3dd037ee3753f4b92dd9767201031fc626003f3ed851",
     "statements": 2,
@@ -2829,7 +2864,31 @@
     "native_sha256": "3dde3cb5ca69665e30d4075630c01107967939ddf3b522b80590381b308dcea5",
     "statements": 2,
     "syntax_sha256": "58ce726b884e8d7be3a40e71842011147c0c7e8d8d57ac03aba0b96e9bc65968",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "mac-acl": {
+          "access-list": [
+            {
+              "mac-rule": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "kind": "any"
+                  },
+                  "position": 1,
+                  "sequence": 10,
+                  "source": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "name": "LAB-MAC"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
   },
   "nxos-macsec-enable": {
     "native_sha256": "003b8768b0b20b1e67dd20fbdb3cba7686ab92b0cae826fa4aab57dc01e02240",
@@ -3641,7 +3700,39 @@
     "native_sha256": "5ccddacf6a2a96018221773d48d41590445af79efe91b8187a2b7ccc2dee1276",
     "statements": 6,
     "syntax_sha256": "260d180062cfb68ab04b20c7a1aed56ca845cd883f9f2c30ee100c0dd6151c48",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/10",
+                "port-security": {
+                  "command-order": [
+                    "enable",
+                    "maximum",
+                    "violation"
+                  ],
+                  "enabled": true,
+                  "maximum": 2,
+                  "profile": "nxos",
+                  "violation": "restrict"
+                },
+                "routed": false
+              },
+              "name": "Ethernet1/10"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "port-security"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-pvlan-isolated-and-promiscuous": {
     "native_sha256": "354e26b2ffd127b314d1e0d3fabd432aba810b47266a5277c4a69a6a48cca1e8",
@@ -4260,7 +4351,21 @@
     "native_sha256": "111d2b9f5db4070e0166d9693925f162d9611986c22e0c0b631c89e8dab478fa",
     "statements": 3,
     "syntax_sha256": "0a48c4d3e118143529db1c0ee7fbeaa5b0833853ca87fe142e2c6a0555c6e8f6",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sflow": {
+          "data-source": [
+            "ethernet 1/10"
+          ],
+          "enabled": true,
+          "nxos-collector": {
+            "address": "192.0.2.31",
+            "vrf": "default"
+          },
+          "profile": "nxos"
+        }
+      }
+    }
   },
   "nxos-sla-dns-operation": {
     "native_sha256": "f92e9887490d3361c9b7bfbc8482ae69791d5bee660e9d189fd6cb87132ab608",

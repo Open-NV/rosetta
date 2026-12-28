@@ -2951,6 +2951,81 @@
     }
   },
   {
+    "id": "dot1x-system",
+    "native": "feature dot1x\ndot1x system-auth-control\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "nxos",
+              "system-auth-control": true,
+              "feature-enabled": true
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "macacl-permit",
+    "native": "mac access-list EDGE\n 20 permit any any\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "mac-acl": {
+          "profile": "nxos",
+          "access-list": [
+            {
+              "name": "EDGE",
+              "mac-rule": [
+                {
+                  "position": 1,
+                  "action": "permit",
+                  "source": {
+                    "kind": "any"
+                  },
+                  "destination": {
+                    "kind": "any"
+                  },
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macacl-deny",
+    "native": "mac access-list EDGE\n 20 deny any any\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "mac-acl": {
+          "profile": "nxos",
+          "access-list": [
+            {
+              "name": "EDGE",
+              "mac-rule": [
+                {
+                  "position": 1,
+                  "action": "deny",
+                  "source": {
+                    "kind": "any"
+                  },
+                  "destination": {
+                    "kind": "any"
+                  },
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "console-timeout-5",
     "native": "line console\n exec-timeout 5\n",
     "expected": {

@@ -2572,19 +2572,58 @@
     "native_sha256": "12a2f3f12592eae07b3467e94e6b8377f092c9d8e4574fd43723779476bbd6ee",
     "statements": 1,
     "syntax_sha256": "2e6ebdf4706568214cea97aeba13835a435d60631ec4cc73a1d659ec7f52c3af",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-access": {
+          "move-guard": {
+            "action": "DISABLE_PORT",
+            "action-interval": 60,
+            "detect-interval": 30,
+            "enabled": false,
+            "threshold": 10
+          },
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-more-mac-move-guard-global": {
     "native_sha256": "f378f9f25609a0ea643777e3a9fccf88f4fbf72fe60e02f4b278469d9677c853",
     "statements": 1,
     "syntax_sha256": "bedae9a90cc99561b61fd065790d8ac225cb50fff30aa8f227266550e9fc34bf",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-access": {
+          "move-guard": {
+            "action": "DISABLE_PORT",
+            "action-interval": 30,
+            "detect-interval": 10,
+            "enabled": true,
+            "threshold": 5
+          },
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-more-mac-move-guard-learn-action": {
     "native_sha256": "9810314ae341da33a25e9a4923ffeeac899f90838e63fdd0ebfdafacd99c5a4d",
     "statements": 1,
     "syntax_sha256": "d6e2d30407cbf98f1991109b4da33bfb45c1d5db21042c3db19524cd2c6508c0",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-access": {
+          "move-guard": {
+            "action": "DISABLE_LEARN_ON_MAC_WITH_ACL",
+            "action-interval": 60,
+            "detect-interval": 20,
+            "enabled": true,
+            "threshold": 8
+          },
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-more-qos-dot1p-port-map": {
     "native_sha256": "f1ad95fe88b66ed588442e3562913b37bafd50ffcdf404286cef517f88846de2",
@@ -3060,13 +3099,65 @@
     "native_sha256": "ea544e716196f9f460df7c26c2c696f436e1287b2909ecdc7c70d01f11116cb2",
     "statements": 2,
     "syntax_sha256": "bb626bc7f4dcf7efea6705df909c9412e4bb97cf057352ed8743c1581207df55",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-mac": {
+          "profile": "sonic",
+          "table": [
+            {
+              "description": "synthetic IPv6 destination MAC filter",
+              "mac-entry": [
+                {
+                  "action": "drop",
+                  "destination-mac": "02:00:5e:10:00:02",
+                  "ip-type": "IPV6ANY",
+                  "name": "RULE_10",
+                  "priority": 10
+                }
+              ],
+              "name": "MAC_LAB",
+              "ports": [
+                "Ethernet4"
+              ],
+              "stage": "INGRESS",
+              "type": "L3V6"
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-netberg-mac-acl-source-match": {
     "native_sha256": "87a3d2a221512a7dd7f0dbfafcd6364557b5805e75f73daa3daf5a63d7e11886",
     "statements": 2,
     "syntax_sha256": "40388259cee0a9b0f12489048d5e55b3b42852a9abd5cf61f7c9a45d4041ddf5",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-mac": {
+          "profile": "sonic",
+          "table": [
+            {
+              "description": "synthetic source MAC filter",
+              "mac-entry": [
+                {
+                  "action": "drop",
+                  "ip-type": "IP",
+                  "name": "RULE_10",
+                  "priority": 10,
+                  "source-mac": "02:00:5e:10:00:01"
+                }
+              ],
+              "name": "MAC_LAB",
+              "ports": [
+                "Ethernet0"
+              ],
+              "stage": "INGRESS",
+              "type": "L3"
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-ntp": {
     "native_sha256": "439f9173d10bc401caa9935a79729739ef7c5519655061545f2056fa08199314",
@@ -3388,25 +3479,137 @@
     "native_sha256": "c2b690656ae7ef2ef8d561aca96a6bb56e203793eec1011ea90fa9b0c3cb411d",
     "statements": 2,
     "syntax_sha256": "e85de0a97777f96e01c1b558cd917404a198bc7ae63a3e0f9c1b2c919c75e2a4",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-access": {
+          "pac-port": [
+            {
+              "host-control-mode": "multi_auth",
+              "interface": "Ethernet4",
+              "max-users-per-port": 4,
+              "max-users-per-port-encoding": "number",
+              "method-list": [
+                "dot1x",
+                "mab"
+              ],
+              "port-control-mode": "auto",
+              "port-pae-role": "authenticator",
+              "priority-list": [
+                "dot1x",
+                "mab"
+              ],
+              "reauth-enable": true,
+              "reauth-period": 900,
+              "reauth-period-encoding": "number"
+            }
+          ],
+          "profile": "sonic",
+          "system-auth-control": "enable"
+        }
+      }
+    }
   },
   "sonic-pac-db-example-strings": {
     "native_sha256": "4ba98d01391ab8f1a46239085a1fc3ac184a4124bc4f3c4b6b977cee9e125195",
     "statements": 2,
     "syntax_sha256": "6e63d6fef6eb82ea57a321d061fec9a20d7bd92bbee0d4edfb61ac6e1e3f590c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-access": {
+          "pac-port": [
+            {
+              "host-control-mode": "multi_auth",
+              "interface": "Ethernet4",
+              "max-users-per-port": 4,
+              "max-users-per-port-encoding": "string",
+              "method-list": [
+                "dot1x",
+                "mab"
+              ],
+              "port-control-mode": "auto",
+              "port-pae-role": "authenticator",
+              "priority-list": [
+                "dot1x",
+                "mab"
+              ],
+              "reauth-enable": true,
+              "reauth-period": 900,
+              "reauth-period-encoding": "string"
+            }
+          ],
+          "profile": "sonic",
+          "system-auth-control": "enable"
+        }
+      }
+    }
   },
   "sonic-pac-db-fields": {
     "native_sha256": "5d7b3d33b1c68209bc60408161f8464a2864d9e7d5848808320c32e47a84346d",
     "statements": 2,
     "syntax_sha256": "b970dbb133a56426c2dc7247d07295d561d5b554db21e14d73eacbf31f6a194b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-access": {
+          "pac-port": [
+            {
+              "host-control-mode": "multi-auth",
+              "interface": "Ethernet4",
+              "max-users-per-port": 4,
+              "max-users-per-port-encoding": "number",
+              "method-list": [
+                "dot1x",
+                "mab"
+              ],
+              "port-control-mode": "auto",
+              "port-pae-role": "authenticator",
+              "priority-list": [
+                "dot1x",
+                "mab"
+              ],
+              "reauth-enable": true,
+              "reauth-period": 900,
+              "reauth-period-encoding": "number"
+            }
+          ],
+          "profile": "sonic",
+          "system-auth-control": "true"
+        }
+      }
+    }
   },
   "sonic-pac-db-fields-strings": {
     "native_sha256": "94fcb7e2d0185e9deaa37f1dbdd33c309694eb9eab06bdca5ed6d7c67b4140a4",
     "statements": 2,
     "syntax_sha256": "1147fd96cae08312c47c356ccf0a5811b53457ffce5965d545c95488f7906ca9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-access": {
+          "pac-port": [
+            {
+              "host-control-mode": "multi-auth",
+              "interface": "Ethernet4",
+              "max-users-per-port": 4,
+              "max-users-per-port-encoding": "string",
+              "method-list": [
+                "dot1x",
+                "mab"
+              ],
+              "port-control-mode": "auto",
+              "port-pae-role": "authenticator",
+              "priority-list": [
+                "dot1x",
+                "mab"
+              ],
+              "reauth-enable": true,
+              "reauth-period": 900,
+              "reauth-period-encoding": "string"
+            }
+          ],
+          "profile": "sonic",
+          "system-auth-control": "true"
+        }
+      }
+    }
   },
   "sonic-policer-bytes-sr-tcm-profile": {
     "native_sha256": "c5ad5417f71a7f417d7bb7275204b691133e48f96b93b0a371c358aa341e5d39",
@@ -4024,13 +4227,50 @@
     "native_sha256": "a206af19e8e8130ada384d08da489480d09b87b8b9136cbd41dd9023a2ccd91a",
     "statements": 3,
     "syntax_sha256": "b984d96f349b21511fbb71fa521dfc1f2117cdbf29b51e9a0e31a6ab0ea640e0",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sflow": {
+          "profile": "sonic",
+          "sonic-collector": [
+            {
+              "collector-ip": "192.0.2.32",
+              "collector-port": "6343",
+              "name": "lab4"
+            },
+            {
+              "collector-ip": "2001:db8::32",
+              "collector-port": "6343",
+              "name": "lab6"
+            }
+          ],
+          "sonic-global": {
+            "admin-state": "up",
+            "polling-interval": "30",
+            "sample-direction": "rx"
+          }
+        }
+      }
+    }
   },
   "sonic-sflow-port": {
     "native_sha256": "50e01c76cb120ae1aedabb4bc9a9fc033fa8eea1a507d472956dadb9bc41ba9f",
     "statements": 1,
     "syntax_sha256": "ac7cd87971c094e6021c35afb289bff7d6c420d9645c5fbc2011acf1d691534a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sflow": {
+          "profile": "sonic",
+          "sonic-session": [
+            {
+              "admin-state": "up",
+              "port": "Ethernet8",
+              "sample-direction": "both",
+              "sample-rate": "4096"
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-srv6-locator": {
     "native_sha256": "55496a41855d0ff92db0618eeac7254cb2558f9e9bfc0b458709f8cd7ddd761c",

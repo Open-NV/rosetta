@@ -1186,7 +1186,51 @@
     "native_sha256": "d69f56492cd4eaa5544235ac292db0f8989b5a75a83756760ea26965cd460e96",
     "statements": 1,
     "syntax_sha256": "eaf06e304a775a0ef189908f530dd90e3875b78267df8304481e1c5bfeccfe5d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "eos",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-dot1x-authenticator-edge": {
+    "native_sha256": "2f55c93f5e45596601f5f3d075b1389ab74a4461aa725f44f912c6cb04603227",
+    "statements": 5,
+    "syntax_sha256": "bef3bb41cd3cddfbdb60b4cacd47c5dbb7bb83f79758e01e9ee5385922fcd0ad",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1x": {
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "eos"
+                },
+                "mode": "access",
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "eos",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
   },
   "eos-dynamic-nat-overload-profile": {
     "native_sha256": "cd93219fb7f4e05846830c6fbd36919d75205d0997fef162c410df3dbb00b4ee",
@@ -2052,7 +2096,31 @@
     "native_sha256": "64401e516953a180ffc7e17ae1cdc061cdb4e4cbbe71b795313e21371bf1187d",
     "statements": 2,
     "syntax_sha256": "58ce726b884e8d7be3a40e71842011147c0c7e8d8d57ac03aba0b96e9bc65968",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "mac-acl": {
+          "access-list": [
+            {
+              "mac-rule": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "kind": "any"
+                  },
+                  "position": 1,
+                  "sequence": 10,
+                  "source": {
+                    "kind": "any"
+                  }
+                }
+              ],
+              "name": "LAB-MAC"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-mac-acl-binding": {
     "native_sha256": "dbfedafa9fd00654e337a24a9ab5e9f915a38175d18fd9a9ff7ca341a1025840",
@@ -2851,7 +2919,32 @@
     "native_sha256": "7e7a217780b935702ebdc8c700a30788e33dc7dba2c2f7a6456c1438f3fe6290",
     "statements": 5,
     "syntax_sha256": "5ba8b1bcf3a4c4b6f6f0c2ab7c2596d922f23166b2e5b8be15d6e300a2858bc8",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 120,
+                "mode": "access",
+                "name": "Ethernet12",
+                "port-security": {
+                  "command-order": [
+                    "enable",
+                    "maximum"
+                  ],
+                  "enabled": true,
+                  "maximum": 2,
+                  "maximum-form": "plain",
+                  "profile": "eos"
+                }
+              },
+              "name": "Ethernet12"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-prefix-list-route-map": {
     "native_sha256": "16ced57cdd30571e9bf2242d105fb79c597c9432d0948068d326795be797edd1",
@@ -3312,7 +3405,21 @@
     "native_sha256": "e68cbce5025c10e87e37775d8768fdefbd729bc59992ecba59b7755fd7cfba7c",
     "statements": 4,
     "syntax_sha256": "d09037755d894d3448bd2324ab7f6cb327ae7f20b52ddde15086f97b3e166230",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sflow": {
+          "enabled": true,
+          "eos-collector": [
+            {
+              "address": "192.0.2.200"
+            }
+          ],
+          "polling-interval": 30,
+          "profile": "eos",
+          "sample-rate": 4096
+        }
+      }
+    }
   },
   "eos-span-filtered-local-mirror": {
     "native_sha256": "8495109df8b24eaf9f9667487faf32d890dc96c38eaff7c0fec41a49894fc211",

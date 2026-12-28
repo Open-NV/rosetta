@@ -63,6 +63,36 @@ def check_references(
         for domain in group["bridge-domain"]:
             for attachment in domain["attachment-circuit"]:
                 ref("storm-attachment-circuit", index, attachment["interface"] in interface_names)
+    for index, port in enumerate(device.get("sonic-access", {}).get("pac-port", []), start=1):
+        ref("sonic-pac-port", index, port["interface"] in interface_names)
+    for index, acl_binding in enumerate(device.get("mac-acl", {}).get("mac-binding", []), start=1):
+        ref("mac-acl-binding-interface", index, acl_binding["interface"] in interface_names)
+    for index, table in enumerate(device.get("sonic-mac", {}).get("table", []), start=1):
+        ref("sonic-mac-binding", index, set(table["ports"]) <= interface_names)
+    sampling = device.get("sflow", {})
+    collectors = {row["id"] for row in sampling.get("collector", [])}
+    for index, port in enumerate(sampling.get("interface", []), start=1):
+        ref("sflow-interface", index, port["name"] in interface_names)
+        for direction in ("input", "output", "counter-sampling"):
+            if direction in port:
+                ref(
+                    "sflow-" + direction + "-collector",
+                    index,
+                    port[direction]["collector-id"] in collectors,
+                )
+    for index, port in enumerate(sampling.get("sonic-session", []), start=1):
+        if port["port"] != "all":
+            ref("sflow-session-port", index, port["port"] in interface_names)
+    for index, source in enumerate(sampling.get("data-source", []), start=1):
+        name = "Ethernet" + source.split()[1]
+        ref("sflow-data-source", index, name in interface_names)
+    if collector := sampling.get("nxos-collector"):
+        ref("sflow-collector-vrf", 1, collector["vrf"] in vrfs | {"default", "management"})
+    if exporter := sampling.get("exporter"):
+        ref("sflow-exporter-source", 1, exporter["source-interface"] in interface_names)
+    agent = sampling.get("agent-interface") or sampling.get("sonic-global", {}).get("agent-id")
+    if agent:
+        ref("sflow-agent-interface", 1, agent in interface_names)
     labels = device.get("mpls", {})
     for index, link in enumerate(labels.get("interface", []), start=1):
         ref("mpls-interface", index, link["name"] in interface_names)

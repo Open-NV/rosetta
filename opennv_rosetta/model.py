@@ -139,7 +139,16 @@ def validate(candidate):
         raise ConfigError("Candidate changed during YANG decoding")
     device = raw[ROOT]
     validate_interface_references(device)
-    from . import eos_tracking, ethernet, storm_control, urpf, xr_bundle
+    from . import (
+        dot1x,
+        eos_tracking,
+        ethernet,
+        port_security,
+        storm_control,
+        urpf,
+        xr_bundle,
+        xr_services,
+    )
 
     xr_bundle.validate_interfaces(device.get("interfaces", {}).get("interface", []))
     system = device.get("system", {}).get("config", {})
@@ -222,6 +231,10 @@ def validate(candidate):
     from . import profiles
 
     profiles.validate(device)
+    dot1x.validate(system, device.get("interfaces", {}).get("interface", []))
+    xr_services.validate_interfaces(
+        device.get("interfaces", {}).get("interface", []), device.get("xr-services", {})
+    )
     if "eos-chassis" in device:
         from . import eos_chassis
 
@@ -357,6 +370,7 @@ def validate(candidate):
         cfg = row["config"]
         validate_tags(cfg)
         urpf.validate(row["name"], cfg)
+        port_security.validate(row["name"], cfg)
         storm_control.validate(row["name"], cfg)
         if cfg.get("ios-ospf-lfa") == {}:
             raise ConfigError("Expected an explicit LFA interface role")
@@ -535,6 +549,19 @@ KEYS = {
     "bridge-domain": ("name",),
     "attachment-circuit": ("interface",),
     "threshold": ("kind",),
+    "bridge-rule": ("number",),
+    "filter-set": ("hook",),
+    "ethernet-service": ("interface",),
+    "table": ("name",),
+    "mac-entry": ("name",),
+    "mac-rule": ("position",),
+    "mac-binding": ("interface",),
+    "collector": ("id",),
+    "eos-collector": ("address",),
+    "sonic-collector": ("name",),
+    "sonic-session": ("port",),
+    "vyos-server": ("address",),
+    "pac-port": ("interface",),
     "storm-limit": ("interface", "traffic-type"),
     "targeted-neighbor": ("address",),
     "rip-process": ("id", "family", "vrf"),
@@ -660,6 +687,11 @@ def merge(candidate, running):
     def overlay(old, new, member=None):
         if member in {"redistribute-omp", "stub"} and isinstance(new, dict):
             return new
+        if (
+            member in {"ethernet", "urpf", "storm-control", "port-security", "xr-efp", "dot1x"}
+            and old != new
+        ):
+            raise ConfigError("Review replacement of interface controls separately")
         if member == "ospfv3" and old.get("profile") != new.get("profile"):
             raise ConfigError("Cannot merge different OSPFv3 interface profiles")
         if member in {"ospfv3-process", "eigrp-process"}:

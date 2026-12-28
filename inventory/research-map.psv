@@ -1657,3 +1657,10 @@ iosxe-sdwan-telemetry-cxp-visibility|Telemetry
 sonic-netberg-mac-acl-source-match|MAC ACLs
 sonic-netberg-mac-acl-destination-v6|MAC ACLs
 eos-tracking-object-line-protocol|Active probes
+iosxr-ethernet-services-ipv4-ethertype|MAC ACLs
+iosxr-ethernet-services-ingress|MAC ACLs
+ios-mab-global-and-access|802.1X and MAB
+iosxe-mab-global-and-access|802.1X and MAB
+iosxe-auth-mab-dot1x-order|802.1X and MAB
+nxos-dot1x-feature-multi-auth|802.1X and MAB
+eos-dot1x-authenticator-edge|802.1X and MAB

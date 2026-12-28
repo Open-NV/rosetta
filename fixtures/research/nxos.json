@@ -1601,5 +1601,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-104x/m_configuring_layer_3_interfaces_9x.pdf",
     "assumption": "Synthetic single-tag routed handoff for Nexus 9000 NX-OS 10.4(x). Cisco documents dot1Q encapsulation and IP addressing on routed subinterfaces. Verify SKU, port mode, and subinterface limits. The /31 is a point-to-point prefix.",
     "native": "interface Ethernet1/49\n description synthetic tagged WAN parent\n no switchport\n no shutdown\ninterface Ethernet1/49.410\n description synthetic VLAN 410 WAN handoff\n encapsulation dot1Q 410\n ip address 198.51.100.6/31\n no shutdown\n"
+  },
+  {
+    "id": "nxos-dot1x-feature-multi-auth",
+    "feature": "security-dot1x",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-8021x.html",
+    "assumption": "NX-OS 10.7 multi-auth with prior feature activation. Verify port eligibility, AAA settings and enforcement independently on the target Nexus model.",
+    "native": "feature dot1x\ndot1x system-auth-control\ninterface Ethernet1/10\n switchport mode access\n dot1x host-mode multi-auth\n dot1x pae authenticator\n dot1x port-control auto\n"
   }
 ]

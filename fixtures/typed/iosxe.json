@@ -3255,6 +3255,150 @@
     }
   },
   {
+    "id": "dot1x-system",
+    "native": "dot1x system-auth-control\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "dot1x-prefer-mab",
+    "native": "dot1x system-auth-control\ninterface GigabitEthernet1/0/4\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication order mab dot1x\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1/0/4",
+              "config": {
+                "name": "GigabitEthernet1/0/4",
+                "dot1x": {
+                  "profile": "iosxe",
+                  "port-control": "auto",
+                  "pae": "authenticator",
+                  "mab": true,
+                  "method-order": [
+                    "mab",
+                    "dot1x"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "dot1x-prefer-dot1x",
+    "native": "dot1x system-auth-control\ninterface GigabitEthernet1/0/4\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication order dot1x mab\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1/0/4",
+              "config": {
+                "name": "GigabitEthernet1/0/4",
+                "dot1x": {
+                  "profile": "iosxe",
+                  "port-control": "auto",
+                  "pae": "authenticator",
+                  "mab": true,
+                  "method-order": [
+                    "dot1x",
+                    "mab"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macacl-permit",
+    "native": "mac access-list extended EDGE\n permit any any\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "mac-acl": {
+          "profile": "iosxe",
+          "access-list": [
+            {
+              "name": "EDGE",
+              "mac-rule": [
+                {
+                  "position": 1,
+                  "action": "permit",
+                  "source": {
+                    "kind": "any"
+                  },
+                  "destination": {
+                    "kind": "any"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macacl-deny",
+    "native": "mac access-list extended EDGE\n deny any any\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "mac-acl": {
+          "profile": "iosxe",
+          "access-list": [
+            {
+              "name": "EDGE",
+              "mac-rule": [
+                {
+                  "position": 1,
+                  "action": "deny",
+                  "source": {
+                    "kind": "any"
+                  },
+                  "destination": {
+                    "kind": "any"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "rip-extranet-in",
     "native": "router rip\n version 2\n distribute-list prefix PARTNER-IN in GigabitEthernet1\n",
     "expected": {

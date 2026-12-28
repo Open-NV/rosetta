@@ -1822,6 +1822,230 @@
     }
   },
   {
+    "id": "macacl-input-source",
+    "native": "set firewall bridge input filter default-action accept\nset firewall bridge input filter rule 20 action drop\nset firewall bridge input filter rule 20 source mac-address 02:00:00:00:00:80\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "input",
+              "default-action": "accept",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "drop",
+                  "source-mac-address": "02:00:00:00:00:80",
+                  "command-order": [
+                    "action",
+                    "source-mac-address"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macacl-input-destination",
+    "native": "set firewall bridge input filter default-action accept\nset firewall bridge input filter rule 20 action drop\nset firewall bridge input filter rule 20 destination mac-address 02:00:00:00:00:80\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "input",
+              "default-action": "accept",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "drop",
+                  "destination-mac-address": "02:00:00:00:00:80",
+                  "command-order": [
+                    "action",
+                    "destination-mac-address"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macacl-output-source",
+    "native": "set firewall bridge output filter default-action accept\nset firewall bridge output filter rule 20 action drop\nset firewall bridge output filter rule 20 source mac-address 02:00:00:00:00:80\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "output",
+              "default-action": "accept",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "drop",
+                  "source-mac-address": "02:00:00:00:00:80",
+                  "command-order": [
+                    "action",
+                    "source-mac-address"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macacl-output-destination",
+    "native": "set firewall bridge output filter default-action accept\nset firewall bridge output filter rule 20 action drop\nset firewall bridge output filter rule 20 destination mac-address 02:00:00:00:00:80\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "output",
+              "default-action": "accept",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "drop",
+                  "destination-mac-address": "02:00:00:00:00:80",
+                  "command-order": [
+                    "action",
+                    "destination-mac-address"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macacl-forward-source",
+    "native": "set firewall bridge forward filter default-action accept\nset firewall bridge forward filter rule 20 action drop\nset firewall bridge forward filter rule 20 source mac-address 02:00:00:00:00:80\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "forward",
+              "default-action": "accept",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "drop",
+                  "source-mac-address": "02:00:00:00:00:80",
+                  "command-order": [
+                    "action",
+                    "source-mac-address"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macacl-forward-destination",
+    "native": "set firewall bridge forward filter default-action accept\nset firewall bridge forward filter rule 20 action drop\nset firewall bridge forward filter rule 20 destination mac-address 02:00:00:00:00:80\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "forward",
+              "default-action": "accept",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "drop",
+                  "destination-mac-address": "02:00:00:00:00:80",
+                  "command-order": [
+                    "action",
+                    "destination-mac-address"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macacl-prerouting-source",
+    "native": "set firewall bridge prerouting filter default-action accept\nset firewall bridge prerouting filter rule 20 action drop\nset firewall bridge prerouting filter rule 20 source mac-address 02:00:00:00:00:80\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "prerouting",
+              "default-action": "accept",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "drop",
+                  "source-mac-address": "02:00:00:00:00:80",
+                  "command-order": [
+                    "action",
+                    "source-mac-address"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macacl-prerouting-destination",
+    "native": "set firewall bridge prerouting filter default-action accept\nset firewall bridge prerouting filter rule 20 action drop\nset firewall bridge prerouting filter rule 20 destination mac-address 02:00:00:00:00:80\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "prerouting",
+              "default-action": "accept",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "drop",
+                  "destination-mac-address": "02:00:00:00:00:80",
+                  "command-order": [
+                    "action",
+                    "destination-mac-address"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "rip-timers-ipv4",
     "native": "set protocols rip timers timeout 205\nset protocols rip timers garbage-collection 135\n",
     "expected": {

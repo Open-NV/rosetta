@@ -140,8 +140,8 @@ def test_separate_from_sonic_config_db_and_linked_to_feature():
     ]
 
 
-def test_conflicting_db_examples_remain_inspection_only():
-    from opennv_rosetta import inspect
+def test_conflicting_db_examples_are_distinct_and_require_review():
+    from opennv_rosetta import check_device, inspect, translate
     from opennv_rosetta import parse as parse_device
 
     rows = json.loads((ROOT / "fixtures/research/sonic.json").read_text())
@@ -157,6 +157,9 @@ def test_conflicting_db_examples_remain_inspection_only():
             )
         )
         assert inspect("sonic", case["native"]).native() == case["native"]
-        with pytest.raises(ConfigError):
-            parse_device("sonic", case["native"])
+        device = parse_device("sonic", case["native"])
+        assert json.loads(translate("sonic", device)) == cfg
+        report = check_device("sonic", case["native"])
+        assert not report.passed_offline_checks
+        assert "sonic-pac-release-and-dialect-unverified" in report.candidate.issues
     assert variants == {("enable", "multi_auth"), ("true", "multi-auth")}

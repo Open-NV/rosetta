@@ -1123,7 +1123,7 @@
     "id": "iosxr-mac-acl-interface",
     "feature": "mac-acls",
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
-    "assumption": "Cisco 8000 Layer 2 Ethernet ACL filtering is platform/release-specific. This synthetic ACL is not attached to a live interface. Verify supported match/action grammar.",
+    "assumption": "Negative parser regression. The original generic MAC list spelling is absent from the Cisco 8000 guide. Use the separate ethernet-services case for this platform. No on-device rejection was observed.",
     "native": "mac access-list LAB-L2-FILTER\n permit host 0200.0000.0001 any\n deny any any"
   },
   {
@@ -1405,5 +1405,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-26xx/m-implement-point-to-point-layer-2-services.html",
     "assumption": "IOS XR ASR 9000 L2VPN point-to-point Ethernet service where a VLAN-matched EFP is attached to an xconnect and remote PE over MPLS pseudowire. Requires a supported line card, a reachable MPLS/LDP core and reciprocal remote configuration with matching pseudowire ID. 192.0.2.2 and ID 120 are lab documentation values.",
     "native": "interface TenGigE0/0/0/1.120 l2transport\n encapsulation dot1q 120\n rewrite ingress tag pop 1 symmetric\n no shutdown\n!\nl2vpn\n xconnect group LAB-ETHERNET\n  p2p SITE-A\n   interface TenGigE0/0/0/1.120\n   neighbor 192.0.2.2 pw-id 120\n"
+  },
+  {
+    "id": "iosxr-ethernet-services-ipv4-ethertype",
+    "feature": "mac-acls",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "Cisco 8000 Ethernet services ACL with IPv4 EtherType in hexadecimal. Verify platform, release, TCAM profile, implicit deny and packet counters.",
+    "native": "ethernet-services access-list LAB-EDGE\n 10 permit host 0200.0000.0010 host 0200.0000.0011 0800\n 90 deny any any"
+  },
+  {
+    "id": "iosxr-ethernet-services-ingress",
+    "feature": "mac-acls",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "Ethernet ACL with an ingress binding. Assumes an existing Layer 2 interface. Check l2transport configuration, supported line card and ACL resource allocation before testing.",
+    "native": "ethernet-services access-list LAB-EDGE\n 10 permit host 0200.0000.0010 host 0200.0000.0011\n 90 deny any any\ninterface HundredGigE0/0/0/17\n ethernet-services access-group LAB-EDGE ingress"
   }
 ]

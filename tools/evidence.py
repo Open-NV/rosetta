@@ -13,6 +13,10 @@ from opennv_rosetta import PLATFORMS
 BASE = Path(__file__).resolve().parents[1]
 
 VECTOR_FEATURE = {
+    "dot1x": "802.1X and MAB",
+    "macacl": "MAC ACLs",
+    "sflow": "sFlow",
+    "efp": "QinQ and EVC",
     "rip": "RIP and RIPng",
     "pim": "PIM",
     "listener": "IGMP and MLD",

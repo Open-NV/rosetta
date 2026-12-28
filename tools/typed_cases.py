@@ -208,6 +208,141 @@ def extension_vectors(platform, port, case):
             )
 
 
+def access_vectors(platform, port, case):
+    """Pin Ethernet service and admission semantics independently of production code."""
+    if platform == "iosxr":
+        for outer, inner in ((1, None), (120, None), (4094, 1), (1, 4094), (120, 120)):
+            name = port + ".888"
+            native = f"interface {name} l2transport\n encapsulation dot1q {outer}"
+            efp = {"match": "dot1q", "outer-id": outer}
+            if inner is not None:
+                native += f" second-dot1q {inner}"
+                efp["inner-id"] = inner
+            for pop in range(3 if inner else 2):
+                expected = dict(efp)
+                if pop:
+                    expected["pop"] = pop
+                yield case(
+                    f"efp-{outer}-{inner or 0}-{pop}",
+                    native + (f"\n rewrite ingress tag pop {pop} symmetric" if pop else ""),
+                    interfaces={
+                        "interface": [{"name": name, "config": {"name": name, "xr-efp": expected}}]
+                    },
+                )
+    if platform in {"ios", "iosxe", "iosxe_sdwan", "eos", "nxos"}:
+        system = {"profile": platform, "system-auth-control": True}
+        native = "dot1x system-auth-control"
+        if platform == "nxos":
+            system["feature-enabled"] = True
+            native = "feature dot1x\n" + native
+        yield case("dot1x-system", native, system={"config": {"dot1x": system}})
+    if platform in {"ios", "iosxe"}:
+        for first in ("mab", "dot1x"):
+            order = [first, "dot1x" if first == "mab" else "mab"]
+            name = "GigabitEthernet1/0/4"
+            auth = {
+                "profile": platform,
+                "port-control": "auto",
+                "pae": "authenticator",
+                "mab": True,
+                "method-order": order,
+            }
+            yield case(
+                "dot1x-prefer-" + first,
+                native
+                + f"\ninterface {name}\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication order "
+                + " ".join(order),
+                system={"config": {"dot1x": system}},
+                interfaces={"interface": [{"name": name, "config": {"name": name, "dot1x": auth}}]},
+            )
+    if platform in {"ios", "iosxe", "iosxr", "nxos", "eos"}:
+        header = {
+            "ios": "mac access-list extended",
+            "iosxe": "mac access-list extended",
+            "iosxr": "ethernet-services access-list",
+        }.get(platform, "mac access-list")
+        for action in ("permit", "deny"):
+            ace = {
+                "position": 1,
+                "action": action,
+                "source": {"kind": "any"},
+                "destination": {"kind": "any"},
+            }
+            sequence = ""
+            if platform not in {"ios", "iosxe"}:
+                sequence = "20 "
+                ace["sequence"] = 20
+            yield case(
+                "macacl-" + action,
+                f"{header} EDGE\n {sequence}{action} any any",
+                **{
+                    "mac-acl": {
+                        "profile": platform,
+                        "access-list": [{"name": "EDGE", "mac-rule": [ace]}],
+                    }
+                },
+            )
+    if platform == "vyos":
+        for hook in ("input", "output", "forward", "prerouting"):
+            for side in ("source", "destination"):
+                prefix = f"set firewall bridge {hook} filter"
+                field = side + "-mac-address"
+                mac = "02:00:00:00:00:80"
+                rule = {
+                    "number": 20,
+                    "action": "drop",
+                    field: mac,
+                    "command-order": ["action", field],
+                }
+                yield case(
+                    f"macacl-{hook}-{side}",
+                    f"{prefix} default-action accept\n{prefix} rule 20 action drop\n{prefix} rule 20 {side} mac-address {mac}",
+                    **{
+                        "vyos-bridge-filter": {
+                            "profile": "vyos",
+                            "filter-set": [
+                                {"hook": hook, "default-action": "accept", "bridge-rule": [rule]}
+                            ],
+                        }
+                    },
+                )
+    if platform == "sonic":
+        for interval in (0, 30, 300):
+            for direction in ("rx", "tx", "both"):
+                yield case(
+                    f"sflow-{direction}-{interval}",
+                    {
+                        "SFLOW": {
+                            "global": {
+                                "admin_state": "up",
+                                "polling_interval": str(interval),
+                                "sample_direction": direction,
+                            }
+                        }
+                    },
+                    sflow={
+                        "profile": "sonic",
+                        "sonic-global": {
+                            "admin-state": "up",
+                            "polling-interval": str(interval),
+                            "sample-direction": direction,
+                        },
+                    },
+                )
+    if platform == "eos":
+        for rate in (256, 1024, 4096):
+            yield case(
+                f"sflow-rate-{rate}",
+                f"sflow sample {rate}\nsflow polling-interval 60\nsflow run",
+                sflow={
+                    "profile": "eos",
+                    "enabled": True,
+                    "sample-rate": rate,
+                    "polling-interval": 60,
+                },
+            )
+
+
 def vectors(platform):
     port = PORTS[platform]
     xr = platform == "iosxr"
@@ -1845,6 +1980,7 @@ def vectors(platform):
                     routing={"ospfv2-process": [{"id": "33", "ios-lfa": settings}]},
                 )
 
+    yield from access_vectors(platform, port, case)
     yield from rip_vectors(platform, port, case)
     yield from extension_vectors(platform, port, case)
 

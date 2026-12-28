@@ -2079,6 +2079,367 @@
     }
   },
   {
+    "id": "efp-1-0-0",
+    "native": "interface GigabitEthernet0/0/0/0.888 l2transport\n encapsulation dot1q 1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/0/0/0.888",
+              "config": {
+                "name": "GigabitEthernet0/0/0/0.888",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "efp-1-0-1",
+    "native": "interface GigabitEthernet0/0/0/0.888 l2transport\n encapsulation dot1q 1\n rewrite ingress tag pop 1 symmetric\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/0/0/0.888",
+              "config": {
+                "name": "GigabitEthernet0/0/0/0.888",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 1,
+                  "pop": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "efp-120-0-0",
+    "native": "interface GigabitEthernet0/0/0/0.888 l2transport\n encapsulation dot1q 120\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/0/0/0.888",
+              "config": {
+                "name": "GigabitEthernet0/0/0/0.888",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 120
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "efp-120-0-1",
+    "native": "interface GigabitEthernet0/0/0/0.888 l2transport\n encapsulation dot1q 120\n rewrite ingress tag pop 1 symmetric\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/0/0/0.888",
+              "config": {
+                "name": "GigabitEthernet0/0/0/0.888",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 120,
+                  "pop": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "efp-4094-1-0",
+    "native": "interface GigabitEthernet0/0/0/0.888 l2transport\n encapsulation dot1q 4094 second-dot1q 1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/0/0/0.888",
+              "config": {
+                "name": "GigabitEthernet0/0/0/0.888",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 4094,
+                  "inner-id": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "efp-4094-1-1",
+    "native": "interface GigabitEthernet0/0/0/0.888 l2transport\n encapsulation dot1q 4094 second-dot1q 1\n rewrite ingress tag pop 1 symmetric\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/0/0/0.888",
+              "config": {
+                "name": "GigabitEthernet0/0/0/0.888",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 4094,
+                  "inner-id": 1,
+                  "pop": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "efp-4094-1-2",
+    "native": "interface GigabitEthernet0/0/0/0.888 l2transport\n encapsulation dot1q 4094 second-dot1q 1\n rewrite ingress tag pop 2 symmetric\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/0/0/0.888",
+              "config": {
+                "name": "GigabitEthernet0/0/0/0.888",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 4094,
+                  "inner-id": 1,
+                  "pop": 2
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "efp-1-4094-0",
+    "native": "interface GigabitEthernet0/0/0/0.888 l2transport\n encapsulation dot1q 1 second-dot1q 4094\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/0/0/0.888",
+              "config": {
+                "name": "GigabitEthernet0/0/0/0.888",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 1,
+                  "inner-id": 4094
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "efp-1-4094-1",
+    "native": "interface GigabitEthernet0/0/0/0.888 l2transport\n encapsulation dot1q 1 second-dot1q 4094\n rewrite ingress tag pop 1 symmetric\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/0/0/0.888",
+              "config": {
+                "name": "GigabitEthernet0/0/0/0.888",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 1,
+                  "inner-id": 4094,
+                  "pop": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "efp-1-4094-2",
+    "native": "interface GigabitEthernet0/0/0/0.888 l2transport\n encapsulation dot1q 1 second-dot1q 4094\n rewrite ingress tag pop 2 symmetric\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/0/0/0.888",
+              "config": {
+                "name": "GigabitEthernet0/0/0/0.888",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 1,
+                  "inner-id": 4094,
+                  "pop": 2
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "efp-120-120-0",
+    "native": "interface GigabitEthernet0/0/0/0.888 l2transport\n encapsulation dot1q 120 second-dot1q 120\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/0/0/0.888",
+              "config": {
+                "name": "GigabitEthernet0/0/0/0.888",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 120,
+                  "inner-id": 120
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "efp-120-120-1",
+    "native": "interface GigabitEthernet0/0/0/0.888 l2transport\n encapsulation dot1q 120 second-dot1q 120\n rewrite ingress tag pop 1 symmetric\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/0/0/0.888",
+              "config": {
+                "name": "GigabitEthernet0/0/0/0.888",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 120,
+                  "inner-id": 120,
+                  "pop": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "efp-120-120-2",
+    "native": "interface GigabitEthernet0/0/0/0.888 l2transport\n encapsulation dot1q 120 second-dot1q 120\n rewrite ingress tag pop 2 symmetric\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/0/0/0.888",
+              "config": {
+                "name": "GigabitEthernet0/0/0/0.888",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 120,
+                  "inner-id": 120,
+                  "pop": 2
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macacl-permit",
+    "native": "ethernet-services access-list EDGE\n 20 permit any any\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "mac-acl": {
+          "profile": "iosxr",
+          "access-list": [
+            {
+              "name": "EDGE",
+              "mac-rule": [
+                {
+                  "position": 1,
+                  "action": "permit",
+                  "source": {
+                    "kind": "any"
+                  },
+                  "destination": {
+                    "kind": "any"
+                  },
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macacl-deny",
+    "native": "ethernet-services access-list EDGE\n 20 deny any any\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "mac-acl": {
+          "profile": "iosxr",
+          "access-list": [
+            {
+              "name": "EDGE",
+              "mac-rule": [
+                {
+                  "position": 1,
+                  "action": "deny",
+                  "source": {
+                    "kind": "any"
+                  },
+                  "destination": {
+                    "kind": "any"
+                  },
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "console-timeout-5",
     "native": "line console\n exec-timeout 5 30\n",
     "expected": {

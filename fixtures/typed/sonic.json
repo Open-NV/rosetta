@@ -1840,6 +1840,150 @@
     }
   },
   {
+    "id": "sflow-rx-0",
+    "native": "{\n  \"SFLOW\": {\n    \"global\": {\n      \"admin_state\": \"up\",\n      \"polling_interval\": \"0\",\n      \"sample_direction\": \"rx\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sflow": {
+          "profile": "sonic",
+          "sonic-global": {
+            "admin-state": "up",
+            "polling-interval": "0",
+            "sample-direction": "rx"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "sflow-tx-0",
+    "native": "{\n  \"SFLOW\": {\n    \"global\": {\n      \"admin_state\": \"up\",\n      \"polling_interval\": \"0\",\n      \"sample_direction\": \"tx\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sflow": {
+          "profile": "sonic",
+          "sonic-global": {
+            "admin-state": "up",
+            "polling-interval": "0",
+            "sample-direction": "tx"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "sflow-both-0",
+    "native": "{\n  \"SFLOW\": {\n    \"global\": {\n      \"admin_state\": \"up\",\n      \"polling_interval\": \"0\",\n      \"sample_direction\": \"both\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sflow": {
+          "profile": "sonic",
+          "sonic-global": {
+            "admin-state": "up",
+            "polling-interval": "0",
+            "sample-direction": "both"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "sflow-rx-30",
+    "native": "{\n  \"SFLOW\": {\n    \"global\": {\n      \"admin_state\": \"up\",\n      \"polling_interval\": \"30\",\n      \"sample_direction\": \"rx\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sflow": {
+          "profile": "sonic",
+          "sonic-global": {
+            "admin-state": "up",
+            "polling-interval": "30",
+            "sample-direction": "rx"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "sflow-tx-30",
+    "native": "{\n  \"SFLOW\": {\n    \"global\": {\n      \"admin_state\": \"up\",\n      \"polling_interval\": \"30\",\n      \"sample_direction\": \"tx\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sflow": {
+          "profile": "sonic",
+          "sonic-global": {
+            "admin-state": "up",
+            "polling-interval": "30",
+            "sample-direction": "tx"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "sflow-both-30",
+    "native": "{\n  \"SFLOW\": {\n    \"global\": {\n      \"admin_state\": \"up\",\n      \"polling_interval\": \"30\",\n      \"sample_direction\": \"both\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sflow": {
+          "profile": "sonic",
+          "sonic-global": {
+            "admin-state": "up",
+            "polling-interval": "30",
+            "sample-direction": "both"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "sflow-rx-300",
+    "native": "{\n  \"SFLOW\": {\n    \"global\": {\n      \"admin_state\": \"up\",\n      \"polling_interval\": \"300\",\n      \"sample_direction\": \"rx\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sflow": {
+          "profile": "sonic",
+          "sonic-global": {
+            "admin-state": "up",
+            "polling-interval": "300",
+            "sample-direction": "rx"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "sflow-tx-300",
+    "native": "{\n  \"SFLOW\": {\n    \"global\": {\n      \"admin_state\": \"up\",\n      \"polling_interval\": \"300\",\n      \"sample_direction\": \"tx\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sflow": {
+          "profile": "sonic",
+          "sonic-global": {
+            "admin-state": "up",
+            "polling-interval": "300",
+            "sample-direction": "tx"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "sflow-both-300",
+    "native": "{\n  \"SFLOW\": {\n    \"global\": {\n      \"admin_state\": \"up\",\n      \"polling_interval\": \"300\",\n      \"sample_direction\": \"both\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sflow": {
+          "profile": "sonic",
+          "sonic-global": {
+            "admin-state": "up",
+            "polling-interval": "300",
+            "sample-direction": "both"
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "console-serial-9600-0",
     "native": "{\n  \"CONSOLE_PORT\": {\n    \"3\": {\n      \"baud_rate\": \"9600\",\n      \"flow_control\": \"0\"\n    }\n  }\n}\n",
     "expected": {
