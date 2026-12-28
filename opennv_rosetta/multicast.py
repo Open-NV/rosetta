@@ -7,6 +7,7 @@ from ipaddress import ip_address, ip_network
 
 from .model import ConfigError, ip, text_value
 from .policy import decimal
+from .sdwan import is_service_vpn
 
 IOS = {"ios", "iosxe"}
 EDGE = IOS | {"eos", "nxos"}
@@ -151,9 +152,8 @@ class Projection:
             ok = self.eos(path)
         elif platform in EDGE:
             ok = self.edge(path)
-        elif platform == "iosxe_sdwan" and path == ("ip igmp ssm-map query dns",):
-            put(self.instance(), "ssm-map-query-dns", True)
-            ok = True
+        elif platform == "iosxe_sdwan":
+            ok = self.managed(path)
         else:
             return False
         if ok and not self.pending:
@@ -165,6 +165,29 @@ class Projection:
     def section(self, path):
         self.pending = path
         return True
+
+    def managed(self, path):
+        """The managed service-VPN interface and routing command subset."""
+        line = path[-1]
+        if len(path) == 1:
+            if line == "ip igmp ssm-map query dns":
+                put(self.instance(), "ssm-map-query-dns", True)
+                return True
+            if match := re.fullmatch(r"ip multicast-routing vrf (\S+) distributed", line):
+                if not is_service_vpn(match[1]):
+                    raise ConfigError("Multicast requires a managed service VPN")
+                put(self.instance(match[1]), "routing", "distributed")
+                return True
+        if len(path) == 2 and (port := re.fullmatch(r"interface (\S+)", path[0])):
+            if line == "ip pim sparse-mode":
+                link = item(self.instance(), "multicast-link", interface=port[1])
+                put(link, "pim-mode", "sparse-mode")
+                return True
+            if match := re.fullmatch(r"ip igmp version ([23])", line):
+                link = item(self.instance(), "multicast-link", interface=port[1])
+                put(link, "version", int(match[1]))
+                return True
+        return False
 
     def edge(self, path):
         p = self.platform

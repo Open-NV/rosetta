@@ -39,7 +39,22 @@ def consume_vrf(platform, config, parents, line):
     ):
         add(config, platform, "vrf", match[1], match[2])
         return True
-    if platform not in {"iosxe", "iosxr", "nxos"}:
+    if platform not in {"iosxe", "iosxe_sdwan", "iosxr", "nxos"}:
+        return False
+    # The managed profile deliberately exposes only the documented IPv4 VRF
+    # route-target form. IOS XE SD-WAN's qualified IPv6 VRF command table does
+    # not list route-target under address-family ipv6. Let the shared parser
+    # own address-family entry/exit state.
+    if platform == "iosxe_sdwan":
+        if (
+            len(parents) == 2
+            and parents[1] == "address-family ipv4"
+            and (match := re.fullmatch(r"route-target (import|export) (\S+)", line))
+        ):
+            require("ipv4" in config.get("address-family", []))
+            config["iosxe-sdwan-vrf"] = True
+            add(config, platform, "ipv4", match[1], match[2])
+            return True
         return False
     if (
         len(parents) == 1
@@ -125,6 +140,8 @@ def validate_targets(config, *, bgp=False):
         require(families == set(config.get("address-family", [])))
     if platform == "iosxe":
         require(families <= set(config.get("address-family", [])))
+    if platform == "iosxe_sdwan":
+        require(families <= {"ipv4"} and families <= set(config.get("address-family", [])))
     if platform == "ios":
         require("address-family" not in config)
     if platform == "iosxr":

@@ -48,6 +48,11 @@ def instances(platform, rows):
     for row in rows:
         cfg = row["config"]
         name = row["name"]
+        if cfg.get("iosxe-sdwan-vrf"):
+            if platform != "iosxe_sdwan":
+                raise ConfigError("Managed IOS XE SD-WAN VRF cannot render in another profile")
+        elif platform == "iosxe_sdwan" and "route-distinguisher" in cfg:
+            raise ConfigError("IOS XE SD-WAN VRF requires managed profile identity")
         if platform == "vyos":
             if set(cfg) != {"name", "table"}:
                 raise ConfigError("VyOS requires a unique routing table ID for the VRF")
@@ -55,7 +60,7 @@ def instances(platform, rows):
         elif platform in HEADERS:
             lines.append(f"{HEADERS[platform]} {name}")
             if "route-distinguisher" in cfg:
-                if platform not in {"ios", "iosxe", "nxos"}:
+                if platform not in {"ios", "iosxe", "iosxe_sdwan", "nxos"}:
                     raise ConfigError("No route distinguisher mapping in this context")
                 lines.append(" rd " + cfg["route-distinguisher"])
             if "ios-mdt-default" in cfg:

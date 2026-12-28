@@ -104,3 +104,46 @@ def test_supplemental_cases_are_discoverable_with_independent_evidence_boundarie
     }
     assert frr == {"lab/sonic/rip/cases.json", "lab/sonic/rip/dual-stack-partner.cfg"}
     assert all((BASE / p).is_file() for p in manager | frr)
+
+
+def test_managed_feature_applicability_keeps_a_documented_scope():
+    with (BASE / "inventory/gaps.csv").open() as stream:
+        rows = {r["feature"]: r for r in csv.DictReader(stream) if r["platform"] == "iosxe_sdwan"}
+    with (BASE / "inventory/virtual-evidence.psv").open() as stream:
+        sources = dict(enumerate(csv.DictReader(stream, delimiter="|"), start=2))
+    limits = {
+        "RESTCONF": "P",
+        "Chassis and stacking": "H",
+        "MSDP and anycast RP": "C",
+        "VPN multicast": "C",
+        "MPLS forwarding": "C",
+        "NAT64 and NPTv6": "C",
+        "L3VPN": "C",
+    }
+    for title, plan in limits.items():
+        row = rows[title]
+        assert row["lab_plan"] == plan
+        entries = [sources[int(n)] for n in row["evidence_lines"].split()]
+        assert any(
+            e["platform"] == "iosxe_sdwan"
+            and title in e["feature"].split(",")
+            and e["scope"]
+            and e["evidence"] == "documented"
+            and e["source"].startswith("https://www.cisco.com/")
+            for e in entries
+        )
+        assert "deployment qualification" in row["open_checks"]
+
+
+def test_software_measurements_and_failed_trials_remain_visible_together():
+    with (BASE / "inventory/gaps.csv").open() as stream:
+        rows = {
+            (r["platform"], r["feature"]): r["local_observations"] for r in csv.DictReader(stream)
+        }
+    for feature in ("Firewall", "Marking and trust"):
+        assert "local-software-forwarding" in rows["vyos", feature]
+        assert "local-readback" in rows["vyos", feature]
+    for key in ("local-incomplete", "local-control-plane"):
+        assert key in rows["eos", "Policy attachment"]
+    for key in ("local-mismatch", "local-readback"):
+        assert key in rows["eos", "DHCPv6"]

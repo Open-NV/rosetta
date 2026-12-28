@@ -1857,11 +1857,235 @@
       }
     }
   },
+  "ios-dhcpv6-info-one-dns": {
+    "native_sha256": "e1818f0336f7d36886d75872fa4ad17c31662e021e6f133a41ab259632a75e37",
+    "statements": 4,
+    "syntax_sha256": "54950833fb0e7b64fe77e9c664b9158657006b20a778f8be5d1e0f1d230a43cb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "server-pool": [
+            {
+              "dns-server": [
+                "2001:db8:100::53"
+              ],
+              "interfaces": [
+                "GigabitEthernet0/0"
+              ],
+              "name": "LAB-INFO",
+              "profile": "ios"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0"
+              },
+              "name": "GigabitEthernet0/0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-dhcpv6-info-shared-pool-binding": {
+    "native_sha256": "5e90d4dd0af1c4a3b3702d7b9b78b1689dbece168109f38c6fcea6713a88c160",
+    "statements": 6,
+    "syntax_sha256": "b7542f83fb3e19028162111fadd9be6434ebd7541c3667db62fe4209c08a1a22",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "server-pool": [
+            {
+              "dns-server": [
+                "2001:db8:101::53"
+              ],
+              "interfaces": [
+                "GigabitEthernet0/0",
+                "GigabitEthernet0/1"
+              ],
+              "name": "LAB-INFO",
+              "profile": "ios"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0"
+              },
+              "name": "GigabitEthernet0/0"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-dhcpv6-info-two-dns-domain": {
+    "native_sha256": "9b46a79efd1a97b51b32b4966c3fff98699491e36efceb55ad46b9d4bc916350",
+    "statements": 6,
+    "syntax_sha256": "3cc961d88df713853bf9c53492e4d7b92972b6820f387818c36ad7b7e32cefc8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "server-pool": [
+            {
+              "dns-server": [
+                "2001:db8:100::53",
+                "2001:db8:100::54"
+              ],
+              "domain-name": "lab.example.invalid",
+              "interfaces": [
+                "GigabitEthernet0/0"
+              ],
+              "name": "LAB-INFO",
+              "profile": "ios"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0"
+              },
+              "name": "GigabitEthernet0/0"
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-dhcpv6-information-pool": {
     "native_sha256": "38920b788fc5762fdce228031f772994f3a20d751048630367150e950a5109a3",
     "statements": 5,
     "syntax_sha256": "55f29a168517d9c251003d310a89e9264b95e02850892555e481311ef0d9b153",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "server-pool": [
+            {
+              "dns-server": [
+                "2001:db8:100::53"
+              ],
+              "domain-name": "lab.example.invalid",
+              "interfaces": [
+                "GigabitEthernet0/0"
+              ],
+              "name": "LAB-DHCPV6-INFO",
+              "profile": "ios"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0"
+              },
+              "name": "GigabitEthernet0/0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-dhcpv6-prefix-default": {
+    "native_sha256": "c85a2e9dde01127242d57d36180e815524b0c31cdf12760b223dbba0a79edbff",
+    "statements": 3,
+    "syntax_sha256": "7e40444c062e0960f2e322ccee54f63b33149b4a6fd1d19f7fad5fa148215f9b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "server-pool": [
+            {
+              "address-prefix": [
+                {
+                  "prefix": "2001:db8:201::/64"
+                }
+              ],
+              "dns-server": [
+                "2001:db8:201::53"
+              ],
+              "mode": "stateful",
+              "name": "LAB-DEFAULT",
+              "profile": "ios"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-dhcpv6-prefix-infinite": {
+    "native_sha256": "b3ce196193f4f1b636a805353301182e7c4e6ff63b2958ddaedccc3b319c0e24",
+    "statements": 3,
+    "syntax_sha256": "19b916bf84bb4e31872a95fbfcebcafb332961916b68da635f47dfde5e230fff",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "server-pool": [
+            {
+              "address-prefix": [
+                {
+                  "infinite": true,
+                  "prefix": "2001:db8:201::/64"
+                }
+              ],
+              "dns-server": [
+                "2001:db8:201::53"
+              ],
+              "mode": "stateful",
+              "name": "LAB-INFINITE",
+              "profile": "ios"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-dhcpv6-prefix-multiple": {
+    "native_sha256": "bb783adeb965b225cff3c3cfd76e804dc6670b1ad6105c164e3cee48e5d42be9",
+    "statements": 5,
+    "syntax_sha256": "20a021abc8f777a257b6ee515c0d902cc586fc537887bb06df5ed84cb31fb019",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "server-pool": [
+            {
+              "address-prefix": [
+                {
+                  "prefix": "2001:db8:201::/64"
+                },
+                {
+                  "preferred-lifetime": 14400,
+                  "prefix": "2001:db8:202::/64",
+                  "valid-lifetime": 86400
+                },
+                {
+                  "infinite": true,
+                  "prefix": "2001:db8:203::/64"
+                }
+              ],
+              "dns-server": [
+                "2001:db8:201::53"
+              ],
+              "mode": "stateful",
+              "name": "LAB-MULTIPLE",
+              "profile": "ios"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-dmvpn-nhrp-mgre-base": {
     "native_sha256": "759ae662c48f24dfa348cd895eeeb40c95481c1af4b3cdd260ea91c43c000b87",

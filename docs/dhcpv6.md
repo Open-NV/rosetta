@@ -1,8 +1,33 @@
-# Typed DHCPv6 relay subset
+# DHCPv6 relay and server pools
 
-The model preserves selected relay configuration on all eight profiles.
-The cases are offline fragments. DHCPv6 server pools, client configuration,
-prefix delegation and relay packet delivery remain separate checks.
+The model preserves selected relay configuration on all eight profiles, plus
+documented server pool forms on classic IOS, autonomous IOS XE, and EOS. The [cEOSarm trial](../lab/eos/campaign-dhcpv6.md) checks DNS option readback.
+Client behavior, RA signaling, lease delivery and address allocation require separate tests.
+
+## Server pools
+
+Classic IOS stateless information pools retain DNS server and domain options
+and their `ipv6 dhcp server` interface bindings. Classic IOS and autonomous IOS XE can retain
+several stateful address prefixes in one pool, preserving the difference
+between default lifetimes, explicit infinite lifetimes and separate valid
+and preferred values. The latter may not exceed the valid interval. Autonomous IOS XE also models local prefix delegation. Each delegating pool
+refers to a named local aggregate and an explicit delegated length.
+The three examples allocate /48, /56 and /64 prefixes. The model checks
+that the delegated length is longer than the aggregate prefix, that named
+pools resolve and that local ranges do not overlap. Allocation, renewal
+and routing of a delegated prefix require a live client.
+
+EOS stores an
+IPv6 subnet and up to two per-subnet DNS servers. Its interface-to-subnet
+matching remains dependent on the configured interface addresses. Pair IOS
+stateless pools with appropriate RA flags, and verify stateful RA behavior on
+the target release.
+
+An EOS server uses `dns server ipv6` at the global level and `dns server`
+under an IPv6 subnet. The first trial preserved a failed attempt to put the
+family keyword under a subnet. The second matched both levels. The parser
+rejects the failed spelling. A combined offline example merges IPv4 and IPv6
+subnets into one server section and preserves a separate relay interface.
 
 ## Client and server context
 
@@ -33,5 +58,9 @@ Validation rejects IPv4 addresses, duplicate destinations, unknown fields, unsup
 - [Cisco IOS XE 17 DHCPv6 relay agent](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_ip6-dhcp-rel-agent-xe-2.html)
 - [Cisco NX-OS 10.7 DHCPv6 relay](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html)
 - [Arista EOS DHCP overview](https://www.arista.com/en/um-eos/eos-dhcp-overview)
+- [Cisco IOS XE 17 stateless DHCPv6](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_ip6-dhcp-stateless-xe.html)
+- [Cisco IOS XE 17 DHCPv6 broadband prefix pool example](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_dhcpv6-bb.html)
 - [VyOS rolling DHCP relay](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html)
 - [Pinned SONiC DHCPv6 relay YANG](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcpv6-relay.yang)
+
+- [Cisco IOS IPv6 Command Reference, address prefix](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book.pdf#page=39) documents multiple per-pool prefixes and each lifetime form.

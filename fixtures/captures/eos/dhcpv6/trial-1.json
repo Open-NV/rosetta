@@ -1,0 +1,132 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-dhcpv6-server-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "dhcpv6-subnet-dns-set",
+      "expected_readback": [
+        "dhcp server",
+        "   subnet 2001:db8:100::/64",
+        "      dns server ipv6 2001:db8:100::53 2001:db8:100::54"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "dhcp server",
+          "mode": "dhcp-server",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "subnet 2001:db8:100::/64",
+          "mode": "dhcp-ipv6",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "dns server ipv6 2001:db8:100::53 2001:db8:100::54",
+          "mode": "dhcp-ipv6",
+          "status": "unexpected_prompt",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "unexpected_prompt",
+      "readback": [
+        "dhcp server",
+        "   subnet 2001:db8:100::/64"
+      ],
+      "missing": [
+        "      dns server ipv6 2001:db8:100::53 2001:db8:100::54"
+      ],
+      "failed_command_index": 3,
+      "failed_command": "dns server ipv6 2001:db8:100::53 2001:db8:100::54",
+      "failure_category": "unexpected_prompt",
+      "status": "prompt_mismatch"
+    },
+    {
+      "id": "dhcpv6-subnet-dns-remove-one",
+      "expected_readback": [
+        "dhcp server",
+        "   subnet 2001:db8:100::/64",
+        "      dns server ipv6 2001:db8:100::54"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "dhcp server",
+          "mode": "dhcp-server",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "subnet 2001:db8:100::/64",
+          "mode": "dhcp-ipv6",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "dns server ipv6 2001:db8:100::53 2001:db8:100::54",
+          "mode": "dhcp-ipv6",
+          "status": "unexpected_prompt",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "no dns server ipv6 2001:db8:100::53",
+          "mode": "dhcp-ipv6",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "unexpected_prompt",
+      "readback": [
+        "dhcp server",
+        "   subnet 2001:db8:100::/64"
+      ],
+      "missing": [
+        "      dns server ipv6 2001:db8:100::54"
+      ],
+      "failed_command_index": 3,
+      "failed_command": "dns server ipv6 2001:db8:100::53 2001:db8:100::54",
+      "failure_category": "unexpected_prompt",
+      "status": "prompt_mismatch"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-28T09:41:13.776827+00:00"
+}

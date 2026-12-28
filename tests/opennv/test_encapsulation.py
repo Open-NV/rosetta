@@ -76,3 +76,61 @@ def test_vyos_vif_multi_command_and_conflicting_tag():
     cfg["dot1q"]["outer-id"] = 121
     with pytest.raises(ConfigError):
         translate("vyos", model)
+
+
+@pytest.mark.parametrize(
+    "encap",
+    ["dot1q 111 second-dot1q 12", "dot1ad 111 second-dot1q 99", "dot1q 111 second-dot1q 70-100"],
+)
+@pytest.mark.parametrize("parent", ["Bundle-Ether20", "TenGigE0/0/0/3"])
+def test_xr_routed_pair_roundtrip_is_profile_bound(encap, parent):
+    from opennv_rosetta import check_device
+
+    fragment = f"interface {parent}.400\n encapsulation {encap}\n ipv4 address 192.0.2.1/30\n"
+    model = parse("iosxr", fragment)
+    assert first_interface(model)["dot1q"]["xr-outer-tag"] == encap.split()[0]
+    assert parse("iosxr", translate("iosxr", model)) == model
+    assert (
+        "xr-routed-qinq-platform-and-tag-review-required"
+        in check_device("iosxr", fragment).candidate.issues
+    )
+    for other in ("iosxe", "ios", "iosxe_sdwan", "nxos", "eos", "sonic", "vyos"):
+        with pytest.raises(ConfigError):
+            translate(other, model)
+
+
+@pytest.mark.parametrize(
+    "encap",
+    [
+        "dot1q 111 second-dot1q 70-70",
+        "dot1q 111 second-dot1q 88-70",
+        "dot1q 111 second-dot1q 88-4095",
+        "dot1q 111 second-dot1q 0",
+        "dot1ad 111 second-dot1q 1-10",
+        "dot1q 111 second-dot1q 99\n vrf OTHER",
+    ],
+)
+def test_xr_routed_pair_rejects_invalid_or_unmodeled_forms(encap):
+    with pytest.raises(ConfigError):
+        parse("iosxr", "interface TenGigE0/0/0/1.7\n encapsulation " + encap + "\n")
+
+
+@pytest.mark.parametrize(
+    "duplicate",
+    [
+        "dot1q 100",
+        "dot1q 100 second-dot1q 200",
+        "dot1q 100 second-dot1q 220-225",
+        "dot1q 100 second-dot1q 300-350",
+    ],
+)
+def test_xr_reject_ambiguous_double_tag_services(duplicate):
+    one = "interface TenGigE0/0/0/1.1\n encapsulation dot1q 100 second-dot1q 200-300\n"
+    with pytest.raises(ConfigError):
+        parse("iosxr", one + "interface TenGigE0/0/0/1.2\n encapsulation " + duplicate + "\n")
+    for permitted in [
+        "dot1q 100 second-dot1q 199",
+        "dot1q 100 second-dot1q 301",
+        "dot1ad 100 second-dot1q 250",
+    ]:
+        parse("iosxr", one + "interface TenGigE0/0/0/1.2\n encapsulation " + permitted + "\n")

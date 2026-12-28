@@ -1385,11 +1385,148 @@
       }
     }
   },
+  "eos-dhcpv6-global-single-dns": {
+    "native_sha256": "60e709c9b1947c2386538fdf466a0c85c2592a7c9210dba6bee3b1f4e9184337",
+    "statements": 2,
+    "syntax_sha256": "32bfb93e1a7ef1705d6d84d33927309cf78e6f943311646dcca7fdb76cad2a64",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "eos-global-dns-server": [
+            "2001:db8:120::50"
+          ]
+        }
+      }
+    }
+  },
+  "eos-dhcpv6-global-two-dns": {
+    "native_sha256": "b27525bb0bf772b01781d00adbb1b8fd4aae8da7b0fc35c653f5bf4f550986b7",
+    "statements": 2,
+    "syntax_sha256": "b30cfaff065c0e4f16522c875438ffdd4acf8e83bb783715ab3e0da95c9b607f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "eos-global-dns-server": [
+            "2001:db8:120::53",
+            "2001:db8:120::54"
+          ]
+        }
+      }
+    }
+  },
+  "eos-dhcpv6-mixed-v4-v6-subnets": {
+    "native_sha256": "0f114d4c7523dee0f649811e8fbaeeb2b99a6872e81d485f1b1c963d717894d4",
+    "statements": 11,
+    "syntax_sha256": "219cfe2c0c5c7441f961152a4b1470a9bee58c7f8752a22a1f253db683539d86",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-scopes": {
+          "global": {
+            "dns-server": [
+              "192.0.2.53"
+            ]
+          },
+          "profile": "eos",
+          "subnet": [
+            {
+              "prefix": "192.0.2.0/24",
+              "range": [
+                {
+                  "start": "192.0.2.100",
+                  "stop": "192.0.2.160"
+                }
+              ]
+            }
+          ]
+        },
+        "dhcpv6": {
+          "eos-global-dns-server": [
+            "2001:db8:122::53"
+          ],
+          "relay": [
+            {
+              "interface": "Ethernet1",
+              "profile": "eos",
+              "servers": [
+                "2001:db8:50::53"
+              ]
+            }
+          ],
+          "server-pool": [
+            {
+              "dns-server": [
+                "2001:db8:100::53"
+              ],
+              "mode": "subnet",
+              "name": "2001:db8:100::/64",
+              "profile": "eos"
+            },
+            {
+              "dns-server": [
+                "2001:db8:200::53",
+                "2001:db8:200::54"
+              ],
+              "mode": "subnet",
+              "name": "2001:db8:200::/64",
+              "profile": "eos"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-dhcpv6-subnet-dns": {
-    "native_sha256": "1c604b628eb84d7e83297b2239d33cbb6eadfaf288bd48c5b0cee826732b3255",
+    "native_sha256": "9eb65e2855769ee486584c1e8dc5e0c66113fd790a9628969a55e90773f84ee9",
     "statements": 3,
-    "syntax_sha256": "7f93910a08609300e79a990628be4ee4faa8af65bfe2082dbceb842080c43d74",
-    "typed": null
+    "syntax_sha256": "6db52bfeaef443ee5847cefbd205b7f355446fcc6b88f762d39bc341b61d8668",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "server-pool": [
+            {
+              "dns-server": [
+                "2001:db8:100::53"
+              ],
+              "mode": "subnet",
+              "name": "2001:db8:100::/64",
+              "profile": "eos"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-dhcpv6-subnet-two-dns": {
+    "native_sha256": "27282ec24693e9a8a03c0d1034635526e271d4cb891d7b476734a9567deb2fbc",
+    "statements": 3,
+    "syntax_sha256": "3f8ceed95b8bb0a55118d0e0e00b6288c64e1865003eccb266cd174aa1182e0d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "server-pool": [
+            {
+              "dns-server": [
+                "2001:db8:101::53",
+                "2001:db8:101::54"
+              ],
+              "mode": "subnet",
+              "name": "2001:db8:101::/64",
+              "profile": "eos"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-dns-proxy-disable": {
     "native_sha256": "9f8e96595d80ca24d976045f273833c117c99e2d8f3a3162dd1b29753c03a1e3",

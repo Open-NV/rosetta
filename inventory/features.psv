@@ -21,7 +21,7 @@ System|Event automation|Applet, scheduler, event trigger, on-box script and rest
 System|Zero-touch provisioning|DHCP options, identity, bootstrap, template assignment, image drift|P|P|C|P|P|P|P|P
 System|Licensing|Entitlements, evaluation tags, feature gates and offline registration|P|P|C|P|P|P|P|-
 API|NETCONF|Capabilities, candidate, edit-config, locks, error handling and rollback|P|T|C|V|V|V|P|?
-API|RESTCONF|Data paths, media types, PATCH, DELETE and errors|?|T|?|V|P|V|P|-
+API|RESTCONF|Data paths, media types, PATCH, DELETE and errors|?|T|P|V|P|V|P|-
 API|gNMI and OpenConfig|Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE|?|V|?|V|V|V|V|?
 API|Vendor APIs|NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework|-|P|C|V|V|V|V|V
 API|Telemetry|Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals|?|V|C|V|V|V|V|P
@@ -44,7 +44,7 @@ Interfaces|NIC offload|Checksum, segmentation, merging, switchdev, driver capabi
 Interfaces|Hardware flow offload|Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback|?|?|?|?|?|?|?|H
 Interfaces|Breakout and lanes|Profile selection, child interfaces, naming, reload and dependency order|?|H|H|H|H|H|H|?
 Interfaces|PoE|Inline power, class, policing, negotiation and fault recovery|H|H|H|H|?|H|?|-
-Interfaces|Chassis and stacking|Stack member IDs, priorities, virtual chassis, VDC and module provisioning|H|H|?|H|H|H|H|-
+Interfaces|Chassis and stacking|Stack member IDs, priorities, virtual chassis, VDC and module provisioning|H|H|H|H|H|H|H|-
 Interfaces|Link detection|Carrier delay, debounce, dampening, UDLD, errdisable and recovery|P|P|?|P|P|P|P|P
 Interfaces|Loopback|Numbered, host routes, secondary addresses, VRF, source use|V|V|C|T|V|V|V|V
 Interfaces|Ethernet WAN|Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection|V|V|C|P|P|V|P|V
@@ -89,7 +89,7 @@ IP|FHRP VRRP|v2/v3, VRID, owner, sync group, authentication and preemption|P|V|C
 IP|FHRP GLBP|Weighting, forwarder preempt, load balancing, timers and tracking|P|P|?|P|?|?|-|-
 IP|Anycast gateway|VARP, distributed gateway, virtual MAC, local route and peer synchronization|?|P|?|V|V|V|P|P
 IP|NAT44|Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload|T|T|C|P|P|P|P|V
-IP|NAT64 and NPTv6|Stateful/stateless translation, prefix, DNS64 and route interactions|P|P|?|?|P|?|?|V
+IP|NAT64 and NPTv6|Stateful/stateless translation, prefix, DNS64 and route interactions|P|P|C|?|P|?|?|V
 IP|Carrier-grade NAT|Port blocks, deterministic mappings, HA, session logging and scale|?|H|?|?|H|?|?|P
 IP|Reverse path validation|Strict/loose, default exception, VRF and asymmetric path tests|V|V|C|P|V|P|P|V
 IP|ICMP and path discovery|Redirects, unreachables, rate limits, fragmentation and PMTUD|V|V|C|V|V|V|V|V
@@ -129,14 +129,14 @@ BGP|Link state|BGP-LS, topology export, traffic engineering attributes and polic
 Multicast|IGMP and MLD|Version, source filters, joins, querier, timers, last member and groups|V|V|C|V|V|V|P|V
 Multicast|Snooping|VLAN overrides, static router ports, fast leave, querier and flooding|P|P|?|P|P|P|P|P
 Multicast|PIM|Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF|V|V|C|V|V|V|P|V
-Multicast|MSDP and anycast RP|Peers, mesh groups, SA filtering, RP fallback and source address|V|V|?|V|V|V|?|?
-Multicast|VPN multicast|MDT, mVPN, ingress replication, P-tunnels and selective forwarding|P|P|?|P|P|P|?|N
-Transport|MPLS forwarding|Label range, MTU, TTL, explicit/implicit null and forwarding state|V|P|?|P|V|P|P|V
+Multicast|MSDP and anycast RP|Peers, mesh groups, SA filtering, RP fallback and source address|V|V|C|V|V|V|?|?
+Multicast|VPN multicast|MDT, mVPN, ingress replication, P-tunnels and selective forwarding|P|P|C|P|P|P|?|N
+Transport|MPLS forwarding|Label range, MTU, TTL, explicit/implicit null and forwarding state|V|P|C|P|V|P|P|V
 Transport|LDP|Router ID, discovery, sessions, targeted peers, sync, label policy and timers|V|V|?|P|V|V|?|V
 Transport|RSVP-TE|Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities|V|P|?|H|V|P|?|N
 Transport|L2VPN|xconnect, pseudowire class, control word, redundancy and VPWS|V|P|C|P|T|P|?|N
 Transport|VPLS|VFI, autodiscovery, split horizon, mesh and bridge-domain signaling|X|P|?|H|V|P|?|?
-Transport|L3VPN|VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export|V|V|?|P|T|V|P|P
+Transport|L3VPN|VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export|V|V|C|P|T|V|P|P
 Transport|SR-MPLS|SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD|?|P|?|P|V|V|P|V
 Transport|SRv6|Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU|?|P|?|P|V|V|P|V
 Transport|SR policy and PCEP|Color, binding SID, preference, segment lists, dynamic path and failover|?|P|?|P|V|V|?|P

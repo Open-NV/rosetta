@@ -1,0 +1,26 @@
+address-family ipv6
+description LAB-ROSETTA-BGP-IPV6-PEER-LINK
+hostname ROSETTA-EOS-BGP-IPV6
+interface Ethernet1
+ip routing
+ipv6 address 2001:db8:1::1/64
+ipv6 prefix-list LAB-V6-IN
+ipv6 prefix-list LAB-V6-OUT
+ipv6 route 2001:db8:210::/64 Null0
+ipv6 route 2001:db8:211::/64 Null0
+ipv6 unicast-routing
+match ipv6 address prefix-list LAB-V6-IN
+match ipv6 address prefix-list LAB-V6-OUT
+neighbor 2001:db8:1::2 activate
+neighbor 2001:db8:1::2 remote-as 64513
+neighbor 2001:db8:1::2 route-map LAB-V6-IN in
+neighbor 2001:db8:1::2 route-map LAB-V6-OUT out
+network 2001:db8:210::/64
+network 2001:db8:211::/64
+no switchport
+route-map LAB-V6-IN permit 10
+route-map LAB-V6-OUT permit 10
+router bgp 64512
+router-id 192.0.2.101
+seq 10 permit 2001:db8:110::/64
+seq 10 permit 2001:db8:210::/64

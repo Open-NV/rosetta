@@ -16,6 +16,16 @@ PHYSICAL = re.compile(
 def cli(platform, line):
     if platform == "iosxr" and (match := re.fullmatch(r"dot1q vlan ([0-9]{1,4})", line)):
         return {"outer-id": int(match[1]), "xr-legacy": True}
+    if platform == "iosxr" and (
+        pair := re.fullmatch(
+            r"encapsulation (dot1q|dot1ad) ([1-9][0-9]{0,3}) second-dot1q ([1-9][0-9]{0,3})(?:-([1-9][0-9]{0,3}))?",
+            line,
+        )
+    ):
+        result = {"xr-outer-tag": pair[1], "outer-id": int(pair[2]), "inner-id": int(pair[3])}
+        if pair[4]:
+            result["xr-inner-end"] = int(pair[4])
+        return result
     if platform == "eos":
         match = re.fullmatch(r"encapsulation dot1[qQ] vlan ([0-9]{1,4})", line)
         return {"outer-id": int(match[1])} if match else None
@@ -48,6 +58,22 @@ def validate(cfg):
         raise ConfigError("Omit inactive subinterface options")
     if len(tags.keys() & {"native", "xr-legacy", "inner-id"}) > 1:
         raise ConfigError("Conflicting subinterface encapsulation options")
+    if "xr-outer-tag" in tags or "xr-inner-end" in tags:
+        from .xr_services import PORT
+
+        if (
+            not PORT.fullmatch(cfg["name"])
+            or "vrf" in cfg
+            or "inner-id" not in tags
+            or "xr-outer-tag" not in tags
+        ):
+            raise ConfigError(
+                "XR routed QinQ needs a default VRF Ethernet subinterface and two tags"
+            )
+        if "xr-inner-end" in tags and (
+            tags["xr-outer-tag"] != "dot1q" or tags["xr-inner-end"] <= tags["inner-id"]
+        ):
+            raise ConfigError("Invalid XR routed QinQ inner range")
     if cfg.keys() & {
         "routed",
         "mode",
@@ -73,6 +99,13 @@ def render(platform, cfg):
         return f" dot1q vlan {outer}"
     if "native" in tags and platform not in {"ios", "iosxe"}:
         raise ConfigError("No native subinterface mapping for this target")
+    if "xr-outer-tag" in tags:
+        if platform != "iosxr":
+            raise ConfigError("Routed XR QinQ requires an XR target")
+        suffix = f"-{tags['xr-inner-end']}" if "xr-inner-end" in tags else ""
+        return (
+            f" encapsulation {tags['xr-outer-tag']} {outer} second-dot1q {tags['inner-id']}{suffix}"
+        )
     if "inner-id" in tags and platform != "iosxe":
         raise ConfigError("No single inner tag mapping for this target")
     if platform == "eos":

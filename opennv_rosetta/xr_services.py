@@ -73,6 +73,53 @@ def validate_cfm(rows, oam):
     require(physical == local)
 
 
+def validate_routed_pairs(device):
+    """Check XR Layer 3 double-tag classifiers against other routed and L2 services."""
+    from bisect import bisect_left
+
+    entries = device.get("interfaces", {}).get("interface", [])
+    routed = {r["name"] for r in entries if "xr-outer-tag" in r["config"].get("dot1q", {})}
+    if not routed:
+        return
+    require(
+        not routed.intersection(
+            link["name"] for link in device.get("mpls", {}).get("interface", [])
+        )
+    )
+    inner_ranges = {}
+    outer_tags = {}
+    outer_ranges = []
+    for row in entries:
+        name, cfg = row["name"], row["config"]
+        parent = name.rsplit(".", 1)[0]
+        tags = cfg.get("dot1q", cfg.get("xr-efp", {}))
+        if "outer-id" not in tags:
+            continue
+        protocol = tags.get("xr-outer-tag", "dot1q")
+        start = tags["outer-id"]
+        if "inner-id" in tags:
+            inner = tags["inner-id"]
+            inner_ranges.setdefault((parent, protocol, start), []).append(
+                (inner, tags.get("xr-inner-end", inner))
+            )
+            if name in routed:
+                outer_tags.setdefault((parent, protocol), set()).add(start)
+        else:
+            outer_ranges.append((parent, protocol, start, tags.get("outer-end", start)))
+    for (parent, protocol, outer), spans in inner_ranges.items():
+        if outer not in outer_tags.get((parent, protocol), ()):
+            continue
+        last = 0
+        for start, stop in sorted(spans):
+            require(start > last)
+            last = stop
+    ordered = {key: sorted(tags) for key, tags in outer_tags.items()}
+    for parent, protocol, start, stop in outer_ranges:
+        group = ordered.get((parent, protocol), ())
+        i = bisect_left(group, start)
+        require(i == len(group) or group[i] > stop)
+
+
 def validate_interfaces(rows, services):
     efps = set()
     matches = {}

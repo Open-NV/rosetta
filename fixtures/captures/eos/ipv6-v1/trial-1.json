@@ -1,0 +1,11 @@
+{
+  "image": "cEOSarm-lab 4.35.8M",
+  "trial": 1,
+  "status": "incomplete",
+  "stage": "peer-namespace",
+  "configuration_subset_matched": true,
+  "peer_exchange_verified": false,
+  "candidate_shared_with_trial_2": "candidate.txt",
+  "matched_lines_shared_with_trial_2": "verified-lines.txt",
+  "reason": "The peer endpoint failed the address and link readiness check. No BGP worker was started."
+}

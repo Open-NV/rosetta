@@ -31,6 +31,7 @@ from . import (
     isis,
     l2_protection,
     local_access,
+    managed_nat,
     managed_switching,
     management,
     nat44,
@@ -145,6 +146,7 @@ class Projection:
     access: local_access.Access = field(default_factory=local_access.Access)
     aaa: aaa_servers.AAAConfig | None = None
     translations: nat44.Parser = field(default_factory=nat44.Parser)
+    managed_nat_state: dict = field(default_factory=dict)
     bfd_config: bfd.BFD = field(default_factory=bfd.BFD)
     templates: bgp_templates.Templates = field(default_factory=bgp_templates.Templates)
     fdb_config: static_fdb.Projection = field(init=False)
@@ -382,6 +384,8 @@ class Projection:
             device["l2-protection"] = protection
         if bfd_data := self.bfd_config.data():
             device.setdefault("routing", {})["bfd"] = bfd_data
+        if self.managed_nat_state:
+            device[managed_nat.KEY] = self.managed_nat_state
         if self.translations.data:
             device["nat44"] = {"profile": self.platform, **self.translations.data}
         if self.nvgre:
@@ -553,6 +557,8 @@ class Projection:
             return True
         if not s.parents and managed_switching.global_command(os, line, self.system):
             return True
+        if not s.parents and managed_nat.global_command(os, line, self.managed_nat_state):
+            return True
         if ethernet.global_command(os, s, self.system):
             return True
         if self.fdb_config.cli(s):
@@ -723,7 +729,11 @@ class Projection:
             ):
                 self.vrf_route(name, m[1], m[2], 4, profile="nxos")
                 return True
-            if os in {"ios", "iosxe", "nxos"} and (m := re.fullmatch(r"rd (\S+)", line)):
+            if os in {"ios", "iosxe", "iosxe_sdwan", "nxos"} and (
+                m := re.fullmatch(r"rd (\S+)", line)
+            ):
+                if os == "iosxe_sdwan":
+                    cfg["iosxe-sdwan-vrf"] = True
                 assign(cfg, "route-distinguisher", m[1])
                 return True
             if os == "ios" and (m := re.fullmatch(r"mdt default (\S+)", line)):
@@ -755,6 +765,8 @@ class Projection:
             if port_security.consume(os, interface_name, line, cfg):
                 return True
             if managed_switching.port_command(os, line, cfg):
+                return True
+            if managed_nat.interface_command(os, line, cfg):
                 return True
             if storm_control.consume(os, interface_name, line, cfg):
                 return True

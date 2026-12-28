@@ -9,6 +9,7 @@ from typing import Any
 
 from .model import ROOT, ConfigError
 from .model import validate as validate_model
+from .sdwan import is_service_vpn
 
 
 @dataclass(frozen=True, order=True)
@@ -97,6 +98,13 @@ def check_references(
                 index,
                 sub["source-interface"].casefold() in cli_interfaces,
             )
+    managed_nat = device.get("iosxe-sdwan-nat", {})
+    for index, row in enumerate(managed_nat.get("nat64-mapping", []), 1):
+        ref("managed-nat64-vrf", index, row["vrf"] in vrfs)
+    for index, row in enumerate(managed_nat.get("nat66-prefix", []), 1):
+        ref("managed-nat66-vrf", index, row["vrf"] in vrfs)
+    for index, row in enumerate(managed_nat.get("nat66-route", []), 1):
+        ref("managed-nat66-route-vrf", index, row["vrf"] in vrfs)
     settings = device.get("system", {}).get("config", {})
     firsthop = device.get("ipv6-first-hop-security", {})
     firsthop_policies = {row["name"] for row in firsthop.get("ra-policy", [])}
@@ -230,6 +238,8 @@ def check_references(
         (row["platform"], row["family"], row["name"]): row
         for row in device.get("access-lists", {}).get("cli-acl", [])
     }
+    for index, row in enumerate(managed_nat.get("nat64-mapping", []), 1):
+        ref("managed-nat64-ipv6-list", index, ("iosxe_sdwan", "ipv6", row["list"]) in acl_rows)
     nxos_features = set(device.get("system", {}).get("config", {}).get("nxos-feature", []))
 
     system = device.get("system", {}).get("config", {})
@@ -341,6 +351,15 @@ def check_references(
             ref("route-policy-prefix-set", index, row["prefix-set-ref"] in prefix_sets)
 
     bgp = routing.get("bgp", {})
+    for index, neighbor in enumerate(device.get("vyos-bgp-policy", {}).get("neighbor", []), 1):
+        for binding in neighbor.get("vyos-af-policy", []):
+            family = "ipv4" if binding["family"] == "ipv4-unicast" else "ipv6"
+            definitions = (
+                route_maps
+                if binding["kind"] == "route-map"
+                else {name for defined_family, name in prefix_lists if defined_family == family}
+            )
+            ref("vyos-bgp-" + binding["kind"], index, binding["name"] in definitions)
     for key in ("ospfv2-process", "isis-process"):
         for index, process in enumerate(routing.get(key, []), 1):
             for position, row in enumerate(process.get("nxos-ospf-area-filter", []), 1):
@@ -379,6 +398,10 @@ def check_references(
         if "update-source" in config:
             ref("bgp-template-source-interface", index, config["update-source"] in interface_names)
     neighbors = {peer["address"] for peer in bgp.get("neighbor", [])}
+    for index, neighbor in enumerate(
+        device.get("vyos-bgp-policy", {}).get("neighbor", []), start=1
+    ):
+        ref("vyos-bgp-policy-neighbor", index, neighbor["address"] in neighbors)
     for index, peer in enumerate(bgp.get("neighbor", []), 1):
         if source := peer["config"].get("update-source"):
             ref("bgp-source-interface", index, source["interface"].casefold() in cli_interfaces)
@@ -656,6 +679,9 @@ def check_references(
             ref("dhcpv6-outgoing-interface", index, row["outgoing-interface"] in interface_names)
         for item in row.get("upstream", []):
             ref("dhcpv6-upstream-interface", index, item["interface"] in interface_names)
+    for index, pool in enumerate(device.get("dhcpv6", {}).get("server-pool", []), start=1):
+        for interface in pool.get("interfaces", []):
+            ref("dhcpv6-server-pool-interface", index, interface in interface_names)
 
     relay = device.get("dhcp-relay", {}).get("relay", [])
     for index, row in enumerate(relay, start=1):
@@ -752,6 +778,30 @@ def check_references(
 
     multicast = device.get("multicast", {})
     multicast_profile = multicast.get("profile")
+    managed_vpns = device.get("sd-wan", {}).get("multicast-vpn", [])
+    service_routing = set()
+    service_pim = set()
+    if multicast_profile == "iosxe_sdwan":
+        service_routing = {
+            row["vrf"]
+            for row in multicast.get("multicast-instance", [])
+            if row.get("routing") == "distributed"
+        }
+        interface_vrfs = {row["name"]: row["config"].get("vrf") for row in interfaces}
+        for index, instance in enumerate(multicast.get("multicast-instance", []), 1):
+            for link in instance.get("multicast-link", []):
+                vrf = interface_vrfs.get(link["interface"])
+                ref("sdwan-multicast-interface-vrf", index, is_service_vpn(vrf) and vrf in vrfs)
+                ref("sdwan-multicast-interface-routing", index, vrf in service_routing)
+                if link.get("pim-mode") == "sparse-mode" and is_service_vpn(vrf):
+                    service_pim.add(vrf)
+    for index, row in enumerate(managed_vpns, 1):
+        vrf = row["vrf"]
+        ref("sdwan-multicast-vrf", index, vrf in vrfs)
+        ref("sdwan-multicast-routing", index, vrf in service_routing)
+        if row.get("msdp-interworking"):
+            ref("sdwan-msdp-spt-only", index, row.get("spt-only") is True)
+            ref("sdwan-msdp-service-pim", index, vrf in service_pim)
     for index, instance in enumerate(multicast.get("multicast-instance", []), start=1):
         if multicast_profile == "nxos" and (
             "routing" in instance

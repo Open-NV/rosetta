@@ -31,6 +31,7 @@ from . import (
     l2_protection,
     local_access,
     mac_acl,
+    managed_nat,
     managed_switching,
     management,
     nat44,
@@ -150,7 +151,7 @@ def _cli(
         else set()
     )
     label_ports = set()
-    if label_settings and os in {"ios", "iosxe"}:
+    if label_settings and os in {"ios", "iosxe", "iosxe_sdwan"}:
         label_ports = {entry["name"] for entry in label_settings.get("interface", [])}
     if "dot1x" in system:
         lines.extend(dot1x.global_lines(os, system).splitlines())
@@ -251,6 +252,7 @@ def _cli(
             lines.append(encapsulation.render(os, cfg))
         if "nat44-role" in cfg:
             lines.append(" ip nat " + cfg["nat44-role"]["side"])
+        lines.extend(managed_nat.interface_lines(cfg))
         lines.extend(acl.attachments(os, cfg))
         if "cdp-enabled" in cfg:
             if os not in management.CDP:
@@ -367,7 +369,7 @@ def _cli(
         lines.extend(embedded_ports.pop(row["name"], ()))
         lines.extend(pbr.interface_lines(os, cfg))
         if row["name"] in label_ports:
-            lines.append(" mpls ip")
+            lines.append(" mpls bgp forwarding" if os == "iosxe_sdwan" else " mpls ip")
         if "urpf" in cfg:
             lines.extend(" " + command for command in urpf.lines(os, row["name"], cfg))
         if "ospfv3" in cfg:
@@ -826,6 +828,7 @@ def translate(platform, candidate):
         raise ConfigError("ICMP controls require their original platform")
     ethernet.require_profile(platform, args[0], args[1])
     managed_switching.require_profile(platform, args[0], args[1], args[2])
+    managed_nat.require_profile(platform, device)
     if platform != "iosxr" and any(
         {"xr-efp", "xr-l2transport"} & row["config"].keys() for row in args[1]
     ):
@@ -966,6 +969,8 @@ def translate(platform, candidate):
             result = result.replace("system\n", "system\n" + api_cli.splitlines()[1] + "\n", 1)
         else:
             result += api_cli
+    if device.get(managed_nat.KEY):
+        result += "".join(line + "\n" for line in managed_nat.global_lines(device[managed_nat.KEY]))
     if translation:
         if platform == "sonic":
             result = (

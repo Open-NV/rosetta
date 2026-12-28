@@ -1062,5 +1062,110 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-crypto-commands.html",
     "assumption": "Qualified managed XE CLI policy and IPsec transform/profile references. The separate service tunnel requires an independently provisioned keyring, tunnel attachment and peer. Manager preview, attachment, readback and rollback are external requirements.",
     "native": "crypto ikev2 proposal LAB-IKE\n encryption aes-cbc-256\n integrity sha256\n group 14 16\n!\ncrypto ikev2 policy LAB-IKE-POLICY\n proposal LAB-IKE\n!\ncrypto ikev2 profile LAB-IKE-PROFILE\n match identity remote address 192.0.2.2\n authentication local pre-share\n authentication remote pre-share\n keyring local LAB-EXTERNAL-KEYRING\n lifetime 86400\n!\ncrypto ipsec transform-set LAB-ESP esp-gcm 256\n mode tunnel\n!\ncrypto ipsec profile LAB-IPSEC\n set transform-set LAB-ESP\n set ikev2-profile LAB-IKE-PROFILE\n set pfs group16\n set security-association lifetime seconds 3600\n set security-association replay window-size 512\n"
+  },
+  {
+    "id": "iosxe-sdwan-nat64-service-pool",
+    "feature": "nat64-and-nptv6",
+    "native": "nat64 v4 pool 1-34 198.51.100.40 198.51.100.55\nnat64 v6v4 list nat64-list pool 1-34 vrf 34 overload\ninterface GigabitEthernet5.340\n encapsulation dot1Q 340\n vrf forwarding 34\n ip address 192.0.2.34 255.255.255.0\n nat64 enable\n",
+    "assumption": "Synthetic native device fragment following the Cisco SD-WAN service-side NAT64 example. Requires supported controller-mode cEdge on 17.x, compatible Manager and an existing service VPN 34 with IPv4 server reachability, the corresponding Manager-generated NAT64 traffic list, DNS64 for DNS synthesis and valid translation policy. Values are documentation ranges for inspection only, not live routing. Initiation is from a remote IPv6 client to the local IPv4 server. Review Manager preview and effective configuration.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/nat/nat-book-xe-sdwan/configure-nat64.html"
+  },
+  {
+    "id": "iosxe-sdwan-nat66-prefix-vrf",
+    "feature": "nat64-and-nptv6",
+    "native": "interface GigabitEthernet1\n ipv6 address 2001:db8:6602::1/64\n nat66 outside\nnat66 prefix inside 2001:db8:6601::/64 outside 2001:db8:6602::/64 vrf 34\nnat66 route vrf 34 2001:db8:6603::/64 global\n",
+    "assumption": "Synthetic single-WAN NAT66 DIA source-prefix translation on a controller-mode IOS XE edge from 17.7.1a, using the qualified interface and global commands. Service VPN 34 and WAN interface must exist, and inside, outside and destination routes require a valid topology. Syntax is bounded to one WAN, one test destination and equal-length documentation prefixes. No assertion of complete RFC 6296 NPTv6 semantics or forwarding.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-NAT-commands.html"
+  },
+  {
+    "id": "iosxe-sdwan-msdp-interworking-service-vrf",
+    "feature": "msdp-and-anycast-rp",
+    "native": "sdwan\n multicast address-family ipv4 vrf 61\n  spt-only\n  msdp-interworking\n",
+    "assumption": "Synthetic native interworking fragment from Cisco's dedicated CLI-template example. Requires IOS XE Catalyst SD-WAN 17.11.1a / control components 20.11.1 or a compatible later pair, service VPN 61, PIM-SM, multicast routing, and separately configured same-site MSDP adjacency with a non-SD-WAN domain. The interworking knob is CLI-template-only, not a configuration-group parcel. This is a fragment for the interoperability feature, with no implied overlay MSDP peer or anycast RP deployment.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/multicast-source-discovery-protocol-ref/configure-msdp-to-interconnect-cisco-sd-wan-and-non-sd-wan-using-a-cli-template.html"
+  },
+  {
+    "id": "iosxe-sdwan-vrf-multicast-replicator",
+    "feature": "vpn-multicast",
+    "native": "vrf definition 62\n rd 64512:62\n address-family ipv4\n exit-address-family\n!\nip multicast-routing vrf 62 distributed\ninterface GigabitEthernet3\n vrf forwarding 62\n ip address 192.0.2.62 255.255.255.0\n ip pim sparse-mode\n ip igmp version 3\n!\nsdwan\n multicast\n  address-family ipv4 vrf 62\n   replicator threshold 5000\n",
+    "assumption": "Synthetic native service VPN multicast replicator fragment following the managed 17.x configuration example. Target an eligible IOS XE cEdge with 17.11.1a or later and compatible Manager and configure the Multicast feature in the Service Profile or device template. Verify RP/source and receiver reachability and the planned replicator role and threshold. OMP overlay replication is in scope; generic provider MDT/MLDP behavior is outside it.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/multicast-overlay/configure-multicast-overlay-routing.html"
+  },
+  {
+    "id": "iosxe-sdwan-csc-mpls-forwarding",
+    "feature": "mpls-forwarding",
+    "native": "mpls label mode all-vrfs protocol bgp-vpnv4 per-vrf\nmpls label mode all-vrfs protocol bgp-vpnv6 per-vrf\nmpls label range 100000 1048575 static 16 99\ninterface GigabitEthernet2\n ip address 192.0.2.41 255.255.255.252\n mpls bgp forwarding\n",
+    "assumption": "Synthetic native CSC-CE MPLS configuration fragment, IOS XE Catalyst SD-WAN 17.6.1a with Manager 20.6.1 or compatible later release, using the documented label allocation example and global-VRF carrier-facing interface. Manager programs the per-VPN label space and MPLS interface through the BGP feature template. The label range is illustrative, not a proposed change to a live router. Existing BGP labeled-unicast peer, eligible hardware/license, valid carrier topology and label-forwarding readback are prerequisites.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/csc.html"
+  },
+  {
+    "id": "iosxe-sdwan-l3vpn-vrf-route-targets",
+    "feature": "l3vpn",
+    "native": "vrf definition 71\n rd 64512:71\n address-family ipv4\n  route-target export 64512:71\n  route-target import 64512:72\n exit-address-family\n",
+    "assumption": "Synthetic native VRF definition for controller-mode IOS XE cEdge service-side BGP MPLS VPN use. VRF definition and per-AF route-target forms are documented in the managed qualified-command reference from 17.2.1v; the Manager BGP Option B guidance limits route-target configuration to eBGP with an IPv4 peer. Catalyst 8000V is available in controller mode from 17.4.1a with Manager 20.4.1. Example models only route distinguisher and directional route-target intent; require separate global-VRF MPLS interface and neighbor/label configuration plus preview/readback and import/export verification.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-vrf-commands.html"
+  },
+  {
+    "id": "iosxe-sdwan-l3vpn-vrf-multiple-import-targets",
+    "feature": "l3vpn",
+    "native": "vrf definition 73\n rd 64512:73\n address-family ipv4\n  route-target export 64512:73\n  route-target import 64512:80\n  route-target import 64512:81\n exit-address-family\n",
+    "assumption": "Synthetic managed IOS XE SD-WAN service-VRF fragment showing two distinct import communities. The qualified command reference documents the directional command in VRF address-family mode; this does not configure BGP neighbors, MPLS labels, transport, or a live route exchange. Confirm Manager template preview and route import/export behavior in the intended topology.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-vrf-commands.html"
+  },
+  {
+    "id": "iosxe-sdwan-l3vpn-vrf-export-only-target",
+    "feature": "l3vpn",
+    "native": "vrf definition 74\n rd 64512:74\n address-family ipv4\n  route-target export 64512:74\n exit-address-family\n",
+    "assumption": "Synthetic managed IOS XE SD-WAN service-VRF fragment showing export-only route-target intent. IOS XE SD-WAN Manager BGP Option B guidance restricts its route-target procedure to eBGP with an IPv4 peer; this fragment does not establish those prerequisites or forwarding behavior. Confirm Manager template preview and route exchange in the intended topology.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-vrf-commands.html"
+  },
+  {
+    "id": "iosxe-sdwan-nat64-pool10-service-vrf",
+    "feature": "nat64-and-nptv6",
+    "native": "nat64 v4 pool 10 198.51.100.40 198.51.100.55\nnat64 v6v4 list nat64-list pool 10 vrf 34 overload\ninterface GigabitEthernet5.340\n encapsulation dot1Q 340\n vrf forwarding 34\n ip address 192.0.2.34 255.255.255.0\n nat64 enable\n",
+    "assumption": "Synthetic documentation-only service-side NAT64 case. Requires controller-mode cEdge support, an existing VPN 34, a Manager-generated traffic list, DNS64 where names are used, and valid routing/policy. Pool 10 is within the documented pool-number limit. No live forwarding claim.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/nat/nat-book-xe-sdwan/configure-nat64.html"
+  },
+  {
+    "id": "iosxe-sdwan-nat66-equal-prefixes-vrf34",
+    "feature": "nat64-and-nptv6",
+    "native": "interface GigabitEthernet1\n ipv6 address 2001:db8:6602::1/64\n nat66 outside\nnat66 prefix inside 2001:db8:6601::/64 outside 2001:db8:6602::/64 vrf 34\n",
+    "assumption": "Synthetic qualified NAT66 prefix translation case for a single WAN and equal-length documentation prefixes. VPN 34 and all routing/policy must exist. This only models command structure, not complete NPTv6 semantics or forwarding.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-NAT-commands.html"
+  },
+  {
+    "id": "iosxe-sdwan-nat66-route-vrf34",
+    "feature": "nat64-and-nptv6",
+    "native": "nat66 route vrf 34 2001:db8:6603::/64 global\n",
+    "assumption": "Synthetic single NAT66 VRF route. VRF 34 must exist and route installation/reachability must be independently verified.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-NAT-commands.html"
+  },
+  {
+    "id": "iosxe-sdwan-nat64-named-pool-acl",
+    "feature": "nat64-and-nptv6",
+    "native": "vrf definition 34\n address-family ipv4\n exit-address-family\n address-family ipv6\n exit-address-family\n!\nipv6 access-list global-list_nat64\n sequence 10 permit ipv6 2001:db8:4100::/64 64:ff9b::/96\n!\nnat64 v4 pool pool10 198.51.100.40 198.51.100.55\nnat64 v6v4 list global-list_nat64 pool pool10 vrf 34 overload\ninterface GigabitEthernet5.340\n encapsulation dot1Q 340\n vrf forwarding 34\n ip address 192.0.2.34 255.255.255.0\n nat64 enable\n",
+    "assumption": "Synthetic service-side NAT64 fragment using the CLI pool10 spelling in Cisco's guide. The explicit IPv6 ACL is an assumed equivalent for dependency testing. Verify Manager-generated list content, service prefix, DNS64 and return path on the target release. No controller deployment or translation behavior observed.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/nat/nat-book-xe-sdwan/configure-nat64.html"
+  },
+  {
+    "id": "iosxe-sdwan-capture-filter-v4-source-host",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book.pdf#page=186",
+    "assumption": "Synthetic managed IOS XE CLI-template capture filter on a compatible cEdge from 17.3.1a. Check Manager Data Stream prerequisites, template preview, non-loopback Ethernet binding, topology and a bounded lab lifecycle. This filter fragment neither starts a capture nor verifies persistence or any captured packet.",
+    "native": "monitor capture cedge_flow match ipv4 192.0.2.0/24 host 198.51.100.10\n"
+  },
+  {
+    "id": "iosxe-sdwan-capture-filter-v6-host-bidirectional",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book.pdf#page=187",
+    "assumption": "Synthetic managed IOS XE CLI-template capture filter on a compatible cEdge from 17.9.1a. Check Manager Data Stream prerequisites, template preview, non-loopback Ethernet binding, topology and a bounded lab lifecycle. This filter fragment neither starts a capture nor verifies persistence or any captured packet.",
+    "native": "monitor capture edge6 interface GigabitEthernet 3 both match ipv6 protocol tcp host 2001:db8:34::10 host 2001:db8:62::20 bidirectional\n"
+  },
+  {
+    "id": "iosxe-sdwan-capture-filter-v6-ingress",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book.pdf#page=187",
+    "assumption": "Synthetic managed IOS XE CLI-template capture filter on a compatible cEdge from 17.9.1a. Check Manager Data Stream prerequisites, template preview, non-loopback Ethernet binding, topology and a bounded lab lifecycle. This filter fragment neither starts a capture nor verifies persistence or any captured packet.",
+    "native": "monitor capture path6 interface GigabitEthernet 4 in match ipv6 2001:db8:34::/64 2001:db8:62::/64\n"
   }
 ]

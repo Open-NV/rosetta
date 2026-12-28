@@ -78,6 +78,11 @@ def _check(profile, text, implicit_vrfs):
         "managed-switching" in system or any("managed-switching" in cfg for cfg in port_configs)
     ):
         issues.add("sdwan-lan-switching-manager-preview-and-topology-review-required")
+    if profile == "iosxe_sdwan" and (
+        "iosxe-sdwan-nat" in device
+        or any("iosxe-sdwan-nat-interface" in cfg for cfg in port_configs)
+    ):
+        issues.add("sdwan-nat-manager-preview-and-forwarding-review-required")
     if "l2-protection" in device:
         from .l2_protection import scope_issues
 
@@ -110,6 +115,13 @@ def _check(profile, text, implicit_vrfs):
         )
     ):
         issues.add("vpn-route-leak-and-reachability-review-required")
+    if any(
+        item["config"].get("iosxe-sdwan-vrf")
+        for item in device.get("network-instances", {}).get("network-instance", [])
+    ):
+        issues.add("sdwan-l3vpn-manager-preview-and-route-exchange-review-required")
+    if "vyos-bgp-policy" in device:
+        issues.add("vyos-bgp-policy-peer-policy-and-family-review-required")
     if (
         device.keys() & {"cisco-nve", "vyos-vxlan", "eos-vxlan", "xr-evpn", "sonic-fabric"}
         or any("irb-gateway" in cfg for cfg in port_configs)
@@ -225,10 +237,21 @@ def _check(profile, text, implicit_vrfs):
                 issues.add("eos-http-api-vrf-and-service-acl-review-required")
         if trust.get("nxapi", {}).get("certificate") == "sudi":
             issues.add("nxapi-sudi-certificate-replacement-review-required")
+    if profile == "iosxe_sdwan":
+        managed_vpns = device.get("sd-wan", {}).get("multicast-vpn", [])
+        multicast_instances = device.get("multicast", {}).get("multicast-instance", [])
+        if managed_vpns or any(
+            row.get("routing") or row.get("multicast-link") for row in multicast_instances
+        ):
+            issues.add("sdwan-multicast-manager-and-topology-review-required")
+        if any(row.get("msdp-interworking") for row in managed_vpns):
+            issues.add("sdwan-msdp-interworking-peer-and-cli-template-review-required")
     if "sdwan-l2vpn" in device:
         issues.add("sdwan-l2vpn-manager-bridge-and-peer-review-required")
     if "rpki" in device or origin_maps(device):
         issues.add("rpki-cache-reachability-and-origin-policy-review-required")
+    if device.get("dhcpv6", {}).keys() & {"server-pool", "eos-global-dns-server"}:
+        issues.add("dhcp-server-allocation-and-binding-review-required")
     if device.keys() & {"cisco-dhcp", "dhcp-scopes"}:
         issues.add("dhcp-server-allocation-and-binding-review-required")
         if profile == "vyos" and any(
@@ -285,6 +308,8 @@ def _check(profile, text, implicit_vrfs):
         for cfg in port_configs
     ) and "udld" not in system.get("nxos-feature", []):
         issues.add("nxos-udld-feature-missing")
+    if device.get("mpls", {}).get("profile") == "iosxe_sdwan":
+        issues.add("sdwan-csc-provider-peer-and-manager-review-required")
     if "mpls" in device or any("sonic-mpls-enabled" in cfg for cfg in port_configs):
         issues.add("mpls-label-forwarding-review-required")
     if any("urpf" in cfg for cfg in port_configs):
@@ -305,6 +330,8 @@ def _check(profile, text, implicit_vrfs):
             issues.add("xr-mac-limit-action-and-recovery-review-required")
         if {"dynamic-arp-inspection", "ip-source-guard"} & guard.keys():
             issues.add("xr-attachment-binding-and-filter-review-required")
+    if any("xr-outer-tag" in cfg.get("dot1q", {}) for cfg in port_configs):
+        issues.add("xr-routed-qinq-platform-and-tag-review-required")
     if "xr-services" in device or any("xr-efp" in cfg for cfg in port_configs):
         issues.add("xr-ethernet-service-and-peer-review-required")
     if any("vyos-anycast" in cfg for cfg in port_configs):

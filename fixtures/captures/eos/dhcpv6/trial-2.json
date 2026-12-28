@@ -1,0 +1,152 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-dhcpv6-server-v2",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "dhcpv6-global-two",
+      "expected_readback": [
+        "dhcp server",
+        "   dns server ipv6 2001:db8:120::53 2001:db8:120::54"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "dhcp server",
+          "mode": "dhcp-server",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "dns server ipv6 2001:db8:120::53 2001:db8:120::54",
+          "mode": "dhcp-server",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "dhcp server",
+        "   dns server ipv6 2001:db8:120::53 2001:db8:120::54"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "dhcpv6-subnet-two",
+      "expected_readback": [
+        "dhcp server",
+        "   subnet 2001:db8:100::/64",
+        "      dns server 2001:db8:100::53 2001:db8:100::54"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "dhcp server",
+          "mode": "dhcp-server",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "subnet 2001:db8:100::/64",
+          "mode": "dhcp-ipv6",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "dns server 2001:db8:100::53 2001:db8:100::54",
+          "mode": "dhcp-ipv6",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "dhcp server",
+        "   subnet 2001:db8:100::/64",
+        "      dns server 2001:db8:100::53 2001:db8:100::54"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "dhcpv6-global-single",
+      "expected_readback": [
+        "dhcp server",
+        "   dns server ipv6 2001:db8:120::50"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "dhcp server",
+          "mode": "dhcp-server",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "dns server ipv6 2001:db8:120::50",
+          "mode": "dhcp-server",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "dhcp server",
+        "   dns server ipv6 2001:db8:120::50"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "passed",
+  "captured_utc": "2026-12-28T09:42:51.479526+00:00"
+}

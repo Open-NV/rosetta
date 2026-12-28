@@ -1601,5 +1601,103 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/vpn/ipsec/site2site_ipsec.html",
     "assumption": "Synthetic, group-only readback candidate based on documented non-secret IKE/ESP group structure; no peer, certificate, key, secret, WAN interface, or negotiated session is configured. Algorithm acceptance and interoperability are release and peer dependent.",
     "native": "set vpn ipsec ike-group 'LAB-IKE' key-exchange 'ikev2'\nset vpn ipsec ike-group 'LAB-IKE' lifetime '28800'\nset vpn ipsec ike-group 'LAB-IKE' proposal 10 dh-group '14'\nset vpn ipsec ike-group 'LAB-IKE' proposal 10 encryption 'aes256'\nset vpn ipsec ike-group 'LAB-IKE' proposal 10 hash 'sha256'\nset vpn ipsec ike-group 'LAB-IKE' proposal 10 prf 'prfsha256'\nset vpn ipsec esp-group 'LAB-ESP' lifetime '3600'\nset vpn ipsec esp-group 'LAB-ESP' mode 'tunnel'\nset vpn ipsec esp-group 'LAB-ESP' pfs 'enable'\nset vpn ipsec esp-group 'LAB-ESP' proposal 10 encryption 'aes256'\nset vpn ipsec esp-group 'LAB-ESP' proposal 10 hash 'sha256'"
+  },
+  {
+    "id": "vyos-bgp-policy-ipv4-prefix-import",
+    "feature": "bgp-prefix-policy-import",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp neighbor 192.0.2.41 remote-as 64513\nset protocols bgp neighbor 192.0.2.41 address-family ipv4-unicast prefix-list import LAB4-IN\nset policy prefix-list LAB4-IN rule 10 action permit\nset policy prefix-list LAB4-IN rule 10 prefix 198.51.100.0/24\n",
+    "assumption": "IPv4 import list is defined in this fragment; the peer must be reachable and the permitted prefix must be intended.",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html"
+  },
+  {
+    "id": "vyos-bgp-policy-ipv4-route-export",
+    "feature": "bgp-route-policy-export",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp neighbor 192.0.2.42 remote-as 64514\nset protocols bgp neighbor 192.0.2.42 address-family ipv4-unicast route-map export LAB4-OUT\nset policy prefix-list LAB4-OUT rule 10 action permit\nset policy prefix-list LAB4-OUT rule 10 prefix 198.51.100.0/24\nset policy route-map LAB4-OUT rule 10 action permit\nset policy route-map LAB4-OUT rule 10 match ip address prefix-list LAB4-OUT\n",
+    "assumption": "The IPv4 export route-map and its referenced prefix-list are defined here; verify advertised prefixes and peer reachability.",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html"
+  },
+  {
+    "id": "vyos-bgp-policy-ipv6-prefix-import",
+    "feature": "bgp-prefix-policy-import",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp neighbor 2001:db8:42::2 remote-as 64515\nset protocols bgp neighbor 2001:db8:42::2 address-family ipv6-unicast prefix-list import LAB6-IN\nset policy prefix-list6 LAB6-IN rule 10 action permit\nset policy prefix-list6 LAB6-IN rule 10 prefix 2001:db8:100::/48\n",
+    "assumption": "The IPv6 import list is defined with prefix-list6 and contains a documentation prefix; peer reachability and intended scope still need review.",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html"
+  },
+  {
+    "id": "vyos-bgp-policy-ipv6-route-export",
+    "feature": "bgp-route-policy-export",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp neighbor 2001:db8:43::2 remote-as 64516\nset protocols bgp neighbor 2001:db8:43::2 address-family ipv6-unicast route-map export LAB6-OUT\nset policy prefix-list6 LAB6-OUT rule 10 action permit\nset policy prefix-list6 LAB6-OUT rule 10 prefix 2001:db8:101::/48\nset policy route-map LAB6-OUT rule 10 action permit\nset policy route-map LAB6-OUT rule 10 match ipv6 address prefix-list LAB6-OUT\n",
+    "assumption": "The IPv6 export route-map and its prefix-list6 match are defined here; verify advertised prefixes and peer reachability.",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html"
+  },
+  {
+    "id": "vyos-bgp-policy-ebgp-ttl-hop-one",
+    "feature": "bgp-ttl-security",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp neighbor 192.0.2.44 remote-as 64517\nset protocols bgp neighbor 192.0.2.44 ttl-security hops 1\n",
+    "assumption": "Use only for a directly connected eBGP peer configured with matching TTL security behavior.",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html"
+  },
+  {
+    "id": "vyos-bgp-policy-graceful-restart-ipv6-peer",
+    "feature": "bgp-graceful-restart",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp neighbor 2001:db8:45::2 remote-as 64518\nset protocols bgp neighbor 2001:db8:45::2 graceful-restart enable\n",
+    "assumption": "Peer capability negotiation and forwarding continuity must be checked separately; this does not assert successful session behavior.",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html"
+  },
+  {
+    "id": "vyos-bgp-policy-dualstack-same-neighbor-directions",
+    "feature": "bgp-dualstack-policy-directions",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp neighbor 2001:db8:50::2 remote-as 64520\nset protocols bgp neighbor 2001:db8:50::2 address-family ipv4-unicast prefix-list import LAB50-4-IN\nset protocols bgp neighbor 2001:db8:50::2 address-family ipv4-unicast route-map export LAB50-4-OUT\nset protocols bgp neighbor 2001:db8:50::2 address-family ipv6-unicast prefix-list import LAB50-6-IN\nset protocols bgp neighbor 2001:db8:50::2 address-family ipv6-unicast route-map export LAB50-6-OUT\nset policy prefix-list LAB50-4-IN rule 10 action permit\nset policy prefix-list LAB50-4-IN rule 10 prefix 198.51.100.0/24\nset policy prefix-list LAB50-4-OUT rule 10 action permit\nset policy prefix-list LAB50-4-OUT rule 10 prefix 198.51.100.0/24\nset policy prefix-list6 LAB50-6-IN rule 10 action permit\nset policy prefix-list6 LAB50-6-IN rule 10 prefix 2001:db8:150::/48\nset policy prefix-list6 LAB50-6-OUT rule 10 action permit\nset policy prefix-list6 LAB50-6-OUT rule 10 prefix 2001:db8:150::/48\nset policy route-map LAB50-4-OUT rule 10 action permit\nset policy route-map LAB50-4-OUT rule 10 match ip address prefix-list LAB50-4-OUT\nset policy route-map LAB50-6-OUT rule 10 action permit\nset policy route-map LAB50-6-OUT rule 10 match ipv6 address prefix-list LAB50-6-OUT\n",
+    "assumption": "One IPv6 transport peer carries both IPv4 and IPv6 unicast. Per-family import/export policies are defined locally using the matching IPv4 and IPv6 list trees.",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html"
+  },
+  {
+    "id": "vyos-bgp-policy-mixed-same-af-import",
+    "feature": "bgp-mixed-policy-attachment",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp neighbor 192.0.2.58 remote-as 64528\nset protocols bgp neighbor 192.0.2.58 address-family ipv4-unicast prefix-list import LAB58-IN\nset protocols bgp neighbor 192.0.2.58 address-family ipv4-unicast route-map import LAB58-IN-MAP\nset policy prefix-list LAB58-IN rule 10 action permit\nset policy prefix-list LAB58-IN rule 10 prefix 198.51.100.0/24\nset policy route-map LAB58-IN-MAP rule 10 action permit\nset policy route-map LAB58-IN-MAP rule 10 match ip address prefix-list LAB58-IN\n",
+    "assumption": "The same IPv4 import direction has both a prefix-list and route-map. VyOS applies route-map before prefix-list inbound; inspect both effects and confirm the intended intersection.",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html"
+  },
+  {
+    "id": "vyos-firewall-v4-mark-udp",
+    "feature": "firewall-dscp",
+    "native": "set interfaces ethernet eth0 address 192.0.2.1/24\nset interfaces ethernet eth1 address 198.51.100.1/24\nset firewall ipv4 forward filter default-action drop\nset firewall ipv4 forward filter rule 10 action accept\nset firewall ipv4 forward filter rule 10 state established\nset firewall ipv4 forward filter rule 20 action accept\nset firewall ipv4 forward filter rule 20 source address 192.0.2.2/32\nset firewall ipv4 forward filter rule 20 destination address 198.51.100.2/32\nset firewall ipv4 forward filter rule 20 protocol udp\nset firewall ipv4 forward filter rule 20 destination port 33001\nset firewall ipv4 forward filter rule 20 set dscp 46\n",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html",
+    "assumption": "Synthetic two-port forwarding filter with an established reply path and explicit default drop. Exercise marking at the receiving endpoint. The single-family variant is an offline test."
+  },
+  {
+    "id": "vyos-firewall-v4-mark-tcp",
+    "feature": "firewall-dscp",
+    "native": "set interfaces ethernet eth0 address 192.0.2.1/24\nset interfaces ethernet eth1 address 198.51.100.1/24\nset firewall ipv4 forward filter default-action drop\nset firewall ipv4 forward filter rule 10 action accept\nset firewall ipv4 forward filter rule 10 state established\nset firewall ipv4 forward filter rule 20 action accept\nset firewall ipv4 forward filter rule 20 source address 192.0.2.2/32\nset firewall ipv4 forward filter rule 20 destination address 198.51.100.2/32\nset firewall ipv4 forward filter rule 20 protocol tcp\nset firewall ipv4 forward filter rule 20 destination port 8443\nset firewall ipv4 forward filter rule 20 set dscp 10\n",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html",
+    "assumption": "Synthetic two-port forwarding filter with an established reply path and explicit default drop. Exercise marking at the receiving endpoint. The single-family variant is an offline test."
+  },
+  {
+    "id": "vyos-firewall-v4-mark-zero",
+    "feature": "firewall-dscp",
+    "native": "set interfaces ethernet eth0 address 192.0.2.1/24\nset interfaces ethernet eth1 address 198.51.100.1/24\nset firewall ipv4 forward filter default-action drop\nset firewall ipv4 forward filter rule 10 action accept\nset firewall ipv4 forward filter rule 10 state established\nset firewall ipv4 forward filter rule 20 action accept\nset firewall ipv4 forward filter rule 20 source address 192.0.2.2/32\nset firewall ipv4 forward filter rule 20 destination address 198.51.100.2/32\nset firewall ipv4 forward filter rule 20 protocol udp\nset firewall ipv4 forward filter rule 20 destination port 33003\nset firewall ipv4 forward filter rule 20 set dscp 0\n",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html",
+    "assumption": "Synthetic two-port forwarding filter with an established reply path and explicit default drop. Exercise marking at the receiving endpoint. The single-family variant is an offline test."
+  },
+  {
+    "id": "vyos-firewall-v6-mark-udp",
+    "feature": "firewall-dscp",
+    "native": "set interfaces ethernet eth0 address 2001:db8:1::1/64\nset interfaces ethernet eth1 address 2001:db8:2::1/64\nset firewall ipv6 forward filter default-action drop\nset firewall ipv6 forward filter rule 10 action accept\nset firewall ipv6 forward filter rule 10 state established\nset firewall ipv6 forward filter rule 20 action accept\nset firewall ipv6 forward filter rule 20 source address 2001:db8:1::2/128\nset firewall ipv6 forward filter rule 20 destination address 2001:db8:2::2/128\nset firewall ipv6 forward filter rule 20 protocol udp\nset firewall ipv6 forward filter rule 20 destination port 33001\nset firewall ipv6 forward filter rule 20 set dscp 34\n",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/ipv6.html",
+    "assumption": "Synthetic two-port forwarding filter with an established reply path and explicit default drop. Exercise marking at the receiving endpoint. The single-family variant is an offline test."
+  },
+  {
+    "id": "vyos-firewall-v6-mark-tcp",
+    "feature": "firewall-dscp",
+    "native": "set interfaces ethernet eth0 address 2001:db8:1::1/64\nset interfaces ethernet eth1 address 2001:db8:2::1/64\nset firewall ipv6 forward filter default-action drop\nset firewall ipv6 forward filter rule 10 action accept\nset firewall ipv6 forward filter rule 10 state established\nset firewall ipv6 forward filter rule 20 action accept\nset firewall ipv6 forward filter rule 20 source address 2001:db8:1::2/128\nset firewall ipv6 forward filter rule 20 destination address 2001:db8:2::2/128\nset firewall ipv6 forward filter rule 20 protocol tcp\nset firewall ipv6 forward filter rule 20 destination port 8443\nset firewall ipv6 forward filter rule 20 set dscp 18\n",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/ipv6.html",
+    "assumption": "Synthetic two-port forwarding filter with an established reply path and explicit default drop. Exercise marking at the receiving endpoint. The single-family variant is an offline test."
+  },
+  {
+    "id": "vyos-firewall-v6-mark-zero",
+    "feature": "firewall-dscp",
+    "native": "set interfaces ethernet eth0 address 2001:db8:1::1/64\nset interfaces ethernet eth1 address 2001:db8:2::1/64\nset firewall ipv6 forward filter default-action drop\nset firewall ipv6 forward filter rule 10 action accept\nset firewall ipv6 forward filter rule 10 state established\nset firewall ipv6 forward filter rule 20 action accept\nset firewall ipv6 forward filter rule 20 source address 2001:db8:1::2/128\nset firewall ipv6 forward filter rule 20 destination address 2001:db8:2::2/128\nset firewall ipv6 forward filter rule 20 protocol udp\nset firewall ipv6 forward filter rule 20 destination port 33003\nset firewall ipv6 forward filter rule 20 set dscp 0\n",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/ipv6.html",
+    "assumption": "Synthetic two-port forwarding filter with an established reply path and explicit default drop. Exercise marking at the receiving endpoint. The single-family variant is an offline test."
   }
 ]

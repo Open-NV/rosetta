@@ -1134,6 +1134,24 @@
       }
     }
   },
+  "iosxe-sdwan-capture-filter-v4-source-host": {
+    "native_sha256": "d2ae7fd9df8a8b8c229026d2b2c758bb72b2915620f093484daf05b28f6293e6",
+    "statements": 1,
+    "syntax_sha256": "8123e43fd910fcf6cbe9cda7ab05c56e8c48b1b9060de6e8a3a66c09860c84a1",
+    "typed": null
+  },
+  "iosxe-sdwan-capture-filter-v6-host-bidirectional": {
+    "native_sha256": "7e94bd57e89e4bc055671aa9d47373be5cf6c03445108a11054dabcc507fa68b",
+    "statements": 1,
+    "syntax_sha256": "4f73f7233bf8ff764fb474e9bb2c8358d323c1ef5af72bd9fde89328ef30c273",
+    "typed": null
+  },
+  "iosxe-sdwan-capture-filter-v6-ingress": {
+    "native_sha256": "4d59b6c644f0dc780ba93f9d6150195ae1a03ed9ad3974f8f25be1cf5b53195e",
+    "statements": 1,
+    "syntax_sha256": "3183d071ca379191c356880c7b26d18aacc9e7f4af54ad558c49e5abc4eb7ad3",
+    "typed": null
+  },
   "iosxe-sdwan-cdp-global": {
     "native_sha256": "c0a86e473400427f594b1e9a10bb8dbd50f1952af1f647c84cd7899994127979",
     "statements": 1,
@@ -1491,6 +1509,45 @@
     "statements": 2,
     "syntax_sha256": "f1dfcce6d827fb664b05b61a2aa6dfc123c008e83ea4437986b38a1d8c595468",
     "typed": null
+  },
+  "iosxe-sdwan-csc-mpls-forwarding": {
+    "native_sha256": "e17b2eb9273fd514c4b00bce11004eb2ec0258ca110a130c4d1abe10a6735717",
+    "statements": 6,
+    "syntax_sha256": "3b4f6ff2ceffff28a323dffaad39af425289c62ae353fac51dbac85bf18993cd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.41/30"
+                ],
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "mpls": {
+          "interface": [
+            {
+              "bgp-forwarding": true,
+              "name": "GigabitEthernet2"
+            }
+          ],
+          "label-range": {
+            "dynamic-end": 1048575,
+            "dynamic-start": 100000,
+            "static-end": 99,
+            "static-start": 16
+          },
+          "profile": "iosxe_sdwan",
+          "vpnv4-per-vrf": true,
+          "vpnv6-per-vrf": true
+        }
+      }
+    }
   },
   "iosxe-sdwan-cts-manual": {
     "native_sha256": "700a95d4d25221faba528eaac65291a2d8e5bfb12d9b0c96543488e8dbb89676",
@@ -2046,6 +2103,129 @@
     "syntax_sha256": "34e825420dda7952752d90deeed1c6bc4f418e076007cd7be3bce36ddf49d0d9",
     "typed": null
   },
+  "iosxe-sdwan-l3vpn-vrf-export-only-target": {
+    "native_sha256": "bdc3df10d4067974648517eac67e6cadecf4bf566356fa547a78d4745d84e11c",
+    "statements": 5,
+    "syntax_sha256": "3ba095d2dd58fa5d55072d8af73082b5e0ce0df6762bb55d54bc016bceb92911",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "iosxe-sdwan-vrf": true,
+                "name": "74",
+                "route-distinguisher": "64512:74",
+                "vpn-targets": {
+                  "profile": "iosxe_sdwan",
+                  "target-set": [
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:74"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "74"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-l3vpn-vrf-multiple-import-targets": {
+    "native_sha256": "94834e178fe1722bcc9353ed7ede0305cfa4daf9e91850a2841ee3a978805c7a",
+    "statements": 7,
+    "syntax_sha256": "4fb4649561719851661fb21820177b874102921b8cb5adade5c34b636b764c78",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "iosxe-sdwan-vrf": true,
+                "name": "73",
+                "route-distinguisher": "64512:73",
+                "vpn-targets": {
+                  "profile": "iosxe_sdwan",
+                  "target-set": [
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:73"
+                      ]
+                    },
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:80",
+                        "64512:81"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "73"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-l3vpn-vrf-route-targets": {
+    "native_sha256": "6a5387eecb0598656c238fd598f073e55a921d7fbea7fbf68887eb0f1bcb94bf",
+    "statements": 6,
+    "syntax_sha256": "973a30e6979c04a243037ff8db495e6ffe2729421270198fba64a6762260aea6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "iosxe-sdwan-vrf": true,
+                "name": "71",
+                "route-distinguisher": "64512:71",
+                "vpn-targets": {
+                  "profile": "iosxe_sdwan",
+                  "target-set": [
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:71"
+                      ]
+                    },
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:72"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "71"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-lacp-passive": {
     "native_sha256": "dd57f1963ae6df023d92226b1b88192daf366b22947719ebea72120e3aebc3f3",
     "statements": 3,
@@ -2148,6 +2328,302 @@
               "name": "Loopback101"
             }
           ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-msdp-interworking-service-vrf": {
+    "native_sha256": "a09125df4a528b97c813cb0d0b28f22285c945efb7992c71122c1be29d0cf813",
+    "statements": 4,
+    "syntax_sha256": "7cda547a16fbd35680e102dd9c3e9728005a747a5b3d930a563677f7a6dba83f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "multicast-vpn": [
+            {
+              "msdp-interworking": true,
+              "spt-only": true,
+              "vrf": "61"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-nat64-named-pool-acl": {
+    "native_sha256": "05df2b73cc88a0205695d5a201a344799e281888c83d22deb5f34c3381d64f1a",
+    "statements": 14,
+    "syntax_sha256": "57e1aa33f43a702438c392f40ed461a2b25b6245006c46c20e61628fd2f3d3a8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "prefix": "64:ff9b::/96"
+                  },
+                  "position": 1,
+                  "protocol": "ipv6",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "2001:db8:4100::/64"
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "global-list_nat64",
+              "platform": "iosxe_sdwan",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.34/24"
+                ],
+                "dot1q": {
+                  "outer-id": 340
+                },
+                "iosxe-sdwan-nat-interface": {
+                  "enabled": true,
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "GigabitEthernet5.340",
+                "vrf": "34"
+              },
+              "name": "GigabitEthernet5.340"
+            }
+          ]
+        },
+        "iosxe-sdwan-nat": {
+          "nat64-mapping": [
+            {
+              "list": "global-list_nat64",
+              "overload": true,
+              "pool": "pool10",
+              "vrf": "34"
+            }
+          ],
+          "nat64-pool": [
+            {
+              "first": "198.51.100.40",
+              "last": "198.51.100.55",
+              "number": "pool10"
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4",
+                  "ipv6"
+                ],
+                "name": "34"
+              },
+              "name": "34"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-nat64-pool10-service-vrf": {
+    "native_sha256": "747969d587135f903c92681809cad58ba30d512fa923e122238beca79658252f",
+    "statements": 7,
+    "syntax_sha256": "0d48dc3b3e6e0c0b0c21cdc229b26cb300cf68e0de62b6cf9554c90cc2360778",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.34/24"
+                ],
+                "dot1q": {
+                  "outer-id": 340
+                },
+                "iosxe-sdwan-nat-interface": {
+                  "enabled": true,
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "GigabitEthernet5.340",
+                "vrf": "34"
+              },
+              "name": "GigabitEthernet5.340"
+            }
+          ]
+        },
+        "iosxe-sdwan-nat": {
+          "nat64-mapping": [
+            {
+              "list": "nat64-list",
+              "overload": true,
+              "pool": "10",
+              "vrf": "34"
+            }
+          ],
+          "nat64-pool": [
+            {
+              "first": "198.51.100.40",
+              "last": "198.51.100.55",
+              "number": "10"
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-nat64-service-pool": {
+    "native_sha256": "334b23dcd9f25e645bec2cf3c3897181eeb52a5cd37b614556be1c5bac08395d",
+    "statements": 7,
+    "syntax_sha256": "8da23d570654da5604bc34bdee2f13a619f683c75734e6cb69384a0a44c08e1e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.34/24"
+                ],
+                "dot1q": {
+                  "outer-id": 340
+                },
+                "iosxe-sdwan-nat-interface": {
+                  "enabled": true,
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "GigabitEthernet5.340",
+                "vrf": "34"
+              },
+              "name": "GigabitEthernet5.340"
+            }
+          ]
+        },
+        "iosxe-sdwan-nat": {
+          "nat64-mapping": [
+            {
+              "list": "nat64-list",
+              "overload": true,
+              "pool": "1-34",
+              "vrf": "34"
+            }
+          ],
+          "nat64-pool": [
+            {
+              "first": "198.51.100.40",
+              "last": "198.51.100.55",
+              "number": "1-34"
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-nat66-equal-prefixes-vrf34": {
+    "native_sha256": "fbc43816ef4b6a909e062e4f2d961214a56ae715cd439dc68c7e86362a4ef96b",
+    "statements": 4,
+    "syntax_sha256": "fa698938b2c0bf911251e15ed274d2c065abb3705bfef3259f81de8f611bc7ce",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:6602::1/64"
+                ],
+                "iosxe-sdwan-nat-interface": {
+                  "outside": true,
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "iosxe-sdwan-nat": {
+          "nat66-prefix": [
+            {
+              "inside": "2001:db8:6601::/64",
+              "outside": "2001:db8:6602::/64",
+              "vrf": "34"
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-nat66-prefix-vrf": {
+    "native_sha256": "8eaa0bf782da567fe24390dd61ce026c7170416767f959cc405547c7bc3cb2e9",
+    "statements": 5,
+    "syntax_sha256": "d7899d551f8d524021ea4932460b8cfd3bdf55d38dfcbbb0885bc686c1ab86c9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:6602::1/64"
+                ],
+                "iosxe-sdwan-nat-interface": {
+                  "outside": true,
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "iosxe-sdwan-nat": {
+          "nat66-prefix": [
+            {
+              "inside": "2001:db8:6601::/64",
+              "outside": "2001:db8:6602::/64",
+              "vrf": "34"
+            }
+          ],
+          "nat66-route": [
+            {
+              "prefix": "2001:db8:6603::/64",
+              "vrf": "34"
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-nat66-route-vrf34": {
+    "native_sha256": "eec7ff3bc3c4ccc6167f0246ca9250cd424386f0053f8c9941e189e5d77db31d",
+    "statements": 1,
+    "syntax_sha256": "2de94031d2407ba036cfd6611a554715897c67e8df67f45284f0308d87024ec6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "iosxe-sdwan-nat": {
+          "nat66-route": [
+            {
+              "prefix": "2001:db8:6603::/64",
+              "vrf": "34"
+            }
+          ],
+          "profile": "iosxe_sdwan"
         }
       }
     }
@@ -3973,6 +4449,74 @@
                 "vlan-id": 120
               },
               "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-vrf-multicast-replicator": {
+    "native_sha256": "fd043195ca0fc92720bc0b221398582cc64f1aeab2f42692f14096fca8d47033",
+    "statements": 14,
+    "syntax_sha256": "70073b24776726f328ef2d96a654b8e7d2c4694a5fb3fc5a46d90a10e7442c4d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.62/24"
+                ],
+                "name": "GigabitEthernet3",
+                "vrf": "62"
+              },
+              "name": "GigabitEthernet3"
+            }
+          ]
+        },
+        "multicast": {
+          "multicast-instance": [
+            {
+              "family": "ipv4",
+              "routing": "distributed",
+              "vrf": "62"
+            },
+            {
+              "family": "ipv4",
+              "multicast-link": [
+                {
+                  "interface": "GigabitEthernet3",
+                  "pim-mode": "sparse-mode",
+                  "version": 3
+                }
+              ],
+              "vrf": "default"
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "iosxe-sdwan-vrf": true,
+                "name": "62",
+                "route-distinguisher": "64512:62"
+              },
+              "name": "62"
+            }
+          ]
+        },
+        "sd-wan": {
+          "multicast-vpn": [
+            {
+              "replicator": true,
+              "replicator-threshold": 5000,
+              "vrf": "62"
             }
           ]
         }

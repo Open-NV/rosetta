@@ -59,6 +59,54 @@ def test_iosxe_explicit_outgoing_interface_is_preserved():
     assert "GigabitEthernet 0/0/2" in translate("iosxe", candidate)
 
 
+@pytest.mark.parametrize(
+    "platform,native",
+    [
+        (
+            "ios",
+            "ipv6 dhcp pool INFO\n dns-server 2001:db8::53\n domain-name lab.example.invalid\ninterface GigabitEthernet0/0\n ipv6 dhcp server INFO\n",
+        ),
+        (
+            "iosxe",
+            "ipv6 dhcp pool V6\n address prefix 2001:db8:120::/64 lifetime 3600 1800\n dns-server 2001:db8::53\ninterface GigabitEthernet0/0/1\n ipv6 dhcp server V6\n",
+        ),
+        ("eos", "dhcp server\n   subnet 2001:db8:100::/64\n      dns server 2001:db8:100::53\n"),
+    ],
+)
+def test_documented_dhcpv6_server_pool_roundtrip(platform, native):
+    candidate = parse(platform, native)
+    assert candidate[ROOT]["dhcpv6"]["server-pool"]
+    assert parse(platform, translate(platform, candidate)) == candidate
+
+
+@pytest.mark.parametrize(
+    "native",
+    [
+        "ipv6 dhcp pool INFO\n dns-server 192.0.2.53\n",
+        "ipv6 dhcp pool V6\n address prefix 2001:db8:120::/64 lifetime 1800 3600\n",
+        "ipv6 dhcp pool INFO\n dns-server 2001:db8::53\ninterface GigabitEthernet0/0\n ipv6 dhcp server MISSING\n",
+    ],
+)
+def test_invalid_dhcpv6_server_pool_is_rejected(native):
+    with pytest.raises(ConfigError):
+        parse("iosxe", native)
+
+
+def test_server_pool_binding_and_subnet_fail_closed_on_bad_values():
+    from opennv_rosetta.references import check_references
+
+    candidate = parse(
+        "ios",
+        "ipv6 dhcp pool INFO\n dns-server 2001:db8::53\ninterface GigabitEthernet0/9\n ipv6 dhcp server INFO\n",
+    )
+    candidate[ROOT].pop("interfaces")
+    assert [item.code for item in check_references(candidate)] == ["dhcpv6-server-pool-interface"]
+    changed = json.loads(json.dumps(candidate))
+    changed[ROOT]["dhcpv6"]["server-pool"][0]["dns-server"] = ["192.0.2.53"]
+    with pytest.raises(ConfigError):
+        validate(changed)
+
+
 def test_existing_interface_vrf_and_ipv6_address_remain_scoped():
     native = (
         "interface GigabitEthernet0/0/1\n"
@@ -257,3 +305,162 @@ def test_snooping_scope_and_relay_egress_reference_checks():
     assert not check_references(parse("ios", "vlan 120\n!\n" + snoop))
     nx = "feature dhcp\ninterface Ethernet1/1\n ipv6 dhcp relay address 2001:db8::53 interface Ethernet 1/2\n"
     assert [i.code for i in check_references(parse("nxos", nx))] == ["dhcpv6-outgoing-interface"]
+
+
+def test_eos_ipv6_server_global_and_subnet_share_one_parent_with_ipv4_and_keep_relay():
+    text = """dhcp server
+   dns server ipv6 2001:db8:5::53 2001:db8:5::54
+   dns server ipv4 192.0.2.53
+   subnet 192.0.2.0/24
+      range 192.0.2.120 192.0.2.160
+   subnet 2001:db8:100::/64
+      dns server 2001:db8:100::53
+   subnet 2001:db8:200::/64
+      dns server 2001:db8:200::53
+interface Ethernet1
+ ipv6 dhcp relay destination 2001:db8:50::53
+"""
+    data = parse("eos", text)
+    service = data[ROOT]["dhcpv6"]
+    assert service["eos-global-dns-server"] == ["2001:db8:5::53", "2001:db8:5::54"]
+    assert len(service["server-pool"]) == 2
+    assert service["relay"][0]["interface"] == "Ethernet1"
+    result = translate("eos", data)
+    assert result.count("dhcp server\n") == 1
+    assert result.index("dns server ipv6") < result.index("subnet ")
+    assert parse("eos", result) == data
+
+
+@pytest.mark.parametrize("value", ["-test.example", "a..b", "x" * 64 + ".test", "test-.com"])
+def test_bad_pool_domain(value):
+    with pytest.raises(ConfigError):
+        parse("ios", f"ipv6 dhcp pool LAB\n domain-name {value}\n")
+
+
+@pytest.mark.parametrize(
+    "pool_update",
+    [
+        {"mode": "stateful"},
+        {"dns-server": [["not-an-address"]]},
+        {"domain-name": 25},
+        {"interfaces": ["GigabitEthernet1", "GigabitEthernet1"]},
+        {"interfaces": []},
+        {"unexpected": False},
+    ],
+)
+def test_pool_malformed_model(pool_update):
+    m = parse("ios", "ipv6 dhcp pool INFO\n dns-server 2001:db8::53\n")
+    m[ROOT]["dhcpv6"]["server-pool"][0].update(pool_update)
+    with pytest.raises(ConfigError):
+        validate(m)
+
+
+@pytest.mark.parametrize("lifetime", [True, 0, -1, 2**32, 100])
+def test_stateful_lifetime_model_bounds(lifetime):
+    data = parse("iosxe", "ipv6 dhcp pool LAB\n address prefix 2001:db8:17::/64 lifetime 600 300\n")
+    data[ROOT]["dhcpv6"]["server-pool"][0]["address-prefix"][0]["valid-lifetime"] = lifetime
+    with pytest.raises(ConfigError):
+        validate(data)
+
+
+def test_server_plus_relay_scopes():
+    text = """ipv6 dhcp pool SITE
+ domain-name lab.example
+interface GigabitEthernet1
+ ipv6 dhcp server SITE
+interface GigabitEthernet2
+ ipv6 dhcp relay destination 2001:db8:5::1
+"""
+    model = parse("iosxe", text)
+    assert parse("iosxe", translate("iosxe", model)) == model
+    with pytest.raises(ConfigError):
+        parse("iosxe", text.replace("interface GigabitEthernet2\n", ""))
+    with pytest.raises(ConfigError):
+        translate("ios", model)
+
+
+@pytest.mark.parametrize("platform", ["ios", "iosxe"])
+def test_server_prefix_lifetimes_use_distinct_ordered_entries(platform):
+    from opennv_rosetta import check_device
+
+    text = """ipv6 dhcp pool DHCP6
+ address prefix 2001:db8:1::/64
+ address prefix 2001:db8:2::/64 lifetime infinite
+ address prefix 2001:db8:3::/64 lifetime 3600 1800
+"""
+    expected = [
+        {"prefix": "2001:db8:1::/64"},
+        {"prefix": "2001:db8:2::/64", "infinite": True},
+        {"prefix": "2001:db8:3::/64", "valid-lifetime": 3600, "preferred-lifetime": 1800},
+    ]
+    data = parse(platform, text)
+    assert data[ROOT]["dhcpv6"]["server-pool"][0]["address-prefix"] == expected
+    assert parse(platform, translate(platform, data)) == data
+    assert (
+        "dhcp-server-allocation-and-binding-review-required"
+        in check_device(platform, text).candidate.issues
+    )
+    with pytest.raises(ConfigError):
+        parse(platform, text.replace("db8:3::", "db8:2::"))
+
+
+@pytest.mark.parametrize(
+    "invalid",
+    [
+        {"infinite": False},
+        {"valid-lifetime": 300},
+        {"preferred-lifetime": 300},
+        {"infinite": True, "valid-lifetime": 300, "preferred-lifetime": 100},
+        {"prefix": "2001:db8:3::1/64"},
+    ],
+)
+def test_dhcpv6_prefix_choice_enforced(invalid):
+    model = parse("ios", "ipv6 dhcp pool TEST\n address prefix 2001:db8:3::/64\n")
+    model[ROOT]["dhcpv6"]["server-pool"][0]["address-prefix"][0].update(invalid)
+    with pytest.raises(ConfigError):
+        validate(model)
+
+
+PD = """ipv6 dhcp pool ACCESS
+ prefix-delegation pool BRANCH lifetime 7200 3600
+interface GigabitEthernet0/0/1
+ ipv6 dhcp server ACCESS
+!
+ipv6 local pool BRANCH 2001:db8:1000::/40 56
+"""
+
+
+def test_delegation_keeps_prefix_size_and_pool_link():
+    candidate = parse("iosxe", PD)
+    subtree = candidate[ROOT]["dhcpv6"]
+    assert subtree["local-pool"] == [
+        {"name": "BRANCH", "prefix": "2001:db8:1000::/40", "delegated-length": 56}
+    ]
+    assert subtree["server-pool"][0]["prefix-delegation"] == {
+        "local-pool": "BRANCH",
+        "valid-lifetime": 7200,
+        "preferred-lifetime": 3600,
+    }
+    assert parse("iosxe", translate("iosxe", candidate)) == candidate
+    for target in ("ios", "iosxe_sdwan", "eos", "iosxr", "nxos", "vyos", "sonic"):
+        with pytest.raises(ConfigError):
+            translate(target, candidate)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        PD.replace("pool BRANCH lifetime", "pool MISSING lifetime"),
+        PD.replace("/40 56", "/40 40"),
+        PD.replace("/40 56", "/40 39"),
+        PD.replace("/40 56", "/40 129"),
+        PD.replace("7200 3600", "7200 7201"),
+        PD.replace("1000::/40", "1001::/40"),
+        PD + "ipv6 local pool BRANCH 2001:db8:2200::/40 48\n",
+        PD
+        + "ipv6 local pool SECOND 2001:db8:1000::/48 56\nipv6 dhcp pool ALT\n prefix-delegation pool SECOND lifetime 7200 3600\n",
+    ],
+)
+def test_delegation_rejects_bad_pool_relationships(text):
+    with pytest.raises(ConfigError):
+        parse("iosxe", text)

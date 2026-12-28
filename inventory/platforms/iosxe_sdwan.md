@@ -4,14 +4,14 @@
 
 Lab target — [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab.
 
-Of 208 feature families, **137** have primary examples, **87** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **143** have primary examples, **92** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
-| P | 1 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
-| C | 132 | Controller-managed. Use an onboarded virtual cEdge and compatible Manager and control components. A standalone CLI cannot prove policy delivery. |
-| H | 11 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
-| ? | 50 | Unresolved applicability or lab path. Do not assume support. |
+| P | 2 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| C | 137 | Controller-managed. Use an onboarded virtual cEdge and compatible Manager and control components. A standalone CLI cannot prove policy delivery. |
+| H | 12 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
+| ? | 43 | Unresolved applicability or lab path. Do not assume support. |
 | - | 14 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -51,7 +51,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | NETCONF | C | — | — | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L724) | Capabilities, candidate, edit-config, locks, error handling and rollback |
-| RESTCONF | ? | [caveat 490](#source-490) · [caveat 557](#source-557) | [Path](../schema/search.md#match-iosxe_sdwan-restconf) | — | Data paths, media types, PATCH, DELETE and errors |
+| RESTCONF | P | [caveat 490](#source-490) · [caveat 557](#source-557) · [documented 651](#source-651) | [Path](../schema/search.md#match-iosxe_sdwan-restconf) | — | Data paths, media types, PATCH, DELETE and errors |
 | gNMI and OpenConfig | ? | [caveat 635](#source-635) | — | — | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | C | [documented 295](#source-295) | — | — | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
 | Telemetry | C | [documented 503](#source-503) | — | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L969) | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
@@ -65,7 +65,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NetFlow and IPFIX | C | — | [Path](../schema/search.md#match-iosxe_sdwan-netflow-and-ipfix) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L696) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | ? | — | — | — | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | H | [caveat 541](#source-541) · [caveat 589](#source-589) | [Path](../schema/search.md#match-iosxe_sdwan-span-and-erspan) | — | Local, remote, tunnel session ID, filtering, truncation and replication |
-| Packet capture | C | — | — | — | Embedded capture, direction, circular buffer, ACL and export |
+| Packet capture | C | — | — | [Inspect 3](../../fixtures/research/iosxe_sdwan.json#L1151) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | C | [documented 175](#source-175) | [Path](../schema/search.md#match-iosxe_sdwan-active-probes) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L570) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | [documented 134](#source-134) | — | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L514) | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | — | [Path](../schema/search.md#match-iosxe_sdwan-environmental-alarms) | — | Power budget, sensors, fan thresholds and failure notifications |
@@ -84,7 +84,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | H | [documented 144](#source-144) | [Path](../schema/search.md#match-iosxe_sdwan-breakout-and-lanes) | [Plan 3](../../fixtures/hardware/iosxe_sdwan.json#L93) | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | H | [documented 610](#source-610) · [caveat 611](#source-611) | [Path](../schema/search.md#match-iosxe_sdwan-poe) | [Plan 3](../../fixtures/hardware/iosxe_sdwan.json#L624) | Inline power, class, policing, negotiation and fault recovery |
-| Chassis and stacking | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-chassis-and-stacking) | — | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
+| Chassis and stacking | H | [documented 650](#source-650) | [Path](../schema/search.md#match-iosxe_sdwan-chassis-and-stacking) | — | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
 | Link detection | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-link-detection) | — | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | C | — | [Path](../schema/search.md#match-iosxe_sdwan-loopback) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L640) | Numbered, host routes, secondary addresses, VRF, source use |
 | Ethernet WAN | C | [documented 437](#source-437) | [Path](../schema/search.md#match-iosxe_sdwan-ethernet-wan) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L962) | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |
@@ -139,7 +139,7 @@ Example links open the first case in each group. Vector includes independent exp
 | FHRP GLBP | ? | [caveat 98](#source-98) | [Path](../schema/search.md#match-iosxe_sdwan-fhrp-glbp) | — | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | ? | — | — | — | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
 | NAT44 | C | — | [Path](../schema/search.md#match-iosxe_sdwan-nat44) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L122) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
-| NAT64 and NPTv6 | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-nat64-and-nptv6) | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
+| NAT64 and NPTv6 | C | [documented 652](#source-652) · [documented 657](#source-657) | [Path](../schema/search.md#match-iosxe_sdwan-nat64-and-nptv6) | [Strict 6](../../fixtures/research/iosxe_sdwan.json#L1067) | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-carrier-grade-nat) | — | Port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | C | [caveat 513](#source-513) | [Path](../schema/search.md#match-iosxe_sdwan-reverse-path-validation) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L1053) | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | C | [documented 155](#source-155) | [Path](../schema/search.md#match-iosxe_sdwan-icmp-and-path-discovery) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L3944) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L345) | Redirects, unreachables, rate limits, fragmentation and PMTUD |
@@ -194,19 +194,19 @@ Example links open the first case in each group. Vector includes independent exp
 | IGMP and MLD | C | [documented 160](#source-160) | [Path](../schema/search.md#match-iosxe_sdwan-igmp-and-mld) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L4052) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L549) | Version, source filters, joins, querier, timers, last member and groups |
 | Snooping | ? | [caveat 515](#source-515) · [caveat 560](#source-560) | [Path](../schema/search.md#match-iosxe_sdwan-snooping) | — | VLAN overrides, static router ports, fast leave, querier and flooding |
 | PIM | C | [documented 159](#source-159) | [Path](../schema/search.md#match-iosxe_sdwan-pim) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L489) | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
-| MSDP and anycast RP | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-msdp-and-anycast-rp) | — | Peers, mesh groups, SA filtering, RP fallback and source address |
-| VPN multicast | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-vpn-multicast) | — | MDT, mVPN, ingress replication, P-tunnels and selective forwarding |
+| MSDP and anycast RP | C | [documented 653](#source-653) | [Path](../schema/search.md#match-iosxe_sdwan-msdp-and-anycast-rp) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L1081) | Peers, mesh groups, SA filtering, RP fallback and source address |
+| VPN multicast | C | [documented 654](#source-654) | [Path](../schema/search.md#match-iosxe_sdwan-vpn-multicast) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L1088) | MDT, mVPN, ingress replication, P-tunnels and selective forwarding |
 
 ## Transport
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| MPLS forwarding | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-mpls-forwarding) | — | Label range, MTU, TTL, explicit/implicit null and forwarding state |
+| MPLS forwarding | C | [documented 655](#source-655) | [Path](../schema/search.md#match-iosxe_sdwan-mpls-forwarding) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L1095) | Label range, MTU, TTL, explicit/implicit null and forwarding state |
 | LDP | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-ldp) | — | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
 | RSVP-TE | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-rsvp-te) | — | Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities |
 | L2VPN | C | [documented 163](#source-163) · [documented 616](#source-616) | [Path](../schema/search.md#match-iosxe_sdwan-l2vpn) | [Plan 7](../../fixtures/hardware/iosxe_sdwan.json#L255) | xconnect, pseudowire class, control word, redundancy and VPWS |
 | VPLS | ? | — | — | — | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
-| L3VPN | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-l3vpn) | — | VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export |
+| L3VPN | C | [documented 656](#source-656) | [Path](../schema/search.md#match-iosxe_sdwan-l3vpn) | [Strict 3](../../fixtures/research/iosxe_sdwan.json#L1102) | VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export |
 | SR-MPLS | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-sr-mpls) | — | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
 | SRv6 | ? | — | — | — | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |
 | SR policy and PCEP | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-sr-policy-and-pcep) | — | Color, binding SID, preference, segment lists, dynamic path and failover |
@@ -1099,3 +1099,51 @@ Down MEPs on qualified GigabitEthernet ports. Validate CFM activation, EVC, VLAN
 **caveat** · [Catalyst SD-WAN Manager and cEdge management channel](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/system-overview.html)
 
 The system overview describes controller communication and NETCONF access restrictions. Verify gNMI capability, origin and supported OpenConfig paths on an onboarded cEdge independently.
+
+### Source 650
+
+**documented** · [ASR 1006-X RP3 in controller mode](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/device-info.html)
+
+17.5.1a through 17.12.x with the specified RP3, ESP and module inventory. Hardware inspection and Manager onboarding only. No stacking, dual RP or hot swap claim.
+
+### Source 651
+
+**documented** · [Unified SRST 12.8 on managed IOS XE](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cusrst/requirements/guide/Unified_SRST_Platform_Protocol_Compatibility_Matrix.html)
+
+Controller-mode SRST YANG configuration and monitoring from 17.2.1r on eligible voice platforms. Check schema and permissions separately. No device-wide write claim.
+
+### Source 652
+
+**documented** · [Managed IOS XE NAT64](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/nat/nat-book-xe-sdwan/configure-nat64.html)
+
+Service-side pool translation or DIA overload on eligible releases. Verify DNS64, direction, route scope and controller delivery. No generic NPTv6 claim.
+
+### Source 653
+
+**documented** · [Managed IOS XE 17.11.1a with control components 20.11.1](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/multicast-source-discovery-protocol-ref/support-for-msdp.html)
+
+MSDP and OMP source-active interworking via a CLI template with external same-site MSDP peers. No anycast RP result.
+
+### Source 654
+
+**documented** · [Managed IOS XE 17.11.1a configuration groups](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/multicast-overlay/configure-multicast-overlay-routing.html)
+
+IPv4 service-VPN multicast with a replicator, PIM, IGMP and OMP. No provider multicast VPN or P-tunnel assertion.
+
+### Source 655
+
+**documented** · [Managed IOS XE 17.6.1a and Manager 20.6.1](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/csc.html)
+
+CSC-CE label allocation and BGP forwarding on an eligible global VRF carrier port. Requires BGP and an upstream provider peer.
+
+### Source 656
+
+**documented** · [Managed IOS XE 17.2.1r service VPN Option B](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/vManage-Help/xe-17-vedge-20/b-vmanage-help/m-help-configuration.html)
+
+BGP MPLS service-side VPNs and IPv4 eBGP route targets with a global VRF MPLS interface. Check the target platform, license and Manager compatibility.
+
+### Source 657
+
+**documented** · [Managed IOS XE 17.7.1a NAT66](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-NAT-commands.html)
+
+DIA source-prefix translation on eligible WAN links. Scope is the Cisco NAT66 feature. No general NPTv6 interoperability claim.

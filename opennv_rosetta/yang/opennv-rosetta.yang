@@ -16,13 +16,16 @@ module opennv-rosetta {
   grouping explicit-vpn-targets {
     container vpn-targets {
       presence "Literal route targets in the source configuration scope.";
-      leaf profile { type enumeration { enum ios; enum iosxe; enum nxos; enum iosxr; enum eos; } mandatory true; }
+      leaf profile { type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; enum iosxr; enum eos; } mandatory true; }
       list target-set {
         key "family direction";
         min-elements 1;
         leaf family { type enumeration { enum vrf; enum ipv4; enum ipv6; } }
         leaf direction { type enumeration { enum import; enum export; enum both; } }
         leaf-list value { type string { length "3..32"; } min-elements 1; ordered-by user; }
+        must "../profile != 'iosxe_sdwan' or (family = 'ipv4' and direction != 'both')" {
+          error-message "Managed IOS XE SD-WAN route targets are directional IPv4 VRF-AF values.";
+        }
       }
     }
   }
@@ -1860,6 +1863,28 @@ module opennv-rosetta {
         }
       }
     }
+    container vyos-bgp-policy {
+      presence "Typed VyOS BGP neighbor policy and session controls are present";
+      leaf profile { type string { pattern 'vyos'; } mandatory true; }
+      list neighbor {
+        key address;
+        min-elements 1;
+        must "count(vyos-af-policy) > 0 or ttl-security-hops or graceful-restart = 'true'";
+        leaf address { type string; }
+        leaf ttl-security-hops { type uint8 { range '1..254'; } }
+        leaf graceful-restart { type boolean; }
+        list vyos-af-policy {
+          key "family kind direction";
+          leaf family { type enumeration { enum ipv4-unicast; enum ipv6-unicast; } }
+          leaf kind { type enumeration { enum prefix-list; enum route-map; } }
+          leaf direction { type enumeration { enum import; enum export; } }
+          leaf name {
+            type string { pattern '[A-Za-z0-9_.:-]{1,64}'; }
+            mandatory true;
+          }
+        }
+      }
+    }
     container xr-evpn {
       presence "Explicit IOS XR EVPN instance, segment, or VNI association configuration.";
       leaf profile { type enumeration { enum iosxr; } mandatory true; }
@@ -2176,12 +2201,24 @@ module opennv-rosetta {
             type enumeration {
                 enum ios;
                 enum iosxe;
+                enum iosxe_sdwan;
                 enum eos;
                 enum iosxr;
                 enum nxos;
                 enum vyos;
             }
             mandatory true;
+        }
+        leaf vpnv4-per-vrf { type boolean; }
+        leaf vpnv6-per-vrf { type boolean; }
+        container label-range {
+          presence "CSC-CE dynamic and static MPLS label pool assignment.";
+          must "dynamic-start <= dynamic-end and static-start <= static-end";
+          must "dynamic-end < static-start or static-end < dynamic-start";
+          leaf dynamic-start { type uint32 { range "16..1048575"; } mandatory true; }
+          leaf dynamic-end { type uint32 { range "16..1048575"; } mandatory true; }
+          leaf static-start { type uint32 { range "16..1048575"; } mandatory true; }
+          leaf static-end { type uint32 { range "16..1048575"; } mandatory true; }
         }
         leaf forwarding { type boolean; }
         leaf cef-enabled { type boolean; }
@@ -2213,6 +2250,7 @@ module opennv-rosetta {
         list interface {
             key "name";
             leaf name { type string { length "1..64"; } }
+            leaf bgp-forwarding { type boolean; }
             leaf mpls-forwarding { type boolean; }
             leaf ldp-enabled { type boolean; }
             leaf transport-address { type string { length "1..64"; } }
@@ -3623,7 +3661,7 @@ module opennv-rosetta {
       }
     }
     container dhcpv6 {
-      description "Profile-bound DHCPv6 relay declarations. DHCP server/client behavior is not inferred.";
+      description "Profile-bound DHCPv6 relay and selected server-pool declarations.";
       list relay {
         key "profile interface";
         ordered-by user;
@@ -3649,6 +3687,56 @@ module opennv-rosetta {
         leaf max-hop-count { type uint8 { range "1..255"; } }
         leaf interface-id-option { type boolean; }
         leaf rfc6939-support { type boolean; }
+      }
+      leaf-list eos-global-dns-server { type ip-literal; max-elements 2; ordered-by user; }
+      list local-pool {
+        key name;
+        ordered-by user;
+        description "Local IPv6 address space referenced for IOS XE prefix delegation.";
+        leaf name { type identifier; }
+        leaf prefix { type string { length "2..64"; } mandatory true; }
+        leaf delegated-length { type uint8 { range "1..128"; } mandatory true; }
+      }
+      list server-pool {
+        key "profile name";
+        ordered-by user;
+        leaf profile { type cli-profile; mandatory true; }
+        leaf name { type string { length "1..128"; } mandatory true; }
+        leaf mode { type enumeration { enum stateful; enum subnet; } }
+        leaf-list dns-server { type ip-literal; max-elements 2; ordered-by user; }
+        leaf domain-name { type string { length "1..253"; } }
+        container prefix-delegation {
+          presence "A local prefix pool is bound to the server.";
+          leaf local-pool {
+            type leafref { path "../../../local-pool/name"; }
+            mandatory true;
+          }
+          leaf valid-lifetime { type uint32 { range "1..max"; } mandatory true; }
+          leaf preferred-lifetime {
+            type uint32 { range "1..max"; }
+            mandatory true;
+            must ". <= ../valid-lifetime";
+          }
+        }
+        list address-prefix {
+          key prefix;
+          ordered-by user;
+          leaf prefix { type string { length "2..64"; } }
+          choice lifetime {
+            case permanent {
+              leaf infinite { type boolean; must ". = 'true'"; }
+            }
+            case finite {
+              leaf valid-lifetime { type uint32 { range "1..max"; } mandatory true; }
+              leaf preferred-lifetime {
+                type uint32 { range "1..max"; }
+                mandatory true;
+                must ". <= ../valid-lifetime";
+              }
+            }
+          }
+        }
+        leaf-list interfaces { type identifier; ordered-by user; }
       }
     }
     container routing-policy {
@@ -4062,6 +4150,10 @@ module opennv-rosetta {
         leaf name { type leafref { path "../config/name"; } }
         container config {
           leaf name { type identifier; mandatory true; }
+          leaf iosxe-sdwan-vrf {
+            type boolean;
+            description "Preserve managed IOS XE SD-WAN VRF profile identity, including RD-only VRFs.";
+          }
           uses explicit-vpn-targets;
           leaf ios-mdt-default {
             type ip-literal;
@@ -4271,6 +4363,13 @@ module opennv-rosetta {
             leaf mac-address { type string { pattern '[0-9a-f]{4}(\.[0-9a-f]{4}){2}'; } }
             leaf vlan { type uint16 { range "1..4094"; } }
           }
+          container iosxe-sdwan-nat-interface {
+            presence "Qualified managed IOS XE SD-WAN NAT interface role.";
+            leaf profile { type enumeration { enum iosxe_sdwan; } mandatory true; }
+            leaf enabled { type boolean; must ". = 'true'"; }
+            leaf outside { type boolean; must ". = 'true'"; }
+            must "enabled or outside";
+          }
           container ip-tunnel {
             presence "Explicit GRE tunnel settings.";
             description "Outer endpoints and native encapsulation. Inner addresses belong to the parent interface.";
@@ -4386,6 +4485,15 @@ module opennv-rosetta {
             description "Outer and optional inner wire tags, independent of the subinterface number.";
             leaf outer-id { type uint16 { range "1..4094"; } mandatory true; }
             leaf inner-id { type uint16 { range "1..4094"; } }
+            leaf xr-outer-tag {
+              type enumeration { enum dot1q; enum dot1ad; }
+              must "../inner-id";
+              description "IOS XR routed QinQ service tag protocol, distinct from a Layer 2 EFP.";
+            }
+            leaf xr-inner-end {
+              type uint16 { range "1..4094"; }
+              must "../xr-outer-tag = 'dot1q' and . > ../inner-id";
+            }
             leaf native { type boolean; }
             leaf xr-legacy { type boolean; description "Preserve explicit dot1q vlan spelling on XR."; }
           }
@@ -4843,6 +4951,35 @@ module opennv-rosetta {
           leaf source-pool { type leafref { path "../../internal-pool/name"; } mandatory true; }
           leaf translation-pool { type leafref { path "../../external-pool/name"; } mandatory true; }
         }
+      }
+    }
+    container iosxe-sdwan-nat {
+      presence "Qualified NAT64 service-pool and NAT66 prefix configuration for managed IOS XE SD-WAN.";
+      leaf profile { type enumeration { enum iosxe_sdwan; } mandatory true; }
+      must "nat64-pool or nat64-mapping or nat66-prefix or nat66-route";
+      list nat64-pool {
+        key number;
+        leaf number { type string { length "1..15"; pattern '(pool)?[1-9][0-9]{0,4}(-[1-9][0-9]{0,4})?'; } description "Native CLI pool identifier, including Manager-derived names."; }
+        leaf first { type ip-literal; mandatory true; }
+        leaf last { type ip-literal; mandatory true; }
+      }
+      list nat64-mapping {
+        key "list vrf";
+        leaf list { type identifier; }
+        leaf pool { type leafref { path "../../nat64-pool/number"; } mandatory true; }
+        leaf vrf { type identifier; }
+        leaf overload { type boolean; mandatory true; must ". = 'true'"; }
+      }
+      list nat66-prefix {
+        key "inside vrf";
+        leaf inside { type prefix; }
+        leaf outside { type prefix; mandatory true; }
+        leaf vrf { type identifier; }
+      }
+      list nat66-route {
+        key "vrf prefix";
+        leaf vrf { type identifier; }
+        leaf prefix { type prefix; }
       }
     }
     container nat44 {
@@ -5602,6 +5739,15 @@ module opennv-rosetta {
         leaf color { type transport-color; }
         leaf hello-interval { type uint32 { range "100..310000"; } units "milliseconds"; }
         leaf pmtu-discovery { type boolean; }
+      }
+      list multicast-vpn {
+        description "IPv4 multicast overlay options in a managed service VPN.";
+        key "vrf";
+        leaf vrf { type identifier; }
+        leaf replicator { type boolean; }
+        leaf replicator-threshold { type uint32; must "../replicator = 'true'"; }
+        leaf spt-only { type boolean; }
+        leaf msdp-interworking { type boolean; }
       }
       list endpoint-tracker {
         key "name";

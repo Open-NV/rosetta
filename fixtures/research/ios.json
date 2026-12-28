@@ -1580,5 +1580,47 @@
     "native": "vlan 120\n!\nip dhcp snooping\nip dhcp snooping vlan 120\nip arp inspection vlan 120\ninterface GigabitEthernet0/3\n switchport\n switchport mode access\n switchport access vlan 120\n ip verify source\n!\n",
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_dynamic_arp_inspection.html",
     "assumption": "Synthetic autonomous IOS access-port source guard within a DHCP-snooped and DAI-inspected VLAN. Binding population and target release behavior require independent qualification. The protected VLANs are declared explicitly. Verify the trust boundary, server path, binding source and enforcement on the target switch."
+  },
+  {
+    "id": "ios-dhcpv6-info-one-dns",
+    "feature": "dhcpv6",
+    "native": "ipv6 dhcp pool LAB-INFO\n dns-server 2001:db8:100::53\ninterface GigabitEthernet0/0\n ipv6 dhcp server LAB-INFO\n",
+    "assumption": "Classic IOS stateless information pool with one DNS server and one interface binding. Client use also depends on suitable RA signaling.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-mt/dhcp-15-mt-book/ip6-dhcp-stateless.html"
+  },
+  {
+    "id": "ios-dhcpv6-info-two-dns-domain",
+    "feature": "dhcpv6",
+    "native": "ipv6 dhcp pool LAB-INFO\n dns-server 2001:db8:100::53\n dns-server 2001:db8:100::54\n domain-name lab.example.invalid\ninterface GigabitEthernet0/0\n ipv6 dhcp server LAB-INFO\n",
+    "assumption": "Two ordered DNS servers and a synthetic DNS domain are information options only; addresses use documentation space.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-mt/dhcp-15-mt-book/ip6-dhcp-stateless.html"
+  },
+  {
+    "id": "ios-dhcpv6-info-shared-pool-binding",
+    "feature": "dhcpv6",
+    "native": "ipv6 dhcp pool LAB-INFO\n dns-server 2001:db8:101::53\ninterface GigabitEthernet0/0\n ipv6 dhcp server LAB-INFO\ninterface GigabitEthernet0/1\n ipv6 dhcp server LAB-INFO\n",
+    "assumption": "One stateless option pool is attached to two independent IPv6 interfaces. Operational RA behavior is not implied.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-mt/dhcp-15-mt-book/ip6-dhcp-stateless.html"
+  },
+  {
+    "id": "ios-dhcpv6-prefix-default",
+    "feature": "dhcpv6",
+    "native": "ipv6 dhcp pool LAB-DEFAULT\n address prefix 2001:db8:201::/64\n dns-server 2001:db8:201::53\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book.pdf#page=39",
+    "assumption": "IOS command reference pool syntax. Verify train, client address count, pool binding, RA flags and expiry on the target release. No client interface is bound in this fragment."
+  },
+  {
+    "id": "ios-dhcpv6-prefix-infinite",
+    "feature": "dhcpv6",
+    "native": "ipv6 dhcp pool LAB-INFINITE\n address prefix 2001:db8:201::/64 lifetime infinite\n dns-server 2001:db8:201::53\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book.pdf#page=39",
+    "assumption": "IOS command reference pool syntax. Verify train, client address count, pool binding, RA flags and expiry on the target release. No client interface is bound in this fragment."
+  },
+  {
+    "id": "ios-dhcpv6-prefix-multiple",
+    "feature": "dhcpv6",
+    "native": "ipv6 dhcp pool LAB-MULTIPLE\n address prefix 2001:db8:201::/64\n address prefix 2001:db8:202::/64 lifetime 86400 14400\n address prefix 2001:db8:203::/64 lifetime infinite\n dns-server 2001:db8:201::53\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book.pdf#page=39",
+    "assumption": "IOS command reference pool syntax. Verify train, client address count, pool binding, RA flags and expiry on the target release. No client interface is bound in this fragment."
   }
 ]

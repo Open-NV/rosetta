@@ -1,0 +1,86 @@
+{
+  "case_set_id": "eos-dhcpv6-server-v2",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "dhcp server",
+    "2001:db8:100::/64",
+    "2001:db8:100::53",
+    "2001:db8:100::54"
+  ],
+  "cases": [
+    {
+      "id": "dhcpv6-global-two",
+      "source": "https://www.arista.com/en/um-eos/eos-dhcp-overview",
+      "assumption": "Test global IPv6 DNS options on a fresh isolated cEOS guest without server port enablement.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "dhcp server",
+          "mode": "dhcp-server"
+        },
+        {
+          "command": "dns server ipv6 2001:db8:120::53 2001:db8:120::54",
+          "mode": "dhcp-server"
+        }
+      ],
+      "expected": [
+        "dhcp server",
+        "   dns server ipv6 2001:db8:120::53 2001:db8:120::54"
+      ]
+    },
+    {
+      "id": "dhcpv6-subnet-two",
+      "source": "https://www.arista.com/en/um-eos/eos-dhcp-overview",
+      "assumption": "Check whether EOS accepts implicit address family inside an IPv6 subnet. Global addresses are distinct.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "dhcp server",
+          "mode": "dhcp-server"
+        },
+        {
+          "command": "subnet 2001:db8:100::/64",
+          "mode": "dhcp-ipv6"
+        },
+        {
+          "command": "dns server 2001:db8:100::53 2001:db8:100::54",
+          "mode": "dhcp-ipv6"
+        }
+      ],
+      "expected": [
+        "dhcp server",
+        "   subnet 2001:db8:100::/64",
+        "      dns server 2001:db8:100::53 2001:db8:100::54"
+      ]
+    },
+    {
+      "id": "dhcpv6-global-single",
+      "source": "https://www.arista.com/en/um-eos/eos-dhcp-overview",
+      "assumption": "Replace global DNS addresses with a single different address, check that the new line is present.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "dhcp server",
+          "mode": "dhcp-server"
+        },
+        {
+          "command": "dns server ipv6 2001:db8:120::50",
+          "mode": "dhcp-server"
+        }
+      ],
+      "expected": [
+        "dhcp server",
+        "   dns server ipv6 2001:db8:120::50"
+      ]
+    }
+  ]
+}

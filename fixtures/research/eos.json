@@ -787,8 +787,8 @@
     "id": "eos-dhcpv6-subnet-dns",
     "feature": "dhcpv6",
     "source": "https://www.arista.com/en/um-eos/eos-dhcp-overview",
-    "assumption": "EOS DHCPv6 server is stateful/stateless per subnet and clients require suitable IPv6 router advertisements. Example values use RFC 3849 documentation space and do not imply a working client service.",
-    "native": "dhcp server\n   subnet 2001:db8:100::/64\n      dns server ipv6 2001:db8:100::53\n"
+    "assumption": "Subnet-level DNS uses implicit family on cEOSarm 4.35.8M. A separate trial failed with the global IPv6 keyword at this level. Address delivery and RA behavior require a client lab.",
+    "native": "dhcp server\n   subnet 2001:db8:100::/64\n      dns server 2001:db8:100::53\n"
   },
   {
     "id": "eos-dynamic-nat-overload-profile",
@@ -1545,5 +1545,33 @@
     "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
     "assumption": "Synthetic EOS 4.37.1F IKE and SA policy definitions with named IPsec profile binding. The authentication material and interface/tunnel are deliberately external. Confirm supported crypto capabilities on the target SKU and release.",
     "native": "ip security\n   ike policy LAB-IKE\n      encryption aes256\n      integrity sha256\n      dh-group 14\n      version 2\n   sa policy LAB-SA\n      esp encryption aes256\n      esp integrity sha256\n      pfs dh-group 14\n      sa lifetime 30 minutes\n   profile LAB-IPSEC\n      ike-policy LAB-IKE\n      sa-policy LAB-SA\n      mode tunnel\n      connection add\n"
+  },
+  {
+    "id": "eos-dhcpv6-subnet-two-dns",
+    "feature": "dhcpv6",
+    "native": "dhcp server\n   subnet 2001:db8:101::/64\n      dns server 2001:db8:101::53 2001:db8:101::54\n",
+    "assumption": "Subnet-level DNS uses implicit family on cEOSarm 4.35.8M. A separate trial failed with the global IPv6 keyword at this level. Address delivery and RA behavior require a client lab.",
+    "source": "https://www.arista.com/en/um-eos/eos-dhcp-overview"
+  },
+  {
+    "id": "eos-dhcpv6-global-two-dns",
+    "feature": "dhcpv6",
+    "native": "dhcp server\n   dns server ipv6 2001:db8:120::53 2001:db8:120::54\n",
+    "assumption": "Global IPv6 DNS option as matched in the cEOSarm 4.35.8M trial. Client behavior requires a separate isolated test.",
+    "source": "https://www.arista.com/en/um-eos/eos-dhcp-overview"
+  },
+  {
+    "id": "eos-dhcpv6-global-single-dns",
+    "feature": "dhcpv6",
+    "native": "dhcp server\n   dns server ipv6 2001:db8:120::50\n",
+    "assumption": "Global IPv6 DNS option as matched in the cEOSarm 4.35.8M trial. Client behavior requires a separate isolated test.",
+    "source": "https://www.arista.com/en/um-eos/eos-dhcp-overview"
+  },
+  {
+    "id": "eos-dhcpv6-mixed-v4-v6-subnets",
+    "feature": "dhcpv6",
+    "native": "dhcp server\n   dns server ipv6 2001:db8:122::53\n   dns server ipv4 192.0.2.53\n   subnet 192.0.2.0/24\n      range 192.0.2.100 192.0.2.160\n   subnet 2001:db8:100::/64\n      dns server 2001:db8:100::53\n   subnet 2001:db8:200::/64\n      dns server 2001:db8:200::53 2001:db8:200::54\ninterface Ethernet1\n ipv6 dhcp relay destination 2001:db8:50::53\n",
+    "assumption": "Offline combination of IPv4 and IPv6 pools under one parent with a relay on a separate client network. Verify pool selection, relay reachability and RA flags before use.",
+    "source": "https://www.arista.com/en/um-eos/eos-dhcp-overview"
   }
 ]

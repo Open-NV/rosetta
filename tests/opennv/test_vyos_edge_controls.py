@@ -13,7 +13,7 @@ from opennv_rosetta.vyos_paths import require_valid
 
 ROOT = Path(__file__).resolve().parents[2]
 LAB = ROOT / "lab/vyos"
-COUNTS = {"filter": 12, "nat64": 7, "cgnat": 9, "ipsec": 13}
+COUNTS = {"filter": 12, "nat64": 7, "cgnat": 9, "ipsec": 13, "bgppolicy": 26}
 
 
 def source(phase):
@@ -158,6 +158,8 @@ def test_signed_image_projection_matches_pinned_input_and_model(phase):
     assert provenance["guest_resources"]["vcpus"] == 1
     assert provenance["container_limits"]["network"] == "none"
     assert provenance["raw_transcript_removed_after_sanitization"]
+    if phase == "bgppolicy":
+        assert provenance["peer_exchange_asserted"] is False
     if phase == "ipsec":
         assert not provenance["peer_configured"]
         assert not provenance["security_association_asserted"]

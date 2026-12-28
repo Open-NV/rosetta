@@ -217,6 +217,7 @@ def validate(candidate):
         irb,
         isis,
         local_access,
+        managed_nat,
         nat44,
         neighbor_discovery,
         ospfv3,
@@ -249,6 +250,9 @@ def validate(candidate):
         access = device["local-access"]
         local_access.render(access["profile"], access)
     nat44.validate(device)
+    managed_nat.validate_interfaces(device.get("interfaces", {}).get("interface", []))
+    if managed_nat.KEY in device:
+        managed_nat.validate(device[managed_nat.KEY])
     isis.validate(
         device.get("routing", {}).get("isis-process", []),
         nxos_feature="isis" in system.get("nxos-feature", []),
@@ -265,6 +269,7 @@ def validate(candidate):
     xr_services.validate_interfaces(
         device.get("interfaces", {}).get("interface", []), device.get("xr-services", {})
     )
+    xr_services.validate_routed_pairs(device)
     if "eos-chassis" in device:
         from . import eos_chassis
 
@@ -393,6 +398,21 @@ def validate(candidate):
     for row in device.get("network-instances", {}).get("network-instance", []):
         cfg = row["config"]
         vpn.validate_targets(cfg)
+        target_profile = cfg.get("vpn-targets", {}).get("profile")
+        if "iosxe-sdwan-vrf" in cfg:
+            from .sdwan import is_service_vpn
+
+            if (
+                cfg["iosxe-sdwan-vrf"] is not True
+                or not is_service_vpn(row["name"])
+                or target_profile not in (None, "iosxe_sdwan")
+                or not (cfg.keys() & {"route-distinguisher", "vpn-targets"})
+            ):
+                raise ConfigError(
+                    "Expected a managed service VPN with explicit RD or route targets"
+                )
+        elif target_profile == "iosxe_sdwan":
+            raise ConfigError("Managed route targets require managed VRF identity")
         if "ios-mdt-default" in cfg:
             from .multicast import check_ip
 
@@ -628,6 +648,9 @@ KEYS = {
     "base-rule": ("number",),
     "nat64-rule": ("number",),
     "nat64-pool": ("number",),
+    "nat64-mapping": ("list", "vrf"),
+    "nat66-prefix": ("inside", "vrf"),
+    "nat66-route": ("vrf", "prefix"),
     "internal-pool": ("name",),
     "external-pool": ("name",),
     "external-range": ("range",),
@@ -780,11 +803,16 @@ KEYS = {
     "area": ("id",),
     "area-interface": ("name",),
     "policy": ("name",),
+    "vyos-af-policy": ("family", "kind", "direction"),
+    "server-pool": ("profile", "name"),
+    "local-pool": ("name",),
+    "address-prefix": ("prefix",),
     "omp-family": ("family",),
     "service": ("name",),
     "transport": ("name",),
     "bfd-color": ("color",),
     "endpoint-tracker": ("name",),
+    "multicast-vpn": ("vrf",),
     "prefix-object": ("kind", "name"),
     "interface": ("name",),
     "network-instance": ("name",),
@@ -886,7 +914,7 @@ def merge(candidate, running):
         if member == "ip-tunnel" and old != new:
             raise ConfigError("Review replacement of tunnel endpoints separately")
         if member == "dhcpv6" and old != new:
-            raise ConfigError("Replace DHCPv6 relay as a reviewed unit")
+            raise ConfigError("Replace DHCPv6 settings as a reviewed unit")
         if (
             member in {"vyos-watchdog", "vyos-commit-confirm-action", "redundancy-protocol"}
             and old != new

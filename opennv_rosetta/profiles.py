@@ -48,6 +48,7 @@ from . import (
     sonic_switching,
     telemetry,
     trust_profiles,
+    vyos_bgp_policy,
     vyos_bridge_filter,
     vyos_firewall_base,
     vyos_ipsec,
@@ -79,6 +80,7 @@ FEATURES = {
     "eos-vxlan": eos_vxlan,
     "eos-ptp": eos_ptp,
     "vyos-vxlan": vyos_vxlan,
+    "vyos-bgp-policy": vyos_bgp_policy,
     "pfc": pfc,
     "private-vlan": private_vlan,
     "snmp-notifications": snmp_notifications,
@@ -162,6 +164,12 @@ def validate(device):
                 )
             elif key == "pbr-policy":
                 pbr_policy.validate(device[key], device.get("access-lists", {}))
+            elif key == "mpls":
+                module.validate(device[key])
+                module.validate_device(device)
+            elif key == "vyos-bgp-policy":
+                module.validate(device[key])
+                module.validate_device(device)
             else:
                 module.validate(device[key])
                 if key == "sonic-bgp":
@@ -207,6 +215,19 @@ def render(profile, device, native):
         if key == "sdwan-l2vpn":
             native += module.render_bridges(profile, data)
             continue
+        if key == "dhcp-scopes" and profile == "eos" and "dhcp server" in native.splitlines():
+            # Both address families share one server parent. Keep global
+            # options ahead of both families' per-subnet children.
+            base = native.splitlines(keepends=True)
+            i = base.index("dhcp server\n") + 1
+            while i < len(base) and base[i].startswith("   dns server ipv6 "):
+                i += 1
+            base.insert(i, module.render(profile, data).removeprefix("dhcp server\n"))
+            native = "".join(base)
+            continue
+        if key == "vyos-bgp-policy":
+            native += "".join(line + "\n" for line in module.render(profile, data))
+            continue
         if key in EMBEDDED and profile != "vyos":
             # CLI policy definitions are emitted after the ACL, before the binding.
             continue
@@ -239,7 +260,7 @@ def render(profile, device, native):
         elif key in {"mac-acl", "sflow"} and profile != "vyos":
             # Definitions must exist before the referring interface commands.
             native = module.render(profile, data) + native
-        elif key == "mpls" and profile in {"ios", "iosxe"}:
+        elif key == "mpls" and profile in {"ios", "iosxe", "iosxe_sdwan"}:
             # Enable CEF and forwarding before attachments. Router ID selection
             # belongs after the source loopback declaration.
             commands = module.render(profile, data).splitlines(keepends=True)

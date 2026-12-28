@@ -1,0 +1,79 @@
+{
+  "opennv-rosetta:device": {
+    "interfaces": {
+      "interface": [
+        {
+          "config": {
+            "address": [
+              "192.0.2.1/24",
+              "2001:db8:1::1/64"
+            ],
+            "name": "eth0"
+          },
+          "name": "eth0"
+        },
+        {
+          "config": {
+            "address": [
+              "198.51.100.1/24",
+              "2001:db8:2::1/64"
+            ],
+            "name": "eth1"
+          },
+          "name": "eth1"
+        }
+      ]
+    },
+    "vyos-firewall-base": {
+      "base-chain": [
+        {
+          "base-rule": [
+            {
+              "action": "accept",
+              "number": 10,
+              "state": [
+                "established"
+              ]
+            },
+            {
+              "action": "accept",
+              "destination-port": 33001,
+              "destination-prefix": "198.51.100.2/32",
+              "number": 20,
+              "protocol": "udp",
+              "set-dscp": 46,
+              "source-prefix": "192.0.2.2/32"
+            }
+          ],
+          "default-action": "drop",
+          "family": "ipv4",
+          "hook": "forward"
+        },
+        {
+          "base-rule": [
+            {
+              "action": "accept",
+              "number": 10,
+              "state": [
+                "established"
+              ]
+            },
+            {
+              "action": "accept",
+              "destination-port": 33001,
+              "destination-prefix": "2001:db8:2::2/128",
+              "number": 20,
+              "protocol": "udp",
+              "set-dscp": 34,
+              "source-prefix": "2001:db8:1::2/128"
+            }
+          ],
+          "default-action": "drop",
+          "family": "ipv6",
+          "hook": "forward"
+        }
+      ],
+      "profile": "vyos"
+    }
+  }
+}

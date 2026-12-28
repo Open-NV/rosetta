@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [179](../fixtures/typed/ios.json) | [226](../fixtures/research/ios.json) | 186 | 0 | 134 |
-| iosxe | [192](../fixtures/typed/iosxe.json) | [262](../fixtures/research/iosxe.json) | 201 | 0 | 143 |
-| iosxe_sdwan | [200](../fixtures/typed/iosxe_sdwan.json) | [152](../fixtures/research/iosxe_sdwan.json) | 133 | 0 | 76 |
+| ios | [179](../fixtures/typed/ios.json) | [232](../fixtures/research/ios.json) | 193 | 0 | 134 |
+| iosxe | [192](../fixtures/typed/iosxe.json) | [271](../fixtures/research/iosxe.json) | 211 | 0 | 143 |
+| iosxe_sdwan | [200](../fixtures/typed/iosxe_sdwan.json) | [167](../fixtures/research/iosxe_sdwan.json) | 145 | 0 | 82 |
 | nxos | [172](../fixtures/typed/nxos.json) | [251](../fixtures/research/nxos.json) | 198 | 0 | 135 |
-| iosxr | [135](../fixtures/typed/iosxr.json) | [240](../fixtures/research/iosxr.json) | 143 | 35 | 125 |
-| eos | [160](../fixtures/typed/eos.json) | [221](../fixtures/research/eos.json) | 175 | 0 | 140 |
+| iosxr | [135](../fixtures/typed/iosxr.json) | [244](../fixtures/research/iosxr.json) | 147 | 35 | 126 |
+| eos | [160](../fixtures/typed/eos.json) | [225](../fixtures/research/eos.json) | 180 | 0 | 140 |
 | sonic | [119](../fixtures/typed/sonic.json) | [321](../fixtures/research/sonic.json) | 312 | 0 | 158 |
-| vyos | [147](../fixtures/typed/vyos.json) | [229](../fixtures/research/vyos.json) | 184 | 0 | 137 |
+| vyos | [147](../fixtures/typed/vyos.json) | [243](../fixtures/research/vyos.json) | 201 | 0 | 144 |
 
 ## ios
 
@@ -156,7 +156,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-eem-syslog-marker | event-automation | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/eem/configuration/15-s/eem-15-s-book/eem-policy-cli.html) |
 | ios-static-bridge-fdb | bridging-and-fdb | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/configuration/guide/scg2960/swadmin.html) |
 | ios-cdp-advertisement-timer | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/nm-cdp-discover.html) |
-| ios-dhcpv6-information-pool | dhcpv6 | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-mt/dhcp-15-mt-book/ip6-dhcp-stateless.html) |
+| ios-dhcpv6-information-pool | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-mt/dhcp-15-mt-book/ip6-dhcp-stateless.html) |
 | ios-dns-proxy-cache-forwarder | dns-proxy-and-forwarding | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dns/configuration/15-mt/dns-15-mt-book/dns-config-dns.html) |
 | ios-nat64-stateful-prefix | nat64-and-nptv6 | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-l1.html) |
 | ios-icmp-unreachable-rate-limit | icmp-and-path-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-i1.html) |
@@ -245,6 +245,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-range-lacp-passive | ethernet-interface-range | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_4_e/command/reference/cr_2960.pdf#page=155) |
 | ios-dhcp-snooping-trusted-trunk | dhcp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swdhcp82.html) |
 | ios-dai-ip-source-guard-access | arp-inspection-and-ip-source-guard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_dynamic_arp_inspection.html) |
+| ios-dhcpv6-info-one-dns | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-mt/dhcp-15-mt-book/ip6-dhcp-stateless.html) |
+| ios-dhcpv6-info-two-dns-domain | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-mt/dhcp-15-mt-book/ip6-dhcp-stateless.html) |
+| ios-dhcpv6-info-shared-pool-binding | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-mt/dhcp-15-mt-book/ip6-dhcp-stateless.html) |
+| ios-dhcpv6-prefix-default | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book.pdf#page=39) |
+| ios-dhcpv6-prefix-infinite | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book.pdf#page=39) |
+| ios-dhcpv6-prefix-multiple | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book.pdf#page=39) |
 
 ## iosxe
 
@@ -340,7 +346,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-copp-class-police | control-plane-policing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-plcshp-ctrl-pln-plc-0.html) |
 | iosxe-dhcp-server-pool | dhcp-server | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_config-dhcp-server-xe.html) |
 | iosxe-dhcp-relay-alternate | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_config-dhcp-server-xe.html) |
-| iosxe-dhcpv6-stateful | dhcpv6 | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing.html) |
+| iosxe-dhcpv6-stateful | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing.html) |
 | iosxe-dns-forwarding | dns-proxy-and-forwarding | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing.html) |
 | iosxe-udld-link-detection | link-detection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/lyr2/b_1717_lyr2_9500_cg.html) |
 | iosxe-rpf-check | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing.html) |
@@ -512,6 +518,15 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-range-trunk-native | ethernet-interface-range | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-10/configuration_guide/int_hw/b_1710_int_and_hw_9300_cg/configuring_interface_characteristics.html) |
 | iosxe-dhcp-snooping-trusted-trunk | security-dhcp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/sec-crypto/fhs-sisf/fhs-and-sisf-configuration-guide/dhcp-snooping.html) |
 | iosxe-dai-ip-source-guard-access | arp-inspection-and-ip-source-guard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg/configuring_dynamic_arp_inspection.html) |
+| iosxe-dhcpv6-stateful-prefix-dns | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book.pdf#page=39) |
+| iosxe-dhcpv6-stateful-prefix-options-only | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book.pdf#page=39) |
+| iosxe-dhcpv6-stateless-info | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_ip6-dhcp-stateless-xe.html) |
+| iosxe-dhcpv6-prefix-default | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book.pdf#page=39) |
+| iosxe-dhcpv6-prefix-infinite | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book.pdf#page=39) |
+| iosxe-dhcpv6-prefix-multiple | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book.pdf#page=39) |
+| iosxe-dhcpv6-delegate-48 | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_dhcpv6-bb.html) |
+| iosxe-dhcpv6-delegate-56 | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_dhcpv6-bb.html) |
+| iosxe-dhcpv6-delegate-64 | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_dhcpv6-bb.html) |
 
 ## iosxe_sdwan
 
@@ -669,6 +684,21 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-ospf-range-cost | ospf-areas | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ospf-commands.html) |
 | iosxe-sdwan-urpf-cli-addon-defect-reproducer | reverse-path-validation | Inspect only | [Source](https://www.findbugzero.com/operational-defect-database/vendors/cisco/defects/CSCwj48608) |
 | iosxe-sdwan-ikev2-ipsec-nonsecret | ipsec-and-ike | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-crypto-commands.html) |
+| iosxe-sdwan-nat64-service-pool | nat64-and-nptv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/nat/nat-book-xe-sdwan/configure-nat64.html) |
+| iosxe-sdwan-nat66-prefix-vrf | nat64-and-nptv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-NAT-commands.html) |
+| iosxe-sdwan-msdp-interworking-service-vrf | msdp-and-anycast-rp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/multicast-source-discovery-protocol-ref/configure-msdp-to-interconnect-cisco-sd-wan-and-non-sd-wan-using-a-cli-template.html) |
+| iosxe-sdwan-vrf-multicast-replicator | vpn-multicast | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/multicast-overlay/configure-multicast-overlay-routing.html) |
+| iosxe-sdwan-csc-mpls-forwarding | mpls-forwarding | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/csc.html) |
+| iosxe-sdwan-l3vpn-vrf-route-targets | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-vrf-commands.html) |
+| iosxe-sdwan-l3vpn-vrf-multiple-import-targets | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-vrf-commands.html) |
+| iosxe-sdwan-l3vpn-vrf-export-only-target | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-vrf-commands.html) |
+| iosxe-sdwan-nat64-pool10-service-vrf | nat64-and-nptv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/nat/nat-book-xe-sdwan/configure-nat64.html) |
+| iosxe-sdwan-nat66-equal-prefixes-vrf34 | nat64-and-nptv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-NAT-commands.html) |
+| iosxe-sdwan-nat66-route-vrf34 | nat64-and-nptv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-NAT-commands.html) |
+| iosxe-sdwan-nat64-named-pool-acl | nat64-and-nptv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/nat/nat-book-xe-sdwan/configure-nat64.html) |
+| iosxe-sdwan-capture-filter-v4-source-host | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book.pdf#page=186) |
+| iosxe-sdwan-capture-filter-v6-host-bidirectional | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book.pdf#page=187) |
+| iosxe-sdwan-capture-filter-v6-ingress | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book.pdf#page=187) |
 
 ## nxos
 
@@ -1170,6 +1200,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-bgp-af-ipv6-max-prefix-restart | routing-bgp | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
 | iosxr-bgp-process-graceful-restart | routing-bgp | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/cumulative/command/reference/b-bgp-cr-cisco8000/m-bgp-commands-8k.html) |
 | iosxr-bgp-af-ipv6-outbound-policy | routing-bgp | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-core-bgp-configurations/r-neighbor-submode.html) |
+| iosxr-ethernet-wan-l3-qinq-mtu-dual-stack | ethernet-wan-l3-qinq | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/interfaces/72x/configuration/guide/b-interfaces-hardware-component-cg-ncs5000-72x/b-interfaces-hardware-component-cg-ncs5000-71x_chapter_01000.html) |
+| iosxr-ethernet-wan-l3-qinq-dot1ad-bundle | ethernet-wan-l3-qinq | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/interfaces/72x/configuration/guide/b-interfaces-hardware-component-cg-ncs5000-72x/b-interfaces-hardware-component-cg-ncs5000-71x_chapter_01000.html) |
+| iosxr-ethernet-wan-l3-qinq-inner-range | ethernet-wan-l3-qinq | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/interfaces/72x/configuration/guide/b-interfaces-hardware-component-cg-ncs5000-72x/b-interfaces-hardware-component-cg-ncs5000-71x_chapter_01000.html) |
+| iosxr-ethernet-wan-l3-qinq-shared-outer | ethernet-wan-l3-qinq | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/interfaces/72x/configuration/guide/b-interfaces-hardware-component-cg-ncs5000-72x/b-interfaces-hardware-component-cg-ncs5000-71x_chapter_01000.html) |
 
 ## eos
 
@@ -1287,7 +1321,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-ip-source-guard | arp-inspection-and-ip-source-guard | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
 | eos-ipv6-neighbor-advertisement-timers | neighbor-discovery | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv6) |
 | eos-dhcpv4-synthetic-scope | dhcp-server | Typed | [Source](https://www.arista.com/en/um-eos/eos-dhcp-overview) |
-| eos-dhcpv6-subnet-dns | dhcpv6 | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-dhcp-overview) |
+| eos-dhcpv6-subnet-dns | dhcpv6 | Typed | [Source](https://www.arista.com/en/um-eos/eos-dhcp-overview) |
 | eos-dynamic-nat-overload-profile | nat44 | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
 | eos-urpf-loose-mode | reverse-path-validation | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
 | eos-pbr-class-and-policy | policy-based-routing | Typed | [Source](https://www.arista.com/en/um-eos/eos-traffic-management) |
@@ -1396,6 +1430,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-netconf-explicit-port | netconf | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/netconf/) |
 | eos-restconf-explicit-port | restconf | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/restconf/) |
 | eos-ipsec-ike-sa-policy-reference | ipsec-and-ike | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-dhcpv6-subnet-two-dns | dhcpv6 | Typed | [Source](https://www.arista.com/en/um-eos/eos-dhcp-overview) |
+| eos-dhcpv6-global-two-dns | dhcpv6 | Typed | [Source](https://www.arista.com/en/um-eos/eos-dhcp-overview) |
+| eos-dhcpv6-global-single-dns | dhcpv6 | Typed | [Source](https://www.arista.com/en/um-eos/eos-dhcp-overview) |
+| eos-dhcpv6-mixed-v4-v6-subnets | dhcpv6 | Typed | [Source](https://www.arista.com/en/um-eos/eos-dhcp-overview) |
 
 ## sonic
 
@@ -1735,7 +1773,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-static-route | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
 | vyos-ospf | ospf | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |
 | vyos-bgp-ipv4 | bgp-ipv4 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
-| vyos-bgp-policy | bgp-policy | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-policy | bgp-policy | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-firewall-input | firewall-input | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/) |
 | vyos-source-nat | source-nat | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/nat/nat44.html) |
 | vyos-dhcp-server | dhcp-server | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-server.html) |
@@ -1784,9 +1822,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-bgp-instance-private-as | instance-and-as | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-bgp-peer-group-ebgp | templates | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-bgp-ipv4-ipv6-unicast | address-families | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
-| vyos-bgp-ebgp-ttl-security | session-protection | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-ebgp-ttl-security | session-protection | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-bgp-neighbor-timers | timers-and-restart | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
-| vyos-bgp-prefix-policy-attachment | policy-attachment | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-prefix-policy-attachment | policy-attachment | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-bgp-inbound-prefix-limit | prefix-limits | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-bgp-ebgp-multipath | path-selection | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-bgp-route-reflector-client | route-reflection | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
@@ -1956,3 +1994,17 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-partner-ospf-connected | redistribution | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |
 | vyos-ospf-timers-ethernet-pair | ospf-convergence | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |
 | vyos-ipsec-group-only-ikev2 | ipsec-and-ike | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/vpn/ipsec/site2site_ipsec.html) |
+| vyos-bgp-policy-ipv4-prefix-import | bgp-prefix-policy-import | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-policy-ipv4-route-export | bgp-route-policy-export | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-policy-ipv6-prefix-import | bgp-prefix-policy-import | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-policy-ipv6-route-export | bgp-route-policy-export | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-policy-ebgp-ttl-hop-one | bgp-ttl-security | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-policy-graceful-restart-ipv6-peer | bgp-graceful-restart | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-policy-dualstack-same-neighbor-directions | bgp-dualstack-policy-directions | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-policy-mixed-same-af-import | bgp-mixed-policy-attachment | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-firewall-v4-mark-udp | firewall-dscp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html) |
+| vyos-firewall-v4-mark-tcp | firewall-dscp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html) |
+| vyos-firewall-v4-mark-zero | firewall-dscp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html) |
+| vyos-firewall-v6-mark-udp | firewall-dscp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv6.html) |
+| vyos-firewall-v6-mark-tcp | firewall-dscp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv6.html) |
+| vyos-firewall-v6-mark-zero | firewall-dscp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv6.html) |

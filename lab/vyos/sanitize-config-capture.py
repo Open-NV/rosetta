@@ -199,7 +199,7 @@ def write_private(path: Path, content: str) -> None:
 
 
 # Bounded single-NIC trials, each in a separate live session.
-EDGE_PHASES = {"nat64": 7, "cgnat": 9, "filter": 12, "ipsec": 13}
+EDGE_PHASES = {"nat64": 7, "cgnat": 9, "filter": 12, "ipsec": 13, "bgppolicy": 26}
 for label, count in EDGE_PHASES.items():
     PHASES[label] = {
         "candidate": f"{label}.set",
@@ -215,6 +215,8 @@ for label, count in EDGE_PHASES.items():
             "set nat64 ",
             "set nat ",
             "set vpn ipsec ",
+            "set protocols bgp ",
+            "set policy ",
         ),
     }
 
@@ -417,7 +419,7 @@ def main() -> int:
         and bare_eth0 in boot_defaults
         and observed.keys() == allowed.keys()
         and sum(tokens[:5] == (*bare_eth0, "address") for tokens in observed)
-        == (2 if phase in {"pbr", "mgmt"} else 1)
+        == (2 if phase in {"pbr", "mgmt", "bgppolicy"} else 1)
     )
     if populated:
         boot_defaults.remove(bare_eth0)
@@ -488,6 +490,13 @@ def main() -> int:
                 "translation_behavior_asserted": False,
                 "firewall_behavior_asserted": False,
                 "bare_ethernet_parent_replaced_by_addresses": populated,
+            }
+        )
+    if phase == "bgppolicy":
+        provenance.update(
+            {
+                "readback_scope": "Host name, one dual-stack Ethernet port, BGP neighbors, AF attachments and local routing policies",
+                "peer_exchange_asserted": False,
             }
         )
     if phase == "ipsec":

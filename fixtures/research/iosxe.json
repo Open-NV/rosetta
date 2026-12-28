@@ -1832,5 +1832,68 @@
     "native": "vlan 10\n!\nvlan 20\n!\nip dhcp snooping\nip dhcp snooping vlan 10,20\nip arp inspection vlan 10,20\ninterface GigabitEthernet1/0/18\n switchport\n switchport mode access\n switchport access vlan 10\n ip verify source\n!\n",
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg/configuring_dynamic_arp_inspection.html",
     "assumption": "Synthetic autonomous IOS XE access-port source guard with snooping and DAI scope. Platform-specific binding and hardware behavior are outside this projection. The protected VLANs are declared explicitly. Verify the trust boundary, server path, binding source and enforcement on the target switch."
+  },
+  {
+    "id": "iosxe-dhcpv6-stateful-prefix-dns",
+    "feature": "dhcpv6",
+    "native": "ipv6 dhcp pool LAB-V6\n address prefix 2001:db8:120::/64 lifetime 3600 1800\n dns-server 2001:db8:120::53\n domain-name lab.example.invalid\ninterface GigabitEthernet0/0/1\n ipv6 dhcp server LAB-V6\n",
+    "assumption": "Synthetic autonomous IOS XE stateful prefix and options example. Verify platform support and RA managed-flag behavior.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book.pdf#page=39"
+  },
+  {
+    "id": "iosxe-dhcpv6-stateful-prefix-options-only",
+    "feature": "dhcpv6",
+    "native": "ipv6 dhcp pool LAB-V6\n address prefix 2001:db8:121::/64 lifetime 7200 3600\ninterface GigabitEthernet0/0/2\n ipv6 dhcp server LAB-V6\n",
+    "assumption": "Prefix-only pool with valid lifetime greater than preferred lifetime and one interface binding; actual address allocation is not asserted.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book.pdf#page=39"
+  },
+  {
+    "id": "iosxe-dhcpv6-stateless-info",
+    "feature": "dhcpv6",
+    "native": "ipv6 dhcp pool LAB-INFO\n dns-server 2001:db8:122::53\n domain-name lab.example.invalid\ninterface GigabitEthernet0/0/3\n ipv6 dhcp server LAB-INFO\n ipv6 nd other-config-flag\n",
+    "assumption": "Stateless IOS XE information pool with an explicit other-configuration RA flag; verify emitted RA bits on target hardware.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_ip6-dhcp-stateless-xe.html"
+  },
+  {
+    "id": "iosxe-dhcpv6-prefix-default",
+    "feature": "dhcpv6",
+    "native": "ipv6 dhcp pool LAB-DEFAULT\n address prefix 2001:db8:201::/64\n dns-server 2001:db8:201::53\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book.pdf#page=39",
+    "assumption": "IOS command reference pool syntax. Verify train, client address count, pool binding, RA flags and expiry on the target release. No client interface is bound in this fragment."
+  },
+  {
+    "id": "iosxe-dhcpv6-prefix-infinite",
+    "feature": "dhcpv6",
+    "native": "ipv6 dhcp pool LAB-INFINITE\n address prefix 2001:db8:201::/64 lifetime infinite\n dns-server 2001:db8:201::53\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book.pdf#page=39",
+    "assumption": "IOS command reference pool syntax. Verify train, client address count, pool binding, RA flags and expiry on the target release. No client interface is bound in this fragment."
+  },
+  {
+    "id": "iosxe-dhcpv6-prefix-multiple",
+    "feature": "dhcpv6",
+    "native": "ipv6 dhcp pool LAB-MULTIPLE\n address prefix 2001:db8:201::/64\n address prefix 2001:db8:202::/64 lifetime 86400 14400\n address prefix 2001:db8:203::/64 lifetime infinite\n dns-server 2001:db8:201::53\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book.pdf#page=39",
+    "assumption": "IOS command reference pool syntax. Verify train, client address count, pool binding, RA flags and expiry on the target release. No client interface is bound in this fragment."
+  },
+  {
+    "feature": "dhcpv6",
+    "id": "iosxe-dhcpv6-delegate-48",
+    "native": "ipv6 dhcp pool BRANCH\n prefix-delegation pool LAB-PD lifetime 7200 1800\n dns-server 2001:db8:55::53\n domain-name lab.example.invalid\ninterface GigabitEthernet0/0/0\n ipv6 address 2001:db8:55::1/64\n ipv6 dhcp server BRANCH\nipv6 local pool LAB-PD 2001:db8:2200::/40 48\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_dhcpv6-bb.html",
+    "assumption": "Autonomous XE local delegating pool with a synthetic Ethernet client link. Check client requests, subscriber bindings, route installation and lifetime behavior on the target image."
+  },
+  {
+    "feature": "dhcpv6",
+    "id": "iosxe-dhcpv6-delegate-56",
+    "native": "ipv6 local pool LAB-PD 2001:db8:3300::/48 56\nipv6 dhcp pool BRANCH\n prefix-delegation pool LAB-PD lifetime 7200 1800\ninterface GigabitEthernet0/0/1\n ipv6 address 2001:db8:55::1/64\n ipv6 dhcp server BRANCH\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_dhcpv6-bb.html",
+    "assumption": "Autonomous XE local delegating pool with a synthetic Ethernet client link. Check client requests, subscriber bindings, route installation and lifetime behavior on the target image."
+  },
+  {
+    "feature": "dhcpv6",
+    "id": "iosxe-dhcpv6-delegate-64",
+    "native": "ipv6 local pool LAB-PD 2001:db8:4400::/56 64\nipv6 dhcp pool BRANCH\n prefix-delegation pool LAB-PD lifetime 7200 1800\n dns-server 2001:db8:55::53\n domain-name lab.example.invalid\ninterface GigabitEthernet0/0/2\n ipv6 address 2001:db8:55::1/64\n ipv6 dhcp server BRANCH\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_dhcpv6-bb.html",
+    "assumption": "Autonomous XE local delegating pool with a synthetic Ethernet client link. Check client requests, subscriber bindings, route installation and lifetime behavior on the target image."
   }
 ]

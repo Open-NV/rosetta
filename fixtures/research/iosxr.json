@@ -1678,5 +1678,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-core-bgp-configurations/r-neighbor-submode.html",
     "assumption": "Cisco IOS XR IPv6 unicast neighbor AF with a referenced outbound RPL object. Synthetic documentation prefix and peer only. The definition is included so offline closed-world policy reference checks pass. Final commit is explicit.",
     "native": "route-policy LAB-V6-OUT\n pass\nend-policy\nrouter bgp 64512\n neighbor 2001:db8:120::25\n  remote-as 64525\n  address-family ipv6 unicast\n   route-policy LAB-V6-OUT out\n  !\n !\ncommit\n"
+  },
+  {
+    "id": "iosxr-ethernet-wan-l3-qinq-mtu-dual-stack",
+    "feature": "ethernet-wan-l3-qinq",
+    "native": "interface TenGigE0/0/0/6.111\n mtu 1400\n ipv4 address 192.0.2.111/24\n ipv6 address 2001:db8:111::1/64\n encapsulation dot1q 100 second-dot1q 200\n",
+    "assumption": "NCS 5500 or 560 default VRF with routed QinQ enabled. Verify tag protocols, scale, MTU and platform support. No MPLS on this subinterface.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/interfaces/72x/configuration/guide/b-interfaces-hardware-component-cg-ncs5000-72x/b-interfaces-hardware-component-cg-ncs5000-71x_chapter_01000.html"
+  },
+  {
+    "id": "iosxr-ethernet-wan-l3-qinq-dot1ad-bundle",
+    "feature": "ethernet-wan-l3-qinq",
+    "native": "interface Bundle-Ether10.17\n encapsulation dot1ad 110 second-dot1q 20\n ipv4 address 192.0.2.1 255.255.255.252\n ipv6 address 2001:db8:10::1/64\n",
+    "assumption": "NCS 5500 or 560 default VRF with routed QinQ enabled. Verify tag protocols, scale, MTU and platform support. No MPLS on this subinterface.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/interfaces/72x/configuration/guide/b-interfaces-hardware-component-cg-ncs5000-72x/b-interfaces-hardware-component-cg-ncs5000-71x_chapter_01000.html"
+  },
+  {
+    "id": "iosxr-ethernet-wan-l3-qinq-inner-range",
+    "feature": "ethernet-wan-l3-qinq",
+    "native": "interface GigabitEthernet0/7/0/2.100\n description Extranet Ethernet handoff\n encapsulation dot1q 100 second-dot1q 200-500\n ipv4 address 198.51.100.2 255.255.255.252\n",
+    "assumption": "NCS 5500 or 560 default VRF with routed QinQ enabled. Verify tag protocols, scale, MTU and platform support. No MPLS on this subinterface.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/interfaces/72x/configuration/guide/b-interfaces-hardware-component-cg-ncs5000-72x/b-interfaces-hardware-component-cg-ncs5000-71x_chapter_01000.html"
+  },
+  {
+    "id": "iosxr-ethernet-wan-l3-qinq-shared-outer",
+    "feature": "ethernet-wan-l3-qinq",
+    "native": "interface TenGigE0/0/0/2.1\n encapsulation dot1q 3200 second-dot1q 2\n ipv4 address 203.0.113.1 255.255.255.252\n!\ninterface TenGigE0/0/0/2.2\n encapsulation dot1q 3200 second-dot1q 3\n ipv4 address 203.0.113.5 255.255.255.252\n",
+    "assumption": "NCS 5500 or 560 default VRF with routed QinQ enabled. Verify tag protocols, scale, MTU and platform support. No MPLS on this subinterface.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/interfaces/72x/configuration/guide/b-interfaces-hardware-component-cg-ncs5000-72x/b-interfaces-hardware-component-cg-ncs5000-71x_chapter_01000.html"
   }
 ]

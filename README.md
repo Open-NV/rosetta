@@ -70,10 +70,14 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [Ethernet controls](docs/ethernet-controls.md) covers speed, duplex, negotiation, pause, FEC, optical monitoring and link detection.
 - [Storm control](docs/storm-control.md) covers interface rates and bridge attachments.
 - [Reverse-path validation](docs/urpf.md) describes strict and loose checks and their routing dependencies.
+- [Service VPN integration example](fixtures/devices/managed/README.md) combines [route targets](docs/iosxe-sdwan-l3vpn.md), [multicast](docs/sdwan-multicast.md) and [prefix translation](docs/managed-iosxe-nat.md) on a synthetic managed Ethernet edge.
+- [Managed IOS XE applicability](docs/managed-applicability.md) identifies seven release-specific controller and hardware test plans.
 - [MPLS and LDP](docs/mpls.md) covers forwarding commands, discovery, targeted neighbors and label distribution settings.
 - [Active probes](docs/active-probes.md) and [EOS tracking](docs/eos-tracking.md) distinguish a declaration from an operating probe or client.
 - [Static MAC forwarding](docs/static-fdb.md) checks VLAN membership and port type for unicast entries.
-- [DHCPv6 relay](docs/dhcpv6.md) follows each platform’s interface, profile, service VPN or table syntax.
+- [DHCPv6 relay and server pools](docs/dhcpv6.md) covers all eight relay profiles, selected Cisco server bindings, and [EOS global and subnet DNS readbacks](lab/eos/campaign-dhcpv6.md).
+- [IPv6 eBGP on EOS](lab/eos/ipv6/README.md) checks permitted and denied prefixes in both directions and explicit withdrawals. [VyOS BGP policy](docs/vyos-bgp-policy.md) covers family-specific filters and session settings.
+- The [VyOS forwarding test](lab/vyos/forwarding/README.md) checks UDP filtering, established replies and DSCP rewriting over two isolated Ethernet segments.
 - [DHCP snooping and ARP inspection](docs/l2-protection.md) covers VLAN scope, trusted uplinks and IP source guard on client ports.
 - [BGP path selection](docs/bgp-paths.md) covers MED, weight, multipath limits and Add-Path controls.
 - [BGP templates](docs/bgp-templates.md) covers peer groups, inherited sessions and address-family policy references.

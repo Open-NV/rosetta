@@ -28,6 +28,7 @@ MAX_UNAVAILABLE_RETRIES = 2
 DEFAULT_CASE_SET_ID = "eos-campaign-default-v1"
 ROUTING_CASE_SET_PATH = Path(__file__).with_name("routing-cases-v1.json")
 SWITCH_CASE_SET_PATH = Path(__file__).with_name("switch-cases-v1.json")
+DHCPV6_CASE_SET_PATH = Path(__file__).with_name("dhcpv6-v1.json")
 
 
 def _steps(*items: tuple[str, str]) -> list[dict[str, str]]:
@@ -334,6 +335,7 @@ MODES = {
     "rip-partner": r"\(config-router-rip(?:-router-rip)?-vrf-PARTNER\)#",
     "dhcp-server": r"\(config-dhcp-server\)#",
     "dhcp-ipv4": r"\(config-dhcp-subnet-ipv4(?:-range)?\)#",
+    "dhcp-ipv6": r"\(config-dhcp-subnet-ipv6(?:-range)?\)#",
     "rpki-cache": r"\(config-(?:router-bgp-)?rpki(?:-cache)?(?:-LAB-RTR)?\)#",
     "fabric-bgp": r"\(config-router-bgp\)#",
     "fabric-af": r"\(config-router-bgp-af\)#",
@@ -534,6 +536,10 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = SWITCH_CASE_SET_PATH.with_name("pvlan-v1.json")
     elif case_set_id == "eos-servers-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("servers-v1.json")
+    elif case_set_id == "eos-dhcpv6-server-v2":
+        manifest_path = DHCPV6_CASE_SET_PATH.with_name("dhcpv6-v2.json")
+    elif case_set_id == "eos-dhcpv6-server-v1":
+        manifest_path = DHCPV6_CASE_SET_PATH
     elif case_set_id == "eos-fabric-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("fabric-v1.json")
     elif case_set_id == "eos-access-v1":
@@ -926,6 +932,8 @@ def run_campaign(
             "eos-management-retry-v1",
             "eos-pvlan-v1",
             "eos-servers-v1",
+            "eos-dhcpv6-server-v1",
+            "eos-dhcpv6-server-v2",
             "eos-fabric-v1",
             "eos-fabric-canonical-v1",
             "eos-access-v1",

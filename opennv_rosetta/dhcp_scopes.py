@@ -317,6 +317,7 @@ class Projection:
         self.platform = platform
         self.config = {"profile": platform}
         self._server_seen = False
+        self._ipv6_seen = False
         self._subnet_headers = set()
         self._eos_subnets = {}
         self._vyos_networks = {}
@@ -379,6 +380,14 @@ class Projection:
             return False
         if not self._server_seen:
             _fail()
+        # Leave IPv6 subtrees for the DHCPv6 projection. Only the parent is shared.
+        if len(parents) == 1 and (
+            line.startswith("dns server ipv6 ") or (line.startswith("subnet ") and ":" in line)
+        ):
+            self._ipv6_seen = True
+            return False
+        if len(parents) > 1 and parents[1].startswith("subnet ") and ":" in parents[1]:
+            return False
         if len(parents) == 1:
             if m := re.fullmatch(r"subnet ([0-9.]+/[0-9]+)", line):
                 if m[1] in self._subnet_headers:
@@ -538,7 +547,7 @@ class Projection:
     def data(self):
         if not self.config.get("subnet") and not self.config.get("shared-network"):
             if not self.config.get("global"):
-                if self._server_seen:
+                if self._server_seen and not self._ipv6_seen:
                     _fail()
                 return None
         validate(self.config)

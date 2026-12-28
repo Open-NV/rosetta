@@ -251,6 +251,22 @@ def peer_command(cid: str, guest_worker: str) -> list[str]:
 def worker_outcome(data: bytes) -> str:
     # Do not relay unexpected Docker/guest diagnostics, host paths or traces.
     reasons = {
+        b"OPEN lacked IPv6 unicast capability": "IPv6 unicast capability missing",
+        b"negotiated hold time": "unexpected negotiated hold time",
+        b"unexpected IPv4 withdrawn routes": "unexpected IPv4 withdrawal",
+        b"unexpected IPv4 NLRI": "unexpected IPv4 NLRI",
+        b"unexpected multiprotocol family": "unexpected multiprotocol family",
+        b"invalid IPv6 next-hop length": "IPv6 next-hop length mismatch",
+        b"unexpected IPv6 next hop": "IPv6 next-hop mismatch",
+        b"outbound IPv6 prefix violated": "unexpected IPv6 export",
+        b"outbound IPv6 prefix set": "missing expected IPv6 export",
+        b"unexpected IPv6 withdrawal before EOS network removal": "premature IPv6 withdrawal",
+        b"unexpected withdrawn IPv6 prefix": "unexpected IPv6 withdrawal prefix",
+        b"IPv6 export reappeared after withdrawal": "IPv6 export reappeared",
+        b"outbound IPv6 prefix was not retained": "expected IPv6 export missing before removal",
+        b"missing EOS IPv6 MP_UNREACH": "missing explicit IPv6 withdrawal",
+        b"outbound IPv6 withdrawal state changed": "IPv6 withdrawal changed",
+
         b"could not accept the configured local EOS peer": "connection did not arrive",
         b"BGP TCP session closed": "TCP session ended",
         b"EOS rejected the BGP OPEN": "OPEN rejected",

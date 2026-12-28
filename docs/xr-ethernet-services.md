@@ -68,3 +68,24 @@ region digest, expected root per tree and recovery with an independent
 management path. A BPDU Guard event can disable the parent and all its
 subinterfaces. Check each [unresolved port reference](../inventory/unresolved-references.csv)
 against the full device configuration.
+
+
+## Routed double tags
+
+[IOS XR 7.2 Layer 3 QinQ](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/interfaces/72x/configuration/guide/b-interfaces-hardware-component-cg-ncs5000-72x/b-interfaces-hardware-component-cg-ncs5000-71x_chapter_01000.html) describes routed subinterfaces
+on eligible NCS 5500 and NCS 560 hardware. Check the release, dual-tag
+enablement, default VRF, MTU, QoS restrictions and platform limits. The guide
+excludes MPLS for these subinterfaces. No XRv, XRd or carrier handoff was
+exercised here.
+
+The routed projection records the outer protocol in `dot1q/xr-outer-tag`,
+the actual VLANs in `outer-id` and `inner-id`, and a final inclusive tag in
+`xr-inner-end` for an explicit inner range under an 802.1Q outer tag.
+The renderer preserves XR intent and refuses other target profiles. The
+overlap check compares services on the same parent and outer protocol
+without expanding VLAN ranges. A matching single-tag service needs separate
+review because it could shadow an inner classifier.
+
+The [IOS XR corpus](../fixtures/research/iosxr.json) includes
+`iosxr-ethernet-wan-l3-qinq-mtu-dual-stack`, a bundle with an 802.1ad outer
+tag, an inner range, and two adjacent services sharing an outer VLAN.

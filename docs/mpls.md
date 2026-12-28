@@ -12,6 +12,23 @@ Supported command families are:
 
 The model does not represent operational adjacency state, label databases, L3VPN or pseudowire service configuration, RSVP-TE, IS-IS, segment routing, or platform capability. It rejects data from another profile and does not infer an LDP session from a configured peer. Router ID changes may reset sessions or disrupt forwarding; review the platform’s impact guidance before applying them.
 
+## Managed IOS XE carrier attachment
+
+The [Catalyst SD-WAN carrier supporting carrier guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/csc.html)
+describes an eligible controller-mode edge performing the CSC-CE role from
+IOS XE 17.6.1a with compatible control components. The
+[managed fixture](../fixtures/research/iosxe_sdwan.json)
+`iosxe-sdwan-csc-mpls-forwarding` covers BGP VPNv4 and VPNv6 per-VRF label
+allocation, separate dynamic and static label ranges and a global-VRF
+Ethernet interface with `mpls bgp forwarding`.
+
+Reserved labels, overlapping ranges and autonomous LDP controls are rejected.
+This is a configuration fragment. Before enabling the role, validate the
+platform and license, stage BGP with the provider, review route targets and
+confirm the Manager preview. Check advertised and installed labels, both
+traffic directions, path MTU, link failure and rollback in the target lab.
+The label and Manager review flags remain after an offline round trip.
+
 ## Sources
 
 - Cisco IOS XE LDP commands, forwarding and router ID: [MPLS LDP overview](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/mpls/mpls/m_mp-ldp-overview.html).

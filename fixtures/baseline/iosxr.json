@@ -2261,6 +2261,133 @@
       }
     }
   },
+  "iosxr-ethernet-wan-l3-qinq-dot1ad-bundle": {
+    "native_sha256": "6452b14a800cb30e350af01d9d5651826b31a5a891063adbba5948240e71e59b",
+    "statements": 4,
+    "syntax_sha256": "d64ac8ce9c4c35f87511ee83ea8c37213f092b764f53582100df3df1f7deb9c1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30",
+                  "2001:db8:10::1/64"
+                ],
+                "dot1q": {
+                  "inner-id": 20,
+                  "outer-id": 110,
+                  "xr-outer-tag": "dot1ad"
+                },
+                "name": "Bundle-Ether10.17"
+              },
+              "name": "Bundle-Ether10.17"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-ethernet-wan-l3-qinq-inner-range": {
+    "native_sha256": "d5d39fdfd515c1161897922648d36aa84be0d576748ff34bca73db2deca2e5c8",
+    "statements": 4,
+    "syntax_sha256": "3c295a1eeef20939609f162d2de3e3bb1fecb6378754c8850524c75cad93c049",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.2/30"
+                ],
+                "description": "Extranet Ethernet handoff",
+                "dot1q": {
+                  "inner-id": 200,
+                  "outer-id": 100,
+                  "xr-inner-end": 500,
+                  "xr-outer-tag": "dot1q"
+                },
+                "name": "GigabitEthernet0/7/0/2.100"
+              },
+              "name": "GigabitEthernet0/7/0/2.100"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-ethernet-wan-l3-qinq-mtu-dual-stack": {
+    "native_sha256": "dbad977490bf160c7351accea4473d51d496a063bdf89c838af17d69ea4b4859",
+    "statements": 5,
+    "syntax_sha256": "506f58d488bf3ca7702599c77ee80f41ac9ba222517f5d8d57d303410db402f4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.111/24",
+                  "2001:db8:111::1/64"
+                ],
+                "dot1q": {
+                  "inner-id": 200,
+                  "outer-id": 100,
+                  "xr-outer-tag": "dot1q"
+                },
+                "mtu": 1400,
+                "name": "TenGigE0/0/0/6.111"
+              },
+              "name": "TenGigE0/0/0/6.111"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-ethernet-wan-l3-qinq-shared-outer": {
+    "native_sha256": "e401534649829d7ebfb51ae7256ff239fb6dca5ea90100809979fa62a89a10a5",
+    "statements": 6,
+    "syntax_sha256": "c52bb894d0b6c33f7aec3fb42f31b5aa2a693408e4c72280b0d029e1bc7aaf66",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/30"
+                ],
+                "dot1q": {
+                  "inner-id": 2,
+                  "outer-id": 3200,
+                  "xr-outer-tag": "dot1q"
+                },
+                "name": "TenGigE0/0/0/2.1"
+              },
+              "name": "TenGigE0/0/0/2.1"
+            },
+            {
+              "config": {
+                "address": [
+                  "203.0.113.5/30"
+                ],
+                "dot1q": {
+                  "inner-id": 3,
+                  "outer-id": 3200,
+                  "xr-outer-tag": "dot1q"
+                },
+                "name": "TenGigE0/0/0/2.2"
+              },
+              "name": "TenGigE0/0/0/2.2"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-evpn-advertise-mac": {
     "native_sha256": "2013ceb3df3ae3fde6b0eb82427fde2e9d7a7a4f23f1d16d4178bb062621ffe2",
     "statements": 3,

@@ -88,10 +88,10 @@ Example links open the first case in each group. Vector includes independent exp
 | Chassis and stacking | H | — | — | [Plan 1](../../fixtures/hardware/iosxr.json#L120) | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
 | Link detection | P | — | [Path](../schema/search.md#match-iosxr-link-detection) | [Plan 3](../../fixtures/hardware/iosxr.json#L39) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | V | — | [Path](../schema/search.md#match-iosxr-loopback) | [Candidate 1](../../fixtures/research/iosxr.json#L206) | Numbered, host routes, secondary addresses, VRF, source use |
-| Ethernet WAN | P | [documented 438](#source-438) · [documented 439](#source-439) | [Path](../schema/search.md#match-iosxr-ethernet-wan) | [Strict 2](../../fixtures/research/iosxr.json#L1396) | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |
+| Ethernet WAN | P | [documented 438](#source-438) · [documented 439](#source-439) · [documented 647](#source-647) | [Path](../schema/search.md#match-iosxr-ethernet-wan) | [Strict 3](../../fixtures/research/iosxr.json#L1396) | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |
 | Routed Ethernet | V | — | — | [Strict 1](../../fixtures/research/iosxr.json#L878) | No switchport, unnumbered, v4/v6, VRF, secondary address |
 | 802.1Q subinterfaces | V | [documented 94](#source-94) · [caveat 95](#source-95) | [Path](../schema/search.md#match-iosxr-802-1q-subinterfaces) | [Vector 3](../../fixtures/typed/iosxr.json#L1153) · [Candidate 1](../../fixtures/research/iosxr.json#L10) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
-| QinQ and EVC | P | — | [Path](../schema/search.md#match-iosxr-qinq-and-evc) | [Vector 13](../../fixtures/typed/iosxr.json#L2635) · [Strict 2](../../fixtures/research/iosxr.json#L885) | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
+| QinQ and EVC | P | [documented 647](#source-647) | [Path](../schema/search.md#match-iosxr-qinq-and-evc) | [Vector 13](../../fixtures/typed/iosxr.json#L2635) · [Strict 5](../../fixtures/research/iosxr.json#L885) | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
 | Port aggregation | V | — | — | [Candidate 2](../../fixtures/research/iosxr.json#L52) | Static bundle, min-links, fallback, member inheritance, hashing |
 | LACP | V | — | [Path](../schema/search.md#match-iosxr-lacp) | [Strict 7](../../fixtures/research/iosxr.json#L892) | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
 
@@ -125,8 +125,8 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Global IPv4 routing | ? | — | — | — | Enable, disable, omission, default VRF, route retention and hardware prerequisites |
-| Global IPv6 unicast routing | ? | — | — | — | Independent activation, route removal, resource template and router advertisements |
+| Global IPv4 routing | ? | [caveat 648](#source-648) | — | — | Enable, disable, omission, default VRF, route retention and hardware prerequisites |
+| Global IPv6 unicast routing | ? | [caveat 648](#source-648) | — | — | Independent activation, route removal, resource template and router advertisements |
 | IPv4 addressing | V | — | [Path](../schema/search.md#match-iosxr-ipv4-addressing) | [Vector 3](../../fixtures/typed/iosxr.json#L1619) · [Candidate 1](../../fixtures/research/iosxr.json#L3) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | V | — | [Path](../schema/search.md#match-iosxr-ipv6-addressing) | [Vector 2](../../fixtures/typed/iosxr.json#L1682) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | — | [Path](../schema/search.md#match-iosxr-neighbor-discovery) | [Strict 5](../../fixtures/research/iosxr.json#L962) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
@@ -137,7 +137,7 @@ Example links open the first case in each group. Vector includes independent exp
 | DNS proxy and forwarding | ? | — | — | — | Listen addresses, conditional forwarding, cache and static mappings |
 | FHRP HSRP | V | — | [Path](../schema/search.md#match-iosxr-fhrp-hsrp) | [Candidate 2](../../fixtures/research/iosxr.json#L367) | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
 | FHRP VRRP | V | — | [Path](../schema/search.md#match-iosxr-fhrp-vrrp) | [Candidate 2](../../fixtures/research/iosxr.json#L381) | v2/v3, VRID, owner, sync group, authentication and preemption |
-| FHRP GLBP | ? | [platform-limit 100](#source-100) | — | — | Weighting, forwarder preempt, load balancing, timers and tracking |
+| FHRP GLBP | ? | [platform-limit 100](#source-100) · [platform-limit 649](#source-649) | — | — | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | V | — | — | [Strict 2](../../fixtures/research/iosxr.json#L990) | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
 | NAT44 | P | — | — | [Strict 1](../../fixtures/research/iosxr.json#L1256) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | P | — | [Path](../schema/search.md#match-iosxr-nat64-and-nptv6) | [Inspect 1](../../fixtures/research/iosxr.json#L1263) | Stateful/stateless translation, prefix, DNS64 and route interactions |
@@ -398,3 +398,21 @@ The AAA guide identifies device-side RESTCONF as future work. An outbound bootst
 **caveat** · [IOS XR 24.2.1 vendor YANG](https://github.com/YangModels/yang/blob/2827d0dae8946b7e3248cd4fc1db63e672229215/vendor/cisco/xr/2421/Cisco-IOS-XR-man-restconf-cfg.yang)
 
 The pinned module defines a RESTCONF agent with enable and request limits. YANG presence cannot demonstrate a working device service. Respect the explicit exclusions for specific NCS guides.
+
+### Source 647
+
+**documented** · [IOS XR 7.2 NCS 5500 and NCS 560](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/interfaces/72x/configuration/guide/b-interfaces-hardware-component-cg-ncs5000-72x/b-interfaces-hardware-component-cg-ncs5000-71x_chapter_01000.html)
+
+Layer 3 QinQ in the default VRF. Check dual-tag support, outer protocol and service scale. MPLS is excluded on this attachment.
+
+### Source 648
+
+**caveat** · [IOS XR NCS 540](https://www.cisco.com/c/en/us/products/collateral/routers/network-convergence-system-500-series-routers/ncs-540-large-density-router-ds.html)
+
+The platform sheet lists dual-stack routing. Global activation and deactivation controls and XRv behavior remain unresolved.
+
+### Source 649
+
+**platform-limit** · [ASR 9000 IOS XR 26.x](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-26xx/implementing-hsrp.html)
+
+GLBP is explicitly unsupported on ASR 9000. Applicability remains open for other XR platforms.

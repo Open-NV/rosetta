@@ -129,9 +129,9 @@ def test_config_runner_dispatches_only_fixed_phase():
     exp = RUNNER.read_text(encoding="utf-8")
     container_shell = (LAB / "run-container.sh").read_text(encoding="utf-8")
     container = (LAB / "run-container.py").read_text(encoding="utf-8")
-    assert "|edge-services|mgmt|nat64|cgnat|filter|ipsec|dhcp-rpki" in shell
-    assert "edge-services mgmt nat64 cgnat filter ipsec}" in exp
-    assert "|edge-services|mgmt|nat64|cgnat|filter|ipsec)" in container_shell
+    assert "|edge-services|mgmt|nat64|cgnat|filter|ipsec|bgppolicy|dhcp-rpki" in shell
+    assert "edge-services mgmt nat64 cgnat filter ipsec bgppolicy}" in exp
+    assert "|edge-services|mgmt|nat64|cgnat|filter|ipsec|bgppolicy)" in container_shell
     assert '"mgmt"' in container
     assert 'config_phase / "candidate.set"' in container
 

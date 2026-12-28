@@ -1901,3 +1901,55 @@ iosxr-bgp-af-ipv4-max-prefix-warning|Prefix limits
 iosxr-bgp-af-ipv6-max-prefix-restart|Prefix limits
 iosxr-bgp-process-graceful-restart|Timers and restart
 iosxr-bgp-af-ipv6-outbound-policy|Policy attachment
+ios-dhcpv6-info-one-dns|DHCPv6
+ios-dhcpv6-info-two-dns-domain|DHCPv6
+ios-dhcpv6-info-shared-pool-binding|DHCPv6
+iosxe-dhcpv6-stateful-prefix-dns|DHCPv6
+iosxe-dhcpv6-stateful-prefix-options-only|DHCPv6
+iosxe-dhcpv6-stateless-info|DHCPv6
+eos-dhcpv6-subnet-two-dns|DHCPv6
+vyos-bgp-policy-ipv4-prefix-import|Policy attachment
+vyos-bgp-policy-ipv4-route-export|Policy attachment
+vyos-bgp-policy-ipv6-prefix-import|Policy attachment
+vyos-bgp-policy-ipv6-route-export|Policy attachment
+vyos-bgp-policy-ebgp-ttl-hop-one|Session protection
+vyos-bgp-policy-graceful-restart-ipv6-peer|Timers and restart
+vyos-bgp-policy-dualstack-same-neighbor-directions|Policy attachment
+vyos-bgp-policy-mixed-same-af-import|Policy attachment
+eos-dhcpv6-global-two-dns|DHCPv6
+eos-dhcpv6-global-single-dns|DHCPv6
+eos-dhcpv6-mixed-v4-v6-subnets|DHCPv6
+vyos-firewall-v4-mark-udp|Marking and trust
+vyos-firewall-v4-mark-tcp|Marking and trust
+vyos-firewall-v4-mark-zero|Marking and trust
+vyos-firewall-v6-mark-udp|Marking and trust
+vyos-firewall-v6-mark-tcp|Marking and trust
+vyos-firewall-v6-mark-zero|Marking and trust
+ios-dhcpv6-prefix-default|DHCPv6
+ios-dhcpv6-prefix-infinite|DHCPv6
+ios-dhcpv6-prefix-multiple|DHCPv6
+iosxe-dhcpv6-prefix-default|DHCPv6
+iosxe-dhcpv6-prefix-infinite|DHCPv6
+iosxe-dhcpv6-prefix-multiple|DHCPv6
+iosxe-dhcpv6-delegate-48|DHCPv6
+iosxe-dhcpv6-delegate-56|DHCPv6
+iosxe-dhcpv6-delegate-64|DHCPv6
+iosxr-ethernet-wan-l3-qinq-mtu-dual-stack|Ethernet WAN
+iosxr-ethernet-wan-l3-qinq-dot1ad-bundle|QinQ and EVC
+iosxr-ethernet-wan-l3-qinq-inner-range|QinQ and EVC
+iosxr-ethernet-wan-l3-qinq-shared-outer|QinQ and EVC
+iosxe-sdwan-nat64-service-pool|NAT64 and NPTv6
+iosxe-sdwan-nat66-prefix-vrf|NAT64 and NPTv6
+iosxe-sdwan-msdp-interworking-service-vrf|MSDP and anycast RP
+iosxe-sdwan-vrf-multicast-replicator|VPN multicast
+iosxe-sdwan-csc-mpls-forwarding|MPLS forwarding
+iosxe-sdwan-l3vpn-vrf-route-targets|L3VPN
+iosxe-sdwan-l3vpn-vrf-multiple-import-targets|L3VPN
+iosxe-sdwan-l3vpn-vrf-export-only-target|L3VPN
+iosxe-sdwan-nat64-pool10-service-vrf|NAT64 and NPTv6
+iosxe-sdwan-nat66-equal-prefixes-vrf34|NAT64 and NPTv6
+iosxe-sdwan-nat66-route-vrf34|NAT64 and NPTv6
+iosxe-sdwan-nat64-named-pool-acl|NAT64 and NPTv6
+iosxe-sdwan-capture-filter-v4-source-host|Packet capture
+iosxe-sdwan-capture-filter-v6-host-bidirectional|Packet capture
+iosxe-sdwan-capture-filter-v6-ingress|Packet capture

@@ -425,7 +425,35 @@
     "native_sha256": "ba101e10cf34e3ea6a2075d650371d00d7948c5f2c85b502cf9a202c760ff387",
     "statements": 3,
     "syntax_sha256": "d50b65a06980e8d0e26178436b26e5a07878f6b385e866e410506c8c39f49aab",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.13",
+                "config": {
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        },
+        "vyos-bgp-policy": {
+          "neighbor": [
+            {
+              "address": "192.0.2.13",
+              "ttl-security-hops": 1,
+              "vyos-af-policy": []
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-bgp-evpn-headend-replication": {
     "native_sha256": "a59b973668f22cace502bef1eff476b1cc811b3e7e3b18e7ec7bd0d47a3bf79d",
@@ -777,13 +805,607 @@
     "native_sha256": "7e6050fa28cac96bf086204270bd983d416b7c346d9087965966ec9b875a8e44",
     "statements": 6,
     "syntax_sha256": "36e238338685e88e4cc54ac714baf1cc140ab74e99e5c3f228c47d40a82596f5",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "local-preference": 150,
+                  "match-ipv4-prefix-list": "LAB-IN",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "vyos-bgp-policy": {
+          "neighbor": [
+            {
+              "address": "198.51.100.2",
+              "vyos-af-policy": [
+                {
+                  "direction": "import",
+                  "family": "ipv4-unicast",
+                  "kind": "route-map",
+                  "name": "LAB-IN"
+                }
+              ]
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-bgp-policy-dualstack-same-neighbor-directions": {
+    "native_sha256": "73f00399786f8ea24ca223dcfaf5ebd2e280021a3ae4e61f38423d2359ef6f57",
+    "statements": 18,
+    "syntax_sha256": "7cd1400d953b4cc19278b5a2473225714d145e945c556a1404dc98ea1d0df1eb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:50::2",
+                "config": {
+                  "remote-as": 64520
+                }
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB50-4-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "LAB50-4-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv6",
+              "name": "LAB50-6-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "2001:db8:150::/48",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv6",
+              "name": "LAB50-6-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "2001:db8:150::/48",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB50-4-OUT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "LAB50-4-OUT",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "name": "LAB50-6-OUT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv6-prefix-list": "LAB50-6-OUT",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "vyos-bgp-policy": {
+          "neighbor": [
+            {
+              "address": "2001:db8:50::2",
+              "vyos-af-policy": [
+                {
+                  "direction": "import",
+                  "family": "ipv4-unicast",
+                  "kind": "prefix-list",
+                  "name": "LAB50-4-IN"
+                },
+                {
+                  "direction": "export",
+                  "family": "ipv4-unicast",
+                  "kind": "route-map",
+                  "name": "LAB50-4-OUT"
+                },
+                {
+                  "direction": "import",
+                  "family": "ipv6-unicast",
+                  "kind": "prefix-list",
+                  "name": "LAB50-6-IN"
+                },
+                {
+                  "direction": "export",
+                  "family": "ipv6-unicast",
+                  "kind": "route-map",
+                  "name": "LAB50-6-OUT"
+                }
+              ]
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-bgp-policy-ebgp-ttl-hop-one": {
+    "native_sha256": "4ee296622591c032db87cd743742059263fea01fb4d4788014c8c24474a8d265",
+    "statements": 3,
+    "syntax_sha256": "9e58aef88f62908847e91540ff8ed4c9730ab845d96f636f3a71903dd8b1ec44",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.44",
+                "config": {
+                  "remote-as": 64517
+                }
+              }
+            ]
+          }
+        },
+        "vyos-bgp-policy": {
+          "neighbor": [
+            {
+              "address": "192.0.2.44",
+              "ttl-security-hops": 1,
+              "vyos-af-policy": []
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-bgp-policy-graceful-restart-ipv6-peer": {
+    "native_sha256": "a561ccffc383e8a15964400c3585502506c12dd7d8e469c5759a42ffdc262fe4",
+    "statements": 3,
+    "syntax_sha256": "1172ebcd1e49f7a7f019d1445beb62fa36d9f2cea8cd4b85959582baea2b26e5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:45::2",
+                "config": {
+                  "remote-as": 64518
+                }
+              }
+            ]
+          }
+        },
+        "vyos-bgp-policy": {
+          "neighbor": [
+            {
+              "address": "2001:db8:45::2",
+              "graceful-restart": true,
+              "vyos-af-policy": []
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-bgp-policy-ipv4-prefix-import": {
+    "native_sha256": "5b622fb7afad1e2d69752d479f7f231c96a83d4c758ab5bd2d4adedc5ca9c5f3",
+    "statements": 5,
+    "syntax_sha256": "afa8bcfe5129149d91982e20dbd72f35a840bc910dacf2fb53755e9ee7385f07",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.41",
+                "config": {
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB4-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "vyos-bgp-policy": {
+          "neighbor": [
+            {
+              "address": "192.0.2.41",
+              "vyos-af-policy": [
+                {
+                  "direction": "import",
+                  "family": "ipv4-unicast",
+                  "kind": "prefix-list",
+                  "name": "LAB4-IN"
+                }
+              ]
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-bgp-policy-ipv4-route-export": {
+    "native_sha256": "72eb0b30ec7a1df2452d294c85b7dd484150ada33cfcf46f7951a0c4f936fab9",
+    "statements": 7,
+    "syntax_sha256": "6b3b9236a89111da03976db241d0c7efcb1189c891e89cba04fffab7066c5b3d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.42",
+                "config": {
+                  "remote-as": 64514
+                }
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB4-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB4-OUT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "LAB4-OUT",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "vyos-bgp-policy": {
+          "neighbor": [
+            {
+              "address": "192.0.2.42",
+              "vyos-af-policy": [
+                {
+                  "direction": "export",
+                  "family": "ipv4-unicast",
+                  "kind": "route-map",
+                  "name": "LAB4-OUT"
+                }
+              ]
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-bgp-policy-ipv6-prefix-import": {
+    "native_sha256": "e97ba6617a1c1b8f33247d8945dc2db02d42431ed1f0385b5ad4951281cfbb97",
+    "statements": 5,
+    "syntax_sha256": "d516826686ad7261fd34ea039fbbc84c6a612e5d435e66f223b79944c878773d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:42::2",
+                "config": {
+                  "remote-as": 64515
+                }
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv6",
+              "name": "LAB6-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "2001:db8:100::/48",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "vyos-bgp-policy": {
+          "neighbor": [
+            {
+              "address": "2001:db8:42::2",
+              "vyos-af-policy": [
+                {
+                  "direction": "import",
+                  "family": "ipv6-unicast",
+                  "kind": "prefix-list",
+                  "name": "LAB6-IN"
+                }
+              ]
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-bgp-policy-ipv6-route-export": {
+    "native_sha256": "ef6546c7fda9b50a662beb4348b3f7ef9b0c334b03bb6dcea939d2f0c2faa421",
+    "statements": 7,
+    "syntax_sha256": "069a817650dd33ea540dc3dd83fa9f7c3d78893155f276811cc8194f2eb84ef1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:43::2",
+                "config": {
+                  "remote-as": 64516
+                }
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv6",
+              "name": "LAB6-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "2001:db8:101::/48",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB6-OUT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv6-prefix-list": "LAB6-OUT",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "vyos-bgp-policy": {
+          "neighbor": [
+            {
+              "address": "2001:db8:43::2",
+              "vyos-af-policy": [
+                {
+                  "direction": "export",
+                  "family": "ipv6-unicast",
+                  "kind": "route-map",
+                  "name": "LAB6-OUT"
+                }
+              ]
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-bgp-policy-mixed-same-af-import": {
+    "native_sha256": "6c013744cdb80d3e8610a97d8c67f7f8d4eae16b92cf59badf39c902721bec1b",
+    "statements": 8,
+    "syntax_sha256": "28657dcc2bd1b7136687a08577f99727fa3996b2abd52fe8efa410b33b1b5292",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.58",
+                "config": {
+                  "remote-as": 64528
+                }
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB58-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB58-IN-MAP",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "LAB58-IN",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "vyos-bgp-policy": {
+          "neighbor": [
+            {
+              "address": "192.0.2.58",
+              "vyos-af-policy": [
+                {
+                  "direction": "import",
+                  "family": "ipv4-unicast",
+                  "kind": "prefix-list",
+                  "name": "LAB58-IN"
+                },
+                {
+                  "direction": "import",
+                  "family": "ipv4-unicast",
+                  "kind": "route-map",
+                  "name": "LAB58-IN-MAP"
+                }
+              ]
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-bgp-prefix-policy-attachment": {
     "native_sha256": "6d19b122fa9c712901f42ddbdef6603d052cf9c1ecc574d7deef3ca3ca519edb",
     "statements": 3,
     "syntax_sha256": "b6ac35462154070c8e5027eb48315b43dcd907de665b0a8c77d8683392584adf",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.15",
+                "config": {
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        },
+        "vyos-bgp-policy": {
+          "neighbor": [
+            {
+              "address": "192.0.2.15",
+              "vyos-af-policy": [
+                {
+                  "direction": "import",
+                  "family": "ipv4-unicast",
+                  "kind": "prefix-list",
+                  "name": "LAB-IN"
+                }
+              ]
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-bgp-route-reflector-client": {
     "native_sha256": "1ba7db164b7187c4927303982433fbe7590266ddf5ff7fa5dfe9c67406b370cd",
@@ -1790,6 +2412,360 @@
               "default-action": "drop",
               "family": "ipv4",
               "hook": "input"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-firewall-v4-mark-tcp": {
+    "native_sha256": "a20d61702e5b4f04152a06b88915f17166b06f1f6822c0cce11939cc386e9e7f",
+    "statements": 11,
+    "syntax_sha256": "3982f570693e641a01afc44bf99f76fdaf20a8345f31f9588bc08411da65dd3d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        },
+        "vyos-firewall-base": {
+          "base-chain": [
+            {
+              "base-rule": [
+                {
+                  "action": "accept",
+                  "number": 10,
+                  "state": [
+                    "established"
+                  ]
+                },
+                {
+                  "action": "accept",
+                  "destination-port": 8443,
+                  "destination-prefix": "198.51.100.2/32",
+                  "number": 20,
+                  "protocol": "tcp",
+                  "set-dscp": 10,
+                  "source-prefix": "192.0.2.2/32"
+                }
+              ],
+              "default-action": "drop",
+              "family": "ipv4",
+              "hook": "forward"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-firewall-v4-mark-udp": {
+    "native_sha256": "d97e143ca965c7f0f7c613d1eb3124b831401659aeb65c2571dc0763732b0a23",
+    "statements": 11,
+    "syntax_sha256": "d971b0da7937d7021c197a6588a0a377ca34909faccb56e0fdcc511562caabd9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        },
+        "vyos-firewall-base": {
+          "base-chain": [
+            {
+              "base-rule": [
+                {
+                  "action": "accept",
+                  "number": 10,
+                  "state": [
+                    "established"
+                  ]
+                },
+                {
+                  "action": "accept",
+                  "destination-port": 33001,
+                  "destination-prefix": "198.51.100.2/32",
+                  "number": 20,
+                  "protocol": "udp",
+                  "set-dscp": 46,
+                  "source-prefix": "192.0.2.2/32"
+                }
+              ],
+              "default-action": "drop",
+              "family": "ipv4",
+              "hook": "forward"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-firewall-v4-mark-zero": {
+    "native_sha256": "fafa4a7d20ccc43d89ab14cfb8a044c2d1eb4d96d83309856041e28d82347d3f",
+    "statements": 11,
+    "syntax_sha256": "000d819da65900fee135e68448db24786ab92687a493a75fa42f51bee9ab8668",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        },
+        "vyos-firewall-base": {
+          "base-chain": [
+            {
+              "base-rule": [
+                {
+                  "action": "accept",
+                  "number": 10,
+                  "state": [
+                    "established"
+                  ]
+                },
+                {
+                  "action": "accept",
+                  "destination-port": 33003,
+                  "destination-prefix": "198.51.100.2/32",
+                  "number": 20,
+                  "protocol": "udp",
+                  "set-dscp": 0,
+                  "source-prefix": "192.0.2.2/32"
+                }
+              ],
+              "default-action": "drop",
+              "family": "ipv4",
+              "hook": "forward"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-firewall-v6-mark-tcp": {
+    "native_sha256": "b95525f37502f64d66c7f629893e258d0ec38bf34e496dd31188a620e538dbaf",
+    "statements": 11,
+    "syntax_sha256": "f809d4c196cd94ae34e7824ef425f490d82659758c17e4afde1f3eed58b184fd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "2001:db8:2::1/64"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        },
+        "vyos-firewall-base": {
+          "base-chain": [
+            {
+              "base-rule": [
+                {
+                  "action": "accept",
+                  "number": 10,
+                  "state": [
+                    "established"
+                  ]
+                },
+                {
+                  "action": "accept",
+                  "destination-port": 8443,
+                  "destination-prefix": "2001:db8:2::2/128",
+                  "number": 20,
+                  "protocol": "tcp",
+                  "set-dscp": 18,
+                  "source-prefix": "2001:db8:1::2/128"
+                }
+              ],
+              "default-action": "drop",
+              "family": "ipv6",
+              "hook": "forward"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-firewall-v6-mark-udp": {
+    "native_sha256": "caa21fbc4c13f3830af33ad1ea2648b71cf80ccb34a7871577c7b6a2900a7eff",
+    "statements": 11,
+    "syntax_sha256": "c93a5608901f71b975a0dc10b4af62388081c04362327751b0013f2640550e9f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "2001:db8:2::1/64"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        },
+        "vyos-firewall-base": {
+          "base-chain": [
+            {
+              "base-rule": [
+                {
+                  "action": "accept",
+                  "number": 10,
+                  "state": [
+                    "established"
+                  ]
+                },
+                {
+                  "action": "accept",
+                  "destination-port": 33001,
+                  "destination-prefix": "2001:db8:2::2/128",
+                  "number": 20,
+                  "protocol": "udp",
+                  "set-dscp": 34,
+                  "source-prefix": "2001:db8:1::2/128"
+                }
+              ],
+              "default-action": "drop",
+              "family": "ipv6",
+              "hook": "forward"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-firewall-v6-mark-zero": {
+    "native_sha256": "c4ee340e97b7442ad2f730580324f64ce26fc2b59ec1802935e7cb8735d5c1c8",
+    "statements": 11,
+    "syntax_sha256": "8e014079a787408192144d309363e2b19b1308468dea43bcf233d11c2a5cb76b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "2001:db8:2::1/64"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        },
+        "vyos-firewall-base": {
+          "base-chain": [
+            {
+              "base-rule": [
+                {
+                  "action": "accept",
+                  "number": 10,
+                  "state": [
+                    "established"
+                  ]
+                },
+                {
+                  "action": "accept",
+                  "destination-port": 33003,
+                  "destination-prefix": "2001:db8:2::2/128",
+                  "number": 20,
+                  "protocol": "udp",
+                  "set-dscp": 0,
+                  "source-prefix": "2001:db8:1::2/128"
+                }
+              ],
+              "default-action": "drop",
+              "family": "ipv6",
+              "hook": "forward"
             }
           ],
           "profile": "vyos"

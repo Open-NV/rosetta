@@ -1,15 +1,15 @@
-"""Typed, profile-bound DHCPv6 relay subset.
+"""Profile-bound DHCPv6 relay and server settings.
 
 The supported projection covers interface-scoped destinations, XR profiles,
 VyOS's separate listen/upstream service, and SONiC CONFIG_DB DHCP_RELAY rows.
-It deliberately does not infer address-client or DHCP server behavior.
+Server options are explicit. The model does not infer client or lease behavior.
 """
 
 from __future__ import annotations
 
 import json
 import re
-from ipaddress import ip_address
+from ipaddress import IPv6Network, ip_address
 
 from .model import ConfigError
 from .sdwan import is_service_vpn
@@ -51,6 +51,10 @@ class Projection:
         self.profiles = {}
         self.bindings = {}
         self.xr_active = False
+        self.server_pools = {}
+        self.server_bindings = {}
+        self.local_pools = []
+        self.global_dns = []
 
     def _row(self, interface):
         interface = _interface(interface)
@@ -91,6 +95,110 @@ class Projection:
     def cli(self, statement):
         parents = statement.parents
         line = statement.command
+        # IOS/IOS XE DHCPv6 server pools are entered in a distinct global
+        # submode. Keep this projection intentionally narrow: DNS, domain,
+        # optional stateful address prefix, and interface attachment only.
+        if self.platform in {"ios", "iosxe"}:
+            if (
+                self.platform == "iosxe"
+                and not parents
+                and (m := re.fullmatch(r"ipv6 local pool (\S+) (\S+) ([0-9]{1,3})", line))
+            ):
+                self.local_pools.append(
+                    {
+                        "name": _interface(m[1]),
+                        "prefix": _prefix(m[2]),
+                        "delegated-length": int(m[3]),
+                    }
+                )
+                return True
+            if not parents and (m := re.fullmatch(r"ipv6 dhcp pool (\S+)", line)):
+                name = _interface(m[1])
+                if name in self.server_pools:
+                    raise ConfigError("Duplicate DHCPv6 server pool")
+                self.server_pools[name] = {"profile": self.platform, "name": name, "dns-server": []}
+                return True
+            if parents and len(parents) == 1 and parents[0].startswith("ipv6 dhcp pool "):
+                name = parents[0][15:]
+                if name not in self.server_pools:
+                    return False
+                pool = self.server_pools[name]
+                if self.platform == "iosxe" and (
+                    m := re.fullmatch(
+                        r"prefix-delegation pool (\S+) lifetime ([0-9]{1,10}) ([0-9]{1,10})", line
+                    )
+                ):
+                    if "prefix-delegation" in pool:
+                        raise ConfigError("Duplicate delegation in DHCPv6 pool")
+                    pool["prefix-delegation"] = {
+                        "local-pool": _interface(m[1]),
+                        "valid-lifetime": int(m[2]),
+                        "preferred-lifetime": int(m[3]),
+                    }
+                    pool["mode"] = "stateful"
+                    return True
+                if m := re.fullmatch(r"dns-server (\S+)", line):
+                    value = _address(m[1])
+                    if value in pool["dns-server"]:
+                        raise ConfigError("Duplicate DHCPv6 DNS server")
+                    pool["dns-server"].append(value)
+                    return True
+                if m := re.fullmatch(r"domain-name (\S+)", line):
+                    if "domain-name" in pool or not re.fullmatch(r"[A-Za-z0-9.-]{1,253}", m[1]):
+                        raise ConfigError("Invalid or duplicate DHCPv6 domain name")
+                    pool["domain-name"] = m[1]
+                    return True
+                if m := re.fullmatch(
+                    r"address prefix (\S+)(?: lifetime (infinite|[0-9]{1,10} [0-9]{1,10}))?", line
+                ):
+                    prefix = {"prefix": _prefix(m[1])}
+                    if m[2] == "infinite":
+                        prefix["infinite"] = True
+                    elif m[2]:
+                        prefix["valid-lifetime"], prefix["preferred-lifetime"] = map(
+                            int, m[2].split()
+                        )
+                    pool.setdefault("address-prefix", []).append(prefix)
+                    pool["mode"] = "stateful"
+                    return True
+                return False
+            if len(parents) == 1 and parents[0].startswith("interface "):
+                if m := re.fullmatch(r"ipv6 dhcp server (\S+)", line):
+                    name = _interface(m[1])
+                    interface = _interface(parents[0][10:])
+                    if interface in self.server_bindings:
+                        raise ConfigError("Duplicate DHCPv6 server interface binding")
+                    self.server_bindings[interface] = name
+                    return True
+        if self.platform == "eos":
+            if parents == ("dhcp server",):
+                if m := re.fullmatch(r"dns server ipv6 (\S+(?: \S+)?)", line):
+                    if self.global_dns:
+                        raise ConfigError("Duplicate global IPv6 DNS option")
+                    self.global_dns = [_address(value) for value in m[1].split()]
+                    return True
+                if line.startswith("subnet ") and ":" in line:
+                    prefix = _prefix(line[7:])
+                    if prefix in self.server_pools:
+                        raise ConfigError("Duplicate EOS DHCPv6 subnet")
+                    self.server_pools[prefix] = {
+                        "profile": "eos",
+                        "name": prefix,
+                        "mode": "subnet",
+                        "dns-server": [],
+                    }
+                    return True
+            if (
+                len(parents) == 2
+                and parents[0] == "dhcp server"
+                and parents[1].startswith("subnet ")
+            ):
+                pool = self.server_pools.get(parents[1][7:])
+                if pool is not None and (m := re.fullmatch(r"dns server (\S+(?: \S+)?)", line)):
+                    if pool["dns-server"]:
+                        raise ConfigError("Duplicate subnet IPv6 DNS option")
+                    pool["dns-server"] = [_address(value) for value in m[1].split()]
+                    return True
         if self.platform == "iosxr":
             return self._xr(parents, line)
         if self.platform not in CLI_PROFILES | {"iosxe_sdwan"}:
@@ -260,21 +368,211 @@ class Projection:
                 self._row(interface).update(
                     {"relay-profile": profile, "servers": list(self.profiles[profile])}
                 )
-        if not self.rows:
+        if (
+            not self.rows
+            and not self.server_pools
+            and not self.server_bindings
+            and not self.local_pools
+            and not self.global_dns
+        ):
             return None
-        model = {"relay": list(self.rows.values())}
+        model = {}
+        if self.rows:
+            model["relay"] = list(self.rows.values())
+        pools = [dict(row) for row in self.server_pools.values()]
+        by_name = {p["name"]: p for p in pools}
+        for interface, name in self.server_bindings.items():
+            if name not in by_name:
+                raise ConfigError("DHCPv6 interface binding references an unknown pool")
+            if (self.platform, interface) in self.rows:
+                raise ConfigError("DHCPv6 relay and server cannot share a client interface")
+            by_name[name].setdefault("interfaces", []).append(interface)
+        if pools:
+            model["server-pool"] = pools
+        if self.local_pools:
+            model["local-pool"] = self.local_pools
+        if self.global_dns:
+            model["eos-global-dns-server"] = self.global_dns
         validate(model)
         return model
+
+
+def _prefix(value):
+    try:
+        if not isinstance(value, str) or "%" in value or "/" not in value:
+            raise ValueError
+        network = IPv6Network(value, strict=True)
+        if (
+            str(network) != value
+            or network.network_address.is_multicast
+            or network.network_address.is_link_local
+            or network.network_address.is_unspecified
+        ):
+            raise ValueError
+        return value
+    except ValueError:
+        raise ConfigError("Expected canonical unicast DHCPv6 prefix") from None
+
+
+def _dns(values):
+    if not isinstance(values, list) or len(values) > 2:
+        raise ConfigError("Expected at most two DHCPv6 DNS addresses")
+    if len({_address(value) for value in values}) != len(values):
+        raise ConfigError("Duplicate DHCPv6 DNS addresses")
 
 
 def validate(model):
     if (
         not isinstance(model, dict)
-        or set(model) != {"relay"}
-        or not isinstance(model["relay"], list)
-        or not model["relay"]
+        or set(model) - {"relay", "server-pool", "eos-global-dns-server", "local-pool"}
+        or not model
     ):
-        raise ConfigError("Expected DHCPv6 relay model")
+        raise ConfigError("Expected DHCPv6 model")
+    profiles_in_use = set()
+    assigned = set()
+    local_names = set()
+    if "local-pool" in model:
+        profiles_in_use.add("iosxe")
+        local = model["local-pool"]
+        if not isinstance(local, list) or not local:
+            raise ConfigError("Expected local prefix pools")
+        networks = []
+        for item in local:
+            if not isinstance(item, dict) or set(item) != {"name", "prefix", "delegated-length"}:
+                raise ConfigError("Invalid local IPv6 pool")
+            name = _interface(item["name"])
+            network = IPv6Network(_prefix(item["prefix"]))
+            length = item["delegated-length"]
+            if (
+                name in local_names
+                or type(length) is not int
+                or not network.prefixlen < length <= 128
+            ):
+                raise ConfigError("Duplicate pool or invalid delegated prefix length")
+            local_names.add(name)
+            networks.append(network)
+        networks.sort()
+        if any(a.overlaps(b) for a, b in zip(networks, networks[1:])):
+            raise ConfigError("Overlapping local DHCPv6 prefix pools")
+    delegated = set()
+    if "eos-global-dns-server" in model:
+        _dns(model["eos-global-dns-server"])
+        if not model["eos-global-dns-server"]:
+            raise ConfigError("Expected a global DNS address")
+        profiles_in_use.add("eos")
+    if "server-pool" in model:
+        pools = model["server-pool"]
+        if not isinstance(pools, list) or not pools:
+            raise ConfigError("DHCPv6 server-pool must be a nonempty list")
+        seen_pools = set()
+        for row in pools:
+            required = {"profile", "name", "dns-server"}
+            if (
+                not isinstance(row, dict)
+                or not required <= row.keys()
+                or row["profile"] not in ("ios", "iosxe", "eos")
+            ):
+                raise ConfigError("Invalid DHCPv6 server pool")
+            profiles_in_use.add(row["profile"])
+            dns = row["dns-server"]
+            _dns(dns)
+            name = row["name"]
+            if row["profile"] == "eos":
+                _prefix(name)
+                if set(row) != required | {"mode"} or row["mode"] != "subnet" or not dns:
+                    raise ConfigError("Expected EOS subnet DNS addresses")
+            else:
+                _interface(name)
+                if (
+                    set(row)
+                    - required
+                    - {"mode", "domain-name", "address-prefix", "interfaces", "prefix-delegation"}
+                ):
+                    raise ConfigError("Unsupported DHCPv6 server-pool attribute")
+                if "domain-name" in row:
+                    domain = row["domain-name"]
+                    if (
+                        not isinstance(domain, str)
+                        or len(domain) > 253
+                        or any(
+                            not re.fullmatch(
+                                r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?", label
+                            )
+                            for label in domain.split(".")
+                        )
+                    ):
+                        raise ConfigError("Invalid DHCPv6 domain name")
+                if "prefix-delegation" in row:
+                    pd = row["prefix-delegation"]
+                    if (
+                        row["profile"] != "iosxe"
+                        or row.get("mode") != "stateful"
+                        or not isinstance(pd, dict)
+                        or set(pd) != {"local-pool", "valid-lifetime", "preferred-lifetime"}
+                    ):
+                        raise ConfigError("Invalid DHCPv6 prefix delegation")
+                    pool = _interface(pd["local-pool"])
+                    if pool not in local_names:
+                        raise ConfigError("Unresolved local prefix pool")
+                    delegated.add(pool)
+                    valid, preferred = pd["valid-lifetime"], pd["preferred-lifetime"]
+                    if (
+                        type(valid) is not int
+                        or type(preferred) is not int
+                        or not 0 < preferred <= valid <= 0xFFFFFFFF
+                    ):
+                        raise ConfigError("Invalid DHCPv6 delegation lifetimes")
+                if "address-prefix" in row:
+                    prefixes = row["address-prefix"]
+                    if (
+                        row.get("mode") != "stateful"
+                        or not isinstance(prefixes, list)
+                        or not prefixes
+                    ):
+                        raise ConfigError("Invalid DHCPv6 address prefix list")
+                    seen = set()
+                    for entry in prefixes:
+                        if not isinstance(entry, dict) or "prefix" not in entry:
+                            raise ConfigError("Invalid DHCPv6 address prefix")
+                        network = _prefix(entry["prefix"])
+                        if network in seen:
+                            raise ConfigError("Duplicate DHCPv6 address prefix")
+                        seen.add(network)
+                        if set(entry) == {"prefix"}:
+                            continue
+                        if set(entry) == {"prefix", "infinite"} and entry["infinite"] is True:
+                            continue
+                        if set(entry) != {"prefix", "valid-lifetime", "preferred-lifetime"}:
+                            raise ConfigError("Invalid DHCPv6 prefix lifetime shape")
+                        valid, preferred = entry["valid-lifetime"], entry["preferred-lifetime"]
+                        if (
+                            type(valid) is not int
+                            or type(preferred) is not int
+                            or not 0 < preferred <= valid <= 0xFFFFFFFF
+                        ):
+                            raise ConfigError("Invalid DHCPv6 prefix lifetimes")
+                elif "prefix-delegation" not in row and (
+                    "mode" in row or (not dns and "domain-name" not in row)
+                ):
+                    raise ConfigError("Expected DHCPv6 information options")
+                if "interfaces" in row:
+                    if not isinstance(row["interfaces"], list) or not row["interfaces"]:
+                        raise ConfigError("Expected pool bindings")
+                    for interface in row["interfaces"]:
+                        if _interface(interface) in assigned:
+                            raise ConfigError("Duplicate DHCPv6 pool binding")
+                        assigned.add(interface)
+            if name in seen_pools:
+                raise ConfigError("Duplicate DHCPv6 server pool")
+            seen_pools.add(name)
+    if local_names != delegated:
+        raise ConfigError("The DHCPv6 projection requires a delegation for every local pool")
+    if len(profiles_in_use) > 1:
+        raise ConfigError("Mixed DHCPv6 server profiles")
+    if "relay" not in model:
+        return model
+    if not isinstance(model["relay"], list) or not model["relay"]:
+        raise ConfigError("Expected nonempty DHCPv6 relay model")
     if len({row.get("profile") for row in model["relay"] if isinstance(row, dict)}) != 1:
         raise ConfigError("DHCPv6 relay profiles cannot be mixed")
     seen = set()
@@ -285,6 +583,10 @@ def validate(model):
         profile = row.get("profile")
         if profile not in PROFILES:
             raise ConfigError("Unsupported DHCPv6 relay profile")
+        if profiles_in_use and (
+            profile not in profiles_in_use or _interface(row.get("interface")) in assigned
+        ):
+            raise ConfigError("Incompatible DHCPv6 relay and server configuration")
         key = (profile, row.get("interface"))
         if key in seen:
             raise ConfigError("Duplicate DHCPv6 relay scope")
@@ -420,7 +722,52 @@ def validate(model):
 
 def render(platform, model):
     validate(model)
-    rows = model["relay"]
+    rows = model.get("relay", [])
+    pools = model.get("server-pool", [])
+    if pools or "eos-global-dns-server" in model:
+        if ("eos-global-dns-server" in model and platform != "eos") or any(
+            row["profile"] != platform for row in pools
+        ):
+            raise ConfigError("DHCPv6 server-pool profile cannot be translated across platforms")
+        lines = []
+        if platform == "eos":
+            lines.append("dhcp server")
+            if "eos-global-dns-server" in model:
+                lines.append("   dns server ipv6 " + " ".join(model["eos-global-dns-server"]))
+            for row in pools:
+                lines.append(f"   subnet {row['name']}")
+                lines.append("      dns server " + " ".join(row["dns-server"]))
+        else:
+            for local in model.get("local-pool", []):
+                lines.append(
+                    f"ipv6 local pool {local['name']} {local['prefix']} {local['delegated-length']}"
+                )
+            for row in pools:
+                lines.append(f"ipv6 dhcp pool {row['name']}")
+                if "prefix-delegation" in row:
+                    pd = row["prefix-delegation"]
+                    lines.append(
+                        f" prefix-delegation pool {pd['local-pool']} lifetime {pd['valid-lifetime']} {pd['preferred-lifetime']}"
+                    )
+                for entry in row.get("address-prefix", []):
+                    line = " address prefix " + entry["prefix"]
+                    if entry.get("infinite"):
+                        line += " lifetime infinite"
+                    elif "valid-lifetime" in entry:
+                        line += f" lifetime {entry['valid-lifetime']} {entry['preferred-lifetime']}"
+                    lines.append(line)
+                for value in row["dns-server"]:
+                    lines.append(" dns-server " + value)
+                if "domain-name" in row:
+                    lines.append(" domain-name " + row["domain-name"])
+            for row in pools:
+                for interface in row.get("interfaces", []):
+                    lines.extend([f"interface {interface}", f" ipv6 dhcp server {row['name']}"])
+        pool_native = "".join(line + "\n" for line in lines)
+    else:
+        pool_native = ""
+    if not rows:
+        return pool_native
     if any(row["profile"] != platform for row in rows):
         raise ConfigError("DHCPv6 relay profile cannot be translated across platforms")
     if platform == "sonic":
@@ -491,4 +838,4 @@ def render(platform, model):
             if "source-address" in row:
                 command += " source-address " + row["source-address"]
             lines.append(command)
-    return "".join(line + "\n" for line in lines)
+    return pool_native + "".join(line + "\n" for line in lines)

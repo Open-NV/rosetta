@@ -128,6 +128,51 @@ def app_visibility(state, parents, line):
     return False
 
 
+MULTICAST_AF = r"address-family ipv4 vrf (\S+)"
+MULTICAST_SWITCHES = ("spt-only", "msdp-interworking")
+
+
+def multicast_option(state, parents, line):
+    """Recognize the documented managed service-VRF multicast modes."""
+    if parents == ("sdwan",) and line == "multicast":
+        set_once(state, "multicast-nested", False)
+        return True
+
+    if parents == ("sdwan", "multicast"):
+        af = re.fullmatch(MULTICAST_AF, line)
+        if af:
+            state["multicast-nested"] = True
+    elif parents == ("sdwan",):
+        af = re.fullmatch("multicast " + MULTICAST_AF, line)
+    else:
+        af = None
+    if af:
+        vrf = af[1]
+        if not is_service_vpn(vrf):
+            raise ConfigError("Multicast requires a managed service VPN")
+        set_once(state.setdefault("multicast-vpn", {}), vrf, {"vrf": vrf})
+        return True
+
+    if len(parents) == 3 and parents[:2] == ("sdwan", "multicast"):
+        af = re.fullmatch(MULTICAST_AF, parents[2])
+    elif len(parents) == 2 and parents[0] == "sdwan":
+        af = re.fullmatch("multicast " + MULTICAST_AF, parents[1])
+    else:
+        af = None
+    if not af:
+        return False
+    row = state["multicast-vpn"][af[1]]
+    if match := re.fullmatch(r"replicator(?: threshold (0|[1-9][0-9]{0,9}))?", line):
+        set_once(row, "replicator", True)
+        if match[1] is not None:
+            row["replicator-threshold"] = int(match[1])
+        return True
+    if line in MULTICAST_SWITCHES:
+        set_once(row, line, True)
+        return True
+    return False
+
+
 def parse_statement(state, stmt):
     """Project only the cEdge SD-WAN subtree, excluding centralized policy."""
     parents, line = stmt.parents, stmt.command
@@ -165,6 +210,8 @@ def parse_statement(state, stmt):
         return app_visibility(state, parents, line) or prefix_object(state, parents, line)
     if not parents:
         return line == "sdwan"
+    if multicast_option(state, parents, line):
+        return True
     if parents == ("sdwan",):
         if line == "omp":
             state.setdefault("omp", {})
@@ -254,6 +301,10 @@ def data(state, *, flow_visibility=False):
         if not visibility:
             raise ConfigError("Empty application visibility policy")
         wan["app-visibility"] = visibility
+    if state.get("multicast-nested") is False:
+        raise ConfigError("Empty SD-WAN multicast section")
+    if "multicast-vpn" in state:
+        wan["multicast-vpn"] = list(state["multicast-vpn"].values())
     if "transport" in state:
         wan["transport"] = list(state["transport"].values())
     if "omp" in state:
@@ -265,6 +316,16 @@ def data(state, *, flow_visibility=False):
 
 
 def validate_wan(wan):
+    if "multicast-vpn" in wan and not wan["multicast-vpn"]:
+        raise ConfigError("Expected managed service VPN multicast settings")
+    for row in wan.get("multicast-vpn", []):
+        if not is_service_vpn(row["vrf"]) or len(row) == 1:
+            raise ConfigError("Expected managed service VPN multicast settings")
+        for key in ("replicator", *MULTICAST_SWITCHES):
+            if key in row and row[key] is not True:
+                raise ConfigError("Only affirmative multicast settings are supported")
+        if "replicator-threshold" in row and row.get("replicator") is not True:
+            raise ConfigError("A threshold requires a multicast replicator")
     if "app-visibility" in wan:
         visibility = wan["app-visibility"]
         if not visibility:
@@ -369,9 +430,29 @@ def lines(wan, *, flow_commands=()):
         result.append("!")
         if row.get("tracked"):
             result.append(f"track {row['name']} endpoint-tracker")
-    if not ("transport" in wan or "omp" in wan):
+    if not any(key in wan for key in ("transport", "omp", "multicast-vpn")):
         return result
     result.append("sdwan")
+    if vpns := wan.get("multicast-vpn"):
+        # IOS XE documentation presents the address-family mode both ways.
+        # Retain the documented CLI-template form for MSDP-only VPNs.
+        nested = [row for row in vpns if row.get("replicator")]
+        if nested:
+            result.append(" multicast")
+            for row in nested:
+                result.append(f"  address-family ipv4 vrf {row['vrf']}")
+                command = "   replicator"
+                if "replicator-threshold" in row:
+                    command += f" threshold {row['replicator-threshold']}"
+                result.append(command)
+                result.extend("   " + key for key in MULTICAST_SWITCHES if row.get(key))
+                result.append("  !")
+            result.append(" !")
+        for row in vpns:
+            if not row.get("replicator"):
+                result.append(f" multicast address-family ipv4 vrf {row['vrf']}")
+                result.extend("  " + key for key in MULTICAST_SWITCHES if row.get(key))
+                result.append(" !")
     for iface in wan.get("transport", []):
         result.append(" interface " + iface["name"])
         if dest := iface.get("tloc-extension"):

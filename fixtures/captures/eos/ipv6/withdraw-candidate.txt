@@ -1,0 +1,5 @@
+configure
+router bgp 64512
+address-family ipv6
+no network 2001:db8:210::/64
+end

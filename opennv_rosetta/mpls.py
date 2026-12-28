@@ -7,7 +7,7 @@ import re
 from .model import ConfigError, ip
 from .native import Statement
 
-PROFILES = {"ios", "iosxe", "eos", "iosxr", "nxos", "vyos"}
+PROFILES = {"ios", "iosxe", "iosxe_sdwan", "eos", "iosxr", "nxos", "vyos"}
 
 
 class Projection:
@@ -46,6 +46,34 @@ class Projection:
             return False
         line, parents = statement.command, statement.parents
         p = self.profile
+
+        if p == "iosxe_sdwan":
+            # A cEdge uses BGP labels. Do not infer autonomous LDP or CEF.
+            if not parents and (
+                family := re.fullmatch(
+                    r"mpls label mode all-vrfs protocol bgp-(vpnv[46]) per-vrf", line
+                )
+            ):
+                self._set(family[1] + "-per-vrf", True)
+                return True
+            if not parents and (
+                numbers := re.fullmatch(
+                    r"mpls label range ([1-9][0-9]{0,6}) ([1-9][0-9]{0,6}) static ([1-9][0-9]{0,6}) ([1-9][0-9]{0,6})",
+                    line,
+                )
+            ):
+                self._set(
+                    "label-range", dict(zip(LABEL_KEYS, map(int, numbers.groups()), strict=True))
+                )
+                return True
+            if (
+                len(parents) == 1
+                and parents[0].startswith("interface ")
+                and line == "mpls bgp forwarding"
+            ):
+                self._assign_once(self._iface(parents[0][10:]), "bgp-forwarding", True)
+                return True
+            return False
 
         if p in {"ios", "iosxe", "eos"}:
             if not parents and line == "mpls ip":
@@ -237,12 +265,71 @@ def _integer(text: str, low: int, high: int) -> int:
     return value
 
 
+LABEL_KEYS = ("dynamic-start", "dynamic-end", "static-start", "static-end")
+SERVICE_FAMILIES = ("vpnv4", "vpnv6")
+
+
+def _validate_csc(data):
+    flags = {family + "-per-vrf" for family in SERVICE_FAMILIES}
+    if set(data) - {"profile", "label-range", "interface"} - flags or any(
+        data[key] is not True for key in flags.intersection(data)
+    ):
+        raise ConfigError("Unexpected managed MPLS option")
+    if "label-range" in data:
+        block = data["label-range"]
+        if (
+            not isinstance(block, dict)
+            or set(block) != set(LABEL_KEYS)
+            or any(type(v) is not int or not 16 <= v <= 1048575 for v in block.values())
+        ):
+            raise ConfigError("Invalid MPLS label pool")
+        low, high, fixed_low, fixed_high = (block[k] for k in LABEL_KEYS)
+        if low > high or fixed_low > fixed_high or not (high < fixed_low or fixed_high < low):
+            raise ConfigError("Overlapping or reversed MPLS label pools")
+    if "interface" in data:
+        if not isinstance(data["interface"], list) or not data["interface"]:
+            raise ConfigError("Expected managed MPLS interfaces")
+        names = set()
+        for port in data["interface"]:
+            if (
+                not isinstance(port, dict)
+                or set(port) != {"name", "bgp-forwarding"}
+                or port["bgp-forwarding"] is not True
+                or not isinstance(port["name"], str)
+                or not re.fullmatch(
+                    r"(?:GigabitEthernet|TenGigabitEthernet)[0-9]+(?:/[0-9]+){0,3}", port["name"]
+                )
+                or port["name"] in names
+            ):
+                raise ConfigError("Invalid managed BGP forwarding port")
+            names.add(port["name"])
+
+
+def validate_device(device):
+    settings = device["mpls"]
+    if settings["profile"] != "iosxe_sdwan":
+        return
+    ports = {i["name"]: i["config"] for i in device.get("interfaces", {}).get("interface", [])}
+    for attachment in settings.get("interface", []):
+        if set(ports.get(attachment["name"], {})) & {
+            "vrf",
+            "mode",
+            "access-vlan",
+            "trunk-allowed",
+            "native-vlan",
+        }:
+            raise ConfigError("Managed BGP label forwarding requires a routed global VRF port")
+
+
 def validate(data: dict) -> None:
     if not isinstance(data, dict) or data.get("profile") not in PROFILES:
         raise ConfigError("Invalid MPLS profile data")
     profile = data["profile"]
     if len(data) < 2:
         raise ConfigError("Empty MPLS configuration")
+    if profile == "iosxe_sdwan":
+        _validate_csc(data)
+        return
     if profile in {"ios", "iosxe", "nxos"} and "router-id" in data:
         if not re.fullmatch(r"(?i)loopback[0-9]+", data["router-id"]):
             raise ConfigError("Expected a loopback LDP router ID")
@@ -413,6 +500,8 @@ def interface_lines(profile: str, name: str, data: dict) -> list[str]:
     if data["profile"] != profile:
         raise ConfigError("MPLS data requires its source profile")
     row = next((item for item in data.get("interface", []) if item["name"] == name), None)
+    if profile == "iosxe_sdwan" and row:
+        return ["mpls bgp forwarding"]
     if row is None or not row.get("mpls-forwarding"):
         return []
     if profile in {"ios", "iosxe"}:
@@ -425,6 +514,15 @@ def render(profile: str, data: dict) -> str:
     if data["profile"] != profile:
         raise ConfigError("MPLS data requires its source profile")
     lines: list[str] = []
+    if profile == "iosxe_sdwan":
+        for family in SERVICE_FAMILIES:
+            if data.get(family + "-per-vrf"):
+                lines.append(f"mpls label mode all-vrfs protocol bgp-{family} per-vrf")
+        if pool := data.get("label-range"):
+            lines.append(
+                f"mpls label range {pool['dynamic-start']} {pool['dynamic-end']} static {pool['static-start']} {pool['static-end']}"
+            )
+        return "".join(command + "\n" for command in lines)
     if profile in {"ios", "iosxe"} and data.get("cef-enabled"):
         lines.append("ip cef")
     if profile in {"ios", "iosxe", "eos"} and data.get("forwarding"):
