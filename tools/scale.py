@@ -13,6 +13,9 @@ from opennv_rosetta import ROOT, ConfigError, parse, translate
 NESTED = {"nexus-peers": "nxos", "xr-peers": "iosxr"}
 PROFILES = {
     **NESTED,
+    "eos-rip-networks": "eos",
+    "iosxe-rip-partners": "iosxe",
+    "ios-rip-passive": "ios",
     "classic-communities": "ios",
     "managed-vrf-routes": "iosxe_sdwan",
     "eos-ipv6-prefixes": "eos",
@@ -21,6 +24,21 @@ PROFILES = {
     "vyos-ipv6-routes": "vyos",
 }
 CASES = {
+    "eos-rip-networks": (
+        "router rip",
+        "   network {addr}/32",
+        ("rip", "rip-process", 0, "rip-network"),
+    ),
+    "iosxe-rip-partners": (
+        "router rip",
+        " distribute-list prefix PEER-{index} in GigabitEthernet1.{index}",
+        ("rip", "rip-process", 0, "rip-interface"),
+    ),
+    "ios-rip-passive": (
+        "router rip",
+        " passive-interface GigabitEthernet1.{index}",
+        ("rip", "rip-process", 0, "rip-passive-interface"),
+    ),
     "classic-communities": (
         "",
         "ip community-list standard LARGE permit {community}",

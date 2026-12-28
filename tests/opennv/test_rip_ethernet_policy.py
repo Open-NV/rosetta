@@ -205,3 +205,24 @@ def test_c8000v_input_is_assembled_from_the_checked_fixture():
         "203.0.113.1/24"
         in parse("iosxe", native)[ROOT]["interfaces"]["interface"][0]["config"]["address"]
     )
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "set protocols rip network 2001:db8::/32\n",
+        "set protocols ripng network 192.0.2.0/24\n",
+    ],
+)
+def test_rip_does_not_accept_a_network_from_the_other_family(source):
+    with pytest.raises(ConfigError):
+        parse("vyos", source)
+
+
+@pytest.mark.parametrize(
+    "profile,line",
+    [("eos", " network 192.0.2.0/24"), ("ios", " passive-interface GigabitEthernet1")],
+)
+def test_repeated_selectors_are_rejected_during_final_validation(profile, line):
+    with pytest.raises(ConfigError):
+        parse(profile, "router rip\n" + line + "\n" + line + "\n")

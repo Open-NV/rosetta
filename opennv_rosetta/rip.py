@@ -18,20 +18,12 @@ def _fail(message="Invalid RIP configuration"):
     raise ConfigError(message)
 
 
-def _unique_add(rows, row, key):
-    if any(
-        tuple(existing.get(k) for k in key) == tuple(row.get(k) for k in key) for existing in rows
-    ):
-        _fail("Duplicate RIP item")
-    rows.append(row)
-
-
 def _ipv4(value, prefix=False):
     if not isinstance(value, str):
         _fail("Invalid RIP IPv4 address")
     try:
         return (
-            str(ipaddress.ip_network(value, strict=True))
+            str(ipaddress.IPv4Network(value, strict=True))
             if prefix
             else str(ipaddress.IPv4Address(value))
         )
@@ -154,23 +146,12 @@ def _put(row, key, value):
 def _network(row, address, cidr=False, strict=True):
     if cidr and not strict:
         try:
-            value = str(ipaddress.ip_network(address, strict=False))
+            value = str(ipaddress.IPv4Network(address, strict=False))
         except (TypeError, ValueError):
             _fail("Invalid RIP IPv4 address")
     else:
         value = _ipv4(address, prefix=cidr)
-    _unique_add(row.setdefault("rip-network", []), {"address": value}, ("address",))
-
-
-def _attach(row, name, **values):
-    name = _iface(name)
-    links = row.setdefault("rip-interface", [])
-    found = next((x for x in links if x["name"] == name), None)
-    if found is None:
-        found = {"name": name}
-        links.append(found)
-    for key, value in values.items():
-        _put(found, key, value)
+    row.setdefault("rip-network", []).append({"address": value})
 
 
 @dataclass
@@ -179,6 +160,22 @@ class Projection:
 
     platform: str
     processes: list[dict] = field(default_factory=list)
+
+    _links: dict = field(default_factory=dict, init=False, repr=False, compare=False)
+
+    def _attach(self, row, name, **values):
+        # One index per process. Keep the ordered model free of parser metadata.
+        name = _iface(name)
+        key = (row["id"], row["family"], row["vrf"])
+        links = row.setdefault("rip-interface", [])
+        if key not in self._links:
+            self._links[key] = {item["name"]: item for item in links}
+        by_name = self._links[key]
+        if name not in by_name:
+            by_name[name] = {"name": name}
+            links.append(by_name[name])
+        for leaf, value in values.items():
+            _put(by_name[name], leaf, value)
 
     def __post_init__(self):
         if not isinstance(self.platform, str) or self.platform not in PROFILES:
@@ -216,7 +213,7 @@ class Projection:
                 and len(tail) == 1
                 and (m := re.fullmatch(r"ip rip authentication (mode|key-chain) (\S+)", tail[0]))
             ):
-                _attach(self._get("default", "ipv4"), name, **{"authentication-" + m[1]: m[2]})
+                self._attach(self._get("default", "ipv4"), name, **{"authentication-" + m[1]: m[2]})
                 return True
             if len(tail) == 1 and (
                 m := re.fullmatch(r"ip rip (send|receive) version (1 2|[12])", tail[0])
@@ -224,20 +221,20 @@ class Projection:
                 row = self._get(
                     "default", "ipv4", syntax="classic" if self.platform in CLASSIC else "managed"
                 )
-                _attach(row, name, **{m[1] + "-version": m[2]})
+                self._attach(row, name, **{m[1] + "-version": m[2]})
                 return True
             if len(tail) == 1 and (m := re.fullmatch(r"ipv6 rip (\S+) enable", tail[0])):
                 if self.platform not in {"ios", "iosxe", MANAGED}:
                     return False
                 row = self._get(_name(m[1]), "ipv6", syntax="ripng")
-                _attach(row, name, enabled=True)
+                self._attach(row, name, enabled=True)
                 return True
             return False
         if self.platform == "nxos" and head.startswith("interface ") and len(tail) == 1:
             if m := re.fullmatch(r"(ip|ipv6) router rip (\S+)", tail[0]):
                 name = _iface(head[len("interface ") :])
                 row = self._get(_name(m[2]), "ipv4" if m[1] == "ip" else "ipv6", syntax="nxos")
-                _attach(row, name, enabled=True)
+                self._attach(row, name, enabled=True)
                 return True
             if m := re.fullmatch(r"ip rip passive-interface", tail[0]):
                 name = _iface(head[len("interface ") :])
@@ -251,7 +248,7 @@ class Projection:
                 ]
                 if len(rows) != 1:
                     _fail("NX-OS passive RIP interface needs one explicit process attachment")
-                _attach(rows[0], name, passive=True)
+                self._attach(rows[0], name, passive=True)
                 return True
             return False
 
@@ -310,7 +307,7 @@ class Projection:
                 if len(tail) >= 1 and (m := re.fullmatch(r"interface (\S+)", tail[0])):
                     name = m[1]
                     if len(tail) == 1:
-                        _attach(row, name, enabled=True)
+                        self._attach(row, name, enabled=True)
                         return True
                     return self._xr_interface(row, name, tail[1:])
                 if len(tail) == 2 and tail[0] == "version" and tail[1] == "2":
@@ -354,7 +351,7 @@ class Projection:
                 key = "offset-" + m[2]
                 item = {"access-list": _name(m[1]), "metric": int(m[3])}
                 if m[4]:
-                    _attach(row, m[4], **{key: item})
+                    self._attach(row, m[4], **{key: item})
                 else:
                     _put(row, key, item)
                 return True
@@ -362,7 +359,7 @@ class Projection:
             m := re.fullmatch(r"distribute-list prefix (\S+) (in|out) (.+)", cmd)
         ):
             key = "distribute-list-" + m[2]
-            _attach(row, m[3], **{key: _name(m[1])})
+            self._attach(row, m[3], **{key: _name(m[1])})
             return True
         if m := re.fullmatch(r"version ([12])", cmd):
             _put(row, "version", int(m[1]))
@@ -374,10 +371,9 @@ class Projection:
             _put(row, "auto-summary", cmd == "auto-summary")
             return True
         if m := re.fullmatch(r"(no )?passive-interface (default|[A-Za-z][A-Za-z0-9./_-]*)", cmd):
-            _unique_add(
-                row.setdefault("rip-passive-interface", []),
-                {"name": m[2], "passive": not bool(m[1])},
-                ("name",),
+            # validate() checks uniqueness in a single pass over each list.
+            row.setdefault("rip-passive-interface", []).append(
+                {"name": m[2], "passive": not bool(m[1])}
             )
             return True
         return False
@@ -399,7 +395,7 @@ class Projection:
             return False
         cmd = tail[0]
         if m := re.fullmatch(r"(send|receive) version (1|2|1 2)", cmd):
-            _attach(row, name, **{m[1] + "-version": m[2]})
+            self._attach(row, name, **{m[1] + "-version": m[2]})
             return True
         return False
 
@@ -445,10 +441,10 @@ class Projection:
                 _network(row, rest[1], cidr=True)
             else:
                 try:
-                    value = str(ipaddress.ip_network(rest[1], strict=True))
+                    value = str(ipaddress.IPv6Network(rest[1], strict=True))
                 except ValueError:
                     _fail("Invalid RIPng network")
-                _unique_add(row.setdefault("rip-network", []), {"address": value}, ("address",))
+                row.setdefault("rip-network", []).append({"address": value})
             return True
         if (
             len(rest) == 5
@@ -457,7 +453,7 @@ class Projection:
             and rest[3] == "version"
             and rest[4] in {"1", "2"}
         ):
-            _attach(row, rest[1], **{rest[2] + "-version": rest[4]})
+            self._attach(row, rest[1], **{rest[2] + "-version": rest[4]})
             return True
         if (
             len(rest) == 3
@@ -468,7 +464,7 @@ class Projection:
             _put(row, rest[1], int(rest[2]))
             return True
         if len(rest) == 2 and rest[0] == "interface":
-            _attach(row, rest[1], enabled=True)
+            self._attach(row, rest[1], enabled=True)
             return True
         return False
 

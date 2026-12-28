@@ -28,6 +28,11 @@ if {$phase eq "policy"} {
     set raw_file "$work/$phase.raw.txt"
     set readback_start "ROSETTA_[string toupper $phase]_READBACK_START"
     set readback_end "ROSETTA_[string toupper $phase]_READBACK_END"
+} elseif {$phase eq "bond"} {
+    set candidate_file "$work/bond.set"
+    set raw_file "$work/bond.raw.txt"
+    set readback_start "ROSETTA_BOND_READBACK_START"
+    set readback_end "ROSETTA_BOND_READBACK_END"
 } else {
     puts stderr "Unsupported VyOS configuration phase."
     exit 2
@@ -36,7 +41,7 @@ if {$phase eq "policy"} {
 proc issue {command prompt} {
     send -- "$command\r"
     expect {
-        -re {(?i)(invalid (command|value)|value validation failed|set failed|configuration path .*not valid|commit failed|error:)} {
+        -re {(?i)(invalid (command|value)|value validation failed|set failed|configuration path .*not valid|commit failed|cannot find device|device .*does not exist|error:)} {
             puts stderr "VyOS rejected a configuration command; details remain in the private transcript."
             exit 1
         }
@@ -46,10 +51,18 @@ proc issue {command prompt} {
     }
 }
 
-spawn qemu-system-x86_64 -machine pc,accel=tcg -cpu qemu64 -smp 1 -m 2048 \
-    -drive "file=$iso,media=cdrom,readonly=on" -boot order=d \
-    -display none -serial stdio -monitor none -no-reboot \
-    -netdev hubport,id=net0,hubid=0 -device virtio-net-pci,netdev=net0
+if {$phase eq "bond"} {
+    spawn qemu-system-x86_64 -machine pc,accel=tcg -cpu qemu64 -smp 1 -m 2048 \
+        -drive "file=$iso,media=cdrom,readonly=on" -boot order=d \
+        -display none -serial stdio -monitor none -no-reboot \
+        -netdev hubport,id=net0,hubid=0 -device virtio-net-pci,netdev=net0 \
+        -netdev hubport,id=net1,hubid=1 -device virtio-net-pci,netdev=net1
+} else {
+    spawn qemu-system-x86_64 -machine pc,accel=tcg -cpu qemu64 -smp 1 -m 2048 \
+        -drive "file=$iso,media=cdrom,readonly=on" -boot order=d \
+        -display none -serial stdio -monitor none -no-reboot \
+        -netdev hubport,id=net0,hubid=0 -device virtio-net-pci,netdev=net0
+}
 
 expect {
     -re {login: *$} { send -- "vyos\r" }
@@ -77,7 +90,7 @@ set op_prompt {vyos@[^\r\n]+\$ *$}
 set cfg_prompt {vyos@[^\r\n]+# *$}
 issue "set terminal length 0" $op_prompt
 log_file -a -noappend $raw_file
-if {$phase in {igp multicast discovery wan}} {
+if {$phase in {igp multicast discovery wan bond}} {
     send_log "\nROSETTA_[string toupper $phase]_INITIAL_START\n"
     issue "show configuration commands" $op_prompt
     send_log "\nROSETTA_[string toupper $phase]_INITIAL_END\n"

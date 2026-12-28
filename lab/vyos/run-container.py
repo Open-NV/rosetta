@@ -28,6 +28,7 @@ def main() -> int:
         "multicast",
         "discovery",
         "wan",
+        "bond",
         "macsec",
         "nat44",
         "gre",
@@ -37,7 +38,7 @@ def main() -> int:
     extra = phase == "extra"
     config_phase = (
         phase
-        if phase in {"policy", "ospfv3", "bgpcontrols", "igp", "multicast", "discovery", "wan"}
+        if phase in {"policy", "ospfv3", "bgpcontrols", "igp", "multicast", "discovery", "wan", "bond"}
         else None
     )
     phases = ("routing", "services") if extra else ()
@@ -83,7 +84,9 @@ def main() -> int:
             shutil.copyfile(probe, scratch_dir / "probe.py")
         if config_phase:
             candidate = (
-                Path(__file__).resolve().parents[2]
+                Path(__file__).parent / "bond/candidate.set"
+                if config_phase == "bond"
+                else Path(__file__).resolve().parents[2]
                 / "fixtures/captures/vyos"
                 / config_phase
                 / "candidate.set"
@@ -179,16 +182,22 @@ def main() -> int:
             if not phase_raw.is_file():
                 print("Guest finished without a fresh configuration transcript.", file=sys.stderr)
                 return 2
-            result = subprocess.run(
-                [
+            if config_phase == "bond":
+                sanitize_command = [
+                    sys.executable,
+                    str(Path(__file__).parent / "bond/sanitize.py"),
+                    str(scratch_dir),
+                    str(capture_dir),
+                ]
+            else:
+                sanitize_command = [
                     sys.executable,
                     str(Path(__file__).with_name("sanitize-config-capture.py")),
                     str(scratch_dir),
                     str(capture_dir),
                     config_phase,
-                ],
-                check=False,
-            )
+                ]
+            result = subprocess.run(sanitize_command, check=False)
             if result.returncode:
                 return result.returncode
             print(f"Verified {config_phase} capture under {capture_dir.name}.")
