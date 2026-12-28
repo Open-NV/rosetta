@@ -1755,5 +1755,75 @@
     "native": "feature dhcp\nvlan 120\n!\nip dhcp snooping\nip dhcp snooping vlan 120\nip arp inspection vlan 120\ninterface Ethernet1/10\n switchport\n switchport mode access\n switchport access vlan 120\n ip verify source dhcp-snooping-vlan\n!\n",
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dai.html",
     "assumption": "Synthetic NX-OS access-port IP source guard using the inventory command spelling. Feature availability and enforcement depend on target image and platform qualification. The protected VLANs are declared explicitly. Verify the trust boundary, server path, binding source and enforcement on the target switch."
+  },
+  {
+    "id": "nxos-qinq-tunnel-range",
+    "feature": "qinq-and-evc",
+    "native": "vlan 425\ninterface Ethernet1/31\n switchport\n switchport mode dot1q-tunnel\n switchport access vlan 425\n switchport vlan mapping 101-110 dot1q-tunnel 425\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_q-in-q_vlan_tunnels_9x.html",
+    "assumption": "Nexus 9000 NX-OS 10.7(x) selective QinQ port example. Service VLANs are explicitly declared. Validate mapping support, tag preservation, native VLAN, MTU, spanning tree and hardware resource reservations on the exact module."
+  },
+  {
+    "id": "nxos-qinq-selective-trunk",
+    "feature": "qinq-and-evc",
+    "native": "vlan 425\nvlan 426\ninterface Ethernet1/32\n switchport\n switchport mode trunk\n switchport vlan mapping 101-110 dot1q-tunnel 425\n switchport vlan mapping 121-130 dot1q-tunnel 426\n switchport trunk allowed vlan 425-426\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_q-in-q_vlan_tunnels_9x.html",
+    "assumption": "Nexus 9000 NX-OS 10.7(x) selective QinQ port example. Service VLANs are explicitly declared. Validate mapping support, tag preservation, native VLAN, MTU, spanning tree and hardware resource reservations on the exact module."
+  },
+  {
+    "id": "nxos-n7k-vpws-tagged-ac-named-pseudowire",
+    "feature": "l2vpn",
+    "native": "feature-set mpls\nfeature mpls ldp\nfeature mpls l2vpn\nl2vpn feature evc\ninterface Ethernet2/1.141\n encapsulation dot1q 441\ninterface pseudowire 41\n control-word include\n mtu 1500\n neighbor 192.0.2.41 441\n encapsulation mpls\nl2vpn xconnect context LAB-441\n internetworking ethernet\n member ethernet 2/1.141 service-instance 441\n member pseudowire 41\n",
+    "assumption": "Nexus 7000 NX-OS MPLS Services licensed platform with supported Ethernet tagged AC and named PW. The service-instance selector matches the actual wire VLAN while the subinterface index is distinct. Requires MPLS/LDP transport, coordinated PW ID/type, MTU and control-word support.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/mpls/config/cisco_mpls_config_guide_8x/mp_l2vpn_atom.html"
+  },
+  {
+    "id": "nxos-n7k-vpws-port-inline-pseudowire",
+    "feature": "l2vpn",
+    "native": "feature-set mpls\nfeature mpls ldp\nfeature mpls l2vpn\nl2vpn\n feature evc\ninterface Ethernet2/2\n no shutdown\nl2vpn xconnect context LAB-442\n member Ethernet2/2\n member pseudowire 42 192.0.2.42 442 encapsulation mpls\n",
+    "assumption": "Nexus 7000 NX-OS 8.x port-mode EoMPLS with a local inline PW endpoint based on Cisco's assembled XConnect example. Requires licensed supported hardware, a dedicated Ethernet port, remote PE matching VC ID and MPLS/LDP transport.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/mpls/config/cisco_mpls_config_guide_8x/mp_l2vpn_evc.html"
+  },
+  {
+    "id": "nxos-n7k-vpws-tagged-vlan-internetworking",
+    "feature": "l2vpn",
+    "native": "feature-set mpls\nfeature mpls ldp\nfeature mpls l2vpn\nl2vpn feature evc\ninterface Ethernet2/3.143\n encapsulation dot1q 443\ninterface pseudowire 43\n control-word exclude\n neighbor 192.0.2.43 443\n encapsulation mpls\nl2vpn xconnect context LAB-443\n internetworking vlan\n member Ethernet2/3.143 service-instance 443\n member pseudowire 43\n",
+    "assumption": "Nexus 7000 NX-OS VLAN-mode EoMPLS with explicit VLAN internetworking and control-word exclusion. Requires corresponding remote configuration, matching Ethernet PW type, control word, VLAN behavior and service MTU on supported hardware.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/mpls/config/cisco_mpls_config_guide_8x/mp_l2vpn_atom.html"
+  },
+  {
+    "id": "nxos-n7k-vpws-shared-parent-two-circuits",
+    "feature": "l2vpn",
+    "native": "feature-set mpls\nfeature mpls ldp\nfeature mpls l2vpn\nl2vpn feature evc\ninterface Ethernet2/4.144\n encapsulation dot1q 444\ninterface Ethernet2/4.145\n encapsulation dot1q 445\ninterface pseudowire 44\n neighbor 192.0.2.44 444\n encapsulation mpls\ninterface pseudowire 45\n neighbor 192.0.2.44 445\n encapsulation mpls\nl2vpn xconnect context LAB-444\n member Ethernet2/4.144 service-instance 444\n member pseudowire 44\nl2vpn xconnect context LAB-445\n member Ethernet2/4.145 service-instance 445\n member pseudowire 45\n",
+    "assumption": "Nexus 7000 NX-OS two independent Ethernet VLAN-mode services sharing a parent interface and peer PE with distinct VC IDs. Requires supported line card, tag classification, remote endpoint coordination, MPLS transport, isolation and MTU validation.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/mpls/config/cisco_mpls_config_guide_8x/mp_l2vpn_atom.html"
+  },
+  {
+    "id": "nxos-n7k-vpls-vfi-vlan-two-core-peers",
+    "feature": "vpls",
+    "native": "feature-set mpls\nfeature mpls ldp\nfeature mpls l2vpn\nl2vpn feature evc\nvlan 541\ninterface Ethernet2/5\n switchport mode trunk\n switchport trunk allowed vlan 541\nl2vpn vfi context LAB-VPLS-541\n vpn id 541\n member 192.0.2.51 encapsulation mpls\n member 192.0.2.52 encapsulation mpls\nvlan configuration 541\n member vfi LAB-VPLS-541\n",
+    "assumption": "Nexus 7000 NX-OS 8.x VLAN-backed VPLS with two direct core PW members. Cisco's assembled example uses vpn id, while the procedure also documents vpn. Requires supported line cards and MPLS license, MPLS/LDP underlay, remote mesh, compatible VC and MTU, and forwarding checks.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/mpls/config/cisco_mpls_config_guide_8x/mp_l2vpn_vpls.html"
+  },
+  {
+    "id": "nxos-n7k-vpls-vlan-named-pseudowires",
+    "feature": "vpls",
+    "native": "feature-set mpls\nfeature mpls ldp\nfeature mpls l2vpn\nl2vpn feature evc\nvlan 542\ninterface Ethernet2/6\n switchport mode trunk\n switchport trunk allowed vlan 542\ninterface pseudowire 52\n control-word include\n mtu 1500\n neighbor 192.0.2.53 542\n encapsulation mpls\ninterface pseudowire 53\n control-word include\n mtu 1500\n neighbor 192.0.2.54 542\n encapsulation mpls\nl2vpn vfi context LAB-VPLS-542\n vpn 542\n member pseudowire 52\n member pseudowire 53\nvlan configuration 542\n member vfi LAB-VPLS-542\n",
+    "assumption": "Nexus 7000 VFI binding two manually provisioned pseudowire interfaces to a VLAN. Requires MPLS Services license, appropriate line cards, corresponding remote mesh, negotiated control word and matching MTU for all PWs.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/mpls/config/cisco_mpls_config_guide_8x/mp_l2vpn_vpls.html"
+  },
+  {
+    "id": "nxos-n7k-vpls-vfi-bridge-domain-efps",
+    "feature": "vpls",
+    "native": "feature-set mpls\nfeature mpls ldp\nfeature mpls l2vpn\nl2vpn feature evc\nsystem bridge-domain 543-545\ninterface Ethernet2/7\n no switchport\n service instance 17 ethernet\n  encapsulation dot1q 543\ninterface Ethernet2/8\n no switchport\n service instance 18 ethernet\n  encapsulation dot1q 543\ninterface pseudowire 54\n neighbor 192.0.2.55 543\n encapsulation mpls\nl2vpn vfi context LAB-VPLS-543\n vpn 543\n member pseudowire 54\nbridge-domain 543\n member vfi LAB-VPLS-543\n member Ethernet2/7 service instance 17\n member ethernet 2/8 service instance 18\n",
+    "assumption": "Nexus 7000 EFP-backed VPLS bridge domain with two physical Ethernet attachment circuits. The chosen line cards must support EFP, service-instance and bridge-domain forwarding, which the 8.x guide excludes on M3 and F4. Requires MPLS licensing, remote PW and underlay, matching bridge tags, MAC learning and flooding verification.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/mpls/config/cisco_mpls_config_guide_8x/mp_l2vpn_vpls.html"
+  },
+  {
+    "id": "nxos-n7k-vpls-efp-shared-port-two-domains",
+    "feature": "vpls",
+    "native": "feature-set mpls\nfeature mpls ldp\nfeature mpls l2vpn\nl2vpn feature evc\nsystem bridge-domain 546-547\ninterface Ethernet2/9\n no switchport\n service instance 26 ethernet\n  encapsulation dot1q 546\n service instance 27 ethernet\n  encapsulation dot1q 547\nl2vpn vfi context LAB-VPLS-546\n vpn 546\n member 192.0.2.56 encapsulation mpls\nl2vpn vfi context LAB-VPLS-547\n vpn 547\n member 192.0.2.56 encapsulation mpls\nbridge-domain 546\n member vfi LAB-VPLS-546\n member Ethernet2/9 service instance 26\nbridge-domain 547\n member vfi LAB-VPLS-547\n member Ethernet2/9 service instance 27\n",
+    "assumption": "Nexus 7000 two independent dot1q EFP services on one physical Ethernet port, each bound to a different VFI via its reserved bridge-domain ID. Requires EFP/bridge-domain capable line cards (excluding M3/F4 per release guide), MPLS Services license, remote PW parameters and isolation checks.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/mpls/config/cisco_mpls_config_guide_8x/mp_l2vpn_vpls.html"
   }
 ]

@@ -9,7 +9,7 @@ from .model import ROOT, ConfigError
 from .parsers import parse
 from .render import translate
 
-SUPPORTED_PROFILES = {"iosxe", "nxos", "iosxr", "eos", "vyos"}
+SUPPORTED_PROFILES = {"iosxe", "nxos", "iosxr", "eos", "vyos", "sonic"}
 
 
 @dataclass(frozen=True)
@@ -54,6 +54,10 @@ def _endpoint(profile: str, text: str) -> _Endpoint:
                 )
         return _Endpoint(profile, (), tuple(attached))
     policies = tuple(device.get("macsec", {}).get("policy", []))
+    if profile == "sonic":
+        policies = tuple(
+            {"name": p["name"], "config": p} for p in device.get("sonic-macsec-profile", [])
+        )
     bindings = tuple(
         {"interface": row["name"], "config": row["config"], "macsec": row["config"]["macsec"]}
         for row in device.get("interfaces", {}).get("interface", [])
@@ -72,7 +76,10 @@ def _policy_for(endpoint: _Endpoint, binding: dict) -> dict | None:
             public["key-server-priority"] = settings["mka-priority"]
         return public
     name = binding["macsec"].get("policy")
-    return next((row["config"] for row in endpoint.policies if row["name"] == name), None)
+    local = next((row["config"] for row in endpoint.policies if row["name"] == name), None)
+    if endpoint.profile == "sonic" and local is not None and "priority" in local:
+        return {**local, "key-server-priority": local["priority"]}
+    return local
 
 
 def _failure_policy(endpoint: _Endpoint, policy: dict) -> str | None:
@@ -90,6 +97,7 @@ def _replay_window(endpoint: _Endpoint, policy: dict, binding: dict) -> int | No
 
 def _is_physical_attachment(profile: str, name: str) -> bool:
     patterns = {
+        "sonic": r"Ethernet[0-9]+",
         "vyos": r"(?:eth|lan)(?:0|[1-9][0-9]*)",
         "eos": r"(?i)(?:Ethernet|Et)[1-9][0-9]*(?:/[0-9]+){0,2}",
         "iosxe": r"(?i)(?:GigabitEthernet|TenGigabitEthernet|TwentyFiveGigE|FortyGigabitEthernet|HundredGigE)[0-9]+(?:/[0-9]+){0,3}",
@@ -156,6 +164,16 @@ def check_macsec_pair(
             continue
         if binding["macsec"].get("key-chain"):
             reviews.add(f"{side}-key-chain-material-not-modeled")
+        elif profile == "sonic":
+            reviews.add(f"{side}-sonic-template-provisioning-required")
+            if policy.get("policy") != "security":
+                issues.add(
+                    f"{side}-encryption-not-enabled"
+                    if "policy" in policy
+                    else f"{side}-encryption-not-explicit"
+                )
+            if policy.get("enable-replay-protect") is not True:
+                reviews.add(f"{side}-replay-protection-not-explicitly-enabled")
         elif profile == "eos":
             reviews.add(f"{side}-profile-key-source-review-required")
         elif profile == "vyos":
@@ -208,9 +226,11 @@ def check_macsec_pair(
         # a negotiation failure, but needs explicit asymmetric-link review.
         reviews.add("replay-window-differs-by-direction")
 
-    if any("fallback-key-chain" in item[2]["macsec"] for item in endpoints) and not all(
-        "fallback-key-chain" in item[2]["macsec"] for item in endpoints
-    ):
+    fallback = [
+        "fallback-key-chain" in item[2]["macsec"] or item[3].get("fallback") is True
+        for item in endpoints
+    ]
+    if any(fallback) and not all(fallback):
         reviews.add("fallback-key-coverage-asymmetric")
 
     if any(item[2]["macsec"].get("network-link") for item in endpoints):

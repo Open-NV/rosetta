@@ -181,3 +181,193 @@ def test_duplicate_keyed_rows_fail_before_render():
     candidate[ROOT]["sonic-non-bgp-ops"]["srv6-locator"].append(dict(locator))
     with pytest.raises(ConfigError):
         translate("sonic", candidate)
+
+
+@pytest.mark.parametrize(
+    "native",
+    [
+        {
+            "CRM": {
+                "Config": {
+                    "acl_entry_threshold_type": "PERCENTAGE",
+                    "acl_entry_high_threshold": "80",
+                    "acl_entry_low_threshold": "70",
+                    "acl_table_threshold_type": "used",
+                    "acl_table_high_threshold": "500",
+                    "acl_table_low_threshold": "100",
+                }
+            }
+        },
+        {
+            "CRM": {
+                "Config": {
+                    "ipv4_route_threshold_type": "percentage",
+                    "ipv4_route_high_threshold": "85",
+                    "ipv4_route_low_threshold": "70",
+                    "ipv6_route_threshold_type": "free",
+                    "ipv6_route_high_threshold": "900",
+                    "ipv6_route_low_threshold": "400",
+                }
+            }
+        },
+    ],
+)
+def test_crm_resource_triplets_round_trip(native):
+    candidate = parse("sonic", json.dumps(native))
+    ops = candidate[ROOT]["sonic-non-bgp-ops"]
+    assert ops["crm-threshold"]
+    assert json.loads(translate("sonic", candidate)) == native
+    assert (
+        "sonic-crm-resource-capacity-review-required"
+        in check_device("sonic", json.dumps(native)).candidate.issues
+    )
+
+
+@pytest.mark.parametrize(
+    "fields",
+    [
+        {
+            "acl_entry_threshold_type": "percentage",
+            "acl_entry_high_threshold": "100",
+            "acl_entry_low_threshold": "70",
+        },
+        {"acl_table_threshold_type": "percentage", "acl_table_high_threshold": "80"},
+        {
+            "ipv4_neighbor_threshold_type": "used",
+            "ipv4_neighbor_high_threshold": "5",
+            "ipv4_neighbor_low_threshold": "5",
+        },
+        {
+            "ipv6_route_threshold_type": "bytes",
+            "ipv6_route_high_threshold": "90",
+            "ipv6_route_low_threshold": "80",
+        },
+        {"acl_entry_high_threshold": "65536", "acl_entry_low_threshold": "10"},
+    ],
+)
+def test_invalid_crm_resource_triplets_rejected(fields):
+    with pytest.raises(ConfigError):
+        parse("sonic", json.dumps({"CRM": {"Config": fields}}))
+
+
+def test_edited_crm_thresholds_fail_before_render():
+    candidate = parse(
+        "sonic",
+        json.dumps(
+            {
+                "CRM": {
+                    "Config": {
+                        "acl_table_threshold_type": "used",
+                        "acl_table_high_threshold": "100",
+                        "acl_table_low_threshold": "20",
+                    }
+                }
+            }
+        ),
+    )
+    candidate[ROOT]["sonic-non-bgp-ops"]["crm-threshold"][0]["high-threshold"] = 20
+    with pytest.raises(ConfigError):
+        translate("sonic", candidate)
+
+
+@pytest.mark.parametrize(
+    "row",
+    [
+        {},
+        {"resource": [], "threshold-type": "used"},
+        {"resource": "acl_table", "threshold-type": []},
+        {"resource": "acl_table", "high-threshold": 1},
+    ],
+)
+def test_malformed_direct_crm_model_fails_with_config_error(row):
+    candidate = {
+        ROOT: {
+            "sonic-non-bgp-ops": {
+                "profile": "sonic",
+                "crm-threshold": [row],
+            }
+        }
+    }
+    with pytest.raises(ConfigError):
+        translate("sonic", candidate)
+
+
+def test_uppercase_crm_type_values_are_preserved_by_the_pinned_schema_round_trip():
+    from pathlib import Path
+
+    examples = json.loads(Path("fixtures/hardware/sonic.json").read_text())
+    entry = next(row for row in examples if row["id"] == "sonic-hw-crm-ipv4-route-scale-thresholds")
+    native = json.loads(entry["native"])
+    assert native["CRM"]["Config"]["ipv4_route_threshold_type"] == "PERCENTAGE"
+    assert json.loads(translate("sonic", parse("sonic", json.dumps(native)))) == native
+
+
+def test_resource_campaign_covers_all_non_dpu_resource_types_and_preserves_ipv4_model():
+    from pathlib import Path
+
+    from opennv_rosetta import sonic_ops
+
+    base = Path(__file__).resolve().parents[2]
+    fields = json.loads((base / "opennv_rosetta/yang/sonic-paths.json").read_text())["tables"][
+        "CRM"
+    ]["fields"]
+    required = {
+        k.removesuffix("_threshold_type")
+        for k in fields
+        if k.endswith("_threshold_type") and not k.startswith("dash_")
+    }
+    assert required == sonic_ops.CRM_RESOURCES
+    ids = json.loads((base / "lab/sonic/campaign-resources-8.json").read_text())[
+        "source_fixture_ids"
+    ]
+    covered = set()
+    for case in json.loads((base / "fixtures/research/sonic.json").read_text()):
+        if case["id"] not in ids:
+            continue
+        native = case["native"]
+        candidate = parse("sonic", native)
+        assert json.loads(translate("sonic", candidate)) == json.loads(native)
+        checked = check_device("sonic", native).candidate
+        assert checked.round_trip and not checked.unresolved
+        ops = candidate[ROOT].get("sonic-non-bgp-ops", {})
+        if "crm-polling-interval" not in ops:
+            continue
+        assert ops["crm-polling-interval"] == 15
+        group = {r["resource"] for r in ops.get("crm-threshold", [])}
+        assert "ipv4_route" not in group
+        if "crm-route" in ops:
+            group.add("ipv4_route")
+        covered.update(group)
+    assert covered == required
+
+
+@pytest.mark.parametrize("value", ["0", "1", "65535"])
+def test_crm_polling_seconds_and_canonical_type(value):
+    text = json.dumps({"CRM": {"Config": {"polling_interval": value}}})
+    model = parse("sonic", text)
+    assert model[ROOT]["sonic-non-bgp-ops"]["crm-polling-interval"] == int(value)
+    assert json.loads(translate("sonic", model)) == json.loads(text)
+
+
+@pytest.mark.parametrize("value", ["-1", "65536", True, 1, None, "01", "1.5"])
+def test_crm_reject_noncanonical_or_out_of_range_polling_interval(value):
+    with pytest.raises(ConfigError):
+        parse("sonic", json.dumps({"CRM": {"Config": {"polling_interval": value}}}))
+
+
+def test_crm_reject_dpu_specific_fields_on_switch_profile():
+    with pytest.raises(ConfigError):
+        parse(
+            "sonic",
+            json.dumps(
+                {
+                    "CRM": {
+                        "Config": {
+                            "dash_vnet_threshold_type": "used",
+                            "dash_vnet_low_threshold": "100",
+                            "dash_vnet_high_threshold": "200",
+                        }
+                    }
+                }
+            ),
+        )

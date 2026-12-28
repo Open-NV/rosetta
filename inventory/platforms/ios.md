@@ -4,7 +4,7 @@
 
 Lab target — [IOSv](https://developer.cisco.com/docs/modeling-labs/iosv/) and [IOSvL2](https://developer.cisco.com/docs/modeling-labs/iosvl2/) separately.
 
-Of 208 feature families, **149** have primary examples, **110** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **149** have primary examples, **113** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -92,7 +92,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Ethernet WAN | V | [documented 434](#source-434) | — | [Strict 1](../../fixtures/research/ios.json#L1417) | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |
 | Routed Ethernet | T | [vendor-pass 10](#source-10) | — | [Strict 1](../../fixtures/research/ios.json#L507) | No switchport, unnumbered, v4/v6, VRF, secondary address |
 | 802.1Q subinterfaces | T | [vendor-pass 7](#source-7) · [documented 89](#source-89) | — | [Vector 4](../../fixtures/typed/ios.json#L1079) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
-| QinQ and EVC | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L1151) | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
+| QinQ and EVC | P | — | — | [Strict 3](../../fixtures/research/ios.json#L1151) | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
 | Port aggregation | T | [vendor-pass 10](#source-10) | — | [Vector 1](../../fixtures/typed/ios.json#L2538) · [Strict 1](../../fixtures/research/ios.json#L493) | Static bundle, min-links, fallback, member inheritance, hashing |
 | LACP | V | — | — | [Vector 2](../../fixtures/typed/ios.json#L2494) · [Strict 2](../../fixtures/research/ios.json#L486) · [Inspect 1](../../fixtures/research/ios.json#L59) | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
 
@@ -206,8 +206,8 @@ Example links open the first case in each group. Vector includes independent exp
 | MPLS forwarding | V | [documented 5](#source-5) | — | [Strict 1](../../fixtures/research/ios.json#L703) | Label range, MTU, TTL, explicit/implicit null and forwarding state |
 | LDP | V | — | — | [Strict 1](../../fixtures/research/ios.json#L710) | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
 | RSVP-TE | V | [documented 5](#source-5) | — | [Inspect 1](../../fixtures/research/ios.json#L1004) | Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities |
-| L2VPN | V | [documented 5](#source-5) | — | [Inspect 1](../../fixtures/research/ios.json#L1011) | xconnect, pseudowire class, control word, redundancy and VPWS |
-| VPLS | X | [excluded 8](#source-8) | — | [Inspect 1](../../fixtures/research/ios.json#L1053) · [Plan 1](../../fixtures/hardware/ios.json#L192) | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
+| L2VPN | V | [documented 5](#source-5) | — | [Strict 3](../../fixtures/research/ios.json#L1011) | xconnect, pseudowire class, control word, redundancy and VPWS |
+| VPLS | X | [excluded 8](#source-8) | — | [Strict 2](../../fixtures/research/ios.json#L1053) · [Plan 1](../../fixtures/hardware/ios.json#L192) | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
 | L3VPN | V | [documented 5](#source-5) | — | [Vector 2](../../fixtures/typed/ios.json#L3317) · [Strict 4](../../fixtures/research/ios.json#L857) | VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export |
 | SR-MPLS | ? | — | — | — | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
 | SRv6 | ? | — | — | — | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |

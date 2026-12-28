@@ -464,7 +464,36 @@
     "native_sha256": "90d14219bac211b434dff3e3206c932840b6dfaf74bee323324d060a06465b3d",
     "statements": 9,
     "syntax_sha256": "ede439bdf3118652f90bba9396b63a5f124239c80daf56fe05d0038a4274a7ff",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "mpls": {
+          "nxos-feature-set-enabled": true,
+          "profile": "nxos"
+        },
+        "nxos-l2vpn": {
+          "evc-command": "l2vpn-feature",
+          "l2vpn-enabled": true,
+          "nx-l2vpn-pw": [
+            {
+              "encapsulation": "mpls",
+              "id": 12,
+              "neighbor": "192.0.2.2",
+              "vc-id": 100
+            }
+          ],
+          "nx-l2vpn-vfi": [
+            {
+              "name": "lab-vpls",
+              "pw-id": [
+                12
+              ],
+              "vpn-id": 100
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
   },
   "nxos-n93108tc-fx3p-poe-port-mode": {
     "native_sha256": "35fbe1481d3dff31aee172f7f13dc02ca5e8b3ea4aa530caac5874526506e742",

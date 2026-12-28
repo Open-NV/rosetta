@@ -1622,5 +1622,40 @@
     "native": "ipv6 dhcp pool LAB-MULTIPLE\n address prefix 2001:db8:201::/64\n address prefix 2001:db8:202::/64 lifetime 86400 14400\n address prefix 2001:db8:203::/64 lifetime infinite\n dns-server 2001:db8:201::53\n",
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book.pdf#page=39",
     "assumption": "IOS command reference pool syntax. Verify train, client address count, pool binding, RA flags and expiry on the target release. No client interface is bound in this fragment."
+  },
+  {
+    "id": "ios-vpws-tagged-pw-class",
+    "feature": "l2vpn",
+    "native": "pseudowire-class EXTRANET-PW\n encapsulation mpls\n!\ninterface GigabitEthernet0/1.420\n description LAB-EXTRANET-420\n encapsulation dot1q 420\n xconnect 192.0.2.44 420 pw-class EXTRANET-PW\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l2_vpns/configuration/15-s/mp-l2-vpns-15-s-book/mp-vpls.pdf",
+    "assumption": "Synthetic Ethernet attachment on an eligible platform. Check local port mode, reciprocal virtual circuit ID, peer transport, LDP, control word and service MTU. No applied device or forwarding assertion."
+  },
+  {
+    "id": "ios-vpws-port-mode-mpls",
+    "feature": "l2vpn",
+    "native": "interface GigabitEthernet0/1\n description LAB-EXTRANET-421\n xconnect 192.0.2.44 421 encapsulation mpls\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l2_vpns/configuration/15-s/mp-l2-vpns-15-s-book/mp-vpls.pdf",
+    "assumption": "Synthetic Ethernet attachment on an eligible platform. Check local port mode, reciprocal virtual circuit ID, peer transport, LDP, control word and service MTU. No applied device or forwarding assertion."
+  },
+  {
+    "id": "ios-manual-vfi-two-peers",
+    "feature": "vpls",
+    "native": "l2 vfi LAB-MESH manual\n vpn id 437\n neighbor 192.0.2.41 437 encapsulation mpls\n neighbor 192.0.2.42 437 encapsulation mpls\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l2_vpns/configuration/15-s/mp-l2-vpns-15-s-book/mp-vpls.pdf",
+    "assumption": "Static multipoint VFI with two manually specified PEs and a numeric VPN identifier. Check the remote mesh, split horizon, local attachment and signaling. No pseudowire state inferred."
+  },
+  {
+    "id": "ios-efp-symmetric-102",
+    "feature": "qinq-and-evc",
+    "native": "interface GigabitEthernet0/1\n service instance 102 ethernet\n  encapsulation dot1q 125 second-dot1q 26\n  rewrite ingress tag pop 2 symmetric\n  bridge-domain 425\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l2_vpns/configuration/15-s/mp-l2-vpns-15-s-book/mp-vpls.pdf",
+    "assumption": "Synthetic dual-tagged Ethernet service. Check selected EFP support, exact VLAN classification, egress reconstruction, bridge membership and forwarding on the target release and port."
+  },
+  {
+    "id": "ios-qinq-dot1q-tunnel-port",
+    "feature": "dot1q-tunnel-switchport",
+    "native": "vlan 200\n!\ninterface GigabitEthernet0/1\n switchport\n switchport mode dot1q-tunnel\n switchport access vlan 200\n",
+    "assumption": "Classic IOS 15.2(2)E Catalyst 3750-X/3560-X tunnel-port command form; interface and service VLAN are illustrative and require model and VLAN-design verification.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_2_e/configuration/guide/b_1522e_consolidated_3750x_3560X_cg/b_1522e_consolidated_3750x_3560X_cg_chapter_010001.html"
   }
 ]

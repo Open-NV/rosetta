@@ -208,3 +208,13 @@ and ten [operational settings](../../docs/sonic-operational-controls.md).
 Compare the [unresolved policy examples](../../docs/sonic-bgp.md) with their
 declared variants. A database match cannot establish FRR policy application,
 BFD liveness, control-plane policing, switch recovery, provisioning or forwarding.
+
+## Resource and MCLAG settings
+
+The [eight inputs](campaign-resources-8.json) produced
+[eight exact CONFIG_DB readbacks](../../fixtures/captures/sonic/campaigns/sonic-resources-8/manifest.json).
+Six exercise polling and the 20 non-DPU [CRM resource types](../../docs/sonic-crm.md).
+Two store reciprocal [MCLAG peer configurations](../../docs/sonic-mclag.md) with
+Ethernet members and PortChannels. Each peer ran independently. This
+does not test a dual-chassis system, traffic, resource exhaustion or alarms.
+MACsec templates remain outside this campaign.

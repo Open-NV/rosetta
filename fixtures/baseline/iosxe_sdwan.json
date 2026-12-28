@@ -1956,7 +1956,32 @@
     "native_sha256": "42792f3a0f54e1db0de27d7796920f7faa8c8d1e8b9572a88e23227b49726ef2",
     "statements": 1,
     "syntax_sha256": "be4353afe0c79b6d602170a109d196cb047191642cbc7b4fe39e5cd9a494f435",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-oam": {
+          "cfm-evc": [
+            "LAB-ACCESS"
+          ],
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-evc-two-names": {
+    "native_sha256": "0b46c1d85fb8109408d6ecedcdc40bb0387e163fd4e1eb74c8894c15875b22b6",
+    "statements": 2,
+    "syntax_sha256": "8846a64e488d2d9b3ebe2aebc531fa9b26e8c945ab5042db07e1c79858dd5eef",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-oam": {
+          "cfm-evc": [
+            "LAB-BRANCH-24",
+            "LAB-BRANCH-27"
+          ],
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
   },
   "iosxe-sdwan-flow-visibility-dual": {
     "native_sha256": "25eec1c2efcb2f0054c02aec33519a5e88e3f81a863c117ea82712bf488506ee",

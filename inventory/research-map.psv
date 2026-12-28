@@ -1953,3 +1953,86 @@ iosxe-sdwan-nat64-named-pool-acl|NAT64 and NPTv6
 iosxe-sdwan-capture-filter-v4-source-host|Packet capture
 iosxe-sdwan-capture-filter-v6-host-bidirectional|Packet capture
 iosxe-sdwan-capture-filter-v6-ingress|Packet capture
+ios-vpws-tagged-pw-class|L2VPN
+ios-vpws-port-mode-mpls|L2VPN
+ios-manual-vfi-two-peers|VPLS
+ios-efp-symmetric-102|QinQ and EVC
+iosxe-vpws-tagged-pw-class|L2VPN
+iosxe-vpws-port-mode-mpls|L2VPN
+iosxe-manual-vfi-two-peers|VPLS
+iosxe-efp-symmetric-102|QinQ and EVC
+iosxe-efp-symmetric-103|QinQ and EVC
+iosxe-manual-vfi-bridge-efp|VPLS
+eos-ldp-patch-tagged|L2VPN
+eos-ldp-patch-port|L2VPN
+eos-patch-local-translation|L2VPN
+eos-patch-local-port|L2VPN
+eos-vpls-peer-activation|VPLS
+eos-qinq-isolated-port-pair|QinQ and EVC
+eos-qinq-priority|QinQ and EVC
+eos-qinq-provider-tpid|QinQ and EVC
+nxos-qinq-tunnel-range|QinQ and EVC
+nxos-qinq-selective-trunk|QinQ and EVC
+ios-qinq-dot1q-tunnel-port|QinQ and EVC
+iosxe-qinq-dot1q-tunnel-port|QinQ and EVC
+iosxe-qinq-service-instance-bridge-domain|QinQ and EVC
+iosxe-sdwan-evc-two-names|QinQ and EVC
+iosxr-vpws-efp-mpls-pw-class|L2VPN
+iosxr-vpws-qinq-redundant-pw-distinct-id|L2VPN
+iosxr-vpws-two-p2p-one-group|L2VPN
+iosxr-vpls-vfi-core-pw-mesh|VPLS
+iosxr-vpls-access-pw-split-horizon|VPLS
+iosxr-vpls-vfi-dual-attachment-split-horizon|VPLS
+iosxr-vpls-access-pw-redundancy|VPLS
+iosxr-vpls-vfi-admin-shutdown|VPLS
+iosxr-vpls-vfi-multiple-bridge-domains|VPLS
+nxos-n7k-vpws-tagged-ac-named-pseudowire|L2VPN
+nxos-n7k-vpws-port-inline-pseudowire|L2VPN
+nxos-n7k-vpws-tagged-vlan-internetworking|L2VPN
+nxos-n7k-vpws-shared-parent-two-circuits|L2VPN
+nxos-n7k-vpls-vfi-vlan-two-core-peers|VPLS
+nxos-n7k-vpls-vlan-named-pseudowires|VPLS
+nxos-n7k-vpls-vfi-bridge-domain-efps|VPLS
+nxos-n7k-vpls-efp-shared-port-two-domains|VPLS
+vyos-qinq-multi-service-dual-stack|QinQ and EVC
+vyos-qinq-vif-s-vif-c-boundary|QinQ and EVC
+vyos-qinq-dual-stack-ethernet-handoff|QinQ and EVC
+vyos-qinq-customer-client-ipv4|QinQ and EVC
+vyos-qinq-customer-client-ipv6|QinQ and EVC
+vyos-qinq-customer-client-dual|QinQ and EVC
+vyos-qinq-customer-client-mixed|QinQ and EVC
+sonic-crm-acl-entry-tcam-thresholds|TCAM and hardware profiles
+sonic-crm-ipv4-route-scale-thresholds|Device resource behavior
+sonic-mclag-portchannel-peer-a|Redundancy
+sonic-mclag-portchannel-peer-b|Redundancy
+sonic-macsec-template-window-256|MACsec policy
+sonic-macsec-template-xpn-rekey|MACsec policy
+sonic-macsec-template-xpn-fallback|MACsec policy
+sonic-macsec-template-integrity-only|MACsec policy
+sonic-macsec-template-implicit-defaults|MACsec policy
+vyos-qos-priority-queue-dscp-ef|Classification
+vyos-qos-four-policy-interfaces|Shaping and scheduling
+vyos-qos-cake-single-attachment|Shaping and scheduling
+vyos-qos-fair-single-attachment|Shaping and scheduling
+vyos-qos-priority-single-attachment|Classification
+vyos-qos-limiter-single-attachment|Policing
+vyos-qos-fair-limits|Shaping and scheduling
+vyos-qos-cake-percentage|Shaping and scheduling
+vyos-qos-limiter-dscp|Policing
+iosxr-loopback-dual-stack-secondary|Loopback
+iosxr-loopback-vrf-dual-stack|Loopback
+iosxr-bundle-static-default-mode|Port aggregation
+iosxr-bundle-lacp-minimum-bandwidth-wait|Port aggregation
+iosxr-bundle-lacp-member-priority-period|Port aggregation
+iosxr-bvi-irb-full-port|SVI and IRB
+iosxr-bvi-irb-exact-tag-secondary|SVI and IRB
+iosxr-bvi-irb-bundle-ether|SVI and IRB
+iosxr-bridge-mac-learning-disable-aging|Bridging and FDB
+iosxr-bridge-unknown-unicast-flood-disable|Bridging and FDB
+iosxr-bridge-all-flood-disable|Bridging and FDB
+iosxr-bridge-static-fdb-attachment-and-drop|Bridging and FDB
+iosxr-bridge-static-fdb-pseudowire|Bridging and FDB
+sonic-crm-ip-forwarding|Counters and thresholds
+sonic-crm-fdb-acl|Counters and thresholds
+sonic-crm-nat-multicast|Counters and thresholds
+sonic-crm-mpls-srv6|Counters and thresholds

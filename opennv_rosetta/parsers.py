@@ -20,6 +20,7 @@ from . import (
     dot1x,
     eigrp,
     encapsulation,
+    eos_carrier,
     eos_chassis,
     eos_tracking,
     ethernet,
@@ -45,6 +46,7 @@ from . import (
     sonic,
     sonic_buffers,
     sonic_frr,
+    sonic_macsec,
     sonic_mirror,
     sonic_qos,
     sonic_routes,
@@ -60,6 +62,7 @@ from . import (
     vyos_bonding,
     vyos_bridge,
     vyos_macsec,
+    vyos_qinq,
     xr_bundle,
     xr_gateway,
     xr_services,
@@ -115,6 +118,7 @@ class Projection:
     isis_config: isis.Projection = field(init=False)
     ospf_processes: dict = field(default_factory=dict)
     evpn_state: dict = field(default_factory=dict)
+    eos_vpls: dict = field(default_factory=dict)
     vpn_instances: dict = field(default_factory=dict)
     instances: dict = field(default_factory=dict)
     instance_routing: dict = field(default_factory=dict)
@@ -135,6 +139,7 @@ class Projection:
     members: list = field(default_factory=list)
     sonic_vrrp_rows: list = field(default_factory=list)
     sonic_mirror_rows: list = field(default_factory=list)
+    sonic_macsec_rows: list = field(default_factory=list)
     sonic_buffer_rows: list = field(default_factory=list)
     frr: dict = field(default_factory=dict)
     qos: dict = field(default_factory=dict)
@@ -414,6 +419,8 @@ class Projection:
             device.setdefault("routing", {})["sonic-frr"] = self.frr
         if self.qos:
             device["sonic-qos"] = self.qos
+        if self.sonic_macsec_rows:
+            device["sonic-macsec-profile"] = self.sonic_macsec_rows
         if self.sonic_buffer_rows:
             device["sonic-buffers"] = sonic_buffers.to_candidate(self.sonic_buffer_rows)
         if filters := self.filters.data():
@@ -499,6 +506,8 @@ class Projection:
             or self.vrf_families
         ):
             bgp = device.setdefault("routing", {}).setdefault("bgp", {"config": self.bgp})
+            if self.eos_vpls:
+                bgp["eos-vpls"] = self.eos_vpls
             if self.evpn_state:
                 bgp["evpn"] = evpn.data(self.platform, self.evpn_state)
             if self.vpn_instances:
@@ -576,7 +585,11 @@ class Projection:
             return True
         if self.isis_config.cli(s):
             return True
-        if len(s.parents) == 1 and s.parents[0].startswith("interface "):
+        if (
+            len(s.parents) == 1
+            and s.parents[0].startswith("interface ")
+            and not (xr and s.parents[0].endswith(" l2transport"))
+        ):
             if self.isis_config.interface_cli(ospfv3.interface_name(os, s.parents[0][10:]), line):
                 return True
         if self.relay_parser:
@@ -674,13 +687,14 @@ class Projection:
                 self.vrf_route(m[1], m[2], m[3], 6)
             elif os == "nxos" and (m := re.fullmatch(r"feature (\S+|mpls l3vpn)", line)):
                 append(self.system, "nxos-feature", m[1])
-            elif xr and (m := re.fullmatch(r"interface (\S+) l2transport", line)):
-                if m[1] in self.interfaces:
+            elif xr and (m := re.fullmatch(r"interface (.+) l2transport", line)):
+                name = ospfv3.interface_name(os, m[1])
+                if name in self.interfaces:
                     raise ConfigError("Duplicate IOS XR Ethernet attachment")
-                if xr_services.PORT.fullmatch(m[1]):
-                    self.interface(m[1])["xr-efp"] = {}
-                elif xr_services.PHYSICAL.fullmatch(m[1]):
-                    self.interface(m[1])["xr-l2transport"] = True
+                if xr_services.PORT.fullmatch(name):
+                    self.interface(name)["xr-efp"] = {}
+                elif xr_services.BRIDGE_PORT.fullmatch(name):
+                    self.interface(name)["xr-l2transport"] = True
                 else:
                     raise ConfigError("Unsupported IOS XR Ethernet attachment")
             elif m := re.fullmatch(r"interface (.+)", line):
@@ -779,6 +793,11 @@ class Projection:
                 for setting, value in bundle_setting.items():
                     assign(bundle, setting, value)
                 return True
+            if xr and (member_setting := xr_bundle.parse_member_setting(interface_name, line)):
+                member = cfg.setdefault("iosxr-bundle-member", {"profile": "iosxr"})
+                for setting, value in member_setting.items():
+                    assign(member, setting, value)
+                return True
             if irb.consume(os, interface_name, line, cfg):
                 return True
             if tunnels.cli(os, interface_name, line, cfg):
@@ -845,8 +864,10 @@ class Projection:
                 cfg["trunk-allowed"] = allowed_vlans(m[1], cfg.get("trunk-allowed"))
                 if os == managed_switching.PROFILE:
                     managed_switching.bind(cfg)
-            elif xr and (m := re.fullmatch(r"bundle id ([0-9]+) mode (active|passive|on)", line)):
-                assign(cfg, "channel-group", {"id": number(m[1]), "mode": m[2]})
+            elif xr and (
+                m := re.fullmatch(r"bundle id ([0-9]+)(?: mode (active|passive|on))?", line)
+            ):
+                assign(cfg, "channel-group", xr_bundle.membership(interface_name, m[1], m[2]))
             elif os in SWITCHES | {managed_switching.PROFILE} and (
                 m := re.fullmatch(r"channel-group ([0-9]+) mode (active|passive|on)", line)
             ):
@@ -875,6 +896,26 @@ class Projection:
                 assign(cfg, "routed", line == "no switchport")
             elif not xr and (m := re.fullmatch(r"switchport mode (access|trunk)", line)):
                 assign(cfg, "mode", m[1])
+            elif os in SWITCHES and line == "switchport mode dot1q-tunnel":
+                assign(cfg, "mode", "dot1q-tunnel")
+            elif os == "nxos" and (
+                m := re.fullmatch(
+                    r"switchport vlan mapping ([1-9][0-9]{0,3})(?:-([1-9][0-9]{0,3}))? dot1q-tunnel ([1-9][0-9]{0,3})",
+                    line,
+                )
+            ):
+                mapping = {"customer-vlan": number(m[1]), "service-vlan": number(m[3])}
+                if m[2]:
+                    mapping["customer-end"] = number(m[2])
+                append(cfg, "vlan-mapping", mapping)
+            elif os == "eos" and line == "switchport dot1q priority tag transmit":
+                assign(cfg, "eos-priority-tag-transmit", True)
+            elif os == "eos" and (
+                m := re.fullmatch(
+                    r"switchport dot1q ethertype (0[xX][0-9a-fA-F]{3,4}|[1-9][0-9]{3,4})", line
+                )
+            ):
+                assign(cfg, "eos-dot1q-ethertype", f"0x{int(m[1], 0):04x}")
             elif not xr and (m := re.fullmatch(r"switchport access vlan (\d+)", line)):
                 assign(cfg, "access-vlan", number(m[1]))
             elif m := re.fullmatch(
@@ -948,6 +989,8 @@ class Projection:
                 self.route(ip(m[1], "network", 4 if "ipv4" in af else 6), m[2])
                 return True
         if re.fullmatch(r"router bgp \d+", parent):
+            if os == "eos" and eos_carrier.consume_bgp(self.eos_vpls, s.parents, line):
+                return True
             if evpn.consume(os, self.evpn_state, s):
                 if len(s.parents) == 1:
                     self.open_family = s.parents
@@ -1210,6 +1253,12 @@ class Projection:
                     settings = self.interface(name).setdefault("vyos-macsec", {})
                     if tail and tail[0] in {"source-interface", "security"}:
                         return vyos_macsec.security_option(settings, tail)
+                if (
+                    kind == "ethernet"
+                    and tail[:1] == ["vif-s"]
+                    and vyos_qinq.consume(self.interface(name), tail)
+                ):
+                    return True
                 if len(tail) >= 2 and tail[0] == "vif":
                     if kind != "ethernet" or not re.fullmatch("[1-9][0-9]{0,3}", tail[1]):
                         return False
@@ -1256,6 +1305,9 @@ class Projection:
         fields = s.fields
         if not key:
             return False
+        if table == "MACSEC_PROFILE":
+            self.sonic_macsec_rows.append(sonic_macsec.parse_row(key, fields))
+            return True
         if table == "SWITCH_FAST_LINKUP":
             return ethernet.fast_linkup(key, fields, self.system)
         if self.dhcpv6_config.sonic(table, key, fields):
@@ -1487,6 +1539,8 @@ def parse(platform, text):
     )
     if "flow-export" in extensions:
         extensions["flow-export"].prepare(statements)
+    if "xr-services" in extensions:
+        extensions["xr-services"].prepare(statements)
     if "private-vlan" in extensions:
         extensions["private-vlan"].prepare(statements)
     if platform == "sonic":

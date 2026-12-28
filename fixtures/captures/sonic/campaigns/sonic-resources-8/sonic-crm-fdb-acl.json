@@ -1,0 +1,89 @@
+{
+  "schema": "opennv-rosetta-sonic-configdb-capture/v1",
+  "case_id": "sonic-crm-fdb-acl",
+  "status": "passed",
+  "input_sha256": "5e43d46483c7eeda269dfb95afe23650bce849bab4d262a26bb90004cd475024",
+  "artifact": {
+    "endpoint": "https://sonic-build.azurewebsites.net/api/sonic/artifacts?branchName=master&platform=vs&target=target/docker-sonic-vs.gz",
+    "branch": "master",
+    "target": "docker-sonic-vs.gz",
+    "sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+    "image_tag": "docker-sonic-vs:latest",
+    "platform_notice": "linux/amd64 image run under linux/arm64 host emulation",
+    "build_label": "master.1318746-cbd805516",
+    "config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934"
+  },
+  "provenance": {
+    "source_repository": "sonic-net/sonic-buildimage",
+    "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+    "db_config_source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/platform/vs/docker-sonic-vs/database_config.json",
+    "database": "CONFIG_DB",
+    "redis_database_id": 4,
+    "redis_socket": "/var/run/redis/redis.sock",
+    "isolated_container": {
+      "network": "none",
+      "cpus": 1,
+      "memory_bytes": 3221225472
+    },
+    "campaign_id": "sonic-resources-8",
+    "source_fixture_id": "sonic-crm-fdb-acl",
+    "normalization": "JSON parser types preserved; no coercion"
+  },
+  "expected_config": {
+    "CRM": {
+      "Config": {
+        "polling_interval": "15",
+        "fdb_entry_threshold_type": "free",
+        "fdb_entry_high_threshold": "500",
+        "fdb_entry_low_threshold": "250",
+        "acl_entry_threshold_type": "free",
+        "acl_entry_high_threshold": "501",
+        "acl_entry_low_threshold": "251",
+        "acl_table_threshold_type": "free",
+        "acl_table_high_threshold": "502",
+        "acl_table_low_threshold": "252",
+        "acl_counter_threshold_type": "free",
+        "acl_counter_high_threshold": "503",
+        "acl_counter_low_threshold": "253",
+        "acl_group_threshold_type": "free",
+        "acl_group_high_threshold": "504",
+        "acl_group_low_threshold": "254",
+        "nexthop_group_threshold_type": "free",
+        "nexthop_group_high_threshold": "505",
+        "nexthop_group_low_threshold": "255",
+        "nexthop_group_member_threshold_type": "free",
+        "nexthop_group_member_high_threshold": "506",
+        "nexthop_group_member_low_threshold": "256"
+      }
+    }
+  },
+  "sanitized_readback_config": {
+    "CRM": {
+      "Config": {
+        "polling_interval": "15",
+        "fdb_entry_threshold_type": "free",
+        "fdb_entry_high_threshold": "500",
+        "fdb_entry_low_threshold": "250",
+        "acl_entry_threshold_type": "free",
+        "acl_entry_high_threshold": "501",
+        "acl_entry_low_threshold": "251",
+        "acl_table_threshold_type": "free",
+        "acl_table_high_threshold": "502",
+        "acl_table_low_threshold": "252",
+        "acl_counter_threshold_type": "free",
+        "acl_counter_high_threshold": "503",
+        "acl_counter_low_threshold": "253",
+        "acl_group_threshold_type": "free",
+        "acl_group_high_threshold": "504",
+        "acl_group_low_threshold": "254",
+        "nexthop_group_threshold_type": "free",
+        "nexthop_group_high_threshold": "505",
+        "nexthop_group_low_threshold": "255",
+        "nexthop_group_member_threshold_type": "free",
+        "nexthop_group_member_high_threshold": "506",
+        "nexthop_group_member_low_threshold": "256"
+      }
+    }
+  },
+  "issues": []
+}

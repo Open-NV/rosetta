@@ -17,17 +17,78 @@ describes the xconnect, attachment and remote pseudowire.
 | `iosxr-qinq-efp-subinterface` | Specific outer and inner VLAN, symmetric two-tag pop | Both tags on egress and payload MTU |
 | `iosxr-ethernet-wan-efp-pseudowire` | Single tag, symmetric pop, xconnect, remote IPv4 peer and PW ID | MPLS/LDP transport, remote peer agreement, encapsulation and payload forwarding |
 
-The offline checks require each binding to identify a modeled EFP. They
-reject multiple bindings on one attachment, duplicate pseudowire endpoints,
-and conflicting matches across EFPs on the same parent. Distinct inner tags
-can share an outer tag. Ranges with rewrite, wildcard matches, ambiguous
-single and double tagging, raw physical-port xconnects, redundancy and
-interworking remain outside this subset. Recheck parent port capabilities,
+When EFP definitions accompany service bindings in a candidate, the offline
+checks require each binding to resolve to a modeled EFP. A standalone
+service fragment can reference an external EFP. The closed-world
+`check_references()` reports the missing local definitions. The model rejects
+multiple bindings on one attachment, duplicate pseudowire endpoints, and
+conflicting matches across EFPs on the same parent. Distinct inner tags can
+share an outer tag. Ranges with rewrite, wildcard matches, ambiguous single
+and double tagging, raw physical-port xconnects and interworking remain
+outside this subset. Recheck parent port capabilities,
 overlaps with external configuration and hardware scale. The
 [tests](../tests/opennv/test_xr_services.py) exercise modeled intent. A
 matching configuration still requires live verification on the target line card.
 
 The [ASR 9000 Ethernet guide](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-4/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-74x/b-interfaces-hardware-component-cg-asr9000-71x_chapter_0110.html) also shows subinterface index `.0`. The `iosxr-efp-zero-index` regression keeps index zero distinct from VLAN zero, which this subset rejects.
+
+## Ethernet VPWS and VPLS over MPLS
+
+The [NCS 5500 IOS XR 26.x point-to-point guide](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/26xx/configuration/guide/b-l2vpn-cg-ncs5500-26xx/configure-point-to-point-layer-2-services.html)
+describes VLAN-based EoMPLS xconnects, MPLS/LDP pseudowire classes and
+pseudowire redundancy. The
+[multipoint guide](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/26xx/configuration/guide/b-l2vpn-cg-ncs5500-26xx/implementing-multipoint-layer-2-services.html)
+describes bridge-domain access pseudowires, VFI core pseudowires, pseudowire
+class assignment and administrative VFI shutdown. Rosetta preserves these
+Ethernet service fragments under the existing IOS XR-bound `xr-services`
+container.
+
+| IOS XR hierarchy | Modeled intent |
+| --- | --- |
+| `xconnect group / p2p / interface / neighbor` | A named VPWS with one Ethernet subinterface, remote IPv4 peer, PW ID and optional explicit IPv4 selector |
+| `p2p / neighbor / backup neighbor` | One standby remote peer and PW ID, scoped to its primary pseudowire |
+| `bridge group / bridge-domain / interface` | Existing EFP binding, with optional attachment split-horizon membership |
+| `bridge-domain / neighbor` | Direct access pseudowire, optional class, optional split-horizon membership and standby |
+| `bridge-domain / vfi / neighbor` | One VFI with one or more independently identified core PWs and optional per-PW classes |
+| `vfi / shutdown` | Explicit administrative disablement of this VFI |
+| `l2vpn / pw-class / encapsulation mpls / protocol ldp` | Local MPLS class with optional explicit LDP protocol |
+
+The same bridge group can contain multiple bridge domains. The same xconnect
+group can contain multiple named P2P circuits. The model keeps VPWS bindings
+and VPLS access and core PWs distinct and rejects repeated IPv4 peer/PW-ID
+pairs across all modeled services, including their backup endpoints. Each
+bridge domain has at most one VFI and VFI names are unique across the device.
+These constraints are also described in Cisco's
+[IOS XR VPLS documentation](https://www.cisco.com/c/en/us/td/docs/routers/crs/software/crs-r6-6/lxvpn/configuration/guide/b-lxvpn-cg-crs-66x.pdf#page=71).
+PW IDs are positive 32-bit integers. Peer addresses must be usable unicast
+IPv4 addresses. The renderer preserves the existing legacy VPWS and bridge
+attachment shapes.
+
+A VFI core PW is automatically a member of split-horizon group 1. The
+explicit `split-horizon group` command assigns an eligible AC or direct
+access PW to group 2. Forwarding within either group is restricted, including
+known unicast and BUM traffic. The
+[Cisco 8000 split-horizon guide](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/split-horizon-groups.html)
+documents this scope. Consequently, the historical
+`iosxr-l2vpn-vfi-split-horizon` candidate with an explicit command under
+a VFI neighbor is rejected. A documented configuration places the explicit
+command under an AC or direct bridge-domain neighbor, leaving VFI membership
+implicit.
+
+Use `check_references()` on a complete candidate to detect unresolved local
+EFP and pseudowire-class names. The normal model validation permits standalone
+service fragments and externally provided classes. Check remote PE reachability,
+matching PW parameters at both ends, label transport, encapsulation, Ethernet
+frame classification, MTU, and hardware/release support. For a standby PW,
+verify the failover and return-to-primary behavior. For VPLS, verify the remote
+mesh, MAC learning and withdrawal, and forwarding within and between
+split-horizon groups. A VFI shutdown requires maintenance impact review.
+
+The [VPWS and VPLS regression tests](../tests/opennv/test_xr_l2vpn_services.py)
+exercise source-based syntax, profile binding, local references, uniqueness,
+and scoped command placement. Dynamic autodiscovery, static MPLS labels,
+multisegment PW switching, interworking, standalone physical-port ACs and
+other PW-class settings are outside this subset.
 
 ## Bridge attachment security
 

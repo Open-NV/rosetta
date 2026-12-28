@@ -1,0 +1,35 @@
+{
+  "opennv-rosetta:device": {
+    "vyos-qos": {
+      "profile": "vyos",
+      "policy": [
+        {
+          "name": "LAB-CAKE",
+          "kind": "cake",
+          "bandwidth": "20mbit",
+          "flow-isolation": "dual-src-host",
+          "rtt-ms": 75,
+          "ack-filter": "aggressive"
+        },
+        {
+          "name": "LAB-FAIR",
+          "kind": "fair-queue",
+          "queue-limit": 96,
+          "hash-interval": 10
+        }
+      ],
+      "vyos-qos-binding": [
+        {
+          "interface": "eth0",
+          "direction": "egress",
+          "policy": "LAB-CAKE"
+        },
+        {
+          "interface": "eth1",
+          "direction": "egress",
+          "policy": "LAB-FAIR"
+        }
+      ]
+    }
+  }
+}

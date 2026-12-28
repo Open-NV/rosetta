@@ -60,3 +60,24 @@ rosetta check-macsec-pair vyos fixtures/devices/macsec/vyos-a.set \
 The [first](../fixtures/devices/macsec/vyos-a.set) and [second](../fixtures/devices/macsec/vyos-b.set) endpoints are synthetic, key-free fragments. The [VyOS MACsec reference](https://docs.vyos.io/en/rolling/configuration/interfaces/macsec.html) distinguishes authentication from explicit encryption. A VyOS endpoint for this check needs `security encrypt`, a declared Ethernet source interface, one logical MACsec interface, an explicit cipher and an MKA priority. The checker rejects disabled logical or physical interfaces and static peers. A static association has no MKA priority election.
 
 A passing result compares the declared settings only. The examples deliberately leave MKA provisioning outside source control. Verify traffic actually uses the protected logical device, the negotiated parameters match deployment policy, and cleartext is suppressed during failure. The [separate software exchange](../lab/vyos/macsec/) used a Linux peer in the same guest. It does not validate this pair against two independent systems or Cisco hardware.
+
+## SONiC CONFIG_DB examples
+
+Use the [first](../fixtures/devices/macsec/sonic-a.json) and
+[second](../fixtures/devices/macsec/sonic-b.json) redacted templates to
+exercise the same checks for two Ethernet ports. They follow the
+[pinned SONiC profile schema](sonic-macsec.md) for policy metadata only.
+
+```sh
+rosetta check-macsec-pair sonic fixtures/devices/macsec/sonic-a.json \
+  sonic fixtures/devices/macsec/sonic-b.json
+```
+
+The comparison requires an explicit security policy, cipher, priority
+and local profile reference. An integrity-only endpoint or a missing
+encryption policy blocks the pair check. Replay settings are directional.
+The sample pair deliberately uses different local profile names. Matching
+placeholder text is never evidence that two peers have matching keys.
+Only the [fixed non-secret markers](sonic-macsec.md) are allowed. A
+successful comparison still requires separate provisioning, MKA and
+physical-port verification. Neither template is valid device input.

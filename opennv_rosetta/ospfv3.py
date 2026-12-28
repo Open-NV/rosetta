@@ -40,6 +40,14 @@ def interface_name(profile, value):
         return "Tunnel" + m[1]
     if profile == "iosxr" and (m := re.fullmatch(r"tunnel-ip ([0-9]+)", value)):
         return "tunnel-ip" + m[1]
+    if profile == "iosxr":
+        from .xr_interfaces import normalize_name
+
+        return normalize_name(value)
+    if profile == "nxos" and (
+        m := re.fullmatch(r"(?i:ethernet) ?([0-9]+(?:/[0-9]+){1,2}\.[0-9]+)", value)
+    ):
+        return "Ethernet" + m[1]
     if profile == "nxos" and (m := re.fullmatch(r"(?i:ethernet) ([0-9]+(?:/[0-9]+){1,2})", value)):
         return "Ethernet" + m[1]
     if profile in {"eos", "nxos"} and (

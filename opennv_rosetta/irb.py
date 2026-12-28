@@ -3,8 +3,9 @@
 import re
 
 from .model import ConfigError
+from .xr_interfaces import bvi_name
 
-NAMES = {"iosxr": r"BVI[1-9][0-9]{0,8}", "iosxe": r"BDI[1-9][0-9]{0,4}"}
+NAMES = {"iosxr": r"BVI[1-9][0-9]{0,9}", "iosxe": r"BDI[1-9][0-9]{0,4}"}
 
 
 def _mac(value, profile):
@@ -37,6 +38,23 @@ def consume(profile, name, line, cfg):
 
 
 def validate(name, cfg):
+    if name.upper().startswith("BVI"):
+        bvi_name(name)
+        if (
+            cfg.keys()
+            & {
+                "channel-group",
+                "mode",
+                "access-vlan",
+                "trunk-allowed",
+                "dot1q",
+                "ip-tunnel",
+                "xr-efp",
+                "xr-l2transport",
+            }
+            or cfg.get("routed") is False
+        ):
+            raise ConfigError("Expected a routed BVI interface")
     row = cfg.get("irb-gateway")
     if row is None:
         return

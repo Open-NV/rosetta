@@ -3824,13 +3824,74 @@
     "native_sha256": "037a248dc4673d448d14cae596f39545641db7b995ec0244d28dfc4161bde565",
     "statements": 2,
     "syntax_sha256": "e1ef8b0394db90cd578154ff4fb804e6d0da3447049c26d632892c33c35c3da4",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "eth1",
+                "vyos-qinq": {
+                  "profile": "vyos",
+                  "service-vlan": [
+                    {
+                      "customer-vlan": [
+                        {
+                          "config": {
+                            "address": [
+                              "198.51.100.1/30"
+                            ]
+                          },
+                          "vlan-id": 7
+                        }
+                      ],
+                      "outer": {
+                        "description": "LAB-QINQ"
+                      },
+                      "vlan-id": 120
+                    }
+                  ]
+                }
+              },
+              "name": "eth1"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-more-qos-limiter": {
     "native_sha256": "d4b23b6bb46363ac9e259f92f467d450e02a9448b23827f83ca81c062ebeb231",
     "statements": 4,
     "syntax_sha256": "48dda7a93fd4c30c787b787e62f026964c61df6f2336a37461fd2395d0d8e167",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-qos": {
+          "policy": [
+            {
+              "kind": "limiter",
+              "name": "LAB-LIMIT",
+              "vyos-qos-class": [
+                {
+                  "bandwidth": "10mbit",
+                  "burst": "256k",
+                  "exceed": "drop",
+                  "id": 10
+                }
+              ]
+            }
+          ],
+          "profile": "vyos",
+          "vyos-qos-binding": [
+            {
+              "direction": "ingress",
+              "interface": "eth1",
+              "policy": "LAB-LIMIT"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-more-qos-mark-dscp": {
     "native_sha256": "d3aa2d812f8955f8ae79df1af6fb2c1d25105fda44dd84a7168b36975204997e",
@@ -5389,17 +5450,667 @@
       }
     }
   },
+  "vyos-qinq-customer-client-dual": {
+    "native_sha256": "d008be69032657f9df0299deedfa37d776d2218bf019502ba385a61550a771eb",
+    "statements": 2,
+    "syntax_sha256": "f0daea9b7a9d9055633964defef2ee2e4a1634789ea658c789b43babb767532d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "eth1",
+                "vyos-qinq": {
+                  "profile": "vyos",
+                  "service-vlan": [
+                    {
+                      "customer-vlan": [
+                        {
+                          "config": {
+                            "address": [
+                              "dhcp",
+                              "dhcpv6"
+                            ]
+                          },
+                          "vlan-id": 110
+                        }
+                      ],
+                      "outer": {},
+                      "vlan-id": 301
+                    }
+                  ]
+                }
+              },
+              "name": "eth1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-qinq-customer-client-ipv4": {
+    "native_sha256": "41c943e03abda2c99ec156656a930870bfdce69623fa8242720ed3edbae02026",
+    "statements": 1,
+    "syntax_sha256": "15eb6dcad604569148a93940f898c494ab5d5f3f7185f2602ef496cea959b977",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "eth1",
+                "vyos-qinq": {
+                  "profile": "vyos",
+                  "service-vlan": [
+                    {
+                      "customer-vlan": [
+                        {
+                          "config": {
+                            "address": [
+                              "dhcp"
+                            ]
+                          },
+                          "vlan-id": 110
+                        }
+                      ],
+                      "outer": {},
+                      "vlan-id": 301
+                    }
+                  ]
+                }
+              },
+              "name": "eth1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-qinq-customer-client-ipv6": {
+    "native_sha256": "a8157b1d4a3debf8bf1c0d149d77eebf8517fded4cf3c0b0f319fe9777057bae",
+    "statements": 1,
+    "syntax_sha256": "1843a06ed06875946847abc8484a86fe8e42c49543f4ea1637a28e05c2cf6c71",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "eth1",
+                "vyos-qinq": {
+                  "profile": "vyos",
+                  "service-vlan": [
+                    {
+                      "customer-vlan": [
+                        {
+                          "config": {
+                            "address": [
+                              "dhcpv6"
+                            ]
+                          },
+                          "vlan-id": 110
+                        }
+                      ],
+                      "outer": {},
+                      "vlan-id": 301
+                    }
+                  ]
+                }
+              },
+              "name": "eth1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-qinq-customer-client-mixed": {
+    "native_sha256": "8648a7dab4de609565aaf8605723f2c23742df8b93283f767f58b29f1be05bdc",
+    "statements": 2,
+    "syntax_sha256": "54c12ce097091e153145174df26a2870800efd4806b68f297b08e7572f8445c3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "eth1",
+                "vyos-qinq": {
+                  "profile": "vyos",
+                  "service-vlan": [
+                    {
+                      "customer-vlan": [
+                        {
+                          "config": {
+                            "address": [
+                              "192.0.2.1/31",
+                              "dhcpv6"
+                            ]
+                          },
+                          "vlan-id": 110
+                        }
+                      ],
+                      "outer": {},
+                      "vlan-id": 301
+                    }
+                  ]
+                }
+              },
+              "name": "eth1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-qinq-dual-stack-ethernet-handoff": {
+    "native_sha256": "bc88269cf43a85b43f78b1030ed0b40ce88412569531246b43e4c34cb000657e",
+    "statements": 6,
+    "syntax_sha256": "e015f2a6dec40c8ec8892b02c40da4df6eff974f4f70cc872950f292a8973cc0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "eth0",
+                "vyos-qinq": {
+                  "profile": "vyos",
+                  "service-vlan": [
+                    {
+                      "customer-vlan": [
+                        {
+                          "config": {
+                            "address": [
+                              "192.0.2.1/24",
+                              "2001:db8:1::1/64"
+                            ],
+                            "description": "LAB-CUSTOMER"
+                          },
+                          "vlan-id": 110
+                        }
+                      ],
+                      "outer": {
+                        "description": "LAB-QINQ"
+                      },
+                      "vlan-id": 301
+                    }
+                  ]
+                }
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24",
+                  "2001:db8:2::1/64"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-qinq-multi-service-dual-stack": {
+    "native_sha256": "e1b7df749d358785fb24240e8d1d651247adde8d49efec91230e2a491050c950",
+    "statements": 8,
+    "syntax_sha256": "385e0d0e280f61418e1cccdcf90ca3ab8e4470ba8a34695f2bb383f3bbff286f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/31"
+                ],
+                "name": "eth1",
+                "vyos-qinq": {
+                  "profile": "vyos",
+                  "service-vlan": [
+                    {
+                      "customer-vlan": [
+                        {
+                          "config": {
+                            "address": [
+                              "198.51.100.1/31",
+                              "2001:db8:110::1/127"
+                            ],
+                            "description": "CUSTOMER"
+                          },
+                          "vlan-id": 110
+                        },
+                        {
+                          "config": {
+                            "address": [
+                              "198.51.100.3/31"
+                            ]
+                          },
+                          "vlan-id": 111
+                        }
+                      ],
+                      "outer": {
+                        "description": "LAB-QINQ",
+                        "outer-protocol": "802.1ad"
+                      },
+                      "vlan-id": 301
+                    },
+                    {
+                      "customer-vlan": [
+                        {
+                          "config": {
+                            "address": [
+                              "2001:db8:120::1/127"
+                            ]
+                          },
+                          "vlan-id": 120
+                        }
+                      ],
+                      "outer": {},
+                      "vlan-id": 302
+                    }
+                  ]
+                }
+              },
+              "name": "eth1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-qinq-vif-s-vif-c-boundary": {
+    "native_sha256": "3933af1efa10567f7520dd97f93a3f0c4c15af34a288cb616b7ed5574326fc60",
+    "statements": 2,
+    "syntax_sha256": "f570f5c40eb6265dec7fdbcfa4e05eefc2baadef426781db060c5e3fb1cce0de",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "eth1",
+                "vyos-qinq": {
+                  "profile": "vyos",
+                  "service-vlan": [
+                    {
+                      "customer-vlan": [
+                        {
+                          "config": {
+                            "address": [
+                              "2001:db8:4094::1/127"
+                            ]
+                          },
+                          "vlan-id": 4094
+                        }
+                      ],
+                      "outer": {
+                        "outer-protocol": "802.1ad"
+                      },
+                      "vlan-id": 4094
+                    }
+                  ]
+                }
+              },
+              "name": "eth1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-qos-cake-fq-policy": {
     "native_sha256": "5947a112d3d07e0b631be869b38a2babc3b408629c363053e846b0c58cf27b37",
     "statements": 4,
     "syntax_sha256": "e6a82f09a0dcd5fe7e9ab82fbbc3b642467279ec9e2d5fb9992e532b43d5962e",
     "typed": null
   },
+  "vyos-qos-cake-percentage": {
+    "native_sha256": "dac36bfe8b66fcb736e3e22e9450ae6523ab4a7dbc8845a7f5f9b3968efd4b9b",
+    "statements": 5,
+    "syntax_sha256": "675da6c617d141a83707931637715b64000fbbc72f473b8af55b9e620f3da8dc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-qos": {
+          "policy": [
+            {
+              "ack-filter": "normal",
+              "bandwidth": "70%",
+              "flow-isolation": "triple-isolate",
+              "flow-isolation-nat": true,
+              "kind": "cake",
+              "name": "SHARE"
+            }
+          ],
+          "profile": "vyos",
+          "vyos-qos-binding": [
+            {
+              "direction": "egress",
+              "interface": "eth1",
+              "policy": "SHARE"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-qos-cake-single-attachment": {
+    "native_sha256": "40575e74bb62d5cedcb2a9d4022e23b4ef920a43707e95a8ba83d40ef7396fcf",
+    "statements": 5,
+    "syntax_sha256": "efa1fffd0f122711cb0c82c2e77097abe9b933a2546c6085dfeb4bb3491fb3e4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-qos": {
+          "policy": [
+            {
+              "ack-filter": "aggressive",
+              "bandwidth": "20mbit",
+              "flow-isolation": "dual-src-host",
+              "kind": "cake",
+              "name": "LAB-CAKE",
+              "rtt-ms": 75
+            }
+          ],
+          "profile": "vyos",
+          "vyos-qos-binding": [
+            {
+              "direction": "egress",
+              "interface": "eth0",
+              "policy": "LAB-CAKE"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-qos-fair-limits": {
+    "native_sha256": "e3f48e413102a906c3a5e2c3d49638f2380946753643c851242fafe5933d56e1",
+    "statements": 3,
+    "syntax_sha256": "96c3cf20a1c17a3757435d2072115389b3ea1cd3b1938151675b31b0c739e754",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-qos": {
+          "policy": [
+            {
+              "hash-interval": 0,
+              "kind": "fair-queue",
+              "name": "SFQ",
+              "queue-limit": 127
+            }
+          ],
+          "profile": "vyos",
+          "vyos-qos-binding": [
+            {
+              "direction": "egress",
+              "interface": "eth3",
+              "policy": "SFQ"
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-qos-fair-queue-policy": {
     "native_sha256": "5b6e680865c7c65e64fd62704c075ea368fa5575204b461b90671b70cf1d37b2",
     "statements": 2,
     "syntax_sha256": "cd688be4a7fb0e5b324fbe64fdd842a9322f911e551ddd03c01d0e46b26662f8",
     "typed": null
+  },
+  "vyos-qos-fair-single-attachment": {
+    "native_sha256": "6f2bf785ae468e22bed74237b59ef38e8be6e24e5d927d38f9dd9c25d38ba915",
+    "statements": 3,
+    "syntax_sha256": "c872056072f21b35703c8bfd1108e0792fcc7312ba37873136334e2fccbca1f9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-qos": {
+          "policy": [
+            {
+              "hash-interval": 10,
+              "kind": "fair-queue",
+              "name": "LAB-FAIR",
+              "queue-limit": 96
+            }
+          ],
+          "profile": "vyos",
+          "vyos-qos-binding": [
+            {
+              "direction": "egress",
+              "interface": "eth1",
+              "policy": "LAB-FAIR"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-qos-four-policy-interfaces": {
+    "native_sha256": "8ed901738c78ef98176717b0ae53440ccfdf921ca40208f1f7a2ff3d1a10a9d3",
+    "statements": 15,
+    "syntax_sha256": "414113f32c5fb8a3ffaa58245b6191a91b507947aaa26ea47a1e5726f7429ffa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-qos": {
+          "policy": [
+            {
+              "ack-filter": "aggressive",
+              "bandwidth": "20mbit",
+              "flow-isolation": "dual-src-host",
+              "kind": "cake",
+              "name": "LAB-CAKE",
+              "rtt-ms": 75
+            },
+            {
+              "hash-interval": 10,
+              "kind": "fair-queue",
+              "name": "LAB-FAIR",
+              "queue-limit": 96
+            },
+            {
+              "default-queue-type": "fair-queue",
+              "kind": "priority-queue",
+              "name": "LAB-PRIO",
+              "vyos-qos-class": [
+                {
+                  "id": 1,
+                  "queue-type": "fair-queue",
+                  "vyos-qos-match": [
+                    {
+                      "family": "ip",
+                      "field": "dscp",
+                      "name": "VOICE",
+                      "value": "EF"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "default-bandwidth": "10mbit",
+              "default-burst": "256k",
+              "kind": "limiter",
+              "name": "LAB-LIMIT"
+            }
+          ],
+          "profile": "vyos",
+          "vyos-qos-binding": [
+            {
+              "direction": "egress",
+              "interface": "eth0",
+              "policy": "LAB-CAKE"
+            },
+            {
+              "direction": "egress",
+              "interface": "eth1",
+              "policy": "LAB-FAIR"
+            },
+            {
+              "direction": "egress",
+              "interface": "eth2",
+              "policy": "LAB-PRIO"
+            },
+            {
+              "direction": "ingress",
+              "interface": "eth3",
+              "policy": "LAB-LIMIT"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-qos-limiter-dscp": {
+    "native_sha256": "d15dc43f014e363f649a2a69f0fd986942d2e5d2f626bdbb5106a8484b7aaa8a",
+    "statements": 6,
+    "syntax_sha256": "d48ab6b40db99a58a785505bbe186c672fabcd334460ff3e7842e59fb3f763d7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-qos": {
+          "policy": [
+            {
+              "default-bandwidth": "90mbit",
+              "kind": "limiter",
+              "name": "DATA",
+              "vyos-qos-class": [
+                {
+                  "bandwidth": "8mbit",
+                  "burst": "32k",
+                  "exceed": "drop",
+                  "id": 20,
+                  "vyos-qos-match": [
+                    {
+                      "family": "ip",
+                      "field": "dscp",
+                      "name": "BULK",
+                      "value": "AF11"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "profile": "vyos",
+          "vyos-qos-binding": [
+            {
+              "direction": "ingress",
+              "interface": "eth2",
+              "policy": "DATA"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-qos-limiter-single-attachment": {
+    "native_sha256": "db22fd9e5792396b3ae1059a137ffa6f030baaf1071352e457be1feb8dd06b44",
+    "statements": 3,
+    "syntax_sha256": "68f5ff3b6daf02a2c5f23451e99b840066a0d3dc33ef6223f9f8ac825ec7fc1e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-qos": {
+          "policy": [
+            {
+              "default-bandwidth": "10mbit",
+              "default-burst": "256k",
+              "kind": "limiter",
+              "name": "LAB-LIMIT"
+            }
+          ],
+          "profile": "vyos",
+          "vyos-qos-binding": [
+            {
+              "direction": "ingress",
+              "interface": "eth3",
+              "policy": "LAB-LIMIT"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-qos-priority-queue-dscp-ef": {
+    "native_sha256": "c6f597a80db96c6f77a194f52090187cffca5d75d026e7584431d6c6e1dfc9e9",
+    "statements": 4,
+    "syntax_sha256": "9acb3f219e728089003bf576a25f6f2a6ec9b32279df894707f1d91b3e65a989",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-qos": {
+          "policy": [
+            {
+              "default-queue-type": "fair-queue",
+              "kind": "priority-queue",
+              "name": "LAB-PRIO",
+              "vyos-qos-class": [
+                {
+                  "id": 1,
+                  "queue-type": "fair-queue",
+                  "vyos-qos-match": [
+                    {
+                      "family": "ip",
+                      "field": "dscp",
+                      "name": "VOICE",
+                      "value": "EF"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "profile": "vyos",
+          "vyos-qos-binding": [
+            {
+              "direction": "egress",
+              "interface": "eth1",
+              "policy": "LAB-PRIO"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-qos-priority-single-attachment": {
+    "native_sha256": "1360a4d0deeb8b237df7544fc26058931792e6ee16fcb1e0afaa6b298b166d68",
+    "statements": 4,
+    "syntax_sha256": "a761b55db43c891dcf647ac6896711e3648b47079ff95cdc4c4590d50d112cf2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-qos": {
+          "policy": [
+            {
+              "default-queue-type": "fair-queue",
+              "kind": "priority-queue",
+              "name": "LAB-PRIO",
+              "vyos-qos-class": [
+                {
+                  "id": 1,
+                  "queue-type": "fair-queue",
+                  "vyos-qos-match": [
+                    {
+                      "family": "ip",
+                      "field": "dscp",
+                      "name": "VOICE",
+                      "value": "EF"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "profile": "vyos",
+          "vyos-qos-binding": [
+            {
+              "direction": "egress",
+              "interface": "eth2",
+              "policy": "LAB-PRIO"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-recovery-reboot": {
     "native_sha256": "19fbf441ba4bf1323a679e4c894a5b8f8b6aa1fd7384e5bd073b313d8869eaa3",

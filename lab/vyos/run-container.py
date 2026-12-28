@@ -33,6 +33,8 @@ def main() -> int:
         "bond",
         "macsec",
         "macsec-recovery",
+        "qos",
+        "qinq",
         "forwarding",
         "nat44",
         "gre",
@@ -62,6 +64,8 @@ def main() -> int:
         if phase
         in {
             "macsec",
+            "qos",
+            "qinq",
             "forwarding",
             "nat44",
             "gre",
@@ -147,7 +151,7 @@ def main() -> int:
             scratch_file = scratch_dir / f"{phase}.set"
             shutil.copyfile(candidate, scratch_file)
             scratch_file.chmod(0o600)
-        if guest_probe in {"rip", "rip_tagged", "macsec_recovery"}:
+        if guest_probe in {"qos", "qinq", "rip", "rip_tagged", "macsec_recovery"}:
             subprocess.run(
                 [
                     sys.executable,

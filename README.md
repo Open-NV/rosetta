@@ -58,6 +58,12 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [SONiC port access control](docs/sonic-pac.md) covers CLI replay, two CONFIG_DB encodings and MAC move guard.
 - [Ethernet MAC ACLs](docs/mac-acl.md) covers ordered rules and ingress bindings, including IOS XR Ethernet services.
 - [802.1X and MAB](docs/dot1x.md) covers global enablement, supported authenticator settings and Cisco 8000 IOS XR standalone MAB.
+- [IOS and XE pseudowires](docs/cisco-l2vpn.md), [Ethernet service instances](docs/ios-ethernet-services.md) and [NX-OS L2VPN](docs/nxos-l2vpn.md) cover profile-specific attachments and bridge membership.
+- [EOS pseudowires and BGP VPLS](docs/eos-ethernet-services.md) include [guest readbacks and QinQ frame tests](lab/eos/qinq/README.md).
+- [QinQ switchports](docs/qinq-switchports.md) and [VyOS stacked Ethernet](docs/vyos-qinq.md) describe tag selection and [a dual-stack forwarding test](lab/vyos/qinq/README.md).
+- [IOS XR Ethernet interfaces](docs/xr-ethernet-interfaces.md) documents bridge virtual interfaces, full-port attachments, bundle LACP controls and static forwarding entries.
+- [VyOS traffic policies](docs/vyos-qos.md) covers CAKE, Fair Queue, Priority Queue and ingress policing on Ethernet ports.
+- [SONiC CRM](docs/sonic-crm.md) and [MCLAG](docs/sonic-mclag.md) cover threshold units and aggregation dependencies.
 - [IOS XR Ethernet services](docs/xr-ethernet-services.md) covers EFPs, symmetric tag removal, bridge domains, attachment security, spanning-tree regions and Ethernet pseudowires.
 - [VyOS bridges and anycast](docs/vyos-bridge.md) covers VLAN membership, port guards, spanning tree and pseudo-Ethernet gateways.
 - [VyOS bridge filters](docs/vyos-bridge-filter.md) and [SONiC MAC matches](docs/sonic-mac.md) cover platform-specific filtering.
@@ -109,7 +115,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [AAA server configuration](docs/aaa-servers.md) models non-secret RADIUS and TACACS+ endpoints, groups and selected transport options.
 - [VyOS NAT64 and CGNAT](docs/vyos-nat64-cgnat.md) cover translation pools and subscriber capacity. [VyOS base firewall filters](docs/vyos-firewall-base.md) cover IPv4 and IPv6 input and forwarding rules.
 - [NAT44 profiles](docs/nat44.md) preserve the native match and translation settings of static, pool, interface and selected service mappings.
-- [MACsec peer checks](docs/macsec-pair.md) compare explicit link settings on autonomous XE, NX-OS, XR and EOS.
+- [MACsec peer checks](docs/macsec-pair.md) compare explicit link settings on autonomous XE, NX-OS, XR, EOS, VyOS and [redacted SONiC templates](docs/sonic-macsec.md).
 - [MACsec support](docs/macsec.md) separates named policies, port bindings and physical acceptance checks.
 - [FRR RIP and RIPng files](docs/frr-rip.md) replay fourteen packaged-parser cases independently of SONiC CONFIG_DB.
 - [SONiC OSPFv2, PIM and IGMP](docs/sonic-frr.md) covers the FRR management tables and separate template checks.

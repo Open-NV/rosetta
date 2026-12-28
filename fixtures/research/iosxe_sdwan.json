@@ -1167,5 +1167,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book.pdf#page=187",
     "assumption": "Synthetic managed IOS XE CLI-template capture filter on a compatible cEdge from 17.9.1a. Check Manager Data Stream prerequisites, template preview, non-loopback Ethernet binding, topology and a bounded lab lifecycle. This filter fragment neither starts a capture nor verifies persistence or any captured packet.",
     "native": "monitor capture path6 interface GigabitEthernet 4 in match ipv6 2001:db8:34::/64 2001:db8:62::/64\n"
+  },
+  {
+    "id": "iosxe-sdwan-evc-two-names",
+    "feature": "named-ethernet-evc",
+    "native": "ethernet evc LAB-BRANCH-24\nethernet evc LAB-BRANCH-27\n",
+    "assumption": "Two isolated service names on qualified managed XE. No service instance, maintenance point, Manager preview or service reachability is inferred.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-cfm-commands.html"
   }
 ]

@@ -5,6 +5,7 @@ import json
 from . import (
     active_probes,
     cisco_dhcp,
+    cisco_l2vpn,
     cisco_nve,
     cisco_ptp,
     cisco_trustsec,
@@ -15,6 +16,7 @@ from . import (
     eos_vxlan,
     ethernet_breakout,
     ethernet_oam,
+    ethernet_services,
     flow_export,
     ipsec_policy,
     ipv6_fhs,
@@ -23,6 +25,7 @@ from . import (
     mpls,
     multicast,
     multichassis,
+    nxos_l2vpn,
     pbr_policy,
     pfc,
     private_vlan,
@@ -54,6 +57,7 @@ from . import (
     vyos_ipsec,
     vyos_management,
     vyos_nat,
+    vyos_qos,
     vyos_vpn,
     vyos_vxlan,
     xr_evpn,
@@ -66,6 +70,7 @@ from . import (
 from .model import ConfigError
 
 FEATURES = {
+    "cisco-l2vpn": cisco_l2vpn,
     "trust-profiles": trust_profiles,
     "ipsec": ipsec_policy,
     "mirroring": mirroring,
@@ -101,6 +106,7 @@ FEATURES = {
     "flow-export": flow_export,
     "ethernet-breakout": ethernet_breakout,
     "ethernet-oam": ethernet_oam,
+    "ethernet-services": ethernet_services,
     "pbr-policy": pbr_policy,
     "qos": qos,
     "active-probes": active_probes,
@@ -113,11 +119,13 @@ FEATURES = {
     # XR multicast consumes the shared L2VPN bridge hierarchy and resolves
     # pending headers before attachment-specific commands are dispatched.
     "multicast": multicast,
+    "nxos-l2vpn": nxos_l2vpn,
     "vyos-bridge-filter": vyos_bridge_filter,
     "vyos-ipsec": vyos_ipsec,
     "vyos-firewall-base": vyos_firewall_base,
     "vyos-management": vyos_management,
     "vyos-nat": vyos_nat,
+    "vyos-qos": vyos_qos,
     "vyos-vpn": vyos_vpn,
     "xr-evpn": xr_evpn,
     "xr-mab": xr_mab,
@@ -156,6 +164,12 @@ def validate(device):
                 sdwan_l2vpn.validate(data := device[key])
                 sdwan_l2vpn.validate_device(data, device.get("interfaces", {}).get("interface", []))
                 continue
+            if key == "ethernet-services":
+                ethernet_services.validate_device(
+                    device[key],
+                    device.get("interfaces", {}).get("interface", []),
+                )
+                continue
             if key == "private-vlan":
                 private_vlan.validate_device(device[key], device)
             if key == "pfc":
@@ -164,9 +178,12 @@ def validate(device):
                 )
             elif key == "pbr-policy":
                 pbr_policy.validate(device[key], device.get("access-lists", {}))
-            elif key == "mpls":
+            elif key in {"mpls", "nxos-l2vpn"}:
                 module.validate(device[key])
                 module.validate_device(device)
+            elif key == "cisco-l2vpn":
+                module.validate(device[key])
+                module.validate_device(device[key], device)
             elif key == "vyos-bgp-policy":
                 module.validate(device[key])
                 module.validate_device(device)
@@ -179,6 +196,8 @@ def validate(device):
 # Definitions for these subtrees have to follow ACLs and precede the port
 # stanzas. VyOS emits a flat command set through render() as usual.
 EMBEDDED = (
+    "cisco-l2vpn",
+    "ethernet-services",
     "sdwan-l2vpn",
     "private-vlan",
     "pfc",
@@ -212,7 +231,7 @@ def render(profile, device, native):
         data = device[key]
         if data["profile"] != profile:
             raise ConfigError("Profile-bound configuration cannot change platforms")
-        if key == "sdwan-l2vpn":
+        if key in {"sdwan-l2vpn", "cisco-l2vpn"}:
             native += module.render_bridges(profile, data)
             continue
         if key == "dhcp-scopes" and profile == "eos" and "dhcp server" in native.splitlines():

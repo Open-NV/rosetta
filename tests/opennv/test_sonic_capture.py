@@ -144,6 +144,7 @@ RESEARCH = json.loads((ROOT / "lab/sonic/campaign-research-21.json").read_text()
 FRR = json.loads((ROOT / "lab/sonic/campaign-frr-26.json").read_text())
 PROFILES = json.loads((ROOT / "lab/sonic/campaign-services-5.json").read_text())
 GATEWAY = json.loads((ROOT / "lab/sonic/campaign-gateway-9.json").read_text())
+RESOURCES = json.loads((ROOT / "lab/sonic/campaign-resources-8.json").read_text())
 NAT44 = json.loads((ROOT / "lab/sonic/campaign-nat-4.json").read_text())
 RELAY_PAC = json.loads((ROOT / "lab/sonic/campaign-relay-pac-8.json").read_text())
 OSPF_SCOPE = json.loads((ROOT / "lab/sonic/campaign-ospf-scope-8.json").read_text())
@@ -170,6 +171,7 @@ CAMPAIGNS = [
     (FLEX, 30, 0),
     (OSPF_SCOPE, 8, 0),
     (RELAY_PAC, 8, 2),
+    (RESOURCES, 8, 0),
     (NAT44, 4, 0),
     (GATEWAY, 9, 0),
     (PROFILES, 5, 0),
@@ -263,11 +265,18 @@ def test_sonic_campaign_pins_exact_observed_values(plan, key):
     assert case["status"] == record["status"] == ("failed" if issues else "passed")
 
 
-@pytest.mark.parametrize("key", GATEWAY["source_fixture_ids"])
-def test_gateway_typed_translation_matches_observed_fields_and_types(key):
+@pytest.mark.parametrize(
+    "plan,key",
+    [
+        pytest.param(plan, key, id=key)
+        for plan in (GATEWAY, RESOURCES)
+        for key in plan["source_fixture_ids"]
+    ],
+)
+def test_gateway_and_resource_translation_matches_observed_fields_and_types(plan, key):
     from opennv_rosetta import parse, translate
 
-    folder = CAPTURES / "campaigns" / GATEWAY["campaign_id"]
+    folder = CAPTURES / "campaigns" / plan["campaign_id"]
     report = json.loads((folder / (key + ".json")).read_text())
     observed = report["sanitized_readback_config"]
     typed = parse("sonic", json.dumps(observed))
@@ -287,8 +296,8 @@ def test_all_database_campaigns_are_accounted_for_without_double_counting():
         for manifest in CAPTURES.rglob("manifest.json")
         for case in json.loads(manifest.read_text())["cases"]
     ]
-    assert len(results) == len({row["case_id"] for row in results}) == 316
-    assert sum(row["status"] == "passed" for row in results) == 312
+    assert len(results) == len({row["case_id"] for row in results}) == 324
+    assert sum(row["status"] == "passed" for row in results) == 320
     assert {row["case_id"] for row in results if row["status"] == "failed"} == set(OBSERVED_TYPES)
 
 

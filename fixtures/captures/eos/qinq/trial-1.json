@@ -1,0 +1,200 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-qinq-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "outer-vlan",
+      "expected_readback": [
+        "vlan 301"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "vlan 301",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "vlan 301"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "qinq-customer",
+      "expected_readback": [
+        "interface Ethernet2",
+        "   switchport mode dot1q-tunnel",
+        "   switchport access vlan 301"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet2",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "switchport mode dot1q-tunnel",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "switchport access vlan 301",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet2",
+        "   switchport access vlan 301",
+        "   switchport mode dot1q-tunnel"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "qinq-provider",
+      "expected_readback": [
+        "interface Ethernet3",
+        "   switchport mode trunk",
+        "   switchport trunk allowed vlan 301"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet3",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "switchport mode trunk",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "switchport trunk allowed vlan 301",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet3",
+        "   switchport trunk allowed vlan 301",
+        "   switchport mode trunk"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "passed",
+  "captured_utc": "2026-12-28T10:41:01.146723+00:00",
+  "frames": {
+    "status": "passed",
+    "worker_sha256": "b3346067e00cc3f96873524d7835119fb53ed9fdeaf3e23b40911dd36a0d3530",
+    "rows": [
+      {
+        "case": "access-untagged",
+        "sent": 3,
+        "matched": 3,
+        "unexpected": 0
+      },
+      {
+        "case": "push-110",
+        "sent": 3,
+        "matched": 3,
+        "unexpected": 0
+      },
+      {
+        "case": "push-210",
+        "sent": 3,
+        "matched": 3,
+        "unexpected": 0
+      },
+      {
+        "case": "pop-110",
+        "sent": 3,
+        "matched": 3,
+        "unexpected": 0
+      },
+      {
+        "case": "wrong-outer",
+        "sent": 3,
+        "matched": 0,
+        "unexpected": 0
+      },
+      {
+        "case": "pop-210",
+        "sent": 3,
+        "matched": 3,
+        "unexpected": 0
+      },
+      {
+        "case": "return-untagged",
+        "sent": 3,
+        "matched": 3,
+        "unexpected": 0
+      }
+    ]
+  }
+}

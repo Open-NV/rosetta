@@ -257,3 +257,68 @@ def test_device_flags_vyos_authentication_only_and_disabled_parent():
     for link in ("ethernet eth1", "macsec macsec0"):
         disabled = VYOS_A + f"set interfaces {link} disable\n"
         assert "macsec-disabled-interface" in check_device("vyos", disabled).candidate.issues
+
+
+SONIC_A = Path("fixtures/devices/macsec/sonic-a.json").read_text()
+SONIC_B = Path("fixtures/devices/macsec/sonic-b.json").read_text()
+
+
+def test_sonic_pair_resolves_different_local_names():
+    result = check_macsec_pair("sonic", SONIC_A, "sonic", SONIC_B)
+    assert result.passed_pair_checks and not result.issues
+    assert {
+        "left-sonic-template-provisioning-required",
+        "right-sonic-template-provisioning-required",
+    } <= set(result.reviews)
+    assert "replay-window-not-explicit-on-both" not in result.reviews
+    assert not any(
+        value in repr(result) for value in ("LAB_METRO", "LAB_CAMPUS", "Ethernet", "GCM", "LAB_CAK")
+    )
+
+
+@pytest.mark.parametrize("profile", ["iosxr", "iosxe", "nxos"])
+def test_sonic_cisco_peer_comparison(profile):
+    other = CASES[profile][f"{profile}-macsec-link-b"]
+    result = check_macsec_pair("sonic", SONIC_A, profile, other)
+    assert result.passed_pair_checks
+    assert "cross-platform-interoperability-review-required" in result.reviews
+
+
+@pytest.mark.parametrize(
+    ("change", "issue"),
+    [
+        ({"priority": "96"}, "key-server-priority-not-distinct"),
+        ({"policy": "integrity_only"}, "left-encryption-not-enabled"),
+        ({"policy": None}, "left-encryption-not-explicit"),
+        ({"cipher_suite": "GCM-AES-XPN-256"}, "cipher-suite-mismatch"),
+        ({"primary_cak": "unexpected-literal"}, "left-configuration-invalid"),
+    ],
+)
+def test_sonic_pair_rejects_mismatches_without_echo(change, issue):
+    data = json.loads(SONIC_A)
+    profile = data["MACSEC_PROFILE"]["LAB_METRO"]
+    for field, value in change.items():
+        if value is None:
+            del profile[field]
+        else:
+            profile[field] = value
+    result = check_macsec_pair("sonic", json.dumps(data), "sonic", SONIC_B)
+    assert not result.passed_pair_checks and issue in result.issues
+    assert "unexpected-literal" not in str(result)
+
+
+def test_sonic_unresolved_binding_and_fallback():
+    data = json.loads(SONIC_A)
+    data["PORT"]["Ethernet4"]["macsec"] = "ABSENT"
+    result = check_macsec_pair("sonic", json.dumps(data), "sonic", SONIC_B)
+    assert result.issues == ("left-local-policy-reference-unresolved",)
+    data = json.loads(SONIC_A)
+    data["MACSEC_PROFILE"]["LAB_METRO"].update(
+        fallback_cak="${LAB_FALLBACK_CAK_256_HEX}",
+        fallback_ckn="${LAB_FALLBACK_CKN_HEX}",
+        replay_window="32",
+    )
+    result = check_macsec_pair("sonic", json.dumps(data), "sonic", SONIC_B)
+    assert {"fallback-key-coverage-asymmetric", "replay-window-differs-by-direction"} <= set(
+        result.reviews
+    )

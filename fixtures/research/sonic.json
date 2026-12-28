@@ -2245,5 +2245,96 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-routing-policy-sets.yang",
     "assumption": "Explicit IPv6 mode, no-sequence PREFIX row, required exact masklength_range, and both inbound/outbound bindings to the same defined set. Confirm that the image accepts same-set dual-direction policy semantics.",
     "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|2001:db8::11\": {\n      \"asn\": \"64512\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|2001:db8::11|ipv6_unicast\": {\n      \"admin_status\": \"up\",\n      \"prefix_list_in\": \"LAB-V6\",\n      \"prefix_list_out\": \"LAB-V6\"\n    }\n  },\n  \"PREFIX_SET\": {\n    \"LAB-V6\": {\n      \"mode\": \"IPv6\"\n    }\n  },\n  \"PREFIX\": {\n    \"LAB-V6|2001:db8:120::/48|exact\": {\n      \"action\": \"permit\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-crm-acl-entry-tcam-thresholds",
+    "feature": "acl-entry-tcam-thresholds",
+    "native": "{\"CRM\":{\"Config\":{\"acl_entry_threshold_type\":\"percentage\",\"acl_entry_high_threshold\":\"80\",\"acl_entry_low_threshold\":\"70\",\"acl_table_threshold_type\":\"percentage\",\"acl_table_high_threshold\":\"80\",\"acl_table_low_threshold\":\"70\"}}}",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-crm.yang",
+    "assumption": "ACL entry and table thresholds monitor utilization and do not change TCAM capacity. Hardware resource names, availability and threshold event support depend on the ASIC and SONiC build."
+  },
+  {
+    "id": "sonic-crm-ipv4-route-scale-thresholds",
+    "feature": "ipv4-route-scale-thresholds",
+    "native": "{\"CRM\":{\"Config\":{\"ipv4_route_threshold_type\":\"percentage\",\"ipv4_route_high_threshold\":\"80\",\"ipv4_route_low_threshold\":\"70\"}}}",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-crm.yang",
+    "assumption": "CRM thresholds report IPv4 route resource utilization and do not increase route scale. ASIC, SAI and build support for route resources and alerts must be verified on the target."
+  },
+  {
+    "id": "sonic-mclag-portchannel-peer-a",
+    "feature": "mclag-portchannel-peer-a",
+    "native": "{\"PORTCHANNEL\":{\"PortChannel2001\":{\"admin_status\":\"up\",\"lacp_key\":\"auto\",\"min_links\":\"1\",\"mode\":\"trunk\"},\"PortChannel2002\":{\"admin_status\":\"up\",\"lacp_key\":\"201\",\"min_links\":\"1\",\"mode\":\"trunk\"}},\"PORTCHANNEL_MEMBER\":{\"PortChannel2001|Ethernet16\":{},\"PortChannel2001|Ethernet20\":{},\"PortChannel2002|Ethernet24\":{},\"PortChannel2002|Ethernet28\":{}},\"MCLAG_DOMAIN\":{\"301\":{\"source_ip\":\"192.0.2.11\",\"peer_ip\":\"192.0.2.12\",\"peer_link\":\"PortChannel2001\",\"keepalive_interval\":\"1\",\"session_timeout\":\"30\"}},\"MCLAG_INTERFACE\":{\"301|PortChannel2002\":{\"if_type\":\"PortChannel\"}}}",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "Peer A of a two-switch MCLAG pair. Peer B must use the same domain ID, peer-link and MCLAG PortChannel and reciprocal peer addresses. PortChannel members and physical names are illustrative and HWSKU-specific."
+  },
+  {
+    "id": "sonic-mclag-portchannel-peer-b",
+    "feature": "mclag-portchannel-peer-b",
+    "native": "{\"PORTCHANNEL\":{\"PortChannel2001\":{\"admin_status\":\"up\",\"lacp_key\":\"auto\",\"min_links\":\"1\",\"mode\":\"trunk\"},\"PortChannel2002\":{\"admin_status\":\"up\",\"lacp_key\":\"201\",\"min_links\":\"1\",\"mode\":\"trunk\"}},\"PORTCHANNEL_MEMBER\":{\"PortChannel2001|Ethernet16\":{},\"PortChannel2001|Ethernet20\":{},\"PortChannel2002|Ethernet24\":{},\"PortChannel2002|Ethernet28\":{}},\"MCLAG_DOMAIN\":{\"301\":{\"source_ip\":\"192.0.2.12\",\"peer_ip\":\"192.0.2.11\",\"peer_link\":\"PortChannel2001\",\"keepalive_interval\":\"1\",\"session_timeout\":\"30\"}},\"MCLAG_INTERFACE\":{\"301|PortChannel2002\":{\"if_type\":\"PortChannel\"}}}",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "Peer B of a two-switch MCLAG pair. Peer A must use the same domain ID, peer-link and MCLAG PortChannel and reciprocal peer addresses. PortChannel members and physical names are illustrative and HWSKU-specific."
+  },
+  {
+    "id": "sonic-macsec-template-window-256",
+    "feature": "macsec-policy",
+    "native": "{\n  \"MACSEC_PROFILE\": {\n    \"LAB_PROFILE\": {\n      \"primary_cak\": \"${LAB_CAK_256_HEX}\",\n      \"primary_ckn\": \"${LAB_CKN_HEX}\",\n      \"cipher_suite\": \"GCM-AES-256\",\n      \"policy\": \"security\",\n      \"priority\": \"32\",\n      \"send_sci\": \"false\",\n      \"enable_replay_protect\": \"true\",\n      \"replay_window\": \"128\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"macsec\": \"LAB_PROFILE\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-macsec.yang",
+    "assumption": "Offline template only. The fixed markers are intentionally invalid as device credentials. Verify key provisioning, ASIC support, peer selection, replay behavior, counters and data traffic on isolated matched hardware."
+  },
+  {
+    "id": "sonic-macsec-template-xpn-rekey",
+    "feature": "macsec-policy",
+    "native": "{\n  \"MACSEC_PROFILE\": {\n    \"LAB_PROFILE\": {\n      \"primary_cak\": \"${LAB_CAK_256_HEX}\",\n      \"primary_ckn\": \"${LAB_CKN_HEX}\",\n      \"cipher_suite\": \"GCM-AES-XPN-256\",\n      \"policy\": \"security\",\n      \"priority\": \"128\",\n      \"send_sci\": \"true\",\n      \"enable_replay_protect\": \"false\",\n      \"rekey_period\": \"3600\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"macsec\": \"LAB_PROFILE\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-macsec.yang",
+    "assumption": "Offline template only. The fixed markers are intentionally invalid as device credentials. Verify key provisioning, ASIC support, peer selection, replay behavior, counters and data traffic on isolated matched hardware."
+  },
+  {
+    "id": "sonic-macsec-template-xpn-fallback",
+    "feature": "macsec-policy",
+    "native": "{\n  \"MACSEC_PROFILE\": {\n    \"LAB_PROFILE\": {\n      \"primary_cak\": \"${LAB_CAK_128_HEX}\",\n      \"primary_ckn\": \"${LAB_CKN_HEX}\",\n      \"cipher_suite\": \"GCM-AES-XPN-128\",\n      \"policy\": \"security\",\n      \"priority\": \"255\",\n      \"send_sci\": \"true\",\n      \"enable_replay_protect\": \"true\",\n      \"replay_window\": \"0\",\n      \"fallback_cak\": \"${LAB_FALLBACK_CAK_128_HEX}\",\n      \"fallback_ckn\": \"${LAB_FALLBACK_CKN_HEX}\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"macsec\": \"LAB_PROFILE\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-macsec.yang",
+    "assumption": "Offline template only. The fixed markers are intentionally invalid as device credentials. Verify key provisioning, ASIC support, peer selection, replay behavior, counters and data traffic on isolated matched hardware."
+  },
+  {
+    "id": "sonic-macsec-template-integrity-only",
+    "feature": "macsec-policy",
+    "native": "{\n  \"MACSEC_PROFILE\": {\n    \"LAB_PROFILE\": {\n      \"primary_cak\": \"${LAB_CAK_128_HEX}\",\n      \"primary_ckn\": \"${LAB_CKN_HEX}\",\n      \"cipher_suite\": \"GCM-AES-128\",\n      \"policy\": \"integrity_only\",\n      \"priority\": \"0\",\n      \"enable_replay_protect\": \"true\",\n      \"replay_window\": \"16\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"macsec\": \"LAB_PROFILE\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-macsec.yang",
+    "assumption": "Offline template only. The fixed markers are intentionally invalid as device credentials. Verify key provisioning, ASIC support, peer selection, replay behavior, counters and data traffic on isolated matched hardware. Integrity-only mode does not provide confidentiality."
+  },
+  {
+    "id": "sonic-macsec-template-implicit-defaults",
+    "feature": "macsec-policy",
+    "native": "{\n  \"MACSEC_PROFILE\": {\n    \"LAB_PROFILE\": {\n      \"primary_cak\": \"${LAB_CAK_128_HEX}\",\n      \"primary_ckn\": \"${LAB_CKN_HEX}\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"macsec\": \"LAB_PROFILE\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-macsec.yang",
+    "assumption": "Offline template only. The fixed markers are intentionally invalid as device credentials. Verify key provisioning, ASIC support, peer selection, replay behavior, counters and data traffic on isolated matched hardware."
+  },
+  {
+    "id": "sonic-crm-ip-forwarding",
+    "feature": "crm-ip-forwarding",
+    "native": "{\n  \"CRM\": {\n    \"Config\": {\n      \"polling_interval\": \"15\",\n      \"ipv4_route_threshold_type\": \"percentage\",\n      \"ipv4_route_high_threshold\": \"80\",\n      \"ipv4_route_low_threshold\": \"60\",\n      \"ipv4_neighbor_threshold_type\": \"percentage\",\n      \"ipv4_neighbor_high_threshold\": \"81\",\n      \"ipv4_neighbor_low_threshold\": \"61\",\n      \"ipv4_nexthop_threshold_type\": \"percentage\",\n      \"ipv4_nexthop_high_threshold\": \"82\",\n      \"ipv4_nexthop_low_threshold\": \"62\",\n      \"ipv6_route_threshold_type\": \"percentage\",\n      \"ipv6_route_high_threshold\": \"83\",\n      \"ipv6_route_low_threshold\": \"63\",\n      \"ipv6_neighbor_threshold_type\": \"percentage\",\n      \"ipv6_neighbor_high_threshold\": \"84\",\n      \"ipv6_neighbor_low_threshold\": \"64\",\n      \"ipv6_nexthop_threshold_type\": \"percentage\",\n      \"ipv6_nexthop_high_threshold\": \"85\",\n      \"ipv6_nexthop_low_threshold\": \"65\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-crm.yang",
+    "assumption": "Synthetic thresholds only. The 15-second polling example tests how the database stores these settings. Check resource accounting support, effective values and alarm hysteresis with real load on the specific platform."
+  },
+  {
+    "id": "sonic-crm-fdb-acl",
+    "feature": "crm-fdb-acl",
+    "native": "{\n  \"CRM\": {\n    \"Config\": {\n      \"polling_interval\": \"15\",\n      \"fdb_entry_threshold_type\": \"free\",\n      \"fdb_entry_high_threshold\": \"500\",\n      \"fdb_entry_low_threshold\": \"250\",\n      \"acl_entry_threshold_type\": \"free\",\n      \"acl_entry_high_threshold\": \"501\",\n      \"acl_entry_low_threshold\": \"251\",\n      \"acl_table_threshold_type\": \"free\",\n      \"acl_table_high_threshold\": \"502\",\n      \"acl_table_low_threshold\": \"252\",\n      \"acl_counter_threshold_type\": \"free\",\n      \"acl_counter_high_threshold\": \"503\",\n      \"acl_counter_low_threshold\": \"253\",\n      \"acl_group_threshold_type\": \"free\",\n      \"acl_group_high_threshold\": \"504\",\n      \"acl_group_low_threshold\": \"254\",\n      \"nexthop_group_threshold_type\": \"free\",\n      \"nexthop_group_high_threshold\": \"505\",\n      \"nexthop_group_low_threshold\": \"255\",\n      \"nexthop_group_member_threshold_type\": \"free\",\n      \"nexthop_group_member_high_threshold\": \"506\",\n      \"nexthop_group_member_low_threshold\": \"256\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-crm.yang",
+    "assumption": "Synthetic thresholds only. The 15-second polling example tests how the database stores these settings. Check resource accounting support, effective values and alarm hysteresis with real load on the specific platform."
+  },
+  {
+    "id": "sonic-crm-nat-multicast",
+    "feature": "crm-nat-multicast",
+    "native": "{\n  \"CRM\": {\n    \"Config\": {\n      \"polling_interval\": \"15\",\n      \"snat_entry_threshold_type\": \"used\",\n      \"snat_entry_high_threshold\": \"500\",\n      \"snat_entry_low_threshold\": \"250\",\n      \"dnat_entry_threshold_type\": \"used\",\n      \"dnat_entry_high_threshold\": \"501\",\n      \"dnat_entry_low_threshold\": \"251\",\n      \"ipmc_entry_threshold_type\": \"used\",\n      \"ipmc_entry_high_threshold\": \"502\",\n      \"ipmc_entry_low_threshold\": \"252\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-crm.yang",
+    "assumption": "Synthetic thresholds only. The 15-second polling example tests how the database stores these settings. Check resource accounting support, effective values and alarm hysteresis with real load on the specific platform."
+  },
+  {
+    "id": "sonic-crm-mpls-srv6",
+    "feature": "crm-mpls-srv6",
+    "native": "{\n  \"CRM\": {\n    \"Config\": {\n      \"polling_interval\": \"15\",\n      \"mpls_inseg_threshold_type\": \"PERCENTAGE\",\n      \"mpls_inseg_high_threshold\": \"80\",\n      \"mpls_inseg_low_threshold\": \"60\",\n      \"mpls_nexthop_threshold_type\": \"PERCENTAGE\",\n      \"mpls_nexthop_high_threshold\": \"81\",\n      \"mpls_nexthop_low_threshold\": \"61\",\n      \"srv6_my_sid_entry_threshold_type\": \"PERCENTAGE\",\n      \"srv6_my_sid_entry_high_threshold\": \"82\",\n      \"srv6_my_sid_entry_low_threshold\": \"62\",\n      \"srv6_nexthop_threshold_type\": \"PERCENTAGE\",\n      \"srv6_nexthop_high_threshold\": \"83\",\n      \"srv6_nexthop_low_threshold\": \"63\"\n    }\n  }\n}\n",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-crm.yang",
+    "assumption": "Synthetic thresholds only. The 15-second polling example tests how the database stores these settings. Check resource accounting support, effective values and alarm hysteresis with real load on the specific platform."
   }
 ]

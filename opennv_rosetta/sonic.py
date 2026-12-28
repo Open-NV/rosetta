@@ -83,7 +83,25 @@ def port_config(table, key, fields):
     aliases = PORT_FIELDS if table == "PORT" else LAG_FIELDS
     cfg = {}
     for field, value in fields.items():
-        if field not in aliases or not isinstance(value, str):
+        if not isinstance(value, str):
+            raise ConfigError("Unsupported SONiC port field or type")
+        if table == "PORTCHANNEL" and field in {"mode", "lacp_key"}:
+            if field == "mode" and value not in {"routed", "access", "trunk"}:
+                raise ConfigError("Invalid SONiC PortChannel mode")
+            if field == "lacp_key":
+                if value == "auto":
+                    setting = "auto"
+                elif re.fullmatch(r"[1-9][0-9]{0,4}", value) and int(value) <= 65535:
+                    setting = int(value)
+                else:
+                    raise ConfigError("Invalid SONiC PortChannel LACP key")
+            else:
+                setting = value
+            cfg.setdefault("sonic-portchannel", {"profile": "sonic"})[
+                "lacp-key" if field == "lacp_key" else "mode"
+            ] = setting
+            continue
+        if field not in aliases:
             raise ConfigError("Unsupported SONiC port field or type")
         if field in {"mtu", "min_links", "speed", "index"}:
             if not re.fullmatch(r"0|[1-9][0-9]{0,9}", value):
@@ -170,6 +188,21 @@ def write_interface(result, row):
         elif db == "vrf_name":
             value = vrf_name(value)
         fields[db] = str(value)
+    portchannel = cfg.get("sonic-portchannel")
+    if portchannel is not None:
+        if not is_lag or not isinstance(portchannel, dict) or portchannel.get("profile") != "sonic":
+            raise ConfigError("SONiC PortChannel settings require a PortChannel interface")
+        if set(portchannel) - {"profile", "mode", "lacp-key"} or len(portchannel) < 2:
+            raise ConfigError("Invalid SONiC PortChannel settings")
+        if "mode" in portchannel:
+            if portchannel["mode"] not in {"routed", "access", "trunk"}:
+                raise ConfigError("Invalid SONiC PortChannel mode")
+            fields["mode"] = portchannel["mode"]
+        if "lacp-key" in portchannel:
+            value = portchannel["lacp-key"]
+            if value != "auto" and (type(value) is not int or not 1 <= value <= 65535):
+                raise ConfigError("Invalid SONiC PortChannel LACP key")
+            fields["lacp_key"] = str(value)
     if fields and table not in {"INTERFACE", "PORTCHANNEL_INTERFACE", "VLAN_SUB_INTERFACE"}:
         raise ConfigError("SONiC port attributes need a physical or aggregate port")
     if table in {"INTERFACE", "PORTCHANNEL_INTERFACE"} and (fields or len(cfg) == 1):

@@ -2151,6 +2151,38 @@
     "syntax_sha256": "b9ce483323becfdac87c21103cad14fc0aa6defb8765f7ce6c644ba23b2092b4",
     "typed": null
   },
+  "ios-efp-symmetric-102": {
+    "native_sha256": "d4f5883793e432ef129b72db77159db590e7fa778d46a6c1d3dfdacb6186ad7d",
+    "statements": 5,
+    "syntax_sha256": "d0b00c1e74545f5041741276562fe26c98d7d5fdd341ba62e665d7b79777c605",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "profile": "ios",
+          "service-instance": [
+            {
+              "bridge-domain": 425,
+              "id": 102,
+              "inner-vlan": 26,
+              "interface": "GigabitEthernet0/1",
+              "outer-vlan": 125,
+              "rewrite": "pop-2-symmetric"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-eigrp-passive-default": {
     "native_sha256": "6db82085ea8d687a308a1845225ff6a9542402f9dbfc1e36b69beabbb234dfea",
     "statements": 4,
@@ -3129,13 +3161,58 @@
     "native_sha256": "9ceb2b42bb617770e865241ba0fcedf22bd872cc9b7c791ff828bde1242a1a1f",
     "statements": 3,
     "syntax_sha256": "d9917d2995e2e5df487d5f9668255ea0f587aab3e00832b58ab48dfb1dfc1299",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-l2vpn": {
+          "profile": "ios",
+          "xconnect": [
+            {
+              "interface": "GigabitEthernet0/1.100",
+              "peer": "192.0.2.2",
+              "vc-id": 100
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1q": {
+                  "outer-id": 100
+                },
+                "name": "GigabitEthernet0/1.100"
+              },
+              "name": "GigabitEthernet0/1.100"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-l2vpn-vpls-vfi-peer": {
     "native_sha256": "9be48d885dd3a68aa387407f20bac1f9ff480e95e1ce3db52ab37b5da8a7f646",
     "statements": 4,
     "syntax_sha256": "80e68ba0f20d83224a5c174d16e77a0bb3e41af819d405cc1f107fafd5659499",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-l2vpn": {
+          "profile": "ios",
+          "vfi": [
+            {
+              "bridge-domain-id": 100,
+              "name": "LAB-VPLS",
+              "peers": [
+                {
+                  "address": "192.0.2.2",
+                  "vc-id": 100
+                }
+              ],
+              "vpn-id": 100
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-lacp-port-channel": {
     "native_sha256": "6a541f3f457fa4469d8703cc922e736fca068568611e8d76e9c456001062f220",
@@ -3350,6 +3427,34 @@
                 }
               },
               "name": "LAB-MGMT"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-manual-vfi-two-peers": {
+    "native_sha256": "fd33da62f0b847b868b0fca217c5a8672dd67be6b8fd29faddaa3ae343267a2e",
+    "statements": 4,
+    "syntax_sha256": "05554e70777417d53c2108c9f8f60a13dbb47248827057c69fe9919a514a2d22",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-l2vpn": {
+          "profile": "ios",
+          "vfi": [
+            {
+              "name": "LAB-MESH",
+              "peers": [
+                {
+                  "address": "192.0.2.41",
+                  "vc-id": 437
+                },
+                {
+                  "address": "192.0.2.42",
+                  "vc-id": 437
+                }
+              ],
+              "vpn-id": 437
             }
           ]
         }
@@ -4861,11 +4966,67 @@
       }
     }
   },
+  "ios-qinq-dot1q-tunnel-port": {
+    "native_sha256": "7ca052b205efac3c4881d2c93e667e5f4ab8a233edfd19366cac31f869791d05",
+    "statements": 5,
+    "syntax_sha256": "db712a984debddbd4fea4e4625ef1bc673246d66d6aa43be70dc250624d31f1b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 200,
+                "mode": "dot1q-tunnel",
+                "name": "GigabitEthernet0/1",
+                "routed": false
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 200
+              },
+              "vlan-id": 200
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-qinq-service-instance": {
     "native_sha256": "17e094ac7b1695ea23ca632764c1be1c6f7e1becf08d26a1d9ac2eaee995f419",
     "statements": 3,
     "syntax_sha256": "954fed164178ed9517d399ecc61651ca006b20295e2366e493f82ecd903c2094",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "profile": "ios",
+          "service-instance": [
+            {
+              "id": 25,
+              "inner-vlan": 25,
+              "interface": "GigabitEthernet0/1",
+              "outer-vlan": 125
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-qos-class": {
     "native_sha256": "94d5263dde60f185b1580742aadfeacfe9ca03d44eedbfd35f28d712b8fab36a",
@@ -6624,6 +6785,76 @@
                 }
               },
               "name": "PARTNER"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-vpws-port-mode-mpls": {
+    "native_sha256": "08fae5c863f535b0fb7db6cd0628730a71805656fe9688ebe8b7a5678f01e66a",
+    "statements": 3,
+    "syntax_sha256": "5655b8699ad00eec8c6c8552eaa0a479178649cdca96d83a68d015efb8373cf8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-l2vpn": {
+          "profile": "ios",
+          "xconnect": [
+            {
+              "interface": "GigabitEthernet0/1",
+              "peer": "192.0.2.44",
+              "vc-id": 421
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "LAB-EXTRANET-421",
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-vpws-tagged-pw-class": {
+    "native_sha256": "6f0d32ec6e26620a291515ccce00630ec5a932669be315dbf495829facf85e3c",
+    "statements": 6,
+    "syntax_sha256": "98e88bb210227d50aaffaa3419957c2c110aea2f7f2bc27d9c755c8ed8c03d09",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-l2vpn": {
+          "profile": "ios",
+          "pseudowire-class": [
+            {
+              "encapsulation": "mpls",
+              "name": "EXTRANET-PW"
+            }
+          ],
+          "xconnect": [
+            {
+              "interface": "GigabitEthernet0/1.420",
+              "peer": "192.0.2.44",
+              "pw-class": "EXTRANET-PW",
+              "vc-id": 420
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "LAB-EXTRANET-420",
+                "dot1q": {
+                  "outer-id": 420
+                },
+                "name": "GigabitEthernet0/1.420"
+              },
+              "name": "GigabitEthernet0/1.420"
             }
           ]
         }

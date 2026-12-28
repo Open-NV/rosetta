@@ -3165,7 +3165,36 @@
     "native_sha256": "6bd56ce1fb58d8840817c7bcdc0b67fe3d7135f8c7d2334ed9e90d62295c54b3",
     "statements": 5,
     "syntax_sha256": "3abc172ed1d78b04439f2f938396534aacf2b757d332e3dd44eea093423fd475",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1q": {
+                  "outer-id": 220
+                },
+                "name": "Ethernet2/1.100"
+              },
+              "name": "Ethernet2/1.100"
+            }
+          ]
+        },
+        "nxos-l2vpn": {
+          "nx-l2vpn-xconnect": [
+            {
+              "attachment": {
+                "interface": "Ethernet2/1.100",
+                "service-instance": 220
+              },
+              "internetworking": "ethernet",
+              "name": "rosetta-vpws"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
   },
   "nxos-l3vpn-vrf": {
     "native_sha256": "ef345527e96b24ef2f843afa249cea7bf1d4bd8ad829a3c7a097cbed5d8bb140",
@@ -3543,6 +3572,524 @@
               "mpls l3vpn"
             ]
           }
+        }
+      }
+    }
+  },
+  "nxos-n7k-vpls-efp-shared-port-two-domains": {
+    "native_sha256": "01777f539dbb919904519bbd9beb7da633bd59330c881beb7d273286da5b463b",
+    "statements": 23,
+    "syntax_sha256": "446e2775816e9fc2c82b2add477c5a1edb3311a21c936f7105050ac09adaba1d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet2/9",
+                "routed": true
+              },
+              "name": "Ethernet2/9"
+            }
+          ]
+        },
+        "mpls": {
+          "ldp-enabled": true,
+          "nxos-feature-set-enabled": true,
+          "profile": "nxos"
+        },
+        "nxos-l2vpn": {
+          "bridge-domain-range": "546-547",
+          "evc-command": "l2vpn-feature",
+          "l2vpn-enabled": true,
+          "nx-l2vpn-efp": [
+            {
+              "interface": "Ethernet2/9",
+              "service-instance": 26,
+              "vlan-id": 546
+            },
+            {
+              "interface": "Ethernet2/9",
+              "service-instance": 27,
+              "vlan-id": 547
+            }
+          ],
+          "nx-l2vpn-vfi": [
+            {
+              "name": "LAB-VPLS-546",
+              "peer": [
+                "192.0.2.56"
+              ],
+              "vpn-id": 546
+            },
+            {
+              "name": "LAB-VPLS-547",
+              "peer": [
+                "192.0.2.56"
+              ],
+              "vpn-id": 547
+            }
+          ],
+          "nx-vpls-bridge-domain": [
+            {
+              "domain-id": 546,
+              "nx-vpls-bridge-member": [
+                {
+                  "interface": "Ethernet2/9",
+                  "service-instance": 26
+                }
+              ],
+              "vfi": "LAB-VPLS-546"
+            },
+            {
+              "domain-id": 547,
+              "nx-vpls-bridge-member": [
+                {
+                  "interface": "Ethernet2/9",
+                  "service-instance": 27
+                }
+              ],
+              "vfi": "LAB-VPLS-547"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-n7k-vpls-vfi-bridge-domain-efps": {
+    "native_sha256": "97b41447d62be52f6aa7929d676fdb676ad3d7b8a1fde257e14c8e8d2162114f",
+    "statements": 23,
+    "syntax_sha256": "020f364f854a7846fafd1de806c0207ea1234f2df898de74e421db568bf71d43",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet2/7",
+                "routed": true
+              },
+              "name": "Ethernet2/7"
+            },
+            {
+              "config": {
+                "name": "Ethernet2/8",
+                "routed": true
+              },
+              "name": "Ethernet2/8"
+            }
+          ]
+        },
+        "mpls": {
+          "ldp-enabled": true,
+          "nxos-feature-set-enabled": true,
+          "profile": "nxos"
+        },
+        "nxos-l2vpn": {
+          "bridge-domain-range": "543-545",
+          "evc-command": "l2vpn-feature",
+          "l2vpn-enabled": true,
+          "nx-l2vpn-efp": [
+            {
+              "interface": "Ethernet2/7",
+              "service-instance": 17,
+              "vlan-id": 543
+            },
+            {
+              "interface": "Ethernet2/8",
+              "service-instance": 18,
+              "vlan-id": 543
+            }
+          ],
+          "nx-l2vpn-pw": [
+            {
+              "encapsulation": "mpls",
+              "id": 54,
+              "neighbor": "192.0.2.55",
+              "vc-id": 543
+            }
+          ],
+          "nx-l2vpn-vfi": [
+            {
+              "name": "LAB-VPLS-543",
+              "pw-id": [
+                54
+              ],
+              "vpn-id": 543
+            }
+          ],
+          "nx-vpls-bridge-domain": [
+            {
+              "domain-id": 543,
+              "nx-vpls-bridge-member": [
+                {
+                  "interface": "Ethernet2/7",
+                  "service-instance": 17
+                },
+                {
+                  "interface": "Ethernet2/8",
+                  "service-instance": 18
+                }
+              ],
+              "vfi": "LAB-VPLS-543"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-n7k-vpls-vfi-vlan-two-core-peers": {
+    "native_sha256": "4c189f5ba2bfae4f3c26003659c457a6ab755d57dd56f974d005344d674daf96",
+    "statements": 14,
+    "syntax_sha256": "83af23c2bfa3f58e8e6512ce51d7d25124eeffce7ab5654fd38b02a936980703",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet2/5",
+                "trunk-allowed": "541"
+              },
+              "name": "Ethernet2/5"
+            }
+          ]
+        },
+        "mpls": {
+          "ldp-enabled": true,
+          "nxos-feature-set-enabled": true,
+          "profile": "nxos"
+        },
+        "nxos-l2vpn": {
+          "evc-command": "l2vpn-feature",
+          "l2vpn-enabled": true,
+          "nx-l2vpn-vfi": [
+            {
+              "name": "LAB-VPLS-541",
+              "peer": [
+                "192.0.2.51",
+                "192.0.2.52"
+              ],
+              "vpn-id": 541,
+              "vpn-id-keyword": true
+            }
+          ],
+          "nx-vpls-vlan": [
+            {
+              "vfi": "LAB-VPLS-541",
+              "vlan-id": 541
+            }
+          ],
+          "profile": "nxos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 541
+              },
+              "vlan-id": 541
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-n7k-vpls-vlan-named-pseudowires": {
+    "native_sha256": "468db19ec96fd18ac3f524690adc2a0be789e1bc8c204d51aea16f52ba76fa33",
+    "statements": 24,
+    "syntax_sha256": "b0cbc99e899986355dcafcf22af5094474b639a2bd518052978c115ab4c8f95a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet2/6",
+                "trunk-allowed": "542"
+              },
+              "name": "Ethernet2/6"
+            }
+          ]
+        },
+        "mpls": {
+          "ldp-enabled": true,
+          "nxos-feature-set-enabled": true,
+          "profile": "nxos"
+        },
+        "nxos-l2vpn": {
+          "evc-command": "l2vpn-feature",
+          "l2vpn-enabled": true,
+          "nx-l2vpn-pw": [
+            {
+              "control-word": "include",
+              "encapsulation": "mpls",
+              "id": 52,
+              "mtu": 1500,
+              "neighbor": "192.0.2.53",
+              "vc-id": 542
+            },
+            {
+              "control-word": "include",
+              "encapsulation": "mpls",
+              "id": 53,
+              "mtu": 1500,
+              "neighbor": "192.0.2.54",
+              "vc-id": 542
+            }
+          ],
+          "nx-l2vpn-vfi": [
+            {
+              "name": "LAB-VPLS-542",
+              "pw-id": [
+                52,
+                53
+              ],
+              "vpn-id": 542
+            }
+          ],
+          "nx-vpls-vlan": [
+            {
+              "vfi": "LAB-VPLS-542",
+              "vlan-id": 542
+            }
+          ],
+          "profile": "nxos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 542
+              },
+              "vlan-id": 542
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-n7k-vpws-port-inline-pseudowire": {
+    "native_sha256": "ee5819194328e3cf9a37eb283ccaa7cb9a25f749fba7068147c7b187405bf995",
+    "statements": 10,
+    "syntax_sha256": "b9a4d0c87c618c686d7976378e2dd75696405e5d533ac1afb24bcd6f8103c27d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "Ethernet2/2"
+              },
+              "name": "Ethernet2/2"
+            }
+          ]
+        },
+        "mpls": {
+          "ldp-enabled": true,
+          "nxos-feature-set-enabled": true,
+          "profile": "nxos"
+        },
+        "nxos-l2vpn": {
+          "evc-command": "l2vpn-context",
+          "l2vpn-enabled": true,
+          "nx-l2vpn-xconnect": [
+            {
+              "attachment": {
+                "interface": "Ethernet2/2"
+              },
+              "inline-pw": {
+                "neighbor": "192.0.2.42",
+                "vc-id": 442
+              },
+              "name": "LAB-442",
+              "pw-id": 42
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-n7k-vpws-shared-parent-two-circuits": {
+    "native_sha256": "656ea205c2eb85c51e4b1c40f95aabb0833f0481a8e294af3e920bb9a256131f",
+    "statements": 20,
+    "syntax_sha256": "14efe57e59042269248383ca01b81a6eed2c475186b01fb8d36145b77c447247",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1q": {
+                  "outer-id": 444
+                },
+                "name": "Ethernet2/4.144"
+              },
+              "name": "Ethernet2/4.144"
+            },
+            {
+              "config": {
+                "dot1q": {
+                  "outer-id": 445
+                },
+                "name": "Ethernet2/4.145"
+              },
+              "name": "Ethernet2/4.145"
+            }
+          ]
+        },
+        "mpls": {
+          "ldp-enabled": true,
+          "nxos-feature-set-enabled": true,
+          "profile": "nxos"
+        },
+        "nxos-l2vpn": {
+          "evc-command": "l2vpn-feature",
+          "l2vpn-enabled": true,
+          "nx-l2vpn-pw": [
+            {
+              "encapsulation": "mpls",
+              "id": 44,
+              "neighbor": "192.0.2.44",
+              "vc-id": 444
+            },
+            {
+              "encapsulation": "mpls",
+              "id": 45,
+              "neighbor": "192.0.2.44",
+              "vc-id": 445
+            }
+          ],
+          "nx-l2vpn-xconnect": [
+            {
+              "attachment": {
+                "interface": "Ethernet2/4.144",
+                "service-instance": 444
+              },
+              "name": "LAB-444",
+              "pw-id": 44
+            },
+            {
+              "attachment": {
+                "interface": "Ethernet2/4.145",
+                "service-instance": 445
+              },
+              "name": "LAB-445",
+              "pw-id": 45
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-n7k-vpws-tagged-ac-named-pseudowire": {
+    "native_sha256": "b8181bc0fe2f475e098fc2152496d6fd1bbc04ae52e8b6f37a6922afeb272734",
+    "statements": 15,
+    "syntax_sha256": "2bf0766e1e9c958e2356d1c526fb860a8d7fb31fa90f4dc1eba07ca349b1ea0d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1q": {
+                  "outer-id": 441
+                },
+                "name": "Ethernet2/1.141"
+              },
+              "name": "Ethernet2/1.141"
+            }
+          ]
+        },
+        "mpls": {
+          "ldp-enabled": true,
+          "nxos-feature-set-enabled": true,
+          "profile": "nxos"
+        },
+        "nxos-l2vpn": {
+          "evc-command": "l2vpn-feature",
+          "l2vpn-enabled": true,
+          "nx-l2vpn-pw": [
+            {
+              "control-word": "include",
+              "encapsulation": "mpls",
+              "id": 41,
+              "mtu": 1500,
+              "neighbor": "192.0.2.41",
+              "vc-id": 441
+            }
+          ],
+          "nx-l2vpn-xconnect": [
+            {
+              "attachment": {
+                "interface": "Ethernet2/1.141",
+                "service-instance": 441
+              },
+              "internetworking": "ethernet",
+              "name": "LAB-441",
+              "pw-id": 41
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-n7k-vpws-tagged-vlan-internetworking": {
+    "native_sha256": "4b920e5552be38fc2bad5be71c9d87f036b581c7cd448dfafc28588546d41f46",
+    "statements": 14,
+    "syntax_sha256": "12e9789a1d55be704a7104a34a8fb9fc5755f1a5da5178fe31c997820892f27d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1q": {
+                  "outer-id": 443
+                },
+                "name": "Ethernet2/3.143"
+              },
+              "name": "Ethernet2/3.143"
+            }
+          ]
+        },
+        "mpls": {
+          "ldp-enabled": true,
+          "nxos-feature-set-enabled": true,
+          "profile": "nxos"
+        },
+        "nxos-l2vpn": {
+          "evc-command": "l2vpn-feature",
+          "l2vpn-enabled": true,
+          "nx-l2vpn-pw": [
+            {
+              "control-word": "exclude",
+              "encapsulation": "mpls",
+              "id": 43,
+              "neighbor": "192.0.2.43",
+              "vc-id": 443
+            }
+          ],
+          "nx-l2vpn-xconnect": [
+            {
+              "attachment": {
+                "interface": "Ethernet2/3.143",
+                "service-instance": 443
+              },
+              "internetworking": "vlan",
+              "name": "LAB-443",
+              "pw-id": 43
+            }
+          ],
+          "profile": "nxos"
         }
       }
     }
@@ -4617,13 +5164,139 @@
     "native_sha256": "e6f46ab6d2cc03da2549c5dbedc2deb1dad59151008c4966d89f6bf1b82cd794",
     "statements": 4,
     "syntax_sha256": "abd3ae63840dd76cb930758ab5bd40fbf9b1daf8c2afc4fb6a34b0fc70900b1a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 120,
+                "mode": "dot1q-tunnel",
+                "name": "Ethernet1/12",
+                "routed": false
+              },
+              "name": "Ethernet1/12"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-qinq-selective-trunk": {
+    "native_sha256": "cec38338491bbd9daa10328b7cbc57e538087209fd81d83e36defd849d9c6cb1",
+    "statements": 8,
+    "syntax_sha256": "8b2b57d1a1a731a116d23506b18407437b4762101e6f002d4746fe7dda9ec78e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet1/32",
+                "routed": false,
+                "trunk-allowed": "425-426",
+                "vlan-mapping": [
+                  {
+                    "customer-end": 110,
+                    "customer-vlan": 101,
+                    "service-vlan": 425
+                  },
+                  {
+                    "customer-end": 130,
+                    "customer-vlan": 121,
+                    "service-vlan": 426
+                  }
+                ]
+              },
+              "name": "Ethernet1/32"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 425
+              },
+              "vlan-id": 425
+            },
+            {
+              "config": {
+                "vlan-id": 426
+              },
+              "vlan-id": 426
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-qinq-tunnel-range": {
+    "native_sha256": "9d43218cbb835c759a7f6afb63ea8ee9f5c344c8c0a29276ea82f4007ac7657f",
+    "statements": 6,
+    "syntax_sha256": "50078e051ca6aacbe080b20da68f896a7cf6e8f938d21c3281837bdc007f5b40",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 425,
+                "mode": "dot1q-tunnel",
+                "name": "Ethernet1/31",
+                "routed": false,
+                "vlan-mapping": [
+                  {
+                    "customer-end": 110,
+                    "customer-vlan": 101,
+                    "service-vlan": 425
+                  }
+                ]
+              },
+              "name": "Ethernet1/31"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 425
+              },
+              "vlan-id": 425
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-qinq-vlan-mapping": {
     "native_sha256": "0f273d6e66656238ff626f4bc102860e802cafdc2c85d81af3c40035dad888be",
     "statements": 4,
     "syntax_sha256": "af3f0605d97370c7a91940bb3c645be170c5a21ff59c524b464ee4d22a84f3cc",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet1/35",
+                "routed": false,
+                "vlan-mapping": [
+                  {
+                    "customer-vlan": 120,
+                    "service-vlan": 200
+                  }
+                ]
+              },
+              "name": "Ethernet1/35"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-qos-classification": {
     "native_sha256": "df852ef134c10523540b84e5d15ead86551b04cf2df1e67b1431e15d00df585e",

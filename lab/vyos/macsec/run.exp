@@ -3,7 +3,7 @@
 log_user 0
 set timeout 720
 lassign $argv iso work disk size sha phase
-if {$phase ni {{} macsec macsec-recovery forwarding nat44 gre failover vxlan dhcp-lease dns-probe rip}} { exit 2 }
+if {$phase ni {{} macsec macsec-recovery qos qinq forwarding nat44 gre failover vxlan dhcp-lease dns-probe rip}} { exit 2 }
 if {![regexp {^[1-9][0-9]{1,5}$} $size] || ![regexp {^[a-f0-9]{64}$} $sha]} {
     exit 2
 }
@@ -17,9 +17,9 @@ set qemu [list qemu-system-x86_64 -machine pc,accel=tcg -cpu qemu64 -smp 1 -m 20
     -display none -serial stdio -monitor none -no-reboot]
 # MACsec, GRE and VXLAN endpoints use one isolated link. Forwarding, NAT and bond probes
 # pair 0 with 2 and 1 with 3 on separate guest-only hubs. No user networking, bridge, tap or host uplink.
-set count [expr {$phase in {forwarding nat44 failover rip} ? 4 : ($phase in {dhcp-lease dns-probe} ? 1 : 2)}]
+set count [expr {$phase in {qos qinq forwarding nat44 failover rip} ? 4 : ($phase in {dhcp-lease dns-probe} ? 1 : 2)}]
 for {set index 0} {$index < $count} {incr index} {
-    set hub [expr {$phase in {forwarding nat44 failover} ? $index % 2 : 0}]
+    set hub [expr {$phase in {qos qinq forwarding nat44 failover} ? $index % 2 : 0}]
     # RIP pairs eth0 with the peer eth1. The two exported networks have private hubs.
     if {$phase eq "rip" && $index > 1} { set hub $index }
     set mac "52:54:00:12:34:[expr {56 + $index}]"
@@ -172,6 +172,52 @@ if {$phase eq "vxlan"} {
         -re {(^|\n)ROSETTA_EXIT\r*\n} { puts $out "fail internal"; exit 1 }
         timeout { puts $out "fail internal"; exit 124 }
         eof { puts $out "fail internal"; exit 1 }
+    }
+}
+if {$phase eq "qos"} {
+    expect {
+        -re {(^|\n)ROSETTA_TC_OBS ((cake|fair|priority|limiter) [0-9,]{1,82} (sfq|cake|ingress|prio|clsact|htb|fq_codel|noqueue|mq|other|missing))\r*\n} {
+            puts $out "observed $expect_out(2,string)"
+            exp_continue -continue_timer
+        }
+        -re {(^|\n)ROSETTA_TC_REJECT ((cake|fair|priority|limiter) (configure|set|commit|show|readback|inspect))\r*\n} {
+            puts $out "rejected $expect_out(2,string)"
+            exp_continue -continue_timer
+        }
+        -re {(^|\n)ROSETTA_TC_DONE (pass|partial)\r*\n} {
+            puts $out $expect_out(2,string)
+            exit [expr {$expect_out(2,string) eq "pass" ? 0 : 1}]
+        }
+        -re {(^|\n)ROSETTA_TC_FAIL (preflight|isolation|show|internal)\r*\n} {
+            puts $out "fail $expect_out(2,string)"
+            exit 1
+        }
+        -re {(^|\n)ROSETTA_EXIT\r*\n} { exit 1 }
+        timeout { exit 124 }
+        eof { exit 1 }
+    }
+}
+if {$phase eq "qinq"} {
+    expect {
+        -re {(^|\n)ROSETTA_Q_READBACK ([0-9,]{1,165})\r*\n} {
+            puts $out "readback $expect_out(2,string)"
+            exp_continue -continue_timer
+        }
+        -re {(^|\n)ROSETTA_Q_FLOW (v[46]_(before|customer|service|after) 30[12] 11[01] 3 [03])\r*\n} {
+            puts $out "flow $expect_out(2,string)"
+            exp_continue -continue_timer
+        }
+        -re {(^|\n)ROSETTA_Q_RESULT pass\r*\n} {
+            puts $out "pass"
+            exit 0
+        }
+        -re {(^|\n)ROSETTA_Q_RESULT fail (preflight|isolation|configure|commit|show|readback|topology|cleanup|internal|stack|family|send|reply|delivery|listener|counter)\r*\n} {
+            puts $out "fail $expect_out(2,string)"
+            exit 1
+        }
+        -re {(^|\n)ROSETTA_EXIT\r*\n} { exit 1 }
+        timeout { exit 124 }
+        eof { exit 1 }
     }
 }
 if {$phase eq "forwarding"} {

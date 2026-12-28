@@ -2275,6 +2275,228 @@
       }
     }
   },
+  "sonic-crm-acl-entry-tcam-thresholds": {
+    "native_sha256": "f04228ce349bc667add7fcdc661278c5fa50ad3e8703ceec0848f2ab45b3578e",
+    "statements": 1,
+    "syntax_sha256": "b0d1ff27c87cafa8925fc07e11f33d530475cb5311f372c054eab4a9eeba6c2f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "crm-threshold": [
+            {
+              "high-threshold": 80,
+              "low-threshold": 70,
+              "resource": "acl_entry",
+              "threshold-type": "percentage"
+            },
+            {
+              "high-threshold": 80,
+              "low-threshold": 70,
+              "resource": "acl_table",
+              "threshold-type": "percentage"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-crm-fdb-acl": {
+    "native_sha256": "5e43d46483c7eeda269dfb95afe23650bce849bab4d262a26bb90004cd475024",
+    "statements": 1,
+    "syntax_sha256": "88b2e68426ce6f631fb98171e353c70a9a2662a33a63004a602eb1439db98aa9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "crm-polling-interval": 15,
+          "crm-threshold": [
+            {
+              "high-threshold": 503,
+              "low-threshold": 253,
+              "resource": "acl_counter",
+              "threshold-type": "free"
+            },
+            {
+              "high-threshold": 501,
+              "low-threshold": 251,
+              "resource": "acl_entry",
+              "threshold-type": "free"
+            },
+            {
+              "high-threshold": 504,
+              "low-threshold": 254,
+              "resource": "acl_group",
+              "threshold-type": "free"
+            },
+            {
+              "high-threshold": 502,
+              "low-threshold": 252,
+              "resource": "acl_table",
+              "threshold-type": "free"
+            },
+            {
+              "high-threshold": 500,
+              "low-threshold": 250,
+              "resource": "fdb_entry",
+              "threshold-type": "free"
+            },
+            {
+              "high-threshold": 505,
+              "low-threshold": 255,
+              "resource": "nexthop_group",
+              "threshold-type": "free"
+            },
+            {
+              "high-threshold": 506,
+              "low-threshold": 256,
+              "resource": "nexthop_group_member",
+              "threshold-type": "free"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-crm-ip-forwarding": {
+    "native_sha256": "cb18128967cb349a3f1f44667253b44bb46f3b9e64a76fb92235ff5565b7d2db",
+    "statements": 1,
+    "syntax_sha256": "75a3b31c5417d1cc77a23820c81dc26ff565f88df16d696d9aab2e8a190d689e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "crm-polling-interval": 15,
+          "crm-route": {
+            "high-threshold": 80,
+            "low-threshold": 60,
+            "threshold-type": "percentage"
+          },
+          "crm-threshold": [
+            {
+              "high-threshold": 81,
+              "low-threshold": 61,
+              "resource": "ipv4_neighbor",
+              "threshold-type": "percentage"
+            },
+            {
+              "high-threshold": 82,
+              "low-threshold": 62,
+              "resource": "ipv4_nexthop",
+              "threshold-type": "percentage"
+            },
+            {
+              "high-threshold": 84,
+              "low-threshold": 64,
+              "resource": "ipv6_neighbor",
+              "threshold-type": "percentage"
+            },
+            {
+              "high-threshold": 85,
+              "low-threshold": 65,
+              "resource": "ipv6_nexthop",
+              "threshold-type": "percentage"
+            },
+            {
+              "high-threshold": 83,
+              "low-threshold": 63,
+              "resource": "ipv6_route",
+              "threshold-type": "percentage"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-crm-ipv4-route-scale-thresholds": {
+    "native_sha256": "cbba326c696c7d40be9e95d1e612ff6b83ce657b6cbc5e8ed7e7bf25a04c1365",
+    "statements": 1,
+    "syntax_sha256": "c36573a3a6d6fd95e786d03b9fdf7e38db1f41a8aefcb78126c7fdd8a905c8d5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "crm-route": {
+            "high-threshold": 80,
+            "low-threshold": 70,
+            "threshold-type": "percentage"
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-crm-mpls-srv6": {
+    "native_sha256": "9cb48076cf636c53e7979a652ba9906d9ed1e09b35f39dbc2736f1de1e2f8c67",
+    "statements": 1,
+    "syntax_sha256": "1b1ad60f4ff6406786aa95e5486a2b401a66d41fecd0033b2e44064d7814f3e1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "crm-polling-interval": 15,
+          "crm-threshold": [
+            {
+              "high-threshold": 80,
+              "low-threshold": 60,
+              "resource": "mpls_inseg",
+              "threshold-type": "PERCENTAGE"
+            },
+            {
+              "high-threshold": 81,
+              "low-threshold": 61,
+              "resource": "mpls_nexthop",
+              "threshold-type": "PERCENTAGE"
+            },
+            {
+              "high-threshold": 82,
+              "low-threshold": 62,
+              "resource": "srv6_my_sid_entry",
+              "threshold-type": "PERCENTAGE"
+            },
+            {
+              "high-threshold": 83,
+              "low-threshold": 63,
+              "resource": "srv6_nexthop",
+              "threshold-type": "PERCENTAGE"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-crm-nat-multicast": {
+    "native_sha256": "3e41284515aa7a9d4ded362b9461551d4056dd9fb7573c8deda45c8503d5d225",
+    "statements": 1,
+    "syntax_sha256": "a42fe2aa88d838d294dfe43e5a8640f62e2fec90981a40dc5dcce1d6e8096bee",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "crm-polling-interval": 15,
+          "crm-threshold": [
+            {
+              "high-threshold": 501,
+              "low-threshold": 251,
+              "resource": "dnat_entry",
+              "threshold-type": "used"
+            },
+            {
+              "high-threshold": 502,
+              "low-threshold": 252,
+              "resource": "ipmc_entry",
+              "threshold-type": "used"
+            },
+            {
+              "high-threshold": 500,
+              "low-threshold": 250,
+              "resource": "snat_entry",
+              "threshold-type": "used"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
   "sonic-crm-route-limits": {
     "native_sha256": "b6b00cf7d1e60fd49cc01bf5e69fbcc6c7ae111ecf3b8b8871620182b001110a",
     "statements": 1,
@@ -4378,13 +4600,229 @@
     "native_sha256": "e6043ae79d4cebf867e4d4c6c254742761c20b21e6be0a030bec5166d4fdd72a",
     "statements": 2,
     "syntax_sha256": "6765aa897f754c82a92d52118a387c84a6bfd8bc75e181c99e48436b30d72a17",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "macsec": {
+                  "policy": "LAB_PROFILE"
+                },
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-macsec-profile": [
+          {
+            "cipher-suite": "GCM-AES-128",
+            "name": "LAB_PROFILE",
+            "policy": "security",
+            "priority": 64,
+            "template": "lab-template"
+          }
+        ]
+      }
+    }
   },
   "sonic-macsec-profile": {
     "native_sha256": "477bd296e5ae16f4c53aba1fb26c07110c0a32c32de318f98150beca17dcc18a",
     "statements": 2,
     "syntax_sha256": "1fff19c429fd29be3e5559e4840eb79bfa2f459eb7f1726b263dba292e0b6d51",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "macsec": {
+                  "policy": "LAB_PROFILE"
+                },
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-macsec-profile": [
+          {
+            "cipher-suite": "GCM-AES-128",
+            "enable-replay-protect": true,
+            "name": "LAB_PROFILE",
+            "policy": "security",
+            "priority": 64,
+            "send-sci": true,
+            "template": "lab-template"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-macsec-template-implicit-defaults": {
+    "native_sha256": "215905bba1e5b719e65cc9381af460157d79d95e305d6de65cf4b404d5319c30",
+    "statements": 2,
+    "syntax_sha256": "e677ac23468e3328293072232ba4e1b928318d3f6aaa6efd1c762ec98f21b496",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "macsec": {
+                  "policy": "LAB_PROFILE"
+                },
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-macsec-profile": [
+          {
+            "name": "LAB_PROFILE",
+            "template": "lab-template"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-macsec-template-integrity-only": {
+    "native_sha256": "372c43a3ec407bc7cbf34f8e4f6bc377122d0a93829504347dd1058705a6f46d",
+    "statements": 2,
+    "syntax_sha256": "5f0bab131d46e421b7dcd2ce762633b6578ecce519e885b06148c8691997d2cf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "macsec": {
+                  "policy": "LAB_PROFILE"
+                },
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-macsec-profile": [
+          {
+            "cipher-suite": "GCM-AES-128",
+            "enable-replay-protect": true,
+            "name": "LAB_PROFILE",
+            "policy": "integrity_only",
+            "priority": 0,
+            "replay-window": 16,
+            "template": "lab-template"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-macsec-template-window-256": {
+    "native_sha256": "55d883e42497b772ebcb13021fd1e108217755f586cdb6b226f0f016acc96993",
+    "statements": 2,
+    "syntax_sha256": "35f8209ca6dbe73e9f1455fda1aeb4d964a39a51051a22358e759c1b8608f86a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "macsec": {
+                  "policy": "LAB_PROFILE"
+                },
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-macsec-profile": [
+          {
+            "cipher-suite": "GCM-AES-256",
+            "enable-replay-protect": true,
+            "name": "LAB_PROFILE",
+            "policy": "security",
+            "priority": 32,
+            "replay-window": 128,
+            "send-sci": false,
+            "template": "lab-template"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-macsec-template-xpn-fallback": {
+    "native_sha256": "7726ee14e8598188eaa796f63d98923a1430082c5d037d54b8cce8909cc58f79",
+    "statements": 2,
+    "syntax_sha256": "e3101bb2cc4509d55c281d28c50f0f5e578001afd450f26728645bcd5189f12b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "macsec": {
+                  "policy": "LAB_PROFILE"
+                },
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-macsec-profile": [
+          {
+            "cipher-suite": "GCM-AES-XPN-128",
+            "enable-replay-protect": true,
+            "fallback": true,
+            "name": "LAB_PROFILE",
+            "policy": "security",
+            "priority": 255,
+            "replay-window": 0,
+            "send-sci": true,
+            "template": "lab-template"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-macsec-template-xpn-rekey": {
+    "native_sha256": "2e187dd6b746d8ef7f2a6feb62babd29ac119c33b5c66c0be91db156669b2826",
+    "statements": 2,
+    "syntax_sha256": "f099095229c39d40b7c756ccc1beb07f4ab711b9268a86a2f6c64277625f9dc4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "macsec": {
+                  "policy": "LAB_PROFILE"
+                },
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-macsec-profile": [
+          {
+            "cipher-suite": "GCM-AES-XPN-256",
+            "enable-replay-protect": false,
+            "name": "LAB_PROFILE",
+            "policy": "security",
+            "priority": 128,
+            "rekey-period": 3600,
+            "send-sci": true,
+            "template": "lab-template"
+          }
+        ]
+      }
+    }
   },
   "sonic-mclag-domain-and-member": {
     "native_sha256": "736233dc57652a61be6540b80eeb6a3908754b29a7e85ce5b6d1a4402bafd238",
@@ -4407,6 +4845,180 @@
             {
               "domain-id": 17,
               "interface": "PortChannel20",
+              "type": "PortChannel"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-mclag-portchannel-peer-a": {
+    "native_sha256": "fd306c2a0f6db2075512ac6ac21e7ec35591a013f0f8d2d169d212a276e0ec89",
+    "statements": 8,
+    "syntax_sha256": "9b934abde580afd5b3794bb595d669ed11578dd9e0d4440f1c8229e9d5ed6b0c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2001",
+                "sonic-portchannel": {
+                  "lacp-key": "auto",
+                  "mode": "trunk",
+                  "profile": "sonic"
+                }
+              },
+              "name": "PortChannel2001"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2002",
+                "sonic-portchannel": {
+                  "lacp-key": 201,
+                  "mode": "trunk",
+                  "profile": "sonic"
+                }
+              },
+              "name": "PortChannel2002"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2001",
+                "name": "Ethernet16"
+              },
+              "name": "Ethernet16"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2001",
+                "name": "Ethernet20"
+              },
+              "name": "Ethernet20"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2002",
+                "name": "Ethernet24"
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2002",
+                "name": "Ethernet28"
+              },
+              "name": "Ethernet28"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 301,
+              "keepalive-interval": 1,
+              "peer-address": "192.0.2.12",
+              "peer-link": "PortChannel2001",
+              "session-timeout": 30,
+              "source-address": "192.0.2.11"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 301,
+              "interface": "PortChannel2002",
+              "type": "PortChannel"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-mclag-portchannel-peer-b": {
+    "native_sha256": "b396584f678a6d45084e76730db41dee5390349c34a7871d97309daa3a7570f3",
+    "statements": 8,
+    "syntax_sha256": "6b4d03d289792dcefb42c5bcd35ee1f49c940d669e8cab483ff9a57852e6179c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2001",
+                "sonic-portchannel": {
+                  "lacp-key": "auto",
+                  "mode": "trunk",
+                  "profile": "sonic"
+                }
+              },
+              "name": "PortChannel2001"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel2002",
+                "sonic-portchannel": {
+                  "lacp-key": 201,
+                  "mode": "trunk",
+                  "profile": "sonic"
+                }
+              },
+              "name": "PortChannel2002"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2001",
+                "name": "Ethernet16"
+              },
+              "name": "Ethernet16"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2001",
+                "name": "Ethernet20"
+              },
+              "name": "Ethernet20"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2002",
+                "name": "Ethernet24"
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel2002",
+                "name": "Ethernet28"
+              },
+              "name": "Ethernet28"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 301,
+              "keepalive-interval": 1,
+              "peer-address": "192.0.2.11",
+              "peer-link": "PortChannel2001",
+              "session-timeout": 30,
+              "source-address": "192.0.2.12"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 301,
+              "interface": "PortChannel2002",
               "type": "PortChannel"
             }
           ],

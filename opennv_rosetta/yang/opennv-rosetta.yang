@@ -213,6 +213,46 @@ module opennv-rosetta {
   }
 
   container device {
+    container cisco-l2vpn {
+      presence "Classic IOS or autonomous IOS XE Ethernet MPLS L2VPN services.";
+      must "profile = 'ios' or profile = 'iosxe'";
+      description "Ethernet xconnect pseudowires and manually provisioned VPLS VFIs.";
+      leaf profile { type enumeration { enum ios; enum iosxe; } mandatory true; }
+      list xconnect {
+        key "interface";
+        leaf interface { type identifier; }
+        leaf peer { type ip-literal; mandatory true; }
+        leaf vc-id { type uint32 { range "1..max"; } mandatory true; }
+        leaf pw-class { type identifier; }
+      }
+      list pseudowire-class {
+        key "name";
+        leaf name { type identifier; }
+        leaf encapsulation { type enumeration { enum mpls; } mandatory true; }
+      }
+      list vfi {
+        key "name";
+        leaf name { type identifier; }
+        leaf vpn-id { type uint32 { range "1..max"; } mandatory true; description "Numeric VPLS VPN identifier."; }
+        leaf bridge-domain-id { type uint16 { range "1..4094"; } }
+        list peers {
+          key "address";
+          min-elements 1;
+          leaf address { type ip-literal; }
+          leaf vc-id { type uint32 { range "1..max"; } }
+        }
+      }
+      list bridge-attachment {
+        key "id";
+        leaf id { type uint16 { range "1..4094"; } }
+        leaf vfi { type identifier; }
+        list members {
+          key "interface service-instance";
+          leaf interface { type identifier; }
+          leaf service-instance { type uint16 { range "1..4094"; } mandatory true; }
+        }
+      }
+    }
     container eos-ptp {
       presence "Explicit EOS hardware PTP clock and physical port settings.";
       must "profile = 'eos' and mode and interface";
@@ -949,13 +989,32 @@ module opennv-rosetta {
           description "Preserves a validated older CONFIG_DB capture that violates the pinned cbs >= cir constraint.";
         }
       }
+      leaf crm-polling-interval { type uint16; units "seconds"; }
       container crm-route {
         presence "Explicit IPv4 route resource monitoring thresholds.";
-        leaf threshold-type { type enumeration { enum percentage; enum used; enum free; } }
+        leaf threshold-type { type enumeration { enum percentage; enum used; enum free; enum PERCENTAGE; enum USED; enum FREE; } }
         leaf high-threshold { type uint16; }
         leaf low-threshold { type uint16; }
         must "not(high-threshold) or (low-threshold and high-threshold > low-threshold)";
-        must "threshold-type != 'percentage' or (high-threshold and low-threshold and high-threshold < 100 and low-threshold < 100)";
+        must "(threshold-type != 'percentage' and threshold-type != 'PERCENTAGE') or (high-threshold and low-threshold and high-threshold < 100 and low-threshold < 100)";
+      }
+      list crm-threshold {
+        key resource;
+        leaf resource {
+          type enumeration {
+            enum acl_counter; enum acl_group; enum acl_entry; enum acl_table;
+            enum fdb_entry; enum ipv4_neighbor; enum ipv4_nexthop;
+            enum ipv6_neighbor; enum ipv6_nexthop; enum ipv6_route;
+            enum nexthop_group; enum nexthop_group_member;
+            enum snat_entry; enum dnat_entry; enum ipmc_entry;
+            enum mpls_inseg; enum mpls_nexthop; enum srv6_my_sid_entry; enum srv6_nexthop;
+          }
+        }
+        leaf threshold-type { type enumeration { enum percentage; enum used; enum free; enum PERCENTAGE; enum USED; enum FREE; } }
+        leaf high-threshold { type uint16; }
+        leaf low-threshold { type uint16; }
+        must "not(high-threshold or low-threshold) or (high-threshold and low-threshold and high-threshold > low-threshold)";
+        must "threshold-type != 'percentage' and threshold-type != 'PERCENTAGE' or (high-threshold and low-threshold and high-threshold < 100 and low-threshold < 100)";
       }
       list warm-restart-module {
         key module;
@@ -1145,6 +1204,32 @@ module opennv-rosetta {
           leaf service { type identifier; mandatory true; }
           leaf id { type uint16 { range "1..8191"; } mandatory true; }
         }
+      }
+    }
+    container ethernet-services {
+      presence "Profile-bound Ethernet service instances.";
+      leaf profile { type enumeration { enum ios; enum iosxe; } mandatory true; }
+      list service-instance {
+        key "interface id";
+        leaf interface {
+          type string { length "1..64"; pattern '[A-Za-z][A-Za-z0-9_-]*(/[0-9]+)*'; }
+        }
+        leaf id { type uint16 { range "1..65535"; } }
+        leaf outer-vlan { type uint16 { range "1..4094"; } }
+        leaf inner-vlan { type uint16 { range "1..4094"; } must "../outer-vlan"; }
+        leaf rewrite {
+          type enumeration { enum pop-2-symmetric; enum translate-2-to-2-symmetric; }
+          must "../inner-vlan";
+        }
+        leaf rewrite-outer-vlan {
+          type uint16 { range "1..4094"; }
+          must "../rewrite = 'translate-2-to-2-symmetric'";
+        }
+        leaf rewrite-inner-vlan {
+          type uint16 { range "1..4094"; }
+          must "../rewrite = 'translate-2-to-2-symmetric'";
+        }
+        leaf bridge-domain { type uint16 { range "1..65535"; } }
       }
     }
     container flow-export {
@@ -1885,6 +1970,71 @@ module opennv-rosetta {
         }
       }
     }
+    typedef vyos-qos-rate {
+      type string {
+        pattern '([1-9][0-9]{0,9}(bit|kbit|mbit|gbit|tbit)?|([1-9][0-9]?|100)%)';
+      }
+    }
+    typedef vyos-qos-burst {
+      type string { pattern '[1-9][0-9]{0,7}(k|kb|mb|gb|M|G)?'; }
+      description "Literal size and optional scale suffix retained for traffic control.";
+    }
+    container vyos-qos {
+      presence "Typed VyOS traffic policies and Ethernet QoS attachments are present";
+      leaf profile { type enumeration { enum vyos; } mandatory true; }
+      list policy {
+        min-elements 1;
+        key name;
+        ordered-by user;
+        max-elements 128;
+        leaf name { type identifier; }
+        leaf kind { type enumeration { enum cake; enum fair-queue; enum priority-queue; enum limiter; } mandatory true; }
+        leaf bandwidth { type vyos-qos-rate; }
+        leaf flow-isolation { type enumeration { enum blind; enum dst-host; enum dual-dst-host; enum dual-src-host; enum flow; enum host; enum src-host; enum triple-isolate; } }
+        leaf flow-isolation-nat { type boolean; must ". = 'true'"; }
+        leaf rtt-ms { type uint32 { range "1..1000000000"; } }
+        leaf ack-filter { type enumeration { enum normal; enum aggressive; } }
+        leaf queue-limit { type uint8 { range "1..127"; } }
+        leaf hash-interval { type uint32 { range "0..2147483647"; } }
+        leaf default-bandwidth { type vyos-qos-rate; }
+        leaf default-burst { type vyos-qos-burst; }
+        leaf default-exceed { type enumeration { enum drop; enum continue; enum reclassify; enum ok; enum pipe; } }
+        leaf default-queue-type { type enumeration { enum drop-tail; enum fq-codel; enum fair-queue; enum priority; enum random-detect; } }
+        list vyos-qos-class {
+          key id;
+          ordered-by user;
+          max-elements 64;
+          leaf id { type uint16 { range "1..4090"; } }
+          leaf bandwidth { type vyos-qos-rate; }
+          leaf burst { type vyos-qos-burst; }
+          leaf exceed { type enumeration { enum drop; enum continue; enum reclassify; enum ok; enum pipe; } }
+          leaf queue-type { type enumeration { enum drop-tail; enum fq-codel; enum fair-queue; enum priority; enum random-detect; } }
+          list vyos-qos-match {
+            key name;
+            ordered-by user;
+            max-elements 64;
+            leaf name { type identifier; }
+            leaf family { type enumeration { enum ip; enum ipv6; } mandatory true; }
+            leaf field { type enumeration { enum dscp; } mandatory true; }
+            leaf value {
+              type union {
+                type uint8 { range "0..63"; }
+                type enumeration { enum default; enum reliability; enum throughput; enum lowdelay; enum priority; enum immediate; enum flash; enum flash-override; enum critical; enum internet; enum network; enum AF11; enum AF12; enum AF13; enum AF21; enum AF22; enum AF23; enum AF31; enum AF32; enum AF33; enum AF41; enum AF42; enum AF43; enum CS1; enum CS2; enum CS3; enum CS4; enum CS5; enum CS6; enum CS7; enum EF; }
+              }
+              mandatory true;
+            }
+          }
+        }
+      }
+      list vyos-qos-binding {
+        key "interface direction";
+        ordered-by user;
+        max-elements 128;
+        leaf interface { type identifier; }
+        leaf direction { type enumeration { enum ingress; enum egress; } }
+        leaf policy { type identifier; mandatory true; }
+      }
+    }
     container xr-evpn {
       presence "Explicit IOS XR EVPN instance, segment, or VNI association configuration.";
       leaf profile { type enumeration { enum iosxr; } mandatory true; }
@@ -2117,18 +2267,101 @@ module opennv-rosetta {
         }
       }
     }
+    container nxos-l2vpn {
+      presence "Nexus 7000 Ethernet point-to-point and manually configured VPLS service intent.";
+      leaf profile { type enumeration { enum nxos; } mandatory true; }
+      must "l2vpn-enabled or evc-command or bridge-domain-range or nx-l2vpn-pw or nx-l2vpn-xconnect or nx-l2vpn-vfi or nx-l2vpn-efp or nx-vpls-vlan or nx-vpls-bridge-domain";
+      leaf l2vpn-enabled { type boolean; must ". = 'true'"; }
+      leaf evc-command { type enumeration { enum feature; enum l2vpn-feature; enum l2vpn-context; } }
+      leaf bridge-domain-range { type string { length "1..4096"; } }
+      list nx-l2vpn-pw {
+        key "id";
+        leaf id { type uint16 { range "1..8192"; } }
+        leaf encapsulation { type enumeration { enum mpls; } mandatory true; }
+        leaf neighbor { type ip-literal; mandatory true; }
+        leaf vc-id { type uint32 { range "1..4294967295"; } mandatory true; }
+        leaf control-word { type enumeration { enum include; enum exclude; } }
+        leaf mtu { type uint16 { range "576..9216"; } }
+        leaf description { type string { length "1..254"; } }
+      }
+      list nx-l2vpn-xconnect {
+        key "name";
+        leaf name { type identifier; }
+        leaf internetworking { type enumeration { enum ethernet; enum vlan; } }
+        container attachment {
+          presence "One Ethernet attachment circuit.";
+          leaf interface { type identifier; mandatory true; }
+          leaf service-instance { type uint16 { range "1..4000"; } }
+        }
+        leaf pw-id { type uint16 { range "1..8192"; } }
+        container inline-pw {
+          presence "A pseudowire endpoint defined directly on the xconnect member.";
+          leaf neighbor { type ip-literal; mandatory true; }
+          leaf vc-id { type uint32 { range "1..4294967295"; } mandatory true; }
+          must "../pw-id";
+        }
+        must "attachment or pw-id";
+      }
+      list nx-l2vpn-vfi {
+        key "name";
+        leaf name { type identifier; }
+        leaf vpn-id { type uint32 { range "1..4294967295"; } mandatory true; }
+        leaf vpn-id-keyword { type boolean; must ". = 'true'"; }
+        leaf description { type string { length "1..254"; } }
+        leaf-list pw-id { type uint16 { range "1..8192"; } }
+        leaf-list peer { type ip-literal; }
+        must "pw-id or peer";
+      }
+      list nx-l2vpn-efp {
+        key "interface service-instance";
+        leaf interface { type identifier; }
+        leaf service-instance { type uint16 { range "1..4000"; } }
+        leaf vlan-id { type uint16 { range "2..967"; } mandatory true; }
+        leaf enabled { type boolean; }
+      }
+      list nx-vpls-vlan {
+        key "vlan-id";
+        leaf vlan-id { type uint16 { range "1..4094"; } }
+        leaf vfi { type identifier; mandatory true; }
+      }
+      list nx-vpls-bridge-domain {
+        key "domain-id";
+        leaf domain-id { type uint16 { range "2..967"; } }
+        leaf vfi { type identifier; mandatory true; }
+        list nx-vpls-bridge-member {
+          key "interface service-instance";
+          leaf interface { type identifier; }
+          leaf service-instance { type uint16 { range "1..4000"; } }
+        }
+      }
+    }
     container xr-services {
-      presence "Explicit Layer 2 bindings to IOS XR Ethernet flow points.";
+      presence "IOS XR Ethernet point-to-point and multipoint Layer 2 services.";
       leaf profile { type enumeration { enum iosxr; } mandatory true; }
+      must "ethernet-service or vpls-vfi or vpls-access-pw or xr-pw-class or xr-bridge-settings";
+      grouping pw-backup {
+        container backup {
+          presence "An explicitly configured standby pseudowire.";
+          leaf neighbor { type string; mandatory true; }
+          leaf pw-id { type uint32 { range "1..4294967295"; } mandatory true; }
+        }
+      }
       list ethernet-service {
         key "interface";
-        min-elements 1;
         leaf interface { type string; }
         leaf kind { type enumeration { enum bridge; enum pseudowire; } mandatory true; }
         leaf group { type identifier; mandatory true; }
         leaf name { type identifier; mandatory true; }
         leaf neighbor { type string; }
         leaf pw-id { type uint32 { range "1..4294967295"; } }
+        leaf neighbor-ipv4 { type boolean; }
+        leaf pw-class { type identifier; }
+        uses pw-backup;
+        leaf split-horizon { type boolean; }
+        leaf-list static-mac-address { type string { pattern '[0-9a-f]{4}(\.[0-9a-f]{4}){2}'; } }
+        must "kind = 'bridge' or (neighbor and pw-id)";
+        must "kind = 'pseudowire' or not(neighbor or pw-id or neighbor-ipv4 or pw-class or backup)";
+        must "kind = 'bridge' or not(attachment-security or split-horizon or static-mac-address)";
         container attachment-security {
           presence "Explicit IOS XR bridge attachment security settings.";
           container mac-limit {
@@ -2162,6 +2395,51 @@ module opennv-rosetta {
             must "not(logging) or logging = 'true'";
           }
         }
+      }
+      list xr-pw-class {
+        key "name";
+        leaf name { type identifier; }
+        leaf encapsulation { type enumeration { enum mpls; } mandatory true; }
+        leaf protocol { type enumeration { enum ldp; } }
+      }
+      list vpls-vfi {
+        key "group bridge-domain";
+        leaf group { type identifier; }
+        leaf bridge-domain { type identifier; }
+        leaf name { type identifier; mandatory true; }
+        leaf shutdown { type boolean; }
+        list vpls-pw {
+          key "neighbor pw-id";
+          min-elements 1;
+          leaf neighbor { type string; }
+          leaf pw-id { type uint32 { range "1..4294967295"; } }
+          leaf pw-class { type identifier; }
+          leaf-list static-mac-address { type string { pattern '[0-9a-f]{4}(\.[0-9a-f]{4}){2}'; } }
+        }
+      }
+      list vpls-access-pw {
+        key "group bridge-domain neighbor pw-id";
+        leaf group { type identifier; }
+        leaf bridge-domain { type identifier; }
+        leaf neighbor { type string; }
+        leaf pw-id { type uint32 { range "1..4294967295"; } }
+        leaf pw-class { type identifier; }
+        leaf split-horizon { type boolean; }
+        leaf-list static-mac-address { type string { pattern '[0-9a-f]{4}(\.[0-9a-f]{4}){2}'; } }
+        uses pw-backup;
+      }
+      list xr-bridge-settings {
+        key "group bridge-domain";
+        leaf group { type identifier; }
+        leaf bridge-domain { type identifier; }
+        leaf routed-interface { type identifier; }
+        leaf flooding { type enumeration { enum disable; enum unknown-unicast-disable; } }
+        leaf mtu { type uint16 { range "46..65535"; } }
+        leaf shutdown { type boolean; must ". = 'true'"; }
+        leaf mac-learning-disabled { type boolean; must ". = 'true'"; }
+        leaf mac-aging-time { type uint16 { range "300..30000"; } }
+        leaf-list static-mac-drop { type string { pattern '[0-9a-f]{4}(\.[0-9a-f]{4}){2}'; } }
+        must "routed-interface or flooding or mtu or shutdown or mac-learning-disabled or mac-aging-time or static-mac-drop";
       }
     }
     container xr-storm {
@@ -2254,6 +2532,28 @@ module opennv-rosetta {
             leaf mpls-forwarding { type boolean; }
             leaf ldp-enabled { type boolean; }
             leaf transport-address { type string { length "1..64"; } }
+        }
+        list eos-pseudowire {
+          key name;
+          leaf name { type identifier; }
+          leaf neighbor { type ip-literal; }
+          leaf pseudowire-id { type uint32 { range "1..max"; } }
+          leaf mtu { type uint16 { range "1..max"; } }
+        }
+        list eos-patch {
+          key name;
+          leaf name { type identifier; }
+          leaf shutdown { type boolean; }
+          leaf pseudowire { type identifier; }
+          leaf pseudowire-connector { type identifier; }
+          list patch-connector {
+            key name;
+            min-elements 1;
+            max-elements 2;
+            leaf name { type identifier; }
+            leaf port { type identifier; mandatory true; }
+            leaf vlan { type uint16 { range "1..4094"; } }
+          }
         }
         list targeted-neighbor {
             key "address";
@@ -3933,7 +4233,6 @@ module opennv-rosetta {
           }
           leaf system-auth-control { type boolean; mandatory true; }
           leaf feature-enabled {
-            when "../profile = 'nxos'";
             type boolean;
             description "NX-OS feature dot1x prerequisite.";
           }
@@ -4248,6 +4547,25 @@ module opennv-rosetta {
         }
       }
     }
+    list sonic-macsec-profile {
+      key name;
+      description
+        "SONiC MACSEC_PROFILE metadata only. Template selects a fixed
+         non-secret marker set. No key material can be stored here.";
+      leaf name { type identifier; }
+      leaf template {
+        type enumeration { enum lab-template; enum hardware-example; }
+        mandatory true;
+      }
+      leaf fallback { type boolean; must ". = 'true' and ../template = 'lab-template'"; }
+      leaf priority { type uint8; }
+      leaf cipher-suite { type macsec-cipher; }
+      leaf policy { type enumeration { enum security; enum integrity_only; } }
+      leaf enable-replay-protect { type boolean; }
+      leaf replay-window { type uint32; must "../enable-replay-protect = 'true'"; }
+      leaf send-sci { type boolean; }
+      leaf rekey-period { type uint32; }
+    }
     container sonic-buffers {
       presence "Explicit community SONiC buffer and WRED CONFIG_DB rows.";
       leaf profile { type enumeration { enum sonic; } mandatory true; }
@@ -4470,7 +4788,7 @@ module opennv-rosetta {
           leaf xr-l2transport {
             type boolean;
             must ". = 'true'";
-            description "Physical IOS XR Layer 2 Ethernet port used for a local CFM endpoint.";
+            description "IOS XR full Ethernet port or bundle Layer 2 transport for an explicitly modeled service or CFM endpoint.";
           }
           container xr-efp {
             presence "IOS XR l2transport Ethernet flow point.";
@@ -4479,6 +4797,10 @@ module opennv-rosetta {
             leaf outer-end { type uint16 { range "1..4094"; } }
             leaf inner-id { type uint16 { range "1..4094"; } }
             leaf pop { type uint8 { range "1..2"; } description "Symmetric ingress tag removal."; }
+            leaf exact {
+              type boolean;
+              must ". = 'true' and ../match = 'dot1q' and not(../outer-end or ../inner-id)";
+            }
           }
           container dot1q {
             presence "Explicit layer-3 subinterface encapsulation.";
@@ -4496,6 +4818,50 @@ module opennv-rosetta {
             }
             leaf native { type boolean; }
             leaf xr-legacy { type boolean; description "Preserve explicit dot1q vlan spelling on XR."; }
+          }
+          container vyos-qinq {
+            when "../name and (starts-with(../name, 'eth') or starts-with(../name, 'lan'))";
+            presence "Explicit VyOS S-tag and C-tag Ethernet QinQ hierarchy.";
+            must "../name and not(../dot1q)";
+            description "VyOS Ethernet vif-s/vif-c parent and customer subinterfaces.";
+            leaf profile { type enumeration { enum vyos; } mandatory true; }
+            list service-vlan {
+              key "vlan-id";
+              leaf vlan-id { type uint16 { range "1..4094"; } }
+              container outer {
+                leaf outer-protocol { type enumeration { enum 802.1ad; enum 802.1q; } }
+                leaf description { type string { length "1..240"; } }
+                leaf mtu { type uint16 { range "68..9216"; } }
+                leaf vrf { type identifier; }
+                leaf-list address {
+                  type union {
+                    type prefix;
+                    type enumeration { enum dhcp; enum dhcpv6; }
+                  }
+                  ordered-by user;
+                  description "Literal interface address or documented DHCP client mode.";
+                }
+                leaf enabled { type boolean; must ". = 'false'"; }
+              }
+              list customer-vlan {
+                key "vlan-id";
+                leaf vlan-id { type uint16 { range "1..4094"; } }
+                container config {
+                  leaf description { type string { length "1..240"; } }
+                  leaf mtu { type uint16 { range "68..9216"; } }
+                  leaf vrf { type identifier; }
+                  leaf-list address {
+                    type union {
+                      type prefix;
+                      type enumeration { enum dhcp; enum dhcpv6; }
+                    }
+                    ordered-by user;
+                    description "Literal interface address or documented DHCP client mode.";
+                  }
+                  leaf enabled { type boolean; must ". = 'false'"; }
+                }
+              }
+            }
           }
           leaf cdp-enabled { type boolean; }
           leaf vyos-proxy-arp-pvlan {
@@ -4643,6 +5009,18 @@ module opennv-rosetta {
           leaf speed-mbps { type uint32 { range "1..1600000"; } }
           leaf fec { type enumeration { enum rs; enum fc; enum none; enum auto; } }
           leaf min-links { type uint16 { range "1..1024"; } }
+          container sonic-portchannel {
+            presence "Explicit SONiC PortChannel switchport mode and LACP key.";
+            leaf profile { type enumeration { enum sonic; } mandatory true; }
+            leaf mode { type enumeration { enum routed; enum access; enum trunk; } }
+            leaf lacp-key {
+              type union {
+                type enumeration { enum auto; }
+                type uint16 { range "1..65535"; }
+              }
+            }
+            must "mode or lacp-key";
+          }
           leaf aggregate-id {
             type identifier;
             must "not(../channel-group)";
@@ -4854,7 +5232,7 @@ module opennv-rosetta {
           }
           container iosxr-bundle {
             presence "IOS XR Bundle-Ether parent configuration.";
-            must "profile = 'iosxr' and starts-with(../name, 'Bundle-Ether') and (minimum-active-links or maximum-active-links or lacp-non-revertive)";
+            must "profile = 'iosxr' and starts-with(../name, 'Bundle-Ether') and (minimum-active-links or maximum-active-links or lacp-non-revertive or minimum-active-bandwidth or wait-while)";
             must "not(minimum-active-links and maximum-active-links) or minimum-active-links <= maximum-active-links";
             description
               "Explicit IOS XR Bundle-Ether active-link thresholds and LACP
@@ -4868,9 +5246,31 @@ module opennv-rosetta {
             leaf maximum-active-links { type uint8 { range "1..64"; } }
             leaf hot-standby { type boolean; must ". = 'true' and ../maximum-active-links"; }
             leaf lacp-non-revertive { type boolean; }
+            leaf minimum-active-bandwidth { type uint32 { range "1..80000000"; } }
+            leaf wait-while { type uint16 { range "0..2000"; } }
+          }
+          container iosxr-bundle-member {
+            presence "Explicit IOS XR physical Ethernet LACP member settings.";
+            leaf profile { type enumeration { enum iosxr; } mandatory true; }
+            leaf port-priority { type uint16 { range "1..65535"; } }
+            leaf lacp-period-short { type boolean; must ". = 'true'"; }
+            must "port-priority or lacp-period-short";
           }
           leaf access-vlan { type uint16 { range "1..4094"; } }
-          leaf mode { type enumeration { enum access; enum trunk; } }
+          leaf mode { type enumeration { enum access; enum trunk; enum dot1q-tunnel; } }
+          list vlan-mapping {
+            key "customer-vlan";
+            leaf customer-end { type uint16 { range "1..4094"; } }
+            leaf customer-vlan { type uint16 { range "1..4094"; } }
+            leaf service-vlan { type uint16 { range "1..4094"; } mandatory true; }
+          }
+          leaf eos-priority-tag-transmit {
+            type boolean;
+            must ". = 'true'";
+          }
+          leaf eos-dot1q-ethertype {
+            type string { pattern '0x[0-9a-f]{4}'; }
+          }
         }
       }
     }
@@ -5528,6 +5928,11 @@ module opennv-rosetta {
         uses static-path;
       }
       container bgp {
+        container eos-vpls {
+          presence "Explicit VPLS address family, including a header-only fragment.";
+          leaf profile { type enumeration { enum eos; } mandatory true; }
+          leaf-list active-peer { type ip-literal; }
+        }
         container evpn {
           presence "BGP EVPN family in the original CLI scope.";
           leaf profile { type enumeration { enum iosxe; enum nxos; enum iosxr; enum eos; } mandatory true; }

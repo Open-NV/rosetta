@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab.
 
-Of 208 feature families, **143** have primary examples, **92** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **143** have primary examples, **93** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -90,7 +90,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Ethernet WAN | C | [documented 437](#source-437) | [Path](../schema/search.md#match-iosxe_sdwan-ethernet-wan) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L962) | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |
 | Routed Ethernet | C | — | — | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L647) | No switchport, unnumbered, v4/v6, VRF, secondary address |
 | 802.1Q subinterfaces | C | [caveat 92](#source-92) | [Path](../schema/search.md#match-iosxe_sdwan-802-1q-subinterfaces) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L2603) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
-| QinQ and EVC | C | [documented 122](#source-122) | [Path](../schema/search.md#match-iosxe_sdwan-qinq-and-evc) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L486) | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
+| QinQ and EVC | C | [documented 122](#source-122) | [Path](../schema/search.md#match-iosxe_sdwan-qinq-and-evc) | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L486) | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
 | Port aggregation | C | [documented 137](#source-137) | [Path](../schema/search.md#match-iosxe_sdwan-port-aggregation) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L521) | Static bundle, min-links, fallback, member inheritance, hashing |
 | LACP | C | [documented 141](#source-141) | [Path](../schema/search.md#match-iosxe_sdwan-lacp) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L372) | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
 

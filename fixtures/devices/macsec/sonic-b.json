@@ -1,0 +1,20 @@
+{
+  "MACSEC_PROFILE": {
+    "LAB_CAMPUS": {
+      "priority": "96",
+      "cipher_suite": "GCM-AES-256",
+      "primary_cak": "${LAB_CAK_256_HEX}",
+      "primary_ckn": "${LAB_CKN_HEX}",
+      "policy": "security",
+      "send_sci": "true",
+      "enable_replay_protect": "true",
+      "replay_window": "64"
+    }
+  },
+  "PORT": {
+    "Ethernet12": {
+      "admin_status": "up",
+      "macsec": "LAB_CAMPUS"
+    }
+  }
+}

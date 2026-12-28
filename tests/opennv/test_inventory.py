@@ -33,10 +33,17 @@ def test_research_regression(platform, case):
         "sonic-net.github.io",
         "netbergtw.com",
         "developer.cisco.com",
+        "netascode.cisco.com",
         "anta.arista.com",
         "www.findbugzero.com",
     }
     assert not source.username and not source.password
+    if source.hostname == "netascode.cisco.com":
+        assert platform == "iosxr" and case["feature"] == "interfaces-loopback"
+        assert (
+            case["source"]
+            == "https://netascode.cisco.com/docs/data_models/iosxr/interface/loopback/"
+        )
     if source.hostname == "anta.arista.com":
         assert platform == "eos" and case["id"] == "eos-management-vrf-http-api"
         assert case["source"] == "https://anta.arista.com/v1.11.0/getting-started/"

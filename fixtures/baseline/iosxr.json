@@ -624,7 +624,21 @@
     "native_sha256": "f518522789e67334d065b35716134fc0707abac980d53da27de7a47c866ac0d5",
     "statements": 4,
     "syntax_sha256": "a0d202357693a50736c794aeeccd1b54a2fc2e016cdd6eb78d3988d66ae7b480",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "group": "LAB-SW",
+              "interface": "GigabitEthernet0/0/0/1.215",
+              "kind": "bridge",
+              "name": "LAB-215"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-bgp-add-paths-both": {
     "native_sha256": "0165b2d655e5d1f3e31415db1c96fa6b7aa5dbf6a0a3dc142ce7872f196b458a",
@@ -1430,11 +1444,252 @@
     "syntax_sha256": "a5b2a143da3feffbf95465cf13459f1adeaeb6c1f6170eaf3d3d8872311561fa",
     "typed": null
   },
+  "iosxr-bridge-all-flood-disable": {
+    "native_sha256": "727c6e35b340c18e4f35b61e3335092959e9d9dec76404cde32021256fd75897",
+    "statements": 8,
+    "syntax_sha256": "9f5474ee2dd87239e79012f03fc2aa0693e0631456bbf8e6779c019855e87ac9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/1.100",
+                "xr-efp": {
+                  "exact": true,
+                  "match": "dot1q",
+                  "outer-id": 100,
+                  "pop": 1
+                }
+              },
+              "name": "HundredGigE0/0/0/1.100"
+            }
+          ]
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "group": "CAMPUS",
+              "interface": "HundredGigE0/0/0/1.100",
+              "kind": "bridge",
+              "name": "LAB-FDB"
+            }
+          ],
+          "profile": "iosxr",
+          "xr-bridge-settings": [
+            {
+              "bridge-domain": "LAB-FDB",
+              "flooding": "disable",
+              "group": "CAMPUS"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-bridge-domain-mac-learning": {
     "native_sha256": "553eb071fc1a790a1d088f1fffe30aa756908023f2a6eb5bceadc3a0d28092be",
     "statements": 5,
     "syntax_sha256": "7b34ff5fef385b778f935cc2991a695505c3430e75e5ba95ff80847c43a74017",
     "typed": null
+  },
+  "iosxr-bridge-mac-learning-disable-aging": {
+    "native_sha256": "4cb638dbb73bb2457495210d4261ac5b61ca4f709560c8b75624f2d176e599d3",
+    "statements": 11,
+    "syntax_sha256": "d294aef3bf3592b1a0caa6169a606b416299af4167c54129a4682ae60a92e31b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/1.100",
+                "xr-efp": {
+                  "exact": true,
+                  "match": "dot1q",
+                  "outer-id": 100,
+                  "pop": 1
+                }
+              },
+              "name": "HundredGigE0/0/0/1.100"
+            }
+          ]
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "group": "CAMPUS",
+              "interface": "HundredGigE0/0/0/1.100",
+              "kind": "bridge",
+              "name": "LAB-FDB"
+            }
+          ],
+          "profile": "iosxr",
+          "xr-bridge-settings": [
+            {
+              "bridge-domain": "LAB-FDB",
+              "group": "CAMPUS",
+              "mac-aging-time": 500,
+              "mac-learning-disabled": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-bridge-static-fdb-attachment-and-drop": {
+    "native_sha256": "704ac5911de689bb98b7de9e1c67fdf84a3cf073739623d698fe3b4bf90e2abe",
+    "statements": 10,
+    "syntax_sha256": "95c447fded47a62e195704c15d2875daff848c717351ccbd203940192c298dc4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/1.100",
+                "xr-efp": {
+                  "exact": true,
+                  "match": "dot1q",
+                  "outer-id": 100,
+                  "pop": 1
+                }
+              },
+              "name": "HundredGigE0/0/0/1.100"
+            }
+          ]
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "group": "CAMPUS",
+              "interface": "HundredGigE0/0/0/1.100",
+              "kind": "bridge",
+              "name": "LAB-FDB",
+              "static-mac-address": [
+                "0200.0000.0001"
+              ]
+            }
+          ],
+          "profile": "iosxr",
+          "xr-bridge-settings": [
+            {
+              "bridge-domain": "LAB-FDB",
+              "group": "CAMPUS",
+              "static-mac-drop": [
+                "0200.0000.0002"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-bridge-static-fdb-pseudowire": {
+    "native_sha256": "3d50b6fd353a25c6b33419af38c1ca4a76435d3ed3324d3e351ac4c694b4f4af",
+    "statements": 12,
+    "syntax_sha256": "8df443558a729522b93916d9e6a4cf696221598803f314221dec3cffecd4f1d5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/1.100",
+                "xr-efp": {
+                  "exact": true,
+                  "match": "dot1q",
+                  "outer-id": 100,
+                  "pop": 1
+                }
+              },
+              "name": "HundredGigE0/0/0/1.100"
+            }
+          ]
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "group": "CAMPUS",
+              "interface": "HundredGigE0/0/0/1.100",
+              "kind": "bridge",
+              "name": "LAB-FDB"
+            }
+          ],
+          "profile": "iosxr",
+          "vpls-access-pw": [
+            {
+              "bridge-domain": "LAB-FDB",
+              "group": "CAMPUS",
+              "neighbor": "192.0.2.3",
+              "pw-id": 101,
+              "static-mac-address": [
+                "0200.0000.0004"
+              ]
+            }
+          ],
+          "vpls-vfi": [
+            {
+              "bridge-domain": "LAB-FDB",
+              "group": "CAMPUS",
+              "name": "LAB-VFI",
+              "vpls-pw": [
+                {
+                  "neighbor": "192.0.2.2",
+                  "pw-id": 100,
+                  "static-mac-address": [
+                    "0200.0000.0003"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-bridge-unknown-unicast-flood-disable": {
+    "native_sha256": "068f78ab7e86ec5e72096a7a2488859ac97ae069dc07eb2eb640e725cf17e655",
+    "statements": 8,
+    "syntax_sha256": "c1e5fec25910f298d739a09865db3a4a107a5469284b1fac8c07d694226306b1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/1.100",
+                "xr-efp": {
+                  "exact": true,
+                  "match": "dot1q",
+                  "outer-id": 100,
+                  "pop": 1
+                }
+              },
+              "name": "HundredGigE0/0/0/1.100"
+            }
+          ]
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "group": "CAMPUS",
+              "interface": "HundredGigE0/0/0/1.100",
+              "kind": "bridge",
+              "name": "LAB-FDB"
+            }
+          ],
+          "profile": "iosxr",
+          "xr-bridge-settings": [
+            {
+              "bridge-domain": "LAB-FDB",
+              "flooding": "unknown-unicast-disable",
+              "group": "CAMPUS"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-bundle-ether": {
     "native_sha256": "10fedf9863e8180f7fc323691d6cff93c34205e559136bce5341936910f9f064",
@@ -1473,6 +1728,106 @@
       }
     }
   },
+  "iosxr-bundle-lacp-member-priority-period": {
+    "native_sha256": "cf0aef870924c40d8e9b23938cd2f4006693ec9245d17038a2c5c31c1a929275",
+    "statements": 11,
+    "syntax_sha256": "3b69a806986734c3f37923cd7b6dc0d9bcbc15661bba9a9f6b8902f109050402",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "iosxr-bundle": {
+                  "hot-standby": true,
+                  "lacp-non-revertive": true,
+                  "maximum-active-links": 1,
+                  "profile": "iosxr"
+                },
+                "name": "Bundle-Ether28"
+              },
+              "name": "Bundle-Ether28"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 28,
+                  "mode": "active"
+                },
+                "iosxr-bundle-member": {
+                  "lacp-period-short": true,
+                  "port-priority": 10000,
+                  "profile": "iosxr"
+                },
+                "name": "TenGigE0/0/0/2"
+              },
+              "name": "TenGigE0/0/0/2"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 28,
+                  "mode": "active"
+                },
+                "iosxr-bundle-member": {
+                  "lacp-period-short": true,
+                  "port-priority": 20000,
+                  "profile": "iosxr"
+                },
+                "name": "TenGigE0/0/0/3"
+              },
+              "name": "TenGigE0/0/0/3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-bundle-lacp-minimum-bandwidth-wait": {
+    "native_sha256": "908132c55a27cf147f1a4fda89143f7b496cae7e07ab1b94338c4244dee2e32f",
+    "statements": 8,
+    "syntax_sha256": "6d260ae3601fe50904c43702c6e4a36ab4518cbbf49a2126cec374bd733146d2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "iosxr-bundle": {
+                  "minimum-active-bandwidth": 10000000,
+                  "minimum-active-links": 1,
+                  "profile": "iosxr",
+                  "wait-while": 1000
+                },
+                "name": "Bundle-Ether24"
+              },
+              "name": "Bundle-Ether24"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 24,
+                  "mode": "active"
+                },
+                "name": "TenGigE0/0/0/2"
+              },
+              "name": "TenGigE0/0/0/2"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 24,
+                  "mode": "passive"
+                },
+                "name": "TenGigE0/0/0/3"
+              },
+              "name": "TenGigE0/0/0/3"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-bundle-member": {
     "native_sha256": "5c9f1259beb30b3024bf120b053628fa4cae73fd34435b0ea051b713590993ad",
     "statements": 3,
@@ -1496,6 +1851,49 @@
               }
             ]
           }
+        }
+      }
+    }
+  },
+  "iosxr-bundle-static-default-mode": {
+    "native_sha256": "42751774a9a5695835bca5be76ddbb7e2f03debddfc4ef20bb050a24effa41a1",
+    "statements": 7,
+    "syntax_sha256": "54b5159e3ad58502bafc9d0c941e8389cbd734230f3bef0fe43d0dea272779d5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "description": "LAB-STATIC-LAG",
+                "name": "Bundle-Ether30"
+              },
+              "name": "Bundle-Ether30"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 30,
+                  "mode": "on"
+                },
+                "name": "TenGigE0/0/0/0"
+              },
+              "name": "TenGigE0/0/0/0"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 30,
+                  "mode": "on"
+                },
+                "name": "TenGigE0/0/0/1"
+              },
+              "name": "TenGigE0/0/0/1"
+            }
+          ]
         }
       }
     }
@@ -1530,7 +1928,204 @@
     "native_sha256": "c01acd5788441b9f0618e478843e869e71fb9ab1ba0f33384dd89d0a0372ee40",
     "statements": 7,
     "syntax_sha256": "ba6904bbfe9859502cd0e1d53d4c68221518f8c9c94a36e7d23f423e939d2483",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "BVI100"
+              },
+              "name": "BVI100"
+            }
+          ]
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "group": "LAB-BG",
+              "interface": "TenGigE0/0/0/2.100",
+              "kind": "bridge",
+              "name": "LAB-BD"
+            }
+          ],
+          "profile": "iosxr",
+          "xr-bridge-settings": [
+            {
+              "bridge-domain": "LAB-BD",
+              "group": "LAB-BG",
+              "routed-interface": "BVI100"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-bvi-irb-bundle-ether": {
+    "native_sha256": "ec2c85f0bacb0a2d7e640378de562fd9c5df6a6ec02270451c7fcdf6a35d156c",
+    "statements": 11,
+    "syntax_sha256": "6521e56b6bf881ff11463ba9bf7e12c5c85740accf62f41edbc344d79310c9f7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "iosxr-bundle": {
+                  "minimum-active-links": 1,
+                  "profile": "iosxr"
+                },
+                "name": "Bundle-Ether34",
+                "xr-l2transport": true
+              },
+              "name": "Bundle-Ether34"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 34,
+                  "mode": "active"
+                },
+                "name": "HundredGigE0/0/0/1"
+              },
+              "name": "HundredGigE0/0/0/1"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "BVI34"
+              },
+              "name": "BVI34"
+            }
+          ]
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "group": "CORE",
+              "interface": "Bundle-Ether34",
+              "kind": "bridge",
+              "name": "LAB-AGGREGATE"
+            }
+          ],
+          "profile": "iosxr",
+          "xr-bridge-settings": [
+            {
+              "bridge-domain": "LAB-AGGREGATE",
+              "group": "CORE",
+              "routed-interface": "BVI34"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-bvi-irb-exact-tag-secondary": {
+    "native_sha256": "564a3d0dfa3ac7bb301899ca4727a2359390f458fd8990ca08eafe8445e9d86b",
+    "statements": 12,
+    "syntax_sha256": "32a7a86cff3f3c25e229cc59572ce82f0b3d0d034bd43684e1cf2d968f01cfa7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/1.207",
+                "xr-efp": {
+                  "exact": true,
+                  "match": "dot1q",
+                  "outer-id": 100,
+                  "pop": 1
+                }
+              },
+              "name": "HundredGigE0/0/0/1.207"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24",
+                  "198.51.100.1/24",
+                  "2001:db8:100::1/64"
+                ],
+                "name": "BVI65"
+              },
+              "name": "BVI65"
+            }
+          ]
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "group": "CAMPUS",
+              "interface": "HundredGigE0/0/0/1.207",
+              "kind": "bridge",
+              "name": "LAB-TAGGED"
+            }
+          ],
+          "profile": "iosxr",
+          "xr-bridge-settings": [
+            {
+              "bridge-domain": "LAB-TAGGED",
+              "group": "CAMPUS",
+              "routed-interface": "BVI65"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-bvi-irb-full-port": {
+    "native_sha256": "0ecd9e8883178032b2c237aff62dfa7fcbd5d11a926d089b73541c647d686ed8",
+    "statements": 9,
+    "syntax_sha256": "95faa1bf2e666c770a289f07f1bb9f0f5b195895725c4253f831edfe38530270",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "LAB-ACCESS",
+                "name": "HundredGigE0/0/0/1",
+                "xr-l2transport": true
+              },
+              "name": "HundredGigE0/0/0/1"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "BVI42"
+              },
+              "name": "BVI42"
+            }
+          ]
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "group": "CAMPUS",
+              "interface": "HundredGigE0/0/0/1",
+              "kind": "bridge",
+              "name": "LAB-USERS"
+            }
+          ],
+          "profile": "iosxr",
+          "xr-bridge-settings": [
+            {
+              "bridge-domain": "LAB-USERS",
+              "group": "CAMPUS",
+              "routed-interface": "BVI42"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-cdp-interface-enable": {
     "native_sha256": "51de7a39522af050545fa9b4a27b4755e0387e05c0c6266ecda01abd3a0ffaad",
@@ -2447,7 +3042,31 @@
     "native_sha256": "c2ed75321b3c874e7b18b3611f7784230239f5db4230f7a472c45e9e9a651113",
     "statements": 5,
     "syntax_sha256": "18f3f91c8cff45b26cffa1756d09b4a63eb9f8e1905535ad1706afae652ba541",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-evpn": {
+          "bridge-association": [
+            {
+              "bridge-domain": "BD-300",
+              "evi": 300,
+              "group": "LAB-EVPN"
+            }
+          ],
+          "profile": "iosxr"
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "group": "LAB-EVPN",
+              "interface": "TenGigE0/0/0/5.300",
+              "kind": "bridge",
+              "name": "BD-300"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-evpn-bridge-domain-evi-complete-ac": {
     "native_sha256": "1e34419de2d9a029a030ec4c9b97c7fcf9b5fc208f5c9a3c85528dfb0a3717e8",
@@ -2682,7 +3301,40 @@
     "native_sha256": "741b8da3ad43e67e21583b472ccb7e87adc9fede72af06d8b72495118826b14b",
     "statements": 6,
     "syntax_sha256": "f6848e594c4a97f63d4e2bb66d887c7aa4dba67b9eb1d782bdb3882057c4a821",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "iosxr-bundle": {
+                  "hot-standby": true,
+                  "lacp-non-revertive": true,
+                  "maximum-active-links": 1,
+                  "profile": "iosxr"
+                },
+                "name": "Bundle-Ether10"
+              },
+              "name": "Bundle-Ether10"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 10,
+                  "mode": "active"
+                },
+                "iosxr-bundle-member": {
+                  "port-priority": 10000,
+                  "profile": "iosxr"
+                },
+                "name": "TenGigE0/0/0/6"
+              },
+              "name": "TenGigE0/0/0/6"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-evpn-multihoming-single-active": {
     "native_sha256": "716e3bf52dfbc0ea90b32a0974976073032ba932a9ba784a1ebd49f607efce7c",
@@ -3122,13 +3774,57 @@
     "native_sha256": "c726f42a8131da13e2831be1d0159e2493b4402a0a5f42badbe65372f4de7ae8",
     "statements": 7,
     "syntax_sha256": "5831523fb64dcdba36b6dbc5bb71286a58fd370e9dee3562c6e9e4e5389228ec",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "group": "LAB-BRIDGE",
+              "interface": "TenGigE0/0/0/3.220",
+              "kind": "bridge",
+              "name": "BD-220"
+            }
+          ],
+          "profile": "iosxr",
+          "vpls-vfi": [
+            {
+              "bridge-domain": "BD-220",
+              "group": "LAB-BRIDGE",
+              "name": "VFI-220",
+              "vpls-pw": [
+                {
+                  "neighbor": "192.0.2.2",
+                  "pw-class": "LAB-PW",
+                  "pw-id": 220
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-l2vpn-pseudowire-xconnect": {
     "native_sha256": "fa2eb70f708da937c355013242753f01ad4b5a1b7040db49bba42aec530e6bfa",
     "statements": 5,
     "syntax_sha256": "ea0a213e3c83284840a14f44c957b54e85667d38f7b458bb9bb1b91fc8cb5b9e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "group": "LAB-VPWS",
+              "interface": "TenGigE0/0/0/3.101",
+              "kind": "pseudowire",
+              "name": "CIRCUIT-101",
+              "neighbor": "192.0.2.2",
+              "pw-id": 101
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-l2vpn-vfi-split-horizon": {
     "native_sha256": "c114caae1cfd0d49be6ca4eed116886b478c236b7433c092e4f2815e0853eff4",
@@ -3140,7 +3836,27 @@
     "native_sha256": "bafbe577fbedb1710e85106fbd29e0189dd0d23b58ca880a5eb09ff7d184566b",
     "statements": 6,
     "syntax_sha256": "612c3cfb875440b03e7f5d075f8f97fac848a703f1217d932296f0ef6ff22214",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "backup": {
+                "neighbor": "192.0.2.3",
+                "pw-id": 102
+              },
+              "group": "LAB-REDUNDANT",
+              "interface": "TenGigE0/0/0/3.102",
+              "kind": "pseudowire",
+              "name": "CIRCUIT-102",
+              "neighbor": "192.0.2.2",
+              "pw-id": 102
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-l3vpn-bgp-vpnv4-neighbor-af": {
     "native_sha256": "16e51077fb53c4d8f5f7fecdd4be25e4c10cec4dcf1233a00c1f8b63d1238d8a",
@@ -3256,6 +3972,31 @@
       }
     }
   },
+  "iosxr-loopback-dual-stack-secondary": {
+    "native_sha256": "65fea446b3fc90f9494b911d07d1d3d315065328a29c74ee4056b021a6ff6f37",
+    "statements": 5,
+    "syntax_sha256": "6b62b916586ce634613fec3220fd854453a6dcc28e22a956674079be1742bd8c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.123/32",
+                  "198.51.100.123/32",
+                  "2001:db8::123/128"
+                ],
+                "description": "LAB-ROUTER-ID",
+                "name": "Loopback123"
+              },
+              "name": "Loopback123"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-loopback-interface": {
     "native_sha256": "641657f0297e0e08a6b14b082ace5a249b485828a289e46336a5f82a50364950",
     "statements": 3,
@@ -3278,6 +4019,77 @@
               }
             ]
           }
+        }
+      }
+    }
+  },
+  "iosxr-loopback-vrf-dual-stack": {
+    "native_sha256": "eb2f055f934f319aa6cd0758bbaf8361fe521a0da9fe7580f08fc681b74cdae0",
+    "statements": 15,
+    "syntax_sha256": "2489e29e563203db584287975c6674f46b0876bd4f62f376b5bcc69b572946fa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.77/32",
+                  "2001:db8::77/128"
+                ],
+                "name": "Loopback77",
+                "vrf": "LAB-ROUTING"
+              },
+              "name": "Loopback77"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4",
+                  "ipv6"
+                ],
+                "name": "LAB-ROUTING",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:77"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:77"
+                      ]
+                    },
+                    {
+                      "direction": "import",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:77"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:77"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "LAB-ROUTING"
+            }
+          ]
         }
       }
     }
@@ -5507,6 +6319,377 @@
     "syntax_sha256": "4a8ca315001f06780821fa7e4dbe30e898e8b72dd79c2d48fdfe3b4d3cfef989",
     "typed": null
   },
+  "iosxr-vpls-access-pw-redundancy": {
+    "native_sha256": "37cea3e78015bb37ccfb46ea744d9c6b88b1b019e70d35fa1a32aba1e202bc1c",
+    "statements": 11,
+    "syntax_sha256": "c606301969eaeedf9dd096f30b25df916253f47775dfe5e3523c785ed4347003",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigE0/0/0/3.514",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 514,
+                  "pop": 1
+                }
+              },
+              "name": "TenGigE0/0/0/3.514"
+            }
+          ]
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "group": "LAB-ACCESS",
+              "interface": "TenGigE0/0/0/3.514",
+              "kind": "bridge",
+              "name": "BD-514"
+            }
+          ],
+          "profile": "iosxr",
+          "vpls-access-pw": [
+            {
+              "backup": {
+                "neighbor": "192.0.2.57",
+                "pw-id": 514
+              },
+              "bridge-domain": "BD-514",
+              "group": "LAB-ACCESS",
+              "neighbor": "192.0.2.56",
+              "pw-id": 514
+            }
+          ],
+          "vpls-vfi": [
+            {
+              "bridge-domain": "BD-514",
+              "group": "LAB-ACCESS",
+              "name": "VFI-514",
+              "vpls-pw": [
+                {
+                  "neighbor": "192.0.2.58",
+                  "pw-id": 514
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-vpls-access-pw-split-horizon": {
+    "native_sha256": "a39c8c9b7b057a48f68c6bd21970cb4fcb3b0643d7c88de9a44465dfd9b1621c",
+    "statements": 12,
+    "syntax_sha256": "f1c6eedeaff923919c36a21823508fe0e24b6baae54668fb7d695a18fd5e7c4c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigE0/0/0/3.512",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 512,
+                  "pop": 1
+                }
+              },
+              "name": "TenGigE0/0/0/3.512"
+            }
+          ]
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "group": "LAB-VPLS",
+              "interface": "TenGigE0/0/0/3.512",
+              "kind": "bridge",
+              "name": "BD-512",
+              "split-horizon": true
+            }
+          ],
+          "profile": "iosxr",
+          "vpls-access-pw": [
+            {
+              "bridge-domain": "BD-512",
+              "group": "LAB-VPLS",
+              "neighbor": "192.0.2.53",
+              "pw-id": 512,
+              "split-horizon": true
+            }
+          ],
+          "vpls-vfi": [
+            {
+              "bridge-domain": "BD-512",
+              "group": "LAB-VPLS",
+              "name": "VFI-512",
+              "vpls-pw": [
+                {
+                  "neighbor": "192.0.2.54",
+                  "pw-id": 512
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-vpls-vfi-admin-shutdown": {
+    "native_sha256": "d2447edefced2a6a04166ea8f1feea0ba4158752e3f2b124a695370f7a80dddd",
+    "statements": 10,
+    "syntax_sha256": "41a73859cb919a94d4f1ed1d739c370e78a831b5a37dbb0d72bb7fab2e8fb34d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigE0/0/0/3.515",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 515,
+                  "pop": 1
+                }
+              },
+              "name": "TenGigE0/0/0/3.515"
+            }
+          ]
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "group": "LAB-MAINTENANCE",
+              "interface": "TenGigE0/0/0/3.515",
+              "kind": "bridge",
+              "name": "BD-515"
+            }
+          ],
+          "profile": "iosxr",
+          "vpls-vfi": [
+            {
+              "bridge-domain": "BD-515",
+              "group": "LAB-MAINTENANCE",
+              "name": "VFI-515",
+              "shutdown": true,
+              "vpls-pw": [
+                {
+                  "neighbor": "192.0.2.59",
+                  "pw-id": 515
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-vpls-vfi-core-pw-mesh": {
+    "native_sha256": "8d1688cdb06b5798f71758a12f6d8e2c88b992cda4d41643102bc77332fc7871",
+    "statements": 15,
+    "syntax_sha256": "16d12f3bd088aa9b6284e91a5d424b25897a65321c6f77d0a915161a39a9cbed",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigE0/0/0/3.511",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 511,
+                  "pop": 1
+                }
+              },
+              "name": "TenGigE0/0/0/3.511"
+            }
+          ]
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "group": "LAB-VPLS",
+              "interface": "TenGigE0/0/0/3.511",
+              "kind": "bridge",
+              "name": "BD-511"
+            }
+          ],
+          "profile": "iosxr",
+          "vpls-vfi": [
+            {
+              "bridge-domain": "BD-511",
+              "group": "LAB-VPLS",
+              "name": "VFI-511",
+              "vpls-pw": [
+                {
+                  "neighbor": "192.0.2.51",
+                  "pw-class": "LAB-VPLS-LDP",
+                  "pw-id": 511
+                },
+                {
+                  "neighbor": "192.0.2.52",
+                  "pw-class": "LAB-VPLS-LDP",
+                  "pw-id": 511
+                }
+              ]
+            }
+          ],
+          "xr-pw-class": [
+            {
+              "encapsulation": "mpls",
+              "name": "LAB-VPLS-LDP",
+              "protocol": "ldp"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-vpls-vfi-dual-attachment-split-horizon": {
+    "native_sha256": "b1bccbb65854db6f8f129c22fab2f93fdbd4acacd0ceae4f722b1b93912466e8",
+    "statements": 15,
+    "syntax_sha256": "263e2297df969431b0faca8ebde6851e558f4bbeb95c428996f9fcded6a2f7ef",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigE0/0/0/3.513",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 513,
+                  "pop": 1
+                }
+              },
+              "name": "TenGigE0/0/0/3.513"
+            },
+            {
+              "config": {
+                "name": "TenGigE0/0/0/4.513",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 513,
+                  "pop": 1
+                }
+              },
+              "name": "TenGigE0/0/0/4.513"
+            }
+          ]
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "group": "LAB-EDGE",
+              "interface": "TenGigE0/0/0/3.513",
+              "kind": "bridge",
+              "name": "BD-513",
+              "split-horizon": true
+            },
+            {
+              "group": "LAB-EDGE",
+              "interface": "TenGigE0/0/0/4.513",
+              "kind": "bridge",
+              "name": "BD-513",
+              "split-horizon": true
+            }
+          ],
+          "profile": "iosxr",
+          "vpls-vfi": [
+            {
+              "bridge-domain": "BD-513",
+              "group": "LAB-EDGE",
+              "name": "VFI-513",
+              "vpls-pw": [
+                {
+                  "neighbor": "192.0.2.55",
+                  "pw-id": 513
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-vpls-vfi-multiple-bridge-domains": {
+    "native_sha256": "9e497eab7cc0c4a90f740a61398e94f8df2e00b3cea58064d8d18966a142cf19",
+    "statements": 16,
+    "syntax_sha256": "2269cedab33187f7866f677f93ec7bab6a0cb3823e364ce6a79487ee234a859f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigE0/0/0/3.516",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 516,
+                  "pop": 1
+                }
+              },
+              "name": "TenGigE0/0/0/3.516"
+            },
+            {
+              "config": {
+                "name": "TenGigE0/0/0/3.517",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 517,
+                  "pop": 1
+                }
+              },
+              "name": "TenGigE0/0/0/3.517"
+            }
+          ]
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "group": "LAB-CUSTOMERS",
+              "interface": "TenGigE0/0/0/3.516",
+              "kind": "bridge",
+              "name": "BD-516"
+            },
+            {
+              "group": "LAB-CUSTOMERS",
+              "interface": "TenGigE0/0/0/3.517",
+              "kind": "bridge",
+              "name": "BD-517"
+            }
+          ],
+          "profile": "iosxr",
+          "vpls-vfi": [
+            {
+              "bridge-domain": "BD-516",
+              "group": "LAB-CUSTOMERS",
+              "name": "VFI-516",
+              "vpls-pw": [
+                {
+                  "neighbor": "192.0.2.60",
+                  "pw-id": 516
+                }
+              ]
+            },
+            {
+              "bridge-domain": "BD-517",
+              "group": "LAB-CUSTOMERS",
+              "name": "VFI-517",
+              "vpls-pw": [
+                {
+                  "neighbor": "192.0.2.60",
+                  "pw-id": 517
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-vpn-multicast-mdt-data": {
     "native_sha256": "9fef2f17908c03f0857bc008821159ea6a1d9bc3ab85ab7ed87f264e2678c34a",
     "statements": 6,
@@ -5886,6 +7069,151 @@
               }
             ]
           }
+        }
+      }
+    }
+  },
+  "iosxr-vpws-efp-mpls-pw-class": {
+    "native_sha256": "d6694f32426651c3ab755097713dfb70eade9026b5ecfa30e666194553eae6a6",
+    "statements": 12,
+    "syntax_sha256": "6a05f3b8952eae5fea25a8a31aff9dbe46b472cd200cc2d5e261741377ae86fd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigE0/0/0/2.411",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 411,
+                  "pop": 1
+                }
+              },
+              "name": "TenGigE0/0/0/2.411"
+            }
+          ]
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "group": "LAB-VPWS",
+              "interface": "TenGigE0/0/0/2.411",
+              "kind": "pseudowire",
+              "name": "VC-411",
+              "neighbor": "192.0.2.41",
+              "neighbor-ipv4": true,
+              "pw-class": "LAB-LDP",
+              "pw-id": 411
+            }
+          ],
+          "profile": "iosxr",
+          "xr-pw-class": [
+            {
+              "encapsulation": "mpls",
+              "name": "LAB-LDP",
+              "protocol": "ldp"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-vpws-qinq-redundant-pw-distinct-id": {
+    "native_sha256": "0272e68669784f514676ffb980f1b19232f3c3e269fd57699bdd2c70fca89e49",
+    "statements": 9,
+    "syntax_sha256": "4ee287dc812b2442b60df3a7d7709d33120cde135fa9557fff9724fba0066a3e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigE0/0/0/2.412",
+                "xr-efp": {
+                  "inner-id": 123,
+                  "match": "dot1q",
+                  "outer-id": 412,
+                  "pop": 2
+                }
+              },
+              "name": "TenGigE0/0/0/2.412"
+            }
+          ]
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "backup": {
+                "neighbor": "192.0.2.43",
+                "pw-id": 413
+              },
+              "group": "LAB-RESILIENT",
+              "interface": "TenGigE0/0/0/2.412",
+              "kind": "pseudowire",
+              "name": "VC-412",
+              "neighbor": "192.0.2.42",
+              "neighbor-ipv4": true,
+              "pw-id": 412
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-vpws-two-p2p-one-group": {
+    "native_sha256": "ccefef13b732d4991f0294238530c26bf8d8a70e3f29b783b34f263a9c80116e",
+    "statements": 14,
+    "syntax_sha256": "712084dd2b86a5cbdb0ddb4568892f462b3d92577f2989480713e8a5367b8df9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigE0/0/0/2.414",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 414,
+                  "pop": 1
+                }
+              },
+              "name": "TenGigE0/0/0/2.414"
+            },
+            {
+              "config": {
+                "name": "TenGigE0/0/0/2.415",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 415,
+                  "pop": 1
+                }
+              },
+              "name": "TenGigE0/0/0/2.415"
+            }
+          ]
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "group": "LAB-PAIR",
+              "interface": "TenGigE0/0/0/2.414",
+              "kind": "pseudowire",
+              "name": "VC-414",
+              "neighbor": "192.0.2.44",
+              "pw-id": 414
+            },
+            {
+              "group": "LAB-PAIR",
+              "interface": "TenGigE0/0/0/2.415",
+              "kind": "pseudowire",
+              "name": "VC-415",
+              "neighbor": "192.0.2.44",
+              "pw-id": 415
+            }
+          ],
+          "profile": "iosxr"
         }
       }
     }

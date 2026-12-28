@@ -1,0 +1,7 @@
+# SONiC MCLAG peer configuration
+
+`sonic-switching` models the MCLAG domain and member tables, while `interfaces` models the PortChannel and physical aggregate members. PortChannel configuration includes the documented switchport mode (`routed`, `access` or `trunk`), administrative state, minimum links, and LACP key (`auto` or 1–65535). Physical memberships are represented by each Ethernet interface's `aggregate-id`.
+
+Reference validation checks that the peer-link and MCLAG member PortChannels are declared, every member refers to the configured domain, and an MCLAG member PortChannel has at least one declared physical member. The paired examples use reciprocal `source_ip` and `peer_ip` values, the same domain and PortChannel IDs, and illustrative Ethernet port identities. A single-device model cannot prove peer symmetry, link state, LACP negotiation, MCLAG formation, dual-active protection, ASIC support or forwarding. Review issue `sonic-mclag-peer-and-dual-active-review-required` remains present for device review.
+
+The domain and interface field shapes follow the pinned [SONiC MCLAG YANG](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang). PortChannel mode and LACP key follow [SONiC PortChannel YANG](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-portchannel.yang).

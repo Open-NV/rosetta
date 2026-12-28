@@ -1,0 +1,6 @@
+set interfaces ethernet eth0 vif-s 301 description LAB-QINQ
+set interfaces ethernet eth0 vif-s 301 vif-c 110 description LAB-CUSTOMER
+set interfaces ethernet eth0 vif-s 301 vif-c 110 address 192.0.2.1/24
+set interfaces ethernet eth0 vif-s 301 vif-c 110 address 2001:db8:1::1/64
+set interfaces ethernet eth1 address 198.51.100.1/24
+set interfaces ethernet eth1 address 2001:db8:2::1/64

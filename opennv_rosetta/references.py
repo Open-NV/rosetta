@@ -131,17 +131,33 @@ def check_references(
         ref("sonic-stp-port", index, port["interface"] in interface_names)
     switching = device.get("sonic-switching", {})
     mclag_domains = {row["domain-id"] for row in switching.get("mclag-domain", [])}
+    member_links = {
+        row["config"]["aggregate-id"] for row in interfaces if "aggregate-id" in row["config"]
+    }
     for index, domain in enumerate(switching.get("mclag-domain", []), start=1):
         ref("sonic-mclag-peer-link", index, domain["peer-link"] in interface_names)
+        if domain["peer-link"].startswith("PortChannel"):
+            ref("sonic-mclag-peer-member-links", index, domain["peer-link"] in member_links)
     for index, member in enumerate(switching.get("mclag-member", []), start=1):
         ref("sonic-mclag-domain", index, member["domain-id"] in mclag_domains)
         ref("sonic-mclag-portchannel", index, member["interface"] in interface_names)
+        ref("sonic-mclag-member-links", index, member["interface"] in member_links)
     fg = device.get("sonic-fg-ecmp", {})
     for index, member in enumerate(fg.get("next-hop-member", []), start=1):
         ref(
             "sonic-fg-ecmp-link", index, not member.get("link") or member["link"] in interface_names
         )
     vlan_ids = {row["vlan-id"] for row in device.get("vlans", {}).get("vlan", [])}
+    for index, port in enumerate(device.get("interfaces", {}).get("interface", []), 1):
+        cfg = port["config"]
+        if cfg.get("mode") == "dot1q-tunnel" and "access-vlan" in cfg:
+            ref("qinq-access-service-vlan", index, cfg["access-vlan"] in vlan_ids)
+        if cfg.get("vlan-mapping"):
+            ref(
+                "qinq-mapped-service-vlan",
+                index,
+                all(item["service-vlan"] in vlan_ids for item in cfg["vlan-mapping"]),
+            )
     for index, interface in enumerate(interfaces, start=1):
         if "sonic-ra" in interface["config"] and interface["name"].startswith("Vlan"):
             ref("sonic-ra-vlan", index, int(interface["name"][4:]) in vlan_ids)
@@ -208,6 +224,31 @@ def check_references(
     agent = sampling.get("agent-interface") or sampling.get("sonic-global", {}).get("agent-id")
     if agent:
         ref("sflow-agent-interface", 1, agent in interface_names)
+    from . import eos_carrier
+
+    eos_carrier.references(device, ref)
+    circuits = device.get("cisco-l2vpn", {})
+    service_instances = {
+        (r["interface"].casefold(), r["id"])
+        for r in device.get("ethernet-services", {}).get("service-instance", [])
+    }
+    for index, domain in enumerate(circuits.get("bridge-attachment", []), 1):
+        ref(
+            "cisco-vpls-service-instance",
+            index,
+            all(
+                (member["interface"].casefold(), member["service-instance"]) in service_instances
+                for member in domain.get("members", [])
+            ),
+        )
+    subinterfaces = {
+        row["name"]
+        for row in device.get("interfaces", {}).get("interface", [])
+        if "dot1q" in row["config"]
+    }
+    for index, connection in enumerate(circuits.get("xconnect", []), 1):
+        if "." in connection["interface"]:
+            ref("cisco-xconnect-encapsulation", index, connection["interface"] in subinterfaces)
     labels = device.get("mpls", {})
     for index, link in enumerate(labels.get("interface", []), start=1):
         ref("mpls-interface", index, link["name"] in interface_names)
@@ -502,6 +543,124 @@ def check_references(
             ref(
                 "mirror-destination-interface", index, dst["interface"].casefold() in cli_interfaces
             )
+    if nexus_l2vpn := device.get("nxos-l2vpn"):
+        xconnects = nexus_l2vpn.get("nx-l2vpn-xconnect", [])
+        vfis = nexus_l2vpn.get("nx-l2vpn-vfi", [])
+        vlan_bindings = nexus_l2vpn.get("nx-vpls-vlan", [])
+        bridge_bindings = nexus_l2vpn.get("nx-vpls-bridge-domain", [])
+        efps = {
+            (row["interface"], row["service-instance"])
+            for row in nexus_l2vpn.get("nx-l2vpn-efp", [])
+        }
+        pws = {row["id"] for row in nexus_l2vpn.get("nx-l2vpn-pw", [])}
+        vfi_names = {row["name"] for row in vfis}
+        bound_vfis = {row["vfi"] for row in vlan_bindings + bridge_bindings}
+        mpls = device.get("mpls", {})
+        ref(
+            "nx-l2vpn-mpls-feature-set",
+            1,
+            mpls.get("profile") == "nxos" and mpls.get("nxos-feature-set-enabled") is True,
+        )
+        if xconnects or pws or vfis or vlan_bindings or bridge_bindings:
+            ref("nx-l2vpn-feature", 1, nexus_l2vpn.get("l2vpn-enabled") is True)
+        if pws or vfis or any("inline-pw" in row for row in xconnects):
+            ref(
+                "nx-l2vpn-mpls-ldp",
+                1,
+                mpls.get("profile") == "nxos" and mpls.get("ldp-enabled") is True,
+            )
+        if (
+            efps
+            or bridge_bindings
+            or vlan_bindings
+            or any("service-instance" in row.get("attachment", {}) for row in xconnects)
+        ):
+            ref("nx-l2vpn-evc-feature", 1, "evc-command" in nexus_l2vpn)
+        for index, row in enumerate(xconnects, 1):
+            attachment = row.get("attachment")
+            ref("nx-l2vpn-xconnect-attachment", index, attachment is not None)
+            ref(
+                "nx-l2vpn-xconnect-pseudowire",
+                index,
+                row.get("pw-id") in pws or "inline-pw" in row,
+            )
+            if attachment:
+                interface = attachment["interface"]
+                ref("nx-l2vpn-attachment-interface", index, interface.casefold() in cli_interfaces)
+                if "." not in interface and "service-instance" in attachment:
+                    key = (interface, attachment["service-instance"])
+                    ref("nx-l2vpn-attachment-efp", index, key in efps)
+        for index, row in enumerate(vfis, 1):
+            ref("nx-vpls-vfi-access-binding", index, row["name"] in bound_vfis)
+            for pw_id in row.get("pw-id", []):
+                ref("nx-vpls-vfi-pseudowire", index, pw_id in pws)
+        for index, row in enumerate(vlan_bindings, 1):
+            ref("nx-vpls-vlan", index, row["vlan-id"] in vlan_ids)
+            ref("nx-vpls-vlan-vfi", index, row["vfi"] in vfi_names)
+        for index, row in enumerate(bridge_bindings, 1):
+            ref("nx-vpls-bridge-vfi", index, row["vfi"] in vfi_names)
+            ref("nx-vpls-bridge-reservation", index, "bridge-domain-range" in nexus_l2vpn)
+            members = row.get("nx-vpls-bridge-member", [])
+            ref("nx-vpls-bridge-attachment", index, bool(members))
+            for member in members:
+                key = (member["interface"], member["service-instance"])
+                ref(
+                    "nx-vpls-bridge-attachment-interface",
+                    index,
+                    member["interface"].casefold() in cli_interfaces,
+                )
+                ref("nx-vpls-bridge-attachment-efp", index, key in efps)
+    xr_services = device.get("xr-services", {})
+    pw_classes = {row["name"] for row in xr_services.get("xr-pw-class", [])}
+    for index, row in enumerate(xr_services.get("ethernet-service", []), 1):
+        ref("xr-l2vpn-attachment-interface", index, row["interface"] in interface_names)
+        if "pw-class" in row:
+            ref("xr-l2vpn-pw-class", index, row["pw-class"] in pw_classes)
+    for index, row in enumerate(xr_services.get("vpls-access-pw", []), 1):
+        if "pw-class" in row:
+            ref("xr-vpls-access-pw-class", index, row["pw-class"] in pw_classes)
+    for index, row in enumerate(xr_services.get("vpls-vfi", []), 1):
+        for peer in row["vpls-pw"]:
+            if "pw-class" in peer:
+                ref("xr-vpls-vfi-pw-class", index, peer["pw-class"] in pw_classes)
+    from . import xr_bundle
+
+    for index, entry in enumerate(interfaces, 1):
+        name, cfg = entry["name"], entry["config"]
+        if group := cfg.get("channel-group"):
+            if xr_bundle.is_member(name):
+                ref("xr-bundle-parent", index, f"Bundle-Ether{group['id']}" in interface_names)
+        if "iosxr-bundle-member" in cfg:
+            ref("xr-bundle-lacp-membership", index, "channel-group" in cfg)
+        if name.startswith("Bundle-Ether") and "." in name:
+            ref("xr-bundle-subinterface-parent", index, name.split(".")[0] in interface_names)
+    xr_interfaces = {row["name"]: row["config"] for row in interfaces}
+    xr_domains = {
+        (row["group"], row["name"])
+        for row in xr_services.get("ethernet-service", [])
+        if row["kind"] == "bridge"
+    }
+    xr_domains.update(
+        (row["group"], row["bridge-domain"])
+        for collection in ("vpls-access-pw", "vpls-vfi")
+        for row in xr_services.get(collection, [])
+    )
+    for group in device.get("xr-storm", {}).get("bridge-group", []):
+        xr_domains.update(
+            (group["name"], row["name"])
+            for row in group["bridge-domain"]
+            if row.get("attachment-circuit")
+        )
+    for index, row in enumerate(xr_services.get("xr-bridge-settings", []), 1):
+        if name := row.get("routed-interface"):
+            ref("xr-irb-routed-interface", index, name in xr_interfaces)
+            if name in xr_interfaces:
+                ref("xr-irb-bvi-address", index, bool(xr_interfaces[name].get("address")))
+            ref(
+                "xr-irb-bridge-attachment",
+                index,
+                (row["group"], row["bridge-domain"]) in xr_domains,
+            )
     xr = device.get("xr-evpn", {})
     evis = {item["id"] for item in xr.get("evi", [])}
     for index, row in enumerate(xr.get("bridge-association", []), 1):
@@ -555,6 +714,7 @@ def check_references(
     ):
         ref("nvgre-vlan", index, mapping["vlan-id"] in vlans)
     policies = {r["name"] for r in device.get("macsec", {}).get("policy", [])}
+    policies.update(r["name"] for r in device.get("sonic-macsec-profile", []))
     for index, interface in enumerate(interfaces, start=1):
         config = interface["config"]
         if group := config.get("ethernet", {}).get("tracking-group"):
@@ -579,6 +739,13 @@ def check_references(
             )
         if "vrf" in config:
             ref("interface-vrf", index, config["vrf"] in vrfs)
+        if qinq := config.get("vyos-qinq"):
+            for service in qinq.get("service-vlan", []):
+                if "vrf" in service.get("outer", {}):
+                    ref("vyos-qinq-outer-vrf", index, service["outer"]["vrf"] in vrfs)
+                for child in service.get("customer-vlan", []):
+                    if "vrf" in child.get("config", {}):
+                        ref("vyos-qinq-customer-vrf", index, child["config"]["vrf"] in vrfs)
         for access_group in config.get("access-group", []):
             ref(
                 "interface-acl",

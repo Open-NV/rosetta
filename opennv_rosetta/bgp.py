@@ -191,6 +191,11 @@ def validate_bgp(bgp):
     bgp_controls.validate(bgp)
     bgp_paths.validate(bgp)
     evpn.validate(bgp)
+    if "eos-vpls" in bgp:
+        from .eos_carrier import peer as service_peer
+
+        for address in bgp["eos-vpls"].get("active-peer", []):
+            service_peer(address)
     local_as = bgp.get("config", {}).get("local-as")
     profiles = set()
     for peer in bgp.get("neighbor", []):

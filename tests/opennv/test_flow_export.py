@@ -124,7 +124,7 @@ set system flow-accounting netflow version 9
         ("iosxe", IOSXE, {"GigabitEthernet0/0"}),
         ("iosxe_sdwan", SDWAN, set()),
         ("nxos", NXOS, {"Ethernet1/32"}),
-        ("iosxr", XR, {"HundredGigE 0/0/0/18"}),
+        ("iosxr", XR, {"HundredGigE0/0/0/18"}),
         ("eos", EOS, {"Ethernet1"}),
         ("vyos", VYOS, {"eth1"}),
     ],
@@ -144,6 +144,16 @@ def test_profile_examples_parse_and_render(profile, native, bound):
     for name in bound:
         if profile != "vyos":
             assert interface_lines(profile, name, data)
+
+
+def test_xr_flow_binding_lookup_accepts_both_interface_spellings():
+    compact = "HundredGigE0/0/0/18"
+    spaced = "HundredGigE 0/0/0/18"
+    data = project("iosxr", XR)
+    assert project("iosxr", XR.replace(spaced, compact)) == data
+    assert interface_lines("iosxr", spaced, data) == interface_lines("iosxr", compact, data)
+    assert interface_lines("iosxr", compact, data)
+    assert not interface_lines("iosxr", "HundredGigE0/0/0/19", data)
 
 
 def test_xr_prepare_separates_netflow_from_sflow():

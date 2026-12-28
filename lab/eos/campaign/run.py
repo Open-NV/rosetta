@@ -352,6 +352,12 @@ MODES = {
     "pim-v4": r"\(config-router-pim-sparse-ipv4\)#",
     "msdp": r"\(config-router-msdp\)#",
     "msdp-peer": r"\(config-router-msdp-peer-192\.0\.2\.20\)#",
+    "pw-mode": r"\(config-mpls-ldp-pw\)#",
+    "pw-lab": r"\(config-mpls-ldp-pw-LABPW\)#",
+    "patch-wire": r"\(config-patch-LABPATCH-pw-LABPW\)#",
+    "vpls-af": r"\(config-router-bgp-af-vpls\)#",
+    "patch-panel": r"\(config-patch\)#",
+    "patch-lab": r"\(config-patch-LABPATCH\)#",
     "mpls-ldp": r"\(config-mpls-ldp\)#",
     "global": r"\(config\)#",
     "interface": r"\(config-if-[^)]*\)#",
@@ -536,6 +542,16 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = SWITCH_CASE_SET_PATH.with_name("pvlan-v1.json")
     elif case_set_id == "eos-servers-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("servers-v1.json")
+    elif case_set_id == "eos-carrier-v4":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("carrier-v4.json")
+    elif case_set_id == "eos-carrier-v3":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("carrier-v3.json")
+    elif case_set_id == "eos-carrier-v2":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("carrier-v2.json")
+    elif case_set_id == "eos-qinq-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("qinq-v1.json")
+    elif case_set_id == "eos-carrier-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("carrier-v1.json")
     elif case_set_id == "eos-dhcpv6-server-v2":
         manifest_path = DHCPV6_CASE_SET_PATH.with_name("dhcpv6-v2.json")
     elif case_set_id == "eos-dhcpv6-server-v1":
@@ -827,6 +843,8 @@ class CampaignCli:
                         if family == "global_config":
                             raise StepError("cli_rejected", reason, family, has_target)
                         raise StepError("unexpected_prompt", None, family, has_target)
+                    if mode in {"patch-lab", "fabric-af"}:
+                        raise StepError("unexpected_prompt", reason)
                     raise StepError("unexpected_prompt")
                 if reason == "unavailable_command" and attempt < retries:
                     wait = min(retry_delay, max(0, self.deadline - time.monotonic()))
@@ -933,6 +951,7 @@ def run_campaign(
             "eos-pvlan-v1",
             "eos-servers-v1",
             "eos-dhcpv6-server-v1",
+            "eos-carrier-v1",
             "eos-dhcpv6-server-v2",
             "eos-fabric-v1",
             "eos-fabric-canonical-v1",

@@ -37,6 +37,7 @@ from . import (
     nat44,
     neighbor_discovery,
     netconf,
+    nxos_l2vpn,
     ospf,
     ospfv3,
     pbr,
@@ -49,6 +50,7 @@ from . import (
     sonic,
     sonic_buffers,
     sonic_frr,
+    sonic_macsec,
     sonic_mirror,
     sonic_qos,
     sonic_routes,
@@ -64,6 +66,7 @@ from . import (
     vyos_bonding,
     vyos_bridge,
     vyos_macsec,
+    vyos_qinq,
     xr_bundle,
     xr_gateway,
     xr_services,
@@ -302,7 +305,25 @@ def _cli(
         lines.extend(bfd_interfaces.pop(row["name"], []))
         lines.extend(isis_links.pop(row["name"], []))
         if "mode" in cfg:
+            if cfg["mode"] == "dot1q-tunnel" and os not in {"ios", "iosxe", "nxos", "eos"}:
+                raise ConfigError("No dot1q tunnel switchport mapping for this target")
             lines.append(" switchport mode " + cfg["mode"])
+        if "vlan-mapping" in cfg:
+            if os != "nxos":
+                raise ConfigError("Selective QinQ mapping requires NX-OS")
+            for mapping in cfg["vlan-mapping"]:
+                suffix = f"-{mapping['customer-end']}" if "customer-end" in mapping else ""
+                lines.append(
+                    f" switchport vlan mapping {mapping['customer-vlan']}{suffix} dot1q-tunnel {mapping['service-vlan']}"
+                )
+        if "eos-priority-tag-transmit" in cfg:
+            if os != "eos" or cfg.get("mode") != "dot1q-tunnel":
+                raise ConfigError("EOS priority tagging requires a dot1q tunnel port")
+            lines.append(" switchport dot1q priority tag transmit")
+        if "eos-dot1q-ethertype" in cfg:
+            if os != "eos":
+                raise ConfigError("EOS dot1q ethertype requires the EOS profile")
+            lines.append(" switchport dot1q ethertype " + cfg["eos-dot1q-ethertype"])
         if "access-vlan" in cfg:
             lines.append(f" switchport access vlan {cfg['access-vlan']}")
         if {"trunk-allowed", "native-vlan", "edge-port"}.intersection(
@@ -474,6 +495,12 @@ def _cli(
         lines.extend(" " + cmd for cmd in embedded_bgp)
         if os in evpn.FLAT:
             lines.extend(evpn.global_lines(os, fabric))
+        if "eos-vpls" in bgp:
+            lines.append(" address-family vpls")
+            lines.extend(
+                "  neighbor " + address + " activate"
+                for address in bgp["eos-vpls"].get("active-peer", [])
+            )
         lines.extend(render_families(os, bgp))
         lines.extend(render_vrf_families(os, bgp))
         if cfg.get("ios-ipv4-mdt"):
@@ -551,6 +578,8 @@ def _vyos(system, interfaces, vlans, routing):
             lines.append(base + " disable")
         if cfg.get("enabled") is True:
             raise ConfigError("Explicit VyOS enable requires a delete operation")
+        if "vyos-qinq" in cfg:
+            lines.extend(vyos_qinq.render(name, cfg["vyos-qinq"]))
     if "bfd" in routing:
         lines.extend(bfd.render("vyos", routing["bfd"]))
     lines.extend(ospf.settings("vyos", routing.get("ospfv2-process", [])))
@@ -618,9 +647,12 @@ def _sonic(
     qos,
     buffers,
     services,
+    macsec_profiles,
     mirroring,
 ):
     result = sonic_qos.render(qos)
+    if macsec_profiles:
+        result["MACSEC_PROFILE"] = sonic_macsec.render(macsec_profiles)
     result.update(sonic_buffers.render(buffers) if buffers else {})
     if "ethernet" in system:
         result["SWITCH_FAST_LINKUP"] = {
@@ -804,7 +836,13 @@ def translate(platform, candidate):
     if platform not in PLATFORMS:
         raise ConfigError("Unknown platform")
     device = validate(candidate)[ROOT]
+    if platform != "vyos" and any(
+        "vyos-qinq" in row["config"] for row in device.get("interfaces", {}).get("interface", [])
+    ):
+        raise ConfigError("VyOS QinQ interface hierarchy requires the VyOS profile")
     bgp = device.get("routing", {}).get("bgp", {})
+    if "eos-vpls" in bgp and platform != "eos":
+        raise ConfigError("BGP VPLS address family requires an EOS target")
     if "iosxr-graceful-restart" in bgp.get("config", {}) and platform != "iosxr":
         raise ConfigError("BGP graceful restart requires an IOS XR target")
     if bgp.get("evpn", {}).get("profile", platform) != platform or any(
@@ -888,6 +926,10 @@ def translate(platform, candidate):
         raise ConfigError("QoS maps require the SONiC renderer")
     if "sonic-buffers" in device and platform != "sonic":
         raise ConfigError("SONiC buffer configuration requires the SONiC renderer")
+    if platform != "sonic" and any("sonic-portchannel" in row["config"] for row in args[1]):
+        raise ConfigError("Explicit SONiC aggregation properties need the SONiC renderer")
+    if "sonic-macsec-profile" in device and platform != "sonic":
+        raise ConfigError("Redacted MACSEC_PROFILE templates require the SONiC renderer")
     if "sonic-mirroring" in device and platform != "sonic":
         raise ConfigError("Mirror sessions require the SONiC renderer")
     if "sd-wan" in device and platform != "iosxe_sdwan":
@@ -936,6 +978,7 @@ def translate(platform, candidate):
             device.get("sonic-qos", {}),
             device.get("sonic-buffers", {}),
             device.get("sonic-services", {}),
+            device.get("sonic-macsec-profile", []),
             device.get("sonic-mirroring", {}),
         )
     elif platform == "vyos":
@@ -1032,6 +1075,8 @@ def translate(platform, candidate):
             result += dhcpv6_native
 
     result = profiles.render(platform, device, voice_cli + result)
+    if platform == "nxos" and (service := device.get("nxos-l2vpn")):
+        result = nxos_l2vpn.preserve_efp_interface_spelling(result, service, args[1])
     if chassis := device.get("eos-chassis"):
         result += eos_chassis.render(platform, chassis)
     if fdb := device.get("static-fdb"):

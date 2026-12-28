@@ -1,0 +1,85 @@
+{
+  "case_set_id": "eos-qinq-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "vlan 301",
+    "switchport mode dot1q-tunnel",
+    "switchport trunk allowed vlan 301"
+  ],
+  "cases": [
+    {
+      "id": "outer-vlan",
+      "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
+      "assumption": "Create one local service VLAN. No fabric extension.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "vlan 301",
+          "mode": "vlan"
+        }
+      ],
+      "expected": [
+        "vlan 301"
+      ]
+    },
+    {
+      "id": "qinq-customer",
+      "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
+      "assumption": "This local veth pair has no physical uplink. Verify stored commands before transmitting fixed EtherType test frames.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet2",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport mode dot1q-tunnel",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport access vlan 301",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet2",
+        "   switchport mode dot1q-tunnel",
+        "   switchport access vlan 301"
+      ]
+    },
+    {
+      "id": "qinq-provider",
+      "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
+      "assumption": "This local veth pair has no physical uplink. Verify stored commands before transmitting fixed EtherType test frames.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet3",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport mode trunk",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport trunk allowed vlan 301",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet3",
+        "   switchport mode trunk",
+        "   switchport trunk allowed vlan 301"
+      ]
+    }
+  ]
+}

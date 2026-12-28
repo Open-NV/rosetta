@@ -140,6 +140,9 @@ def validate(candidate):
         raise ConfigError("Candidate changed during YANG decoding")
     device = raw[ROOT]
     validate_interface_references(device)
+    from . import vyos_qinq
+
+    vyos_qinq.validate_device(device)
     if management_apis := device.get("management-apis"):
         from . import netconf
 
@@ -244,7 +247,7 @@ def validate(candidate):
     from .management import validate as validate_management
     from .policy import validate_policy
     from .route_map import validate_maps, validate_origin_use
-    from .switching import allowed_vlans
+    from .switching import allowed_vlans, validate_tunnel
 
     if "local-access" in device:
         access = device["local-access"]
@@ -264,7 +267,10 @@ def validate(candidate):
     profiles.validate(device)
     dot1x.validate(system, device.get("interfaces", {}).get("interface", []))
     xr_services.validate_cfm(
-        device.get("interfaces", {}).get("interface", []), device.get("ethernet-oam", {})
+        device.get("interfaces", {}).get("interface", []),
+        device.get("ethernet-oam", {}),
+        device.get("xr-services", {}),
+        device.get("xr-storm", {}),
     )
     xr_services.validate_interfaces(
         device.get("interfaces", {}).get("interface", []), device.get("xr-services", {})
@@ -288,6 +294,10 @@ def validate(candidate):
     sonic_vrrp.validate(device.get("routing", {}).get("sonic-vrrp", []))
     sonic_frr.validate(device.get("routing", {}).get("sonic-frr", {}))
     sonic_qos.validate(device.get("sonic-qos", {}))
+    if "sonic-macsec-profile" in device:
+        from . import sonic_macsec
+
+        sonic_macsec.validate(device)
     if "sonic-buffers" in device:
         from . import sonic_buffers
 
@@ -433,6 +443,7 @@ def validate(candidate):
     for row in device.get("interfaces", {}).get("interface", []):
         cfg = row["config"]
         validate_tags(cfg)
+        validate_tunnel(row["name"], cfg)
         irb.validate(row["name"], cfg)
         urpf.validate(row["name"], cfg)
         if "sonic-ra" in cfg:
@@ -452,6 +463,11 @@ def validate(candidate):
             if settings.get("profile") == "iosxe_sdwan" and "vrf" not in cfg:
                 raise ConfigError("Managed GRE requires an explicit service VRF")
             tunnels.validate(settings.get("profile"), row["name"], settings)
+        if "sonic-portchannel" in cfg:
+            if not re.fullmatch(r"PortChannel[0-9]{1,4}", row["name"]):
+                raise ConfigError("SONiC aggregation settings need a PortChannel")
+            if "aggregate-id" in cfg:
+                raise ConfigError("A SONiC PortChannel cannot join another PortChannel")
         vyos_macsec.validate_interface(cfg)
         if len({"macsec", "managed-macsec", "linksec-policy"} & cfg.keys()) > 1:
             raise ConfigError("Multiple MACsec binding representations")
@@ -621,11 +637,23 @@ def validate(candidate):
 
 
 KEYS = {
+    "vyos-qos-class": ("id",),
+    "vyos-qos-match": ("name",),
+    "vyos-qos-binding": ("interface", "direction"),
+    "customer-vlan": ("vlan-id",),
+    "service-vlan": ("vlan-id",),
+    "xconnect": ("interface",),
+    "pseudowire-class": ("name",),
+    "vfi": ("name",),
+    "peers": ("address",),
+    "bridge-attachment": ("id",),
+    "members": ("interface", "service-instance"),
     "sequenced-prefix": ("sequence-number",),
     "unsequenced-prefix": ("ip-prefix", "masklength-range"),
     "copp-group": ("name",),
     "warm-restart-module": ("module",),
     "srv6-locator": ("name",),
+    "crm-threshold": ("resource",),
     "proposal": ("number",),
     "bgp-instance": ("vrf",),
     "instance-family": ("vrf", "family"),
@@ -711,6 +739,18 @@ KEYS = {
     "bridge-rule": ("number",),
     "filter-set": ("hook",),
     "ethernet-service": ("interface",),
+    "nx-l2vpn-pw": ("id",),
+    "nx-l2vpn-xconnect": ("name",),
+    "nx-l2vpn-vfi": ("name",),
+    "nx-l2vpn-efp": ("interface", "service-instance"),
+    "nx-vpls-vlan": ("vlan-id",),
+    "nx-vpls-bridge-domain": ("domain-id",),
+    "nx-vpls-bridge-member": ("interface", "service-instance"),
+    "xr-pw-class": ("name",),
+    "vpls-vfi": ("group", "bridge-domain"),
+    "xr-bridge-settings": ("group", "bridge-domain"),
+    "vpls-pw": ("neighbor", "pw-id"),
+    "vpls-access-pw": ("group", "bridge-domain", "neighbor", "pw-id"),
     "table": ("name",),
     "mac-entry": ("name",),
     "mac-rule": ("position",),
@@ -726,6 +766,11 @@ KEYS = {
     "vpn-instance": ("vrf",),
     "target-set": ("family", "direction"),
     "targeted-neighbor": ("address",),
+    "eos-pseudowire": ("name",),
+    "eos-patch": ("name",),
+    "vlan-mapping": ("customer-vlan",),
+    "service-instance": ("interface", "id"),
+    "patch-connector": ("name",),
     "rip-process": ("id", "family", "vrf"),
     "rip-network": ("address",),
     "rip-passive-interface": ("name",),
@@ -824,6 +869,7 @@ KEYS = {
     "mst-priority": ("instance",),
     "vlan-priority": ("vlan-id",),
     "policer": ("name",),
+    "sonic-macsec-profile": ("name",),
     "sonic-vrrp": ("interface", "family", "vrid"),
     "sonic-ospf-router": ("vrf",),
     "sonic-ospf-area": ("vrf", "area-id"),
@@ -891,6 +937,10 @@ def merge(candidate, running):
             and old != new
         ):
             raise ConfigError("Review replacement of interface controls separately")
+        if member == "sonic-macsec-profile" and old != new:
+            raise ConfigError(
+                "Review SONiC MACsec policy replacement and key provisioning separately"
+            )
         if member == "igp-redistribution" and old != new:
             raise ConfigError("Review changes to IGP redistribution separately")
         if member == "ospfv3" and old.get("profile") != new.get("profile"):
@@ -978,7 +1028,7 @@ def merge(candidate, running):
             raise ConfigError("Cannot merge different voice profiles")
         if member in {"peer-templates", "inherit-session", "inherit-policy"} and old != new:
             raise ConfigError("Review BGP inheritance changes separately")
-        if member in {"evpn", "update-source"} and old != new:
+        if member in {"evpn", "eos-vpls", "update-source"} and old != new:
             raise ConfigError("Review BGP EVPN and source changes separately")
         if member == "bgp":
             from .bgp_controls import native_profiles

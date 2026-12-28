@@ -2298,6 +2298,72 @@
     "syntax_sha256": "b77b7873ccf60929bceb27e0bd38d132715a39d535b0be8cd78b1093cc389dbe",
     "typed": null
   },
+  "iosxe-efp-symmetric-102": {
+    "native_sha256": "4b48bd304017fda1755d873c095060e09e0a79dc72917a357105ea11570821b5",
+    "statements": 5,
+    "syntax_sha256": "9b9829c3d6c3ffb89327172f159b3e9c48996a7f61b22208e6ed5e00262426e5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "bridge-domain": 425,
+              "id": 102,
+              "inner-vlan": 26,
+              "interface": "GigabitEthernet0/0/1",
+              "outer-vlan": 125,
+              "rewrite": "pop-2-symmetric"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-efp-symmetric-103": {
+    "native_sha256": "bf467bf0525dd371292f3813bf1742ad246a086f399a1a599e9b776a5a9f8c5c",
+    "statements": 5,
+    "syntax_sha256": "a17f37c931e863c15903fba479781eeb63dd33897fcb5814be27780893a849f9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "bridge-domain": 425,
+              "id": 103,
+              "inner-vlan": 27,
+              "interface": "GigabitEthernet0/0/1",
+              "outer-vlan": 125,
+              "rewrite": "translate-2-to-2-symmetric",
+              "rewrite-inner-vlan": 327,
+              "rewrite-outer-vlan": 425
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-eigrp-classic-passive": {
     "native_sha256": "160538c18e7ce3feb72ec2acc40363a1d70bcdaf87921516c730ba8d4da760a8",
     "statements": 4,
@@ -3673,7 +3739,39 @@
     "native_sha256": "e7734c8f4e74b5e443444441ce071f98ba6575ef9a71d324ae23588bc2e64d6c",
     "statements": 5,
     "syntax_sha256": "ceadb5c5e1db30705b4612c9cac6eb5ce5ad42499b3e339e6bc9a5bcc603824c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-l2vpn": {
+          "profile": "iosxe",
+          "pseudowire-class": [
+            {
+              "encapsulation": "mpls",
+              "name": "LAB-PW"
+            }
+          ],
+          "xconnect": [
+            {
+              "interface": "GigabitEthernet0/0/1.120",
+              "peer": "192.0.2.2",
+              "vc-id": 120
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1q": {
+                  "outer-id": 120
+                },
+                "name": "GigabitEthernet0/0/1.120"
+              },
+              "name": "GigabitEthernet0/0/1.120"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-l3vpn-vrf": {
     "native_sha256": "37fbe80f4957cd4fd3ada279e2cc215c579edbf7667a3f713ce150dfce839b68",
@@ -3899,6 +3997,90 @@
                 "name": "LAB-MKA-POLICY"
               },
               "name": "LAB-MKA-POLICY"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-manual-vfi-bridge-efp": {
+    "native_sha256": "9972e4b1d463bfffff441c2c6fc4aedbd68859fd213fa634f5322788dda6f2a5",
+    "statements": 9,
+    "syntax_sha256": "02010fff0c825455087d47b12e0958b360e443c26d8091bc80add66761d7e1c7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-l2vpn": {
+          "bridge-attachment": [
+            {
+              "id": 120,
+              "members": [
+                {
+                  "interface": "GigabitEthernet0/0/1",
+                  "service-instance": 120
+                }
+              ],
+              "vfi": "LAB-VPLS"
+            }
+          ],
+          "profile": "iosxe",
+          "vfi": [
+            {
+              "name": "LAB-VPLS",
+              "peers": [
+                {
+                  "address": "192.0.2.2",
+                  "vc-id": 120
+                }
+              ],
+              "vpn-id": 120
+            }
+          ]
+        },
+        "ethernet-services": {
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "id": 120,
+              "interface": "GigabitEthernet0/0/1",
+              "outer-vlan": 120
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-manual-vfi-two-peers": {
+    "native_sha256": "fd33da62f0b847b868b0fca217c5a8672dd67be6b8fd29faddaa3ae343267a2e",
+    "statements": 4,
+    "syntax_sha256": "05554e70777417d53c2108c9f8f60a13dbb47248827057c69fe9919a514a2d22",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-l2vpn": {
+          "profile": "iosxe",
+          "vfi": [
+            {
+              "name": "LAB-MESH",
+              "peers": [
+                {
+                  "address": "192.0.2.41",
+                  "vc-id": 437
+                },
+                {
+                  "address": "192.0.2.42",
+                  "vc-id": 437
+                }
+              ],
+              "vpn-id": 437
             }
           ]
         }
@@ -5334,6 +5516,70 @@
                 "vlan-id": 121
               },
               "vlan-id": 121
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-qinq-dot1q-tunnel-port": {
+    "native_sha256": "53e5088cd1a3031832099690c7d24f342a3c7070952766d98a628f7b3c64b761",
+    "statements": 5,
+    "syntax_sha256": "e06d2262d7fdddd2cc623e9a265b280d96985348ca9ca328901fa637c4073c4f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 200,
+                "mode": "dot1q-tunnel",
+                "name": "GigabitEthernet1/0/1",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 200
+              },
+              "vlan-id": 200
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-qinq-service-instance-bridge-domain": {
+    "native_sha256": "3e41692a12c12318a6b5fe8fee03cffc92f45be6cfcce6ad61c37f004a5ed44f",
+    "statements": 5,
+    "syntax_sha256": "362965b1933c1d1b1865727c7389d4ed1f66d6d457183e29cc3798cf55d15891",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "bridge-domain": 200,
+              "id": 101,
+              "inner-vlan": 25,
+              "interface": "GigabitEthernet0/1",
+              "outer-vlan": 125,
+              "rewrite": "pop-2-symmetric"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
             }
           ]
         }
@@ -7529,6 +7775,76 @@
                 }
               },
               "name": "PARTNER"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-vpws-port-mode-mpls": {
+    "native_sha256": "8903506b70735e0fe632f452286c186ea74d4ac0e2a1b73a21420402f81f6e5b",
+    "statements": 3,
+    "syntax_sha256": "1cae27614ec60ef997277e2ab1128359faebe437d3002a7754b0dfb87ccb94a3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-l2vpn": {
+          "profile": "iosxe",
+          "xconnect": [
+            {
+              "interface": "GigabitEthernet0/0/1",
+              "peer": "192.0.2.44",
+              "vc-id": 421
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "LAB-EXTRANET-421",
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-vpws-tagged-pw-class": {
+    "native_sha256": "4656ab5a31d1135b54461f3c8ce4e75859be15e0af81ca88767fafd6c12b0e81",
+    "statements": 6,
+    "syntax_sha256": "9a5b3386e46cb604da1f403a510f82f9979c1c0ce0a06eb206974c096b6ead6e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-l2vpn": {
+          "profile": "iosxe",
+          "pseudowire-class": [
+            {
+              "encapsulation": "mpls",
+              "name": "EXTRANET-PW"
+            }
+          ],
+          "xconnect": [
+            {
+              "interface": "GigabitEthernet0/0/1.420",
+              "peer": "192.0.2.44",
+              "pw-class": "EXTRANET-PW",
+              "vc-id": 420
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "LAB-EXTRANET-420",
+                "dot1q": {
+                  "outer-id": 420
+                },
+                "name": "GigabitEthernet0/0/1.420"
+              },
+              "name": "GigabitEthernet0/0/1.420"
             }
           ]
         }

@@ -1,0 +1,77 @@
+{
+  "iso": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "minisign_verified": true,
+  "probe_sha256": "4030730363fe2b760149426aca2e953719a9736c40fa17a057900aee0610954e",
+  "topology": "two internal QEMU hubs, one VyOS live ISO, two namespace peers",
+  "last_step": "v6_after",
+  "flows": [
+    {
+      "case": "v4_before",
+      "service_vlan": 301,
+      "customer_vlan": 110,
+      "sent": 3,
+      "delivered": 3,
+      "replies": 3
+    },
+    {
+      "case": "v6_before",
+      "service_vlan": 301,
+      "customer_vlan": 110,
+      "sent": 3,
+      "delivered": 3,
+      "replies": 3
+    },
+    {
+      "case": "v4_customer",
+      "service_vlan": 301,
+      "customer_vlan": 111,
+      "sent": 3,
+      "delivered": 0,
+      "replies": 0
+    },
+    {
+      "case": "v6_customer",
+      "service_vlan": 301,
+      "customer_vlan": 111,
+      "sent": 3,
+      "delivered": 0,
+      "replies": 0
+    },
+    {
+      "case": "v4_service",
+      "service_vlan": 302,
+      "customer_vlan": 110,
+      "sent": 3,
+      "delivered": 0,
+      "replies": 0
+    },
+    {
+      "case": "v6_service",
+      "service_vlan": 302,
+      "customer_vlan": 110,
+      "sent": 3,
+      "delivered": 0,
+      "replies": 0
+    },
+    {
+      "case": "v4_after",
+      "service_vlan": 301,
+      "customer_vlan": 110,
+      "sent": 3,
+      "delivered": 3,
+      "replies": 3
+    },
+    {
+      "case": "v6_after",
+      "service_vlan": 301,
+      "customer_vlan": 110,
+      "sent": 3,
+      "delivered": 3,
+      "replies": 3
+    }
+  ],
+  "matched_statements": 6,
+  "status": "pass",
+  "capture_time_utc": "2026-12-28T10:51:13.725499+00:00"
+}

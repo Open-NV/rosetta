@@ -122,13 +122,44 @@
     "native_sha256": "3bf05da876e798f33d34aea92e4fa56a36c706d1cb8bfd9f883b3694eaeedc1f",
     "statements": 1,
     "syntax_sha256": "0f4d7dfd5327e5da768aba4f1d9e59da377d07ab6282b003214c7811aa91b7d8",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "crm-threshold": [
+            {
+              "high-threshold": 80,
+              "low-threshold": 70,
+              "resource": "acl_entry",
+              "threshold-type": "PERCENTAGE"
+            },
+            {
+              "high-threshold": 80,
+              "low-threshold": 70,
+              "resource": "acl_table",
+              "threshold-type": "PERCENTAGE"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-hw-crm-ipv4-route-scale-thresholds": {
     "native_sha256": "b6b88e3bd6a1ccef195da32acf97fb88c5f7cb20d7f45d45b93142da0d08f905",
     "statements": 1,
     "syntax_sha256": "1e13e1a040d8aa937fff8c695dc87ca3c1db707502eceae7e60740ce3b49a688",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "crm-route": {
+            "high-threshold": 80,
+            "low-threshold": 70,
+            "threshold-type": "PERCENTAGE"
+          },
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-hw-fec-state": {
     "native_sha256": "a24c8be2170000bfb186ae734732459a8f1f2720ba695e68b4624ef6368588dc",
@@ -154,19 +185,209 @@
     "native_sha256": "cb381f9d0421f6bd25929e4d09ac5a64fb24c828523597c0dac119b201873249",
     "statements": 2,
     "syntax_sha256": "85b5e5867dafad835cef18145a90c440101c71654f60c85e8229462287abe605",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "macsec": {
+                  "policy": "LAB_MACSEC"
+                },
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-macsec-profile": [
+          {
+            "cipher-suite": "GCM-AES-128",
+            "enable-replay-protect": true,
+            "name": "LAB_MACSEC",
+            "policy": "security",
+            "priority": 128,
+            "replay-window": 64,
+            "send-sci": true,
+            "template": "hardware-example"
+          }
+        ]
+      }
+    }
   },
   "sonic-hw-mclag-peer-a-redundancy": {
     "native_sha256": "b19b835b35c849c5b27abfdade1766780546c8f07ea69be90a63f9b78f2c99b8",
     "statements": 8,
     "syntax_sha256": "c83bf2c4f357e4f07c140502540b988839d3e2e5e6a6eeee2076e6496a6a533c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel0001",
+                "sonic-portchannel": {
+                  "lacp-key": "auto",
+                  "mode": "trunk",
+                  "profile": "sonic"
+                }
+              },
+              "name": "PortChannel0001"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel0002",
+                "sonic-portchannel": {
+                  "lacp-key": "auto",
+                  "mode": "trunk",
+                  "profile": "sonic"
+                }
+              },
+              "name": "PortChannel0002"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel0001",
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel0001",
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel0002",
+                "name": "Ethernet8"
+              },
+              "name": "Ethernet8"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel0002",
+                "name": "Ethernet12"
+              },
+              "name": "Ethernet12"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 1,
+              "keepalive-interval": 1,
+              "peer-address": "192.0.2.2",
+              "peer-link": "PortChannel0001",
+              "session-timeout": 30,
+              "source-address": "192.0.2.1"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 1,
+              "interface": "PortChannel0002",
+              "type": "PortChannel"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-hw-mclag-peer-b-redundancy": {
     "native_sha256": "0df9a5f7f407c42d1b8f5e6b99698d7721fff92089b936ecce8a26691d4f3b43",
     "statements": 8,
     "syntax_sha256": "b498297365f6930e753983c6eb031d2d1c2f5eab211c1c8d54616b8ff310bdb5",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel0001",
+                "sonic-portchannel": {
+                  "lacp-key": "auto",
+                  "mode": "trunk",
+                  "profile": "sonic"
+                }
+              },
+              "name": "PortChannel0001"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel0002",
+                "sonic-portchannel": {
+                  "lacp-key": "auto",
+                  "mode": "trunk",
+                  "profile": "sonic"
+                }
+              },
+              "name": "PortChannel0002"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel0001",
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel0001",
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel0002",
+                "name": "Ethernet8"
+              },
+              "name": "Ethernet8"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel0002",
+                "name": "Ethernet12"
+              },
+              "name": "Ethernet12"
+            }
+          ]
+        },
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 1,
+              "keepalive-interval": 1,
+              "peer-address": "192.0.2.1",
+              "peer-link": "PortChannel0001",
+              "session-timeout": 30,
+              "source-address": "192.0.2.2"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 1,
+              "interface": "PortChannel0002",
+              "type": "PortChannel"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-hw-pfc-disable-masks": {
     "native_sha256": "f77531fcb7933cc693c4b34ad33da7291fc848e239d4c899f5f6ee7ba34a2d46",

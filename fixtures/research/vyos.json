@@ -632,15 +632,15 @@
   {
     "id": "vyos-qos-cake-fq-policy",
     "feature": "shaping-and-scheduling",
-    "source": "https://docs.vyos.io/en/rolling/configuration/trafficpolicy/",
-    "assumption": "VyOS rolling documentation. CAKE queue policy is an isolated named candidate. Interface attachment and installed kernel/qdisc capabilities are separate. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/qos.xml.in",
+    "assumption": "Negative regression for an earlier assumption. CAKE RTT is an integer in milliseconds in the pinned VyOS XML. A suffix is invalid on this release.",
     "native": "set qos policy cake 'LAB-CAKE' bandwidth '20mbit'\nset qos policy cake 'LAB-CAKE' flow-isolation 'dual-src-host'\nset qos policy cake 'LAB-CAKE' rtt '100ms'\nset qos policy cake 'LAB-CAKE' ack-filter aggressive\n"
   },
   {
     "id": "vyos-qos-fair-queue-policy",
     "feature": "shaping-and-scheduling",
-    "source": "https://docs.vyos.io/en/rolling/configuration/trafficpolicy/",
-    "assumption": "VyOS rolling documentation. Fair-queue policy defines queue controls only. An interface and direction binding is required to apply it. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/qos.xml.in",
+    "assumption": "Negative regression for an earlier assumption. Fair Queue permits 1–127 packets on the pinned release. The proposed 1024 exceeds this range.",
     "native": "set qos policy fair-queue 'LAB-FAIR' queue-limit '1024'\nset qos policy fair-queue 'LAB-FAIR' hash-interval '10'\n"
   },
   {
@@ -898,8 +898,8 @@
   {
     "id": "vyos-more-qos-priority-match",
     "feature": "classification",
-    "source": "https://docs.vyos.io/en/rolling/configuration/trafficpolicy/",
-    "assumption": "Recent rolling VyOS priority queue policy. Queue matching and interface attachment are intentionally scoped. Confirm supported driver and line-rate behavior.",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/qos.xml.in",
+    "assumption": "Negative regression for an earlier assumption. Priority Queue class IDs are 1–7 on the pinned release. Class 10 is out of range and a default queue is required.",
     "native": "set qos policy priority-queue LAB-PRIO class 10 match 10 ip dscp ef\nset qos policy priority-queue LAB-PRIO class 10 queue-type priority\nset qos interface eth1 egress LAB-PRIO"
   },
   {
@@ -1699,5 +1699,117 @@
     "native": "set interfaces ethernet eth0 address 2001:db8:1::1/64\nset interfaces ethernet eth1 address 2001:db8:2::1/64\nset firewall ipv6 forward filter default-action drop\nset firewall ipv6 forward filter rule 10 action accept\nset firewall ipv6 forward filter rule 10 state established\nset firewall ipv6 forward filter rule 20 action accept\nset firewall ipv6 forward filter rule 20 source address 2001:db8:1::2/128\nset firewall ipv6 forward filter rule 20 destination address 2001:db8:2::2/128\nset firewall ipv6 forward filter rule 20 protocol udp\nset firewall ipv6 forward filter rule 20 destination port 33003\nset firewall ipv6 forward filter rule 20 set dscp 0\n",
     "source": "https://docs.vyos.io/en/rolling/configuration/firewall/ipv6.html",
     "assumption": "Synthetic two-port forwarding filter with an established reply path and explicit default drop. Exercise marking at the receiving endpoint. The single-family variant is an offline test."
+  },
+  {
+    "id": "vyos-qinq-multi-service-dual-stack",
+    "feature": "qinq-and-evc",
+    "native": "set interfaces ethernet eth1 address 192.0.2.1/31\nset interfaces ethernet eth1 vif-s 301 description LAB-QINQ\nset interfaces ethernet eth1 vif-s 301 protocol 802.1ad\nset interfaces ethernet eth1 vif-s 301 vif-c 110 description CUSTOMER\nset interfaces ethernet eth1 vif-s 301 vif-c 110 address 198.51.100.1/31\nset interfaces ethernet eth1 vif-s 301 vif-c 110 address 2001:db8:110::1/127\nset interfaces ethernet eth1 vif-s 301 vif-c 111 address 198.51.100.3/31\nset interfaces ethernet eth1 vif-s 302 vif-c 120 address 2001:db8:120::1/127",
+    "assumption": "VyOS rolling Ethernet S-tag/C-tag hierarchy. This example preserves untagged physical-parent addressing, multiple C-tag children, multiple S-tags, and dual-stack point-to-point addresses. Check NIC/driver QinQ support, peer tag agreement, and end-to-end MTU before use.",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html"
+  },
+  {
+    "id": "vyos-qinq-vif-s-vif-c-boundary",
+    "feature": "qinq-and-evc",
+    "native": "set interfaces ethernet eth1 vif-s 4094 protocol 802.1ad\nset interfaces ethernet eth1 vif-s 4094 vif-c 4094 address 2001:db8:4094::1/127",
+    "assumption": "QinQ VLAN upper-bound parser/render variation. Protocol and VLAN forwarding compatibility still depend on the Ethernet device, driver, and adjacent network.",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html"
+  },
+  {
+    "id": "vyos-qinq-dual-stack-ethernet-handoff",
+    "feature": "qinq-and-evc",
+    "native": "set interfaces ethernet eth0 vif-s 301 description LAB-QINQ\nset interfaces ethernet eth0 vif-s 301 vif-c 110 description LAB-CUSTOMER\nset interfaces ethernet eth0 vif-s 301 vif-c 110 address 192.0.2.1/24\nset interfaces ethernet eth0 vif-s 301 vif-c 110 address 2001:db8:1::1/64\nset interfaces ethernet eth1 address 198.51.100.1/24\nset interfaces ethernet eth1 address 2001:db8:2::1/64\n",
+    "assumption": "Synthetic dual-stack provider-facing handoff using the default 802.1ad service tag and 802.1Q customer tag. Adjacent namespace VLANs must agree with both tags. Check actual NIC MTU and offload capabilities separately.",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html"
+  },
+  {
+    "id": "vyos-qinq-customer-client-ipv4",
+    "feature": "qinq-and-evc",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "native": "set interfaces ethernet eth1 vif-s 301 vif-c 110 address dhcp\n",
+    "assumption": "Documented customer VLAN address modes. Verify lease acquisition, IPv6 router advertisements where required, address lifetimes and default routes with a provider across both tags. The static live handoff did not exercise DHCP."
+  },
+  {
+    "id": "vyos-qinq-customer-client-ipv6",
+    "feature": "qinq-and-evc",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "native": "set interfaces ethernet eth1 vif-s 301 vif-c 110 address dhcpv6\n",
+    "assumption": "Documented customer VLAN address modes. Verify lease acquisition, IPv6 router advertisements where required, address lifetimes and default routes with a provider across both tags. The static live handoff did not exercise DHCP."
+  },
+  {
+    "id": "vyos-qinq-customer-client-dual",
+    "feature": "qinq-and-evc",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "native": "set interfaces ethernet eth1 vif-s 301 vif-c 110 address dhcp\nset interfaces ethernet eth1 vif-s 301 vif-c 110 address dhcpv6\n",
+    "assumption": "Documented customer VLAN address modes. Verify lease acquisition, IPv6 router advertisements where required, address lifetimes and default routes with a provider across both tags. The static live handoff did not exercise DHCP."
+  },
+  {
+    "id": "vyos-qinq-customer-client-mixed",
+    "feature": "qinq-and-evc",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "native": "set interfaces ethernet eth1 vif-s 301 vif-c 110 address 192.0.2.1/31\nset interfaces ethernet eth1 vif-s 301 vif-c 110 address dhcpv6\n",
+    "assumption": "Documented customer VLAN address modes. Verify lease acquisition, IPv6 router advertisements where required, address lifetimes and default routes with a provider across both tags. The static live handoff did not exercise DHCP."
+  },
+  {
+    "id": "vyos-qos-priority-queue-dscp-ef",
+    "feature": "classification",
+    "native": "set qos policy priority-queue LAB-PRIO default queue-type fair-queue\nset qos policy priority-queue LAB-PRIO class 1 match VOICE ip dscp EF\nset qos policy priority-queue LAB-PRIO class 1 queue-type fair-queue\nset qos interface eth1 egress LAB-PRIO",
+    "source": "https://docs.vyos.io/en/rolling/configuration/trafficpolicy/index.html",
+    "assumption": "VyOS rolling and pinned verifier require a default policy for Priority Queue; class IDs are 1 through 7. Policy effects depend on a saturated egress interface and qdisc support."
+  },
+  {
+    "id": "vyos-qos-four-policy-interfaces",
+    "feature": "shaping-and-scheduling",
+    "native": "set qos policy cake LAB-CAKE bandwidth 20mbit\nset qos policy cake LAB-CAKE flow-isolation dual-src-host\nset qos policy cake LAB-CAKE rtt 75\nset qos policy cake LAB-CAKE ack-filter aggressive\nset qos interface eth0 egress LAB-CAKE\nset qos policy fair-queue LAB-FAIR queue-limit 96\nset qos policy fair-queue LAB-FAIR hash-interval 10\nset qos interface eth1 egress LAB-FAIR\nset qos policy priority-queue LAB-PRIO class 1 match VOICE ip dscp EF\nset qos policy priority-queue LAB-PRIO class 1 queue-type fair-queue\nset qos policy priority-queue LAB-PRIO default queue-type fair-queue\nset qos interface eth2 egress LAB-PRIO\nset qos policy limiter LAB-LIMIT default bandwidth 10mbit\nset qos policy limiter LAB-LIMIT default burst 256k\nset qos interface eth3 ingress LAB-LIMIT\n",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/qos.xml.in",
+    "assumption": "Separate Ethernet ports for CAKE, SFQ, priority queue with a default class, and ingress limiter. A qdisc readback still needs traffic rate and classification verification."
+  },
+  {
+    "id": "vyos-qos-cake-single-attachment",
+    "feature": "shaping-and-scheduling",
+    "native": "set qos policy cake LAB-CAKE bandwidth 20mbit\nset qos policy cake LAB-CAKE flow-isolation dual-src-host\nset qos policy cake LAB-CAKE rtt 75\nset qos policy cake LAB-CAKE ack-filter aggressive\nset qos interface eth0 egress LAB-CAKE\n",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/qos.xml.in",
+    "assumption": "Independent subset of the four-policy lab. Verify packet counters and effective behavior under load on the selected interface."
+  },
+  {
+    "id": "vyos-qos-fair-single-attachment",
+    "feature": "shaping-and-scheduling",
+    "native": "set qos policy fair-queue LAB-FAIR queue-limit 96\nset qos policy fair-queue LAB-FAIR hash-interval 10\nset qos interface eth1 egress LAB-FAIR\n",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/qos.xml.in",
+    "assumption": "Independent subset of the four-policy lab. Verify packet counters and effective behavior under load on the selected interface."
+  },
+  {
+    "id": "vyos-qos-priority-single-attachment",
+    "feature": "classification",
+    "native": "set qos policy priority-queue LAB-PRIO class 1 match VOICE ip dscp EF\nset qos policy priority-queue LAB-PRIO class 1 queue-type fair-queue\nset qos policy priority-queue LAB-PRIO default queue-type fair-queue\nset qos interface eth2 egress LAB-PRIO\n",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/qos.xml.in",
+    "assumption": "Independent subset of the four-policy lab. Verify packet counters and effective behavior under load on the selected interface."
+  },
+  {
+    "id": "vyos-qos-limiter-single-attachment",
+    "feature": "policing",
+    "native": "set qos policy limiter LAB-LIMIT default bandwidth 10mbit\nset qos policy limiter LAB-LIMIT default burst 256k\nset qos interface eth3 ingress LAB-LIMIT\n",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/qos.xml.in",
+    "assumption": "Independent subset of the four-policy lab. Verify packet counters and effective behavior under load on the selected interface."
+  },
+  {
+    "id": "vyos-qos-fair-limits",
+    "feature": "shaping-and-scheduling",
+    "native": "set qos policy fair-queue SFQ queue-limit 127\nset qos policy fair-queue SFQ hash-interval 0\nset qos interface eth3 egress SFQ\n",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/qos.xml.in",
+    "assumption": "Upper pinned queue limit and zero perturbation interval. Verify fairness and the observed hash interval on the selected build."
+  },
+  {
+    "id": "vyos-qos-cake-percentage",
+    "feature": "shaping-and-scheduling",
+    "native": "set qos policy cake SHARE bandwidth 70%\nset qos policy cake SHARE flow-isolation triple-isolate\nset qos policy cake SHARE flow-isolation-nat\nset qos policy cake SHARE ack-filter\nset qos interface eth1 egress SHARE\n",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/qos.xml.in",
+    "assumption": "Relative rate depends on a correct link speed. Confirm the interface speed and NAT classification before use."
+  },
+  {
+    "id": "vyos-qos-limiter-dscp",
+    "feature": "policing",
+    "native": "set qos policy limiter DATA class 20 match BULK ip dscp AF11\nset qos policy limiter DATA class 20 bandwidth 8mbit\nset qos policy limiter DATA class 20 burst 32k\nset qos policy limiter DATA class 20 exceed drop\nset qos policy limiter DATA default bandwidth 90mbit\nset qos interface eth2 ingress DATA\n",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/qos.xml.in",
+    "assumption": "Verify matched and default classes, burst interpretation and drops separately under congestion. No implicit conversion of burst units."
   }
 ]

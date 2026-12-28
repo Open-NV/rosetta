@@ -1,0 +1,41 @@
+{
+  "iso": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "minisign_verified": true,
+  "probe_sha256": "e9576f94914c79f9067b8783e03dff94d97d02c3cd8c719829ed03591e7073cb",
+  "last_step": "limiter",
+  "cases": [
+    {
+      "case": "cake",
+      "interface": "eth0",
+      "expected": "cake",
+      "status": "matched",
+      "qdisc": "cake",
+      "matched_statements": 5
+    },
+    {
+      "case": "fair",
+      "interface": "eth1",
+      "expected": "sfq",
+      "status": "matched",
+      "qdisc": "sfq",
+      "matched_statements": 3
+    },
+    {
+      "case": "priority",
+      "interface": "eth2",
+      "expected": "prio",
+      "status": "incomplete",
+      "stage": "readback"
+    },
+    {
+      "case": "limiter",
+      "interface": "eth3",
+      "expected": "ingress",
+      "status": "incomplete",
+      "stage": "readback"
+    }
+  ],
+  "status": "partial",
+  "capture_time_utc": "2026-12-28T11:13:51.213256+00:00"
+}

@@ -72,7 +72,17 @@ def _check(profile, text, implicit_vrfs):
         return InputCheck(count, False, ("invalid-or-unsupported-configuration",), ()), None
 
     device = candidate[ROOT]
+    if "ethernet-services" in device:
+        issues.add("ethernet-service-classifier-rewrite-and-bridge-review-required")
+    if "cisco-l2vpn" in device:
+        issues.add("mpls-pseudowire-peer-and-l2vpn-service-impact-review-required")
     port_configs = [row["config"] for row in device.get("interfaces", {}).get("interface", [])]
+    if any(
+        cfg.get("mode") == "dot1q-tunnel"
+        or cfg.keys() & {"vlan-mapping", "eos-dot1q-ethertype", "eos-priority-tag-transmit"}
+        for cfg in port_configs
+    ):
+        issues.add("qinq-port-roles-tpid-and-frame-size-review-required")
     system = device.get("system", {}).get("config", {})
     if profile == "iosxe_sdwan" and (
         "managed-switching" in system or any("managed-switching" in cfg for cfg in port_configs)
@@ -248,6 +258,13 @@ def _check(profile, text, implicit_vrfs):
             issues.add("sdwan-msdp-interworking-peer-and-cli-template-review-required")
     if "sdwan-l2vpn" in device:
         issues.add("sdwan-l2vpn-manager-bridge-and-peer-review-required")
+    if nexus_l2vpn := device.get("nxos-l2vpn"):
+        issues.add("nxos-n7k-l2vpn-platform-line-card-license-review-required")
+        issues.add("nxos-l2vpn-mpls-transport-and-pseudowire-peer-review-required")
+        if nexus_l2vpn.get("nx-l2vpn-vfi"):
+            issues.add("nxos-vpls-peer-mesh-and-split-horizon-review-required")
+        if nexus_l2vpn.keys() & {"nx-l2vpn-efp", "nx-vpls-bridge-domain"}:
+            issues.add("nxos-n7k-efp-bridge-domain-capability-review-required")
     if "rpki" in device or origin_maps(device):
         issues.add("rpki-cache-reachability-and-origin-policy-review-required")
     if device.get("dhcpv6", {}).keys() & {"server-pool", "eos-global-dns-server"}:
@@ -308,6 +325,21 @@ def _check(profile, text, implicit_vrfs):
         for cfg in port_configs
     ) and "udld" not in system.get("nxos-feature", []):
         issues.add("nxos-udld-feature-missing")
+    if device.get("mpls", {}).keys() & {"eos-pseudowire", "eos-patch"}:
+        issues.add("eos-patch-endpoint-mtu-and-ldp-review-required")
+    if device.get("mpls", {}).get("eos-patch") and (
+        "eos-vxlan" in device
+        or any(
+            cfg.get("mode") == "dot1q-tunnel"
+            or "vlan-mapping" in cfg
+            or ("dot1q" in cfg and cfg.get("routed") is False)
+            for cfg in port_configs
+        )
+    ):
+        # Arista documents tag handling interactions even on different ports.
+        issues.add("eos-patch-switch-wide-tag-interaction-review-required")
+    if "eos-vpls" in device.get("routing", {}).get("bgp", {}):
+        issues.add("eos-vpls-peering-and-service-review-required")
     if device.get("mpls", {}).get("profile") == "iosxe_sdwan":
         issues.add("sdwan-csc-provider-peer-and-manager-review-required")
     if "mpls" in device or any("sonic-mpls-enabled" in cfg for cfg in port_configs):
@@ -324,7 +356,43 @@ def _check(profile, text, implicit_vrfs):
         issues.add("xr-mstp-topology-and-recovery-review-required")
     if "xr-mab" in device:
         issues.add("dot1x-aaa-and-access-policy-review-required")
-    for attachment in device.get("xr-services", {}).get("ethernet-service", []):
+    xr_services = device.get("xr-services", {})
+    xr_bridge_settings = xr_services.get("xr-bridge-settings", [])
+    if any("routed-interface" in row for row in xr_bridge_settings):
+        issues.add("xr-irb-bvi-attachment-tag-rewrite-and-forwarding-review-required")
+    if (
+        any(set(row) - {"group", "bridge-domain", "routed-interface"} for row in xr_bridge_settings)
+        or any(
+            "static-mac-address" in row
+            for row in xr_services.get("ethernet-service", [])
+            + xr_services.get("vpls-access-pw", [])
+        )
+        or any(
+            "static-mac-address" in peer
+            for row in xr_services.get("vpls-vfi", [])
+            for peer in row["vpls-pw"]
+        )
+    ):
+        issues.add("xr-bridge-fdb-and-forwarding-review-required")
+    xr_attachments = xr_services.get("ethernet-service", [])
+    xr_access_pws = xr_services.get("vpls-access-pw", [])
+    xr_vfis = xr_services.get("vpls-vfi", [])
+    if xr_vfis or xr_access_pws:
+        issues.add("xr-vpls-split-horizon-and-peer-mesh-review-required")
+    if (
+        xr_vfis
+        or xr_access_pws
+        or xr_services.get("xr-pw-class")
+        or any(row["kind"] == "pseudowire" for row in xr_attachments)
+    ):
+        issues.add("xr-l2vpn-mpls-transport-and-pw-encapsulation-review-required")
+    if any("backup" in row for row in xr_attachments + xr_access_pws):
+        issues.add("xr-l2vpn-pseudowire-failover-review-required")
+    if any(row.get("split-horizon") for row in xr_attachments + xr_access_pws):
+        issues.add("xr-vpls-split-horizon-and-peer-mesh-review-required")
+    if any(row.get("shutdown") for row in xr_vfis):
+        issues.add("xr-vpls-vfi-shutdown-service-impact-review-required")
+    for attachment in xr_attachments:
         guard = attachment.get("attachment-security", {})
         if "mac-limit" in guard:
             issues.add("xr-mac-limit-action-and-recovery-review-required")
@@ -338,6 +406,10 @@ def _check(profile, text, implicit_vrfs):
         issues.add("vyos-anycast-peer-and-fdb-review-required")
     if any("vyos-bridge" in cfg for cfg in port_configs):
         issues.add("vyos-bridge-vlan-and-loop-review-required")
+    if "vyos-qos" in device:
+        issues.add("vyos-qos-qdisc-capacity-and-traffic-review-required")
+    if any("vyos-qinq" in cfg for cfg in port_configs):
+        issues.add("vyos-qinq-tag-mtu-and-vrf-forwarding-review-required")
     if "vyos-bridge-filter" in device:
         issues.add("bridge-filter-attachment-and-traffic-review-required")
     if "dot1x" in system:
@@ -460,6 +532,10 @@ def _check(profile, text, implicit_vrfs):
                 issues.add("sonic-mac-move-enforcement-unverified")
             if "pac-port" in access or "system-auth-control" in access:
                 issues.add("sonic-pac-release-and-dialect-unverified")
+        if profiles := device.get("sonic-macsec-profile"):
+            from . import sonic_macsec
+
+            issues.update(sonic_macsec.issues(profiles))
         if buffers := device.get("sonic-buffers"):
             issues.add("sonic-buffer-asic-capacity-and-queue-review-required")
             if any(

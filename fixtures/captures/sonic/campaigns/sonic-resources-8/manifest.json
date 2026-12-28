@@ -1,0 +1,52 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-resources-8",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 8,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-crm-acl-entry-tcam-thresholds",
+      "status": "passed",
+      "input_sha256": "f9a3437df35513062b5ab5500417d6da62b9e9078f7c9ab8187d6abcb735dfd2"
+    },
+    {
+      "case_id": "sonic-crm-ipv4-route-scale-thresholds",
+      "status": "passed",
+      "input_sha256": "4b499389314001e472ed6380cecd98cfc59c21cde9d3601098941b4ae3c26a26"
+    },
+    {
+      "case_id": "sonic-mclag-portchannel-peer-a",
+      "status": "passed",
+      "input_sha256": "9a61e9fa90fb388a31d4e72e09348285dedeb2faaf532a5aac27eed390215729"
+    },
+    {
+      "case_id": "sonic-mclag-portchannel-peer-b",
+      "status": "passed",
+      "input_sha256": "4ab0f83ced633a63ed3696a375f6a56032e68c730a98fb1af43101d2383fa768"
+    },
+    {
+      "case_id": "sonic-crm-ip-forwarding",
+      "status": "passed",
+      "input_sha256": "cb18128967cb349a3f1f44667253b44bb46f3b9e64a76fb92235ff5565b7d2db"
+    },
+    {
+      "case_id": "sonic-crm-fdb-acl",
+      "status": "passed",
+      "input_sha256": "5e43d46483c7eeda269dfb95afe23650bce849bab4d262a26bb90004cd475024"
+    },
+    {
+      "case_id": "sonic-crm-nat-multicast",
+      "status": "passed",
+      "input_sha256": "3e41284515aa7a9d4ded362b9461551d4056dd9fb7573c8deda45c8503d5d225"
+    },
+    {
+      "case_id": "sonic-crm-mpls-srv6",
+      "status": "passed",
+      "input_sha256": "9cb48076cf636c53e7979a652ba9906d9ed1e09b35f39dbc2736f1de1e2f8c67"
+    }
+  ]
+}

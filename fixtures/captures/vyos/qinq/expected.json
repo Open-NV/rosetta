@@ -1,0 +1,47 @@
+{
+  "opennv-rosetta:device": {
+    "interfaces": {
+      "interface": [
+        {
+          "name": "eth0",
+          "config": {
+            "name": "eth0",
+            "vyos-qinq": {
+              "profile": "vyos",
+              "service-vlan": [
+                {
+                  "vlan-id": 301,
+                  "outer": {
+                    "description": "LAB-QINQ"
+                  },
+                  "customer-vlan": [
+                    {
+                      "vlan-id": 110,
+                      "config": {
+                        "description": "LAB-CUSTOMER",
+                        "address": [
+                          "192.0.2.1/24",
+                          "2001:db8:1::1/64"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "eth1",
+          "config": {
+            "name": "eth1",
+            "address": [
+              "198.51.100.1/24",
+              "2001:db8:2::1/64"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -7,6 +7,28 @@ from .model import ConfigError
 
 PROFILES = {"sonic"}
 TABLES = {"COPP_GROUP", "CRM", "WARM_RESTART", "ZTP", "SRV6_MY_LOCATORS"}
+CRM_RESOURCES = {
+    "dnat_entry",
+    "snat_entry",
+    "ipmc_entry",
+    "mpls_inseg",
+    "mpls_nexthop",
+    "srv6_my_sid_entry",
+    "srv6_nexthop",
+    "acl_counter",
+    "acl_group",
+    "acl_entry",
+    "acl_table",
+    "fdb_entry",
+    "ipv4_neighbor",
+    "ipv4_nexthop",
+    "ipv4_route",
+    "ipv6_neighbor",
+    "ipv6_nexthop",
+    "ipv6_route",
+    "nexthop_group",
+    "nexthop_group_member",
+}
 
 
 def _fail():
@@ -120,35 +142,48 @@ def parse(tables):
             _fail()
         fields = crm["Config"]
         allowed = {
-            "ipv4_route_threshold_type",
-            "ipv4_route_high_threshold",
-            "ipv4_route_low_threshold",
+            f"{resource}_{suffix}"
+            for resource in CRM_RESOURCES
+            for suffix in ("threshold_type", "high_threshold", "low_threshold")
         }
-        if set(fields) - allowed:
+        if set(fields) - allowed - {"polling_interval"}:
             _fail()
-        cfg = {}
-        if "ipv4_route_threshold_type" in fields:
-            if fields["ipv4_route_threshold_type"] not in {"percentage", "used", "free"}:
-                _fail()
-            cfg["threshold-type"] = fields["ipv4_route_threshold_type"]
-        for native, model in (
-            ("ipv4_route_high_threshold", "high-threshold"),
-            ("ipv4_route_low_threshold", "low-threshold"),
-        ):
-            if native in fields:
-                cfg[model] = _decode_uint(fields[native], 65535)
-        if "high-threshold" in cfg and (
-            "low-threshold" not in cfg or cfg["high-threshold"] <= cfg["low-threshold"]
-        ):
-            _fail()
-        if cfg.get("threshold-type") == "percentage" and (
-            "high-threshold" not in cfg
-            or "low-threshold" not in cfg
-            or cfg["high-threshold"] >= 100
-            or cfg["low-threshold"] >= 100
-        ):
-            _fail()
-        data["crm-route"] = cfg
+        if "polling_interval" in fields:
+            data["crm-polling-interval"] = _decode_uint(fields["polling_interval"], 65535)
+        resources = []
+        for resource in sorted(CRM_RESOURCES):
+            suffixes = ("threshold_type", "high_threshold", "low_threshold")
+            if not any(f"{resource}_{suffix}" in fields for suffix in suffixes):
+                continue
+            row = {"resource": resource}
+            for suffix, model in (
+                ("threshold_type", "threshold-type"),
+                ("high_threshold", "high-threshold"),
+                ("low_threshold", "low-threshold"),
+            ):
+                native = f"{resource}_{suffix}"
+                if native in fields:
+                    raw = fields[native]
+                    if suffix == "threshold_type":
+                        if not isinstance(raw, str) or raw not in {
+                            "percentage",
+                            "used",
+                            "free",
+                            "PERCENTAGE",
+                            "USED",
+                            "FREE",
+                        }:
+                            _fail()
+                        row[model] = raw
+                    else:
+                        row[model] = _decode_uint(raw, 65535)
+            if resource == "ipv4_route":
+                # Keep the established path even alongside the newer resources.
+                data["crm-route"] = {k: v for k, v in row.items() if k != "resource"}
+            else:
+                resources.append(row)
+        if resources:
+            data["crm-threshold"] = resources
 
     warm = tables.get("WARM_RESTART", {})
     if warm:
@@ -231,7 +266,16 @@ def validate(data):
         not isinstance(data, dict)
         or data.get("profile") != "sonic"
         or set(data)
-        - {"profile", "copp-group", "crm-route", "warm-restart-module", "ztp-mode", "srv6-locator"}
+        - {
+            "profile",
+            "copp-group",
+            "crm-polling-interval",
+            "crm-route",
+            "crm-threshold",
+            "warm-restart-module",
+            "ztp-mode",
+            "srv6-locator",
+        }
         or len(data) == 1
     ):
         _fail()
@@ -298,6 +342,10 @@ def validate(data):
             and ("cir" not in row or int(row["cir"]) == 0 or int(row["cbs"]) < int(row["cir"]))
         ):
             _fail()
+    if "crm-polling-interval" in data:
+        poll = data["crm-polling-interval"]
+        if type(poll) is not int or not 0 <= poll <= 65535:
+            _fail()
     crm = data.get("crm-route")
     if crm is not None:
         if (
@@ -306,20 +354,49 @@ def validate(data):
             or not crm
         ):
             _fail()
-        if "threshold-type" in crm and crm["threshold-type"] not in {"percentage", "used", "free"}:
-            _fail()
-        for key in ("high-threshold", "low-threshold"):
-            if key in crm and (type(crm[key]) is not int or not 0 <= crm[key] <= 65535):
-                _fail()
-        if "high-threshold" in crm and (
-            "low-threshold" not in crm or crm["high-threshold"] <= crm["low-threshold"]
+    thresholds = data.get("crm-threshold", [])
+    if not isinstance(thresholds, list) or ("crm-threshold" in data and not thresholds):
+        _fail()
+    resources = set()
+    if any(isinstance(r, dict) and r.get("resource") == "ipv4_route" for r in thresholds):
+        _fail()
+    if crm is not None:
+        thresholds = [*thresholds, {"resource": "ipv4_route", **crm}]
+    for row in thresholds:
+        if (
+            not isinstance(row, dict)
+            or set(row) - {"resource", "threshold-type", "high-threshold", "low-threshold"}
+            or len(row) < 2
+            or "resource" not in row
+            or not isinstance(row["resource"], str)
+            or row["resource"] not in CRM_RESOURCES
         ):
             _fail()
-        if crm.get("threshold-type") == "percentage" and (
-            "high-threshold" not in crm
-            or "low-threshold" not in crm
-            or crm["high-threshold"] >= 100
-            or crm["low-threshold"] >= 100
+        resource = row["resource"]
+        if resource in resources:
+            _fail()
+        resources.add(resource)
+        if "threshold-type" in row and (
+            not isinstance(row["threshold-type"], str)
+            or row["threshold-type"]
+            not in {"percentage", "used", "free", "PERCENTAGE", "USED", "FREE"}
+        ):
+            _fail()
+        for key in ("high-threshold", "low-threshold"):
+            if key in row and (type(row[key]) is not int or not 0 <= row[key] <= 65535):
+                _fail()
+        if "high-threshold" in row or "low-threshold" in row:
+            if (
+                "high-threshold" not in row
+                or "low-threshold" not in row
+                or row["high-threshold"] <= row["low-threshold"]
+            ):
+                _fail()
+        if row.get("threshold-type", "").lower() == "percentage" and (
+            row.get("high-threshold", 100) >= 100
+            or row.get("low-threshold", 100) >= 100
+            or "high-threshold" not in row
+            or "low-threshold" not in row
         ):
             _fail()
     warm = data.get("warm-restart-module", [])
@@ -443,6 +520,21 @@ def config_db(data):
             if model in crm:
                 fields[native] = str(crm[model])
         out["CRM"] = {"Config": fields}
+    if "crm-polling-interval" in data:
+        out.setdefault("CRM", {}).setdefault("Config", {})["polling_interval"] = str(
+            data["crm-polling-interval"]
+        )
+    if data.get("crm-threshold"):
+        fields = out.setdefault("CRM", {}).setdefault("Config", {})
+        for row in data["crm-threshold"]:
+            resource = row["resource"]
+            for model, suffix in (
+                ("threshold-type", "threshold_type"),
+                ("high-threshold", "high_threshold"),
+                ("low-threshold", "low_threshold"),
+            ):
+                if model in row:
+                    fields[f"{resource}_{suffix}"] = str(row[model])
     if data.get("warm-restart-module"):
         rows = {}
         for row in data["warm-restart-module"]:
@@ -487,7 +579,7 @@ def issues(data):
         result.add("sonic-copp-policer-hardware-and-trap-mapping-review-required")
         if any(row.get("legacy-cbs-cir-schema-mismatch") for row in data["copp-group"]):
             result.add("sonic-copp-cbs-cir-pinned-yang-mismatch")
-    if "crm-route" in data:
+    if data.keys() & {"crm-route", "crm-threshold", "crm-polling-interval"}:
         result.add("sonic-crm-resource-capacity-review-required")
     if data.get("warm-restart-module"):
         result.add("sonic-warm-restart-recovery-review-required")

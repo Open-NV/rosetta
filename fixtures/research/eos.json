@@ -492,7 +492,7 @@
   {
     "id": "eos-ldp-pseudowire",
     "feature": "l2vpn",
-    "source": "https://www.arista.com/en/um-eos/eos-vpn-mpls-transport-options",
+    "source": "https://www.arista.com/en/um-eos/eos-ldp-pseudowire",
     "assumption": "EOS LDP pseudowire family example. This is an intentionally partial hierarchy opening a named pseudowire. A complete service also needs valid local and remote connectors and supported platform resources.",
     "native": "mpls ldp\n   pseudowire\n      pseudowire LAB-PW\n"
   },
@@ -1573,5 +1573,61 @@
     "native": "dhcp server\n   dns server ipv6 2001:db8:122::53\n   dns server ipv4 192.0.2.53\n   subnet 192.0.2.0/24\n      range 192.0.2.100 192.0.2.160\n   subnet 2001:db8:100::/64\n      dns server 2001:db8:100::53\n   subnet 2001:db8:200::/64\n      dns server 2001:db8:200::53 2001:db8:200::54\ninterface Ethernet1\n ipv6 dhcp relay destination 2001:db8:50::53\n",
     "assumption": "Offline combination of IPv4 and IPv6 pools under one parent with a relay on a separate client network. Verify pool selection, relay reachability and RA flags before use.",
     "source": "https://www.arista.com/en/um-eos/eos-dhcp-overview"
+  },
+  {
+    "id": "eos-ldp-patch-tagged",
+    "feature": "l2vpn",
+    "native": "ip routing\ninterface Ethernet3\n no switchport\n!\nmpls ldp\n   pseudowires\n      pseudowire LABPW\n         neighbor 192.0.2.42\n         pseudowire-id 430\n         mtu 1600\n!\npatch panel\n   patch LABPATCH\n      connector 1 interface Ethernet3 dot1q vlan 430\n      connector 2 pseudowire ldp LABPW\n",
+    "source": "https://www.arista.com/en/um-eos/eos-ldp-pseudowire",
+    "assumption": "The VLAN-tagged form follows the 4.35.8M software readback. Omitting the VLAN is a separate documentation-based port attachment variation. Verify interface eligibility, LDP, control word, remote labels and peer MTU on the target. No remote PE traffic was exchanged."
+  },
+  {
+    "id": "eos-ldp-patch-port",
+    "feature": "l2vpn",
+    "native": "ip routing\ninterface Ethernet3\n no switchport\n!\nmpls ldp\n   pseudowires\n      pseudowire LABPW\n         neighbor 192.0.2.42\n         pseudowire-id 430\n         mtu 1600\n!\npatch panel\n   patch LABPATCH\n      connector 1 interface Ethernet3\n      connector 2 pseudowire ldp LABPW\n",
+    "source": "https://www.arista.com/en/um-eos/eos-ldp-pseudowire",
+    "assumption": "The VLAN-tagged form follows the 4.35.8M software readback. Omitting the VLAN is a separate documentation-based port attachment variation. Verify interface eligibility, LDP, control word, remote labels and peer MTU on the target. No remote PE traffic was exchanged."
+  },
+  {
+    "id": "eos-patch-local-translation",
+    "feature": "l2vpn",
+    "native": "ip routing\ninterface Ethernet1\n no switchport\n!\ninterface Ethernet2\n no switchport\n!\npatch panel\n patch LAB-LOCAL\n  connector 1 interface Ethernet1 dot1q vlan 431\n  connector 2 interface Ethernet2 dot1q vlan 432\n",
+    "source": "https://www.arista.com/en/um-eos/eos-ldp-pseudowire",
+    "assumption": "Synthetic local stitching without MPLS signaling. Numeric connector labels follow the cEOS tagged PW readback. Check release-specific local patch syntax, MAC handling, tag preservation and supported interface types."
+  },
+  {
+    "id": "eos-patch-local-port",
+    "feature": "l2vpn",
+    "native": "ip routing\ninterface Ethernet1\n no switchport\n!\ninterface Ethernet2\n no switchport\n!\npatch panel\n patch LAB-LOCAL\n  connector 1 interface Ethernet1\n  connector 2 interface Ethernet2\n",
+    "source": "https://www.arista.com/en/um-eos/eos-ldp-pseudowire",
+    "assumption": "Synthetic local stitching without MPLS signaling. Numeric connector labels follow the cEOS tagged PW readback. Check release-specific local patch syntax, MAC handling, tag preservation and supported interface types."
+  },
+  {
+    "id": "eos-vpls-peer-activation",
+    "feature": "vpls",
+    "native": "router bgp 64512\n   neighbor 192.0.2.43 remote-as 64513\n   address-family vpls\n      neighbor 192.0.2.43 activate\n",
+    "source": "https://www.arista.com/en/um-eos/eos-routing-control-functions",
+    "assumption": "cEOS 4.35.8M isolated address-family readback with a synthetic remote AS. No live VPLS peer, route exchange, VFI or traffic assertion."
+  },
+  {
+    "id": "eos-qinq-isolated-port-pair",
+    "feature": "qinq-and-evc",
+    "native": "vlan 301\ninterface Ethernet2\n switchport mode dot1q-tunnel\n switchport access vlan 301\ninterface Ethernet3\n switchport mode trunk\n switchport trunk allowed vlan 301\n",
+    "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
+    "assumption": "Two isolated veth pairs on cEOSarm 4.35.8M. Test untagged traffic and customer VLANs 110 and 210 under provider VLAN 301. The exact customer/service tags and negative control are captured in the QinQ trial. No physical NIC or line-rate claim."
+  },
+  {
+    "id": "eos-qinq-priority",
+    "feature": "qinq-and-evc",
+    "native": "vlan 301\ninterface Ethernet1\n switchport mode dot1q-tunnel\n switchport access vlan 301\n switchport dot1q priority tag transmit\n",
+    "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
+    "assumption": "Documented EOS switch syntax. The last command was unavailable on cEOSarm 4.35.8M. Confirm switch family and hardware TPID or priority-tag support before any deployment. Typed grammar alone does not establish acceptance."
+  },
+  {
+    "id": "eos-qinq-provider-tpid",
+    "feature": "qinq-and-evc",
+    "native": "vlan 301\ninterface Ethernet2\n switchport mode trunk\n switchport trunk allowed vlan 301\n switchport dot1q ethertype 0x9100\n",
+    "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
+    "assumption": "Documented EOS switch syntax. The last command was unavailable on cEOSarm 4.35.8M. Confirm switch family and hardware TPID or priority-tag support before any deployment. Typed grammar alone does not establish acceptance."
   }
 ]

@@ -1,0 +1,15 @@
+set qos policy cake LAB-CAKE bandwidth 20mbit
+set qos policy cake LAB-CAKE flow-isolation dual-src-host
+set qos policy cake LAB-CAKE rtt 75
+set qos policy cake LAB-CAKE ack-filter aggressive
+set qos interface eth0 egress LAB-CAKE
+set qos policy fair-queue LAB-FAIR queue-limit 96
+set qos policy fair-queue LAB-FAIR hash-interval 10
+set qos interface eth1 egress LAB-FAIR
+set qos policy priority-queue LAB-PRIO class 1 match VOICE ip dscp EF
+set qos policy priority-queue LAB-PRIO class 1 queue-type fair-queue
+set qos policy priority-queue LAB-PRIO default queue-type fair-queue
+set qos interface eth2 egress LAB-PRIO
+set qos policy limiter LAB-LIMIT default bandwidth 10mbit
+set qos policy limiter LAB-LIMIT default burst 256k
+set qos interface eth3 ingress LAB-LIMIT

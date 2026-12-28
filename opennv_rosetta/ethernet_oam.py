@@ -507,7 +507,7 @@ def validate(data: dict) -> None:
     has_cfm = bool(
         domains
         or any("mep" in port for port in ports)
-        or any(key in data for key in {"cfm-ieee", "cfm-global", "cfm-evc"})
+        or any(key in data for key in {"cfm-ieee", "cfm-global"})
     )
     if profile in CFM_PROFILES and (profile != "iosxe_sdwan" or has_cfm):
         if not isinstance(domains, list) or not domains:
@@ -624,6 +624,14 @@ def validate(data: dict) -> None:
                 _fail("Duplicate managed XE CFM EVC")
     elif domains or any(key in data for key in {"cfm-ieee", "cfm-global"}):
         _fail("CFM settings require a supported CFM profile")
+
+    if profile == "iosxe_sdwan":
+        evcs = data.get("cfm-evc", [])
+        if not isinstance(evcs, list):
+            _fail("Invalid managed XE EVC list")
+        names = [_name(value) for value in evcs]
+        if len({name.casefold() for name in names}) != len(names):
+            _fail("Duplicate managed XE EVC")
 
     if profile == "eos":
         profiles = data.get("lfs-profile", [])

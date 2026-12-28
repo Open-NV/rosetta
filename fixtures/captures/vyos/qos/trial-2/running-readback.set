@@ -1,0 +1,8 @@
+set qos policy cake LAB-CAKE bandwidth '20mbit'
+set qos policy cake LAB-CAKE flow-isolation 'dual-src-host'
+set qos policy cake LAB-CAKE rtt '75'
+set qos policy cake LAB-CAKE ack-filter aggressive
+set qos interface eth0 egress 'LAB-CAKE'
+set qos policy fair-queue LAB-FAIR queue-limit '96'
+set qos policy fair-queue LAB-FAIR hash-interval '10'
+set qos interface eth1 egress 'LAB-FAIR'

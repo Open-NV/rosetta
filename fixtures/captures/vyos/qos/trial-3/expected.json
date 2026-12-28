@@ -1,0 +1,70 @@
+{
+  "opennv-rosetta:device": {
+    "vyos-qos": {
+      "profile": "vyos",
+      "policy": [
+        {
+          "name": "LAB-CAKE",
+          "kind": "cake",
+          "bandwidth": "20mbit",
+          "flow-isolation": "dual-src-host",
+          "rtt-ms": 75,
+          "ack-filter": "aggressive"
+        },
+        {
+          "name": "LAB-FAIR",
+          "kind": "fair-queue",
+          "queue-limit": 96,
+          "hash-interval": 10
+        },
+        {
+          "name": "LAB-PRIO",
+          "kind": "priority-queue",
+          "vyos-qos-class": [
+            {
+              "id": 1,
+              "vyos-qos-match": [
+                {
+                  "name": "VOICE",
+                  "family": "ip",
+                  "field": "dscp",
+                  "value": "EF"
+                }
+              ],
+              "queue-type": "fair-queue"
+            }
+          ],
+          "default-queue-type": "fair-queue"
+        },
+        {
+          "name": "LAB-LIMIT",
+          "kind": "limiter",
+          "default-bandwidth": "10mbit",
+          "default-burst": "256k"
+        }
+      ],
+      "vyos-qos-binding": [
+        {
+          "interface": "eth0",
+          "direction": "egress",
+          "policy": "LAB-CAKE"
+        },
+        {
+          "interface": "eth1",
+          "direction": "egress",
+          "policy": "LAB-FAIR"
+        },
+        {
+          "interface": "eth2",
+          "direction": "egress",
+          "policy": "LAB-PRIO"
+        },
+        {
+          "interface": "eth3",
+          "direction": "ingress",
+          "policy": "LAB-LIMIT"
+        }
+      ]
+    }
+  }
+}

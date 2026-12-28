@@ -1,0 +1,243 @@
+{
+  "case_set_id": "eos-carrier-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "vlan 301",
+    "LABPW",
+    "LABPATCH",
+    "192.0.2.43",
+    "192.0.2.42",
+    "switchport mode dot1q-tunnel"
+  ],
+  "cases": [
+    {
+      "id": "outer-vlan",
+      "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
+      "assumption": "Create one local service VLAN. No fabric extension.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "vlan 301",
+          "mode": "vlan"
+        }
+      ],
+      "expected": [
+        "vlan 301"
+      ]
+    },
+    {
+      "id": "qinq-customer",
+      "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
+      "assumption": "Customer traffic entering the simulated Ethernet port would use outer VLAN 301. This campaign checks the stored settings only.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport mode dot1q-tunnel",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport access vlan 301",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   switchport mode dot1q-tunnel",
+        "   switchport access vlan 301"
+      ]
+    },
+    {
+      "id": "qinq-priority",
+      "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
+      "assumption": "Check whether priority-tag transmit is offered on this lab port. Verify actual tag treatment separately.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport dot1q priority tag transmit",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   switchport dot1q priority tag transmit"
+      ]
+    },
+    {
+      "id": "qinq-provider",
+      "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
+      "assumption": "Provider VLAN admitted on a second internal link. Check individual settings without traffic.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet2",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport mode trunk",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport trunk allowed vlan 301",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet2",
+        "   switchport mode trunk",
+        "   switchport trunk allowed vlan 301"
+      ]
+    },
+    {
+      "id": "qinq-ethertype",
+      "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
+      "assumption": "Vendor-specific provider TPID on the second port. This test does not establish wire format.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet2",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport dot1q ethertype 0x9100",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet2",
+        "   switchport dot1q ethertype 0x9100"
+      ]
+    },
+    {
+      "id": "ldp-ethernet-pw",
+      "source": "https://www.arista.com/en/um-eos/eos-ldp-pseudowire",
+      "assumption": "Named pseudowire without a live LDP peer. Confirm local identifiers, MTU and signaling prerequisites.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "mpls ldp",
+          "mode": "mpls-ldp"
+        },
+        {
+          "command": "pseudowire",
+          "mode": "pw-mode"
+        },
+        {
+          "command": "pseudowire LABPW",
+          "mode": "pw-lab"
+        },
+        {
+          "command": "neighbor 192.0.2.42",
+          "mode": "pw-lab"
+        },
+        {
+          "command": "pseudowire-id 430",
+          "mode": "pw-lab"
+        },
+        {
+          "command": "mtu 1600",
+          "mode": "pw-lab"
+        }
+      ],
+      "expected": [
+        "mpls ldp",
+        "   pseudowire",
+        "      pseudowire LABPW",
+        "         neighbor 192.0.2.42",
+        "         pseudowire-id 430",
+        "         mtu 1600"
+      ]
+    },
+    {
+      "id": "ldp-patch",
+      "source": "https://www.arista.com/en/um-eos/eos-ldp-pseudowire",
+      "assumption": "Tagged type 4 connector on the third isolated simulated Ethernet port. Validate service reachability separately.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "patch panel",
+          "mode": "patch-panel"
+        },
+        {
+          "command": "patch LABPATCH",
+          "mode": "patch-lab"
+        },
+        {
+          "command": "connector interface Ethernet3 dot1q vlan 430",
+          "mode": "patch-lab"
+        },
+        {
+          "command": "connector pseudowire ldp LABPW",
+          "mode": "patch-lab"
+        }
+      ],
+      "expected": [
+        "patch panel",
+        "   patch LABPATCH",
+        "      connector interface Ethernet3 dot1q vlan 430",
+        "      connector pseudowire ldp LABPW"
+      ]
+    },
+    {
+      "id": "bgp-vpls-af",
+      "source": "https://www.arista.com/en/um-eos/eos-routing-control-functions",
+      "assumption": "Explicit VPLS family and test neighbor only. This test has no reachable peer or VPLS forwarding instance.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.43 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "address-family vpls",
+          "mode": "fabric-af"
+        },
+        {
+          "command": "neighbor 192.0.2.43 activate",
+          "mode": "fabric-af"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.43 remote-as 64513",
+        "   address-family vpls",
+        "      neighbor 192.0.2.43 activate"
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 208 feature families, **167** have primary examples, **120** have strict offline cases and **14** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **167** have primary examples, **122** have strict offline cases and **14** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -91,7 +91,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Ethernet WAN | V | [documented 435](#source-435) · [documented 436](#source-436) · [local-incomplete 497](#source-497) · [local-readback 504](#source-504) · [local-readback 530](#source-530) · [local-readback 591](#source-591) | [Path](../schema/search.md#match-iosxe-ethernet-wan) | [Strict 1](../../fixtures/research/iosxe.json#L1571) · [Inspect 1](../../fixtures/research/iosxe.json#L1578) | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |
 | Routed Ethernet | V | [local-readback 504](#source-504) · [local-readback 530](#source-530) · [local-readback 591](#source-591) · [local-readback 602](#source-602) · [local-readback 612](#source-612) · [local-incomplete 613](#source-613) · [local-readback 619](#source-619) | — | [Strict 1](../../fixtures/research/iosxe.json#L1067) | No switchport, unnumbered, v4/v6, VRF, secondary address |
 | 802.1Q subinterfaces | T | [vendor-pass 12](#source-12) · [caveat 13](#source-13) · [documented 90](#source-90) | [Path](../schema/search.md#match-iosxe-802-1q-subinterfaces) | [Vector 4](../../fixtures/typed/iosxe.json#L1257) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
-| QinQ and EVC | P | [documented 91](#source-91) | [Path](../schema/search.md#match-iosxe-qinq-and-evc) | [Vector 1](../../fixtures/typed/iosxe.json#L1345) | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
+| QinQ and EVC | P | [documented 91](#source-91) | [Path](../schema/search.md#match-iosxe-qinq-and-evc) | [Vector 1](../../fixtures/typed/iosxe.json#L1345) · [Strict 4](../../fixtures/research/iosxe.json#L1921) | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
 | Port aggregation | P | — | [Path](../schema/search.md#match-iosxe-port-aggregation) | [Vector 1](../../fixtures/typed/iosxe.json#L2802) · [Strict 1](../../fixtures/research/iosxe.json#L1809) | Static bundle, min-links, fallback, member inheritance, hashing |
 | LACP | P | — | [Path](../schema/search.md#match-iosxe-lacp) | [Vector 2](../../fixtures/typed/iosxe.json#L2758) · [Strict 1](../../fixtures/research/iosxe.json#L1802) · [Inspect 1](../../fixtures/research/iosxe.json#L59) | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
 
@@ -205,8 +205,8 @@ Example links open the first case in each group. Vector includes independent exp
 | MPLS forwarding | P | [local-rejection 531](#source-531) | [Path](../schema/search.md#match-iosxe-mpls-forwarding) | [Strict 1](../../fixtures/research/iosxe.json#L801) | Label range, MTU, TTL, explicit/implicit null and forwarding state |
 | LDP | V | [local-rejection 524](#source-524) · [local-rejection 531](#source-531) | [Path](../schema/search.md#match-iosxe-ldp) | [Strict 1](../../fixtures/research/iosxe.json#L808) | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
 | RSVP-TE | P | — | [Path](../schema/search.md#match-iosxe-rsvp-te) | [Inspect 1](../../fixtures/research/iosxe.json#L815) | Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities |
-| L2VPN | P | — | [Path](../schema/search.md#match-iosxe-l2vpn) | [Inspect 1](../../fixtures/research/iosxe.json#L822) | xconnect, pseudowire class, control word, redundancy and VPWS |
-| VPLS | P | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L829) | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
+| L2VPN | P | — | [Path](../schema/search.md#match-iosxe-l2vpn) | [Strict 3](../../fixtures/research/iosxe.json#L822) | xconnect, pseudowire class, control word, redundancy and VPWS |
+| VPLS | P | — | — | [Strict 2](../../fixtures/research/iosxe.json#L1914) · [Inspect 1](../../fixtures/research/iosxe.json#L829) | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
 | L3VPN | V | — | [Path](../schema/search.md#match-iosxe-l3vpn) | [Vector 4](../../fixtures/typed/iosxe.json#L3540) · [Strict 6](../../fixtures/research/iosxe.json#L1648) · [Inspect 1](../../fixtures/research/iosxe.json#L836) | VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export |
 | SR-MPLS | P | — | [Path](../schema/search.md#match-iosxe-sr-mpls) | [Inspect 1](../../fixtures/research/iosxe.json#L843) | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
 | SRv6 | P | — | [Path](../schema/search.md#match-iosxe-srv6) | [Inspect 1](../../fixtures/research/iosxe.json#L857) | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |

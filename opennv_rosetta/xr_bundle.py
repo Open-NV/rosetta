@@ -5,13 +5,10 @@ from __future__ import annotations
 import re
 
 from .model import ConfigError
+from .xr_interfaces import ETHERNET, normalize_name
 
 _PARENT = re.compile(r"Bundle-Ether([1-9][0-9]{0,5})")
-_MEMBER = re.compile(
-    r"(?:GigabitEthernet|TenGigE|TenGigabitEthernet|TwentyFiveGigE|FortyGigE|"
-    r"HundredGigE|HundredGigabitEthernet|FourHundredGigE|FourHundredGigabitEthernet)"
-    r"[0-9]+(?:/[0-9]+){3}"
-)
+_MEMBER = re.compile(ETHERNET)
 
 
 def parse_minimum_active(interface: str, line: str) -> dict | None:
@@ -40,6 +37,16 @@ def parse_parent_setting(interface: str, line: str) -> dict | None:
         if match[2]:
             result["hot-standby"] = True
         return result
+    if match := re.fullmatch(r"bundle minimum-active bandwidth ([1-9][0-9]{0,7})", line):
+        value = int(match[1])
+        if value > 80000000:
+            raise ConfigError("IOS XR minimum active bandwidth exceeds the modeled command range")
+        return {"minimum-active-bandwidth": value}
+    if match := re.fullmatch(r"bundle wait-while (0|[1-9][0-9]{0,3})", line):
+        value = int(match[1])
+        if value > 2000:
+            raise ConfigError("IOS XR bundle wait-while timer must be 0 through 2000 ms")
+        return {"wait-while": value}
     if line == "lacp non-revertive":
         return {"lacp-non-revertive": True}
     if line == "no lacp non-revertive":
@@ -47,12 +54,62 @@ def parse_parent_setting(interface: str, line: str) -> dict | None:
     return None
 
 
+def is_member(name: str) -> bool:
+    return bool(_MEMBER.fullmatch(name))
+
+
+def membership(interface: str, identifier: str, mode: str | None) -> dict:
+    if not _MEMBER.fullmatch(interface) or not re.fullmatch(r"[1-9][0-9]{0,4}", identifier):
+        raise ConfigError("Expected a physical IOS XR Ethernet bundle member")
+    number = int(identifier)
+    if number > 65535:
+        raise ConfigError("IOS XR Ethernet bundle identifier is out of range")
+    return {"id": number, "mode": mode or "on"}
+
+
+def parse_member_setting(interface: str, line: str) -> dict | None:
+    if not _MEMBER.fullmatch(interface):
+        return None
+    if match := re.fullmatch(r"bundle port-priority ([1-9][0-9]{0,4})", line):
+        number = int(match[1])
+        if number > 65535:
+            raise ConfigError("IOS XR bundle port priority must be 1 through 65535")
+        return {"port-priority": number}
+    if line == "lacp period short":
+        return {"lacp-period-short": True}
+    return None
+
+
+def _validate_member_setting(name, config):
+    member = config.get("iosxr-bundle-member")
+    if member is None:
+        return
+    if (
+        not _MEMBER.fullmatch(name)
+        or member.get("profile") != "iosxr"
+        or set(member) - {"profile", "port-priority", "lacp-period-short"}
+        or len(member) == 1
+    ):
+        raise ConfigError("IOS XR LACP member settings require a physical Ethernet port")
+    if "port-priority" in member and (
+        type(member["port-priority"]) is not int or not 1 <= member["port-priority"] <= 65535
+    ):
+        raise ConfigError("Invalid IOS XR bundle member port priority")
+    if "lacp-period-short" in member and member["lacp-period-short"] is not True:
+        raise ConfigError("Invalid IOS XR short LACP period setting")
+    if config.get("channel-group", {}).get("mode") == "on":
+        raise ConfigError("Explicit LACP member controls require an active or passive bundle")
+
+
 def validate_interfaces(interfaces: list[dict]) -> None:
     parents = set()
     members = set()
+    member_ports = set()
     explicit = False
     for row in interfaces:
         name, config = row["name"], row["config"]
+        if name.casefold().startswith("bundle-ether") and normalize_name(name) != name:
+            raise ConfigError("Use a canonical IOS XR Bundle-Ether interface name")
         match = _PARENT.fullmatch(name)
         if match:
             identifier = int(match[1])
@@ -70,6 +127,8 @@ def validate_interfaces(interfaces: list[dict]) -> None:
                 "maximum-active-links",
                 "hot-standby",
                 "lacp-non-revertive",
+                "minimum-active-bandwidth",
+                "wait-while",
             }
             if set(bundle) - allowed or not set(bundle) - {"profile"}:
                 raise ConfigError("Invalid IOS XR Bundle-Ether parent settings")
@@ -81,19 +140,47 @@ def validate_interfaces(interfaces: list[dict]) -> None:
                 raise ConfigError("Invalid IOS XR minimum active bundle link count")
             if maximum is not None and (type(maximum) is not int or not 1 <= maximum <= 64):
                 raise ConfigError("Invalid IOS XR maximum active bundle link count")
-            if minimum is None and maximum is None and "lacp-non-revertive" not in bundle:
+            if not (set(bundle) - {"profile"}):
                 raise ConfigError("IOS XR Bundle-Ether parent settings are empty")
+            for key, low, high in (
+                ("minimum-active-bandwidth", 1, 80000000),
+                ("wait-while", 0, 2000),
+            ):
+                if key in bundle and (
+                    type(bundle[key]) is not int or not low <= bundle[key] <= high
+                ):
+                    raise ConfigError("Invalid IOS XR bundle bandwidth or wait-while timer")
             if "hot-standby" in bundle and (bundle["hot-standby"] is not True or maximum is None):
                 raise ConfigError("IOS XR hot-standby requires a maximum active link setting")
             if "lacp-non-revertive" in bundle and type(bundle["lacp-non-revertive"]) is not bool:
                 raise ConfigError("Invalid IOS XR LACP non-revertive setting")
             if minimum is not None and maximum is not None and minimum > maximum:
                 raise ConfigError("IOS XR minimum active links cannot exceed maximum active links")
+        _validate_member_setting(name, config)
         if group := config.get("channel-group"):
             if name.startswith("Bundle-Ether"):
                 raise ConfigError("A Bundle-Ether parent cannot be a bundle member")
             if _MEMBER.fullmatch(name):
+                if config.keys() & {
+                    "address",
+                    "vrf",
+                    "xr-l2transport",
+                    "xr-efp",
+                    "dot1q",
+                    "mode",
+                    "access-vlan",
+                    "native-vlan",
+                    "trunk-allowed",
+                }:
+                    raise ConfigError(
+                        "IOS XR Ethernet bundle member cannot own a routed or switched service"
+                    )
                 members.add(group["id"])
+                member_ports.add(name)
+    if any(
+        row["name"].rsplit(".", 1)[0] in member_ports for row in interfaces if "." in row["name"]
+    ):
+        raise ConfigError("IOS XR Ethernet bundle member cannot own a subinterface")
     # A second parent can keep the platform's default threshold.
     if explicit and members - parents:
         raise ConfigError("IOS XR bundle member has no matching Bundle-Ether parent")
@@ -101,6 +188,19 @@ def validate_interfaces(interfaces: list[dict]) -> None:
 
 def interface_lines(platform: str, name: str, config: dict) -> list[str]:
     bundle = config.get("iosxr-bundle")
+    member = config.get("iosxr-bundle-member")
+    if platform == "iosxr" and "channel-group" in config and not _MEMBER.fullmatch(name):
+        raise ConfigError("Expected a physical IOS XR Ethernet bundle member")
+    if member:
+        if platform != "iosxr":
+            raise ConfigError("IOS XR bundle member settings require their source profile")
+        _validate_member_setting(name, config)
+        lines = []
+        if "port-priority" in member:
+            lines.append(f" bundle port-priority {member['port-priority']}")
+        if member.get("lacp-period-short"):
+            lines.append(" lacp period short")
+        return lines
     if not bundle:
         return []
     if platform != "iosxr" or bundle.get("profile") != "iosxr" or not _PARENT.fullmatch(name):
@@ -109,6 +209,10 @@ def interface_lines(platform: str, name: str, config: dict) -> list[str]:
     lines = []
     if "minimum-active-links" in bundle:
         lines.append(f" bundle minimum-active links {bundle['minimum-active-links']}")
+    if "minimum-active-bandwidth" in bundle:
+        lines.append(f" bundle minimum-active bandwidth {bundle['minimum-active-bandwidth']}")
+    if "wait-while" in bundle:
+        lines.append(f" bundle wait-while {bundle['wait-while']}")
     if "maximum-active-links" in bundle:
         suffix = " hot-standby" if bundle.get("hot-standby") else ""
         lines.append(f" bundle maximum-active links {bundle['maximum-active-links']}{suffix}")
@@ -121,7 +225,8 @@ def interface_lines(platform: str, name: str, config: dict) -> list[str]:
 
 def has_profile_bound_bundle(device: dict) -> bool:
     return any(
-        "iosxr-bundle" in row.get("config", {})
+        row.get("name", "").startswith("Bundle-Ether")
+        or bool({"iosxr-bundle", "iosxr-bundle-member"} & row.get("config", {}).keys())
         or row.get("config", {}).get("channel-group") is not None
         and _MEMBER.fullmatch(row.get("name", ""))
         for row in device.get("interfaces", {}).get("interface", [])

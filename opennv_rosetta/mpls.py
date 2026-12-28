@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 
+from . import eos_carrier
 from .model import ConfigError, ip
 from .native import Statement
 
@@ -100,6 +101,8 @@ class Projection:
                 return True
 
         if p == "eos":
+            if eos_carrier.consume(self.config, parents, line):
+                return True
             if not parents and line == "mpls ldp":
                 self._set("ldp-enabled", True)
                 return True
@@ -307,6 +310,8 @@ def _validate_csc(data):
 
 def validate_device(device):
     settings = device["mpls"]
+    if settings["profile"] == "eos" and eos_carrier.PANEL in settings:
+        eos_carrier.validate_device(device)
     if settings["profile"] != "iosxe_sdwan":
         return
     ports = {i["name"]: i["config"] for i in device.get("interfaces", {}).get("interface", [])}
@@ -330,6 +335,8 @@ def validate(data: dict) -> None:
     if profile == "iosxe_sdwan":
         _validate_csc(data)
         return
+    if profile == "eos":
+        eos_carrier.validate(data)
     if profile in {"ios", "iosxe", "nxos"} and "router-id" in data:
         if not re.fullmatch(r"(?i)loopback[0-9]+", data["router-id"]):
             raise ConfigError("Expected a loopback LDP router ID")
@@ -368,7 +375,15 @@ def validate(data: dict) -> None:
             "router-id",
             "router-id-force",
         },
-        "eos": {"profile", "forwarding", "ldp-enabled", "ldp-admin-enabled", "targeted-neighbor"},
+        "eos": {
+            "profile",
+            "forwarding",
+            "ldp-enabled",
+            "ldp-admin-enabled",
+            "targeted-neighbor",
+            eos_carrier.PW,
+            eos_carrier.PANEL,
+        },
         "iosxr": {
             "profile",
             "ldp-enabled",
@@ -543,6 +558,7 @@ def render(profile: str, data: dict) -> str:
         if data.get("targeted-neighbor"):
             for neighbor in data.get("targeted-neighbor", []):
                 lines.append(f" neighbor {neighbor['address']} targeted")
+        lines.extend(eos_carrier.lines(data))
     if profile == "nxos":
         for key, command in (
             ("nxos-feature-set-installed", "install feature-set mpls"),

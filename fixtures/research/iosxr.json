@@ -492,8 +492,8 @@
   {
     "id": "iosxr-l2vpn-vfi-split-horizon",
     "feature": "vpls",
-    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/26xx/configuration/guide/b-l2vpn-cg-ncs5500-26xx/implementing-multipoint-layer-2-services.html",
-    "assumption": "IOS XR NCS 5500 26.x. Multipoint VFI pseudowire with split-horizon group. Requires matching VFI peer configuration and a pseudowire class defined elsewhere. Verify transport MTU and service topology.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/split-horizon-groups.html",
+    "assumption": "Negative regression for an earlier assumption. VFI core pseudowires use implicit split horizon on the documented XR platform. The explicit override here is rejected. See the separate access pseudowire and VFI mesh examples.",
     "native": "l2vpn\n bridge group LAB-VPLS\n  bridge-domain BD-221\n   vfi VFI-221\n    neighbor 192.0.2.2 pw-id 221\n     split-horizon group\n    !\n    neighbor 192.0.2.3 pw-id 221\n     split-horizon group\n    !\n   !\n  !\n !\n!\n"
   },
   {
@@ -919,8 +919,8 @@
   {
     "id": "iosxr-bridge-domain-mac-learning",
     "feature": "bridging-and-fdb",
-    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/interfaces-and-hardware-component/configuration-guide/interfaces-and-hardware-component-config-cisco8000/configure-integrated-routing-and-bridging-overview/irb-configuration-examples.html",
-    "assumption": "IOS XR bridge-domain MAC learning example. Dynamic FDB population is operational and depends on live attachment circuits. No static entries are synthesized.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/layer-2-bridging-services.html",
+    "assumption": "Negative case for the earlier bare mac learning assumption. The documented Cisco 8000 profile learns by default and disables learning inside the mac hierarchy. Check the exact release before generalizing.",
     "native": "l2vpn\n bridge group LAB-BG\n  bridge-domain LAB-BD\n   interface TenGigE0/0/0/2.100\n   mac learning"
   },
   {
@@ -1706,5 +1706,159 @@
     "native": "interface TenGigE0/0/0/2.1\n encapsulation dot1q 3200 second-dot1q 2\n ipv4 address 203.0.113.1 255.255.255.252\n!\ninterface TenGigE0/0/0/2.2\n encapsulation dot1q 3200 second-dot1q 3\n ipv4 address 203.0.113.5 255.255.255.252\n",
     "assumption": "NCS 5500 or 560 default VRF with routed QinQ enabled. Verify tag protocols, scale, MTU and platform support. No MPLS on this subinterface.",
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/interfaces/72x/configuration/guide/b-interfaces-hardware-component-cg-ncs5000-72x/b-interfaces-hardware-component-cg-ncs5000-71x_chapter_01000.html"
+  },
+  {
+    "id": "iosxr-vpws-efp-mpls-pw-class",
+    "feature": "l2vpn",
+    "native": "interface TenGigE0/0/0/2.411 l2transport\n encapsulation dot1q 411\n rewrite ingress tag pop 1 symmetric\nl2vpn\n pw-class LAB-LDP\n  encapsulation mpls\n   protocol ldp\n xconnect group LAB-VPWS\n  p2p VC-411\n   interface TenGigE0/0/0/2.411\n   neighbor ipv4 192.0.2.41 pw-id 411\n    pw-class LAB-LDP\n",
+    "assumption": "NCS 5500 IOS XR 26.x Ethernet VPWS with a locally defined MPLS/LDP pseudowire class. Requires supported EFP and forwarding hardware, reachable remote PE, matching PW ID/type, control word and service MTU.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/26xx/configuration/guide/b-l2vpn-cg-ncs5500-26xx/configure-point-to-point-layer-2-services.html"
+  },
+  {
+    "id": "iosxr-vpws-qinq-redundant-pw-distinct-id",
+    "feature": "l2vpn",
+    "native": "interface TenGigE0/0/0/2.412 l2transport\n encapsulation dot1q 412 second-dot1q 123\n rewrite ingress tag pop 2 symmetric\nl2vpn\n xconnect group LAB-RESILIENT\n  p2p VC-412\n   interface TenGigE0/0/0/2.412\n   neighbor ipv4 192.0.2.42 pw-id 412\n    backup neighbor 192.0.2.43 pw-id 413\n",
+    "assumption": "IOS XR Ethernet QinQ EFP with redundant VPWS and distinct primary and standby PW IDs. Requires QinQ support, corresponding configuration at each remote PE, MPLS reachability and measured failure/reversion behavior.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/26xx/configuration/guide/b-l2vpn-cg-ncs5500-26xx/configure-point-to-point-layer-2-services.html"
+  },
+  {
+    "id": "iosxr-vpws-two-p2p-one-group",
+    "feature": "l2vpn",
+    "native": "interface TenGigE0/0/0/2.414 l2transport\n encapsulation dot1q 414\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/2.415 l2transport\n encapsulation dot1q 415\n rewrite ingress tag pop 1 symmetric\nl2vpn\n xconnect group LAB-PAIR\n  p2p VC-414\n   interface TenGigE0/0/0/2.414\n   neighbor 192.0.2.44 pw-id 414\n  p2p VC-415\n   interface TenGigE0/0/0/2.415\n   neighbor 192.0.2.44 pw-id 415\n",
+    "assumption": "Two independently signaled Ethernet VPWS circuits grouped on one PE. Requires separate compatible remote PW endpoints at the indicated PE, MPLS transport, Ethernet frame classification and per-circuit isolation.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/26xx/configuration/guide/b-l2vpn-cg-ncs5500-26xx/configure-point-to-point-layer-2-services.html"
+  },
+  {
+    "id": "iosxr-vpls-vfi-core-pw-mesh",
+    "feature": "vpls",
+    "native": "interface TenGigE0/0/0/3.511 l2transport\n encapsulation dot1q 511\n rewrite ingress tag pop 1 symmetric\nl2vpn\n pw-class LAB-VPLS-LDP\n  encapsulation mpls\n   protocol ldp\n bridge group LAB-VPLS\n  bridge-domain BD-511\n   interface TenGigE0/0/0/3.511\n   vfi VFI-511\n    neighbor 192.0.2.51 pw-id 511\n     pw-class LAB-VPLS-LDP\n    neighbor 192.0.2.52 pw-id 511\n     pw-class LAB-VPLS-LDP\n",
+    "assumption": "One VFI with two statically configured LDP-signaled core PWs and a tagged Ethernet access circuit. Core PW split horizon is implicit. Requires full remote mesh, MPLS underlay, matching IDs and MTU, and validation of MAC forwarding and flooding.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/26xx/configuration/guide/b-l2vpn-cg-ncs5500-26xx/implementing-multipoint-layer-2-services.html"
+  },
+  {
+    "id": "iosxr-vpls-access-pw-split-horizon",
+    "feature": "vpls",
+    "native": "interface TenGigE0/0/0/3.512 l2transport\n encapsulation dot1q 512\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group LAB-VPLS\n  bridge-domain BD-512\n   interface TenGigE0/0/0/3.512\n    split-horizon group\n   neighbor 192.0.2.53 pw-id 512\n    split-horizon group\n   vfi VFI-512\n    neighbor 192.0.2.54 pw-id 512\n",
+    "assumption": "IOS XR VPLS with an AC and a directly attached access pseudowire assigned to the optional split-horizon group. The VFI core PW is implicitly in its own group. Verify eligible hardware, remote endpoints, BUM and known unicast suppression within the AC/access-PW group.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/split-horizon-groups.html"
+  },
+  {
+    "id": "iosxr-vpls-vfi-dual-attachment-split-horizon",
+    "feature": "vpls",
+    "native": "interface TenGigE0/0/0/3.513 l2transport\n encapsulation dot1q 513\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/4.513 l2transport\n encapsulation dot1q 513\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group LAB-EDGE\n  bridge-domain BD-513\n   interface TenGigE0/0/0/3.513\n    split-horizon group\n   interface TenGigE0/0/0/4.513\n    split-horizon group\n   vfi VFI-513\n    neighbor 192.0.2.55 pw-id 513\n",
+    "assumption": "NCS 5500 IOS XR dual Ethernet attachment split-horizon group 2 with a VFI core PW in implicit group 1. Verify local access isolation, forwarding to the core PW, BUM, known unicast, line-card support and service MTU.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/26xx/configuration/guide/b-l2vpn-cg-ncs5500-26xx/configure-point-to-point-layer-2-services.html"
+  },
+  {
+    "id": "iosxr-vpls-access-pw-redundancy",
+    "feature": "vpls",
+    "native": "interface TenGigE0/0/0/3.514 l2transport\n encapsulation dot1q 514\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group LAB-ACCESS\n  bridge-domain BD-514\n   interface TenGigE0/0/0/3.514\n   neighbor 192.0.2.56 pw-id 514\n    backup neighbor 192.0.2.57 pw-id 514\n   vfi VFI-514\n    neighbor 192.0.2.58 pw-id 514\n",
+    "assumption": "NCS 5500 IOS XR access PW redundancy under a bridge domain with a separate core VFI PW. Requires corresponding primary and standby remote PEs, loop-free topology, transport LDP and validation of service continuity and reversion.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/26xx/configuration/guide/b-l2vpn-cg-ncs5500-26xx/configure-point-to-point-layer-2-services.html"
+  },
+  {
+    "id": "iosxr-vpls-vfi-admin-shutdown",
+    "feature": "vpls",
+    "native": "interface TenGigE0/0/0/3.515 l2transport\n encapsulation dot1q 515\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group LAB-MAINTENANCE\n  bridge-domain BD-515\n   interface TenGigE0/0/0/3.515\n   vfi VFI-515\n    shutdown\n    neighbor 192.0.2.59 pw-id 515\n",
+    "assumption": "IOS XR administratively disabled VFI with its core pseudowire definition retained. The VFI shutdown disrupts service on its core peers. Requires a planned maintenance or staging context and verification of withdrawal and recovery.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/26xx/configuration/guide/b-l2vpn-cg-ncs5500-26xx/implementing-multipoint-layer-2-services.html"
+  },
+  {
+    "id": "iosxr-vpls-vfi-multiple-bridge-domains",
+    "feature": "vpls",
+    "native": "interface TenGigE0/0/0/3.516 l2transport\n encapsulation dot1q 516\n rewrite ingress tag pop 1 symmetric\ninterface TenGigE0/0/0/3.517 l2transport\n encapsulation dot1q 517\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group LAB-CUSTOMERS\n  bridge-domain BD-516\n   interface TenGigE0/0/0/3.516\n   vfi VFI-516\n    neighbor 192.0.2.60 pw-id 516\n  bridge-domain BD-517\n   interface TenGigE0/0/0/3.517\n   vfi VFI-517\n    neighbor 192.0.2.60 pw-id 517\n",
+    "assumption": "Two independently identified Ethernet VPLS services in one bridge group. Requires matching remote PWs, MPLS transport and distinct VLAN forwarding domains. Verify isolation, MAC learning and BUM forwarding for each service.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/26xx/configuration/guide/b-l2vpn-cg-ncs5500-26xx/implementing-multipoint-layer-2-services.html"
+  },
+  {
+    "id": "iosxr-loopback-dual-stack-secondary",
+    "feature": "interfaces-loopback",
+    "native": "interface Loopback123\n description LAB-ROUTER-ID\n ipv4 address 192.0.2.123/32\n ipv4 address 198.51.100.123/32 secondary\n ipv6 address 2001:db8::123/128\n",
+    "source": "https://netascode.cisco.com/docs/data_models/iosxr/interface/loopback/",
+    "assumption": "Cisco documents IPv4 primary and secondary addresses and IPv6 addresses in IOS XR loopback interface configuration. Addresses are synthetic and routing reachability requires external routing configuration."
+  },
+  {
+    "id": "iosxr-loopback-vrf-dual-stack",
+    "feature": "interfaces-loopback",
+    "native": "vrf LAB-ROUTING\n address-family ipv4 unicast\n  import route-target\n   64512:77\n  export route-target\n   64512:77\n address-family ipv6 unicast\n  import route-target\n   64512:77\n  export route-target\n   64512:77\n!\ninterface Loopback77\n vrf LAB-ROUTING\n ipv4 address 192.0.2.77/32\n ipv6 address 2001:db8::77/128\n",
+    "source": "https://netascode.cisco.com/docs/data_models/iosxr/interface/loopback/",
+    "assumption": "Cisco documents Loopback VRF membership and IPv4/IPv6 interface addresses. A synthetic VRF and route targets are defined locally. External reachability depends on routing and peer provisioning."
+  },
+  {
+    "id": "iosxr-bundle-static-default-mode",
+    "feature": "interfaces-bundle",
+    "native": "interface Bundle-Ether30\n description LAB-STATIC-LAG\n ipv4 address 198.51.100.1/30\ninterface TenGigE0/0/0/0\n bundle id 30\ninterface TenGigE0/0/0/1\n bundle id 30 mode on\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/m-link-bundling-commands-8k.html",
+    "assumption": "The documented default bundle ID mode is static on. Assume compatible Ethernet ports connecting to a peer with matching static aggregation and an external Layer 3 peer."
+  },
+  {
+    "id": "iosxr-bundle-lacp-minimum-bandwidth-wait",
+    "feature": "interfaces-bundle",
+    "native": "interface Bundle-Ether24\n bundle minimum-active links 1\n bundle minimum-active bandwidth 10000000\n bundle wait-while 1000\ninterface TenGigE0/0/0/2\n bundle id 24 mode active\ninterface TenGigE0/0/0/3\n bundle id 24 mode passive\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/m-link-bundling-commands-8k.html",
+    "assumption": "Cisco documents minimum bandwidth in kbps and wait-while timer in ms. Assume equal-speed supported Ethernet ports and compatible remote aggregation. Verify target hardware and release limits."
+  },
+  {
+    "id": "iosxr-bundle-lacp-member-priority-period",
+    "feature": "interfaces-bundle",
+    "native": "interface Bundle-Ether28\n bundle maximum-active links 1 hot-standby\n lacp non-revertive\ninterface TenGigE0/0/0/2\n bundle id 28 mode active\n bundle port-priority 10000\n lacp period short\ninterface TenGigE0/0/0/3\n bundle id 28 mode active\n bundle port-priority 20000\n lacp period short\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/m-link-bundling-commands-8k.html",
+    "assumption": "Cisco documents LACP member port-priority and short period and parent maximum-active hot-standby and non-revertive behavior. Use compatible Ethernet hardware and peer settings. Actual selection and failover require device qualification."
+  },
+  {
+    "id": "iosxr-bvi-irb-full-port",
+    "feature": "svi-and-irb",
+    "native": "interface HundredGigE0/0/0/1 l2transport\n description LAB-ACCESS\ninterface BVI42\n ipv4 address 192.0.2.1/24\nl2vpn\n bridge group CAMPUS\n  bridge-domain LAB-USERS\n   interface HundredGigE0/0/0/1\n   routed interface BVI42\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/interfaces-and-hardware-component/configuration-guide/interfaces-and-hardware-component-config-cisco8000/configure-integrated-routing-and-bridging-overview/irb-configuration-examples.html",
+    "assumption": "Cisco IRB examples show a bridge domain with explicit Layer 2 physical attachment and one BVI. Assume an appropriate Ethernet port and supported BVI/IRB hardware and software."
+  },
+  {
+    "id": "iosxr-bvi-irb-exact-tag-secondary",
+    "feature": "svi-and-irb",
+    "native": "interface HundredGigE0/0/0/1.207 l2transport\n encapsulation dot1q 100 exact\n rewrite ingress tag pop 1 symmetric\ninterface BVI65\n ipv4 address 192.0.2.1/24\n ipv4 address 198.51.100.1/24 secondary\n ipv6 address 2001:db8:100::1/64\nl2vpn\n bridge group CAMPUS\n  bridge-domain LAB-TAGGED\n   interface HundredGigE0/0/0/1.207\n   routed interface BVI65\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/interfaces-and-hardware-component/configuration-guide/interfaces-and-hardware-component-config-cisco8000/configure-integrated-routing-and-bridging-overview/irb-configuration-examples.html",
+    "assumption": "Cisco documents exact tag selection and symmetric pop for EFP IRB and BVI IP addresses including secondary IPv4. VLAN, subinterface and BVI numbers are independent. Hardware forwarding and client tags require review."
+  },
+  {
+    "id": "iosxr-bvi-irb-bundle-ether",
+    "feature": "svi-and-irb",
+    "native": "interface Bundle-Ether34 l2transport\n bundle minimum-active links 1\ninterface HundredGigE0/0/0/1\n bundle id 34 mode active\ninterface BVI34\n ipv4 address 192.0.2.1/24\nl2vpn\n bridge group CORE\n  bridge-domain LAB-AGGREGATE\n   interface Bundle-Ether34\n   routed interface BVI34\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/interfaces-and-hardware-component/configuration-guide/interfaces-and-hardware-component-config-cisco8000/configure-integrated-routing-and-bridging-overview/irb-configuration-examples.html",
+    "assumption": "Cisco shows Bundle-Ether attachment circuits with BVI IRB. Assume supported aggregate Ethernet hardware and compatible LACP peer. Device review is required for BVI forwarding and bundle activity."
+  },
+  {
+    "id": "iosxr-bridge-mac-learning-disable-aging",
+    "feature": "bridging-and-fdb",
+    "native": "interface HundredGigE0/0/0/1.100 l2transport\n encapsulation dot1q 100 exact\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group CAMPUS\n  bridge-domain LAB-FDB\n   interface HundredGigE0/0/0/1.100\n   mac\n    learning disable\n    aging\n     time 500\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/layer-2-bridging-services.html",
+    "assumption": "Cisco documents nested bridge-domain learning disable and MAC aging time. Effective aging behavior, disabled learning and forwarding impact require platform and whole-device review."
+  },
+  {
+    "id": "iosxr-bridge-unknown-unicast-flood-disable",
+    "feature": "bridging-and-fdb",
+    "native": "interface HundredGigE0/0/0/1.100 l2transport\n encapsulation dot1q 100 exact\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group CAMPUS\n  bridge-domain LAB-FDB\n   interface HundredGigE0/0/0/1.100\n   flooding unknown-unicast disable\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/flooding-disable.html",
+    "assumption": "Cisco documents unknown-unicast flooding disable within a bridge domain. The data-plane result requires hardware and downstream Ethernet peer validation."
+  },
+  {
+    "id": "iosxr-bridge-all-flood-disable",
+    "feature": "bridging-and-fdb",
+    "native": "interface HundredGigE0/0/0/1.100 l2transport\n encapsulation dot1q 100 exact\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group CAMPUS\n  bridge-domain LAB-FDB\n   interface HundredGigE0/0/0/1.100\n   flooding disable\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/flooding-disable.html",
+    "assumption": "Cisco documents general bridge-domain flooding disable independently of unknown-unicast flooding. Evaluate expected broadcast and unknown-destination behavior on the target device."
+  },
+  {
+    "id": "iosxr-bridge-static-fdb-attachment-and-drop",
+    "feature": "bridging-and-fdb",
+    "native": "interface HundredGigE0/0/0/1.100 l2transport\n encapsulation dot1q 100 exact\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group CAMPUS\n  bridge-domain LAB-FDB\n   interface HundredGigE0/0/0/1.100\n    static-mac-address 0200.0000.0001\n   mac\n    static-address 0200.0000.0002 drop\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/lxvpn/command/reference/b-lxvpn-cr-asr9000/multipoint-layer-2-services-commands.html",
+    "assumption": "ASR 9000 documents static MAC forwarding at attachment scope and bridge-domain MAC static-address drop. The locally administered individual addresses are synthetic. Hardware forwarding and drop behavior need qualification."
+  },
+  {
+    "id": "iosxr-bridge-static-fdb-pseudowire",
+    "feature": "bridging-and-fdb",
+    "native": "interface HundredGigE0/0/0/1.100 l2transport\n encapsulation dot1q 100 exact\n rewrite ingress tag pop 1 symmetric\nl2vpn\n bridge group CAMPUS\n  bridge-domain LAB-FDB\n   interface HundredGigE0/0/0/1.100\n   vfi LAB-VFI\n    neighbor 192.0.2.2 pw-id 100\n     static-mac-address 0200.0000.0003\n   neighbor 192.0.2.3 pw-id 101\n    static-mac-address 0200.0000.0004\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/lxvpn/command/reference/b-lxvpn-cr-asr9000/multipoint-layer-2-services-commands.html",
+    "assumption": "ASR 9000 documents static individual MAC entries within VFI and bridge-domain pseudowire neighbor submodes. Remote MPLS pseudowires need independent peer and transport provisioning and device validation."
   }
 ]
