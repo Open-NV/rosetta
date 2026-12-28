@@ -32,9 +32,10 @@ def main() -> int:
         "macsec",
         "nat44",
         "gre",
+        "failover",
     } or len(sys.argv) not in {5, 6}:
         raise SystemExit("Unsupported VyOS lab phase")
-    guest_probe = phase if phase in {"macsec", "nat44", "gre"} else None
+    guest_probe = phase if phase in {"macsec", "nat44", "gre", "failover"} else None
     extra = phase == "extra"
     config_phase = (
         phase

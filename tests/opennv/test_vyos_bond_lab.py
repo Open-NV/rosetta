@@ -115,7 +115,7 @@ def test_runner_uses_two_separate_private_guest_hubs_and_no_confirm_command():
     assert '"--network",' in container and '"none",' in container
     assert '"--cpus",' in container and '"1",' in container
     assert '"--memory",' in container and '"3g",' in container
-    assert "bond)" in SHELL_RUNNER.read_text(encoding="utf-8")
+    assert "bond|failover)" in SHELL_RUNNER.read_text(encoding="utf-8")
     assert "bond)" in CONTAINER_SHELL.read_text(encoding="utf-8")
 
 

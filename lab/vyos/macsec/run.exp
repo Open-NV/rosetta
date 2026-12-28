@@ -3,7 +3,7 @@
 log_user 0
 set timeout 720
 lassign $argv iso work disk size sha phase
-if {$phase ni {{} macsec nat44 gre}} { exit 2 }
+if {$phase ni {{} macsec nat44 gre failover}} { exit 2 }
 if {![regexp {^[1-9][0-9]{1,5}$} $size] || ![regexp {^[a-f0-9]{64}$} $sha]} {
     exit 2
 }
@@ -15,11 +15,11 @@ set qemu [list qemu-system-x86_64 -machine pc,accel=tcg -cpu qemu64 -smp 1 -m 20
     -drive "if=none,id=probe,file=$disk,format=raw,readonly=on" \
     -device virtio-blk-pci,drive=probe,serial=rosetta-probe \
     -display none -serial stdio -monitor none -no-reboot]
-# MACsec and GRE endpoints use one isolated link. Each NAT endpoint has a separate
-# guest-only hub. No user networking, bridge, tap or host uplink.
-set count [expr {$phase eq "nat44" ? 4 : 2}]
+# MACsec and GRE endpoints use one isolated link. NAT and bond probes
+# pair 0 with 2 and 1 with 3 on separate guest-only hubs. No user networking, bridge, tap or host uplink.
+set count [expr {$phase in {nat44 failover} ? 4 : 2}]
 for {set index 0} {$index < $count} {incr index} {
-    set hub [expr {$phase eq "nat44" ? $index % 2 : 0}]
+    set hub [expr {$phase in {nat44 failover} ? $index % 2 : 0}]
     set mac "52:54:00:12:34:[expr {56 + $index}]"
     lappend qemu -netdev "hubport,id=net$index,hubid=$hub" -device "virtio-net-pci,netdev=net$index,mac=$mac"
 }
@@ -88,6 +88,35 @@ expect {
     eof { exit 1 }
 }
 set timeout 360
+if {$phase eq "failover"} {
+    # One pattern preserves serial order even if several markers arrive together.
+    # Only fixed strings or enum values leave memory. An invalid marker stops the run.
+    expect {
+        -re {(^|\n)ROSETTA_FAILOVER([^\r\n]*)\r*\n} {
+            set record $expect_out(2,string)
+            if {$record eq "_READBACK 1,1,1,1,1,1,1"} {
+                puts $out "readback 1,1,1,1,1,1,1"
+            } elseif {[regexp {^_STAGE (base|down|restore) 3 3$} $record -> stage]} {
+                puts $out "$stage 3 3"
+            } elseif {$record eq "_SWITCHED"} {
+                puts $out "switched"
+            } elseif {$record eq " status=PASS base_tx=3 base_rx=3 down_tx=3 down_rx=3 restore_tx=3 restore_rx=3 switched=1 restored=1"} {
+                puts $out "pass"
+                exit 0
+            } elseif {[regexp {^ status=FAIL reason=(preflight|preflight_interfaces|preflight_addresses|preflight_routes|preflight_namespace|preflight_bond|namespace|peer_setup|configure|commit|readback|bond_baseline|ping_base|member_down|switch_timeout|ping_down|member_restore|ping_restore|cleanup|counter_validation|internal)$} $record -> reason]} {
+                puts $out "fail $reason"
+                exit 1
+            } else {
+                puts $out "fail internal"
+                exit 1
+            }
+            exp_continue -continue_timer
+        }
+        -re {(^|\n)ROSETTA_EXIT\r*\n} { puts $out "fail internal"; exit 1 }
+        timeout { puts $out "fail internal"; exit 124 }
+        eof { puts $out "fail internal"; exit 1 }
+    }
+}
 if {$phase eq "gre"} {
     expect {
         -re {(^|\n)ROSETTA_GRE_READBACK ([0-9,]{1,24})\r*\n} {

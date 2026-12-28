@@ -141,7 +141,7 @@ def test_runner_declares_bounded_no_network_guest_and_isolated_qemu_hub():
     assert "ROSETTA_GRE status=PASS" in expect
     assert "-netdev user" not in expect
     assert "hostfwd" not in expect
-    assert "macsec|nat44|gre)" in wrapper
+    assert "macsec|nat44|gre|failover)" in wrapper
 
 
 def test_expected_readback_preserves_quotes_and_omits_only_stable_port_defaults():
