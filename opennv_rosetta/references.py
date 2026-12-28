@@ -48,6 +48,7 @@ def check_references(
         vrfs.add("management")
     interfaces = device.get("interfaces", {}).get("interface", [])
     interface_names = {row["name"] for row in interfaces}
+    cli_interfaces = {name.casefold() for name in interface_names}
     settings = device.get("system", {}).get("config", {})
     for index, vpn in enumerate(device.get("vyos-vpn", {}).get("vpn-family", []), 1):
         ref("vpn-bgp-vrf", index, vpn["vrf"] in vrfs)
@@ -266,6 +267,16 @@ def check_references(
                 ref("bgp-template-route-map", index, config[field] in route_maps)
         if "update-source" in config:
             ref("bgp-template-source-interface", index, config["update-source"] in interface_names)
+    neighbors = {peer["address"] for peer in bgp.get("neighbor", [])}
+    for index, peer in enumerate(bgp.get("neighbor", []), 1):
+        if source := peer["config"].get("update-source"):
+            ref("bgp-source-interface", index, source["interface"].casefold() in cli_interfaces)
+    for index, peer in enumerate(bgp.get("evpn", {}).get("evpn-peer", []), 1):
+        ref("evpn-peer", index, peer["address"] in neighbors)
+        for kind, definitions in (("route-map", route_maps), ("route-policy", route_policies)):
+            for direction in ("in", "out"):
+                if name := peer.get(f"{kind}-{direction}"):
+                    ref("evpn-" + kind, index, name in definitions)
     for index, family in enumerate(bgp.get("afi-safi", []), start=1):
         if selection := family.get("path-selection", {}).get("selection-policy"):
             ref("bgp-add-path-policy", index, selection in route_policies)
@@ -324,6 +335,54 @@ def check_references(
                 ref("aaa-" + section + "-vrf", index, row["vrf"] in vrfs)
 
     vlans = {r["vlan-id"] for r in device.get("vlans", {}).get("vlan", [])}
+    xr = device.get("xr-evpn", {})
+    evis = {item["id"] for item in xr.get("evi", [])}
+    for index, row in enumerate(xr.get("bridge-association", []), 1):
+        if "evi" in row:
+            ref("evpn-bridge-evi", index, row["evi"] in evis)
+    for index, row in enumerate(xr.get("ethernet-segment", []), 1):
+        ref("evpn-segment-bundle", index, row["interface"] in interface_names)
+    eos = device.get("eos-vxlan", {})
+    for index, vtep in enumerate(eos.get("vxlan-interface", []), 1):
+        ref("vxlan-source-interface", index, vtep["source-interface"] in interface_names)
+        for pos, mapping in enumerate(vtep.get("vlan-map", []), 1):
+            ref("vxlan-vlan", pos, mapping["vlan"] in vlans)
+    for index, row in enumerate(eos.get("bgp-vlan", []), 1):
+        ref("evpn-vlan", index, row["vlan"] in vlans)
+        ref(
+            "evpn-vlan-vni",
+            index,
+            any(
+                item["vlan"] == row["vlan"]
+                for vtep in eos.get("vxlan-interface", [])
+                for item in vtep.get("vlan-map", [])
+            ),
+        )
+    for index, vtep in enumerate(xr.get("nve-interface", []), 1):
+        ref("xr-nve-source-interface", index, vtep["source-interface"].casefold() in cli_interfaces)
+    nve = device.get("cisco-nve", {})
+    by_vlan = {row["vlan"]: row["vni"] for row in nve.get("cisco-vlan-vni", [])}
+    for index, svi in enumerate(nve.get("cisco-anycast-interface", []), 1):
+        ref("anycast-gateway-mac", index, "anycast-gateway-mac" in nve)
+        ref("anycast-gateway-vni", index, int(svi[4:]) in by_vlan)
+    for index, vtep in enumerate(nve.get("nve-interface", []), 1):
+        ref("nve-bgp-evpn", index, "evpn" in bgp)
+        if nve.get("profile") == "nxos":
+            ref(
+                "nve-vlan-mapping",
+                index,
+                all(member["vni"] in by_vlan.values() for member in vtep["member-vni"]),
+            )
+        ref("nve-source-interface", index, vtep["source-interface"].casefold() in cli_interfaces)
+    vyos = device.get("vyos-vxlan", {})
+    vxlan_devices = {vtep["name"] for vtep in vyos.get("vxlan", [])}
+    for index, bridge in enumerate(vyos.get("bridge", []), 1):
+        ref("vxlan-bridge-member", index, set(bridge["member"]) <= vxlan_devices)
+    if "evpn" in vyos:
+        ref("evpn-bgp-process", 1, bool(bgp.get("config", {}).get("local-as")))
+    for index, vtep in enumerate(vyos.get("vxlan", []), 1):
+        if source := vtep.get("source-interface"):
+            ref("vxlan-source-interface", index, source in interface_names)
     for index, mapping in enumerate(
         device.get("overlays", {}).get("nvgre", {}).get("nvgre-map", []), 1
     ):

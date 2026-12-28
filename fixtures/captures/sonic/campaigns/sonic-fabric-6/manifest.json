@@ -1,0 +1,42 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-fabric-6",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 6,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-vxlan-l2-static",
+      "status": "passed",
+      "input_sha256": "32aafdb0a0539ea9c7963724453820f3f0da0543df33b7113f4c5f741d5cf89c"
+    },
+    {
+      "case_id": "sonic-vxlan-l2-pipe",
+      "status": "passed",
+      "input_sha256": "09513df0c3f21b05c8d0316dce26e338ae8ead2b46b2a35d83442fc98e697f92"
+    },
+    {
+      "case_id": "sonic-vxlan-l2-uniform",
+      "status": "passed",
+      "input_sha256": "8c0d801159459225881a6286be0d119b322bf09b6fed8a83f98af22609d038c2"
+    },
+    {
+      "case_id": "sonic-vxlan-nvo",
+      "status": "passed",
+      "input_sha256": "4913ed3e6999d23daf1c2ede2e850b5fbc2bb055cc36e161ee6a2ec4ea828878"
+    },
+    {
+      "case_id": "sonic-vxlan-nvo-pair",
+      "status": "passed",
+      "input_sha256": "edc581bc2877564f310c4d37b85ac4d4798502793b910c42c3cad280c162b335"
+    },
+    {
+      "case_id": "sonic-vxlan-nvo-ipv6",
+      "status": "passed",
+      "input_sha256": "bda2c28bdfd90427fb2fa011e27b0d730ccb5e01c2294ef586a28ca24c764fa9"
+    }
+  ]
+}

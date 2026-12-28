@@ -573,7 +573,46 @@
     "native_sha256": "da695dc7f06cfda6334dc3eff2dc8a36ef00c4e1cbc47a64fedeba19b84ddb48",
     "statements": 8,
     "syntax_sha256": "1593ed47d27bf55152a3effa3ac546c8547bfd575d0daf325388d2872918d7b9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-vxlan": {
+          "bgp-vlan": [
+            {
+              "rd": "192.0.2.20:120",
+              "redistribute-learned": true,
+              "route-target": "64512:10120",
+              "vlan": 120
+            }
+          ],
+          "profile": "eos"
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "evpn": {
+              "evpn-peer": [
+                {
+                  "activate": true,
+                  "address": "192.0.2.21"
+                }
+              ],
+              "global-family": true,
+              "profile": "eos"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.21",
+                "config": {
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "eos-bgp-flow-spec-interface-enable": {
     "native_sha256": "bb5d695ab87b2da8fa36a1c7f3de36181f8a9b7e1b55b685dec5c7f30a72bb60",
@@ -1328,13 +1367,222 @@
     "native_sha256": "ed0f3ba8e3b730ab3b549c55393437a19a57361487a662ea0d5517e53dccfef5",
     "statements": 4,
     "syntax_sha256": "2d787e785f78d0d07848d721c5dc0adca552e578773b44f411b1f9c4012919fc",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "evpn": {
+              "evpn-peer": [
+                {
+                  "activate": true,
+                  "address": "192.0.2.2"
+                }
+              ],
+              "global-family": true,
+              "profile": "eos"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "eos-evpn-esi-single-active": {
+    "native_sha256": "0f439c39d643bbb3b2b99d2edd36d3d02d8f349f573bab01863e7edab8c5e918",
+    "statements": 5,
+    "syntax_sha256": "3543ac71e8e973785c002719a4dbf2b3a7202427793576b3cc123da8bb6a1b0c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-vxlan": {
+          "ethernet-segment": [
+            {
+              "identifier": "00aa:bbbb:cccc:dddd:eeee",
+              "interface": "Port-Channel10",
+              "redundancy": "single-active",
+              "route-target-import": "12:23:34:45:56:67"
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Port-Channel10"
+              },
+              "name": "Port-Channel10"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-evpn-mac-vrf-varp": {
+    "native_sha256": "8d3a81a4481605ec9922e8e6085c0b2e5d96dcad7f9fa9ad621ea14dced50718",
+    "statements": 15,
+    "syntax_sha256": "b1ade122ddf26cf6f403804aa86f0e08ae9f75a716014ad5007381bdb5409365",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-vxlan": {
+          "bgp-vlan": [
+            {
+              "rd": "192.0.2.20:120",
+              "redistribute-learned": true,
+              "route-target": "64512:10120",
+              "vlan": 120
+            }
+          ],
+          "profile": "eos",
+          "virtual-router-address": [
+            {
+              "address": "192.0.2.1",
+              "interface": "Vlan120"
+            }
+          ],
+          "virtual-router-mac": "00:1c:73:00:00:01",
+          "vxlan-interface": [
+            {
+              "name": "Vxlan1",
+              "source-interface": "Loopback0",
+              "vlan-map": [
+                {
+                  "vlan": 120,
+                  "vni": 10120
+                }
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.20/32"
+                ],
+                "name": "Loopback0"
+              },
+              "name": "Loopback0"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/24"
+                ],
+                "name": "Vlan120"
+              },
+              "name": "Vlan120"
+            },
+            {
+              "config": {
+                "name": "Vxlan1"
+              },
+              "name": "Vxlan1"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-evpn-multihoming-esi": {
     "native_sha256": "67fc200bcfcda7ce1057aca0b1f65f318757d44528692db702b60216111cb79e",
     "statements": 4,
     "syntax_sha256": "ce939c0de3435011bc6064fccb7658d95146e60354578baa47403ef4ca6d070e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-vxlan": {
+          "ethernet-segment": [
+            {
+              "identifier": "00aa:bbbb:cccc:dddd:eeee",
+              "interface": "Ethernet1",
+              "route-target-import": "12:23:34:45:56:67"
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-evpn-two-peers": {
+    "native_sha256": "0921a98f0a2988bd231e674612c7338576e2173bd3a68e202e7ed6cc04f65626",
+    "statements": 6,
+    "syntax_sha256": "eca9d26a44f5d3cb0f4d06970fda7775fe6c4a8ebee1a9bc51dd11f62222c3d6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "evpn": {
+              "evpn-peer": [
+                {
+                  "activate": true,
+                  "address": "192.0.2.21"
+                },
+                {
+                  "activate": true,
+                  "address": "192.0.2.22"
+                }
+              ],
+              "global-family": true,
+              "profile": "eos"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.21",
+                "config": {
+                  "remote-as": 64513
+                }
+              },
+              {
+                "address": "192.0.2.22",
+                "config": {
+                  "remote-as": 64514
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "eos-explicit-deny-sequence": {
     "native_sha256": "5df9d7d6718c4691bbff0ce9e471274af819863b873ba2f93bb6a0040c14f58c",
@@ -4391,7 +4639,48 @@
     "native_sha256": "532a0590791af88b0af2fcfbfb940b2c1baae7416dc81b923abc51d892e946b7",
     "statements": 6,
     "syntax_sha256": "927f771e0ef2a71a282098b140bfc3d9a2ca92e2538e638fac6ef84503cf7d0b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-vxlan": {
+          "profile": "eos",
+          "virtual-router-address": [
+            {
+              "address": "192.0.2.1",
+              "interface": "Vlan120"
+            }
+          ],
+          "virtual-router-mac": "00:1c:73:00:00:01"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/24"
+                ],
+                "name": "Vlan120"
+              },
+              "name": "Vlan120"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-vpls-address-family": {
     "native_sha256": "2f93f961e53d50935915ef5e2618607319a849ae60af7a5e9b09166de2cbfa4b",
@@ -4816,13 +5105,142 @@
     "native_sha256": "e0953bd633dfd69521a3350cd7aba61db66afce2b089c8ad6461c8c48bbcb6e6",
     "statements": 4,
     "syntax_sha256": "5ba42713e83bba9e1d356effa5294c065a5379f85c440e455b497d9deee33012",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-vxlan": {
+          "profile": "eos",
+          "vxlan-interface": [
+            {
+              "name": "Vxlan1",
+              "source-interface": "Loopback0",
+              "udp-port": 65330,
+              "vlan-map": [
+                {
+                  "vlan": 120,
+                  "vni": 50120
+                }
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vxlan1"
+              },
+              "name": "Vxlan1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-vxlan-static-her": {
+    "native_sha256": "24347028f7b3187cbbdc59fad64d06c3d15096f7ab89cbe84591a490d4d37790",
+    "statements": 8,
+    "syntax_sha256": "8bce83bb263fe8f1169437edb8c44eddc59792cd4a71c97715ab9c3ec4321005",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-vxlan": {
+          "profile": "eos",
+          "vxlan-interface": [
+            {
+              "name": "Vxlan1",
+              "source-interface": "Loopback0",
+              "udp-port": 4789,
+              "vlan-flood": [
+                {
+                  "vlan": 120,
+                  "vtep": [
+                    "192.0.2.21",
+                    "192.0.2.22"
+                  ]
+                }
+              ],
+              "vlan-map": [
+                {
+                  "vlan": 120,
+                  "vni": 10120
+                }
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.20/32"
+                ],
+                "name": "Loopback0"
+              },
+              "name": "Loopback0"
+            },
+            {
+              "config": {
+                "name": "Vxlan1"
+              },
+              "name": "Vxlan1"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-vxlan-vtep": {
     "native_sha256": "5e8d78de195b7b9e24657ee51d02cc4edd1fbe64b5e120eb0c10e865c16c5c11",
     "statements": 5,
     "syntax_sha256": "69f56a3e6efb51423d0b3a26d34de01b2d52fbc1007811f019b063ecc5dec482",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-vxlan": {
+          "profile": "eos",
+          "vxlan-interface": [
+            {
+              "name": "Vxlan1",
+              "source-interface": "Loopback0",
+              "vlan-map": [
+                {
+                  "vlan": 120,
+                  "vni": 10120
+                }
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.20/32"
+                ],
+                "name": "Loopback0"
+              },
+              "name": "Loopback0"
+            },
+            {
+              "config": {
+                "name": "Vxlan1"
+              },
+              "name": "Vxlan1"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-wan-dot1q-subinterface-31": {
     "native_sha256": "1ca9377577ac6a9378e90c91b0d588c2ebcfe3b37680f423c71f3bc2d1514f7c",

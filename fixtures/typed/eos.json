@@ -2523,6 +2523,408 @@
     }
   },
   {
+    "id": "evpn-activate",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64512\n address-family evpn\n  neighbor 192.0.2.2 activate\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ],
+            "evpn": {
+              "profile": "eos",
+              "global-family": true,
+              "evpn-peer": [
+                {
+                  "address": "192.0.2.2",
+                  "activate": true
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "evpn-source",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64512\n neighbor 192.0.2.2 update-source Loopback0\n address-family evpn\n  neighbor 192.0.2.2 activate\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64512,
+                  "update-source": {
+                    "profile": "eos",
+                    "interface": "Loopback0"
+                  }
+                }
+              }
+            ],
+            "evpn": {
+              "profile": "eos",
+              "global-family": true,
+              "evpn-peer": [
+                {
+                  "address": "192.0.2.2",
+                  "activate": true
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "evpn-policy",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64512\n address-family evpn\n  neighbor 192.0.2.2 activate\n  neighbor 192.0.2.2 route-map EVPN-IN in\n  neighbor 192.0.2.2 route-map EVPN-OUT out\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ],
+            "evpn": {
+              "profile": "eos",
+              "global-family": true,
+              "evpn-peer": [
+                {
+                  "address": "192.0.2.2",
+                  "activate": true,
+                  "route-map-in": "EVPN-IN",
+                  "route-map-out": "EVPN-OUT"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "evpn-ipv6-peer",
+    "native": "router bgp 64512\n neighbor 2001:db8::2 remote-as 64512\n address-family evpn\n  neighbor 2001:db8::2 activate\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8::2",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ],
+            "evpn": {
+              "profile": "eos",
+              "global-family": true,
+              "evpn-peer": [
+                {
+                  "address": "2001:db8::2",
+                  "activate": true
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "evpn-two-peers",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64512\n neighbor 192.0.2.3 remote-as 64512\n address-family evpn\n  neighbor 192.0.2.2 activate\n  neighbor 192.0.2.3 activate\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64512
+                }
+              },
+              {
+                "address": "192.0.2.3",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ],
+            "evpn": {
+              "profile": "eos",
+              "global-family": true,
+              "evpn-peer": [
+                {
+                  "address": "192.0.2.2",
+                  "activate": true
+                },
+                {
+                  "address": "192.0.2.3",
+                  "activate": true
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "vxlan-vni-1",
+    "native": "interface Vxlan1\n vxlan source-interface Loopback0\n vxlan vlan 120 vni 1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Vxlan1",
+              "config": {
+                "name": "Vxlan1"
+              }
+            }
+          ]
+        },
+        "eos-vxlan": {
+          "profile": "eos",
+          "vxlan-interface": [
+            {
+              "name": "Vxlan1",
+              "source-interface": "Loopback0",
+              "vlan-map": [
+                {
+                  "vlan": 120,
+                  "vni": 1
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vxlan-vni-10120",
+    "native": "interface Vxlan1\n vxlan source-interface Loopback0\n vxlan vlan 120 vni 10120\n vxlan vlan 120 flood vtep 192.0.2.21 192.0.2.22\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Vxlan1",
+              "config": {
+                "name": "Vxlan1"
+              }
+            }
+          ]
+        },
+        "eos-vxlan": {
+          "profile": "eos",
+          "vxlan-interface": [
+            {
+              "name": "Vxlan1",
+              "source-interface": "Loopback0",
+              "vlan-map": [
+                {
+                  "vlan": 120,
+                  "vni": 10120
+                }
+              ],
+              "vlan-flood": [
+                {
+                  "vlan": 120,
+                  "vtep": [
+                    "192.0.2.21",
+                    "192.0.2.22"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vxlan-vni-16777215",
+    "native": "interface Vxlan1\n vxlan source-interface Loopback0\n vxlan vlan 120 vni 16777215\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Vxlan1",
+              "config": {
+                "name": "Vxlan1"
+              }
+            }
+          ]
+        },
+        "eos-vxlan": {
+          "profile": "eos",
+          "vxlan-interface": [
+            {
+              "name": "Vxlan1",
+              "source-interface": "Loopback0",
+              "vlan-map": [
+                {
+                  "vlan": 120,
+                  "vni": 16777215
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "esi-default",
+    "native": "interface Ethernet1\n evpn ethernet-segment\n  identifier 00aa:bbbb:cccc:dddd:eeee\n  route-target import 12:23:34:45:56:67\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1"
+              }
+            }
+          ]
+        },
+        "eos-vxlan": {
+          "profile": "eos",
+          "ethernet-segment": [
+            {
+              "interface": "Ethernet1",
+              "identifier": "00aa:bbbb:cccc:dddd:eeee",
+              "route-target-import": "12:23:34:45:56:67"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "esi-single-active",
+    "native": "interface Ethernet1\n evpn ethernet-segment\n  identifier 00aa:bbbb:cccc:dddd:eeee\n  route-target import 12:23:34:45:56:67\n  redundancy single-active\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1"
+              }
+            }
+          ]
+        },
+        "eos-vxlan": {
+          "profile": "eos",
+          "ethernet-segment": [
+            {
+              "interface": "Ethernet1",
+              "identifier": "00aa:bbbb:cccc:dddd:eeee",
+              "route-target-import": "12:23:34:45:56:67",
+              "redundancy": "single-active"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "anycast-dotted",
+    "native": "ip virtual-router mac-address 001c.7300.0001\ninterface Vlan120\n ip virtual-router address 198.51.100.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Vlan120",
+              "config": {
+                "name": "Vlan120"
+              }
+            }
+          ]
+        },
+        "eos-vxlan": {
+          "profile": "eos",
+          "virtual-router-mac": "00:1c:73:00:00:01",
+          "virtual-router-address": [
+            {
+              "interface": "Vlan120",
+              "address": "198.51.100.1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "anycast-colon",
+    "native": "ip virtual-router mac-address 00:1c:73:00:00:01\ninterface Vlan120\n ip virtual-router address 198.51.100.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Vlan120",
+              "config": {
+                "name": "Vlan120"
+              }
+            }
+          ]
+        },
+        "eos-vxlan": {
+          "profile": "eos",
+          "virtual-router-mac": "00:1c:73:00:00:01",
+          "virtual-router-address": [
+            {
+              "interface": "Vlan120",
+              "address": "198.51.100.1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "pbr-ipv4-input",
     "native": "ip routing\nip access-list PBRA4\n   10 permit ip 198.51.100.0/24 any\nclass-map type pbr match-any PBRC4\n   match ip access-group PBRA4\npolicy-map type pbr PBRP4\n   class PBRC4\n      set nexthop 192.0.2.2\ninterface Ethernet2\n   no switchport\n   ip address 192.0.2.1/30\n   service-policy type pbr input PBRP4\n",
     "expected": {

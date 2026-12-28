@@ -1232,7 +1232,27 @@
     "native_sha256": "0a9e4bde2685a2594f1d6f863265a6d745860c8331fed55db95c5c58d6944e03",
     "statements": 3,
     "syntax_sha256": "71964f8e78d163628ac1fdf2ef5a2a87b014004ec181c05528d3d106de8c5a6a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "irb-gateway": {
+                  "mac-address": "0200.0000.0110",
+                  "profile": "iosxr"
+                },
+                "name": "BVI110"
+              },
+              "name": "BVI110"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-bvi-irb-bridge-domain": {
     "native_sha256": "c01acd5788441b9f0618e478843e869e71fb9ab1ba0f33384dd89d0a0372ee40",
@@ -1709,13 +1729,56 @@
     "native_sha256": "2013ceb3df3ae3fde6b0eb82427fde2e9d7a7a4f23f1d16d4178bb062621ffe2",
     "statements": 3,
     "syntax_sha256": "2dd97f9ffb5953ff740a3e904d1dee7bde710a91b4c4ef765ab8b34f723aa9d8",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-evpn": {
+          "evi": [
+            {
+              "advertise-mac": true,
+              "id": 301
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-evpn-bgp-control-plane": {
     "native_sha256": "302b629fe685c299ffd3fe8a109ff231ae470884870d636b730a2a702d30637f",
     "statements": 5,
     "syntax_sha256": "178b1eed1135aafb89322086679f617cdb6ebb16c355d2177f5e3f89484b53f3",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "evpn": {
+              "evpn-peer": [
+                {
+                  "activate": true,
+                  "address": "192.0.2.10"
+                }
+              ],
+              "profile": "iosxr"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.10",
+                "config": {
+                  "remote-as": 64512,
+                  "update-source": {
+                    "interface": "Loopback0",
+                    "profile": "iosxr"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxr-evpn-bridge-domain-evi": {
     "native_sha256": "c2ed75321b3c874e7b18b3611f7784230239f5db4230f7a472c45e9e9a651113",
@@ -1723,11 +1786,234 @@
     "syntax_sha256": "18f3f91c8cff45b26cffa1756d09b4a63eb9f8e1905535ad1706afae652ba541",
     "typed": null
   },
+  "iosxr-evpn-bridge-domain-evi-complete-ac": {
+    "native_sha256": "1e34419de2d9a029a030ec4c9b97c7fcf9b5fc208f5c9a3c85528dfb0a3717e8",
+    "statements": 7,
+    "syntax_sha256": "5547bc49af8d0815a56a0cfdcce32f5e9dc54652ca9efda45c51a2fff4cbe658",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigE0/0/0/5.300",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 300
+                }
+              },
+              "name": "TenGigE0/0/0/5.300"
+            }
+          ]
+        },
+        "xr-evpn": {
+          "bridge-association": [
+            {
+              "bridge-domain": "BD-300",
+              "evi": 300,
+              "group": "LAB-EVPN"
+            }
+          ],
+          "profile": "iosxr"
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "group": "LAB-EVPN",
+              "interface": "TenGigE0/0/0/5.300",
+              "kind": "bridge",
+              "name": "BD-300"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-evpn-bridge-member-vni": {
+    "native_sha256": "d1dd556c3d507460296f75e6bd52762d74c11565c6081caea2940f406516c7aa",
+    "statements": 10,
+    "syntax_sha256": "57e7d953e32ba9b4ca2e9dfe9f44a689d8457d3207ee0bd880c80aa44ac9a61f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-evpn": {
+          "bridge-association": [
+            {
+              "bridge-domain": "BD-400",
+              "evi": 400,
+              "group": "LAB-OVERLAY",
+              "member-vni": 10400
+            }
+          ],
+          "evi": [
+            {
+              "bgp": true,
+              "id": 400,
+              "route-target-export": [
+                "64512:400"
+              ],
+              "route-target-import": [
+                "64512:400"
+              ]
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-evpn-bvi-short-mac": {
+    "native_sha256": "b950392a8d8b25d606faf9d26d6b44f9ce9b101933e70329658c827dc9738e0d",
+    "statements": 3,
+    "syntax_sha256": "fcd8d1995be8f1d6ff82044a5d30fbb209153088f0d33cdaf5836f30217d8f77",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "irb-gateway": {
+                  "mac-address": "0002.0100.0020",
+                  "profile": "iosxr"
+                },
+                "name": "BVI801"
+              },
+              "name": "BVI801"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-evpn-esi-single-active": {
+    "native_sha256": "bf9b35f0933ee27689789cf3ac5c06cc5c583e7953ba63204727a6d74898f0da",
+    "statements": 6,
+    "syntax_sha256": "7959efd1a308e64ac75910e8d348ababfbd8ab0e4e80dc1616c3b0948c289ee8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-evpn": {
+          "ethernet-segment": [
+            {
+              "bgp-route-target": "4000.0000.0001",
+              "identifier": "02.00.00.00.00.00.00.00.10",
+              "interface": "Bundle-Ether10",
+              "load-balancing-mode": "single-active"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
   "iosxr-evpn-evi-route-targets": {
     "native_sha256": "35588f3a283b15ba4b78bb87b72833eff25ee78284e522eba847953757374885",
     "statements": 5,
     "syntax_sha256": "e4227251adb8795712f3526bc5dd74ca402f56d7ff748fd290b9a745b3db16e6",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-evpn": {
+          "evi": [
+            {
+              "bgp": true,
+              "id": 300,
+              "route-target-export": [
+                "64512:300"
+              ],
+              "route-target-import": [
+                "64512:300"
+              ]
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-evpn-evi-rt-advertise": {
+    "native_sha256": "a01c048f809f44bfb6ee19cc08f2ab15c7d58360d0dde1e6be31e11abaa39ab8",
+    "statements": 10,
+    "syntax_sha256": "29f3e373de8be801437d9caa2d158d6e12a6b352873350646006df4b3bb55818",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-evpn": {
+          "bridge-association": [
+            {
+              "bridge-domain": "BD-300",
+              "evi": 300,
+              "group": "LAB-EVPN"
+            }
+          ],
+          "evi": [
+            {
+              "advertise-mac": true,
+              "bgp": true,
+              "id": 300,
+              "route-target-export": [
+                "64512:300"
+              ],
+              "route-target-import": [
+                "64512:300"
+              ]
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-evpn-ibgp-source": {
+    "native_sha256": "6329535de4dfb8d372cb7c074d7f2f8b6e20fcf4f0723bbeeda0bfb7397f5e32",
+    "statements": 8,
+    "syntax_sha256": "80d5bc697157f7b15bd4824ee3d7d3cc3a30cc5523860bc8d1f55f0889bbac0b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/32"
+                ],
+                "name": "Loopback0"
+              },
+              "name": "Loopback0"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "evpn": {
+              "evpn-peer": [
+                {
+                  "activate": true,
+                  "address": "192.0.2.2"
+                }
+              ],
+              "global-family": true,
+              "profile": "iosxr"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64512,
+                  "update-source": {
+                    "interface": "Loopback0",
+                    "profile": "iosxr"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxr-evpn-multihoming-bundle-lacp": {
     "native_sha256": "741b8da3ad43e67e21583b472ccb7e87adc9fede72af06d8b72495118826b14b",
@@ -1745,7 +2031,21 @@
     "native_sha256": "db1468157743ebfc3c510961f1a53eb0b11271f10d0016c9851d8e99c0406079",
     "statements": 5,
     "syntax_sha256": "bf6b65aa6d992539af78e2607b32a12111ff74b984f96d8a3ebd9a49d476438e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-evpn": {
+          "bridge-association": [
+            {
+              "bridge-domain": "BD-400",
+              "evi": 400,
+              "group": "LAB-OVERLAY",
+              "member-vni": 10400
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-file-source-if": {
     "native_sha256": "3c9a01992e28e78e20303a76182033944113fd19400f3354dcb43006136592e2",
@@ -4847,5 +5147,71 @@
     "statements": 5,
     "syntax_sha256": "9c6fc66e7c78c5ca19174c7185ff85bf5e242088e5550fc402e9fc898776f003",
     "typed": null
+  },
+  "iosxr-vxlan-l2-gateway-complete": {
+    "native_sha256": "d42b5c2f6c770371b156fbce8ee8822fb1c70f8245612b9adeae2e46926b9128",
+    "statements": 13,
+    "syntax_sha256": "b8d564b7738dd6fd3a5e5ccb4bae63d8f765dadf5784901ed2230aa010449e74",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/32"
+                ],
+                "name": "Loopback0"
+              },
+              "name": "Loopback0"
+            },
+            {
+              "config": {
+                "name": "TenGigE0/0/0/12.100",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 100
+                }
+              },
+              "name": "TenGigE0/0/0/12.100"
+            }
+          ]
+        },
+        "xr-evpn": {
+          "bridge-association": [
+            {
+              "bridge-domain": "LAB-BD",
+              "group": "LAB-BG",
+              "member-vni": 50100
+            }
+          ],
+          "nve-interface": [
+            {
+              "member-vni": [
+                {
+                  "id": 50100,
+                  "multicast-group": "239.1.1.1"
+                }
+              ],
+              "name": "nve 1",
+              "overlay-encapsulation": "vxlan",
+              "source-interface": "Loopback0"
+            }
+          ],
+          "profile": "iosxr"
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "group": "LAB-BG",
+              "interface": "TenGigE0/0/0/12.100",
+              "kind": "bridge",
+              "name": "LAB-BD"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   }
 }

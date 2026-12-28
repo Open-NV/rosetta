@@ -43,9 +43,11 @@ passed.
 | [OSPF interface scope](../fixtures/captures/sonic/campaigns/sonic-ospf-scope-8/manifest.json) | 8 of 8 | Two of four [input pairs](sonic-frr.md#interface-scope-comparisons) produced indistinguishable static commands |
 | [Flexible counters](sonic-flex.md) | 30 of 30 | 26 groups and four additional cases |
 | [Ethernet handoffs](../fixtures/captures/sonic/campaigns/sonic-wan-6/manifest.json) | 6 of 6 | Routed and tagged, /31 and /127, VRFs and admin state |
-| Total | 234 of 238 | Four distinct input cases with type changes |
+| [VXLAN mappings](../fixtures/captures/sonic/campaigns/sonic-fabric-6/manifest.json) | 6 of 6 | Explicit VLAN names, TTL modes, IPv6 and NVO references |
+| [Fabric globals](../fixtures/captures/sonic/campaigns/sonic-fabric-globals-3/manifest.json) | 3 of 3 | Static anycast MAC and EVPN multihoming timers |
+| Total | 243 of 247 | Four distinct input cases with type changes |
 
-These 238 cases use the same Docker VS image. The suite compares each supplied row against an isolated CONFIG_DB write and read. It checks the serialized input digest, each observed field and its JSON type. The public projection omits unrelated rows. A matching port-channel reference, for instance, does not prove the port exists or that the switch can apply that queue map. This test covers database representation only. No MACsec profile, production configuration or key material was used.
+These 247 cases use the same Docker VS image. The suite compares each supplied row against an isolated CONFIG_DB write and read. It checks the serialized input digest, each observed field and its JSON type. The public projection omits unrelated rows. A matching port-channel reference, for instance, does not prove the port exists or that the switch can apply that queue map. This test covers database representation only. No MACsec profile, production configuration or key material was used.
 
 ## Database test ledger
 

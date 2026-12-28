@@ -1,0 +1,451 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-fabric-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "vxlan-vtep",
+      "expected_readback": [
+        "vlan 120",
+        "vlan 130",
+        "interface Loopback20",
+        "   ip address 192.0.2.20/32",
+        "interface Vxlan1",
+        "   vxlan source-interface Loopback20",
+        "   vxlan udp-port 65330",
+        "   vxlan vlan 120 vni 10120",
+        "   vxlan vlan 130 vni 10130"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "vlan 120",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "vlan 130",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "interface Loopback20",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "ip address 192.0.2.20/32",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 8,
+          "command": "interface Vxlan1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 9,
+          "command": "vxlan source-interface Loopback20",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 10,
+          "command": "vxlan udp-port 65330",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 11,
+          "command": "vxlan vlan 120 vni 10120",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 12,
+          "command": "vxlan vlan 130 vni 10130",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 13,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Loopback20",
+        "   ip address 192.0.2.20/32",
+        "interface Vxlan1",
+        "   vxlan source-interface Loopback20",
+        "   vxlan udp-port 65330",
+        "   vxlan vlan 120 vni 10120",
+        "   vxlan vlan 130 vni 10130"
+      ],
+      "missing": [
+        "vlan 120",
+        "vlan 130"
+      ],
+      "status": "readback_mismatch"
+    },
+    {
+      "id": "vxlan-flood",
+      "expected_readback": [
+        "interface Vxlan1",
+        "   vxlan vlan 130 flood vtep 192.0.2.23"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Vxlan1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "vxlan vlan 130 flood vtep 192.0.2.23",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Vxlan1",
+        "   vxlan vlan 130 flood vtep 192.0.2.23"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "varp-svi",
+      "expected_readback": [
+        "ip routing",
+        "ip virtual-router mac-address 001c.7300.0001",
+        "interface Vlan120",
+        "   ip address 198.51.100.2/24",
+        "   ip virtual-router address 198.51.100.1"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip routing",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ip virtual-router mac-address 001c.7300.0001",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "interface Vlan120",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "ip address 198.51.100.2/24",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "ip virtual-router address 198.51.100.1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Vlan120",
+        "   ip address 198.51.100.2/24",
+        "   ip virtual-router address 198.51.100.1",
+        "ip routing"
+      ],
+      "missing": [
+        "ip virtual-router mac-address 001c.7300.0001"
+      ],
+      "status": "readback_mismatch"
+    },
+    {
+      "id": "evpn-activate",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.21 remote-as 64513",
+        "   address-family evpn",
+        "      neighbor 192.0.2.21 activate"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 192.0.2.21 remote-as 64513",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "address-family evpn",
+          "mode": "fabric-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "neighbor 192.0.2.21 activate",
+          "mode": "fabric-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.21 remote-as 64513",
+        "   address-family evpn",
+        "      neighbor 192.0.2.21 activate"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "evpn-mac-vrf",
+      "expected_readback": [
+        "router bgp 64512",
+        "   vlan 120",
+        "      rd 192.0.2.20:120",
+        "      route-target both 64512:10120",
+        "      redistribute learned"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "vlan 120",
+          "mode": "fabric-mac",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "rd 192.0.2.20:120",
+          "mode": "fabric-mac",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "route-target both 64512:10120",
+          "mode": "fabric-mac",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "redistribute learned",
+          "mode": "fabric-mac",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   vlan 120",
+        "      rd 192.0.2.20:120",
+        "      route-target both 64512:10120",
+        "      redistribute learned"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "evpn-ethernet-segment",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   evpn ethernet-segment",
+        "      identifier 00aa:bbbb:cccc:dddd:eeee",
+        "      route-target import 12:23:34:45:56:67"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "evpn ethernet-segment",
+          "mode": "fabric-es",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "identifier 00aa:bbbb:cccc:dddd:eeee",
+          "mode": "fabric-es",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "route-target import 12:23:34:45:56:67",
+          "mode": "fabric-es",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   evpn ethernet-segment",
+        "      identifier 00aa:bbbb:cccc:dddd:eeee",
+        "      route-target import 12:23:34:45:56:67"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-28T03:30:57.054499+00:00"
+}

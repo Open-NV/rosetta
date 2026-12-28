@@ -26,7 +26,7 @@ YANG model's VLAN pattern names the VLAN (`Vlan100`), while upstream
 `Configuration.md` examples show the numeric ID (`100`) in the VXLAN map's
 `vlan` value. The parser accepts both documented forms and preserves the input
 form in the low-level VXLAN module. The shared YANG model carries
-a numeric VLAN ID and renders the map value as a decimal string. `VLAN_INTERFACE` and `VLAN` row keys use `Vlan<number>`.
+a numeric VLAN ID and renders the map value as `Vlan<number>` to match the pinned schema. `VLAN_INTERFACE` and `VLAN` row keys use `Vlan<number>`.
 
 `render(config)` returns a native table fragment. `render(config, db)` merges
 the typed rows into an existing database object and keeps unrelated tables,

@@ -701,6 +701,174 @@ def vpn_vectors(platform, case):
             yield case(f"l3vpn-{family}-{variant}", "\n".join(lines), **expected)
 
 
+def fabric_vectors(platform, case):
+    """Independent input and expected trees for EVPN and Ethernet encapsulation."""
+    if platform in {"iosxe", "nxos", "iosxr", "eos"}:
+        flat = platform in {"iosxe", "eos"}
+        family = "address-family evpn" if platform == "eos" else "address-family l2vpn evpn"
+        for variation in ("activate", "source", "policy", "ipv6-peer", "two-peers"):
+            lines = ["router bgp 64512"]
+            neighbors, peers, activations = [], [], []
+            addresses = ["2001:db8::2" if variation == "ipv6-peer" else "192.0.2.2"]
+            if variation == "two-peers":
+                addresses.append("192.0.2.3")
+            if not flat:
+                lines.append(" " + family)
+            for address in addresses:
+                session = {"remote-as": 64512}
+                neighbor = {"address": address, "config": session}
+                row = {"address": address, "activate": True}
+                neighbors.append(neighbor)
+                peers.append(row)
+                if flat:
+                    lines.append(f" neighbor {address} remote-as 64512")
+                    lead = f" neighbor {address} "
+                    option = " " + lead
+                    activations.append(option + "activate")
+                else:
+                    lines.extend([f" neighbor {address}", "  remote-as 64512"])
+                    lead, option = "  ", "   "
+                if variation == "source":
+                    lines.append(lead + "update-source Loopback0")
+                    session["update-source"] = {"profile": platform, "interface": "Loopback0"}
+                if not flat:
+                    lines.append("  " + family)
+                settings = activations if flat else lines
+                if variation == "source" and platform in {"iosxe", "nxos"}:
+                    settings.append(option + "send-community both")
+                    row["send-community"] = "both"
+                if variation == "policy":
+                    keyword = "route-policy" if platform == "iosxr" else "route-map"
+                    for direction, name in (("in", "EVPN-IN"), ("out", "EVPN-OUT")):
+                        settings.append(f"{option}{keyword} {name} {direction}")
+                        row[f"{keyword}-{direction}"] = name
+            if flat:
+                lines.extend([" " + family, *activations])
+                if platform == "iosxe":
+                    lines.append(" exit-address-family")
+            bgp = {
+                "config": {"local-as": 64512},
+                "neighbor": neighbors,
+                "evpn": {"profile": platform, "global-family": True, "evpn-peer": peers},
+            }
+            yield case("evpn-" + variation, "\n".join(lines), routing={"bgp": bgp})
+    if platform == "eos":
+        for vni in (1, 10120, 16777215):
+            vti = {
+                "name": "Vxlan1",
+                "source-interface": "Loopback0",
+                "vlan-map": [{"vlan": 120, "vni": vni}],
+            }
+            lines = [
+                "interface Vxlan1",
+                " vxlan source-interface Loopback0",
+                f" vxlan vlan 120 vni {vni}",
+            ]
+            if vni == 10120:
+                vti["vlan-flood"] = [{"vlan": 120, "vtep": ["192.0.2.21", "192.0.2.22"]}]
+                lines.append(" vxlan vlan 120 flood vtep 192.0.2.21 192.0.2.22")
+            yield case(
+                "vxlan-vni-" + str(vni),
+                "\n".join(lines),
+                interfaces={"interface": [{"name": "Vxlan1", "config": {"name": "Vxlan1"}}]},
+                **{"eos-vxlan": {"profile": platform, "vxlan-interface": [vti]}},
+            )
+        for explicit in (False, True):
+            row = {
+                "interface": "Ethernet1",
+                "identifier": "00aa:bbbb:cccc:dddd:eeee",
+                "route-target-import": "12:23:34:45:56:67",
+            }
+            commands = [
+                "interface Ethernet1",
+                " evpn ethernet-segment",
+                "  identifier 00aa:bbbb:cccc:dddd:eeee",
+                "  route-target import 12:23:34:45:56:67",
+            ]
+            if explicit:
+                row["redundancy"] = "single-active"
+                commands.append("  redundancy single-active")
+            yield case(
+                "esi-single-active" if explicit else "esi-default",
+                "\n".join(commands),
+                interfaces={"interface": [{"name": "Ethernet1", "config": {"name": "Ethernet1"}}]},
+                **{"eos-vxlan": {"profile": platform, "ethernet-segment": [row]}},
+            )
+        for mac in ("001c.7300.0001", "00:1c:73:00:00:01"):
+            yield case(
+                "anycast-dotted" if "." in mac else "anycast-colon",
+                f"ip virtual-router mac-address {mac}\ninterface Vlan120\n ip virtual-router address 198.51.100.1",
+                interfaces={"interface": [{"name": "Vlan120", "config": {"name": "Vlan120"}}]},
+                **{
+                    "eos-vxlan": {
+                        "profile": platform,
+                        "virtual-router-mac": "00:1c:73:00:00:01",
+                        "virtual-router-address": [
+                            {"interface": "Vlan120", "address": "198.51.100.1"}
+                        ],
+                    }
+                },
+            )
+    if platform == "sonic":
+        for mode in ("uniform", "pipe", "nvo", "ipv6"):
+            ip = "2001:db8::20" if mode == "ipv6" else "192.0.2.20"
+            tunnel = {"name": "vtep1", "source-ip": ip}
+            native = {
+                "VLAN": {"Vlan120": {"vlanid": "120"}},
+                "VXLAN_TUNNEL": {"vtep1": {"src_ip": ip}},
+                "VXLAN_TUNNEL_MAP": {
+                    "vtep1|map_10120_Vlan120": {"vlan": "Vlan120", "vni": "10120"}
+                },
+            }
+            overlay = {
+                "tunnel": [tunnel],
+                "vlan-vni": [
+                    {"tunnel": "vtep1", "map-name": "map_10120_Vlan120", "vlan": 120, "vni": 10120}
+                ],
+            }
+            if mode in {"pipe", "uniform"}:
+                native["VXLAN_TUNNEL"]["vtep1"]["ttl_mode"] = mode
+                tunnel["ttl-mode"] = mode
+                key = "vxlan-"
+            else:
+                native["VXLAN_EVPN_NVO"] = {"nvo1": {"source_vtep": "vtep1"}}
+                overlay["nvo"] = [{"name": "nvo1", "source-vtep": "vtep1"}]
+                key = "evpn-"
+            yield case(
+                key + mode,
+                native,
+                vlans={"vlan": [{"vlan-id": 120, "config": {"vlan-id": 120}}]},
+                overlays={"vxlan": overlay},
+            )
+    if platform == "vyos":
+        for vni in (10120, 10220):
+            tag = vni - 10000
+            vxlan = {
+                "name": "vxlan10",
+                "external": True,
+                "source-address": "192.0.2.20",
+                "vlan-to-vni": [{"vlan": tag, "vni": vni}],
+            }
+            yield case(
+                "vxlan-external-" + str(vni),
+                f"set interfaces vxlan vxlan10 parameters external\nset interfaces vxlan vxlan10 source-address 192.0.2.20\nset interfaces vxlan vxlan10 vlan-to-vni {tag} vni {vni}",
+                **{"vyos-vxlan": {"profile": platform, "vxlan": [vxlan]}},
+            )
+            vni_row = {
+                "id": vni,
+                "rd": f"192.0.2.20:{tag}",
+                "route-target-import": [f"64512:{vni}"],
+                "route-target-export": [f"64513:{vni}"],
+            }
+            prefix = f"set protocols bgp address-family l2vpn-evpn vni {vni}"
+            yield case(
+                "evpn-distinct-targets-" + str(vni),
+                f"set protocols bgp system-as 64512\n{prefix} rd 192.0.2.20:{tag}\n{prefix} route-target import 64512:{vni}\n{prefix} route-target export 64513:{vni}",
+                routing={"bgp": {"config": {"local-as": 64512}}},
+                **{"vyos-vxlan": {"profile": platform, "evpn": {"vni": [vni_row]}}},
+            )
+
+
 def vectors(platform):
     port = PORTS[platform]
     xr = platform == "iosxr"
@@ -2338,6 +2506,7 @@ def vectors(platform):
                     routing={"ospfv2-process": [{"id": "33", "ios-lfa": settings}]},
                 )
 
+    yield from fabric_vectors(platform, case)
     yield from eos_pbr_vectors(platform, case)
     yield from vpn_vectors(platform, case)
     yield from policy_probe_vectors(platform, port, case)

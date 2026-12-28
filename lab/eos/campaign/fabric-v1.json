@@ -1,0 +1,248 @@
+{
+  "case_set_id": "eos-fabric-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "Vxlan1",
+    "Loopback20",
+    "192.0.2.20",
+    "ip virtual-router",
+    "evpn ethernet-segment"
+  ],
+  "cases": [
+    {
+      "id": "vxlan-vtep",
+      "source": "https://www.arista.com/en/um-eos/eos-vxlan-configuration",
+      "assumption": "Loopback and two local Ethernet VLANs with different VNIs. No remote VTEP or packet delivery is exercised.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "vlan 120",
+          "mode": "vlan"
+        },
+        {
+          "command": "exit",
+          "mode": "global"
+        },
+        {
+          "command": "vlan 130",
+          "mode": "vlan"
+        },
+        {
+          "command": "exit",
+          "mode": "global"
+        },
+        {
+          "command": "interface Loopback20",
+          "mode": "interface"
+        },
+        {
+          "command": "ip address 192.0.2.20/32",
+          "mode": "interface"
+        },
+        {
+          "command": "exit",
+          "mode": "global"
+        },
+        {
+          "command": "interface Vxlan1",
+          "mode": "interface"
+        },
+        {
+          "command": "vxlan source-interface Loopback20",
+          "mode": "interface"
+        },
+        {
+          "command": "vxlan udp-port 65330",
+          "mode": "interface"
+        },
+        {
+          "command": "vxlan vlan 120 vni 10120",
+          "mode": "interface"
+        },
+        {
+          "command": "vxlan vlan 130 vni 10130",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "vlan 120",
+        "vlan 130",
+        "interface Loopback20",
+        "   ip address 192.0.2.20/32",
+        "interface Vxlan1",
+        "   vxlan source-interface Loopback20",
+        "   vxlan udp-port 65330",
+        "   vxlan vlan 120 vni 10120",
+        "   vxlan vlan 130 vni 10130"
+      ]
+    },
+    {
+      "id": "vxlan-flood",
+      "source": "https://www.arista.com/en/um-eos/eos-vxlan-configuration",
+      "assumption": "Static replication list on a single VLAN. The destination is deliberately unreachable.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Vxlan1",
+          "mode": "interface"
+        },
+        {
+          "command": "vxlan vlan 130 flood vtep 192.0.2.23",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Vxlan1",
+        "   vxlan vlan 130 flood vtep 192.0.2.23"
+      ]
+    },
+    {
+      "id": "varp-svi",
+      "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
+      "assumption": "Only the SVI and virtual gateway configuration are observed. There is no second gateway.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip routing",
+          "mode": "global"
+        },
+        {
+          "command": "ip virtual-router mac-address 001c.7300.0001",
+          "mode": "global"
+        },
+        {
+          "command": "interface Vlan120",
+          "mode": "interface"
+        },
+        {
+          "command": "ip address 198.51.100.2/24",
+          "mode": "interface"
+        },
+        {
+          "command": "ip virtual-router address 198.51.100.1",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "ip routing",
+        "ip virtual-router mac-address 001c.7300.0001",
+        "interface Vlan120",
+        "   ip address 198.51.100.2/24",
+        "   ip virtual-router address 198.51.100.1"
+      ]
+    },
+    {
+      "id": "evpn-activate",
+      "source": "https://www.arista.com/en/um-eos/eos-configuring-evpn",
+      "assumption": "Activate a documentation address in the EVPN family. Session establishment is outside this isolated trial.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.21 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "address-family evpn",
+          "mode": "fabric-af"
+        },
+        {
+          "command": "neighbor 192.0.2.21 activate",
+          "mode": "fabric-af"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.21 remote-as 64513",
+        "   address-family evpn",
+        "      neighbor 192.0.2.21 activate"
+      ]
+    },
+    {
+      "id": "evpn-mac-vrf",
+      "source": "https://www.arista.com/en/um-eos/eos-configuring-evpn",
+      "assumption": "VLAN-scoped RD, import and export target and redistribution of learned addresses. No remote MAC exchange tested.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "vlan 120",
+          "mode": "fabric-mac"
+        },
+        {
+          "command": "rd 192.0.2.20:120",
+          "mode": "fabric-mac"
+        },
+        {
+          "command": "route-target both 64512:10120",
+          "mode": "fabric-mac"
+        },
+        {
+          "command": "redistribute learned",
+          "mode": "fabric-mac"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   vlan 120",
+        "      rd 192.0.2.20:120",
+        "      route-target both 64512:10120",
+        "      redistribute learned"
+      ]
+    },
+    {
+      "id": "evpn-ethernet-segment",
+      "source": "https://www.arista.com/en/um-eos/eos-vxlan-configuration",
+      "assumption": "Single isolated Ethernet port with a manual ESI and import target. DF election and convergence are untested.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "evpn ethernet-segment",
+          "mode": "fabric-es"
+        },
+        {
+          "command": "identifier 00aa:bbbb:cccc:dddd:eeee",
+          "mode": "fabric-es"
+        },
+        {
+          "command": "route-target import 12:23:34:45:56:67",
+          "mode": "fabric-es"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   evpn ethernet-segment",
+        "      identifier 00aa:bbbb:cccc:dddd:eeee",
+        "      route-target import 12:23:34:45:56:67"
+      ]
+    }
+  ]
+}

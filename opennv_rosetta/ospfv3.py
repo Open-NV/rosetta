@@ -20,7 +20,20 @@ INTERFACE = {
 
 
 def interface_name(profile, value):
-    """Normalize documented two-token CLI forms only."""
+    """Normalize supported CLI forms at both headers and references."""
+    if profile == "eos" and (m := re.fullmatch(r"(?i:vxlan)([1-9][0-9]{0,3})", value)):
+        return "Vxlan" + m[1]
+    if profile in {"nxos", "iosxe"}:
+        for prefix, pattern in (
+            (
+                "port-channel" if profile == "nxos" else "Port-channel",
+                r"(?i:port-channel) ?([1-9][0-9]{0,4})",
+            ),
+            ("nve", r"(?i:nve) ?([1-9][0-9]{0,3})"),
+            ("Loopback", r"(?i:loopback) (0|[1-9][0-9]{0,8})"),
+        ):
+            if m := re.fullmatch(pattern, value):
+                return prefix + m[1]
     if profile in {"eos", "nxos", "ios", "iosxe", "iosxe_sdwan"} and (
         m := re.fullmatch(r"(?i:tunnel) ([0-9]+)", value)
     ):

@@ -1489,5 +1489,54 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=28",
     "assumption": "Only an import is present in this fragment. Absence here does not prove an isolated VRF. Synthetic IPV6 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
     "native": "vrf PARTNER\n address-family ipv6 unicast\n  import route-target\n   64512:120\nrouter bgp 64512\n vrf PARTNER\n  rd 64512:22"
+  },
+  {
+    "id": "iosxr-evpn-evi-rt-advertise",
+    "feature": "evpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-26xx/evpn-features.html",
+    "assumption": "Cisco ASR 9000 IOS XR 26.1.x–26.4.x. Defines one EVI, import/export route targets, and type-2 MAC advertisement. Requires a matching bridge-domain association, BGP EVPN AF and peer policy; hardware and line-card applicability need target-release review.",
+    "native": "evpn\n evi 300\n  bgp\n   route-target import 64512:300\n   route-target export 64512:300\n  advertise-mac\nl2vpn\n bridge group LAB-EVPN\n  bridge-domain BD-300\n   evi 300\n"
+  },
+  {
+    "id": "iosxr-evpn-esi-single-active",
+    "feature": "evpn-multihoming",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-26xx/evpn-features.html",
+    "assumption": "Cisco ASR 9000 IOS XR 26.x EVPN access multihoming. Uses the documented type-0 nine-octet identifier field, single-active mode, and BGP ES import route target. The peer PE must use matching ESI/RT and service mode; verify bundle and line-card support.",
+    "native": "evpn\n interface Bundle-Ether10\n  ethernet-segment\n   identifier type 0 02.00.00.00.00.00.00.00.10\n   load-balancing-mode single-active\n   bgp route-target 4000.0000.0001\n"
+  },
+  {
+    "id": "iosxr-evpn-bridge-member-vni",
+    "feature": "evpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-26xx/evpn-features.html",
+    "assumption": "Cisco ASR 9000 IOS XR 26.x DCI bridge-domain form. Associates EVI 400 with member VNI 10400. Cisco documents this member-VNI workflow for the DCI gateway; the VNI is 24-bit and requires supported DCI/EVPN/VXLAN hardware, peer mapping, and underlay prerequisites.",
+    "native": "evpn\n evi 400\n  bgp\n   route-target import 64512:400\n   route-target export 64512:400\nl2vpn\n bridge group LAB-OVERLAY\n  bridge-domain BD-400\n   evi 400\n   member vni 10400\n"
+  },
+  {
+    "id": "iosxr-evpn-ibgp-source",
+    "feature": "evpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-26xx/evpn-features.html",
+    "assumption": "ASR 9000 XR 26.x iBGP. Preserve global and neighbor address families. The split loopback spelling represents the same session source.",
+    "native": "interface Loopback0\n ipv4 address 192.0.2.1/32\nrouter bgp 64512\n address-family l2vpn evpn\n !\n neighbor 192.0.2.2\n  remote-as 64512\n  update-source Loopback 0\n  address-family l2vpn evpn\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-evpn-bridge-domain-evi-complete-ac",
+    "feature": "evpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-26xx/evpn-features.html",
+    "assumption": "IOS XR ASR 9000 26.x. This complete candidate includes the 802.1Q layer-2 subinterface service mode and matching bridge-domain/EVI association. The source documents EVI association; the exact AC encapsulation pattern is corroborated by Cisco 8000 IRB examples. Confirm line-card and release support.",
+    "native": "interface TenGigE0/0/0/5.300 l2transport\n encapsulation dot1q 300\nl2vpn\n bridge group LAB-EVPN\n  bridge-domain BD-300\n   interface TenGigE0/0/0/5.300\n   evi 300\n"
+  },
+  {
+    "id": "iosxr-vxlan-l2-gateway-complete",
+    "feature": "vxlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/24xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-24xx/implementing-VxLAN.html",
+    "assumption": "IOS XR ASR 9000 24.1.x–24.4.x VXLAN L2 gateway shape. Includes a Loopback VTEP source, NVE member VNI and multicast mapping, and a VLAN subinterface in the bridge domain. Unicast reachability and PIM/Bidir-PIM underlay prerequisites are intentionally not modeled here. Current OpenNV XR typed projection does not yet cover interface nve, so this source-backed case remains outside typed coverage.",
+    "native": "interface Loopback0\n ipv4 address 192.0.2.1/32\ninterface TenGigE0/0/0/12.100 l2transport\n encapsulation dot1q 100\ninterface nve 1\n member vni 50100 mcast-group 239.1.1.1\n overlay-encapsulation vxlan\n source-interface Loopback0\nl2vpn\n bridge group LAB-BG\n  bridge-domain LAB-BD\n   interface TenGigE0/0/0/12.100\n   member vni 50100\n"
+  },
+  {
+    "id": "iosxr-evpn-bvi-short-mac",
+    "feature": "anycast-gateway",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-711x/configure-evpn-irb.html",
+    "assumption": "ASR 9000 IOS XR 7.11.x IRB. Each dotted MAC field may omit leading zeros. A BVI MAC by itself does not establish distributed gateway synchronization.",
+    "native": "interface BVI801\n ipv4 address 198.51.100.1/24\n mac-address 2.100.20\n"
   }
 ]

@@ -3,12 +3,26 @@
 import re
 from ipaddress import ip_network
 
-from . import bgp_controls, bgp_paths, bgp_templates
+from . import bgp_controls, bgp_paths, bgp_templates, evpn
 from .model import ConfigError, ip, text_value
 
 IOS = {"ios", "iosxe", "iosxe_sdwan"}
 PEER_ACTIVATION = IOS | {"eos"}
 VRF_AFI_PROFILES = {"ios", "iosxe", "iosxe_sdwan"}
+
+
+def update_source(platform, command):
+    """Session setting shared across unicast and EVPN address families."""
+    if not command.startswith("update-source ") or platform not in evpn.FLAT | evpn.NESTED:
+        return None
+    name = command.removeprefix("update-source ")
+    if loopback := re.fullmatch(r"(?i:loopback) ?(0|[1-9][0-9]{0,8})", name):
+        name = "Loopback" + loopback[1]
+    elif platform != "iosxe" or not re.fullmatch(
+        r"(?:Ten)?GigabitEthernet[0-9]{1,4}(?:/[0-9]{1,4}){0,3}(?:\.[1-9][0-9]{0,3})?", name
+    ):
+        raise ConfigError("Unsupported BGP session source interface")
+    return {"update-source": {"profile": platform, "interface": name}}
 
 
 def session_options(command):
@@ -176,11 +190,16 @@ def validate_bgp(bgp):
     bgp_templates.validate(bgp)
     bgp_controls.validate(bgp)
     bgp_paths.validate(bgp)
+    evpn.validate(bgp)
     local_as = bgp.get("config", {}).get("local-as")
     profiles = set()
     for peer in bgp.get("neighbor", []):
         if "inherit-session" not in peer.get("config", {}):
             validate_session(peer, local_as)
+        if source := peer["config"].get("update-source"):
+            expected = update_source(source["profile"], "update-source " + source["interface"])
+            if "remote-as" not in peer["config"] or expected != {"update-source": source}:
+                raise ConfigError("Expected an explicit BGP neighbor and canonical update source")
         families = set()
         for row in peer.get("neighbor-afi-safi", []):
             profiles.add(row["profile"])

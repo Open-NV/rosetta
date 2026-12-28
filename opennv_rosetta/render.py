@@ -22,9 +22,11 @@ from . import (
     eos_chassis,
     eos_tracking,
     ethernet,
+    evpn,
     fhrp,
     filter_native,
     icmp,
+    irb,
     isis,
     l2_protection,
     local_access,
@@ -154,11 +156,19 @@ def _cli(
     lines.extend(fhrp.global_lines(os, system))
     lines.extend(acl.render(os, lists))
     embedded_ports = {}
+    embedded_vlans = {}
+    embedded_bgp = []
     flow_commands = []
     for module, settings in embedded:
         # Some standalone renderers include attachments. Emit only their
         # definitions here so each binding stays inside its single port stanza.
-        definitions = getattr(module, "render_definitions", module.render)
+        definitions = getattr(module, "render_definitions", None) or module.render
+        if hasattr(module, "vlan_lines"):
+            for item in settings.get("cisco-vlan-vni", []):
+                tag = item["vlan"]
+                embedded_vlans[tag] = module.vlan_lines(os, tag, settings)
+        if hasattr(module, "bgp_lines"):
+            embedded_bgp.extend(module.bgp_lines(settings))
         commands = definitions(os, settings).splitlines()
         if os == "iosxe_sdwan" and "visibility" in settings:
             if not commands or commands[0] != "policy":
@@ -198,6 +208,7 @@ def _cli(
         if os not in {"ios", "iosxe", "nxos", "eos"}:
             raise ConfigError("VLAN database unavailable on this target profile")
         lines.append(f"vlan {row['vlan-id']}")
+        lines.extend(" " + cmd for cmd in embedded_vlans.pop(row["vlan-id"], ()))
         if "name" in row["config"]:
             lines.append(" name " + row["config"]["name"])
         lines.append("!")
@@ -218,6 +229,8 @@ def _cli(
             lines.extend(tunnels.render_cli(os, row["name"], cfg["ip-tunnel"]))
         if "description" in cfg:
             lines.append(" description " + cfg["description"])
+        if "irb-gateway" in cfg:
+            lines.extend(irb.lines(os, cfg))
         if "dot1q" in cfg:
             lines.append(encapsulation.render(os, cfg))
         if "nat44-role" in cfg:
@@ -343,6 +356,10 @@ def _cli(
         lines.extend(bfd_processes.pop(ospf_line, []))
     if isis_links:
         raise ConfigError("IS-IS attachment requires a matching interface")
+    if embedded_vlans:
+        raise ConfigError("Fabric mapping requires its VLAN declaration")
+    if embedded_bgp and "bgp" not in routing:
+        raise ConfigError("MAC-VRF requires a BGP process")
     if embedded_ports:
         raise ConfigError("Missing interface for a bound feature")
     if bfd_interfaces or bfd_processes:
@@ -389,6 +406,10 @@ def _cli(
             if os not in PEER_ACTIVATION:
                 raise ConfigError("Target requires explicit address families")
             lines.append(" " + network_line(os, prefix))
+        fabric = bgp.get("evpn", {})
+        nested = {r["address"]: r for r in fabric.get("evpn-peer", [])} if os in evpn.NESTED else {}
+        if os in evpn.NESTED:
+            lines.extend(evpn.global_lines(os, fabric))
         lines.extend(vpn.bgp_lines(os, bgp))
         lines.extend(bgp_templates.render(os, bgp))
         for peer in bgp.get("neighbor", []):
@@ -403,12 +424,19 @@ def _cli(
             else:
                 lines.append(f" neighbor {name} remote-as {asn}")
             lead = "  " if xr or os == "nxos" else f" neighbor {name} "
+            if source := peer["config"].get("update-source"):
+                lines.append(lead + "update-source " + source["interface"])
             lines.extend(session_lines(peer["config"], lead))
             lines.extend(bgp_controls.lines(os, peer["config"], lead))
             if name in monitored:
                 command = "bmp-activate-server" if os == "nxos" else "bmp-activate server"
                 lines.append(f"{lead}{command} {monitored[name]}")
             lines.extend(render_peer_families(os, peer))
+            if name in nested:
+                lines.extend(evpn.peer_lines(os, nested[name]))
+        lines.extend(" " + cmd for cmd in embedded_bgp)
+        if os in evpn.FLAT:
+            lines.extend(evpn.global_lines(os, fabric))
         lines.extend(render_families(os, bgp))
         lines.extend(render_vrf_families(os, bgp))
         if cfg.get("ios-ipv4-mdt"):
@@ -730,6 +758,12 @@ def translate(platform, candidate):
     if platform not in PLATFORMS:
         raise ConfigError("Unknown platform")
     device = validate(candidate)[ROOT]
+    bgp = device.get("routing", {}).get("bgp", {})
+    if bgp.get("evpn", {}).get("profile", platform) != platform or any(
+        p["config"].get("update-source", {}).get("profile", platform) != platform
+        for p in bgp.get("neighbor", [])
+    ):
+        raise ConfigError("EVPN and source interfaces require their original native BGP profile")
     if platform != "iosxr" and xr_bundle.has_profile_bound_bundle(device):
         raise ConfigError("IOS XR Bundle-Ether settings require the IOS XR renderer")
     scoped_routes = device.get("routing", {}).get("vrf-static-route", [])

@@ -985,6 +985,199 @@ module opennv-rosetta {
         }
       }
     }
+    container eos-vxlan {
+      presence "Explicit EOS VXLAN, VARP, EVPN Ethernet-segment, or MAC-VRF configuration.";
+      leaf profile { type enumeration { enum eos; } mandatory true; }
+      list vxlan-interface {
+        key "name";
+        leaf name { type string { pattern 'Vxlan[1-9][0-9]{0,3}'; } }
+        leaf source-interface { type string { pattern '[Ll]oopback(0|[1-9][0-9]{0,3})'; } mandatory true; }
+        leaf udp-port { type uint16 { range "1024..65535"; } }
+        list vlan-map {
+          key "vlan";
+          leaf vlan { type uint16 { range "1..4094"; } }
+          leaf vni { type uint32 { range "1..16777215"; } mandatory true; }
+        }
+        leaf-list flood-vtep { type string; }
+        list vlan-flood {
+          key "vlan";
+          leaf vlan { type uint16 { range "1..4094"; } }
+          leaf-list vtep { type string; min-elements 1; }
+        }
+      }
+      leaf virtual-router-mac {
+        type string { pattern '([0-9a-fA-F]{4}\.[0-9a-fA-F]{4}\.[0-9a-fA-F]{4}|[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5})'; }
+      }
+      list virtual-router-address {
+        key "interface address";
+        leaf interface { type string { pattern '[Vv]lan[1-9][0-9]{0,3}'; } }
+        leaf address { type string; mandatory true; }
+      }
+      list ethernet-segment {
+        key "interface";
+        leaf interface { type string; }
+        leaf identifier { type string { pattern '[0-9a-fA-F]{4}(:[0-9a-fA-F]{4}){4}'; } mandatory true; }
+        leaf route-target-import { type string { pattern '[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5}'; } mandatory true; }
+        leaf redundancy { type enumeration { enum single-active; } }
+      }
+      list bgp-vlan {
+        key "vlan";
+        leaf vlan { type uint16 { range "1..4094"; } }
+        leaf rd { type string { length "3..64"; } mandatory true; }
+        leaf route-target { type string { length "3..64"; } mandatory true; }
+        leaf redistribute-learned { type boolean; }
+      }
+    }
+    container cisco-nve {
+      presence "Cisco IOS XE or NX-OS VXLAN fabric settings";
+      leaf profile {
+        type enumeration { enum iosxe; enum nxos; }
+        mandatory true;
+      }
+      leaf-list feature {
+        type string;
+        ordered-by user;
+      }
+      leaf anycast-gateway-mac { type string; }
+      leaf evpn-multihoming { type empty; }
+      leaf esi-system-mac { type string; }
+      list nve-interface {
+        key name;
+        leaf name { type string; }
+        leaf source-interface { type string; mandatory true; }
+        leaf host-reachability { type enumeration { enum bgp; } mandatory true; }
+        leaf no-ip-address { type empty; }
+        list member-vni {
+          key vni;
+          ordered-by user;
+          leaf vni { type uint32; }
+          leaf replication { type enumeration { enum ingress; enum ingress-bgp; } mandatory true; }
+        }
+      }
+      list cisco-vlan-vni {
+        key vlan;
+        leaf vlan { type uint16; }
+        leaf vni { type uint32; mandatory true; }
+      }
+      leaf-list cisco-anycast-interface { type string; }
+      list iosxe-ethernet-segment {
+        key id;
+        leaf id { type uint16; }
+        leaf system-mac { type string; mandatory true; }
+        leaf interface { type string; mandatory true; }
+        leaf redundancy { type enumeration { enum all-active; enum single-active; } mandatory true; }
+      }
+      list cisco-esi-interface {
+        key name;
+        leaf name { type string; }
+        leaf discriminator { type uint32; mandatory true; }
+      }
+      list cisco-no-ip-interface {
+        key name;
+        leaf name { type string; }
+        leaf no-ip-address { type empty; mandatory true; }
+      }
+    }
+    container vyos-vxlan {
+      presence "VyOS VXLAN and EVPN configuration is present";
+      leaf profile { type string { pattern 'vyos'; } mandatory true; }
+      list vxlan {
+        key name;
+        leaf name { type string; }
+        leaf vni { type uint32 { range '1..16777215'; } }
+        leaf source-address { type string; }
+        leaf source-interface { type string; }
+        leaf-list remote { type string; }
+        leaf group { type string; }
+        leaf-list address { type string; }
+        leaf port { type uint16; }
+        leaf mtu { type uint16; }
+        leaf external { type boolean; }
+        leaf neighbor-suppress { type boolean; }
+        list vlan-to-vni {
+          key vlan;
+          leaf vlan { type uint16 { range '1..4094'; } }
+          leaf vni { type uint32 { range '1..16777215'; } }
+        }
+      }
+      list bridge {
+        key name;
+        leaf name { type string; }
+        leaf-list member { type string; }
+      }
+      leaf-list uplink { type string; }
+      container evpn {
+        presence "BGP L2VPN EVPN settings are present";
+        leaf advertise-all-vni { type boolean; }
+        leaf head-end-replication { type boolean; }
+        leaf flooding-disable { type boolean; }
+        leaf advertise-svi-ip { type boolean; }
+        leaf advertise-default-gw { type boolean; }
+        list vni {
+          key id;
+          leaf id { type uint32 { range '1..16777215'; } }
+          leaf rd { type string; }
+          leaf-list route-target-import { type string; }
+          leaf-list route-target-export { type string; }
+        }
+      }
+    }
+    container xr-evpn {
+      presence "Explicit IOS XR EVPN instance, segment, or VNI association configuration.";
+      leaf profile { type enumeration { enum iosxr; } mandatory true; }
+      list evi {
+        key "id";
+        leaf id { type uint16 { range "1..65534"; } }
+        leaf bgp { type boolean; }
+        leaf-list route-target-import { type string; }
+        leaf-list route-target-export { type string; }
+        leaf advertise-mac { type boolean; }
+      }
+      list ethernet-segment {
+        key "interface";
+        leaf interface { type string { pattern '[Bb]undle-Ether[1-9][0-9]{0,4}'; } }
+        leaf identifier { type string { pattern '([0-9a-fA-F]{2}\.){8}[0-9a-fA-F]{2}'; } mandatory true; }
+        leaf load-balancing-mode { type enumeration { enum single-active; } }
+        leaf bgp-route-target { type string { pattern '[0-9a-fA-F]{4}(\.[0-9a-fA-F]{4}){2}'; } mandatory true; }
+      }
+      list bridge-association {
+        key "group bridge-domain";
+        must "evi or member-vni";
+        leaf group { type identifier; }
+        leaf bridge-domain { type identifier; }
+        leaf evi { type uint16 { range "1..65534"; } }
+        leaf member-vni { type uint32 { range "1..16777215"; } }
+      }
+      list nve-interface {
+        key "name";
+        leaf name { type string { pattern '[Nn][Vv][Ee] [1-9][0-9]{0,4}'; } }
+        leaf source-interface { type string { pattern '[Ll]oopback(0|[1-9][0-9]{0,8})'; } mandatory true; }
+        leaf overlay-encapsulation { type enumeration { enum vxlan; } }
+        list member-vni {
+          key "id";
+          min-elements 1;
+          leaf id { type uint32 { range "1..16777215"; } }
+          leaf multicast-group { type string; mandatory true; }
+        }
+      }
+    }
+    container sonic-fabric {
+      presence "SONiC static anycast gateway or EVPN global settings are present";
+      leaf profile { type string { pattern 'sonic'; } mandatory true; }
+      container sag {
+        presence "Static anycast gateway singleton is configured";
+        leaf gateway-mac {
+          type string { pattern '([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}'; }
+          mandatory true;
+        }
+      }
+      container evpn-mh {
+        presence "EVPN multihoming global settings are configured";
+        leaf startup-delay { type uint16 { range '0..3600'; } }
+        leaf mac-holdtime { type uint32 { range '0..86400'; } }
+        leaf neigh-holdtime { type uint32 { range '0..86400'; } }
+      }
+    }
     container xr-mab {
       presence "Cisco 8000 IOS XR MAB configuration is present.";
       leaf profile {
@@ -2370,6 +2563,12 @@ module opennv-rosetta {
         container config {
           leaf name { type identifier; mandatory true; }
           leaf description { type string { length "1..240"; } }
+          container irb-gateway {
+            presence "Explicit routed bridge MAC or BDI VLAN.";
+            leaf profile { type enumeration { enum iosxe; enum iosxr; } mandatory true; }
+            leaf mac-address { type string { pattern '[0-9a-f]{4}(\.[0-9a-f]{4}){2}'; } }
+            leaf vlan { type uint16 { range "1..4094"; } }
+          }
           container ip-tunnel {
             presence "Explicit GRE tunnel settings.";
             description "Outer endpoints and native encapsulation. Inner addresses belong to the parent interface.";
@@ -3345,6 +3544,22 @@ module opennv-rosetta {
         uses static-path;
       }
       container bgp {
+        container evpn {
+          presence "BGP EVPN family in the original CLI scope.";
+          leaf profile { type enumeration { enum iosxe; enum nxos; enum iosxr; enum eos; } mandatory true; }
+          leaf global-family { type boolean; }
+          list evpn-peer {
+            key "address";
+            leaf address { type ip-literal; }
+            leaf activate { type boolean; mandatory true; }
+            leaf send-community { type enumeration { enum extended; enum both; } }
+            leaf route-reflector-client { type boolean; }
+            leaf route-map-in { type identifier; }
+            leaf route-map-out { type identifier; }
+            leaf route-policy-in { type identifier; }
+            leaf route-policy-out { type identifier; }
+          }
+        }
         presence "A single default-instance BGP process.";
         container config {
           leaf local-as { type uint32 { range "1..4294967295"; } mandatory true; }
@@ -3464,6 +3679,11 @@ module opennv-rosetta {
           leaf address { type ip-literal; }
           container config {
             uses bgp-session-options;
+            container update-source {
+              presence "Explicit BGP session source interface.";
+              leaf profile { type enumeration { enum iosxe; enum nxos; enum iosxr; enum eos; } mandatory true; }
+              leaf interface { type identifier; mandatory true; }
+            }
             choice session-origin {
               mandatory true;
               leaf remote-as { type uint32 { range "1..4294967295"; } }

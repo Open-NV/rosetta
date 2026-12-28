@@ -1701,3 +1701,37 @@ eos-vpn-targets-ipv4-receive|L3VPN
 eos-vpn-targets-ipv6-symmetric|L3VPN
 eos-vpn-targets-ipv6-asymmetric|L3VPN
 eos-vpn-targets-ipv6-receive|L3VPN
+sonic-vxlan-l2-static|VXLAN
+sonic-vxlan-l2-pipe|VXLAN
+sonic-vxlan-l2-uniform|VXLAN
+sonic-vxlan-nvo|EVPN
+sonic-vxlan-nvo-pair|EVPN
+sonic-vxlan-nvo-ipv6|EVPN
+vyos-vxlan-svd-evpn-vni|VXLAN
+vyos-vxlan-unicast-dual-stack-address|VXLAN
+vyos-vxlan-multicast-group|VXLAN
+vyos-evpn-vni-route-targets|EVPN
+vyos-evpn-head-end-replication|EVPN
+vyos-evpn-ethernet-uplink|EVPN multihoming
+eos-vxlan-static-her|VXLAN
+eos-evpn-mac-vrf-varp|EVPN
+eos-evpn-esi-single-active|EVPN multihoming
+iosxr-evpn-evi-rt-advertise|EVPN
+iosxr-evpn-esi-single-active|EVPN multihoming
+iosxr-evpn-bridge-member-vni|EVPN
+nxos-evpn-rr-ibgp|EVPN
+iosxe-evpn-ibgp-source|EVPN
+iosxr-evpn-ibgp-source|EVPN
+eos-evpn-two-peers|EVPN
+nxos-evpn-anycast-gateway-feature-complete|Anycast gateway
+iosxe-vxlan-nve-ingress-vni-39001|VXLAN
+iosxe-evpn-esi-all-active-port-channel-101|EVPN multihoming
+nxos-evpn-esi-port-channel-11|EVPN multihoming
+sonic-sag-gateway-alternate|Anycast gateway
+sonic-evpn-mh-global-startup-delay|EVPN multihoming
+sonic-evpn-mh-global-default-delay|EVPN multihoming
+iosxr-evpn-bridge-domain-evi-complete-ac|EVPN
+iosxr-vxlan-l2-gateway-complete|VXLAN
+iosxr-evpn-bvi-short-mac|Anycast gateway
+iosxe-evpn-bdi-dual-stack|Anycast gateway
+iosxe-evpn-esi-single-active|EVPN multihoming

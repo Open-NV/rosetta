@@ -431,7 +431,24 @@
     "native_sha256": "a59b973668f22cace502bef1eff476b1cc811b3e7e3b18e7ec7bd0d47a3bf79d",
     "statements": 3,
     "syntax_sha256": "525903cf378d63f171560a4ebbc004151f04de035f18e4eba392a0a49f9117ef",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        },
+        "vyos-vxlan": {
+          "evpn": {
+            "advertise-all-vni": true,
+            "head-end-replication": true
+          },
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-bgp-graceful-restart-stale-path": {
     "native_sha256": "c02f5a2b6cf535f6a77a40ce4a4f1cc6bb25ea252f5326632b81a8a038a76458",
@@ -1313,13 +1330,121 @@
     "native_sha256": "8a183dbbb266dc36b054176927a9e9e991a2725571f830ee8330cd089aadc051",
     "statements": 4,
     "syntax_sha256": "b4496a5abff44231ee58d6ba0bddf822c89830a4b7646906ec4d3dbeae4aa92f",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        },
+        "vyos-vxlan": {
+          "evpn": {
+            "vni": [
+              {
+                "id": 10100,
+                "rd": "192.0.2.70:10100",
+                "route-target-export": [
+                  "64512:10100"
+                ],
+                "route-target-import": [
+                  "64512:10100"
+                ]
+              }
+            ]
+          },
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-evpn-ethernet-uplink": {
+    "native_sha256": "be00266a8d49b43928549fcef9e70cd2b9f6416491864370b28a7fc49f515f38",
+    "statements": 2,
+    "syntax_sha256": "6d2262aa7bc0e54619e934c85e8be4b3b806ecf1a8f6e6f156549c1f65106b29",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-vxlan": {
+          "profile": "vyos",
+          "uplink": [
+            "eth1",
+            "eth2"
+          ]
+        }
+      }
+    }
+  },
+  "vyos-evpn-head-end-replication": {
+    "native_sha256": "bb5ae499dcdf92552917dd8954da1b652b1abdb2ecb81732414258cb9dd390be",
+    "statements": 3,
+    "syntax_sha256": "9b10d48388800c48faa62711411100b477e6542bfe0a8b270fd0a1f34340419d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        },
+        "vyos-vxlan": {
+          "evpn": {
+            "advertise-all-vni": true,
+            "head-end-replication": true
+          },
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-evpn-multihoming-uplink-tracking": {
     "native_sha256": "dc73205f04a124f385331c4b9d636f71a11c2184274dc884d2a673fa9ba7fd61",
     "statements": 1,
     "syntax_sha256": "aa08cdb81f1ccd2f06af6cb4c46a5540d1b3541af0349ee73fcede7b5b849f51",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-vxlan": {
+          "profile": "vyos",
+          "uplink": [
+            "eth1"
+          ]
+        }
+      }
+    }
+  },
+  "vyos-evpn-vni-route-targets": {
+    "native_sha256": "42ab00dcdb35c8998e2bba630cb2b263970473300252bcae89e084fcc7ba5ca6",
+    "statements": 4,
+    "syntax_sha256": "8999a52312144674075e491eeff675d7ce82f043900baa01000f95cc77c61320",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        },
+        "vyos-vxlan": {
+          "evpn": {
+            "vni": [
+              {
+                "id": 10110,
+                "rd": "192.0.2.10:10110",
+                "route-target-export": [
+                  "64512:10110"
+                ],
+                "route-target-import": [
+                  "64512:10110"
+                ]
+              }
+            ]
+          },
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-explicit-deny-sequence": {
     "native_sha256": "1adafb0ef90050446edfca20975aafb10052d557722ccc0c8d2807d265ecc4c1",
@@ -4178,7 +4303,106 @@
     "native_sha256": "c83baba00baf52572c3c3f19e0d80892c317cb55575eecaabbd7d43c6d1a3554",
     "statements": 4,
     "syntax_sha256": "a0cce72d90f088806822e2eb7bb24c1a64530ed6cdde52143e3c493a62272c60",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-vxlan": {
+          "profile": "vyos",
+          "vxlan": [
+            {
+              "address": [
+                "203.0.113.1/24"
+              ],
+              "name": "vxlan10",
+              "remote": [
+                "198.51.100.20"
+              ],
+              "source-address": "192.0.2.20",
+              "vni": 10120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-vxlan-multicast-group": {
+    "native_sha256": "985277ed943b5e36824ab5a8188142f2b910190e96e0f9854c870cfb745bad92",
+    "statements": 3,
+    "syntax_sha256": "055e33b8c938547e40f64ae6c3072f99db0864b382de4c0644de8bee2631bc7e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-vxlan": {
+          "profile": "vyos",
+          "vxlan": [
+            {
+              "group": "239.0.0.220",
+              "name": "vxlan22",
+              "source-interface": "eth0",
+              "vni": 10222
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-vxlan-svd-evpn-vni": {
+    "native_sha256": "4b8d836c28e60bb85e9cbcf2926a60bf1486c8f72a2d08be2eb4380e07f7c5a6",
+    "statements": 4,
+    "syntax_sha256": "7d5db8bfd7abb552fcd01047697864f3eee9abd68427eb5cc2ed18741f494af0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-vxlan": {
+          "bridge": [
+            {
+              "member": [
+                "vxlan10"
+              ],
+              "name": "br110"
+            }
+          ],
+          "profile": "vyos",
+          "vxlan": [
+            {
+              "external": true,
+              "name": "vxlan10",
+              "source-address": "192.0.2.10",
+              "vlan-to-vni": [
+                {
+                  "vlan": 110,
+                  "vni": 10110
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-vxlan-unicast-dual-stack-address": {
+    "native_sha256": "50462fd1e3e71461654e19efe7c6298909c5a63c7b09f291d80a8baa3d14e325",
+    "statements": 6,
+    "syntax_sha256": "aff8cccd99ad122b018c67c38ae7cf85bfa5b9ad6ec4555dfcf89b96b7f31f4a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-vxlan": {
+          "profile": "vyos",
+          "vxlan": [
+            {
+              "address": [
+                "203.0.113.20/24"
+              ],
+              "mtu": 1450,
+              "name": "vxlan20",
+              "port": 4789,
+              "remote": [
+                "198.51.100.20"
+              ],
+              "source-address": "192.0.2.20",
+              "vni": 10220
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-wan-dot1q-vif-31": {
     "native_sha256": "7d13537756b558b668503a6ad2273516e0fd9e5a5b420595224e0867250ee13d",

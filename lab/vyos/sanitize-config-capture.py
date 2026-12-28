@@ -136,6 +136,21 @@ PHASES: dict[str, dict[str, Any]] = {
             "set policy route6 ",
         ),
     },
+    "fabric": {
+        "candidate": "fabric.set",
+        "raw": "fabric.raw.txt",
+        "fixture": "fabric/candidate.set",
+        "start": "ROSETTA_FABRIC_READBACK_START",
+        "end": "ROSETTA_FABRIC_READBACK_END",
+        "count": 11,
+        "strict_prefixes": (
+            "set interfaces ethernet eth0 ",
+            "set interfaces vxlan ",
+            "set interfaces bridge ",
+            "set protocols bgp system-as ",
+            "set protocols bgp address-family l2vpn-evpn ",
+        ),
+    },
 }
 
 
@@ -209,7 +224,7 @@ def main() -> int:
     # An ISO can declare a bare loopback or generate a MAC. Exclude only
     # unchanged defaults from a bounded initial readback. Never export a MAC.
     boot_defaults = set()
-    if phase in {"igp", "multicast", "discovery", "wan", "links", "access", "pbr"}:
+    if phase in {"igp", "multicast", "discovery", "wan", "links", "access", "pbr", "fabric"}:
         prefix = f"ROSETTA_{phase.upper()}_INITIAL_"
         before, after = prefix + "START", prefix + "END"
         first, last = source.find(before), source.find(after)
@@ -228,7 +243,7 @@ def main() -> int:
                 return 1
             allowed_boot_ports = {"eth0", "eth1"} if phase == "access" else {"eth0"}
             if (
-                phase in {"access", "pbr"}
+                phase in {"access", "pbr", "fabric"}
                 and tokens[:3] == ("set", "interfaces", "ethernet")
                 and len(tokens) == 4
                 and tokens[3] in allowed_boot_ports
@@ -283,10 +298,11 @@ def main() -> int:
     # both exact candidate addresses and the complete scoped readback first.
     bare_eth0 = ("set", "interfaces", "ethernet", "eth0")
     populated = (
-        phase == "pbr"
+        phase in {"pbr", "fabric"}
         and bare_eth0 in boot_defaults
         and observed.keys() == allowed.keys()
-        and sum(tokens[:5] == (*bare_eth0, "address") for tokens in observed) == 2
+        and sum(tokens[:5] == (*bare_eth0, "address") for tokens in observed)
+        == (2 if phase == "pbr" else 1)
     )
     if populated:
         boot_defaults.remove(bare_eth0)
@@ -319,7 +335,7 @@ def main() -> int:
             ["eth0", "eth1"]
             if phase == "access"
             else ["eth0"]
-            if phase == "pbr"
+            if phase in {"pbr", "fabric"}
             else ["eth0", "lo"]
             if phase in {"ospfv3", "igp", "multicast", "discovery", "wan", "links"}
             else []
@@ -372,6 +388,16 @@ def main() -> int:
                 "bare_ethernet_parent_replaced_by_addresses": populated,
                 "pbr_forwarding_asserted": False,
                 "next_hop_reachability_asserted": False,
+            }
+        )
+    if phase == "fabric":
+        provenance.update(
+            {
+                "readback_scope": "fixed VXLAN SVD, bridge membership, and BGP EVPN VNI settings plus one isolated Ethernet underlay address",
+                "bgp_session_asserted": False,
+                "evpn_route_exchange_asserted": False,
+                "vxlan_forwarding_asserted": False,
+                "peer_reachability_asserted": False,
             }
         )
     if phase == "wan":

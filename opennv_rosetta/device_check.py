@@ -63,6 +63,12 @@ def _check(profile, text, implicit_vrfs):
         )
     ):
         issues.add("vpn-route-leak-and-reachability-review-required")
+    if (
+        device.keys() & {"cisco-nve", "vyos-vxlan", "eos-vxlan", "xr-evpn", "sonic-fabric"}
+        or any("irb-gateway" in cfg for cfg in port_configs)
+        or "evpn" in device.get("routing", {}).get("bgp", {})
+    ):
+        issues.add("fabric-underlay-and-forwarding-review-required")
     if "ethernet-oam" in device:
         issues.add("ethernet-oam-peer-and-hardware-review-required")
     if "icmp" in system:

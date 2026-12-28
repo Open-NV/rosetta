@@ -332,6 +332,10 @@ MODES = {
     "qos-policy": r"\(config-pmap-quality-of-service-LAB-POLICY\)#",
     "qos-class": r"\(config-pmap-c-quality-of-service-LAB-POLICY-LAB-CLASS\)#",
     "rip-partner": r"\(config-router-rip(?:-router-rip)?-vrf-PARTNER\)#",
+    "fabric-bgp": r"\(config-router-bgp\)#",
+    "fabric-af": r"\(config-router-bgp-af\)#",
+    "fabric-mac": r"\(config-macvrf-120\)#",
+    "fabric-es": r"\(config-evpn-es\)#",
     "rip": r"\(config-router-rip\)#",
     "management-console": r"\(config-mgmt-console\)#",
     "management-ssh": r"\(config-mgmt-ssh\)#",
@@ -431,6 +435,22 @@ def validate_cases(cases: list[dict[str, Any]] = CASES) -> None:
 
 
 def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str, ...]]:
+    if case_set_id == "eos-fabric-canonical-v1":
+        _, cases, markers = get_case_set("eos-fabric-v1")
+        # Keep the original input commands and strict readback ancestry.
+        # This trial also verifies the VTEP dependency in the flood case.
+        for case in cases:
+            if case["id"] == "vxlan-vtep":
+                case["expected"][:2] = ["vlan 120,130"]
+            if case["id"] == "varp-svi":
+                case["expected"][1] = "ip virtual-router mac-address 00:1c:73:00:00:01"
+            if case["id"] == "vxlan-flood":
+                case["expected"][1:1] = [
+                    "   vxlan source-interface Loopback20",
+                    "   vxlan vlan 130 vni 10130",
+                ]
+        validate_cases(cases)
+        return case_set_id, cases, markers
     if case_set_id in ("eos-pbr-v2", "eos-pbr-numbered-v1"):
         # The input and the readback are distinct. Preserve v1 so older
         # unmatched reports can always be checked against their original plan.
@@ -477,6 +497,8 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = SWITCH_CASE_SET_PATH.with_name("link-v1.json")
     elif case_set_id == "eos-pbr-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("pbr-v1.json")
+    elif case_set_id == "eos-fabric-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("fabric-v1.json")
     elif case_set_id == "eos-access-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("access-v1.json")
     else:
@@ -857,6 +879,8 @@ def run_campaign(
             "eos-pbr-v1",
             "eos-pbr-v2",
             "eos-pbr-numbered-v1",
+            "eos-fabric-v1",
+            "eos-fabric-canonical-v1",
             "eos-access-v1",
         }
         for case in cases:

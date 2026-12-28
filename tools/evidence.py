@@ -13,6 +13,10 @@ from opennv_rosetta import PLATFORMS
 BASE = Path(__file__).resolve().parents[1]
 
 VECTOR_FEATURE = {
+    "evpn": "EVPN",
+    "vxlan": "VXLAN",
+    "esi": "EVPN multihoming",
+    "anycast": "Anycast gateway",
     "icmp": "ICMP and path discovery",
     "l3vpn": "L3VPN",
     "pbr": "Policy-based routing",

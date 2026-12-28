@@ -43,6 +43,10 @@ case "${1:-basic}" in
         "$rosetta_root/.venv/bin/python" "$rosetta_root/lab/vyos/pbr/validate.py" "$rosetta_root/lab/vyos/pbr/candidate.set"
         capture_dir="$rosetta_root/.lab-cache/vyos-pbr/$(date -u +%Y%m%dT%H%M%SZ)-$$"
         umask 077 ;;
+    fabric)
+        "$rosetta_root/.venv/bin/python" "$rosetta_root/lab/vyos/fabric/validate.py" "$rosetta_root/fixtures/captures/vyos/fabric/candidate.set"
+        capture_dir="$rosetta_root/.lab-cache/vyos-fabric/$(date -u +%Y%m%dT%H%M%SZ)-$$"
+        umask 077 ;;
     macsec)
         capture_dir="$rosetta_root/.lab-cache/vyos-macsec/$(date -u +%Y%m%dT%H%M%SZ)-$$"
         umask 077 ;;
@@ -55,7 +59,7 @@ case "${1:-basic}" in
         capture_dir="$rosetta_root/.lab-cache/vyos-gre/$(date -u +%Y%m%dT%H%M%SZ)-$$"
         umask 077 ;;
     basic) ;;
-    *) echo "Usage: run.sh [basic|extra|policy|ospfv3|bgpcontrols|igp|multicast|discovery|wan|links|bond|failover|nat44|macsec|gre|access|pbr]" >&2; exit 1 ;;
+    *) echo "Usage: run.sh [basic|extra|policy|ospfv3|bgpcontrols|igp|multicast|discovery|wan|links|bond|failover|nat44|macsec|gre|access|pbr|fabric]" >&2; exit 1 ;;
 esac
 image_name=opennv-rosetta-vyos-lab:local
 container_name=opennv-rosetta-lab

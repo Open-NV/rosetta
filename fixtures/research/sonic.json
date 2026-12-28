@@ -1699,5 +1699,68 @@
     "source": "https://netbergtw.com/top-support/netberg-sonic/access-control-lists-acls/",
     "assumption": "Netberg SONiC sonic-broadcom-202311.n0 on Aurora 721. Synthetic ingress L3V6 table using two qualifiers from the vendor matrix. Verify simultaneous matching, packet action and counters on the target ASIC. The pinned community model leaves these tables unverified.",
     "native": "{\n  \"ACL_TABLE\": {\n    \"MAC_LAB\": {\n      \"policy_desc\": \"synthetic IPv6 destination MAC filter\",\n      \"type\": \"L3V6\",\n      \"stage\": \"ingress\",\n      \"ports\": [\n        \"Ethernet4\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"MAC_LAB|RULE_10\": {\n      \"PACKET_ACTION\": \"DROP\",\n      \"PRIORITY\": \"10\",\n      \"IP_TYPE\": \"IPV6ANY\",\n      \"DST_MAC\": \"02:00:5e:10:00:02\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vxlan-l2-static",
+    "feature": "vxlan",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vxlan.yang",
+    "assumption": "Community SONiC L2 mapping with explicit VLAN and VNI. Check l2-static in CONFIG_DB only. Underlay reachability, VXLAN termination, SAI support and BGP learning need separate tests.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan120\": {\n      \"vlanid\": \"120\"\n    }\n  },\n  \"VXLAN_TUNNEL\": {\n    \"vtep1\": {\n      \"src_ip\": \"192.0.2.20\",\n      \"dst_ip\": \"192.0.2.21\"\n    }\n  },\n  \"VXLAN_TUNNEL_MAP\": {\n    \"vtep1|map_10120_Vlan120\": {\n      \"vlan\": \"Vlan120\",\n      \"vni\": \"10120\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vxlan-l2-pipe",
+    "feature": "vxlan",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vxlan.yang",
+    "assumption": "Community SONiC L2 mapping with explicit VLAN and VNI. Check l2-pipe in CONFIG_DB only. Underlay reachability, VXLAN termination, SAI support and BGP learning need separate tests.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan125\": {\n      \"vlanid\": \"125\"\n    }\n  },\n  \"VXLAN_TUNNEL\": {\n    \"vtep1\": {\n      \"src_ip\": \"192.0.2.20\",\n      \"ttl_mode\": \"pipe\"\n    }\n  },\n  \"VXLAN_TUNNEL_MAP\": {\n    \"vtep1|map_10125_Vlan125\": {\n      \"vlan\": \"Vlan125\",\n      \"vni\": \"10125\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vxlan-l2-uniform",
+    "feature": "vxlan",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vxlan.yang",
+    "assumption": "Community SONiC L2 mapping with explicit VLAN and VNI. Check l2-uniform in CONFIG_DB only. Underlay reachability, VXLAN termination, SAI support and BGP learning need separate tests.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan130\": {\n      \"vlanid\": \"130\"\n    }\n  },\n  \"VXLAN_TUNNEL\": {\n    \"vtep1\": {\n      \"src_ip\": \"192.0.2.20\",\n      \"ttl_mode\": \"uniform\"\n    }\n  },\n  \"VXLAN_TUNNEL_MAP\": {\n    \"vtep1|map_10130_Vlan130\": {\n      \"vlan\": \"Vlan130\",\n      \"vni\": \"10130\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vxlan-nvo",
+    "feature": "evpn",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vxlan.yang",
+    "assumption": "Community SONiC L2 mapping with explicit VLAN and VNI. Check nvo in CONFIG_DB only. Underlay reachability, VXLAN termination, SAI support and BGP learning need separate tests.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan120\": {\n      \"vlanid\": \"120\"\n    }\n  },\n  \"VXLAN_TUNNEL\": {\n    \"vtep1\": {\n      \"src_ip\": \"192.0.2.20\"\n    }\n  },\n  \"VXLAN_TUNNEL_MAP\": {\n    \"vtep1|map_10120_Vlan120\": {\n      \"vlan\": \"Vlan120\",\n      \"vni\": \"10120\"\n    }\n  },\n  \"VXLAN_EVPN_NVO\": {\n    \"nvo1\": {\n      \"source_vtep\": \"vtep1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vxlan-nvo-pair",
+    "feature": "evpn",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vxlan.yang",
+    "assumption": "Community SONiC L2 mapping with explicit VLAN and VNI. Check nvo-pair in CONFIG_DB only. Underlay reachability, VXLAN termination, SAI support and BGP learning need separate tests.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan501\": {\n      \"vlanid\": \"501\"\n    },\n    \"Vlan502\": {\n      \"vlanid\": \"502\"\n    }\n  },\n  \"VXLAN_TUNNEL\": {\n    \"vtep1\": {\n      \"src_ip\": \"192.0.2.20\"\n    }\n  },\n  \"VXLAN_TUNNEL_MAP\": {\n    \"vtep1|map_10501_Vlan501\": {\n      \"vlan\": \"Vlan501\",\n      \"vni\": \"10501\"\n    },\n    \"vtep1|map_10502_Vlan502\": {\n      \"vlan\": \"Vlan502\",\n      \"vni\": \"10502\"\n    }\n  },\n  \"VXLAN_EVPN_NVO\": {\n    \"nvo1\": {\n      \"source_vtep\": \"vtep1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vxlan-nvo-ipv6",
+    "feature": "evpn",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vxlan.yang",
+    "assumption": "Community SONiC L2 mapping with explicit VLAN and VNI. Check nvo-ipv6 in CONFIG_DB only. Underlay reachability, VXLAN termination, SAI support and BGP learning need separate tests.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan900\": {\n      \"vlanid\": \"900\"\n    }\n  },\n  \"VXLAN_TUNNEL\": {\n    \"vtep1\": {\n      \"src_ip\": \"2001:db8:100::20\"\n    }\n  },\n  \"VXLAN_TUNNEL_MAP\": {\n    \"vtep1|map_10900_Vlan900\": {\n      \"vlan\": \"Vlan900\",\n      \"vni\": \"10900\"\n    }\n  },\n  \"VXLAN_EVPN_NVO\": {\n    \"nvo1\": {\n      \"source_vtep\": \"vtep1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-sag-gateway-alternate",
+    "feature": "anycast-gateway",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-anycast-gateway.yang",
+    "assumption": "Community SONiC pinned to 07b0b1a. The upstream YANG declares a singleton SAG entry named GLOBAL and requires gateway_mac. This synthetic locally administered unicast MAC must match all participating leaf configuration; VLAN static_anycast_gateway and SVI addresses are separate requirements. The example does not assert gateway forwarding.",
+    "native": "{\n  \"SAG\": {\n    \"GLOBAL\": {\n      \"gateway_mac\": \"02:00:00:00:31:40\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-evpn-mh-global-startup-delay",
+    "feature": "evpn-multihoming",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-evpn.yang",
+    "assumption": "Community SONiC pinned to 07b0b1a. The global singleton key is default. Startup delay is 0..3600 seconds and the two hold timers are 0..86400 seconds in the pinned YANG. Values are synthetic. Ethernet segments, peer compatibility, hardware support and actual convergence behavior require separate checks.",
+    "native": "{\n  \"EVPN_MH_GLOBAL\": {\n    \"default\": {\n      \"startup_delay\": \"0\",\n      \"mac_holdtime\": \"600\",\n      \"neigh_holdtime\": \"720\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-evpn-mh-global-default-delay",
+    "feature": "evpn-multihoming",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-evpn.yang",
+    "assumption": "Community SONiC pinned to 07b0b1a. This variant configures only explicit hold timers and leaves startup_delay omitted, allowing the upstream YANG default of 300 seconds to apply. Check default handling in the selected CONFIG_DB consumer and verify physical EVPN-MH peers separately.",
+    "native": "{\n  \"EVPN_MH_GLOBAL\": {\n    \"default\": {\n      \"mac_holdtime\": \"1080\",\n      \"neigh_holdtime\": \"900\"\n    }\n  }\n}\n"
   }
 ]

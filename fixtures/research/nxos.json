@@ -1650,5 +1650,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/label-switching/cisco-nexus-9000-series-nx-os-label-switching-configuration-guide-release-106x.pdf#page=336",
     "assumption": "Only an import is present in this fragment. Absence here does not prove an isolated VRF. Synthetic IPV6 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
     "native": "feature mpls l3vpn\nvrf context PARTNER\n rd 64512:22\n address-family ipv6 unicast\n  route-target import 64512:120"
+  },
+  {
+    "id": "nxos-evpn-rr-ibgp",
+    "feature": "evpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/vxlan/cisco-nexus-9000-series-nx-os-vxlan-configuration-guide-release-106x/m_configuring_vxlan_bgp_evpn.html",
+    "assumption": "Nexus 9000 NX-OS 10.6(x). Separate the global EVPN selector and nested route reflector client. No remote peer or forwarding state is inferred.",
+    "native": "feature bgp\ninterface Loopback0\n ip address 192.0.2.1/32\nrouter bgp 64512\n address-family l2vpn evpn\n neighbor 192.0.2.2 remote-as 64512\n  update-source loopback0\n  address-family l2vpn evpn\n   send-community extended\n   route-reflector-client\n"
+  },
+  {
+    "id": "nxos-evpn-anycast-gateway-feature-complete",
+    "feature": "anycast-gateway",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/vxlan/cisco-nexus-9000-series-nx-os-vxlan-configuration-guide-release-105x/m_configuring_vxlan_bgp_evpn.html",
+    "assumption": "NX-OS Nexus 9000 10.5 VXLAN EVPN example. The VLAN to VNI feature prerequisite is included. Verify model and ASIC support, underlay reachability, EVPN BGP address family, and matching VNI configuration on all VTEPs.",
+    "native": "feature vn-segment-vlan-based\nfabric forwarding anycast-gateway-mac 0200.0000.00aa\nvlan 221\n vn-segment 10221\ninterface vlan 221\n vrf member LAB\n ip address 192.0.2.1/24\n fabric forwarding mode anycast-gateway\n"
+  },
+  {
+    "id": "nxos-evpn-esi-port-channel-11",
+    "feature": "evpn-multihoming",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/vxlan/cisco-nexus-9000-series-nx-os-vxlan-configuration-guide-release-106x/configuring-esi-tx.html",
+    "assumption": "NX-OS Nexus 9000 10.6 EVPN ESI multihoming with a globally configured system MAC and port-channel local discriminator. The port-channel must be Layer 2 and the BGP EVPN fabric must already be provisioned. Confirm release and hardware support.",
+    "native": "evpn multihoming\n system-mac 0200.0000.00bb\ninterface port-channel 11\n  ethernet-segment\n    esi system-mac 11\n"
   }
 ]

@@ -23,9 +23,11 @@ from . import (
     eos_chassis,
     eos_tracking,
     ethernet,
+    evpn,
     fhrp,
     filter_native,
     icmp,
+    irb,
     isis,
     l2_protection,
     local_access,
@@ -58,14 +60,21 @@ from . import (
     xr_gateway,
     xr_services,
 )
-from .bgp import PEER_ACTIVATION, family_header, network_prefix, session_options, vrf_family_header
+from .bgp import (
+    PEER_ACTIVATION,
+    family_header,
+    network_prefix,
+    session_options,
+    update_source,
+    vrf_family_header,
+)
 from .instances import declaration
 from .macsec import check_binding_interface, parse_binding, policy_header, policy_setting
 from .model import ROOT, ConfigError, ip, validate
 from .native import inspect
 from .policy import Policy
 from .route_map import RouteMaps
-from .switching import SWITCHES, allowed_vlans
+from .switching import SWITCHES, allowed_vlans, expand
 
 
 def number(value):
@@ -101,6 +110,7 @@ class Projection:
     eigrp_config: eigrp.Projection = field(default_factory=eigrp.Projection)
     isis_config: isis.Projection = field(init=False)
     ospf_processes: dict = field(default_factory=dict)
+    evpn_state: dict = field(default_factory=dict)
     vpn_instances: dict = field(default_factory=dict)
     instances: dict = field(default_factory=dict)
     instance_routing: dict = field(default_factory=dict)
@@ -475,6 +485,8 @@ class Projection:
             or self.vrf_families
         ):
             bgp = device.setdefault("routing", {}).setdefault("bgp", {"config": self.bgp})
+            if self.evpn_state:
+                bgp["evpn"] = evpn.data(self.platform, self.evpn_state)
             if self.vpn_instances:
                 bgp["vpn-instance"] = list(self.vpn_instances.values())
             if self.templates.rows:
@@ -659,6 +671,9 @@ class Projection:
                     raise ConfigError("Conflicting Layer 2 and routed XR interface sections")
             elif (m := re.fullmatch(r"vlan (\d+)", line)) and os in {"ios", "iosxe", "nxos", "eos"}:
                 self.vlan(m[1])
+            elif os == "eos" and (m := re.fullmatch(r"vlan ([0-9][0-9,-]+)", line)):
+                for vid in sorted(expand(m[1])):
+                    self.vlan(str(vid))
             elif not xr and line.startswith("ntp server "):
                 return self.ntp_cli(line[4:])
             elif m := re.fullmatch(r"router bgp (\d+)", line):
@@ -729,6 +744,8 @@ class Projection:
                 return True
             if xr and (bundle := xr_bundle.parse_minimum_active(interface_name, line)):
                 assign(cfg, "iosxr-bundle", bundle)
+                return True
+            if irb.consume(os, interface_name, line, cfg):
                 return True
             if tunnels.cli(os, interface_name, line, cfg):
                 return True
@@ -887,6 +904,10 @@ class Projection:
                 self.route(ip(m[1], "network", 4 if "ipv4" in af else 6), m[2])
                 return True
         if re.fullmatch(r"router bgp \d+", parent):
+            if evpn.consume(os, self.evpn_state, s):
+                if len(s.parents) == 1:
+                    self.open_family = s.parents
+                return True
             if vpn.consume_bgp(os, self.vpn_instances, s.parents, line):
                 return True
             if (
@@ -955,6 +976,8 @@ class Projection:
                             {"route-map-" + route_map[2]: route_map[1]},
                         )
                         return True
+                    if source := update_source(os, m[2]):
+                        return self.peer(m[1], source)
                     if controls := bgp_controls.parse_cli(os, m[2]):
                         bgp_controls.attach(self.peers.setdefault(ip(m[1]), {}), os, controls)
                         return True
@@ -967,6 +990,8 @@ class Projection:
                 and os in {"iosxr", "nxos"}
                 and (m := re.fullmatch(r"neighbor (\S+)(?: remote-as [0-9]+)?", s.parents[1]))
             ):
+                if source := update_source(os, line):
+                    return self.peer(m[1], source)
                 if a := re.fullmatch(r"remote-as (\d+)", line):
                     return self.peer(m[1], {"remote-as": number(a[1])})
                 if options := session_options(line):
@@ -1371,6 +1396,13 @@ def parse(platform, text):
             and len(stmt.fields) >= 4
             and stmt.fields[3] not in snooping_only
         ):
+            if (
+                len(stmt.fields) == 7
+                and stmt.fields[4:6] == ("member", "interface")
+                and stmt.fields[6].startswith("vxlan")
+                and extensions["vyos-vxlan"].consume(stmt)
+            ):
+                continue
             if not project.vyos(stmt):
                 raise ConfigError(f"Unsupported VyOS bridge line {stmt.index}")
             continue

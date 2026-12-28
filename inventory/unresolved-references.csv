@@ -66,6 +66,8 @@ iosxe,typed,static-vrf-2,static-route-vrf,1
 iosxe,typed,policy-out,bgp-route-map,1
 iosxe,typed,dhcp-relay-profile,dhcp-relay-vrf,1
 iosxe,typed,dhcp-relay-profile,interface-vrf,1
+iosxe,typed,evpn-source,bgp-source-interface,1
+iosxe,typed,evpn-policy,evpn-route-map,1
 iosxe,typed,pbr-binding-ipv4,pbr-route-map,1
 iosxe,typed,pbr-ipv4-direct,pbr-acl,1
 iosxe,typed,pbr-ipv4-tracked,pbr-acl,1
@@ -86,6 +88,8 @@ iosxe,research,iosxe-bgp-limit-vrf-warning-only,bgp-vrf,1
 iosxe,research,iosxe-bgp-peer-policy-template,bgp-template-route-map,1
 iosxe,research,iosxe-bgp-vrf,bgp-vrf,1
 iosxe,research,iosxe-bgp-vrf-prefix-limit-restart,bgp-vrf,1
+iosxe,research,iosxe-evpn-distributed-anycast-gateway,interface-vrf,1
+iosxe,research,iosxe-evpn-mpls,evpn-peer,1
 iosxe,research,iosxe-explicit-deny-sequence,route-map-prefix-list,1
 iosxe,research,iosxe-gre-tunnel,gre-source-interface,1
 iosxe,research,iosxe-igmp-snooping-address,snooping-vlan,1
@@ -115,6 +119,10 @@ iosxe,research,iosxe-v4-local-preference,route-map-prefix-list,1
 iosxe,research,iosxe-v6-add-community,route-map-prefix-list,1
 iosxe,research,iosxe-vrf-interface,interface-vrf,1
 iosxe,research,iosxe-vrf-static-route,static-route-vrf,1
+iosxe,research,iosxe-vxlan-nve,evpn-peer,1
+iosxe,research,iosxe-vxlan-nve,nve-source-interface,1
+iosxe,research,iosxe-vxlan-nve-ingress-vni-39001,nve-bgp-evpn,1
+iosxe,research,iosxe-vxlan-nve-ingress-vni-39001,nve-source-interface,1
 iosxe_sdwan,typed,aclbind-ipv4-in,interface-acl,1
 iosxe_sdwan,typed,aclbind-ipv4-out,interface-acl,1
 iosxe_sdwan,typed,aclbind-ipv6-in,interface-acl,1
@@ -185,6 +193,8 @@ nxos,typed,routemap-60,route-map-prefix-list,1
 nxos,typed,vrf,interface-vrf,1
 nxos,typed,dhcp-relay-profile,dhcp-relay-source-interface,1
 nxos,typed,dhcp-relay-profile,dhcp-relay-vrf,1
+nxos,typed,evpn-source,bgp-source-interface,1
+nxos,typed,evpn-policy,evpn-route-map,1
 nxos,typed,pbr-binding-ipv4,pbr-nxos-feature,1
 nxos,typed,pbr-binding-ipv4,pbr-route-map,1
 nxos,typed,pbr-ipv4-direct,pbr-acl,1
@@ -194,6 +204,7 @@ nxos,typed,pbr-ipv6-direct,pbr-acl,1
 nxos,research,nxos-bgp-policy-attachment,bgp-route-map,1
 nxos,research,nxos-bgp-template,bgp-template-source-interface,1
 nxos,research,nxos-dhcp-snooping-alternate,snooping-vlan,1
+nxos,research,nxos-evpn-anycast-gateway-feature-complete,interface-vrf,1
 nxos,research,nxos-explicit-deny-sequence,route-map-prefix-list,1
 nxos,research,nxos-igmp-snooping-vlan,snooping-vlan,1
 nxos,research,nxos-ldp-router-id,ldp-router-id-interface,1
@@ -217,6 +228,9 @@ nxos,research,nxos-rip-redistribution-filter,rip-route-map,1
 nxos,research,nxos-sflow-collector-interface,sflow-data-source,1
 nxos,research,nxos-v4-local-preference,route-map-prefix-list,1
 nxos,research,nxos-v6-add-community,route-map-prefix-list,1
+nxos,research,nxos-vxlan-nve,nve-bgp-evpn,1
+nxos,research,nxos-vxlan-nve,nve-source-interface,1
+nxos,research,nxos-vxlan-nve,nve-vlan-mapping,1
 nxos,hardware,nxos-n9k-vpc-domain-priority,vpc-feature,1
 iosxr,typed,aclbind-ipv4-in,interface-acl,1
 iosxr,typed,aclbind-ipv4-out,interface-acl,1
@@ -228,10 +242,16 @@ iosxr,typed,rpl-1-0,route-policy-prefix-set,1
 iosxr,typed,rpl-1-100,route-policy-prefix-set,1
 iosxr,typed,rpl-1-300,route-policy-prefix-set,1
 iosxr,typed,vrf,interface-vrf,1
+iosxr,typed,evpn-source,bgp-source-interface,1
+iosxr,typed,evpn-policy,evpn-route-policy,1
 iosxr,research,iosxr-aaa-method-list-radius-fallback,aaa-radius-servers,1
 iosxr,research,iosxr-bgp-add-paths-ebgp,bgp-add-path-policy,1
 iosxr,research,iosxr-bgp-ipv4-ibgp-reflector-client-policy,bgp-route-policy,1
 iosxr,research,iosxr-bgp-session-group-template,bgp-template-source-interface,1
+iosxr,research,iosxr-evpn-bgp-control-plane,bgp-source-interface,1
+iosxr,research,iosxr-evpn-bridge-domain-evi-complete-ac,evpn-bridge-evi,1
+iosxr,research,iosxr-evpn-esi-single-active,evpn-segment-bundle,1
+iosxr,research,iosxr-evpn-vxlan-vni-bridge-association,evpn-bridge-evi,1
 iosxr,research,iosxr-igmp-group-cap,multicast-interface,1
 iosxr,research,iosxr-igmp-static-group-membership,multicast-interface,1
 iosxr,research,iosxr-mgmt-vrf-interface,interface-vrf,1
@@ -283,8 +303,18 @@ eos,typed,vrf,interface-vrf,1
 eos,typed,policy-out,bgp-route-map,1
 eos,typed,dhcp-relay-profile,dhcp-relay-source-interface,1
 eos,typed,dhcp-relay-profile,dhcp-relay-vrf,1
+eos,typed,evpn-source,bgp-source-interface,1
+eos,typed,evpn-policy,evpn-route-map,1
+eos,typed,vxlan-vni-1,vxlan-source-interface,1
+eos,typed,vxlan-vni-1,vxlan-vlan,1
+eos,typed,vxlan-vni-10120,vxlan-source-interface,1
+eos,typed,vxlan-vni-10120,vxlan-vlan,1
+eos,typed,vxlan-vni-16777215,vxlan-source-interface,1
+eos,typed,vxlan-vni-16777215,vxlan-vlan,1
 eos,typed,rip-wan-partner,rip-vrf,1
 eos,typed,rip-wan-partner-b,rip-vrf,1
+eos,research,eos-bgp-evpn,evpn-vlan,1
+eos,research,eos-bgp-evpn,evpn-vlan-vni,1
 eos,research,eos-bgp-mpls-vrf,vpn-bgp-vrf,1
 eos,research,eos-bgp-peer-template,bgp-template-source-interface,1
 eos,research,eos-bgp-policy-attachment,bgp-neighbor-route-map,1
@@ -297,6 +327,9 @@ eos,research,eos-tracking-object-line-protocol,eos-track-interface,1
 eos,research,eos-v4-local-preference,route-map-prefix-list,1
 eos,research,eos-v6-add-community,route-map-prefix-list,1
 eos,research,eos-vrrp-tracked-object-decrement,eos-gateway-track,1
+eos,research,eos-vxlan-dci,vxlan-source-interface,1
+eos,research,eos-vxlan-dci,vxlan-vlan,1
+eos,research,eos-vxlan-vtep,vxlan-vlan,1
 sonic,typed,macsec-binding,interface-macsec-policy,1
 sonic,typed,vrf,interface-vrf,1
 sonic,typed,dhcp-relay-profile,dhcp-relay-interface,1
@@ -395,3 +428,4 @@ vyos,research,vyos-sflow-ingress-egress-drop-monitor,sflow-interface,1
 vyos,research,vyos-source-nat,nat-interface,1
 vyos,research,vyos-v4-local-preference,route-map-prefix-list,1
 vyos,research,vyos-v6-add-community,route-map-prefix-list,1
+vyos,research,vyos-vxlan-multicast-group,vxlan-source-interface,1

@@ -4,7 +4,9 @@ import json
 
 from . import (
     active_probes,
+    cisco_nve,
     console,
+    eos_vxlan,
     ethernet_oam,
     flow_export,
     mac_acl,
@@ -16,11 +18,14 @@ from . import (
     rip,
     sflow,
     sonic_access,
+    sonic_fabric,
     sonic_flex,
     sonic_mac,
     sonic_storm,
     vyos_bridge_filter,
     vyos_vpn,
+    vyos_vxlan,
+    xr_evpn,
     xr_mab,
     xr_mstp,
     xr_services,
@@ -29,6 +34,10 @@ from . import (
 from .model import ConfigError
 
 FEATURES = {
+    "cisco-nve": cisco_nve,
+    "eos-vxlan": eos_vxlan,
+    "vyos-vxlan": vyos_vxlan,
+    "sonic-fabric": sonic_fabric,
     "sonic-access": sonic_access,
     "sonic-mac": sonic_mac,
     "sonic-storm-control": sonic_storm,
@@ -48,6 +57,7 @@ FEATURES = {
     "multicast": multicast,
     "vyos-bridge-filter": vyos_bridge_filter,
     "vyos-vpn": vyos_vpn,
+    "xr-evpn": xr_evpn,
     "xr-mab": xr_mab,
     "xr-mstp": xr_mstp,
     "xr-services": xr_services,
@@ -75,7 +85,7 @@ def validate(device):
 
 # Definitions for these subtrees have to follow ACLs and precede the port
 # stanzas. VyOS emits a flat command set through render() as usual.
-EMBEDDED = ("ethernet-oam", "pbr-policy", "flow-export", "xr-mab")
+EMBEDDED = ("ethernet-oam", "pbr-policy", "flow-export", "xr-mab", "cisco-nve", "eos-vxlan")
 
 
 def embedded(profile, device):

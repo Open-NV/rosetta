@@ -142,7 +142,7 @@ def from_candidate(
             and {"name", "source-ip"} <= set(row)
         )
         vlan_vni = tuple(
-            VlanVniMap(row["tunnel"], row["map-name"], str(row["vlan"]), row["vni"])
+            VlanVniMap(row["tunnel"], row["map-name"], f"Vlan{row['vlan']}", row["vni"])
             for row in value.get("vlan-vni", [])
             if set(row) == {"tunnel", "map-name", "vlan", "vni"}
         )

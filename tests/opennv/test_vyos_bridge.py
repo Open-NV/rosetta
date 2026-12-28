@@ -33,7 +33,11 @@ def roundtrip(native):
 @pytest.mark.parametrize("case", sorted(CASES))
 def test_bridge_examples(case):
     model = roundtrip(CASES[case])
-    if case == "vyos-bridge-igmp-snooping":
+    if case == "vyos-vxlan-svd-evpn-vni":
+        assert model[ROOT]["vyos-vxlan"]["bridge"] == [{"name": "br110", "member": ["vxlan10"]}]
+        with pytest.raises(ConfigError):
+            translate("iosxe", model)
+    elif case == "vyos-bridge-igmp-snooping":
         assert model[ROOT]["multicast"]["snooping-bridge"][0]["snooping"]
     else:
         assert any("vyos-bridge" in row["config"] for row in model[ROOT]["interfaces"]["interface"])

@@ -1822,6 +1822,118 @@
     }
   },
   {
+    "id": "vxlan-external-10120",
+    "native": "set interfaces vxlan vxlan10 parameters external\nset interfaces vxlan vxlan10 source-address 192.0.2.20\nset interfaces vxlan vxlan10 vlan-to-vni 120 vni 10120\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-vxlan": {
+          "profile": "vyos",
+          "vxlan": [
+            {
+              "name": "vxlan10",
+              "external": true,
+              "source-address": "192.0.2.20",
+              "vlan-to-vni": [
+                {
+                  "vlan": 120,
+                  "vni": 10120
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "evpn-distinct-targets-10120",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp address-family l2vpn-evpn vni 10120 rd 192.0.2.20:120\nset protocols bgp address-family l2vpn-evpn vni 10120 route-target import 64512:10120\nset protocols bgp address-family l2vpn-evpn vni 10120 route-target export 64513:10120\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        },
+        "vyos-vxlan": {
+          "profile": "vyos",
+          "evpn": {
+            "vni": [
+              {
+                "id": 10120,
+                "rd": "192.0.2.20:120",
+                "route-target-import": [
+                  "64512:10120"
+                ],
+                "route-target-export": [
+                  "64513:10120"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "vxlan-external-10220",
+    "native": "set interfaces vxlan vxlan10 parameters external\nset interfaces vxlan vxlan10 source-address 192.0.2.20\nset interfaces vxlan vxlan10 vlan-to-vni 220 vni 10220\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-vxlan": {
+          "profile": "vyos",
+          "vxlan": [
+            {
+              "name": "vxlan10",
+              "external": true,
+              "source-address": "192.0.2.20",
+              "vlan-to-vni": [
+                {
+                  "vlan": 220,
+                  "vni": 10220
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "evpn-distinct-targets-10220",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp address-family l2vpn-evpn vni 10220 rd 192.0.2.20:220\nset protocols bgp address-family l2vpn-evpn vni 10220 route-target import 64512:10220\nset protocols bgp address-family l2vpn-evpn vni 10220 route-target export 64513:10220\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        },
+        "vyos-vxlan": {
+          "profile": "vyos",
+          "evpn": {
+            "vni": [
+              {
+                "id": 10220,
+                "rd": "192.0.2.20:220",
+                "route-target-import": [
+                  "64512:10220"
+                ],
+                "route-target-export": [
+                  "64513:10220"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "l3vpn-ipv4-symmetric",
     "native": "set vrf name OFFICE table 77\nset vrf name OFFICE protocols bgp address-family ipv4-unicast rd vpn export 192.0.2.10:77\nset vrf name OFFICE protocols bgp address-family ipv4-unicast import vpn\nset vrf name OFFICE protocols bgp address-family ipv4-unicast export vpn\nset vrf name OFFICE protocols bgp address-family ipv4-unicast label vpn export auto\nset vrf name OFFICE protocols bgp address-family ipv4-unicast route-target vpn import 64512:10\nset vrf name OFFICE protocols bgp address-family ipv4-unicast route-target vpn export 64512:10\n",
     "expected": {

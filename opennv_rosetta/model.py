@@ -195,6 +195,7 @@ def validate(candidate):
         dhcpv6,
         eigrp,
         fhrp,
+        irb,
         isis,
         local_access,
         nat44,
@@ -386,6 +387,7 @@ def validate(candidate):
     for row in device.get("interfaces", {}).get("interface", []):
         cfg = row["config"]
         validate_tags(cfg)
+        irb.validate(row["name"], cfg)
         urpf.validate(row["name"], cfg)
         port_security.validate(row["name"], cfg)
         storm_control.validate(row["name"], cfg)
@@ -758,6 +760,8 @@ def merge(candidate, running):
             raise ConfigError("Review replacement of NAT44 policy separately")
         if member == "nvgre" and old != new:
             raise ConfigError("Review NVGRE mapping changes separately")
+        if member == "irb-gateway" and old != new:
+            raise ConfigError("Review bridge MAC and VLAN changes separately")
         if member == "ip-tunnel" and old != new:
             raise ConfigError("Review replacement of tunnel endpoints separately")
         if member == "dhcpv6" and old != new:
@@ -817,6 +821,8 @@ def merge(candidate, running):
             raise ConfigError("Cannot merge different voice profiles")
         if member in {"peer-templates", "inherit-session", "inherit-policy"} and old != new:
             raise ConfigError("Review BGP inheritance changes separately")
+        if member in {"evpn", "update-source"} and old != new:
+            raise ConfigError("Review BGP EVPN and source changes separately")
         if member == "bgp":
             from .bgp_controls import native_profiles
 

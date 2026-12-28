@@ -1961,23 +1961,211 @@
     "syntax_sha256": "1d0b429abe43e698cea0b89afcfb6557bb84980fb4b1affd2600510047ef97e9",
     "typed": null
   },
+  "nxos-evpn-anycast-gateway-feature-complete": {
+    "native_sha256": "199b4b59e38c5a00495ea130ef60f4c6d1916941391f7b35438f6b8ee1021da0",
+    "statements": 8,
+    "syntax_sha256": "658437b402c1968475d0aecfd13036d518bb66f05132ad389826496c9381442a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-nve": {
+          "anycast-gateway-mac": "0200.0000.00aa",
+          "cisco-anycast-interface": [
+            "Vlan221"
+          ],
+          "cisco-vlan-vni": [
+            {
+              "vlan": 221,
+              "vni": 10221
+            }
+          ],
+          "feature": [
+            "vn-segment-vlan-based"
+          ],
+          "profile": "nxos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "Vlan221",
+                "vrf": "LAB"
+              },
+              "name": "Vlan221"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 221
+              },
+              "vlan-id": 221
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-evpn-bgp-af": {
     "native_sha256": "9f30a3ef61edb73c99baef2b41c82fc857c986fc3d156bb241bb74bacbe80c27",
     "statements": 3,
     "syntax_sha256": "cd299bd5b2f1a0fefa4920da965e602f1d95b6ce5abc1eaba2ed71490c0a1ffc",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "evpn": {
+              "global-family": true,
+              "profile": "nxos"
+            }
+          }
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "bgp"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-evpn-esi-multihoming": {
     "native_sha256": "7a282c73e21fd1ff47abe5b8763598fc0bb7b62c343e40655e469251d6e12c76",
     "statements": 5,
     "syntax_sha256": "57f1552bd15f49ca494c622cfd08e89e57e2dbd981499161f14f9c3d75f1149b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-nve": {
+          "cisco-esi-interface": [
+            {
+              "discriminator": 1,
+              "name": "port-channel10"
+            }
+          ],
+          "esi-system-mac": "0011.2233.4455",
+          "evpn-multihoming": [
+            null
+          ],
+          "profile": "nxos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "port-channel10"
+              },
+              "name": "port-channel10"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-evpn-esi-port-channel-11": {
+    "native_sha256": "cb94d9dfcc3f2aed07c2311b0dead6079d1ebe38c2adf66db8e5fecc32246fe5",
+    "statements": 5,
+    "syntax_sha256": "9a314ea3ff7dfc49de834a5c82d8c75ca9fc3937b4f8a05f1e02798f71196e2f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-nve": {
+          "cisco-esi-interface": [
+            {
+              "discriminator": 11,
+              "name": "port-channel11"
+            }
+          ],
+          "esi-system-mac": "0200.0000.00bb",
+          "evpn-multihoming": [
+            null
+          ],
+          "profile": "nxos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "port-channel11"
+              },
+              "name": "port-channel11"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-evpn-multisite-bgw": {
     "native_sha256": "f78f014a29e0007ae5d3da50438a27607d31ccf926ba08ce0a5d12ee7af71f7c",
     "statements": 4,
     "syntax_sha256": "c13081870cce82583e2ed91e9c970476984f2793399f2b53accebfa6765188e0",
     "typed": null
+  },
+  "nxos-evpn-rr-ibgp": {
+    "native_sha256": "2b8929b1364057d691a498288e3015432f203266bc8fa2d2589a89b0f4892581",
+    "statements": 10,
+    "syntax_sha256": "7687bc394d83b7afd181523dcaad48ec1517559bce944bcc322acb2c501a5053",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/32"
+                ],
+                "name": "Loopback0"
+              },
+              "name": "Loopback0"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "evpn": {
+              "evpn-peer": [
+                {
+                  "activate": true,
+                  "address": "192.0.2.2",
+                  "route-reflector-client": true,
+                  "send-community": "extended"
+                }
+              ],
+              "global-family": true,
+              "profile": "nxos"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64512,
+                  "update-source": {
+                    "interface": "Loopback0",
+                    "profile": "nxos"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "bgp"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-explicit-deny-sequence": {
     "native_sha256": "5311d42a35936b9f1b202e7ca65ed5ffd3a9fcc79354fbc76f9a2e02b6d5262b",
@@ -5973,7 +6161,40 @@
     "native_sha256": "f09dde88224d543571470e86a717783f01dddc1bbd77181674ac7510cd726239",
     "statements": 6,
     "syntax_sha256": "931d037076bb6ed76ea93e6ff8402e78ba905dcaf7cc3ab080505b21aa3dbb17",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-nve": {
+          "feature": [
+            "nv-overlay",
+            "vn-segment-vlan-based"
+          ],
+          "nve-interface": [
+            {
+              "host-reachability": "bgp",
+              "member-vni": [
+                {
+                  "replication": "ingress-bgp",
+                  "vni": 50120
+                }
+              ],
+              "name": "nve1",
+              "source-interface": "Loopback1"
+            }
+          ],
+          "profile": "nxos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "nve1"
+              },
+              "name": "nve1"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-wan-dot1q-subinterface-31": {
     "native_sha256": "68629c071f33caa04cd86f124c49f10ac96313e18eec7e322f1002da354eba44",

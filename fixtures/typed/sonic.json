@@ -1840,6 +1840,164 @@
     }
   },
   {
+    "id": "vxlan-uniform",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan120\": {\n      \"vlanid\": \"120\"\n    }\n  },\n  \"VXLAN_TUNNEL\": {\n    \"vtep1\": {\n      \"src_ip\": \"192.0.2.20\",\n      \"ttl_mode\": \"uniform\"\n    }\n  },\n  \"VXLAN_TUNNEL_MAP\": {\n    \"vtep1|map_10120_Vlan120\": {\n      \"vlan\": \"Vlan120\",\n      \"vni\": \"10120\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "vlan": [
+            {
+              "vlan-id": 120,
+              "config": {
+                "vlan-id": 120
+              }
+            }
+          ]
+        },
+        "overlays": {
+          "vxlan": {
+            "tunnel": [
+              {
+                "name": "vtep1",
+                "source-ip": "192.0.2.20",
+                "ttl-mode": "uniform"
+              }
+            ],
+            "vlan-vni": [
+              {
+                "tunnel": "vtep1",
+                "map-name": "map_10120_Vlan120",
+                "vlan": 120,
+                "vni": 10120
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "vxlan-pipe",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan120\": {\n      \"vlanid\": \"120\"\n    }\n  },\n  \"VXLAN_TUNNEL\": {\n    \"vtep1\": {\n      \"src_ip\": \"192.0.2.20\",\n      \"ttl_mode\": \"pipe\"\n    }\n  },\n  \"VXLAN_TUNNEL_MAP\": {\n    \"vtep1|map_10120_Vlan120\": {\n      \"vlan\": \"Vlan120\",\n      \"vni\": \"10120\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "vlan": [
+            {
+              "vlan-id": 120,
+              "config": {
+                "vlan-id": 120
+              }
+            }
+          ]
+        },
+        "overlays": {
+          "vxlan": {
+            "tunnel": [
+              {
+                "name": "vtep1",
+                "source-ip": "192.0.2.20",
+                "ttl-mode": "pipe"
+              }
+            ],
+            "vlan-vni": [
+              {
+                "tunnel": "vtep1",
+                "map-name": "map_10120_Vlan120",
+                "vlan": 120,
+                "vni": 10120
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "evpn-nvo",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan120\": {\n      \"vlanid\": \"120\"\n    }\n  },\n  \"VXLAN_EVPN_NVO\": {\n    \"nvo1\": {\n      \"source_vtep\": \"vtep1\"\n    }\n  },\n  \"VXLAN_TUNNEL\": {\n    \"vtep1\": {\n      \"src_ip\": \"192.0.2.20\"\n    }\n  },\n  \"VXLAN_TUNNEL_MAP\": {\n    \"vtep1|map_10120_Vlan120\": {\n      \"vlan\": \"Vlan120\",\n      \"vni\": \"10120\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "vlan": [
+            {
+              "vlan-id": 120,
+              "config": {
+                "vlan-id": 120
+              }
+            }
+          ]
+        },
+        "overlays": {
+          "vxlan": {
+            "tunnel": [
+              {
+                "name": "vtep1",
+                "source-ip": "192.0.2.20"
+              }
+            ],
+            "vlan-vni": [
+              {
+                "tunnel": "vtep1",
+                "map-name": "map_10120_Vlan120",
+                "vlan": 120,
+                "vni": 10120
+              }
+            ],
+            "nvo": [
+              {
+                "name": "nvo1",
+                "source-vtep": "vtep1"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "evpn-ipv6",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan120\": {\n      \"vlanid\": \"120\"\n    }\n  },\n  \"VXLAN_EVPN_NVO\": {\n    \"nvo1\": {\n      \"source_vtep\": \"vtep1\"\n    }\n  },\n  \"VXLAN_TUNNEL\": {\n    \"vtep1\": {\n      \"src_ip\": \"2001:db8::20\"\n    }\n  },\n  \"VXLAN_TUNNEL_MAP\": {\n    \"vtep1|map_10120_Vlan120\": {\n      \"vlan\": \"Vlan120\",\n      \"vni\": \"10120\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "vlan": [
+            {
+              "vlan-id": 120,
+              "config": {
+                "vlan-id": 120
+              }
+            }
+          ]
+        },
+        "overlays": {
+          "vxlan": {
+            "tunnel": [
+              {
+                "name": "vtep1",
+                "source-ip": "2001:db8::20"
+              }
+            ],
+            "vlan-vni": [
+              {
+                "tunnel": "vtep1",
+                "map-name": "map_10120_Vlan120",
+                "vlan": 120,
+                "vni": 10120
+              }
+            ],
+            "nvo": [
+              {
+                "name": "nvo1",
+                "source-vtep": "vtep1"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "sflow-rx-0",
     "native": "{\n  \"SFLOW\": {\n    \"global\": {\n      \"admin_state\": \"up\",\n      \"polling_interval\": \"0\",\n      \"sample_direction\": \"rx\"\n    }\n  }\n}\n",
     "expected": {

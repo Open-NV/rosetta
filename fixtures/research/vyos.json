@@ -1489,5 +1489,47 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/policy/route.html",
     "assumption": "Use a documented table selector. Confirm route installation, ingress attachment and a matching lookup on the running image.",
     "native": "set policy route6 LAB rule 10 source address 2001:db8:100::/64\nset policy route6 LAB rule 10 set table main\nset policy route6 LAB interface eth1"
+  },
+  {
+    "id": "vyos-vxlan-svd-evpn-vni",
+    "feature": "vxlan",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/vxlan.html",
+    "assumption": "VyOS rolling command reference. Uses a single VXLAN device with an RFC 5737 source address, external control-plane mode, one VLAN-to-VNI mapping, and bridge membership. Verify kernel VXLAN support, underlay reachability, bridge/VLAN design, and peer VNI agreement before deployment. No traffic behavior is asserted.",
+    "native": "set interfaces vxlan vxlan10 parameters external\nset interfaces vxlan vxlan10 source-address 192.0.2.10\nset interfaces vxlan vxlan10 vlan-to-vni 110 vni 10110\nset interfaces bridge br110 member interface vxlan10\n"
+  },
+  {
+    "id": "vyos-vxlan-unicast-dual-stack-address",
+    "feature": "vxlan",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/vxlan.html",
+    "assumption": "VyOS rolling VXLAN reference documents VNI, remote VTEP, source address, address assignment, MTU, and UDP port. Synthetic documentation-prefix endpoints only. Verify underlay route, peer configuration, and MTU compatibility. This is an interface configuration example, not proof of forwarding.",
+    "native": "set interfaces vxlan vxlan20 vni 10220\nset interfaces vxlan vxlan20 source-address 192.0.2.20\nset interfaces vxlan vxlan20 remote 198.51.100.20\nset interfaces vxlan vxlan20 address 203.0.113.20/24\nset interfaces vxlan vxlan20 port 4789\nset interfaces vxlan vxlan20 mtu 1450\n"
+  },
+  {
+    "id": "vyos-vxlan-multicast-group",
+    "feature": "vxlan",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/vxlan.html",
+    "assumption": "VyOS rolling VXLAN reference documents multicast group and source-interface configuration. 239.0.0.220 is synthetic. Verify multicast routing and group membership in the underlay and matching VNI/port on peers. This fixture does not configure PIM or claim overlay reachability.",
+    "native": "set interfaces vxlan vxlan22 vni 10222\nset interfaces vxlan vxlan22 source-interface eth0\nset interfaces vxlan vxlan22 group 239.0.0.220\n"
+  },
+  {
+    "id": "vyos-evpn-vni-route-targets",
+    "feature": "evpn",
+    "source": "https://docs.vyos.io/en/rolling/configexamples/autotest/L3VPN_EVPN/L3VPN_EVPN.html",
+    "assumption": "The official rolling L3VPN/EVPN example documents the L2VPN-EVPN address family and BGP system ASN. Per-VNI RD and import/export route-target leaf paths are included in the pinned rolling CLI model and require target-release validation. System ASN remains a generic BGP command, not part of this projection. Verify allocation, peer AF activation, and matching VXLAN VNI. No BGP session or route exchange is asserted.",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp address-family l2vpn-evpn vni 10110 rd 192.0.2.10:10110\nset protocols bgp address-family l2vpn-evpn vni 10110 route-target import 64512:10110\nset protocols bgp address-family l2vpn-evpn vni 10110 route-target export 64512:10110\n"
+  },
+  {
+    "id": "vyos-evpn-head-end-replication",
+    "feature": "evpn",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "VyOS rolling BGP L2VPN-EVPN configuration. Enables advertisement of configured VNIs and head-end replication controls. The system ASN is included as a generic BGP command and remains outside this projection. Verify the installed VyOS/FRR release supports the selected EVPN behavior, and configure compatible VTEPs and underlay. The fixture does not establish peers.",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp address-family l2vpn-evpn advertise-all-vni\nset protocols bgp address-family l2vpn-evpn flooding head-end-replication\n"
+  },
+  {
+    "id": "vyos-evpn-ethernet-uplink",
+    "feature": "evpn-multihoming",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "Two Ethernet uplinks marked for EVPN multihoming. Validate uplink tracking, downstream isolation and restoration on a paired topology.",
+    "native": "set interfaces ethernet eth1 evpn uplink\nset interfaces ethernet eth2 evpn uplink\n"
   }
 ]

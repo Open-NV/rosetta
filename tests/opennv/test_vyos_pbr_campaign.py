@@ -227,9 +227,9 @@ def test_runner_mode_is_literal_and_uses_one_isolated_port():
     shell = (LAB / "run-container.sh").read_text(encoding="utf-8")
     expect = RUNNER.read_text(encoding="utf-8")
     assert '"pbr"' in container
-    assert "|access|pbr)" in shell
+    assert "|access|pbr|fabric)" in shell
     assert "    pbr)" in run and "lab/vyos/pbr/validate.py" in run
-    assert "igp multicast discovery wan links access pbr" in expect
+    assert "igp multicast discovery wan links access pbr fabric" in expect
     assert 'set readback_start "ROSETTA_[string toupper $phase]_READBACK_START"' in expect
 
 

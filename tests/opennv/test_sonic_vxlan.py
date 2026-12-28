@@ -247,7 +247,7 @@ def test_unrelated_sonic_vlan_native_does_not_create_empty_overlay():
 @pytest.mark.parametrize("use_map", [False, True])
 @pytest.mark.parametrize("use_nvo", [False, True])
 def test_shared_sonic_renderer_does_not_create_unrequested_tables(vrf, use_map, use_nvo):
-    db = json.loads(native_config())
+    db = json.loads(native_config(vlan="Vlan100"))
     if not use_map:
         del db["VXLAN_TUNNEL_MAP"], db["VLAN"]
     if not use_nvo:
@@ -259,3 +259,10 @@ def test_shared_sonic_renderer_does_not_create_unrequested_tables(vrf, use_map, 
     assert json.loads(translate("sonic", candidate)) == db
     with pytest.raises(ConfigError):
         translate("eos", candidate)
+
+
+@pytest.mark.parametrize("vlan", ["100", "Vlan100"])
+def test_candidate_normalizes_vlan_reference_to_sonic_yang(vlan):
+    native = native_config(vlan=vlan)
+    output = json.loads(translate("sonic", parse_candidate("sonic", native)))
+    assert output == json.loads(native_config(vlan="Vlan100"))

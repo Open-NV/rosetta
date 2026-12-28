@@ -1412,5 +1412,33 @@
     "source": "https://www.arista.com/en/um-eos/eos-bgpmpls-l3-vpn",
     "assumption": "Only an import is present in this fragment. Absence here does not prove an isolated VRF. Synthetic IPV6 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
     "native": "vrf instance PARTNER\nrouter bgp 64512\n vrf PARTNER\n  rd 64512:22\n  route-target import vpn-ipv6 64512:120"
+  },
+  {
+    "id": "eos-vxlan-static-her",
+    "feature": "vxlan",
+    "source": "https://www.arista.com/en/um-eos/eos-vxlan-configuration",
+    "assumption": "EOS 4.37 VXLAN static head-end replication example. Uses one mapped VLAN and a per-VLAN static IPv4 VTEP list; the remote VTEPs, underlay reachability, VLAN creation, and platform support are external prerequisites. This is not EVPN-learned flood state.",
+    "native": "interface Loopback0\n ip address 192.0.2.20/32\nvlan 120\ninterface Vxlan1\n vxlan source-interface Loopback0\n vxlan udp-port 4789\n vxlan vlan 120 vni 10120\n vxlan vlan 120 flood vtep 192.0.2.21 192.0.2.22\n"
+  },
+  {
+    "id": "eos-evpn-mac-vrf-varp",
+    "feature": "evpn",
+    "source": "https://www.arista.com/en/um-eos/eos-sample-configurations",
+    "assumption": "EOS 4.36/4.37 documented EVPN VXLAN MAC-VRF and VARP forms. The sample includes one VLAN-to-VNI mapping, one MAC-VRF RD/RT with learned MAC advertisement, and one local virtual gateway. VLAN, loopback, peer EVPN address family and neighbor configuration are separate prerequisites.",
+    "native": "interface Loopback0\n ip address 192.0.2.20/32\nip virtual-router mac-address 001c.7300.0001\nvlan 120\ninterface Vlan120\n ip address 192.0.2.2/24\n ip virtual-router address 192.0.2.1\ninterface Vxlan1\n vxlan source-interface Loopback0\n vxlan vlan 120 vni 10120\nrouter bgp 64512\n vlan 120\n  rd 192.0.2.20:120\n  route-target both 64512:10120\n  redistribute learned\n"
+  },
+  {
+    "id": "eos-evpn-esi-single-active",
+    "feature": "evpn-multihoming",
+    "source": "https://www.arista.com/en/um-eos/eos-vxlan-configuration",
+    "assumption": "EOS 4.37 documented Ethernet-segment configuration on an Ethernet or Port-Channel interface. Uses explicit ESI and ES-import RT with single-active redundancy. The other PE must use the same Ethernet segment values and the target must support EVPN VXLAN multihoming.",
+    "native": "interface Port-Channel10\n evpn ethernet-segment\n  identifier 00aa:bbbb:cccc:dddd:eeee\n  route-target import 12:23:34:45:56:67\n  redundancy single-active\n"
+  },
+  {
+    "id": "eos-evpn-two-peers",
+    "feature": "evpn",
+    "source": "https://www.arista.com/en/um-eos/eos-configuring-evpn",
+    "assumption": "Two explicit peers in one EVPN family. The local cEOS campaign exercises one of these neighbors only. No routes are exchanged in this fixture.",
+    "native": "router bgp 64512\n neighbor 192.0.2.21 remote-as 64513\n neighbor 192.0.2.22 remote-as 64514\n address-family evpn\n  neighbor 192.0.2.21 activate\n  neighbor 192.0.2.22 activate\n"
   }
 ]

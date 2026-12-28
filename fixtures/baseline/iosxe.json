@@ -1875,19 +1875,265 @@
     "native_sha256": "b535ea136504575f908e3bc165532dea9069ce38113b389cdd485a912856bacd",
     "statements": 5,
     "syntax_sha256": "8c2288025211502c396b9a08882c517b5a5bb1bdcda5ab2dca4e9edc5d9052cc",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-nve": {
+          "cisco-no-ip-interface": [
+            {
+              "name": "Port-channel100",
+              "no-ip-address": [
+                null
+              ]
+            }
+          ],
+          "iosxe-ethernet-segment": [
+            {
+              "id": 1,
+              "interface": "Port-channel100",
+              "redundancy": "all-active",
+              "system-mac": "0200.0000.0001"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Port-channel100"
+              },
+              "name": "Port-channel100"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-evpn-bdi-dual-stack": {
+    "native_sha256": "54189e2e02cb267e670d89ce3e68f487697c204bb9ed16abad58712d18fcefdf",
+    "statements": 11,
+    "syntax_sha256": "152a762b67c1ab7d2e72020f22202f3b10d4b10e0a2d8142626bd4148da706aa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24",
+                  "2001:db8:121::1/64"
+                ],
+                "irb-gateway": {
+                  "mac-address": "0200.0000.0121",
+                  "profile": "iosxe",
+                  "vlan": 121
+                },
+                "name": "BDI121",
+                "vrf": "RED"
+              },
+              "name": "BDI121"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4",
+                  "ipv6"
+                ],
+                "name": "RED"
+              },
+              "name": "RED"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-evpn-distributed-anycast-gateway": {
     "native_sha256": "a732041654a9ee7e9cccf11dfe5cf4db6ae9f56c95693118c8a68c856dd08ee7",
     "statements": 5,
     "syntax_sha256": "ffff7112ce6ede8c3041815078b0448632361d8b2627e77586677be21004e8a6",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "irb-gateway": {
+                  "mac-address": "0200.0000.0100",
+                  "profile": "iosxe",
+                  "vlan": 100
+                },
+                "name": "BDI100",
+                "vrf": "LAB-RED"
+              },
+              "name": "BDI100"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-evpn-esi-all-active-port-channel-101": {
+    "native_sha256": "56cbdc65525cb6e160c7d594a42c4f5b6b22b81504a0cd6304a73b41b73151de",
+    "statements": 5,
+    "syntax_sha256": "189a71c9de28343b8ae50173a9b3158b0c75896c74b0e999762de3f377ac8102",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-nve": {
+          "cisco-no-ip-interface": [
+            {
+              "name": "Port-channel101",
+              "no-ip-address": [
+                null
+              ]
+            }
+          ],
+          "iosxe-ethernet-segment": [
+            {
+              "id": 2,
+              "interface": "Port-channel101",
+              "redundancy": "all-active",
+              "system-mac": "0200.0000.0101"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Port-channel101"
+              },
+              "name": "Port-channel101"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-evpn-esi-single-active": {
+    "native_sha256": "4c4c0169d037c463e3968b0c43fe51e979026a45bfc21141eac9701ba6f3f2e7",
+    "statements": 5,
+    "syntax_sha256": "e28d022036e92705845190f1a60964b0006fb15a47017a1fb81130898f68d3cb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-nve": {
+          "cisco-no-ip-interface": [
+            {
+              "name": "Port-channel202",
+              "no-ip-address": [
+                null
+              ]
+            }
+          ],
+          "iosxe-ethernet-segment": [
+            {
+              "id": 20,
+              "interface": "Port-channel202",
+              "redundancy": "single-active",
+              "system-mac": "0200.0000.0202"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Port-channel202"
+              },
+              "name": "Port-channel202"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-evpn-ibgp-source": {
+    "native_sha256": "aa65f6493f5b59436ca2eb19f2346850dfbfca21b5bec82f37c56a9728f9403d",
+    "statements": 9,
+    "syntax_sha256": "7f12437fd3994964776547ff885d8251c5dbd1c8e50efc1a5d71c6dd6d75d4e9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/32"
+                ],
+                "name": "Loopback0"
+              },
+              "name": "Loopback0"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "evpn": {
+              "evpn-peer": [
+                {
+                  "activate": true,
+                  "address": "192.0.2.2",
+                  "send-community": "both"
+                }
+              ],
+              "global-family": true,
+              "profile": "iosxe"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64512,
+                  "update-source": {
+                    "interface": "Loopback0",
+                    "profile": "iosxe"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxe-evpn-mpls": {
     "native_sha256": "84a55bb43a8f33f7c428c41c9b5b1f69c2e3a291157d3c8d1eedcbdb5e6bc025",
     "statements": 4,
     "syntax_sha256": "71d3bcb60708c5200938054094684a42f18fbd1ecef63b2bc7c9f9429cffae0f",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "evpn": {
+              "evpn-peer": [
+                {
+                  "activate": true,
+                  "address": "192.0.2.2",
+                  "send-community": "extended"
+                }
+              ],
+              "global-family": true,
+              "profile": "iosxe"
+            }
+          }
+        }
+      }
+    }
   },
   "iosxe-explicit-deny-sequence": {
     "native_sha256": "5311d42a35936b9f1b202e7ca65ed5ffd3a9fcc79354fbc76f9a2e02b6d5262b",
@@ -6116,6 +6362,93 @@
     "native_sha256": "4f8989e4d50bcb9e5c799501db69988958b6a14af7d47e8b482e72036316c480",
     "statements": 8,
     "syntax_sha256": "d0921ee541bd94f1928119a1b59a8e2b43b8646020884f501ac966122863bf23",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-nve": {
+          "nve-interface": [
+            {
+              "host-reachability": "bgp",
+              "member-vni": [
+                {
+                  "replication": "ingress",
+                  "vni": 10120
+                }
+              ],
+              "name": "nve1",
+              "no-ip-address": [
+                null
+              ],
+              "source-interface": "Loopback0"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "nve1"
+              },
+              "name": "nve1"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "evpn": {
+              "evpn-peer": [
+                {
+                  "activate": true,
+                  "address": "192.0.2.2"
+                }
+              ],
+              "global-family": true,
+              "profile": "iosxe"
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-vxlan-nve-ingress-vni-39001": {
+    "native_sha256": "a0e307a04b4ac108a5c9c8aaf902ed508d05e127092fb0950eeb8c17c0f4997c",
+    "statements": 5,
+    "syntax_sha256": "ace0ebbf47601dd13aa5c240d7d1f62ddbbb72fd6d920cbf6c64e05b581af465",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-nve": {
+          "nve-interface": [
+            {
+              "host-reachability": "bgp",
+              "member-vni": [
+                {
+                  "replication": "ingress",
+                  "vni": 39001
+                }
+              ],
+              "name": "nve1",
+              "no-ip-address": [
+                null
+              ],
+              "source-interface": "Loopback1"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "nve1"
+              },
+              "name": "nve1"
+            }
+          ]
+        }
+      }
+    }
   }
 }

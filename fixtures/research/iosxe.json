@@ -1685,5 +1685,40 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/xe-17/mp-l3-vpns-xe-17-book/mpls-vpn-vrf-cli-for-ipv4-and-ipv6-vpns.html",
     "assumption": "Only an import is present in this fragment. Absence here does not prove an isolated VRF. Synthetic IPV6 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
     "native": "vrf definition PARTNER\n rd 64512:22\n address-family ipv6\n  route-target import 64512:120\n exit-address-family"
+  },
+  {
+    "id": "iosxe-evpn-ibgp-source",
+    "feature": "evpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/mpls/b-mpls/m-evpn-over-mpls.html",
+    "assumption": "Autonomous IOS XE 17.x. This is the EVPN exchange portion of an IRB deployment. Verify peer reachability, advertised routes and MPLS forwarding independently.",
+    "native": "interface Loopback0\n ip address 192.0.2.1 255.255.255.255\nrouter bgp 64512\n neighbor 192.0.2.2 remote-as 64512\n neighbor 192.0.2.2 update-source Loopback0\n address-family l2vpn evpn\n  neighbor 192.0.2.2 activate\n  neighbor 192.0.2.2 send-community both\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-vxlan-nve-ingress-vni-39001",
+    "feature": "vxlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/application-services/application-services/evpn-vxlan-layer-2.html",
+    "assumption": "IOS XE router NVE Layer 2 VNI using BGP host reachability and ingress replication. Configure the loopback and BGP EVPN address family separately. Confirm platform and release support for NVE and the selected VNI.",
+    "native": "interface nve 1\n no ip address\n host-reachability protocol bgp\n source-interface Loopback1\n member vni 39001 ingress-replication\n"
+  },
+  {
+    "id": "iosxe-evpn-esi-all-active-port-channel-101",
+    "feature": "evpn-multihoming",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l2_vpns/configuration/xe-16-12/mp-l2-vpns-xe-16-12-book/evpn-multihoming.pdf",
+    "assumption": "IOS XE EVPN ESI type 3 with all-active redundancy on a Layer 2 port-channel. Use the same ESI on its peer VTEP. The VTEP, bridge-domain or EVI, VLAN, and BGP EVPN setup are separate prerequisites; supported router families and releases vary.",
+    "native": "interface Port-channel101\n no ip address\n evpn ethernet-segment 2\n  identifier type 3 system-mac 0200.0000.0101\n  redundancy all-active\n"
+  },
+  {
+    "id": "iosxe-evpn-bdi-dual-stack",
+    "feature": "anycast-gateway",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/mpls/b-mpls/m-evpn-over-mpls.html",
+    "assumption": "Autonomous IOS XE 17.x EVPN IRB. Dual-stack BDI in a named VRF. Check bridge domain membership, label exchange, host reachability and peer MAC consistency independently.",
+    "native": "vrf definition RED\n address-family ipv4\n exit-address-family\n address-family ipv6\n exit-address-family\ninterface BDI121\n mac-address 0200.0000.0121\n vrf forwarding RED\n ip address 198.51.100.1 255.255.255.0\n ipv6 address 2001:db8:121::1/64\n encapsulation dot1Q 121\n"
+  },
+  {
+    "id": "iosxe-evpn-esi-single-active",
+    "feature": "evpn-multihoming",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/mpls/b-mpls/m-ce-evpn-multihoming.html",
+    "assumption": "IOS XE 17.x type 3 segment under Ethernet aggregate. Single-active service requires release and hardware confirmation with two PEs. This case checks configuration only.",
+    "native": "interface Port-channel202\n no ip address\n evpn ethernet-segment 20\n  identifier type 3 system-mac 0200.0000.0202\n  redundancy single-active\n"
   }
 ]

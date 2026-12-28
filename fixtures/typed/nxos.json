@@ -2951,6 +2951,188 @@
     }
   },
   {
+    "id": "evpn-activate",
+    "native": "router bgp 64512\n address-family l2vpn evpn\n neighbor 192.0.2.2\n  remote-as 64512\n  address-family l2vpn evpn\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ],
+            "evpn": {
+              "profile": "nxos",
+              "global-family": true,
+              "evpn-peer": [
+                {
+                  "address": "192.0.2.2",
+                  "activate": true
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "evpn-source",
+    "native": "router bgp 64512\n address-family l2vpn evpn\n neighbor 192.0.2.2\n  remote-as 64512\n  update-source Loopback0\n  address-family l2vpn evpn\n   send-community both\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64512,
+                  "update-source": {
+                    "profile": "nxos",
+                    "interface": "Loopback0"
+                  }
+                }
+              }
+            ],
+            "evpn": {
+              "profile": "nxos",
+              "global-family": true,
+              "evpn-peer": [
+                {
+                  "address": "192.0.2.2",
+                  "activate": true,
+                  "send-community": "both"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "evpn-policy",
+    "native": "router bgp 64512\n address-family l2vpn evpn\n neighbor 192.0.2.2\n  remote-as 64512\n  address-family l2vpn evpn\n   route-map EVPN-IN in\n   route-map EVPN-OUT out\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ],
+            "evpn": {
+              "profile": "nxos",
+              "global-family": true,
+              "evpn-peer": [
+                {
+                  "address": "192.0.2.2",
+                  "activate": true,
+                  "route-map-in": "EVPN-IN",
+                  "route-map-out": "EVPN-OUT"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "evpn-ipv6-peer",
+    "native": "router bgp 64512\n address-family l2vpn evpn\n neighbor 2001:db8::2\n  remote-as 64512\n  address-family l2vpn evpn\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8::2",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ],
+            "evpn": {
+              "profile": "nxos",
+              "global-family": true,
+              "evpn-peer": [
+                {
+                  "address": "2001:db8::2",
+                  "activate": true
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "evpn-two-peers",
+    "native": "router bgp 64512\n address-family l2vpn evpn\n neighbor 192.0.2.2\n  remote-as 64512\n  address-family l2vpn evpn\n neighbor 192.0.2.3\n  remote-as 64512\n  address-family l2vpn evpn\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64512
+                }
+              },
+              {
+                "address": "192.0.2.3",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ],
+            "evpn": {
+              "profile": "nxos",
+              "global-family": true,
+              "evpn-peer": [
+                {
+                  "address": "192.0.2.2",
+                  "activate": true
+                },
+                {
+                  "address": "192.0.2.3",
+                  "activate": true
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "l3vpn-ipv4-symmetric",
     "native": "feature mpls l3vpn\nvrf context OFFICE\n rd 192.0.2.10:77\n address-family ipv4 unicast\n  route-target both 64512:10\n",
     "expected": {

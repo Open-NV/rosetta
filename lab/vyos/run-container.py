@@ -36,6 +36,7 @@ def main() -> int:
         "failover",
         "access",
         "pbr",
+        "fabric",
     } or len(sys.argv) not in {5, 6}:
         raise SystemExit("Unsupported VyOS lab phase")
     guest_probe = phase if phase in {"macsec", "nat44", "gre", "failover"} else None
@@ -55,6 +56,7 @@ def main() -> int:
             "bond",
             "access",
             "pbr",
+            "fabric",
         }
         else None
     )
@@ -100,18 +102,24 @@ def main() -> int:
             probe = Path(__file__).parent / guest_probe / "probe.py"
             shutil.copyfile(probe, scratch_dir / "probe.py")
         if config_phase:
-            candidate = (
-                Path(__file__).parent / "bond/candidate.set"
-                if config_phase == "bond"
-                else Path(__file__).parent / "access/candidate.set"
-                if config_phase == "access"
-                else Path(__file__).parent / "pbr/candidate.set"
-                if config_phase == "pbr"
-                else Path(__file__).resolve().parents[2]
-                / "fixtures/captures/vyos"
-                / config_phase
-                / "candidate.set"
-            )
+            if config_phase == "bond":
+                candidate = Path(__file__).parent / "bond/candidate.set"
+            elif config_phase == "access":
+                candidate = Path(__file__).parent / "access/candidate.set"
+            elif config_phase == "pbr":
+                candidate = Path(__file__).parent / "pbr/candidate.set"
+            elif config_phase == "fabric":
+                candidate = (
+                    Path(__file__).resolve().parents[2]
+                    / "fixtures/captures/vyos/fabric/candidate.set"
+                )
+            else:
+                candidate = (
+                    Path(__file__).resolve().parents[2]
+                    / "fixtures/captures/vyos"
+                    / config_phase
+                    / "candidate.set"
+                )
             scratch_file = scratch_dir / f"{config_phase}.set"
             shutil.copyfile(candidate, scratch_file)
             scratch_file.chmod(0o600)
