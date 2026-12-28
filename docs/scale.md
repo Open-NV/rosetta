@@ -12,8 +12,8 @@ repeat the case option, for example
 | Controller-managed IOS XE | IPv4 host routes scoped to service VRF 25 |
 | NX-OS, IOS XR | Nested BGP neighbor address families with distinct export policy references |
 | EOS | IPv6 prefix-list submode with ordered host matches and IPv4 RIP network selectors |
-| SONiC | CONFIG_DB static host routes and OSPFv2 network rows with composite keys |
-| VyOS | IPv6 host routes with a documentation next hop |
+| SONiC | CONFIG_DB static host routes, OSPFv2 networks with composite keys and fine-grained ECMP members |
+| VyOS | IPv6 host routes, IPv4 VRF routes, numbered input firewall rules and distinct NAT64 translation pools |
 
 Each case checks the typed row count. It compares every rendered statement
 with the generated input in order, ignoring standalone CLI separators.
@@ -31,7 +31,7 @@ measurements on the intended equipment.
 
 The generator also injects one unsupported last statement or field in each full-size document. It reports success only when the strict parser rejects that change. The negative check is excluded from the positive timing measurements.
 
-A run with 5,000 entries per document processes 80,000 entries across 16 independent documents. The RIP cases exercise parsing and order preservation. Their synthetic interface counts and externally named filters do not imply hardware capacity or a complete partner deployment.
+A run with 5,000 entries per document processes 100,000 entries across 20 independent documents. The ECMP member and translation pool counts stress parser behavior only. These examples do not predict available buckets or the kernel translation capacity. The RIP cases exercise parsing and order preservation. Their synthetic interface counts and externally named filters do not imply hardware capacity or a complete partner deployment.
 
 ## Fleet comparisons
 

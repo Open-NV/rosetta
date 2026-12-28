@@ -1,0 +1,12 @@
+set system host-name rosetta-vyos-filter
+set interfaces ethernet eth0 address 192.0.2.1/24
+set firewall ipv4 input filter default-action drop
+set firewall ipv4 input filter rule 10 action accept
+set firewall ipv4 input filter rule 10 state established
+set firewall ipv4 input filter rule 20 action accept
+set firewall ipv4 input filter rule 20 protocol icmp
+set firewall ipv4 input filter rule 20 source address 192.0.2.0/24
+set firewall ipv4 input filter rule 20 limit rate 10/second
+set firewall ipv4 forward filter rule 120 action accept
+set firewall ipv4 forward filter rule 120 source address 192.0.2.0/24
+set firewall ipv4 forward filter rule 120 set dscp 46

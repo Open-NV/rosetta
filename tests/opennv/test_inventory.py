@@ -33,8 +33,25 @@ def test_research_regression(platform, case):
         "sonic-net.github.io",
         "netbergtw.com",
         "developer.cisco.com",
+        "anta.arista.com",
+        "www.findbugzero.com",
     }
     assert not source.username and not source.password
+    if source.hostname == "anta.arista.com":
+        assert platform == "eos" and case["id"] == "eos-management-vrf-http-api"
+        assert case["source"] == "https://anta.arista.com/v1.11.0/getting-started/"
+    if source.hostname == "www.findbugzero.com":
+        # The mirrored defect describes a failure. It is no basis for a typed cEdge command.
+        assert (
+            platform == "iosxe_sdwan"
+            and case["id"] == "iosxe-sdwan-urpf-cli-addon-defect-reproducer"
+        )
+        assert (
+            case["source"]
+            == "https://www.findbugzero.com/operational-defect-database/vendors/cisco/defects/CSCwj48608"
+        )
+        assert "CSCwj48608" in case["assumption"] and "native fragment" in case["assumption"]
+        assert BASELINE[platform][case["id"]]["typed"] is None
     if source.hostname == "netbergtw.com":
         assert platform == "sonic" and case["id"].startswith("sonic-netberg-mac-acl-")
         assert source.path == "/top-support/netberg-sonic/access-control-lists-acls/"

@@ -31,6 +31,7 @@ from . import (
     l2_protection,
     local_access,
     mac_acl,
+    managed_switching,
     management,
     nat44,
     neighbor_discovery,
@@ -141,6 +142,7 @@ def _cli(
     )
     lines.extend(globals_)
     lines.extend(management.lines(os, system))
+    lines.extend(managed_switching.global_lines(system))
     mac_ports = {entry["interface"] for entry in (mac_filters or {}).get("mac-binding", [])}
     sample_ports = (
         {entry["name"] for entry in (sampling or {}).get("interface", [])}
@@ -219,7 +221,7 @@ def _cli(
         if xr:
             lines.append("!")
     for row in vlans:
-        if os not in {"ios", "iosxe", "nxos", "eos"}:
+        if os not in SWITCHES | {managed_switching.PROFILE}:
             raise ConfigError("VLAN database unavailable on this target profile")
         lines.append(f"vlan {row['vlan-id']}")
         lines.extend(" " + cmd for cmd in embedded_vlans.pop(row["vlan-id"], ()))
@@ -301,7 +303,9 @@ def _cli(
             lines.append(" switchport mode " + cfg["mode"])
         if "access-vlan" in cfg:
             lines.append(f" switchport access vlan {cfg['access-vlan']}")
-        if {"trunk-allowed", "native-vlan", "edge-port"}.intersection(cfg) and os not in SWITCHES:
+        if {"trunk-allowed", "native-vlan", "edge-port"}.intersection(
+            cfg
+        ) and os not in SWITCHES | {managed_switching.PROFILE}:
             raise ConfigError("No switchport mapping for this target")
         if "native-vlan" in cfg:
             lines.append(f" switchport trunk native vlan {cfg['native-vlan']}")
@@ -334,8 +338,9 @@ def _cli(
             lines.append(
                 " spanning-tree port type edge" if os == "nxos" else " spanning-tree portfast"
             )
+        lines.extend(managed_switching.interface_lines(cfg))
         if group := cfg.get("channel-group"):
-            if not xr and os not in SWITCHES:
+            if not xr and os not in SWITCHES | {managed_switching.PROFILE}:
                 raise ConfigError("No link aggregation mapping for this target")
             keyword = "bundle id" if xr else "channel-group"
             lines.append(f" {keyword} {group['id']} mode {group['mode']}")
@@ -544,6 +549,13 @@ def _vyos(system, interfaces, vlans, routing):
     lines.extend(ospf.settings("vyos", routing.get("ospfv2-process", [])))
     lines.extend(isis.settings("vyos", routing.get("isis-process", [])))
     lines.extend(ospfv3.settings("vyos", routing.get("ospfv3-process", [])))
+    for route in routing.get("vrf-static-route", []):
+        if route["next-hop"] == "Null0":
+            raise ConfigError("VyOS VRF routes require a literal next hop")
+        kind = "route6" if ":" in route["prefix"] else "route"
+        lines.append(
+            f"set vrf name {route['vrf']} protocols static {kind} {route['prefix']} next-hop {route['next-hop']}"
+        )
     for route in routing.get("static-route", []):
         kind = "route6" if ":" in route["prefix"] else "route"
         hop = route["next-hop"]
@@ -806,6 +818,7 @@ def translate(platform, candidate):
     if "icmp" in args[0] and args[0]["icmp"]["profile"] != platform:
         raise ConfigError("ICMP controls require their original platform")
     ethernet.require_profile(platform, args[0], args[1])
+    managed_switching.require_profile(platform, args[0], args[1], args[2])
     if platform != "iosxr" and any(
         {"xr-efp", "xr-l2transport"} & row["config"].keys() for row in args[1]
     ):

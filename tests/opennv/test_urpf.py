@@ -181,3 +181,19 @@ def test_packaged_schema_limits_urpf_to_interface_config():
     del setting["profile"]
     with pytest.raises(ConfigError):
         validate(model)
+
+
+def test_managed_defect_reproduction_is_inspectable_but_cannot_render():
+    from opennv_rosetta import inspect
+
+    cases = json.loads((FIXTURES / "iosxe_sdwan.json").read_text())
+    case = next(row for row in cases if row["id"] == "iosxe-sdwan-urpf-cli-addon-defect-reproducer")
+    assert "CSCwj48608" in case["source"]
+    statements = inspect("iosxe_sdwan", case["native"]).statements
+    assert len(statements) == 2
+    assert statements[1].parents == ("interface GigabitEthernet0/0/1",)
+    assert statements[1].command == "ip verify unicast source reachable-via any allow-default"
+    with pytest.raises(ConfigError, match="outside the typed profile"):
+        parse("iosxe_sdwan", case["native"])
+    with pytest.raises(ConfigError):
+        translate("iosxe_sdwan", parse("iosxe", case["native"]))

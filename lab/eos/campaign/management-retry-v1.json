@@ -1,0 +1,174 @@
+{
+  "case_set_id": "eos-management-retry-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "MGMT-LAB",
+    "CAMPAIGN-ACL4",
+    "protocol https port 8443",
+    "connection limit 20",
+    "CAMPAIGN-MGMT"
+  ],
+  "cases": [
+    {
+      "id": "management-sources",
+      "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+      "assumption": "This IPv4 filter uses only documentation space. No session is initiated.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip access-list CAMPAIGN-ACL4",
+          "mode": "acl4"
+        },
+        {
+          "command": "10 permit ip 198.51.100.0/24 any",
+          "mode": "acl4"
+        }
+      ],
+      "expected": [
+        "ip access-list CAMPAIGN-ACL4",
+        "   10 permit ip 198.51.100.0/24 any"
+      ]
+    },
+    {
+      "id": "management-ssh-acl",
+      "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+      "assumption": "Check the named filter under management SSH. No authentication or traffic test.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "management ssh",
+          "mode": "management-ssh"
+        },
+        {
+          "command": "ip access-group CAMPAIGN-ACL4 in",
+          "mode": "management-ssh"
+        }
+      ],
+      "expected": [
+        "management ssh",
+        "   ip access-group CAMPAIGN-ACL4 in"
+      ]
+    },
+    {
+      "id": "management-ssh-total",
+      "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+      "assumption": "Use the separate Arista AVD v6.1.0 SSH command. Check only the specific limit under management ssh.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "management ssh",
+          "mode": "management-ssh"
+        },
+        {
+          "command": "connection limit 20",
+          "mode": "management-ssh"
+        }
+      ],
+      "expected": [
+        "management ssh",
+        "   connection limit 20"
+      ]
+    },
+    {
+      "id": "management-ssh-per-host",
+      "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+      "assumption": "Use the separate Arista AVD v6.1.0 SSH command. Check only the specific limit under management ssh.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "management ssh",
+          "mode": "management-ssh"
+        },
+        {
+          "command": "connection per-host 4",
+          "mode": "management-ssh"
+        }
+      ],
+      "expected": [
+        "management ssh",
+        "   connection per-host 4"
+      ]
+    },
+    {
+      "id": "management-vrf",
+      "source": "https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=2325",
+      "assumption": "A management VRF without attached interfaces isolates the following API configuration.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "vrf instance MGMT-LAB",
+          "mode": "vrf"
+        }
+      ],
+      "expected": [
+        "vrf instance MGMT-LAB"
+      ]
+    },
+    {
+      "id": "management-https",
+      "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+      "assumption": "Set a non-default port to distinguish the configured HTTPS listener from the default. The container has no host uplink.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "management api http-commands",
+          "mode": "mgmt-api"
+        },
+        {
+          "command": "protocol https port 8443",
+          "mode": "mgmt-api"
+        }
+      ],
+      "expected": [
+        "management api http-commands",
+        "   protocol https port 8443"
+      ]
+    },
+    {
+      "id": "management-https-vrf",
+      "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+      "assumption": "Attach only a synthetic isolated VRF. The check never connects to the service.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "management api http-commands",
+          "mode": "mgmt-api"
+        },
+        {
+          "command": "vrf MGMT-LAB",
+          "mode": "mgmt-api-vrf"
+        },
+        {
+          "command": "no shutdown",
+          "mode": "mgmt-api-vrf"
+        }
+      ],
+      "expected": [
+        "management api http-commands",
+        "   vrf MGMT-LAB",
+        "      no shutdown"
+      ]
+    }
+  ]
+}

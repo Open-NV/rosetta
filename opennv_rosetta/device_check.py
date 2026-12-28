@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 
-from . import sonic_paths, vyos_paths
+from . import sonic_management, sonic_paths, vyos_firewall_base, vyos_management, vyos_paths
 from .model import PLATFORMS, ROOT, ConfigError
 from .native import decode_json, inspect
 from .parsers import parse
@@ -61,6 +61,10 @@ def _check(profile, text, implicit_vrfs):
     device = candidate[ROOT]
     port_configs = [row["config"] for row in device.get("interfaces", {}).get("interface", [])]
     system = device.get("system", {}).get("config", {})
+    if profile == "iosxe_sdwan" and (
+        "managed-switching" in system or any("managed-switching" in cfg for cfg in port_configs)
+    ):
+        issues.add("sdwan-lan-switching-manager-preview-and-topology-review-required")
     if "private-vlan" in device:
         issues.add("private-vlan-isolation-and-trunk-review-required")
     if apis := device.get("management-apis"):
@@ -95,6 +99,22 @@ def _check(profile, text, implicit_vrfs):
         or "evpn" in device.get("routing", {}).get("bgp", {})
     ):
         issues.add("fabric-underlay-and-forwarding-review-required")
+    if switching := device.get("sonic-switching"):
+        if "port" in switching or "global" in switching:
+            issues.add("sonic-stp-topology-and-mode-review-required")
+        if switching.get("mclag-domain") or switching.get("mclag-member"):
+            issues.add("sonic-mclag-peer-and-dual-active-review-required")
+    if profile == "sonic" and "fdb-sync-mode" in device.get("sonic-switching", {}):
+        issues.add("sonic-fdb-sync-transport-review-required")
+    if any("sonic-ra" in cfg for cfg in port_configs):
+        issues.add("sonic-vlan-router-advertisement-review-required")
+    if "sonic-fg-ecmp" in device:
+        issues.add("sonic-fg-ecmp-platform-capability-review-required")
+        if any(
+            row.get("legacy-missing-max-next-hops")
+            for row in device["sonic-fg-ecmp"].get("group", [])
+        ):
+            issues.add("sonic-fg-ecmp-pinned-yang-max-next-hops-required")
     if profile == "vyos" and any("vyos-macsec" in cfg for cfg in port_configs):
         disabled = {cfg["name"] for cfg in port_configs if cfg.get("enabled") is False}
         for cfg in port_configs:
@@ -123,6 +143,19 @@ def _check(profile, text, implicit_vrfs):
         issues.add("trustsec-tag-and-enforcement-review-required")
     if "snmp-notifications" in device:
         issues.add("snmp-notification-delivery-review-required")
+    if nat := device.get("vyos-nat"):
+        if "nat64" in nat:
+            issues.add("vyos-nat64-prefix-routing-and-kernel-port-review-required")
+        if "cgnat" in nat:
+            issues.add("vyos-cgnat-subscriber-allocation-and-logging-review-required")
+        if "nat44" in device:
+            issues.add("vyos-nat-policy-interaction-review-required")
+    if mgmt := device.get("vyos-management"):
+        issues.update(vyos_management.issues(mgmt, device))
+    if firewall := device.get("vyos-firewall-base"):
+        issues.update(vyos_firewall_base.issues(firewall))
+    if services := device.get("sonic-management"):
+        issues.update(sonic_management.issues(services))
     if chassis := device.get("sonic-chassis"):
         if "module" in chassis:
             issues.add("chassis-power-and-redundancy-review-required")
@@ -152,8 +185,15 @@ def _check(profile, text, implicit_vrfs):
         issues.add("tls-trust-anchor-and-peer-validation-review-required")
         if any(row.get("revocation-check") == "none" for row in trust.get("trustpoint", [])):
             issues.add("certificate-revocation-disabled")
-        if trust.get("http-commands", {}).get("enabled") is True:
-            issues.add("management-api-exposure-review-required")
+        if http_api := trust.get("http-commands"):
+            if (
+                http_api.get("enabled") is True
+                or http_api.get("https-enabled") is True
+                or any(row.get("enabled") is True for row in http_api.get("vrf", []))
+            ):
+                issues.add("management-api-exposure-review-required")
+            if http_api.get("vrf"):
+                issues.add("eos-http-api-vrf-and-service-acl-review-required")
         if trust.get("nxapi", {}).get("certificate") == "sudi":
             issues.add("nxapi-sudi-certificate-replacement-review-required")
     if "sdwan-l2vpn" in device:
@@ -326,6 +366,10 @@ def _check(profile, text, implicit_vrfs):
         issues.add("ios-netconf-access-review-required")
     if "console" in device:
         issues.add("console-access-review-required")
+        if any(
+            any(key.startswith("ssh-") for key in row) for row in device["console"].get("line", [])
+        ):
+            issues.add("eos-ssh-access-and-session-review-required")
     aaa = device.get("aaa-servers", {})
     if aaa.get("enabled") or aaa.get("method-list"):
         # The profile cannot establish console recovery or live AAA policy.

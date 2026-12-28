@@ -80,6 +80,24 @@ def check_references(
         device.get("sonic-storm-control", {}).get("storm-limit", []), start=1
     ):
         ref("sonic-storm-port", index, limit["interface"] in interface_names)
+    for index, port in enumerate(device.get("sonic-switching", {}).get("port", []), start=1):
+        ref("sonic-stp-port", index, port["interface"] in interface_names)
+    switching = device.get("sonic-switching", {})
+    mclag_domains = {row["domain-id"] for row in switching.get("mclag-domain", [])}
+    for index, domain in enumerate(switching.get("mclag-domain", []), start=1):
+        ref("sonic-mclag-peer-link", index, domain["peer-link"] in interface_names)
+    for index, member in enumerate(switching.get("mclag-member", []), start=1):
+        ref("sonic-mclag-domain", index, member["domain-id"] in mclag_domains)
+        ref("sonic-mclag-portchannel", index, member["interface"] in interface_names)
+    fg = device.get("sonic-fg-ecmp", {})
+    for index, member in enumerate(fg.get("next-hop-member", []), start=1):
+        ref(
+            "sonic-fg-ecmp-link", index, not member.get("link") or member["link"] in interface_names
+        )
+    vlan_ids = {row["vlan-id"] for row in device.get("vlans", {}).get("vlan", [])}
+    for index, interface in enumerate(interfaces, start=1):
+        if "sonic-ra" in interface["config"] and interface["name"].startswith("Vlan"):
+            ref("sonic-ra-vlan", index, int(interface["name"][4:]) in vlan_ids)
     for index, group in enumerate(device.get("xr-storm", {}).get("bridge-group", []), start=1):
         for domain in group["bridge-domain"]:
             for attachment in domain["attachment-circuit"]:
@@ -512,6 +530,16 @@ def check_references(
     for index, row in enumerate(routing.get("vrf-static-route", []), start=1):
         ref("static-route-vrf", index, row["vrf"] in vrfs)
 
+    http_api = device.get("trust-profiles", {}).get("http-commands", {})
+    for index, row in enumerate(http_api.get("vrf", []), 1):
+        ref("eos-http-api-vrf", index, row["name"] in vrfs | {"default"})
+        for family in ("ipv4", "ipv6"):
+            if name := row.get(family + "-access-list"):
+                ref(
+                    "eos-http-api-" + family + "-acl",
+                    index,
+                    ("eos", family, name) in acl_definitions,
+                )
     if "nxapi" in device.get("trust-profiles", {}):
         ref("nxapi-feature", 1, "nxapi" in nxos_features)
     for index, _ in enumerate(device.get("trust-profiles", {}).get("remote-syslog", []), 1):
@@ -624,6 +652,10 @@ def check_references(
                 index,
                 (console["profile"], "ipv4", row["access-class"]) in acl_definitions,
             )
+
+        for family in ("ipv4", "ipv6"):
+            if name := row.get("ssh-" + family + "-access-list"):
+                ref("eos-ssh-" + family + "-acl", index, ("eos", family, name) in acl_definitions)
 
     if mc := device.get("multi-chassis"):
         if mc["profile"] == "nxos":

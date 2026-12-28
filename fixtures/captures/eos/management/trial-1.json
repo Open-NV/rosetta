@@ -1,0 +1,280 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-management-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "management-sources",
+      "expected_readback": [
+        "ip access-list CAMPAIGN-ACL4",
+        "   10 permit ip 198.51.100.0/24 any"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip access-list CAMPAIGN-ACL4",
+          "mode": "acl4",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "10 permit ip 198.51.100.0/24 any",
+          "mode": "acl4",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ip access-list CAMPAIGN-ACL4",
+        "   10 permit ip 198.51.100.0/24 any"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "management-ssh-acl",
+      "expected_readback": [
+        "management ssh",
+        "   ip access-group CAMPAIGN-ACL4 in"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "management ssh",
+          "mode": "management-ssh",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ip access-group CAMPAIGN-ACL4 in",
+          "mode": "management-ssh",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "management ssh",
+        "   ip access-group CAMPAIGN-ACL4 in"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "management-ssh-limits",
+      "expected_readback": [
+        "management ssh",
+        "   connection limit 20 per-host 4"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "management ssh",
+          "mode": "management-ssh",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "connection limit 20 per-host 4",
+          "mode": "management-ssh",
+          "status": "cli_rejected",
+          "attempts": 1,
+          "cli_reason": "invalid_input"
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [
+        "management ssh"
+      ],
+      "missing": [
+        "   connection limit 20 per-host 4"
+      ],
+      "failed_command_index": 2,
+      "failed_command": "connection limit 20 per-host 4",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    },
+    {
+      "id": "management-vrf",
+      "expected_readback": [
+        "vrf instance MGMT-LAB"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "vrf instance MGMT-LAB",
+          "mode": "vrf",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "vrf instance MGMT-LAB"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "management-https",
+      "expected_readback": [
+        "management api http-commands",
+        "   protocol https port 8443"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "management api http-commands",
+          "mode": "mgmt-api",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "protocol https port 8443",
+          "mode": "mgmt-api",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "management api http-commands",
+        "   protocol https port 8443"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "management-https-vrf",
+      "expected_readback": [
+        "management api http-commands",
+        "   vrf MGMT-LAB",
+        "      no shutdown"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "management api http-commands",
+          "mode": "mgmt-api",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "vrf MGMT-LAB",
+          "mode": "mgmt-api-vrf",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "no shutdown",
+          "mode": "mgmt-api-vrf",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "management api http-commands",
+        "   vrf MGMT-LAB",
+        "      no shutdown"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-28T07:37:08.681172+00:00"
+}

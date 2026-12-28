@@ -22,8 +22,34 @@ PROFILES = {
     "sonic-routes": "sonic",
     "sonic-ospf": "sonic",
     "vyos-ipv6-routes": "vyos",
+    "vyos-vrf-routes": "vyos",
+    "vyos-input-rules": "vyos",
+    "vyos-nat64-pools": "vyos",
+    "sonic-fg-members": "sonic",
 }
 CASES = {
+    "vyos-vrf-routes": (
+        "set vrf name MGMT table 1001",
+        "set vrf name MGMT protocols static route {addr}/32 next-hop 192.0.2.2",
+        ("routing", "vrf-static-route"),
+    ),
+    "vyos-input-rules": (
+        "",
+        "set firewall ipv4 input filter rule {index} source address {addr}/32\n"
+        "set firewall ipv4 input filter rule {index} action drop",
+        ("vyos-firewall-base", "base-chain", 0, "base-rule"),
+    ),
+    "vyos-nat64-pools": (
+        "set nat64 source rule 10 source prefix 64:ff9b::/96",
+        "set nat64 source rule 10 translation pool {index} address {addr}\n"
+        "set nat64 source rule 10 translation pool {index} port 8192-16383",
+        ("vyos-nat", "nat64", "nat64-rule", 0, "nat64-pool"),
+    ),
+    "sonic-fg-members": (
+        "",
+        "",
+        ("sonic-fg-ecmp", "next-hop-member"),
+    ),
     "eos-rip-networks": (
         "router rip",
         "   network {addr}/32",
@@ -101,6 +127,16 @@ def generate(kind, size):
     header, template, _ = CASES[kind]
     lines = [header] if header else []
     base = int(IPv4Address("10.0.0.0"))
+    if kind == "sonic-fg-members":
+        return json.dumps(
+            {
+                "FG_NHG": {"LAB": {"bucket_size": "128", "match_mode": "nexthop-based"}},
+                "FG_NHG_MEMBER": {
+                    str(IPv4Address(base + i)): {"FG_NHG": "LAB", "bank": str(i % 2)}
+                    for i in range(size)
+                },
+            }
+        )
     if kind == "sonic-ospf":
         return json.dumps(
             {

@@ -125,3 +125,28 @@ The [DNS forwarding probe](dns_probe/) exercises an isolated responder,
 a permitted source before and after an out-of-prefix request, and exact
 committed settings under a temporary Ethernet bridge. See the
 [trial archive](../../fixtures/captures/vyos/dns-probe/trial-1/).
+
+## Management VRF and IPv6 neighbor discovery readback
+
+Run `./lab/vyos/run.sh mgmt` for a single fixed candidate on the signed `2026.12.24-0014-rolling` live ISO. It assigns the isolated `eth0` interface to a management VRF, gives it RFC 5737 and RFC 3849 addresses, configures one IPv4 and one IPv6 VRF static route, binds SSH to the VRF and one local IPv4 address, and configures IPv6 DAD plus router advertisements for the documentation `/64`. The advertised router lifetime is zero, so the candidate does not ask hosts to install this interface as their default router. System IPv4 and IPv6 forwarding are disabled.
+
+The preflight checks every command against the pinned VyOS path catalog and requires a typed configuration round trip. The guest runner uses the existing one-vCPU signed live ISO, one isolated QEMU hub with no host uplink, private temporary files and exact phase markers. Sanitization requires all 17 statements from the fixed candidate, rejects any additional scoped management, SSH, RA, interface or forwarding statement, and exports only the allowlisted readback and image provenance. No SSH connection, gateway reachability, RA packet, neighbor state, forwarding behavior or VRF binding of the RA daemon is asserted.
+
+The syntax references are the [VyOS VRF guide](https://docs.vyos.io/en/rolling/configuration/vrf/), [static route guide](https://docs.vyos.io/en/rolling/configuration/protocols/static.html), [SSH guide](https://docs.vyos.io/en/rolling/configuration/service/ssh.html), [Ethernet guide](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html), and [router advertisement guide](https://docs.vyos.io/en/rolling/configuration/service/router-advert.html).
+
+[Management trial 1](../../fixtures/captures/vyos/mgmt/provenance.json) confirmed all 17 statements after commit. The [sanitized projection](../../fixtures/captures/vyos/mgmt/running-readback.set) retains observed quoting in candidate order. Both inputs parse to the same model. See [management routing and discovery](../../docs/vyos-management.md) for the modeled constraints.
+
+
+[Trial 2](../../fixtures/captures/vyos/mgmt/trial-2/provenance.json) repeated the candidate in a fresh guest. The first trial compared the selected interface and VRF only. The repeat expanded rejection to any extra Ethernet interface, VRF or static route. After eight seconds it checked the exact IPv4 and IPv6 prefixes in kernel table 1001 and the main table. Each prefix had one expected next hop on eth0 in table 1001 and no exact entry in the main table. Both global forwarding settings were zero. One IPv4 TCP socket listened on the configured address and port 22. The checks store booleans only. A mismatch remains false in the evidence and a malformed or missing response fails capture.
+
+## Ethernet edge controls
+
+Run each named phase separately. Wait for its process to finish and confirm the owned lab container was removed before starting another. Each uses the signed live image with a single isolated Ethernet interface. The launcher checks the pinned paths and typed round trip before boot. The sanitizer compares all candidate statements, rejects extra scoped Ethernet, NAT and firewall lines, and records only the approved projection in candidate order. An unchanged boot MAC is excluded from the export. Replaying the tests needs no ISO.
+
+| Command | Observations | Open checks |
+|---|---|---|
+| `./lab/vyos/run.sh nat64` | [7 statements](../../fixtures/captures/vyos/nat64/running-readback.set) including the translation prefix, pool, ports and protocols | DNS64, actual translation, ICMP errors, fragmentation, exhaustion, return traffic |
+| `./lab/vyos/run.sh cgnat` | [9 statements](../../fixtures/captures/vyos/cgnat/running-readback.set) including the subscriber limit and logging | Allocation boundaries, port reuse, log delivery, subscriber isolation, failover |
+| `./lab/vyos/run.sh filter` | [12 statements](../../fixtures/captures/vyos/filter/running-readback.set) including the input policy, connection state, source-based ICMP rate and numeric DSCP | Live input traffic, established sessions, implicit burst, transit classification, forwarding and packet marking |
+
+The [NAT64 and CGNAT model](../../docs/vyos-nat64-cgnat.md) explains the address, port and capacity checks. The [regression suite](../../tests/opennv/test_vyos_edge_controls.py) includes malformed captures and deliberate changes to the translation settings. The guest is disposable. No settings are installed on the host or persisted across reboot.

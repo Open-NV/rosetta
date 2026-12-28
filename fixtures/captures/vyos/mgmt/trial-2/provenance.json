@@ -1,0 +1,45 @@
+{
+  "guest_version": "VyOS 2026.12.24-0014-rolling",
+  "phase": "mgmt",
+  "prerequisites": [
+    "eth0"
+  ],
+  "iso_filename": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_url": "https://github.com/vyos/vyos-nightly-build/releases/download/2026.12.24-0014-rolling/vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "minisign_verified": true,
+  "capture_time_utc": "2026-12-28T07:51:52.196361+00:00",
+  "guest_type": "VyOS rolling live ISO under qemu-system-x86_64 TCG",
+  "guest_resources": {
+    "vcpus": 1,
+    "memory_mib": 2048
+  },
+  "container_limits": {
+    "memory_gib": 3,
+    "cpus": 1,
+    "network": "none"
+  },
+  "qemu_network": "internal hub only; no host uplink",
+  "persistence": "Live ISO only; configuration was not installed or saved across reboot",
+  "commit_readback_confirmed": true,
+  "readback_command": "show configuration commands",
+  "readback_statement_count": 17,
+  "raw_transcript_removed_after_sanitization": true,
+  "readback_scope": "management VRF, local SSH listener, dual-stack static route settings and IPv6 router-advertisement configuration",
+  "host_network_used": false,
+  "traffic_generated": false,
+  "ssh_connectivity_asserted": false,
+  "kernel_checks": {
+    "ipv4_table_1001_next_hop_matched": true,
+    "ipv4_exact_prefix_absent_from_main": true,
+    "ipv6_table_1001_next_hop_matched": true,
+    "ipv6_exact_prefix_absent_from_main": true,
+    "ipv4_global_forwarding_disabled": true,
+    "ipv6_global_forwarding_disabled": true,
+    "single_ipv4_listener_on_configured_address": true
+  },
+  "route_reachability_asserted": false,
+  "neighbor_discovery_packet_behavior_asserted": false,
+  "router_advertisement_vrf_binding_asserted": false,
+  "forwarding_asserted": false
+}

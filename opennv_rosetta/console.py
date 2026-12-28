@@ -10,6 +10,7 @@ from .model import ConfigError
 PROFILES = {"ios", "iosxe", "nxos", "iosxr", "eos", "vyos", "sonic"}
 _UINT = re.compile(r"(?:0|[1-9][0-9]{0,4})\Z")
 _NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:/-]{0,63}\Z")
+_SSH_LIMITS = {"ssh-connection-limit": 100, "ssh-per-host-limit": 20}
 
 
 def _fail():
@@ -117,6 +118,24 @@ class Projection:
             if not 1 <= limit <= 32 or name != "vty":
                 _fail()
             values = {"session-limit": limit}
+        elif (
+            self.platform == "eos"
+            and name == "management-ssh"
+            and (match := re.fullmatch(r"connection (limit|per-host) ([0-9]{1,3})", line))
+        ):
+            key = "ssh-connection-limit" if match[1] == "limit" else "ssh-per-host-limit"
+            values = {key: _int(int(match[2]), 1, _SSH_LIMITS[key])}
+        elif (
+            self.platform == "eos"
+            and name == "management-ssh"
+            and (
+                match := re.fullmatch(
+                    r"(ip|ipv6) access-group ([A-Za-z0-9][A-Za-z0-9_.-]{0,63}) in", line
+                )
+            )
+        ):
+            key = "ssh-ipv4-access-list" if match[1] == "ip" else "ssh-ipv6-access-list"
+            values = {key: match[2]}
         elif self.platform in {"ios", "iosxe"} and line == "transport input ssh":
             if not name.startswith("vty:"):
                 _fail()
@@ -268,6 +287,10 @@ def validate(data):
             "access-class",
             "access-class-direction",
             "session-limit",
+            "ssh-connection-limit",
+            "ssh-per-host-limit",
+            "ssh-ipv4-access-list",
+            "ssh-ipv6-access-list",
             "speed",
         }:
             _fail()
@@ -320,6 +343,19 @@ def validate(data):
             if profile != "nxos" or name != "vty":
                 _fail()
             _int(row["session-limit"], 1, 32)
+        for key in _SSH_LIMITS:
+            if key in row:
+                if profile != "eos" or name != "management-ssh":
+                    _fail()
+                _int(row[key], 1, _SSH_LIMITS[key])
+        for key in ("ssh-ipv4-access-list", "ssh-ipv6-access-list"):
+            if key in row and (
+                profile != "eos"
+                or name != "management-ssh"
+                or not isinstance(row[key], str)
+                or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}", row[key])
+            ):
+                _fail()
         if "speed" in row:
             if (
                 profile != "vyos"
@@ -439,6 +475,12 @@ def render(platform, data):
             lines.append(f" idle-timeout {row['idle-timeout-minutes']}")
         if "session-limit" in row:
             lines.append(f" session-limit {row['session-limit']}")
+        for key, keyword in (("ssh-connection-limit", "limit"), ("ssh-per-host-limit", "per-host")):
+            if key in row:
+                lines.append(f" connection {keyword} {row[key]}")
+        for key, keyword in (("ssh-ipv4-access-list", "ip"), ("ssh-ipv6-access-list", "ipv6")):
+            if key in row:
+                lines.append(f" {keyword} access-group {row[key]} in")
         if "transport-input" in row:
             lines.append(" transport input ssh")
         if "access-class" in row:

@@ -8,12 +8,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 |---|---:|---:|---:|---:|---:|
 | ios | [179](../fixtures/typed/ios.json) | [221](../fixtures/research/ios.json) | 179 | 0 | 133 |
 | iosxe | [192](../fixtures/typed/iosxe.json) | [256](../fixtures/research/iosxe.json) | 194 | 0 | 142 |
-| iosxe_sdwan | [200](../fixtures/typed/iosxe_sdwan.json) | [150](../fixtures/research/iosxe_sdwan.json) | 127 | 0 | 75 |
+| iosxe_sdwan | [200](../fixtures/typed/iosxe_sdwan.json) | [151](../fixtures/research/iosxe_sdwan.json) | 130 | 0 | 76 |
 | nxos | [172](../fixtures/typed/nxos.json) | [249](../fixtures/research/nxos.json) | 196 | 0 | 135 |
 | iosxr | [135](../fixtures/typed/iosxr.json) | [229](../fixtures/research/iosxr.json) | 136 | 30 | 125 |
-| eos | [160](../fixtures/typed/eos.json) | [220](../fixtures/research/eos.json) | 169 | 0 | 140 |
-| sonic | [119](../fixtures/typed/sonic.json) | [267](../fixtures/research/sonic.json) | 229 | 0 | 111 |
-| vyos | [147](../fixtures/typed/vyos.json) | [228](../fixtures/research/vyos.json) | 166 | 0 | 137 |
+| eos | [160](../fixtures/typed/eos.json) | [220](../fixtures/research/eos.json) | 173 | 0 | 140 |
+| sonic | [119](../fixtures/typed/sonic.json) | [285](../fixtures/research/sonic.json) | 262 | 0 | 129 |
+| vyos | [147](../fixtures/typed/vyos.json) | [228](../fixtures/research/vyos.json) | 181 | 0 | 137 |
 
 ## ios
 
@@ -528,7 +528,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-system-dns | sdwan-system-services | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/cli-templates-for-cisco-ios-xe-catalyst-sd-wan-devices.html) |
 | iosxe-sdwan-transport-tunnel-interface | sdwan-transport | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html) |
 | iosxe-sdwan-sdwan-allow-service | sdwan-transport | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html) |
-| iosxe-sdwan-vrf-interface-svi | sdwan-service-interface | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/segmentation/ios-xe-17/segmentation-book-xe/segmentation.html) |
+| iosxe-sdwan-vrf-interface-svi | sdwan-service-interface | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/segmentation/ios-xe-17/segmentation-book-xe/segmentation.html) |
 | iosxe-sdwan-service-bgp-network | sdwan-routing-bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/border-gateway-protocol/configure-bgp.html) |
 | iosxe-sdwan-service-bgp-redistribute-omp | sdwan-routing-bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/border-gateway-protocol/configure-bgp.html) |
 | iosxe-sdwan-route-policy-prefix-filter | sdwan-routing-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide.pdf#page=73) |
@@ -580,7 +580,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-pki-anchor | tls-and-trust | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-crypto-commands.html#GUID-0447E1FC-0851-4A3F-A727-8CAEEFB84A62__GUID-F0D2B53E-88E1-44F5-9BFC-BBB88534F4AD) |
 | iosxe-sdwan-ike-policy | ipsec-and-ike | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-crypto-commands.html#GUID-72D11419-977D-46B3-8C71-DFA5D9961D48__GUID-580D327F-9140-44A3-BFB8-5F994EF280EB) |
 | iosxe-sdwan-processor-threshold | counters-and-thresholds | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html#ariaid-title11) |
-| iosxe-sdwan-lacp-passive | port-aggregation | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html#ariaid-title3) |
+| iosxe-sdwan-lacp-passive | port-aggregation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html#ariaid-title3) |
 | iosxe-sdwan-service-dhcp | dhcp-server | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#GUID-E89D0701-3F0B-418E-BAD8-B526CA67C103__GUID-690044EC-027E-4751-9604-A2684D2D48AE) |
 | iosxe-sdwan-community-allow | community-sets | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#ariaid-title16) |
 | iosxe-sdwan-community-deny | community-sets | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#ariaid-title16) |
@@ -596,7 +596,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-confirm-60 | failure-and-upgrade-behavior | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html#ariaid-title22) |
 | iosxe-sdwan-ips-unified | threat-and-content-policy | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-utd-commands.html#ariaid-title7) |
 | iosxe-sdwan-zone-pair-prerequisites | firewall | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-zone-based-firewall-commands.html#GUID-4D174448-FE96-4F77-885D-4173E5244C64__GUID-4EA90724-2FCF-4ADE-B471-B762A87154F0) |
-| iosxe-sdwan-switch-trunk | trunk-vlans | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html#GUID-BFCCE54B-BC36-40C0-92AB-C3321364A008__GUID-FCCB6F48-5B64-4738-AA01-CFCF2B78B0DF) |
+| iosxe-sdwan-switch-trunk | trunk-vlans | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html#GUID-BFCCE54B-BC36-40C0-92AB-C3321364A008__GUID-FCCB6F48-5B64-4738-AA01-CFCF2B78B0DF) |
 | iosxe-sdwan-service-loopback | loopback | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html#GUID-0D6BDFCD-3FBB-4D26-A274-C1221F8592DF__GUID-200AC4FB-35A8-4565-A515-5B532C39CD38) |
 | iosxe-sdwan-service-ethernet | routed-ethernet | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html#GUID-81BCCDD5-5964-494E-B47C-E0F625125B0E__GUID-E30C5E70-E652-4485-A200-9314A478DC14) |
 | iosxe-sdwan-oob-interface | management-vrf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/segmentation/ios-xe-17/segmentation-book-xe/segmentation.pdf#page=12) |
@@ -656,6 +656,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-ospf-range-advertise | ospf-areas | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ospf-commands.html) |
 | iosxe-sdwan-ospf-range-suppress | ospf-areas | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ospf-commands.html) |
 | iosxe-sdwan-ospf-range-cost | ospf-areas | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ospf-commands.html) |
+| iosxe-sdwan-urpf-cli-addon-defect-reproducer | reverse-path-validation | Inspect only | [Source](https://www.findbugzero.com/operational-defect-database/vendors/cisco/defects/CSCwj48608) |
 
 ## nxos
 
@@ -1226,7 +1227,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-evpn-multihoming-esi | evpn-multihoming | Typed | [Source](https://www.arista.com/en/um-eos/eos-vxlan-configuration) |
 | eos-vxlan-dci | dc-interconnect | Typed | [Source](https://www.arista.com/en/um-eos/eos-vxlan-configuration) |
 | eos-gre-tunnel | gre-and-ip-tunnels | Typed | [Source](https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=2149) |
-| eos-eapi-https | vendor-apis | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-eapi-https | vendor-apis | Typed | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
 | eos-gnmi-enable | gnmi-and-openconfig | Typed | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
 | eos-gnmi-telemetry | telemetry | Typed | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
 | eos-mac-acl | mac-acls | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
@@ -1238,13 +1239,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-qos-port-shaping | shaping-and-scheduling | Typed | [Source](https://www.arista.com/en/um-eos/eos-quality-of-service) |
 | eos-qos-queue-shaping | buffers-and-wred | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-quality-of-service) |
 | eos-qos-pfc | lossless-ethernet | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control) |
-| eos-management-vrf-http-api | management-vrf | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-management-vrf-http-api | management-vrf | Typed | [Source](https://anta.arista.com/v1.11.0/getting-started/) |
 | eos-console-ssh-idle-timeout | console-and-vty | Typed | [Source](https://www.arista.com/en/um-eos/eos-connection-management) |
 | eos-local-user-role-reference | local-users-and-rbac | Typed | [Source](https://www.arista.com/en/um-eos/eos-user-security) |
 | eos-aaa-local-fallback | aaa-method-lists | Typed | [Source](https://www.arista.com/en/um-eos/eos-user-security) |
 | eos-radius-server-group | radius | Typed | [Source](https://www.arista.com/en/um-eos/eos-user-security) |
 | eos-tacacs-server-group | tacacs | Typed | [Source](https://www.arista.com/en/um-eos/eos-user-security) |
-| eos-ssh-session-limit | ssh | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-ssh-session-limit | ssh | Typed | [Source](https://github.com/aristanetworks/avd/blob/v6.1.0/python-avd/pyavd/_eos_cli_config_gen/j2templates/eos/management-ssh.j2) |
 | eos-config-session-description | configuration-transactions | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
 | eos-netconf-management-enable | netconf | Typed | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
 | eos-restconf-management-enable | restconf | Typed | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
@@ -1290,7 +1291,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-ospfv3-area-range | ospf-areas | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3) |
 | eos-pbr-ipv6-policy | policy-based-routing | Typed | [Source](https://www.arista.com/en/um-eos/eos-traffic-management) |
 | eos-bgp-flow-spec-interface-enable | flowspec | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
-| eos-mgmt-ssh-access-list | ssh | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
+| eos-mgmt-ssh-access-list | ssh | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 | eos-restconf-vrf-context | restconf | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
 | eos-netconf-vrf-context | netconf | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/netconf/) |
 | eos-dhcp-server-global-domain | dhcp-server | Typed | [Source](https://www.arista.com/en/um-eos/eos-dhcp-overview) |
@@ -1394,10 +1395,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-acl-ipv6 | acl-ipv6 | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/acl/acl.md) |
 | sonic-mirror-session | port-mirroring | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
 | sonic-loopback-v6 | loopback-ipv6 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
-| sonic-stp-global | spanning-tree | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/user-manual/SONiC-User-Manual.md) |
+| sonic-stp-global | spanning-tree | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/user-manual/SONiC-User-Manual.md) |
 | sonic-dhcp-relay | dhcpv4-relay | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/yang-models/sonic-dhcpv4-relay.yang) |
 | sonic-ntp | ntp | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/user-manual/SONiC-User-Manual.md) |
-| sonic-telemetry | telemetry | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/yang-models/sonic-telemetry.yang) |
+| sonic-telemetry | telemetry | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/yang-models/sonic-telemetry.yang) |
 | sonic-bgp-peer-group | bgp-peer-group | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/mgmt/SONiC_Design_Doc_Unified_FRR_Mgmt_Interface.md) |
 | sonic-bgp-ipv6-neighbor | bgp-ipv6-neighbor | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/mgmt/SONiC_Design_Doc_Unified_FRR_Mgmt_Interface.md) |
 | sonic-vxlan-evpn-vlan | vxlan-evpn-vlan | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/vxlan/EVPN/EVPN_VXLAN_HLD.md) |
@@ -1424,27 +1425,27 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-system-banner | banners | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-banner.yang) |
 | sonic-system-lldp | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
 | sonic-system-snmp-metadata | snmp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-snmp.yang) |
-| sonic-mgmt-vrf-state | management-vrf | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mgmt_vrf.yang) |
+| sonic-mgmt-vrf-state | management-vrf | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mgmt_vrf.yang) |
 | sonic-aaa-auth-order | aaa-method-lists | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-system-aaa.yang) |
 | sonic-radius-timeout | radius | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-system-radius.yang) |
 | sonic-tacacs-order | tacacs | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-system-tacacs.yang) |
-| sonic-ssh-policy | ssh | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ssh-server.yang) |
-| sonic-gnmi-vrf | gnmi-and-openconfig | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-gnmi.yang) |
-| sonic-gnmi-save | sonic-persistence | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-gnmi.yang) |
-| sonic-rest-client-auth | vendor-apis | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-restapi.yang) |
+| sonic-ssh-policy | ssh | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ssh-server.yang) |
+| sonic-gnmi-vrf | gnmi-and-openconfig | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-gnmi.yang) |
+| sonic-gnmi-save | sonic-persistence | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-gnmi.yang) |
+| sonic-rest-client-auth | vendor-apis | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-restapi.yang) |
 | sonic-sflow-dual-collectors | sflow | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-sflow.yang) |
 | sonic-sflow-port | sflow | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-sflow.yang) |
 | sonic-crm-route-limits | counters-and-thresholds | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-crm.yang) |
 | sonic-storm-broadcast | storm-control | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-storm-control.yang) |
 | sonic-storm-unknown | storm-control | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-storm-control.yang) |
-| sonic-stp-host-guard | stp-edge-protection | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang) |
-| sonic-mclag-domain-and-member | multichassis-aggregation | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
-| sonic-nd-ra-options | neighbor-discovery | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang) |
+| sonic-stp-host-guard | stp-edge-protection | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang) |
+| sonic-mclag-domain-and-member | multichassis-aggregation | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
+| sonic-nd-ra-options | neighbor-discovery | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang) |
 | sonic-relay6-servers | dhcpv6 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcpv6-relay.yang) |
 | sonic-sag-gateway | anycast-gateway | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-anycast-gateway.yang) |
 | sonic-nat-static-destination | nat44 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-nat.yang) |
 | sonic-nat-lifetime | nat44 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-nat.yang) |
-| sonic-fg-ecmp | ecmp-and-hashing | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-fine-grained-ecmp.yang) |
+| sonic-fg-ecmp | ecmp-and-hashing | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-fine-grained-ecmp.yang) |
 | sonic-policy-community | community-sets | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-routing-policy-sets.yang) |
 | sonic-policy-aspath | as-path-lists | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-routing-policy-sets.yang) |
 | sonic-bmp-table-switch | bgp-monitoring | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bmp.yang) |
@@ -1486,7 +1487,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-more-qos-scheduler-meter | shaping-and-scheduling | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-scheduler.yang) |
 | sonic-more-copp-meter-group | control-plane-policing | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-copp.yang) |
 | sonic-more-mac-move-guard-global | port-security | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mac-move-guard.yang) |
-| sonic-more-telemetry-tls-file-references | tls-and-trust | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-telemetry.yang) |
+| sonic-more-telemetry-tls-file-references | tls-and-trust | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-telemetry.yang) |
 | sonic-more-qos-dot1p-port-map | classification | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang) |
 | sonic-more-qos-portchannel-map | classification | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang) |
 | sonic-more-qos-packet-meter | shaping-and-scheduling | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-scheduler.yang) |
@@ -1496,12 +1497,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-more-qos-meter-packets-low-rate | shaping-and-scheduling | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-scheduler.yang) |
 | sonic-more-qos-meter-packets-high-rate | shaping-and-scheduling | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-scheduler.yang) |
 | sonic-more-copp-meter-drop-profile | control-plane-policing | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-copp.yang) |
-| sonic-more-console-ssh-hardening | ssh | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ssh-server.yang) |
+| sonic-more-console-ssh-hardening | ssh | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ssh-server.yang) |
 | sonic-bmp-rib-snapshot | bgp-monitoring | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bmp.yang) |
 | sonic-clock-ntp-pool | ntp | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ntp.yang) |
 | sonic-local-auth-order | aaa-method-lists | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-system-aaa.yang) |
-| sonic-gnmi-save-disabled | configuration-transactions | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-gnmi.yang) |
-| sonic-fdb-sync-fpm | bridging-and-fdb | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-fdb-sync.yang) |
+| sonic-gnmi-save-disabled | configuration-transactions | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-gnmi.yang) |
+| sonic-fdb-sync-fpm | bridging-and-fdb | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-fdb-sync.yang) |
 | sonic-erspan-capture | packet-capture | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mirror-session.yang) |
 | sonic-fast-linkup-port | link-detection | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-fast-linkup.yang) |
 | sonic-static-route-bfd-v4 | bfd | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
@@ -1641,6 +1642,24 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-chassis-switch-host | sonic-chassis-module | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-chassis-module.yang) |
 | sonic-chassis-voq-pair | sonic-system-port | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-system-port.yang) |
 | sonic-chassis-voq-fabric | sonic-system-port | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-system-port.yang) |
+| sonic-mgmt-vrf-global-off | management-vrf-global-off | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mgmt_vrf.yang) |
+| sonic-mgmt-ssh-bounded | management-ssh-bounded | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ssh-server.yang) |
+| sonic-mgmt-ssh-default-boundary | management-ssh-default-boundary | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ssh-server.yang) |
+| sonic-mgmt-gnmi-management | management-gnmi-management | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-gnmi.yang) |
+| sonic-mgmt-gnmi-crl | management-gnmi-crl | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-gnmi.yang) |
+| sonic-mgmt-gnmi-persist | management-gnmi-persist | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-gnmi.yang) |
+| sonic-mgmt-telemetry-vrf | management-telemetry-vrf | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-telemetry.yang) |
+| sonic-mgmt-telemetry-certs | management-telemetry-certs | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-telemetry.yang) |
+| sonic-mgmt-rest-certs | management-rest-certs | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-restapi.yang) |
+| sonic-fg-route-v4-link | fg-route-v4-link | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-fine-grained-ecmp.yang) |
+| sonic-fg-nexthop-v6 | fg-nexthop-v6 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-fine-grained-ecmp.yang) |
+| sonic-fg-prefix-v4-max-next-hops | fg-prefix-v4-max-next-hops | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-fine-grained-ecmp.yang) |
+| sonic-fg-prefix-v6-multiple-prefixes | fg-prefix-v6-multiple-prefixes | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-fine-grained-ecmp.yang) |
+| sonic-vlan-ra-min-interval-explicit-false | vlan-ra-min-interval-explicit-false | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ipv6-nd-common.yang) |
+| sonic-vlan-ra-max-interval-o-flag | vlan-ra-max-interval-o-flag | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ipv6-nd-common.yang) |
+| sonic-vlan-ra-interval-only | vlan-ra-interval-only | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ipv6-nd-common.yang) |
+| sonic-vlan-ra-explicit-o-flag-only | vlan-ra-explicit-o-flag-only | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ipv6-nd-common.yang) |
+| sonic-vlan-ra-inside-vrf | vlan-ra-inside-vrf | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang) |
 
 ## vyos
 
@@ -1655,7 +1674,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-ospf | ospf | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |
 | vyos-bgp-ipv4 | bgp-ipv4 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-bgp-policy | bgp-policy | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
-| vyos-firewall-input | firewall-input | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/) |
+| vyos-firewall-input | firewall-input | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/) |
 | vyos-source-nat | source-nat | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/nat/nat44.html) |
 | vyos-dhcp-server | dhcp-server | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-server.html) |
 | vyos-macsec-mka | macsec-mka | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/macsec.html) |
@@ -1735,7 +1754,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-openvpn-server-tun-pool | openvpn-and-sstp | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/openvpn.html) |
 | vyos-dns-forwarding-restricted | dns-proxy-and-forwarding | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dns.html) |
 | vyos-dhcp-server-small-scope | dhcp-server | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-server.html) |
-| vyos-ssh-limited-listener | ssh | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/ssh.html) |
+| vyos-ssh-limited-listener | ssh | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/ssh.html) |
 | vyos-qos-cake-fq-policy | shaping-and-scheduling | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/trafficpolicy/) |
 | vyos-qos-fair-queue-policy | shaping-and-scheduling | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/trafficpolicy/) |
 | vyos-netflow-exporter | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
@@ -1758,9 +1777,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-more-bridge-isolated-member | bridging-and-fdb | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
 | vyos-more-bridge-vlan-svi | svi-and-irb | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
 | vyos-more-ipv6-source-validation | reverse-path-validation | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
-| vyos-more-nat64-source-prefix | nat64-and-nptv6 | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/nat/nat64.html) |
+| vyos-more-nat64-source-prefix | nat64-and-nptv6 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/nat/nat64.html) |
 | vyos-more-source-pool | nat44 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/nat/nat44.html) |
-| vyos-more-icmp-input-rate | icmp-and-path-discovery | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html) |
+| vyos-more-icmp-input-rate | icmp-and-path-discovery | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html) |
 | vyos-more-static-ecmp | ecmp-and-hashing | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
 | vyos-more-ospf-interface-timers | ospf-convergence | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |
 | vyos-more-ospfv3-area-range | ospfv3 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |
@@ -1771,18 +1790,18 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-more-geneve-basic | geneve-and-gretap | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/geneve.html) |
 | vyos-more-gre-keyed | gre-and-ip-tunnels | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/tunnel.html) |
 | vyos-more-bridge-mac-filter | mac-acls | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/bridge.html) |
-| vyos-more-control-plane-limit | control-plane-policing | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html) |
+| vyos-more-control-plane-limit | control-plane-policing | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html) |
 | vyos-more-webproxy-safe-domain | threat-and-content-policy | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/webproxy.html) |
-| vyos-more-ssh-listen-port | ssh | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/ssh.html) |
+| vyos-more-ssh-listen-port | ssh | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/ssh.html) |
 | vyos-more-qos-priority-match | classification | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/trafficpolicy/) |
-| vyos-more-qos-mark-dscp | marking-and-trust | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/trafficpolicy/) |
+| vyos-more-qos-mark-dscp | marking-and-trust | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html) |
 | vyos-more-qos-limiter | policing | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/trafficpolicy/) |
-| vyos-more-neighbor-discovery-ra | neighbor-discovery | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-more-neighbor-discovery-ra | neighbor-discovery | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
 | vyos-more-config-archive-revisions | configuration-transactions | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/) |
-| vyos-more-nat-subscriber-limit | carrier-grade-nat | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/nat/cgnat.html) |
-| vyos-more-ip-no-forwarding | global-ipv4-routing | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/ip.html) |
-| vyos-more-ipv6-no-forwarding | global-ipv6-unicast-routing | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/ipv6.html) |
-| vyos-more-vrf-admin-ssh | management-vrf | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/vrf/) |
+| vyos-more-nat-subscriber-limit | carrier-grade-nat | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/nat/cgnat.html) |
+| vyos-more-ip-no-forwarding | global-ipv4-routing | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/ip.html) |
+| vyos-more-ipv6-no-forwarding | global-ipv6-unicast-routing | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/ipv6.html) |
+| vyos-more-vrf-admin-ssh | management-vrf | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/vrf/) |
 | vyos-more-remote-pool | remote-access | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/vpn/l2tp.html) |
 | vyos-more-node-exporter | telemetry | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/monitoring.html) |
 | vyos-more-icmp-module | active-probes | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/monitoring.html) |
@@ -1802,8 +1821,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-phase3-bgp-link-state-family | link-state | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-phase3-dmvpn-nhrp-hub | dmvpn-and-nhrp | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/vpn/dmvpn.html) |
 | vyos-phase3-dmvpn-nhrp-spoke | dmvpn-and-nhrp | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/vpn/dmvpn.html) |
-| vyos-phase3-ipv4-base-chain-acl | acl-bindings | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html) |
-| vyos-phase3-ipv6-base-chain-acl | acl-bindings | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv6.html) |
+| vyos-phase3-ipv4-base-chain-acl | acl-bindings | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html) |
+| vyos-phase3-ipv6-base-chain-acl | acl-bindings | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv6.html) |
 | vyos-phase3-prometheus-host-counters | counters-and-thresholds | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/monitoring.html) |
 | vyos-bmp-ipv4-unicast-post-policy | bgp-monitoring | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-bmp-ipv4-unicast-local-rib | bgp-monitoring | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
@@ -1819,7 +1838,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-macsec-software-traffic | macsec-forwarding | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/macsec.html) |
 | vyos-tacacs-disabled-server-endpoint | tacacs | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/login.html) |
 | vyos-tls-syslog-name-validation | tls-and-trust | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/syslog.html) |
-| vyos-ipv6-ra-zero-router-lifetime | ipv6-first-hop-security | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/router-advert.html) |
+| vyos-ipv6-ra-zero-router-lifetime | ipv6-first-hop-security | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/router-advert.html) |
 | vyos-container-log-policy-placeholder | application-hosting | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/container/index.html) |
 | vyos-bgp-max-prefix-ipv4 | prefix-limits | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-bgp-max-prefix-ipv6 | prefix-limits | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |

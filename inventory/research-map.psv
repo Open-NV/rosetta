@@ -1819,3 +1819,22 @@ eos-pvlan-isolated-secondary-trunk-330|Private VLAN
 eos-netconf-explicit-port|NETCONF
 eos-restconf-explicit-port|RESTCONF
 nxos-restconf-explicit-https|RESTCONF
+sonic-mgmt-vrf-global-off|Management VRF
+sonic-mgmt-ssh-bounded|SSH
+sonic-mgmt-ssh-default-boundary|SSH
+sonic-mgmt-gnmi-management|gNMI and OpenConfig
+sonic-mgmt-gnmi-crl|gNMI and OpenConfig
+sonic-mgmt-gnmi-persist|SONiC persistence
+sonic-mgmt-telemetry-vrf|Telemetry
+sonic-mgmt-telemetry-certs|TLS and trust
+sonic-mgmt-rest-certs|Vendor APIs
+iosxe-sdwan-urpf-cli-addon-defect-reproducer|Reverse path validation
+sonic-fg-route-v4-link|ECMP and hashing
+sonic-fg-nexthop-v6|ECMP and hashing
+sonic-fg-prefix-v4-max-next-hops|ECMP and hashing
+sonic-fg-prefix-v6-multiple-prefixes|ECMP and hashing
+sonic-vlan-ra-min-interval-explicit-false|Neighbor discovery
+sonic-vlan-ra-max-interval-o-flag|Neighbor discovery
+sonic-vlan-ra-interval-only|Neighbor discovery
+sonic-vlan-ra-explicit-o-flag-only|Neighbor discovery
+sonic-vlan-ra-inside-vrf|Neighbor discovery

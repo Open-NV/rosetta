@@ -201,6 +201,7 @@ iosxe_sdwan,research,iosxe-sdwan-service-loopback,interface-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-service-vpn-dhcp-24,dhcp-server-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-standalone-service-vpn-25,dhcp-server-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-static-route-service-vrf,static-route-vrf,1
+iosxe_sdwan,research,iosxe-sdwan-vrf-interface-svi,interface-vrf,1
 iosxe_sdwan,hardware,iosxe-sdwan-l3-pbr,pbr-route-map,1
 nxos,typed,aclbind-ipv4-in,interface-acl,1
 nxos,typed,aclbind-ipv4-out,interface-acl,1
@@ -386,6 +387,8 @@ eos,research,eos-explicit-deny-sequence,route-map-prefix-list,1
 eos,research,eos-gre-tunnel,gre-source-interface,1
 eos,research,eos-igmp-snooping,snooping-vlan,1
 eos,research,eos-isis-redistribute-static,isis-process-route-map,1
+eos,research,eos-management-vrf-http-api,eos-http-api-vrf,1
+eos,research,eos-mgmt-ssh-access-list,eos-ssh-ipv4-acl,1
 eos,research,eos-netconf-vrf-context,netconf-ssh-vrf,1
 eos,research,eos-span-filtered-local-mirror,mirror-destination-interface,1
 eos,research,eos-span-filtered-local-mirror,mirror-source-interface,1
@@ -428,6 +431,8 @@ sonic,research,sonic-dhcp4-port-ips,dhcp-binding-port,1
 sonic,research,sonic-dhcp4-port-ips,dhcp-server-vlan,1
 sonic,research,sonic-dhcp4-port-ranges,dhcp-binding-port,1
 sonic,research,sonic-dhcp4-port-ranges,dhcp-server-vlan,1
+sonic,research,sonic-mclag-domain-and-member,sonic-mclag-peer-link,1
+sonic,research,sonic-mclag-domain-and-member,sonic-mclag-portchannel,1
 sonic,research,sonic-more-dhcp-server-port-ranges,dhcp-binding-port,1
 sonic,research,sonic-more-dhcp-server-port-ranges,dhcp-binding-range,1
 sonic,research,sonic-more-dhcp-server-port-ranges,dhcp-binding-server,1
@@ -447,6 +452,8 @@ sonic,research,sonic-static-vrf6,static-route-vrf,1
 sonic,research,sonic-storm-broadcast,sonic-storm-port,1
 sonic,research,sonic-storm-unknown,sonic-storm-port,1
 sonic,research,sonic-storm-unknown,sonic-storm-port,2
+sonic,research,sonic-stp-global,sonic-stp-port,1
+sonic,research,sonic-stp-host-guard,sonic-stp-port,1
 vyos,typed,macsec-logical-128-0,macsec-source-interface,1
 vyos,typed,macsec-logical-128-64,macsec-source-interface,1
 vyos,typed,macsec-logical-128-4294967295,macsec-source-interface,1

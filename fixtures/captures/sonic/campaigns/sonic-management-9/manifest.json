@@ -1,0 +1,57 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-management-9",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 9,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-mgmt-vrf-global-off",
+      "status": "passed",
+      "input_sha256": "9d32adbc642a40319745e53ea28183bb7389cd070ac06437adcfe903f665dadb"
+    },
+    {
+      "case_id": "sonic-mgmt-ssh-bounded",
+      "status": "passed",
+      "input_sha256": "10786479d2903ac71a0bf397e810fa3caa953392ca605d32011e3d322297aed6"
+    },
+    {
+      "case_id": "sonic-mgmt-ssh-default-boundary",
+      "status": "passed",
+      "input_sha256": "a4f5c1d77b6da835ade07e1fd3f476a510613eb4606fe21f30524b21782c6215"
+    },
+    {
+      "case_id": "sonic-mgmt-gnmi-management",
+      "status": "passed",
+      "input_sha256": "20337cd7b415a1a274f9f798d2e3c793462fc3effd77e2b2cbee79d88167cdd5"
+    },
+    {
+      "case_id": "sonic-mgmt-gnmi-crl",
+      "status": "passed",
+      "input_sha256": "574736bae71264f1103aa8c87fa40542ee72ddac05b4959f9c706883c9a0f9f4"
+    },
+    {
+      "case_id": "sonic-mgmt-gnmi-persist",
+      "status": "passed",
+      "input_sha256": "ecfbfbf3c9f718c5f3c612a162338066f64dea4fc24e123c2df6d39781fe10a0"
+    },
+    {
+      "case_id": "sonic-mgmt-telemetry-vrf",
+      "status": "passed",
+      "input_sha256": "fb4c64e2a47a034352b4cf6439e12ba01a3de720ce7f075488c6fe4ba0a0ed05"
+    },
+    {
+      "case_id": "sonic-mgmt-telemetry-certs",
+      "status": "passed",
+      "input_sha256": "8c36622f46abe87a87eb91bd7915907f1b558966f74f398206b72a1423131c1a"
+    },
+    {
+      "case_id": "sonic-mgmt-rest-certs",
+      "status": "passed",
+      "input_sha256": "3aea411cfa82522036d7eec48ddfcdaec9edf45f2e98c44d1f1712b5ca58447e"
+    }
+  ]
+}

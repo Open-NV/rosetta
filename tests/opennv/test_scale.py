@@ -15,7 +15,9 @@ def test_large_documents_keep_all_rows_and_order(family):
     native = generate(family, 512)
     if platform == "sonic":
         config = json.loads(native)
-        if family == "sonic-ospf":
+        if family == "sonic-fg-members":
+            config["FG_NHG_MEMBER"]["10.0.1.255"]["unknown"] = "unexpected"
+        elif family == "sonic-ospf":
             config["OSPFV2_ROUTER_AREA_NETWORK"]["default|0.0.0.0|10.0.1.255/32"]["unknown"] = (
                 "unexpected"
             )

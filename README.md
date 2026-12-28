@@ -16,6 +16,10 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 [Deployment qualification gaps](inventory/qualification.md) shows missing examples, native-only cases, typed coverage, actual readbacks and negative evidence separately.
 
 - [Feature inventory and lab requirements](inventory/README.md) compares IOS, autonomous IOS XE, managed Catalyst SD-WAN IOS XE, Nexus NX-OS, IOS XR, Arista EOS, community SONiC and VyOS.
+- [Managed IOS XE LAN switching](docs/managed-lan-switching.md) covers Ethernet bundles, VLANs, trunks, SVIs and spanning-tree controls on supported cEdge modules.
+- [EOS management services](docs/eos-management-services.md) covers SSH limits, service ACLs and HTTP Commands API scope.
+- [SONiC management](docs/sonic-management.md) and [switching](docs/sonic-switching.md) cover CONFIG_DB management services, STP, MCLAG, FDB synchronization and fine-grained ECMP.
+- [VyOS management routing](docs/vyos-management.md) covers SSH binding, dual-stack VRF routes, forwarding and IPv6 discovery settings.
 - [Fleet comparison](docs/fleet.md) checks pairs of complete configurations serially and reports drift and missing coverage.
 - [NETCONF and management APIs](docs/netconf.md) distinguish service configuration, transport bindings and accounting policies.
 - [Telemetry and gNMI](docs/telemetry.md) maps selected subscriptions and service settings across autonomous IOS XE, IOS XR, NX-OS and EOS.
@@ -99,6 +103,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [Local authorization](docs/local-access.md) covers offline privilege, role, task and operator-group fragments.
 - [AAA method lists](docs/aaa-method-lists.md) preserve method order, check dependencies and flag management access changes for review.
 - [AAA server configuration](docs/aaa-servers.md) models non-secret RADIUS and TACACS+ endpoints, groups and selected transport options.
+- [VyOS NAT64 and CGNAT](docs/vyos-nat64-cgnat.md) cover translation pools and subscriber capacity. [VyOS base firewall filters](docs/vyos-firewall-base.md) cover IPv4 and IPv6 input and forwarding rules.
 - [NAT44 profiles](docs/nat44.md) preserve the native match and translation settings of static, pool, interface and selected service mappings.
 - [MACsec peer checks](docs/macsec-pair.md) compare explicit link settings on autonomous XE, NX-OS, XR and EOS.
 - [MACsec support](docs/macsec.md) separates named policies, port bindings and physical acceptance checks.

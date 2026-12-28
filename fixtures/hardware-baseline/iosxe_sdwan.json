@@ -1004,31 +1004,125 @@
     "native_sha256": "1d14be7a3a259978a078ff127bc8e45416a78b15de6c3951a98a38656d599875",
     "statements": 1,
     "syntax_sha256": "a56166c50d9e23bca04d2f5670836fcb90fc03fe72a1497095c46561938154f8",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "managed-switching": {
+              "mac-aging-time": 480,
+              "profile": "iosxe_sdwan"
+            }
+          }
+        }
+      }
+    }
   },
   "iosxe-sdwan-sw-edge": {
     "native_sha256": "2dfeab0ed26007576f3c17e864362d52b22062ed4dc578dd49308ca30b9e2370",
     "statements": 3,
     "syntax_sha256": "9051979f7fed43b5fa65614f4e8c122acfd1356161f056ff38362243baea48a7",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "edge-port": true,
+                "managed-switching": {
+                  "bpdu-guard": true,
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "GigabitEthernet0/1/2"
+              },
+              "name": "GigabitEthernet0/1/2"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-sw-lacp": {
     "native_sha256": "65f2d890a8383c779c2e85bd3d7006067e533c07549e7c886c6af1ac54f9cafc",
     "statements": 3,
     "syntax_sha256": "6bbbaa19f75db73ad3a8d8e5bd18a25dd20a20a45dc8b98633c25bf167694dad",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "channel-group": {
+                  "id": 21,
+                  "mode": "active"
+                },
+                "managed-switching": {
+                  "lacp-port-priority": 24576,
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "GigabitEthernet0/1/2"
+              },
+              "name": "GigabitEthernet0/1/2"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-sw-rapid-pvst": {
     "native_sha256": "30969668897842da46e09d63e45692bd1577ee5a6f8ed62531c3be612e5a8221",
     "statements": 1,
     "syntax_sha256": "1df907f0a08fb47f111c4ae2e0572c44fa8c095f8ea8614b769fbad4b2cf4ded",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "managed-switching": {
+              "profile": "iosxe_sdwan",
+              "spanning-tree-mode": "rapid-pvst"
+            }
+          }
+        }
+      }
+    }
   },
   "iosxe-sdwan-sw-svi": {
     "native_sha256": "48e1b35759f40a17345dcc9c405629dbe252d23d3ca7fc9ec9163869983d4993",
     "statements": 3,
     "syntax_sha256": "fa43111f0407bba8c9e9c927aa7a0076d45599bd322bae3069b3bf95acdf7763",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "Vlan211"
+              },
+              "name": "Vlan211"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "managed-switching": {
+              "profile": "iosxe_sdwan"
+            }
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 211
+              },
+              "vlan-id": 211
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-system-affinity": {
     "native_sha256": "43d95886151eda4455435ecbf8cc88771d5a535dabff72ce42a2ab4a31f39f8c",

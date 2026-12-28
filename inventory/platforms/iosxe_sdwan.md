@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab.
 
-Of 208 feature families, **136** have primary examples, **82** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **137** have primary examples, **85** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -91,7 +91,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Routed Ethernet | C | — | — | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L647) | No switchport, unnumbered, v4/v6, VRF, secondary address |
 | 802.1Q subinterfaces | C | [caveat 92](#source-92) | [Path](../schema/search.md#match-iosxe_sdwan-802-1q-subinterfaces) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L2603) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
 | QinQ and EVC | C | [documented 122](#source-122) | [Path](../schema/search.md#match-iosxe_sdwan-qinq-and-evc) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L486) | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
-| Port aggregation | C | [documented 137](#source-137) | [Path](../schema/search.md#match-iosxe_sdwan-port-aggregation) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L521) | Static bundle, min-links, fallback, member inheritance, hashing |
+| Port aggregation | C | [documented 137](#source-137) | [Path](../schema/search.md#match-iosxe_sdwan-port-aggregation) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L521) | Static bundle, min-links, fallback, member inheritance, hashing |
 | LACP | C | [documented 141](#source-141) | [Path](../schema/search.md#match-iosxe_sdwan-lacp) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L372) | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
 
 ## Switching
@@ -100,8 +100,8 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | VLAN database | C | — | [Path](../schema/search.md#match-iosxe_sdwan-vlan-database) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L390) | Single, list, range, name, suspension and reserved IDs |
 | Access VLAN | C | [documented 142](#source-142) | [Path](../schema/search.md#match-iosxe_sdwan-access-vlan) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L381) | Untagged PVID, voice, auxiliary, access fallback and default VLAN |
-| Trunk VLANs | C | — | [Path](../schema/search.md#match-iosxe_sdwan-trunk-vlans) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L633) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
-| SVI and IRB | C | [documented 143](#source-143) | [Path](../schema/search.md#match-iosxe_sdwan-svi-and-irb) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L157) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
+| Trunk VLANs | C | — | [Path](../schema/search.md#match-iosxe_sdwan-trunk-vlans) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L633) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
+| SVI and IRB | C | [documented 143](#source-143) | [Path](../schema/search.md#match-iosxe_sdwan-svi-and-irb) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L157) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-vtp-and-dtp) | — | Version, domain, pruning, server/client/transparent and negotiation |
 | Private VLAN | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-private-vlan) | — | Isolated, community, promiscuous, associations and trunk mapping |
 | Bridging and FDB | C | [documented 133](#source-133) | [Path](../schema/search.md#match-iosxe_sdwan-bridging-and-fdb) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L426) | Bridge groups, STP domains, aging, static MAC and unknown unicast |
@@ -141,7 +141,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NAT44 | C | — | [Path](../schema/search.md#match-iosxe_sdwan-nat44) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L122) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-nat64-and-nptv6) | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-carrier-grade-nat) | — | Port blocks, deterministic mappings, HA, session logging and scale |
-| Reverse path validation | C | [caveat 513](#source-513) | [Path](../schema/search.md#match-iosxe_sdwan-reverse-path-validation) | — | Strict/loose, default exception, VRF and asymmetric path tests |
+| Reverse path validation | C | [caveat 513](#source-513) | [Path](../schema/search.md#match-iosxe_sdwan-reverse-path-validation) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L1053) | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | C | [documented 155](#source-155) | [Path](../schema/search.md#match-iosxe_sdwan-icmp-and-path-discovery) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L3944) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L345) | Redirects, unreachables, rate limits, fragmentation and PMTUD |
 
 ## Routing

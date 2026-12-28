@@ -1,0 +1,7 @@
+set system host-name rosetta-vyos-nat64
+set interfaces ethernet eth0 address 192.0.2.1/24
+set nat64 source rule 120 source prefix 64:ff9b::/96
+set nat64 source rule 120 translation pool 10 address 198.51.100.10
+set nat64 source rule 120 translation pool 10 port 8192-16383
+set nat64 source rule 120 translation pool 10 protocol tcp
+set nat64 source rule 120 translation pool 10 protocol udp

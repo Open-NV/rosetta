@@ -342,6 +342,7 @@ MODES = {
     "rip": r"\(config-router-rip\)#",
     "management-console": r"\(config-mgmt-console\)#",
     "management-ssh": r"\(config-mgmt-ssh\)#",
+    "mgmt-api-vrf": r"\(config-mgmt-api-http-cmds-vrf(?:-MGMT-LAB)?\)#",
     "mgmt-api": r"\(config-mgmt-api-http-cmds\)#",
     "multicast": r"\(config-router-multicast\)#",
     "multicast-v4": r"\(config-router-multicast-ipv4\)#",
@@ -525,6 +526,10 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = SWITCH_CASE_SET_PATH.with_name("link-v1.json")
     elif case_set_id == "eos-pbr-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("pbr-v1.json")
+    elif case_set_id == "eos-management-retry-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("management-retry-v1.json")
+    elif case_set_id == "eos-management-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("management-v1.json")
     elif case_set_id == "eos-pvlan-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("pvlan-v1.json")
     elif case_set_id == "eos-servers-v1":
@@ -917,6 +922,8 @@ def run_campaign(
             "eos-pbr-v1",
             "eos-pbr-v2",
             "eos-pbr-numbered-v1",
+            "eos-management-v1",
+            "eos-management-retry-v1",
             "eos-pvlan-v1",
             "eos-servers-v1",
             "eos-fabric-v1",

@@ -1867,5 +1867,131 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-system-port.yang",
     "assumption": "Synthetic VoQ Ethernet topology only. Verify ASIC namespace, switch ownership, physical port indices and queue assignments against the HWSKU on each card.",
     "native": "{\n  \"SYSTEM_PORT\": {\n    \"linecard02|asic7|Ethernet32\": {\n      \"core_index\": \"7\",\n      \"core_port_index\": \"5\",\n      \"num_voq\": \"8\",\n      \"speed\": \"800000\",\n      \"switch_id\": \"3\",\n      \"system_port_id\": \"300\"\n    },\n    \"linecard03|ASIC0|Ethernet32\": {\n      \"core_index\": \"1\",\n      \"core_port_index\": \"5\",\n      \"num_voq\": \"1\",\n      \"speed\": \"25000\",\n      \"switch_id\": \"4\",\n      \"system_port_id\": \"400\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-mgmt-vrf-global-off",
+    "feature": "management-vrf-global-off",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mgmt_vrf.yang",
+    "assumption": "Explicit disabled management VRF in an isolated database. Check service dependencies before removing a live VRF. Only the exact CONFIG_DB values are tested. Check daemon startup, connectivity and access controls on the selected image.",
+    "native": "{\n  \"MGMT_VRF_CONFIG\": {\n    \"vrf_global\": {\n      \"mgmtVrfEnabled\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-mgmt-ssh-bounded",
+    "feature": "management-ssh-bounded",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ssh-server.yang",
+    "assumption": "Two explicit TCP port numbers in a single comma-separated string with bounded session controls. Only the exact CONFIG_DB values are tested. Check daemon startup, connectivity and access controls on the selected image.",
+    "native": "{\n  \"SSH_SERVER\": {\n    \"POLICIES\": {\n      \"authentication_retries\": \"3\",\n      \"login_timeout\": \"60\",\n      \"inactivity_timeout\": \"10\",\n      \"max_sessions\": \"10\",\n      \"permit_root_login\": \"no\",\n      \"ports\": \"22,2222\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-mgmt-ssh-default-boundary",
+    "feature": "management-ssh-default-boundary",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ssh-server.yang",
+    "assumption": "Preserve zero-valued timeout and session fields. Do not infer policy from omitted fields. Only the exact CONFIG_DB values are tested. Check daemon startup, connectivity and access controls on the selected image.",
+    "native": "{\n  \"SSH_SERVER\": {\n    \"POLICIES\": {\n      \"ports\": \"22\",\n      \"max_sessions\": \"0\",\n      \"inactivity_timeout\": \"0\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-mgmt-gnmi-management",
+    "feature": "management-gnmi-management",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-gnmi.yang",
+    "assumption": "Management binding is paired with the enabled management VRF singleton. Only the exact CONFIG_DB values are tested. Check daemon startup, connectivity and access controls on the selected image.",
+    "native": "{\n  \"MGMT_VRF_CONFIG\": {\n    \"vrf_global\": {\n      \"mgmtVrfEnabled\": \"true\"\n    }\n  },\n  \"GNMI\": {\n    \"gnmi\": {\n      \"client_auth\": \"true\",\n      \"user_auth\": \"cert\",\n      \"vrf\": \"mgmt\",\n      \"port\": \"57400\",\n      \"log_level\": \"2\",\n      \"save_on_set\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-mgmt-gnmi-crl",
+    "feature": "management-gnmi-crl",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-gnmi.yang",
+    "assumption": "Synthetic certificate file references and explicit CRL parameters. No key contents, real files or revocation results are present. Only the exact CONFIG_DB values are tested. Check daemon startup, connectivity and access controls on the selected image.",
+    "native": "{\n  \"GNMI\": {\n    \"gnmi\": {\n      \"client_auth\": \"true\",\n      \"user_auth\": \"cert\",\n      \"vrf\": \"default\",\n      \"port\": \"57400\",\n      \"log_level\": \"2\",\n      \"save_on_set\": \"false\",\n      \"enable_crl\": \"true\",\n      \"crl_expire_duration\": \"86400\"\n    },\n    \"certs\": {\n      \"ca_crt\": \"/etc/sonic/lab/ca.cer\",\n      \"server_crt\": \"/etc/sonic/lab/server.cer\",\n      \"server_key\": \"/etc/sonic/lab/server.key\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-mgmt-gnmi-persist",
+    "feature": "management-gnmi-persist",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-gnmi.yang",
+    "assumption": "Explicit persistence intent only. A database readback cannot establish save or restart behavior. Only the exact CONFIG_DB values are tested. Check daemon startup, connectivity and access controls on the selected image.",
+    "native": "{\n  \"GNMI\": {\n    \"gnmi\": {\n      \"client_auth\": \"true\",\n      \"user_auth\": \"cert\",\n      \"vrf\": \"default\",\n      \"port\": \"57400\",\n      \"log_level\": \"2\",\n      \"save_on_set\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-mgmt-telemetry-vrf",
+    "feature": "management-telemetry-vrf",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-telemetry.yang",
+    "assumption": "Test the TELEMETRY variant on its own, retaining the selected VRF and zero log level. Only the exact CONFIG_DB values are tested. Check daemon startup, connectivity and access controls on the selected image.",
+    "native": "{\n  \"MGMT_VRF_CONFIG\": {\n    \"vrf_global\": {\n      \"mgmtVrfEnabled\": \"true\"\n    }\n  },\n  \"TELEMETRY\": {\n    \"gnmi\": {\n      \"client_auth\": \"true\",\n      \"user_auth\": \"cert\",\n      \"vrf\": \"mgmt\",\n      \"port\": \"50051\",\n      \"log_level\": \"0\",\n      \"save_on_set\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-mgmt-telemetry-certs",
+    "feature": "management-telemetry-certs",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-telemetry.yang",
+    "assumption": "Synthetic .cer paths follow the pinned telemetry schema. No file is read or provisioned. Only the exact CONFIG_DB values are tested. Check daemon startup, connectivity and access controls on the selected image.",
+    "native": "{\n  \"TELEMETRY\": {\n    \"certs\": {\n      \"ca_crt\": \"/etc/sonic/lab/ca.cer\",\n      \"server_crt\": \"/etc/sonic/lab/server.cer\",\n      \"server_key\": \"/etc/sonic/lab/server.key\"\n    },\n    \"gnmi\": {\n      \"client_auth\": \"true\",\n      \"user_auth\": \"cert\",\n      \"port\": \"50051\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-mgmt-rest-certs",
+    "feature": "management-rest-certs",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-restapi.yang",
+    "assumption": "Explicit REST client authentication with file references and no plaintext credentials. Only the exact CONFIG_DB values are tested. Check daemon startup, connectivity and access controls on the selected image.",
+    "native": "{\n  \"RESTAPI\": {\n    \"config\": {\n      \"log_level\": \"info\",\n      \"client_auth\": \"true\",\n      \"allow_insecure\": \"false\"\n    },\n    \"certs\": {\n      \"ca_crt\": \"/etc/sonic/lab/ca.cer\",\n      \"server_crt\": \"/etc/sonic/lab/server.crt\",\n      \"server_key\": \"/etc/sonic/lab/server.key\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fg-route-v4-link",
+    "feature": "fg-route-v4-link",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-fine-grained-ecmp.yang",
+    "assumption": "Current pinned YANG route-based example. The synthetic next-hop link resolves to a declared Docker VS Ethernet interface. Route selection and ASIC programming need platform validation.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet8\": {\n      \"admin_status\": \"up\"\n    }\n  },\n  \"FG_NHG\": {\n    \"LAB-ROUTE-V4\": {\n      \"bucket_size\": \"120\",\n      \"match_mode\": \"route-based\"\n    }\n  },\n  \"FG_NHG_PREFIX\": {\n    \"198.51.100.0/24\": {\n      \"FG_NHG\": \"LAB-ROUTE-V4\"\n    }\n  },\n  \"FG_NHG_MEMBER\": {\n    \"192.0.2.11\": {\n      \"FG_NHG\": \"LAB-ROUTE-V4\",\n      \"bank\": \"0\",\n      \"link\": \"Ethernet8\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-fg-nexthop-v6",
+    "feature": "fg-nexthop-v6",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-fine-grained-ecmp.yang",
+    "assumption": "Current pinned YANG next-hop-based example with two synthetic IPv6 next hops and distinct banks. Check next-hop reachability and actual redistribution behavior separately.",
+    "native": "{\n  \"FG_NHG\": {\n    \"LAB-NH-V6\": {\n      \"bucket_size\": \"128\",\n      \"match_mode\": \"nexthop-based\"\n    }\n  },\n  \"FG_NHG_MEMBER\": {\n    \"2001:db8:8::11\": {\n      \"FG_NHG\": \"LAB-NH-V6\",\n      \"bank\": \"0\"\n    },\n    \"2001:db8:8::12\": {\n      \"FG_NHG\": \"LAB-NH-V6\",\n      \"bank\": \"1\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-fg-prefix-v4-max-next-hops",
+    "feature": "fg-prefix-v4-max-next-hops",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-fine-grained-ecmp.yang",
+    "assumption": "Current pinned YANG prefix-based shape includes its mandatory 1..128 max_next_hops leaf. Prefix-based next hops come from route updates, so this sample intentionally has no FG_NHG_MEMBER rows.",
+    "native": "{\n  \"FG_NHG\": {\n    \"LAB-DYNAMIC-V4\": {\n      \"bucket_size\": \"120\",\n      \"match_mode\": \"prefix-based\",\n      \"max_next_hops\": \"6\"\n    }\n  },\n  \"FG_NHG_PREFIX\": {\n    \"203.0.113.64/26\": {\n      \"FG_NHG\": \"LAB-DYNAMIC-V4\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-fg-prefix-v6-multiple-prefixes",
+    "feature": "fg-prefix-v6-multiple-prefixes",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-fine-grained-ecmp.yang",
+    "assumption": "Current pinned YANG prefix-based IPv6 shape. The max_next_hops is explicit and both prefixes refer to the one declared group. The Docker VS case checks CONFIG_DB shape, not hardware capacity.",
+    "native": "{\n  \"FG_NHG\": {\n    \"LAB-DYNAMIC-V6\": {\n      \"bucket_size\": \"64\",\n      \"match_mode\": \"prefix-based\",\n      \"max_next_hops\": \"8\"\n    }\n  },\n  \"FG_NHG_PREFIX\": {\n    \"2001:db8:64::/48\": {\n      \"FG_NHG\": \"LAB-DYNAMIC-V6\"\n    },\n    \"2001:db8:65::/48\": {\n      \"FG_NHG\": \"LAB-DYNAMIC-V6\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-vlan-ra-min-interval-explicit-false",
+    "feature": "vlan-ra-min-interval-explicit-false",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ipv6-nd-common.yang",
+    "assumption": "The shared ND YANG allows a 1-second nd_ra_interval and boolean nd_other_config_flag. Docker VS validates configuration shape. an IPv6 host is needed to observe advertisements.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan221\": {\n      \"vlanid\": \"221\"\n    }\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan221\": {\n      \"nd_ra_interval\": \"1\",\n      \"nd_other_config_flag\": \"false\"\n    },\n    \"Vlan221|2001:db8:221::1/64\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-vlan-ra-max-interval-o-flag",
+    "feature": "vlan-ra-max-interval-o-flag",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ipv6-nd-common.yang",
+    "assumption": "Boundary case for the 1..1800 second interval range and affirmative O flag on a synthetic routed VLAN interface.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan222\": {\n      \"vlanid\": \"222\"\n    }\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan222\": {\n      \"nd_ra_interval\": \"1800\",\n      \"nd_other_config_flag\": \"true\"\n    },\n    \"Vlan222|2001:db8:222::1/64\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-vlan-ra-interval-only",
+    "feature": "vlan-ra-interval-only",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ipv6-nd-common.yang",
+    "assumption": "A mid-range explicit interval without an O flag tests omission preservation. It does not imply a platform default for that flag.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan223\": {\n      \"vlanid\": \"223\"\n    }\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan223\": {\n      \"nd_ra_interval\": \"75\"\n    },\n    \"Vlan223|2001:db8:223::1/64\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-vlan-ra-explicit-o-flag-only",
+    "feature": "vlan-ra-explicit-o-flag-only",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ipv6-nd-common.yang",
+    "assumption": "An explicit false O flag without an interval exercises independent optional-field preservation on a synthetic IPv6 SVI.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan224\": {\n      \"vlanid\": \"224\"\n    }\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan224\": {\n      \"nd_other_config_flag\": \"false\"\n    },\n    \"Vlan224|2001:db8:224::1/64\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-vlan-ra-inside-vrf",
+    "feature": "vlan-ra-inside-vrf",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang",
+    "assumption": "Synthetic VLAN 225 in VrfGREEN with both router advertisement fields. Confirm VRF binding and advertisement behavior on a live target.",
+    "native": "{\n  \"VRF\": {\n    \"VrfGREEN\": {}\n  },\n  \"VLAN\": {\n    \"Vlan225\": {\n      \"vlanid\": \"225\"\n    }\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan225\": {\n      \"vrf_name\": \"VrfGREEN\",\n      \"nd_ra_interval\": \"60\",\n      \"nd_other_config_flag\": \"false\"\n    },\n    \"Vlan225|2001:db8:225::1/64\": {}\n  }\n}\n"
   }
 ]

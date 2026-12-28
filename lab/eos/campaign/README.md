@@ -187,3 +187,9 @@ A client lease, a live cache and route-origin policy all require separate tests.
 [Compact SPAN trial 1](../../../fixtures/captures/eos/mirror-security/span-trial-1.json) used the same commands as mirror and routing trial 1 in a fresh guest. Both lines matched when expected port names used Ethernet1 and Ethernet2. The replay verifies the spaced and compact spellings map to the same session. This check leaves mirrored packets, encapsulation and hardware limits open.
 
 [HTTPS disabled trial 1](../../../fixtures/captures/eos/mirror-security/https-disabled-trial-1.json) confirmed the shutdown prompt and then timed out on the client certificate step. The runner stopped at the unrecognized state. No effective settings, certificate exchange or API availability were observed.
+
+## Management access
+
+Run `bash lab/eos/run.sh campaign-management` first. In [trial 1](../../../fixtures/captures/eos/management/trial-1.json), the guest rejected `connection limit 20 per-host 4`. Five other cases matched. After cleanup, run `bash lab/eos/run.sh campaign-management-retry` in a fresh guest. [Trial 2](../../../fixtures/captures/eos/management/trial-2.json) matched all seven cases, including separate commands for those two settings as in [Arista's SSH template](https://github.com/aristanetworks/avd/blob/v6.1.0/python-avd/pyavd/_eos_cli_config_gen/j2templates/eos/management-ssh.j2#L39-L44).
+
+The reports contain per-case projections. Replay combines the observed sections to exercise the [typed model](../../../docs/eos-management-services.md). It leaves SSH enforcement, TLS negotiation and API availability open.

@@ -22,6 +22,11 @@ also uses a hyphen. This XR profile accepts only the maximum interval.
 Millisecond RA modes, retry counts, preference and prefix lifetime options
 remain outside this typed subset. No managed XE support is inferred.
 
+SONiC VLAN router advertisements are covered separately on the `sonic` profile
+in the `config/sonic-ra` container. Its `interval-s` leaf maps to `VLAN_INTERFACE.nd_ra_interval`
+(1–1800 seconds), and `other-configuration` maps to
+`nd_other_config_flag`. Omitted flags and timers stay absent. See the [SONiC switching guide](sonic-switching.md) for the upstream constraints.
+
 For qualification use an isolated IPv6 segment. Observe periodic and
 solicited advertisements, lifetimes, M/O flags and host routing state.
 After changing the lifetime to zero, verify that the host withdraws the

@@ -1502,7 +1502,17 @@
     "native_sha256": "4d224d5d8ee5454913ba9771e7d04a93f79617709eb2810936cc5b09ea701bd2",
     "statements": 3,
     "syntax_sha256": "a345a25ac9f6435bb1fb3c088c967078abac971a6e306031ea34e4afba4ffd42",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "trust-profiles": {
+          "http-commands": {
+            "enabled": true,
+            "https-enabled": true
+          },
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-event-handler-echo-onboot": {
     "native_sha256": "52ec18483b43585d097e6424eaec8d24d9343c122d3dabca066bc6dceae93bc4",
@@ -2845,16 +2855,44 @@
     "typed": null
   },
   "eos-management-vrf-http-api": {
-    "native_sha256": "41cea509acfa43e98a365a1d67981e98c5531e0b5d114b32122f7d76877dce77",
-    "statements": 3,
-    "syntax_sha256": "03c0b944beb3949b5f2b588ab3ff488f0b1176ed5e5703212555995fa14e4aae",
-    "typed": null
+    "native_sha256": "114575f443055f1d909f7cf52ed7a827f3e678d31c14d365f87fd2dcb7f9bb2e",
+    "statements": 5,
+    "syntax_sha256": "eb2c05d402a626f49620dad74dbed9a9319409daf17097f0e73d4653641bdbf0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "trust-profiles": {
+          "http-commands": {
+            "enabled": true,
+            "https-enabled": true,
+            "vrf": [
+              {
+                "enabled": true,
+                "name": "MGMT-LAB"
+              }
+            ]
+          },
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-mgmt-ssh-access-list": {
     "native_sha256": "55fdce86f8204c138aa6c2bd2e2f00c4814f29011e740a08935add322f7ba75a",
     "statements": 2,
     "syntax_sha256": "afe21e5cf0e2b04cb784486dd481939ce77adbdce7a515ff39f78b2702cf4d4a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "console": {
+          "line": [
+            {
+              "name": "management-ssh",
+              "ssh-ipv4-access-list": "LAB-SSH-SOURCES"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-mlag-peer-link": {
     "native_sha256": "de640bb5bd4056b33e9fe6c2e57a8c782c190ab9ea81219a428fe52554a9bb2e",
@@ -4820,10 +4858,23 @@
     "typed": null
   },
   "eos-ssh-session-limit": {
-    "native_sha256": "9ef59dfe1513cb62907026b0d465ce37152a793e57dac3c55d63cbe810812291",
-    "statements": 2,
-    "syntax_sha256": "71d8ac373a2d5eb961003b20dc45afbd8768bcd889e94d230650499d97cfbe3f",
-    "typed": null
+    "native_sha256": "05f06ad7a7a819d10bb979b8ae8230971478566b0882cb074989b295b7bf7736",
+    "statements": 3,
+    "syntax_sha256": "c9c376fa85db89af72e8df8b407f5ddbacbf5ebcbd5482bc833a69abda0361cd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "console": {
+          "line": [
+            {
+              "name": "management-ssh",
+              "ssh-connection-limit": 20,
+              "ssh-per-host-limit": 4
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-static-fdb-access": {
     "native_sha256": "bf5d84a8efbcc32a66719b34474b6ae4404ed0dd8e25c476c203220a6845c959",

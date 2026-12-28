@@ -1,0 +1,17 @@
+set system host-name 'rosetta-vyos-mgmt'
+set vrf name MGMT table '1001'
+set interfaces ethernet eth0 vrf 'MGMT'
+set interfaces ethernet eth0 address '192.0.2.1/24'
+set interfaces ethernet eth0 address '2001:db8:100::1/64'
+set interfaces ethernet eth0 ipv6 accept-dad '1'
+set vrf name MGMT protocols static route 203.0.113.0/24 next-hop 192.0.2.2
+set vrf name MGMT protocols static route6 2001:db8:200::/64 next-hop 2001:db8:100::2
+set service ssh vrf 'MGMT'
+set service ssh listen-address '192.0.2.1'
+set service router-advert interface eth0 default-lifetime '0'
+set service router-advert interface eth0 interval max '30'
+set service router-advert interface eth0 interval min '10'
+set service router-advert interface eth0 prefix 2001:db8:100::/64 valid-lifetime '3600'
+set service router-advert interface eth0 prefix 2001:db8:100::/64 preferred-lifetime '1800'
+set system ip disable-forwarding
+set system ipv6 disable-forwarding

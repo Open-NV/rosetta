@@ -23,7 +23,7 @@ def interface_name(profile, value):
     """Normalize supported CLI forms at both headers and references."""
     if profile == "eos" and (m := re.fullmatch(r"(?i:vxlan)([1-9][0-9]{0,3})", value)):
         return "Vxlan" + m[1]
-    if profile in {"nxos", "iosxe"}:
+    if profile in {"nxos", "iosxe", "iosxe_sdwan"}:
         for prefix, pattern in (
             (
                 "port-channel" if profile == "nxos" else "Port-channel",
@@ -50,10 +50,18 @@ def interface_name(profile, value):
         return "Loopback" + m[1]
     if profile == "eos" and (m := re.fullmatch(r"(?i:port-channel) ([1-9][0-9]{0,4})", value)):
         return "Port-Channel" + m[1]
+    if profile == "iosxe_sdwan" and (m := re.fullmatch(r"(?i:vlan) ?([0-9]+)", value)):
+        if not re.fullmatch(r"[1-9][0-9]{0,3}", m[1]) or int(m[1]) > 4094:
+            raise ConfigError("Invalid SVI number")
+        return "Vlan" + m[1]
     if profile in {"eos", "nxos"} and (m := re.fullmatch(r"(?i:vlan) ([1-9][0-9]{0,3})", value)):
         if int(m[1]) > 4094:
             raise ConfigError("Invalid SVI number")
         return "Vlan" + m[1]
+    if profile == "iosxe_sdwan" and (
+        m := re.fullmatch(r"(?i:gigabitethernet) ([0-9]+(?:/[0-9]+){1,3})", value)
+    ):
+        return "GigabitEthernet" + m[1]
     return value
 
 

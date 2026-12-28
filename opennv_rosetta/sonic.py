@@ -127,11 +127,31 @@ def vlan_member(key, fields):
     return {"vlan-id": int(vlan[4:]), "interface": port, "tagging-mode": fields["tagging_mode"]}
 
 
+def validate_ra(name, ra):
+    if not re.fullmatch(r"Vlan[1-9][0-9]{0,3}", name) or int(name[4:]) > 4094:
+        raise ConfigError("SONiC router advertisements require a VLAN interface")
+    if (
+        not isinstance(ra, dict)
+        or ra.get("profile") != "sonic"
+        or set(ra) - {"profile", "interval-s", "other-configuration"}
+        or len(ra) == 1
+    ):
+        raise ConfigError("Invalid SONiC RA configuration")
+    if "interval-s" in ra and (
+        type(ra["interval-s"]) is not int or not 1 <= ra["interval-s"] <= 1800
+    ):
+        raise ConfigError("Invalid SONiC RA interval")
+    if "other-configuration" in ra and type(ra["other-configuration"]) is not bool:
+        raise ConfigError("Invalid SONiC RA O flag")
+
+
 def write_interface(result, row):
     name, cfg = row["name"], row["config"]
     table = interface_table(name)
     if table == "VLAN_SUB_INTERFACE" and set(cfg) - {"name", "address", "enabled", "vrf"}:
         raise ConfigError("Unsupported SONiC VLAN subinterface attribute")
+    if "sonic-ra" in cfg:
+        validate_ra(name, cfg["sonic-ra"])
     is_lag = table == "PORTCHANNEL_INTERFACE"
     fields = {}
     aliases = LAG_FIELDS if is_lag else PORT_FIELDS
@@ -168,5 +188,10 @@ def write_interface(result, row):
         )
         if "sonic-mpls-enabled" in cfg:
             entries[name]["mpls"] = "enable" if cfg["sonic-mpls-enabled"] else "disable"
+        if ra := cfg.get("sonic-ra"):
+            if "interval-s" in ra:
+                entries[name]["nd_ra_interval"] = str(ra["interval-s"])
+            if "other-configuration" in ra:
+                entries[name]["nd_other_config_flag"] = str(ra["other-configuration"]).lower()
         for addr in cfg.get("address", []):
             entries[f"{name}|{addr}"] = {}

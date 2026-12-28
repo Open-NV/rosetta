@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 208 feature families, **152** have primary examples, **110** have strict offline cases and **65** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **152** have primary examples, **113** have strict offline cases and **68** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -30,13 +30,13 @@ Example links open the first case in each group. Vector includes independent exp
 | Clock | V | — | — | [Strict 1](../../fixtures/research/eos.json#L325) | Time zone, DST recurrence, UTC offset and local logging |
 | NTP | V | [local-readback 51](#source-51) | [Path](../schema/search.md#match-eos-ntp) | [Vector 3](../../fixtures/typed/eos.json#L1399) · [Strict 1](../../fixtures/research/eos.json#L178) | Server, peer, prefer, polling, version, source VRF and authentication |
 | PTP and SyncE | H | — | — | [Plan 4](../../fixtures/hardware/eos.json#L3) | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
-| Management VRF | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L626) | Out-of-band address, IPv6, gateway, source selection and leakage |
+| Management VRF | V | [local-readback 624](#source-624) | — | [Strict 1](../../fixtures/research/eos.json#L626) | Out-of-band address, IPv6, gateway, source selection and leakage |
 | Console and VTY | V | [local-readback 416](#source-416) | — | [Vector 3](../../fixtures/typed/eos.json#L3940) · [Strict 1](../../fixtures/research/eos.json#L633) | Line ranges, timeout, access-class, transport and terminal settings |
 | Local users and RBAC | V | — | [Path](../schema/search.md#match-eos-local-users-and-rbac) | [Strict 1](../../fixtures/research/eos.json#L640) | Privilege, groups, command roles, password references and SSH keys |
 | AAA method lists | V | — | [Path](../schema/search.md#match-eos-aaa-method-lists) | [Strict 1](../../fixtures/research/eos.json#L647) | Login, exec, commands, accounting, named/default and fallback |
 | RADIUS | V | — | [Path](../schema/search.md#match-eos-radius) | [Strict 1](../../fixtures/research/eos.json#L654) | Servers, groups, ports, retransmit, source, VRF and failover |
 | TACACS+ | V | — | [Path](../schema/search.md#match-eos-tacacs) | [Strict 1](../../fixtures/research/eos.json#L661) | Legacy hosts, named groups, deadtime and command authorization |
-| SSH | V | — | [Path](../schema/search.md#match-eos-ssh) | [Inspect 2](../../fixtures/research/eos.json#L668) | Version, source filtering, idle timeout, host key references and algorithms |
+| SSH | V | [local-rejection 623](#source-623) · [local-readback 624](#source-624) | [Path](../schema/search.md#match-eos-ssh) | [Strict 2](../../fixtures/research/eos.json#L668) | Version, source filtering, idle timeout, host key references and algorithms |
 | TLS and trust | P | [local-incomplete 593](#source-593) · [local-incomplete 601](#source-601) | — | [Strict 1](../../fixtures/research/eos.json#L1053) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L1179) | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | — | — | [Plan 2](../../fixtures/hardware/eos.json#L111) | Standby supervisor, SSO, NSF and switchover on redundant hardware |
@@ -53,7 +53,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NETCONF | V | — | — | [Strict 3](../../fixtures/research/eos.json#L682) | Capabilities, candidate, edit-config, locks, error handling and rollback |
 | RESTCONF | V | — | — | [Strict 2](../../fixtures/research/eos.json#L689) · [Inspect 1](../../fixtures/research/eos.json#L997) | Data paths, media types, PATCH, DELETE and errors |
 | gNMI and OpenConfig | V | — | — | [Strict 1](../../fixtures/research/eos.json#L549) | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
-| Vendor APIs | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L542) | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
+| Vendor APIs | V | [local-readback 624](#source-624) | — | [Strict 1](../../fixtures/research/eos.json#L542) | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
 | Telemetry | V | — | — | [Strict 1](../../fixtures/research/eos.json#L556) | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
 
 ## Visibility
@@ -231,10 +231,10 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Standard IPv4 ACLs | V | — | — | [Strict 2](../../fixtures/research/eos.json#L276) | Numbered, named, wildcard, host, remark, sequence and ordered actions |
-| Extended IPv4 ACLs | V | [local-readback 216](#source-216) · [local-readback 302](#source-302) · [local-readback 419](#source-419) | — | [Vector 4](../../fixtures/typed/eos.json#L3) · [Strict 3](../../fixtures/research/eos.json#L66) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
+| Extended IPv4 ACLs | V | [local-readback 216](#source-216) · [local-readback 302](#source-302) · [local-readback 419](#source-419) · [local-readback 624](#source-624) | — | [Vector 4](../../fixtures/typed/eos.json#L3) · [Strict 3](../../fixtures/research/eos.json#L66) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
 | IPv6 ACLs | V | [local-readback 216](#source-216) · [local-readback 302](#source-302) | — | [Vector 4](../../fixtures/typed/eos.json#L200) · [Strict 3](../../fixtures/research/eos.json#L150) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
 | MAC ACLs | P | [local-readback 526](#source-526) | — | [Vector 2](../../fixtures/typed/eos.json#L3765) · [Strict 1](../../fixtures/research/eos.json#L563) | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
-| ACL bindings | P | [local-rejection 215](#source-215) · [local-rejection 217](#source-217) · [local-rejection 303](#source-303) · [local-rejection 308](#source-308) · [local-readback 311](#source-311) · [local-rejection 312](#source-312) · [local-readback 526](#source-526) | [Path](../schema/search.md#match-eos-acl-bindings) | [Vector 4](../../fixtures/typed/eos.json#L148) · [Inspect 1](../../fixtures/research/eos.json#L570) | Routed, bridged, management, control plane, ingress/egress and detach order |
+| ACL bindings | P | [local-rejection 215](#source-215) · [local-rejection 217](#source-217) · [local-rejection 303](#source-303) · [local-rejection 308](#source-308) · [local-readback 311](#source-311) · [local-rejection 312](#source-312) · [local-readback 526](#source-526) · [local-readback 624](#source-624) | [Path](../schema/search.md#match-eos-acl-bindings) | [Vector 4](../../fixtures/typed/eos.json#L148) · [Inspect 1](../../fixtures/research/eos.json#L570) | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L577) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | ? | — | — | — | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | - | — | — | — | IDS/IPS, URL filtering, app classification, update feeds and inspection |
@@ -901,3 +901,15 @@ Shutdown returned its expected prompt. The client certificate command timed out.
 **local-readback** · [cEOSarm-lab 4.35.8M private VLAN trial 1](../../fixtures/captures/eos/pvlan/trial-1.json)
 
 All six cases matched 18 scoped CLI lines. Isolated and community secondaries, an access binding, an isolated secondary trunk and promiscuous egress translation survived combined replay. No traffic or hardware isolation was measured.
+
+### Source 623
+
+**local-rejection** · [cEOSarm-lab 4.35.8M management trial 1](../../fixtures/captures/eos/management/trial-1.json)
+
+The CLI rejected the combined total and per-host limit command. Five other cases matched. The two limits were retested independently in a new guest.
+
+### Source 624
+
+**local-readback** · [cEOSarm-lab 4.35.8M management trial 2](../../fixtures/captures/eos/management/trial-2.json)
+
+Seven cases matched the named IPv4 ACL and SSH binding, separate total and per-host limits, VRF, global HTTPS port and VRF administrative setting. No remote login, API connection, trust or limit enforcement tested.

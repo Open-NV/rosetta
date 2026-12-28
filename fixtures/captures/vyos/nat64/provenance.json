@@ -1,0 +1,35 @@
+{
+  "guest_version": "VyOS 2026.12.24-0014-rolling",
+  "phase": "nat64",
+  "prerequisites": [
+    "eth0"
+  ],
+  "iso_filename": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_url": "https://github.com/vyos/vyos-nightly-build/releases/download/2026.12.24-0014-rolling/vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "minisign_verified": true,
+  "capture_time_utc": "2026-12-28T07:56:33.134992+00:00",
+  "guest_type": "VyOS rolling live ISO under qemu-system-x86_64 TCG",
+  "guest_resources": {
+    "vcpus": 1,
+    "memory_mib": 2048
+  },
+  "container_limits": {
+    "memory_gib": 3,
+    "cpus": 1,
+    "network": "none"
+  },
+  "qemu_network": "internal hub only; no host uplink",
+  "persistence": "Live ISO only; configuration was not installed or saved across reboot",
+  "commit_readback_confirmed": true,
+  "readback_command": "show configuration commands",
+  "readback_statement_count": 7,
+  "raw_transcript_removed_after_sanitization": true,
+  "readback_scope": "Ethernet, host name and exact firewall or address translation settings in candidate order",
+  "host_network_used": false,
+  "traffic_generated": false,
+  "forwarding_asserted": false,
+  "translation_behavior_asserted": false,
+  "firewall_behavior_asserted": false,
+  "bare_ethernet_parent_replaced_by_addresses": true
+}

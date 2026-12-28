@@ -168,3 +168,18 @@ Run `bash lab/sonic/run.sh campaign lab/sonic/campaign-dhcp-6.json` with the pin
 artifact and a fresh campaign cache. The six fixed configurations use
 `DHCP_SERVER_IPV4` with port or match-based assignments. They test exact field
 readback only. See the [field and reference model](../../docs/sonic-dhcp.md).
+
+## Management and telemetry
+
+Use a fresh cache and a new comparison directory for each export.
+
+```sh
+bash lab/sonic/run.sh campaign lab/sonic/campaign-management-9.json
+bash lab/sonic/run.sh export-campaign lab/sonic/campaign-management-9.json .lab-cache/management-comparison
+```
+
+The [nine readbacks](../../fixtures/captures/sonic/campaigns/sonic-management-9/manifest.json) matched each supplied CONFIG_DB field and type in isolation. See [management fields and review flags](../../docs/sonic-management.md) for the gap between stored values and service behavior.
+
+## Fine-grained ECMP and VLAN router advertisements
+
+Run `bash lab/sonic/run.sh campaign lab/sonic/campaign-ecmp-ra-9.json`, then `bash lab/sonic/run.sh export-campaign lab/sonic/campaign-ecmp-ra-9.json .lab-cache/ecmp-ra-comparison` with a new output directory. The [nine records](../../fixtures/captures/sonic/campaigns/sonic-ecmp-ra-9/manifest.json) preserve the supplied values and field types. The two prefix-based examples include the maximum next-hop count required by the [pinned model](../../docs/sonic-switching.md). The original prefix-based readback without that field remains a separate schema discrepancy. Database storage alone cannot confirm route installation, ECMP balancing or IPv6 advertisements on a VLAN.

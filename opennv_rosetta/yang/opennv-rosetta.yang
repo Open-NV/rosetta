@@ -701,6 +701,80 @@ module opennv-rosetta {
         leaf rate-kbps { type uint32 { range "0..100000000"; } mandatory true; units "kbit/s"; }
       }
     }
+    container sonic-switching {
+      presence "Explicit SONiC spanning tree, FDB synchronization and multichassis aggregation.";
+      leaf profile { type enumeration { enum sonic; } mandatory true; }
+      container global {
+        presence "Explicit STP GLOBAL row.";
+        leaf mode { type enumeration { enum pvst; enum mst; } mandatory true; }
+        leaf priority { type uint16 { range "0..61440"; } }
+        leaf hello-time { type uint8 { range "1..10"; } }
+        leaf forward-delay { type uint8 { range "4..30"; } }
+        leaf max-age { type uint8 { range "6..40"; } }
+      }
+      list port {
+        key "interface";
+        leaf interface { type identifier; }
+        leaf enabled { type boolean; }
+        leaf bpdu-guard { type boolean; }
+        leaf bpdu-guard-do-disable { type boolean; }
+        leaf edge-port { type boolean; }
+        leaf portfast { type boolean; }
+        leaf root-guard { type boolean; }
+        leaf uplink-fast { type boolean; }
+        leaf link-type { type enumeration { enum auto; enum point-to-point; enum shared; } }
+        leaf path-cost { type uint32 { range "1..200000000"; } }
+        leaf priority { type uint8 { range "0..240"; } }
+      }
+      leaf fdb-sync-mode { type enumeration { enum kernel; enum fpm; } }
+      list mclag-domain {
+        key "domain-id";
+        max-elements 1;
+        leaf domain-id { type uint16 { range "1..4095"; } }
+        leaf source-address { type ip-literal; mandatory true; }
+        leaf peer-address { type ip-literal; mandatory true; }
+        leaf peer-link { type identifier; mandatory true; }
+        leaf keepalive-interval { type uint16 { range "1..60"; } mandatory true; }
+        leaf session-timeout { type uint16 { range "1..3600"; } mandatory true; }
+      }
+      list mclag-member {
+        key "domain-id interface";
+        leaf domain-id { type uint16 { range "1..4095"; } }
+        leaf interface { type identifier; }
+        leaf type { type enumeration { enum PortChannel; } mandatory true; }
+      }
+    }
+    container sonic-fg-ecmp {
+      presence "Typed SONiC fine-grained ECMP CONFIG_DB configuration.";
+      leaf profile { type enumeration { enum sonic; } mandatory true; }
+      list group {
+        key name;
+        leaf name { type string; }
+        min-elements 1;
+        must "match-mode != 'prefix-based' or (max-next-hops and not(legacy-missing-max-next-hops)) or (legacy-missing-max-next-hops and not(max-next-hops))";
+        leaf bucket-size { type uint16; mandatory true; }
+        leaf match-mode { type enumeration { enum route-based; enum nexthop-based; enum prefix-based; } mandatory true; }
+        leaf max-next-hops { when "../match-mode = 'prefix-based'"; type uint16 { range "1..128"; } }
+        leaf legacy-missing-max-next-hops {
+          when "../match-mode = 'prefix-based'";
+          type boolean;
+          must ". = 'true'";
+          description "Preserves an observed CONFIG_DB omission that conflicts with the pinned YANG requirement.";
+        }
+      }
+      list prefix {
+        key prefix;
+        leaf prefix { type prefix; }
+        leaf group { type string; mandatory true; }
+      }
+      list next-hop-member {
+        key next-hop;
+        leaf next-hop { type ip-literal; }
+        leaf group { type string; mandatory true; }
+        leaf bank { type uint16; mandatory true; }
+        leaf link { type identifier; }
+      }
+    }
     container pbr-policy {
       presence "Selected policy-based routing configuration";
       leaf profile {
@@ -1179,6 +1253,34 @@ module opennv-rosetta {
             min-elements 2;
           }
           must "source-mac-address or destination-mac-address";
+        }
+      }
+    }
+    container vyos-firewall-base {
+      presence "Explicit VyOS IPv4 or IPv6 input or forward base-filter chains.";
+      leaf profile { type enumeration { enum vyos; } mandatory true; }
+      list base-chain {
+        key "family hook";
+        must "default-action or base-rule";
+        ordered-by user;
+        min-elements 1;
+        leaf family { type enumeration { enum ipv4; enum ipv6; } }
+        leaf hook { type enumeration { enum input; enum forward; } }
+        leaf default-action { type enumeration { enum accept; enum drop; enum reject; } }
+        list base-rule {
+          key number;
+          ordered-by user;
+          leaf number { type uint32 { range "1..999999"; } }
+          leaf action { type enumeration { enum accept; enum drop; enum reject; } mandatory true; }
+          leaf source-prefix { type prefix; }
+          leaf destination-prefix { type prefix; }
+          leaf protocol { type enumeration { enum tcp; enum udp; enum icmp; enum icmpv6; } }
+          leaf destination-port { type uint16 { range "1..65535"; } }
+          leaf-list state {
+            type enumeration { enum established; enum invalid; enum new; enum related; }
+          }
+          leaf limit-rate { type string { pattern '[1-9][0-9]*/(second|minute|hour|day)'; } }
+          leaf set-dscp { type uint8 { range "0..63"; } }
         }
       }
     }
@@ -1971,12 +2073,24 @@ module opennv-rosetta {
       }
       container http-commands {
         when "../profile = 'eos'";
-        presence "Explicit EOS HTTP Commands API TLS setting.";
+        presence "Explicit EOS HTTP Commands API settings.";
+        must "enabled or request-client-certificate or https-enabled or vrf";
         leaf enabled { type boolean; description "Explicit management API administrative state."; }
         leaf request-client-certificate {
           type boolean;
-          must ". = 'true'";
-          mandatory true;
+          must ". = 'true' and not(../https-enabled = 'false')";
+        }
+        leaf https-enabled { type boolean; }
+        leaf https-port {
+          type uint16 { range "1..65535"; }
+          must "../https-enabled = 'true'";
+        }
+        list vrf {
+          key name;
+          leaf name { type identifier; }
+          leaf enabled { type boolean; }
+          leaf ipv4-access-list { type identifier; }
+          leaf ipv6-access-list { type identifier; }
         }
       }
       list remote-syslog {
@@ -2159,6 +2273,22 @@ module opennv-rosetta {
             leaf session-limit {
                 type uint8 { range "1..32"; }
                 must "../../profile = 'nxos' and ../name = 'vty'";
+            }
+            leaf ssh-connection-limit {
+                type uint8 { range "1..100"; }
+                must "../../profile = 'eos' and ../name = 'management-ssh'";
+            }
+            leaf ssh-per-host-limit {
+                type uint8 { range "1..20"; }
+                must "../../profile = 'eos' and ../name = 'management-ssh'";
+            }
+            leaf ssh-ipv4-access-list {
+                type string { pattern '[A-Za-z0-9][A-Za-z0-9_.-]{0,63}'; }
+                must "../../profile = 'eos' and ../name = 'management-ssh'";
+            }
+            leaf ssh-ipv6-access-list {
+                type string { pattern '[A-Za-z0-9][A-Za-z0-9_.-]{0,63}'; }
+                must "../../profile = 'eos' and ../name = 'management-ssh'";
             }
             leaf-list transport-input {
                 type enumeration { enum ssh; }
@@ -2358,6 +2488,105 @@ module opennv-rosetta {
           }
         }
       }
+    }
+    container vyos-management {
+      presence "Explicit VyOS forwarding, SSH or IPv6 discovery settings.";
+      leaf profile { type enumeration { enum vyos; } mandatory true; }
+      leaf ipv4-forwarding-disabled { type boolean; must ". = 'true'"; }
+      leaf ipv6-forwarding-disabled { type boolean; must ". = 'true'"; }
+      container ssh {
+        presence "SSH service binding and authentication selection.";
+        leaf vrf { type identifier; }
+        leaf-list listen-address { type ip-literal; }
+        leaf disable-password-authentication { type boolean; must ". = 'true'"; }
+      }
+      list ipv6-port {
+        key "interface";
+        leaf interface { type identifier; }
+        leaf accept-dad { type uint8 { range "0..2"; } }
+        leaf autoconf { type boolean; must ". = 'true'"; }
+        container router-advert {
+          presence "Router advertisement service for this Ethernet interface.";
+          leaf default-lifetime { type uint16 { range "0 | 4..9000"; } units seconds; }
+          leaf interval-max { type uint16 { range "4..1800"; } units seconds; }
+          leaf interval-min { type uint16 { range "3..1350"; } units seconds; }
+          list advertised-prefix {
+            key "prefix";
+            leaf prefix { type prefix; }
+            leaf valid-lifetime {
+              type union {
+                type uint32 { range "1..4294967295"; }
+                type enumeration { enum infinity; }
+              }
+              units seconds;
+            }
+            leaf preferred-lifetime {
+              type union { type uint32; type enumeration { enum infinity; } }
+              units seconds;
+            }
+          }
+        }
+      }
+    }
+    container sonic-management {
+      presence "Explicit SONiC management configuration.";
+      description
+        "Independently modeled CONFIG_DB singletons. Certificate fields are
+         file references only. Validate paths and service activation in the
+         target distribution before attachment.";
+      grouping certificate-paths {
+        leaf ca-crt { type string { length "1..255"; } }
+        leaf server-crt { type string { length "1..255"; } }
+        leaf server-key { type string { length "1..255"; } }
+      }
+      grouping grpc-settings {
+        leaf client-auth { type boolean; }
+        leaf log-level { type uint8 { range "0..100"; } }
+        leaf port { type uint16 { range "1..65535"; } }
+        leaf save-on-set { type boolean; }
+        leaf enable-crl { type boolean; }
+        leaf crl-expire-duration { type uint32; }
+        leaf user-auth {
+          type enumeration { enum cert; enum password; enum jwt; enum none; }
+        }
+        leaf vrf {
+          type enumeration { enum default; enum mgmt; }
+          must ". != 'mgmt' or not(../../management-vrf/enabled = 'false')";
+        }
+      }
+      leaf profile { type enumeration { enum sonic; } mandatory true; }
+      container management-vrf {
+        presence "MGMT_VRF_CONFIG vrf_global";
+        leaf enabled { type boolean; mandatory true; }
+      }
+      container ssh {
+        presence "SSH_SERVER POLICIES";
+        leaf authentication-retries { type uint8 { range "1..100"; } }
+        leaf login-timeout { type uint16 { range "1..600"; } }
+        leaf-list ports {
+          type uint16 { range "1..65535"; }
+          ordered-by user;
+        }
+        leaf inactivity-timeout { type uint16 { range "0..35000"; } }
+        leaf max-sessions { type uint8 { range "0..100"; } }
+        leaf permit-root-login {
+          type enumeration {
+            enum yes; enum prohibit-password; enum forced-commands-only; enum no;
+          }
+        }
+        leaf password-authentication { type boolean; }
+      }
+      container gnmi { presence "GNMI gnmi"; uses grpc-settings; }
+      container telemetry { presence "TELEMETRY gnmi"; uses grpc-settings; }
+      container rest {
+        presence "RESTAPI config";
+        leaf client-auth { type boolean; }
+        leaf allow-insecure { type boolean; }
+        leaf log-level { type enumeration { enum trace; enum info; } }
+      }
+      container gnmi-certificates { presence "GNMI certs"; uses certificate-paths; }
+      container telemetry-certificates { presence "TELEMETRY certs"; uses certificate-paths; }
+      container rest-certificates { presence "RESTAPI certs"; uses certificate-paths; }
     }
     container sonic-chassis {
       presence "Explicit SONiC thermal sensor, chassis module or VoQ settings";
@@ -3393,6 +3622,13 @@ module opennv-rosetta {
         leaf cdp-timer { type uint8 { range "5..254"; } units "seconds"; }
         leaf cdp-holdtime { type uint8 { range "10..255"; } units "seconds"; }
         leaf spanning-tree-mode { type enumeration { enum rapid-pvst; enum mst; } }
+        container managed-switching {
+          presence "Managed IOS XE SD-WAN LAN switching configuration.";
+          leaf profile { type enumeration { enum iosxe_sdwan; } mandatory true; }
+          leaf spanning-tree-mode { type enumeration { enum rapid-pvst; } }
+          leaf lacp-system-priority { type uint16; }
+          leaf mac-aging-time { type uint32 { range "10..1000000"; } units seconds; }
+        }
         container eos-spanning-tree {
           presence "Explicit EOS global spanning tree configuration.";
           must "mode or mst-priority";
@@ -3819,6 +4055,13 @@ module opennv-rosetta {
             leaf managed-address { type boolean; }
             leaf other-configuration { type boolean; }
           }
+          container sonic-ra {
+            presence "SONiC VLAN_INTERFACE router-advertisement options are present.";
+            description "SONiC VLAN_INTERFACE router-advertisement options.";
+            leaf profile { type enumeration { enum sonic; } mandatory true; }
+            leaf interval-s { type uint16 { range "1..1800"; } units seconds; }
+            leaf other-configuration { type boolean; }
+          }
           leaf vrf { type identifier; }
           container ethernet {
             presence "Explicit physical Ethernet link controls on this profile.";
@@ -4120,6 +4363,14 @@ module opennv-rosetta {
             leaf replay-window { type uint32; }
             leaf access-control { type enumeration { enum should-secure; } }
           }
+          container managed-switching {
+            presence "Explicit managed IOS XE SD-WAN LAN port commands.";
+            leaf profile { type enumeration { enum iosxe_sdwan; } mandatory true; }
+            leaf lacp-port-priority { type uint16; }
+            leaf ipv4-unassigned { type boolean; must ". = 'true'"; }
+            leaf bpdu-guard { type boolean; must ". = 'true'"; }
+            leaf root-guard { type boolean; must ". = 'true'"; }
+          }
           leaf native-vlan { type uint16 { range "1..4094"; } }
           leaf trunk-allowed {
             type string { length "1..20480"; }
@@ -4174,6 +4425,65 @@ module opennv-rosetta {
           leaf vlan-id { type uint16 { range "1..4094"; } mandatory true; }
           leaf name { type identifier; }
           leaf enabled { type boolean; }
+        }
+      }
+    }
+    container vyos-nat {
+      presence "Explicit VyOS NAT64 and deterministic carrier-grade NAT configuration.";
+      leaf profile { type enumeration { enum vyos; } mandatory true; }
+      must "nat64 or cgnat";
+      container nat64 {
+        presence "Jool source NAT64 configuration.";
+        list nat64-rule {
+          key number;
+          min-elements 1;
+          max-elements 1;
+          leaf number { type uint32 { range "1..999999"; } }
+          leaf source-prefix { type prefix; mandatory true; }
+          leaf mark { type uint32 { range "1..2147483647"; } }
+          leaf description { type string { length "1..128"; } }
+          leaf disabled { type boolean; must ". = 'true'"; }
+          list nat64-pool {
+            key number;
+            min-elements 1;
+            leaf number { type uint32 { range "1..999999"; } }
+            leaf address { type union { type ip-literal; type prefix; } mandatory true; }
+            leaf port-range { type string { length "1..11"; pattern '[1-9][0-9]{0,4}(-[1-9][0-9]{0,4})?'; } mandatory true; }
+            leaf-list protocol { type enumeration { enum tcp; enum udp; enum icmp; } }
+            leaf description { type string { length "1..128"; } }
+            leaf disabled { type boolean; must ". = 'true'"; }
+          }
+        }
+      }
+      container cgnat {
+        presence "Deterministic subscriber address and port allocation.";
+        leaf log-allocation { type boolean; must ". = 'true'"; }
+        list internal-pool {
+          key name;
+          min-elements 1;
+          leaf name { type string { length "1..128"; pattern '[-_a-zA-Z0-9][a-zA-Z0-9_.+-]*'; } }
+          leaf-list internal-range { type string { length "7..31"; } ordered-by user; min-elements 1; }
+        }
+        list external-pool {
+          key name;
+          min-elements 1;
+          leaf name { type string { length "1..128"; pattern '[-_a-zA-Z0-9][a-zA-Z0-9_.+-]*'; } }
+          leaf external-port-range { type string { length "3..11"; pattern '[1-9][0-9]{0,4}-[1-9][0-9]{0,4}'; } }
+          leaf per-user-port-limit { type uint16 { range "1..65535"; } }
+          list external-range {
+            key range;
+            ordered-by user;
+            min-elements 1;
+            leaf range { type string { length "7..31"; } }
+            leaf sequence { type uint32 { range "1..999999"; } }
+          }
+        }
+        list cgnat-rule {
+          key number;
+          min-elements 1;
+          leaf number { type uint32 { range "1..999999"; } }
+          leaf source-pool { type leafref { path "../../internal-pool/name"; } mandatory true; }
+          leaf translation-pool { type leafref { path "../../external-pool/name"; } mandatory true; }
         }
       }
     }

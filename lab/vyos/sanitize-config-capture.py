@@ -150,6 +150,24 @@ PHASES: dict[str, dict[str, Any]] = {
             "set service dns forwarding ",
         ),
     },
+    "mgmt": {
+        "candidate": "mgmt.set",
+        "raw": "mgmt.raw.txt",
+        "fixture": None,
+        "start": "ROSETTA_MGMT_READBACK_START",
+        "end": "ROSETTA_MGMT_READBACK_END",
+        "count": 17,
+        "strict_prefixes": (
+            "set system host-name ",
+            "set system ip ",
+            "set system ipv6 ",
+            "set vrf ",
+            "set protocols static ",
+            "set interfaces ethernet ",
+            "set service ssh ",
+            "set service router-advert ",
+        ),
+    },
     "fabric": {
         "candidate": "fabric.set",
         "raw": "fabric.raw.txt",
@@ -178,6 +196,76 @@ def normalize(line: str) -> tuple[str, ...]:
 def write_private(path: Path, content: str) -> None:
     path.write_text(content, encoding="utf-8")
     path.chmod(0o600)
+
+
+# Bounded single-NIC trials, each in a separate live session.
+EDGE_PHASES = {"nat64": 7, "cgnat": 9, "filter": 12}
+for label, count in EDGE_PHASES.items():
+    PHASES[label] = {
+        "candidate": f"{label}.set",
+        "raw": f"{label}.raw.txt",
+        "fixture": None,
+        "start": f"ROSETTA_{label.upper()}_READBACK_START",
+        "end": f"ROSETTA_{label.upper()}_READBACK_END",
+        "count": count,
+        "strict_prefixes": (
+            "set system host-name ",
+            "set interfaces ethernet ",
+            "set firewall ",
+            "set nat64 ",
+            "set nat ",
+        ),
+    }
+
+
+def management_state(text):
+    """Extract bounded operational checks. Never export a route dump or socket list."""
+    rows = [line.strip() for line in text.splitlines() if line.strip()]
+    offset = 0
+
+    def section(name):
+        nonlocal offset
+        start, end = name + "BEGIN", name + "END"
+        if rows.count(start) != 1 or rows.count(end) != 1:
+            raise ValueError(name)
+        left, right = rows.index(start), rows.index(end)
+        if not offset <= left < right:
+            raise ValueError(name)
+        offset = right + 1
+        return " ".join(rows[left + 1 : right])
+
+    result = {}
+    for family, prefix, gateway in (
+        ("4", "203.0.113.0/24", "192.0.2.2"),
+        ("6", "2001:db8:200::/64", "2001:db8:100::2"),
+    ):
+        for key in ("RIB", "MAIN"):
+            routes = json.loads(section(key + family))
+            if not isinstance(routes, list) or any(
+                not isinstance(row, dict) or row.get("dst") != prefix for row in routes
+            ):
+                raise ValueError(key + family)
+            if key == "MAIN":
+                result["ipv" + family + "_exact_prefix_absent_from_main"] = not routes
+            else:
+                result["ipv" + family + "_table_1001_next_hop_matched"] = (
+                    len(routes) == 1
+                    and routes[0].get("gateway") == gateway
+                    and routes[0].get("dev") == "eth0"
+                    and routes[0].get("type", "unicast") == "unicast"
+                )
+    for family in ("4", "6"):
+        value = section("FWD" + family)
+        if value not in {"0", "1"}:
+            raise ValueError("FWD" + family)
+        result["ipv" + family + "_global_forwarding_disabled"] = value == "0"
+    listener = section("SSH4")
+    if listener and not re.fullmatch(r"(?:LISTEN\s+\d+\s+\d+\s+\S+:22\s+\S+\s*)+", listener):
+        raise ValueError("SSH4")
+    result["single_ipv4_listener_on_configured_address"] = bool(
+        re.fullmatch(r"LISTEN\s+\d+\s+\d+\s+192\.0\.2\.1(?:%MGMT)?:22\s+\S+", listener)
+    )
+    return result
 
 
 def main() -> int:
@@ -248,6 +336,8 @@ def main() -> int:
         "pbr",
         "fabric",
         "edge-services",
+        "mgmt",
+        *EDGE_PHASES,
     }:
         prefix = f"ROSETTA_{phase.upper()}_INITIAL_"
         before, after = prefix + "START", prefix + "END"
@@ -267,7 +357,7 @@ def main() -> int:
                 return 1
             allowed_boot_ports = {"eth0", "eth1"} if phase == "access" else {"eth0"}
             if (
-                phase in {"access", "pbr", "fabric", "edge-services"}
+                phase in {"access", "pbr", "fabric", "edge-services", "mgmt", *EDGE_PHASES}
                 and tokens[:3] == ("set", "interfaces", "ethernet")
                 and len(tokens) == 4
                 and tokens[3] in allowed_boot_ports
@@ -322,11 +412,11 @@ def main() -> int:
     # both exact candidate addresses and the complete scoped readback first.
     bare_eth0 = ("set", "interfaces", "ethernet", "eth0")
     populated = (
-        phase in {"pbr", "fabric", "edge-services"}
+        phase in {"pbr", "fabric", "edge-services", "mgmt", *EDGE_PHASES}
         and bare_eth0 in boot_defaults
         and observed.keys() == allowed.keys()
         and sum(tokens[:5] == (*bare_eth0, "address") for tokens in observed)
-        == (2 if phase == "pbr" else 1)
+        == (2 if phase in {"pbr", "mgmt"} else 1)
     )
     if populated:
         boot_defaults.remove(bare_eth0)
@@ -339,6 +429,14 @@ def main() -> int:
             file=sys.stderr,
         )
         return 1
+
+    if phase == "mgmt":
+        try:
+            kernel = management_state(source[end_index + len(end_marker) :])
+        except ValueError as exc:
+            message = "invalid JSON" if isinstance(exc, json.JSONDecodeError) else str(exc)
+            print("Incomplete management state check", message, file=sys.stderr)
+            return 1
 
     capture_dir.mkdir(parents=True, exist_ok=True)
     capture_dir.chmod(0o700)
@@ -359,7 +457,7 @@ def main() -> int:
             ["eth0", "eth1"]
             if phase == "access"
             else ["eth0"]
-            if phase in {"pbr", "fabric", "edge-services"}
+            if phase in {"pbr", "fabric", "edge-services", "mgmt", *EDGE_PHASES}
             else ["eth0", "lo"]
             if phase in {"ospfv3", "igp", "multicast", "discovery", "wan", "links"}
             else []
@@ -379,6 +477,18 @@ def main() -> int:
         "readback_statement_count": spec["count"],
         "raw_transcript_removed_after_sanitization": True,
     }
+    if phase in EDGE_PHASES:
+        provenance.update(
+            {
+                "readback_scope": "Ethernet, host name and exact firewall or address translation settings in candidate order",
+                "host_network_used": False,
+                "traffic_generated": False,
+                "forwarding_asserted": False,
+                "translation_behavior_asserted": False,
+                "firewall_behavior_asserted": False,
+                "bare_ethernet_parent_replaced_by_addresses": populated,
+            }
+        )
     if phase == "links":
         provenance.update(
             {
@@ -412,6 +522,20 @@ def main() -> int:
                 "bare_ethernet_parent_replaced_by_addresses": populated,
                 "pbr_forwarding_asserted": False,
                 "next_hop_reachability_asserted": False,
+            }
+        )
+    if phase == "mgmt":
+        provenance.update(
+            {
+                "readback_scope": "management VRF, local SSH listener, dual-stack static route settings and IPv6 router-advertisement configuration",
+                "host_network_used": False,
+                "traffic_generated": False,
+                "ssh_connectivity_asserted": False,
+                "kernel_checks": kernel,
+                "route_reachability_asserted": False,
+                "neighbor_discovery_packet_behavior_asserted": False,
+                "router_advertisement_vrf_binding_asserted": False,
+                "forwarding_asserted": False,
             }
         )
     if phase == "fabric":

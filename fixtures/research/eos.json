@@ -625,9 +625,9 @@
   {
     "id": "eos-management-vrf-http-api",
     "feature": "management-vrf",
-    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
-    "assumption": "EOS 4.37 API server configuration example. This selects a VRF for the HTTP commands API. The VRF must have usable addressing and routes before a remote client can connect.",
-    "native": "management api http-commands\n   vrf MGMT-LAB\n      protocol https\n"
+    "source": "https://anta.arista.com/v1.11.0/getting-started/",
+    "assumption": "EOS eAPI configuration example with a global HTTPS server and explicit activation in a named VRF. The VRF requires usable addressing and routes; restrict management access using approved service ACLs and authentication.",
+    "native": "management api http-commands\n   protocol https\n   no shutdown\n   vrf MGMT-LAB\n      no shutdown\n"
   },
   {
     "id": "eos-console-ssh-idle-timeout",
@@ -667,9 +667,9 @@
   {
     "id": "eos-ssh-session-limit",
     "feature": "ssh",
-    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
-    "assumption": "The SSH management context can constrain total and per-host connections. Verify the limits with independent clients and console recovery in a disposable lab.",
-    "native": "management ssh\n   connection limit 20 per-host 4\n"
+    "source": "https://github.com/aristanetworks/avd/blob/v6.1.0/python-avd/pyavd/_eos_cli_config_gen/j2templates/eos/management-ssh.j2",
+    "assumption": "The SSH management context can constrain total and per-host connections with independent commands. Verify the limits with independent clients and console recovery in a disposable lab.",
+    "native": "management ssh\n   connection limit 20\n   connection per-host 4\n"
   },
   {
     "id": "eos-config-session-description",

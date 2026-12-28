@@ -131,10 +131,38 @@ def validate(data: dict) -> None:
     if profile == "eos":
         _require(set(data) <= {"profile", "http-commands"})
         row = data.get("http-commands")
-        _require(isinstance(row, dict) and set(row) <= {"request-client-certificate", "enabled"})
-        _require(row.get("request-client-certificate") is True)
-        if "enabled" in row:
-            _require(type(row["enabled"]) is bool)
+        _require(
+            isinstance(row, dict)
+            and row
+            and set(row)
+            <= {"request-client-certificate", "enabled", "https-enabled", "https-port", "vrf"}
+        )
+        if "request-client-certificate" in row:
+            _require(
+                row["request-client-certificate"] is True and row.get("https-enabled") is not False
+            )
+        for key in ("enabled", "https-enabled"):
+            if key in row:
+                _require(type(row[key]) is bool)
+        if "https-port" in row:
+            _require(row.get("https-enabled") is True and type(row["https-port"]) is int)
+            _require(1 <= row["https-port"] <= 65535)
+        if "vrf" in row:
+            _require(isinstance(row["vrf"], list) and bool(row["vrf"]))
+            seen = set()
+            for vrf in row["vrf"]:
+                _require(
+                    isinstance(vrf, dict)
+                    and set(vrf) <= {"name", "enabled", "ipv4-access-list", "ipv6-access-list"}
+                )
+                name = _name(vrf.get("name"))
+                _require(name not in seen)
+                seen.add(name)
+                if "enabled" in vrf:
+                    _require(type(vrf["enabled"]) is bool)
+                for key in ("ipv4-access-list", "ipv6-access-list"):
+                    if key in vrf:
+                        _name(vrf[key])
         return
     if profile == "vyos":
         _require(set(data) <= {"profile", "remote-syslog"})
@@ -244,21 +272,48 @@ class Projection:
 
     def _eos(self, statement: Statement) -> bool:
         line, parents = statement.command, statement.parents
-        if not parents and line == "management api http-commands":
+        header = "management api http-commands"
+        if not parents and line == header:
             _require(not self._eos_http_header_seen, "Duplicate EOS HTTP Commands API header")
             self._eos_http_header_seen = True
             return True
-        if parents == ("management api http-commands",) and line in {"shutdown", "no shutdown"}:
-            _require(self._eos_http_header_seen, "HTTP API setting has no parent")
-            _once(self.config.setdefault("http-commands", {}), "enabled", line == "no shutdown")
+        if not parents or parents[0] != header:
+            if line.startswith("protocol https"):
+                raise ConfigError("HTTPS setting is outside HTTP Commands API scope")
+            return False
+        _require(self._eos_http_header_seen, "HTTP API setting has no parent")
+        row = self.config.setdefault("http-commands", {})
+        if parents == (header,):
+            if line in {"shutdown", "no shutdown"}:
+                _once(row, "enabled", line == "no shutdown")
+            elif line == "protocol https certificate":
+                _once(row, "request-client-certificate", True)
+            elif line == "no protocol https":
+                _once(row, "https-enabled", False)
+            elif match := re.fullmatch(r"protocol https(?: port ([0-9]{1,5}))?", line):
+                _once(row, "https-enabled", True)
+                if match[1] is not None:
+                    _once(row, "https-port", int(match[1]))
+            elif match := re.fullmatch(r"vrf (\S+)", line):
+                name = _name(match[1])
+                vrfs = row.setdefault("vrf", [])
+                _require(not any(vrf["name"] == name for vrf in vrfs), "Duplicate EOS HTTP API VRF")
+                vrfs.append({"name": name})
+            else:
+                raise ConfigError("Unsupported HTTP Commands API setting")
             return True
-        if parents == ("management api http-commands",) and line == "protocol https certificate":
-            _require(self._eos_http_header_seen, "HTTP API TLS command has no parent")
-            _once(self.config.setdefault("http-commands", {}), "request-client-certificate", True)
-            return True
-        if line.startswith("protocol https certificate"):
-            raise ConfigError("HTTPS certificate request is outside HTTP Commands API scope")
-        return False
+        if len(parents) == 2 and (match := re.fullmatch(r"vrf (\S+)", parents[1])):
+            name = _name(match[1])
+            vrf = next((item for item in row.get("vrf", []) if item["name"] == name), None)
+            _require(vrf is not None, "HTTP API VRF child has no parent")
+            if line in {"shutdown", "no shutdown"}:
+                _once(vrf, "enabled", line == "no shutdown")
+                return True
+            if match := re.fullmatch(r"(ip|ipv6) access-group (\S+)", line):
+                key = "ipv4-access-list" if match[1] == "ip" else "ipv6-access-list"
+                _once(vrf, key, _name(match[2]))
+                return True
+        raise ConfigError("Unsupported nested HTTP Commands API setting")
 
     def _vyos(self, statement: Statement) -> bool:
         words = statement.fields
@@ -360,10 +415,22 @@ def render(profile: str, data: dict) -> str:
     elif profile == "eos":
         row = data["http-commands"]
         lines.append("management api http-commands\n")
-        if row["request-client-certificate"]:
+        if "https-enabled" in row:
+            command = "protocol https" if row["https-enabled"] else "no protocol https"
+            if "https-port" in row:
+                command += f" port {row['https-port']}"
+            lines.append("   " + command + "\n")
+        if row.get("request-client-certificate"):
             lines.append("   protocol https certificate\n")
         if "enabled" in row:
             lines.append("   no shutdown\n" if row["enabled"] else "   shutdown\n")
+        for vrf in row.get("vrf", []):
+            lines.append(f"   vrf {vrf['name']}\n")
+            if "enabled" in vrf:
+                lines.append("      no shutdown\n" if vrf["enabled"] else "      shutdown\n")
+            for key, keyword in (("ipv4-access-list", "ip"), ("ipv6-access-list", "ipv6")):
+                if key in vrf:
+                    lines.append(f"      {keyword} access-group {vrf[key]}\n")
     elif profile == "vyos":
         for row in data["remote-syslog"]:
             prefix = f"set system syslog remote {row['address']}"

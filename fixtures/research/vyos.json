@@ -787,8 +787,8 @@
     "id": "vyos-more-nat64-source-prefix",
     "feature": "nat64-and-nptv6",
     "source": "https://docs.vyos.io/en/rolling/configuration/nat/nat64.html",
-    "assumption": "Recent rolling VyOS NAT64 source translation. Requires correct translation pool and address family design. Documentation addresses are examples only.",
-    "native": "set nat64 source rule 120 source prefix 2001:db8:120::/64\nset nat64 source rule 120 translation pool LAB-V4 address 198.51.100.10\nset nat64 source rule 120 translation pool LAB-V4 protocol tcp\nset nat64 source rule 120 translation pool LAB-V4 protocol udp"
+    "assumption": "Single IPv6 /96 and numeric IPv4 translation pool with a bounded port range. Verify no overlap with the target kernel ephemeral ports. The earlier draft used an invalid /64, a named pool and no port range. See https://github.com/vyos/vyos-1x/blob/current/src/conf_mode/nat64.py for commit-time checks.",
+    "native": "set nat64 source rule 120 source prefix 64:ff9b::/96\nset nat64 source rule 120 translation pool 10 address 198.51.100.10\nset nat64 source rule 120 translation pool 10 port 8192-16383\nset nat64 source rule 120 translation pool 10 protocol tcp\nset nat64 source rule 120 translation pool 10 protocol udp\n"
   },
   {
     "id": "vyos-more-source-pool",
@@ -801,7 +801,7 @@
     "id": "vyos-more-icmp-input-rate",
     "feature": "icmp-and-path-discovery",
     "source": "https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html",
-    "assumption": "Recent rolling VyOS stateful IPv4 firewall. Limits ICMP echo to a synthetic management source. Ruleset attachment and ordering must be configured separately.",
+    "assumption": "IPv4 input filter allowing rate-limited ICMP from one documentation prefix. It covers all ICMP types because no echo-type match is supplied. Verify the actual limit and implicit burst on the target release.",
     "native": "set firewall ipv4 input filter default-action drop\nset firewall ipv4 input filter rule 20 action accept\nset firewall ipv4 input filter rule 20 protocol icmp\nset firewall ipv4 input filter rule 20 source address 192.0.2.0/24\nset firewall ipv4 input filter rule 20 limit rate 10/second"
   },
   {
@@ -905,9 +905,9 @@
   {
     "id": "vyos-more-qos-mark-dscp",
     "feature": "marking-and-trust",
-    "source": "https://docs.vyos.io/en/rolling/configuration/trafficpolicy/",
-    "assumption": "Recent rolling VyOS firewall action marks DSCP for one synthetic class. Attach to an appropriate traffic path and confirm policy ordering.",
-    "native": "set firewall ipv4 forward filter rule 120 action accept\nset firewall ipv4 forward filter rule 120 source address 192.0.2.0/24\nset firewall ipv4 forward filter rule 120 set dscp ef"
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html",
+    "assumption": "Forward filter marks the documentation source prefix with numeric expedited forwarding DSCP 46. The prior ef alias fails the pinned numeric firewall constraint. Verify classification and marking on actual forwarded packets.",
+    "native": "set firewall ipv4 forward filter rule 120 action accept\nset firewall ipv4 forward filter rule 120 source address 192.0.2.0/24\nset firewall ipv4 forward filter rule 120 set dscp 46"
   },
   {
     "id": "vyos-more-qos-limiter",

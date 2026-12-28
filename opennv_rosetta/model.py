@@ -153,6 +153,7 @@ def validate(candidate):
         eos_tracking,
         ethernet,
         icmp,
+        managed_switching,
         pbr,
         port_security,
         storm_control,
@@ -171,6 +172,11 @@ def validate(candidate):
     ):
         raise ConfigError("NX-OS subscriptions require feature telemetry")
     ethernet.validate(system, device.get("interfaces", {}).get("interface", []))
+    managed_switching.validate(
+        system,
+        device.get("interfaces", {}).get("interface", []),
+        device.get("vlans", {}).get("vlan", []),
+    )
     if "static-fdb" in device:
         from . import static_fdb
 
@@ -215,6 +221,7 @@ def validate(candidate):
         neighbor_discovery,
         ospfv3,
         redistribution,
+        sonic,
         sonic_frr,
         sonic_mirror,
         sonic_qos,
@@ -408,6 +415,8 @@ def validate(candidate):
         validate_tags(cfg)
         irb.validate(row["name"], cfg)
         urpf.validate(row["name"], cfg)
+        if "sonic-ra" in cfg:
+            sonic.validate_ra(row["name"], cfg["sonic-ra"])
         port_security.validate(row["name"], cfg)
         storm_control.validate(row["name"], cfg)
         if cfg.get("ios-ospf-lfa") == {}:
@@ -592,6 +601,14 @@ def validate(candidate):
 
 
 KEYS = {
+    "base-chain": ("family", "hook"),
+    "base-rule": ("number",),
+    "nat64-rule": ("number",),
+    "nat64-pool": ("number",),
+    "internal-pool": ("name",),
+    "external-pool": ("name",),
+    "external-range": ("range",),
+    "cgnat-rule": ("number",),
     "counter-group": ("name",),
     "flow-record": ("flow-name",),
     "flow-exporter": ("flow-name",),
@@ -617,6 +634,11 @@ KEYS = {
     "line": ("name",),
     "remote-console-port": ("name",),
     "session": ("name",),
+    "port": ("interface",),
+    "mclag-domain": ("domain-id",),
+    "mclag-member": ("domain-id", "interface"),
+    "ipv6-port": ("interface",),
+    "advertised-prefix": ("prefix",),
     "sdwan-bridge": ("domain-id",),
     "sdwan-l2vpn-instance": ("id",),
     "mirror-session": ("id",),

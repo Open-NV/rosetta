@@ -1496,13 +1496,186 @@
     "native_sha256": "13a03ef690b0366dc5db2b896526f9692722d30b51b4cf9d7cfe471ac06d550d",
     "statements": 1,
     "syntax_sha256": "88d57dab058f7618909cb66d397f3a474244665557a8c505c8e3ff6244ff2547",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-switching": {
+          "fdb-sync-mode": "fpm",
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-fg-ecmp": {
     "native_sha256": "29e59e1e3da0ab017846cb12003af6e5df9e21f936dec2ded3acf90d32fc89b7",
     "statements": 4,
     "syntax_sha256": "232ee5c11b1699c027dcd223289103d7c497d82039f60e358475d62b94c6e44e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-fg-ecmp": {
+          "group": [
+            {
+              "bucket-size": 128,
+              "legacy-missing-max-next-hops": true,
+              "match-mode": "prefix-based",
+              "name": "LAB-GROUP"
+            }
+          ],
+          "next-hop-member": [
+            {
+              "bank": 0,
+              "group": "LAB-GROUP",
+              "next-hop": "192.0.2.1"
+            },
+            {
+              "bank": 1,
+              "group": "LAB-GROUP",
+              "next-hop": "192.0.2.2"
+            }
+          ],
+          "prefix": [
+            {
+              "group": "LAB-GROUP",
+              "prefix": "198.51.100.0/24"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-fg-nexthop-v6": {
+    "native_sha256": "9cfa8d8b273621adc8d41f2f75098d4e580b9a69bb99dfe1fcaccdc3bc5df1bb",
+    "statements": 3,
+    "syntax_sha256": "4f0533f529b08a3cf152bb87fae10b4b90bda41ceb206e9924c6db99a37084c5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-fg-ecmp": {
+          "group": [
+            {
+              "bucket-size": 128,
+              "match-mode": "nexthop-based",
+              "name": "LAB-NH-V6"
+            }
+          ],
+          "next-hop-member": [
+            {
+              "bank": 0,
+              "group": "LAB-NH-V6",
+              "next-hop": "2001:db8:8::11"
+            },
+            {
+              "bank": 1,
+              "group": "LAB-NH-V6",
+              "next-hop": "2001:db8:8::12"
+            }
+          ],
+          "prefix": [],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-fg-prefix-v4-max-next-hops": {
+    "native_sha256": "4adef0ce7e18c1e7508c743a59f612956e8367cb275276ef158024748d5193b9",
+    "statements": 2,
+    "syntax_sha256": "2c7a89260f0e1e516c579b18bea561d429d4161bd72fb03126617cff037e382f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-fg-ecmp": {
+          "group": [
+            {
+              "bucket-size": 120,
+              "match-mode": "prefix-based",
+              "max-next-hops": 6,
+              "name": "LAB-DYNAMIC-V4"
+            }
+          ],
+          "next-hop-member": [],
+          "prefix": [
+            {
+              "group": "LAB-DYNAMIC-V4",
+              "prefix": "203.0.113.64/26"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-fg-prefix-v6-multiple-prefixes": {
+    "native_sha256": "b369b3a0fe5a21b6fb9d5e560ac5a89248f5d02d360b77feb621805b7df14db6",
+    "statements": 3,
+    "syntax_sha256": "0f2f83d954456f7d95dcaa61a251b2d3536907f971148d36fb6f08d9e94bbfb8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-fg-ecmp": {
+          "group": [
+            {
+              "bucket-size": 64,
+              "match-mode": "prefix-based",
+              "max-next-hops": 8,
+              "name": "LAB-DYNAMIC-V6"
+            }
+          ],
+          "next-hop-member": [],
+          "prefix": [
+            {
+              "group": "LAB-DYNAMIC-V6",
+              "prefix": "2001:db8:64::/48"
+            },
+            {
+              "group": "LAB-DYNAMIC-V6",
+              "prefix": "2001:db8:65::/48"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-fg-route-v4-link": {
+    "native_sha256": "97416e516a2f9ea10948d8f921f5b365846a9a3e90beb139ca1a7b7fa2d078ce",
+    "statements": 4,
+    "syntax_sha256": "fb83cbde749e2e539fb102ea5268b44869721d1c45e8aa334ec5aaac66af7016",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "Ethernet8"
+              },
+              "name": "Ethernet8"
+            }
+          ]
+        },
+        "sonic-fg-ecmp": {
+          "group": [
+            {
+              "bucket-size": 120,
+              "match-mode": "route-based",
+              "name": "LAB-ROUTE-V4"
+            }
+          ],
+          "next-hop-member": [
+            {
+              "bank": 0,
+              "group": "LAB-ROUTE-V4",
+              "link": "Ethernet8",
+              "next-hop": "192.0.2.11"
+            }
+          ],
+          "prefix": [
+            {
+              "group": "LAB-ROUTE-V4",
+              "prefix": "198.51.100.0/24"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-flex-acl": {
     "native_sha256": "4a0b92227859b28df8999c9f1202b67fca3c68d671b49d2e01ff143c4206cfd3",
@@ -2809,19 +2982,49 @@
     "native_sha256": "cd692a038bc4376c150dda6a9b0aaaaeae7e36e539e1ae32dc23f0a3c386dacf",
     "statements": 1,
     "syntax_sha256": "043e241fea1b47ced74c272f813dccf28268b36f216ddd87536aabf828244024",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "gnmi": {
+            "save-on-set": true
+          },
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-gnmi-save-disabled": {
     "native_sha256": "ba1df3ce0c1f8d913c42bd3a87b2f9f2c4d42a9297c7e3d019c473f104355f8d",
     "statements": 1,
     "syntax_sha256": "bd841df96752a4ba5d0f246e370d69e982a5348b1bf1954f14fed341b88542ec",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "gnmi": {
+            "save-on-set": false
+          },
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-gnmi-vrf": {
     "native_sha256": "d91db677400669f29cde1930a4c3f4f89101aeec19ac6923a4140ff4f68e3bb1",
     "statements": 1,
     "syntax_sha256": "78394cf0b41003d88bd15d7e4348abd90c322052550c4cad65eccf9867a399d8",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "gnmi": {
+            "client-auth": true,
+            "port": 57400,
+            "user-auth": "cert",
+            "vrf": "mgmt"
+          },
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-interface-ipv6": {
     "native_sha256": "113871c6e26c89d6f3f029bcc213fb30a13f3f56132ccf7dd203758cf0b5ea0b",
@@ -2929,13 +3132,239 @@
     "native_sha256": "736233dc57652a61be6540b80eeb6a3908754b29a7e85ce5b6d1a4402bafd238",
     "statements": 2,
     "syntax_sha256": "64b860a3401f4dcc2c6a9415dee5ab157e88ed31374037677dea965b6ca1831c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-switching": {
+          "mclag-domain": [
+            {
+              "domain-id": 17,
+              "keepalive-interval": 2,
+              "peer-address": "192.0.2.2",
+              "peer-link": "PortChannel100",
+              "session-timeout": 20,
+              "source-address": "192.0.2.1"
+            }
+          ],
+          "mclag-member": [
+            {
+              "domain-id": 17,
+              "interface": "PortChannel20",
+              "type": "PortChannel"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-mgmt-gnmi-crl": {
+    "native_sha256": "574736bae71264f1103aa8c87fa40542ee72ddac05b4959f9c706883c9a0f9f4",
+    "statements": 2,
+    "syntax_sha256": "2acaee81baaa1a99175627965bbe4f37033b986d573e13aeb8e5c9301904de3d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "gnmi": {
+            "client-auth": true,
+            "crl-expire-duration": 86400,
+            "enable-crl": true,
+            "log-level": 2,
+            "port": 57400,
+            "save-on-set": false,
+            "user-auth": "cert",
+            "vrf": "default"
+          },
+          "gnmi-certificates": {
+            "ca-crt": "/etc/sonic/lab/ca.cer",
+            "server-crt": "/etc/sonic/lab/server.cer",
+            "server-key": "/etc/sonic/lab/server.key"
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-mgmt-gnmi-management": {
+    "native_sha256": "20337cd7b415a1a274f9f798d2e3c793462fc3effd77e2b2cbee79d88167cdd5",
+    "statements": 2,
+    "syntax_sha256": "2c98f1534bac66d5d4faafde8a49803d95bf5a93841575f43f774f598296504b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "gnmi": {
+            "client-auth": true,
+            "log-level": 2,
+            "port": 57400,
+            "save-on-set": false,
+            "user-auth": "cert",
+            "vrf": "mgmt"
+          },
+          "management-vrf": {
+            "enabled": true
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-mgmt-gnmi-persist": {
+    "native_sha256": "ecfbfbf3c9f718c5f3c612a162338066f64dea4fc24e123c2df6d39781fe10a0",
+    "statements": 1,
+    "syntax_sha256": "742cfd544e90f664cedc3994794f80037a471bff913aa8a8c9921c9cdf9c164a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "gnmi": {
+            "client-auth": true,
+            "log-level": 2,
+            "port": 57400,
+            "save-on-set": true,
+            "user-auth": "cert",
+            "vrf": "default"
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-mgmt-rest-certs": {
+    "native_sha256": "3aea411cfa82522036d7eec48ddfcdaec9edf45f2e98c44d1f1712b5ca58447e",
+    "statements": 2,
+    "syntax_sha256": "1c90928f90c7803ebb9fd1defae74036779a595de9e45367b43803884750039f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "profile": "sonic",
+          "rest": {
+            "allow-insecure": false,
+            "client-auth": true,
+            "log-level": "info"
+          },
+          "rest-certificates": {
+            "ca-crt": "/etc/sonic/lab/ca.cer",
+            "server-crt": "/etc/sonic/lab/server.crt",
+            "server-key": "/etc/sonic/lab/server.key"
+          }
+        }
+      }
+    }
+  },
+  "sonic-mgmt-ssh-bounded": {
+    "native_sha256": "10786479d2903ac71a0bf397e810fa3caa953392ca605d32011e3d322297aed6",
+    "statements": 1,
+    "syntax_sha256": "8d63ccabafdb02e296d4aba1e47c5bed03b1afee5fb4bd179434d71ea2b3a215",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "profile": "sonic",
+          "ssh": {
+            "authentication-retries": 3,
+            "inactivity-timeout": 10,
+            "login-timeout": 60,
+            "max-sessions": 10,
+            "permit-root-login": "no",
+            "ports": [
+              22,
+              2222
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-mgmt-ssh-default-boundary": {
+    "native_sha256": "a4f5c1d77b6da835ade07e1fd3f476a510613eb4606fe21f30524b21782c6215",
+    "statements": 1,
+    "syntax_sha256": "0b9c3e7f04ffea24beefaff98424cfc30e257c0cf36410205f57c56277834681",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "profile": "sonic",
+          "ssh": {
+            "inactivity-timeout": 0,
+            "max-sessions": 0,
+            "ports": [
+              22
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-mgmt-telemetry-certs": {
+    "native_sha256": "8c36622f46abe87a87eb91bd7915907f1b558966f74f398206b72a1423131c1a",
+    "statements": 2,
+    "syntax_sha256": "05106e79e244876b659208ebc2f2195dc4e629702859cf770d1a5d718bf9bfb4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "profile": "sonic",
+          "telemetry": {
+            "client-auth": true,
+            "port": 50051,
+            "user-auth": "cert"
+          },
+          "telemetry-certificates": {
+            "ca-crt": "/etc/sonic/lab/ca.cer",
+            "server-crt": "/etc/sonic/lab/server.cer",
+            "server-key": "/etc/sonic/lab/server.key"
+          }
+        }
+      }
+    }
+  },
+  "sonic-mgmt-telemetry-vrf": {
+    "native_sha256": "fb4c64e2a47a034352b4cf6439e12ba01a3de720ce7f075488c6fe4ba0a0ed05",
+    "statements": 2,
+    "syntax_sha256": "8a7e8be879d8cb529bfec54f0f758eb1e5db6ef29c8f830e0e2339b9e0016e56",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "management-vrf": {
+            "enabled": true
+          },
+          "profile": "sonic",
+          "telemetry": {
+            "client-auth": true,
+            "log-level": 0,
+            "port": 50051,
+            "save-on-set": false,
+            "user-auth": "cert",
+            "vrf": "mgmt"
+          }
+        }
+      }
+    }
+  },
+  "sonic-mgmt-vrf-global-off": {
+    "native_sha256": "9d32adbc642a40319745e53ea28183bb7389cd070ac06437adcfe903f665dadb",
+    "statements": 1,
+    "syntax_sha256": "33c78194998c6fe323ca501d549dff2b368bcd25fde635a3ca007dd566d7f410",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "management-vrf": {
+            "enabled": false
+          },
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-mgmt-vrf-state": {
     "native_sha256": "4d5de604a808d14048d4818daff4c311fb716c21b76f78e03af7c6695f881166",
     "statements": 1,
     "syntax_sha256": "4090e30df1582d5b4589ffc8d451f6c74cf868f1161f9bc188c486ba7a13bb0f",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "management-vrf": {
+            "enabled": true
+          },
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-mirror-session": {
     "native_sha256": "755d98e3749efceef56b0790e144f9286ae8c8f8bdeef469ac70eedad63c3cf1",
@@ -3001,7 +3430,20 @@
     "native_sha256": "36d6e856294a3cea427921810a0e3909f9bd9f6dfe6c09428957e03f39c97874",
     "statements": 1,
     "syntax_sha256": "ca84918f3f58a3da28deea47311d77f76f1324015366ae98f42dcff4b4ea1bf8",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "profile": "sonic",
+          "ssh": {
+            "inactivity-timeout": 600,
+            "max-sessions": 4,
+            "ports": [
+              22
+            ]
+          }
+        }
+      }
+    }
   },
   "sonic-more-console-switch-management": {
     "native_sha256": "98e7b0ce0c7f651d26306fcccab92ec762d7f4ddbf3c8983f8bace1b9fb3f44d",
@@ -3622,7 +4064,18 @@
     "native_sha256": "0d542f5da07857243fb00429d44d408fa62706d60790d4ba7ef85c4192c2232d",
     "statements": 1,
     "syntax_sha256": "a44ea35d88f0177df431df69fa42e37694ae6be502204445943116c92e067060",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "profile": "sonic",
+          "telemetry-certificates": {
+            "ca-crt": "/etc/sonic/telemetry/ca.pem",
+            "server-crt": "/etc/sonic/telemetry/server.crt",
+            "server-key": "/etc/sonic/telemetry/server.key"
+          }
+        }
+      }
+    }
   },
   "sonic-more-ztp-inband-v4": {
     "native_sha256": "3fe72a335d4ac5f0ca0cb80a74e1f1c2da8c216a1236e587ce4824c7f3e15f5a",
@@ -3809,7 +4262,38 @@
     "native_sha256": "3f0f36ac515d61f6bf1ab656f164a0c02952e1e071e28efdac4897f462e58e37",
     "statements": 3,
     "syntax_sha256": "1e3953714b6d0cfbf265e17b081f2086c0527c6b1acdb40121bf30a626fa1988",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:214::1/64"
+                ],
+                "name": "Vlan214",
+                "sonic-ra": {
+                  "interval-s": 60,
+                  "other-configuration": true,
+                  "profile": "sonic"
+                }
+              },
+              "name": "Vlan214"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 214
+              },
+              "vlan-id": 214
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-netberg-mac-acl-destination-v6": {
     "native_sha256": "ea544e716196f9f460df7c26c2c696f436e1287b2909ecdc7c70d01f11116cb2",
@@ -4868,7 +5352,17 @@
     "native_sha256": "31b18e0bdebf5eb2602b099ef0ec338c074d3eada4d5ed82bf86fac61680d089",
     "statements": 1,
     "syntax_sha256": "d47a4f24eec6b52506e22b2df426fdec583e5c5f1a29c4f9141782ba27a53a9e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "profile": "sonic",
+          "rest": {
+            "allow-insecure": false,
+            "client-auth": true
+          }
+        }
+      }
+    }
   },
   "sonic-restconf-listener-port": {
     "native_sha256": "f3d613a651d4af0a53934b4b40851d4d256fd189a82ae06aa233310575684ffc",
@@ -5050,7 +5544,19 @@
     "native_sha256": "c70ec991e3e485388872dec5414b336c01457a5a92435a79462f7297dd8cc627",
     "statements": 1,
     "syntax_sha256": "3832a8d8b172afbb7e0e1d19267eedbd58505b73059ed03cd1f57a0bc7019307",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "profile": "sonic",
+          "ssh": {
+            "authentication-retries": 4,
+            "login-timeout": 30,
+            "max-sessions": 8,
+            "permit-root-login": "no"
+          }
+        }
+      }
+    }
   },
   "sonic-static-ecmp4": {
     "native_sha256": "aee2cefefefdac9e9ee7efbf8015de478340b48af7f8bbdfb08f33aba11ca706",
@@ -5428,13 +5934,44 @@
     "native_sha256": "0e864f1d4b7858d6b15e4e9dbbf289573aee3c9d3686e44c720a98672d9f0f86",
     "statements": 2,
     "syntax_sha256": "b457cf96e7117f5f1293489e0401c762206fada1ad66de2e8c7155be757a9a6a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-switching": {
+          "global": {
+            "mode": "pvst"
+          },
+          "port": [
+            {
+              "bpdu-guard": true,
+              "enabled": true,
+              "interface": "Ethernet0"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-stp-host-guard": {
     "native_sha256": "528a42ededd7a99bac666b76b97cdeb2bbd1afa84f97908e389fe9e648404eda",
     "statements": 1,
     "syntax_sha256": "c576aff71281373622d3cfa44479f4829836b76e72aaac34a1a4a19b76698959",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-switching": {
+          "port": [
+            {
+              "bpdu-guard": true,
+              "bpdu-guard-do-disable": true,
+              "enabled": true,
+              "interface": "Ethernet8",
+              "portfast": true
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-system-banner": {
     "native_sha256": "b982aa799700a1c9654384212b83cfc784a4e77df7971b446d05bcfb6e8014ae",
@@ -5635,7 +6172,17 @@
     "native_sha256": "2c2f4241492eb814bf209641be44f1d95f9ec2a7a004bac9bbe6e04903037d4d",
     "statements": 1,
     "syntax_sha256": "33257457b28918059828d6f0ec11e7e020a5a5a7a8d0fd11a08a0c3fb8d522ac",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-management": {
+          "profile": "sonic",
+          "telemetry": {
+            "client-auth": true,
+            "port": 50051
+          }
+        }
+      }
+    }
   },
   "sonic-vlan-interface-ipv4": {
     "native_sha256": "d073128b69a2a790f9ea8dc763ad94cb7a3016970058b942a9c58147542b1c3e",
@@ -5707,6 +6254,200 @@
                 "vlan-id": 120
               },
               "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-vlan-ra-explicit-o-flag-only": {
+    "native_sha256": "2830121726036b0b67f5b1ba0b01e27af1c93685e860e99fbdab0bbfd81599c4",
+    "statements": 3,
+    "syntax_sha256": "09b1f685e3eb0be8c331d0cb4cc33c323e8248d34640db94cad856d74be9a324",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:224::1/64"
+                ],
+                "name": "Vlan224",
+                "sonic-ra": {
+                  "other-configuration": false,
+                  "profile": "sonic"
+                }
+              },
+              "name": "Vlan224"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 224
+              },
+              "vlan-id": 224
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-vlan-ra-inside-vrf": {
+    "native_sha256": "2d81596a29ccfb654136fe616cca2a2e6c28b7863f674f7e270f5dccb80cd707",
+    "statements": 4,
+    "syntax_sha256": "fb372bf0f0fa0badeaf0d5403935e7bea2a6668f6a538238c630e17bee776aca",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:225::1/64"
+                ],
+                "name": "Vlan225",
+                "sonic-ra": {
+                  "interval-s": 60,
+                  "other-configuration": false,
+                  "profile": "sonic"
+                },
+                "vrf": "VrfGREEN"
+              },
+              "name": "Vlan225"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "VrfGREEN"
+              },
+              "name": "VrfGREEN"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 225
+              },
+              "vlan-id": 225
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-vlan-ra-interval-only": {
+    "native_sha256": "c03ec96d5e6f6542d16824907618b201defb6518ff90e89fb90c070c4143699c",
+    "statements": 3,
+    "syntax_sha256": "ae3ffd2dad4d0f4d6724b09129e8090a0c1c07b2ad0c57ab532bf8e1dc01fd15",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:223::1/64"
+                ],
+                "name": "Vlan223",
+                "sonic-ra": {
+                  "interval-s": 75,
+                  "profile": "sonic"
+                }
+              },
+              "name": "Vlan223"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 223
+              },
+              "vlan-id": 223
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-vlan-ra-max-interval-o-flag": {
+    "native_sha256": "7b864c71d9bcd275767bdf2dfb992b0d0a8a2b64998c79a6110b26b6c62848fa",
+    "statements": 3,
+    "syntax_sha256": "e08cc42e2d8f5c95b98b47f4b2aaefba38ca793ad22ce60035b0c9ccae6b8578",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:222::1/64"
+                ],
+                "name": "Vlan222",
+                "sonic-ra": {
+                  "interval-s": 1800,
+                  "other-configuration": true,
+                  "profile": "sonic"
+                }
+              },
+              "name": "Vlan222"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 222
+              },
+              "vlan-id": 222
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-vlan-ra-min-interval-explicit-false": {
+    "native_sha256": "180656c5004c65dc37ac9472768fafbd041b214fa954c76ad498036af0c06a62",
+    "statements": 3,
+    "syntax_sha256": "54aa1f5aabb77ff4f0eaeb3bc2ccc8607cce7b3bea87b452639298a9c0523c55",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:221::1/64"
+                ],
+                "name": "Vlan221",
+                "sonic-ra": {
+                  "interval-s": 1,
+                  "other-configuration": false,
+                  "profile": "sonic"
+                }
+              },
+              "name": "Vlan221"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 221
+              },
+              "vlan-id": 221
             }
           ]
         }

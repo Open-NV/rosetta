@@ -31,6 +31,7 @@ from . import (
     isis,
     l2_protection,
     local_access,
+    managed_switching,
     management,
     nat44,
     neighbor_discovery,
@@ -550,6 +551,8 @@ class Projection:
             return True
         if not s.parents and os in icmp.PROFILES and icmp.global_command(os, line, self.system):
             return True
+        if not s.parents and managed_switching.global_command(os, line, self.system):
+            return True
         if ethernet.global_command(os, s, self.system):
             return True
         if self.fdb_config.cli(s):
@@ -680,8 +683,12 @@ class Projection:
                     return False
                 if {"xr-efp", "xr-l2transport"} & self.interface(name).keys():
                     raise ConfigError("Conflicting Layer 2 and routed XR interface sections")
-            elif (m := re.fullmatch(r"vlan (\d+)", line)) and os in {"ios", "iosxe", "nxos", "eos"}:
+            elif (m := re.fullmatch(r"vlan (\d+)", line)) and os in SWITCHES | {
+                managed_switching.PROFILE
+            }:
                 self.vlan(m[1])
+                if os == managed_switching.PROFILE:
+                    managed_switching.bind(self.system)
             elif os == "eos" and (m := re.fullmatch(r"vlan ([0-9][0-9,-]+)", line)):
                 for vid in sorted(expand(m[1])):
                     self.vlan(str(vid))
@@ -747,6 +754,8 @@ class Projection:
                 return True
             if port_security.consume(os, interface_name, line, cfg):
                 return True
+            if managed_switching.port_command(os, line, cfg):
+                return True
             if storm_control.consume(os, interface_name, line, cfg):
                 return True
             if ethernet.consume(os, interface_name, line, cfg) or urpf.consume(
@@ -810,20 +819,26 @@ class Projection:
                 assign(cfg, "enabled", line == "no shutdown")
             elif m := re.fullmatch(r"mtu (\d+)", line):
                 assign(cfg, "mtu", number(m[1]))
-            elif os in SWITCHES and (
+            elif os in SWITCHES | {managed_switching.PROFILE} and (
                 m := re.fullmatch(r"switchport trunk native vlan ([0-9]+)", line)
             ):
                 assign(cfg, "native-vlan", number(m[1]))
-            elif os in SWITCHES and (
+                if os == managed_switching.PROFILE:
+                    managed_switching.bind(cfg)
+            elif os in SWITCHES | {managed_switching.PROFILE} and (
                 m := re.fullmatch(r"switchport trunk allowed vlan (.+)", line)
             ):
                 cfg["trunk-allowed"] = allowed_vlans(m[1], cfg.get("trunk-allowed"))
+                if os == managed_switching.PROFILE:
+                    managed_switching.bind(cfg)
             elif xr and (m := re.fullmatch(r"bundle id ([0-9]+) mode (active|passive|on)", line)):
                 assign(cfg, "channel-group", {"id": number(m[1]), "mode": m[2]})
-            elif os in SWITCHES and (
+            elif os in SWITCHES | {managed_switching.PROFILE} and (
                 m := re.fullmatch(r"channel-group ([0-9]+) mode (active|passive|on)", line)
             ):
                 assign(cfg, "channel-group", {"id": number(m[1]), "mode": m[2]})
+                if os == managed_switching.PROFILE:
+                    managed_switching.bind(cfg)
             elif os == "eos" and (
                 m := re.fullmatch(r"spanning-tree portfast(?: (edge|normal|network|auto))?", line)
             ):
@@ -836,10 +851,12 @@ class Projection:
                 if "eos-bpdu-guard" in cfg:
                     raise ConfigError("Repeated EOS BPDU guard setting")
                 assign(cfg, "eos-bpdu-guard", m[1] == "enable")
-            elif (os in {"ios", "iosxe"} and line == "spanning-tree portfast") or (
+            elif (os in {"ios", "iosxe", "iosxe_sdwan"} and line == "spanning-tree portfast") or (
                 os == "nxos" and line == "spanning-tree port type edge"
             ):
                 assign(cfg, "edge-port", True)
+                if os == managed_switching.PROFILE:
+                    managed_switching.bind(cfg)
             elif line in {"switchport", "no switchport"} and not xr:
                 assign(cfg, "routed", line == "no switchport")
             elif not xr and (m := re.fullmatch(r"switchport mode (access|trunk)", line)):
@@ -1039,6 +1056,21 @@ class Projection:
                 return ospfv3.vyos(self.v3_processes, parts)
             case ("set", "protocols", "ospf", *parts):
                 return ospf.vyos(self.ospf_processes, parts)
+            case (
+                "set",
+                "vrf",
+                "name",
+                name,
+                "protocols",
+                "static",
+                ("route" | "route6") as kind,
+                prefix,
+                "next-hop",
+                hop,
+            ):
+                if "/" not in prefix or hop.lower() == "null0":
+                    raise ConfigError("Expected an explicit VyOS VRF network and next hop")
+                self.vrf_route(name, prefix, hop, 4 if kind == "route" else 6)
             case ("set", "vrf", "name", name, "table", table):
                 assign(self.instances.setdefault(name, {"name": name}), "table", number(table))
             case ("set", "system", "host-name", name):
@@ -1312,6 +1344,30 @@ class Projection:
                 cfg = self.interface(name)
                 for attribute, value in sonic.vlan_sub_interface_config(name, fields).items():
                     assign(cfg, attribute, value)
+            elif (
+                not sep
+                and table == "VLAN_INTERFACE"
+                and fields
+                and set(fields) & {"nd_ra_interval", "nd_other_config_flag"}
+                and set(fields) <= {"nd_ra_interval", "nd_other_config_flag", "vrf_name"}
+            ):
+                cfg = self.interface(name)
+                if "vrf_name" in fields:
+                    assign(cfg, "vrf", sonic.vrf_name(fields["vrf_name"]))
+                ra = cfg.setdefault("sonic-ra", {"profile": "sonic"})
+                if "nd_ra_interval" in fields:
+                    raw = fields["nd_ra_interval"]
+                    if not isinstance(raw, str) or not re.fullmatch(r"0|[1-9][0-9]{0,3}", raw):
+                        raise ConfigError("Invalid SONiC RA interval")
+                    value = int(raw)
+                    if not 1 <= value <= 1800:
+                        raise ConfigError("Invalid SONiC RA interval")
+                    assign(ra, "interval-s", value)
+                if "nd_other_config_flag" in fields:
+                    value = fields["nd_other_config_flag"]
+                    if value not in {"true", "false"}:
+                        raise ConfigError("Invalid SONiC RA O flag")
+                    assign(ra, "other-configuration", value == "true")
             elif not sep and table == "INTERFACE" and "mpls" in fields:
                 if set(fields) - {"mpls", "vrf_name"} or fields["mpls"] not in (
                     "enable",

@@ -1968,7 +1968,28 @@
     "native_sha256": "dd57f1963ae6df023d92226b1b88192daf366b22947719ebea72120e3aebc3f3",
     "statements": 3,
     "syntax_sha256": "20229f1fb413dc602718098cd14241523de2a63ea9a2dd861526c9e77f765086",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "passive"
+                },
+                "managed-switching": {
+                  "ipv4-unassigned": true,
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "GigabitEthernet0/1/2"
+              },
+              "name": "GigabitEthernet0/1/2"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-lisp-omp-advertise-ipv4": {
     "native_sha256": "7c61ed28e7951f22757f24780bb252facfea0265cdc764b907b346dea74ea659",
@@ -3309,7 +3330,26 @@
     "native_sha256": "14246b5dc0001ef1800b7ea0da3eb2a3bec840d587a0022ad06ee129a34fc2b1",
     "statements": 4,
     "syntax_sha256": "0c7b8b2b38a6315ef3c9a16c52a566eeffdf04f80a3e0eab5145cf3ce5688a23",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "managed-switching": {
+                  "profile": "iosxe_sdwan"
+                },
+                "mode": "trunk",
+                "name": "GigabitEthernet0/1/4",
+                "native-vlan": 125,
+                "trunk-allowed": "120,125,130"
+              },
+              "name": "GigabitEthernet0/1/4"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-syslog-manager-template": {
     "native_sha256": "b9f6a4432c07fc27f51bb94e7c59fc5824dbe5b738b8ceae2326a1be0f496145",
@@ -3795,11 +3835,53 @@
       }
     }
   },
+  "iosxe-sdwan-urpf-cli-addon-defect-reproducer": {
+    "native_sha256": "d8669cd822d5fa5dba789ac8f9cd55bed2a815cac914e1cbf0be0cb566f3cc36",
+    "statements": 2,
+    "syntax_sha256": "d2b75a3da69046b38160f9936e14e56ce8c9c63f77f14bba34dbbd4aefdae152",
+    "typed": null
+  },
   "iosxe-sdwan-vrf-interface-svi": {
     "native_sha256": "512fece174f71d25380a733cd641832f1f0b593b4bbcea1b6ff53347e2bcc1ed",
     "statements": 6,
     "syntax_sha256": "36d34f6027e0bac2f0c21c66ea60c3ca54b855de1370aab28ec8ee24ed48611f",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "10.120.0.1/24"
+                ],
+                "enabled": true,
+                "name": "Vlan120",
+                "vrf": "10"
+              },
+              "name": "Vlan120"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "managed-switching": {
+              "profile": "iosxe_sdwan"
+            }
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "LAB-USERS",
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-zone-pair-prerequisites": {
     "native_sha256": "d6928450b0154959673eadf94f3879c0f8a6e136398846755eacba4213152530",
