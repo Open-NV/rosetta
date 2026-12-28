@@ -232,5 +232,32 @@
     "native": "interface GigabitEthernet1/0/19\n flowcontrol receive off\n",
     "scope": "Catalyst 3750-X Ethernet port with a controllable pause frame source.",
     "verification": "Inject pause frames in an isolated link lab. Compare transmit progress and pause counters with the enabled control."
+  },
+  {
+    "id": "ios-poe-static-reservation",
+    "feature": "PoE",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/12-2_53_se/command/reference/3750xcr/cli1.html",
+    "assumption": "Maximum in milliwatts on a suitably rated port. Static reservation affects the shared budget before a powered device connects. The policing choice requests logging.",
+    "native": "interface GigabitEthernet1/0/8\n power inline static max 30000\n power inline police action log\n",
+    "scope": "Catalyst 3750-X powered Ethernet port, IOS 12.2(53)SE",
+    "verification": "Check switch headroom with both supplies and one supply. Confirm reservation and show power inline police on an approved test port. Use a calibrated load for any enforcement test."
+  },
+  {
+    "id": "ios-poe-auto-policing",
+    "feature": "PoE",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/12-2_53_se/command/reference/3750xcr/cli1.html",
+    "assumption": "The test port can deliver at least 15400 mW. The policing action can interrupt power and data service. This fixture belongs only on an isolated load bench.",
+    "native": "interface GigabitEthernet1/0/8\n power inline auto max 15400\n power inline police action errdisable\n",
+    "scope": "Catalyst 3750-X powered Ethernet port, IOS 12.2(53)SE",
+    "verification": "Confirm administrative and negotiated limits, detection, overdraw handling and manual recovery with an approved fixture. Record downtime."
+  },
+  {
+    "id": "ios-poe-unused-port",
+    "feature": "PoE",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/12-2_53_se/command/reference/3750xcr/cli1.html",
+    "assumption": "The example targets an unused, disconnected physical port. This command cuts power and disables detection. Do not use on an attached powered endpoint.",
+    "native": "interface GigabitEthernet1/0/8\n power inline never\n",
+    "scope": "Catalyst 3750-X powered Ethernet port, IOS 12.2(53)SE",
+    "verification": "Verify administrative mode with show power inline. Inspect port state and logs on the disconnected port before restoring the test baseline."
   }
 ]

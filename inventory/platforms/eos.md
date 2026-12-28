@@ -29,7 +29,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Banners | V | — | [Path](../schema/search.md#match-eos-banners) | [Vector 2](../../fixtures/typed/eos.json#L1284) · [Strict 1](../../fixtures/research/eos.json#L339) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
 | Clock | V | — | — | [Strict 1](../../fixtures/research/eos.json#L325) | Time zone, DST recurrence, UTC offset and local logging |
 | NTP | V | [local-readback 51](#source-51) | [Path](../schema/search.md#match-eos-ntp) | [Vector 3](../../fixtures/typed/eos.json#L1399) · [Strict 1](../../fixtures/research/eos.json#L178) | Server, peer, prefer, polling, version, source VRF and authentication |
-| PTP and SyncE | H | — | — | [Plan 1](../../fixtures/hardware/eos.json#L3) | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
+| PTP and SyncE | H | — | — | [Plan 4](../../fixtures/hardware/eos.json#L3) | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
 | Management VRF | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L626) | Out-of-band address, IPv6, gateway, source selection and leakage |
 | Console and VTY | V | [local-readback 416](#source-416) | — | [Vector 3](../../fixtures/typed/eos.json#L3940) · [Strict 1](../../fixtures/research/eos.json#L633) | Line ranges, timeout, access-class, transport and terminal settings |
 | Local users and RBAC | V | — | [Path](../schema/search.md#match-eos-local-users-and-rbac) | [Strict 1](../../fixtures/research/eos.json#L640) | Privilege, groups, command roles, password references and SSH keys |
@@ -83,7 +83,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | H | — | [Path](../schema/search.md#match-eos-breakout-and-lanes) | [Plan 1](../../fixtures/hardware/eos.json#L39) | Profile selection, child interfaces, naming, reload and dependency order |
-| PoE | H | — | [Path](../schema/search.md#match-eos-poe) | [Plan 1](../../fixtures/hardware/eos.json#L30) | Inline power, class, policing, negotiation and fault recovery |
+| PoE | H | — | [Path](../schema/search.md#match-eos-poe) | [Plan 4](../../fixtures/hardware/eos.json#L30) | Inline power, class, policing, negotiation and fault recovery |
 | Chassis and stacking | H | — | — | [Plan 1](../../fixtures/hardware/eos.json#L156) | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
 | Link detection | P | — | — | [Strict 1](../../fixtures/research/eos.json#L1095) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | V | [local-readback 51](#source-51) · [local-readback 88](#source-88) · [local-readback 380](#source-380) · [local-readback 381](#source-381) · [local-readback 387](#source-387) · [local-readback 498](#source-498) | — | [Strict 1](../../fixtures/research/eos.json#L717) | Numbered, host routes, secondary addresses, VRF, source use |

@@ -381,7 +381,33 @@
     "native_sha256": "35fbe1481d3dff31aee172f7f13dc02ca5e8b3ea4aa530caac5874526506e742",
     "statements": 3,
     "syntax_sha256": "bcd1c5918fe0677c75ed4433b8578d51569266ecb9704cb5b5758b382c7577eb",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "poe": {
+                    "mode": "auto"
+                  },
+                  "profile": "nxos"
+                },
+                "name": "ethernet1/48"
+              },
+              "name": "ethernet1/48"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "poe"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-n9k-25g-cu-negotiation": {
     "native_sha256": "1d0aab89b96106a39970d663f1bffc865e1ae710ef4342a30cf928c36bed4d5b",
@@ -464,7 +490,41 @@
     "native_sha256": "7b2e22c0fecbf68afb3fde2f2e8c33e40ca25d262d71bbc21f50f2bdbea2b3ba",
     "statements": 12,
     "syntax_sha256": "8fa320b3ed4c0f3ff795eca71e307492e6b6dccc3850bbbe47520a93724cbd4b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-ptp": {
+          "device-type": "boundary-clock",
+          "domain": 24,
+          "enabled": true,
+          "profile": "nxos",
+          "ptp-interface": [
+            {
+              "enabled": true,
+              "interface-name": "Ethernet1/10",
+              "master": "192.0.2.11",
+              "role": "slave",
+              "transmission": "unicast",
+              "transport": "ipv4"
+            }
+          ],
+          "source": "192.0.2.10"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.10/24"
+                ],
+                "name": "Ethernet1/10",
+                "routed": true
+              },
+              "name": "Ethernet1/10"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-n9k-pfc-on": {
     "native_sha256": "130e2ab6df5c1692edb5303ba96c5b5c49f3486f5560c40001a1feb4a7f1eb38",
@@ -501,6 +561,46 @@
     "syntax_sha256": "8d91beadb8f20031849cf3c2e022b41b60da906d466fc2006c8f8c393daae092",
     "typed": null
   },
+  "nxos-n9k-ptp-dynamic-unicast-peer": {
+    "native_sha256": "7e845d699fc9a2b74e181d81e8fa7ad8af9a9f37d3cc161e691928e3840cbe6b",
+    "statements": 12,
+    "syntax_sha256": "aa21f30e5c524a263453ff9077a848fe5dfffbe05030bd28cc5b90f4a1f504cf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-ptp": {
+          "device-type": "boundary-clock",
+          "domain": 25,
+          "enabled": true,
+          "profile": "nxos",
+          "ptp-interface": [
+            {
+              "enabled": true,
+              "interface-name": "Ethernet1/11",
+              "peer": "198.51.100.11",
+              "role": "dynamic",
+              "transmission": "unicast",
+              "transport": "ipv4"
+            }
+          ],
+          "source": "198.51.100.10"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.10/24"
+                ],
+                "name": "Ethernet1/11",
+                "routed": true
+              },
+              "name": "Ethernet1/11"
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-n9k-tcam-egress-racl": {
     "native_sha256": "cf1140eea9e0cbad1a004538b440e4789dad8ec07fa993911c4d39be02a4eb28",
     "statements": 1,
@@ -526,5 +626,105 @@
     "statements": 3,
     "syntax_sha256": "bae54968faf498a5f74d5040bbc570486cafd9caf79c4a176fc0474357c4d349",
     "typed": null
+  },
+  "nxos-poe-auto-policing": {
+    "native_sha256": "8d9aa2ebf3077a45166ef78642615d1b2d30b7ac85d8a3ed6c090a8504aea96c",
+    "statements": 4,
+    "syntax_sha256": "3b0649f026230af9b97827dd998fbe972737bf54d8c93be362d302f348d8a8c6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "poe": {
+                    "maximum-mw": 15400,
+                    "mode": "auto",
+                    "policing": "errdisable"
+                  },
+                  "profile": "nxos"
+                },
+                "name": "Ethernet1/23"
+              },
+              "name": "Ethernet1/23"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "poe"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-poe-static-reservation": {
+    "native_sha256": "69963500551141e72f62ba32bb9ab1e3e2bd67f52b996792b2ed4e4ce136581f",
+    "statements": 4,
+    "syntax_sha256": "8fbdede745d9b3ee6d8155bc83e6ebf971ef8404ef595bbbe91447d0b22eaac4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "poe": {
+                    "maximum-mw": 60000,
+                    "mode": "static",
+                    "policing": "log"
+                  },
+                  "profile": "nxos"
+                },
+                "name": "Ethernet1/23"
+              },
+              "name": "Ethernet1/23"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "poe"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-poe-unused-port": {
+    "native_sha256": "8509bbe98b100851df60f926350d70dca5e3d79804a444067208d986c50447f3",
+    "statements": 3,
+    "syntax_sha256": "be9a85e705eb568086326518253a430f5e90a85c94ae31b6233b4d8edd4948ef",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "poe": {
+                    "mode": "never"
+                  },
+                  "profile": "nxos"
+                },
+                "name": "Ethernet1/23"
+              },
+              "name": "Ethernet1/23"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "poe"
+            ]
+          }
+        }
+      }
+    }
   }
 }

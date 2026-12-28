@@ -88,6 +88,8 @@ def _check(profile, text, implicit_vrfs):
                     issues.add("sdwan-transport-ntp-server-review-required")
             elif name in {"dhcp", "dns", "ntp", "stun"}:
                 issues.add("sdwan-transport-service-denial-release-review-required")
+    if device.keys() & {"eos-ptp", "cisco-ptp"}:
+        issues.add("clock-hardware-profile-and-lock-review-required")
     if "telemetry" in device:
         issues.add("telemetry-transport-authentication-and-access-review-required")
     if "ipv6-first-hop-security" in device:
@@ -206,6 +208,12 @@ def _check(profile, text, implicit_vrfs):
             issues.add("flow-export-manager-delivery-review-required")
     if "sflow" in device:
         issues.add("sflow-export-and-sampling-review-required")
+    if any("poe" in cfg.get("ethernet", {}) for cfg in port_configs):
+        issues.add("poe-port-budget-and-device-review-required")
+        if profile == "nxos" and "poe" not in system.get("nxos-feature", []):
+            issues.add("nxos-poe-feature-missing")
+    if "poe" in system.get("nxos-feature", []):
+        issues.add("poe-port-budget-and-device-review-required")
     if any("port-security" in cfg for cfg in port_configs):
         issues.add("port-security-learning-and-violation-review-required")
         if profile == "nxos" and "port-security" not in system.get("nxos-feature", []):

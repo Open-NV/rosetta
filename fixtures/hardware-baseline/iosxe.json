@@ -105,7 +105,27 @@
     "native_sha256": "e68f610d98a1c01f449d799d5eb6a0358d166c10633d940009473bbe2dc095c4",
     "statements": 2,
     "syntax_sha256": "1b086cb8b1f6874bea1c577721dee01837a635bfc4bf4c3cdb2828c4bd56ff89",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "poe": {
+                    "maximum-mw": 15000,
+                    "mode": "auto"
+                  },
+                  "profile": "iosxe"
+                },
+                "name": "GigabitEthernet1/0/1"
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-c9300-port-autoneg": {
     "native_sha256": "72719694ee6c28e5a59d6623fbd2e70fca0b9f78b820fc0c4301971c29d5c3be",
@@ -135,7 +155,142 @@
     "native_sha256": "a2b9fbc66d6f39ddcfeacc6cb1b75592b3a81f998d14d53ff046d7b9904164d1",
     "statements": 3,
     "syntax_sha256": "3f0e7ab6128e473026b86b633ac43e9d92a6daa1e9cb1df0e9d77006b6522429",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-ptp": {
+          "delay-mechanism": "pdelay-req",
+          "mode": "boundary",
+          "profile": "iosxe",
+          "ptp-interface": [
+            {
+              "enabled": true,
+              "interface-name": "TenGigabitEthernet1/0/1"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigabitEthernet1/0/1"
+              },
+              "name": "TenGigabitEthernet1/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-c9300-ptp-boundary-delay": {
+    "native_sha256": "cf26c537a0a206d306e23aeba1851f5ff526274844bfe7a9065ac3501e6b76ae",
+    "statements": 6,
+    "syntax_sha256": "9ee66246e2bde93bd90bc78b7a038fc197d2a17ada7b4aecd4861725db5566f0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-ptp": {
+          "delay-mechanism": "delay-req",
+          "domain": 37,
+          "mode": "boundary",
+          "profile": "iosxe",
+          "ptp-interface": [
+            {
+              "enabled": true,
+              "interface-name": "TenGigabitEthernet1/0/4"
+            },
+            {
+              "enabled": false,
+              "interface-name": "TenGigabitEthernet1/0/5"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigabitEthernet1/0/4"
+              },
+              "name": "TenGigabitEthernet1/0/4"
+            },
+            {
+              "config": {
+                "name": "TenGigabitEthernet1/0/5"
+              },
+              "name": "TenGigabitEthernet1/0/5"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-c9300-ptp-e2e-transparent": {
+    "native_sha256": "f91b28e90075404a82829c0860aaa4d05d63a7bbd36ca79b14053b31ec5fa135",
+    "statements": 4,
+    "syntax_sha256": "c7118c033c58b8a5bb5b654930416e5ade34651205e9fb1303ff58386278bc92",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-ptp": {
+          "domain": 24,
+          "mode": "e2etransparent",
+          "profile": "iosxe",
+          "ptp-interface": [
+            {
+              "enabled": true,
+              "interface-name": "TenGigabitEthernet1/0/2"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigabitEthernet1/0/2"
+              },
+              "name": "TenGigabitEthernet1/0/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-c9300-ptp-p2p-transparent": {
+    "native_sha256": "17d4562b15b6ac069c2b08253a4d8c89b467e8bccb65df3ad6f9e465d709033f",
+    "statements": 6,
+    "syntax_sha256": "f281bb5804c075a21b5b6af181292d82e8537dc503050df54317e63764d7cf1f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-ptp": {
+          "domain": 37,
+          "mode": "p2ptransparent",
+          "profile": "iosxe",
+          "ptp-interface": [
+            {
+              "enabled": true,
+              "interface-name": "TenGigabitEthernet1/0/4"
+            },
+            {
+              "enabled": false,
+              "interface-name": "TenGigabitEthernet1/0/5"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigabitEthernet1/0/4"
+              },
+              "name": "TenGigabitEthernet1/0/4"
+            },
+            {
+              "config": {
+                "name": "TenGigabitEthernet1/0/5"
+              },
+              "name": "TenGigabitEthernet1/0/5"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-c9300-stackwise-priority": {
     "native_sha256": "3f2932eb6857d3043477173d1c61c35e49c10119c7c7c138c779565727863663",
@@ -321,6 +476,85 @@
                 "name": "LAB-WAN"
               },
               "name": "LAB-WAN"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-poe-auto-policing": {
+    "native_sha256": "bfeb9b9e788cae9fffdbc18b0398ffd18c179961e9f9150ad31ffbac6fdac9e9",
+    "statements": 3,
+    "syntax_sha256": "ec695f6f9ee7c73bc1e9148c4da0fd3777cc4f722d2586ecf06552bdb8316d42",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "poe": {
+                    "maximum-mw": 15400,
+                    "mode": "auto",
+                    "policing": "errdisable"
+                  },
+                  "profile": "iosxe"
+                },
+                "name": "GigabitEthernet1/0/12"
+              },
+              "name": "GigabitEthernet1/0/12"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-poe-static-reservation": {
+    "native_sha256": "af24264c1cfdb1665cc984f59fd576a5e6aea458629de053471d974cbd03f398",
+    "statements": 3,
+    "syntax_sha256": "cbd50a6f7ea7c5847589a1dbd598436e3230d6831d785fdbcab98c1dd48a647e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "poe": {
+                    "maximum-mw": 60000,
+                    "mode": "static",
+                    "policing": "log"
+                  },
+                  "profile": "iosxe"
+                },
+                "name": "GigabitEthernet1/0/12"
+              },
+              "name": "GigabitEthernet1/0/12"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-poe-unused-port": {
+    "native_sha256": "9a0e70b9abdbd53c2ddfb23eecce65a144bbb79a804c502d239222584a921a31",
+    "statements": 2,
+    "syntax_sha256": "c71dea27a9c7ca7aa8c28e27bb431b112defa441b0ad9de6f65475251265921c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "poe": {
+                    "mode": "never"
+                  },
+                  "profile": "iosxe"
+                },
+                "name": "GigabitEthernet1/0/12"
+              },
+              "name": "GigabitEthernet1/0/12"
             }
           ]
         }

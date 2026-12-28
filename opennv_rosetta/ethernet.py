@@ -161,7 +161,56 @@ def _decode(profile, cmd):
     return {}
 
 
+# Limits are scoped to the port classes in docs/poe.md.
+POE_MAX_MW = {"ios": 30000, "iosxe": 60000, "nxos": 60000}
+
+
+def _power_command(profile, command):
+    if profile in POE_MAX_MW:
+        if match := re.fullmatch(
+            r"power inline (auto|static|never)(?: max ([1-9][0-9]{3,4}))?", command
+        ):
+            options = {"mode": match[1]}
+            if match[2]:
+                value = int(match[2])
+                _require(match[1] != "never" and 4000 <= value <= POE_MAX_MW[profile])
+                options["maximum-mw"] = value
+            return options
+        if match := re.fullmatch(r"power inline police(?: action (log|errdisable))?", command):
+            _require(profile != "nxos" or match[1] is not None)
+            return {"policing": match[1] or "default-action"}
+    if profile == "eos":
+        if command == "poe disabled":
+            return {"disabled": True}
+        if match := re.fullmatch(r"poe limit class ([0-6])", command):
+            return {"class": int(match[1])}
+        if match := re.fullmatch(r"poe limit (0|[1-9][0-9]?) watts", command):
+            _require(int(match[1]) <= 60)
+            return {"watts": int(match[1])}
+    return {}
+
+
+def _power_lines(settings):
+    _require(settings)
+    if "mode" in settings:
+        suffix = f" max {settings['maximum-mw']}" if "maximum-mw" in settings else ""
+        yield "power inline " + settings["mode"] + suffix
+    if "policing" in settings:
+        action = settings["policing"]
+        yield "power inline police" + ("" if action == "default-action" else " action " + action)
+    if settings.get("disabled"):
+        yield "poe disabled"
+    if "class" in settings:
+        yield f"poe limit class {settings['class']}"
+    if "watts" in settings:
+        yield f"poe limit {settings['watts']} watts"
+
+
 def consume(profile, name, command, config):
+    if power := _power_command(profile, command):
+        target = config.setdefault("ethernet", {"profile": profile})
+        _add(target.setdefault("poe", {}), power)
+        return True
     values = _decode(profile, command)
     if not values:
         return False
@@ -232,6 +281,8 @@ def lines(settings):
     ]
     if timers:
         output.append("carrier-delay " + " ".join(timers))
+    if "poe" in settings:
+        output.extend(_power_lines(settings["poe"]))
     for key in ("disable-link-detect", "disable-flow-control"):
         if settings.get(key):
             output.append(key)
@@ -280,6 +331,19 @@ def validate(system, interfaces):
             )
         )
         _require(not ({"speed-mbps", "fec", "dot1q", "lanes"} & cfg.keys()))
+        if "poe" in settings:
+            if profile in IOS:
+                _require(
+                    re.fullmatch(
+                        r"(?:Fast|Gigabit|TenGigabit)Ethernet[0-9]+(?:/[0-9]+){1,2}",
+                        name,
+                        re.IGNORECASE,
+                    )
+                )
+            elif profile == "nxos":
+                _require(re.fullmatch(r"Ethernet[0-9]+/[0-9]+", name, re.IGNORECASE))
+            else:
+                _require(profile == "eos" and re.fullmatch(r"Ethernet[0-9]+", name, re.IGNORECASE))
         _require(not (settings.get("speed-auto") and "speed-mbps" in settings))
         _require(
             settings.get("duplex") != "half"

@@ -8,17 +8,17 @@ Each count is a platform and feature pair. The working set excludes only the N a
 
 | Profile | Working set | Unresolved | Missing example | Native only | Typed example | Local readback | Control plane | Software forwarding | Negative history |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [ios](platforms/ios.md) | 173 | 24 | 24 | 36 | 113 | 0 | 0 | 0 | 0 |
-| [iosxe](platforms/iosxe.md) | 178 | 11 | 11 | 44 | 123 | 12 | 0 | 0 | 2 |
+| [ios](platforms/ios.md) | 173 | 24 | 24 | 34 | 115 | 0 | 0 | 0 | 0 |
+| [iosxe](platforms/iosxe.md) | 178 | 11 | 11 | 42 | 125 | 12 | 0 | 0 | 2 |
 | [iosxe_sdwan](platforms/iosxe_sdwan.md) | 194 | 47 | 59 | 47 | 88 | 0 | 0 | 0 | 0 |
-| [nxos](platforms/nxos.md) | 173 | 12 | 15 | 43 | 115 | 0 | 0 | 0 | 0 |
-| [iosxr](platforms/iosxr.md) | 171 | 16 | 20 | 54 | 97 | 0 | 0 | 0 | 0 |
-| [eos](platforms/eos.md) | 170 | 15 | 18 | 39 | 113 | 64 | 8 | 0 | 27 |
+| [nxos](platforms/nxos.md) | 173 | 12 | 15 | 41 | 117 | 0 | 0 | 0 | 0 |
+| [iosxr](platforms/iosxr.md) | 171 | 16 | 20 | 53 | 98 | 0 | 0 | 0 | 0 |
+| [eos](platforms/eos.md) | 170 | 15 | 18 | 37 | 115 | 64 | 8 | 0 | 27 |
 | [sonic](platforms/sonic.md) | 167 | 35 | 53 | 30 | 84 | 96 | 0 | 0 | 8 |
 | [vyos](platforms/vyos.md) | 160 | 16 | 19 | 45 | 96 | 53 | 2 | 6 | 3 |
-| Total | 1386 | 176 | 219 | 338 | 829 | 225 | 10 | 6 | 40 |
+| Total | 1386 | 176 | 219 | 329 | 838 | 225 | 10 | 6 | 40 |
 
-Missing, native only and typed example partition the working set. The CSV indexes [SONiC PAC setup commands](../docs/sonic-pac.md), [SONiC host files](../docs/sonic-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.
+Missing, native only and typed example partition the working set. The CSV indexes [SONiC PAC setup commands](../docs/sonic-pac.md), [SONiC host files](../docs/sonic-host.md), [IOS XR ZTP host files](../docs/iosxr-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.
 
 Local columns overlap each other and the example counts. A local syntax check exercises the packaged CLI parser only and leaves native device support open. An incomplete lab attempt records a reached step or timeout and contributes no readback. A local commit alone leaves readback open. Software forwarding covers measured traffic on a virtual link and leaves hardware validation open. A configuration readback may be limited to a database row. A control-plane check may cover just one peer and family. Negative history retains mismatches and rejections even after later trials succeed. Evidence lines point to the original records. A readback from one example and a typed result from another cannot be combined into an end-to-end claim.
 

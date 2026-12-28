@@ -214,6 +214,30 @@ Exercise explicit receive disable separately from default omission and from tran
 
 **Verification required**  Inject pause frames in an isolated link lab. Compare transmit progress and pause counters with the enabled control.
 
+### ios-poe-static-reservation
+
+**PoE** · Catalyst 3750-X powered Ethernet port, IOS 12.2(53)SE · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/12-2_53_se/command/reference/3750xcr/cli1.html)
+
+Maximum in milliwatts on a suitably rated port. Static reservation affects the shared budget before a powered device connects. The policing choice requests logging.
+
+**Verification required**  Check switch headroom with both supplies and one supply. Confirm reservation and show power inline police on an approved test port. Use a calibrated load for any enforcement test.
+
+### ios-poe-auto-policing
+
+**PoE** · Catalyst 3750-X powered Ethernet port, IOS 12.2(53)SE · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/12-2_53_se/command/reference/3750xcr/cli1.html)
+
+The test port can deliver at least 15400 mW. The policing action can interrupt power and data service. This fixture belongs only on an isolated load bench.
+
+**Verification required**  Confirm administrative and negotiated limits, detection, overdraw handling and manual recovery with an approved fixture. Record downtime.
+
+### ios-poe-unused-port
+
+**PoE** · Catalyst 3750-X powered Ethernet port, IOS 12.2(53)SE · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/12-2_53_se/command/reference/3750xcr/cli1.html)
+
+The example targets an unused, disconnected physical port. This command cuts power and disables detection. Do not use on an attached powered endpoint.
+
+**Verification required**  Verify administrative mode with show power inline. Inspect port state and logs on the disconnected port before restoring the test baseline.
+
 ## [iosxe](../fixtures/hardware/iosxe.json)
 
 ### iosxe-c9300-ptp-boundary
@@ -391,6 +415,54 @@ A partner set to the identical rate and duplex is available on this isolated lin
 The configured minimum is in seconds. Monitoring a synthetic guest cannot establish that fresh readings are collected.
 
 **Verification required**  Check timestamps across multiple collections, then compare temperature and optical power readings with the module diagnostics.
+
+### iosxe-poe-static-reservation
+
+**PoE** · Catalyst 9300 UPOE Ethernet port, autonomous IOS XE 17.18 · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/int_hw/b_1718_int_and_hw_9300_cg/configuring_poe.pdf#page=9)
+
+Maximum in milliwatts on a suitably rated port. Static reservation affects the shared budget before a powered device connects. The policing choice requests logging.
+
+**Verification required**  Check switch headroom with both supplies and one supply. Confirm reservation and show power inline police on an approved test port. Use a calibrated load for any enforcement test.
+
+### iosxe-poe-auto-policing
+
+**PoE** · Catalyst 9300 UPOE Ethernet port, autonomous IOS XE 17.18 · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/int_hw/b_1718_int_and_hw_9300_cg/configuring_poe.pdf#page=9)
+
+The test port can deliver at least 15400 mW. The policing action can interrupt power and data service. This fixture belongs only on an isolated load bench.
+
+**Verification required**  Confirm administrative and negotiated limits, detection, overdraw handling and manual recovery with an approved fixture. Record downtime.
+
+### iosxe-poe-unused-port
+
+**PoE** · Catalyst 9300 UPOE Ethernet port, autonomous IOS XE 17.18 · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/int_hw/b_1718_int_and_hw_9300_cg/configuring_poe.pdf#page=9)
+
+The example targets an unused, disconnected physical port. This command cuts power and disables detection. Do not use on an attached powered endpoint.
+
+**Verification required**  Verify administrative mode with show power inline. Inspect port state and logs on the disconnected port before restoring the test baseline.
+
+### iosxe-c9300-ptp-e2e-transparent
+
+**PTP and SyncE** · Physical Catalyst 9300 PTP-capable SKU and Layer 2 Ethernet port, IOS XE 17.15 · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/lyr2/b_1715_lyr2_9300_cg/configuring_precision_time_protocol__ptp_.html)
+
+Cisco IOS XE 17.15 Catalyst 9300, PTP-capable model and physical Layer 2 port. The global PTP mode applies to switch ports, so review all affected ports before deployment. Transparent clock mode is unsupported on native Layer 3 and EtherChannel interfaces. inter-VLAN transparent-clock operation is unsupported.
+
+**Verification required**  Confirm global mode and domain in running configuration, then inspect PTP port state and corrected residence-time behavior with a compatible connected clock.
+
+### iosxe-c9300-ptp-boundary-delay
+
+**PTP and SyncE** · Catalyst 9300 IOS XE 17.15 with PTP-capable ports and compatible time source · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/lyr2/b_1715_lyr2_9300_cg/configuring_precision_time_protocol__ptp_.html)
+
+An autonomous Catalyst 9300 uses the default PTP profile. The two Layer 2 Ethernet ports are configured explicitly. Global enablement may affect other ports. Verify the image supports this clock mode and domain.
+
+**Verification required**  Verify clock mode and port state. Check PTP on the selected interface, absence of local participation on the excluded port, and time error under traffic using an independent reference.
+
+### iosxe-c9300-ptp-p2p-transparent
+
+**PTP and SyncE** · Catalyst 9300 IOS XE 17.15 with PTP-capable ports and compatible time source · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/lyr2/b_1715_lyr2_9300_cg/configuring_precision_time_protocol__ptp_.html)
+
+An autonomous Catalyst 9300 uses the default PTP profile. The two Layer 2 Ethernet ports are configured explicitly. Global enablement may affect other ports. Verify the image supports this clock mode and domain.
+
+**Verification required**  Verify clock mode and port state. Check PTP on the selected interface, absence of local participation on the excluded port, and time error under traffic using an independent reference.
 
 ## [iosxe_sdwan](../fixtures/hardware/iosxe_sdwan.json)
 
@@ -1108,6 +1180,38 @@ Treat this as a negative control on a port that accepts 25G configuration. Coppe
 
 **Verification required**  Record rejected or retained syntax, both ends' negotiation and FEC states, and recovery after restoring negotiated mode.
 
+### nxos-poe-static-reservation
+
+**PoE** · Nexus 93108TC-FX3P powered Ethernet port, NX-OS 9.3(x) · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/power-over-ethernet/configuration/configuring-power-over-ethernet.pdf#page=11)
+
+Maximum in milliwatts on a suitably rated port. Static reservation affects the shared budget before a powered device connects. The policing choice requests logging.
+
+**Verification required**  Check switch headroom with both supplies and one supply. Confirm reservation and show power inline police on an approved test port. Use a calibrated load for any enforcement test.
+
+### nxos-poe-auto-policing
+
+**PoE** · Nexus 93108TC-FX3P powered Ethernet port, NX-OS 9.3(x) · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/power-over-ethernet/configuration/configuring-power-over-ethernet.pdf#page=11)
+
+The test port can deliver at least 15400 mW. The policing action can interrupt power and data service. This fixture belongs only on an isolated load bench.
+
+**Verification required**  Confirm administrative and negotiated limits, detection, overdraw handling and manual recovery with an approved fixture. Record downtime.
+
+### nxos-poe-unused-port
+
+**PoE** · Nexus 93108TC-FX3P powered Ethernet port, NX-OS 9.3(x) · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/power-over-ethernet/configuration/configuring-power-over-ethernet.pdf#page=11)
+
+The example targets an unused, disconnected physical port. This command cuts power and disables detection. Do not use on an attached powered endpoint.
+
+**Verification required**  Verify administrative mode with show power inline. Inspect port state and logs on the disconnected port before restoring the test baseline.
+
+### nxos-n9k-ptp-dynamic-unicast-peer
+
+**PTP and SyncE** · Physical Cisco Nexus 9000 with supported PTP-capable SKU, line card, and Ethernet port, NX-OS 10.5(x) · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-ptp.html)
+
+Cisco Nexus 9000 NX-OS 10.5(x), supported PTP-capable hardware and a reachable IPv4 PTP peer. Dynamic unicast uses BMCA to choose the port role. Confirm the target SKU, line card, interface, profile, peer reachability, and PTP transport support before use.
+
+**Verification required**  Check show ptp clock and show ptp port interface ethernet 1/11. confirm dynamic role selection after the peer is reachable.
+
 ## [iosxr](../fixtures/hardware/iosxr.json)
 
 ### iosxr-ncs5500-ptp-clock
@@ -1358,6 +1462,22 @@ Every bridge in the test region needs the same name, revision and VLAN allocatio
 
 **Verification required**  Compare region identifiers, VLAN mappings, digest and the elected root per tree. Check blocking and recovery using a controlled redundant topology.
 
+### iosxr-ncs5500-ptp-hybrid-synce-input
+
+**PTP and SyncE** · Cisco NCS 5500 with supported SyncE and PTP timing hardware, IOS XR 24.x · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/sysman/24xx/configuration/guide/b-system-management-cg-ncs5500-24xx/configuring-ptp.html)
+
+Cisco NCS 5500 IOS XR 24.x hybrid timing configuration. Use only an Ethernet port with supported SyncE reception and a configured PTP receiver. This sets frequency selection and PTP time-of-day priorities. it does not provision a grandmaster, PTP profile, physical timing source, or port capability.
+
+**Verification required**  Check show frequency synchronization selection and show ptp platform servo after a valid Ethernet frequency source and PTP transmitter are connected.
+
+### iosxr-ncs5500-ptp-synce-source-affinity
+
+**PTP and SyncE** · Cisco NCS 5500 with PTP and SyncE inputs in hybrid mode, IOS XR 24.4.1 or later · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/sysman/24xx/configuration/guide/b-system-management-cg-ncs5500-24xx/configuring-ptp.html)
+
+Cisco IOS XR NCS 5500 Release 24.4.1 or later. This preference links SyncE source selection to the selected PTP receiver only among equal candidates. lower-quality or lower-priority SyncE sources still follow normal G.781 selection. The interface must be visible in show frequency synchronization selection.
+
+**Verification required**  Confirm the preference in show running-config frequency synchronization and inspect selected SyncE/PTP inputs and lock state.
+
 ## [eos](../fixtures/hardware/eos.json)
 
 ### eos-7050-ptp-boundary-clock
@@ -1551,6 +1671,54 @@ Combining lanes can take sibling ports out of service. Use an isolated module wi
 Set the two directions independently. Pause support depends on port, platform and negotiation.
 
 **Verification required**  Compare advertised and operational pause state. Confirm one-way behavior under controlled congestion and read both endpoints' counters.
+
+### eos-poe-class-limit
+
+**PoE** · Arista 720XP PoE-capable Ethernet port. Check EOS release and port wattage. · [Reference](https://www.arista.com/en/um-eos/eos-ethernet-ports)
+
+A class setting is retained as a class. An explicit limit can suppress LLDP power TLVs.
+
+**Verification required**  Check the selected class, negotiated draw and LLDP advertisements with an independent powered endpoint on a test bench.
+
+### eos-poe-zero-watt-limit
+
+**PoE** · Arista 720XP PoE-capable Ethernet port. Check EOS release and port wattage. · [Reference](https://www.arista.com/en/um-eos/eos-ethernet-ports)
+
+Zero watts prevents power delivery. Use an unoccupied lab port.
+
+**Verification required**  Inspect configured limit, power state and restoration after removal on an isolated port.
+
+### eos-poe-disabled
+
+**PoE** · Arista 720XP PoE-capable Ethernet port. Check EOS release and port wattage. · [Reference](https://www.arista.com/en/um-eos/eos-ethernet-ports)
+
+Inline power is disabled explicitly on a disconnected lab port.
+
+**Verification required**  Check administrative state and event logs before restoring the original port configuration.
+
+### eos-7050-ptp-gptp-ethernet
+
+**PTP and SyncE** · Arista DCS-7050X3 PTP-capable physical Ethernet port, EOS 4.37.1F. Verify gPTP support for the exact SKU and port. · [Reference](https://www.arista.com/en/um-eos/eos-precision-time-protocol-ptp-commands)
+
+Arista EOS 4.37.1F PTP configuration only. The physical port, ASIC, optics, timestamping path, and connected peer must support this gPTP mode. This does not configure SyncE or set the system clock.
+
+**Verification required**  Use show ptp and show ptp interface Ethernet2 to check configured mode and port state. Hardware lock and timing accuracy require a compatible physical gPTP peer and must be measured on target hardware.
+
+### eos-7050-ptp-boundary-p2p-delay
+
+**PTP and SyncE** · Arista DCS-7050X3 PTP-capable physical Ethernet port, EOS 4.37.1F. check model and link-partner capabilities. · [Reference](https://www.arista.com/en/um-eos/eos-precision-time-protocol-ptp-commands)
+
+Arista EOS 4.37.1F boundary-clock configuration with per-port peer-to-peer delay measurement. PTP mode and interface enablement are both explicit. Confirm the selected boundary profile, transport, ASIC support, and peer delay mechanism for the target deployment. This does not configure SyncE or set the system clock.
+
+**Verification required**  Use show ptp and show ptp interface Ethernet3 to check boundary mode, interface enablement, and configured delay mechanism. A synchronized clock requires a physical timing peer.
+
+### eos-ptp-boundary-one-step
+
+**PTP and SyncE** · Physical EOS one-step boundary clock, EOS 4.37.1F command guide · [Reference](https://www.arista.com/en/um-eos/eos-precision-time-protocol-ptp-commands)
+
+This example assumes EOS support for a one-step boundary clock on the selected Ethernet port. Port capabilities and the time distribution profile must agree.
+
+**Verification required**  Check the domain and port role with show ptp, confirm one-step timestamps on the wire and measure offset with an independent time reference.
 
 ## [sonic](../fixtures/hardware/sonic.json)
 

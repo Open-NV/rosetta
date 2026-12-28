@@ -15,13 +15,114 @@
     "native_sha256": "1123201431276268b13f40d3d9c0199c5e0dcca550d6444f99a6289284569eda",
     "statements": 3,
     "syntax_sha256": "c6a81a145c147c145891a15c8504e9640549580e58f3905855dae77bd5f81efb",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-ptp": {
+          "interface": [
+            {
+              "enabled": true,
+              "name": "Ethernet1"
+            }
+          ],
+          "mode": "boundary",
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-7050-ptp-boundary-p2p-delay": {
+    "native_sha256": "56e0f64b6f83b35b145f1309e64d1070fc3cb4febd9c6041830f61fc31fb1a1f",
+    "statements": 4,
+    "syntax_sha256": "2fc3757960c4c29f841ed3d4d3b69cfada24c4251fe60bd14940b8759dd86445",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-ptp": {
+          "interface": [
+            {
+              "delay-mechanism": "p2p",
+              "enabled": true,
+              "name": "Ethernet3"
+            }
+          ],
+          "mode": "boundary",
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-7050-ptp-gptp-ethernet": {
+    "native_sha256": "213bab4e61037d2f39e0eea4ca68da0bc9e985554ad93c6d7483e076750c5d94",
+    "statements": 3,
+    "syntax_sha256": "6b08f12f81e7708210b38911cf9b50a89f2f4fcdf510670315d9d40bc7d71fca",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-ptp": {
+          "interface": [
+            {
+              "enabled": true,
+              "name": "Ethernet2"
+            }
+          ],
+          "mode": "gptp",
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-720xp-poe-power-limit": {
     "native_sha256": "c354f35b726c6e94c1c42f0d11d6520b7bce833f5239dbf8ad77b61498cd7e10",
     "statements": 2,
     "syntax_sha256": "3e7e1308c20c25518ed9d9959668d6cf4546434f92c126a027c2a10318a0e50e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "poe": {
+                    "watts": 10
+                  },
+                  "profile": "eos"
+                },
+                "name": "Ethernet5"
+              },
+              "name": "Ethernet5"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-7280-fec-capability": {
     "native_sha256": "9941d9c45eb3f1ae6bc41e0248dc6ba4e7630c6208a280b0598a63fa09531e78",
@@ -491,6 +592,112 @@
             }
           ],
           "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-poe-class-limit": {
+    "native_sha256": "4f44f940b7afee395b8680daf070c5b98b98a7d51eb633647d55ce3bded03532",
+    "statements": 2,
+    "syntax_sha256": "d7a519ad4a31b6c80694dc7f913a413195ce3e6c8967012e4b65c840c074b70b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "poe": {
+                    "class": 4
+                  },
+                  "profile": "eos"
+                },
+                "name": "Ethernet8"
+              },
+              "name": "Ethernet8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-poe-disabled": {
+    "native_sha256": "9cb67dcc22d997c01b0a16685b48f7162b27e3470406dbdd18f337b27b6fd039",
+    "statements": 2,
+    "syntax_sha256": "f3cdf5000629037d368ea90fdfbbac4aa2b2701a9924cc9a10a70b369e3a05d3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "poe": {
+                    "disabled": true
+                  },
+                  "profile": "eos"
+                },
+                "name": "Ethernet12"
+              },
+              "name": "Ethernet12"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-poe-zero-watt-limit": {
+    "native_sha256": "09c3043ca0165470e6b77e5bcc53a801f2c6f701e300d5442584c72a2873710a",
+    "statements": 2,
+    "syntax_sha256": "b8f7928c12c33ddc99eb34980e86134fa8e322bee95f99b051fcd1409509c27f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "poe": {
+                    "watts": 0
+                  },
+                  "profile": "eos"
+                },
+                "name": "Ethernet9"
+              },
+              "name": "Ethernet9"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ptp-boundary-one-step": {
+    "native_sha256": "8bd70f34bc0e8413140efbe9688568f1ad4cfbb2eb29d032feb2ad64f99deec5",
+    "statements": 4,
+    "syntax_sha256": "5cb46df1e4083c8167ea8423fcb3338f66d335c6c27341d1edccbba99ebe2214",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-ptp": {
+          "domain": 37,
+          "interface": [
+            {
+              "enabled": true,
+              "name": "Ethernet6"
+            }
+          ],
+          "mode": "boundary",
+          "one-step": true,
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet6"
+              },
+              "name": "Ethernet6"
+            }
+          ]
         }
       }
     }

@@ -30,7 +30,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Banners | V | — | [Path](../schema/search.md#match-iosxe-banners) | [Vector 2](../../fixtures/typed/iosxe.json#L1721) · [Strict 1](../../fixtures/research/iosxe.json#L325) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
 | Clock | V | — | [Path](../schema/search.md#match-iosxe-clock) | [Strict 1](../../fixtures/research/iosxe.json#L332) | Time zone, DST recurrence, UTC offset and local logging |
 | NTP | V | — | [Path](../schema/search.md#match-iosxe-ntp) | [Vector 5](../../fixtures/typed/iosxe.json#L1888) · [Strict 1](../../fixtures/research/iosxe.json#L143) | Server, peer, prefer, polling, version, source VRF and authentication |
-| PTP and SyncE | H | — | [Path](../schema/search.md#match-iosxe-ptp-and-synce) | [Plan 1](../../fixtures/hardware/iosxe.json#L3) | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
+| PTP and SyncE | H | — | [Path](../schema/search.md#match-iosxe-ptp-and-synce) | [Plan 4](../../fixtures/hardware/iosxe.json#L3) | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
 | Management VRF | V | — | — | [Strict 1](../../fixtures/research/iosxe.json#L997) | Out-of-band address, IPv6, gateway, source selection and leakage |
 | Console and VTY | V | — | [Path](../schema/search.md#match-iosxe-console-and-vty) | [Vector 3](../../fixtures/typed/iosxe.json#L4160) · [Strict 4](../../fixtures/research/iosxe.json#L934) | Line ranges, timeout, access-class, transport and terminal settings |
 | Local users and RBAC | V | — | [Path](../schema/search.md#match-iosxe-local-users-and-rbac) | [Strict 1](../../fixtures/research/iosxe.json#L1018) | Privilege, groups, command roles, password references and SSH keys |
@@ -84,7 +84,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | H | — | [Path](../schema/search.md#match-iosxe-breakout-and-lanes) | [Plan 1](../../fixtures/hardware/iosxe.json#L30) | Profile selection, child interfaces, naming, reload and dependency order |
-| PoE | H | — | [Path](../schema/search.md#match-iosxe-poe) | [Plan 1](../../fixtures/hardware/iosxe.json#L12) | Inline power, class, policing, negotiation and fault recovery |
+| PoE | H | — | [Path](../schema/search.md#match-iosxe-poe) | [Plan 4](../../fixtures/hardware/iosxe.json#L12) | Inline power, class, policing, negotiation and fault recovery |
 | Chassis and stacking | H | — | [Path](../schema/search.md#match-iosxe-chassis-and-stacking) | [Plan 1](../../fixtures/hardware/iosxe.json#L39) | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
 | Link detection | P | — | [Path](../schema/search.md#match-iosxe-link-detection) | [Strict 1](../../fixtures/research/iosxe.json#L647) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | V | [local-incomplete 221](#source-221) · [local-incomplete 306](#source-306) · [local-incomplete 370](#source-370) · [local-readback 383](#source-383) · [local-readback 530](#source-530) · [local-readback 591](#source-591) | [Path](../schema/search.md#match-iosxe-loopback) | [Strict 1](../../fixtures/research/iosxe.json#L962) | Numbered, host routes, secondary addresses, VRF, source use |

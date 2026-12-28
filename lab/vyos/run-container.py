@@ -41,11 +41,13 @@ def main() -> int:
         "dhcp-rpki",
         "dhcp-lease",
         "rip",
+        "rip-tagged",
     } or len(sys.argv) not in {5, 6}:
         raise SystemExit("Unsupported VyOS lab phase")
     guest_probe = (
         phase
-        if phase in {"macsec", "nat44", "gre", "vxlan", "failover", "dhcp-lease", "rip"}
+        if phase
+        in {"macsec", "nat44", "gre", "vxlan", "failover", "dhcp-lease", "rip", "rip-tagged"}
         else None
     )
     extra = phase == "extra"
@@ -72,6 +74,11 @@ def main() -> int:
         config_phase = phase
     phases = ("routing", "services") if extra else ()
     phase_args = [] if phase == "basic" else [phase]
+    if phase == "rip-tagged":
+        # Both trials use the same QEMU hubs and serial event protocol.
+        # Only the digest-bound guest code and candidate differ.
+        guest_probe = "rip_tagged"
+        phase_args = ["rip"]
     iso_name = "vyos-2026.12.24-0014-rolling-generic-amd64.iso"
     iso_path = cache_dir / iso_name
     sig_path = cache_dir / f"{iso_name}.minisig"
@@ -108,11 +115,11 @@ def main() -> int:
             scratch_file = scratch_dir / f"{phase}.set"
             shutil.copyfile(candidate, scratch_file)
             scratch_file.chmod(0o600)
-        if guest_probe == "rip":
+        if guest_probe in {"rip", "rip_tagged"}:
             subprocess.run(
                 [
                     sys.executable,
-                    str(Path(__file__).parent / "rip/bundle.py"),
+                    str(Path(__file__).parent / guest_probe / "bundle.py"),
                     str(scratch_dir / "probe.py"),
                 ],
                 check=True,

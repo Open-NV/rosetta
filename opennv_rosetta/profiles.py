@@ -6,8 +6,10 @@ from . import (
     active_probes,
     cisco_dhcp,
     cisco_nve,
+    cisco_ptp,
     console,
     dhcp_scopes,
+    eos_ptp,
     eos_vxlan,
     ethernet_oam,
     flow_export,
@@ -50,7 +52,9 @@ FEATURES = {
     "cisco-dhcp": cisco_dhcp,
     "dhcp-scopes": dhcp_scopes,
     "cisco-nve": cisco_nve,
+    "cisco-ptp": cisco_ptp,
     "eos-vxlan": eos_vxlan,
+    "eos-ptp": eos_ptp,
     "vyos-vxlan": vyos_vxlan,
     "sonic-dhcp": sonic_dhcp,
     "sonic-redistribution": sonic_redistribution,
@@ -117,6 +121,8 @@ def validate(device):
 # Definitions for these subtrees have to follow ACLs and precede the port
 # stanzas. VyOS emits a flat command set through render() as usual.
 EMBEDDED = (
+    "cisco-ptp",
+    "eos-ptp",
     "ipv6-first-hop-security",
     "rpki",
     "ethernet-oam",
@@ -181,4 +187,8 @@ def render(profile, device, native):
             )
         else:
             native += module.render(profile, data)
+    if device.get("cisco-ptp", {}).get("explicit-commit"):
+        if "commit" in native.splitlines():
+            raise ConfigError("Cannot combine multiple XR timing transaction boundaries")
+        native += "commit\n"
     return native

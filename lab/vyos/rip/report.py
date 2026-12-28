@@ -28,12 +28,12 @@ CLAIMS = (
 )
 
 
-def decode_readback(masks):
+def decode_readback(masks, *, profile=probe):
     fields = masks.split(",")
-    if len(fields) != len(probe.EXPECTED):
+    if len(fields) != len(profile.EXPECTED):
         raise ValueError("partial readback")
     output = []
-    for words, field in zip(probe.EXPECTED, fields, strict=True):
+    for words, field in zip(profile.EXPECTED, fields, strict=True):
         if not re.fullmatch("0|[1-9][0-9]{0,3}", field) or int(field) >= (1 << len(words)):
             raise ValueError("invalid quoting")
         output.append(
@@ -45,7 +45,7 @@ def decode_readback(masks):
     return "\n".join(output) + "\n"
 
 
-def decode_progress(text, expected, code):
+def decode_progress(text, expected, code, *, profile=probe):
     lines = text.splitlines()
     if (
         not lines
@@ -60,7 +60,7 @@ def decode_progress(text, expected, code):
             break
         last = lines.pop(0)
     if last == "started" and lines and lines[0].startswith("readback "):
-        readback = decode_readback(lines.pop(0)[9:])
+        readback = decode_readback(lines.pop(0)[9:], profile=profile)
         last = "readback"
     if code == 0:
         if last != "readback" or lines != ["pass"]:
@@ -73,22 +73,22 @@ def decode_progress(text, expected, code):
     if (
         last not in {"started", "readback"}
         or not lines[0].startswith("fail ")
-        or lines[0][5:] not in probe.FAILURES
+        or lines[0][5:] not in profile.FAILURES
     ):
         raise ValueError("unexpected marker")
     return last, lines[0][5:], readback
 
 
-def evidence(scratch, code):
-    packed = bundle.archive()
+def evidence(scratch, code, *, package=bundle, profile=probe):
+    packed = package.archive()
     digest = hashlib.sha256(packed).hexdigest()
     if (scratch / "probe.py").read_bytes() != packed:
         raise ValueError("archive changed")
-    candidate = probe.CANDIDATE.encode("ascii")
-    if (bundle.ROOT / "candidate.set").read_bytes() != candidate:
+    candidate = profile.CANDIDATE.encode("ascii")
+    if (package.ROOT / "candidate.set").read_bytes() != candidate:
         raise ValueError("candidate changed")
     last, reason, readback = decode_progress(
-        (scratch / "progress").read_text(encoding="ascii"), digest, code
+        (scratch / "progress").read_text(encoding="ascii"), digest, code, profile=profile
     )
     report = {
         "schema": "opennv-vyos-ripv2-ethernet/v1",
@@ -102,7 +102,7 @@ def evidence(scratch, code):
         "status": "pass" if code == 0 else "fail",
         "reason": reason,
         "last_step": last,
-        "readback_statements": len(probe.EXPECTED) if readback else 0,
+        "readback_statements": len(profile.EXPECTED) if readback else 0,
         "observations": {claim: True for claim in CLAIMS} if code == 0 else {},
         "authentication_tested": False,
         "packet_forwarding_tested": False,
@@ -111,9 +111,9 @@ def evidence(scratch, code):
     return report, readback
 
 
-def main():
+def main(collect=evidence):
     try:
-        result, readback = evidence(Path(sys.argv[1]), int(sys.argv[3]))
+        result, readback = collect(Path(sys.argv[1]), int(sys.argv[3]))
         folder = Path(sys.argv[2])
         folder.mkdir(exist_ok=True, parents=True, mode=0o700)
         folder.chmod(0o700)

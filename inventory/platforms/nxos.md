@@ -31,7 +31,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Banners | V | — | — | [Vector 2](../../fixtures/typed/nxos.json#L1508) · [Strict 1](../../fixtures/research/nxos.json#L325) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
 | Clock | V | — | [Path](../schema/search.md#match-nxos-clock) | [Strict 1](../../fixtures/research/nxos.json#L332) | Time zone, DST recurrence, UTC offset and local logging |
 | NTP | V | — | — | [Vector 6](../../fixtures/typed/nxos.json#L1534) · [Strict 1](../../fixtures/research/nxos.json#L115) | Server, peer, prefer, polling, version, source VRF and authentication |
-| PTP and SyncE | H | — | [Path](../schema/search.md#match-nxos-ptp-and-synce) | [Plan 1](../../fixtures/hardware/nxos.json#L75) | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
+| PTP and SyncE | H | — | [Path](../schema/search.md#match-nxos-ptp-and-synce) | [Plan 2](../../fixtures/hardware/nxos.json#L75) | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
 | Management VRF | V | — | — | [Strict 2](../../fixtures/research/nxos.json#L696) | Out-of-band address, IPv6, gateway, source selection and leakage |
 | Console and VTY | V | — | — | [Vector 3](../../fixtures/typed/nxos.json#L3736) · [Strict 1](../../fixtures/research/nxos.json#L703) | Line ranges, timeout, access-class, transport and terminal settings |
 | Local users and RBAC | V | — | — | [Strict 2](../../fixtures/research/nxos.json#L710) | Privilege, groups, command roles, password references and SSH keys |
@@ -85,7 +85,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | H | — | [Path](../schema/search.md#match-nxos-breakout-and-lanes) | [Plan 1](../../fixtures/hardware/nxos.json#L12) | Profile selection, child interfaces, naming, reload and dependency order |
-| PoE | H | [documented 298](#source-298) | [Path](../schema/search.md#match-nxos-poe) | [Plan 1](../../fixtures/hardware/nxos.json#L201) | Inline power, class, policing, negotiation and fault recovery |
+| PoE | H | [documented 298](#source-298) | [Path](../schema/search.md#match-nxos-poe) | [Plan 4](../../fixtures/hardware/nxos.json#L201) | Inline power, class, policing, negotiation and fault recovery |
 | Chassis and stacking | H | — | — | [Plan 1](../../fixtures/hardware/nxos.json#L129) | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
 | Link detection | P | — | — | [Strict 1](../../fixtures/research/nxos.json#L808) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | T | [vendor-pass 14](#source-14) | — | [Strict 1](../../fixtures/research/nxos.json#L1200) | Numbered, host routes, secondary addresses, VRF, source use |

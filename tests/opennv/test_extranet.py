@@ -286,3 +286,91 @@ def test_tagged_exchange_fails_closed_on_parent_encapsulation_or_policy_drift(be
     assert not result.passed_agreement_checks
     assert result.issues and all(code.startswith("right-") for code in result.issues)
     assert "GigabitEthernet" not in str(result)
+
+
+VYOS_TAGGED = REPO / "docs/examples/extranet-vyos-tagged"
+VYOS_TAGGED_AGREEMENT = (VYOS_TAGGED / "agreement.json").read_text()
+VYOS_TAGGED_XE = (VYOS_TAGGED / "iosxe.cfg").read_text()
+VYOS_TAGGED_VYOS = (VYOS_TAGGED / "vyos.set").read_text()
+
+
+def test_tagged_vyos_and_autonomous_xe_partner_agreement_round_trips():
+    result = check_extranet(VYOS_TAGGED_AGREEMENT, VYOS_TAGGED_XE, VYOS_TAGGED_VYOS)
+    assert result.passed_agreement_checks
+    for profile, source in (("iosxe", VYOS_TAGGED_XE), ("vyos", VYOS_TAGGED_VYOS)):
+        rendered = translate(profile, parse(profile, source))
+        assert check_extranet(
+            VYOS_TAGGED_AGREEMENT,
+            rendered if profile == "iosxe" else VYOS_TAGGED_XE,
+            rendered if profile == "vyos" else VYOS_TAGGED_VYOS,
+        ).passed_agreement_checks
+
+
+@pytest.mark.parametrize("vlan", [1, 4094])
+def test_tagged_vyos_accepts_vlan_id_boundaries(vlan):
+    data = json.loads(VYOS_TAGGED_AGREEMENT)
+    data["left"]["vlan"] = data["right"]["vlan"] = vlan
+    data["right"]["interface"] = f"eth0.{vlan}"
+    xe = VYOS_TAGGED_XE.replace("dot1Q 217", f"dot1Q {vlan}")
+    vyos = VYOS_TAGGED_VYOS.replace("vif 217", f"vif {vlan}").replace("eth0.217", f"eth0.{vlan}")
+    assert check_extranet(json.dumps(data), xe, vyos).passed_agreement_checks
+
+
+@pytest.mark.parametrize(
+    "interface,vlan",
+    [("eth0.0217", 217), ("eth0.0", 0), ("eth0.4095", 4095), ("eth0.218", 217)],
+)
+def test_tagged_vyos_agreement_requires_canonical_parent_and_vid(interface, vlan):
+    data = json.loads(VYOS_TAGGED_AGREEMENT)
+    data["right"]["interface"] = interface
+    data["right"]["vlan"] = vlan
+    assert check_extranet(json.dumps(data), VYOS_TAGGED_XE, VYOS_TAGGED_VYOS).issues == (
+        "invalid-agreement",
+    )
+    data["right"]["interface"] = "eth1.217"
+    assert not check_extranet(
+        json.dumps(data), VYOS_TAGGED_XE, VYOS_TAGGED_VYOS
+    ).passed_agreement_checks
+
+
+def test_tagged_vyos_requires_present_enabled_parent_and_address_only_on_vif():
+    disabled = VYOS_TAGGED_VYOS + "set interfaces ethernet eth0 disable\n"
+    result = check_extranet(VYOS_TAGGED_AGREEMENT, VYOS_TAGGED_XE, disabled)
+    assert "right-handoff-parent-not-enabled" in result.issues
+    parent_address = VYOS_TAGGED_VYOS + "set interfaces ethernet eth0 address '198.51.100.9/24'\n"
+    result = check_extranet(VYOS_TAGGED_AGREEMENT, VYOS_TAGGED_XE, parent_address)
+    assert "right-outside-exchange-profile" in result.issues
+    extra_vif_address = (
+        VYOS_TAGGED_VYOS + "set interfaces ethernet eth0 vif 217 address '192.0.2.6/30'\n"
+    )
+    result = check_extranet(VYOS_TAGGED_AGREEMENT, VYOS_TAGGED_XE, extra_vif_address)
+    assert "right-outside-exchange-profile" in result.issues
+
+
+def test_vyos_tagged_alias_collision_is_rejected():
+    from opennv_rosetta import extranet
+
+    partner = extranet._partner(json.loads(VYOS_TAGGED_AGREEMENT)["right"])
+    device = {
+        "interfaces": {
+            "interface": [
+                {"name": "eth0", "config": {"name": "eth0", "alias": "eth2"}},
+                {
+                    "name": "eth0.217",
+                    "config": {
+                        "name": "eth0.217",
+                        "dot1q": {"outer-id": 217},
+                        "address": ["192.0.2.2/30"],
+                    },
+                },
+                {
+                    "name": "eth2",
+                    "config": {"name": "eth2", "address": ["198.51.100.1/24"]},
+                },
+            ]
+        }
+    }
+    from opennv_rosetta import ConfigError
+
+    with pytest.raises(ConfigError):
+        extranet._interface_addresses(device, partner, set())

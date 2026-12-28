@@ -214,5 +214,59 @@
     "native": "interface Ethernet4\n flowcontrol receive on\n flowcontrol send off\n",
     "scope": "Arista Ethernet data port with directional flow control and an instrumented peer.",
     "verification": "Compare advertised and operational pause state. Confirm one-way behavior under controlled congestion and read both endpoints' counters."
+  },
+  {
+    "id": "eos-poe-class-limit",
+    "feature": "PoE",
+    "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+    "assumption": "A class setting is retained as a class. An explicit limit can suppress LLDP power TLVs.",
+    "native": "interface Ethernet8\n poe limit class 4\n",
+    "scope": "Arista 720XP PoE-capable Ethernet port. Check EOS release and port wattage.",
+    "verification": "Check the selected class, negotiated draw and LLDP advertisements with an independent powered endpoint on a test bench."
+  },
+  {
+    "id": "eos-poe-zero-watt-limit",
+    "feature": "PoE",
+    "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+    "assumption": "Zero watts prevents power delivery. Use an unoccupied lab port.",
+    "native": "interface Ethernet9\n poe limit 0 watts\n",
+    "scope": "Arista 720XP PoE-capable Ethernet port. Check EOS release and port wattage.",
+    "verification": "Inspect configured limit, power state and restoration after removal on an isolated port."
+  },
+  {
+    "id": "eos-poe-disabled",
+    "feature": "PoE",
+    "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+    "assumption": "Inline power is disabled explicitly on a disconnected lab port.",
+    "native": "interface Ethernet12\n poe disabled\n",
+    "scope": "Arista 720XP PoE-capable Ethernet port. Check EOS release and port wattage.",
+    "verification": "Check administrative state and event logs before restoring the original port configuration."
+  },
+  {
+    "id": "eos-7050-ptp-gptp-ethernet",
+    "feature": "PTP and SyncE",
+    "source": "https://www.arista.com/en/um-eos/eos-precision-time-protocol-ptp-commands",
+    "assumption": "Arista EOS 4.37.1F PTP configuration only. The physical port, ASIC, optics, timestamping path, and connected peer must support this gPTP mode. This does not configure SyncE or set the system clock.",
+    "native": "ptp mode gptp\ninterface Ethernet2\n ptp enable",
+    "scope": "Arista DCS-7050X3 PTP-capable physical Ethernet port, EOS 4.37.1F. Verify gPTP support for the exact SKU and port.",
+    "verification": "Use show ptp and show ptp interface Ethernet2 to check configured mode and port state. Hardware lock and timing accuracy require a compatible physical gPTP peer and must be measured on target hardware."
+  },
+  {
+    "id": "eos-7050-ptp-boundary-p2p-delay",
+    "feature": "PTP and SyncE",
+    "source": "https://www.arista.com/en/um-eos/eos-precision-time-protocol-ptp-commands",
+    "assumption": "Arista EOS 4.37.1F boundary-clock configuration with per-port peer-to-peer delay measurement. PTP mode and interface enablement are both explicit. Confirm the selected boundary profile, transport, ASIC support, and peer delay mechanism for the target deployment. This does not configure SyncE or set the system clock.",
+    "native": "ptp mode boundary\ninterface Ethernet3\n ptp enable\n ptp delay-mechanism p2p",
+    "scope": "Arista DCS-7050X3 PTP-capable physical Ethernet port, EOS 4.37.1F. check model and link-partner capabilities.",
+    "verification": "Use show ptp and show ptp interface Ethernet3 to check boundary mode, interface enablement, and configured delay mechanism. A synchronized clock requires a physical timing peer."
+  },
+  {
+    "id": "eos-ptp-boundary-one-step",
+    "feature": "PTP and SyncE",
+    "source": "https://www.arista.com/en/um-eos/eos-precision-time-protocol-ptp-commands",
+    "assumption": "This example assumes EOS support for a one-step boundary clock on the selected Ethernet port. Port capabilities and the time distribution profile must agree.",
+    "native": "ptp mode boundary one-step\nptp domain 37\ninterface Ethernet6\n ptp enable\n",
+    "scope": "Physical EOS one-step boundary clock, EOS 4.37.1F command guide",
+    "verification": "Check the domain and port role with show ptp, confirm one-step timestamps on the wire and measure offset with an independent time reference."
   }
 ]

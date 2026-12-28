@@ -206,6 +206,35 @@ module opennv-rosetta {
   }
 
   container device {
+    container eos-ptp {
+      presence "Explicit EOS hardware PTP clock and physical port settings.";
+      must "profile = 'eos' and mode and interface";
+      description
+        "EOS PTP configuration only. Clock lock, timestamping, supported
+         modes, and accuracy depend on physical platform and peer support.";
+      leaf profile { type enumeration { enum eos; } mandatory true; }
+      leaf mode {
+        type enumeration { enum boundary; enum e2etransparent; enum p2ptransparent; enum gptp; }
+        mandatory true;
+      }
+      leaf one-step { type boolean; must ". = 'true' and ../mode = 'boundary'"; }
+      leaf domain { type uint8; }
+      list interface {
+        key name;
+        min-elements 1;
+        leaf name {
+          type string {
+            length "8..32";
+            pattern 'Ethernet[1-9][0-9]*(/[1-9][0-9]*){0,2}';
+          }
+        }
+        leaf enabled { type boolean; mandatory true; must ". = 'true'"; }
+        leaf delay-mechanism {
+          type enumeration { enum e2e; enum p2p; }
+          must "../../mode = 'boundary'";
+        }
+      }
+    }
     container ipv6-first-hop-security {
       presence "Explicit IPv6 RA Guard or EOS IPv6 address locking configuration.";
       leaf profile {
@@ -1168,6 +1197,89 @@ module opennv-rosetta {
         leaf rd { type string { length "3..64"; } mandatory true; }
         leaf route-target { type string { length "3..64"; } mandatory true; }
         leaf redistribute-learned { type boolean; }
+      }
+    }
+    container cisco-ptp {
+      presence "Bounded Cisco Ethernet PTP and SyncE configuration.";
+      leaf profile {
+        type enumeration { enum ios; enum iosxe; enum iosxr; enum nxos; }
+        mandatory true;
+      }
+      leaf mode {
+        when "../profile = 'ios' or ../profile = 'iosxe'";
+        type enumeration { enum boundary; enum e2etransparent; enum p2ptransparent; }
+        mandatory true;
+      }
+      leaf delay-mechanism {
+        when "../profile = 'ios' or ../profile = 'iosxe'";
+        type enumeration { enum pdelay-req; enum delay-req; }
+      }
+      leaf domain {
+        type uint8 { range "0..255"; }
+      }
+      leaf enabled {
+        when "../profile = 'nxos'";
+        type boolean;
+        must ". = 'true'";
+        mandatory true;
+      }
+      leaf device-type {
+        when "../profile = 'nxos'";
+        type enumeration { enum boundary-clock; }
+        mandatory true;
+      }
+      leaf source {
+        when "../profile = 'nxos'";
+        type ip-literal;
+        mandatory true;
+      }
+      leaf clock-profile {
+        when "../profile = 'iosxr'";
+        type enumeration { enum g.8275.1; }
+      }
+      leaf clock-type {
+        when "../profile = 'iosxr'";
+        type enumeration { enum T-BC; }
+      }
+      leaf explicit-commit {
+        when "../profile = 'iosxr'";
+        type boolean;
+        must ". = 'true'";
+      }
+      leaf physical-layer-frequency {
+        when "../profile = 'iosxr'";
+        type boolean;
+        must ". = 'true'";
+      }
+      leaf time-of-day-priority {
+        when "../profile = 'iosxr'";
+        type uint8 { range "1..254"; }
+      }
+      leaf prefer-interface-ptp-receiver {
+        when "../profile = 'iosxr'";
+        type boolean;
+        must ". = 'true'";
+      }
+      list ptp-interface {
+        when "../profile != 'iosxr'";
+        key interface-name;
+        ordered-by user;
+        leaf interface-name { type string; }
+        leaf enabled { type boolean; mandatory true; }
+        leaf transport { when "../../profile = 'nxos'"; type enumeration { enum ipv4; } }
+        leaf transmission { when "../../profile = 'nxos'"; type enumeration { enum unicast; } }
+        leaf role { when "../../profile = 'nxos'"; type enumeration { enum master; enum slave; enum dynamic; } }
+        leaf master { when "../../profile = 'nxos' and ../role = 'slave'"; type ip-literal; }
+        leaf slave { when "../../profile = 'nxos' and ../role = 'master'"; type ip-literal; }
+        leaf peer { when "../../profile = 'nxos' and ../role = 'dynamic'"; type ip-literal; }
+      }
+      list ptp-frequency-interface {
+        when "../profile = 'iosxr'";
+        key interface-name;
+        ordered-by user;
+        leaf interface-name { type string; }
+        leaf selection-input { type boolean; must ". = 'true'"; mandatory true; }
+        leaf time-of-day-priority { type uint8 { range "1..254"; } mandatory true; }
       }
     }
     container cisco-nve {
@@ -2851,7 +2963,7 @@ module opennv-rosetta {
             enum pim; enum msdp; enum rip; enum mvpn; enum "mpls l3vpn";
             enum vpc; enum interface-vlan; enum dhcp; enum macsec; enum nat;
             enum hsrp; enum vrrpv3; enum glbp;
-            enum telemetry; enum nxapi; enum lldp; enum bfd; enum tunnel; enum udld; enum port-security; enum pbr;
+            enum telemetry; enum nxapi; enum lldp; enum bfd; enum tunnel; enum udld; enum port-security; enum pbr; enum poe;
           }
           ordered-by user;
           description "Explicit NX-OS feature activation in dependency order.";
@@ -3356,6 +3468,26 @@ module opennv-rosetta {
             leaf profile { type cli-profile; mandatory true; }
             leaf speed-mbps { type uint32 { range "1..1600000"; } units "Mbit/s"; }
             leaf speed-auto { type boolean; must ". = 'true'"; }
+            container poe {
+              presence "Explicit port power configuration.";
+              description
+                "Power settings on a physical Ethernet port. Hardware capability,
+                 available power and negotiated limits must be verified separately.";
+              leaf mode { type enumeration { enum auto; enum static; enum never; } }
+              leaf maximum-mw {
+                type uint32 { range "4000..60000"; }
+                units milliwatts;
+                must "../mode = 'auto' or ../mode = 'static'";
+              }
+              leaf policing {
+                type enumeration { enum default-action; enum log; enum errdisable; }
+              }
+              leaf disabled { type boolean; must ". = 'true'"; }
+              choice output-limit {
+                leaf class { type uint8 { range "0..6"; } }
+                leaf watts { type uint8 { range "0..60"; } units watts; }
+              }
+            }
             leaf duplex { type enumeration { enum auto; enum full; enum half; } }
             leaf autonegotiation { type boolean; }
             leaf port-settings { type boolean; must ". = 'true'"; description "Catalyst combined syntax."; }

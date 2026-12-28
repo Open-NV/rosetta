@@ -47,11 +47,11 @@ rosetta check-extranet fixtures/devices/extranet/agreement.json \
   fixtures/devices/extranet/ios.cfg fixtures/devices/extranet/iosxe.cfg
 ```
 
-The command accepts two isolated, default-VRF IPv4 fragments on an untagged or single-tagged Ethernet handoff in the classic IOS and autonomous IOS XE profiles. It also accepts an untagged Ethernet handoff between one Cisco profile and VyOS. Each Cisco side needs one explicitly enabled /30 or /31 handoff and one enabled Ethernet interface per declared connected export. VyOS must use physical `ethN` interfaces with one IPv4 address each; its native model has no explicit administrative-up command, so absence of `disable` is treated as the configured default and does not prove operational state. The paired sides must use the same transit subnet with distinct valid addresses. The checker requires disjoint declared export and transit networks, explicit RIPv2 send and receive version 2 on the handoff, and policy that permits exactly the agreed routes.
+The command accepts two isolated, default-VRF IPv4 fragments on an untagged or single-tagged Ethernet handoff in the classic IOS and autonomous IOS XE profiles. It also accepts an untagged or single-tagged Ethernet handoff between one Cisco profile and VyOS. Each Cisco side needs one explicitly enabled /30 or /31 handoff and one enabled Ethernet interface per declared connected export. VyOS uses one IPv4 address per routed port. A tagged handoff needs an addressless physical parent and a matching `ethN.VID` VIF. Absence of `disable` means the configured default. Operational state remains untested. The paired sides must use the same transit subnet with distinct valid addresses. The checker requires disjoint declared export and transit networks, explicit RIPv2 send and receive version 2 on the handoff, and policy that permits exactly the agreed routes.
 
 For Cisco, classic `router rip` network selectors must cover the declared exports and transit network, `no auto-summary` is required, and `passive-interface default` must have exactly one handoff exception. For VyOS, network entries must exactly match all configured connected IPv4 networks and the transit network. Non-handoff interfaces must be passive; the handoff must have explicit per-interface filter bindings. Each VyOS prefix list must contain the exact agreed permits followed by a final `0.0.0.0/0 le 32` deny. The explicit deny is required by this comparison, even though prefix-list default behavior is also deny. Update, timeout, and garbage-collection timers, when configured in the candidate profile, must remain in the documented 5–2147483647 second range. These checks do not validate timer convergence behavior or device state.
 
-The checked-in [autonomous XE and VyOS pair](examples/extranet-vyos/) is an offline synthetic example. Run it with:
+The checked-in [autonomous XE and VyOS pair](examples/extranet-vyos/) is a synthetic example for the following offline check.
 
 ```sh
 rosetta check-extranet docs/examples/extranet-vyos/agreement.json \
@@ -67,7 +67,14 @@ rosetta check-extranet fixtures/devices/extranet/tagged/agreement.json \
   fixtures/devices/extranet/tagged/ios.cfg fixtures/devices/extranet/tagged/iosxe.cfg
 ```
 
-For a tagged service, set `interface` to the full subinterface name and `vlan` to an integer from 1 to 4094 at each end. This comparison accepts local units 1–65535 on explicitly enabled Ethernet parents without an address with no other services in the input. Bind the address, RIP versions, filters and passive exception to the subinterface. For an untagged service omit `vlan` on both sides and use the physical port. The [IOS guide](https://www.cisco.com/en/US/docs/ios-xml/ios/lanswitch/configuration/15-0sy/lsw-conf-rout-vlan.html) and [IOS XE guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-conf-rout-vlan.html) describe the encapsulation. Check port capabilities and reserved values for the chosen product. These paired tagged examples have offline coverage only.
+For a tagged service, set `interface` to the full subinterface name and `vlan` to an integer from 1 to 4094 at each end. Cisco accepts local units 1–65535 in this comparison. The Cisco parent must be explicitly enabled and have no address or other service in the fragment. Bind the address, RIP versions, filters and passive exception to the subinterface. For an untagged service omit `vlan` on both sides and use the physical port. The [IOS guide](https://www.cisco.com/en/US/docs/ios-xml/ios/lanswitch/configuration/15-0sy/lsw-conf-rout-vlan.html) and [IOS XE guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-conf-rout-vlan.html) describe the encapsulation. Check port capabilities and reserved values for the chosen product. These paired tagged examples have offline coverage only.
+
+In the [tagged XE and VyOS example](examples/extranet-vyos-tagged/), Cisco uses local unit 909 with VLAN 217 on the wire. VyOS must use `eth0.217` and the matching `vif 217` address path. The [live VyOS filter test](../lab/vyos/rip/README.md) used an untagged synthetic peer.
+
+```sh
+rosetta check-extranet docs/examples/extranet-vyos-tagged/agreement.json \
+  docs/examples/extranet-vyos-tagged/iosxe.cfg docs/examples/extranet-vyos-tagged/vyos.set
+```
 
 Each side needs separate named inbound and outbound prefix lists. Only exact permits are accepted. Each inbound set must equal the other company’s agreed exports. Each outbound set must equal its own agreed exports. A simultaneous change to both routers still fails if it differs from the agreement. The [regressions](../tests/opennv/test_extranet.py) include shared major networks, a /31, extra permits, denied routes, overlapping allocations and missing references.
 

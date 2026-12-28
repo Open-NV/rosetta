@@ -196,5 +196,59 @@
     "native": "transceiver type all\n monitoring interval 300\n",
     "scope": "Catalyst 9300 IOS XE 17.13.x with optical modules that implement DOM.",
     "verification": "Check timestamps across multiple collections, then compare temperature and optical power readings with the module diagnostics."
+  },
+  {
+    "id": "iosxe-poe-static-reservation",
+    "feature": "PoE",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/int_hw/b_1718_int_and_hw_9300_cg/configuring_poe.pdf#page=9",
+    "assumption": "Maximum in milliwatts on a suitably rated port. Static reservation affects the shared budget before a powered device connects. The policing choice requests logging.",
+    "native": "interface GigabitEthernet1/0/12\n power inline static max 60000\n power inline police action log\n",
+    "scope": "Catalyst 9300 UPOE Ethernet port, autonomous IOS XE 17.18",
+    "verification": "Check switch headroom with both supplies and one supply. Confirm reservation and show power inline police on an approved test port. Use a calibrated load for any enforcement test."
+  },
+  {
+    "id": "iosxe-poe-auto-policing",
+    "feature": "PoE",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/int_hw/b_1718_int_and_hw_9300_cg/configuring_poe.pdf#page=9",
+    "assumption": "The test port can deliver at least 15400 mW. The policing action can interrupt power and data service. This fixture belongs only on an isolated load bench.",
+    "native": "interface GigabitEthernet1/0/12\n power inline auto max 15400\n power inline police action errdisable\n",
+    "scope": "Catalyst 9300 UPOE Ethernet port, autonomous IOS XE 17.18",
+    "verification": "Confirm administrative and negotiated limits, detection, overdraw handling and manual recovery with an approved fixture. Record downtime."
+  },
+  {
+    "id": "iosxe-poe-unused-port",
+    "feature": "PoE",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/int_hw/b_1718_int_and_hw_9300_cg/configuring_poe.pdf#page=9",
+    "assumption": "The example targets an unused, disconnected physical port. This command cuts power and disables detection. Do not use on an attached powered endpoint.",
+    "native": "interface GigabitEthernet1/0/12\n power inline never\n",
+    "scope": "Catalyst 9300 UPOE Ethernet port, autonomous IOS XE 17.18",
+    "verification": "Verify administrative mode with show power inline. Inspect port state and logs on the disconnected port before restoring the test baseline."
+  },
+  {
+    "id": "iosxe-c9300-ptp-e2e-transparent",
+    "feature": "PTP and SyncE",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/lyr2/b_1715_lyr2_9300_cg/configuring_precision_time_protocol__ptp_.html",
+    "assumption": "Cisco IOS XE 17.15 Catalyst 9300, PTP-capable model and physical Layer 2 port. The global PTP mode applies to switch ports, so review all affected ports before deployment. Transparent clock mode is unsupported on native Layer 3 and EtherChannel interfaces. inter-VLAN transparent-clock operation is unsupported.",
+    "native": "ptp mode e2etransparent\nptp domain 24\ninterface TenGigabitEthernet1/0/2\n ptp enable\n",
+    "scope": "Physical Catalyst 9300 PTP-capable SKU and Layer 2 Ethernet port, IOS XE 17.15",
+    "verification": "Confirm global mode and domain in running configuration, then inspect PTP port state and corrected residence-time behavior with a compatible connected clock."
+  },
+  {
+    "id": "iosxe-c9300-ptp-boundary-delay",
+    "feature": "PTP and SyncE",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/lyr2/b_1715_lyr2_9300_cg/configuring_precision_time_protocol__ptp_.html",
+    "assumption": "An autonomous Catalyst 9300 uses the default PTP profile. The two Layer 2 Ethernet ports are configured explicitly. Global enablement may affect other ports. Verify the image supports this clock mode and domain.",
+    "native": "ptp mode boundary delay-req\nptp domain 37\ninterface TenGigabitEthernet1/0/4\n ptp enable\ninterface TenGigabitEthernet1/0/5\n no ptp enable\n",
+    "scope": "Catalyst 9300 IOS XE 17.15 with PTP-capable ports and compatible time source",
+    "verification": "Verify clock mode and port state. Check PTP on the selected interface, absence of local participation on the excluded port, and time error under traffic using an independent reference."
+  },
+  {
+    "id": "iosxe-c9300-ptp-p2p-transparent",
+    "feature": "PTP and SyncE",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/lyr2/b_1715_lyr2_9300_cg/configuring_precision_time_protocol__ptp_.html",
+    "assumption": "An autonomous Catalyst 9300 uses the default PTP profile. The two Layer 2 Ethernet ports are configured explicitly. Global enablement may affect other ports. Verify the image supports this clock mode and domain.",
+    "native": "ptp mode p2ptransparent\nptp domain 37\ninterface TenGigabitEthernet1/0/4\n ptp enable\ninterface TenGigabitEthernet1/0/5\n no ptp enable\n",
+    "scope": "Catalyst 9300 IOS XE 17.15 with PTP-capable ports and compatible time source",
+    "verification": "Verify clock mode and port state. Check PTP on the selected interface, absence of local participation on the excluded port, and time error under traffic using an independent reference."
   }
 ]

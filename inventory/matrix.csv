@@ -43,7 +43,7 @@ ios,Interfaces,Ethernet pause,H,,,,,,,ios-c3750x-pause-off ios-lab-hardware-paus
 ios,Interfaces,NIC offload,?,,,,,,,
 ios,Interfaces,Hardware flow offload,?,,,,,,,
 ios,Interfaces,Breakout and lanes,?,,,,,,,
-ios,Interfaces,PoE,H,,,,,,,ios-3750x-poe-budget-cap
+ios,Interfaces,PoE,H,,,,,,,ios-3750x-poe-budget-cap ios-poe-auto-policing ios-poe-static-reservation ios-poe-unused-port
 ios,Interfaces,Chassis and stacking,H,,,,,,,ios-3750x-stack-priority
 ios,Interfaces,Link detection,P,,,,,,,ios-3750x-udld-aggressive
 ios,Interfaces,Loopback,V,,,,ios-loopback-host-route,,,
@@ -212,7 +212,7 @@ iosxe,System,Domain and resolver,V,,,resolver-0 resolver-1,iosxe-system-domain-r
 iosxe,System,Banners,V,,,banner-login banner-motd,iosxe-system-banner-motd,,,
 iosxe,System,Clock,V,,,,iosxe-system-clock-ntp,,,
 iosxe,System,NTP,V,,,ntp-4 ntp-6 ntp-prefer ntp-version-3 ntp-version-4-prefer,iosxe-ntp-server,,,
-iosxe,System,PTP and SyncE,H,,,,,,,iosxe-c9300-ptp-boundary
+iosxe,System,PTP and SyncE,H,,,,,,,iosxe-c9300-ptp-boundary iosxe-c9300-ptp-boundary-delay iosxe-c9300-ptp-e2e-transparent iosxe-c9300-ptp-p2p-transparent
 iosxe,System,Management VRF,V,,,,iosxe-mgmt-vrf-port,,,
 iosxe,System,Console and VTY,V,,,console-timeout-15 console-timeout-30 console-timeout-5,iosxe-console-timeout iosxe-persistent-vty-ssh-source-filter iosxe-remote-access-ssh-vty iosxe-vty-ssh-only,,,
 iosxe,System,Local users and RBAC,V,,,,iosxe-local-user-privilege-stub,,,
@@ -251,7 +251,7 @@ iosxe,Interfaces,Ethernet pause,H,,,,,,,iosxe-lab-c9300-pause-receive
 iosxe,Interfaces,NIC offload,?,,,,,,,
 iosxe,Interfaces,Hardware flow offload,?,,,,,,,
 iosxe,Interfaces,Breakout and lanes,H,,,,,,,iosxe-c9300-breakout-4x10
-iosxe,Interfaces,PoE,H,,,,,,,iosxe-c9300-poe-cap
+iosxe,Interfaces,PoE,H,,,,,,,iosxe-c9300-poe-cap iosxe-poe-auto-policing iosxe-poe-static-reservation iosxe-poe-unused-port
 iosxe,Interfaces,Chassis and stacking,H,,,,,,,iosxe-c9300-stackwise-priority
 iosxe,Interfaces,Link detection,P,,,,iosxe-udld-link-detection,,,
 iosxe,Interfaces,Loopback,V,Catalyst 8000V 17.18.5 (local-incomplete) / Catalyst 8000V 17.18.5 trial 3 (local-incomplete) / Catalyst 8000V 17.18.5 trial 4 (local-incomplete) / Catalyst 8000V 17.18.5 trial 5 (local-readback) / Catalyst 8000V 17.18.5 trial 9 (local-readback) / Catalyst 8000V 17.18.5 trial 11 (local-readback),221 306 370 383 530 591,,iosxe-loopback-host-route,,,
@@ -628,7 +628,7 @@ nxos,System,Domain and resolver,V,,,resolver-0 resolver-1,nxos-system-domain-res
 nxos,System,Banners,V,,,banner-login banner-motd,nxos-system-banner,,,
 nxos,System,Clock,V,,,,nxos-system-clock-ntp,,,
 nxos,System,NTP,V,,,ntp-4 ntp-6 ntp-prefer ntp-use-vrf-management ntp-version-3 ntp-version-4-prefer,nxos-ntp-server,,,
-nxos,System,PTP and SyncE,H,,,,,,,nxos-n9k-hardware-ptp-boundary-clock
+nxos,System,PTP and SyncE,H,,,,,,,nxos-n9k-hardware-ptp-boundary-clock nxos-n9k-ptp-dynamic-unicast-peer
 nxos,System,Management VRF,V,,,,nxos-ip-route-management-vrf nxos-management-mgmt0-vrf,,,
 nxos,System,Console and VTY,V,,,console-timeout-15 console-timeout-30 console-timeout-5,nxos-console-line-timeout,,,
 nxos,System,Local users and RBAC,V,,,,nxos-rbac-bgp-reader nxos-rbac-feature-group-order,,,
@@ -667,7 +667,7 @@ nxos,Interfaces,Ethernet pause,H,,,,,,,nxos-n9k-hardware-link-level-pause-receiv
 nxos,Interfaces,NIC offload,?,,,,,,,
 nxos,Interfaces,Hardware flow offload,?,,,,,,,
 nxos,Interfaces,Breakout and lanes,H,,,,,,,nxos-n9k-breakout-4x10
-nxos,Interfaces,PoE,H,N9K-C93108TC-FX3P (documented),298,,,,,nxos-n93108tc-fx3p-poe-port-mode
+nxos,Interfaces,PoE,H,N9K-C93108TC-FX3P (documented),298,,,,,nxos-n93108tc-fx3p-poe-port-mode nxos-poe-auto-policing nxos-poe-static-reservation nxos-poe-unused-port
 nxos,Interfaces,Chassis and stacking,H,,,,,,,nxos-n7k-linecard-power
 nxos,Interfaces,Link detection,P,,,,nxos-udld-aggressive-interface,,,
 nxos,Interfaces,Loopback,T,CML 9500v (vendor-pass),14,,nxos-loopback-host-route,,,
@@ -836,7 +836,7 @@ iosxr,System,Domain and resolver,V,,,resolver-0 resolver-1,iosxr-system-domain-r
 iosxr,System,Banners,V,,,banner-login banner-motd,iosxr-system-banner,,,
 iosxr,System,Clock,V,,,,,iosxr-system-clock-ntp,,
 iosxr,System,NTP,V,,,ntp-4 ntp-6 ntp-prefer ntp-version-3 ntp-version-4-prefer,,iosxr-ntp-server,,
-iosxr,System,PTP and SyncE,H,,,,,,,iosxr-ncs5500-ptp-clock
+iosxr,System,PTP and SyncE,H,,,,,,,iosxr-ncs5500-ptp-clock iosxr-ncs5500-ptp-hybrid-synce-input iosxr-ncs5500-ptp-synce-source-affinity
 iosxr,System,Management VRF,V,,,,iosxr-mgmt-vrf-interface,,,
 iosxr,System,Console and VTY,V,,,console-timeout-15 console-timeout-30 console-timeout-5,iosxr-console-vty-aaa-local,,,
 iosxr,System,Local users and RBAC,V,,,,iosxr-local-user-taskgroup iosxr-rbac-task-pair,,,
@@ -1044,7 +1044,7 @@ eos,System,Domain and resolver,V,,,resolver-0 resolver-1,eos-system-domain-resol
 eos,System,Banners,V,,,banner-login banner-motd,eos-system-banner,,,
 eos,System,Clock,V,,,,eos-system-clock-ntp,,,
 eos,System,NTP,V,cEOSarm-lab 4.35.8M (local-readback),51,ntp-4 ntp-6 ntp-prefer,eos-ntp,,,
-eos,System,PTP and SyncE,H,,,,,,,eos-7050-ptp-boundary-clock
+eos,System,PTP and SyncE,H,,,,,,,eos-7050-ptp-boundary-clock eos-7050-ptp-boundary-p2p-delay eos-7050-ptp-gptp-ethernet eos-ptp-boundary-one-step
 eos,System,Management VRF,V,,,,,,eos-management-vrf-http-api,
 eos,System,Console and VTY,V,cEOSarm-lab 4.35.8M services trial 1 (local-readback),416,console-timeout-15 console-timeout-30 console-timeout-5,eos-console-ssh-idle-timeout,,,
 eos,System,Local users and RBAC,V,,,,eos-local-user-role-reference,,,
@@ -1083,7 +1083,7 @@ eos,Interfaces,Ethernet pause,H,cEOSarm-lab 4.35.8M link trial 1 (local-readback
 eos,Interfaces,NIC offload,?,,,,,,,
 eos,Interfaces,Hardware flow offload,?,,,,,,,
 eos,Interfaces,Breakout and lanes,H,,,,,,,eos-7050-layer1-breakout
-eos,Interfaces,PoE,H,,,,,,,eos-720xp-poe-power-limit
+eos,Interfaces,PoE,H,,,,,,,eos-720xp-poe-power-limit eos-poe-class-limit eos-poe-disabled eos-poe-zero-watt-limit
 eos,Interfaces,Chassis and stacking,H,,,,,,,eos-chassis-linecard-power
 eos,Interfaces,Link detection,P,,,,eos-link-tracking-upstream-downstream,,,
 eos,Interfaces,Loopback,V,cEOSarm-lab 4.35.8M (local-readback) / cEOSarm-lab 4.35.8M with isolated veth pairs and TUN (local-readback) / cEOSarm-lab 4.35.8M routing features trial 1 (local-readback) / cEOSarm-lab 4.35.8M routing features trial 1 (local-readback) / cEOSarm-lab 4.35.8M routing features trial 2 (local-readback) / cEOSarm-lab 4.35.8M spanning tree trial 1 (local-readback),51 88 380 381 387 498,,eos-loopback-description,,,

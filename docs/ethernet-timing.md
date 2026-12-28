@@ -1,0 +1,18 @@
+# Ethernet timing
+
+The clock configuration sits under `cisco-ptp` or `eos-ptp`. The port lists use explicit interface keys. PTP timing, synchronous Ethernet frequency selection and ordinary NTP service are independent. A successful offline comparison records the requested configuration. Every such clock triggers a hardware and synchronization review.
+
+| Profile | Offline cases | Boundaries |
+|---|---|---|
+| [IOS](../fixtures/hardware/ios.json) | Boundary clock with peer delay | The IOS example covers global mode. Verify hardware and the release's port controls separately. |
+| [Autonomous IOS XE](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/lyr2/b_1715_lyr2_9300_cg/configuring_precision_time_protocol__ptp_.html) | Boundary with delay request or peer delay, end-to-end and peer-to-peer transparent modes, explicit enabled and excluded Ethernet ports | The 17.15 guide lists 0–255 in a table and 4–127 in the command procedure. The strict subset uses 4–127 for an explicit domain. An omitted value stays absent. Check all ports because global enablement can affect interfaces outside the fragment. |
+| [NX-OS](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-ptp.html) | Boundary clock, IPv4 source, domain 0–127 and static or dynamic unicast role with corresponding remote endpoint | The examples are default-profile configurations. The port and remote role must agree. Validate interface, VRF, return path and the actual hardware timestamp mode. |
+| [IOS XR](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/sysman/24xx/configuration/guide/b-system-management-cg-ncs5500-24xx/configuring-ptp.html) | G.8275.1 T-BC with domain 24–43, global and interface frequency selection, preference for a PTP receiver on equal SyncE sources | The preference case requires NCS 5500 IOS XR 24.4.1 or later and an existing hybrid setup. Hardware examples contain settings only. Separate transaction tests preserve a final commit when the input includes one. Check source quality and priority before relying on the preference. |
+| [Arista EOS](https://www.arista.com/en/um-eos/eos-precision-time-protocol-ptp-commands) | Boundary, one-step boundary, transparent and gPTP modes, explicit Ethernet enablement, boundary delay selection | Match the current command guide to the actual image. One-step end-to-end transparent mode and its all-interface requirement are outside this subset. |
+| [Dell Enterprise SONiC](sonic-distribution.md) | Separate CLI examples for L2 and IPv4 multicast | The distribution examples are independent of upstream SONiC CONFIG_DB. They receive no typed community SONiC credit. |
+
+There is no transfer of these assumptions to managed IOS XE or VyOS. [Hardware plans](../inventory/hardware.md) carry per-case evidence and release caveats. The [Cisco](../tests/opennv/test_cisco_ptp.py) and [Arista](../tests/opennv/test_eos_ptp.py) tests cover parsing and validation. They never activate an interface.
+
+## Qualification with a time reference
+
+Record reference quality, port modules, clock profile, domain, delay mechanism and topology. Use a traceable independent clock or analyzer to measure offset and path asymmetry during steady state and load. Verify grandmaster selection, port roles and timestamp accuracy. Remove a controlled source to exercise failover, holdover and reacquisition. For SyncE, measure recovered frequency, quality selection, loss alarms and restoration. Recheck saved configuration and convergence after reboot. Set acceptance limits from the deployment timing requirements before testing.

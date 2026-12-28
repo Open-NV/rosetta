@@ -277,5 +277,23 @@
     "native": "spanning-tree mst LAB-MST\n name WEST\n revision 1\n instance 0\n  priority 28672\n instance 11\n  priority 8192\n  vlan-id 101-105,111\n instance 12\n  vlan-id 120-122\n interface Bundle-Ether10\n interface HundredGigE0/0/0/3\n  guard root\n",
     "scope": "Cisco 8000 IOS XR MSTP over physical Ethernet and a preconfigured Ethernet bundle",
     "verification": "Compare region identifiers, VLAN mappings, digest and the elected root per tree. Check blocking and recovery using a controlled redundant topology."
+  },
+  {
+    "id": "iosxr-ncs5500-ptp-hybrid-synce-input",
+    "feature": "PTP and SyncE",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/sysman/24xx/configuration/guide/b-system-management-cg-ncs5500-24xx/configuring-ptp.html",
+    "assumption": "Cisco NCS 5500 IOS XR 24.x hybrid timing configuration. Use only an Ethernet port with supported SyncE reception and a configured PTP receiver. This sets frequency selection and PTP time-of-day priorities. it does not provision a grandmaster, PTP profile, physical timing source, or port capability.",
+    "native": "frequency synchronization\n!\ninterface GigabitEthernet0/0/0/0\n frequency synchronization\n  selection input\n  time-of-day-priority 100\n !\n!\nptp\n physical-layer-frequency\n time-of-day priority 1\n!\n",
+    "scope": "Cisco NCS 5500 with supported SyncE and PTP timing hardware, IOS XR 24.x",
+    "verification": "Check show frequency synchronization selection and show ptp platform servo after a valid Ethernet frequency source and PTP transmitter are connected."
+  },
+  {
+    "id": "iosxr-ncs5500-ptp-synce-source-affinity",
+    "feature": "PTP and SyncE",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/sysman/24xx/configuration/guide/b-system-management-cg-ncs5500-24xx/configuring-ptp.html",
+    "assumption": "Cisco IOS XR NCS 5500 Release 24.4.1 or later. This preference links SyncE source selection to the selected PTP receiver only among equal candidates. lower-quality or lower-priority SyncE sources still follow normal G.781 selection. The interface must be visible in show frequency synchronization selection.",
+    "native": "frequency synchronization\n synchronous-ethernet prefer-interface ptp-receiver\n",
+    "scope": "Cisco NCS 5500 with PTP and SyncE inputs in hybrid mode, IOS XR 24.4.1 or later",
+    "verification": "Confirm the preference in show running-config frequency synchronization and inspect selected SyncE/PTP inputs and lock state."
   }
 ]

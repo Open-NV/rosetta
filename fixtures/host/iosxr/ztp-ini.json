@@ -1,0 +1,6 @@
+{
+  "file": "/disk0:/ztp/ztp.ini",
+  "format": "iosxr-ztp-initialization",
+  "platform_scope": "Cisco NCS 540, IOS XR 25.1.x through 25.4.x",
+  "contents": "[Startup]\nstart: True\nretry_forever: False\n\n[Fetcher Priority]\nUSB: 10\nMgmt4: 0\nMgmt6: 2\nDPort4: 3\nDPort6: 4\n"
+}

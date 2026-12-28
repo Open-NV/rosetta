@@ -16,6 +16,7 @@ _ETHERNET = re.compile(
     r"(?:Fast|Gigabit|TenGigabit|FortyGigabit|HundredGig)?Ethernet(?:0|[1-9][0-9]*)(?:/(?:0|[1-9][0-9]*)){0,3}"
 )
 _VYOS_ETHERNET = re.compile(r"eth(?:0|[1-9][0-9]*)")
+_VYOS_SUBINTERFACE = re.compile(r"(eth(?:0|[1-9][0-9]*))\.([1-9][0-9]{0,3})")
 _PROCESS = {
     "id",
     "family",
@@ -58,19 +59,20 @@ def _partner(data):
     _require(isinstance(data, dict) and data.keys() in (keys, keys | {"vlan"}))
     _require(data["platform"] in CLASSIC | {"vyos"} and isinstance(data["interface"], str))
     physical, _, unit = data["interface"].partition(".")
-    _require(
-        _VYOS_ETHERNET.fullmatch(data["interface"])
-        if data["platform"] == "vyos"
-        else _ETHERNET.fullmatch(physical)
-    )
     vlan = data.get("vlan")
     if "vlan" in data:
-        _require(data["platform"] != "vyos")
-        # The subinterface number is a local identifier, not the on-wire VID.
         _require(type(vlan) is int and 1 <= vlan <= 4094)
-        _require(re.fullmatch("[1-9][0-9]{0,4}", unit) and int(unit) <= 65535)
+        if data["platform"] == "vyos":
+            match = _VYOS_SUBINTERFACE.fullmatch(data["interface"])
+            _require(match and int(match[2]) == vlan)
+        else:
+            _require(_ETHERNET.fullmatch(physical))
+            # Cisco's subinterface number is local; encapsulation is the on-wire VID.
+            _require(re.fullmatch("[1-9][0-9]{0,4}", unit) and int(unit) <= 65535)
+    elif data["platform"] == "vyos":
+        _require(_VYOS_ETHERNET.fullmatch(data["interface"]))
     else:
-        _require(physical == data["interface"])
+        _require(physical == data["interface"] and _ETHERNET.fullmatch(physical))
     link = IPv4Interface(data["address"])
     _require(str(link) == data["address"] and link.network.prefixlen in (30, 31))
     _require(
@@ -103,15 +105,37 @@ def _interface_addresses(device, partner, issues):
         local = set()
         handoff = None
         ports = set()
+        aliases = []
+        tagged_parent = partner.interface.split(".", 1)[0] if partner.vlan is not None else None
         for port in device["interfaces"]["interface"]:
             name, cfg = port["name"], port["config"]
-            _require(name not in ports and _VYOS_ETHERNET.fullmatch(name))
+            _require(
+                name not in ports
+                and (_VYOS_ETHERNET.fullmatch(name) or _VYOS_SUBINTERFACE.fullmatch(name))
+            )
             ports.add(name)
-            _require(cfg.keys() <= {"name", "address", "enabled"})
+            _require(cfg.keys() <= {"name", "address", "enabled", "description", "dot1q", "alias"})
+            if "alias" in cfg:
+                alias = cfg["alias"]
+                _require(isinstance(alias, str) and alias.strip() and alias == alias.strip())
+                aliases.append(alias)
             if cfg.get("enabled") is False:
                 issues.add("interface-not-enabled")
             addresses = cfg.get("address", [])
-            _require(isinstance(addresses, list) and len(addresses) == 1)
+            _require(isinstance(addresses, list))
+            if name == tagged_parent:
+                # A tagged handoff lives only on its VIF; the parent cannot also route.
+                _require(not addresses and "dot1q" not in cfg)
+                continue
+            if "." in name:
+                _require(name == partner.interface and tagged_parent is not None)
+                subif = _VYOS_SUBINTERFACE.fullmatch(name)
+                _require(subif is not None)
+                expected_dot1q = {"outer-id": int(subif[2])}
+                _require(cfg.get("dot1q") == expected_dot1q)
+            else:
+                _require("dot1q" not in cfg)
+            _require(len(addresses) == 1)
             ip = IPv4Interface(addresses[0])
             if name == partner.interface:
                 handoff = ip
@@ -124,10 +148,20 @@ def _interface_addresses(device, partner, issues):
                 if ip.network in local:
                     issues.add("duplicate-local-network")
                 local.add(ip.network)
+        _require(len(set(aliases)) == len(aliases) and not (set(aliases) & ports))
         _require(partner.interface in ports)
+        if tagged_parent is not None and tagged_parent not in ports:
+            issues.add("handoff-parent-missing")
+        if tagged_parent is not None and not any(
+            port["name"] == tagged_parent and port["config"].get("enabled") is not False
+            for port in device["interfaces"]["interface"]
+        ):
+            issues.add("handoff-parent-not-enabled")
         if handoff != partner.address:
             issues.add("handoff-address-or-port-mismatch")
-        if not partner.exports <= local:
+        if partner.vlan is not None and local != partner.exports:
+            issues.add("connected-export-mismatch")
+        elif not partner.exports <= local:
             issues.add("connected-export-mismatch")
         return local
 
@@ -265,10 +299,13 @@ def _side(text, partner, peer):
     passive = {p["name"]: p["passive"] for p in process["rip-passive-interface"]}
     if partner.platform == "vyos":
         _require(all(value is True for value in passive.values()))
+        excluded_interfaces = {partner.interface}
+        if partner.vlan is not None:
+            excluded_interfaces.add(partner.interface.split(".", 1)[0])
         if link["name"] != partner.interface or set(passive) != {
             name
             for name in {port["name"] for port in device["interfaces"]["interface"]}
-            if name != partner.interface
+            if name not in excluded_interfaces
         }:
             issues.add("rip-partner-interface-mismatch")
     elif link["name"] != partner.interface or passive != {

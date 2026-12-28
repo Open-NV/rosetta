@@ -785,7 +785,60 @@
     "native_sha256": "86c250c2e47a96d34047e4207790ad12ea1f137c5e68526d531611f69af45875",
     "statements": 3,
     "syntax_sha256": "d9c315c98717a88356131691efdb812df11ef6f44439cf9de5e51d856f6b35db",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-ptp": {
+          "clock-profile": "g.8275.1",
+          "clock-type": "T-BC",
+          "domain": 24,
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-ncs5500-ptp-hybrid-synce-input": {
+    "native_sha256": "340e10e8e20ce698d5e5a1aef51f778461c13abc06790345ca48a4b414c34fb7",
+    "statements": 8,
+    "syntax_sha256": "3bc0cf435332edb4fc58c49c0cd9c5c299d760fb7d67c770d86d99abef71961f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-ptp": {
+          "physical-layer-frequency": true,
+          "profile": "iosxr",
+          "ptp-frequency-interface": [
+            {
+              "interface-name": "GigabitEthernet0/0/0/0",
+              "selection-input": true,
+              "time-of-day-priority": 100
+            }
+          ],
+          "time-of-day-priority": 1
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0/0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-ncs5500-ptp-synce-source-affinity": {
+    "native_sha256": "95cb42c6b59fda3ab68b68745e7637b6db11e1ca84e035de724d89759faf9f2c",
+    "statements": 2,
+    "syntax_sha256": "00bf7f9a1535e482172adbcf3a83a87c8136ebd5f1fa51e4793b25ebaa5146f9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-ptp": {
+          "prefer-interface-ptp-receiver": true,
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-ncs5500-tcam-ipv4-qualifiers": {
     "native_sha256": "5c69e4e7f618c6961d9c3885a117248efdd9775cfb3480520b0dce77fa99e8fa",

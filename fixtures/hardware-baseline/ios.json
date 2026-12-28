@@ -9,7 +9,27 @@
     "native_sha256": "1b929fa4653c6dcf5f6eb1e604e860ac0f9d6bfe272b56797d3773812cecde3b",
     "statements": 2,
     "syntax_sha256": "e54f8ee041da9ec1a52313291b81135e2a99da9993da2aace00968817a846486",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "poe": {
+                    "maximum-mw": 7000,
+                    "mode": "auto"
+                  },
+                  "profile": "ios"
+                },
+                "name": "GigabitEthernet1/0/2"
+              },
+              "name": "GigabitEthernet1/0/2"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-3750x-port-speed-duplex": {
     "native_sha256": "0cb96df1147f5d4a5281b19e247274c06ec34e78743f22ef3b34f347cdbf4299",
@@ -185,7 +205,15 @@
     "native_sha256": "c993f5434d8f989d8d2743bc7ec1de070b53aa37c6802cf4bba7c3c856d6ea9c",
     "statements": 1,
     "syntax_sha256": "0cbb5cabef0b46be14925ec8663f7b56a363b2208bd8a2f2e78e601834e1c330",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-ptp": {
+          "delay-mechanism": "pdelay-req",
+          "mode": "boundary",
+          "profile": "ios"
+        }
+      }
+    }
   },
   "ios-lab-hardware-bfd-interface": {
     "native_sha256": "d30f41ba50ad760c802dd7a9c71bfe75d8151b97daf8f081b0578b621c0a9a9b",
@@ -315,6 +343,85 @@
     "statements": 2,
     "syntax_sha256": "86421594b37d88e22c046c9ce3215652c9c4f634ea02b73f058916ec6a5f6bee",
     "typed": null
+  },
+  "ios-poe-auto-policing": {
+    "native_sha256": "e3a9c1534d3001839dca666e6be08a4c965c9e04398d40a4d8fc595251ca0192",
+    "statements": 3,
+    "syntax_sha256": "1f1e018f340f6cd72f97bdcd25f1da8fa4afa5be3c6d0bccf8e92dbe33f00c40",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "poe": {
+                    "maximum-mw": 15400,
+                    "mode": "auto",
+                    "policing": "errdisable"
+                  },
+                  "profile": "ios"
+                },
+                "name": "GigabitEthernet1/0/8"
+              },
+              "name": "GigabitEthernet1/0/8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-poe-static-reservation": {
+    "native_sha256": "83c1695ec5fab1841473d268e819fe2b0c4e54456757d1d69c66aa8a99480ddb",
+    "statements": 3,
+    "syntax_sha256": "f1824b7ed1c9f85da16bf8e70db20148ec12d664d0857373ade0b9ce4bffbb82",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "poe": {
+                    "maximum-mw": 30000,
+                    "mode": "static",
+                    "policing": "log"
+                  },
+                  "profile": "ios"
+                },
+                "name": "GigabitEthernet1/0/8"
+              },
+              "name": "GigabitEthernet1/0/8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-poe-unused-port": {
+    "native_sha256": "999b77f70060dbd54386a58a32b9657ac256bbb5a409f4043f3efd23c35a2cc2",
+    "statements": 2,
+    "syntax_sha256": "899d7dfd7bfb3123bf70da71a88204ed45a473ce16836e2479a843d2772bfc06",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "poe": {
+                    "mode": "never"
+                  },
+                  "profile": "ios"
+                },
+                "name": "GigabitEthernet1/0/8"
+              },
+              "name": "GigabitEthernet1/0/8"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-switch-stack-license-level": {
     "native_sha256": "9a496a159fdc360772ae0de439b67da0752fb2b785f4f4dd3bbcfe65cf8ba808",
