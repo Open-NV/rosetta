@@ -140,6 +140,14 @@ def validate(candidate):
         raise ConfigError("Candidate changed during YANG decoding")
     device = raw[ROOT]
     validate_interface_references(device)
+    if management_apis := device.get("management-apis"):
+        from . import netconf
+
+        netconf.validate(management_apis)
+        if "nxapi-https-port" in management_apis and "nxapi" not in device.get("system", {}).get(
+            "config", {}
+        ).get("nxos-feature", []):
+            raise ConfigError("NX-API HTTPS port requires the NX-API feature")
     from . import (
         dot1x,
         eos_tracking,
@@ -431,10 +439,14 @@ def validate(candidate):
         for addr in cfg.get("address", []):
             if ip(addr, "interface") != addr:
                 raise ConfigError("Use canonical interface addresses")
+        if "nxos-ospf-timers" in cfg and not cfg["nxos-ospf-timers"]:
+            raise ConfigError("Expected an explicit NX-OS OSPF timer")
         if (
             cfg.get("routed") is True
             or "address" in cfg
             or "vrf" in cfg
+            or "nxos-ospf-passive" in cfg
+            or "nxos-ospf-timers" in cfg
             or "ospfv2" in cfg
             or "ios-ospf-lfa" in cfg
             or "ospfv3" in cfg
@@ -510,6 +522,20 @@ def validate(candidate):
         raise ConfigError("Cannot combine different IGP redistribution profiles")
     for process in routing.get("ospfv2-process", []):
         redistribution.validate(process)
+        if timers := process.get("iosxr-spf-throttle"):
+            if timers["hold"] > timers["max-wait"]:
+                raise ConfigError("SPF minimum hold time exceeds maximum wait")
+        for row in process.get("sdwan-ospf-range", []):
+            if ip(row["prefix"], "network", 4) != row["prefix"]:
+                raise ConfigError("Expected a canonical IPv4 area range")
+        for nssa in process.get("ios-ospf-area", []):
+            if nssa["kind"] == "stub" and "no-redistribution" in nssa:
+                raise ConfigError("Redistribution flag requires an NSSA")
+            if any(nssa.get(flag) is False for flag in ("no-summary", "no-redistribution")):
+                raise ConfigError("NSSA flags must be explicit or omitted")
+        for row in process.get("vyos-ospf-interface", []):
+            if process["id"] != "default" or len(row) < 2 or row["name"] == "default":
+                raise ConfigError("Expected VyOS interface settings on the default instance")
         if "iosxr-mpls-te-router-id" in process:
             ip(process["iosxr-mpls-te-router-id"], family=4)
         if "ios-lfa" in process:
@@ -689,6 +715,14 @@ KEYS = {
     "eigrp-passive": ("name",),
     "nxos-eigrp": ("family",),
     "ospfv2-process": ("id",),
+    "pvlan-domain": ("primary-vlan",),
+    "pvlan-secondary": ("vlan-id",),
+    "pvlan-port": ("interface",),
+    "dns-host-map": ("sequence",),
+    "ios-ospf-area": ("area-id",),
+    "nxos-ospf-area-filter": ("area-id", "direction"),
+    "sdwan-ospf-range": ("area-id", "prefix"),
+    "vyos-ospf-interface": ("name",),
     "source-protocol": ("protocol",),
     "passive-interface": ("name",),
     "network-match": ("prefix",),

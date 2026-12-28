@@ -93,3 +93,16 @@ The last two campaigns retain negative cases. A nonzero result requires review o
 - [VyOS DHCP and RPKI](../fixtures/captures/vyos/dhcp-rpki/) committed 14 statements and returned the DHCP scope, interface, options and both RPKI caches. The first host-side sanitizer needed a retry in the project environment. No external cache or client was present.
 
 [VyOS DHCP lease trial](vyos/dhcp-lease/) matched all 15 committed commands and completed a client exchange across a guest-only Ethernet bridge. The [record](../fixtures/captures/vyos/dhcp-lease/trial-1/trial.json) includes lease options, client address and route checks and cleanup. DNS lookups, renewal, relay, persistence and RPKI connectivity remain open.
+
+## Ethernet and chassis readbacks
+
+| Image | Observed result | Evidence still needed |
+|---|---|---|
+| [Autonomous C8000V 17.18.5](../docs/c8000v-servers.md) | Trials 12 and 13 returned the same ten DHCP and Ethernet lines. Both combined readbacks stopped before RPKI could be verified. | DHCP exchanges, live cache behavior and restart persistence |
+| [VyOS VLAN 217](vyos/rip_tagged/) | All 25 statements matched. A namespaced RIPv2 peer tested learning, import and export filters, and withdrawal. | An independent router, wire tags, forwarding and authentication |
+| [VyOS MACsec recovery](vyos/macsec_recovery/) | After the first incomplete trial, the guest returned 3/3, 0/3 and 3/3 across a peer outage with protected traffic counters before and after. | Physical link, offload, key rollover and fail-closed behavior |
+| [SONiC VS chassis](../docs/sonic-chassis.md) | All nine CONFIG_DB projections matched the supplied fields and value types. | Polling, power behavior, topology and actual hardware queues |
+
+[Arista private VLANs](../fixtures/captures/eos/pvlan/) matched six CLI cases. The [combined subset](../fixtures/captures/eos/pvlan/combined-readback.cfg) preserves device command order within each case and uses plan order across cases. The hardware isolation and forwarding checks remain open.
+
+[VyOS edge services](vyos/edge-services/) matched nine committed statements for routed Ethernet, OSPF area selection, interface cost and timers, and DNS forwarding. The [readback](../fixtures/captures/vyos/edge-services/running-readback.set) uses the guest's quoting in candidate order. There was no OSPF peer or live DNS server.

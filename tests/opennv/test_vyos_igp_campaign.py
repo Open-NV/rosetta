@@ -288,7 +288,7 @@ def test_initial_and_final_scope(tmp_path, condition, phase):
 def test_shell_forwards_igp_to_the_configuration_runner():
     shell = (ROOT / "lab/vyos/run-container.sh").read_text()
     assert (
-        "policy|ospfv3|bgpcontrols|igp|multicast|discovery|wan|links|bond|access|pbr|fabric)"
+        "policy|ospfv3|bgpcontrols|igp|multicast|discovery|wan|links|bond|access|pbr|fabric|edge-services)"
         in shell
     )
     assert 'run-vyos-config.exp "$iso" /scratch "$1"' in shell

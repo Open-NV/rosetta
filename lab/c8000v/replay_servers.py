@@ -13,6 +13,7 @@ from opennv_rosetta import ROOT, ConfigError, parse, translate
 INPUT = "Synthetic CLI input confirmed by IOS XE prompts:"
 BASE = "Allowlisted DHCP baseline lines matched:"
 FINAL = "Allowlisted DHCP and RPKI lines matched:"
+RPKI_CHECKPOINT = "Allowlisted RPKI checkpoint lines matched:"
 DHCP_LINES = [
     "interface GigabitEthernet2",
     " description LAB-DHCP-SERVER-LAN",
@@ -92,6 +93,12 @@ FINAL_COMMANDS = BASE_COMMANDS + [
     "end",
     "terminal length 0",
 ]
+RPKI_CHECKPOINT_COMMANDS = BASE_COMMANDS + [
+    "configure terminal",
+    "router bgp 64512",
+    "bgp rpki server tcp 192.0.2.200 port 3323 refresh 600",
+    "end",
+]
 STATUSES = {
     "runner-qemu-exit",
     "runner-overall-timeout",
@@ -143,6 +150,7 @@ STATUSES = {
     "final-missing-bgp-process",
     "final-rpki-present-before-probe",
     "final-unterminated-banner",
+    "rpki-checkpoint-readback-timeout",
     "candidate-parent-mismatch",
     "rpki-command-rejected",
     "rpki-command-error",
@@ -222,6 +230,28 @@ def verify_final(capture: bytes) -> str:
     return _matched_blocks(_sections(capture, FINAL, FINAL_COMMANDS), final=True)
 
 
+def verify_rpki_checkpoint(capture: bytes) -> str:
+    lines = _sections(capture, RPKI_CHECKPOINT, RPKI_CHECKPOINT_COMMANDS)
+    if lines != RPKI_LINES:
+        raise ConfigError("Unexpected RPKI-only checkpoint lines")
+    model = parse("iosxe", "router bgp 64512\n" + RPKI_LINES[1] + "\n")
+    if model[ROOT].get("rpki") != RPKI_MODEL:
+        raise ConfigError("Unexpected typed RPKI checkpoint")
+    return "".join(line + "\n" for line in lines)
+
+
+def verify_checkpoint_status(capture: bytes) -> str:
+    if len(capture) > 128 or not capture.isascii():
+        raise ConfigError("Unexpected RPKI checkpoint status size or encoding")
+    status = capture.decode("ascii").strip()
+    if (
+        status not in {"complete", "readback-mismatch", "readback-timeout"}
+        or capture.decode("ascii") != status + "\n"
+    ):
+        raise ConfigError("Invalid RPKI checkpoint status")
+    return status
+
+
 def verify_status(capture: bytes) -> str:
     if len(capture) > 128 or not capture.isascii():
         raise ConfigError("Unexpected XE server status size or encoding")
@@ -236,16 +266,24 @@ def main() -> None:
     cli.add_argument("capture", type=Path)
     mode = cli.add_mutually_exclusive_group()
     mode.add_argument("--baseline", action="store_true")
+    mode.add_argument("--rpki-checkpoint", action="store_true")
     mode.add_argument("--status", action="store_true")
+    mode.add_argument("--checkpoint-status", action="store_true")
     args = cli.parse_args()
     try:
         capture = args.capture.read_bytes()
         if args.status:
             result = verify_status(capture)
             print(f"Sanitized IOS XE DHCP/RPKI status verified: {result}")
+        elif args.checkpoint_status:
+            result = verify_checkpoint_status(capture)
+            print(f"Sanitized IOS XE RPKI checkpoint status verified: {result}")
         elif args.baseline:
             verify_dhcp(capture)
             print("Sanitized DHCP checkpoint verified.")
+        elif args.rpki_checkpoint:
+            verify_rpki_checkpoint(capture)
+            print("Sanitized independent RPKI checkpoint verified.")
         else:
             verify_final(capture)
             print("Sanitized DHCP and RPKI readback verified.")

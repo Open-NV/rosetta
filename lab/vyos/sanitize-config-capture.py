@@ -136,6 +136,20 @@ PHASES: dict[str, dict[str, Any]] = {
             "set policy route6 ",
         ),
     },
+    "edge-services": {
+        "candidate": "edge-services.set",
+        "raw": "edge-services.raw.txt",
+        "fixture": None,
+        "start": "ROSETTA_EDGE-SERVICES_READBACK_START",
+        "end": "ROSETTA_EDGE-SERVICES_READBACK_END",
+        "count": 9,
+        "strict_prefixes": (
+            "set system host-name ",
+            "set interfaces ethernet eth0 ",
+            "set protocols ospf ",
+            "set service dns forwarding ",
+        ),
+    },
     "fabric": {
         "candidate": "fabric.set",
         "raw": "fabric.raw.txt",
@@ -224,7 +238,17 @@ def main() -> int:
     # An ISO can declare a bare loopback or generate a MAC. Exclude only
     # unchanged defaults from a bounded initial readback. Never export a MAC.
     boot_defaults = set()
-    if phase in {"igp", "multicast", "discovery", "wan", "links", "access", "pbr", "fabric"}:
+    if phase in {
+        "igp",
+        "multicast",
+        "discovery",
+        "wan",
+        "links",
+        "access",
+        "pbr",
+        "fabric",
+        "edge-services",
+    }:
         prefix = f"ROSETTA_{phase.upper()}_INITIAL_"
         before, after = prefix + "START", prefix + "END"
         first, last = source.find(before), source.find(after)
@@ -243,7 +267,7 @@ def main() -> int:
                 return 1
             allowed_boot_ports = {"eth0", "eth1"} if phase == "access" else {"eth0"}
             if (
-                phase in {"access", "pbr", "fabric"}
+                phase in {"access", "pbr", "fabric", "edge-services"}
                 and tokens[:3] == ("set", "interfaces", "ethernet")
                 and len(tokens) == 4
                 and tokens[3] in allowed_boot_ports
@@ -298,7 +322,7 @@ def main() -> int:
     # both exact candidate addresses and the complete scoped readback first.
     bare_eth0 = ("set", "interfaces", "ethernet", "eth0")
     populated = (
-        phase in {"pbr", "fabric"}
+        phase in {"pbr", "fabric", "edge-services"}
         and bare_eth0 in boot_defaults
         and observed.keys() == allowed.keys()
         and sum(tokens[:5] == (*bare_eth0, "address") for tokens in observed)
@@ -335,7 +359,7 @@ def main() -> int:
             ["eth0", "eth1"]
             if phase == "access"
             else ["eth0"]
-            if phase in {"pbr", "fabric"}
+            if phase in {"pbr", "fabric", "edge-services"}
             else ["eth0", "lo"]
             if phase in {"ospfv3", "igp", "multicast", "discovery", "wan", "links"}
             else []

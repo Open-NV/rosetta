@@ -140,6 +140,7 @@ start_container() {
   chmod 700 "$CACHE_ROOT" "$CAPTURE_DIR"
   rm -f "$CAPTURE_DIR/c8000v-readback-verified.txt"
   rm -f "$CAPTURE_DIR/c8000v-fabric-bgp-checkpoint.txt" "$CAPTURE_DIR/c8000v-fabric-base.txt"
+  rm -f "$CAPTURE_DIR/c8000v-servers-rpki-status.txt" "$CAPTURE_DIR/c8000v-servers-rpki-checkpoint.txt"
   rm -f "$CAPTURE_DIR/c8000v-servers-dhcp-baseline.txt" "$CAPTURE_DIR/c8000v-servers-final.txt" "$CAPTURE_DIR/c8000v-servers-status.txt"
   # An empty array expansion fails under nounset on macOS Bash 3.2.
   local -a readback_env=(-e ROSETTA_C8000V_READBACK=)
@@ -214,6 +215,22 @@ PY
       echo 'Pre-EVPN BGP and interface checkpoint saved for strict replay verification.'
     elif [[ "$start_status" == 0 ]]; then
       echo 'Missing required pre-EVPN checkpoint.' >&2
+      return 1
+    fi
+  fi
+  if [[ "$readback_mode" == 'servers' ]]; then
+    local cache_status="$CAPTURE_DIR/c8000v-servers-rpki-status.txt"
+    local cache_projection="$CAPTURE_DIR/c8000v-servers-rpki-checkpoint.txt"
+    if docker cp "$OWNED_CID:/captures/c8000v-servers-rpki-status.txt" "$cache_status" >/dev/null 2>&1; then
+      chmod 600 "$cache_status"
+      verify_server_artifact --checkpoint-status "$cache_status" || return 1
+      if [[ "$(cat "$cache_status")" == "complete" ]]; then
+        docker cp "$OWNED_CID:/captures/c8000v-servers-rpki-checkpoint.txt" "$cache_projection" >/dev/null || return 1
+        chmod 600 "$cache_projection"
+        verify_server_artifact --rpki-checkpoint "$cache_projection" || return 1
+      fi
+    elif [[ "$start_status" == 0 ]]; then
+      echo 'Missing independent RPKI checkpoint status.' >&2
       return 1
     fi
   fi

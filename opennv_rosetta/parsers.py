@@ -34,6 +34,7 @@ from . import (
     management,
     nat44,
     neighbor_discovery,
+    netconf,
     ospf,
     ospfv3,
     pbr,
@@ -148,6 +149,7 @@ class Projection:
     fdb_config: static_fdb.Projection = field(init=False)
     l2_protection: l2_protection.Projection = field(init=False)
     eos_chassis_config: eos_chassis.Projection = field(init=False)
+    netconf_config: netconf.Projection = field(init=False)
 
     def __post_init__(self):
         self.fdb_config = static_fdb.Projection.create(self.platform)
@@ -155,6 +157,7 @@ class Projection:
         self.dhcpv6_config = dhcpv6.Projection(self.platform)
         self.l2_protection = l2_protection.Projection(self.platform)
         self.eos_chassis_config = eos_chassis.Projection(self.platform)
+        self.netconf_config = netconf.Projection(self.platform)
         self.relay_parser = (
             dhcp_relay.RelayParser(self.platform) if self.platform in dhcp_relay.PROFILES else None
         )
@@ -418,6 +421,8 @@ class Projection:
             device.setdefault("routing-policy", {}).update(maps)
         if self.system:
             device["system"] = {"config": self.system}
+        if netconf_data := self.netconf_config.data():
+            device["management-apis"] = netconf_data
         if self.wan:
             device["sd-wan"] = {"config": self.wan}
         if self.overlay:
@@ -537,6 +542,8 @@ class Projection:
     def cli(self, s):
         line = s.command
         os = self.platform
+        if self.netconf_config.consume(s):
+            return True
         xr = os == "iosxr"
         legacy = os in {"ios", "iosxe", "iosxe_sdwan"}
         if not s.parents and os in dot1x.PROFILES and dot1x.global_command(os, line, self.system):
@@ -757,6 +764,8 @@ class Projection:
                 if "nat44-role" in cfg:
                     raise ConfigError("Duplicate NAT role")
                 cfg["nat44-role"] = {"profile": os, "side": line.split()[-1]}
+                return True
+            if ospf.interface_option(os, cfg, line):
                 return True
             if eigrp.interface(os, cfg, line) or ospfv3.interface(os, cfg, line):
                 return True
@@ -1401,6 +1410,8 @@ def parse(platform, text):
     )
     if "flow-export" in extensions:
         extensions["flow-export"].prepare(statements)
+    if "private-vlan" in extensions:
+        extensions["private-vlan"].prepare(statements)
     if platform == "sonic":
         extensions["sonic-mac"].prepare(statements)
         extensions["sonic-redistribution"].prepare(statements)

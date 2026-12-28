@@ -27,6 +27,7 @@ ALLOWED_HOSTS = frozenset(
         "docs.vyos.io",
         "github.com",
         "www.arista.com",
+        "aristanetworks.github.io",
         "www.cisco.com",
     }
 )

@@ -4,14 +4,14 @@
 
 Lab target — [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab.
 
-Of 208 feature families, **135** have primary examples, **79** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **136** have primary examples, **82** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | P | 1 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | C | 136 | Controller-managed. Use an onboarded virtual cEdge and compatible Manager and control components. A standalone CLI cannot prove policy delivery. |
-| H | 10 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
-| ? | 47 | Unresolved applicability or lab path. Do not assume support. |
+| H | 11 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
+| ? | 46 | Unresolved applicability or lab path. Do not assume support. |
 | - | 14 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -50,7 +50,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| NETCONF | C | — | — | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L724) | Capabilities, candidate, edit-config, locks, error handling and rollback |
+| NETCONF | C | — | — | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L724) | Capabilities, candidate, edit-config, locks, error handling and rollback |
 | RESTCONF | C | [caveat 490](#source-490) · [caveat 557](#source-557) | [Path](../schema/search.md#match-iosxe_sdwan-restconf) | — | Data paths, media types, PATCH, DELETE and errors |
 | gNMI and OpenConfig | C | — | — | — | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | C | [documented 295](#source-295) | — | — | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
@@ -83,7 +83,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | H | [documented 144](#source-144) | [Path](../schema/search.md#match-iosxe_sdwan-breakout-and-lanes) | [Plan 3](../../fixtures/hardware/iosxe_sdwan.json#L93) | Profile selection, child interfaces, naming, reload and dependency order |
-| PoE | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-poe) | — | Inline power, class, policing, negotiation and fault recovery |
+| PoE | H | [documented 610](#source-610) · [caveat 611](#source-611) | [Path](../schema/search.md#match-iosxe_sdwan-poe) | [Plan 3](../../fixtures/hardware/iosxe_sdwan.json#L570) | Inline power, class, policing, negotiation and fault recovery |
 | Chassis and stacking | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-chassis-and-stacking) | — | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
 | Link detection | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-link-detection) | — | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | C | — | [Path](../schema/search.md#match-iosxe_sdwan-loopback) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L640) | Numbered, host routes, secondary addresses, VRF, source use |
@@ -156,8 +156,8 @@ Example links open the first case in each group. Vector includes independent exp
 | EIGRP | C | [documented 127](#source-127) | [Path](../schema/search.md#match-iosxe_sdwan-eigrp) | [Strict 7](../../fixtures/research/iosxe_sdwan.json#L437) | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | C | [documented 162](#source-162) | [Path](../schema/search.md#match-iosxe_sdwan-ospfv2) | [Vector 6](../../fixtures/typed/iosxe_sdwan.json#L2075) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L94) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | C | — | [Path](../schema/search.md#match-iosxe_sdwan-ospfv3) | [Vector 5](../../fixtures/typed/iosxe_sdwan.json#L1967) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L689) | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
-| OSPF areas | C | [documented 171](#source-171) | [Path](../schema/search.md#match-iosxe_sdwan-ospf-areas) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L423) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
-| OSPF convergence | C | [documented 172](#source-172) | — | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L430) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
+| OSPF areas | C | [documented 171](#source-171) | [Path](../schema/search.md#match-iosxe_sdwan-ospf-areas) | [Strict 4](../../fixtures/research/iosxe_sdwan.json#L423) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
+| OSPF convergence | C | [documented 172](#source-172) | — | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L430) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
 | IS-IS | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-is-is) | — | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-igp-fast-reroute) | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | C | [documented 120](#source-120) | [Path](../schema/search.md#match-iosxe_sdwan-redistribution) | [Strict 3](../../fixtures/research/iosxe_sdwan.json#L171) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
@@ -1069,3 +1069,15 @@ Use PnP or bootstrap on managed edges. Classic AutoInstall and DHCP-based ZTP ar
 **caveat** · [Manager 20.18 SD-WAN Other Cyber Vision payload](https://developer.cisco.com/docs/sdwan/20-18/get-cybervision-profile-feature-for-other-configuration-feature-profile-sdwan-5303/)
 
 Offline profile examples preserve both monitoringSourceInterfaces and the different multipleErspanSourceInterfaces sample. Validate Manager response shape, preview and actual hardware session separately.
+
+### Source 610
+
+**documented** · [Cisco IOS XE Catalyst SD-WAN 17.4.1a qualified commands](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-appendix.html)
+
+Physical cEdge power sourcing port only. Auto, auto with a maximum and never are documented. Check Manager rendering and the actual switch module budget.
+
+### Source 611
+
+**caveat** · [Cisco Catalyst SD-WAN bridging guide 17.x](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/bridging/ios-xe-17/bridging-book-xe.pdf#page=24)
+
+ISR 1100 flex ports do not support PoE. Confirm the lower-numbered port, optional power module and available budget on the exact unit.

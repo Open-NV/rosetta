@@ -962,8 +962,8 @@
     "id": "nxos-ospfv2-area-filter-list",
     "feature": "ospf-areas",
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html",
-    "assumption": "NX-OS OSPF area filter-list syntax candidate. Named prefix-list is synthetic and direction must be checked for the intended ABR behavior.",
-    "native": "router ospf LAB\n area 0.0.0.10 filter-list prefix LAB-AREA in"
+    "assumption": "Nexus 9000 10.7(x) uses a route map in the OSPF area filter. Supply LAB-AREA and review Type 3 LSA direction on the ABR.",
+    "native": "router ospf LAB\n area 0.0.0.10 filter-list route-map LAB-AREA in\n"
   },
   {
     "id": "nxos-isis-level-instance",
@@ -1130,8 +1130,8 @@
     "id": "nxos-ospfv2-passive-default",
     "feature": "ospf-areas",
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html",
-    "assumption": "NX-OS OSPF passive-interface default candidate. Explicitly enable only intended peer links in a full deployment.",
-    "native": "router ospf LAB\n passive-interface default\n no passive-interface ethernet 1/33"
+    "assumption": "The process default suppresses adjacencies. The Nexus 9000 10.7(x) override belongs on a routed Ethernet interface. Check the peer, address, area and advertised networks separately.",
+    "native": "router ospf LAB\n passive-interface default\n!\ninterface Ethernet1/33\n ip router ospf LAB area 0.0.0.0\n no ip ospf passive-interface\n"
   },
   {
     "id": "nxos-ipv4-rip-redistribute-connected",
@@ -1727,5 +1727,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/chapter-3.html",
     "assumption": "DME polling every 15 seconds. Verify source path availability, receiver reachability, transport protection and platform capacity before enabling.",
     "native": "feature telemetry\ntelemetry\n destination-group 30\n  ip address 192.0.2.203 port 50051 protocol gRPC encoding GPB\n sensor-group 40\n  data-source DME\n  path sys/fm\n subscription 52\n  snsr-grp 40 sample-interval 15000\n  dst-grp 30\n"
+  },
+  {
+    "id": "nxos-ospf-area-filter-both",
+    "feature": "ospf-areas",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html",
+    "assumption": "Independent Type 3 LSA controls. Define both policies before use. These names have no routing effect in this fragment alone.",
+    "native": "router ospf EDGE\n area 10 filter-list route-map IN_SUMMARIES in\n area 10 filter-list route-map OUT_SUMMARIES out\n"
+  },
+  {
+    "id": "nxos-restconf-explicit-https",
+    "feature": "restconf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/chapter-2.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.7(x). Synthetic management service settings only. The explicit HTTPS listener is required by this strict projection, but authentication, access control, and platform support remain separate reviews.",
+    "native": "feature nxapi\nnxapi https port 443\nfeature restconf\n"
   }
 ]

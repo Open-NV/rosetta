@@ -162,7 +162,7 @@ def _decode(profile, cmd):
 
 
 # Limits are scoped to the port classes in docs/poe.md.
-POE_MAX_MW = {"ios": 30000, "iosxe": 60000, "nxos": 60000}
+POE_MAX_MW = {"ios": 30000, "iosxe": 60000, "iosxe_sdwan": 60000, "nxos": 60000}
 
 
 def _power_command(profile, command):
@@ -170,6 +170,7 @@ def _power_command(profile, command):
         if match := re.fullmatch(
             r"power inline (auto|static|never)(?: max ([1-9][0-9]{3,4}))?", command
         ):
+            _require(profile != "iosxe_sdwan" or match[1] != "static")
             options = {"mode": match[1]}
             if match[2]:
                 value = int(match[2])
@@ -177,6 +178,7 @@ def _power_command(profile, command):
                 options["maximum-mw"] = value
             return options
         if match := re.fullmatch(r"power inline police(?: action (log|errdisable))?", command):
+            _require(profile != "iosxe_sdwan")
             _require(profile != "nxos" or match[1] is not None)
             return {"policing": match[1] or "default-action"}
     if profile == "eos":
@@ -332,7 +334,9 @@ def validate(system, interfaces):
         )
         _require(not ({"speed-mbps", "fec", "dot1q", "lanes"} & cfg.keys()))
         if "poe" in settings:
-            if profile in IOS:
+            if profile == "iosxe_sdwan":
+                _require(re.fullmatch(r"GigabitEthernet[0-9]+/[0-9]+/[0-9]+", name, re.IGNORECASE))
+            elif profile in IOS:
                 _require(
                     re.fullmatch(
                         r"(?:Fast|Gigabit|TenGigabit)Ethernet[0-9]+(?:/[0-9]+){1,2}",

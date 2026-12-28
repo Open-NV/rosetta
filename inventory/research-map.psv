@@ -690,7 +690,7 @@ ios-pbr|Policy-based routing
 ios-rip-v2|RIP and RIPng
 ios-eigrp-stub|EIGRP
 ios-ospf-network|OSPF areas
-ios-ospf-nssa|OSPF convergence
+ios-ospf-nssa|OSPF areas
 ios-ospfv3|OSPFv3
 ios-ospf-passive|OSPF areas
 ios-eigrp-variance|ECMP and hashing
@@ -1806,3 +1806,16 @@ sonic-chassis-fabric|Chassis and stacking
 sonic-chassis-switch-host|Chassis and stacking
 sonic-chassis-voq-pair|SONiC ASIC namespaces
 sonic-chassis-voq-fabric|SONiC ASIC namespaces
+ios-ospf-nssa-abr|OSPF areas
+iosxe-ospf-stub-and-nssa|OSPF areas
+iosxe-sdwan-ospf-range-advertise|OSPF areas
+iosxe-sdwan-ospf-range-suppress|OSPF areas
+iosxe-sdwan-ospf-range-cost|OSPF areas
+nxos-ospf-area-filter-both|OSPF areas
+vyos-ospf-timers-ethernet-pair|OSPF convergence
+eos-pvlan-community-access-310|Private VLAN
+eos-pvlan-isolated-access-320|Private VLAN
+eos-pvlan-isolated-secondary-trunk-330|Private VLAN
+eos-netconf-explicit-port|NETCONF
+eos-restconf-explicit-port|RESTCONF
+nxos-restconf-explicit-https|RESTCONF

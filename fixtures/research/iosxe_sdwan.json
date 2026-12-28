@@ -1027,5 +1027,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/system-interface/ios-xe-17/systems-interfaces-book-xe-sdwan/m-configuring-interfaces.pdf#page=28",
     "assumption": "NETCONF is the selected transport service for this example. Verify source restrictions and independent NETCONF service state on an isolated managed edge.",
     "native": "sdwan\n interface GigabitEthernet4\n  tunnel-interface\n   allow-service netconf\n   no allow-service ospf\n   no allow-service sshd\n"
+  },
+  {
+    "id": "iosxe-sdwan-ospf-range-advertise",
+    "feature": "ospf-areas",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ospf-commands.html",
+    "assumption": "Explicit advertisement. Check component routes and the Manager preview before using this pattern.",
+    "native": "router ospf 12\n area 20 range 198.51.100.0 255.255.255.0 advertise\n"
+  },
+  {
+    "id": "iosxe-sdwan-ospf-range-suppress",
+    "feature": "ospf-areas",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ospf-commands.html",
+    "assumption": "Suppression can remove reachability. Inspect the expected Type 3 LSAs and test negative reachability on an isolated, managed ABR.",
+    "native": "router ospf 12\n area 20 range 198.51.100.0 255.255.255.0 not-advertise\n"
+  },
+  {
+    "id": "iosxe-sdwan-ospf-range-cost",
+    "feature": "ospf-areas",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ospf-commands.html",
+    "assumption": "Explicit summary metric on an ABR. Verify that Manager preserves the cost and confirm path selection on neighbors.",
+    "native": "router ospf 12\n area 20 range 198.51.100.0 255.255.255.0 cost 75\n"
   }
 ]

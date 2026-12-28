@@ -2,7 +2,7 @@
 
 `python tools/audit_sources.py` inventories source URLs in `fixtures/research/*.json`, `fixtures/hardware/*.json` and `fixtures/operations/*.json`. It is offline by default. The report groups fragment variants of the same URL, counts fixture references, and lists each fixture path, ID line, and case ID to review.
 
-Use `--check-network` to opt in to a bounded HTTPS GET check. The tool contacts only `www.cisco.com`, `community.cisco.com`, `developer.cisco.com`, `www.arista.com`, `docs.vyos.io`, and `github.com`. Redirects must remain HTTPS and within that host list. The default timeout is five seconds and the tool reads at most 32 KiB per response. Both limits are configurable but capped at ten seconds and 64 KiB. The auditor spaces checks for the same host at least one second apart. A 429 stops further checks for that host for this run.
+Use `--check-network` to opt in to a bounded HTTPS GET check. The tool contacts only `aristanetworks.github.io`, `www.cisco.com`, `community.cisco.com`, `developer.cisco.com`, `www.arista.com`, `docs.vyos.io`, and `github.com`. Redirects must remain HTTPS and within that host list. The default timeout is five seconds and the tool reads at most 32 KiB per response. Both limits are configurable but capped at ten seconds and 64 KiB. The auditor spaces checks for the same host at least one second apart. A 429 stops further checks for that host for this run.
 
 ```sh
 python tools/audit_sources.py --check-network

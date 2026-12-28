@@ -1773,7 +1773,21 @@
     "native_sha256": "56f670e01805b915ea5af048e4ab61150f42810a05dbe525513d36c80eaf03e8",
     "statements": 2,
     "syntax_sha256": "be4d8a78e3202a19a8b6f37360847dc9c19a1d85959c23d92d5cc8053e976e66",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "dns": {
+          "profile": "ios",
+          "server-enabled": true
+        },
+        "system": {
+          "config": {
+            "name-server": [
+              "192.0.2.53"
+            ]
+          }
+        }
+      }
+    }
   },
   "ios-dot1x-authenticator": {
     "native_sha256": "c19fd762792ee9c1a16f10fe4400376945d5124d519467ae9331102806eda15b",
@@ -3918,7 +3932,47 @@
     "native_sha256": "60a1d6fa8d32fe7cf97a13c0b20ffeaaf3e8c6fce88e70f102675448426435ea",
     "statements": 2,
     "syntax_sha256": "b8ea503dd572d24b2e907c0518d1be79c6407928e5eef7c7e8d597cfee985ba5",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "10",
+              "ios-ospf-area": [
+                {
+                  "area-id": 10,
+                  "kind": "nssa"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-ospf-nssa-abr": {
+    "native_sha256": "df8e109d0f3eabfab7c20dbd907a6db6cdbcb91c1b256e558eb84e3fbc96c78d",
+    "statements": 2,
+    "syntax_sha256": "00033267983ee64e7801c95652635ff39fe5ef1da9bab41398b1493e8f0adc41",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "12",
+              "ios-ospf-area": [
+                {
+                  "area-id": 42,
+                  "kind": "nssa",
+                  "no-redistribution": true,
+                  "no-summary": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-ospf-passive": {
     "native_sha256": "f471c6911944dc71e56c6b25f4dcac9ff87a79d70770f90c3f3dcdcac3bf1c0a",
@@ -4349,10 +4403,64 @@
     }
   },
   "ios-pvlan": {
-    "native_sha256": "8d8bb75dc1b34a5953d6da17954c886a2d1bac827fa7c698aa439b555b102c6b",
-    "statements": 8,
-    "syntax_sha256": "94eae965f51f9c95fb8ac51462271fb307420c2ae6d7e2668ed7d4dbe1f4a736",
-    "typed": null
+    "native_sha256": "12528f7c26c684bdc164dbb773c2ab6648165355f092afb650c32b91801543e8",
+    "statements": 9,
+    "syntax_sha256": "165aa3cb7607a177a256ce5612af7416fbf2819a9bac62b119573ab0631a5aa4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        },
+        "private-vlan": {
+          "profile": "ios",
+          "pvlan-domain": [
+            {
+              "primary-vlan": 120,
+              "pvlan-secondary": [
+                {
+                  "kind": "community",
+                  "vlan-id": 121
+                }
+              ]
+            }
+          ],
+          "pvlan-port": [
+            {
+              "interface": "GigabitEthernet1/0/10",
+              "primary-vlan": 120,
+              "role": "host",
+              "secondary-vlan": [
+                121
+              ]
+            }
+          ],
+          "vtp-transparent": true
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            },
+            {
+              "config": {
+                "vlan-id": 121
+              },
+              "vlan-id": 121
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-qinq-service-instance": {
     "native_sha256": "17e094ac7b1695ea23ca632764c1be1c6f7e1becf08d26a1d9ac2eaee995f419",

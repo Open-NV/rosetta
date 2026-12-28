@@ -2053,7 +2053,14 @@
     "native_sha256": "0e09864aa19f9d2942fcb5445e699515ce9c54db7550dd664d435a1a0c6313a1",
     "statements": 2,
     "syntax_sha256": "8005b67b65d83aaa929b64c88f313d1df84b2025689a301ef01cecd74d342a2d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "management-apis": {
+          "netconf-accounting-method-list": "LAB-ACCOUNT",
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
   },
   "iosxe-sdwan-omp-advertise-eigrp-ipv4": {
     "native_sha256": "fc342de5664ec98a858fa093bcfef1806cd894e99dcdd2e169f4d56ca0c09338",
@@ -2261,13 +2268,109 @@
     "native_sha256": "b566102ff0ef0984075f62e0242762c109031c851045072bb34fe254cfcaabc7",
     "statements": 2,
     "syntax_sha256": "10ed89987f9a2d2bbc315aeb31ee509f23c720ae1a48bded23e3bda670608d18",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "12",
+              "sdwan-ospf-range": [
+                {
+                  "area-id": 20,
+                  "prefix": "198.51.100.0/24"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-ospf-max-metric-startup": {
     "native_sha256": "1983aa37dcc73acbb839d6dadabb1330be40b3bcab25414cdebbef26714eb604",
     "statements": 2,
     "syntax_sha256": "c4cf109762b595bc181bfdd80eb63d828586dabb4eff4113ab48e8f418e2f621",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "12",
+              "sdwan-max-metric-on-startup": 90
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-ospf-range-advertise": {
+    "native_sha256": "a57642ea86748a2aae3fdc815fb656c249298e54907ae48adff2922f6527a7f4",
+    "statements": 2,
+    "syntax_sha256": "affc8bb3bd42b00e0f2c194babf4259a63613a151564521afcfb956623fd510d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "12",
+              "sdwan-ospf-range": [
+                {
+                  "advertise": true,
+                  "area-id": 20,
+                  "prefix": "198.51.100.0/24"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-ospf-range-cost": {
+    "native_sha256": "beb8bb0f372c6c624b281a9e5c4f2f716451ec32166ec6e501bb4ae97f976c5a",
+    "statements": 2,
+    "syntax_sha256": "d4f6b08876c93350a4f963efad2e7b424e48f9a5d2e143794c8ac1a20407e0be",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "12",
+              "sdwan-ospf-range": [
+                {
+                  "area-id": 20,
+                  "cost": 75,
+                  "prefix": "198.51.100.0/24"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-ospf-range-suppress": {
+    "native_sha256": "61d275f348bc7e69361c20eb66a9348f62994c4ed11596950e90c5e4a5a911d4",
+    "statements": 2,
+    "syntax_sha256": "cc557063299703096ac319b96bfd64e779b8be41a9ad6bcf9712f11870828a7e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "12",
+              "sdwan-ospf-range": [
+                {
+                  "advertise": false,
+                  "area-id": 20,
+                  "prefix": "198.51.100.0/24"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-ospf-service-network-and-router-id": {
     "native_sha256": "924be8cbbae33634cfdddf8eeafa16a89bcf9ec7d6dd55db82094ce75259d596",

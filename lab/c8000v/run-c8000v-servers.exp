@@ -244,6 +244,77 @@ proc write_projection {path heading} {
     close $handle
 }
 
+proc xe_rpki_checkpoint_status {status} {
+    global capture_dir
+    set handle [open [file join $capture_dir c8000v-servers-rpki-status.txt] w]
+    puts $handle $status
+    close $handle
+}
+
+proc rpki_checkpoint_line {raw} {
+    global checkpoint_ok checkpoint_lines checkpoint_seen_bgp checkpoint_seen_cache checkpoint_seen_default
+    if {[catch {clean_line $raw} line]} { set checkpoint_ok 0; return }
+    if {$line eq ""} { return }
+    # A block terminator before the cache line cannot prove a BGP child.
+    if {$line eq "!"} {
+        if {$checkpoint_seen_bgp && !$checkpoint_seen_cache} { set checkpoint_ok 0 }
+        return
+    }
+    if {!$checkpoint_seen_bgp && ($line eq "Building configuration..." || [regexp {^Current configuration : [0-9]+ bytes$} $line])} { return }
+    if {!$checkpoint_seen_bgp && ($line eq "show running-config | section router bgp" || [regexp {^ROSETTA-C8000V#[ \t]*show running-config \| section router bgp$} $line])} { return }
+    if {$line eq "router bgp 64512" && !$checkpoint_seen_bgp} {
+        set checkpoint_seen_bgp 1
+        lappend checkpoint_lines $line
+        return
+    }
+    if {[string index $line 0] eq " " && $checkpoint_seen_bgp} {
+        if {$line eq " bgp log-neighbor-changes" && !$checkpoint_seen_default} {
+            set checkpoint_seen_default 1
+            return
+        }
+        if {$line eq " bgp rpki server tcp 192.0.2.200 port 3323 refresh 600" && !$checkpoint_seen_cache} {
+            set checkpoint_seen_cache 1
+            lappend checkpoint_lines $line
+            return
+        }
+    }
+    set checkpoint_ok 0
+}
+
+proc read_rpki_checkpoint {path heading} {
+    global full_command timeout readback_timeout_seconds terms_prompt_pattern
+    global checkpoint_ok checkpoint_lines checkpoint_seen_bgp checkpoint_seen_cache checkpoint_seen_default
+    set checkpoint_ok 1
+    set checkpoint_lines {}
+    set checkpoint_seen_bgp 0
+    set checkpoint_seen_cache 0
+    set checkpoint_seen_default 0
+    set full_command "show running-config | section router bgp"
+    set_stage_timeout "readback" $readback_timeout_seconds "RPKI checkpoint"
+    send -- "$full_command\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { xe_status "runner-terms-prompt"; exit 2 }
+        -re {([^\r\n]*)[\r\n]+} { rpki_checkpoint_line $expect_out(1,string); exp_continue -continue_timer }
+        -re {^(\x1b\[[0-9;]*m)*ROSETTA-C8000V#[ \t]*(\x1b\[[0-9;]*m)*$} { }
+        timeout { xe_status "rpki-checkpoint-readback-timeout"; xe_rpki_checkpoint_status "readback-timeout"; puts stderr "C8000V stage: DHCP/RPKI timed out during RPKI checkpoint"; exit 124 }
+        eof { qemu_failure "RPKI checkpoint readback" }
+    }
+    if {$checkpoint_ok && $checkpoint_seen_bgp && $checkpoint_seen_cache} {
+        set handle [open $path w]
+        global sent_commands
+        puts $handle "Synthetic CLI input confirmed by IOS XE prompts:"
+        foreach line $sent_commands { puts $handle $line }
+        puts $handle $heading
+        foreach line $checkpoint_lines { puts $handle $line }
+        close $handle
+        xe_rpki_checkpoint_status "complete"
+        puts stderr "C8000V stage: DHCP/RPKI independent RPKI checkpoint matched"
+    } else {
+        xe_rpki_checkpoint_status "readback-mismatch"
+        puts stderr "C8000V stage: DHCP/RPKI independent RPKI checkpoint did not match"
+    }
+}
+
 proc read_projection {next_phase path heading} {
     global full_command timeout readback_timeout_seconds terms_prompt_pattern end_seen banner_delimiter
     projection_reset $next_phase
@@ -341,6 +412,7 @@ checked [lindex $rpki_rows 0] {ROSETTA-C8000V\(config-router\)# *$} "enter BGP p
 set rpki_status [rpki_command [string trim [lindex $rpki_rows 1]]]
 if {$rpki_status ne "accepted"} { xe_status "rpki-unexpected-status"; exit 4 }
 checked "end" {ROSETTA-C8000V# *$} "finish RPKI candidate"
+read_rpki_checkpoint [file join $capture_dir c8000v-servers-rpki-checkpoint.txt] "Allowlisted RPKI checkpoint lines matched:"
 read_projection "final" [file join $capture_dir c8000v-servers-final.txt] "Allowlisted DHCP and RPKI lines matched:"
 xe_status "complete"
 puts stderr "C8000V stage: DHCP/RPKI DHCP and RPKI readbacks matched"

@@ -1727,7 +1727,28 @@
     "native_sha256": "70c168f5c04efa37911b573fd2c9d44fb5c7086b72ddac559654159209b15a39",
     "statements": 3,
     "syntax_sha256": "e390e15b78727a8fa8accdf5b0b83d9493dcb8a6321f684527772783582b3834",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "dns": {
+          "dns-host-map": [
+            {
+              "address": "192.0.2.80",
+              "name": "app.lab.example.invalid",
+              "sequence": 1
+            }
+          ],
+          "lookup": true,
+          "profile": "iosxe"
+        },
+        "system": {
+          "config": {
+            "name-server": [
+              "192.0.2.53"
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxe-dot1x-access-port": {
     "native_sha256": "fa796cb61003da8a92dfbf446b3439a07735478ae1b7399542f5c7fb548fe23d",
@@ -4067,7 +4088,23 @@
     "native_sha256": "751a48732e6abc0ef55fcd57a3db8186a188297a28deb1c1a7ebc98674cdb4f5",
     "statements": 2,
     "syntax_sha256": "50d6b525871d319ccf8839b6c45986e753ec5ead7115dc8a64f7b0d68e810629",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "10",
+              "ios-ospf-area": [
+                {
+                  "area-id": 167772180,
+                  "kind": "nssa"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-ospf-process": {
     "native_sha256": "137d31c4b8f1356cfb781f02e0b7d349df7e8c0624ddab6a3db0203f0907ae95",
@@ -4093,11 +4130,57 @@
       }
     }
   },
+  "iosxe-ospf-stub-and-nssa": {
+    "native_sha256": "8c8d43032b6a7fef4e5292e730a4a353b7c42378560a52d341dd1630e92e76b7",
+    "statements": 4,
+    "syntax_sha256": "baf83f48a967fb25a8279917a436f9192df5f00220626c52b14fe480f6714b30",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "12",
+              "ios-ospf-area": [
+                {
+                  "area-id": 10,
+                  "default-cost": 25,
+                  "kind": "stub",
+                  "no-summary": true
+                },
+                {
+                  "area-id": 20,
+                  "kind": "nssa",
+                  "no-summary": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-ospf-stub-area": {
     "native_sha256": "e9e47869bbd8e241c14347a0cac3fd9b0b91c1893bbced178500928b84e83ba3",
     "statements": 3,
     "syntax_sha256": "fe3cbce5fd235a2ebeb23afd833adf29a9c8efd9ff6c5bafc71d4446f00bfd4e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "10",
+              "ios-ospf-area": [
+                {
+                  "area-id": 167772170,
+                  "default-cost": 20,
+                  "kind": "stub"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-ospfv3": {
     "native_sha256": "8c584154de0727a2a6012102c873c58b3cebd96c283d4223ef44b64ced409a32",
@@ -4569,13 +4652,121 @@
     "native_sha256": "ac52620e239ce479cbaedd74bcd3246ec9d8f8101642dd213cfab9fc5fc60400",
     "statements": 9,
     "syntax_sha256": "e4522e7a308b92409534ba94a15bac2dfde59461e639f2e4445bf76b76d50738",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/12"
+              },
+              "name": "GigabitEthernet1/0/12"
+            }
+          ]
+        },
+        "private-vlan": {
+          "profile": "iosxe",
+          "pvlan-domain": [
+            {
+              "primary-vlan": 120,
+              "pvlan-secondary": [
+                {
+                  "kind": "isolated",
+                  "vlan-id": 121
+                }
+              ]
+            }
+          ],
+          "pvlan-port": [
+            {
+              "interface": "GigabitEthernet1/0/12",
+              "primary-vlan": 120,
+              "role": "host",
+              "secondary-vlan": [
+                121
+              ]
+            }
+          ],
+          "vtp-transparent": true
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            },
+            {
+              "config": {
+                "vlan-id": 121
+              },
+              "vlan-id": 121
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-private-vlan-promiscuous": {
-    "native_sha256": "6f205ea933cf96c279ff744af186a7267cb6802c719c6b08311739782e854948",
-    "statements": 3,
-    "syntax_sha256": "3b8ac08a9a76925a6ca10233120a8e970a3e7d70ce3e267581947b6a4f977ea3",
-    "typed": null
+    "native_sha256": "ef1dce3e453db73dc2a55a52f062c3b2016cd333b80c16f7c8f6c1632009c602",
+    "statements": 9,
+    "syntax_sha256": "44ef8c0ad9e9393cf63b65ec5e9e0d85fcbdf705dd3bc933abfbc397a5faecf3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/48"
+              },
+              "name": "GigabitEthernet1/0/48"
+            }
+          ]
+        },
+        "private-vlan": {
+          "profile": "iosxe",
+          "pvlan-domain": [
+            {
+              "primary-vlan": 120,
+              "pvlan-secondary": [
+                {
+                  "kind": "isolated",
+                  "vlan-id": 121
+                }
+              ]
+            }
+          ],
+          "pvlan-port": [
+            {
+              "interface": "GigabitEthernet1/0/48",
+              "primary-vlan": 120,
+              "role": "promiscuous",
+              "secondary-vlan": [
+                121
+              ]
+            }
+          ],
+          "vtp-transparent": true
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            },
+            {
+              "config": {
+                "vlan-id": 121
+              },
+              "vlan-id": 121
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-qos-class-map": {
     "native_sha256": "ce2fd2991fc44417276d561c8a905996077b4e0f6338260bc3fa7b6fbaeae30b",

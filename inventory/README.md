@@ -98,7 +98,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | NIC offload | ? | ? | ? | ? | ? | ? | ? | H | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
 | Hardware flow offload | ? | ? | ? | ? | ? | ? | ? | H | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | ? | H | H | H | H | H | H | ? | Profile selection, child interfaces, naming, reload and dependency order |
-| PoE | H | H | ? | H | ? | H | ? | - | Inline power, class, policing, negotiation and fault recovery |
+| PoE | H | H | H | H | ? | H | ? | - | Inline power, class, policing, negotiation and fault recovery |
 | Chassis and stacking | H | H | ? | H | H | H | H | - | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
 | Link detection | P | P | ? | P | P | P | P | P | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | V | V | C | T | V | V | V | V | Numbered, host routes, secondary addresses, VRF, source use |

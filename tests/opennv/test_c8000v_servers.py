@@ -114,6 +114,24 @@ while True:
         print("end")
         print(state, end="", flush=True)
         continue
+    if command == "show running-config | section router bgp":
+        section = ["router bgp 64512", " bgp rpki server tcp 192.0.2.200 port 3323 refresh 600"]
+        if case == "checkpoint_missing_rpki":
+            section.pop()
+        if case == "checkpoint_extra_bgp":
+            section.append(" neighbor 192.0.2.1 remote-as 64513")
+        if case == "checkpoint_ended_parent":
+            section.insert(1, "!")
+        if case == "checkpoint_wrong_context":
+            section.insert(1, "address-family ipv4")
+        if case == "checkpoint_private":
+            section.append(" username PRIVATE-CANARY secret 5 hidden")
+        if case == "checkpoint_duplicate":
+            section.append(section[-1])
+        for line in section:
+            print(line)
+        print(state, end="", flush=True)
+        continue
     if command == "bgp rpki server tcp 192.0.2.200 port 3323 refresh 600" and case == "rpki_rejected":
         print("% Invalid input detected")
         print(state, end="", flush=True)
@@ -156,6 +174,12 @@ def test_dhcp_checkpoint_and_final_readback_validate_through_package_api(tmp_pat
     final = (captures / "c8000v-servers-final.txt").read_bytes()
     assert replay.verify_dhcp(baseline)
     assert replay.verify_final(final)
+    checkpoint = (captures / "c8000v-servers-rpki-checkpoint.txt").read_bytes()
+    assert replay.verify_rpki_checkpoint(checkpoint)
+    assert (
+        replay.verify_checkpoint_status((captures / "c8000v-servers-rpki-status.txt").read_bytes())
+        == "complete"
+    )
     assert replay.verify_status((captures / "c8000v-servers-status.txt").read_bytes()) == "complete"
     assert b"PRIVATE-CANARY" not in baseline + final
     if case == "pool_first":
@@ -166,10 +190,15 @@ def test_dhcp_checkpoint_and_final_readback_validate_through_package_api(tmp_pat
     assert result.stderr.index(
         "DHCP baseline checkpoint saved before RPKI attempt"
     ) < result.stderr.index("confirmed enter BGP process")
+    assert result.stderr.index("independent RPKI checkpoint matched") < result.stderr.index(
+        "reading final allowlisted configuration"
+    )
     for path, mode in (
         (captures / "c8000v-servers-dhcp-baseline.txt", "--baseline"),
+        (captures / "c8000v-servers-rpki-checkpoint.txt", "--rpki-checkpoint"),
         (captures / "c8000v-servers-final.txt", ""),
         (captures / "c8000v-servers-status.txt", "--status"),
+        (captures / "c8000v-servers-rpki-status.txt", "--checkpoint-status"),
     ):
         command = [sys.executable, str(REPLAY_PATH), str(path)]
         if mode:
@@ -188,6 +217,7 @@ def test_rpki_rejection_keeps_a_package_validated_dhcp_checkpoint(tmp_path, case
     assert replay.verify_dhcp((captures / "c8000v-servers-dhcp-baseline.txt").read_bytes())
     assert replay.verify_status((captures / "c8000v-servers-status.txt").read_bytes()) == status
     assert not (captures / "c8000v-servers-final.txt").exists()
+    assert not (captures / "c8000v-servers-rpki-checkpoint.txt").exists()
 
 
 @pytest.mark.parametrize(
@@ -217,6 +247,30 @@ def test_final_rpki_projection_rejects_unexpected_or_missing_bgp_lines(tmp_path,
     assert not (captures / "c8000v-servers-final.txt").exists()
 
 
+@pytest.mark.parametrize(
+    "case",
+    [
+        "checkpoint_missing_rpki",
+        "checkpoint_extra_bgp",
+        "checkpoint_ended_parent",
+        "checkpoint_wrong_context",
+        "checkpoint_private",
+        "checkpoint_duplicate",
+    ],
+)
+def test_bad_rpki_checkpoint_is_recorded_without_masking_combined_readback(tmp_path, case):
+    result, captures = run_console(tmp_path, case)
+    assert result.returncode == 0, result.stderr
+    assert replay.verify_status((captures / "c8000v-servers-status.txt").read_bytes()) == "complete"
+    assert (
+        replay.verify_checkpoint_status((captures / "c8000v-servers-rpki-status.txt").read_bytes())
+        == "readback-mismatch"
+    )
+    assert not (captures / "c8000v-servers-rpki-checkpoint.txt").exists()
+    assert replay.verify_dhcp((captures / "c8000v-servers-dhcp-baseline.txt").read_bytes())
+    assert replay.verify_final((captures / "c8000v-servers-final.txt").read_bytes())
+
+
 def test_replay_tampering_fails_typed_dhcp_or_rpki_validation(tmp_path):
     result, captures = run_console(tmp_path, "success")
     assert result.returncode == 0
@@ -232,6 +286,9 @@ def test_replay_tampering_fails_typed_dhcp_or_rpki_validation(tmp_path):
                 replay.verify_dhcp(bad)
             else:
                 replay.verify_final(bad)
+    checkpoint = (captures / "c8000v-servers-rpki-checkpoint.txt").read_bytes()
+    with pytest.raises(ConfigError):
+        replay.verify_rpki_checkpoint(checkpoint.replace(b"refresh 600", b"refresh 601"))
 
 
 def _build_readback(lines):

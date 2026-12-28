@@ -1,0 +1,182 @@
+{
+  "case_set_id": "eos-pvlan-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "vlan 310",
+    "vlan 320",
+    "vlan 330",
+    "LAB_PVLAN",
+    "private-vlan",
+    "switchport vlan translation"
+  ],
+  "cases": [
+    {
+      "id": "pvlan-primary",
+      "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
+      "assumption": "An ordinary VLAN is the potential primary. This alone cannot prove a private VLAN association.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "vlan 310",
+          "mode": "vlan"
+        },
+        {
+          "command": "name LAB_PVLAN_310",
+          "mode": "vlan"
+        }
+      ],
+      "expected": [
+        "vlan 310",
+        "   name LAB_PVLAN_310"
+      ]
+    },
+    {
+      "id": "pvlan-isolated",
+      "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
+      "assumption": "Check the isolated secondary and its reference under VLAN 320. Host isolation needs separate traffic evidence.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "vlan 320",
+          "mode": "vlan"
+        },
+        {
+          "command": "name LAB_PVLAN_320",
+          "mode": "vlan"
+        },
+        {
+          "command": "private-vlan isolated primary vlan 310",
+          "mode": "vlan"
+        }
+      ],
+      "expected": [
+        "vlan 320",
+        "   name LAB_PVLAN_320",
+        "   private-vlan isolated primary vlan 310"
+      ]
+    },
+    {
+      "id": "pvlan-community",
+      "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
+      "assumption": "Check the community secondary and its primary under VLAN 330. No community forwarding is inferred.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "vlan 330",
+          "mode": "vlan"
+        },
+        {
+          "command": "name LAB_PVLAN_330",
+          "mode": "vlan"
+        },
+        {
+          "command": "private-vlan community primary vlan 310",
+          "mode": "vlan"
+        }
+      ],
+      "expected": [
+        "vlan 330",
+        "   name LAB_PVLAN_330",
+        "   private-vlan community primary vlan 310"
+      ]
+    },
+    {
+      "id": "pvlan-access",
+      "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
+      "assumption": "Check ordinary access VLAN membership on the first Ethernet port. This requires a separately verified secondary declaration.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport access vlan 320",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   switchport access vlan 320"
+      ]
+    },
+    {
+      "id": "pvlan-secondary-trunk",
+      "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
+      "assumption": "Check the secondary trunk option and exact allowed set. Verify tag behavior on real Ethernet ports.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet2",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport mode trunk",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport trunk allowed vlan 310,320",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport trunk private-vlan secondary",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet2",
+        "   switchport mode trunk",
+        "   switchport trunk allowed vlan 310,320",
+        "   switchport trunk private-vlan secondary"
+      ]
+    },
+    {
+      "id": "pvlan-promiscuous",
+      "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
+      "assumption": "Check the documented egress direction. The mapping must be evaluated with the primary and secondary definitions.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet3",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport mode trunk",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport trunk allowed vlan 310,320,330",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport vlan translation out 320,330 310",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet3",
+        "   switchport mode trunk",
+        "   switchport trunk allowed vlan 310,320,330",
+        "   switchport vlan translation out 320,330 310"
+      ]
+    }
+  ]
+}

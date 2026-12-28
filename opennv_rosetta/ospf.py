@@ -85,6 +85,125 @@ def lfa_lines(platform, cfg):
             yield f" fast-reroute per-prefix remote-lfa{scope} tunnel {row['remote-tunnel']}"
 
 
+def interface_option(platform, cfg, line):
+    if platform != "nxos":
+        return False
+    if line in {"ip ospf passive-interface", "no ip ospf passive-interface"}:
+        insert(cfg, "nxos-ospf-passive", not line.startswith("no "))
+        return True
+    match = re.fullmatch(r"ip ospf (hello-interval|dead-interval) ([1-9][0-9]{0,4})", line)
+    if not match:
+        return False
+    insert(cfg.setdefault("nxos-ospf-timers", {}), match[1], int(match[2]))
+    return True
+
+
+def timer_lines(cfg):
+    for field in ("hello-interval", "dead-interval", "cost"):
+        if field in cfg:
+            yield f"{field} {cfg[field]}"
+
+
+def convergence(platform, process, line):
+    if platform in {"ios", "iosxe"} and (
+        m := re.fullmatch(
+            r"area (\S+) (?:(nssa|stub)( no-redistribution)?( no-summary)?|default-cost (0|[1-9][0-9]{0,7}))",
+            line,
+        )
+    ):
+        number = area(m[1])
+        rows = process.setdefault("ios-ospf-area", [])
+        row = next((r for r in rows if r["area-id"] == number), None)
+        if row is None:
+            row = {"area-id": number}
+            rows.append(row)
+        if m[5]:
+            insert(row, "default-cost", int(m[5]))
+            return True
+        insert(row, "kind", m[2])
+        if m[3]:
+            row["no-redistribution"] = True
+        if m[4]:
+            row["no-summary"] = True
+        return True
+    if platform == "nxos":
+        if line in {"passive-interface default", "no passive-interface default"}:
+            passive(process, "default", not line.startswith("no "))
+            return True
+        if m := re.fullmatch(r"area (\S+) filter-list route-map (\S+) (in|out)", line):
+            process.setdefault("nxos-ospf-area-filter", []).append(
+                {"area-id": area(m[1]), "direction": m[3], "route-map": m[2]}
+            )
+            return True
+    if platform == "iosxe_sdwan" and (
+        m := re.fullmatch(
+            r"area (\S+) range ([0-9.]+) ([0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)(?: (advertise|not-advertise)| cost (0|[1-9][0-9]{0,7}))?",
+            line,
+        )
+    ):
+        row = {"area-id": area(m[1]), "prefix": ip(f"{m[2]}/{m[3]}", "network", 4)}
+        if m[4]:
+            row["advertise"] = m[4] == "advertise"
+        if m[5]:
+            row["cost"] = int(m[5])
+        process.setdefault("sdwan-ospf-range", []).append(row)
+        return True
+    if platform == "iosxe_sdwan" and (
+        m := re.fullmatch(r"max-metric router-lsa on-startup ([1-9][0-9]{0,4})", line)
+    ):
+        insert(process, "sdwan-max-metric-on-startup", int(m[1]))
+        return True
+    if platform == "iosxr" and (
+        m := re.fullmatch(
+            r"timers throttle spf ([1-9][0-9]{0,5}) ([1-9][0-9]{0,5}) ([1-9][0-9]{0,5})", line
+        )
+    ):
+        insert(
+            process,
+            "iosxr-spf-throttle",
+            {"start": int(m[1]), "hold": int(m[2]), "max-wait": int(m[3])},
+        )
+        return True
+    return False
+
+
+def convergence_lines(platform, process):
+    for row in process.get("ios-ospf-area", []):
+        if platform not in {"ios", "iosxe"}:
+            raise ConfigError("Stub or NSSA options require IOS or autonomous IOS XE")
+        flags = "".join(" " + key for key in ("no-redistribution", "no-summary") if row.get(key))
+        yield f" area {row['area-id']} {row['kind']}{flags}"
+        if "default-cost" in row:
+            yield f" area {row['area-id']} default-cost {row['default-cost']}"
+    for row in process.get("nxos-ospf-area-filter", []):
+        if platform != "nxos":
+            raise ConfigError("Nexus area route-map filters require NX-OS")
+        yield f" area {IPv4Address(row['area-id'])} filter-list route-map {row['route-map']} {row['direction']}"
+    for row in process.get("sdwan-ospf-range", []):
+        if platform != "iosxe_sdwan":
+            raise ConfigError("Manager area ranges require managed XE")
+        prefix = IPv4Network(row["prefix"])
+        suffix = ""
+        if "advertise" in row:
+            suffix = " advertise" if row["advertise"] else " not-advertise"
+        elif "cost" in row:
+            suffix = f" cost {row['cost']}"
+        yield f" area {row['area-id']} range {prefix.network_address} {prefix.netmask}{suffix}"
+    if "sdwan-max-metric-on-startup" in process:
+        if platform != "iosxe_sdwan":
+            raise ConfigError("Startup metric profile requires managed XE")
+        yield f" max-metric router-lsa on-startup {process['sdwan-max-metric-on-startup']}"
+    if timers := process.get("iosxr-spf-throttle"):
+        if platform != "iosxr":
+            raise ConfigError("SPF scheduler profile requires IOS XR")
+        yield f" timers throttle spf {timers['start']} {timers['hold']} {timers['max-wait']}"
+    for row in process.get("vyos-ospf-interface", []):
+        if platform != "vyos":
+            raise ConfigError("VyOS interface settings require VyOS")
+        for setting in timer_lines(row):
+            yield f"set protocols ospf interface {row['name']} {setting}"
+
+
 def cli(platform, processes, statement):
     head, *tail = (*statement.parents, statement.command)
     match = re.fullmatch(r"router ospf (\S+)(?: vrf (\S+))?", head)
@@ -99,6 +218,8 @@ def cli(platform, processes, statement):
             process["vrf"] = match[2]
         return True
     if len(tail) == 1:
+        if convergence(platform, process, tail[0]):
+            return True
         if redistribution.consume(platform, process, tail[0]):
             return True
         if platform == "iosxr" and (
@@ -172,6 +293,15 @@ def vyos(processes, fields):
             passive(process, "default", True)
         case ("interface", name, "passive", "disable"):
             passive(process, name, False)
+        case ("interface", name, "hello-interval" | "dead-interval" | "cost" as field, value):
+            if not re.fullmatch(r"[1-9][0-9]{0,4}", value):
+                raise ConfigError("Expected a positive OSPF timer or cost")
+            rows = process.setdefault("vyos-ospf-interface", [])
+            row = next((r for r in rows if r["name"] == name), None)
+            if row is None:
+                row = {"name": name}
+                rows.append(row)
+            insert(row, field, int(value))
         case _:
             return False
     return True
@@ -236,6 +366,7 @@ def settings(platform, processes):
                 )
             else:
                 raise ConfigError("Target requires different OSPF selection syntax")
+        lines.extend(convergence_lines(platform, process))
         lines.extend(redistribution.lines(platform, process))
         if "ios-lfa" in process:
             lines.extend(lfa_lines(platform, process["ios-lfa"]))

@@ -255,7 +255,10 @@ nxos,research,nxos-netflow-monitor-attach,flow-monitor-record,1
 nxos,research,nxos-netflow-monitor-attach,flow-netflow-feature,1
 nxos,research,nxos-netflow-v9-exporter,flow-exporter-source,1
 nxos,research,nxos-netflow-v9-exporter,flow-netflow-feature,1
+nxos,research,nxos-ospf-area-filter-both,ospfv2-route-map,1
+nxos,research,nxos-ospf-area-filter-both,ospfv2-route-map,2
 nxos,research,nxos-ospf-redistribute-static,ospfv2-process-route-map,1
+nxos,research,nxos-ospfv2-area-filter-list,ospfv2-route-map,1
 nxos,research,nxos-partner-ospf-connected,ospfv2-process-route-map,1
 nxos,research,nxos-partner-ospf-static,ospfv2-process-route-map,1
 nxos,research,nxos-pbr-ipv4-next-hop,pbr-svi-feature,1
@@ -316,6 +319,7 @@ iosxr,research,iosxr-mpls-ldp-vrf-router-id,mpls-vrf,1
 iosxr,research,iosxr-msdp-peer-originator-id,multicast-interface,1
 iosxr,research,iosxr-nat44-cgn-pool-map,nat-inside-vrf,1
 iosxr,research,iosxr-nat44-cgn-pool-map,nat-outside-vrf,1
+iosxr,research,iosxr-netconf-ssh-agent,netconf-ssh-vrf,1
 iosxr,research,iosxr-netflow-exporter-sampler,flow-exporter-source,1
 iosxr,research,iosxr-ospf-redistribute-connected,ospfv2-process-route-policy,1
 iosxr,research,iosxr-partner-ospf-connected,ospfv2-process-route-policy,1
@@ -382,6 +386,7 @@ eos,research,eos-explicit-deny-sequence,route-map-prefix-list,1
 eos,research,eos-gre-tunnel,gre-source-interface,1
 eos,research,eos-igmp-snooping,snooping-vlan,1
 eos,research,eos-isis-redistribute-static,isis-process-route-map,1
+eos,research,eos-netconf-vrf-context,netconf-ssh-vrf,1
 eos,research,eos-span-filtered-local-mirror,mirror-destination-interface,1
 eos,research,eos-span-filtered-local-mirror,mirror-source-interface,1
 eos,research,eos-span-gre-egress,mirror-source-interface,1
@@ -496,6 +501,7 @@ vyos,research,vyos-more-bridge-native-vlan,bridge-member-interface,1
 vyos,research,vyos-more-bridge-root-guard,bridge-member-interface,1
 vyos,research,vyos-more-bridge-vlan-svi,bridge-member-interface,1
 vyos,research,vyos-more-flow-export-version,flow-interface,1
+vyos,research,vyos-more-ospf-interface-timers,ospfv2-interface,1
 vyos,research,vyos-more-source-pool,nat-interface,1
 vyos,research,vyos-mpls-forwarding-ttl-profile,mpls-interface,1
 vyos,research,vyos-mpls-ldp-router-and-interface,mpls-interface,1
@@ -505,6 +511,8 @@ vyos,research,vyos-nat44-paired-loopback,nat-interface,1
 vyos,research,vyos-nat44-paired-loopback,nat-interface,2
 vyos,research,vyos-nat44-snat-pinned-host,nat-interface,1
 vyos,research,vyos-netflow-exporter,flow-interface,1
+vyos,research,vyos-ospf-timers-ethernet-pair,ospfv2-interface,1
+vyos,research,vyos-ospf-timers-ethernet-pair,ospfv2-interface,2
 vyos,research,vyos-partner-ospf-connected,ospfv2-process-route-map,1
 vyos,research,vyos-partner-ospf-static,ospfv2-process-route-map,1
 vyos,research,vyos-phase3-access-port-native-vlan,bridge-member-interface,1

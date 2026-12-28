@@ -40,6 +40,7 @@ def main() -> int:
         "access",
         "pbr",
         "fabric",
+        "edge-services",
         "dhcp-rpki",
         "dhcp-lease",
         "rip",
@@ -69,6 +70,7 @@ def main() -> int:
             "access",
             "pbr",
             "fabric",
+            "edge-services",
         }
         else None
     )
@@ -138,6 +140,8 @@ def main() -> int:
                 candidate = Path(__file__).parent / "access/candidate.set"
             elif config_phase == "pbr":
                 candidate = Path(__file__).parent / "pbr/candidate.set"
+            elif config_phase == "edge-services":
+                candidate = Path(__file__).parent / "edge-services/candidate.set"
             elif config_phase == "fabric":
                 candidate = (
                     Path(__file__).resolve().parents[2]

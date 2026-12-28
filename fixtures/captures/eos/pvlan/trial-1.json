@@ -1,0 +1,329 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-pvlan-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "pvlan-primary",
+      "expected_readback": [
+        "vlan 310",
+        "   name LAB_PVLAN_310"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "vlan 310",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "name LAB_PVLAN_310",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "vlan 310",
+        "   name LAB_PVLAN_310"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "pvlan-isolated",
+      "expected_readback": [
+        "vlan 320",
+        "   name LAB_PVLAN_320",
+        "   private-vlan isolated primary vlan 310"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "vlan 320",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "name LAB_PVLAN_320",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "private-vlan isolated primary vlan 310",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "vlan 320",
+        "   name LAB_PVLAN_320",
+        "   private-vlan isolated primary vlan 310"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "pvlan-community",
+      "expected_readback": [
+        "vlan 330",
+        "   name LAB_PVLAN_330",
+        "   private-vlan community primary vlan 310"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "vlan 330",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "name LAB_PVLAN_330",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "private-vlan community primary vlan 310",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "vlan 330",
+        "   name LAB_PVLAN_330",
+        "   private-vlan community primary vlan 310"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "pvlan-access",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   switchport access vlan 320"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "switchport access vlan 320",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   switchport access vlan 320"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "pvlan-secondary-trunk",
+      "expected_readback": [
+        "interface Ethernet2",
+        "   switchport mode trunk",
+        "   switchport trunk allowed vlan 310,320",
+        "   switchport trunk private-vlan secondary"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet2",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "switchport mode trunk",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "switchport trunk allowed vlan 310,320",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "switchport trunk private-vlan secondary",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet2",
+        "   switchport trunk private-vlan secondary",
+        "   switchport trunk allowed vlan 310,320",
+        "   switchport mode trunk"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "pvlan-promiscuous",
+      "expected_readback": [
+        "interface Ethernet3",
+        "   switchport mode trunk",
+        "   switchport trunk allowed vlan 310,320,330",
+        "   switchport vlan translation out 320,330 310"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet3",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "switchport mode trunk",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "switchport trunk allowed vlan 310,320,330",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "switchport vlan translation out 320,330 310",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet3",
+        "   switchport trunk allowed vlan 310,320,330",
+        "   switchport mode trunk",
+        "   switchport vlan translation out 320,330 310"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "passed",
+  "captured_utc": "2026-12-28T06:37:19.992386+00:00"
+}

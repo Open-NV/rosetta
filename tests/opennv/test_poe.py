@@ -210,3 +210,58 @@ def test_access_ports_retain_snooping_relay_and_power_controls(profile, variant)
     drift = check_device(profile, source, readback=access)
     assert drift.comparison == "different" and REVIEW in drift.candidate.issues
     assert REVIEW not in drift.readback.issues or profile == "nxos"
+
+
+MANAGED_PORT = "GigabitEthernet0/1/0"
+MANAGED = [
+    case
+    for case in json.loads((FIXTURES / "iosxe_sdwan.json").read_text())
+    if case["feature"] == "PoE"
+]
+
+
+@pytest.mark.parametrize("row", MANAGED, ids=lambda r: r["id"])
+def test_manager_power_rows_always_require_a_power_sourcing_port_and_budget(row):
+    text = row["native"]
+    model = parse("iosxe_sdwan", text)
+    assert parse("iosxe_sdwan", translate("iosxe_sdwan", model)) == model
+    review = check_device("iosxe_sdwan", text, readback=text)
+    assert review.comparison == "identical"
+    assert REVIEW in review.candidate.issues
+    assert not review.passed_offline_checks
+    with pytest.raises(ConfigError):
+        translate("iosxe", model)
+
+
+@pytest.mark.parametrize("limit", [4000, 15400, 30000, 60000])
+def test_managed_power_numeric_bounds_are_distinct_from_capability(limit):
+    text = f"interface {MANAGED_PORT}\n power inline auto max {limit}\n"
+    auto = f"interface {MANAGED_PORT}\n power inline auto\n"
+    assert power(parse("iosxe_sdwan", text)) == {"mode": "auto", "maximum-mw": limit}
+    assert check_device("iosxe_sdwan", text, readback=auto).comparison == "different"
+
+
+@pytest.mark.parametrize(
+    "option",
+    [
+        "static",
+        "static max 15000",
+        "never max 4000",
+        "auto max 3999",
+        "auto max 60001",
+        "police",
+        "police action log",
+        "auto\n power inline never",
+    ],
+)
+def test_managed_power_subset_rejects_unqualified_or_conflicting_options(option):
+    with pytest.raises(ConfigError):
+        parse("iosxe_sdwan", f"interface {MANAGED_PORT}\n power inline {option}\n")
+
+
+@pytest.mark.parametrize(
+    "port", ["GigabitEthernet0/1/0.20", "Loopback1", "Vlan20", "Port-channel1", "Tunnel1"]
+)
+def test_managed_power_on_virtual_ports_is_rejected(port):
+    with pytest.raises(ConfigError):
+        parse("iosxe_sdwan", f"interface {port}\n power inline auto\n")

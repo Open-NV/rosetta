@@ -4,7 +4,7 @@
 
 Lab target — [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd.
 
-Of 208 feature families, **151** have primary examples, **86** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **151** have primary examples, **88** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -51,7 +51,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| NETCONF | V | — | [Path](../schema/search.md#match-iosxr-netconf) | [Inspect 1](../../fixtures/research/iosxr.json#L836) | Capabilities, candidate, edit-config, locks, error handling and rollback |
+| NETCONF | V | — | [Path](../schema/search.md#match-iosxr-netconf) | [Strict 1](../../fixtures/research/iosxr.json#L836) | Capabilities, candidate, edit-config, locks, error handling and rollback |
 | RESTCONF | P | [caveat 495](#source-495) · [platform-limit 585](#source-585) · [platform-limit 586](#source-586) · [platform-limit 587](#source-587) · [caveat 590](#source-590) | [Path](../schema/search.md#match-iosxr-restconf) | — | Data paths, media types, PATCH, DELETE and errors |
 | gNMI and OpenConfig | V | — | [Path](../schema/search.md#match-iosxr-gnmi-and-openconfig) | [Strict 1](../../fixtures/research/iosxr.json#L843) | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | V | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L1270) | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
@@ -158,7 +158,7 @@ Example links open the first case in each group. Vector includes independent exp
 | OSPFv2 | V | — | [Path](../schema/search.md#match-iosxr-ospfv2) | [Vector 5](../../fixtures/typed/iosxr.json#L790) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | V | — | [Path](../schema/search.md#match-iosxr-ospfv3) | [Vector 5](../../fixtures/typed/iosxr.json#L670) · [Strict 1](../../fixtures/research/iosxr.json#L1032) | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
 | OSPF areas | V | — | [Path](../schema/search.md#match-iosxr-ospf-areas) | [Candidate 1](../../fixtures/research/iosxr.json#L38) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
-| OSPF convergence | V | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L1039) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
+| OSPF convergence | V | — | — | [Strict 1](../../fixtures/research/iosxr.json#L1039) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
 | IS-IS | V | — | [Path](../schema/search.md#match-iosxr-is-is) | [Candidate 1](../../fixtures/research/iosxr.json#L150) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | P | — | [Path](../schema/search.md#match-iosxr-igp-fast-reroute) | [Inspect 1](../../fixtures/research/iosxr.json#L1046) | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | — | [Path](../schema/search.md#match-iosxr-redistribution) | [Vector 2](../../fixtures/typed/iosxr.json#L2263) · [Strict 3](../../fixtures/research/iosxr.json#L1053) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |

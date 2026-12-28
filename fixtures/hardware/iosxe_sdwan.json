@@ -565,5 +565,32 @@
     "native": "hw-module subslot 0/2 breakout 10g port all",
     "scope": "Cisco 8500-12X4QC Bay 2 in Catalyst SD-WAN controller mode, IOS XE SD-WAN 17.14.1a",
     "verification": "Only on an isolated platform, enumerate all resulting child interfaces and confirm Manager configuration consistency and link operation."
+  },
+  {
+    "id": "iosxe-sdwan-poe-auto",
+    "feature": "PoE",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-appendix.html",
+    "assumption": "Leave the ceiling unspecified and check negotiation with a known test load.",
+    "native": "interface GigabitEthernet0/1/0\n power inline auto\n",
+    "scope": "Physical Cisco ISR 1100 cEdge with a PoE-capable LAN port, supported power supply and Manager control. Qualified IOS XE Catalyst SD-WAN 17.4.1a syntax. The port number is illustrative and must be checked against the exact SKU.",
+    "verification": "Verify power capability, allocated budget and the approved Manager preview before attachment. Compare running and saved configuration, port power state, negotiated class and measured draw. Restore the initial settings and verify link and load recovery."
+  },
+  {
+    "id": "iosxe-sdwan-poe-limited",
+    "feature": "PoE",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-appendix.html",
+    "assumption": "Assume the qualified numeric argument is milliwatts. Confirm that the approved test device fits the local budget and the Manager preserves the explicit ceiling.",
+    "native": "interface GigabitEthernet0/1/0\n power inline auto max 15000\n",
+    "scope": "Physical Cisco ISR 1100 cEdge with a PoE-capable LAN port, supported power supply and Manager control. Qualified IOS XE Catalyst SD-WAN 17.4.1a syntax. The port number is illustrative and must be checked against the exact SKU.",
+    "verification": "Verify power capability, allocated budget and the approved Manager preview before attachment. Compare running and saved configuration, port power state, negotiated class and measured draw. Restore the initial settings and verify link and load recovery."
+  },
+  {
+    "id": "iosxe-sdwan-poe-unused",
+    "feature": "PoE",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-appendix.html",
+    "assumption": "Disable power only on a disconnected, isolated test port. This can interrupt a production endpoint.",
+    "native": "interface GigabitEthernet0/1/0\n power inline never\n",
+    "scope": "Physical Cisco ISR 1100 cEdge with a PoE-capable LAN port, supported power supply and Manager control. Qualified IOS XE Catalyst SD-WAN 17.4.1a syntax. The port number is illustrative and must be checked against the exact SKU.",
+    "verification": "Verify power capability, allocated budget and the approved Manager preview before attachment. Compare running and saved configuration, port power state, negotiated class and measured draw. Restore the initial settings and verify link and load recovery."
   }
 ]

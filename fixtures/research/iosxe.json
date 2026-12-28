@@ -549,8 +549,8 @@
     "id": "iosxe-private-vlan-promiscuous",
     "feature": "private-vlan",
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-private-vlan.html",
-    "assumption": "Catalyst PVLAN promiscuous gateway-side port. Requires the matching primary/secondary VLAN definitions and supported switch model.",
-    "native": "interface GigabitEthernet1/0/48\n switchport mode private-vlan promiscuous\n switchport private-vlan mapping 120 121"
+    "assumption": "Synthetic XE domain with VTP already transparent, an isolated secondary and one promiscuous port. Check existing associations and VTP policy first.",
+    "native": "vtp mode transparent\nvlan 120\n private-vlan primary\n private-vlan association 121\nvlan 121\n private-vlan isolated\ninterface GigabitEthernet1/0/48\n switchport mode private-vlan promiscuous\n switchport private-vlan mapping 120 121"
   },
   {
     "id": "iosxe-storm-control",
@@ -1783,5 +1783,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/mgmt/management-configuration-guide/span.html",
     "assumption": "Catalyst 9000 local SPAN variant with two interface sources in one session and one destination. The projection preserves source order. Verify port eligibility and session limits on the exact model and release.",
     "native": "monitor session 21 source interface GigabitEthernet1/0/1 rx\nmonitor session 21 source interface GigabitEthernet1/0/2 rx\nmonitor session 21 destination interface GigabitEthernet1/0/24"
+  },
+  {
+    "id": "iosxe-ospf-stub-and-nssa",
+    "feature": "ospf-areas",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-cfg-0.html",
+    "assumption": "Two different areas on an autonomous XE ABR. Check the area types on every neighbor and measure the effect of summary suppression.",
+    "native": "router ospf 12\n area 10 stub no-summary\n area 10 default-cost 25\n area 20 nssa no-summary\n"
   }
 ]

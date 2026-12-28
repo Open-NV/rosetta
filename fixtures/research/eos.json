@@ -724,8 +724,8 @@
     "id": "eos-private-vlan-isolated",
     "feature": "private-vlan",
     "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
-    "assumption": "EOS private VLAN example is platform dependent and requires forwarding-ID feature/profile prerequisites. The manual notes some changes require reboot. Synthetic VLAN IDs are used.",
-    "native": "vlan 100\n   private-vlan primary\n   private-vlan association 101\nvlan 101\n   private-vlan isolated\ninterface ethernet 3\n   switchport mode private-vlan host\n   switchport private-vlan host-association 100 101\n"
+    "assumption": "EOS 4.37 example adapted to VLAN 101. The secondary references its ordinary primary. The host has ordinary access membership. Check actual isolation with positive and negative traffic.",
+    "native": "vlan 100\nvlan 101\n   private-vlan isolated primary vlan 100\ninterface Ethernet3\n   switchport access vlan 101\n"
   },
   {
     "id": "eos-static-fdb-entry",
@@ -962,8 +962,8 @@
     "id": "eos-private-vlan-promiscuous",
     "feature": "private-vlan",
     "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
-    "assumption": "EOS private VLAN promiscuous-port mapping requires configured primary/secondary VLANs and platform prerequisites. Some profile changes require reboot. This example is a separate port role variation.",
-    "native": "interface ethernet 4\n   switchport mode private-vlan promiscuous\n   switchport private-vlan mapping 100 101\n"
+    "assumption": "EOS 4.37 guide example with synthetic VLAN numbers. Confirm egress translation to the primary, ingress behavior and tag direction on the actual switching hardware.",
+    "native": "vlan 100\nvlan 110\n   private-vlan isolated primary vlan 100\nvlan 120\n   private-vlan community primary vlan 100\ninterface Ethernet4\n   switchport mode trunk\n   switchport trunk allowed vlan 100,110,120\n   switchport vlan translation out 110,120 100\n"
   },
   {
     "id": "eos-ospfv3-area-range",
@@ -997,15 +997,15 @@
     "id": "eos-restconf-vrf-context",
     "feature": "restconf",
     "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
-    "assumption": "EOS RESTCONF has a distinct management API configuration mode and can be assigned a VRF. The named VRF is synthetic. Verify transport behavior and route reachability before enabling a listener.",
+    "assumption": "Unverified placement of a direct VRF child. This stays as a rejected example. The Open Management example includes a named HTTPS transport and SSL profile, and its indentation needs device review.",
     "native": "management api restconf\n   vrf MGMT-LAB\n"
   },
   {
     "id": "eos-netconf-vrf-context",
     "feature": "netconf",
-    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
-    "assumption": "EOS NETCONF configuration is documented independently from RESTCONF and management HTTP commands. This fragment is limited to the API node and synthetic VRF selection. Client transport setup is outside scope.",
-    "native": "management api netconf\n   vrf MGMT-LAB\n"
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/netconf/",
+    "assumption": "Bind the SSH transport to a synthetic VRF. Supply the management VRF and independently verify authentication, port filters and listener status.",
+    "native": "management api netconf\n   transport ssh LAB\n      vrf MGMT-LAB\n"
   },
   {
     "id": "eos-dhcp-server-global-domain",
@@ -1503,5 +1503,40 @@
     "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
     "assumption": "EOS GRE mirroring destination and egress source form documented in the EOS data-transfer guide. GRE support is limited to select platforms. The example uses reserved documentation addresses and does not model tunnel reachability or routing.",
     "native": "monitor session LAB-GRE-TX source ethernet 4 tx\nmonitor session LAB-GRE-TX destination tunnel mode gre source 192.0.2.10 destination 192.0.2.20"
+  },
+  {
+    "id": "eos-pvlan-community-access-310",
+    "feature": "private-vlan",
+    "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
+    "assumption": "EOS 4.37.1F VLAN guide syntax. VLAN 310 is the ordinary primary. VLAN 312 is a community secondary declared under its VLAN. Ethernet3 is an access host in VLAN 312. Confirm platform support and any TCAM profile prerequisites on the target switch.",
+    "native": "vlan 310\nvlan 312\n private-vlan community primary vlan 310\ninterface Ethernet3\n switchport access vlan 312\n"
+  },
+  {
+    "id": "eos-pvlan-isolated-access-320",
+    "feature": "private-vlan",
+    "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
+    "assumption": "EOS 4.37.1F VLAN guide syntax. VLAN 320 is the ordinary primary and VLAN 321 is an isolated secondary. Ethernet4 joins the isolated secondary as an access host.",
+    "native": "vlan 320\nvlan 321\n private-vlan isolated primary vlan 320\ninterface Ethernet4\n switchport access vlan 321\n"
+  },
+  {
+    "id": "eos-pvlan-isolated-secondary-trunk-330",
+    "feature": "private-vlan",
+    "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
+    "assumption": "EOS 4.37.1F VLAN guide documents secondary private-VLAN trunk translation. Ethernet5 is a trunk with one primary VLAN and one isolated secondary VLAN, so the lowest-secondary translation is unambiguous. Validate the target platform and its hardware resources before use.",
+    "native": "vlan 330\nvlan 331\n private-vlan isolated primary vlan 330\ninterface Ethernet5\n switchport mode trunk\n switchport trunk allowed vlan 330,331\n switchport trunk private-vlan secondary\n"
+  },
+  {
+    "id": "eos-netconf-explicit-port",
+    "feature": "netconf",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/netconf/",
+    "assumption": "Named transport and explicit port in the default scope. This is a fragment. Review the VRF, management access controls, TLS or SSH prerequisites and verify the actual listener before use.",
+    "native": "management api netconf\n   transport ssh LAB\n      port 830\n"
+  },
+  {
+    "id": "eos-restconf-explicit-port",
+    "feature": "restconf",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/restconf/",
+    "assumption": "Named transport and explicit port in the default scope. This is a fragment. Review the VRF, management access controls, TLS or SSH prerequisites and verify the actual listener before use.",
+    "native": "management api restconf\n   transport https LAB\n      port 5900\n"
   }
 ]

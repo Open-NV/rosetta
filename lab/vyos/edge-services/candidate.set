@@ -1,0 +1,9 @@
+set system host-name rosetta-vyos-edge
+set interfaces ethernet eth0 address 192.0.2.2/30
+set protocols ospf area 0 network 192.0.2.0/30
+set protocols ospf interface eth0 cost 30
+set protocols ospf interface eth0 hello-interval 10
+set protocols ospf interface eth0 dead-interval 40
+set service dns forwarding listen-address 192.0.2.2
+set service dns forwarding allow-from 192.0.2.0/24
+set service dns forwarding name-server 198.51.100.53

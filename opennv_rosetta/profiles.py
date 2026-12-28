@@ -10,6 +10,7 @@ from . import (
     cisco_trustsec,
     console,
     dhcp_scopes,
+    dns,
     eos_ptp,
     eos_vxlan,
     ethernet_breakout,
@@ -23,6 +24,7 @@ from . import (
     multichassis,
     pbr_policy,
     pfc,
+    private_vlan,
     qos,
     rip,
     rpki,
@@ -56,6 +58,7 @@ FEATURES = {
     "rpki": rpki,
     "cisco-dhcp": cisco_dhcp,
     "dhcp-scopes": dhcp_scopes,
+    "dns": dns,
     "cisco-nve": cisco_nve,
     "cisco-trustsec": cisco_trustsec,
     "cisco-ptp": cisco_ptp,
@@ -63,6 +66,7 @@ FEATURES = {
     "eos-ptp": eos_ptp,
     "vyos-vxlan": vyos_vxlan,
     "pfc": pfc,
+    "private-vlan": private_vlan,
     "snmp-notifications": snmp_notifications,
     "sonic-chassis": sonic_chassis,
     "sonic-dhcp": sonic_dhcp,
@@ -122,6 +126,8 @@ def validate(device):
                     raise ConfigError("EOS CPU mirror sessions belong to the chassis profile")
             if key == "sonic-redistribution":
                 sonic_redistribution.validate_ownership(device)
+            if key == "private-vlan":
+                private_vlan.validate_device(device[key], device)
             if key == "pfc":
                 pfc.validate_pause_conflicts(
                     device[key], device.get("interfaces", {}).get("interface", [])
@@ -135,6 +141,7 @@ def validate(device):
 # Definitions for these subtrees have to follow ACLs and precede the port
 # stanzas. VyOS emits a flat command set through render() as usual.
 EMBEDDED = (
+    "private-vlan",
     "pfc",
     "cisco-ptp",
     "eos-ptp",

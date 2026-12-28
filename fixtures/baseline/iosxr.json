@@ -3450,7 +3450,16 @@
     "native_sha256": "f4da7ee047c8b87e955cd1a9c8c79aae40e1ef299026d59d82bcb76bc4265504",
     "statements": 2,
     "syntax_sha256": "754972b9c22b1f0cf323330748e4baa63457dfafbc8dcbc298de5bf8b4ab9461",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "management-apis": {
+          "profile": "iosxr",
+          "xr-agent-ssh-enabled": true,
+          "xr-netconf-vrf": "LAB-MGMT",
+          "xr-ssh-server-enabled": true
+        }
+      }
+    }
   },
   "iosxr-netflow-exporter-sampler": {
     "native_sha256": "ce1840610507daf808414ebe44cbc521f6802a5230e4c88096be7581ae88f934",
@@ -3577,7 +3586,22 @@
     "native_sha256": "8d7cf991035d255db07f791a3e5e34af31b6826cd1b8a765efafd6dd836c0be0",
     "statements": 2,
     "syntax_sha256": "f8feeb2547e6779b9588b1ed8728d62a74fd1fc6d879ee8fe2299b09ccd9e71d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "LAB-OSPF",
+              "iosxr-spf-throttle": {
+                "hold": 200,
+                "max-wait": 5000,
+                "start": 50
+              }
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-ospfv3-area-interface": {
     "native_sha256": "4aa3fa31e24b929d5cc97725883d492dd2e8ae2bdf9f0de44d06478f659b191f",

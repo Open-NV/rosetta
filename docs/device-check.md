@@ -73,3 +73,19 @@ The checker requires separate [AAA access review](aaa-method-lists.md) for
 explicit activation or method lists. The finding `aaa-access-review-required`
 can coexist with an identical or equivalent readback. A configuration
 comparison cannot show whether a management or recovery login will work.
+
+## Hardware settings that still need review
+
+Even an identical readback leaves the following operational checks open. Their findings keep `passed_offline_checks` false.
+
+| Setting | What to verify |
+|---|---|
+| [Breakout](ethernet-breakout.md) | Port and optic capability, affected sibling ports and dependency migration. Managed XE also needs a Manager preview. |
+| [PFC](pfc.md) | Peer support, priority-to-queue mapping and buffer capacity. Active NX-OS PFC and explicitly enabled link pause on one interface are rejected. |
+| [TrustSec](trustsec-adapter.md) | Peer identity, tagging behavior, SGACL policy and monitoring state. |
+| [SNMP notifications](snmp-notifications.md) | Supported event sources and a working notification receiver. |
+| [SONiC chassis](sonic-chassis.md) | Sensor cadence, redundant power paths and system port mapping. Zero graceful shutdown timeout receives an additional immediate power-off finding. |
+
+## SONiC configuration comparisons
+
+Each input must independently parse, render and pass the round-trip check. The comparison then uses the rendered CONFIG_DB documents with sorted object keys. [RFC 8259 section 4](https://www.rfc-editor.org/rfc/rfc8259#section-4) defines object members as unordered. Arrays, CLI statement order, address-range endpoints, authentication method strings and explicit priorities retain their meaning. The original inspection snapshot remains available to the caller. Review flags, invalid inputs and unresolved references still affect the outcome.

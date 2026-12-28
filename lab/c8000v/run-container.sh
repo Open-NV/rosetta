@@ -23,6 +23,7 @@ if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = servers ]; then
     final=/captures/c8000v-servers-final.txt
     status=/captures/c8000v-servers-status.txt
     rm -f "$baseline" "$final" "$status"
+    rm -f /captures/c8000v-servers-rpki-status.txt /captures/c8000v-servers-rpki-checkpoint.txt
     export ROSETTA_C8000V_SETTLE=1
     runner_status=0
     timeout --signal=TERM --kill-after=30s 50m \

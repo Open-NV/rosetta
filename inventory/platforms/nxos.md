@@ -4,7 +4,7 @@
 
 Lab target — [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset.
 
-Of 208 feature families, **158** have primary examples, **110** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **158** have primary examples, **115** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -52,10 +52,10 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| NETCONF | V | [documented 19](#source-19) | [Path](../schema/search.md#match-nxos-netconf) | [Inspect 1](../../fixtures/research/nxos.json#L563) | Capabilities, candidate, edit-config, locks, error handling and rollback |
-| RESTCONF | V | [documented 19](#source-19) | [Path](../schema/search.md#match-nxos-restconf) | [Inspect 1](../../fixtures/research/nxos.json#L570) | Data paths, media types, PATCH, DELETE and errors |
+| NETCONF | V | [documented 19](#source-19) | [Path](../schema/search.md#match-nxos-netconf) | [Strict 1](../../fixtures/research/nxos.json#L563) | Capabilities, candidate, edit-config, locks, error handling and rollback |
+| RESTCONF | V | [documented 19](#source-19) | [Path](../schema/search.md#match-nxos-restconf) | [Strict 1](../../fixtures/research/nxos.json#L1739) · [Inspect 1](../../fixtures/research/nxos.json#L570) | Data paths, media types, PATCH, DELETE and errors |
 | gNMI and OpenConfig | V | [documented 19](#source-19) | [Path](../schema/search.md#match-nxos-gnmi-and-openconfig) | [Strict 1](../../fixtures/research/nxos.json#L577) | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
-| Vendor APIs | V | [documented 19](#source-19) | [Path](../schema/search.md#match-nxos-vendor-apis) | [Inspect 1](../../fixtures/research/nxos.json#L584) | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
+| Vendor APIs | V | [documented 19](#source-19) | [Path](../schema/search.md#match-nxos-vendor-apis) | [Strict 1](../../fixtures/research/nxos.json#L584) | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
 | Telemetry | V | [documented 19](#source-19) | [Path](../schema/search.md#match-nxos-telemetry) | [Strict 5](../../fixtures/research/nxos.json#L129) · [Inspect 1](../../fixtures/research/nxos.json#L143) | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
 
 ## Visibility
@@ -105,7 +105,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Trunk VLANs | V | [documented 16](#source-16) | [Path](../schema/search.md#match-nxos-trunk-vlans) | [Vector 9](../../fixtures/typed/nxos.json#L2125) · [Strict 2](../../fixtures/research/nxos.json#L17) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
 | SVI and IRB | T | [vendor-pass 14](#source-14) · [documented 17](#source-17) | — | [Strict 2](../../fixtures/research/nxos.json#L3) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | P | [documented 296](#source-296) · [platform-limit 297](#source-297) | [Path](../schema/search.md#match-nxos-vtp-and-dtp) | [Inspect 1](../../fixtures/research/nxos.json#L822) | Version, domain, pruning, server/client/transparent and negotiation |
-| Private VLAN | P | — | [Path](../schema/search.md#match-nxos-private-vlan) | [Inspect 1](../../fixtures/research/nxos.json#L829) | Isolated, community, promiscuous, associations and trunk mapping |
+| Private VLAN | P | — | [Path](../schema/search.md#match-nxos-private-vlan) | [Strict 1](../../fixtures/research/nxos.json#L829) | Isolated, community, promiscuous, associations and trunk mapping |
 | Bridging and FDB | V | — | — | [Strict 3](../../fixtures/research/nxos.json#L1564) · [Inspect 1](../../fixtures/research/nxos.json#L836) | Bridge groups, STP domains, aging, static MAC and unknown unicast |
 | STP | T | [vendor-pass 14](#source-14) · [documented 16](#source-16) | [Path](../schema/search.md#match-nxos-stp) | [Strict 2](../../fixtures/research/nxos.json#L1207) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | V | — | [Path](../schema/search.md#match-nxos-stp-edge-protection) | [Vector 1](../../fixtures/typed/nxos.json#L2378) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
@@ -158,8 +158,8 @@ Example links open the first case in each group. Vector includes independent exp
 | EIGRP | V | — | [Path](../schema/search.md#match-nxos-eigrp) | [Strict 4](../../fixtures/research/nxos.json#L927) | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | V | [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-ospfv2) | [Vector 3](../../fixtures/typed/nxos.json#L793) · [Strict 1](../../fixtures/research/nxos.json#L45) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | V | [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-ospfv3) | [Vector 5](../../fixtures/typed/nxos.json#L688) · [Strict 2](../../fixtures/research/nxos.json#L941) | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
-| OSPF areas | V | — | — | [Strict 2](../../fixtures/research/nxos.json#L948) · [Inspect 2](../../fixtures/research/nxos.json#L962) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
-| OSPF convergence | V | — | — | [Inspect 1](../../fixtures/research/nxos.json#L955) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
+| OSPF areas | V | — | — | [Strict 5](../../fixtures/research/nxos.json#L948) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
+| OSPF convergence | V | — | — | [Strict 1](../../fixtures/research/nxos.json#L955) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
 | IS-IS | V | [caveat 18](#source-18) | [Path](../schema/search.md#match-nxos-is-is) | [Inspect 4](../../fixtures/research/nxos.json#L969) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | P | [caveat 492](#source-492) · [caveat 493](#source-493) | — | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | — | [Path](../schema/search.md#match-nxos-redistribution) | [Vector 6](../../fixtures/typed/nxos.json#L3136) · [Strict 6](../../fixtures/research/nxos.json#L990) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |

@@ -41,6 +41,7 @@ lab/eos/run.sh routing
 lab/eos/run.sh peer
 lab/eos/run.sh campaign
 lab/eos/run.sh campaign-access
+lab/eos/run.sh campaign-pvlan
 lab/eos/run.sh status
 lab/eos/run.sh cleanup
 ```
@@ -73,3 +74,9 @@ cover snooping, DAI, IP source guard, DHCPv6 relay and static forwarding.
 The VLAN DAI and interface source guard commands returned unavailable.
 The routed DHCPv6 case matched five lines. The follow-up matched snooping
 on a trunk and both static MAC cases. Forwarding remains untested.
+
+### Private VLAN readbacks
+
+Run `bash lab/eos/run.sh campaign-pvlan` in its own isolated guest. The [six fixed cases](campaign/pvlan-v1.json) use VLAN 310 as the primary, 320 for isolated hosts and 330 for a community. The three local Ethernet ports exercise access membership, secondary trunk settings and explicit egress translation. Each check reads only the listed commands in their expected parent context. A standalone host or VLAN name can match even if secondary configuration failed elsewhere, so inspect every case. The [combined model](../../tests/opennv/test_eos_pvlan_campaign.py) separately checks relationships across stanzas.
+
+These checks use the [EOS VLAN guide](https://www.arista.com/en/um-eos/eos-virtual-lans-vlans). Confirm role-specific hardware support, tag translation and permitted and blocked traffic on the target switch.

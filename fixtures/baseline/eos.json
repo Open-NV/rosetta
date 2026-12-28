@@ -1395,7 +1395,14 @@
     "native_sha256": "9f8e96595d80ca24d976045f273833c117c99e2d8f3a3162dd1b29753c03a1e3",
     "statements": 1,
     "syntax_sha256": "6a2d3ebb49a87eb077454d7f4dad18b69301ef35e9abd171616dfa7a55b66747",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "dns": {
+          "profile": "eos",
+          "proxy-enabled": false
+        }
+      }
+    }
   },
   "eos-dot1x-authenticator-baseline": {
     "native_sha256": "d69f56492cd4eaa5544235ac292db0f8989b5a75a83756760ea26965cd460e96",
@@ -3259,17 +3266,52 @@
       }
     }
   },
+  "eos-netconf-explicit-port": {
+    "native_sha256": "6f1d84d437e02928c6d1ca1fc300ea226043897ef89d1f57f698940005d40ecb",
+    "statements": 3,
+    "syntax_sha256": "2dc8112316e835904c132b7c5fc29cadfccaf192256c4de339ebf7904d08085c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "management-apis": {
+          "eos-netconf-context": true,
+          "eos-netconf-ssh": {
+            "name": "LAB",
+            "port": 830
+          },
+          "profile": "eos"
+        }
+      }
+    }
+  },
   "eos-netconf-management-enable": {
     "native_sha256": "c76be8c2d17ed30c8289b3cd8256ac8e9be5988dc95fe230b563868334beacba",
     "statements": 1,
     "syntax_sha256": "e28de947d88b4fa3a86e7b2a47db5d9213e8118b8f8dee70358bb83b7b9d6aca",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "management-apis": {
+          "eos-netconf-context": true,
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-netconf-vrf-context": {
-    "native_sha256": "b91a6d82693367b1ec2920fa416454fc7708c12fa961e99b104337ca41aa8bb9",
-    "statements": 2,
-    "syntax_sha256": "3a18dd3405433a20f7f1b7753888c040644998237d4038644dc88ace2610e50c",
-    "typed": null
+    "native_sha256": "9daed4b2d1b724f06c939b1c2ffc9e56d8409aa2ab1c9578823fe74b8dd574e4",
+    "statements": 3,
+    "syntax_sha256": "158297b95ef7d49bad89e2235a97ed886307fb7d03992d6eb4c69bec17f78463",
+    "typed": {
+      "opennv-rosetta:device": {
+        "management-apis": {
+          "eos-netconf-context": true,
+          "eos-netconf-ssh": {
+            "name": "LAB",
+            "vrf": "MGMT-LAB"
+          },
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-ntp": {
     "native_sha256": "e1ef9a9d7fcc2e9b9aa2462a64bfe454bf104ec81645ca14c282ea8c681417d0",
@@ -3760,16 +3802,310 @@
     "typed": null
   },
   "eos-private-vlan-isolated": {
-    "native_sha256": "d716401a174466d585450350d68c307ce620ba1ed374685ed250a04e6ff348c4",
-    "statements": 8,
-    "syntax_sha256": "3d05730784fcf2f9a1593785ec090eeb3c017e4516eb7ecd310820e8c32e9a53",
-    "typed": null
+    "native_sha256": "e390d4cf19bd69b96ba3a92fe1f60b37d312324f421946bb5829f44135b641b4",
+    "statements": 5,
+    "syntax_sha256": "6984a25f24232386e9b8fc5a1ab0a4e84156cced1691a2a3f203b38d0867f4dd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "private-vlan": {
+          "profile": "eos",
+          "pvlan-domain": [
+            {
+              "primary-vlan": 100,
+              "pvlan-secondary": [
+                {
+                  "kind": "isolated",
+                  "vlan-id": 101
+                }
+              ]
+            }
+          ],
+          "pvlan-port": [
+            {
+              "interface": "Ethernet3",
+              "primary-vlan": 100,
+              "role": "host",
+              "secondary-vlan": [
+                101
+              ]
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            },
+            {
+              "config": {
+                "vlan-id": 101
+              },
+              "vlan-id": 101
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-private-vlan-promiscuous": {
-    "native_sha256": "a421c0165edc5d8e878c84a4e3d82d69ee6e086ab5cebf1b9e9c4635ddc7a475",
-    "statements": 3,
-    "syntax_sha256": "0bd2250332fc39d576b1e4ed9663c70f6a2f66f0f50b8f6f35b6397165ac53d5",
-    "typed": null
+    "native_sha256": "1d905750bb1cf9a4342efb32ceedcb8e025e552e36be1091a96befbaa2831a15",
+    "statements": 9,
+    "syntax_sha256": "eefbb734e3bcb63cff56362d08df18fd4e25b466048f7da2ee2f260459223151",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        },
+        "private-vlan": {
+          "profile": "eos",
+          "pvlan-domain": [
+            {
+              "primary-vlan": 100,
+              "pvlan-secondary": [
+                {
+                  "kind": "isolated",
+                  "vlan-id": 110
+                },
+                {
+                  "kind": "community",
+                  "vlan-id": 120
+                }
+              ]
+            }
+          ],
+          "pvlan-port": [
+            {
+              "interface": "Ethernet4",
+              "primary-vlan": 100,
+              "role": "promiscuous-trunk",
+              "secondary-vlan": [
+                110,
+                120
+              ]
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            },
+            {
+              "config": {
+                "vlan-id": 110
+              },
+              "vlan-id": 110
+            },
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-pvlan-community-access-310": {
+    "native_sha256": "05a4ab82ae29d4989096f7c7de4f0cb0280e3ee09c1518864e8204ac25ac0081",
+    "statements": 5,
+    "syntax_sha256": "7dbfb5bb303afaf9182f833f58cb64dcf251a6352b84d7e4a87fefe7de165ed7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "private-vlan": {
+          "profile": "eos",
+          "pvlan-domain": [
+            {
+              "primary-vlan": 310,
+              "pvlan-secondary": [
+                {
+                  "kind": "community",
+                  "vlan-id": 312
+                }
+              ]
+            }
+          ],
+          "pvlan-port": [
+            {
+              "interface": "Ethernet3",
+              "primary-vlan": 310,
+              "role": "host",
+              "secondary-vlan": [
+                312
+              ]
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 310
+              },
+              "vlan-id": 310
+            },
+            {
+              "config": {
+                "vlan-id": 312
+              },
+              "vlan-id": 312
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-pvlan-isolated-access-320": {
+    "native_sha256": "52f2399ee228d7aa07bbf95b20d093b5cf79227943789da9d7248f6825a09b91",
+    "statements": 5,
+    "syntax_sha256": "2fdc8e23f77c7871290fcfed55ae118a2ce864d97bd509c2c3d5d8c7b5e27d60",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        },
+        "private-vlan": {
+          "profile": "eos",
+          "pvlan-domain": [
+            {
+              "primary-vlan": 320,
+              "pvlan-secondary": [
+                {
+                  "kind": "isolated",
+                  "vlan-id": 321
+                }
+              ]
+            }
+          ],
+          "pvlan-port": [
+            {
+              "interface": "Ethernet4",
+              "primary-vlan": 320,
+              "role": "host",
+              "secondary-vlan": [
+                321
+              ]
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 320
+              },
+              "vlan-id": 320
+            },
+            {
+              "config": {
+                "vlan-id": 321
+              },
+              "vlan-id": 321
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-pvlan-isolated-secondary-trunk-330": {
+    "native_sha256": "44ea5eed8d050e8932d18392230f98387291b50d83cb3c2ab277f0647fece761",
+    "statements": 7,
+    "syntax_sha256": "6a96a9a312f774a1367ef7c9abbf3aa5e1aea117e3f43976f3153a3114733781",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet5"
+              },
+              "name": "Ethernet5"
+            }
+          ]
+        },
+        "private-vlan": {
+          "profile": "eos",
+          "pvlan-domain": [
+            {
+              "primary-vlan": 330,
+              "pvlan-secondary": [
+                {
+                  "kind": "isolated",
+                  "vlan-id": 331
+                }
+              ]
+            }
+          ],
+          "pvlan-port": [
+            {
+              "interface": "Ethernet5",
+              "primary-vlan": 330,
+              "role": "secondary-trunk",
+              "secondary-vlan": [
+                331
+              ]
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 330
+              },
+              "vlan-id": 330
+            },
+            {
+              "config": {
+                "vlan-id": 331
+              },
+              "vlan-id": 331
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-qinq-tunnel-port": {
     "native_sha256": "70bdfcaaab557ee1ebe4d35abcb213a30c662f190097cf05b1fb11a68fa2c23e",
@@ -4081,11 +4417,35 @@
       }
     }
   },
+  "eos-restconf-explicit-port": {
+    "native_sha256": "5c6327a73fa74b5cafe2d57af7d2d2611ae030eeb3310bce67379db070c52ef6",
+    "statements": 3,
+    "syntax_sha256": "60f43c24725d203dfebf213055eab67834eb21197d7231b97ca808e86537b6a8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "management-apis": {
+          "eos-restconf-context": true,
+          "eos-restconf-https": {
+            "name": "LAB",
+            "port": 5900
+          },
+          "profile": "eos"
+        }
+      }
+    }
+  },
   "eos-restconf-management-enable": {
     "native_sha256": "4cd27e2334724c147ed98d47536fecd82233a2f8376e6ee1a720301b6c6d7de9",
     "statements": 1,
     "syntax_sha256": "bf94f1a3323b42a4d312642b9df61df0f33f8b5b9edc6b9b9bd8a6e88e4700ef",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "management-apis": {
+          "eos-restconf-context": true,
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-restconf-vrf-context": {
     "native_sha256": "f8d43c81338dddba7a5e918b33cc5f29970bcb7a0215e6b95c17db6dbe5c39cc",

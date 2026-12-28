@@ -9,6 +9,10 @@ module opennv-rosetta {
   revision 2026-12-27 {
     description "Initial OpenNV common configuration profile.";
   }
+  grouping ospfv2-intervals {
+    leaf hello-interval { type uint16 { range "1..65535"; } units seconds; }
+    leaf dead-interval { type uint16 { range "1..65535"; } units seconds; }
+  }
   grouping explicit-vpn-targets {
     container vpn-targets {
       presence "Literal route targets in the source configuration scope.";
@@ -2527,6 +2531,95 @@ module opennv-rosetta {
       }
       leaf source-address { type ip-literal; }
     }
+    container dns {
+      presence "Explicit DNS resolver or forwarding configuration is present.";
+      leaf profile { type enumeration { enum ios; enum iosxe; enum eos; enum vyos; } mandatory true; }
+      leaf lookup { type boolean; }
+      leaf server-enabled { type boolean; }
+      leaf proxy-enabled { type boolean; }
+      list dns-host-map {
+        key sequence;
+        leaf sequence { type uint16 { range "1..65535"; } }
+        leaf name { type string; mandatory true; }
+        leaf address { type string; mandatory true; }
+      }
+      container forwarding {
+        presence "VyOS DNS forwarding is configured.";
+        leaf-list listen-address { type string; }
+        leaf-list allow-from { type string; }
+        leaf-list name-server { type string; }
+        leaf no-serve-rfc1918 { type boolean; }
+      }
+    }
+    container management-apis {
+      presence "Explicit, profile-scoped NETCONF and HTTPS management services.";
+      leaf profile {
+        type enumeration { enum eos; enum nxos; enum iosxr; enum iosxe_sdwan; }
+        mandatory true;
+      }
+      leaf eos-netconf-context { type boolean; }
+      leaf eos-restconf-context { type boolean; }
+      container eos-netconf-ssh {
+        presence "Named EOS SSH transport inside NETCONF management mode.";
+        leaf name { type identifier; mandatory true; }
+        leaf vrf { type identifier; }
+        leaf port { type uint16 { range "1..65535"; } }
+      }
+      container eos-restconf-https {
+        presence "Named EOS HTTPS transport inside RESTCONF management mode.";
+        leaf name { type identifier; mandatory true; }
+        leaf port { type uint16 { range "1..65535"; } }
+      }
+      leaf netconf-enabled { type boolean; }
+      leaf restconf-enabled { type boolean; }
+      leaf nxapi-https-port { type uint16 { range "1..65535"; } }
+      leaf xr-agent-ssh-enabled { type boolean; }
+      leaf xr-ssh-server-enabled { type boolean; }
+      leaf xr-netconf-vrf {
+        type string { length "1..32"; pattern '[A-Za-z0-9][A-Za-z0-9_.:-]*'; }
+      }
+      leaf netconf-accounting-method-list {
+        type string { length "1..63"; pattern '[A-Za-z0-9][A-Za-z0-9_.:-]*'; }
+      }
+      must "profile = 'nxos' or not(nxapi-https-port)";
+      must "profile = 'iosxr' or not(xr-agent-ssh-enabled or xr-ssh-server-enabled or xr-netconf-vrf)";
+      must "profile = 'iosxe_sdwan' or not(netconf-accounting-method-list)";
+      must "not(restconf-enabled) or profile != 'nxos' or nxapi-https-port";
+      must "not(xr-agent-ssh-enabled) or xr-ssh-server-enabled";
+      must "not(xr-netconf-vrf) or xr-ssh-server-enabled";
+    }
+    container private-vlan {
+      presence "Explicit Private VLAN domains and port roles";
+      leaf profile {
+        type enumeration { enum ios; enum iosxe; enum nxos; enum eos; }
+        mandatory true;
+      }
+      leaf vtp-transparent { type boolean; }
+      leaf nxos-feature-enabled { type boolean; }
+      list pvlan-domain {
+        key "primary-vlan";
+        ordered-by user;
+        leaf primary-vlan { type uint16 { range "2..4094"; } }
+        list pvlan-secondary {
+          key "vlan-id";
+          ordered-by user;
+          leaf vlan-id { type uint16 { range "2..4094"; } }
+          leaf kind { type enumeration { enum isolated; enum community; } mandatory true; }
+        }
+      }
+      list pvlan-port {
+        key "interface";
+        ordered-by user;
+        leaf interface { type identifier; }
+        leaf role { type enumeration { enum host; enum promiscuous; enum secondary-trunk; enum promiscuous-trunk; } mandatory true; }
+        leaf primary-vlan { type uint16 { range "2..4094"; } mandatory true; }
+        leaf-list secondary-vlan {
+          type uint16 { range "2..4094"; }
+          min-elements 1;
+          ordered-by user;
+        }
+      }
+    }
     container rpki {
       presence "Explicit RPKI-to-router cache endpoints.";
       description
@@ -3803,6 +3896,11 @@ module opennv-rosetta {
             leaf candidate { type boolean; description "May serve as a repair next hop."; }
             leaf protection { type boolean; description "Request protection for this interface."; }
           }
+          leaf nxos-ospf-passive { type boolean; }
+          container nxos-ospf-timers {
+            presence "Explicit Nexus interface timer overrides, independent of process attachment.";
+            uses ospfv2-intervals;
+          }
           container ospfv2 {
             presence "Explicit interface attachment. Process selection can be implicit on EOS.";
             leaf process { type identifier; }
@@ -4436,6 +4534,46 @@ module opennv-rosetta {
           key "name";
           leaf name { type identifier; }
           leaf passive { type boolean; mandatory true; }
+        }
+        list ios-ospf-area {
+          key "area-id";
+          leaf area-id { type uint32 { range "1..4294967295"; } }
+          leaf kind { type enumeration { enum stub; enum nssa; } mandatory true; }
+          leaf default-cost { type uint32 { range "0..16777215"; } }
+          leaf no-redistribution { type boolean; }
+          leaf no-summary { type boolean; }
+        }
+        list nxos-ospf-area-filter {
+          key "area-id direction";
+          leaf area-id { type uint32; }
+          leaf direction { type enumeration { enum in; enum out; } }
+          leaf route-map { type identifier; mandatory true; }
+        }
+        list sdwan-ospf-range {
+          key "area-id prefix";
+          leaf area-id { type uint32; }
+          leaf prefix { type prefix; }
+          choice option {
+            leaf advertise { type boolean; }
+            leaf cost { type uint32 { range "0..16777215"; } }
+          }
+        }
+        leaf sdwan-max-metric-on-startup {
+          type uint32 { range "5..86400"; }
+          units seconds;
+          description "Explicit IOS XE SD-WAN OSPF startup duration.";
+        }
+        container iosxr-spf-throttle {
+          presence "IOS XR SPF scheduler settings.";
+          leaf start { type uint32 { range "1..600000"; } units milliseconds; mandatory true; }
+          leaf hold { type uint32 { range "1..600000"; } units milliseconds; mandatory true; }
+          leaf max-wait { type uint32 { range "1..600000"; } units milliseconds; mandatory true; }
+        }
+        list vyos-ospf-interface {
+          key "name";
+          leaf name { type identifier; }
+          uses ospfv2-intervals;
+          leaf cost { type uint16 { range "1..65535"; } }
         }
         container ios-lfa {
           presence "Classic IOS per-prefix OSPF LFA settings";

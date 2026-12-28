@@ -462,6 +462,82 @@
       }
     }
   },
+  "iosxe-sdwan-poe-auto": {
+    "native_sha256": "9e068447eda3de21699673619e85a569f6405493584b3278518b7c1fc8e31b5a",
+    "statements": 2,
+    "syntax_sha256": "eb01082f46be0fa21a5164bc54d7e28f47fdf1b8c061c1a0bbfd5bee81314829",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "poe": {
+                    "mode": "auto"
+                  },
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "GigabitEthernet0/1/0"
+              },
+              "name": "GigabitEthernet0/1/0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-poe-limited": {
+    "native_sha256": "c8b5b8555bcfc144684d513540d01a75950403e656e9976528db3ceb5af94a38",
+    "statements": 2,
+    "syntax_sha256": "19a9d656765281de471e9119243bd530fe86addf98f0242d3f1360a948552754",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "poe": {
+                    "maximum-mw": 15000,
+                    "mode": "auto"
+                  },
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "GigabitEthernet0/1/0"
+              },
+              "name": "GigabitEthernet0/1/0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-poe-unused": {
+    "native_sha256": "0463560861d8a3d49dfb12b2ad85ea3f0bd27798f230837b17a496ea82a25f9f",
+    "statements": 2,
+    "syntax_sha256": "576c279184b79f8715127960136cbfbe997e6bc0043b213faf5ad157111d9550",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "poe": {
+                    "mode": "never"
+                  },
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "GigabitEthernet0/1/0"
+              },
+              "name": "GigabitEthernet0/1/0"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-policy-icmp": {
     "native_sha256": "dc332af64c3335c0ee73860d35a77814ef067b35c24fe2958ccf1eb136ea6bb4",
     "statements": 2,

@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 208 feature families, **152** have primary examples, **106** have strict offline cases and **64** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **152** have primary examples, **110** have strict offline cases and **65** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -50,8 +50,8 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| NETCONF | V | — | — | [Inspect 2](../../fixtures/research/eos.json#L682) | Capabilities, candidate, edit-config, locks, error handling and rollback |
-| RESTCONF | V | — | — | [Inspect 2](../../fixtures/research/eos.json#L689) | Data paths, media types, PATCH, DELETE and errors |
+| NETCONF | V | — | — | [Strict 3](../../fixtures/research/eos.json#L682) | Capabilities, candidate, edit-config, locks, error handling and rollback |
+| RESTCONF | V | — | — | [Strict 2](../../fixtures/research/eos.json#L689) · [Inspect 1](../../fixtures/research/eos.json#L997) | Data paths, media types, PATCH, DELETE and errors |
 | gNMI and OpenConfig | V | — | — | [Strict 1](../../fixtures/research/eos.json#L549) | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L542) | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
 | Telemetry | V | — | — | [Strict 1](../../fixtures/research/eos.json#L556) | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
@@ -98,12 +98,12 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| VLAN database | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 395](#source-395) | [Path](../schema/search.md#match-eos-vlan-database) | [Vector 3](../../fixtures/typed/eos.json#L1746) | Single, list, range, name, suspension and reserved IDs |
-| Access VLAN | V | [local-mismatch 392](#source-392) · [local-readback 396](#source-396) | [Path](../schema/search.md#match-eos-access-vlan) | [Vector 3](../../fixtures/typed/eos.json#L1765) · [Strict 1](../../fixtures/research/eos.json#L3) | Untagged PVID, voice, auxiliary, access fallback and default VLAN |
-| Trunk VLANs | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 395](#source-395) · [local-readback 396](#source-396) · [local-readback 500](#source-500) | [Path](../schema/search.md#match-eos-trunk-vlans) | [Vector 9](../../fixtures/typed/eos.json#L1863) · [Strict 1](../../fixtures/research/eos.json#L10) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
+| VLAN database | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 395](#source-395) · [local-readback 614](#source-614) | [Path](../schema/search.md#match-eos-vlan-database) | [Vector 3](../../fixtures/typed/eos.json#L1746) | Single, list, range, name, suspension and reserved IDs |
+| Access VLAN | V | [local-mismatch 392](#source-392) · [local-readback 396](#source-396) · [local-readback 614](#source-614) | [Path](../schema/search.md#match-eos-access-vlan) | [Vector 3](../../fixtures/typed/eos.json#L1765) · [Strict 1](../../fixtures/research/eos.json#L3) | Untagged PVID, voice, auxiliary, access fallback and default VLAN |
+| Trunk VLANs | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 395](#source-395) · [local-readback 396](#source-396) · [local-readback 500](#source-500) · [local-readback 614](#source-614) | [Path](../schema/search.md#match-eos-trunk-vlans) | [Vector 9](../../fixtures/typed/eos.json#L1863) · [Strict 1](../../fixtures/research/eos.json#L10) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
 | SVI and IRB | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) | — | [Strict 2](../../fixtures/research/eos.json#L17) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | - | — | — | — | Version, domain, pruning, server/client/transparent and negotiation |
-| Private VLAN | P | — | — | [Inspect 2](../../fixtures/research/eos.json#L724) | Isolated, community, promiscuous, associations and trunk mapping |
+| Private VLAN | P | [local-readback 614](#source-614) | — | [Strict 5](../../fixtures/research/eos.json#L724) | Isolated, community, promiscuous, associations and trunk mapping |
 | Bridging and FDB | V | [local-mismatch 394](#source-394) · [local-readback 396](#source-396) | — | [Strict 2](../../fixtures/research/eos.json#L1263) · [Inspect 2](../../fixtures/research/eos.json#L731) | Bridge groups, STP domains, aging, static MAC and unknown unicast |
 | STP | V | [local-readback 499](#source-499) | [Path](../schema/search.md#match-eos-stp) | [Strict 1](../../fixtures/research/eos.json#L164) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | V | [local-readback 499](#source-499) | [Path](../schema/search.md#match-eos-stp-edge-protection) | [Strict 1](../../fixtures/research/eos.json#L738) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
@@ -133,7 +133,7 @@ Example links open the first case in each group. Vector includes independent exp
 | DHCP server | P | [local-readback 573](#source-573) | — | [Vector 1](../../fixtures/typed/eos.json#L3014) · [Strict 6](../../fixtures/research/eos.json#L780) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) | [Path](../schema/search.md#match-eos-dhcp-relay) | [Vector 1](../../fixtures/typed/eos.json#L2492) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | P | [local-readback 391](#source-391) | [Path](../schema/search.md#match-eos-dhcpv6) | [Strict 2](../../fixtures/research/eos.json#L1249) · [Inspect 1](../../fixtures/research/eos.json#L787) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
-| DNS proxy and forwarding | P | [documented 579](#source-579) | — | [Inspect 1](../../fixtures/research/eos.json#L1039) | Listen addresses, conditional forwarding, cache and static mappings |
+| DNS proxy and forwarding | P | [documented 579](#source-579) | — | [Strict 1](../../fixtures/research/eos.json#L1039) | Listen addresses, conditional forwarding, cache and static mappings |
 | FHRP HSRP | ? | — | — | — | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
 | FHRP VRRP | V | [documented 101](#source-101) · [local-mismatch 213](#source-213) · [local-readback 214](#source-214) · [local-readback 302](#source-302) | [Path](../schema/search.md#match-eos-fhrp-vrrp) | [Vector 2](../../fixtures/typed/eos.json#L1134) · [Strict 2](../../fixtures/research/eos.json#L360) · [Inspect 1](../../fixtures/research/eos.json#L115) | v2/v3, VRID, owner, sync group, authentication and preemption |
 | FHRP GLBP | ? | — | — | — | Weighting, forwarder preempt, load balancing, timers and tracking |
@@ -895,3 +895,9 @@ The same two local mirror commands as mirror-routing trial 1 matched source Ethe
 **local-incomplete** · [cEOSarm-lab 4.35.8M HTTPS disabled trial 1](../../fixtures/captures/eos/mirror-security/https-disabled-trial-1.json)
 
 Shutdown returned its expected prompt. The client certificate command timed out. The runner sent nothing further and the guest was removed. No readback or effective state is credited.
+
+### Source 614
+
+**local-readback** · [cEOSarm-lab 4.35.8M private VLAN trial 1](../../fixtures/captures/eos/pvlan/trial-1.json)
+
+All six cases matched 18 scoped CLI lines. Isolated and community secondaries, an access binding, an isolated secondary trunk and promiscuous egress translation survived combined replay. No traffic or hardware isolation was measured.

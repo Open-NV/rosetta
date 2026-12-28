@@ -295,7 +295,61 @@
     "native_sha256": "7b4c509dd799838a526a6c3fed9c404fbbaddec0b11b5fe30b548ac8cf836346",
     "statements": 9,
     "syntax_sha256": "1c15fdd619af19a866d56f075ae5b3091a877160ef4807e0d05004f130fc347f",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/3"
+              },
+              "name": "GigabitEthernet1/0/3"
+            }
+          ]
+        },
+        "private-vlan": {
+          "profile": "ios",
+          "pvlan-domain": [
+            {
+              "primary-vlan": 120,
+              "pvlan-secondary": [
+                {
+                  "kind": "isolated",
+                  "vlan-id": 121
+                }
+              ]
+            }
+          ],
+          "pvlan-port": [
+            {
+              "interface": "GigabitEthernet1/0/3",
+              "primary-vlan": 120,
+              "role": "host",
+              "secondary-vlan": [
+                121
+              ]
+            }
+          ],
+          "vtp-transparent": true
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            },
+            {
+              "config": {
+                "vlan-id": 121
+              },
+              "vlan-id": 121
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-lab-hardware-span-session": {
     "native_sha256": "0da152e664246e6b85faec5e735a4399074bc51f115ca1a3c8425145374fd003",

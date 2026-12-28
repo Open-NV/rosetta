@@ -3652,7 +3652,14 @@
     "native_sha256": "7c3d0b8bbe3207f5445fe1c118aa43f97e7f1b674917de1b77794a5b4ea2f515",
     "statements": 1,
     "syntax_sha256": "4e8c984f8d0ae0c3620e797c1e954a01d24799d9e7083d6c469a00b0470e8ae3",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "management-apis": {
+          "netconf-enabled": true,
+          "profile": "nxos"
+        }
+      }
+    }
   },
   "nxos-netflow-ipv4-record": {
     "native_sha256": "bd2b8bf1ef18a667c77c44c502d1c404d02d7834d538f84e01d9ddfaa8977ac3",
@@ -3768,7 +3775,49 @@
     "native_sha256": "709d6917f6a9b22a899a399102ec10ac8c07b25fcb085b0e41f0b3119e57c009",
     "statements": 2,
     "syntax_sha256": "6755a0c7f0f8a59b22921c412e4c1189e73029d72edb64895c96f09a948cf24b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "management-apis": {
+          "nxapi-https-port": 443,
+          "profile": "nxos"
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "nxapi"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-ospf-area-filter-both": {
+    "native_sha256": "30bfe47c5be5e0158046053e705824616f1681b4af57977950874153ed13402f",
+    "statements": 3,
+    "syntax_sha256": "5dc0a9e2b8509beb67a0306e24aca9d214a45c3f8d227d571a391693ed33b253",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "EDGE",
+              "nxos-ospf-area-filter": [
+                {
+                  "area-id": 10,
+                  "direction": "in",
+                  "route-map": "IN_SUMMARIES"
+                },
+                {
+                  "area-id": 10,
+                  "direction": "out",
+                  "route-map": "OUT_SUMMARIES"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-ospf-feature": {
     "native_sha256": "8e969d183ab0bad80cc7e8dc429bb58ab0ebe3925969b6ac180785486bff9303",
@@ -3840,22 +3889,82 @@
     }
   },
   "nxos-ospfv2-area-filter-list": {
-    "native_sha256": "a6892442301288853b3279a51447ed04df4848abe2cce5e13bc1ee23f1becc18",
+    "native_sha256": "df87e6b3cd759cef937e46c8db1707494e45da36bd0421f0b89f0ceacad77231",
     "statements": 2,
-    "syntax_sha256": "24063040b9385fb69547c7352f1c5e75907e670a174303d072aa0747cf77a370",
-    "typed": null
+    "syntax_sha256": "d74473a92580b33f0c478f79e446b9c1e0bfc95d240557e7ff6ad4cb8b83f8a3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "LAB",
+              "nxos-ospf-area-filter": [
+                {
+                  "area-id": 10,
+                  "direction": "in",
+                  "route-map": "LAB-AREA"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-ospfv2-interface-timers": {
     "native_sha256": "841c87162a52133933c31505e3818ccdbfe82ca28a57df7b3e10fa27dcbdd2bc",
     "statements": 3,
     "syntax_sha256": "c115e2c1740800bd9ba1ccb2758ed1942c6912c911590b836bec95cd3b460f38",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/23",
+                "nxos-ospf-timers": {
+                  "dead-interval": 40,
+                  "hello-interval": 10
+                }
+              },
+              "name": "Ethernet1/23"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-ospfv2-passive-default": {
-    "native_sha256": "f12df5dade34404a743ac683f26cb053631e5b0b36a67e1b6e4bf95675705172",
-    "statements": 3,
-    "syntax_sha256": "4e3ac37515a54e0ffd531049a64aeb66ffc97baf4697eef4f13d7c30eef4d4f6",
-    "typed": null
+    "native_sha256": "a9727bffef3d6182c5972144d60fc6f4a366fcb119d43ed1fb465ada2eaef3b3",
+    "statements": 5,
+    "syntax_sha256": "abad3e195fafe1cfd8a2ebff0910c20c742a797cf80b48a3954fc132569fc160",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/33",
+                "nxos-ospf-passive": false,
+                "ospfv2": {
+                  "area": 0,
+                  "process": "LAB"
+                }
+              },
+              "name": "Ethernet1/33"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "LAB",
+              "passive-default": true
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-ospfv3-interface-cost": {
     "native_sha256": "3484dc1cbe4847221666a814d85f122ed078bb9738ba207ca14dccb064ae2093",
@@ -4333,7 +4442,62 @@
     "native_sha256": "354e26b2ffd127b314d1e0d3fabd432aba810b47266a5277c4a69a6a48cca1e8",
     "statements": 10,
     "syntax_sha256": "26495461dffc261a96b3031ee609c417bce83f176c933695458d3243fcc1473b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/13",
+                "routed": false
+              },
+              "name": "Ethernet1/13"
+            }
+          ]
+        },
+        "private-vlan": {
+          "nxos-feature-enabled": true,
+          "profile": "nxos",
+          "pvlan-domain": [
+            {
+              "primary-vlan": 120,
+              "pvlan-secondary": [
+                {
+                  "kind": "isolated",
+                  "vlan-id": 121
+                }
+              ]
+            }
+          ],
+          "pvlan-port": [
+            {
+              "interface": "Ethernet1/13",
+              "primary-vlan": 120,
+              "role": "host",
+              "secondary-vlan": [
+                121
+              ]
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            },
+            {
+              "config": {
+                "vlan-id": 121
+              },
+              "vlan-id": 121
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-qinq-dot1q-tunnel": {
     "native_sha256": "e6f46ab6d2cc03da2549c5dbedc2deb1dad59151008c4966d89f6bf1b82cd794",
@@ -4730,6 +4894,27 @@
     "statements": 2,
     "syntax_sha256": "ca7b16f3807218041e4322601dcc5c05759ba3184aa7241526d82b3abfe0f113",
     "typed": null
+  },
+  "nxos-restconf-explicit-https": {
+    "native_sha256": "bfa8ef9705a212018f3d56825b6bdeaf7aa6f7456936280d5253b0d5f6d0cd2e",
+    "statements": 3,
+    "syntax_sha256": "acde0016dccb0c18ad61acbfbbaeb207fe572bb7eb24e8ecaf1b17bc1e7e449c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "management-apis": {
+          "nxapi-https-port": 443,
+          "profile": "nxos",
+          "restconf-enabled": true
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "nxapi"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-rip-ipv4-process": {
     "native_sha256": "2be7ec2dfa7dbe4b5d6badc4489870d4422bcbeec370e90e198ab17490824649",

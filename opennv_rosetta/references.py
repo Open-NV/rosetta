@@ -190,6 +190,10 @@ def check_references(
                 ref("pbr-nxos-feature", index, "pbr" in nxos_features)
                 if interface["name"].startswith("Vlan"):
                     ref("pbr-svi-feature", index, "interface-vlan" in nxos_features)
+    if vrf := device.get("management-apis", {}).get("eos-netconf-ssh", {}).get("vrf"):
+        ref("netconf-ssh-vrf", 1, vrf in vrfs or vrf == "default")
+    if vrf := device.get("management-apis", {}).get("xr-netconf-vrf"):
+        ref("netconf-ssh-vrf", 1, vrf in vrfs)
     if "ios-netconf" in system:
         ref("ios-netconf-ssh-version", 1, system.get("ssh-version") == 2)
         service = system["ios-netconf"]
@@ -278,6 +282,10 @@ def check_references(
     bgp = routing.get("bgp", {})
     for key in ("ospfv2-process", "isis-process"):
         for index, process in enumerate(routing.get(key, []), 1):
+            for position, row in enumerate(process.get("nxos-ospf-area-filter", []), 1):
+                ref("ospfv2-route-map", position, row["route-map"] in route_maps)
+            for position, row in enumerate(process.get("vyos-ospf-interface", []), 1):
+                ref("ospfv2-interface", position, row["name"] in interface_names)
             for row in process.get("igp-redistribution", {}).get("source-protocol", []):
                 for kind, definitions in (
                     ("route-map", route_maps),

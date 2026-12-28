@@ -525,6 +525,8 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = SWITCH_CASE_SET_PATH.with_name("link-v1.json")
     elif case_set_id == "eos-pbr-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("pbr-v1.json")
+    elif case_set_id == "eos-pvlan-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("pvlan-v1.json")
     elif case_set_id == "eos-servers-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("servers-v1.json")
     elif case_set_id == "eos-fabric-v1":
@@ -915,6 +917,7 @@ def run_campaign(
             "eos-pbr-v1",
             "eos-pbr-v2",
             "eos-pbr-numbered-v1",
+            "eos-pvlan-v1",
             "eos-servers-v1",
             "eos-fabric-v1",
             "eos-fabric-canonical-v1",

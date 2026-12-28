@@ -437,8 +437,8 @@
     "id": "ios-pvlan",
     "feature": "private-vlan",
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_0110110.html",
-    "assumption": "Private VLAN host/association syntax applies only to supported Catalyst platforms and needs a separately built primary/community VLAN pair.",
-    "native": "vlan 120\n private-vlan primary\n private-vlan association 121\nvlan 121\n private-vlan community\ninterface GigabitEthernet1/0/10\n switchport mode private-vlan host\n switchport private-vlan host-association 120 121"
+    "assumption": "Synthetic lab already in VTP transparent mode. Never change VTP in production to satisfy the example. Confirm association and switchport roles on the target release.",
+    "native": "vtp mode transparent\nvlan 120\n private-vlan primary\n private-vlan association 121\nvlan 121\n private-vlan community\ninterface GigabitEthernet1/0/10\n switchport mode private-vlan host\n switchport private-vlan host-association 120 121"
   },
   {
     "id": "ios-stp-root",
@@ -1538,5 +1538,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/command/reference/cf_book/cf_m1.html",
     "assumption": "IOS SPAN VLAN-source form documented by Cisco command reference. The example has one VLAN source and one physical destination. Verify session and VLAN feature support on the target switch release.",
     "native": "monitor session 20 source vlan 120 rx\nmonitor session 20 destination interface GigabitEthernet1/0/24"
+  },
+  {
+    "id": "ios-ospf-nssa-abr",
+    "feature": "ospf-areas",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/15-e/iro-15-e-book/iro-ospfv2-nssa-cfg.html",
+    "assumption": "Classic IOS ABR candidate. Confirm that suppressing summaries and redistribution into area 42 matches the route exchange agreement.",
+    "native": "router ospf 12\n area 42 nssa no-redistribution no-summary\n"
   }
 ]

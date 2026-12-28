@@ -1034,6 +1034,30 @@ Cisco IOS XE Catalyst SD-WAN 17.14.1a command reference documents `all` for all 
 
 **Verification required**  Only on an isolated platform, enumerate all resulting child interfaces and confirm Manager configuration consistency and link operation.
 
+### iosxe-sdwan-poe-auto
+
+**PoE** · Physical Cisco ISR 1100 cEdge with a PoE-capable LAN port, supported power supply and Manager control. Qualified IOS XE Catalyst SD-WAN 17.4.1a syntax. The port number is illustrative and must be checked against the exact SKU. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-appendix.html)
+
+Leave the ceiling unspecified and check negotiation with a known test load.
+
+**Verification required**  Verify power capability, allocated budget and the approved Manager preview before attachment. Compare running and saved configuration, port power state, negotiated class and measured draw. Restore the initial settings and verify link and load recovery.
+
+### iosxe-sdwan-poe-limited
+
+**PoE** · Physical Cisco ISR 1100 cEdge with a PoE-capable LAN port, supported power supply and Manager control. Qualified IOS XE Catalyst SD-WAN 17.4.1a syntax. The port number is illustrative and must be checked against the exact SKU. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-appendix.html)
+
+Assume the qualified numeric argument is milliwatts. Confirm that the approved test device fits the local budget and the Manager preserves the explicit ceiling.
+
+**Verification required**  Verify power capability, allocated budget and the approved Manager preview before attachment. Compare running and saved configuration, port power state, negotiated class and measured draw. Restore the initial settings and verify link and load recovery.
+
+### iosxe-sdwan-poe-unused
+
+**PoE** · Physical Cisco ISR 1100 cEdge with a PoE-capable LAN port, supported power supply and Manager control. Qualified IOS XE Catalyst SD-WAN 17.4.1a syntax. The port number is illustrative and must be checked against the exact SKU. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-appendix.html)
+
+Disable power only on a disconnected, isolated test port. This can interrupt a production endpoint.
+
+**Verification required**  Verify power capability, allocated budget and the approved Manager preview before attachment. Compare running and saved configuration, port power state, negotiated class and measured draw. Restore the initial settings and verify link and load recovery.
+
 ## [nxos](../fixtures/hardware/nxos.json)
 
 ### nxos-n9k-pfc-on

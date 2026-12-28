@@ -17,14 +17,17 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 
 - [Feature inventory and lab requirements](inventory/README.md) compares IOS, autonomous IOS XE, managed Catalyst SD-WAN IOS XE, Nexus NX-OS, IOS XR, Arista EOS, community SONiC and VyOS.
 - [Fleet comparison](docs/fleet.md) checks pairs of complete configurations serially and reports drift and missing coverage.
+- [NETCONF and management APIs](docs/netconf.md) distinguish service configuration, transport bindings and accounting policies.
 - [Telemetry and gNMI](docs/telemetry.md) maps selected subscriptions and service settings across autonomous IOS XE, IOS XR, NX-OS and EOS.
 - [IPv6 first-hop security](docs/ipv6-first-hop-security.md) covers Cisco RA Guard and EOS IPv6 address locking on Ethernet ports.
 - [Manager Cyber Vision](docs/cybervision.md) checks documented SD-WAN Ethernet monitoring profiles and device-specific variables.
 - [Traffic mirroring](docs/mirroring.md) covers selected SPAN, ERSPAN and VyOS port bindings. [TLS and trust profiles](docs/trust-profiles.md) cover declarative settings and certificate review checks.
+- [OSPFv2 area and timer settings](docs/ospfv2-convergence.md) cover ABR controls, managed startup metrics, interface overrides and XR scheduling.
 - [Route redistribution](docs/redistribution.md) covers selected OSPF, IS-IS and RIP export policies and [SONiC exports into BGP](docs/sonic-redistribution.md).
 - [RPKI cache clients](docs/rpki.md) cover endpoint settings and dependencies for five profiles.
 - [SONiC chassis](docs/sonic-chassis.md) covers internal thermal polling, module settings and distributed Ethernet system ports.
 - [SONiC DHCP tables](docs/sonic-dhcp.md) distinguish relay targets from server scopes, options and port or match assignments.
+- [DNS forwarding and proxy controls](docs/dns.md) distinguish resolver clients, local mappings and exposed services.
 - [Cisco DHCP servers](docs/cisco-dhcp.md) and [EOS and VyOS address pools](docs/dhcp-scopes.md) keep server settings separate from relay behavior.
 - [VPN route target check](docs/vpn-pair.md) compares explicit export and import directions, including one-way partner agreements. [VyOS VPN policy](docs/vyos-vpn.md) covers its VRF-specific settings.
 - [Ethernet pair checks](docs/ethernet-controls.md#compare-two-handoff-configurations) compare the configured rate, duplex, negotiation, FEC and pause directions at opposite ends.
@@ -32,12 +35,14 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [Managed XE application visibility](docs/sdwan-coverage.md) covers Cloud OnRamp telemetry and documented limits.
 - [SONiC distribution scope](docs/sonic-coverage.md) distinguishes community CONFIG_DB from vendor MAC ACLs and [Dell DHCP snooping and PTP examples](docs/sonic-distribution.md).
 - [Cisco TrustSec](docs/trustsec-adapter.md) covers manual Ethernet security group tags and selected monitoring settings.
+- [Private VLANs](docs/private-vlan.md) cover selected Cisco and EOS domain and port configurations.
 - [Priority flow control](docs/pfc.md) and [SNMP notifications](docs/snmp-notifications.md) cover selected physical Ethernet and chassis settings.
 - [Ethernet breakout](docs/ethernet-breakout.md) maps selected Catalyst, Nexus, IOS XR, managed XE and Arista port settings.
 - [Ethernet port power](docs/poe.md) and [PTP and SyncE](docs/ethernet-timing.md) cover offline settings and the measurements that require physical ports.
 - [Hardware and controller qualification cases](inventory/hardware.md) give platform dependencies, documentation, candidate configurations and outstanding checks.
 - [Release-specific model index](inventory/schema/README.md) records source links, configuration branches, path counts and unresolved schema diagnostics. Classic IOS uses platform documentation.
 - [Source audit](docs/source-audit.md) lists the documentation behind each research and hardware fixture.
+- [Configuration variations](docs/fixture-variants.md) replay different line endings, indentation, quoting and CONFIG_DB object order against stored expectations.
 - [Offline fixture coverage](inventory/coverage.md) lists typed vectors and individual documentation examples, including cases that still require a translator.
 - [Features with separate configuration or operational interfaces](docs/non-native-coverage.md) explains open questions about diagnostics, host files and product-specific features.
 - [Operational command examples](inventory/operations.md) separate diagnostics and capture commands from configuration input.

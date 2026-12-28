@@ -884,7 +884,9 @@ def render(platform, config):
             _fail("Unsupported SONiC AAA server feature")
         if cfg.method_lists:
             result["AAA"] = {"authentication": {"login": ",".join(cfg.method_lists[0].methods)}}
-        return json.dumps(result, indent=2, sort_keys=True) + "\n"
+        # Preserve the input server sequence for strict model replay. Sorting
+        # object keys would move endpoints without changing their priorities.
+        return json.dumps(result, indent=2) + "\n"
     lines = []
     if cfg.enabled:
         lines.append("aaa new-model")

@@ -34,6 +34,7 @@ from . import (
     management,
     nat44,
     neighbor_discovery,
+    netconf,
     ospf,
     ospfv3,
     pbr,
@@ -169,7 +170,10 @@ def _cli(
         # Some standalone renderers include attachments. Emit only their
         # definitions here so each binding stays inside its single port stanza.
         definitions = getattr(module, "render_definitions", None) or module.render
-        if hasattr(module, "vlan_lines"):
+        if hasattr(module, "vlan_ids"):
+            for tag in module.vlan_ids(settings):
+                embedded_vlans[tag] = module.vlan_lines(os, tag, settings)
+        elif hasattr(module, "vlan_lines"):
             for item in settings.get("cisco-vlan-vni", []):
                 tag = item["vlan"]
                 embedded_vlans[tag] = module.vlan_lines(os, tag, settings)
@@ -256,6 +260,17 @@ def _cli(
                 lines.append(f" {keyword}lldp {action}")
 
         lines.extend(eigrp.interface_lines(cfg))
+        if "nxos-ospf-passive" in cfg:
+            if os != "nxos":
+                raise ConfigError("Nexus OSPF interface override requires NX-OS")
+            prefix = " " if cfg["nxos-ospf-passive"] else " no "
+            lines.append(prefix + "ip ospf passive-interface")
+        if "nxos-ospf-timers" in cfg:
+            if os != "nxos":
+                raise ConfigError("NX-OS interface timers require NX-OS")
+            lines.extend(
+                " ip ospf " + option for option in ospf.timer_lines(cfg["nxos-ospf-timers"])
+            )
         if "ospfv2" in cfg:
             lines.append(ospf.interface_line(os, cfg["ospfv2"]))
         if "ios-ospf-lfa" in cfg:
@@ -924,6 +939,13 @@ def translate(platform, candidate):
             device.get("sflow"),
             profiles.embedded(platform, device),
         )
+    if management_apis := device.get("management-apis"):
+        api_cli = netconf.render(platform, management_apis)
+        if platform == "iosxe_sdwan" and result.startswith("system\n"):
+            # Keep accounting inside the existing Manager system section.
+            result = result.replace("system\n", "system\n" + api_cli.splitlines()[1] + "\n", 1)
+        else:
+            result += api_cli
     if translation:
         if platform == "sonic":
             result = (

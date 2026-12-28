@@ -1551,13 +1551,48 @@
     "native_sha256": "d089494e9d33797fad06b9649638609b1b0e85ef2b13763fdfc866ae49aa985a",
     "statements": 3,
     "syntax_sha256": "53cdc468190fb04fdddec32110837e0ffa27c169c44fd3bd06320f49a94bd802",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "dns": {
+          "forwarding": {
+            "allow-from": [
+              "192.0.2.0/24"
+            ],
+            "listen-address": [
+              "192.0.2.1"
+            ],
+            "name-server": [
+              "192.0.2.53"
+            ]
+          },
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-dns-forwarding-restricted": {
     "native_sha256": "42963edf6077beaa867e10f293a24b6f8ee22eab4ee7e5f04c8c962a5fe88862",
     "statements": 4,
     "syntax_sha256": "2f305329e3a77e6da3c65900036567997016757517087fd3d539bd30122ed57a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "dns": {
+          "forwarding": {
+            "allow-from": [
+              "192.0.2.0/24"
+            ],
+            "listen-address": [
+              "192.0.2.1"
+            ],
+            "name-server": [
+              "192.0.2.53"
+            ],
+            "no-serve-rfc1918": true
+          },
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-ethernet-ipv4": {
     "native_sha256": "0e1cfa46d0e51c015240289196c8510908031735a69bf13ac29d182d4ae66f41",
@@ -2467,7 +2502,25 @@
     "native_sha256": "b5c368a78ca75af3fbde2bd9e218e444da3a4e91ca4f1fcd92347f299e54e714",
     "statements": 3,
     "syntax_sha256": "0b38c991938ffc13421e988f000250545c7999212ca05d59f60b88cfded88f89",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "default",
+              "vyos-ospf-interface": [
+                {
+                  "cost": 20,
+                  "dead-interval": 20,
+                  "hello-interval": 5,
+                  "name": "eth1"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-more-ospf-redistribute-static": {
     "native_sha256": "e2f1a75fca277c730a87a4aff004ad24c3b17f5efbe02a4315ea2de68375125d",
@@ -2939,6 +2992,35 @@
                 }
               ],
               "router-id": "192.0.2.40"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-ospf-timers-ethernet-pair": {
+    "native_sha256": "419e33b38981d45b345759026d036ea2268b35f97e82aca3d091639abbc74149",
+    "statements": 5,
+    "syntax_sha256": "7ed6348bc033fbaf5903122ac66370518e6f4927679a8b3b196c76e7b18b5b30",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "default",
+              "vyos-ospf-interface": [
+                {
+                  "dead-interval": 20,
+                  "hello-interval": 5,
+                  "name": "eth1"
+                },
+                {
+                  "cost": 30,
+                  "dead-interval": 40,
+                  "hello-interval": 10,
+                  "name": "eth2"
+                }
+              ]
             }
           ]
         }

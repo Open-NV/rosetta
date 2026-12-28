@@ -26,6 +26,7 @@ def test_research_regression(platform, case):
     assert source.scheme == "https" and source.hostname in {
         "www.cisco.com",
         "www.arista.com",
+        "aristanetworks.github.io",
         "docs.vyos.io",
         "github.com",
         "arista.com",

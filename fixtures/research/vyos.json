@@ -1587,5 +1587,12 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html",
     "assumption": "Scoped OSPFv2 export. The referenced policy is external. Verify route selection, tagging, reverse redistribution filters, metrics and withdrawal before any partner exchange. No service VPN is implied.",
     "native": "set protocols ospf redistribute connected route-map LAB-CONNECTED\n"
+  },
+  {
+    "id": "vyos-ospf-timers-ethernet-pair",
+    "feature": "ospf-convergence",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html",
+    "assumption": "Two different Ethernet links on a single router. Match each remote end independently. The local interface definitions are outside the fragment.",
+    "native": "set protocols ospf interface eth1 hello-interval 5\nset protocols ospf interface eth1 dead-interval 20\nset protocols ospf interface eth2 hello-interval 10\nset protocols ospf interface eth2 dead-interval 40\nset protocols ospf interface eth2 cost 30\n"
   }
 ]

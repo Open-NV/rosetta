@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 
 from . import sonic_paths, vyos_paths
@@ -48,6 +49,11 @@ def _check(profile, text, implicit_vrfs):
         intent = normalized(candidate)
         if normalized(parse(profile, rendered)) != intent:
             return InputCheck(count, False, ("projection-mismatch",), ()), None
+        if profile == "sonic":
+            # A CONFIG_DB object has no member ordering contract. Compare the
+            # validated canonical renderings, retaining array order and types.
+            # Keep the strict model check above for each individual input.
+            intent = json.dumps(decode_json(rendered), sort_keys=True, separators=(",", ":"))
         unresolved = check_references(candidate, implicit_vrfs=implicit_vrfs)
     except (ConfigError, TypeError, ValueError, KeyError, IndexError, RecursionError):
         return InputCheck(count, False, ("invalid-or-unsupported-configuration",), ()), None
@@ -55,6 +61,25 @@ def _check(profile, text, implicit_vrfs):
     device = candidate[ROOT]
     port_configs = [row["config"] for row in device.get("interfaces", {}).get("interface", [])]
     system = device.get("system", {}).get("config", {})
+    if "private-vlan" in device:
+        issues.add("private-vlan-isolation-and-trunk-review-required")
+    if apis := device.get("management-apis"):
+        if "netconf-accounting-method-list" in apis:
+            issues.add("netconf-accounting-list-review-required")
+        else:
+            issues.add("management-api-exposure-review-required")
+    if dns := device.get("dns"):
+        if dns.get("server-enabled") or dns.get("proxy-enabled") or "forwarding" in dns:
+            issues.add("dns-listener-and-client-scope-review-required")
+    timers = [cfg["nxos-ospf-timers"] for cfg in port_configs if "nxos-ospf-timers" in cfg]
+    for proc in device.get("routing", {}).get("ospfv2-process", []):
+        timers.extend(proc.get("vyos-ospf-interface", []))
+    for link in timers:
+        if {"hello-interval", "dead-interval"} <= link.keys() and link["dead-interval"] <= link[
+            "hello-interval"
+        ]:
+            issues.add("ospfv2-dead-interval-not-greater-than-hello")
+
     if (
         "vyos-vpn" in device
         or device.get("routing", {}).get("bgp", {}).get("vpn-instance")
