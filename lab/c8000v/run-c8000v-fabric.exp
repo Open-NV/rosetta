@@ -16,10 +16,30 @@ proc fabric_save_checkpoint {lines} {
     close $handle
 }
 
+proc fabric_save_base {lines} {
+    global capture
+    set path [file join [file dirname $capture] c8000v-fabric-base.txt]
+    set handle [open $path w]
+    puts $handle "BGP global and interface baseline matched before EVPN entry:"
+    foreach line $lines { puts $handle $line }
+    close $handle
+}
+
 proc fabric_close_block {} {
-    global fabric_block fabric_af_seen fabric_af_footer fabric_child_seen
+    global fabric_phase fabric_block fabric_af_seen fabric_af_footer fabric_child_seen
     global fabric_ipv4_seen fabric_ipv4_footer fabric_ipv4_activate
     if {$fabric_block eq "bgp"} {
+        if {$fabric_phase eq "base"} {
+            foreach key {routerid remote-as update-source} {
+                if {!$fabric_child_seen($key)} { fabric_mismatch $::fabric_phase "incomplete-bgp-global-baseline" }
+            }
+            if {$fabric_af_seen} { fabric_mismatch $::fabric_phase "unexpected-evpn-address-family-in-base" }
+            if {$fabric_ipv4_seen && (!$fabric_ipv4_activate || !$fabric_ipv4_footer)} {
+                fabric_mismatch $::fabric_phase "incomplete-implicit-ipv4-af"
+            }
+            set fabric_block ""
+            return
+        }
         foreach key {routerid remote-as update-source af activate community footer} {
             if {!$fabric_child_seen($key)} { fabric_mismatch $::fabric_phase "incomplete-bgp-block" }
         }
@@ -224,10 +244,43 @@ proc fabric_query {phase} {
     }
     if {$phase eq "checkpoint"} {
         puts stderr "C8000V stage: BGP EVPN address-family checkpoint matched before NVE probes"
+    } elseif {$phase eq "base"} {
+        puts stderr "C8000V stage: pre-EVPN BGP and interface baseline matched"
     } else {
         puts stderr "C8000V stage: final fabric readback matched"
     }
     return $fabric_lines
+}
+
+proc fabric_enter_evpn {} {
+    global command_timeout_seconds terms_prompt_pattern timeout
+    set_stage_timeout "enter BGP EVPN address family" 180 "waiting for EVPN address-family prompt"
+    send -- "address-family l2vpn evpn\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { puts stderr "Stopped at an explicit license or terms response prompt without accepting it."; exit 2 }
+        -nocase -re {% invalid input|% incomplete command|% ambiguous command} {
+            expect {
+                -re {ROSETTA-C8000V\(config-router\)# *$} {
+                    puts stderr "C8000V stage: EVPN address-family command explicitly rejected"
+                    exit 3
+                }
+                -re {ROSETTA-C8000V\(config-router-af[^)]*\)# *$} {
+                    puts stderr "C8000V stage: IOS XE returned an EVPN prompt after reporting a command error"
+                    exit 1
+                }
+                timeout { puts stderr "C8000V stage: timed out resolving EVPN address-family command error"; exit 124 }
+                eof { qemu_failure "EVPN address-family command error" }
+            }
+        }
+        -nocase -re {% error|unknown command} {
+            puts stderr "C8000V stage: IOS XE reported an explicit EVPN address-family error"
+            exit 1
+        }
+        -re {ROSETTA-C8000V\(config-router-af[^)]*\)# *$} { return entered }
+        -re {ROSETTA-C8000V\(config-router\)# *$} { return returned-to-router }
+        timeout { puts stderr "C8000V stage: timed out entering BGP EVPN address family"; exit 124 }
+        eof { qemu_failure "enter BGP EVPN address family" }
+    }
 }
 
 proc fabric_probe {command prompt description} {
@@ -261,7 +314,9 @@ proc fabric_readback {} {
         } else { lappend commands [string trim $line] }
     }
     close $file
-    foreach command [lrange $commands 1 end] {
+    set evpn_index [lsearch -exact $commands "address-family l2vpn evpn"]
+    if {$evpn_index < 0} { puts stderr "C8000V stage: configured fabric input has no EVPN address-family boundary"; exit 1 }
+    foreach command [lrange $commands 1 [expr {$evpn_index - 1}]] {
         if {$command eq "configure terminal"} {
             checked_command $command {ROSETTA-C8000V\(config\)# *$} "enter fabric global configuration"
         } elseif {$command eq "hostname ROSETTA-C8000V"} {
@@ -270,10 +325,6 @@ proc fabric_readback {} {
             checked_command $command {ROSETTA-C8000V\(config-if\)# *$} "enter fabric interface"
         } elseif {$command eq "router bgp 64512"} {
             checked_command $command {ROSETTA-C8000V\(config-router\)# *$} "enter BGP process"
-        } elseif {$command eq "address-family l2vpn evpn"} {
-            checked_command $command {ROSETTA-C8000V\(config-router-af[^)]*\)# *$} "enter BGP EVPN address family"
-        } elseif {$command eq "exit-address-family"} {
-            checked_command $command {ROSETTA-C8000V\(config-router\)# *$} "leave BGP EVPN address family"
         } elseif {$command eq "exit"} {
             checked_command $command {ROSETTA-C8000V\(config\)# *$} "leave fabric configuration submode"
         } elseif {$command eq "end"} {
@@ -282,6 +333,22 @@ proc fabric_readback {} {
             checked_command $command {ROSETTA-C8000V\((config-if|config-router|config-router-af[^)]*)\)# *$} "apply synthetic fabric command"
         }
     }
+    checked_command "exit" {ROSETTA-C8000V\(config\)# *$} "leave BGP router configuration"
+    checked_command "end" {ROSETTA-C8000V# *$} "return to privileged EXEC for baseline readback"
+    set base [fabric_query base]
+    fabric_save_base $base
+
+    checked_command "configure terminal" {ROSETTA-C8000V\(config\)# *$} "re-enter global config for EVPN probe"
+    checked_command "router bgp 64512" {ROSETTA-C8000V\(config-router\)# *$} "re-enter BGP process for EVPN probe"
+    set evpn_status [fabric_enter_evpn]
+    if {$evpn_status eq "returned-to-router"} {
+        puts stderr "C8000V stage: EVPN address family not entered; baseline checkpoint preserved and NVE probes skipped"
+        exit 3
+    }
+    lappend sent_commands "address-family l2vpn evpn"
+    checked_command "neighbor 192.0.2.1 activate" {ROSETTA-C8000V\(config-router-af[^)]*\)# *$} "activate BGP EVPN neighbor"
+    checked_command "neighbor 192.0.2.1 send-community both" {ROSETTA-C8000V\(config-router-af[^)]*\)# *$} "enable BGP EVPN community"
+    checked_command "exit-address-family" {ROSETTA-C8000V\(config-router\)# *$} "leave BGP EVPN address family"
     checked_command "exit" {ROSETTA-C8000V\(config\)# *$} "leave BGP router configuration"
     checked_command "end" {ROSETTA-C8000V# *$} "return to privileged EXEC for BGP checkpoint"
     set checkpoint [fabric_query checkpoint]

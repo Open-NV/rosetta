@@ -10,9 +10,9 @@ Of 208 feature families, **151** have primary examples, **82** have strict offli
 |---|---:|---|
 | T | 2 | Cisco reports a passing CML test for a subset. See the image-specific references below. |
 | V | 85 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 50 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| P | 52 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 16 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
-| ? | 18 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 16 | Unresolved applicability or lab path. Do not assume support. |
 | - | 37 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -100,13 +100,13 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | VLAN database | P | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L1221) | Single, list, range, name, suspension and reserved IDs |
-| Access VLAN | ? | — | [Path](../schema/search.md#match-iosxr-access-vlan) | [Strict 1](../../fixtures/research/iosxr.json#L899) | Untagged PVID, voice, auxiliary, access fallback and default VLAN |
+| Access VLAN | P | [documented 577](#source-577) | [Path](../schema/search.md#match-iosxr-access-vlan) | [Strict 1](../../fixtures/research/iosxr.json#L899) | Untagged PVID, voice, auxiliary, access fallback and default VLAN |
 | Trunk VLANs | P | — | — | [Strict 1](../../fixtures/research/iosxr.json#L906) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
 | SVI and IRB | P | — | [Path](../schema/search.md#match-iosxr-svi-and-irb) | [Inspect 1](../../fixtures/research/iosxr.json#L913) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | ? | — | [Path](../schema/search.md#match-iosxr-vtp-and-dtp) | — | Version, domain, pruning, server/client/transparent and negotiation |
 | Private VLAN | ? | — | — | — | Isolated, community, promiscuous, associations and trunk mapping |
 | Bridging and FDB | V | — | [Path](../schema/search.md#match-iosxr-bridging-and-fdb) | [Inspect 1](../../fixtures/research/iosxr.json#L920) | Bridge groups, STP domains, aging, static MAC and unknown unicast |
-| STP | ? | — | [Path](../schema/search.md#match-iosxr-stp) | [Strict 1](../../fixtures/research/iosxr.json#L927) · [Plan 1](../../fixtures/hardware/iosxr.json#L273) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
+| STP | P | [documented 578](#source-578) | [Path](../schema/search.md#match-iosxr-stp) | [Strict 1](../../fixtures/research/iosxr.json#L927) · [Plan 1](../../fixtures/hardware/iosxr.json#L273) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | P | — | [Path](../schema/search.md#match-iosxr-stp-edge-protection) | [Plan 2](../../fixtures/hardware/iosxr.json#L192) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | P | — | [Path](../schema/search.md#match-iosxr-storm-control) | [Strict 1](../../fixtures/research/iosxr.json#L934) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | V | — | [Path](../schema/search.md#match-iosxr-cdp) | [Inspect 1](../../fixtures/research/iosxr.json#L941) | Version, timers, holdtime, global and per-interface overrides |
@@ -362,3 +362,15 @@ IOS XR ASR 9000 L2VPN point-to-point Ethernet service where a VLAN-matched EFP i
 **caveat** · [NCS 5500 IOS XR 7.11.x System Security Guide](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/security/711x/configuration/guide/b-system-security-cg-ncs5500-711x/configuring-aaa-services.html)
 
 Cisco lists RESTCONF as a future capability in this NCS 5500 guide. Verify support separately for other platforms and later releases.
+
+### Source 577
+
+**documented** · [ASR 9000 IOS XR 24.x](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/24xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-24xx/carrier-ethernet-model.html)
+
+Check an untagged Ethernet attachment circuit in a bridge domain on an appropriate XR image. The service is distinct from Catalyst PVID, voice VLAN and fallback behavior.
+
+### Source 578
+
+**documented** · [Cisco 8000 IOS XR 7.8.x](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/78x/b-l2vpn-cg-cisco8000-78x/m-multiple-spanning-tree-protocol.html)
+
+MSTP has region and interface configuration. Check support on the chosen virtual platform before testing BPDUs, root election and physical convergence.

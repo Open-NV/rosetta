@@ -25,3 +25,11 @@ Run the focused offline tests.
 ```sh
 .venv/bin/pytest -q tests/opennv/test_vyos_dhcp_rpki_campaign.py
 ```
+
+## Live ISO trial
+
+[The signed ISO readback](../../../fixtures/captures/vyos/dhcp-rpki/) returned all
+14 expected statements. The guest committed and powered off. The first host-side
+sanitizer invocation used an interpreter without Yangson. Replaying the same
+private transcript in the project environment passed all allowlist checks.
+The launcher now uses that interpreter throughout both DHCP phases.

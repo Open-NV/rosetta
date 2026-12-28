@@ -39,9 +39,12 @@ def main() -> int:
         "pbr",
         "fabric",
         "dhcp-rpki",
+        "dhcp-lease",
     } or len(sys.argv) not in {5, 6}:
         raise SystemExit("Unsupported VyOS lab phase")
-    guest_probe = phase if phase in {"macsec", "nat44", "gre", "vxlan", "failover"} else None
+    guest_probe = (
+        phase if phase in {"macsec", "nat44", "gre", "vxlan", "failover", "dhcp-lease"} else None
+    )
     extra = phase == "extra"
     config_phase = (
         phase

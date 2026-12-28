@@ -6,7 +6,7 @@ System|Clock|Time zone, DST recurrence, UTC offset and local logging|V|V|C|V|V|V
 System|NTP|Server, peer, prefer, polling, version, source VRF and authentication|V|V|C|V|V|V|V|V
 System|PTP and SyncE|Boundary and transparent clocks, profiles, timestamping, DPLL lock|H|H|?|H|H|H|H|?
 System|Management VRF|Out-of-band address, IPv6, gateway, source selection and leakage|P|V|C|V|V|V|V|V
-System|Console and VTY|Line ranges, timeout, access-class, transport and terminal settings|V|V|C|V|V|V|?|P
+System|Console and VTY|Line ranges, timeout, access-class, transport and terminal settings|V|V|C|V|V|V|P|P
 System|Local users and RBAC|Privilege, groups, command roles, password references and SSH keys|V|V|C|V|V|V|P|V
 System|AAA method lists|Login, exec, commands, accounting, named/default and fallback|V|V|C|V|V|V|P|P
 System|RADIUS|Servers, groups, ports, retransmit, source, VRF and failover|V|V|C|V|V|V|V|V
@@ -54,13 +54,13 @@ Interfaces|QinQ and EVC|Inner/outer tags, service instance, match ranges, rewrit
 Interfaces|Port aggregation|Static bundle, min-links, fallback, member inheritance, hashing|T|P|C|T|V|V|V|V
 Interfaces|LACP|Active/passive, fast/slow, priority, max bundle, suspend and bypass|V|P|C|V|V|V|V|V
 Switching|VLAN database|Single, list, range, name, suspension and reserved IDs|V|P|C|V|P|V|V|V
-Switching|Access VLAN|Untagged PVID, voice, auxiliary, access fallback and default VLAN|V|P|C|V|?|V|V|V
+Switching|Access VLAN|Untagged PVID, voice, auxiliary, access fallback and default VLAN|V|P|C|V|P|V|V|V
 Switching|Trunk VLANs|Native, allowed all/none, add/remove/except, disjoint ranges and tagging|V|P|C|V|P|V|V|V
 Switching|SVI and IRB|Autostate, bridge virtual interface, VLAN interface, anycast and VRF|T|P|C|T|P|V|V|V
 Switching|VTP and DTP|Version, domain, pruning, server/client/transparent and negotiation|V|P|?|P|?|-|-|-
 Switching|Private VLAN|Isolated, community, promiscuous, associations and trunk mapping|X|P|?|P|?|P|?|P
 Switching|Bridging and FDB|Bridge groups, STP domains, aging, static MAC and unknown unicast|P|P|C|V|V|V|V|V
-Switching|STP|Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST|T|P|C|T|?|V|P|V
+Switching|STP|Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST|T|P|C|T|P|V|P|V
 Switching|STP edge protection|PortFast/edge, BPDU guard/filter, root/loop guard and recovery|V|P|C|V|P|V|P|P
 Switching|Storm control|Broadcast/multicast thresholds, pps/bps, traps and shutdown action|P|P|?|P|P|P|P|?
 Switching|CDP|Version, timers, holdtime, global and per-interface overrides|T|T|C|T|V|P|?|P
@@ -74,16 +74,16 @@ Switching|802.1X and MAB|Authenticator, bypass, multi-auth, guest VLAN, CoA and 
 Switching|DHCP snooping|Trust, rate limits, Option 82, bindings and persistence|T|P|?|P|P|P|P|?
 Switching|ARP inspection and IP source guard|Trust, ARP ACL, validation modes, static/dynamic bindings and logging|V|P|?|P|P|P|P|?
 Switching|IPv6 first-hop security|RA guard, DHCPv6 guard, ND inspection, source guard and device tracking|P|P|?|P|?|P|?|P
-IP|Global IPv4 routing|Enable, disable, omission, default VRF, route retention and hardware prerequisites|V|V|?|?|?|V|?|?
-IP|Global IPv6 unicast routing|Independent activation, route removal, resource template and router advertisements|V|V|C|?|?|V|?|?
+IP|Global IPv4 routing|Enable, disable, omission, default VRF, route retention and hardware prerequisites|V|V|?|?|?|V|?|P
+IP|Global IPv6 unicast routing|Independent activation, route removal, resource template and router advertisements|V|V|C|?|?|V|?|P
 IP|IPv4 addressing|Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission|V|V|C|V|V|V|V|V
 IP|IPv6 addressing|Link-local, global, /127, /128, EUI-64, SLAAC and DAD|V|V|C|V|V|V|V|V
 IP|Neighbor discovery|Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes|V|V|C|V|V|V|V|V
 IP|VRF and route leaking|RD, import/export RTs, address families, shared services, default VRF|V|V|C|V|V|V|V|V
-IP|DHCP server|Pools, exclusions, leases, relay classes, reservations, options and conflicts|T|T|C|X|P|P|?|V
+IP|DHCP server|Pools, exclusions, leases, relay classes, reservations, options and conflicts|T|T|C|X|P|P|P|V
 IP|DHCP relay|Multiple helpers, VRF select, giaddr, Option 82 and source address|V|V|C|V|V|V|V|V
 IP|DHCPv6|Stateful/stateless server, relay, prefix delegation, IAID and DUID|V|V|C|P|P|P|V|V
-IP|DNS proxy and forwarding|Listen addresses, conditional forwarding, cache and static mappings|V|V|C|?|?|?|?|V
+IP|DNS proxy and forwarding|Listen addresses, conditional forwarding, cache and static mappings|V|V|C|?|?|P|?|V
 IP|FHRP HSRP|v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking|T|T|C|T|V|?|?|-
 IP|FHRP VRRP|v2/v3, VRID, owner, sync group, authentication and preemption|P|V|C|V|V|V|P|V
 IP|FHRP GLBP|Weighting, forwarder preempt, load balancing, timers and tracking|P|P|?|P|?|?|-|-

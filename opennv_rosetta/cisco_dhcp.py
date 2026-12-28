@@ -5,6 +5,7 @@ from __future__ import annotations
 import ipaddress
 import re
 
+from .dhcp_intervals import has_overlap
 from .model import ConfigError
 from .native import Statement
 from .sdwan import is_service_vpn
@@ -52,11 +53,15 @@ def _add_subnet(index, pool):
     scope = pool.get("vrf", "default")
     if not isinstance(scope, str) or network.prefixlen > 30:
         raise ConfigError("Expected an IPv4 host subnet and a routing context")
-    existing = index.setdefault(scope, [])
-    if any(network.overlaps(other) for other in existing):
-        raise ConfigError("Overlapping DHCP pools in a routing context")
-    existing.append(network)
+    index.setdefault(scope, []).append(
+        (int(network.network_address), int(network.broadcast_address))
+    )
     return network
+
+
+def _check_subnet_overlaps(index):
+    if any(has_overlap(intervals) for intervals in index.values()):
+        raise ConfigError("Overlapping DHCP pools in a routing context")
 
 
 def _pool_lease(profile, value):
@@ -104,14 +109,18 @@ class Projection:
         self.profile = platform
         self.config = {"profile": platform}
         self._declared_pools = set()
+        self._pools_by_name = {}
+        self._xr_profiles_by_name = {}
+        self._xr_daps_by_key = {}
+        self._xr_daps_names = set()
 
     def _pool(self, name):
+        if name in self._pools_by_name:
+            return self._pools_by_name[name]
         rows = self.config.setdefault("pool", [])
-        for row in rows:
-            if row["name"] == name:
-                return row
         row = {"name": name}
         rows.append(row)
+        self._pools_by_name[name] = row
         return row
 
     def _assign(self, row, key, value):
@@ -223,9 +232,11 @@ class Projection:
             if parents == ("dhcp ipv4",) and (m := re.fullmatch(r"profile (\S+) server", line)):
                 name = _name(m[1])
                 rows = self.config.setdefault("server-profile", [])
-                if any(row["name"] == name for row in rows):
+                if name in self._xr_profiles_by_name:
                     raise ConfigError("Duplicate DHCP server profile")
-                rows.append({"name": name, "pool": []})
+                row = {"name": name, "pool": []}
+                rows.append(row)
+                self._xr_profiles_by_name[name] = row
                 return True
             if (
                 parents
@@ -259,9 +270,12 @@ class Projection:
             if not parents and (m := re.fullmatch(r"pool vrf (\S+) ipv4 (\S+)", line)):
                 rows = self.config.setdefault("daps-pool", [])
                 vrf, name = _name(m[1]), _name(m[2])
-                if any(row["name"] == name for row in rows):
+                if name in self._xr_daps_names:
                     raise ConfigError("Duplicate IOS XR DAPS pool")
-                rows.append({"name": name, "vrf": vrf})
+                row = {"name": name, "vrf": vrf}
+                rows.append(row)
+                self._xr_daps_by_key[name, vrf] = row
+                self._xr_daps_names.add(name)
                 return True
             if len(parents) == 1 and (m := re.fullmatch(r"pool vrf (\S+) ipv4 (\S+)", parents[0])):
                 pool = self._xr_daps(_name(m[2]), _name(m[1]))
@@ -288,15 +302,13 @@ class Projection:
         return False
 
     def _xr_profile(self, name):
-        for row in self.config.get("server-profile", []):
-            if row["name"] == name:
-                return row
+        if name in self._xr_profiles_by_name:
+            return self._xr_profiles_by_name[name]
         raise ConfigError("DHCP profile child has no declared parent")
 
     def _xr_daps(self, name, vrf):
-        for row in self.config.get("daps-pool", []):
-            if row["name"] == name and row["vrf"] == vrf:
-                return row
+        if (name, vrf) in self._xr_daps_by_key:
+            return self._xr_daps_by_key[name, vrf]
         raise ConfigError("IOS XR DAPS child has no declared parent")
 
     def data(self):
@@ -324,6 +336,7 @@ def validate(data):
         names = set()
         xr_networks = {}
         by_name = {}
+        pools_with_default_router = set()
         for pool in pools:
             if not isinstance(pool, dict):
                 raise ConfigError("Invalid IOS XR DAPS pool")
@@ -340,6 +353,7 @@ def validate(data):
             network = _add_subnet(xr_networks, pool)
             by_name[pool["name"]] = network
             if "default-router" in pool:
+                pools_with_default_router.add(pool["name"])
                 _routers(network, [pool["default-router"]])
             exclusions = pool.get("daps-exclusion", [])
             if not isinstance(exclusions, list):
@@ -391,10 +405,11 @@ def validate(data):
                     not match or int(match[1]) > 3650 or int(match[2]) > 59 or int(match[3]) > 59
                 ):
                     raise ConfigError("Invalid IOS XR DHCP lease")
-            if "default-router" in profile and any(
-                "default-router" in pool for pool in pools if pool["name"] in profile["pool"]
+            if "default-router" in profile and pools_with_default_router.intersection(
+                profile["pool"]
             ):
                 raise ConfigError("Default-router is configured at both DAPS and profile scope")
+        _check_subnet_overlaps(xr_networks)
         return
     pools = data.get("pool", [])
     global_excluded = data.get("excluded-address", [])
@@ -445,6 +460,7 @@ def validate(data):
             raise ConfigError("Managed DHCP supports redundancy groups 1 and 2")
         if "lease" in pool:
             _pool_lease(p, pool["lease"])
+    _check_subnet_overlaps(networks)
     excluded = global_excluded
     if not isinstance(excluded, list) or (excluded and p == "iosxe_sdwan"):
         raise ConfigError("Invalid or unsupported DHCP exclusions")

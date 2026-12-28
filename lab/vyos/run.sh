@@ -2,6 +2,7 @@
 set -eu
 
 rosetta_root=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
+launcher_python=python3
 cache_dir="$HOME/Library/Caches/opennv-rosetta"
 capture_dir="$rosetta_root/fixtures/captures/vyos"
 case "${1:-basic}" in
@@ -49,8 +50,15 @@ case "${1:-basic}" in
         umask 077 ;;
     dhcp-rpki)
         export PYTHONPATH="$rosetta_root"
+        launcher_python="$rosetta_root/.venv/bin/python"
         "$rosetta_root/.venv/bin/python" "$rosetta_root/lab/vyos/dhcp-rpki/validate.py" "$rosetta_root/lab/vyos/dhcp-rpki/candidate.set"
         capture_dir="$rosetta_root/.lab-cache/vyos-dhcp-rpki/$(date -u +%Y%m%dT%H%M%SZ)-$$"
+        umask 077 ;;
+    dhcp-lease)
+        export PYTHONPATH="$rosetta_root"
+        launcher_python="$rosetta_root/.venv/bin/python"
+        "$rosetta_root/.venv/bin/python" "$rosetta_root/lab/vyos/validate-extra.py" "$rosetta_root/lab/vyos/dhcp-lease/candidate.set"
+        capture_dir="$rosetta_root/.lab-cache/vyos-dhcp-lease/$(date -u +%Y%m%dT%H%M%SZ)-$$"
         umask 077 ;;
     macsec)
         capture_dir="$rosetta_root/.lab-cache/vyos-macsec/$(date -u +%Y%m%dT%H%M%SZ)-$$"
@@ -68,7 +76,7 @@ case "${1:-basic}" in
         capture_dir="$rosetta_root/.lab-cache/vyos-gre/$(date -u +%Y%m%dT%H%M%SZ)-$$"
         umask 077 ;;
     basic) ;;
-    *) echo "Usage: run.sh [basic|extra|policy|ospfv3|bgpcontrols|igp|multicast|discovery|wan|links|bond|failover|nat44|macsec|gre|vxlan|access|pbr|fabric|dhcp-rpki]" >&2; exit 1 ;;
+    *) echo "Usage: run.sh [basic|extra|policy|ospfv3|bgpcontrols|igp|multicast|discovery|wan|links|bond|failover|nat44|macsec|gre|vxlan|access|pbr|fabric|dhcp-rpki|dhcp-lease]" >&2; exit 1 ;;
 esac
 image_name=opennv-rosetta-vyos-lab:local
 container_name=opennv-rosetta-lab
@@ -92,4 +100,4 @@ if [ ! -s "$cache_dir/$iso_name.minisig" ]; then
 fi
 
 docker build --tag "$image_name" "$(dirname -- "$0")"
-python3 "$(dirname -- "$0")/run-container.py" "$cache_dir" "$capture_dir" "$image_name" "$container_name" "${1:-basic}"
+"$launcher_python" "$(dirname -- "$0")/run-container.py" "$cache_dir" "$capture_dir" "$image_name" "$container_name" "${1:-basic}"

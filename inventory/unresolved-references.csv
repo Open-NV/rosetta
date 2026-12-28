@@ -434,6 +434,7 @@ vyos,typed,dhcp-relay-profile,dhcp-relay-listen-interface,1
 vyos,typed,dhcp-relay-profile,dhcp-relay-upstream-interface,1
 vyos,typed,redistribute-igp-connected,ospfv2-process-route-map,1
 vyos,typed,redistribute-igp-static,ospfv2-process-route-map,1
+vyos,typed,dhcpserver-options,dhcp-serving-interface,1
 vyos,typed,pbr-ipv4-1,pbr-interface,1
 vyos,typed,pbr-ipv4-200,pbr-interface,1
 vyos,typed,pbr-ipv4-main,pbr-interface,1
@@ -454,6 +455,12 @@ vyos,research,vyos-anycast-gateway-pseudo-ethernet,bridge-member-interface,1
 vyos,research,vyos-bridge-igmp-snooping,snooping-bridge-interface,1
 vyos,research,vyos-bridge-vlan-aware,bridge-member-interface,1
 vyos,research,vyos-bridge-vlan-tagged,bridge-member-interface,1
+vyos,research,vyos-dhcp-server,dhcp-serving-interface,1
+vyos,research,vyos-dhcp-server-small-scope,dhcp-serving-interface,1
+vyos,research,vyos-dhcp4-authoritative-separate-network,dhcp-serving-interface,1
+vyos,research,vyos-dhcp4-lease-dns-domain-options,dhcp-serving-interface,1
+vyos,research,vyos-dhcp4-static-mapping,dhcp-serving-interface,1
+vyos,research,vyos-dhcp4-two-ranges-and-exclusion,dhcp-serving-interface,1
 vyos,research,vyos-explicit-deny-sequence,route-map-prefix-list,1
 vyos,research,vyos-igmp-proxy-upstream-downstream,multicast-interface,1
 vyos,research,vyos-igmp-proxy-upstream-downstream,multicast-interface,2

@@ -4,15 +4,15 @@
 
 Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
 
-Of 208 feature families, **141** have primary examples, **92** have strict offline cases and **51** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **141** have primary examples, **92** have strict offline cases and **53** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | V | 99 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 38 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| P | 40 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 5 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | N | 3 | The cited platform source expressly limits support. Check the exact vendor distribution and release. |
-| ? | 18 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 16 | Unresolved applicability or lab path. Do not assume support. |
 | - | 45 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -105,7 +105,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SVI and IRB | V | — | [Path](../schema/search.md#match-vyos-svi-and-irb) | [Vector 6](../../fixtures/typed/vyos.json#L2737) · [Strict 1](../../fixtures/research/vyos.json#L773) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | - | — | — | — | Version, domain, pruning, server/client/transparent and negotiation |
 | Private VLAN | P | [caveat 430](#source-430) · [local-readback 446](#source-446) | — | [Strict 2](../../fixtures/research/vyos.json#L1396) | Isolated, community, promiscuous, associations and trunk mapping |
-| Bridging and FDB | V | [local-readback 529](#source-529) | — | [Vector 2](../../fixtures/typed/vyos.json#L2683) · [Strict 3](../../fixtures/research/vyos.json#L24) | Bridge groups, STP domains, aging, static MAC and unknown unicast |
+| Bridging and FDB | V | [local-readback 529](#source-529) · [local-readback 582](#source-582) | — | [Vector 2](../../fixtures/typed/vyos.json#L2683) · [Strict 3](../../fixtures/research/vyos.json#L24) | Bridge groups, STP domains, aging, static MAC and unknown unicast |
 | STP | V | — | [Path](../schema/search.md#match-vyos-stp) | [Vector 12](../../fixtures/typed/vyos.json#L2365) · [Strict 2](../../fixtures/research/vyos.json#L1018) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | P | — | [Path](../schema/search.md#match-vyos-stp-edge-protection) | [Vector 2](../../fixtures/typed/vyos.json#L2629) · [Strict 1](../../fixtures/research/vyos.json#L759) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | ? | — | — | — | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
@@ -125,13 +125,13 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Global IPv4 routing | ? | — | — | [Inspect 1](../../fixtures/research/vyos.json#L941) | Enable, disable, omission, default VRF, route retention and hardware prerequisites |
-| Global IPv6 unicast routing | ? | — | — | [Inspect 1](../../fixtures/research/vyos.json#L948) | Independent activation, route removal, resource template and router advertisements |
+| Global IPv4 routing | P | [documented 580](#source-580) | — | [Inspect 1](../../fixtures/research/vyos.json#L941) | Enable, disable, omission, default VRF, route retention and hardware prerequisites |
+| Global IPv6 unicast routing | P | [documented 581](#source-581) | — | [Inspect 1](../../fixtures/research/vyos.json#L948) | Independent activation, route removal, resource template and router advertisements |
 | IPv4 addressing | V | [local-readback 22](#source-22) · [local-readback 208](#source-208) · [local-readback 375](#source-375) · [local-readback 379](#source-379) · [local-readback 385](#source-385) · [local-readback 484](#source-484) · [local-readback 501](#source-501) · [local-readback 506](#source-506) · [local-readback 534](#source-534) | — | [Vector 3](../../fixtures/typed/vyos.json#L1299) · [Strict 1](../../fixtures/research/vyos.json#L3) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | V | [local-readback 22](#source-22) · [local-readback 208](#source-208) · [local-readback 314](#source-314) · [local-readback 379](#source-379) · [local-readback 484](#source-484) · [local-readback 534](#source-534) | — | [Vector 2](../../fixtures/typed/vyos.json#L1362) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | — | [Path](../schema/search.md#match-vyos-neighbor-discovery) | [Inspect 1](../../fixtures/research/vyos.json#L920) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
 | VRF and route leaking | V | [documented 220](#source-220) | [Path](../schema/search.md#match-vyos-vrf-and-route-leaking) | [Vector 2](../../fixtures/typed/vyos.json#L1404) · [Strict 1](../../fixtures/research/vyos.json#L31) | RD, import/export RTs, address families, shared services, default VRF |
-| DHCP server | V | — | [Path](../schema/search.md#match-vyos-dhcp-server) | [Vector 1](../../fixtures/typed/vyos.json#L2005) · [Strict 6](../../fixtures/research/vyos.json#L80) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
+| DHCP server | V | [local-readback 574](#source-574) · [local-readback 582](#source-582) · [local-control-plane 583](#source-583) | [Path](../schema/search.md#match-vyos-dhcp-server) | [Vector 1](../../fixtures/typed/vyos.json#L2005) · [Strict 6](../../fixtures/research/vyos.json#L80) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | — | [Path](../schema/search.md#match-vyos-dhcp-relay) | [Vector 1](../../fixtures/typed/vyos.json#L1795) · [Inspect 1](../../fixtures/research/vyos.json#L143) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | V | — | [Path](../schema/search.md#match-vyos-dhcpv6) | [Strict 3](../../fixtures/research/vyos.json#L150) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
 | DNS proxy and forwarding | V | — | [Path](../schema/search.md#match-vyos-dns-proxy-and-forwarding) | [Inspect 2](../../fixtures/research/vyos.json#L157) | Listen addresses, conditional forwarding, cache and static mappings |
@@ -183,7 +183,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Origination | V | [local-readback 208](#source-208) · [local-readback 369](#source-369) | — | [Vector 2](../../fixtures/typed/vyos.json#L1749) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | — | [Path](../schema/search.md#match-vyos-path-selection) | [Strict 2](../../fixtures/research/vyos.json#L430) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
 | Route reflection | V | [local-readback 369](#source-369) | [Path](../schema/search.md#match-vyos-route-reflection) | [Strict 3](../../fixtures/research/vyos.json#L437) | Client, cluster ID, advertise additional paths, route server and next hop |
-| RPKI | V | — | [Path](../schema/search.md#match-vyos-rpki) | [Vector 1](../../fixtures/typed/vyos.json#L1985) · [Strict 3](../../fixtures/research/vyos.json#L444) | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
+| RPKI | V | [local-readback 574](#source-574) · [local-readback 582](#source-582) | [Path](../schema/search.md#match-vyos-rpki) | [Vector 1](../../fixtures/typed/vyos.json#L1985) · [Strict 3](../../fixtures/research/vyos.json#L444) | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | V | — | [Path](../schema/search.md#match-vyos-bgp-monitoring) | [Strict 6](../../fixtures/research/vyos.json#L451) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
 | FlowSpec | P | [documented 219](#source-219) | — | [Inspect 1](../../fixtures/research/vyos.json#L1067) | Match components, address families, validation, actions and TCAM distribution |
 | Link state | P | [documented 219](#source-219) | — | [Inspect 1](../../fixtures/research/vyos.json#L1074) | BGP-LS, topology export, traffic engineering attributes and policy |
@@ -614,3 +614,33 @@ All six committed statements matched including VNI, source, unicast remote, expl
 **local-software-forwarding** · [VyOS rolling 2026.12.24-0014 VXLAN trial 1](../../fixtures/captures/vyos/vxlan/trial-1.json)
 
 Three inner echo requests each way received replies. VyOS transmitted seven packets and received twelve, matching the opposite endpoint counters. The Linux peer shares the guest kernel. No hardware or EVPN control-plane test.
+
+### Source 574
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 DHCP and RPKI trial 1](../../fixtures/captures/vyos/dhcp-rpki/provenance.json)
+
+The guest committed 14 statements and returned the interface, DHCP scope, options and both RPKI caches with preferences and polling interval. No lease or cache exchange in this trial.
+
+### Source 580
+
+**documented** · [VyOS rolling IPv4](https://docs.vyos.io/en/rolling/configuration/system/ip.html)
+
+The documented global forwarding disable is a disruptive offline case. Verify IPv4 state, loss of forwarding, restoration and IPv6 independence in an isolated guest.
+
+### Source 581
+
+**documented** · [VyOS rolling IPv6](https://docs.vyos.io/en/rolling/configuration/system/ipv6.html)
+
+The documented global forwarding disable is a disruptive offline case. Check both families and restoration on an isolated guest. Router advertisement behavior is separate.
+
+### Source 582
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 DHCP client trial 1](../../fixtures/captures/vyos/dhcp-lease/trial-1/running-readback.set)
+
+The guest returned all 15 bridge, scope, option and cache statements. Only bridge membership and address were checked at runtime. No FDB, STP, cache or origin validation claim.
+
+### Source 583
+
+**local-control-plane** · [VyOS rolling 2026.12.24-0014 DHCP client trial 1](../../fixtures/captures/vyos/dhcp-lease/trial-1/trial.json)
+
+An isolated client received a matching OFFER and ACK with an in-pool address, mask, gateway, DNS address and 3600 second lease. The probe installed and checked the address and default route. No DNS lookup, renewal, persistence or packet forwarding check.

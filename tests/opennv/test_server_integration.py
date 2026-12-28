@@ -320,3 +320,29 @@ def test_nxos_origin_validation_map_cannot_select_static_redistribution(process)
     parse("nxos", raw)
     with pytest.raises(ConfigError, match="inbound NX-OS unicast"):
         parse("nxos", ORIGIN_MAP + raw)
+
+
+@pytest.mark.parametrize(
+    "line, expected",
+    [
+        ("", "dhcp-serving-interface"),
+        ("set interfaces ethernet eth0 address 192.0.2.1/25", "dhcp-serving-interface"),
+        ("set interfaces ethernet eth0 address 192.0.2.1/24", None),
+        ("set interfaces ethernet eth0 address 192.0.2.150/24", "dhcp-interface-address-conflict"),
+        ("set interfaces ethernet eth0 address 192.0.2.100/24", "dhcp-interface-address-conflict"),
+        (
+            "set interfaces bridge br192 address 192.0.2.1/24\nset interfaces bridge br192 member interface eth0",
+            None,
+        ),
+        ("set interfaces ethernet eth0 address 2001:db8::1/64", "dhcp-serving-interface"),
+    ],
+)
+def test_vyos_scope_checks_usable_local_binding_and_pool_conflict(line, expected):
+    candidate = (Path(__file__).parents[2] / "lab/vyos/dhcp-rpki/candidate.set").read_text()
+    native = line + "\n" + candidate.split("\n", 1)[1]
+    codes = {r.code for r in check_references(parse("vyos", native)) if r.code.startswith("dhcp-")}
+    assert codes == ({expected} if expected else set())
+    if expected == "dhcp-interface-address-conflict":
+        address = line.split()[-1].split("/")[0]
+        native += f"set service dhcp-server shared-network-name LAB-DHCP subnet 192.0.2.0/24 exclude {address}\n"
+        assert not check_references(parse("vyos", native))

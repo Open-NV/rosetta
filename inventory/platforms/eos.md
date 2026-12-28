@@ -9,9 +9,9 @@ Of 208 feature families, **152** have primary examples, **101** have strict offl
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | V | 91 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 48 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| P | 49 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 15 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
-| ? | 16 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 15 | Unresolved applicability or lab path. Do not assume support. |
 | - | 38 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -133,7 +133,7 @@ Example links open the first case in each group. Vector includes independent exp
 | DHCP server | P | [local-readback 573](#source-573) | — | [Vector 1](../../fixtures/typed/eos.json#L3014) · [Strict 6](../../fixtures/research/eos.json#L780) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) | [Path](../schema/search.md#match-eos-dhcp-relay) | [Vector 1](../../fixtures/typed/eos.json#L2492) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | P | [local-readback 391](#source-391) | [Path](../schema/search.md#match-eos-dhcpv6) | [Strict 2](../../fixtures/research/eos.json#L1249) · [Inspect 1](../../fixtures/research/eos.json#L787) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
-| DNS proxy and forwarding | ? | — | — | [Inspect 1](../../fixtures/research/eos.json#L1039) | Listen addresses, conditional forwarding, cache and static mappings |
+| DNS proxy and forwarding | P | [documented 579](#source-579) | — | [Inspect 1](../../fixtures/research/eos.json#L1039) | Listen addresses, conditional forwarding, cache and static mappings |
 | FHRP HSRP | ? | — | — | — | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
 | FHRP VRRP | V | [documented 101](#source-101) · [local-mismatch 213](#source-213) · [local-readback 214](#source-214) · [local-readback 302](#source-302) | [Path](../schema/search.md#match-eos-fhrp-vrrp) | [Vector 2](../../fixtures/typed/eos.json#L1134) · [Strict 2](../../fixtures/research/eos.json#L360) · [Inspect 1](../../fixtures/research/eos.json#L115) | v2/v3, VRID, owner, sync group, authentication and preemption |
 | FHRP GLBP | ? | — | — | — | Weighting, forwarder preempt, load balancing, timers and tracking |
@@ -853,3 +853,9 @@ Six matching cases including combined VLANs, colon-form virtual MAC, two VNI map
 **local-readback** · [cEOSarm-lab 4.35.8M DHCP and RPKI trial 1](../../fixtures/captures/eos/servers/trial-1.json)
 
 Four scoped readbacks matched. The guest returned DHCP defaults, both subnet ranges, gateway and DNS overrides and a named BGP cache host. No lease, cache connectivity or route-validation behavior tested.
+
+### Source 579
+
+**documented** · [EOS DNS proxy control](https://www.arista.com/en/support/advisories-notices/security-advisory/12135-security-advisory-61)
+
+Arista documents the domain proxy control. The offline example disables it. Recheck exact image support, resolver behavior and permitted clients in isolation.

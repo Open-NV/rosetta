@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass
+from ipaddress import IPv4Address, IPv4Interface
 from typing import Any
 
 from .model import ROOT, ConfigError
@@ -456,6 +457,37 @@ def check_references(
     for index, row in enumerate(routing.get("vrf-static-route", []), start=1):
         ref("static-route-vrf", index, row["vrf"] in vrfs)
 
+    pools = device.get("dhcp-scopes", {})
+    if pools.get("profile") == "vyos":
+        local = {}
+        for link in interfaces:
+            cfg = link["config"]
+            if (
+                cfg.get("enabled") is False
+                or cfg.get("vrf")
+                or link["name"].startswith(("lo", "dum"))
+            ):
+                continue
+            for address in cfg.get("address", []):
+                if ":" not in address:
+                    owner = IPv4Interface(address)
+                    local.setdefault(str(owner.network), set()).add(owner.ip)
+        subnets = (subnet for group in pools["shared-network"] for subnet in group["subnet"])
+        for index, subnet in enumerate(subnets, 1):
+            addresses = local.get(subnet["prefix"], set())
+            ref("dhcp-serving-interface", index, bool(addresses))
+            reserved = {IPv4Address(host["address"]) for host in subnet.get("host", [])}
+            excluded = {IPv4Address(ip) for ip in subnet.get("exclude", [])}
+            conflict = any(
+                IPv4Address(pool["start"]) <= address <= IPv4Address(pool["stop"])
+                for pool in subnet.get("range", [])
+                for address in addresses - excluded
+            )
+            ref(
+                "dhcp-interface-address-conflict",
+                index,
+                not conflict and addresses.isdisjoint(reserved),
+            )
     server_data = device.get("sonic-dhcp", {})
     servers = {row["name"] for row in server_data.get("vlan-server", [])}
     options = {row["name"] for row in server_data.get("custom-option", [])}

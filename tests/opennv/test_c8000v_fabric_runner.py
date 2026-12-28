@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from lab.c8000v.replay_fabric import BASELINE, verify, verify_checkpoint
+from lab.c8000v.replay_fabric import BASELINE, verify, verify_base, verify_checkpoint
 from opennv_rosetta import ConfigError
 
 RUNNER = Path(__file__).parents[2] / "lab/c8000v/run-c8000v.exp"
@@ -77,6 +77,8 @@ if scenario == "reordered_interfaces":
     loop = baseline.index("interface Loopback103")
     router = baseline.index("router bgp 64512")
     baseline = [baseline[0], *baseline[loop:router], *baseline[gi:loop], *baseline[router:]]
+if scenario == "base_missing_neighbor":
+    baseline.remove(" neighbor 192.0.2.1 update-source GigabitEthernet1")
 
 nve = []
 if scenario != "nve_interface_rejected":
@@ -100,7 +102,11 @@ def prompt_for(command, current):
         hostname_seen = True
         state = "ROSETTA-C8000V(config)#"
     elif command == "router bgp 64512": state = "ROSETTA-C8000V(config-router)#"
-    elif command == "address-family l2vpn evpn": state = "ROSETTA-C8000V(config-router-af)#"
+    elif command == "address-family l2vpn evpn":
+        if scenario == "evpn_rejected": print("% Invalid input detected")
+        elif scenario == "evpn_error": print("% Error: synthetic unsupported feature")
+        elif scenario == "evpn_return_router": state = "ROSETTA-C8000V(config-router)#"
+        else: state = "ROSETTA-C8000V(config-router-af)#"
     elif command == "exit-address-family": state = "ROSETTA-C8000V(config-router)#"
     elif command.startswith("interface "): state = "ROSETTA-C8000V(config-if)#"
     elif command == "exit": state = "ROSETTA-C8000V(config)#"
@@ -115,10 +121,12 @@ while True:
     if command == "show running-config":
         show_count += 1
         output_lines = list(baseline)
-        final_nve = nve if nve and show_count > 1 else []
-        if scenario == "unexpected_final_nve" and show_count > 1:
+        if show_count == 1:
+            output_lines = output_lines[: output_lines.index(" address-family l2vpn evpn")]
+        final_nve = nve if nve and show_count > 2 else []
+        if scenario == "unexpected_final_nve" and show_count > 2:
             final_nve = ["interface nve1", " source-interface Loopback103"]
-        if scenario == "nve_before_checkpoint" and show_count == 1:
+        if scenario == "nve_before_checkpoint" and show_count == 2:
             final_nve = ["interface nve1", " source-interface Loopback103"]
         if final_nve and scenario == "nve_before_bgp":
             router_index = output_lines.index("router bgp 64512")
@@ -193,6 +201,9 @@ def test_fabric_bgp_checkpoint_precedes_nve_and_replay_is_strict(
     assert result.returncode == 0, result.stderr
     assert capture.exists()
     body = capture.read_bytes()
+    base_capture = capture.parent / "c8000v-fabric-base.txt"
+    assert base_capture.exists()
+    assert verify_base(base_capture.read_bytes())
     projection = verify(body)
     assert all(line in projection.splitlines() for line in BASELINE)
     assert "BGP checkpoint matched before optional NVE probes:" in body.decode("ascii")
@@ -237,6 +248,32 @@ def test_fabric_readback_rejects_unexpected_or_incomplete_target_config(tmp_path
         assert not capture.exists()
 
 
+@pytest.mark.parametrize(
+    ("scenario", "category"),
+    [
+        ("evpn_return_router", "EVPN address family not entered"),
+        ("evpn_rejected", "EVPN address-family command explicitly rejected"),
+        ("evpn_error", "IOS XE reported an explicit EVPN address-family error"),
+    ],
+)
+def test_unavailable_evpn_preserves_verified_base_and_skips_nve(tmp_path, scenario, category):
+    result, capture = run_console(tmp_path, scenario)
+    assert result.returncode != 0
+    assert category in result.stderr
+    assert "optional NVE" not in result.stderr
+    base_capture = capture.parent / "c8000v-fabric-base.txt"
+    assert verify_base(base_capture.read_bytes())
+    assert not capture.exists()
+
+
+def test_base_readback_rejects_incomplete_global_baseline(tmp_path):
+    result, capture = run_console(tmp_path, "base_missing_neighbor")
+    assert result.returncode != 0
+    assert "incomplete-bgp-global-baseline" in result.stderr
+    assert not (capture.parent / "c8000v-fabric-base.txt").exists()
+    assert not capture.exists()
+
+
 def test_replay_rejects_changed_checkpoint_probe_status_or_private_data(tmp_path):
     result, capture = run_console(tmp_path, "success")
     assert result.returncode == 0, result.stderr
@@ -248,3 +285,35 @@ def test_replay_rejects_changed_checkpoint_probe_status_or_private_data(tmp_path
     ):
         with pytest.raises(ConfigError):
             verify(changed)
+
+
+def test_base_replay_rejects_mutation_and_extra_sections(tmp_path):
+    result, _ = run_console(tmp_path, "evpn_return_router")
+    assert result.returncode != 0
+    base = (tmp_path / "c8000v-fabric-base.txt").read_bytes()
+    assert verify_base(base)
+    for changed in (
+        base.replace(b"192.0.2.0 255.255.255.254", b"192.0.2.2 255.255.255.254"),
+        base + b"username PRIVATE-CANARY secret 9\n",
+        base + b"interface nve1\n source-interface Loopback103\n",
+        base.replace(
+            b" neighbor 192.0.2.1 update-source GigabitEthernet1\n",
+            b" neighbor 192.0.2.1 update-source GigabitEthernet1\n neighbor 192.0.2.9 remote-as 64599\n",
+        ),
+    ):
+        with pytest.raises(ConfigError):
+            verify_base(changed)
+
+
+def test_old_command_order_is_accepted_only_in_explicit_replay_mode(tmp_path):
+    result, capture = run_console(tmp_path, "success")
+    assert result.returncode == 0
+    current = capture.read_bytes()
+    checkpoint = b"exit\nend\nterminal length 0\nconfigure terminal\nrouter bgp 64512\naddress-family l2vpn evpn"
+    assert current.count(checkpoint) == 1
+    previous = current.replace(checkpoint, b"address-family l2vpn evpn")
+    assert verify(previous, prior_runner=True) == verify(current)
+    with pytest.raises(ConfigError):
+        verify(previous)
+    with pytest.raises(ConfigError):
+        verify(current, prior_runner=True)

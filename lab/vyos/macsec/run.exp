@@ -3,7 +3,7 @@
 log_user 0
 set timeout 720
 lassign $argv iso work disk size sha phase
-if {$phase ni {{} macsec nat44 gre failover vxlan}} { exit 2 }
+if {$phase ni {{} macsec nat44 gre failover vxlan dhcp-lease}} { exit 2 }
 if {![regexp {^[1-9][0-9]{1,5}$} $size] || ![regexp {^[a-f0-9]{64}$} $sha]} {
     exit 2
 }
@@ -17,7 +17,7 @@ set qemu [list qemu-system-x86_64 -machine pc,accel=tcg -cpu qemu64 -smp 1 -m 20
     -display none -serial stdio -monitor none -no-reboot]
 # MACsec, GRE and VXLAN endpoints use one isolated link. NAT and bond probes
 # pair 0 with 2 and 1 with 3 on separate guest-only hubs. No user networking, bridge, tap or host uplink.
-set count [expr {$phase in {nat44 failover} ? 4 : 2}]
+set count [expr {$phase in {nat44 failover} ? 4 : ($phase eq "dhcp-lease" ? 1 : 2)}]
 for {set index 0} {$index < $count} {incr index} {
     set hub [expr {$phase in {nat44 failover} ? $index % 2 : 0}]
     set mac "52:54:00:12:34:[expr {56 + $index}]"
@@ -176,6 +176,25 @@ if {$phase eq "nat44"} {
         -re {(^|\n)ROSETTA_EXIT\r*\n} { exit 1 }
         timeout { exit 124 }
         eof { exit 1 }
+    }
+}
+if {$phase eq "dhcp-lease"} {
+    expect {
+        -re {(^|\n)ROSETTA_DHCP_READBACK ([0-9,]{1,89})\r*\n} {
+            puts $out "readback $expect_out(2,string)"
+            exp_continue -continue_timer
+        }
+        -re {(^|\n)(ROSETTA_DHCP status=PASS offer=1 ack=1 address_in_pool=1 subnet_mask=1 router_option=1 dns_option=1 lease_option=3600 client_address=1 client_default_route=1 cleanup=1)\r*\n} {
+            puts $out $expect_out(2,string)
+            exit 0
+        }
+        -re {(^|\n)ROSETTA_DHCP status=FAIL reason=(preflight|preflight_interfaces|preflight_routes|preflight_namespace|configure|commit|readback|bridge_validation|namespace|peer_setup|broadcast_send|discover_timeout|offer_invalid|request_timeout|ack_invalid|client_address|client_route|client_readback|cleanup|internal)\r*\n} {
+            puts $out "fail $expect_out(2,string)"
+            exit 1
+        }
+        -re {(^|\n)ROSETTA_EXIT\r*\n} { puts $out "fail internal"; exit 1 }
+        timeout { puts $out "fail internal"; exit 124 }
+        eof { puts $out "fail internal"; exit 1 }
     }
 }
 expect {

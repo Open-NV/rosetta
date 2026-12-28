@@ -5,6 +5,7 @@ from __future__ import annotations
 import ipaddress
 import re
 
+from .dhcp_intervals import contains, has_overlap, interval_index
 from .model import ConfigError
 
 PROFILES = {"eos", "vyos"}
@@ -133,11 +134,13 @@ def _check_subnet(row, profile):
         low, high = _range(item["start"], item["stop"]).values()
         if not usable(low) or not usable(high):
             _fail()
-    numeric_ranges = sorted(
+    numeric_ranges = [
         (int(ipaddress.IPv4Address(item["start"])), int(ipaddress.IPv4Address(item["stop"])))
         for item in ranges
-    )
-    if any(left[1] >= right[0] for left, right in zip(numeric_ranges, numeric_ranges[1:])):
+    ]
+    range_index = interval_index(numeric_ranges)
+    starts, ends = range_index
+    if any(left_end >= right_start for left_end, right_start in zip(ends, starts[1:])):
         _fail()
     if profile == "eos" and ("range" not in row or len(ranges) != 1):
         _fail()
@@ -158,9 +161,7 @@ def _check_subnet(row, profile):
 
     def in_pool(value):
         address = int(ipaddress.IPv4Address(value))
-        return any(low <= address <= high for low, high in numeric_ranges) and value not in row.get(
-            "exclude", []
-        )
+        return contains(range_index, address) and value not in row.get("exclude", [])
 
     if "default-gateway" in row and (
         not usable(row["default-gateway"]) or in_pool(row["default-gateway"])
@@ -212,12 +213,7 @@ def _check_subnet(row, profile):
             if host["name"] in host_names or host["mac"].lower() in macs or host["address"] in ips:
                 _fail()
             host_address = int(ipaddress.IPv4Address(host["address"]))
-            if any(
-                int(ipaddress.IPv4Address(item["start"]))
-                <= host_address
-                <= int(ipaddress.IPv4Address(item["stop"]))
-                for item in ranges
-            ):
+            if contains(range_index, host_address):
                 _fail()
             host_names.add(host["name"])
             macs.add(host["mac"].lower())
@@ -264,10 +260,12 @@ def validate(data: dict) -> None:
             if subnet["prefix"] in prefixes:
                 _fail()
             prefixes.add(subnet["prefix"])
-        networks = [ipaddress.IPv4Network(subnet["prefix"]) for subnet in subnets]
-        if any(
-            left.overlaps(right) for i, left in enumerate(networks) for right in networks[i + 1 :]
-        ):
+        networks = [
+            (int(net.network_address), int(net.broadcast_address))
+            for subnet in subnets
+            for net in (ipaddress.IPv4Network(subnet["prefix"]),)
+        ]
+        if has_overlap(networks):
             _fail()
     else:
         if "global" in data or "subnet" in data:
@@ -301,13 +299,12 @@ def validate(data: dict) -> None:
                 if len(range_ids) != len(set(range_ids)):
                     _fail()
         networks = [
-            ipaddress.IPv4Network(subnet["prefix"])
-            for network in data["shared-network"]
-            for subnet in network["subnet"]
+            (int(net.network_address), int(net.broadcast_address))
+            for shared_network in data["shared-network"]
+            for subnet in shared_network["subnet"]
+            for net in (ipaddress.IPv4Network(subnet["prefix"]),)
         ]
-        if any(
-            left.overlaps(right) for i, left in enumerate(networks) for right in networks[i + 1 :]
-        ):
+        if has_overlap(networks):
             _fail()
 
 
@@ -321,34 +318,39 @@ class Projection:
         self.config = {"profile": platform}
         self._server_seen = False
         self._subnet_headers = set()
+        self._eos_subnets = {}
+        self._vyos_networks = {}
+        self._vyos_subnets = {}
 
     def _eos_subnet(self, prefix):
         prefix = _network(prefix)
+        if prefix in self._eos_subnets:
+            return self._eos_subnets[prefix]
         rows = self.config.setdefault("subnet", [])
-        for row in rows:
-            if row["prefix"] == prefix:
-                return row
         row = {"prefix": prefix}
         rows.append(row)
+        self._eos_subnets[prefix] = row
         return row
 
     def _vyos_network(self, name):
         rows = self.config.setdefault("shared-network", [])
-        for row in rows:
-            if row["name"] == name:
-                return row
+        if name in self._vyos_networks:
+            return self._vyos_networks[name]
         row = {"name": name, "subnet": []}
         rows.append(row)
+        self._vyos_networks[name] = row
         return row
 
     def _vyos_subnet(self, network, prefix):
         prefix = _network(prefix)
+        network_name = network["name"]
+        by_prefix = self._vyos_subnets.setdefault(network_name, {})
+        if prefix in by_prefix:
+            return by_prefix[prefix]
         rows = network["subnet"]
-        for row in rows:
-            if row["prefix"] == prefix:
-                return row
         row = {"prefix": prefix, "range": []}
         rows.append(row)
+        by_prefix[prefix] = row
         return row
 
     @staticmethod

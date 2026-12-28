@@ -310,3 +310,38 @@ def test_factory_defaults_are_compared_in_memory_and_never_exported(tmp_path, mu
         assert all("private-default" not in path.read_text() for path in capture.iterdir())
     else:
         assert result.returncode != 0 and not capture.exists()
+
+
+def test_guest_readback_preserves_each_command_and_iso_identity():
+    import shlex
+
+    from opennv_rosetta import check_device, parse, translate
+
+    folder = ROOT / "fixtures/captures/vyos/dhcp-rpki"
+    settings = json.loads((folder / "provenance.json").read_text())
+    readback = (folder / "running-readback.set").read_text()
+    assert settings["minisign_verified"] and settings["commit_readback_confirmed"]
+    assert (
+        settings["iso_sha256"] == "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7"
+    )
+    assert settings["guest_version"] == "VyOS 2026.12.24-0014-rolling"
+    assert settings["readback_statement_count"] == len(require_valid(readback).commands) == 14
+    assert (folder / "candidate.set").read_text() == source()
+    assert [shlex.split(line) for line in source().splitlines()] == [
+        shlex.split(line) for line in readback.splitlines()
+    ]
+    model = parse("vyos", readback)
+    assert model == parse("vyos", source()) == parse("vyos", translate("vyos", model))
+    assert not settings["dhcp_lease_or_client_behavior_asserted"]
+    assert not settings["rpki_cache_connectivity_or_validation_asserted"]
+    result = check_device("vyos", source(), readback=readback)
+    assert result.comparison in {"equivalent-model", "identical"}
+    assert not result.passed_offline_checks
+
+
+def test_launcher_passes_project_interpreter_through_to_sanitizer():
+    launcher = (LAB / "run.sh").read_text()
+    selected = launcher.split("    dhcp-rpki)", 1)[1].split(";;", 1)[0]
+    assert 'launcher_python="$rosetta_root/.venv/bin/python"' in selected
+    assert '"$launcher_python" "$(dirname -- "$0")/run-container.py"' in launcher
+    assert "sys.executable" in (LAB / "run-container.py").read_text()

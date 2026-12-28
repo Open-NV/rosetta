@@ -19,3 +19,14 @@ Both projections reject duplicate scalar settings, incomplete pool bounds, malfo
 - [VyOS 1.6 DHCP server](https://docs.vyos.io/en/1.6/configuration/service/dhcp-server.html)
 
 Example candidates use documentation prefixes and synthetic MAC addresses. Before using any scope, check address ownership, interface presence, server authority, pool exclusions, and release-specific syntax.
+
+## VyOS interface dependency
+
+The [rolling guide](https://docs.vyos.io/en/rolling/configuration/service/dhcp-server.html)
+requires each served subnet to exist on an interface. The closed-world
+reference check looks for the exact IPv4 subnet on an enabled or implicitly
+enabled interface outside a VRF. It skips loopback and dummy interfaces.
+A server address inside an offered range requires an explicit exclusion.
+A reservation assigned to the server's own address is also flagged.
+A clean reference check leaves service startup, reachability and multiple
+interfaces on one subnet for lab review.

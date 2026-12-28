@@ -9,6 +9,7 @@ from opennv_rosetta import ConfigError
 
 INPUT = "Synthetic CLI input confirmed by IOS XE prompts:"
 CHECKPOINT = "BGP checkpoint matched before optional NVE probes:"
+BASE_CHECKPOINT = "BGP global and interface baseline matched before EVPN entry:"
 PROBES = "NVE probe results:"
 FINAL = "Allowlisted final running-config lines matched:"
 BASELINE = [
@@ -128,8 +129,18 @@ def _cfg_commands() -> list[str]:
     return commands
 
 
-def input_commands(status: dict[str, str]) -> list[str]:
+def input_commands(status: dict[str, str], *, prior_runner: bool = False) -> list[str]:
     commands = _cfg_commands()
+    # Only the second runner interrupts configuration for a pre-EVPN readback.
+    if not prior_runner:
+        evpn_index = commands.index("address-family l2vpn evpn")
+        commands[evpn_index:evpn_index] = [
+            "exit",
+            "end",
+            "terminal length 0",
+            "configure terminal",
+            "router bgp 64512",
+        ]
     commands.append("configure terminal")
     if status["interface"] != "skipped":
         commands.append("interface nve 1")
@@ -152,7 +163,11 @@ def _parse_status(lines: list[str]) -> dict[str, str]:
     result = {}
     for line, key in zip(lines, expected_keys, strict=True):
         parts = line.split(" ")
-        if len(parts) != 2 or parts[0] != key or parts[1] not in {"accepted", "rejected", "skipped"}:
+        if (
+            len(parts) != 2
+            or parts[0] != key
+            or parts[1] not in {"accepted", "rejected", "skipped"}
+        ):
             raise ConfigError("Invalid NVE probe status")
         result[key] = parts[1]
     if result["interface"] == "rejected":
@@ -166,7 +181,7 @@ def _parse_status(lines: list[str]) -> dict[str, str]:
     return result
 
 
-def verify(capture: bytes) -> str:
+def verify(capture: bytes, *, prior_runner: bool = False) -> str:
     if len(capture) > 8192 or not capture.isascii():
         raise ConfigError("Unexpected fabric capture size or encoding")
     text = capture.decode("ascii")
@@ -186,7 +201,7 @@ def verify(capture: bytes) -> str:
     command_lines = lines[1:checkpoint_index]
     status_lines = lines[probes_index + 1 : final_index]
     status = _parse_status(status_lines)
-    if command_lines != input_commands(status):
+    if command_lines != input_commands(status, prior_runner=prior_runner):
         raise ConfigError("Synthetic command sequence does not match probe statuses")
     checkpoint = lines[checkpoint_index + 1 : probes_index]
     _check_projection(checkpoint)
@@ -206,22 +221,95 @@ def verify_checkpoint(capture: bytes) -> str:
     return "".join(line + "\n" for line in projection)
 
 
+def verify_base(capture: bytes) -> str:
+    if len(capture) > 2048 or not capture.isascii():
+        raise ConfigError("Unexpected base checkpoint size or encoding")
+    text = capture.decode("ascii")
+    if "PRIVATE-CANARY" in text or "username " in text or "secret " in text:
+        raise ConfigError("Unexpected private console content")
+    lines = text.splitlines()
+    if not lines or lines[0] != BASE_CHECKPOINT:
+        raise ConfigError("BGP global baseline differs from the allowlist")
+    blocks: dict[str, list[str]] = {}
+    active: str | None = None
+    for line in lines[1:]:
+        if line.startswith(" "):
+            if active is None:
+                raise ConfigError("Indented baseline evidence has no parent")
+            blocks[active].append(line)
+            continue
+        if line in blocks:
+            raise ConfigError("Duplicate top-level baseline stanza")
+        active = line
+        blocks[active] = []
+    expected = {
+        "hostname ROSETTA-C8000V",
+        "interface GigabitEthernet1",
+        "interface Loopback103",
+        "router bgp 64512",
+    }
+    if set(blocks) != expected or blocks["hostname ROSETTA-C8000V"]:
+        raise ConfigError("Baseline has missing or unexpected target blocks")
+    if blocks["interface GigabitEthernet1"] != [
+        " description LAB-EVPN-UNDERLAY",
+        " ip address 192.0.2.0 255.255.255.254",
+    ]:
+        raise ConfigError("Underlay baseline differs from the allowlist")
+    if blocks["interface Loopback103"] != [
+        " description LAB-EVPN-VTEP",
+        " ip address 198.51.100.103 255.255.255.255",
+    ]:
+        raise ConfigError("VTEP loopback baseline differs from the allowlist")
+    prefix = [
+        " bgp router-id 198.51.100.103",
+        " neighbor 192.0.2.1 remote-as 64513",
+        " neighbor 192.0.2.1 update-source GigabitEthernet1",
+    ]
+    optional_ipv4 = [
+        [],
+        [
+            " address-family ipv4",
+            "  neighbor 192.0.2.1 activate",
+            " exit-address-family",
+        ],
+        [
+            " address-family ipv4 unicast",
+            "  neighbor 192.0.2.1 activate",
+            " exit-address-family",
+        ],
+    ]
+    if blocks["router bgp 64512"] not in [prefix + af for af in optional_ipv4]:
+        raise ConfigError("BGP global baseline differs from the allowlist")
+    return "".join(line + "\n" for line in lines[1:])
+
+
 def main() -> None:
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("capture", type=Path)
-    cli.add_argument("--checkpoint", action="store_true")
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument("--checkpoint", action="store_true")
+    mode.add_argument("--base", action="store_true")
+    mode.add_argument(
+        "--prior-runner",
+        action="store_true",
+        help="Replay the original pre-trial-11 command sequence",
+    )
     args = cli.parse_args()
     try:
         with args.capture.open("rb") as stream:
-            capture = stream.read(2049 if args.checkpoint else 8193)
+            capture = stream.read(2049 if args.checkpoint or args.base else 8193)
             if args.checkpoint:
                 verify_checkpoint(capture)
+            elif args.base:
+                verify_base(capture)
             else:
-                verify(capture)
+                verify(capture, prior_runner=args.prior_runner)
     except (OSError, ConfigError, ValueError):
         cli.exit(1, "Absent or invalid filtered C8000V fabric artifact.\n")
     if args.checkpoint:
         print("BGP EVPN checkpoint verified from sanitized IOS XE readback.")
+    elif args.base:
+        print("Pre-EVPN BGP and interface baseline verified from sanitized IOS XE readback.")
     else:
         print("BGP EVPN checkpoint and NVE probe statuses verified from sanitized IOS XE readback.")
 

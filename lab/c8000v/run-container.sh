@@ -16,7 +16,7 @@ fi
 
 # Never let a previous successful capture satisfy this run's checks.
 rm -f "$capture"
-rm -f /captures/c8000v-fabric-bgp-checkpoint.txt
+rm -f /captures/c8000v-fabric-bgp-checkpoint.txt /captures/c8000v-fabric-base.txt
 
 case "${ROSETTA_C8000V_READBACK:-scoped}" in
     scoped) readback_heading='Matched lines from actual show running-config serial output:' ;;
@@ -62,6 +62,9 @@ if [ "${ROSETTA_C8000V_READBACK:-scoped}" = mpls ]; then
     exit 0
 fi
 if [ "${ROSETTA_C8000V_READBACK:-scoped}" = fabric ]; then
+    grep -Fqx 'BGP global and interface baseline matched before EVPN entry:' /captures/c8000v-fabric-base.txt || {
+        echo 'Fabric capture is missing its pre-EVPN checkpoint.' >&2; exit 1;
+    }
     grep -Fqx 'BGP checkpoint matched before optional NVE probes:' "$capture" || {
         echo 'Fabric capture is missing its pre-NVE BGP checkpoint.' >&2; exit 1;
     }

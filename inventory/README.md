@@ -46,7 +46,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | NTP | V | V | C | V | V | V | V | V | Server, peer, prefer, polling, version, source VRF and authentication |
 | PTP and SyncE | H | H | ? | H | H | H | H | ? | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
 | Management VRF | P | V | C | V | V | V | V | V | Out-of-band address, IPv6, gateway, source selection and leakage |
-| Console and VTY | V | V | C | V | V | V | ? | P | Line ranges, timeout, access-class, transport and terminal settings |
+| Console and VTY | V | V | C | V | V | V | P | P | Line ranges, timeout, access-class, transport and terminal settings |
 | Local users and RBAC | V | V | C | V | V | V | P | V | Privilege, groups, command roles, password references and SSH keys |
 | AAA method lists | V | V | C | V | V | V | P | P | Login, exec, commands, accounting, named/default and fallback |
 | RADIUS | V | V | C | V | V | V | V | V | Servers, groups, ports, retransmit, source, VRF and failover |
@@ -114,13 +114,13 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Feature | IOS | XE | XE SD-WAN | NX-OS | XR | EOS | SONiC | VyOS | Variations to check |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | VLAN database | V | P | C | V | P | V | V | V | Single, list, range, name, suspension and reserved IDs |
-| Access VLAN | V | P | C | V | ? | V | V | V | Untagged PVID, voice, auxiliary, access fallback and default VLAN |
+| Access VLAN | V | P | C | V | P | V | V | V | Untagged PVID, voice, auxiliary, access fallback and default VLAN |
 | Trunk VLANs | V | P | C | V | P | V | V | V | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
 | SVI and IRB | T | P | C | T | P | V | V | V | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | V | P | ? | P | ? | - | - | - | Version, domain, pruning, server/client/transparent and negotiation |
 | Private VLAN | X | P | ? | P | ? | P | ? | P | Isolated, community, promiscuous, associations and trunk mapping |
 | Bridging and FDB | P | P | C | V | V | V | V | V | Bridge groups, STP domains, aging, static MAC and unknown unicast |
-| STP | T | P | C | T | ? | V | P | V | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
+| STP | T | P | C | T | P | V | P | V | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | V | P | C | V | P | V | P | P | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | P | P | ? | P | P | P | P | ? | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | T | T | C | T | V | P | ? | P | Version, timers, holdtime, global and per-interface overrides |
@@ -139,16 +139,16 @@ A one-guest run can prove that a particular build accepted and retained a comman
 
 | Feature | IOS | XE | XE SD-WAN | NX-OS | XR | EOS | SONiC | VyOS | Variations to check |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| Global IPv4 routing | V | V | ? | ? | ? | V | ? | ? | Enable, disable, omission, default VRF, route retention and hardware prerequisites |
-| Global IPv6 unicast routing | V | V | C | ? | ? | V | ? | ? | Independent activation, route removal, resource template and router advertisements |
+| Global IPv4 routing | V | V | ? | ? | ? | V | ? | P | Enable, disable, omission, default VRF, route retention and hardware prerequisites |
+| Global IPv6 unicast routing | V | V | C | ? | ? | V | ? | P | Independent activation, route removal, resource template and router advertisements |
 | IPv4 addressing | V | V | C | V | V | V | V | V | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | V | V | C | V | V | V | V | V | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | V | C | V | V | V | V | V | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
 | VRF and route leaking | V | V | C | V | V | V | V | V | RD, import/export RTs, address families, shared services, default VRF |
-| DHCP server | T | T | C | X | P | P | ? | V | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
+| DHCP server | T | T | C | X | P | P | P | V | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | V | C | V | V | V | V | V | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | V | V | C | P | P | P | V | V | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
-| DNS proxy and forwarding | V | V | C | ? | ? | ? | ? | V | Listen addresses, conditional forwarding, cache and static mappings |
+| DNS proxy and forwarding | V | V | C | ? | ? | P | ? | V | Listen addresses, conditional forwarding, cache and static mappings |
 | FHRP HSRP | T | T | C | T | V | ? | ? | - | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
 | FHRP VRRP | P | V | C | V | V | V | P | V | v2/v3, VRID, owner, sync group, authentication and preemption |
 | FHRP GLBP | P | P | ? | P | ? | ? | - | - | Weighting, forwarder preempt, load balancing, timers and tracking |

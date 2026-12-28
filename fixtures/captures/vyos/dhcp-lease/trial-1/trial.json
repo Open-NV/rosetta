@@ -1,0 +1,47 @@
+{
+  "candidate_sha256": "e4a7773e6360e9da448a0c78a603cc89f940f45bed621ede24edd9caf821d761",
+  "case_id": "vyos-dhcpv4-lease-on-guest-bridge",
+  "client_address_installed_from_ack": true,
+  "container": {
+    "cpus": 1,
+    "memory_gib": 3,
+    "network": "none"
+  },
+  "dhcp_offer_and_ack_observed": true,
+  "dns_option_received": true,
+  "dns_resolver_configured": false,
+  "guest": {
+    "emulation": "qemu-system-x86_64 TCG",
+    "memory_mib": 2048,
+    "vcpus": 1
+  },
+  "host_network_or_uplink_used": false,
+  "iso": {
+    "name": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+    "sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+    "signature_verified": true
+  },
+  "last_step": "complete",
+  "metrics": {
+    "ack": 1,
+    "address_in_pool": 1,
+    "cleanup": 1,
+    "client_address": 1,
+    "client_default_route": 1,
+    "dns_option": 1,
+    "lease_option": 3600,
+    "offer": 1,
+    "router_option": 1,
+    "subnet_mask": 1
+  },
+  "name_resolution_tested": false,
+  "observed_utc": "2026-12-28T04:31:37.559234+00:00",
+  "physical_dhcp_behavior_asserted": false,
+  "probe_sha256": "ae9bcaadb7f979d0870e0da57a183e9f842b3f4f8149e790845b9412f954bf15",
+  "reason": null,
+  "router_option_installed_as_default_route": true,
+  "rpki_cache_connectivity_or_validation_asserted": false,
+  "schema": "opennv-vyos-dhcp-dora/v1",
+  "status": "pass",
+  "topology": "one isolated VyOS guest with a guest-only bridge and one DHCP client veth in a separate guest network namespace"
+}

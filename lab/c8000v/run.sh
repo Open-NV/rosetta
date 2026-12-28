@@ -129,7 +129,7 @@ start_container() {
   mkdir -p "$CACHE_ROOT" "$CAPTURE_DIR"
   chmod 700 "$CACHE_ROOT" "$CAPTURE_DIR"
   rm -f "$CAPTURE_DIR/c8000v-readback-verified.txt"
-  rm -f "$CAPTURE_DIR/c8000v-fabric-bgp-checkpoint.txt"
+  rm -f "$CAPTURE_DIR/c8000v-fabric-bgp-checkpoint.txt" "$CAPTURE_DIR/c8000v-fabric-base.txt"
   # An empty array expansion fails under nounset on macOS Bash 3.2.
   local -a readback_env=(-e ROSETTA_C8000V_READBACK=)
   if [[ "$readback_mode" == 'full' ]]; then
@@ -193,6 +193,16 @@ PY
     start_status=0
   else
     start_status=$?
+  fi
+  if [[ "$readback_mode" == 'fabric' ]]; then
+    local base_file="$CAPTURE_DIR/c8000v-fabric-base.txt"
+    if docker cp "$OWNED_CID:/captures/c8000v-fabric-base.txt" "$base_file" >/dev/null 2>&1; then
+      chmod 600 "$base_file"
+      echo 'Pre-EVPN BGP and interface checkpoint saved for strict replay verification.'
+    elif [[ "$start_status" == 0 ]]; then
+      echo 'Missing required pre-EVPN checkpoint.' >&2
+      return 1
+    fi
   fi
   if [[ "$start_status" != 0 ]]; then
     if [[ "$readback_mode" == 'fabric' ]]; then

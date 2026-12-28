@@ -177,7 +177,16 @@ The second stage probes `interface nve 1`, its source loopback, BGP host-reachab
 
 Cisco documents the [IOS XE NVE and BGP host-reachability configuration](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/application-services/application-services/evpn-vxlan-layer-2.html), including `member vni ... ingress-replication`. The trial uses synthetic RFC 5737 addresses and does not attempt an EVPN peer session. TCG support, CLI behavior, and overlay forwarding on this virtual image are not established by the vendor guide.
 
-For a later authorized slot, build the current runner and launch the dedicated mode with an empty private cache:
+[Trial 10](../../fixtures/captures/iosxe/c8000v-trial-10/result.json) timed out
+waiting for the EVPN address family after 17 prompt confirmations. No explicit
+rejection or matching configuration was captured. The revised runner saves a
+separate interface and global BGP checkpoint before entering EVPN. It keeps
+that evidence if EVPN fails later and bounds the address-family wait at 180
+seconds. An unexpected prompt stops the test. The checkpoint shows only the
+replayed allowlisted lines.
+
+Build the current runner and launch this mode with an empty private cache when
+the lab slot is free.
 
 ```sh
 bash lab/c8000v/run.sh build
@@ -187,6 +196,7 @@ ROSETTA_CACHE_DIR="$HOME/Library/Caches/opennv-rosetta/c8000v-fabric" bash lab/c
 After the run, verify the full filtered artifact and the separately retained BGP checkpoint when available:
 
 ```sh
+PYTHONPATH=. .venv/bin/python lab/c8000v/replay_fabric.py --base "$HOME/Library/Caches/opennv-rosetta/c8000v-fabric/captures/c8000v-fabric-base.txt"
 PYTHONPATH=. .venv/bin/python lab/c8000v/replay_fabric.py "$HOME/Library/Caches/opennv-rosetta/c8000v-fabric/captures/c8000v-readback-verified.txt"
 PYTHONPATH=. .venv/bin/python lab/c8000v/replay_fabric.py --checkpoint "$HOME/Library/Caches/opennv-rosetta/c8000v-fabric/captures/c8000v-fabric-bgp-checkpoint.txt"
 ```
