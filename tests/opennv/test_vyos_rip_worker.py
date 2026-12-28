@@ -179,3 +179,30 @@ def test_worker_emits_events_and_withdraws_only_after_verified_export(monkeypatc
     initial, withdrawn = [worker.parse_rip_packet(data)[1] for data, _ in peer_socket.sent]
     assert initial == [(worker.PERMITTED_PREFIX, 1), (worker.PEER_DENIED_PREFIX, 1)]
     assert withdrawn == [(worker.PERMITTED_PREFIX, 16), (worker.PEER_DENIED_PREFIX, 1)]
+
+
+@pytest.mark.parametrize("after_withdrawal", [False, True])
+def test_late_denied_export_fails_even_after_good_first_packet(
+    monkeypatch, capsys, after_withdrawal
+):
+    from contextlib import nullcontext
+
+    prefixes = iter([worker.VYOS_CONNECTED_PREFIX, worker.VYOS_DENIED_PREFIX])
+
+    def receive(size):
+        return worker.rip_packet(2, [(next(prefixes), 1)]), (worker.VYOS_IP, worker.RIP_PORT)
+
+    sock = SimpleNamespace(recvfrom=receive, sendto=lambda data, addr: None)
+    control = SimpleNamespace(fileno=lambda: 42)
+    events = iter([sock, control, sock] if after_withdrawal else [sock, sock])
+    monkeypatch.setattr(worker, "verify_namespace_interface", lambda: None)
+    monkeypatch.setattr(worker, "open_rip_socket", lambda: nullcontext(sock))
+    monkeypatch.setattr(worker.sys, "stdin", control)
+    monkeypatch.setattr(worker, "os", SimpleNamespace(read=lambda *_: b"WITHDRAW\n"))
+    monkeypatch.setattr(worker.select, "select", lambda *_: ([next(events)], [], []))
+    with pytest.raises(worker.WorkerError, match="unexpected_router_export"):
+        worker.run()
+    expected = ["STARTED", "EXPORT_VERIFIED"]
+    if after_withdrawal:
+        expected.append("WITHDRAWN")
+    assert capsys.readouterr().out.splitlines() == expected

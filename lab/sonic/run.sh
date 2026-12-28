@@ -31,6 +31,8 @@ Commands:
   macsec-metadata  check four profile and port variants inside a fresh isolated database
   campaign [SPEC]  run the fixed offline-prepared additional-fixture campaign
   export-campaign  export verified campaign readbacks into a new capture subdirectory
+  buffer-wred      run one fixed isolated buffer/WRED CONFIG_DB readback case
+  export-buffer-wred  write a sanitized value-allowlisted result into the private cache
   status   show only the recorded, owned container ID
   cleanup  stop/remove only the recorded container ID after ownership verification
   help     print this help
@@ -582,6 +584,41 @@ PY_CAMPAIGN_EXPORT_ID
   python3 lab/sonic/export_campaign.py "$spec" "$cache" "$output"
 }
 
+run_buffer_wred() {
+  [[ "$#" == 0 ]] || { echo 'buffer-wred takes no arguments.' >&2; return 2; }
+  verify_cache >/dev/null
+  [[ -s "$IMAGE_PATH" ]] || { echo 'Load the verified image before this trial.' >&2; return 1; }
+  local actual_sha image_ref
+  actual_sha="$(shasum -a 256 "$ARTIFACT_PATH" | awk '{print $1}')"
+  image_ref="$(cat "$IMAGE_PATH")"
+  CASE_ROOT="${CACHE_ROOT}/campaigns/sonic-buffer-wred-v1"
+  [[ ! -e "$CASE_ROOT" ]] || { echo 'Buffer/WRED cache exists; refusing to overwrite it.' >&2; return 1; }
+  python3 lab/sonic/buffer_wred.py prepare "$actual_sha" "$image_ref" "$CASE_ROOT"
+  DOCKER_COMMAND_DEADLINE="${PROBE_DOCKER_DEADLINE:-20}"
+  trap probe_cleanup EXIT
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+  trap 'exit 129' HUP
+  trap 'exit 131' QUIT
+  start_container
+  db_start
+  local cid
+  cid="$(require_running_container)"
+  verify_container_isolation "$cid" "$RUN_TOKEN" || { echo 'Container isolation check failed.' >&2; return 1; }
+  python3 lab/sonic/buffer_wred.py roundtrip "$cid" "$RUN_TOKEN" "$CASE_ROOT/sonic-buffer-wred-v1.json" "$CASE_ROOT/sonic-buffer-wred-v1.readback.json" "$CASE_ROOT/sonic-buffer-wred-v1.result.json"
+  echo 'Buffer/WRED CONFIG_DB readback finished; EXIT trap will remove the owned container.'
+}
+
+export_buffer_wred() {
+  [[ "$#" == 0 ]] || { echo 'export-buffer-wred takes no arguments.' >&2; return 2; }
+  need_cmd docker
+  local conflict
+  conflict="$(docker_call ps --all --filter "name=^/${LAB_NAME}$" --format '{{.ID}}')"
+  [[ -z "$conflict" ]] || { echo 'The lab container name is still present; refusing export.' >&2; return 1; }
+  local case_root="${CACHE_ROOT}/campaigns/sonic-buffer-wred-v1"
+  python3 lab/sonic/buffer_wred.py capture "$case_root" "$case_root/sanitized-capture.json"
+}
+
 command_name="${1:-help}"
 case "$command_name" in
   fetch) fetch ;;
@@ -594,6 +631,8 @@ case "$command_name" in
   macsec-metadata) [[ "$#" == 1 ]] || exit 2; probe_macsec_metadata ;;
   campaign) shift; run_campaign "$@" ;;
   export-campaign) shift; export_campaign "$@" ;;
+  buffer-wred) shift; run_buffer_wred "$@" ;;
+  export-buffer-wred) shift; export_buffer_wred "$@" ;;
   status)
     need_cmd docker
     cid="$(owned_container_id)"

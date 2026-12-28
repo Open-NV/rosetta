@@ -3175,25 +3175,101 @@
     "native_sha256": "4984ea0476261a425fd259fe439f4547460f552b9331b1d6fbd783e1225e02de",
     "statements": 1,
     "syntax_sha256": "d749c7ccb4571afb78ebb18a511643c75c9f8fd22d13ff4508ca6e0c2320c157",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-buffers": {
+          "entry": [
+            {
+              "fields": {
+                "cbs": 32000,
+                "cir": "5000000",
+                "meter_type": "bytes",
+                "pbs": 64000,
+                "pir": "10000000"
+              },
+              "key": "LAB_BYTES_EGRESS",
+              "kind": "scheduler"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-more-qos-meter-packets-high-rate": {
     "native_sha256": "18c02540b18f250de328bb736010fdd8f248accc66362505cc844f36ac070c9a",
     "statements": 1,
     "syntax_sha256": "05a8ab289cb2c71f7e8f9b80e74ead27cf93bb7f8d25892d3923213d24496cc2",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-buffers": {
+          "entry": [
+            {
+              "fields": {
+                "cbs": 500,
+                "cir": "5000",
+                "meter_type": "packets",
+                "pbs": 1000,
+                "pir": "10000"
+              },
+              "key": "LAB_PACKET_HIGH",
+              "kind": "scheduler"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-more-qos-meter-packets-low-rate": {
     "native_sha256": "a3d2022c183f3395a8ca24fd8a492b5f5369fd9f864c7c387da7c91376fbf1e4",
     "statements": 1,
     "syntax_sha256": "310c74acbfdf3bd68491f745ec3636e9419e3f88ad01fe88fc0b36e179aae156",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-buffers": {
+          "entry": [
+            {
+              "fields": {
+                "cbs": 50,
+                "cir": "250",
+                "meter_type": "packets",
+                "pbs": 100,
+                "pir": "500"
+              },
+              "key": "LAB_PACKET_LOW",
+              "kind": "scheduler"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-more-qos-packet-meter": {
     "native_sha256": "a769c28cf81a3690d85c297b690b9e83c80f5f536919bc4a506f9bdf47d9de4b",
     "statements": 1,
     "syntax_sha256": "34460a8b706f06cec426251965895ab8a64f61d363f20d2ae178e6ff031ad496",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-buffers": {
+          "entry": [
+            {
+              "fields": {
+                "cbs": 100,
+                "cir": "1000",
+                "meter_type": "packets",
+                "pbs": 200,
+                "pir": "2000"
+              },
+              "key": "LAB_PACKET_METER",
+              "kind": "scheduler"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-more-qos-port-classifier-map": {
     "native_sha256": "3dca7a3ed99644ceb19ed1eac8fedd521d00a8f76638f094da5428dae0baa161",
@@ -3274,7 +3350,26 @@
     "native_sha256": "8e143b35fdae4bc2f065246c591f7d56de3836ee9023eeaf78ec281c7c1af187",
     "statements": 1,
     "syntax_sha256": "7fa67cdce91c10d50d016e9baf53df3fae1e4b582e6214607b2148b01109d0ab",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-buffers": {
+          "entry": [
+            {
+              "fields": {
+                "cbs": 64000,
+                "cir": "1000000",
+                "meter_type": "bytes",
+                "pbs": 128000,
+                "pir": "2000000"
+              },
+              "key": "LAB_METER",
+              "kind": "scheduler"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-more-qos-tc-to-dscp": {
     "native_sha256": "972debc43b0f55350c13367fbdf3794a4e4c8fac36f51bd056382d183a3efc70",

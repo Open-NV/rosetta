@@ -439,6 +439,30 @@ def validate_cases(cases: list[dict[str, Any]] = CASES) -> None:
 
 
 def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str, ...]]:
+    if case_set_id == "eos-span-compact-v1":
+        _, cases, _ = get_case_set("eos-mirror-security-v1")
+        (case,) = (c for c in cases if c["id"] == "local-span-readback")
+        case["expected"] = [
+            "monitor session EOS-MIRROR-LAB source Ethernet1 rx",
+            "monitor session EOS-MIRROR-LAB destination Ethernet2",
+        ]
+        validate_cases([case])
+        return case_set_id, [case], ("EOS-MIRROR-LAB",)
+    if case_set_id == "eos-https-disabled-v1":
+        _, cases, _ = get_case_set("eos-mirror-security-v1")
+        (case,) = (c for c in cases if c["id"] == "https-client-certificate-shutdown")
+        # Disable first. Do not retry or send cleanup input at an unknown prompt.
+        steps = case["steps"]
+        steps[2], steps[3] = steps[3], steps[2]
+        for item in steps:
+            item["retries"] = 0
+        validate_cases([case])
+        return case_set_id, [case], ("management api http-commands",)
+    if case_set_id == "eos-mirror-routing-v1":
+        _, cases, markers = get_case_set("eos-mirror-security-v1")
+        cases = [c for c in cases if c["id"] != "https-client-certificate-shutdown"]
+        validate_cases(cases)
+        return case_set_id, cases, markers
     if case_set_id == "eos-fabric-canonical-v1":
         _, cases, markers = get_case_set("eos-fabric-v1")
         # Keep the original input commands and strict readback ancestry.
@@ -873,6 +897,10 @@ def run_campaign(
         # each target immediately after its own CLI session and discard
         # the rest of the response before moving to the next case.
         per_case = case_set_id in {
+            "eos-mirror-security-v1",
+            "eos-https-disabled-v1",
+            "eos-span-compact-v1",
+            "eos-mirror-routing-v1",
             "eos-multicast-v1",
             "eos-services-v1",
             "eos-compat-v1",
@@ -919,6 +947,10 @@ def run_campaign(
                         if exc.prompt_family is not None:
                             result["prompt_family"] = exc.prompt_family
                             result["prompt_has_target"] = exc.prompt_has_target
+                        if case["id"] == "https-client-certificate-shutdown":
+                            raise CampaignError(
+                                "stopped at unconfirmed management API step"
+                            ) from exc
                         break
                     command_record["status"] = "accepted"
                     command_record["attempts"] = cli.last_attempts

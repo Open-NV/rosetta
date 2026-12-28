@@ -1932,7 +1932,18 @@
     "native_sha256": "c4ce08ef2d1aa55fef82442c8ed2052d775f69fa1d28582343528c0ea068aafa",
     "statements": 1,
     "syntax_sha256": "f27a93438e344c8b15efb8bd03549ceca6559f055ed41271bfff0326be15d51a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "ipv6-first-hop-security": {
+          "device-tracking-policy": [
+            {
+              "name": "LAB-TRACK"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-erspan-source": {
     "native_sha256": "00bfd326194dc0c20381938fae340f91ff6e5e74329e89d1b7d619b5cedfeafd",
@@ -2425,7 +2436,16 @@
     "native_sha256": "c0bc3607eb8357e7ee8efb101ec2c5320802e118790449c7a5595f7a60be66d1",
     "statements": 1,
     "syntax_sha256": "dc62faac093de0ca3c66028ee03ea2742d79fc38891cefa2ea99f18a6ff60601",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "gnmi": {
+            "server-enabled": true
+          },
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-gre-tunnel": {
     "native_sha256": "9e580d99f8c348af2a3856fefcc7a19ac794d0ca91d921cfb2116cb8bfef4350",
@@ -2780,7 +2800,35 @@
     "native_sha256": "8ce3d999e09715919a4b66e8e17c39252ad30e02fd95547100fc5cd88642eaaa",
     "statements": 4,
     "syntax_sha256": "617006f25a8affb401fce26724f4196c79fc2a8f6208e0efc9cb915b08a9b8c3",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/19"
+              },
+              "name": "GigabitEthernet1/0/19"
+            }
+          ]
+        },
+        "ipv6-first-hop-security": {
+          "profile": "iosxe",
+          "ra-binding": [
+            {
+              "interface": "GigabitEthernet1/0/19",
+              "policy": "LAB-HOSTS"
+            }
+          ],
+          "ra-policy": [
+            {
+              "device-role": "host",
+              "name": "LAB-HOSTS"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-ipv6-svi": {
     "native_sha256": "e35201cc9efffec3e81b56d68922fa70981026086d7dcef344f38efd8ef456e3",
@@ -6047,7 +6095,28 @@
     "native_sha256": "fc04a9dd8183dadd21f535efac94cb65b5be8ad6c7f435332dad9d2c021b0307",
     "statements": 7,
     "syntax_sha256": "477fa7ef151a66e8600d54445593729b0afab4ccd96cddac591164598fb3e1a1",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "profile": "iosxe",
+          "subscription": [
+            {
+              "encoding": "encode-kvgpb",
+              "filter": "/interfaces/interface",
+              "id": 101,
+              "period-centiseconds": 10000,
+              "receiver": {
+                "address": "192.0.2.70",
+                "port": 57500,
+                "protocol": "grpc-tcp"
+              },
+              "source-address": "192.0.2.1",
+              "stream": "yang-push"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-tftp-read-only-file-map": {
     "native_sha256": "c6f475520bc6da357899cff4e2c7c649124c94a4af697dabb0074dd83a6b2f61",

@@ -14,11 +14,13 @@ Verify with `show ip dhcp snooping` or `show ipv6 dhcp snooping`. Validate dynam
 
 ## PTP
 
-The PTP case configures a boundary clock with the default IEEE 1588 profile and L2 multicast on two synthetic physical Ethernet ports. Dell's [Enterprise SONiC PTP guide](https://infohub.delltechnologies.com/en-us/l/enterprise-sonic-distribution-by-dell-technologies-networking-use-case-guidebook/precision-time-protocol-ptp-3/2/) describes a single PTP clock, physical-port-only operation, a maximum of 40 PTP ports, and transport restrictions. Dell's [Enterprise SONiC 4.5.0 PTP overview](https://www.dell.com/en-us/infohub/articles/achieve-synchronization-with-dell-enterprise-sonic-precision-time-protocol-ptp) identifies that release as introducing PTPv2.
+The L2 PTP case configures a boundary clock with the default IEEE 1588 profile and L2 multicast on two synthetic physical Ethernet ports. Dell's [Enterprise SONiC PTP guide](https://infohub.delltechnologies.com/en-us/l/enterprise-sonic-distribution-by-dell-technologies-networking-use-case-guidebook/precision-time-protocol-ptp-3/2/) describes a single PTP clock, physical-port-only operation, a maximum of 40 PTP ports, and transport restrictions. Dell's [Enterprise SONiC 4.5.0 PTP overview](https://www.dell.com/en-us/infohub/articles/achieve-synchronization-with-dell-enterprise-sonic-precision-time-protocol-ptp) identifies that release as introducing PTPv2.
 
 The platform list in the [Dell Enterprise SONiC user manual](https://bbpimassetsp-aza7efghcfa8c2dh.a03.azurefd.net/resources/EN_NET_Manual_EMS1G48-S_Rev1_2512_30887.pdf#page=128) names S5232F-ON, S5248F-ON, S5296F-ON, and Z9432F-ON for PTP. Confirm the exact Enterprise SONiC build and hardware SKU. The fixture addresses PTP only. It does not demonstrate SyncE configuration or timing behavior.
 
 Use `show ptp` and `show ptp clock` for read-only inspection. Actual synchronization requires supported hardware, timestamping, a compatible external grandmaster, and a peer on the physical ports. The manual documents no nondefault VRF support and no two-step transmit mode. Its transport matrix also limits profiles and transports. Confirm the selected profile and transport combination against the target release.
+
+The [IPv4 multicast example](https://bbpimassetsp-aza7efghcfa8c2dh.a03.azurefd.net/resources/EN_NET_Manual_EMS1G48-S_Rev1_2512_30887.pdf#page=136) uses a routed source port. The fixture sets a documentation address and leaves interface mode before selecting the source. A routed port with an address may select its own source IP. Verify the effective source, active grandmaster, multicast reachability and timestamp accuracy on the intended hardware. Neither example establishes SyncE support.
 
 ## Test boundary
 

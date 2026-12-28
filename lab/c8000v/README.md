@@ -202,3 +202,9 @@ PYTHONPATH=. .venv/bin/python lab/c8000v/replay_fabric.py --checkpoint "$HOME/Li
 ```
 
 The artifact retains only the fixed candidate input, matched BGP checkpoint, NVE probe statuses, and allowlisted final lines. It excludes raw console output and unrelated configuration.
+
+[Trial 11](../../fixtures/captures/iosxe/c8000v-trial-11/result.json) confirmed all 11 selected [baseline lines](../../fixtures/captures/iosxe/c8000v-trial-11/running-readback.cfg) before entering the EVPN probe. The command returned to the BGP router prompt without a matched explicit rejection. The runner stopped at that boundary and skipped NVE. The evidence covers BGP configuration only. Qualify EVPN on the intended image, license and hardware with an actual peer.
+
+## DHCP and RPKI
+
+The [servers mode](../../docs/c8000v-servers.md) collects a DHCP checkpoint before a separate RPKI configuration check. It shares the disposable boot and uses the host Python environment for strict replay before reporting a match.

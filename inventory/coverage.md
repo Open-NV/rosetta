@@ -6,13 +6,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [179](../fixtures/typed/ios.json) | [220](../fixtures/research/ios.json) | 174 | 0 | 133 |
-| iosxe | [192](../fixtures/typed/iosxe.json) | [255](../fixtures/research/iosxe.json) | 184 | 0 | 142 |
-| iosxe_sdwan | [200](../fixtures/typed/iosxe_sdwan.json) | [143](../fixtures/research/iosxe_sdwan.json) | 117 | 0 | 74 |
-| nxos | [172](../fixtures/typed/nxos.json) | [245](../fixtures/research/nxos.json) | 181 | 0 | 135 |
-| iosxr | [135](../fixtures/typed/iosxr.json) | [229](../fixtures/research/iosxr.json) | 131 | 30 | 125 |
-| eos | [160](../fixtures/typed/eos.json) | [215](../fixtures/research/eos.json) | 155 | 0 | 140 |
-| sonic | [119](../fixtures/typed/sonic.json) | [258](../fixtures/research/sonic.json) | 215 | 0 | 108 |
+| ios | [179](../fixtures/typed/ios.json) | [220](../fixtures/research/ios.json) | 175 | 0 | 133 |
+| iosxe | [192](../fixtures/typed/iosxe.json) | [255](../fixtures/research/iosxe.json) | 188 | 0 | 142 |
+| iosxe_sdwan | [200](../fixtures/typed/iosxe_sdwan.json) | [147](../fixtures/research/iosxe_sdwan.json) | 121 | 0 | 74 |
+| nxos | [172](../fixtures/typed/nxos.json) | [247](../fixtures/research/nxos.json) | 188 | 0 | 135 |
+| iosxr | [135](../fixtures/typed/iosxr.json) | [229](../fixtures/research/iosxr.json) | 134 | 30 | 125 |
+| eos | [160](../fixtures/typed/eos.json) | [215](../fixtures/research/eos.json) | 158 | 0 | 140 |
+| sonic | [119](../fixtures/typed/sonic.json) | [258](../fixtures/research/sonic.json) | 220 | 0 | 108 |
 | vyos | [147](../fixtures/typed/vyos.json) | [227](../fixtures/research/vyos.json) | 162 | 0 | 137 |
 
 ## ios
@@ -127,7 +127,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-acl-bind | acl-bindings | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/configuration/guide/scg2960/swacl.html) |
 | ios-copp | control-plane-policing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_plcshp/configuration/15-mt/qos-plcshp-15-mt-book/qos-plcshp-cpp.html) |
 | ios-ipsec-profile | ipsec-and-ike | Inspect only | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/sec_conn_vpnips/configuration/15-1mt/sec-cfg-vpn-ipsec.html) |
-| ios-ipv6-fhs | ipv6-first-hop-security | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_0101111.html) |
+| ios-ipv6-fhs | ipv6-first-hop-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_0101111.html) |
 | ios-rpf | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/15-mt/iri-15-mt-book.pdf) |
 | ios-qos-class | classification | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_plcshp/configuration/15-mt/qos-plcshp-15-mt-book/qos-plcshp-trfc-plc.html) |
 | ios-qos-mark | marking-and-trust | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_plcshp/configuration/15-mt/qos-plcshp-15-mt-book/qos-plcshp-trfc-plc.html) |
@@ -315,8 +315,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-span-local | span-and-erspan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/mgmt/management-configuration-guide/span.html) |
 | iosxe-erspan-source | span-and-erspan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/mgmt/management-configuration-guide/span.html) |
 | iosxe-netflow-ipfix | netflow-and-ipfix | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fnetflow/configuration/xe-17/fnf-xe-17-book.html) |
-| iosxe-telemetry-periodic | telemetry | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg.html) |
-| iosxe-gnmi-openconfig | gnmi-and-openconfig | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg.pdf#page=266) |
+| iosxe-telemetry-periodic | telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg.html) |
+| iosxe-gnmi-openconfig | gnmi-and-openconfig | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg.pdf#page=266) |
 | iosxe-vendor-api-restconf-acl | vendor-apis | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg.html) |
 | iosxe-ip-sla-jitter | active-probes | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html) |
 | iosxe-vtp-transparent | vtp-and-dtp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/vlan/b_1717_vlan_9500_cg/configuring_vtp.html) |
@@ -329,7 +329,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-dot1x-radius | 802-1x-and-mab | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg/configuring_ieee_802_1x_port_based_authentication.html) |
 | iosxe-dhcp-snooping-alternate | dhcp-snooping | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg.html) |
 | iosxe-arp-inspection-source-guard | arp-inspection-and-ip-source-guard | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg/configuring_dynamic_arp_inspection.html) |
-| iosxe-ipv6-first-hop-security | ipv6-first-hop-security | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg/configuring_ipv6_first_hop_security.html) |
+| iosxe-ipv6-first-hop-security | ipv6-first-hop-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg/configuring_ipv6_first_hop_security.html) |
 | iosxe-mac-acl | mac-acls | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg.html) |
 | iosxe-copp-class-police | control-plane-policing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-plcshp-ctrl-pln-plc-0.html) |
 | iosxe-dhcp-server-pool | dhcp-server | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_config-dhcp-server-xe.html) |
@@ -413,7 +413,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-otv-site-id | otv | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-confg.html) |
 | iosxe-otv-overlay-multicast | otv | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-confg.html) |
 | iosxe-lisp-ipv4-itr | lisp-and-fabric-access | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irl-cfg-lisp.html) |
-| iosxe-endpoint-tracking-policy-stub | ipv6-first-hop-security | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/command_reference/b_1714_9300_cr/security_commands.html) |
+| iosxe-endpoint-tracking-policy-stub | ipv6-first-hop-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/command_reference/b_1714_9300_cr/security_commands.html) |
 | iosxe-system-location-contact | snmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/configuration/xe-17-x/snmp-xe-17-book/nm-snmp-cfg-snmp-support.html) |
 | iosxe-nd-ra-interval-30 | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html) |
 | iosxe-nd-ra-interval-90 | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html) |
@@ -647,6 +647,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-service-vpn-dhcp-24 | dhcp-server | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/security/security-configuration-guide/cisco-catalyst-sd-wan-dhcp-high-availability.html) |
 | iosxe-sdwan-standalone-service-vpn-25 | dhcp-server | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/security/security-configuration-guide/cisco-catalyst-sd-wan-dhcp-high-availability.html) |
 | iosxe-sdwan-dhcp-service-vpn-option | dhcp-server | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
+| iosxe-sdwan-transport-nms | sdwan-transport | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/snmp/snmp-book/m-snmp.html) |
+| iosxe-sdwan-transport-explicit-denials | sdwan-transport | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/system-interface/ios-xe-17/systems-interfaces-book-xe-sdwan/m-configuring-interfaces.pdf#page=21) |
+| iosxe-sdwan-transport-routing-services | sdwan-transport | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.pdf#page=3) |
+| iosxe-sdwan-transport-netconf | sdwan-transport | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/system-interface/ios-xe-17/systems-interfaces-book-xe-sdwan/m-configuring-interfaces.pdf#page=28) |
 
 ## nxos
 
@@ -670,8 +674,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-snmpv3-user | services-snmp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-simple_network_management_protocol.html) |
 | nxos-ntp-server | services-time | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-configuring-ntp-10x.html) |
 | nxos-syslog-server | services-logging | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x.html) |
-| nxos-telemetry-destination | flow-telemetry | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/chapter-3.html) |
-| nxos-telemetry-sensor | flow-telemetry | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/chapter-3.html) |
+| nxos-telemetry-destination | flow-telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/chapter-3.html) |
+| nxos-telemetry-sensor | flow-telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/chapter-3.html) |
 | nxos-telemetry-subscription | flow-telemetry | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/chapter-3.html) |
 | nxos-macsec-policy-should-secure | security-macsec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html) |
 | nxos-macsec-policy-must-secure | security-macsec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html) |
@@ -734,15 +738,15 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-evpn-multisite-bgw | dc-interconnect | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_multisite_93x.html) |
 | nxos-netconf-agent | netconf | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/m-netconf-agent.pdf) |
 | nxos-restconf-agent | restconf | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/chapter-2.html) |
-| nxos-gnmi-openconfig | gnmi-and-openconfig | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/m-gnmi.html) |
+| nxos-gnmi-openconfig | gnmi-and-openconfig | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/m-gnmi.html) |
 | nxos-nxapi-https | vendor-apis | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/m-nx-api-rest.html) |
-| nxos-telemetry-subscription-alternate | telemetry | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/m-gnmi.html) |
+| nxos-telemetry-subscription-alternate | telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/m-gnmi.html) |
 | nxos-ipv4-standard-acl | standard-ipv4-acls | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ip-acls.html) |
 | nxos-mac-acl | mac-acls | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-mac-acls.html) |
 | nxos-copp-class | control-plane-policing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-copp.html) |
 | nxos-dhcp-snooping-alternate | dhcp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
 | nxos-dai-ipsg | arp-inspection-and-ip-source-guard | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dai.html) |
-| nxos-ra-guard | ipv6-first-hop-security | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ipv6-first-hop-security.html) |
+| nxos-ra-guard | ipv6-first-hop-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ipv6-first-hop-security.html) |
 | nxos-pacl-bind | acl-bindings | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ip-acls.html) |
 | nxos-port-security | port-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-port-security.html) |
 | nxos-qos-classification | classification | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-marking/marking-configurations.html) |
@@ -897,6 +901,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-partner-ospf-connected | redistribution | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html) |
 | nxos-tls12-and-tls13-without-sudi | tls-and-trust | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-106x/m-n9k-nx-api-cli-101x.pdf#page=11) |
 | nxos-span-multiple-sources-shut | span-and-erspan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-switched-port-analyzer.html) |
+| nxos-telemetry-dme-51 | telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/chapter-3.html) |
+| nxos-telemetry-dme-52 | telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/chapter-3.html) |
 
 ## iosxr
 
@@ -912,8 +918,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-bundle-ether | interfaces-bundle | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=90) |
 | iosxr-vrf-bgp | routing-vrf | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-bgp-cg-77x-ncs540/bgp-overview.html) |
 | iosxr-replace-delimiters | configuration-commit | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/74x/b-routing-cg-ncs5500-74x.pdf#page=177) |
-| iosxr-telemetry-destination | flow-telemetry | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/710x/configuration/guide/b-telemetry-cg-ncs5500-710x/dial-out-telemetry-session-from-router-to-destination.html) |
-| iosxr-telemetry-sensor-cpu | flow-telemetry | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/710x/configuration/guide/b-telemetry-cg-ncs5500-710x/dial-out-telemetry-session-from-router-to-destination.html) |
+| iosxr-telemetry-destination | flow-telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/710x/configuration/guide/b-telemetry-cg-ncs5500-710x/dial-out-telemetry-session-from-router-to-destination.html) |
+| iosxr-telemetry-sensor-cpu | flow-telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/710x/configuration/guide/b-telemetry-cg-ncs5500-710x/dial-out-telemetry-session-from-router-to-destination.html) |
 | iosxr-telemetry-subscription | flow-telemetry | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/710x/configuration/guide/b-telemetry-cg-ncs5500-710x/dial-out-telemetry-session-from-router-to-destination.html) |
 | iosxr-telemetry-event-driven | flow-telemetry | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/710x/configuration/guide/b-telemetry-cg-ncs5500-710x/dial-out-telemetry-session-from-router-to-destination.html) |
 | iosxr-macsec-policy | security-macsec | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/macsec/configuration-guide/macsec-config-guide-cisco8000.pdf#page=58) |
@@ -1022,7 +1028,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-tacacs-server-group | tacacs | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/authentication-authorization-and-accounting-commands.html) |
 | iosxr-tls-trustpoint-skeleton | tls-and-trust | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/secure-shell-and-secure-sockets-layer-commands.html) |
 | iosxr-netconf-ssh-agent | netconf | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/75x/b-system-management-cg-8k-75x/implementing_the_network_configuration_protocol.html) |
-| iosxr-gnmi-grpc-agent | gnmi-and-openconfig | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/programmability/b-programmability-configuration-guide-cisco8000/m-grpc-fundamentals-and-authentication_2.html) |
+| iosxr-gnmi-grpc-agent | gnmi-and-openconfig | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/programmability/b-programmability-configuration-guide-cisco8000/m-grpc-fundamentals-and-authentication_2.html) |
 | iosxr-sflow-sampler | sflow | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/netflow/configuration-guide/netflow-configuration-ios-xr-8000/sflow-configuration-for-traffic-monitoring-and-analysis/configure-sflow.html) |
 | iosxr-erspan-gre-tunnel | span-and-erspan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/interfaces/25xx/b-interfaces-hardware-component-cg-25xx-ncs540/config-traffic-mirroring.html) |
 | iosxr-ipsla-icmp-operation | active-probes | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-monitoring/711x/configuration/guide/b-system-monitoring-cg-cisco8k-711x/implementing-ip-service-level-agreements.html) |
@@ -1214,8 +1220,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-vxlan-dci | dc-interconnect | Typed | [Source](https://www.arista.com/en/um-eos/eos-vxlan-configuration) |
 | eos-gre-tunnel | gre-and-ip-tunnels | Typed | [Source](https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=2149) |
 | eos-eapi-https | vendor-apis | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
-| eos-gnmi-enable | gnmi-and-openconfig | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
-| eos-gnmi-telemetry | telemetry | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-gnmi-enable | gnmi-and-openconfig | Typed | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-gnmi-telemetry | telemetry | Typed | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
 | eos-mac-acl | mac-acls | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 | eos-mac-acl-binding | acl-bindings | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 | eos-copp-lldp | control-plane-policing | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-traffic-management) |
@@ -1294,7 +1300,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-varp-anycast-gateway | anycast-gateway | Typed | [Source](https://www.arista.com/en/um-eos/eos-vrrp-and-varp) |
 | eos-link-tracking-upstream-downstream | link-detection | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
 | eos-qinq-tunnel-port | qinq-and-evc | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-virtual-lans-vlans) |
-| eos-ipv6-address-locking-port | ipv6-first-hop-security | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-ip-address-locking) |
+| eos-ipv6-address-locking-port | ipv6-first-hop-security | Typed | [Source](https://www.arista.com/en/um-eos/eos-ip-address-locking) |
 | eos-ipv4-icmp-redirect-control | icmp-and-path-discovery | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
 | eos-ip-counters-layer3 | counters-and-thresholds | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-ingress-and-egress-per-port-for-ipv4-and-ipv6-counters) |
 | eos-overheat-shutdown-policy | environmental-alarms | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-environment-commands) |
@@ -1465,18 +1471,18 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-more-qos-tc-to-dscp | marking-and-trust | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-tc-dscp-map.yang) |
 | sonic-more-qos-port-marking-map | marking-and-trust | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang) |
 | sonic-more-qos-port-classifier-map | classification | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang) |
-| sonic-more-qos-scheduler-meter | shaping-and-scheduling | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-scheduler.yang) |
+| sonic-more-qos-scheduler-meter | shaping-and-scheduling | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-scheduler.yang) |
 | sonic-more-copp-meter-group | control-plane-policing | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-copp.yang) |
 | sonic-more-mac-move-guard-global | port-security | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mac-move-guard.yang) |
 | sonic-more-telemetry-tls-file-references | tls-and-trust | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-telemetry.yang) |
 | sonic-more-qos-dot1p-port-map | classification | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang) |
 | sonic-more-qos-portchannel-map | classification | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang) |
-| sonic-more-qos-packet-meter | shaping-and-scheduling | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-scheduler.yang) |
+| sonic-more-qos-packet-meter | shaping-and-scheduling | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-scheduler.yang) |
 | sonic-more-mac-move-guard-learn-action | port-security | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mac-move-guard.yang) |
 | sonic-more-mac-move-guard-disabled | port-security | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mac-move-guard.yang) |
-| sonic-more-qos-meter-bytes-egress | shaping-and-scheduling | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-scheduler.yang) |
-| sonic-more-qos-meter-packets-low-rate | shaping-and-scheduling | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-scheduler.yang) |
-| sonic-more-qos-meter-packets-high-rate | shaping-and-scheduling | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-scheduler.yang) |
+| sonic-more-qos-meter-bytes-egress | shaping-and-scheduling | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-scheduler.yang) |
+| sonic-more-qos-meter-packets-low-rate | shaping-and-scheduling | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-scheduler.yang) |
+| sonic-more-qos-meter-packets-high-rate | shaping-and-scheduling | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-scheduler.yang) |
 | sonic-more-copp-meter-drop-profile | control-plane-policing | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-copp.yang) |
 | sonic-more-console-ssh-hardening | ssh | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ssh-server.yang) |
 | sonic-bmp-rib-snapshot | bgp-monitoring | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bmp.yang) |

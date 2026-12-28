@@ -69,7 +69,24 @@
     "native_sha256": "4166647e37fe86037af4620f2c5c32ff2d9624de029dcce520fa3d6ae5e57501",
     "statements": 1,
     "syntax_sha256": "6ba5c57fe21538bd425e8c1153dba0d06f4f9767b3d24ee576b495a3d153b2ad",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-buffers": {
+          "entry": [
+            {
+              "fields": {
+                "mode": "dynamic",
+                "size": "1048576",
+                "type": "ingress"
+              },
+              "key": "lab_ingress_pool",
+              "kind": "buffer-pool"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-hw-chassis-switch-host-power-policy": {
     "native_sha256": "d357cece120ffa2a3f02e99b525316dfe7fda2291b01ba0517969af4408d7cab",
@@ -202,7 +219,23 @@
     "native_sha256": "7e9276fe347d8b204e86d20f6b9834b9da3e425b4e42774fa9804923a22ad662",
     "statements": 1,
     "syntax_sha256": "90c67d7e1feb394b09175300385eb14c9550d08a5210f96ed6a4d16757cef1da",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-buffers": {
+          "entry": [
+            {
+              "fields": {
+                "type": "DWRR",
+                "weight": 10
+              },
+              "key": "lab_drr",
+              "kind": "scheduler"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-hw-tc-queue-high": {
     "native_sha256": "a80610d14f7035aab00168f9abf0f392612e811c1cabb4d809491e978f8a293d",

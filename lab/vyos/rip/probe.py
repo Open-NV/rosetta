@@ -390,7 +390,7 @@ def main():
         import rip_peer
 
         return rip_peer.main()
-    print("ROSETTA_STARTED", flush=True)
+    print("\nROSETTA_STARTED", flush=True)
     try:
         probe()
         print("ROSETTA_RIP PASS", flush=True)

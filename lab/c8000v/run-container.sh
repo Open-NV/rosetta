@@ -18,6 +18,37 @@ fi
 rm -f "$capture"
 rm -f /captures/c8000v-fabric-bgp-checkpoint.txt /captures/c8000v-fabric-base.txt
 
+if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = servers ]; then
+    baseline=/captures/c8000v-servers-dhcp-baseline.txt
+    final=/captures/c8000v-servers-final.txt
+    status=/captures/c8000v-servers-status.txt
+    rm -f "$baseline" "$final" "$status"
+    runner_status=0
+    timeout --signal=TERM --kill-after=30s 50m \
+        expect -f /lab/run-c8000v.exp "$image" /captures || runner_status=$?
+    test -s "$status" || { echo 'C8000V server runner did not produce a fixed result category.' >&2; exit 1; }
+    case "$(cat "$status")" in
+        complete)
+            [ "$runner_status" -eq 0 ] && test -s "$baseline" && test -s "$final" || {
+                echo 'C8000V server runner reported incomplete success.' >&2; exit 1;
+            }
+            echo 'C8000V DHCP checkpoint and RPKI readback completed.'
+            exit 0
+            ;;
+        rpki-command-rejected|rpki-command-error)
+            test -s "$baseline" || { echo 'RPKI failure has no validated DHCP checkpoint.' >&2; exit 1; }
+            [ "$runner_status" -ne 0 ] || { echo 'RPKI failure status disagrees with runner exit.' >&2; exit 1; }
+            echo 'C8000V DHCP checkpoint passed; RPKI command was rejected or errored.'
+            exit "$runner_status"
+            ;;
+        *)
+            echo 'C8000V server runner stopped before an allowlisted result.' >&2
+            [ "$runner_status" -ne 0 ] || exit 1
+            exit "$runner_status"
+            ;;
+    esac
+fi
+
 case "${ROSETTA_C8000V_READBACK:-scoped}" in
     scoped) readback_heading='Matched lines from actual show running-config serial output:' ;;
     full|rip|mpls|ethernet) readback_heading='Allowlisted lines matched while streaming full show running-config output:' ;;

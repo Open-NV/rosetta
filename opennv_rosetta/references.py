@@ -51,7 +51,21 @@ def check_references(
     interfaces = device.get("interfaces", {}).get("interface", [])
     interface_names = {row["name"] for row in interfaces}
     cli_interfaces = {name.casefold() for name in interface_names}
+    for index, sub in enumerate(device.get("telemetry", {}).get("mdt-subscription", []), 1):
+        if "source-interface" in sub:
+            ref(
+                "telemetry-source-interface",
+                index,
+                sub["source-interface"].casefold() in cli_interfaces,
+            )
     settings = device.get("system", {}).get("config", {})
+    firsthop = device.get("ipv6-first-hop-security", {})
+    firsthop_policies = {row["name"] for row in firsthop.get("ra-policy", [])}
+    for index, binding in enumerate(firsthop.get("ra-binding", []), start=1):
+        ref("ipv6-ra-policy", index, binding["policy"] in firsthop_policies)
+        ref("ipv6-ra-interface", index, binding["interface"] in interface_names)
+    for index, locking in enumerate(firsthop.get("address-locking", []), start=1):
+        ref("ipv6-locking-interface", index, locking["interface"] in interface_names)
     for index, vpn in enumerate(device.get("vyos-vpn", {}).get("vpn-family", []), 1):
         ref("vpn-bgp-vrf", index, vpn["vrf"] in vrfs)
     for index, vpn in enumerate(routing.get("bgp", {}).get("vpn-instance", []), 1):

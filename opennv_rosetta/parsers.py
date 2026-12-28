@@ -40,6 +40,7 @@ from . import (
     port_security,
     sdwan,
     sonic,
+    sonic_buffers,
     sonic_frr,
     sonic_mirror,
     sonic_qos,
@@ -131,6 +132,7 @@ class Projection:
     members: list = field(default_factory=list)
     sonic_vrrp_rows: list = field(default_factory=list)
     sonic_mirror_rows: list = field(default_factory=list)
+    sonic_buffer_rows: list = field(default_factory=list)
     frr: dict = field(default_factory=dict)
     qos: dict = field(default_factory=dict)
     nvgre: dict = field(default_factory=dict)
@@ -404,6 +406,8 @@ class Projection:
             device.setdefault("routing", {})["sonic-frr"] = self.frr
         if self.qos:
             device["sonic-qos"] = self.qos
+        if self.sonic_buffer_rows:
+            device["sonic-buffers"] = sonic_buffers.to_candidate(self.sonic_buffer_rows)
         if filters := self.filters.data():
             device["packet-filters"] = filters
         if self.access_lists.groups:
@@ -1231,6 +1235,8 @@ class Projection:
         if sonic_frr.consume(self.frr, table, key, fields):
             return True
         if sonic_qos.consume(self.qos, table, key, fields):
+            return True
+        if sonic_buffers.consume(self.sonic_buffer_rows, table, key, fields):
             return True
         if tunnels.nvgre_row(self.nvgre, table, key, fields):
             return True

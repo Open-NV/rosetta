@@ -1,0 +1,9 @@
+{
+  "Cisco-IOS-XR-man-restconf-cfg:restconf": {
+    "agent": {
+      "enable": [
+        null
+      ]
+    }
+  }
+}

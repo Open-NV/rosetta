@@ -47,7 +47,18 @@ rosetta check-extranet fixtures/devices/extranet/agreement.json \
   fixtures/devices/extranet/ios.cfg fixtures/devices/extranet/iosxe.cfg
 ```
 
-The command accepts two isolated, default-VRF IPv4 fragments on an untagged or single-tagged Ethernet handoff in either IOS profile. Each side needs one enabled /30 or /31 handoff, one enabled Ethernet interface per connected export and one RIPv2 process. Both ends must select the same subnet with distinct valid addresses. The checker requires disjoint export and transit networks, classful network selectors, explicit version settings in both directions, disabled automatic summarization and a single exception to the passive default.
+The command accepts two isolated, default-VRF IPv4 fragments on an untagged or single-tagged Ethernet handoff in the classic IOS and autonomous IOS XE profiles. It also accepts an untagged Ethernet handoff between one Cisco profile and VyOS. Each Cisco side needs one explicitly enabled /30 or /31 handoff and one enabled Ethernet interface per declared connected export. VyOS must use physical `ethN` interfaces with one IPv4 address each; its native model has no explicit administrative-up command, so absence of `disable` is treated as the configured default and does not prove operational state. The paired sides must use the same transit subnet with distinct valid addresses. The checker requires disjoint declared export and transit networks, explicit RIPv2 send and receive version 2 on the handoff, and policy that permits exactly the agreed routes.
+
+For Cisco, classic `router rip` network selectors must cover the declared exports and transit network, `no auto-summary` is required, and `passive-interface default` must have exactly one handoff exception. For VyOS, network entries must exactly match all configured connected IPv4 networks and the transit network. Non-handoff interfaces must be passive; the handoff must have explicit per-interface filter bindings. Each VyOS prefix list must contain the exact agreed permits followed by a final `0.0.0.0/0 le 32` deny. The explicit deny is required by this comparison, even though prefix-list default behavior is also deny. Update, timeout, and garbage-collection timers, when configured in the candidate profile, must remain in the documented 5–2147483647 second range. These checks do not validate timer convergence behavior or device state.
+
+The checked-in [autonomous XE and VyOS pair](examples/extranet-vyos/) is an offline synthetic example. Run it with:
+
+```sh
+rosetta check-extranet docs/examples/extranet-vyos/agreement.json \
+  docs/examples/extranet-vyos/iosxe.cfg docs/examples/extranet-vyos/vyos.set
+```
+
+VyOS's [RIP guide](https://docs.vyos.io/en/rolling/configuration/protocols/rip.html) documents interface selection, passive interfaces, interface prefix-list filters, and timer bounds. Its [prefix-list guide](https://docs.vyos.io/en/rolling/configuration/policy/prefix-list.html) documents rule actions and prefix-length matching. The [Ethernet guide](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) documents the interface `disable` setting; this checker treats its absence as the configured default and reports no claim about operational state. The VyOS profile is limited to direct untagged `ethN` interfaces and does not infer admin state from the host, guest, or interface carrier.
 
 For the [single-tag agreement](../fixtures/devices/extranet/tagged/agreement.json), both partners specify VLAN 217. The [IOS endpoint](../fixtures/devices/extranet/tagged/ios.cfg) uses subinterface 17 and the [XE endpoint](../fixtures/devices/extranet/tagged/iosxe.cfg) uses 909. Those numbers are local. The two explicit `encapsulation dot1Q` commands determine the wire tag. Both must match the agreement, even if both routers change together.
 

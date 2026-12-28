@@ -2437,7 +2437,35 @@
     "native_sha256": "11a87aa51aa688f249007baf2c2a15ee2cb1dd515da8ffe895c457329b04f94d",
     "statements": 4,
     "syntax_sha256": "b65dd6ba9f8529e54ab694615aebf417642b7fc305a91f044ad1e771efd78855",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        },
+        "ipv6-first-hop-security": {
+          "profile": "ios",
+          "ra-binding": [
+            {
+              "interface": "GigabitEthernet1/0/10",
+              "policy": "LAB-HOST"
+            }
+          ],
+          "ra-policy": [
+            {
+              "device-role": "host",
+              "name": "LAB-HOST"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-ipv6-interface": {
     "native_sha256": "c3b907cf30d479e2688a00dddea7a254d9ba888f798731834c9eb0d77c1b3d3c",

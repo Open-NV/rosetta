@@ -1,0 +1,25 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "planned_input": "lab/c8000v/fabric.cfg",
+  "date_utc": "2026-12-28",
+  "runner_commit": "ea2f771f9bc0fd7a651513811dce7125c1d5502c",
+  "evidence": "partial-readback",
+  "baseline": {
+    "outcome": "matched",
+    "verified_lines": 11,
+    "scope": "Ethernet and loopback addressing, BGP local AS and router ID, remote AS and update source"
+  },
+  "evpn": {
+    "command": "address-family l2vpn evpn",
+    "outcome": "returned-to-router",
+    "explicit_cli_rejection": false,
+    "readback": "not-attempted"
+  },
+  "nve": "skipped",
+  "limitations": "The checkpoint precedes the EVPN command. The guest returned to BGP router configuration without entering the address family. No matched explicit rejection, configured EVPN session, route exchange, forwarding or restart result was observed."
+}

@@ -1,0 +1,176 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-mirror-routing-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "local-span-readback",
+      "expected_readback": [
+        "monitor session EOS-MIRROR-LAB source ethernet 1 rx",
+        "monitor session EOS-MIRROR-LAB destination ethernet 2"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "monitor session EOS-MIRROR-LAB source ethernet 1 rx",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "monitor session EOS-MIRROR-LAB destination ethernet 2",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [],
+      "missing": [
+        "monitor session EOS-MIRROR-LAB source ethernet 1 rx",
+        "monitor session EOS-MIRROR-LAB destination ethernet 2"
+      ],
+      "status": "readback_mismatch"
+    },
+    {
+      "id": "isis-connected-redistribution-filter",
+      "expected_readback": [
+        "ip prefix-list EOS-MIRROR-ISIS seq 10 permit 192.0.2.200/32",
+        "route-map EOS-MIRROR-ISIS permit 10",
+        "   match ip address prefix-list EOS-MIRROR-ISIS",
+        "interface Loopback200",
+        "   ip address 192.0.2.200/32",
+        "router isis EOS-ISIS-LAB",
+        "   net 49.0001.1920.0000.0200.00",
+        "   redistribute connected route-map EOS-MIRROR-ISIS",
+        "   address-family ipv4 unicast"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip prefix-list EOS-MIRROR-ISIS seq 10 permit 192.0.2.200/32",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "route-map EOS-MIRROR-ISIS permit 10",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "match ip address prefix-list EOS-MIRROR-ISIS",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "interface Loopback200",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "ip address 192.0.2.200/32",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 8,
+          "command": "router isis EOS-ISIS-LAB",
+          "mode": "isis",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 9,
+          "command": "net 49.0001.1920.0000.0200.00",
+          "mode": "isis",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 10,
+          "command": "redistribute connected route-map EOS-MIRROR-ISIS",
+          "mode": "isis",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 11,
+          "command": "address-family ipv4 unicast",
+          "mode": "isis-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 12,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Loopback200",
+        "   ip address 192.0.2.200/32",
+        "ip prefix-list EOS-MIRROR-ISIS seq 10 permit 192.0.2.200/32",
+        "route-map EOS-MIRROR-ISIS permit 10",
+        "   match ip address prefix-list EOS-MIRROR-ISIS",
+        "router isis EOS-ISIS-LAB",
+        "   net 49.0001.1920.0000.0200.00",
+        "   redistribute connected route-map EOS-MIRROR-ISIS",
+        "   address-family ipv4 unicast"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-28T05:15:44.356786+00:00"
+}

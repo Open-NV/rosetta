@@ -2446,7 +2446,17 @@
     "native_sha256": "b27aad38b9af1e7a5f859ccae49286d4beaddbc1258776d209b8302d7c3c413a",
     "statements": 2,
     "syntax_sha256": "34a851eea6bc8d95beadd769428b9f055d2694fe51de7dece02b20837c480b7e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "gnmi": {
+            "grpc-enabled": true,
+            "openconfig-enabled": true
+          },
+          "profile": "nxos"
+        }
+      }
+    }
   },
   "nxos-gre-tunnel-interface": {
     "native_sha256": "f4190f6d6f58ac387e4e130d3eb075d947784f66632b8b8fad358cad6ca9df3d",
@@ -4492,7 +4502,35 @@
     "native_sha256": "0ac9d5c77adcabef1b889915cca467bf06d24ab5e3a4dd37759fa7289a9e6ab2",
     "statements": 4,
     "syntax_sha256": "514ea5db461fea770d957df7ac8fd9464aef87d24910696137900da4019c8352",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/10"
+              },
+              "name": "Ethernet1/10"
+            }
+          ]
+        },
+        "ipv6-first-hop-security": {
+          "profile": "nxos",
+          "ra-binding": [
+            {
+              "interface": "Ethernet1/10",
+              "policy": "LAB-RA"
+            }
+          ],
+          "ra-policy": [
+            {
+              "device-role": "host",
+              "name": "LAB-RA"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-radius-server-address": {
     "native_sha256": "3e2e03682d4a526cc91547889456309d5d4495b67da245c41123e96a1befa5de",
@@ -5578,13 +5616,138 @@
     "native_sha256": "7847b7dc4f2da4ca6ff8ddad4d6d0c7736c3c0f21aaa531bf3b541ac17f49912",
     "statements": 4,
     "syntax_sha256": "c5cb0b3feedcf8550ff537a5f41064949e3e4e435551f89233cae783b685c2b2",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "telemetry"
+            ]
+          }
+        },
+        "telemetry": {
+          "nxos-destination": [
+            {
+              "address": "192.0.2.250",
+              "encoding": "gpb",
+              "id": 33,
+              "port": 50051,
+              "protocol": "grpc"
+            }
+          ],
+          "profile": "nxos",
+          "telemetry-enabled": true
+        }
+      }
+    }
+  },
+  "nxos-telemetry-dme-51": {
+    "native_sha256": "ee7bb7f76e093c76890b24990c3be7a7940894a2a99f24038c3959448f086fac",
+    "statements": 10,
+    "syntax_sha256": "3b47e95eb763fa6cd4078a9f2e18cc5e6f51d548355091e7952ee6b90c298b3a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "telemetry"
+            ]
+          }
+        },
+        "telemetry": {
+          "nxos-destination": [
+            {
+              "address": "192.0.2.203",
+              "encoding": "gpb",
+              "id": 30,
+              "port": 50051,
+              "protocol": "grpc"
+            }
+          ],
+          "nxos-sensor": [
+            {
+              "data-source": "DME",
+              "id": 40,
+              "path": "sys/fm"
+            }
+          ],
+          "nxos-subscription": [
+            {
+              "destination-id": 30,
+              "id": 51,
+              "sample-interval": 0,
+              "sensor-id": 40
+            }
+          ],
+          "profile": "nxos",
+          "telemetry-enabled": true
+        }
+      }
+    }
+  },
+  "nxos-telemetry-dme-52": {
+    "native_sha256": "d26958e740ec0aa8cfaf78fc8f46cf933acaea794492c7515650c8d0f2755532",
+    "statements": 10,
+    "syntax_sha256": "8f27780b2af74792188480c0efe2a43480322a207eb31c00566ae961355f4105",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "telemetry"
+            ]
+          }
+        },
+        "telemetry": {
+          "nxos-destination": [
+            {
+              "address": "192.0.2.203",
+              "encoding": "gpb",
+              "id": 30,
+              "port": 50051,
+              "protocol": "grpc"
+            }
+          ],
+          "nxos-sensor": [
+            {
+              "data-source": "DME",
+              "id": 40,
+              "path": "sys/fm"
+            }
+          ],
+          "nxos-subscription": [
+            {
+              "destination-id": 30,
+              "id": 52,
+              "sample-interval": 15000,
+              "sensor-id": 40
+            }
+          ],
+          "profile": "nxos",
+          "telemetry-enabled": true
+        }
+      }
+    }
   },
   "nxos-telemetry-sensor": {
     "native_sha256": "755391d8f061ba099799e0938e7592705622eef4e72b8504e4ff0ae4636aade9",
     "statements": 4,
     "syntax_sha256": "72147303b47ba86c6a908ccbc753a634c73600c6275d2cfa9e4dd791682b9ff7",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "nxos-sensor": [
+            {
+              "data-source": "YANG",
+              "id": 6,
+              "path": "Cisco-NX-OS-Syslog-oper:syslog/messages"
+            }
+          ],
+          "profile": "nxos",
+          "telemetry-enabled": true
+        }
+      }
+    }
   },
   "nxos-telemetry-subscription": {
     "native_sha256": "689e761c3c39aba21e386a3d82eca1dbc3194037eeb57649ff8ea1311aa38f07",
@@ -5596,7 +5759,23 @@
     "native_sha256": "cd12216fc7e15afca5a1107d4e8b8ae31f1d63090726b91cb915c028a1f6515e",
     "statements": 2,
     "syntax_sha256": "a55392072dbf55278377574de760d8691ae13ca7ae07ec996788112a2bb66c26",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "telemetry"
+            ]
+          }
+        },
+        "telemetry": {
+          "gnmi": {
+            "grpc-enabled": true
+          },
+          "profile": "nxos"
+        }
+      }
+    }
   },
   "nxos-tls-nxapi-sudi-policy": {
     "native_sha256": "578fe7beebeb3b772268599ebaf50f7fcb2fb7da43a8add22fd775b638d8ba4e",

@@ -312,7 +312,7 @@ class Projection:
             return False
         line = statement.command
         match = re.fullmatch(
-            r"monitor session (\S+) source (?:ethernet ([1-9][0-9]{0,4})|port-channel ([1-9][0-9]{0,4}))(?: (rx|tx|both))?(?: ip access-group (\S+))?",
+            r"monitor session (\S+) source (?:(?:ethernet |Ethernet)([1-9][0-9]{0,4})|(?:port-channel |Port-Channel)([1-9][0-9]{0,4}))(?: (rx|tx|both))?(?: ip access-group (\S+))?",
             line,
         )
         if match:
@@ -321,7 +321,9 @@ class Projection:
             interface = f"Ethernet{match[2]}" if match[2] else f"Port-Channel{match[3]}"
             self._parse_source(row, "interface", interface, match[4] or "both", match[5])
             return True
-        match = re.fullmatch(r"monitor session (\S+) destination ethernet ([1-9][0-9]{0,4})", line)
+        match = re.fullmatch(
+            r"monitor session (\S+) destination (?:ethernet |Ethernet)([1-9][0-9]{0,4})", line
+        )
         if match:
             row = _session(self.config, self.profile, match[1])
             row["kind"] = "local"

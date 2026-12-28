@@ -1791,3 +1791,9 @@ iosxe-span-two-ingress-sources|SPAN and ERSPAN
 iosxr-erspan-gre-ipv6-bundle|SPAN and ERSPAN
 nxos-tls12-and-tls13-without-sudi|TLS and trust
 nxos-span-multiple-sources-shut|SPAN and ERSPAN
+nxos-telemetry-dme-51|Telemetry
+nxos-telemetry-dme-52|Telemetry
+iosxe-sdwan-transport-nms|Transport VPN
+iosxe-sdwan-transport-explicit-denials|Transport VPN
+iosxe-sdwan-transport-routing-services|Transport VPN
+iosxe-sdwan-transport-netconf|Transport VPN

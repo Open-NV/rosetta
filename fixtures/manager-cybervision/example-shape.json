@@ -1,0 +1,45 @@
+{
+  "name": "EXTRANET-MON",
+  "description": "Ethernet handoff lab",
+  "data": {
+    "virtualApplication": {
+      "captureInterfaceIP": {
+        "optionType": "global",
+        "value": "203.0.113.18"
+      },
+      "captureInterfaceSubnetMask": {
+        "optionType": "global",
+        "value": "255.255.255.240"
+      },
+      "collectionInterfaceIP": {
+        "optionType": "global",
+        "value": "198.51.100.2"
+      },
+      "collectionInterfaceSubnetMask": {
+        "optionType": "global",
+        "value": "255.255.255.252"
+      },
+      "virtualPortGroup5Ip": {
+        "optionType": "global",
+        "value": "198.51.100.1"
+      },
+      "virtualPortGroup6Ip": {
+        "optionType": "default"
+      },
+      "cvcId": {
+        "optionType": "global",
+        "value": "10000000-1111-4111-8111-000000000042"
+      },
+      "multipleErspanSourceInterfaces": [
+        {
+          "optionType": "global",
+          "value": "GigabitEthernet0/0/0"
+        },
+        {
+          "optionType": "global",
+          "value": "GigabitEthernet0/0/1"
+        }
+      ]
+    }
+  }
+}

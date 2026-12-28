@@ -2343,7 +2343,22 @@
     "native_sha256": "15df2b2fbcb706c2631a5d571c7b2a5b9429a0b082285b5dea102c479b2ec814",
     "statements": 5,
     "syntax_sha256": "97d226c8c83cf0c6245a9cb2c931c193c815dd570d7cb32e8e66282831c3269c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "gnmi": {},
+          "gnmi-server": [
+            {
+              "name": "LAB-GNMI",
+              "port": 9340,
+              "service": "gNMI",
+              "vrf": "LAB-MGMT"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-gre-ipv4-encap": {
     "native_sha256": "7ab5f24a3cfafbbae9d05db3e18d45cdec593976d2c0f9964e09fe0179ffc3c2",
@@ -4765,7 +4780,24 @@
     "native_sha256": "0d97cdfac068abf7e81adc3de3840ea925d65c88b03ed8c792658527ffed393b",
     "statements": 6,
     "syntax_sha256": "7d638733676b2ce043e04bb42932a1bceea52119c373fdfbb187ebb12fe1fd7a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "destination-group": [
+            {
+              "address": "192.0.2.250",
+              "encoding": "self-describing-gpb",
+              "name": "LAB-COLLECTOR",
+              "port": 50051,
+              "protocol": "grpc"
+            }
+          ],
+          "explicit-commit": true,
+          "model-driven": true,
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-telemetry-event-driven": {
     "native_sha256": "347e3d79e0c5f2b6122fde8a01d260766d3bcea7ac2aa0f31df4a19499ea0ac3",
@@ -4777,7 +4809,21 @@
     "native_sha256": "1e54ff942f69ec9c6aded63b764762ed89e20ec1f681857e49be7dc9df912e5e",
     "statements": 4,
     "syntax_sha256": "88717ff34a381d4080c3a45b4005bf3443c309d1f4763b10a6d070fea18313a5",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "explicit-commit": true,
+          "model-driven": true,
+          "profile": "iosxr",
+          "sensor-group": [
+            {
+              "name": "LAB-CPU",
+              "path": "Cisco-IOS-XR-wdsysmon-fd-oper:system-monitoring/cpu-utilization"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-telemetry-subscription": {
     "native_sha256": "27d00a35e75ccdf714a59a1da0cfffd05477dfca8adf76fe50951f7b4a3a3f4d",

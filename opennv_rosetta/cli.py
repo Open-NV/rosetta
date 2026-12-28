@@ -8,6 +8,7 @@ from pathlib import Path
 
 from . import PLATFORMS, ConfigError, check_device, inspect, merge, parse, translate, validate
 from .audit import audit
+from .cybervision import check_cybervision
 from .ethernet_pair import check_ethernet_pair
 from .extranet import check_extranet
 from .fleet import check_fleet
@@ -93,6 +94,11 @@ def main():
     )
     fleet.add_argument("input", type=Path, metavar="manifest")
     fleet.add_argument("--require-all-profiles", action="store_true")
+    cv = commands.add_parser(
+        "check-cybervision", help="Check a Manager Cyber Vision payload with device bindings"
+    )
+    cv.add_argument("input", type=Path)
+    cv.add_argument("--bindings", type=Path)
     args = cli.parse_args()
     try:
         if args.action == "check-fleet":
@@ -102,6 +108,13 @@ def main():
                 raise SystemExit(1)
             return
         text = args.input.read_bytes().decode()
+        if args.action == "check-cybervision":
+            bindings = args.bindings.read_bytes().decode() if args.bindings else None
+            report = check_cybervision(text, bindings)
+            print(json.dumps(report, indent=2))
+            if not report["schema-form"]:
+                raise SystemExit(1)
+            return
         if args.action == "check-extranet":
             result = check_extranet(
                 args.agreement.read_bytes().decode(), text, args.peer.read_bytes().decode()
@@ -191,6 +204,7 @@ def main():
             "check-vpn-pair",
             "check-ethernet-pair",
             "check-fleet",
+            "check-cybervision",
         }:
             cli.error("Cannot read or validate a device input")
         cli.error(str(exc))

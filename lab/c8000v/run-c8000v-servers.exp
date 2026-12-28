@@ -1,0 +1,339 @@
+# Sourced after the shared read-only boot reaches privileged EXEC.
+set capture_dir $capture
+file mkdir $capture_dir
+set script_dir [file join [file dirname [info script]] servers]
+set target_lines {}
+set active_block ""
+set seen_pool(entered) 0
+set seen_exclusion 0
+set seen_bgp 0
+set seen_rpki 0
+set seen_log_default 0
+set end_seen 0
+set response_count 0
+set banner_delimiter ""
+set phase ""
+proc xe_status {status} {
+    global capture_dir
+    set handle [open [file join $capture_dir c8000v-servers-status.txt] w]
+    puts $handle $status
+    close $handle
+}
+
+proc xe_fail {category} {
+    global phase response_count target_lines
+    xe_status "$phase-$category"
+    puts stderr "C8000V stage: DHCP/RPKI phase=$phase result=$category response_lines=$response_count matched_lines=[llength $target_lines]"
+    exit 1
+}
+
+proc checked {command prompt stage} {
+    global sent_commands terms_prompt_pattern command_timeout_seconds timeout
+    set_stage_timeout "configuration" $command_timeout_seconds $stage
+    lappend sent_commands $command
+    send -- "$command\r"
+    expect {
+        -nocase -re $terms_prompt_pattern {
+            puts stderr "C8000V stage: DHCP/RPKI stopped at an explicit terms prompt"
+            xe_status "runner-terms-prompt"
+            exit 2
+        }
+        -nocase -re {% invalid input|% incomplete command|% ambiguous command} {
+            puts stderr "C8000V stage: DHCP/RPKI command explicitly rejected: $stage"
+            xe_status "command-rejected"
+            exit 3
+        }
+        -nocase -re {% error|unknown command} {
+            puts stderr "C8000V stage: DHCP/RPKI command error: $stage"
+            xe_status "command-error"
+            exit 4
+        }
+        -re $prompt { }
+        timeout {
+            puts stderr "C8000V stage: DHCP/RPKI timed out during command: $stage"
+            xe_status "command-timeout"
+            exit 124
+        }
+        eof { qemu_failure $stage }
+    }
+    puts stderr "C8000V stage: DHCP/RPKI confirmed $stage"
+}
+
+proc clean_line {raw} {
+    regsub -all {\x1b\[[0-9;]*m} $raw "" line
+    if {[regexp {[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]} $line] || [string first "\033" $line] >= 0} {
+        return -code error "control sequence"
+    }
+    regsub {[ \t]+$} $line "" line
+    return $line
+}
+
+proc close_target_block {} {
+    global active_block seen_pool seen_lan_description seen_lan_address phase
+    if {$active_block eq "pool"} {
+        foreach key {network router dns option150 lease} {
+            if {!$seen_pool($key)} { xe_fail "incomplete-target-pool" }
+        }
+    } elseif {$active_block eq "lan"} {
+        if {!$seen_lan_description || !$seen_lan_address} { xe_fail "incomplete-ethernet-lan" }
+    } elseif {$active_block eq "bgp" && $phase eq "base"} {
+        xe_fail "unexpected-bgp-in-dhcp-checkpoint"
+    }
+    set active_block ""
+}
+
+proc server_line {raw} {
+    global phase target_lines active_block seen_pool seen_exclusion seen_bgp seen_rpki seen_log_default end_seen
+    global seen_lan seen_lan_description seen_lan_address seen_lan_no_shutdown seen_lan_defaults
+    global response_count banner_delimiter
+    if {[catch {clean_line $raw} line]} { xe_fail "control-sequence" }
+    if {$line eq ""} { return }
+    incr response_count
+    if {[regexp -nocase {(% invalid input|% incomplete command|% ambiguous command|% error|unknown command|--more--|press any key)} $line]} {
+        xe_fail "cli-error-or-pagination"
+    }
+    if {$end_seen} { xe_fail "data-after-end-marker" }
+    if {$line eq "show running-config" || [regexp {^ROSETTA-C8000V#[ \t]*show running-config$} $line]} { return }
+    if {$banner_delimiter ne ""} {
+        if {$line eq $banner_delimiter} { set banner_delimiter "" }
+        return
+    }
+    if {$line eq "Building configuration..." || [regexp {^Current configuration : [0-9]+ bytes$} $line]} { return }
+    if {[regexp {^banner[ \t]+[^ \t]+[ \t]+(.+)$} $line -> delimiter]} {
+        close_target_block
+        set banner_delimiter $delimiter
+        return
+    }
+    if {$line eq "!"} { close_target_block; return }
+    if {$line eq "end"} {
+        close_target_block
+        if {!$seen_exclusion || !$seen_pool(entered) || !$seen_lan} { xe_fail "missing-dhcp-target" }
+        if {$phase eq "final" && !$seen_rpki} { xe_fail "missing-rpki-cache" }
+        if {$phase eq "final" && !$seen_bgp} { xe_fail "missing-bgp-process" }
+        if {$phase eq "base" && $seen_rpki} { xe_fail "rpki-present-before-probe" }
+        if {$banner_delimiter ne ""} { xe_fail "unterminated-banner" }
+        set end_seen 1
+        return
+    }
+    if {[string index $line 0] eq " " || [string index $line 0] eq "\t"} {
+        if {$active_block eq "lan"} {
+            if {$line eq " description LAB-DHCP-SERVER-LAN" && !$seen_lan_description} {
+                set seen_lan_description 1
+                lappend target_lines $line
+                return
+            }
+            if {$line eq " ip address 198.51.100.1 255.255.255.0" && !$seen_lan_address} {
+                set seen_lan_address 1
+                lappend target_lines $line
+                return
+            }
+            if {$line eq " no shutdown" && !$seen_lan_no_shutdown} {
+                set seen_lan_no_shutdown 1
+                return
+            }
+            set default_key "$active_block:$line"
+            if {$line in {" negotiation auto" " speed auto" " duplex auto" " mop disabled" " no mop enabled" " no mop sysid"}} {
+                if {$default_key in $seen_lan_defaults} { xe_fail "duplicate-known-interface-default" }
+                lappend seen_lan_defaults $default_key
+                return
+            }
+            xe_fail "unexpected-or-duplicate-ethernet-lan-line"
+        }
+        if {$active_block eq "pool"} {
+            set expected {
+                " network 198.51.100.0 255.255.255.0" network
+                " default-router 198.51.100.1" router
+                " dns-server 192.0.2.53 192.0.2.54" dns
+                " option 150 ip 192.0.2.60" option150
+                " lease 0 8" lease
+            }
+            foreach {value key} $expected {
+                if {($line eq $value || $line eq "  $value") && !$seen_pool($key)} {
+                    set seen_pool($key) 1
+                    lappend target_lines $line
+                    return
+                }
+            }
+            xe_fail "unexpected-or-duplicate-dhcp-pool-line"
+        }
+        if {$active_block eq "bgp"} {
+            if {$line eq " bgp log-neighbor-changes" && !$seen_log_default} {
+                set seen_log_default 1
+                return
+            }
+            if {$line eq " bgp rpki server tcp 192.0.2.200 port 3323 refresh 600" && $phase eq "final" && !$seen_rpki} {
+                set seen_rpki 1
+                lappend target_lines "router bgp 64512"
+                lappend target_lines $line
+                return
+            }
+            xe_fail "unexpected-or-duplicate-bgp-line"
+        }
+        return
+    }
+    if {$active_block ne ""} { close_target_block }
+    if {$line eq "ip dhcp excluded-address 198.51.100.1 198.51.100.20"} {
+        if {$seen_exclusion} { xe_fail "duplicate-dhcp-exclusion" }
+        set seen_exclusion 1
+        lappend target_lines $line
+        return
+    }
+    if {[regexp {^ip dhcp (excluded-address|pool)([ \t]|$)} $line]} {
+        if {$line eq "ip dhcp pool LAB-CLIENTS" && !$seen_pool(entered)} {
+            set seen_pool(entered) 1
+            set active_block "pool"
+            lappend target_lines $line
+            return
+        }
+        xe_fail "unexpected-dhcp-scope"
+    }
+    if {$line eq "interface GigabitEthernet2"} {
+        if {$seen_lan} { xe_fail "duplicate-ethernet-lan" }
+        set seen_lan 1
+        set seen_lan_description 0
+        set seen_lan_address 0
+        set seen_lan_no_shutdown 0
+        set seen_lan_defaults {}
+        set active_block "lan"
+        lappend target_lines $line
+        return
+    }
+    if {[regexp {^interface[ \t]+} $line]} {
+        set active_block "other"
+        return
+    }
+    if {$line eq "router bgp 64512"} {
+        if {$phase eq "base"} { xe_fail "unexpected-bgp-in-dhcp-checkpoint" }
+        if {$seen_bgp} { xe_fail "duplicate-bgp-process" }
+        set seen_bgp 1
+        set active_block "bgp"
+        set seen_log_default 0
+        return
+    }
+    if {[regexp {^router bgp([ \t]|$)} $line]} { xe_fail "unexpected-bgp-process" }
+}
+
+proc projection_reset {next_phase} {
+    global phase target_lines active_block seen_pool seen_exclusion seen_lan seen_bgp seen_rpki seen_log_default end_seen response_count banner_delimiter
+    global seen_lan_description seen_lan_address seen_lan_no_shutdown seen_lan_defaults
+    set phase $next_phase
+    set target_lines {}
+    set active_block ""
+    set end_seen 0
+    set response_count 0
+    set banner_delimiter ""
+    set seen_exclusion 0
+    set seen_lan 0
+    set seen_lan_description 0
+    set seen_lan_address 0
+    set seen_lan_no_shutdown 0
+    set seen_lan_defaults {}
+    set seen_bgp 0
+    set seen_rpki 0
+    set seen_log_default 0
+    foreach key {entered network router dns option150 lease} { set seen_pool($key) 0 }
+}
+
+proc write_projection {path heading} {
+    global sent_commands target_lines
+    set handle [open $path w]
+    puts $handle "Synthetic CLI input confirmed by IOS XE prompts:"
+    foreach line $sent_commands { puts $handle $line }
+    puts $handle $heading
+    foreach line $target_lines { puts $handle $line }
+    close $handle
+}
+
+proc read_projection {next_phase path heading} {
+    global full_command timeout readback_timeout_seconds terms_prompt_pattern end_seen banner_delimiter
+    projection_reset $next_phase
+    set full_command "show running-config"
+    checked "terminal length 0" {ROSETTA-C8000V# *$} "disable pagination for $next_phase readback"
+    puts stderr "C8000V stage: DHCP/RPKI reading $next_phase allowlisted configuration"
+    set_stage_timeout "readback" $readback_timeout_seconds $next_phase
+    send -- "$full_command\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { puts stderr "C8000V stage: DHCP/RPKI stopped at explicit terms prompt"; xe_status "runner-terms-prompt"; exit 2 }
+        -re {([^\r\n]*)[\r\n]+} { server_line $expect_out(1,string); exp_continue -continue_timer }
+        -re {^(\x1b\[[0-9;]*m)*ROSETTA-C8000V#[ \t]*(\x1b\[[0-9;]*m)*$} {
+            if {!$end_seen || $banner_delimiter ne ""} { xe_fail "incomplete-running-config-response" }
+        }
+        timeout { puts stderr "C8000V stage: DHCP/RPKI timed out during $next_phase readback"; xe_status "$next_phase-readback-timeout"; exit 124 }
+        eof { qemu_failure "$next_phase running-config readback" }
+    }
+    write_projection $path $heading
+}
+
+proc rpki_command {command} {
+    global terms_prompt_pattern command_timeout_seconds sent_commands timeout
+    set_stage_timeout "configuration" $command_timeout_seconds "RPKI cache"
+    lappend sent_commands $command
+    send -- "$command\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { xe_status "runner-terms-prompt"; exit 2 }
+        -nocase -re {% invalid input|% incomplete command|% ambiguous command} {
+            expect {
+                -re {ROSETTA-C8000V\(config-router\)# *$} {
+                    xe_status "rpki-command-rejected"
+                    puts stderr "C8000V stage: DHCP/RPKI RPKI command explicitly rejected"
+                    exit 3
+                }
+                timeout { xe_status "rpki-rejection-timeout"; puts stderr "C8000V stage: DHCP/RPKI timed out resolving RPKI rejection"; exit 124 }
+                eof { qemu_failure "RPKI rejection" }
+            }
+        }
+        -nocase -re {% error|unknown command} { xe_status "rpki-command-error"; puts stderr "C8000V stage: DHCP/RPKI IOS XE reported RPKI command error"; exit 4 }
+        -re {ROSETTA-C8000V\(config-router\)# *$} { return accepted }
+        timeout { xe_status "rpki-command-timeout"; puts stderr "C8000V stage: DHCP/RPKI timed out during RPKI command"; exit 124 }
+        eof { qemu_failure "RPKI cache configuration" }
+    }
+}
+
+checked "configure terminal" [format "%s\\(config\\)# *$" $base_name] "enter global config"
+checked "hostname ROSETTA-C8000V" {ROSETTA-C8000V\(config\)# *$} "set synthetic hostname"
+set dhcp_file [open [file join $script_dir dhcp.cfg] r]
+set dhcp_rows [split [string trimright [read $dhcp_file]] "\n"]
+close $dhcp_file
+set candidate_block ""
+foreach row $dhcp_rows {
+    if {$row eq "!"} {
+        checked "exit" {ROSETTA-C8000V\(config\)# *$} "leave candidate submode"
+        set candidate_block ""
+        continue
+    }
+    if {$row eq ""} { continue }
+    if {$row eq "interface GigabitEthernet2"} {
+        checked $row {ROSETTA-C8000V\(config-if\)# *$} "enter DHCP server Ethernet LAN"
+        set candidate_block "interface"
+    } elseif {$row eq "ip dhcp pool LAB-CLIENTS"} {
+        checked $row {ROSETTA-C8000V\(dhcp-config\)# *$} "enter DHCP pool"
+        set candidate_block "pool"
+    } elseif {[string index $row 0] eq " "} {
+        if {$candidate_block eq "interface"} {
+            checked [string trim $row] {ROSETTA-C8000V\(config-if\)# *$} "set DHCP server LAN interface"
+        } elseif {$candidate_block eq "pool"} {
+            checked [string trim $row] {ROSETTA-C8000V\(dhcp-config\)# *$} "set DHCP pool option"
+        } else {
+            xe_status "candidate-parent-mismatch"
+            puts stderr "C8000V stage: DHCP/RPKI candidate has a child without its parent"
+            exit 1
+        }
+    } else {
+        checked $row {ROSETTA-C8000V\(config\)# *$} "set DHCP server scope"
+    }
+}
+checked "end" {ROSETTA-C8000V# *$} "finish DHCP candidate"
+read_projection "base" [file join $capture_dir c8000v-servers-dhcp-baseline.txt] "Allowlisted DHCP baseline lines matched:"
+puts stderr "C8000V stage: DHCP/RPKI DHCP baseline checkpoint saved before RPKI attempt"
+
+checked "configure terminal" {ROSETTA-C8000V\(config\)# *$} "enter config for RPKI"
+set rpki_file [open [file join $script_dir rpki.cfg] r]
+set rpki_rows [split [string trimright [read $rpki_file]] "\n"]
+close $rpki_file
+checked [lindex $rpki_rows 0] {ROSETTA-C8000V\(config-router\)# *$} "enter BGP process for RPKI"
+set rpki_status [rpki_command [string trim [lindex $rpki_rows 1]]]
+if {$rpki_status ne "accepted"} { xe_status "rpki-unexpected-status"; exit 4 }
+checked "end" {ROSETTA-C8000V# *$} "finish RPKI candidate"
+read_projection "final" [file join $capture_dir c8000v-servers-final.txt] "Allowlisted DHCP and RPKI lines matched:"
+xe_status "complete"
+puts stderr "C8000V stage: DHCP/RPKI DHCP and RPKI readbacks matched"

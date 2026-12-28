@@ -1,0 +1,60 @@
+{
+  "platform": "eos",
+  "release": "cEOSarm-lab 4.35.8M",
+  "captured_utc": "2026-12-28T05:08:54.342823+00:00",
+  "runner_commit": "4d34fd78f064d8df4abc4c9da73889da12539e80",
+  "case_set_id": "eos-mirror-security-v1",
+  "outcome": "incomplete",
+  "steps": [
+    {
+      "case": "local-span-readback",
+      "command": "configure",
+      "status": "accepted"
+    },
+    {
+      "case": "local-span-readback",
+      "command": "monitor session EOS-MIRROR-LAB source ethernet 1 rx",
+      "status": "accepted"
+    },
+    {
+      "case": "local-span-readback",
+      "command": "monitor session EOS-MIRROR-LAB destination ethernet 2",
+      "status": "accepted"
+    },
+    {
+      "case": "local-span-readback",
+      "command": "end",
+      "status": "accepted"
+    },
+    {
+      "case": "https-client-certificate-shutdown",
+      "command": "configure",
+      "status": "accepted"
+    },
+    {
+      "case": "https-client-certificate-shutdown",
+      "command": "management api http-commands",
+      "status": "accepted"
+    },
+    {
+      "case": "https-client-certificate-shutdown",
+      "command": "protocol https certificate",
+      "status": "prompt_timeout"
+    },
+    {
+      "case": "https-client-certificate-shutdown",
+      "command": "shutdown",
+      "status": "not_run"
+    },
+    {
+      "case": "https-client-certificate-shutdown",
+      "command": "end",
+      "status": "prompt_timeout"
+    }
+  ],
+  "readback": "not-attempted",
+  "skipped": [
+    "isis-connected-redistribution-filter"
+  ],
+  "limitations": "CLI prompt outcomes only. No shutdown input was sent after the timeout. Return to EXEC also timed out. The isolated guest was removed without a running-config readback."
+}

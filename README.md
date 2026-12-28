@@ -17,6 +17,9 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 
 - [Feature inventory and lab requirements](inventory/README.md) compares IOS, autonomous IOS XE, managed Catalyst SD-WAN IOS XE, Nexus NX-OS, IOS XR, Arista EOS, community SONiC and VyOS.
 - [Fleet comparison](docs/fleet.md) checks pairs of complete configurations serially and reports drift and missing coverage.
+- [Telemetry and gNMI](docs/telemetry.md) maps selected subscriptions and service settings across autonomous IOS XE, IOS XR, NX-OS and EOS.
+- [IPv6 first-hop security](docs/ipv6-first-hop-security.md) covers Cisco RA Guard and EOS IPv6 address locking on Ethernet ports.
+- [Manager Cyber Vision](docs/cybervision.md) checks documented SD-WAN Ethernet monitoring profiles and device-specific variables.
 - [Traffic mirroring](docs/mirroring.md) covers selected SPAN, ERSPAN and VyOS port bindings. [TLS and trust profiles](docs/trust-profiles.md) cover declarative settings and certificate review checks.
 - [Route redistribution](docs/redistribution.md) covers selected OSPF, IS-IS and RIP export policies and [SONiC exports into BGP](docs/sonic-redistribution.md).
 - [RPKI cache clients](docs/rpki.md) cover endpoint settings and dependencies for five profiles.
@@ -35,6 +38,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [Operational command examples](inventory/operations.md) separate diagnostics and capture commands from configuration input.
 - [Combined device configurations](fixtures/devices/) test interactions across system, interface, routing and policy settings on all eight profiles.
 - [Access lists and packet filters](docs/access-lists.md) describes same-platform policy parsing and interface bindings.
+- [SONiC buffer pools and WRED](docs/sonic-buffers.md) checks profile, queue and priority group references and ranges.
 - [SONiC counter polling](docs/sonic-flex.md) covers polling intervals, enable and delay settings, bulk reads and 30 database comparisons.
 - [SONiC port access control](docs/sonic-pac.md) covers CLI replay, two CONFIG_DB encodings and MAC move guard.
 - [Ethernet MAC ACLs](docs/mac-acl.md) covers ordered rules and ingress bindings, including IOS XR Ethernet services.

@@ -31,6 +31,23 @@ EXPECTED = {
         "assumption_terms": ("stateful", "4.2.0", "VLAN 100", "trusted"),
         "verification_terms": ("show ipv6 dhcp snooping",),
     },
+    "sonic-dell-ptp-boundary-ipv4-multicast": {
+        "feature": "PTP and SyncE",
+        "commands": (
+            "ptp mode boundary-clock",
+            "ptp domain-profile default",
+            "ptp network-transport ipv4 multicast",
+            "interface Eth 1/99/2",
+            " ip address 192.0.2.2/24",
+            " exit",
+            "ptp source-interface Eth 1/99/2",
+            "ptp port add Eth 1/99/1",
+            "ptp port add Eth 1/99/2",
+        ),
+        "scope_terms": ("Dell Enterprise SONiC 4.5.0", "not a generic SONiC profile"),
+        "assumption_terms": ("S5232F-ON", "S5248F-ON", "S5296F-ON", "Z9432F-ON", "PTP only"),
+        "verification_terms": ("show ptp", "grandmaster"),
+    },
     "sonic-dell-ptp-boundary-l2": {
         "feature": "PTP and SyncE",
         "commands": (
@@ -74,7 +91,7 @@ def test_dell_distribution_fixture_has_expected_scope(case_id):
     assert row["source"].startswith("https://www.dell.com/") or row["source"].startswith(
         "https://bbpimassetsp-aza7efghcfa8c2dh.a03.azurefd.net/"
     )
-    assert all(command in row["native"].splitlines() for command in expectation["commands"])
+    assert tuple(row["native"].splitlines()) == expectation["commands"]
     assert all(term in row["scope"] for term in expectation["scope_terms"])
     assert all(term in row["assumption"] for term in expectation["assumption_terms"])
     assert all(term in row["verification"] for term in expectation["verification_terms"])
@@ -89,8 +106,9 @@ def test_native_is_vendor_cli_and_not_upstream_config_db():
         assert row["native"].endswith("\n") is False
 
 
-def test_ptp_case_does_not_claim_synce_or_virtual_support():
-    row = load_cases()["sonic-dell-ptp-boundary-l2"]
+@pytest.mark.parametrize("name", ["l2", "ipv4-multicast"])
+def test_ptp_case_does_not_claim_synce_or_virtual_support(name):
+    row = load_cases()["sonic-dell-ptp-boundary-" + name]
     text = " ".join((row["assumption"], row["scope"], row["verification"]))
     assert "makes no SyncE claim" in row["assumption"]
     assert "physical" in text.lower()

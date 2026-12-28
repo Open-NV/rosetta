@@ -158,3 +158,139 @@ def test_management_api_keeps_explicit_disabled_and_enabled_states_distinct():
     assert "enabled" not in parse("eos", base)[ROOT]["trust-profiles"]["http-commands"]
     with pytest.raises(ConfigError):
         parse("eos", base + "   shutdown\n   no shutdown\n")
+
+
+def test_partial_trial_cannot_be_confused_with_a_running_configuration():
+    import json
+
+    from lab.eos.campaign.validate_report import InvalidReport, validate_report
+
+    path = ROOT / "fixtures/captures/eos/mirror-security/trial-1.json"
+    data = json.loads(path.read_text())
+    with pytest.raises(InvalidReport):
+        validate_report(path)
+    assert data["case_set_id"] == CASE_SET
+    assert data["outcome"] == "incomplete"
+    assert data["readback"] == "not-attempted"
+    assert data["skipped"] == [_cases()[2]["id"]]
+    expected = []
+    for case, statuses in zip(
+        _cases()[:2],
+        [["accepted"] * 4, ["accepted", "accepted", "prompt_timeout", "not_run", "prompt_timeout"]],
+        strict=True,
+    ):
+        commands = [s["command"] for s in case["steps"]] + ["end"]
+        expected.extend(
+            {"case": case["id"], "command": cmd, "status": state}
+            for cmd, state in zip(commands, statuses, strict=True)
+        )
+    assert data["steps"] == expected
+
+
+def test_routing_retry_preserves_the_non_https_case_plans():
+    plan, cases, markers = campaign.get_case_set("eos-mirror-routing-v1")
+    assert plan == "eos-mirror-routing-v1"
+    assert cases == [_cases()[0], _cases()[2]]
+    assert markers == campaign.get_case_set(CASE_SET)[2]
+    assert (
+        "campaign-mirror-routing) start_container campaign-mirror-routing ;;"
+        in (ROOT / "lab/eos/run.sh").read_text()
+    )
+
+
+@pytest.mark.parametrize("failed", ["shutdown", "protocol https certificate"])
+def test_disabled_https_probe_sends_nothing_after_unknown_prompt(monkeypatch, tmp_path, failed):
+    steps = []
+
+    class Fake:
+        last_attempts = 1
+
+        def __init__(self, *args):
+            pass
+
+        def close(self):
+            pass
+
+        def command(self, command, mode, **kwargs):
+            steps.append(command)
+            if command == failed:
+                raise campaign.StepError("prompt_timeout")
+            return ""
+
+    monkeypatch.setattr(campaign, "verify_owned_container", lambda *_: None)
+    monkeypatch.setattr(campaign, "CampaignCli", Fake)
+    monkeypatch.setattr(campaign, "save_report", lambda *_: tmp_path / "report")
+    assert campaign.run_campaign("unused", "eos-https-disabled-v1")[0] != 0
+    assert steps[-1] == failed
+    assert "shutdown" in steps and "no shutdown" not in steps and "end" not in steps
+    if failed == "shutdown":
+        assert "protocol https certificate" not in steps
+
+
+def test_separate_isis_success_and_span_mismatch_remain_replayable():
+    import json
+
+    from lab.eos.campaign.validate_report import validate_report
+    from opennv_rosetta import parse, translate
+
+    trial = ROOT / "fixtures/captures/eos/mirror-security/routing-trial-1.json"
+    summary = validate_report(trial)
+    old = campaign.get_case_set("eos-mirror-routing-v1")[1][0]
+    assert summary[0] == (
+        "local-span-readback",
+        "readback_mismatch",
+        old["expected"],
+        [],
+        "roundtrip",
+    )
+    assert summary[1] == ("isis-connected-redistribution-filter", "passed", [], [], "roundtrip")
+    first, second = json.loads(trial.read_text())["cases"]
+    assert first["readback"] == []
+    assert first["cli_status"] == "accepted"
+    assert len(second["readback"]) == 9
+    actual = parse("eos", "\n".join(second["readback"]) + "\n")
+    assert parse("eos", translate("eos", actual)) == actual
+    new = campaign.get_case_set("eos-span-compact-v1")[1][0]
+    assert new["steps"] == old["steps"]
+    assert new["expected"] != old["expected"]
+    assert parse("eos", "\n".join(new["expected"]) + "\n") == parse(
+        "eos", "\n".join(old["expected"]) + "\n"
+    )
+
+
+def test_same_span_commands_match_compact_running_port_names():
+    import json
+
+    from lab.eos.campaign.validate_report import validate_report
+    from opennv_rosetta import parse
+
+    trial = ROOT / "fixtures/captures/eos/mirror-security/span-trial-1.json"
+    assert validate_report(trial) == [("local-span-readback", "passed", [], [], "roundtrip")]
+    (case,) = json.loads(trial.read_text())["cases"]
+    old = campaign.get_case_set("eos-mirror-routing-v1")[1][0]
+    expected = "\n".join(old["expected"]) + "\n"
+    actual = "\n".join(case["readback"]) + "\n"
+    assert len(case["readback"]) == 2 and expected != actual
+    assert parse("eos", expected) == parse("eos", actual)
+
+
+def test_https_disabled_guest_stopped_after_certificate_prompt_timeout():
+    import json
+
+    from lab.eos.campaign.validate_report import InvalidReport, validate_report
+
+    path = ROOT / "fixtures/captures/eos/mirror-security/https-disabled-trial-1.json"
+    record = json.loads(path.read_text())
+    with pytest.raises(InvalidReport):
+        validate_report(path)
+    assert record["case_set_id"] == "eos-https-disabled-v1"
+    (case,) = campaign.get_case_set(record["case_set_id"])[1]
+    assert record["outcome"] == "incomplete" and record["readback"] == "not-attempted"
+    assert record["steps"] == [
+        dict(case=case["id"], command=step["command"], status=status)
+        for step, status in zip(
+            case["steps"][:4], ["accepted"] * 3 + ["prompt_timeout"], strict=True
+        )
+    ]
+    assert record["steps"][2]["command"] == "shutdown"
+    assert record["steps"][3]["command"] == "protocol https certificate"

@@ -1,0 +1,41 @@
+{
+  "name": "EXTRANET-MON",
+  "description": "Ethernet handoff lab",
+  "data": {
+    "virtualApplication": {
+      "captureInterfaceIP": {
+        "optionType": "default"
+      },
+      "captureInterfaceSubnetMask": {
+        "optionType": "default"
+      },
+      "collectionInterfaceIP": {
+        "optionType": "variable",
+        "value": "{{sensor_ip}}"
+      },
+      "collectionInterfaceSubnetMask": {
+        "optionType": "variable",
+        "value": "{{sensor_mask}}"
+      },
+      "virtualPortGroup5Ip": {
+        "optionType": "variable",
+        "value": "{{vpg5}}"
+      },
+      "virtualPortGroup6Ip": {
+        "optionType": "default"
+      },
+      "cvcId": {
+        "optionType": "global",
+        "value": "10000000-1111-4111-8111-000000000042"
+      },
+      "monitoringSourceInterfaces": [
+        {
+          "monitoringSourceInterface": {
+            "optionType": "variable",
+            "value": "{{uplink}}"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -176,6 +176,11 @@ expect {
 unset setup_secret
 puts stderr "C8000V stage: privileged IOS XE prompt reached"
 
+if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "servers"} {
+    source [file join [file dirname [info script]] run-c8000v-servers.exp]
+    exit 0
+}
+
 proc checked_command {command expected_prompt description} {
     global sent_commands terms_prompt_pattern command_timeout_seconds timeout
     set_stage_timeout "configuration command" $command_timeout_seconds $description

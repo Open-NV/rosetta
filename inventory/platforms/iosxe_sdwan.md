@@ -64,7 +64,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SNMP | C | [documented 197](#source-197) | [Path](../schema/search.md#match-iosxe_sdwan-snmp) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L2915) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L346) | v2c/v3, views, groups, contexts, trap targets, informs and source |
 | NetFlow and IPFIX | C | — | [Path](../schema/search.md#match-iosxe_sdwan-netflow-and-ipfix) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L696) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | ? | — | — | — | Collectors, polling, agent ID, ingress/egress and sample rates |
-| SPAN and ERSPAN | H | [caveat 541](#source-541) | [Path](../schema/search.md#match-iosxe_sdwan-span-and-erspan) | — | Local, remote, tunnel session ID, filtering, truncation and replication |
+| SPAN and ERSPAN | H | [caveat 541](#source-541) · [caveat 589](#source-589) | [Path](../schema/search.md#match-iosxe_sdwan-span-and-erspan) | — | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | C | — | — | — | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | C | [documented 175](#source-175) | [Path](../schema/search.md#match-iosxe_sdwan-active-probes) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L516) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | [documented 134](#source-134) | — | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L514) | Counter width, refresh, clear, link transitions, rates and storms |
@@ -270,7 +270,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Mode and onboarding | C | — | [Path](../schema/search.md#match-iosxe_sdwan-mode-and-onboarding) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L996) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L3) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L3) | Controller mode, bootstrap, identity, system IP, site, organization and certificates |
 | Controller connections | C | [documented 199](#source-199) | — | [Vector 8](../../fixtures/typed/iosxe_sdwan.json#L505) · [Plan 2](../../fixtures/hardware/iosxe_sdwan.json#L138) | Manager, Controller, Validator, preferences, affinity and control connection state |
-| Transport VPN | C | [documented 190](#source-190) | — | [Vector 29](../../fixtures/typed/iosxe_sdwan.json#L1022) · [Strict 4](../../fixtures/research/iosxe_sdwan.json#L10) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L192) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L12) | VPN 0 underlay, tunnels, colors, encapsulation, NAT, allow-service and restrict |
+| Transport VPN | C | [documented 190](#source-190) | — | [Vector 29](../../fixtures/typed/iosxe_sdwan.json#L1022) · [Strict 8](../../fixtures/research/iosxe_sdwan.json#L10) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L192) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L12) | VPN 0 underlay, tunnels, colors, encapsulation, NAT, allow-service and restrict |
 | Management VPN | C | — | — | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L661) | VPN 512, management VRF, DNS, default route, SSH source and reachability |
 | Service VPNs | C | [documented 206](#source-206) | — | [Strict 3](../../fixtures/research/iosxe_sdwan.json#L24) | Tenant VRFs, VLAN/subinterface, default route, NAT, DHCP and import/export |
 | OMP | C | [documented 170](#source-170) | [Path](../schema/search.md#match-iosxe_sdwan-omp) | [Vector 18](../../fixtures/typed/iosxe_sdwan.json#L843) · [Strict 7](../../fixtures/research/iosxe_sdwan.json#L38) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L773) | vRoutes, TLOCs, services, preferences, path limits, graceful restart and redistribution |
@@ -1063,3 +1063,9 @@ IGMP routing on a service VPN does not establish Ethernet snooping. Check the ex
 **caveat** · [Controller-mode onboarding 17.2.1r and later](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/install-upgrade-17-2-later.html)
 
 Use PnP or bootstrap on managed edges. Classic AutoInstall and DHCP-based ZTP are excluded here and can trigger a switch to autonomous mode.
+
+### Source 589
+
+**caveat** · [Manager 20.18 SD-WAN Other Cyber Vision payload](https://developer.cisco.com/docs/sdwan/20-18/get-cybervision-profile-feature-for-other-configuration-feature-profile-sdwan-5303/)
+
+Offline profile examples preserve both monitoringSourceInterfaces and the different multipleErspanSourceInterfaces sample. Validate Manager response shape, preview and actual hardware session separately.

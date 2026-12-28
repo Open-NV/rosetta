@@ -4,7 +4,7 @@
 
 Lab target — [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset.
 
-Of 208 feature families, **158** have primary examples, **107** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **158** have primary examples, **110** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -54,9 +54,9 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | NETCONF | V | [documented 19](#source-19) | [Path](../schema/search.md#match-nxos-netconf) | [Inspect 1](../../fixtures/research/nxos.json#L563) | Capabilities, candidate, edit-config, locks, error handling and rollback |
 | RESTCONF | V | [documented 19](#source-19) | [Path](../schema/search.md#match-nxos-restconf) | [Inspect 1](../../fixtures/research/nxos.json#L570) | Data paths, media types, PATCH, DELETE and errors |
-| gNMI and OpenConfig | V | [documented 19](#source-19) | [Path](../schema/search.md#match-nxos-gnmi-and-openconfig) | [Inspect 1](../../fixtures/research/nxos.json#L577) | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
+| gNMI and OpenConfig | V | [documented 19](#source-19) | [Path](../schema/search.md#match-nxos-gnmi-and-openconfig) | [Strict 1](../../fixtures/research/nxos.json#L577) | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | V | [documented 19](#source-19) | [Path](../schema/search.md#match-nxos-vendor-apis) | [Inspect 1](../../fixtures/research/nxos.json#L584) | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
-| Telemetry | V | [documented 19](#source-19) | [Path](../schema/search.md#match-nxos-telemetry) | [Inspect 4](../../fixtures/research/nxos.json#L129) | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
+| Telemetry | V | [documented 19](#source-19) | [Path](../schema/search.md#match-nxos-telemetry) | [Strict 5](../../fixtures/research/nxos.json#L129) · [Inspect 1](../../fixtures/research/nxos.json#L143) | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
 
 ## Visibility
 
@@ -120,7 +120,7 @@ Example links open the first case in each group. Vector includes independent exp
 | 802.1X and MAB | P | — | [Path](../schema/search.md#match-nxos-802-1x-and-mab) | [Vector 1](../../fixtures/typed/nxos.json#L3661) · [Strict 1](../../fixtures/research/nxos.json#L1606) · [Inspect 2](../../fixtures/research/nxos.json#L87) | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
 | DHCP snooping | P | — | — | [Strict 2](../../fixtures/research/nxos.json#L619) · [Inspect 1](../../fixtures/research/nxos.json#L73) | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | P | — | — | [Strict 2](../../fixtures/research/nxos.json#L1536) · [Inspect 1](../../fixtures/research/nxos.json#L626) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
-| IPv6 first-hop security | P | — | — | [Inspect 1](../../fixtures/research/nxos.json#L633) | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
+| IPv6 first-hop security | P | — | — | [Strict 1](../../fixtures/research/nxos.json#L633) | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
 
 ## IP
 

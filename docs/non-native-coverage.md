@@ -54,10 +54,22 @@ The [Dell Enterprise SONiC CLI fixtures](sonic-distribution.md) cover IPv4 snoop
 
 ## Feature-definition mismatch
 
-The IOS XR `Remote access` row currently points to `ssh server v2` on Cisco 8000. Cisco’s source explicitly describes inbound SSH management access. The inventory definition for `Remote access` calls for VPN functions such as L2TP, SSL, user pools, split routing, accounting, and policy. SSH management access does not satisfy that definition, so this candidate should not count as coverage for the inventory feature. Keep the VPN gap open until a matching IOS XR feature and source are identified. [Cisco IOS XR SSH server guide](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-security/configuration-guide/system-security-config-cisco8000/secure-shell-fundamentals-and-configuration/configure-an-ssh-server.html)
+The IOS XR `ssh server v2` example counts toward SSH. The remote-access VPN row remains open. The [ASR 9000 BNG subscriber guide](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/25xx/bng/configuration/guide/b-bng-cg-asr9000-25xx/establishing-subscriber-sessions.html) describes subscriber tunneling outside this project’s Ethernet scope. Neither function proves that an XR device can terminate employee VPN clients and implement address pools and split routing. See the [Cisco IOS XR SSH server guide](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-security/configuration-guide/system-security-config-cisco8000/secure-shell-fundamentals-and-configuration/configure-an-ssh-server.html)
 
 ## Scoped unsupported finding
 
 | Platform | Inventory feature | Scope | Source |
 | --- | --- | --- | --- |
-| IOS XR | RESTCONF | The cited Cisco NCS 5500 IOS XR 25.1.x–25.4.x AAA guide says device RESTCONF support is planned for a future release. This finding is limited to that platform and release range. | [Cisco IOS XR NCS 5500 security guide](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/security/25xx/configuration/guide/b-system-security-cg-ncs5500-25xx.pdf#page=72) |
+| IOS XR | RESTCONF | NCS 5500 on 25.1.x–25.4.x lists RESTCONF as a future capability. | [Cisco NCS 5500 security guide](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/security/25xx/configuration/guide/b-system-security-cg-ncs5500-25xx.pdf#page=72) |
+| IOS XR | RESTCONF | NCS 560 on 25.1.x–25.4.x lists RESTCONF as a future capability. | [Cisco NCS 560 security guide](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/system-security/25xx/b-system-security-cg-25xx-ncs560.pdf#page=85) |
+| IOS XR | RESTCONF | NCS 540 on 24.1.x–24.4.x lists RESTCONF as a future capability. | [Cisco NCS 540 security guide](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/system-security/24xx/b-system-security-cg-24xx-ncs540/configuring-aaa-services.html) |
+
+The inventory limitation applies to those releases. Re-evaluate other XR images before qualifying an inbound RESTCONF service. NETCONF, gNMI and outbound HTTPS bootstrap operations need their own tests.
+
+The pinned [XR 24.2.1 RESTCONF YANG module](https://github.com/YangModels/yang/blob/2827d0dae8946b7e3248cd4fc1db63e672229215/vendor/cisco/xr/2421/Cisco-IOS-XR-man-restconf-cfg.yang) defines an agent presence flag and request limits. The [schema-only examples](../fixtures/schema/iosxr/) use [RFC 7951 section 6.9](https://www.rfc-editor.org/rfc/rfc7951.html#section-6.9) for the empty leaf. Each example represents a fragment. Omission of an enable leaf makes no claim about the state of a running device. The aggregate XR row retains a partial investigation plan to keep the vendor model discoverable alongside the three release limitations. No CLI, endpoint, deployment or native parser coverage is credited.
+
+For exact offline replay, obtain the linked module at the pinned Git commit. Run the verifier from the checkout with Rosetta's Python environment. The verifier requires the source filename and checks its SHA-256 digest before loading it. It checks all four round trips and rejects six malformed or out-of-range values. It makes no network requests.
+
+```sh
+python tools/verify_xr_agent_schema.py /path/to/Cisco-IOS-XR-man-restconf-cfg.yang
+```

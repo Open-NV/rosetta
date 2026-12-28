@@ -1,0 +1,30 @@
+{
+  "schema": "opennv-rosetta-sonic-buffer-wred/v1",
+  "case_id": "sonic-buffer-wred-v1",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "expected_config": {
+    "BUFFER_POOL": {
+      "LAB_INGRESS": {"type": "ingress", "mode": "dynamic", "size": "1048576"},
+      "LAB_EGRESS": {"type": "egress", "mode": "static", "size": "1048576"}
+    },
+    "BUFFER_PROFILE": {
+      "LAB_INGRESS_PROFILE": {"pool": "LAB_INGRESS", "size": "8192", "dynamic_th": "-3", "xon": "2048", "xoff": "4096"},
+      "LAB_EGRESS_PROFILE": {"pool": "LAB_EGRESS", "size": "2048", "static_th": "512"}
+    },
+    "BUFFER_PG": {"Ethernet0|3-4": {"profile": "LAB_INGRESS_PROFILE"}},
+    "BUFFER_QUEUE": {"Ethernet0|3-4": {"profile": "LAB_EGRESS_PROFILE"}},
+    "SCHEDULER": {"LAB_SCHEDULER": {"type": "WRR", "weight": "10", "meter_type": "bytes", "cir": "1000000", "pir": "2000000", "cbs": "64000", "pbs": "128000"}},
+    "WRED_PROFILE": {
+      "LAB_WRED": {
+        "green_min_threshold": "4096", "green_max_threshold": "65536", "green_drop_probability": "25", "wred_green_enable": "true",
+        "yellow_min_threshold": "4096", "yellow_max_threshold": "65536", "yellow_drop_probability": "50", "wred_yellow_enable": "true",
+        "red_min_threshold": "4096", "red_max_threshold": "65536", "red_drop_probability": "100", "wred_red_enable": "true",
+        "ecn": "ecn_green_yellow"
+      }
+    },
+    "QUEUE": {"Ethernet0|3-4": {"wred_profile": "LAB_WRED", "scheduler": "LAB_SCHEDULER"}}
+  }
+}

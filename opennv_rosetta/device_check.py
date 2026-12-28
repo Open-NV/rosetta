@@ -78,6 +78,20 @@ def _check(profile, text, implicit_vrfs):
                     issues.add("macsec-disabled-interface")
                 if settings.get("encrypt") is not True:
                     issues.add("macsec-authentication-only-review-required")
+    for transport in device.get("sd-wan", {}).get("transport", []):
+        for service in transport.get("tunnel", {}).get("service", []):
+            name = service["name"]
+            if service["enabled"]:
+                if name in {"all", "https", "netconf", "snmp", "sshd"}:
+                    issues.add("sdwan-transport-management-access-review-required")
+                if name in {"all", "ntp"}:
+                    issues.add("sdwan-transport-ntp-server-review-required")
+            elif name in {"dhcp", "dns", "ntp", "stun"}:
+                issues.add("sdwan-transport-service-denial-release-review-required")
+    if "telemetry" in device:
+        issues.add("telemetry-transport-authentication-and-access-review-required")
+    if "ipv6-first-hop-security" in device:
+        issues.add("ipv6-first-hop-enforcement-review-required")
     if "xr-mirroring" in device:
         issues.add("mirror-session-capability-and-data-exposure-review-required")
         issues.add("mirror-remote-destination-review-required")
@@ -292,6 +306,13 @@ def _check(profile, text, implicit_vrfs):
                 issues.add("sonic-mac-move-enforcement-unverified")
             if "pac-port" in access or "system-auth-control" in access:
                 issues.add("sonic-pac-release-and-dialect-unverified")
+        if buffers := device.get("sonic-buffers"):
+            issues.add("sonic-buffer-asic-capacity-and-queue-review-required")
+            if any(
+                "percentage" in row["fields"] or row["fields"].get("profile") == "NULL"
+                for row in buffers["entry"]
+            ):
+                issues.add("sonic-dynamic-buffer-model-review-required")
         if device.get("sonic-mirroring", {}).get("session"):
             issues.add("sonic-mirror-capability-review-required")
         for source in (text, rendered):

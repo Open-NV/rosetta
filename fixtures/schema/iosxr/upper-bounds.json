@@ -1,0 +1,11 @@
+{
+  "Cisco-IOS-XR-man-restconf-cfg:restconf": {
+    "agent": {
+      "enable": [
+        null
+      ],
+      "open-request-limit": 128,
+      "per-user-request-limit": 32
+    }
+  }
+}

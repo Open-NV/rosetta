@@ -44,6 +44,7 @@ from . import (
     sdwan,
     sflow,
     sonic,
+    sonic_buffers,
     sonic_frr,
     sonic_mirror,
     sonic_qos,
@@ -181,6 +182,10 @@ def _cli(
             flow_commands = commands[1:]
         else:
             lines.extend(commands)
+        if index := getattr(module, "interface_commands", None):
+            for name, commands in index(os, settings).items():
+                embedded_ports.setdefault(name, []).extend(" " + line for line in commands)
+            continue
         for name in module.interface_names(settings):
             commands = module.interface_lines(os, name, settings)
             embedded_ports.setdefault(name, []).extend(" " + line for line in commands)
@@ -577,10 +582,12 @@ def _sonic(
     filters,
     overlays,
     qos,
+    buffers,
     services,
     mirroring,
 ):
     result = sonic_qos.render(qos)
+    result.update(sonic_buffers.render(buffers) if buffers else {})
     if "ethernet" in system:
         result["SWITCH_FAST_LINKUP"] = {
             "GLOBAL": {
@@ -841,6 +848,8 @@ def translate(platform, candidate):
         raise ConfigError("FRR management rows require the SONiC renderer")
     if "sonic-qos" in device and platform != "sonic":
         raise ConfigError("QoS maps require the SONiC renderer")
+    if "sonic-buffers" in device and platform != "sonic":
+        raise ConfigError("SONiC buffer configuration requires the SONiC renderer")
     if "sonic-mirroring" in device and platform != "sonic":
         raise ConfigError("Mirror sessions require the SONiC renderer")
     if "sd-wan" in device and platform != "iosxe_sdwan":
@@ -887,6 +896,7 @@ def translate(platform, candidate):
             filters,
             device.get("overlays", {}),
             device.get("sonic-qos", {}),
+            device.get("sonic-buffers", {}),
             device.get("sonic-services", {}),
             device.get("sonic-mirroring", {}),
         )

@@ -2,6 +2,7 @@
 
 import hashlib
 import io
+import json
 import os
 import shlex
 import shutil
@@ -248,3 +249,53 @@ def test_peer_diagnostics_are_bounded_even_for_bad_worker_output(monkeypatch, re
     assert expected in RUNNER.read_text().split("ROSETTA_RIP FAIL (", 1)[1].split(")", 1)[0].split(
         "|"
     )
+
+
+def test_isolated_archive_prints_a_fresh_serial_line_before_startup(tmp_path):
+    archive = tmp_path / "probe.py"
+    archive.write_bytes(bundle.archive())
+    # A path outside /run always fails before any guest command or configuration.
+    result = subprocess.run([sys.executable, "-I", str(archive)], capture_output=True, timeout=10)
+    assert result.returncode == 1
+    assert result.stdout == b"\nROSETTA_STARTED\nROSETTA_RIP FAIL preflight\n"
+    assert not result.stderr
+
+
+def test_first_iso_trial_did_not_confirm_a_guest_probe_or_config():
+    trial = LAB.parents[1] / "fixtures/captures/vyos/rip/trial-1"
+    result = json.loads((trial / "trial.json").read_text())
+    assert result["status"] == "fail" and result["reason"] == "incomplete"
+    assert result["last_step"] == "verified"
+    assert (
+        result["archive_sha256"]
+        == "e175c9ce79d8af918dce1d704dd34104b003aad9280a059ed486838bb11804cd"
+    )
+    assert (
+        result["candidate_sha256"]
+        == hashlib.sha256((trial / "candidate.set").read_bytes()).hexdigest()
+    )
+    assert result["readback_statements"] == 0
+    assert result["observations"] == {}
+    assert not (trial / "running-readback.set").exists()
+
+
+def test_second_iso_trial_matches_archive_and_ethernet_policy():
+    trial = LAB.parents[1] / "fixtures/captures/vyos/rip/trial-2"
+    result = json.loads((trial / "trial.json").read_text())
+    assert result["archive_sha256"] == hashlib.sha256(bundle.archive()).hexdigest()
+    assert result["iso"] == {
+        "name": report.ISO,
+        "sha256": report.ISO_SHA,
+        "signature_verified": True,
+    }
+    assert result["status"] == "pass" and result["last_step"] == "complete"
+    assert result["observations"] == dict.fromkeys(report.CLAIMS, True)
+    assert result["readback_statements"] == 25
+    for attr in ("authentication", "packet_forwarding", "independent_router_interoperability"):
+        assert result[attr + "_tested"] is False
+    assert (trial / "candidate.set").read_text() == CANDIDATE
+    assert result["candidate_sha256"] == hashlib.sha256(CANDIDATE.encode()).hexdigest()
+    running = (trial / "running-readback.set").read_text()
+    assert len(running.splitlines()) == 25
+    assert parse("vyos", CANDIDATE) == parse("vyos", running)
+    assert check_device("vyos", CANDIDATE, readback=running).passed_offline_checks

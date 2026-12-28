@@ -87,6 +87,7 @@ The last two campaigns retain negative cases. A nonzero result requires review o
 ## EVPN checkpoint and DHCP selections
 
 - [C8000V 17.18.5 trial 10](../fixtures/captures/iosxe/c8000v-trial-10/result.json) reached the BGP process and timed out waiting for the EVPN prompt. The first 17 commands received matching prompts. No configuration readback, NVE probe or operating session resulted.
+- [C8000V 17.18.5 trial 11](../fixtures/captures/iosxe/c8000v-trial-11/result.json) matched 11 Ethernet, loopback and BGP baseline lines. The guest returned to router configuration without entering EVPN. No NVE probes followed.
 - [SONiC VS DHCP selections](../fixtures/captures/sonic/campaigns/sonic-dhcp-6/manifest.json) returned all six combined sets of CONFIG_DB rows exactly. The assignments cover explicit addresses, named ranges, port bindings, option 60, circuit ID, and both conditions together. Client leases and hardware handling remain open.
 - [Arista cEOSarm-lab 4.35.8M](../fixtures/captures/eos/servers/trial-1.json) returned all four expected scopes, including DHCP defaults, separate address ranges, subnet options and a named RPKI host. This single isolated boot had no DHCP client or RPKI validator.
 - [VyOS DHCP and RPKI](../fixtures/captures/vyos/dhcp-rpki/) committed 14 statements and returned the DHCP scope, interface, options and both RPKI caches. The first host-side sanitizer needed a retry in the project environment. No external cache or client was present.

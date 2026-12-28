@@ -57,8 +57,9 @@ the campaign can check configuration retention without a peer or adjacency.
 
 These are CLI readback checks only. They do not test packet copying, TLS
 client validation, route-map behavior, IS-IS adjacency or route advertisement.
-The campaign has not been run in a guest. Verify release and cEOS support
-through the isolated campaign before interpreting any accepted command.
+[Trial 1](../../../fixtures/captures/eos/mirror-security/trial-1.json) returned the local SPAN prompts, then timed out at the HTTPS client certificate command and on return to EXEC. The runner never reached the explicit shutdown or IS-IS commands. No readback was taken. The cause remains unconfirmed.
+
+Use `bash lab/eos/run.sh campaign-mirror-routing` for the two non-HTTPS cases. The runner now saves each successful readback before moving to the next case. The original campaign requires investigation of the certificate prompt on this image.
 
 
 The switch runner creates Ethernet2 through Ethernet7 inside the isolated
@@ -178,3 +179,11 @@ lab slot. The fixed [server cases](servers-v1.json) probe DHCPv4 defaults, two
 disjoint subnets and a BGP RPKI cache. Each command and its expected parent path
 must appear in the running configuration. The lab checks configured values only.
 A client lease, a live cache and route-origin policy all require separate tests.
+
+`bash lab/eos/run.sh campaign-https-disabled` isolates the HTTPS case in another disposable guest. It confirms `shutdown` before requesting the client-certificate setting. It sends no activation command and stops immediately on any unconfirmed step, including a missing prompt. The [Arista command guide](https://www.arista.com/en/um-eos/eos-session-management-commands) documents the syntax in API management configuration mode. A missing prompt in an earlier guest remains unexplained.
+
+[Mirror and routing trial 1](../../../fixtures/captures/eos/mirror-security/routing-trial-1.json) matched all nine requested IS-IS and dependency lines. Neither SPAN statement matched with spaced port names. The `campaign-span-compact` case repeats the same inputs and checks for `Ethernet1` and `Ethernet2`. Its separate report preserves the original mismatch.
+
+[Compact SPAN trial 1](../../../fixtures/captures/eos/mirror-security/span-trial-1.json) used the same commands as mirror and routing trial 1 in a fresh guest. Both lines matched when expected port names used Ethernet1 and Ethernet2. The replay verifies the spaced and compact spellings map to the same session. This check leaves mirrored packets, encapsulation and hardware limits open.
+
+[HTTPS disabled trial 1](../../../fixtures/captures/eos/mirror-security/https-disabled-trial-1.json) confirmed the shutdown prompt and then timed out on the client certificate step. The runner stopped at the unrecognized state. No effective settings, certificate exchange or API availability were observed.

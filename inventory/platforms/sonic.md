@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 208 feature families, **114** have primary examples, **82** have strict offline cases and **95** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **114** have primary examples, **82** have strict offline cases and **96** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -260,8 +260,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Classification | P | [local-readback 274](#source-274) · [local-readback 275](#source-275) · [local-readback 276](#source-276) · [local-readback 277](#source-277) · [local-readback 280](#source-280) · [local-readback 285](#source-285) · [local-readback 286](#source-286) | — | [Strict 6](../../fixtures/research/sonic.json#L717) · [Inspect 1](../../fixtures/research/sonic.json#L801) | Class maps, match-any/all, ACL, DSCP, CoS, precedence, traffic class and metadata |
 | Marking and trust | P | [local-readback 278](#source-278) · [local-readback 279](#source-279) | — | [Strict 2](../../fixtures/research/sonic.json#L745) | DSCP rewrite, CoS, MPLS EXP, maps, trust boundary and tunnel propagation |
 | Policing | P | [local-readback 344](#source-344) | [Path](../schema/search.md#match-sonic-policing) | [Strict 1](../../fixtures/research/sonic.json#L1200) | Single/two rate, burst, units, color actions, counters and service hierarchy |
-| Shaping and scheduling | P | [local-readback 50](#source-50) · [local-readback 281](#source-281) · [local-readback 287](#source-287) · [local-readback 290](#source-290) · [local-readback 291](#source-291) · [local-readback 292](#source-292) | [Path](../schema/search.md#match-sonic-shaping-and-scheduling) | [Strict 1](../../fixtures/research/sonic.json#L199) · [Inspect 5](../../fixtures/research/sonic.json#L766) · [Plan 2](../../fixtures/hardware/sonic.json#L48) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
-| Buffers and WRED | H | — | [Path](../schema/search.md#match-sonic-buffers-and-wred) | [Plan 1](../../fixtures/hardware/sonic.json#L21) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
+| Shaping and scheduling | P | [local-readback 50](#source-50) · [local-readback 281](#source-281) · [local-readback 287](#source-287) · [local-readback 290](#source-290) · [local-readback 291](#source-291) · [local-readback 292](#source-292) · [local-readback 599](#source-599) | [Path](../schema/search.md#match-sonic-shaping-and-scheduling) | [Strict 6](../../fixtures/research/sonic.json#L199) · [Plan 2](../../fixtures/hardware/sonic.json#L48) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
+| Buffers and WRED | H | [local-readback 599](#source-599) | [Path](../schema/search.md#match-sonic-buffers-and-wred) | [Plan 1](../../fixtures/hardware/sonic.json#L21) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
 | Lossless Ethernet | H | — | [Path](../schema/search.md#match-sonic-lossless-ethernet) | [Plan 3](../../fixtures/hardware/sonic.json#L12) | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
 | TCAM and hardware profiles | H | — | — | [Plan 1](../../fixtures/hardware/sonic.json#L84) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 
@@ -1808,3 +1808,9 @@ The schema and local database checks cover serial line settings. Actual sessions
 **documented** · [Community SONiC DHCPv4](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang)
 
 The upstream model and VS database cover VLAN server and binding settings. Verify installed packages, daemon activation and an actual client lease separately.
+
+### Source 599
+
+**local-readback** · [Docker VS master.1318746-cbd805516 buffer trial 1](../../fixtures/captures/sonic/buffers/trial-1.json)
+
+Seven synthetic CONFIG_DB tables returned matching pool, profile, priority group, queue, scheduler and WRED values on a disposable VS. No orchagent, ASIC programming, queue service, ECN marking or traffic test.

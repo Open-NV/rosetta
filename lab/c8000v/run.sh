@@ -23,6 +23,7 @@ Commands:
   ethernet check Ethernet first and record individual uRPF/MPLS/LDP parser outcomes
   mpls     check isolated Ethernet /31 uRPF and MPLS/LDP configuration
   fabric   verify BGP EVPN first, then probe IOS XE NVE/VNI syntax
+  servers  check DHCP server scope, then probe one BGP RPKI cache command
   status   inspect only the recorded container after ownership checks
   cleanup  stop and remove only the recorded container after ownership checks
   help     print this help
@@ -90,6 +91,15 @@ remove_record_if_id_matches() {
   fi
 }
 
+verify_server_artifact() {
+  local mode="$1" path="$2"
+  if [[ -n "$mode" ]]; then
+    PYTHONPATH="$SCRIPT_DIR/../.." python3 "$SCRIPT_DIR/replay_servers.py" "$path" "$mode"
+  else
+    PYTHONPATH="$SCRIPT_DIR/../.." python3 "$SCRIPT_DIR/replay_servers.py" "$path"
+  fi
+}
+
 cleanup_on_exit() {
   local exit_status=$? cleanup_failed=0
   trap - EXIT INT TERM HUP
@@ -130,6 +140,7 @@ start_container() {
   chmod 700 "$CACHE_ROOT" "$CAPTURE_DIR"
   rm -f "$CAPTURE_DIR/c8000v-readback-verified.txt"
   rm -f "$CAPTURE_DIR/c8000v-fabric-bgp-checkpoint.txt" "$CAPTURE_DIR/c8000v-fabric-base.txt"
+  rm -f "$CAPTURE_DIR/c8000v-servers-dhcp-baseline.txt" "$CAPTURE_DIR/c8000v-servers-final.txt" "$CAPTURE_DIR/c8000v-servers-status.txt"
   # An empty array expansion fails under nounset on macOS Bash 3.2.
   local -a readback_env=(-e ROSETTA_C8000V_READBACK=)
   if [[ "$readback_mode" == 'full' ]]; then
@@ -142,6 +153,8 @@ start_container() {
     readback_env=(-e ROSETTA_C8000V_READBACK=mpls)
   elif [[ "$readback_mode" == 'fabric' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=fabric)
+  elif [[ "$readback_mode" == 'servers' ]]; then
+    readback_env=(-e ROSETTA_C8000V_READBACK=servers)
   elif [[ "$readback_mode" != 'scoped' ]]; then
     echo 'Unsupported C8000V readback mode.' >&2
     exit 2
@@ -205,6 +218,25 @@ PY
     fi
   fi
   if [[ "$start_status" != 0 ]]; then
+    if [[ "$readback_mode" == 'servers' ]]; then
+      local server_base="$CAPTURE_DIR/c8000v-servers-dhcp-baseline.txt"
+      local server_status="$CAPTURE_DIR/c8000v-servers-status.txt"
+      local server_result=''
+      if docker cp "$OWNED_CID:/captures/c8000v-servers-status.txt" "$server_status" >/dev/null 2>&1; then
+        chmod 600 "$server_status"
+        verify_server_artifact --status "$server_status" || return 1
+        server_result="$(cat "$server_status")"
+      fi
+      if docker cp "$OWNED_CID:/captures/c8000v-servers-dhcp-baseline.txt" "$server_base" >/dev/null 2>&1; then
+        chmod 600 "$server_base"
+        verify_server_artifact --baseline "$server_base" || return 1
+      fi
+      if [[ ( "$server_result" == 'rpki-command-rejected' || "$server_result" == 'rpki-command-error' ) && -s "$server_base" ]]; then
+        echo "C8000V DHCP checkpoint verified; RPKI result: $server_result"
+      else
+        echo 'C8000V DHCP/RPKI runner exited unsuccessfully; only sanitized allowlisted artifacts were retained.' >&2
+      fi
+    fi
     if [[ "$readback_mode" == 'fabric' ]]; then
       local checkpoint_file="$CAPTURE_DIR/c8000v-fabric-bgp-checkpoint.txt"
       if docker cp "$OWNED_CID:/captures/c8000v-fabric-bgp-checkpoint.txt" "$checkpoint_file" >/dev/null 2>&1; then
@@ -214,6 +246,20 @@ PY
     fi
     echo 'C8000V runner exited unsuccessfully; raw runner output remains private in the external cache.' >&2
     return "$start_status"
+  fi
+  if [[ "$readback_mode" == 'servers' ]]; then
+    local server_base="$CAPTURE_DIR/c8000v-servers-dhcp-baseline.txt"
+    local server_final="$CAPTURE_DIR/c8000v-servers-final.txt"
+    local server_status="$CAPTURE_DIR/c8000v-servers-status.txt"
+    docker cp "$OWNED_CID:/captures/c8000v-servers-dhcp-baseline.txt" "$server_base" >/dev/null
+    docker cp "$OWNED_CID:/captures/c8000v-servers-final.txt" "$server_final" >/dev/null
+    docker cp "$OWNED_CID:/captures/c8000v-servers-status.txt" "$server_status" >/dev/null
+    chmod 600 "$server_base" "$server_final" "$server_status"
+    verify_server_artifact --baseline "$server_base"
+    verify_server_artifact '' "$server_final"
+    verify_server_artifact --status "$server_status"
+    echo 'C8000V DHCP checkpoint and RPKI configuration were verified.'
+    return 0
   fi
   local capture_file="$CAPTURE_DIR/c8000v-readback-verified.txt"
   docker cp "$OWNED_CID:/captures/c8000v-readback-verified.txt" "$capture_file" >/dev/null
@@ -235,6 +281,7 @@ case "$command_name" in
   mpls) start_container mpls ;;
   ethernet) start_container ethernet ;;
   fabric) start_container fabric ;;
+  servers) start_container servers ;;
   status)
     need_cmd docker
     if [[ ! -s "$CONTAINER_PATH" ]]; then

@@ -1,0 +1,6 @@
+{
+  "sensor_ip": "192.0.2.42",
+  "sensor_mask": "255.255.255.0",
+  "vpg5": "192.0.2.1",
+  "uplink": "GigabitEthernet0/0/1"
+}

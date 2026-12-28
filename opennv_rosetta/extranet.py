@@ -15,6 +15,7 @@ from .rip import CLASSIC, major_network
 _ETHERNET = re.compile(
     r"(?:Fast|Gigabit|TenGigabit|FortyGigabit|HundredGig)?Ethernet(?:0|[1-9][0-9]*)(?:/(?:0|[1-9][0-9]*)){0,3}"
 )
+_VYOS_ETHERNET = re.compile(r"eth(?:0|[1-9][0-9]*)")
 _PROCESS = {
     "id",
     "family",
@@ -55,11 +56,16 @@ def _require(condition):
 def _partner(data):
     keys = {"platform", "interface", "address", "export"}
     _require(isinstance(data, dict) and data.keys() in (keys, keys | {"vlan"}))
-    _require(data["platform"] in CLASSIC and isinstance(data["interface"], str))
+    _require(data["platform"] in CLASSIC | {"vyos"} and isinstance(data["interface"], str))
     physical, _, unit = data["interface"].partition(".")
-    _require(_ETHERNET.fullmatch(physical))
+    _require(
+        _VYOS_ETHERNET.fullmatch(data["interface"])
+        if data["platform"] == "vyos"
+        else _ETHERNET.fullmatch(physical)
+    )
     vlan = data.get("vlan")
     if "vlan" in data:
+        _require(data["platform"] != "vyos")
         # The subinterface number is a local identifier, not the on-wire VID.
         _require(type(vlan) is int and 1 <= vlan <= 4094)
         _require(re.fullmatch("[1-9][0-9]{0,4}", unit) and int(unit) <= 65535)
@@ -93,6 +99,38 @@ def _agreement(text):
 
 
 def _interface_addresses(device, partner, issues):
+    if partner.platform == "vyos":
+        local = set()
+        handoff = None
+        ports = set()
+        for port in device["interfaces"]["interface"]:
+            name, cfg = port["name"], port["config"]
+            _require(name not in ports and _VYOS_ETHERNET.fullmatch(name))
+            ports.add(name)
+            _require(cfg.keys() <= {"name", "address", "enabled"})
+            if cfg.get("enabled") is False:
+                issues.add("interface-not-enabled")
+            addresses = cfg.get("address", [])
+            _require(isinstance(addresses, list) and len(addresses) == 1)
+            ip = IPv4Interface(addresses[0])
+            if name == partner.interface:
+                handoff = ip
+            else:
+                if ip.network.prefixlen < 31 and ip.ip in (
+                    ip.network.network_address,
+                    ip.network.broadcast_address,
+                ):
+                    issues.add("invalid-local-address")
+                if ip.network in local:
+                    issues.add("duplicate-local-network")
+                local.add(ip.network)
+        _require(partner.interface in ports)
+        if handoff != partner.address:
+            issues.add("handoff-address-or-port-mismatch")
+        if not partner.exports <= local:
+            issues.add("connected-export-mismatch")
+        return local
+
     local = set()
     handoff = None
     ports = set()
@@ -132,26 +170,47 @@ def _interface_addresses(device, partner, issues):
         issues.add("handoff-address-or-port-mismatch")
     if local != partner.exports:
         issues.add("connected-export-mismatch")
+    return local
 
 
 def _filters(policy, link, partner, peer, issues):
     _require(policy.keys() == {"prefix-list"})
     filters = {p["name"]: p for p in policy["prefix-list"]}
     _require(len(filters) == len(policy["prefix-list"]) == 2)
+    if partner.platform == "vyos":
+        _require(set(filters) == {link["distribute-list-in"], link["distribute-list-out"]})
     for direction, expected in (("in", peer.exports), ("out", partner.exports)):
         name = link["distribute-list-" + direction]
         row = filters[name]
         _require(row["family"] == "ipv4")
         rules = row["rule"]
         actual = {rule["prefix"] for rule in rules}
-        if (
-            len(rules) != len(actual)
-            or actual != {str(prefix) for prefix in expected}
-            or any(
-                r.keys() != {"sequence", "action", "prefix"} or r["action"] != "permit"
-                for r in rules
+        if partner.platform == "vyos":
+            ordered = sorted(rules, key=lambda rule: rule["sequence"])
+            permits = ordered[:-1]
+            terminal = ordered[-1] if ordered else {}
+            matches = (
+                rules == ordered
+                and all(rule.keys() == {"sequence", "action", "prefix"} for rule in permits)
+                and all(rule["action"] == "permit" for rule in permits)
+                and {rule["prefix"] for rule in permits} == {str(prefix) for prefix in expected}
+                and len(permits) == len(expected)
+                and terminal.keys() == {"sequence", "action", "prefix", "le"}
+                and terminal["action"] == "deny"
+                and terminal["prefix"] == "0.0.0.0/0"
+                and terminal["le"] == 32
+                and all(a["sequence"] < b["sequence"] for a, b in zip(ordered, ordered[1:]))
             )
-        ):
+        else:
+            matches = (
+                len(rules) == len(actual)
+                and actual == {str(prefix) for prefix in expected}
+                and all(
+                    r.keys() == {"sequence", "action", "prefix"} and r["action"] == "permit"
+                    for r in rules
+                )
+            )
+        if not matches:
             issues.add("import-policy-mismatch" if direction == "in" else "export-policy-mismatch")
 
 
@@ -164,25 +223,65 @@ def _side(text, partner, peer):
     _require(device.keys() <= {"interfaces", "rip", "routing-policy", "system"})
     _require(device.get("system", {}).keys() <= {"config"})
     _require(device.get("system", {}).get("config", {}).keys() <= {"hostname"})
-    _interface_addresses(device, partner, issues)
+    local_networks = _interface_addresses(device, partner, issues)
     (process,) = device["rip"]["rip-process"]
-    _require(process.keys() == _PROCESS and process["syntax"] == "classic")
+    if partner.platform == "vyos":
+        required = {
+            "id",
+            "family",
+            "vrf",
+            "syntax",
+            "rip-interface",
+            "rip-network",
+            "rip-passive-interface",
+            "update",
+            "timeout",
+            "garbage-collection",
+        }
+        _require(required == process.keys())
+        # Even denied local networks can shadow a partner route or the handoff.
+        routes = sorted([*_UNSUITABLE, partner.address.network, *peer.exports, *local_networks])
+        if any(a.overlaps(b) for a, b in zip(routes, routes[1:])):
+            issues.add("connected-network-overlap")
+        _require(process["syntax"] == "set" and process["id"] == "default")
+        for key, low in (("update", 5), ("timeout", 5), ("garbage-collection", 5)):
+            _require(type(process[key]) is int and low <= process[key] <= 2147483647)
+    else:
+        _require(process.keys() == _PROCESS and process["syntax"] == "classic")
     _require(process["family"] == "ipv4" and process["vrf"] == "default")
     (link,) = process["rip-interface"]
     _require(link.keys() == _LINK)
-    if (
-        process["version"] != 2
-        or process["auto-summary"] is not False
-        or link["send-version"] != "2"
-        or link["receive-version"] != "2"
-    ):
-        issues.add("rip-version-or-summary-mismatch")
+    if partner.platform == "vyos":
+        if link["send-version"] != "2" or link["receive-version"] != "2":
+            issues.add("rip-version-mismatch")
+    else:
+        if (
+            process["version"] != 2
+            or process["auto-summary"] is not False
+            or link["send-version"] != "2"
+            or link["receive-version"] != "2"
+        ):
+            issues.add("rip-version-or-summary-mismatch")
     passive = {p["name"]: p["passive"] for p in process["rip-passive-interface"]}
-    if link["name"] != partner.interface or passive != {"default": True, partner.interface: False}:
+    if partner.platform == "vyos":
+        _require(all(value is True for value in passive.values()))
+        if link["name"] != partner.interface or set(passive) != {
+            name
+            for name in {port["name"] for port in device["interfaces"]["interface"]}
+            if name != partner.interface
+        }:
+            issues.add("rip-partner-interface-mismatch")
+    elif link["name"] != partner.interface or passive != {
+        "default": True,
+        partner.interface: False,
+    }:
         issues.add("rip-partner-interface-mismatch")
-    required = {major_network(n.network_address) for n in partner.exports}
-    required.add(major_network(partner.address.ip))
-    if {n["address"] for n in process["rip-network"]} != required:
+    if partner.platform == "vyos":
+        networks = {str(network) for network in local_networks | {partner.address.network}}
+    else:
+        networks = {major_network(n.network_address) for n in partner.exports}
+        networks.add(major_network(partner.address.ip))
+    if {n["address"] for n in process["rip-network"]} != networks:
         issues.add("rip-network-selection-mismatch")
     _filters(device["routing-policy"], link, partner, peer, issues)
     return issues

@@ -25,5 +25,14 @@
     "native": "ptp mode boundary-clock\nptp domain-profile default\nptp network-transport l2 multicast\nptp port add Eth 1/1\nptp port add Eth 1/2",
     "scope": "Dell Enterprise SONiC 4.5.0 PTP CLI on the documented S5232F-ON, S5248F-ON, S5296F-ON, or Z9432F-ON platforms with physical PTP-capable ports. Separate from upstream SONiC CONFIG_DB and not a generic SONiC profile.",
     "verification": "Use show ptp and show ptp clock to inspect the boundary clock and port state. Confirm hardware timestamping and synchronization with an external lab grandmaster and peer. Dell documents one PTP clock per switch, a 40-port maximum, no two-step transmit mode, and no nondefault VRF support."
+  },
+  {
+    "id": "sonic-dell-ptp-boundary-ipv4-multicast",
+    "feature": "PTP and SyncE",
+    "source": "https://bbpimassetsp-aza7efghcfa8c2dh.a03.azurefd.net/resources/EN_NET_Manual_EMS1G48-S_Rev1_2512_30887.pdf#page=136",
+    "assumption": "PTP only. This variant makes no SyncE claim. Dell lists S5232F-ON, S5248F-ON, S5296F-ON and Z9432F-ON. The CLI fragment assumes a routed source port in the default VRF with an operational IPv4 address. The port path and address are examples. Check routing prerequisites and the source IP selected on each interface.",
+    "native": "ptp mode boundary-clock\nptp domain-profile default\nptp network-transport ipv4 multicast\ninterface Eth 1/99/2\n ip address 192.0.2.2/24\n exit\nptp source-interface Eth 1/99/2\nptp port add Eth 1/99/1\nptp port add Eth 1/99/2",
+    "scope": "Dell Enterprise SONiC 4.5.0 on supported physical Ethernet ports. This is not a generic SONiC profile.",
+    "verification": "Inspect show ptp and show ptp clock for UDPv4 transport, selected grandmaster and port state. Check timestamps and offset with an independent time reference."
   }
 ]

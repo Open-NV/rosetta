@@ -136,7 +136,7 @@
     "id": "nxos-telemetry-sensor",
     "feature": "flow-telemetry",
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/chapter-3.html",
-    "assumption": "NX-OS 10.7 documented YANG syslog telemetry path. Sensor-group IDs are numeric and the path is release/model dependent.",
+    "assumption": "Earlier space-separated input preserved for compatibility. Render the documented data-source spelling. Confirm the specific YANG path on the target.",
     "native": "telemetry\n sensor-group 6\n  data source YANG\n  path Cisco-NX-OS-Syslog-oper:syslog/messages\n"
   },
   {
@@ -1713,5 +1713,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-switched-port-analyzer.html",
     "assumption": "NX-OS 10.7 local SPAN with two ordered interface sources and explicit shut. Hardware source count, direction support, and destination eligibility must be verified for the platform.",
     "native": "monitor session 8 shut\nmonitor session 8\n source interface ethernet 1/11 rx\n source interface ethernet 1/12 tx\n destination interface ethernet 1/30"
+  },
+  {
+    "id": "nxos-telemetry-dme-51",
+    "feature": "telemetry",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/chapter-3.html",
+    "assumption": "DME event subscription. Verify source path availability, receiver reachability, transport protection and platform capacity before enabling.",
+    "native": "feature telemetry\ntelemetry\n destination-group 30\n  ip address 192.0.2.203 port 50051 protocol gRPC encoding GPB\n sensor-group 40\n  data-source DME\n  path sys/fm\n subscription 51\n  snsr-grp 40 sample-interval 0\n  dst-grp 30\n"
+  },
+  {
+    "id": "nxos-telemetry-dme-52",
+    "feature": "telemetry",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/chapter-3.html",
+    "assumption": "DME polling every 15 seconds. Verify source path availability, receiver reachability, transport protection and platform capacity before enabling.",
+    "native": "feature telemetry\ntelemetry\n destination-group 30\n  ip address 192.0.2.203 port 50051 protocol gRPC encoding GPB\n sensor-group 40\n  data-source DME\n  path sys/fm\n subscription 52\n  snsr-grp 40 sample-interval 15000\n  dst-grp 30\n"
   }
 ]

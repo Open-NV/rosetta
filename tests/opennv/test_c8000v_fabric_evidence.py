@@ -24,3 +24,36 @@ def test_evpn_prompt_timeout_preserves_only_confirmed_inputs():
     assert inputs[17] == result["unconfirmed_command"]["command"]
     assert result["readback"] == {"outcome": "not-attempted", "verified_lines": []}
     assert not (TRIAL / "running-readback.cfg").exists()
+
+
+def test_pre_evpn_baseline_is_verified_without_promoting_the_address_family():
+    import pytest
+
+    from lab.c8000v import replay_fabric
+    from opennv_rosetta import ConfigError, parse, translate
+
+    trial = TRIAL.with_name("c8000v-trial-11")
+    result = json.loads((trial / "result.json").read_text())
+    assert result["runner_commit"] == "ea2f771f9bc0fd7a651513811dce7125c1d5502c"
+    assert (trial / "planned-input.cfg").read_bytes() == (
+        ROOT / result["planned_input"]
+    ).read_bytes()
+    assert result["evidence"] == "partial-readback"
+    raw = (trial / "checkpoint.txt").read_bytes()
+    text = replay_fabric.verify_base(raw)
+    assert text == (trial / "running-readback.cfg").read_text()
+    assert len(text.splitlines()) == result["baseline"]["verified_lines"] == 11
+    assert result["baseline"]["outcome"] == "matched"
+    assert result["evpn"] == {
+        "command": "address-family l2vpn evpn",
+        "outcome": "returned-to-router",
+        "explicit_cli_rejection": False,
+        "readback": "not-attempted",
+    }
+    assert result["nve"] == "skipped"
+    with pytest.raises(ConfigError):
+        replay_fabric.verify_checkpoint(raw)
+    with pytest.raises(ConfigError):
+        replay_fabric.verify(raw)
+    model = parse("iosxe", text)
+    assert parse("iosxe", translate("iosxe", model)) == model

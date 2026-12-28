@@ -1,0 +1,32 @@
+{
+  "platform": "eos",
+  "release": "cEOSarm-lab 4.35.8M",
+  "captured_utc": "2026-12-28T05:24:24.350338+00:00",
+  "runner_sha256": "76adb4b6bd157b37f1b92d3aea98f895ec6ed98e0073dee9773d6f76bd763b15",
+  "case_set_id": "eos-https-disabled-v1",
+  "outcome": "incomplete",
+  "steps": [
+    {
+      "case": "https-client-certificate-shutdown",
+      "command": "configure",
+      "status": "accepted"
+    },
+    {
+      "case": "https-client-certificate-shutdown",
+      "command": "management api http-commands",
+      "status": "accepted"
+    },
+    {
+      "case": "https-client-certificate-shutdown",
+      "command": "shutdown",
+      "status": "accepted"
+    },
+    {
+      "case": "https-client-certificate-shutdown",
+      "command": "protocol https certificate",
+      "status": "prompt_timeout"
+    }
+  ],
+  "readback": "not-attempted",
+  "limitations": "Shutdown returned the expected prompt. The client certificate command timed out. No further commands were sent. The disposable container was removed. No effective state or readback was verified."
+}

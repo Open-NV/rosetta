@@ -4,7 +4,7 @@
 
 Lab target — [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd.
 
-Of 208 feature families, **151** have primary examples, **84** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **151** have primary examples, **86** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -52,10 +52,10 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | NETCONF | V | — | [Path](../schema/search.md#match-iosxr-netconf) | [Inspect 1](../../fixtures/research/iosxr.json#L836) | Capabilities, candidate, edit-config, locks, error handling and rollback |
-| RESTCONF | P | [caveat 495](#source-495) | [Path](../schema/search.md#match-iosxr-restconf) | — | Data paths, media types, PATCH, DELETE and errors |
-| gNMI and OpenConfig | V | — | [Path](../schema/search.md#match-iosxr-gnmi-and-openconfig) | [Inspect 1](../../fixtures/research/iosxr.json#L843) | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
+| RESTCONF | P | [caveat 495](#source-495) · [platform-limit 585](#source-585) · [platform-limit 586](#source-586) · [platform-limit 587](#source-587) · [caveat 590](#source-590) | [Path](../schema/search.md#match-iosxr-restconf) | — | Data paths, media types, PATCH, DELETE and errors |
+| gNMI and OpenConfig | V | — | [Path](../schema/search.md#match-iosxr-gnmi-and-openconfig) | [Strict 1](../../fixtures/research/iosxr.json#L843) | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | V | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L1270) | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
-| Telemetry | V | — | [Path](../schema/search.md#match-iosxr-telemetry) | [Inspect 4](../../fixtures/research/iosxr.json#L73) | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
+| Telemetry | V | — | [Path](../schema/search.md#match-iosxr-telemetry) | [Strict 2](../../fixtures/research/iosxr.json#L73) · [Inspect 2](../../fixtures/research/iosxr.json#L87) | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
 
 ## Visibility
 
@@ -374,3 +374,27 @@ Check an untagged Ethernet attachment circuit in a bridge domain on an appropria
 **documented** · [Cisco 8000 IOS XR 7.8.x](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/78x/b-l2vpn-cg-cisco8000-78x/m-multiple-spanning-tree-protocol.html)
 
 MSTP has region and interface configuration. Check support on the chosen virtual platform before testing BPDUs, root election and physical convergence.
+
+### Source 585
+
+**platform-limit** · [NCS 5500 IOS XR 25.1.x–25.4.x](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/security/25xx/configuration/guide/b-system-security-cg-ncs5500-25xx.pdf#page=72)
+
+The AAA guide identifies device-side RESTCONF as future work. An outbound bootstrap client does not demonstrate an inbound RESTCONF endpoint. Recheck other releases and product families.
+
+### Source 586
+
+**platform-limit** · [NCS 560 IOS XR 25.1.x–25.4.x](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/system-security/25xx/b-system-security-cg-25xx-ncs560.pdf#page=85)
+
+The AAA guide identifies device-side RESTCONF as future work. An outbound bootstrap client does not demonstrate an inbound RESTCONF endpoint. Recheck other releases and product families.
+
+### Source 587
+
+**platform-limit** · [NCS 540 IOS XR 24.1.x–24.4.x](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/system-security/24xx/b-system-security-cg-24xx-ncs540/configuring-aaa-services.html)
+
+The AAA guide identifies device-side RESTCONF as future work. An outbound bootstrap client does not demonstrate an inbound RESTCONF endpoint. Recheck other releases and product families.
+
+### Source 590
+
+**caveat** · [IOS XR 24.2.1 vendor YANG](https://github.com/YangModels/yang/blob/2827d0dae8946b7e3248cd4fc1db63e672229215/vendor/cisco/xr/2421/Cisco-IOS-XR-man-restconf-cfg.yang)
+
+The pinned module defines a RESTCONF agent with enable and request limits. YANG presence cannot demonstrate a working device service. Respect the explicit exclusions for specific NCS guides.

@@ -1,0 +1,30 @@
+{
+  "archive_sha256": "e175c9ce79d8af918dce1d704dd34104b003aad9280a059ed486838bb11804cd",
+  "authentication_tested": false,
+  "candidate_sha256": "136a68081cd91a2e97d4467e12c1e30e1a387ea6aff4561caf98902725f967d1",
+  "container": {
+    "cpus": 1,
+    "memory_gib": 3,
+    "network": "none"
+  },
+  "guest": {
+    "emulation": "qemu-system-x86_64 TCG",
+    "memory_mib": 2048,
+    "vcpus": 1
+  },
+  "independent_router_interoperability_tested": false,
+  "iso": {
+    "name": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+    "sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+    "signature_verified": true
+  },
+  "last_step": "verified",
+  "observations": {},
+  "observed_utc": "2026-12-28T05:14:35.172101+00:00",
+  "packet_forwarding_tested": false,
+  "readback_statements": 0,
+  "reason": "incomplete",
+  "schema": "opennv-vyos-ripv2-ethernet/v1",
+  "status": "fail",
+  "topology": "One guest, isolated Ethernet hub, synthetic RIPv2 peer in a separate Linux network namespace"
+}

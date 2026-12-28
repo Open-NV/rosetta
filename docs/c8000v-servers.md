@@ -1,0 +1,23 @@
+# C8000V DHCP and RPKI configuration check
+
+The C8000V server mode checks a small IOS XE autonomous DHCPv4 pool and one BGP RPKI cache configuration. It applies the DHCP scope first, confirms its running configuration, and saves that filtered checkpoint before attempting the RPKI command. The final capture is accepted only when the same DHCP scope and one RPKI cache endpoint both appear in the scoped readback.
+
+The synthetic server LAN uses GigabitEthernet2 with 198.51.100.1/24. Its DHCP pool uses 198.51.100.0/24 with an explicit exclusion for 198.51.100.1 through 198.51.100.20, default router 198.51.100.1, two DNS addresses, DHCP option 150, and an eight-hour lease. The RPKI endpoint is 192.0.2.200 on TCP port 3323 with a 600-second refresh interval.
+
+The command forms follow Cisco’s [IOS XE 17 DHCP Server guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_config-dhcp-server-xe.html), [IOS XE 17.18 provisioning guide](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1718/b-1718-programmability-cg/Provisioning.html), and [IOS XE 17 BGP Origin AS Validation guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-origin-as-0.html).
+
+## Running the mode
+
+The existing C8000V lab setup owns image verification, the isolated container, resource limits, and guest cleanup. After those local prerequisites are met and a lab slot is explicitly available, use the normal build command and start the DHCP/RPKI mode:
+
+~~~sh
+source .venv/bin/activate   # python3 must have Rosetta's dependencies
+bash lab/c8000v/run.sh build
+bash lab/c8000v/run.sh servers
+~~~
+
+The mode stores only filtered synthetic command/readback evidence and a fixed status category in the external capture directory. It keeps the DHCP checkpoint when RPKI configuration is rejected. The shared boot routine suppresses console output. The verifier accepts one- or three-space pool indentation and reordered target blocks. It checks all required children within their original parents, preserves observed order, and compares the parsed and re-rendered models. No unfiltered running configuration is saved.
+
+## Scope
+
+The configured RPKI address is from documentation-only address space, and the lab adapters are isolated. The check covers prompt responses and running configuration. It does not save startup state or reboot the device. This lab does not reach an RPKI cache, load validated prefix records, or test origin policy. The IOS XE DHCP configuration check also does not serve client traffic or test lease allocation.

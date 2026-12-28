@@ -3458,6 +3458,50 @@
       }
     }
   },
+  "iosxe-sdwan-transport-explicit-denials": {
+    "native_sha256": "3b7f9548beb692a470dd52791a5fa3b8a051f25e36643c33167c0e081fe74672",
+    "statements": 9,
+    "syntax_sha256": "e8c5d47c42140cfdd1e4b8b992418cce4341f41c78c36ebb5b22dd83e7dc1eff",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "service": [
+                  {
+                    "enabled": true,
+                    "name": "https"
+                  },
+                  {
+                    "enabled": false,
+                    "name": "netconf"
+                  },
+                  {
+                    "enabled": false,
+                    "name": "snmp"
+                  },
+                  {
+                    "enabled": false,
+                    "name": "ntp"
+                  },
+                  {
+                    "enabled": false,
+                    "name": "stun"
+                  },
+                  {
+                    "enabled": false,
+                    "name": "bfd"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-transport-interface": {
     "native_sha256": "d7987b3468a7810632d54137fb191551931497876be27150a4cd366753e0771d",
     "statements": 7,
@@ -3502,6 +3546,107 @@
                 "color": "mpls",
                 "encapsulation": "ipsec",
                 "restricted": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-transport-netconf": {
+    "native_sha256": "de0a99e2302a2b79cd21c3a4bc9e8878187580eabca508b12bb1798c6611fa06",
+    "statements": 6,
+    "syntax_sha256": "6e58374accff3187c13da784ecc265accaa066902b26e4f9be1c3e440992d19c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet4",
+              "tunnel": {
+                "service": [
+                  {
+                    "enabled": true,
+                    "name": "netconf"
+                  },
+                  {
+                    "enabled": false,
+                    "name": "ospf"
+                  },
+                  {
+                    "enabled": false,
+                    "name": "sshd"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-transport-nms": {
+    "native_sha256": "28312a039cfcf1cac191f91fc83ab7883d1107d4a43e85e2d2f0f91fb3a400d6",
+    "statements": 6,
+    "syntax_sha256": "e503974e4151ef0c6c0349e274ab36806bbb101cbabeee5cb0ab9afaef4f8868",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet2",
+              "tunnel": {
+                "color": "mpls",
+                "service": [
+                  {
+                    "enabled": true,
+                    "name": "snmp"
+                  },
+                  {
+                    "enabled": false,
+                    "name": "sshd"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-transport-routing-services": {
+    "native_sha256": "8221c8a52e031bc0239a9b0b5727f9209b5355c4cc9256998b5a338a18eef2c3",
+    "statements": 8,
+    "syntax_sha256": "2d9b5f2ab464958b715efd3bf515c7e201f44ef86f13faae9cffae8a7ca25851",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet3",
+              "tunnel": {
+                "service": [
+                  {
+                    "enabled": false,
+                    "name": "all"
+                  },
+                  {
+                    "enabled": true,
+                    "name": "bfd"
+                  },
+                  {
+                    "enabled": true,
+                    "name": "ospf"
+                  },
+                  {
+                    "enabled": true,
+                    "name": "bgp"
+                  },
+                  {
+                    "enabled": false,
+                    "name": "https"
+                  }
+                ]
               }
             }
           ]

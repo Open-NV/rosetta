@@ -153,7 +153,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Policy-based routing | V | [local-readback 534](#source-534) | [Path](../schema/search.md#match-vyos-policy-based-routing) | [Vector 6](../../fixtures/typed/vyos.json#L2203) · [Strict 6](../../fixtures/research/vyos.json#L1452) · [Inspect 1](../../fixtures/research/vyos.json#L192) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | — | [Path](../schema/search.md#match-vyos-ecmp-and-hashing) | [Strict 1](../../fixtures/research/vyos.json#L808) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | V | [local-rejection 377](#source-377) · [local-readback 379](#source-379) | [Path](../schema/search.md#match-vyos-bfd) | [Strict 1](../../fixtures/research/vyos.json#L115) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
-| RIP and RIPng | V | [local-readback 415](#source-415) · [local-readback 484](#source-484) | [Path](../schema/search.md#match-vyos-rip-and-ripng) | [Vector 2](../../fixtures/typed/vyos.json#L3224) · [Strict 1](../../fixtures/research/vyos.json#L479) | Versions, default origination, authentication, passive interfaces, per-partner prefix filters, offset and timers |
+| RIP and RIPng | V | [local-readback 415](#source-415) · [local-readback 484](#source-484) · [local-incomplete 594](#source-594) · [local-readback 597](#source-597) · [local-control-plane 598](#source-598) | [Path](../schema/search.md#match-vyos-rip-and-ripng) | [Vector 2](../../fixtures/typed/vyos.json#L3224) · [Strict 1](../../fixtures/research/vyos.json#L479) | Versions, default origination, authentication, passive interfaces, per-partner prefix filters, offset and timers |
 | EIGRP | - | — | — | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | V | [local-readback 208](#source-208) | [Path](../schema/search.md#match-vyos-ospfv2) | [Vector 6](../../fixtures/typed/vyos.json#L439) · [Strict 1](../../fixtures/research/vyos.json#L45) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | V | [local-readback 314](#source-314) | [Path](../schema/search.md#match-vyos-ospfv3) | [Vector 5](../../fixtures/typed/vyos.json#L331) · [Strict 2](../../fixtures/research/vyos.json#L101) | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
@@ -644,3 +644,21 @@ The guest returned all 15 bridge, scope, option and cache statements. Only bridg
 **local-control-plane** · [VyOS rolling 2026.12.24-0014 DHCP client trial 1](../../fixtures/captures/vyos/dhcp-lease/trial-1/trial.json)
 
 An isolated client received a matching OFFER and ACK with an in-pool address, mask, gateway, DNS address and 3600 second lease. The probe installed and checked the address and default route. No DNS lookup, renewal, persistence or packet forwarding check.
+
+### Source 594
+
+**local-incomplete** · [VyOS rolling 2026.12.24-0014 RIP partner trial 1](../../fixtures/captures/vyos/rip/trial-1/trial.json)
+
+The guest verified the probe archive but the startup marker was not observed. No configuration, route exchange or forwarding is credited.
+
+### Source 597
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 RIP partner trial 2](../../fixtures/captures/vyos/rip/trial-2/running-readback.set)
+
+All 25 candidate statements matched including bidirectional prefix filters and RIPv2 send and receive on Ethernet. RIPng was outside this trial.
+
+### Source 598
+
+**local-control-plane** · [VyOS rolling 2026.12.24-0014 RIP partner trial 2](../../fixtures/captures/vyos/rip/trial-2/trial.json)
+
+An isolated RIPv2 peer observed the permitted export. Import samples excluded the blocked prefix, accepted the allowed prefix and removed it after metric 16. No forwarding, authentication or independent router interoperability check.

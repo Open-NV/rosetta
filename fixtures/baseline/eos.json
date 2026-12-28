@@ -1779,13 +1779,34 @@
     "native_sha256": "9c67744518faf100c18520eb6720169a8172ffa474dc0cb84ccf36027fa0b382",
     "statements": 2,
     "syntax_sha256": "0d4f75b4f2100a4afac5bcbb9f70847f2bb681c5ab073e7d56d3a4040842ce3c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "eos-gnmi": {
+            "enabled": true
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-gnmi-telemetry": {
     "native_sha256": "eb071aa763640de9098341653f65fd2d41c4b6cc11746f6d50bbe6bcc133a0cb",
     "statements": 3,
     "syntax_sha256": "60b037f5b6304c4d2fe41d5ac989829ce7afcc3107c9d0f797a36b50b1bec764",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "eos-gnmi": {
+            "enabled": true,
+            "transport": "grpc-default"
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-gre-tunnel": {
     "native_sha256": "f22ec7d5a029d331b072f20d6c08aa0780e4dc60c816ab5fc4f93fd37ab3c36a",
@@ -2217,7 +2238,29 @@
     "native_sha256": "0fe82e391fddb5c40c2b1833e9349bc99bd70dc1a97485679b89e3e470959ee4",
     "statements": 3,
     "syntax_sha256": "8812abd155a90f5de43debba722a39e4e1222cd8ea0bb05f1905c7ed966213f4",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet27/1"
+              },
+              "name": "Ethernet27/1"
+            }
+          ]
+        },
+        "ipv6-first-hop-security": {
+          "address-locking": [
+            {
+              "interface": "Ethernet27/1",
+              "ipv6": true
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-ipv6-neighbor-advertisement-timers": {
     "native_sha256": "7db8bdbcae5e52b9f20788f3ed63014b0712badf60a5ea652d490bab18ccf7ca",

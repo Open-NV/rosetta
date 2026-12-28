@@ -999,5 +999,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
     "assumption": "Use IOS XE cEdge CLI and a numeric service VPN ID. VPN 25 is in the service-VPN range; configure the matching VPN and routed Ethernet interface elsewhere. This qualified command guide supports the pool/VRF/option shape, while Manager DHCP Server feature templates have their own interface-bound controls. This is DHCPv4; it does not imply vEdge vpn syntax or cEdge VRF-qualified global exclusion support.",
     "native": "ip dhcp pool LAB-SERVICE-25\n vrf 25\n network 203.0.113.0 255.255.255.0\n default-router 203.0.113.1\n dns-server 192.0.2.53 192.0.2.54\n option 150 ip 192.0.2.10 192.0.2.11\n lease 1 0 0\n"
+  },
+  {
+    "id": "iosxe-sdwan-transport-nms",
+    "feature": "sdwan-transport",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/snmp/snmp-book/m-snmp.html",
+    "assumption": "A management station uses the Ethernet transport VPN. SNMP daemon, credentials, management ACL and reachability are separate prerequisites. Review effective exposure before use.",
+    "native": "sdwan\n interface GigabitEthernet2\n  tunnel-interface\n   color mpls\n   allow-service snmp\n   no allow-service sshd\n"
+  },
+  {
+    "id": "iosxe-sdwan-transport-explicit-denials",
+    "feature": "sdwan-transport",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/system-interface/ios-xe-17/systems-interfaces-book-xe-sdwan/m-configuring-interfaces.pdf#page=21",
+    "assumption": "The interface guide includes negative NTP and STUN lines despite restrictions in the command reference. Preserve for preview and release checks. The BFD control here is an implicit interface filter.",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   allow-service https\n   no allow-service netconf\n   no allow-service snmp\n   no allow-service ntp\n   no allow-service stun\n   no allow-service bfd\n"
+  },
+  {
+    "id": "iosxe-sdwan-transport-routing-services",
+    "feature": "sdwan-transport",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.pdf#page=3",
+    "assumption": "Individual protocol filters on an Ethernet handoff. Confirm permitted routing peers and effective ACL behavior. These lines configure neither a routing process nor an overlay session.",
+    "native": "sdwan\n interface GigabitEthernet3\n  tunnel-interface\n   no allow-service all\n   allow-service bfd\n   allow-service ospf\n   allow-service bgp\n   no allow-service https\n"
+  },
+  {
+    "id": "iosxe-sdwan-transport-netconf",
+    "feature": "sdwan-transport",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/system-interface/ios-xe-17/systems-interfaces-book-xe-sdwan/m-configuring-interfaces.pdf#page=28",
+    "assumption": "NETCONF is the selected transport service for this example. Verify source restrictions and independent NETCONF service state on an isolated managed edge.",
+    "native": "sdwan\n interface GigabitEthernet4\n  tunnel-interface\n   allow-service netconf\n   no allow-service ospf\n   no allow-service sshd\n"
   }
 ]

@@ -206,6 +206,41 @@ module opennv-rosetta {
   }
 
   container device {
+    container ipv6-first-hop-security {
+      presence "Explicit IPv6 RA Guard or EOS IPv6 address locking configuration.";
+      leaf profile {
+        type enumeration { enum ios; enum iosxe; enum nxos; enum eos; }
+        mandatory true;
+      }
+      list ra-policy {
+        key "name";
+        leaf name { type identifier; }
+        leaf device-role {
+          type enumeration { enum host; enum router; enum monitor; enum switch; }
+          mandatory true;
+          must "(. != 'monitor' and . != 'switch') or ../../profile = 'nxos'";
+        }
+      }
+      list ra-binding {
+        key "interface";
+        leaf interface { type identifier; }
+        leaf policy {
+          type leafref { path "../../ra-policy/name"; }
+          mandatory true;
+        }
+      }
+      list address-locking {
+        key "interface";
+        leaf interface { type identifier; }
+        leaf ipv6 { type boolean; mandatory true; must ". = 'true'"; }
+      }
+      list device-tracking-policy {
+        key "name";
+        leaf name { type identifier; }
+        must "../profile = 'iosxe'";
+      }
+      must "(profile = 'eos' and address-locking and not(ra-policy) and not(ra-binding) and not(device-tracking-policy)) or (profile != 'eos' and not(address-locking) and (ra-policy or (profile = 'iosxe' and device-tracking-policy)) and (not(ra-binding) or ra-policy))";
+    }
     container eos-chassis {
       presence "Explicit EOS supervisor redundancy or CPU mirror configuration.";
       must "profile = 'eos' and (redundancy-protocol or cpu-mirror-session)";
@@ -859,6 +894,93 @@ module opennv-rosetta {
         key flow-address;
         leaf flow-address { type ip-literal; }
         leaf port { type uint16; mandatory true; }
+      }
+    }
+    container telemetry {
+      presence "Bounded vendor telemetry and gNMI configuration";
+      leaf profile {
+        type enumeration { enum iosxe; enum iosxr; enum nxos; enum eos; }
+        mandatory true;
+      }
+      leaf model-driven { type boolean; }
+      leaf explicit-commit { type boolean; must "../profile = 'iosxr'"; }
+      leaf telemetry-enabled { type boolean; }
+      leaf eos-gnmi-enabled { type boolean; }
+      container gnmi {
+        presence "gNMI or gRPC agent configuration";
+        leaf server-enabled { type boolean; }
+        leaf grpc-enabled { type boolean; }
+        leaf openconfig-enabled { type boolean; }
+        leaf max-concurrent-call { type uint8; }
+      }
+      list subscription {
+        key id;
+        leaf id { type uint32; }
+        leaf encoding { type enumeration { enum encode-kvgpb; enum encode-tdl; } }
+        leaf filter { type string; }
+        leaf source-address { type ip-literal; }
+        leaf stream { type enumeration { enum yang-push; } }
+        leaf period-centiseconds { type uint32 { range "100..4294967295"; } units "centiseconds"; }
+        container receiver {
+          presence "Configured gRPC telemetry receiver";
+          leaf address { type ip-literal; mandatory true; }
+          leaf port { type uint16; mandatory true; }
+          leaf protocol { type enumeration { enum grpc-tcp; } mandatory true; }
+        }
+      }
+      list destination-group {
+        key name;
+        leaf name { type string; }
+        leaf address { type ip-literal; }
+        leaf port { type uint16; }
+        leaf encoding { type enumeration { enum self-describing-gpb; } }
+        leaf protocol { type enumeration { enum grpc; } }
+      }
+      list sensor-group {
+        key name;
+        leaf name { type string; }
+        leaf path { type string; }
+      }
+      list mdt-subscription {
+        key name;
+        leaf name { type string; }
+        leaf sensor-group { type string; }
+        leaf sample-interval { type uint32; }
+        leaf destination { type string; }
+        leaf source-interface { type string; }
+      }
+      list gnmi-server {
+        key name;
+        leaf name { type string; }
+        leaf service { type enumeration { enum gNMI; } }
+        leaf port { type uint16; }
+        leaf vrf { type string; }
+      }
+      list nxos-destination {
+        key id;
+        leaf id { type uint16; }
+        leaf address { type ip-literal; }
+        leaf port { type uint16; }
+        leaf protocol { type enumeration { enum grpc; enum http; } }
+        leaf encoding { type enumeration { enum gpb; enum json; } }
+      }
+      list nxos-sensor {
+        key id;
+        leaf id { type uint16; }
+        leaf data-source { type enumeration { enum YANG; enum DME; } }
+        leaf path { type string; }
+      }
+      list nxos-subscription {
+        key id;
+        leaf id { type uint16; }
+        leaf sensor-id { type uint16; }
+        leaf sample-interval { type uint32; }
+        leaf destination-id { type uint16; }
+      }
+      container eos-gnmi {
+        presence "Arista EOS gNMI management API";
+        leaf enabled { type boolean; }
+        leaf transport { type enumeration { enum grpc-default; } }
       }
     }
     container vyos-vpn {
@@ -2975,6 +3097,64 @@ module opennv-rosetta {
         }
       }
     }
+    container sonic-buffers {
+      presence "Explicit community SONiC buffer and WRED CONFIG_DB rows.";
+      leaf profile { type enumeration { enum sonic; } mandatory true; }
+      list entry {
+        key "kind key";
+        min-elements 1;
+        leaf kind {
+          type enumeration {
+            enum buffer-pool;
+            enum buffer-profile;
+            enum ingress-pg;
+            enum buffer-queue;
+            enum wred-profile;
+            enum queue;
+            enum scheduler;
+          }
+        }
+        leaf key { type string { length "1..128"; } }
+        container fields {
+          presence "One or more source CONFIG_DB fields.";
+          leaf type { type enumeration { enum ingress; enum egress; enum both; enum DWRR; enum WRR; enum STRICT; } }
+          leaf mode { type enumeration { enum static; enum dynamic; } }
+          leaf size { type uint64; }
+          leaf xoff { type uint64; }
+          leaf percentage { type uint8; }
+          leaf pool { type string; }
+          leaf static_th { type uint64; }
+          leaf dynamic_th { type int32 { range "-8..7"; } }
+          leaf xon { type uint64; }
+          leaf xon_offset { type uint64; }
+          leaf headroom_type { type enumeration { enum static; enum dynamic; } }
+          leaf packet_discard_action { type enumeration { enum drop; enum trim; } }
+          leaf profile { type string; }
+          leaf yellow_min_threshold { type uint64; }
+          leaf green_min_threshold { type uint64; }
+          leaf red_min_threshold { type uint64; }
+          leaf yellow_max_threshold { type uint64; }
+          leaf green_max_threshold { type uint64; }
+          leaf red_max_threshold { type uint64; }
+          leaf ecn { type enumeration { enum ecn_none; enum ecn_green; enum ecn_yellow; enum ecn_red; enum ecn_green_yellow; enum ecn_green_red; enum ecn_yellow_red; enum ecn_all; } }
+          leaf wred_green_enable { type boolean; }
+          leaf wred_yellow_enable { type boolean; }
+          leaf wred_red_enable { type boolean; }
+          leaf yellow_drop_probability { type uint8 { range "0..100"; } }
+          leaf green_drop_probability { type uint8 { range "0..100"; } }
+          leaf red_drop_probability { type uint8 { range "0..100"; } }
+          leaf wred_profile { type string; }
+          leaf scheduler { type string; }
+          leaf weight { type uint8 { range "1..100"; } }
+          leaf priority { type uint8 { range "0..9"; } }
+          leaf meter_type { type enumeration { enum bytes; enum packets; } }
+          leaf cir { type uint64; }
+          leaf pir { type uint64; }
+          leaf cbs { type uint32; }
+          leaf pbs { type uint32; }
+        }
+      }
+    }
     container overlays {
       container nvgre {
         presence "SONiC NVGRE endpoint and virtual subnet mappings.";
@@ -4256,6 +4436,7 @@ module opennv-rosetta {
               type enumeration {
                 enum all; enum dhcp; enum dns; enum icmp; enum bgp;
                 enum sshd; enum netconf; enum ntp; enum stun;
+                enum https; enum ospf; enum bfd; enum snmp;
               }
             }
             leaf enabled { type boolean; mandatory true; }

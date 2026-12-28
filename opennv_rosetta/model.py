@@ -158,6 +158,10 @@ def validate(candidate):
     system = device.get("system", {}).get("config", {})
     icmp.validate(system, device.get("interfaces", {}).get("interface", []))
     eos_tracking.validate(system)
+    if device.get("telemetry", {}).get("nxos-subscription") and "telemetry" not in system.get(
+        "nxos-feature", []
+    ):
+        raise ConfigError("NX-OS subscriptions require feature telemetry")
     ethernet.validate(system, device.get("interfaces", {}).get("interface", []))
     if "static-fdb" in device:
         from . import static_fdb
@@ -264,6 +268,10 @@ def validate(candidate):
     sonic_vrrp.validate(device.get("routing", {}).get("sonic-vrrp", []))
     sonic_frr.validate(device.get("routing", {}).get("sonic-frr", {}))
     sonic_qos.validate(device.get("sonic-qos", {}))
+    if "sonic-buffers" in device:
+        from . import sonic_buffers
+
+        sonic_buffers.validate(device["sonic-buffers"])
     sonic_services.from_candidate(device.get("sonic-services", {}))
     if "sonic-mirroring" in device:
         sonic_mirror.validate(device["sonic-mirroring"])
@@ -638,6 +646,10 @@ KEYS = {
     "codec-priority": ("rank",),
     "xr-gateway": ("protocol", "interface", "family", "group-id"),
     "xr-track": ("interface",),
+    "ra-policy": ("name",),
+    "ra-binding": ("interface",),
+    "address-locking": ("interface",),
+    "device-tracking-policy": ("name",),
     "gateway-group": ("protocol", "group-id", "family"),
     "bridge-member": ("interface",),
     "bridge-vif": ("vlan-id",),

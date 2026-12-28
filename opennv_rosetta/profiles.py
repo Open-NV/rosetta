@@ -11,6 +11,7 @@ from . import (
     eos_vxlan,
     ethernet_oam,
     flow_export,
+    ipv6_fhs,
     mac_acl,
     mirroring,
     mpls,
@@ -28,6 +29,7 @@ from . import (
     sonic_mac,
     sonic_redistribution,
     sonic_storm,
+    telemetry,
     trust_profiles,
     vyos_bridge_filter,
     vyos_vpn,
@@ -66,6 +68,7 @@ FEATURES = {
     "rip": rip,
     "mac-acl": mac_acl,
     "sflow": sflow,
+    "telemetry": telemetry,
     "mpls": mpls,
     # XR multicast consumes the shared L2VPN bridge hierarchy and resolves
     # pending headers before attachment-specific commands are dispatched.
@@ -79,6 +82,7 @@ FEATURES = {
     "xr-services": xr_services,
     "xr-storm": xr_storm,
     "multi-chassis": multichassis,
+    "ipv6-first-hop-security": ipv6_fhs,
 }
 
 
@@ -113,6 +117,7 @@ def validate(device):
 # Definitions for these subtrees have to follow ACLs and precede the port
 # stanzas. VyOS emits a flat command set through render() as usual.
 EMBEDDED = (
+    "ipv6-first-hop-security",
     "rpki",
     "ethernet-oam",
     "pbr-policy",
