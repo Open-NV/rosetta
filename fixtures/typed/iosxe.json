@@ -3437,6 +3437,56 @@
     }
   },
   {
+    "id": "rpki-iosxe-basic",
+    "native": "router bgp 64512\n bgp rpki server tcp 192.0.2.90 port 323 refresh 600\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "rpki": {
+          "profile": "iosxe",
+          "cache": [
+            {
+              "id": "192.0.2.90",
+              "address": "192.0.2.90",
+              "port": 323,
+              "refresh": 600
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcpserver-pool",
+    "native": "ip dhcp pool LAB-VOICE\n network 198.51.100.0 255.255.255.0\n default-router 198.51.100.1\n option 150 ip 198.51.100.10 198.51.100.11\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "cisco-dhcp": {
+          "profile": "iosxe",
+          "pool": [
+            {
+              "name": "LAB-VOICE",
+              "network": "198.51.100.0/24",
+              "default-router": [
+                "198.51.100.1"
+              ],
+              "option-150": [
+                "198.51.100.10",
+                "198.51.100.11"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "l3vpn-ipv4-symmetric",
     "native": "vrf definition OFFICE\n rd 192.0.2.10:77\n address-family ipv4\n  route-target import 64512:10\n  route-target export 64512:10\n exit-address-family\n",
     "expected": {

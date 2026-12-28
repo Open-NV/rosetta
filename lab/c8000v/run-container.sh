@@ -16,10 +16,12 @@ fi
 
 # Never let a previous successful capture satisfy this run's checks.
 rm -f "$capture"
+rm -f /captures/c8000v-fabric-bgp-checkpoint.txt
 
 case "${ROSETTA_C8000V_READBACK:-scoped}" in
     scoped) readback_heading='Matched lines from actual show running-config serial output:' ;;
     full|rip|mpls|ethernet) readback_heading='Allowlisted lines matched while streaming full show running-config output:' ;;
+    fabric) readback_heading='Allowlisted final running-config lines matched:' ;;
     *) echo 'Unsupported C8000V readback mode.' >&2; exit 2 ;;
 esac
 
@@ -57,6 +59,19 @@ if [ "${ROSETTA_C8000V_READBACK:-scoped}" = mpls ]; then
         exit 1
     }
     echo 'C8000V Ethernet /31 uRPF and MPLS/LDP projection matched.'
+    exit 0
+fi
+if [ "${ROSETTA_C8000V_READBACK:-scoped}" = fabric ]; then
+    grep -Fqx 'BGP checkpoint matched before optional NVE probes:' "$capture" || {
+        echo 'Fabric capture is missing its pre-NVE BGP checkpoint.' >&2; exit 1;
+    }
+    grep -Fqx 'NVE probe results:' "$capture" || {
+        echo 'Fabric capture is missing NVE probe statuses.' >&2; exit 1;
+    }
+    grep -Fqx 'Allowlisted final running-config lines matched:' "$capture" || {
+        echo 'Fabric capture is missing final scoped readback.' >&2; exit 1;
+    }
+    echo 'C8000V BGP EVPN checkpoint and NVE probe capture completed.'
     exit 0
 fi
 for expected_line in \

@@ -2925,6 +2925,57 @@
     }
   },
   {
+    "id": "rpki-eos-basic",
+    "native": "router bgp 64512\n   rpki cache LAB-RPKI\n      host 192.0.2.60\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "rpki": {
+          "profile": "eos",
+          "cache": [
+            {
+              "id": "LAB-RPKI",
+              "address": "192.0.2.60"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcpserver-subnet",
+    "native": "dhcp server\n   subnet 192.0.2.0/24\n      range 192.0.2.100 192.0.2.199\n      dns server 192.0.2.53 192.0.2.54\n      default-gateway 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "dhcp-scopes": {
+          "profile": "eos",
+          "subnet": [
+            {
+              "prefix": "192.0.2.0/24",
+              "range": [
+                {
+                  "start": "192.0.2.100",
+                  "stop": "192.0.2.199"
+                }
+              ],
+              "dns-server": [
+                "192.0.2.53",
+                "192.0.2.54"
+              ],
+              "default-gateway": "192.0.2.1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "pbr-ipv4-input",
     "native": "ip routing\nip access-list PBRA4\n   10 permit ip 198.51.100.0/24 any\nclass-map type pbr match-any PBRC4\n   match ip access-group PBRA4\npolicy-map type pbr PBRP4\n   class PBRC4\n      set nexthop 192.0.2.2\ninterface Ethernet2\n   no switchport\n   ip address 192.0.2.1/30\n   service-policy type pbr input PBRP4\n",
     "expected": {

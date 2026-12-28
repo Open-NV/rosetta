@@ -154,3 +154,11 @@ Wait for cleanup between runs. Both plans derive from the fixed v1 manifest.
 The [offline replay](../../../tests/opennv/test_pbr_readbacks.py) verifies the
 original expectations, including earlier mismatches. No earlier report
 has been rescored with later expectations.
+
+## Server configuration
+
+Run `bash lab/eos/run.sh campaign-servers` from the repository root with an isolated
+lab slot. The fixed [server cases](servers-v1.json) probe DHCPv4 defaults, two
+disjoint subnets and a BGP RPKI cache. Each command and its expected parent path
+must appear in the running configuration. The lab checks configured values only.
+A client lease, a live cache and route-origin policy all require separate tests.

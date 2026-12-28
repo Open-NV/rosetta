@@ -969,8 +969,8 @@
     "id": "iosxr-dhcpv4-server-profile",
     "feature": "dhcp-server",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-26xx/implementing-the-dynamic-host-configuration-protocol.html",
-    "assumption": "Cisco ASR 9000 IOS XR 26.x DHCPv4 server profile syntax, using only TEST-NET pool values. Confirm the pool and interface/service binding behavior on the target release and hardware before use.",
-    "native": "dhcp ipv4\n profile LAB-SERVER server\n  pool LAB-POOL\n   network 192.0.2.0/24\n   default-router 192.0.2.1"
+    "assumption": "ASR 9000 IOS XR 26.x. Define the network inside a global address pool and reference it from the DHCP profile. The LAB-CLIENTS VRF and serving interface are separate prerequisites.",
+    "native": "pool vrf LAB-CLIENTS ipv4 LAB-POOL\n network 192.0.2.0/24 default-router 192.0.2.1\n!\ndhcp ipv4\n profile LAB-SERVER server\n  pool LAB-POOL\n !\n"
   },
   {
     "id": "iosxr-dhcpv4-relay-profile",
@@ -1538,5 +1538,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-711x/configure-evpn-irb.html",
     "assumption": "ASR 9000 IOS XR 7.11.x IRB. Each dotted MAC field may omit leading zeros. A BVI MAC by itself does not establish distributed gateway synchronization.",
     "native": "interface BVI801\n ipv4 address 198.51.100.1/24\n mac-address 2.100.20\n"
+  },
+  {
+    "id": "iosxr-rpki-bind-source",
+    "feature": "rpki",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-bgp.html",
+    "assumption": "ASR 9000 IOS XR 26.x TCP cache connection sourced from Loopback0. The source and remote addresses require separate configuration and reachability. This fragment omits policy and transport protection.",
+    "native": "router bgp 64512\n rpki server 198.51.100.41\n  transport tcp port 3323\n  bind-source interface Loopback0\n  preference 1\n"
+  },
+  {
+    "id": "iosxr-rpki-two-caches",
+    "feature": "rpki",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-bgp-session-security-mechanisms/c-bgp-prefix-origin-validation-mechanisms.html",
+    "assumption": "IOS XR Cisco 8000 documentation supports multiple RPKI caches and preferences from 1 through 10, where lower values have higher priority. Two synthetic endpoints use distinct preferences. TCP transport and cache reachability remain external requirements.",
+    "native": "router bgp 64512\n rpki server 192.0.2.50\n  transport tcp port 3323\n  preference 1\n rpki server 192.0.2.51\n  transport tcp port 3323\n  preference 2\n"
+  },
+  {
+    "id": "iosxr-dhcpv4-daps-service-profile-26",
+    "feature": "dhcp-server",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/24xx/b-ip-addresses-cg-24xx-ncs540/implementing-dhcp-relay.html",
+    "assumption": "Cisco IOS XR NCS 540 24.1–24.4 DAPS pool plus DHCPv4 server profile. The profile references the named pool, and the DAPS pool supplies the address network and default router. Confirm platform support and commit the candidate configuration on the target router.",
+    "native": "pool vrf default ipv4 LAB-POOL\n network 192.0.2.0/24 default-router 192.0.2.1\n !\ndhcp ipv4\n profile LAB-SERVER server\n  lease 1 0 0\n  dns-server 198.51.100.53\n  pool LAB-POOL\n !\n"
+  },
+  {
+    "id": "iosxr-dhcpv4-multi-daps-vrf-27",
+    "feature": "dhcp-server",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/24xx/b-ip-addresses-cg-24xx-ncs540/implementing-dhcp-relay.html",
+    "assumption": "Cisco IOS XR NCS 540 24.x DAPS pools in two explicit VRFs with matching server profiles. DAPS network scope and profile option scope remain separate. Validate VRF definitions and server attachment to the intended interfaces independently.",
+    "native": "pool vrf LAB-A ipv4 POOL-A\n network 198.51.100.0/24 default-router 198.51.100.1\n !\npool vrf LAB-B ipv4 POOL-B\n network 203.0.113.0/24 default-router 203.0.113.1\n !\ndhcp ipv4\n profile SERVER-A server\n  dns-server 192.0.2.53\n  pool POOL-A\n !\n profile SERVER-B server\n  dns-server 192.0.2.54\n  pool POOL-B\n !\n"
   }
 ]

@@ -3234,6 +3234,36 @@
     }
   },
   {
+    "id": "dhcpserver-exclusion",
+    "native": "ip dhcp excluded-address 192.0.2.1 192.0.2.20\nip dhcp pool LAB-USERS\n network 192.0.2.0 255.255.255.0\n default-router 192.0.2.1\n dns-server 198.51.100.53\n lease 0 8\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "cisco-dhcp": {
+          "profile": "ios",
+          "excluded-address": [
+            {
+              "start": "192.0.2.1",
+              "end": "192.0.2.20"
+            }
+          ],
+          "pool": [
+            {
+              "name": "LAB-USERS",
+              "network": "192.0.2.0/24",
+              "default-router": [
+                "192.0.2.1"
+              ],
+              "dns-server": [
+                "198.51.100.53"
+              ],
+              "lease": "0 8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "l3vpn-ipv4-symmetric",
     "native": "ip vrf OFFICE\n rd 192.0.2.10:77\n route-target import 64512:10\n route-target export 64512:10\n",
     "expected": {

@@ -4788,7 +4788,100 @@
     "native_sha256": "d0e1a55cc17427f2b65e928eb3df7c3cff3aae8d59b31172d0ff038ff7849d9f",
     "statements": 6,
     "syntax_sha256": "2950cfc70e18cc6d20025263d50f252c801188fec039b77d798e6d06d3ea4285",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        },
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "ROSETTA-RPKI",
+              "statement": [
+                {
+                  "action": "deny",
+                  "nxos-match-rpki": "invalid",
+                  "sequence": 10
+                },
+                {
+                  "action": "permit",
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        },
+        "rpki": {
+          "cache": [
+            {
+              "address": "192.0.2.32",
+              "description": "rosetta-synthetic-rtr-cache",
+              "id": "192.0.2.32"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-rpki-ipv6-default-port": {
+    "native_sha256": "d857d5e56cd68fdb20c12f3442e9a920126cbbb799e4c171221dfaebe02f1c91",
+    "statements": 2,
+    "syntax_sha256": "ebc27f68b24c6969578446f2aacbe72eaca41c82b0fa31a1458868d3d421658d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        },
+        "rpki": {
+          "cache": [
+            {
+              "address": "2001:db8::32",
+              "id": "2001:db8::32"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-rpki-local-cache-intervals": {
+    "native_sha256": "be7d186c4226757d1d37fed51b99501205f5c7d659e6d43f760bbef14e555ca5",
+    "statements": 7,
+    "syntax_sha256": "ddb03a30e137ed055710d2f82181dfea2631f5e2fb81e298df30414e8884bdaf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        },
+        "rpki": {
+          "cache": [
+            {
+              "address": "127.0.0.1",
+              "description": "local-synthetic-cache",
+              "expiry-interval": 1200,
+              "id": "127.0.0.1",
+              "port": 3323,
+              "refresh-interval": 60,
+              "retry-interval": 30
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
   },
   "nxos-scp-server-state": {
     "native_sha256": "3a7fcc36afc22ec2d0ded88ba74cb80d23c9d974079b5fa4942315a5f47f282b",

@@ -4,8 +4,10 @@ import json
 
 from . import (
     active_probes,
+    cisco_dhcp,
     cisco_nve,
     console,
+    dhcp_scopes,
     eos_vxlan,
     ethernet_oam,
     flow_export,
@@ -16,6 +18,7 @@ from . import (
     pbr_policy,
     qos,
     rip,
+    rpki,
     sflow,
     sonic_access,
     sonic_fabric,
@@ -34,6 +37,9 @@ from . import (
 from .model import ConfigError
 
 FEATURES = {
+    "rpki": rpki,
+    "cisco-dhcp": cisco_dhcp,
+    "dhcp-scopes": dhcp_scopes,
     "cisco-nve": cisco_nve,
     "eos-vxlan": eos_vxlan,
     "vyos-vxlan": vyos_vxlan,
@@ -85,7 +91,7 @@ def validate(device):
 
 # Definitions for these subtrees have to follow ACLs and precede the port
 # stanzas. VyOS emits a flat command set through render() as usual.
-EMBEDDED = ("ethernet-oam", "pbr-policy", "flow-export", "xr-mab", "cisco-nve", "eos-vxlan")
+EMBEDDED = ("rpki", "ethernet-oam", "pbr-policy", "flow-export", "xr-mab", "cisco-nve", "eos-vxlan")
 
 
 def embedded(profile, device):

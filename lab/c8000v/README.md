@@ -168,3 +168,27 @@ lines matched the filtered model after those exclusions and the two
 administrative state omissions. The full requested candidate differs from
 the readback. The [replay test](../../tests/opennv/test_c8000v_ethernet_readback.py)
 reconstructs the approved artifact and checks its digest and model.
+
+## Autonomous IOS XE BGP EVPN and NVE syntax trial
+
+The isolated `fabric` mode loads a synthetic underlay interface, VTEP loopback, BGP neighbor, update-source, explicit router ID, and the `address-family l2vpn evpn` activation and community commands from [fabric.cfg](fabric.cfg). It completes and saves a scoped running-config checkpoint for those settings before issuing any NVE command. The readback matcher allows a complete implicit IPv4 address family before EVPN, with exactly one neighbor activation and its exit, using either documented `address-family ipv4` spelling. It also accepts interface block reordering and either order for EVPN neighbor activation and community. Other unexpected lines inside the target blocks fail.
+
+The second stage probes `interface nve 1`, its source loopback, BGP host-reachability, and VNI 39103 ingress replication. Each optional probe has a bounded wait and records an `accepted`, `rejected`, or `skipped` result. A rejected command can leave a partial NVE stanza, so the final scope only permits lines for accepted commands. The separate BGP checkpoint is preserved in the external cache if a later NVE readback fails.
+
+Cisco documents the [IOS XE NVE and BGP host-reachability configuration](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/application-services/application-services/evpn-vxlan-layer-2.html), including `member vni ... ingress-replication`. The trial uses synthetic RFC 5737 addresses and does not attempt an EVPN peer session. TCG support, CLI behavior, and overlay forwarding on this virtual image are not established by the vendor guide.
+
+For a later authorized slot, build the current runner and launch the dedicated mode with an empty private cache:
+
+```sh
+bash lab/c8000v/run.sh build
+ROSETTA_CACHE_DIR="$HOME/Library/Caches/opennv-rosetta/c8000v-fabric" bash lab/c8000v/run.sh fabric
+```
+
+After the run, verify the full filtered artifact and the separately retained BGP checkpoint when available:
+
+```sh
+PYTHONPATH=. .venv/bin/python lab/c8000v/replay_fabric.py "$HOME/Library/Caches/opennv-rosetta/c8000v-fabric/captures/c8000v-readback-verified.txt"
+PYTHONPATH=. .venv/bin/python lab/c8000v/replay_fabric.py --checkpoint "$HOME/Library/Caches/opennv-rosetta/c8000v-fabric/captures/c8000v-fabric-bgp-checkpoint.txt"
+```
+
+The artifact retains only the fixed candidate input, matched BGP checkpoint, NVE probe statuses, and allowlisted final lines. It excludes raw console output and unrelated configuration.

@@ -38,6 +38,7 @@ def main() -> int:
         "access",
         "pbr",
         "fabric",
+        "dhcp-rpki",
     } or len(sys.argv) not in {5, 6}:
         raise SystemExit("Unsupported VyOS lab phase")
     guest_probe = phase if phase in {"macsec", "nat44", "gre", "vxlan", "failover"} else None
@@ -61,6 +62,8 @@ def main() -> int:
         }
         else None
     )
+    if phase == "dhcp-rpki":
+        config_phase = phase
     phases = ("routing", "services") if extra else ()
     phase_args = [] if phase == "basic" else [phase]
     iso_name = "vyos-2026.12.24-0014-rolling-generic-amd64.iso"
@@ -114,6 +117,8 @@ def main() -> int:
                     Path(__file__).resolve().parents[2]
                     / "fixtures/captures/vyos/fabric/candidate.set"
                 )
+            elif config_phase == "dhcp-rpki":
+                candidate = Path(__file__).parent / "dhcp-rpki/candidate.set"
             else:
                 candidate = (
                     Path(__file__).resolve().parents[2]
@@ -212,7 +217,14 @@ def main() -> int:
             if not phase_raw.is_file():
                 print("Guest finished without a fresh configuration transcript.", file=sys.stderr)
                 return 2
-            if config_phase == "bond":
+            if config_phase == "dhcp-rpki":
+                sanitize_command = [
+                    sys.executable,
+                    str(Path(__file__).parent / "dhcp-rpki/sanitize.py"),
+                    str(scratch_dir),
+                    str(capture_dir),
+                ]
+            elif config_phase == "bond":
                 sanitize_command = [
                     sys.executable,
                     str(Path(__file__).parent / "bond/sanitize.py"),

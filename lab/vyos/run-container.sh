@@ -24,6 +24,8 @@ case "${1:-basic}" in
         exec timeout --signal=TERM --kill-after=20s 22m expect -f /lab/macsec/run.exp "$iso" /scratch /tmp/probe.disk "$n" "$sum" "$1" ;;
     policy|ospfv3|bgpcontrols|igp|multicast|discovery|wan|links|bond|access|pbr|fabric)
         exec timeout --signal=TERM --kill-after=20s 22m expect -f /lab/run-vyos-config.exp "$iso" /scratch "$1" ;;
+    dhcp-rpki)
+        exec timeout --signal=TERM --kill-after=20s 22m expect -f /lab/run-vyos-config.exp "$iso" /scratch "$1" ;;
     basic) ;;
     *) echo "Unsupported VyOS lab phase" >&2; exit 2 ;;
 esac

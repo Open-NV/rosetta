@@ -619,8 +619,8 @@
     "id": "vyos-dhcp-server-small-scope",
     "feature": "dhcp-server",
     "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-server.html",
-    "assumption": "VyOS rolling documentation. DHCP scope and pool are confined to TEST-NET. Ensure the matching interface is configured and the address pool is excluded from static assignments. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
-    "native": "set service dhcp-server shared-network-name 'LAB-NET' authoritative\nset service dhcp-server shared-network-name 'LAB-NET' subnet '192.0.2.0/24' option default-router '192.0.2.1'\nset service dhcp-server shared-network-name 'LAB-NET' subnet '192.0.2.0/24' option name-server '192.0.2.1'\nset service dhcp-server shared-network-name 'LAB-NET' subnet '192.0.2.0/24' range '100' start '192.0.2.100'\nset service dhcp-server shared-network-name 'LAB-NET' subnet '192.0.2.0/24' range '100' stop '192.0.2.150'\n"
+    "assumption": "VyOS rolling with Kea requires a unique subnet ID. The earlier form without an ID needs release review. The isolated segment still requires an interface in the served subnet. No lease was tested.",
+    "native": "set service dhcp-server shared-network-name 'LAB-NET' authoritative\nset service dhcp-server shared-network-name 'LAB-NET' subnet '192.0.2.0/24' subnet-id '31'\nset service dhcp-server shared-network-name 'LAB-NET' subnet '192.0.2.0/24' option default-router '192.0.2.1'\nset service dhcp-server shared-network-name 'LAB-NET' subnet '192.0.2.0/24' option name-server '192.0.2.1'\nset service dhcp-server shared-network-name 'LAB-NET' subnet '192.0.2.0/24' range '100' start '192.0.2.100'\nset service dhcp-server shared-network-name 'LAB-NET' subnet '192.0.2.0/24' range '100' stop '192.0.2.150'\n"
   },
   {
     "id": "vyos-ssh-limited-listener",
@@ -1531,5 +1531,47 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
     "assumption": "Two Ethernet uplinks marked for EVPN multihoming. Validate uplink tracking, downstream isolation and restoration on a paired topology.",
     "native": "set interfaces ethernet eth1 evpn uplink\nset interfaces ethernet eth2 evpn uplink\n"
+  },
+  {
+    "id": "vyos-rpki-local-cache",
+    "feature": "rpki",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/rpki.html",
+    "assumption": "VyOS rolling RPKI configuration. The local cache uses documented port and preference settings, and the polling period is within its documented 1 through 86400 second range. Preference uniqueness applies across all configured caches.",
+    "native": "set protocols rpki cache '127.0.0.1' port '3323'\nset protocols rpki cache '127.0.0.1' preference '10'\nset protocols rpki polling-period '600'\n"
+  },
+  {
+    "id": "vyos-rpki-local-and-secondary-cache",
+    "feature": "rpki",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/rpki.html",
+    "assumption": "VyOS rolling supports multiple cache endpoints and requires each endpoint to have port and unique preference values. The local and documentation-range addresses are synthetic. A cache connection is not tested by parsing this fragment.",
+    "native": "set protocols rpki cache '127.0.0.1' port '3323'\nset protocols rpki cache '127.0.0.1' preference '1'\nset protocols rpki cache '192.0.2.20' port '3323'\nset protocols rpki cache '192.0.2.20' preference '2'\nset protocols rpki polling-period '300'\n"
+  },
+  {
+    "id": "vyos-dhcp4-two-ranges-and-exclusion",
+    "feature": "dhcp-server",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-server.html",
+    "assumption": "VyOS rolling Kea DHCPv4. Ranges must remain in the interface-present subnet; the excluded address is retained as a static gateway reservation. Verify subnet IDs are unique and confirm release-specific validation before commit.",
+    "native": "set service dhcp-server shared-network-name LAB-A subnet 192.0.2.0/24 subnet-id 20\nset service dhcp-server shared-network-name LAB-A subnet 192.0.2.0/24 range 10 start 192.0.2.100\nset service dhcp-server shared-network-name LAB-A subnet 192.0.2.0/24 range 10 stop 192.0.2.119\nset service dhcp-server shared-network-name LAB-A subnet 192.0.2.0/24 range 20 start 192.0.2.140\nset service dhcp-server shared-network-name LAB-A subnet 192.0.2.0/24 range 20 stop 192.0.2.160\nset service dhcp-server shared-network-name LAB-A subnet 192.0.2.0/24 exclude 192.0.2.110\nset service dhcp-server shared-network-name LAB-A subnet 192.0.2.0/24 option default-router 192.0.2.1\n"
+  },
+  {
+    "id": "vyos-dhcp4-lease-dns-domain-options",
+    "feature": "dhcp-server",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-server.html",
+    "assumption": "VyOS rolling DHCPv4 subnet options. Repeated name-server and domain-search options are documented as multi-valued; address pool and static interface address must not collide.",
+    "native": "set service dhcp-server shared-network-name LAB-B subnet 198.51.100.0/24 subnet-id 21\nset service dhcp-server shared-network-name LAB-B subnet 198.51.100.0/24 range 0 start 198.51.100.100\nset service dhcp-server shared-network-name LAB-B subnet 198.51.100.0/24 range 0 stop 198.51.100.180\nset service dhcp-server shared-network-name LAB-B subnet 198.51.100.0/24 lease 43200\nset service dhcp-server shared-network-name LAB-B subnet 198.51.100.0/24 option name-server 192.0.2.53\nset service dhcp-server shared-network-name LAB-B subnet 198.51.100.0/24 option name-server 192.0.2.54\nset service dhcp-server shared-network-name LAB-B subnet 198.51.100.0/24 option domain-name lab.example.invalid\nset service dhcp-server shared-network-name LAB-B subnet 198.51.100.0/24 option domain-search lab.example.invalid\n"
+  },
+  {
+    "id": "vyos-dhcp4-static-mapping",
+    "feature": "dhcp-server",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-server.html",
+    "assumption": "VyOS rolling DHCPv4 static mapping uses a synthetic MAC/address and address must lie inside the configured subnet. Verify unique client MAC, hostname and address in the target config.",
+    "native": "set service dhcp-server shared-network-name LAB-C subnet 203.0.113.0/24 subnet-id 22\nset service dhcp-server shared-network-name LAB-C subnet 203.0.113.0/24 range 1 start 203.0.113.100\nset service dhcp-server shared-network-name LAB-C subnet 203.0.113.0/24 range 1 stop 203.0.113.150\nset service dhcp-server shared-network-name LAB-C subnet 203.0.113.0/24 static-mapping printer-lab mac 02:00:00:00:22:01\nset service dhcp-server shared-network-name LAB-C subnet 203.0.113.0/24 static-mapping printer-lab ip-address 203.0.113.20\n"
+  },
+  {
+    "id": "vyos-dhcp4-authoritative-separate-network",
+    "feature": "dhcp-server",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-server.html",
+    "assumption": "VyOS rolling authoritative mode is a network-wide behavior and sends DHCPNAK for clients invalid for that network. Enable only after verifying this router is authoritative for the isolated subnet.",
+    "native": "set service dhcp-server shared-network-name LAB-D authoritative\nset service dhcp-server shared-network-name LAB-D subnet 203.0.113.128/25 subnet-id 23\nset service dhcp-server shared-network-name LAB-D subnet 203.0.113.128/25 range 2 start 203.0.113.140\nset service dhcp-server shared-network-name LAB-D subnet 203.0.113.128/25 range 2 stop 203.0.113.180\nset service dhcp-server shared-network-name LAB-D subnet 203.0.113.128/25 option default-router 203.0.113.129\n"
   }
 ]

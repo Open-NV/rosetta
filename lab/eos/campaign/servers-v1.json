@@ -1,0 +1,135 @@
+{
+  "case_set_id": "eos-servers-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "dhcp server",
+    "LAB-RTR",
+    "192.0.2.53",
+    "198.51.100.0/24",
+    "203.0.113.0/24"
+  ],
+  "cases": [
+    {
+      "id": "dhcp-defaults",
+      "source": "https://www.arista.com/en/um-eos/eos-dhcp-overview",
+      "assumption": "Synthetic IPv4 defaults for future leases. No interface serves a client in this test. Verify both commands in server mode.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "dhcp server",
+          "mode": "dhcp-server"
+        },
+        {
+          "command": "dns server ipv4 192.0.2.53",
+          "mode": "dhcp-server"
+        },
+        {
+          "command": "dns domain name ipv4 lab.example.invalid",
+          "mode": "dhcp-server"
+        }
+      ],
+      "expected": [
+        "dhcp server",
+        "   dns server ipv4 192.0.2.53",
+        "   dns domain name ipv4 lab.example.invalid"
+      ]
+    },
+    {
+      "id": "dhcp-range",
+      "source": "https://www.arista.com/en/um-eos/eos-dhcp-overview",
+      "assumption": "Verify a single dynamic address interval in its correct subnet context. Lease allocation requires a separate client test.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "dhcp server",
+          "mode": "dhcp-server"
+        },
+        {
+          "command": "subnet 198.51.100.0/24",
+          "mode": "dhcp-ipv4"
+        },
+        {
+          "command": "range 198.51.100.100 198.51.100.180",
+          "mode": "dhcp-ipv4"
+        }
+      ],
+      "expected": [
+        "dhcp server",
+        "   subnet 198.51.100.0/24",
+        "      range 198.51.100.100 198.51.100.180"
+      ]
+    },
+    {
+      "id": "dhcp-options",
+      "source": "https://www.arista.com/en/um-eos/eos-dhcp-overview",
+      "assumption": "Second, disjoint subnet with its own DNS and gateway. Only scoped readback is checked. Neither a lease nor a reply is implied.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "dhcp server",
+          "mode": "dhcp-server"
+        },
+        {
+          "command": "subnet 203.0.113.0/24",
+          "mode": "dhcp-ipv4"
+        },
+        {
+          "command": "range 203.0.113.50 203.0.113.100",
+          "mode": "dhcp-ipv4"
+        },
+        {
+          "command": "dns server 192.0.2.54",
+          "mode": "dhcp-ipv4"
+        },
+        {
+          "command": "default-gateway 203.0.113.1",
+          "mode": "dhcp-ipv4"
+        }
+      ],
+      "expected": [
+        "dhcp server",
+        "   subnet 203.0.113.0/24",
+        "      range 203.0.113.50 203.0.113.100",
+        "      dns server 192.0.2.54",
+        "      default-gateway 203.0.113.1"
+      ]
+    },
+    {
+      "id": "bgp-rpki",
+      "source": "https://www.arista.com/en/support/advisories-notices/security-advisory/25044-security-advisory-0222",
+      "assumption": "A named cache endpoint uses a documentation address with no external path. No validator, route policy or BGP peer is present.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "rpki cache LAB-RTR",
+          "mode": "rpki-cache"
+        },
+        {
+          "command": "host 192.0.2.60",
+          "mode": "rpki-cache"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   rpki cache LAB-RTR",
+        "      host 192.0.2.60"
+      ]
+    }
+  ]
+}

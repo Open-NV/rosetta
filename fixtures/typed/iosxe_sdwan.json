@@ -3919,6 +3919,28 @@
     }
   },
   {
+    "id": "dhcpserver-service-vpn",
+    "native": "ip dhcp pool LAB-SERVICE\n vrf 25\n network 192.0.2.0 255.255.255.0\n default-router 192.0.2.1\n redundancy 2\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "cisco-dhcp": {
+          "profile": "iosxe_sdwan",
+          "pool": [
+            {
+              "name": "LAB-SERVICE",
+              "vrf": "25",
+              "network": "192.0.2.0/24",
+              "default-router": [
+                "192.0.2.1"
+              ],
+              "redundancy": "2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "icmp-general",
     "native": "ip icmp rate-limit unreachable 800\n",
     "expected": {

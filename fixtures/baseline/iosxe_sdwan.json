@@ -2690,7 +2690,23 @@
     "native_sha256": "dbaddace67f9674a5a5e0292df34c9d558e4d91277825b10bfb438d1d17f55d8",
     "statements": 4,
     "syntax_sha256": "fc2a6cf319b87b8ca4d900489c0fcbf1a06a1aaf7f3615aa526b5cd5b9a19a44",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-dhcp": {
+          "pool": [
+            {
+              "default-router": [
+                "192.0.2.1"
+              ],
+              "name": "LAB-SERVICE",
+              "network": "192.0.2.0/24",
+              "vrf": "25"
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
   },
   "iosxe-sdwan-service-dhcp-relay": {
     "native_sha256": "dfcb6d8645f256d964b7e2ed18def6bb0eb053a4b8d2fc6d5fe1bb4e3c83fa6a",
@@ -2957,6 +2973,29 @@
       }
     }
   },
+  "iosxe-sdwan-service-vpn-dhcp-24": {
+    "native_sha256": "75434d148f823fc5517f1bceb9f2638d1a6d12160c56746c5b2fef80b7fcc427",
+    "statements": 5,
+    "syntax_sha256": "9b99e28165dd9f7dd2565102d4412bdd9118570a10becbd9549e0100c0b4a788",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-dhcp": {
+          "pool": [
+            {
+              "default-router": [
+                "192.0.2.1"
+              ],
+              "name": "LAB-SERVICE",
+              "network": "192.0.2.0/24",
+              "redundancy": "2",
+              "vrf": "25"
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
   "iosxe-sdwan-service-vrf": {
     "native_sha256": "197683a4151a550f3c4bc345c687aaced337893ac7b8ec79f1fb6d38557c535f",
     "statements": 5,
@@ -3085,6 +3124,28 @@
               "family": "ipv4",
               "ssm-map-query-dns": true,
               "vrf": "default"
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-standalone-service-vpn-25": {
+    "native_sha256": "cdfd5c40604da9a3cc919c1d61c057c482009ac729d879a8d943f2214ae57474",
+    "statements": 4,
+    "syntax_sha256": "8d5dcfd525a9d37d54f9f7cb8868c642e3f69d9c3cc92df6c75d80776d58b68e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-dhcp": {
+          "pool": [
+            {
+              "default-router": [
+                "198.51.100.1"
+              ],
+              "name": "LAB-EDGE",
+              "network": "198.51.100.0/24",
+              "vrf": "100"
             }
           ],
           "profile": "iosxe_sdwan"

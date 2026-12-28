@@ -40,6 +40,7 @@ from . import (
     policy,
     port_security,
     route_map,
+    rpki,
     sdwan,
     sflow,
     sonic,
@@ -160,6 +161,10 @@ def _cli(
     embedded_bgp = []
     flow_commands = []
     for module, settings in embedded:
+        if module is rpki:
+            # CLI cache commands share the BGP process with peers and families.
+            embedded_bgp.extend(rpki.render(os, settings).splitlines())
+            continue
         # Some standalone renderers include attachments. Emit only their
         # definitions here so each binding stays inside its single port stanza.
         definitions = getattr(module, "render_definitions", None) or module.render
@@ -359,7 +364,7 @@ def _cli(
     if embedded_vlans:
         raise ConfigError("Fabric mapping requires its VLAN declaration")
     if embedded_bgp and "bgp" not in routing:
-        raise ConfigError("MAC-VRF requires a BGP process")
+        raise ConfigError("BGP-scoped configuration requires a BGP process")
     if embedded_ports:
         raise ConfigError("Missing interface for a bound feature")
     if bfd_interfaces or bfd_processes:

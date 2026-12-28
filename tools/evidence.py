@@ -29,6 +29,8 @@ VECTOR_FEATURE = {
     "brguard": "STP edge protection",
     "brvif": "SVI and IRB",
     "brtrunk": "Trunk VLANs",
+    "rpki": "RPKI",
+    "dhcpserver": "DHCP server",
     "rip": "RIP and RIPng",
     "pim": "PIM",
     "listener": "IGMP and MLD",

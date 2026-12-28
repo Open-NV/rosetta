@@ -64,6 +64,7 @@ def validate_interface_references(value):
                     "bind",
                     "eigrp-passive",
                     "connect-source",
+                    "bind-source",
                     "mdt-source",
                     "update-source",
                     "source-port",
@@ -221,7 +222,7 @@ def validate(candidate):
     from .instances import validate_rd
     from .management import validate as validate_management
     from .policy import validate_policy
-    from .route_map import validate_maps
+    from .route_map import validate_maps, validate_origin_use
     from .switching import allowed_vlans
 
     if "local-access" in device:
@@ -362,6 +363,7 @@ def validate(candidate):
     validate_lists(device.get("access-lists", {}).get("cli-acl", []))
     validate_policy(device.get("routing-policy", {}))
     validate_maps(device.get("routing-policy", {}))
+    validate_origin_use(device)
     pbr.validate_bindings(device)
     tables = set()
     for row in device.get("network-instances", {}).get("network-instance", []):
@@ -791,6 +793,14 @@ def merge(candidate, running):
             previous = {group["name"]: group for group in old}
             for group in new:
                 prior = previous.get(group["name"])
+                if (
+                    prior
+                    and prior != group
+                    and any(
+                        "nxos-match-rpki" in row for row in prior["statement"] + group["statement"]
+                    )
+                ):
+                    raise ConfigError("Review replacement of RPKI policies separately")
                 if (
                     prior
                     and prior != group

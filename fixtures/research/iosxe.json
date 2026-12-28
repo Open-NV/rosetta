@@ -624,7 +624,7 @@
   },
   {
     "id": "iosxe-dhcp-relay-alternate",
-    "feature": "dhcp-server",
+    "feature": "dhcp-relay",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_config-dhcp-server-xe.html",
     "assumption": "IOS XE DHCP relay on a routed interface. Helper target is synthetic. Validate relay reachability and any VRF/source-interface requirements.",
     "native": "interface GigabitEthernet0/0/1\n ip helper-address 192.0.2.40"
@@ -751,9 +751,9 @@
   {
     "id": "iosxe-rpki-cache",
     "feature": "rpki",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.html",
-    "assumption": "RPKI validator cache client skeleton. Requires reachable trusted validator and suitable IOS XE platform/release. No trust-anchor or policy action is implied.",
-    "native": "router bgp 64512\n bgp rpki server tcp 192.0.2.90 port 323"
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-origin-as-0.pdf#page=5",
+    "assumption": "IOS XE 17.x. Use a separate trusted validator and an explicit 600 second refresh. The older command without a refresh argument remains a rejection test. No policy action is configured.",
+    "native": "router bgp 64512\n bgp rpki server tcp 192.0.2.90 port 323 refresh 600"
   },
   {
     "id": "iosxe-bgp-flowspec",
@@ -1720,5 +1720,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/mpls/b-mpls/m-ce-evpn-multihoming.html",
     "assumption": "IOS XE 17.x type 3 segment under Ethernet aggregate. Single-active service requires release and hardware confirmation with two PEs. This case checks configuration only.",
     "native": "interface Port-channel202\n no ip address\n evpn ethernet-segment 20\n  identifier type 3 system-mac 0200.0000.0202\n  redundancy single-active\n"
+  },
+  {
+    "id": "iosxe-rpki-nondefault-port",
+    "feature": "rpki",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1547",
+    "assumption": "A separate synthetic validator listens on TCP 3323. IOS XE 17.x origin validation requires a reachable server. Cache trust and route policy need separate review.",
+    "native": "router bgp 64512\n bgp rpki server tcp 192.0.2.91 port 3323 refresh 600\n"
+  },
+  {
+    "id": "iosxe-rpki-ipv6-cache",
+    "feature": "rpki",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1547",
+    "assumption": "IOS XE 17.x command reference explicitly accepts an IPv4 or IPv6 cache address and a refresh interval. The documentation-prefix address is synthetic. No validation-state signaling or route policy is configured.",
+    "native": "router bgp 64512\n bgp rpki server tcp 2001:db8::90 port 3323 refresh 900\n"
+  },
+  {
+    "id": "iosxe-dhcpv4-multi-dns-22",
+    "feature": "dhcp-server",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_config-dhcp-server-xe.html",
+    "assumption": "Autonomous Cisco IOS XE 17.x dynamic pool. DHCP server feature support and address utilization depend on the selected router and release. DNS servers are ordered as listed.",
+    "native": "ip dhcp pool LAB-IOT\n network 198.51.100.0 255.255.255.0\n default-router 198.51.100.1\n dns-server 192.0.2.53 192.0.2.54\n"
+  },
+  {
+    "id": "iosxe-dhcpv4-excluded-and-lease-23",
+    "feature": "dhcp-server",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_config-dhcp-server-xe.html",
+    "assumption": "Autonomous Cisco IOS XE 17.x pool with a bounded eight-hour lease and a reserved gateway range. Check subnet ownership, exclusions, and the router's DHCP server capability before use.",
+    "native": "ip dhcp excluded-address 203.0.113.1 203.0.113.30\nip dhcp pool LAB-GUEST\n network 203.0.113.0 255.255.255.0\n default-router 203.0.113.1\n lease 0 8\n"
   }
 ]

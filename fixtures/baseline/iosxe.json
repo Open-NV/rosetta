@@ -648,7 +648,22 @@
     "native_sha256": "91cdc1225ad32a2124fba99584cadd63a09f6e62c28e7fe94666a8fefe857ada",
     "statements": 3,
     "syntax_sha256": "d1e1d98370186611a1dfc92fad2456e2714db4a3f9d3c0021cd9fcbf393dda4e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-dhcp": {
+          "pool": [
+            {
+              "name": "LAB-BOOTSTRAP",
+              "network": "192.0.2.0/24",
+              "option-150": [
+                "192.0.2.75"
+              ]
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-bfd-ospf": {
     "native_sha256": "6f46db3bda25d17d7b8017cf2ffc7be0a326a3e609fd9ba31c829a1f43670013",
@@ -1575,7 +1590,32 @@
     "native_sha256": "43413845bf595c0ec01041a280105a00c0933ebf6284b0fc6e3ae0799ea4f0cf",
     "statements": 6,
     "syntax_sha256": "3413977f319d3907e8549029b72d306348a88066f9d6bc0ef7132be743423b8b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-dhcp": {
+          "excluded-address": [
+            {
+              "end": "192.0.2.20",
+              "start": "192.0.2.1"
+            }
+          ],
+          "pool": [
+            {
+              "default-router": [
+                "192.0.2.1"
+              ],
+              "dns-server": [
+                "192.0.2.53"
+              ],
+              "lease": "0 8",
+              "name": "LAB-CLIENTS",
+              "network": "192.0.2.0/24"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-dhcp-snooping": {
     "native_sha256": "7d4cc90a2d113c17a4be03877cbda817b754917f632ee04864f68b288c777587",
@@ -1588,6 +1628,59 @@
     "statements": 4,
     "syntax_sha256": "97b82f53e608032c7e550f6401ac47f1ed2682ce3adfe068c8bfb7bc31e31bd7",
     "typed": null
+  },
+  "iosxe-dhcpv4-excluded-and-lease-23": {
+    "native_sha256": "b25cf021591b2de7a795fdba0f8c820fff9fce71656131c462213bede0f6037d",
+    "statements": 5,
+    "syntax_sha256": "651bbfa2eade22e0eac2061ca2f03284d0b4db9b9f5ba1041767e8a59ca8f360",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-dhcp": {
+          "excluded-address": [
+            {
+              "end": "203.0.113.30",
+              "start": "203.0.113.1"
+            }
+          ],
+          "pool": [
+            {
+              "default-router": [
+                "203.0.113.1"
+              ],
+              "lease": "0 8",
+              "name": "LAB-GUEST",
+              "network": "203.0.113.0/24"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-dhcpv4-multi-dns-22": {
+    "native_sha256": "c5e27fca4c62575307952e4313b9e40bcf75e2e2130750d4342e5999ab03d4ba",
+    "statements": 4,
+    "syntax_sha256": "49df3e162e83d98f7cd514a3910e5f2fd33a5294d6be9b395d5730134c14e303",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-dhcp": {
+          "pool": [
+            {
+              "default-router": [
+                "198.51.100.1"
+              ],
+              "dns-server": [
+                "192.0.2.53",
+                "192.0.2.54"
+              ],
+              "name": "LAB-IOT",
+              "network": "198.51.100.0/24"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-dhcpv6-stateful": {
     "native_sha256": "3fd15334fbc679f2f8205d5583b17d61ca3ce3da446cfd0fa9f6c0399e2dc272",
@@ -5205,10 +5298,85 @@
     }
   },
   "iosxe-rpki-cache": {
-    "native_sha256": "50e8e6dd97d9bdbd0a7134d14ea79f817e6d8ca35e60a30413e638e76085533f",
+    "native_sha256": "785fc70276d95ae0cc2a3309a183d11120759b21cf61703e55e91ed3fbca5631",
     "statements": 2,
-    "syntax_sha256": "cf4ded0445472ebad60f4f5014ec2f2e48f4b80aa011f8fc82333d47fbecc518",
-    "typed": null
+    "syntax_sha256": "67dc76490676cade2d2d104f0399af8a295c9481aff543fb41e57803901bf1fb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        },
+        "rpki": {
+          "cache": [
+            {
+              "address": "192.0.2.90",
+              "id": "192.0.2.90",
+              "port": 323,
+              "refresh": 600
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-rpki-ipv6-cache": {
+    "native_sha256": "02e84fe252eeb2d49a89a4528d9d76283cdad0a2600053ba4f796e361cf409e1",
+    "statements": 2,
+    "syntax_sha256": "eaafeffd728bc163e9aee1ed3d673e73e1cf93c1cde9063552a0487c15a8fb34",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        },
+        "rpki": {
+          "cache": [
+            {
+              "address": "2001:db8::90",
+              "id": "2001:db8::90",
+              "port": 3323,
+              "refresh": 900
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-rpki-nondefault-port": {
+    "native_sha256": "20901fea55eafc08259c001141bc4c0f07515ce5e59472627946834aac3d02e9",
+    "statements": 2,
+    "syntax_sha256": "830191c4a72fc3fe0e1b3522c4eefedab95617e987b3e85887480ff60effbaf4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        },
+        "rpki": {
+          "cache": [
+            {
+              "address": "192.0.2.91",
+              "id": "192.0.2.91",
+              "port": 3323,
+              "refresh": 600
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-rsvp-te-tunnel": {
     "native_sha256": "2afa9b0f5ac31ed7c208d7848744b67209695381a375b6e4bc9e41dae976f9fa",

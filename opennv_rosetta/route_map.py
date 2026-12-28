@@ -27,6 +27,45 @@ def action(row, command, xr):
     return False
 
 
+def origin_maps(device):
+    return {
+        group["name"]
+        for group in device.get("routing-policy", {}).get("route-map", [])
+        if any("nxos-match-rpki" in row for row in group["statement"])
+    }
+
+
+def validate_origin_use(device):
+    """Keep NX-OS origin validation matches on inbound IP unicast peers."""
+    names = origin_maps(device)
+    if not names:
+        return
+    unicast_peer = ("routing", "bgp", "neighbor", "neighbor-afi-safi", "config")
+    bindings = {
+        "route-map",
+        "route-map-in",
+        "route-map-out",
+        "redistribute-omp-route-map",
+        "static-route-map",
+        "redistribute-static-map",
+        "redistribute-direct-map",
+    }
+
+    def visit(value, path, profile=None):
+        if isinstance(value, list):
+            for item in value:
+                visit(item, path, profile)
+        elif isinstance(value, dict):
+            for key, child in value.items():
+                if key in bindings and isinstance(child, str) and child in names:
+                    if key != "route-map-in" or path != unicast_peer or profile != "nxos":
+                        raise ConfigError("RPKI policy requires an inbound NX-OS unicast peer")
+                if isinstance(child, (dict, list)):
+                    visit(child, (*path, key), value.get("profile"))
+
+    visit(device, ())
+
+
 def validate_maps(policy):
     bgp_filters.validate(policy)
     definitions = {
@@ -110,6 +149,11 @@ class RouteMaps:
                 return True
             if m := re.fullmatch(r"match (community|as-path) (\S+)", s.command):
                 store(row, "match-" + m[1], m[2])
+                return True
+            if platform == "nxos" and (
+                m := re.fullmatch(r"match rpki (invalid|valid|not-found)", s.command)
+            ):
+                store(row, "nxos-match-rpki", m[1])
                 return True
             return pbr.consume_statement(platform, row, s.command) or action(row, s.command, False)
         return False
@@ -200,6 +244,10 @@ def render(platform, policy, db=None):
                 body = " "
             else:
                 raise ConfigError("No automatic conversion of route maps to XR routing policy")
+            if "nxos-match-rpki" in row:
+                if platform != "nxos":
+                    raise ConfigError("Native RPKI policy requires NX-OS")
+                lines.append(body + "match rpki " + row["nxos-match-rpki"])
             if "pbr" in row:
                 lines.extend(pbr.statement_lines(platform, row["pbr"]))
             for family, key in MATCH.items():

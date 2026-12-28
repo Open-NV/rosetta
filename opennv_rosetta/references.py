@@ -260,6 +260,15 @@ def check_references(
             ref("route-policy-prefix-set", index, row["prefix-set-ref"] in prefix_sets)
 
     bgp = routing.get("bgp", {})
+    for index, cache in enumerate(device.get("rpki", {}).get("cache", []), 1):
+        if "vrf" in cache:
+            ref("rpki-cache-vrf", index, cache["vrf"] in vrfs | {"default", "management"})
+        if "bind-source" in cache:
+            ref("rpki-source-interface", index, cache["bind-source"].casefold() in cli_interfaces)
+    dhcp = device.get("cisco-dhcp", {})
+    for index, scope in enumerate(dhcp.get("pool", []) + dhcp.get("daps-pool", []), 1):
+        if "vrf" in scope:
+            ref("dhcp-server-vrf", index, scope["vrf"] in vrfs | {"default"})
     for index, row in enumerate(bgp.get("peer-templates", {}).get("definition", []), start=1):
         config = row["config"]
         for field in ("route-map-in", "route-map-out"):

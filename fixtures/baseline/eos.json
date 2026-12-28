@@ -1221,7 +1221,19 @@
     "native_sha256": "0c288a8c7fdd11cf2e7abf7fc7885b7b3f241a75e62c1e8963221c4dd3123dc3",
     "statements": 3,
     "syntax_sha256": "59df02d88e00ca0a47a6ca80d88b61a11bb6b39ae8bd2fa204bae05f2b3f0163",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-scopes": {
+          "global": {
+            "dns-server": [
+              "192.0.2.53"
+            ],
+            "domain-name": "lab.example.invalid"
+          },
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-dhcp-snooping-option82": {
     "native_sha256": "821bc6e8e4a8254b1677bd872ffcf95fedece83c7807006d28fd738774b43a99",
@@ -1239,11 +1251,139 @@
       }
     }
   },
-  "eos-dhcpv4-synthetic-scope": {
-    "native_sha256": "69b209a8524168c95d29311701608492e5ea2f005dde68488b935beb631d0bf9",
+  "eos-dhcp4-global-options": {
+    "native_sha256": "36af087ec53474683eb48b6a288997e249337c0210d89383931b242b77dde080",
+    "statements": 4,
+    "syntax_sha256": "fe900b159d0ebc8851c3067b5b719e1f7717375119b52cd1f45e974c4e205467",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-scopes": {
+          "global": {
+            "dns-server": [
+              "192.0.2.53",
+              "192.0.2.54"
+            ],
+            "domain-name": "lab.example.invalid",
+            "lease": 86400
+          },
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-dhcp4-independent-subnets": {
+    "native_sha256": "0652868e36c24b83f579d88bcb8ce95f73e027dc7fd99949aafb9af8d62ce787",
+    "statements": 7,
+    "syntax_sha256": "b6b7cde82440a03cb5e87e62442903e73c6194dee705dc51bbdd2a64bb0126da",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-scopes": {
+          "profile": "eos",
+          "subnet": [
+            {
+              "default-gateway": "192.0.2.1",
+              "prefix": "192.0.2.0/24",
+              "range": [
+                {
+                  "start": "192.0.2.100",
+                  "stop": "192.0.2.149"
+                }
+              ]
+            },
+            {
+              "default-gateway": "198.51.100.1",
+              "prefix": "198.51.100.0/24",
+              "range": [
+                {
+                  "start": "198.51.100.100",
+                  "stop": "198.51.100.149"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-dhcp4-subnet-lease": {
+    "native_sha256": "8111abb9fc45c1b3a80ec83dd5e533df0dc5acecdc4421c7f7f389cc0d0ea8e0",
     "statements": 5,
-    "syntax_sha256": "a99412335d9b2889dae67915c7fc427f522a9d40cbad3207f807d0296a8ce61a",
-    "typed": null
+    "syntax_sha256": "2190831b2e88dbcd9539e5af78e864fddccf6931b33184c28bd70369d4c1ad9e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-scopes": {
+          "profile": "eos",
+          "subnet": [
+            {
+              "lease": 259200,
+              "name": "LAB-CLIENTS",
+              "prefix": "198.51.100.0/24",
+              "range": [
+                {
+                  "start": "198.51.100.80",
+                  "stop": "198.51.100.120"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-dhcp4-two-dns-pool": {
+    "native_sha256": "e2961530cd5ef8cc570625b17208889ea40b9b686316907e73d1716aef0b6baf",
+    "statements": 5,
+    "syntax_sha256": "907ad36a1335aea2bd964e604136a55102e36eb34b4a5d3064b2be88bfa89a7b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-scopes": {
+          "profile": "eos",
+          "subnet": [
+            {
+              "default-gateway": "192.0.2.1",
+              "dns-server": [
+                "192.0.2.53",
+                "192.0.2.54"
+              ],
+              "prefix": "192.0.2.0/24",
+              "range": [
+                {
+                  "start": "192.0.2.100",
+                  "stop": "192.0.2.199"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-dhcpv4-synthetic-scope": {
+    "native_sha256": "516912fc1ee1f5a2f66ea1469155a7537272cc711fe39d923aabc79af67f005e",
+    "statements": 5,
+    "syntax_sha256": "3eb409f7b5f22db33f0168372342238bdcb365906438e8e19fe6fd88b9e1fb13",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-scopes": {
+          "profile": "eos",
+          "subnet": [
+            {
+              "default-gateway": "192.0.2.1",
+              "dns-server": [
+                "192.0.2.53"
+              ],
+              "prefix": "192.0.2.0/24",
+              "range": [
+                {
+                  "start": "192.0.2.100",
+                  "stop": "192.0.2.120"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-dhcpv6-subnet-dns": {
     "native_sha256": "1c604b628eb84d7e83297b2239d33cbb6eadfaf288bd48c5b0cee826732b3255",
@@ -3917,7 +4057,76 @@
     "native_sha256": "1bd2ed35b903dd7a5125a23912cc1cfd68c4426a0cb385faa1b8ee7a567f641f",
     "statements": 3,
     "syntax_sha256": "ec5ab998b7d6a9e633a8927e42bdcab85bf316d602d38102e42eeb27184b61c6",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        },
+        "rpki": {
+          "cache": [
+            {
+              "address": "192.0.2.60",
+              "id": "LAB-RPKI"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-rpki-local-cache": {
+    "native_sha256": "754bac590c4a0a6d7dd34a4eb292ff4fe8f7ac6abb72e7b7919ac3e0aed39ec1",
+    "statements": 3,
+    "syntax_sha256": "2b8ca0f654327f6ebefdfd07e934de1fb7c86ac6bfb224dbc772708e2d165a86",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        },
+        "rpki": {
+          "cache": [
+            {
+              "address": "127.0.0.1",
+              "id": "LOCAL-RTR"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-rpki-second-cache": {
+    "native_sha256": "c8e833746c47b707d2557865e98efe2bdad4b06b9dcaa3cd3a74b7254d6ccff1",
+    "statements": 3,
+    "syntax_sha256": "63b24b4561e0b11fd68cb635e43c8b219c01f98d5b6fc9bcc3bef56ab947d7a4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        },
+        "rpki": {
+          "cache": [
+            {
+              "address": "192.0.2.62",
+              "id": "LAB-RTR-B"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-rsvp-enable": {
     "native_sha256": "cd5593a27fe9896de0a9bb124a2ed2a7eb98f2967727804cd90b75836b4a54a5",

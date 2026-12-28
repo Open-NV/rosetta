@@ -1579,13 +1579,55 @@
     "native_sha256": "345335c558cfcff7505a779c7ebe5f26019fa75be69f35c2985b64e87d7da470",
     "statements": 5,
     "syntax_sha256": "7bc5895b0bb6fc50db229d324ab74db24631c67bf07ab2d8e2d896dbd5cc2e1e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-dhcp": {
+          "excluded-address": [
+            {
+              "end": "192.0.2.20",
+              "start": "192.0.2.1"
+            }
+          ],
+          "pool": [
+            {
+              "default-router": [
+                "192.0.2.1"
+              ],
+              "dns-server": [
+                "198.51.100.53"
+              ],
+              "name": "LAB-USERS",
+              "network": "192.0.2.0/24"
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
   },
   "ios-dhcp-pool-option": {
     "native_sha256": "c38035cf87ecb1028af3a24d9eed8493a6a020a4748c6ca0f235a05c21b855e9",
     "statements": 4,
     "syntax_sha256": "f3d4b5d72747717d6009f9cbc22d63de9a7d625084b07ee2f50bcfae16b3bcff",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-dhcp": {
+          "pool": [
+            {
+              "default-router": [
+                "198.51.100.1"
+              ],
+              "name": "LAB-VOICE",
+              "network": "198.51.100.0/24",
+              "option-150": [
+                "198.51.100.10"
+              ]
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
   },
   "ios-dhcp-relay": {
     "native_sha256": "f42db2f38037617bca1006d89bbe592d4dee4599feaa8efacc2d576a7c148e1d",
@@ -1631,6 +1673,62 @@
           },
           "dhcp-vlan": [
             120
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-dhcpv4-excluded-range-options-20": {
+    "native_sha256": "e85f7cb072ab301c912007dda788557895447ea06a8a8fa6b26e49f421e539eb",
+    "statements": 6,
+    "syntax_sha256": "3e2ecc01b5bbe955e7b9daf0972bb09da16d401adb7f8b0c9061c8dba8706b08",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-dhcp": {
+          "excluded-address": [
+            {
+              "end": "192.0.2.20",
+              "start": "192.0.2.1"
+            }
+          ],
+          "pool": [
+            {
+              "default-router": [
+                "192.0.2.1"
+              ],
+              "dns-server": [
+                "198.51.100.53"
+              ],
+              "lease": "0 8",
+              "name": "LAB-USERS",
+              "network": "192.0.2.0/24"
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-dhcpv4-voice-option-150-21": {
+    "native_sha256": "feed90e501a349af253d795d7d8951656fc4acb54e1a8fc8562e6dbb935d2f2a",
+    "statements": 4,
+    "syntax_sha256": "de8873db8091cb70601b46e4449c13cda1cfe67ebcf19e89d38ec738e24ca2e5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-dhcp": {
+          "pool": [
+            {
+              "default-router": [
+                "198.51.100.1"
+              ],
+              "name": "LAB-VOICE",
+              "network": "198.51.100.0/24",
+              "option-150": [
+                "198.51.100.10",
+                "198.51.100.11"
+              ]
+            }
           ],
           "profile": "ios"
         }

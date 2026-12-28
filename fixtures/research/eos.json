@@ -781,7 +781,7 @@
     "feature": "dhcp-server",
     "source": "https://www.arista.com/en/um-eos/eos-dhcp-overview",
     "assumption": "EOS DHCP server subnet/range and DNS syntax from the current manual. The documentation-only subnet is isolated. Do not enable on a shared L2 segment without checking for an existing DHCP server.",
-    "native": "dhcp server\n   subnet 192.0.2.0/24\n      range 192.0.2.100 192.0.2.120\n      dns server ipv4 192.0.2.53\n      default-gateway 192.0.2.1\n"
+    "native": "dhcp server\n   subnet 192.0.2.0/24\n      range 192.0.2.100 192.0.2.120\n      dns server 192.0.2.53\n      default-gateway 192.0.2.1\n"
   },
   {
     "id": "eos-dhcpv6-subnet-dns",
@@ -1440,5 +1440,47 @@
     "source": "https://www.arista.com/en/um-eos/eos-configuring-evpn",
     "assumption": "Two explicit peers in one EVPN family. The local cEOS campaign exercises one of these neighbors only. No routes are exchanged in this fixture.",
     "native": "router bgp 64512\n neighbor 192.0.2.21 remote-as 64513\n neighbor 192.0.2.22 remote-as 64514\n address-family evpn\n  neighbor 192.0.2.21 activate\n  neighbor 192.0.2.22 activate\n"
+  },
+  {
+    "id": "eos-rpki-local-cache",
+    "feature": "rpki",
+    "source": "https://www.arista.com/en/support/advisories-notices/security-advisory/25044-security-advisory-0222",
+    "assumption": "EOS documented named RPKI cache and host hierarchy. The local loopback address and cache name are synthetic. The adapter intentionally models no additional EOS transport setting because the cited example does not define one.",
+    "native": "router bgp 64512\n   rpki cache LOCAL-RTR\n      host 127.0.0.1\n"
+  },
+  {
+    "id": "eos-rpki-second-cache",
+    "feature": "rpki",
+    "source": "https://www.arista.com/en/support/advisories-notices/security-advisory/25044-security-advisory-0222",
+    "assumption": "EOS documented named cache and host configuration, shown with a second synthetic cache identifier and an RFC 5737 endpoint. Cache state and validation policy are outside this configuration fragment.",
+    "native": "router bgp 64512\n   rpki cache LAB-RTR-B\n      host 192.0.2.62\n"
+  },
+  {
+    "id": "eos-dhcp4-two-dns-pool",
+    "feature": "dhcp-server",
+    "source": "https://www.arista.com/en/um-eos/eos-dhcp-overview",
+    "assumption": "EOS 4.37 DHCPv4. Per-subnet pool must fit its non-overlapping subnet; at most two DNS servers are documented per subnet. Confirm the target release and routed/VLAN/LAG attachment prerequisites.",
+    "native": "dhcp server\n   subnet 192.0.2.0/24\n      range 192.0.2.100 192.0.2.199\n      dns server 192.0.2.53 192.0.2.54\n      default-gateway 192.0.2.1\n"
+  },
+  {
+    "id": "eos-dhcp4-subnet-lease",
+    "feature": "dhcp-server",
+    "source": "https://www.arista.com/en/um-eos/eos-dhcp-overview",
+    "assumption": "EOS 4.37 DHCPv4 subnet lease example. The 3-day lifetime is synthetic; check platform support and ensure an interface in this subnet is configured before service activation.",
+    "native": "dhcp server\n   subnet 198.51.100.0/24\n      name LAB-CLIENTS\n      range 198.51.100.80 198.51.100.120\n      lease time ipv4 3 days 0 hours 0 minutes\n"
+  },
+  {
+    "id": "eos-dhcp4-global-options",
+    "feature": "dhcp-server",
+    "source": "https://www.arista.com/en/um-eos/eos-dhcp-overview",
+    "assumption": "EOS 4.37 global DHCPv4 DNS/domain and lease values. Global settings apply to configured subnets; this scope-only sample does not enable or bind an interface.",
+    "native": "dhcp server\n   dns server ipv4 192.0.2.53 192.0.2.54\n   dns domain name ipv4 lab.example.invalid\n   lease time ipv4 1 days 0 hours 0 minutes\n"
+  },
+  {
+    "id": "eos-dhcp4-independent-subnets",
+    "feature": "dhcp-server",
+    "source": "https://www.arista.com/en/um-eos/eos-dhcp-overview",
+    "assumption": "EOS 4.37 permits multiple non-overlapping subnets. Keep the synthetic scopes separate and confirm each matching interface and platform support before activation.",
+    "native": "dhcp server\n   subnet 192.0.2.0/24\n      range 192.0.2.100 192.0.2.149\n      default-gateway 192.0.2.1\n   subnet 198.51.100.0/24\n      range 198.51.100.100 198.51.100.149\n      default-gateway 198.51.100.1\n"
   }
 ]

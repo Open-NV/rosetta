@@ -1,0 +1,314 @@
+# BGP EVPN readback first; NVE commands are optional probes after that checkpoint.
+set fabric_script_dir [file dirname [info script]]
+
+proc fabric_mismatch {phase reason} {
+    global fabric_lines fabric_response_count
+    puts stderr "C8000V fabric readback mismatch: phase=$phase category=$reason response_lines=$fabric_response_count matched_lines=[llength $fabric_lines]"
+    exit 1
+}
+
+proc fabric_save_checkpoint {lines} {
+    global capture
+    set path [file join [file dirname $capture] c8000v-fabric-bgp-checkpoint.txt]
+    set handle [open $path w]
+    puts $handle "BGP checkpoint matched before optional NVE probes:"
+    foreach line $lines { puts $handle $line }
+    close $handle
+}
+
+proc fabric_close_block {} {
+    global fabric_block fabric_af_seen fabric_af_footer fabric_child_seen
+    global fabric_ipv4_seen fabric_ipv4_footer fabric_ipv4_activate
+    if {$fabric_block eq "bgp"} {
+        foreach key {routerid remote-as update-source af activate community footer} {
+            if {!$fabric_child_seen($key)} { fabric_mismatch $::fabric_phase "incomplete-bgp-block" }
+        }
+        if {!$fabric_af_seen || !$fabric_af_footer} { fabric_mismatch $::fabric_phase "incomplete-bgp-af" }
+        if {$fabric_ipv4_seen && (!$fabric_ipv4_activate || !$fabric_ipv4_footer)} {
+            fabric_mismatch $::fabric_phase "incomplete-implicit-ipv4-af"
+        }
+    } elseif {$fabric_block eq "GigabitEthernet1"} {
+        foreach key {description address} { if {!$fabric_child_seen($key)} { fabric_mismatch $::fabric_phase "incomplete-underlay-interface" } }
+    } elseif {$fabric_block eq "Loopback103"} {
+        foreach key {description address} { if {!$fabric_child_seen($key)} { fabric_mismatch $::fabric_phase "incomplete-vtep-loopback" } }
+    } elseif {$fabric_block eq "nve1"} {
+        foreach key {source reachability} {
+            if {$::fabric_nve_status($key) eq "accepted" && !$fabric_child_seen($key)} { fabric_mismatch $::fabric_phase "missing-accepted-nve-command" }
+        }
+        if {$::fabric_nve_status(member) eq "accepted" && !$fabric_child_seen(member)} { fabric_mismatch $::fabric_phase "missing-accepted-nve-member" }
+    }
+    set fabric_block ""
+}
+
+proc fabric_line {raw} {
+    global fabric_lines fabric_block fabric_end_seen fabric_banner fabric_response_count
+    global fabric_seen fabric_child_seen fabric_af_seen fabric_af_footer fabric_phase fabric_nve_status
+    global fabric_ipv4_seen fabric_ipv4_footer fabric_ipv4_activate
+    if {[catch {full_clean_line $raw} line]} { fabric_mismatch $fabric_phase "control-sequence" }
+    if {$line eq ""} { return }
+    incr fabric_response_count
+    if {[regexp -nocase {(% invalid input|% incomplete command|% ambiguous command|% error|unknown command|--more--|press any key)} $line]} {
+        fabric_mismatch $fabric_phase "cli-error-or-pagination"
+    }
+    if {$fabric_end_seen} { fabric_mismatch $fabric_phase "data-after-end" }
+    if {$line eq "show running-config" || [regexp {^ROSETTA-C8000V#[ \t]*show running-config$} $line]} { return }
+    if {$fabric_banner ne ""} {
+        if {$line eq $fabric_banner} { set fabric_banner "" }
+        return
+    }
+    if {[regexp {^banner[ \t]+[^ \t]+[ \t]+(.+)$} $line -> delimiter]} {
+        fabric_close_block
+        set fabric_banner $delimiter
+        return
+    }
+    if {$line eq "Building configuration..." || [regexp {^Current configuration : [0-9]+ bytes$} $line]} { return }
+    if {$line eq "!"} {
+        if {$fabric_block ne ""} { fabric_close_block }
+        return
+    }
+    if {$line eq "end"} {
+        if {$fabric_block ne ""} { fabric_close_block }
+        foreach key {hostname GigabitEthernet1 Loopback103 bgp} {
+            if {!$fabric_seen($key)} { fabric_mismatch $fabric_phase "missing-target-$key" }
+        }
+        if {$fabric_phase eq "final" && $fabric_nve_status(interface) eq "accepted" && !$fabric_seen(nve1)} {
+            fabric_mismatch $fabric_phase "missing-accepted-nve-interface"
+        }
+        if {$fabric_banner ne ""} { fabric_mismatch $fabric_phase "unterminated-banner" }
+        set fabric_end_seen 1
+        return
+    }
+    if {[string index $line 0] eq " " || [string index $line 0] eq "\t"} {
+        if {$fabric_block eq "GigabitEthernet1"} {
+            if {$line eq " description LAB-EVPN-UNDERLAY" && !$fabric_child_seen(description)} {
+                set fabric_child_seen(description) 1; lappend fabric_lines $line; return
+            }
+            if {$line eq " ip address 192.0.2.0 255.255.255.254" && !$fabric_child_seen(address)} {
+                set fabric_child_seen(address) 1; lappend fabric_lines $line; return
+            }
+            if {$line eq " no shutdown"} { return }
+            if {$line in {" negotiation auto" " speed auto" " duplex auto" " mop disabled" " no mop enabled" " no mop sysid"}} { return }
+            fabric_mismatch $fabric_phase "unexpected-underlay-interface-line"
+        }
+        if {$fabric_block eq "Loopback103"} {
+            if {$line eq " description LAB-EVPN-VTEP" && !$fabric_child_seen(description)} {
+                set fabric_child_seen(description) 1; lappend fabric_lines $line; return
+            }
+            if {$line eq " ip address 198.51.100.103 255.255.255.255" && !$fabric_child_seen(address)} {
+                set fabric_child_seen(address) 1; lappend fabric_lines $line; return
+            }
+            if {$line eq " no shutdown"} { return }
+            fabric_mismatch $fabric_phase "unexpected-vtep-loopback-line"
+        }
+        if {$fabric_block eq "bgp"} {
+            if {$line eq " !"} { return }
+            if {$line eq " bgp log-neighbor-changes" && !$fabric_af_seen && !$fabric_ipv4_seen} { return }
+            if {$line eq " bgp router-id 198.51.100.103" && !$fabric_af_seen && !$fabric_ipv4_seen && !$fabric_child_seen(routerid)} {
+                set fabric_child_seen(routerid) 1; lappend fabric_lines $line; return
+            }
+            if {$line in {" address-family ipv4" " address-family ipv4 unicast"} && !$fabric_ipv4_seen && !$fabric_af_seen} {
+                set fabric_ipv4_seen 1; lappend fabric_lines $line; return
+            }
+            if {$line eq "  neighbor 192.0.2.1 activate" && $fabric_ipv4_seen && !$fabric_ipv4_footer && !$fabric_af_seen && !$fabric_ipv4_activate} {
+                set fabric_ipv4_activate 1; lappend fabric_lines $line; return
+            }
+            if {$line eq " exit-address-family" && $fabric_ipv4_seen && !$fabric_ipv4_footer && !$fabric_af_seen} {
+                if {!$fabric_ipv4_activate} { fabric_mismatch $fabric_phase "incomplete-implicit-ipv4-af" }
+                set fabric_ipv4_footer 1; lappend fabric_lines $line; return
+            }
+            if {$line eq " address-family l2vpn evpn" && !$fabric_af_seen && (!$fabric_ipv4_seen || $fabric_ipv4_footer)} {
+                set fabric_af_seen 1; set fabric_child_seen(af) 1; lappend fabric_lines $line; return
+            }
+            if {$line eq " neighbor 192.0.2.1 remote-as 64513" && !$fabric_ipv4_seen && !$fabric_af_seen && !$fabric_child_seen(remote-as)} {
+                set fabric_child_seen(remote-as) 1; lappend fabric_lines $line; return
+            }
+            if {$line eq " neighbor 192.0.2.1 update-source GigabitEthernet1" && !$fabric_ipv4_seen && !$fabric_af_seen && !$fabric_child_seen(update-source)} {
+                set fabric_child_seen(update-source) 1; lappend fabric_lines $line; return
+            }
+            if {$line eq " exit-address-family" && $fabric_af_seen && !$fabric_af_footer} {
+                set fabric_af_footer 1; set fabric_child_seen(footer) 1; lappend fabric_lines $line; return
+            }
+            if {$line eq "  neighbor 192.0.2.1 activate" && $fabric_af_seen && !$fabric_af_footer && !$fabric_child_seen(activate)} {
+                set fabric_child_seen(activate) 1; lappend fabric_lines $line; return
+            }
+            if {$line eq "  neighbor 192.0.2.1 send-community both" && $fabric_af_seen && !$fabric_af_footer && !$fabric_child_seen(community)} {
+                set fabric_child_seen(community) 1; lappend fabric_lines $line; return
+            }
+            fabric_mismatch $fabric_phase "unexpected-bgp-line"
+        }
+        if {$fabric_block eq "nve1"} {
+            if {$line eq " no ip address" && !$fabric_child_seen(noip)} {
+                set fabric_child_seen(noip) 1; lappend fabric_lines $line; return
+            }
+            if {$line eq " source-interface Loopback103" && $fabric_nve_status(source) eq "accepted" && !$fabric_child_seen(source)} {
+                set fabric_child_seen(source) 1; lappend fabric_lines $line; return
+            }
+            if {$line eq " host-reachability protocol bgp" && $fabric_nve_status(reachability) eq "accepted" && !$fabric_child_seen(reachability)} {
+                set fabric_child_seen(reachability) 1; lappend fabric_lines $line; return
+            }
+            if {$line eq " member vni 39103 ingress-replication" && $fabric_nve_status(member) eq "accepted" && !$fabric_child_seen(member)} {
+                set fabric_child_seen(member) 1; lappend fabric_lines $line; return
+            }
+            fabric_mismatch $fabric_phase "unexpected-nve-line"
+        }
+        return
+    }
+    if {$fabric_block ne ""} { fabric_close_block }
+    if {$line eq "hostname ROSETTA-C8000V"} {
+        if {$fabric_seen(hostname)} { fabric_mismatch $fabric_phase "duplicate-hostname" }
+        set fabric_seen(hostname) 1; lappend fabric_lines $line; return
+    }
+    if {$line eq "interface GigabitEthernet1"} {
+        if {$fabric_seen(GigabitEthernet1)} { fabric_mismatch $fabric_phase "duplicate-underlay-interface" }
+        set fabric_seen(GigabitEthernet1) 1; set fabric_block "GigabitEthernet1"
+        set fabric_child_seen(description) 0; set fabric_child_seen(address) 0
+        lappend fabric_lines $line; return
+    }
+    if {$line eq "interface Loopback103"} {
+        if {$fabric_seen(Loopback103)} { fabric_mismatch $fabric_phase "duplicate-vtep-loopback" }
+        set fabric_seen(Loopback103) 1; set fabric_block "Loopback103"
+        set fabric_child_seen(description) 0; set fabric_child_seen(address) 0
+        lappend fabric_lines $line; return
+    }
+    if {$line eq "router bgp 64512"} {
+        if {$fabric_seen(bgp)} { fabric_mismatch $fabric_phase "duplicate-bgp-process" }
+        set fabric_seen(bgp) 1; set fabric_block "bgp"; set fabric_af_seen 0; set fabric_af_footer 0
+        set fabric_ipv4_seen 0; set fabric_ipv4_footer 0; set fabric_ipv4_activate 0
+        foreach key {routerid remote-as update-source af activate community footer} { set fabric_child_seen($key) 0 }
+        lappend fabric_lines $line; return
+    }
+    if {$line eq "interface nve1" || $line eq "interface nve 1"} {
+        if {$fabric_phase ne "final" || $fabric_nve_status(interface) ne "accepted" || $fabric_seen(nve1)} {
+            fabric_mismatch $fabric_phase "unexpected-or-duplicate-nve-interface"
+        }
+        set fabric_seen(nve1) 1; set fabric_block "nve1"
+        foreach key {noip source reachability member} { set fabric_child_seen($key) 0 }
+        lappend fabric_lines "interface nve1"; return
+    }
+    if {[regexp {^interface nve ?1$} $line] && $fabric_phase eq "checkpoint"} {
+        fabric_mismatch $fabric_phase "nve-present-before-probe"
+    }
+}
+
+proc fabric_reset {phase} {
+    global fabric_phase fabric_lines fabric_block fabric_end_seen fabric_banner fabric_response_count fabric_seen fabric_child_seen fabric_af_seen fabric_af_footer
+    global fabric_ipv4_seen fabric_ipv4_footer fabric_ipv4_activate
+    set fabric_phase $phase; set fabric_lines {}; set fabric_block ""; set fabric_end_seen 0; set fabric_banner ""; set fabric_response_count 0
+    foreach key {hostname GigabitEthernet1 Loopback103 bgp nve1} { set fabric_seen($key) 0 }
+    foreach key {description address routerid remote-as update-source af activate community footer noip source reachability member} { set fabric_child_seen($key) 0 }
+    set fabric_af_seen 0; set fabric_af_footer 0
+    set fabric_ipv4_seen 0; set fabric_ipv4_footer 0; set fabric_ipv4_activate 0
+}
+
+proc fabric_complete {} {
+    global fabric_end_seen fabric_banner
+    if {!$fabric_end_seen} { fabric_mismatch $::fabric_phase "missing-end-marker" }
+    if {$fabric_banner ne ""} { fabric_mismatch $::fabric_phase "unterminated-banner" }
+}
+
+proc fabric_query {phase} {
+    global full_command full_lines timeout readback_timeout_seconds fabric_lines terms_prompt_pattern
+    fabric_reset $phase
+    set full_command "show running-config"
+    set full_lines {}
+    checked_command "terminal length 0" {ROSETTA-C8000V# *$} "disable pagination for $phase readback"
+    puts stderr "C8000V stage: verifying $phase running-config checkpoint"
+    set_stage_timeout "$phase running-config readback" $readback_timeout_seconds "streaming scoped EVPN configuration"
+    send -- "$full_command\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { puts stderr "Stopped at an explicit license or terms response prompt without accepting it."; exit 2 }
+        -re {([^\r\n]*)[\r\n]+} { fabric_line $expect_out(1,string); exp_continue -continue_timer }
+        -re {^(\x1b\[[0-9;]*m)*ROSETTA-C8000V#[ \t]*(\x1b\[[0-9;]*m)*$} { fabric_complete }
+        timeout { puts stderr "C8000V stage: timed out during $phase running-config readback"; exit 124 }
+        eof { qemu_failure "$phase running-config readback" }
+    }
+    if {$phase eq "checkpoint"} {
+        puts stderr "C8000V stage: BGP EVPN address-family checkpoint matched before NVE probes"
+    } else {
+        puts stderr "C8000V stage: final fabric readback matched"
+    }
+    return $fabric_lines
+}
+
+proc fabric_probe {command prompt description} {
+    global terms_prompt_pattern command_timeout_seconds timeout sent_commands
+    set_stage_timeout "optional NVE probe" $command_timeout_seconds $description
+    lappend sent_commands $command
+    send -- "$command\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { puts stderr "Stopped at an explicit license or terms response prompt without accepting it."; exit 2 }
+        -nocase -re {% invalid input|% incomplete command|% ambiguous command} {
+            expect {
+                -re $prompt { return rejected }
+                timeout { puts stderr "C8000V stage: optional NVE probe did not return to its prompt"; exit 124 }
+                eof { qemu_failure "optional NVE probe" }
+            }
+        }
+        -nocase -re {% error|unknown command} { puts stderr "C8000V stage: IOS XE reported an unexpected NVE probe error"; exit 1 }
+        -re $prompt { return accepted }
+        timeout { puts stderr "C8000V stage: timed out during optional NVE probe: $description"; exit 124 }
+        eof { qemu_failure "optional NVE probe" }
+    }
+}
+
+proc fabric_readback {} {
+    global sent_commands capture fabric_nve_status fabric_lines fabric_script_dir
+    set commands [list "configure terminal"]
+    set file [open [file join $fabric_script_dir fabric.cfg] r]
+    foreach line [split [string trimright [read $file]] "\n"] {
+        if {$line eq "hostname ROSETTA-C8000V"} { lappend commands $line
+        } elseif {$line eq "!" || $line eq "exit"} { lappend commands "exit"
+        } else { lappend commands [string trim $line] }
+    }
+    close $file
+    foreach command [lrange $commands 1 end] {
+        if {$command eq "configure terminal"} {
+            checked_command $command {ROSETTA-C8000V\(config\)# *$} "enter fabric global configuration"
+        } elseif {$command eq "hostname ROSETTA-C8000V"} {
+            checked_command $command {ROSETTA-C8000V\(config\)# *$} "confirm fabric hostname"
+        } elseif {[string match "interface *" $command]} {
+            checked_command $command {ROSETTA-C8000V\(config-if\)# *$} "enter fabric interface"
+        } elseif {$command eq "router bgp 64512"} {
+            checked_command $command {ROSETTA-C8000V\(config-router\)# *$} "enter BGP process"
+        } elseif {$command eq "address-family l2vpn evpn"} {
+            checked_command $command {ROSETTA-C8000V\(config-router-af[^)]*\)# *$} "enter BGP EVPN address family"
+        } elseif {$command eq "exit-address-family"} {
+            checked_command $command {ROSETTA-C8000V\(config-router\)# *$} "leave BGP EVPN address family"
+        } elseif {$command eq "exit"} {
+            checked_command $command {ROSETTA-C8000V\(config\)# *$} "leave fabric configuration submode"
+        } elseif {$command eq "end"} {
+            checked_command $command {ROSETTA-C8000V# *$} "return to privileged EXEC for BGP checkpoint"
+        } else {
+            checked_command $command {ROSETTA-C8000V\((config-if|config-router|config-router-af[^)]*)\)# *$} "apply synthetic fabric command"
+        }
+    }
+    checked_command "exit" {ROSETTA-C8000V\(config\)# *$} "leave BGP router configuration"
+    checked_command "end" {ROSETTA-C8000V# *$} "return to privileged EXEC for BGP checkpoint"
+    set checkpoint [fabric_query checkpoint]
+    fabric_save_checkpoint $checkpoint
+
+    checked_command "configure terminal" {ROSETTA-C8000V\(config\)# *$} "enter global config for optional NVE probes"
+    set fabric_nve_status(interface) [fabric_probe "interface nve 1" {ROSETTA-C8000V\(config(-if)?\)# *$} "enter optional NVE interface"]
+    if {$fabric_nve_status(interface) eq "accepted"} {
+        set prompt {ROSETTA-C8000V\(config-if\)# *$}
+        set fabric_nve_status(source) [fabric_probe "source-interface Loopback103" $prompt "set NVE source loopback"]
+        set fabric_nve_status(reachability) [fabric_probe "host-reachability protocol bgp" $prompt "set BGP NVE host reachability"]
+        set fabric_nve_status(member) [fabric_probe "member vni 39103 ingress-replication" $prompt "add NVE VNI member"]
+    } else {
+        foreach key {source reachability member} { set fabric_nve_status($key) skipped }
+    }
+    checked_command "end" {ROSETTA-C8000V# *$} "end optional NVE probe configuration"
+    set final [fabric_query final]
+
+    set handle [open $capture w]
+    puts $handle "Synthetic CLI input confirmed by IOS XE prompts:"
+    foreach line $sent_commands { puts $handle $line }
+    puts $handle "BGP checkpoint matched before optional NVE probes:"
+    foreach line $checkpoint { puts $handle $line }
+    puts $handle "NVE probe results:"
+    foreach key {interface source reachability member} { puts $handle "$key $fabric_nve_status($key)" }
+    puts $handle "Allowlisted final running-config lines matched:"
+    foreach line $final { puts $handle $line }
+    close $handle
+    puts stderr "C8000V stage: BGP checkpoint and optional NVE results captured"
+}

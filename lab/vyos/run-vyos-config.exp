@@ -13,6 +13,11 @@ if {$phase eq "policy"} {
     set raw_file "$work/policy.raw.txt"
     set readback_start "ROSETTA_POLICY_READBACK_START"
     set readback_end "ROSETTA_POLICY_READBACK_END"
+} elseif {$phase eq "dhcp-rpki"} {
+    set candidate_file "$work/dhcp-rpki.set"
+    set raw_file "$work/dhcp-rpki.raw.txt"
+    set readback_start "ROSETTA_DHCP_RPKI_READBACK_START"
+    set readback_end "ROSETTA_DHCP_RPKI_READBACK_END"
 } elseif {$phase eq "ospfv3"} {
     set candidate_file "$work/ospfv3.set"
     set raw_file "$work/ospfv3.raw.txt"
@@ -100,6 +105,11 @@ if {$phase in {igp multicast discovery wan links bond access pbr fabric}} {
     send_log "\nROSETTA_[string toupper $phase]_INITIAL_START\n"
     issue "show configuration commands" $op_prompt
     send_log "\nROSETTA_[string toupper $phase]_INITIAL_END\n"
+}
+if {$phase eq "dhcp-rpki"} {
+    send_log "\nROSETTA_DHCP_RPKI_INITIAL_START\n"
+    issue "show configuration commands" $op_prompt
+    send_log "\nROSETTA_DHCP_RPKI_INITIAL_END\n"
 }
 issue "configure" $cfg_prompt
 set source_file [open $candidate_file r]

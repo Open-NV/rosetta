@@ -22,6 +22,7 @@ Commands:
   rip      check two isolated Ethernet ports and RIPv2 prefix filters
   ethernet check Ethernet first and record individual uRPF/MPLS/LDP parser outcomes
   mpls     check isolated Ethernet /31 uRPF and MPLS/LDP configuration
+  fabric   verify BGP EVPN first, then probe IOS XE NVE/VNI syntax
   status   inspect only the recorded container after ownership checks
   cleanup  stop and remove only the recorded container after ownership checks
   help     print this help
@@ -128,6 +129,7 @@ start_container() {
   mkdir -p "$CACHE_ROOT" "$CAPTURE_DIR"
   chmod 700 "$CACHE_ROOT" "$CAPTURE_DIR"
   rm -f "$CAPTURE_DIR/c8000v-readback-verified.txt"
+  rm -f "$CAPTURE_DIR/c8000v-fabric-bgp-checkpoint.txt"
   # An empty array expansion fails under nounset on macOS Bash 3.2.
   local -a readback_env=(-e ROSETTA_C8000V_READBACK=)
   if [[ "$readback_mode" == 'full' ]]; then
@@ -138,6 +140,8 @@ start_container() {
     readback_env=(-e ROSETTA_C8000V_READBACK=ethernet)
   elif [[ "$readback_mode" == 'mpls' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=mpls)
+  elif [[ "$readback_mode" == 'fabric' ]]; then
+    readback_env=(-e ROSETTA_C8000V_READBACK=fabric)
   elif [[ "$readback_mode" != 'scoped' ]]; then
     echo 'Unsupported C8000V readback mode.' >&2
     exit 2
@@ -190,10 +194,25 @@ PY
   else
     start_status=$?
   fi
-  [[ "$start_status" == 0 ]] || { echo 'C8000V runner exited unsuccessfully; raw runner output remains private in the external cache.' >&2; return "$start_status"; }
+  if [[ "$start_status" != 0 ]]; then
+    if [[ "$readback_mode" == 'fabric' ]]; then
+      local checkpoint_file="$CAPTURE_DIR/c8000v-fabric-bgp-checkpoint.txt"
+      if docker cp "$OWNED_CID:/captures/c8000v-fabric-bgp-checkpoint.txt" "$checkpoint_file" >/dev/null 2>&1; then
+        chmod 600 "$checkpoint_file"
+        echo 'C8000V BGP checkpoint retained as sanitized evidence; a later fabric stage failed.' >&2
+      fi
+    fi
+    echo 'C8000V runner exited unsuccessfully; raw runner output remains private in the external cache.' >&2
+    return "$start_status"
+  fi
   local capture_file="$CAPTURE_DIR/c8000v-readback-verified.txt"
   docker cp "$OWNED_CID:/captures/c8000v-readback-verified.txt" "$capture_file" >/dev/null
   chmod 600 "$capture_file"
+  if [[ "$readback_mode" == 'fabric' ]]; then
+    local checkpoint_file="$CAPTURE_DIR/c8000v-fabric-bgp-checkpoint.txt"
+    docker cp "$OWNED_CID:/captures/c8000v-fabric-bgp-checkpoint.txt" "$checkpoint_file" >/dev/null
+    chmod 600 "$checkpoint_file"
+  fi
   echo 'C8000V runner completed; verified synthetic readback is in the external cache.'
 }
 
@@ -205,6 +224,7 @@ case "$command_name" in
   rip) start_container rip ;;
   mpls) start_container mpls ;;
   ethernet) start_container ethernet ;;
+  fabric) start_container fabric ;;
   status)
     need_cmd docker
     if [[ ! -s "$CONTAINER_PATH" ]]; then

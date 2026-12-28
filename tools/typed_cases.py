@@ -701,6 +701,283 @@ def vpn_vectors(platform, case):
             yield case(f"l3vpn-{family}-{variant}", "\n".join(lines), **expected)
 
 
+def server_vectors(platform, case):
+    """Expected BGP parents and address scopes independent of the parser."""
+    if platform == "iosxe":
+        yield case(
+            "rpki-iosxe-basic",
+            "router bgp 64512\n bgp rpki server tcp 192.0.2.90 port 323 refresh 600",
+            **{
+                "rpki": {
+                    "profile": "iosxe",
+                    "cache": [
+                        {"id": "192.0.2.90", "address": "192.0.2.90", "port": 323, "refresh": 600}
+                    ],
+                },
+                "routing": {"bgp": {"config": {"local-as": 64512}}},
+            },
+        )
+        yield case(
+            "dhcpserver-pool",
+            "ip dhcp pool LAB-VOICE\n"
+            " network 198.51.100.0 255.255.255.0\n"
+            " default-router 198.51.100.1\n"
+            " option 150 ip 198.51.100.10 198.51.100.11",
+            **{
+                "cisco-dhcp": {
+                    "profile": "iosxe",
+                    "pool": [
+                        {
+                            "name": "LAB-VOICE",
+                            "network": "198.51.100.0/24",
+                            "default-router": ["198.51.100.1"],
+                            "option-150": ["198.51.100.10", "198.51.100.11"],
+                        }
+                    ],
+                }
+            },
+        )
+    if platform == "iosxr":
+        yield case(
+            "rpki-iosxr-basic",
+            "router bgp 64512\n rpki server 192.0.2.50\n  transport tcp port 3323\n  preference 1",
+            **{
+                "rpki": {
+                    "profile": "iosxr",
+                    "cache": [
+                        {
+                            "id": "192.0.2.50",
+                            "address": "192.0.2.50",
+                            "port": 3323,
+                            "transport": "tcp",
+                            "preference": 1,
+                        }
+                    ],
+                },
+                "routing": {"bgp": {"config": {"local-as": 64512}}},
+            },
+        )
+        yield case(
+            "dhcpserver-daps",
+            "pool vrf default ipv4 LAB-POOL\n"
+            " network 192.0.2.0/24 default-router 192.0.2.1\n"
+            " !\n"
+            "dhcp ipv4\n"
+            " profile LAB-SERVER server\n"
+            "  lease 1 0 0\n"
+            "  dns-server 198.51.100.53\n"
+            "  pool LAB-POOL\n"
+            " !",
+            **{
+                "cisco-dhcp": {
+                    "profile": "iosxr",
+                    "enabled": True,
+                    "daps-pool": [
+                        {
+                            "name": "LAB-POOL",
+                            "vrf": "default",
+                            "network": "192.0.2.0/24",
+                            "default-router": "192.0.2.1",
+                        }
+                    ],
+                    "server-profile": [
+                        {
+                            "name": "LAB-SERVER",
+                            "lease": "1 0 0",
+                            "dns-server": ["198.51.100.53"],
+                            "pool": ["LAB-POOL"],
+                        }
+                    ],
+                }
+            },
+        )
+    if platform == "nxos":
+        yield case(
+            "rpki-nxos-basic",
+            "router bgp 64512\n rpki cache 192.0.2.32\n  description rosetta-synthetic-rtr-cache",
+            **{
+                "rpki": {
+                    "profile": "nxos",
+                    "cache": [
+                        {
+                            "id": "192.0.2.32",
+                            "address": "192.0.2.32",
+                            "description": "rosetta-synthetic-rtr-cache",
+                        }
+                    ],
+                },
+                "routing": {"bgp": {"config": {"local-as": 64512}}},
+            },
+        )
+    if platform == "eos":
+        yield case(
+            "rpki-eos-basic",
+            "router bgp 64512\n   rpki cache LAB-RPKI\n      host 192.0.2.60",
+            **{
+                "rpki": {"profile": "eos", "cache": [{"id": "LAB-RPKI", "address": "192.0.2.60"}]},
+                "routing": {"bgp": {"config": {"local-as": 64512}}},
+            },
+        )
+        yield case(
+            "dhcpserver-subnet",
+            "dhcp server\n"
+            "   subnet 192.0.2.0/24\n"
+            "      range 192.0.2.100 192.0.2.199\n"
+            "      dns server 192.0.2.53 192.0.2.54\n"
+            "      default-gateway 192.0.2.1",
+            **{
+                "dhcp-scopes": {
+                    "profile": "eos",
+                    "subnet": [
+                        {
+                            "prefix": "192.0.2.0/24",
+                            "range": [{"start": "192.0.2.100", "stop": "192.0.2.199"}],
+                            "dns-server": ["192.0.2.53", "192.0.2.54"],
+                            "default-gateway": "192.0.2.1",
+                        }
+                    ],
+                }
+            },
+        )
+    if platform == "vyos":
+        yield case(
+            "rpki-vyos-basic",
+            "set protocols rpki cache '192.0.2.20' port '3323'\n"
+            "set protocols rpki cache '192.0.2.20' preference '100'\n"
+            "set protocols rpki polling-period '600'",
+            **{
+                "rpki": {
+                    "profile": "vyos",
+                    "cache": [
+                        {
+                            "id": "192.0.2.20",
+                            "address": "192.0.2.20",
+                            "port": 3323,
+                            "preference": 100,
+                        }
+                    ],
+                    "polling-period": 600,
+                }
+            },
+        )
+        yield case(
+            "dhcpserver-options",
+            "set service dhcp-server shared-network-name LAB subnet 198.51.100.0/24 subnet-id 41\n"
+            "set service dhcp-server shared-network-name LAB subnet 198.51.100.0/24 range 1 start 198.51.100.100\n"
+            "set service dhcp-server shared-network-name LAB subnet 198.51.100.0/24 range 1 stop 198.51.100.180\n"
+            "set service dhcp-server shared-network-name LAB subnet 198.51.100.0/24 option name-server 192.0.2.53\n"
+            "set service dhcp-server shared-network-name LAB subnet 198.51.100.0/24 option name-server 192.0.2.54\n"
+            "set service dhcp-server shared-network-name LAB subnet 198.51.100.0/24 option domain-name lab.example.invalid",
+            **{
+                "dhcp-scopes": {
+                    "profile": "vyos",
+                    "shared-network": [
+                        {
+                            "name": "LAB",
+                            "subnet": [
+                                {
+                                    "prefix": "198.51.100.0/24",
+                                    "range": [
+                                        {
+                                            "id": 1,
+                                            "start": "198.51.100.100",
+                                            "stop": "198.51.100.180",
+                                        }
+                                    ],
+                                    "subnet-id": 41,
+                                    "option": [
+                                        {
+                                            "position": 1,
+                                            "name": "name-server",
+                                            "value": "192.0.2.53",
+                                        },
+                                        {
+                                            "position": 2,
+                                            "name": "name-server",
+                                            "value": "192.0.2.54",
+                                        },
+                                        {
+                                            "position": 3,
+                                            "name": "domain-name",
+                                            "value": "lab.example.invalid",
+                                        },
+                                    ],
+                                }
+                            ],
+                        }
+                    ],
+                }
+            },
+        )
+    if platform == "ios":
+        yield case(
+            "dhcpserver-exclusion",
+            "ip dhcp excluded-address 192.0.2.1 192.0.2.20\n"
+            "ip dhcp pool LAB-USERS\n"
+            " network 192.0.2.0 255.255.255.0\n"
+            " default-router 192.0.2.1\n"
+            " dns-server 198.51.100.53\n"
+            " lease 0 8",
+            **{
+                "cisco-dhcp": {
+                    "profile": "ios",
+                    "excluded-address": [{"start": "192.0.2.1", "end": "192.0.2.20"}],
+                    "pool": [
+                        {
+                            "name": "LAB-USERS",
+                            "network": "192.0.2.0/24",
+                            "default-router": ["192.0.2.1"],
+                            "dns-server": ["198.51.100.53"],
+                            "lease": "0 8",
+                        }
+                    ],
+                }
+            },
+        )
+    if platform == "iosxe_sdwan":
+        yield case(
+            "dhcpserver-service-vpn",
+            "ip dhcp pool LAB-SERVICE\n"
+            " vrf 25\n"
+            " network 192.0.2.0 255.255.255.0\n"
+            " default-router 192.0.2.1\n"
+            " redundancy 2",
+            **{
+                "cisco-dhcp": {
+                    "profile": "iosxe_sdwan",
+                    "pool": [
+                        {
+                            "name": "LAB-SERVICE",
+                            "vrf": "25",
+                            "network": "192.0.2.0/24",
+                            "default-router": ["192.0.2.1"],
+                            "redundancy": "2",
+                        }
+                    ],
+                }
+            },
+        )
+
+    if platform == "nxos":
+        for state, action in (("invalid", "deny"), ("valid", "permit"), ("not-found", "permit")):
+            yield case(
+                "rpki-policy-" + state,
+                f"route-map ORIGIN-IN {action} 10\n match rpki {state}",
+                **{
+                    "routing-policy": {
+                        "route-map": [
+                            {
+                                "name": "ORIGIN-IN",
+                                "statement": [
+                                    {"sequence": 10, "action": action, "nxos-match-rpki": state}
+                                ],
+                            }
+                        ]
+                    }
+                },
+            )
+
+
 def fabric_vectors(platform, case):
     """Independent input and expected trees for EVPN and Ethernet encapsulation."""
     if platform in {"iosxe", "nxos", "iosxr", "eos"}:
@@ -2507,6 +2784,7 @@ def vectors(platform):
                 )
 
     yield from fabric_vectors(platform, case)
+    yield from server_vectors(platform, case)
     yield from eos_pbr_vectors(platform, case)
     yield from vpn_vectors(platform, case)
     yield from policy_probe_vectors(platform, port, case)

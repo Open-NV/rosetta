@@ -332,6 +332,9 @@ MODES = {
     "qos-policy": r"\(config-pmap-quality-of-service-LAB-POLICY\)#",
     "qos-class": r"\(config-pmap-c-quality-of-service-LAB-POLICY-LAB-CLASS\)#",
     "rip-partner": r"\(config-router-rip(?:-router-rip)?-vrf-PARTNER\)#",
+    "dhcp-server": r"\(config-dhcp-server\)#",
+    "dhcp-ipv4": r"\(config-dhcp-subnet-ipv4(?:-range)?\)#",
+    "rpki-cache": r"\(config-(?:router-bgp-)?rpki(?:-cache)?(?:-LAB-RTR)?\)#",
     "fabric-bgp": r"\(config-router-bgp\)#",
     "fabric-af": r"\(config-router-bgp-af\)#",
     "fabric-mac": r"\(config-macvrf-120\)#",
@@ -497,6 +500,8 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = SWITCH_CASE_SET_PATH.with_name("link-v1.json")
     elif case_set_id == "eos-pbr-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("pbr-v1.json")
+    elif case_set_id == "eos-servers-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("servers-v1.json")
     elif case_set_id == "eos-fabric-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("fabric-v1.json")
     elif case_set_id == "eos-access-v1":
@@ -879,6 +884,7 @@ def run_campaign(
             "eos-pbr-v1",
             "eos-pbr-v2",
             "eos-pbr-numbered-v1",
+            "eos-servers-v1",
             "eos-fabric-v1",
             "eos-fabric-canonical-v1",
             "eos-access-v1",

@@ -826,7 +826,22 @@
     "native_sha256": "ad862a3b72bdeb6d6f6fa5710179f5e66b9f0d1b8d91c0bd92a2dda42bced147",
     "statements": 3,
     "syntax_sha256": "cb6689221593c5541d55e081dd23381b74f32149304aecff06f113d8b55ec709",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "rpki": {
+          "cache": [
+            {
+              "address": "192.0.2.20",
+              "id": "192.0.2.20",
+              "port": 3323,
+              "preference": 100
+            }
+          ],
+          "polling-period": 600,
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-bgp-rr-ipv4-client": {
     "native_sha256": "754d3d537a25ae7892034ddd411292bb367024a3daea65c2467010f732488a74",
@@ -1232,13 +1247,254 @@
     "native_sha256": "ee1165e8cfd05d5618d20b69378a87c8572094303fbe0b17ad0a24ea3a5eefb1",
     "statements": 4,
     "syntax_sha256": "bd93ab0f3bc30b42dad375d69a11209b94c7cce434b8cdcd7d84bb8ce058122e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-scopes": {
+          "profile": "vyos",
+          "shared-network": [
+            {
+              "name": "LAB",
+              "subnet": [
+                {
+                  "option": [
+                    {
+                      "name": "default-router",
+                      "position": 1,
+                      "value": "192.0.2.1"
+                    }
+                  ],
+                  "prefix": "192.0.2.0/24",
+                  "range": [
+                    {
+                      "id": 0,
+                      "start": "192.0.2.100",
+                      "stop": "192.0.2.150"
+                    }
+                  ],
+                  "subnet-id": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-dhcp-server-small-scope": {
-    "native_sha256": "79b8016e6c3902a1ba9d2a8b6232d870087355e550309baee65944c1861e0078",
+    "native_sha256": "f3eeecc31d7c63da6a2a7bc0387034225c0c7aefe3b2c09041cc7a817704f5e2",
+    "statements": 6,
+    "syntax_sha256": "39440dcf1d2ee972ff33b94cea7c4d3c00ed2b6e402d944a96c1e7aa73a98987",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-scopes": {
+          "profile": "vyos",
+          "shared-network": [
+            {
+              "authoritative": true,
+              "name": "LAB-NET",
+              "subnet": [
+                {
+                  "option": [
+                    {
+                      "name": "default-router",
+                      "position": 1,
+                      "value": "192.0.2.1"
+                    },
+                    {
+                      "name": "name-server",
+                      "position": 2,
+                      "value": "192.0.2.1"
+                    }
+                  ],
+                  "prefix": "192.0.2.0/24",
+                  "range": [
+                    {
+                      "id": 100,
+                      "start": "192.0.2.100",
+                      "stop": "192.0.2.150"
+                    }
+                  ],
+                  "subnet-id": 31
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-dhcp4-authoritative-separate-network": {
+    "native_sha256": "851d6fddb3cb7cbb7ec1fbf149256739b1780bd25757061a24511a5c463f6c16",
     "statements": 5,
-    "syntax_sha256": "c1acf9c5ec5a684de78019f798a9f472fa510d831eee2bc281f85719d79b75a0",
-    "typed": null
+    "syntax_sha256": "160af90d5e543ee05612a1c93f8e62cf01f18cfce324db3e1ca8e928ab2f823e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-scopes": {
+          "profile": "vyos",
+          "shared-network": [
+            {
+              "authoritative": true,
+              "name": "LAB-D",
+              "subnet": [
+                {
+                  "option": [
+                    {
+                      "name": "default-router",
+                      "position": 1,
+                      "value": "203.0.113.129"
+                    }
+                  ],
+                  "prefix": "203.0.113.128/25",
+                  "range": [
+                    {
+                      "id": 2,
+                      "start": "203.0.113.140",
+                      "stop": "203.0.113.180"
+                    }
+                  ],
+                  "subnet-id": 23
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-dhcp4-lease-dns-domain-options": {
+    "native_sha256": "b62a30c6da5912e23c4cf6f5d8b39f8cb6fa3f80ce18b80d172211d4e0ea0fdc",
+    "statements": 8,
+    "syntax_sha256": "b53e68970b606a65f0936d1cbde4ceb0cc0f701f2ac27e1852b266d833b2cde9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-scopes": {
+          "profile": "vyos",
+          "shared-network": [
+            {
+              "name": "LAB-B",
+              "subnet": [
+                {
+                  "lease": 43200,
+                  "option": [
+                    {
+                      "name": "name-server",
+                      "position": 1,
+                      "value": "192.0.2.53"
+                    },
+                    {
+                      "name": "name-server",
+                      "position": 2,
+                      "value": "192.0.2.54"
+                    },
+                    {
+                      "name": "domain-name",
+                      "position": 3,
+                      "value": "lab.example.invalid"
+                    },
+                    {
+                      "name": "domain-search",
+                      "position": 4,
+                      "value": "lab.example.invalid"
+                    }
+                  ],
+                  "prefix": "198.51.100.0/24",
+                  "range": [
+                    {
+                      "id": 0,
+                      "start": "198.51.100.100",
+                      "stop": "198.51.100.180"
+                    }
+                  ],
+                  "subnet-id": 21
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-dhcp4-static-mapping": {
+    "native_sha256": "0dfa01341be5337c384139b5054b39d0e3e9b81d632f7013b90ff2599072e296",
+    "statements": 5,
+    "syntax_sha256": "baf1fac33aed8288e9e397c29af6429e46fb6e13cb015506a0e830a56c185799",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-scopes": {
+          "profile": "vyos",
+          "shared-network": [
+            {
+              "name": "LAB-C",
+              "subnet": [
+                {
+                  "host": [
+                    {
+                      "address": "203.0.113.20",
+                      "mac": "02:00:00:00:22:01",
+                      "name": "printer-lab"
+                    }
+                  ],
+                  "prefix": "203.0.113.0/24",
+                  "range": [
+                    {
+                      "id": 1,
+                      "start": "203.0.113.100",
+                      "stop": "203.0.113.150"
+                    }
+                  ],
+                  "subnet-id": 22
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-dhcp4-two-ranges-and-exclusion": {
+    "native_sha256": "01520ae510242027b0ba44fcca290e71b94cfa333aef40c3fe2c2a0f26a89b8a",
+    "statements": 7,
+    "syntax_sha256": "015ee7ae5e8ba87345cb1c28ecfb4f56f4a757c10819089a6c3ae3fe21bb2697",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-scopes": {
+          "profile": "vyos",
+          "shared-network": [
+            {
+              "name": "LAB-A",
+              "subnet": [
+                {
+                  "exclude": [
+                    "192.0.2.110"
+                  ],
+                  "option": [
+                    {
+                      "name": "default-router",
+                      "position": 1,
+                      "value": "192.0.2.1"
+                    }
+                  ],
+                  "prefix": "192.0.2.0/24",
+                  "range": [
+                    {
+                      "id": 10,
+                      "start": "192.0.2.100",
+                      "stop": "192.0.2.119"
+                    },
+                    {
+                      "id": 20,
+                      "start": "192.0.2.140",
+                      "stop": "192.0.2.160"
+                    }
+                  ],
+                  "subnet-id": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-dhcpv6-relay": {
     "native_sha256": "21e5a99b211f190313df234b37595569a52062401a0c963fa74c312da924fe5c",
@@ -3798,6 +4054,54 @@
               "vrf": "default"
             }
           ]
+        }
+      }
+    }
+  },
+  "vyos-rpki-local-and-secondary-cache": {
+    "native_sha256": "4f1b4e778d54ff3462523ef2c0e2d8b3ff9e8b755cb2ee5b9c7c75c1fce31c89",
+    "statements": 5,
+    "syntax_sha256": "c71ce5452be5a127b7f18a6d97dfbcc01af6b78e3a6014d6bcfd95818172fba7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "rpki": {
+          "cache": [
+            {
+              "address": "127.0.0.1",
+              "id": "127.0.0.1",
+              "port": 3323,
+              "preference": 1
+            },
+            {
+              "address": "192.0.2.20",
+              "id": "192.0.2.20",
+              "port": 3323,
+              "preference": 2
+            }
+          ],
+          "polling-period": 300,
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-rpki-local-cache": {
+    "native_sha256": "8e336982bf8594fd5b5dd98391a2a39c4618908bad622a722b2af9c13ca31abd",
+    "statements": 3,
+    "syntax_sha256": "1ea8fea9b6453f7b2d3ea30e7a3f76f5daf900181bfd5f5d650e27d5aa29d1b8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "rpki": {
+          "cache": [
+            {
+              "address": "127.0.0.1",
+              "id": "127.0.0.1",
+              "port": 3323,
+              "preference": 10
+            }
+          ],
+          "polling-period": 600,
+          "profile": "vyos"
         }
       }
     }

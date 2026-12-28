@@ -13,6 +13,7 @@ COPY ethernet.cfg run-c8000v-ethernet.exp /lab/
 COPY rip.cfg run-c8000v-rip.exp mpls.cfg run-c8000v-mpls.exp /lab/
 COPY run-c8000v.exp /lab/run-c8000v.exp
 COPY run-c8000v-full-readback.exp /lab/run-c8000v-full-readback.exp
-RUN chmod 0555 /lab/run-container.sh /lab/run-c8000v.exp /lab/run-c8000v-full-readback.exp
+COPY fabric.cfg fabric-nve-probe.cfg run-c8000v-fabric.exp /lab/
+RUN chmod 0555 /lab/run-container.sh /lab/run-c8000v.exp /lab/run-c8000v-full-readback.exp /lab/run-c8000v-fabric.exp
 
 ENTRYPOINT ["/lab/run-container.sh"]

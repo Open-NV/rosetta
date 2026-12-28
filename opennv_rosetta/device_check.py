@@ -10,6 +10,7 @@ from .native import decode_json, inspect
 from .parsers import parse
 from .references import ReferenceIssue, check_references
 from .render import normalized, translate
+from .route_map import origin_maps
 from .sonic_frr import check_ospf_template
 from .xr_bundle import has_profile_bound_bundle
 
@@ -69,6 +70,18 @@ def _check(profile, text, implicit_vrfs):
         or "evpn" in device.get("routing", {}).get("bgp", {})
     ):
         issues.add("fabric-underlay-and-forwarding-review-required")
+    if "rpki" in device or origin_maps(device):
+        issues.add("rpki-cache-reachability-and-origin-policy-review-required")
+    if device.keys() & {"cisco-dhcp", "dhcp-scopes"}:
+        issues.add("dhcp-server-allocation-and-binding-review-required")
+        if profile == "vyos" and any(
+            "subnet-id" not in subnet
+            for group in device["dhcp-scopes"]["shared-network"]
+            for subnet in group["subnet"]
+        ):
+            issues.add("dhcp-subnet-id-review-required")
+        if profile == "iosxe_sdwan":
+            issues.add("dhcp-manager-delivery-review-required")
     if "ethernet-oam" in device:
         issues.add("ethernet-oam-peer-and-hardware-review-required")
     if "icmp" in system:

@@ -1496,5 +1496,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-s/mp-l3-vpns-15-s-book/mp-multi-vrf-vrf-lite.html",
     "assumption": "Only an import is present in this fragment. Absence here does not prove an isolated VRF. Synthetic IPV4 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
     "native": "ip vrf PARTNER\n rd 64512:22\n route-target import 64512:120"
+  },
+  {
+    "id": "ios-dhcpv4-excluded-range-options-20",
+    "feature": "dhcp-server",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-s/dhcp-15-s-book/config-dhcp-server.html",
+    "assumption": "Cisco IOS Release 15S DHCPv4 dynamic pool. The pool is an IPv4 network and the excluded range is global. Verify the target image supports this server feature and avoid overlapping pools.",
+    "native": "ip dhcp excluded-address 192.0.2.1 192.0.2.20\nip dhcp pool LAB-USERS\n network 192.0.2.0 255.255.255.0\n default-router 192.0.2.1\n dns-server 198.51.100.53\n lease 0 8\n"
+  },
+  {
+    "id": "ios-dhcpv4-voice-option-150-21",
+    "feature": "dhcp-server",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-s/dhcp-15-s-book/config-dhcp-server.html",
+    "assumption": "Cisco IOS 15S DHCP pool option example for a synthetic voice network. Option 150 contains lab TFTP server addresses only. Confirm client behavior and local pool address plan.",
+    "native": "ip dhcp pool LAB-VOICE\n network 198.51.100.0 255.255.255.0\n default-router 198.51.100.1\n option 150 ip 198.51.100.10 198.51.100.11\n"
   }
 ]

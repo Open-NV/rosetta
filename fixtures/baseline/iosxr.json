@@ -1045,7 +1045,29 @@
     "native_sha256": "bc10042406611093a3b83d3e6430590ad9b025e8233d85dd28b362471f740929",
     "statements": 4,
     "syntax_sha256": "fa1caae692cc8ae68e62c08bbf70f3f62374696402df77f28564e75bab85335e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        },
+        "rpki": {
+          "cache": [
+            {
+              "address": "192.0.2.50",
+              "id": "192.0.2.50",
+              "port": 3323,
+              "preference": 1,
+              "transport": "tcp"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-bgp-rr-ipv4-client": {
     "native_sha256": "518f6f7155eb71a153e0622a6e855947a55911f15581f07da39c2da3efd19498",
@@ -1334,6 +1356,86 @@
     "syntax_sha256": "00cbde037c44a4c2a8e1fa2ca8c8f4e288f22b816b3edeb4db6f1f2dbbfdec0d",
     "typed": null
   },
+  "iosxr-dhcpv4-daps-service-profile-26": {
+    "native_sha256": "7a5d4d66b69bf445f5704116afe17d927c8a01f0976b51e9ffdd2962b524424b",
+    "statements": 7,
+    "syntax_sha256": "64ece95cba2f1d07d493355de05c752fc38998a2efa22403b6abc2194afd623a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-dhcp": {
+          "daps-pool": [
+            {
+              "default-router": "192.0.2.1",
+              "name": "LAB-POOL",
+              "network": "192.0.2.0/24",
+              "vrf": "default"
+            }
+          ],
+          "enabled": true,
+          "profile": "iosxr",
+          "server-profile": [
+            {
+              "dns-server": [
+                "198.51.100.53"
+              ],
+              "lease": "1 0 0",
+              "name": "LAB-SERVER",
+              "pool": [
+                "LAB-POOL"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-dhcpv4-multi-daps-vrf-27": {
+    "native_sha256": "3d2ff786c9f2d339276eb1d21a70d5a021e381fd710ef7333f6d8c7ab5bafdc7",
+    "statements": 11,
+    "syntax_sha256": "8aa6b6179cdf7daadb87a0838dbdfae90339e51680129eed6eace51058cabb4c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-dhcp": {
+          "daps-pool": [
+            {
+              "default-router": "198.51.100.1",
+              "name": "POOL-A",
+              "network": "198.51.100.0/24",
+              "vrf": "LAB-A"
+            },
+            {
+              "default-router": "203.0.113.1",
+              "name": "POOL-B",
+              "network": "203.0.113.0/24",
+              "vrf": "LAB-B"
+            }
+          ],
+          "enabled": true,
+          "profile": "iosxr",
+          "server-profile": [
+            {
+              "dns-server": [
+                "192.0.2.53"
+              ],
+              "name": "SERVER-A",
+              "pool": [
+                "POOL-A"
+              ]
+            },
+            {
+              "dns-server": [
+                "192.0.2.54"
+              ],
+              "name": "SERVER-B",
+              "pool": [
+                "POOL-B"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-dhcpv4-relay-profile": {
     "native_sha256": "55790c2469b9909913dc7bfdc33b10474e9e0da6b7fc37a18677e5c7feb6c44a",
     "statements": 5,
@@ -1341,10 +1443,33 @@
     "typed": null
   },
   "iosxr-dhcpv4-server-profile": {
-    "native_sha256": "15cbd87e420cad14629799cdf0096092156901aa929411ba459f7dd167c94516",
+    "native_sha256": "6e1d5da4a7c5e55c1f70d2c71b42e43ddf139c8305a4c9d3deee4d895aa60cfc",
     "statements": 5,
-    "syntax_sha256": "96f8e725498b0101edf29a1a6a69bcedb9db4041e91ec1ed658012dd9984a8ca",
-    "typed": null
+    "syntax_sha256": "6057beb349cc40b273ca92a73dc29b539f9a3c5f4187ce26eeec591277689c4d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-dhcp": {
+          "daps-pool": [
+            {
+              "default-router": "192.0.2.1",
+              "name": "LAB-POOL",
+              "network": "192.0.2.0/24",
+              "vrf": "LAB-CLIENTS"
+            }
+          ],
+          "enabled": true,
+          "profile": "iosxr",
+          "server-profile": [
+            {
+              "name": "LAB-SERVER",
+              "pool": [
+                "LAB-POOL"
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-dhcpv6-relay-profile": {
     "native_sha256": "08892ef12c015108a8f6c7d3f8ef05b6be9e4583f480f7547e13659ddec9125e",
@@ -3928,6 +4053,70 @@
               "name": "HundredGigE0/0/0/0"
             }
           ]
+        }
+      }
+    }
+  },
+  "iosxr-rpki-bind-source": {
+    "native_sha256": "83713804f1c2680988ebe84f69f7808b05760723e8acc591caa779670edfa83b",
+    "statements": 5,
+    "syntax_sha256": "5091abf00040953f3a3bfd820e05ba18a8ecfec6db900064ccc36e5bc6645bf3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        },
+        "rpki": {
+          "cache": [
+            {
+              "address": "198.51.100.41",
+              "bind-source": "Loopback0",
+              "id": "198.51.100.41",
+              "port": 3323,
+              "preference": 1,
+              "transport": "tcp"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-rpki-two-caches": {
+    "native_sha256": "0aaeacae3836d4d4ac26429e0908b93f0d468f077a10e7f5f65a272dd37dcf6f",
+    "statements": 7,
+    "syntax_sha256": "e128e2f9af1a292baa133ebfb701c6928241b798f3bc3727c636fde20acc7644",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        },
+        "rpki": {
+          "cache": [
+            {
+              "address": "192.0.2.50",
+              "id": "192.0.2.50",
+              "port": 3323,
+              "preference": 1,
+              "transport": "tcp"
+            },
+            {
+              "address": "192.0.2.51",
+              "id": "192.0.2.51",
+              "port": 3323,
+              "preference": 2,
+              "transport": "tcp"
+            }
+          ],
+          "profile": "iosxr"
         }
       }
     }

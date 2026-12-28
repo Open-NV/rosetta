@@ -3133,6 +3133,97 @@
     }
   },
   {
+    "id": "rpki-nxos-basic",
+    "native": "router bgp 64512\n rpki cache 192.0.2.32\n  description rosetta-synthetic-rtr-cache\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "rpki": {
+          "profile": "nxos",
+          "cache": [
+            {
+              "id": "192.0.2.32",
+              "address": "192.0.2.32",
+              "description": "rosetta-synthetic-rtr-cache"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "rpki-policy-invalid",
+    "native": "route-map ORIGIN-IN deny 10\n match rpki invalid\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "ORIGIN-IN",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "deny",
+                  "nxos-match-rpki": "invalid"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "rpki-policy-valid",
+    "native": "route-map ORIGIN-IN permit 10\n match rpki valid\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "ORIGIN-IN",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "nxos-match-rpki": "valid"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "rpki-policy-not-found",
+    "native": "route-map ORIGIN-IN permit 10\n match rpki not-found\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "ORIGIN-IN",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "nxos-match-rpki": "not-found"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "l3vpn-ipv4-symmetric",
     "native": "feature mpls l3vpn\nvrf context OFFICE\n rd 192.0.2.10:77\n address-family ipv4 unicast\n  route-target both 64512:10\n",
     "expected": {

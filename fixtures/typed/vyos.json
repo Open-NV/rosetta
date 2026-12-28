@@ -1934,6 +1934,72 @@
     }
   },
   {
+    "id": "rpki-vyos-basic",
+    "native": "set protocols rpki cache '192.0.2.20' port '3323'\nset protocols rpki cache '192.0.2.20' preference '100'\nset protocols rpki polling-period '600'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "rpki": {
+          "profile": "vyos",
+          "cache": [
+            {
+              "id": "192.0.2.20",
+              "address": "192.0.2.20",
+              "port": 3323,
+              "preference": 100
+            }
+          ],
+          "polling-period": 600
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcpserver-options",
+    "native": "set service dhcp-server shared-network-name LAB subnet 198.51.100.0/24 subnet-id 41\nset service dhcp-server shared-network-name LAB subnet 198.51.100.0/24 range 1 start 198.51.100.100\nset service dhcp-server shared-network-name LAB subnet 198.51.100.0/24 range 1 stop 198.51.100.180\nset service dhcp-server shared-network-name LAB subnet 198.51.100.0/24 option name-server 192.0.2.53\nset service dhcp-server shared-network-name LAB subnet 198.51.100.0/24 option name-server 192.0.2.54\nset service dhcp-server shared-network-name LAB subnet 198.51.100.0/24 option domain-name lab.example.invalid\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "dhcp-scopes": {
+          "profile": "vyos",
+          "shared-network": [
+            {
+              "name": "LAB",
+              "subnet": [
+                {
+                  "prefix": "198.51.100.0/24",
+                  "range": [
+                    {
+                      "id": 1,
+                      "start": "198.51.100.100",
+                      "stop": "198.51.100.180"
+                    }
+                  ],
+                  "subnet-id": 41,
+                  "option": [
+                    {
+                      "position": 1,
+                      "name": "name-server",
+                      "value": "192.0.2.53"
+                    },
+                    {
+                      "position": 2,
+                      "name": "name-server",
+                      "value": "192.0.2.54"
+                    },
+                    {
+                      "position": 3,
+                      "name": "domain-name",
+                      "value": "lab.example.invalid"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "l3vpn-ipv4-symmetric",
     "native": "set vrf name OFFICE table 77\nset vrf name OFFICE protocols bgp address-family ipv4-unicast rd vpn export 192.0.2.10:77\nset vrf name OFFICE protocols bgp address-family ipv4-unicast import vpn\nset vrf name OFFICE protocols bgp address-family ipv4-unicast export vpn\nset vrf name OFFICE protocols bgp address-family ipv4-unicast label vpn export auto\nset vrf name OFFICE protocols bgp address-family ipv4-unicast route-target vpn import 64512:10\nset vrf name OFFICE protocols bgp address-family ipv4-unicast route-target vpn export 64512:10\n",
     "expected": {

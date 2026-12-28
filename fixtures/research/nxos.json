@@ -1671,5 +1671,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/vxlan/cisco-nexus-9000-series-nx-os-vxlan-configuration-guide-release-106x/configuring-esi-tx.html",
     "assumption": "NX-OS Nexus 9000 10.6 EVPN ESI multihoming with a globally configured system MAC and port-channel local discriminator. The port-channel must be Layer 2 and the BGP EVPN fabric must already be provisioned. Confirm release and hardware support.",
     "native": "evpn multihoming\n system-mac 0200.0000.00bb\ninterface port-channel 11\n  ethernet-segment\n    esi system-mac 11\n"
+  },
+  {
+    "id": "nxos-rpki-local-cache-intervals",
+    "feature": "rpki",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "Nexus 9000 NX-OS 10.6 RPKI cache connection settings. The guide documents description, transport port, refresh, retry and expiry intervals, plus a default port of 323 when omitted. The loopback cache and chosen intervals are synthetic; numeric values require release-specific command validation.",
+    "native": "router bgp 64512\n rpki cache 127.0.0.1\n  description local-synthetic-cache\n  transport tcp port 3323\n  refresh-interval 60\n  retry-interval 30\n  expiry-interval 1200\n"
+  },
+  {
+    "id": "nxos-rpki-ipv6-default-port",
+    "feature": "rpki",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "Nexus 9000 NX-OS 10.6 supports IPv4 or IPv6 cache addresses and defaults to RPKI-RTR TCP port 323 when transport port is not explicitly configured. This is only an endpoint declaration using documentation-only IPv6 space.",
+    "native": "router bgp 64512\n rpki cache 2001:db8::32\n"
   }
 ]

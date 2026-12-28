@@ -978,5 +978,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html",
     "assumption": "Cisco IOS XE Catalyst SD-WAN cEdge qualified `policy ip visibility features` syntax, introduced in IOS XE Catalyst SD-WAN 17.9.1a. CXP feature visibility is modeled as enabled. Verify device release and manager CLI-template handling.",
     "native": "policy\n ip visibility features\n  cxp enable\n"
+  },
+  {
+    "id": "iosxe-sdwan-service-vpn-dhcp-24",
+    "feature": "dhcp-server",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/security/security-configuration-guide/cisco-catalyst-sd-wan-dhcp-high-availability.html",
+    "assumption": "Controller-mode Catalyst SD-WAN IOS XE cEdge, service VPN 25. DHCP server HA is documented from IOS XE Catalyst SD-WAN 17.18.2 and needs a compatible redundant pair, VRRP, redundancy-group setup, and identical pool definitions. This fragment only binds a pool to service VPN 25 and redundancy group 2.",
+    "native": "ip dhcp pool LAB-SERVICE\n vrf 25\n network 192.0.2.0 255.255.255.0\n default-router 192.0.2.1\n redundancy 2\n"
+  },
+  {
+    "id": "iosxe-sdwan-standalone-service-vpn-25",
+    "feature": "dhcp-server",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/security/security-configuration-guide/cisco-catalyst-sd-wan-dhcp-high-availability.html",
+    "assumption": "Controller-mode Catalyst SD-WAN IOS XE cEdge standalone DHCPv4 pool scoped to service VPN 100. It has no redundancy group and therefore does not participate in DHCP server HA. Confirm service VPN/interface configuration separately.",
+    "native": "ip dhcp pool LAB-EDGE\n vrf 100\n network 198.51.100.0 255.255.255.0\n default-router 198.51.100.1\n"
   }
 ]

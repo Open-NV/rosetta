@@ -18,6 +18,7 @@ ROOT_MODES = (
     r"dial-peer voice [0-9]+ voip",
     r"interface \S+",
     r"vrf definition \S+",
+    r"ip dhcp pool [A-Za-z][A-Za-z0-9_.-]{0,62}",
     r"router bgp [0-9]+",
     r"router ospfv3 [0-9]+",
     r"route-map \S+ (permit|deny) [0-9]+",

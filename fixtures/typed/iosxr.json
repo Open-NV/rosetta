@@ -2260,6 +2260,65 @@
     }
   },
   {
+    "id": "rpki-iosxr-basic",
+    "native": "router bgp 64512\n rpki server 192.0.2.50\n  transport tcp port 3323\n  preference 1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "rpki": {
+          "profile": "iosxr",
+          "cache": [
+            {
+              "id": "192.0.2.50",
+              "address": "192.0.2.50",
+              "port": 3323,
+              "transport": "tcp",
+              "preference": 1
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcpserver-daps",
+    "native": "pool vrf default ipv4 LAB-POOL\n network 192.0.2.0/24 default-router 192.0.2.1\n !\ndhcp ipv4\n profile LAB-SERVER server\n  lease 1 0 0\n  dns-server 198.51.100.53\n  pool LAB-POOL\n !\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "cisco-dhcp": {
+          "profile": "iosxr",
+          "enabled": true,
+          "daps-pool": [
+            {
+              "name": "LAB-POOL",
+              "vrf": "default",
+              "network": "192.0.2.0/24",
+              "default-router": "192.0.2.1"
+            }
+          ],
+          "server-profile": [
+            {
+              "name": "LAB-SERVER",
+              "lease": "1 0 0",
+              "dns-server": [
+                "198.51.100.53"
+              ],
+              "pool": [
+                "LAB-POOL"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "l3vpn-ipv4-symmetric",
     "native": "vrf OFFICE\n address-family ipv4 unicast\n  import route-target\n   64512:10\n  export route-target\n   64512:10\nrouter bgp 64512\n vrf OFFICE\n  rd 192.0.2.10:77\n",
     "expected": {

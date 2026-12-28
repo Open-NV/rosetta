@@ -765,7 +765,7 @@ iosxe-ipv6-first-hop-security|IPv6 first-hop security
 iosxe-mac-acl|MAC ACLs
 iosxe-copp-class-police|Control-plane policing
 iosxe-dhcp-server-pool|DHCP server
-iosxe-dhcp-relay-alternate|DHCP server
+iosxe-dhcp-relay-alternate|DHCP relay
 iosxe-dhcpv6-stateful|DHCPv6
 iosxe-dns-forwarding|DNS proxy and forwarding
 iosxe-udld-link-detection|Link detection
@@ -1735,3 +1735,29 @@ iosxr-vxlan-l2-gateway-complete|VXLAN
 iosxr-evpn-bvi-short-mac|Anycast gateway
 iosxe-evpn-bdi-dual-stack|Anycast gateway
 iosxe-evpn-esi-single-active|EVPN multihoming
+iosxe-rpki-nondefault-port|RPKI
+iosxe-rpki-ipv6-cache|RPKI
+iosxr-rpki-bind-source|RPKI
+iosxr-rpki-two-caches|RPKI
+nxos-rpki-local-cache-intervals|RPKI
+nxos-rpki-ipv6-default-port|RPKI
+eos-rpki-local-cache|RPKI
+eos-rpki-second-cache|RPKI
+vyos-rpki-local-cache|RPKI
+vyos-rpki-local-and-secondary-cache|RPKI
+ios-dhcpv4-excluded-range-options-20|DHCP server
+ios-dhcpv4-voice-option-150-21|DHCP server
+iosxe-dhcpv4-multi-dns-22|DHCP server
+iosxe-dhcpv4-excluded-and-lease-23|DHCP server
+iosxe-sdwan-service-vpn-dhcp-24|DHCP server
+iosxe-sdwan-standalone-service-vpn-25|DHCP server
+iosxr-dhcpv4-daps-service-profile-26|DHCP server
+iosxr-dhcpv4-multi-daps-vrf-27|DHCP server
+eos-dhcp4-two-dns-pool|DHCP server
+eos-dhcp4-subnet-lease|DHCP server
+eos-dhcp4-global-options|DHCP server
+eos-dhcp4-independent-subnets|DHCP server
+vyos-dhcp4-two-ranges-and-exclusion|DHCP server
+vyos-dhcp4-lease-dns-domain-options|DHCP server
+vyos-dhcp4-static-mapping|DHCP server
+vyos-dhcp4-authoritative-separate-network|DHCP server

@@ -1821,6 +1821,168 @@ module opennv-rosetta {
       }
       leaf source-address { type ip-literal; }
     }
+    container rpki {
+      presence "Explicit RPKI-to-router cache endpoints.";
+      description
+        "A cache connection does not select route policy or attest to validation.";
+      leaf profile {
+        type enumeration { enum iosxe; enum iosxr; enum nxos; enum eos; enum vyos; }
+        mandatory true;
+      }
+      must "profile = 'vyos' or ../routing/bgp/config/local-as";
+      leaf polling-period {
+        when "../profile = 'vyos'";
+        type uint32 { range "1..86400"; }
+        units seconds;
+      }
+      list cache {
+        key "id";
+        min-elements 1;
+        ordered-by user;
+        leaf id { type string { length "1..63"; } }
+        leaf address { type ip-literal; mandatory true; }
+        leaf port { type uint16 { range "1..65535"; } }
+        leaf transport { type enumeration { enum tcp; } }
+        leaf preference { type uint8 { range "1..255"; } }
+        leaf refresh { type uint32 { range "1..86400"; } units seconds; }
+        leaf description { type string { length "1..80"; } }
+        leaf bind-source { type identifier; }
+        leaf vrf { type identifier; }
+        leaf refresh-interval { type uint32 { range "1..max"; } units seconds; }
+        leaf retry-interval { type uint32 { range "1..max"; } units seconds; }
+        leaf expiry-interval { type uint32 { range "1..max"; } units seconds; }
+        must "../profile != 'iosxe' or (port and refresh)";
+        must "../profile != 'iosxr' or (transport and port)";
+        must "../profile != 'vyos' or (port and preference)";
+      }
+    }
+    container cisco-dhcp {
+      presence "A profile-bound Cisco DHCPv4 server configuration.";
+      leaf profile {
+        type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum iosxr; }
+        mandatory true;
+      }
+      list pool {
+        key "name";
+        ordered-by user;
+        leaf name { type string { length "1..63"; } }
+        leaf network { type prefix; mandatory true; }
+        leaf vrf { type string; }
+        leaf redundancy { type string; }
+        leaf lease { type string; }
+        leaf-list option-150 { type ip-literal; ordered-by user; }
+        leaf-list default-router { type ip-literal; ordered-by user; }
+        leaf-list dns-server { type ip-literal; ordered-by user; }
+      }
+      list excluded-address {
+        key "start end";
+        ordered-by user;
+        leaf start { type ip-literal; }
+        leaf end { type ip-literal; }
+      }
+      leaf enabled {
+        when "../profile = 'iosxr'";
+        type boolean;
+        description "An explicit dhcp ipv4 context was present in the input.";
+      }
+      list daps-pool {
+        key "vrf name";
+        ordered-by user;
+        leaf vrf { type string; }
+        leaf name { type string; }
+        leaf network { type prefix; mandatory true; }
+        leaf default-router { type ip-literal; }
+      }
+      list server-profile {
+        key "name";
+        ordered-by user;
+        leaf name { type string; }
+        leaf lease { type string; }
+        leaf-list pool { type string; ordered-by user; }
+        leaf-list default-router { type ip-literal; ordered-by user; }
+        leaf-list dns-server { type ip-literal; ordered-by user; }
+      }
+    }
+    container dhcp-scopes {
+      presence "DHCPv4 server scopes on EOS or VyOS.";
+      leaf profile {
+        type enumeration { enum eos; enum vyos; }
+        mandatory true;
+      }
+      grouping pool-attributes {
+        leaf prefix { type prefix; }
+        leaf lease { type uint32; units seconds; }
+      }
+      grouping address-range {
+        leaf start { type ip-literal; }
+        leaf stop { type ip-literal; mandatory true; }
+      }
+      grouping name-servers {
+        leaf-list dns-server { type ip-literal; max-elements 2; ordered-by user; }
+      }
+      container global {
+        when "../profile = 'eos'";
+        uses name-servers;
+        leaf domain-name { type string { length "1..253"; } }
+        leaf lease { type uint32 { range "60..max"; } units seconds; }
+      }
+      list subnet {
+        when "../profile = 'eos'";
+        key "prefix";
+        uses pool-attributes;
+        must "not(lease) or (lease >= 60 and lease mod 60 = 0)";
+        uses name-servers;
+        leaf name { type identifier; }
+        leaf default-gateway { type ip-literal; }
+        list range {
+          key "start";
+          min-elements 1;
+          max-elements 1;
+          uses address-range;
+        }
+      }
+      list shared-network {
+        when "../profile = 'vyos'";
+        key "name";
+        leaf name { type identifier; }
+        leaf authoritative { type boolean; }
+        list subnet {
+          key "prefix";
+          min-elements 1;
+          uses pool-attributes;
+          leaf subnet-id { type uint32 { range "1..4294967294"; } }
+          leaf-list exclude { type ip-literal; }
+          list range {
+            key "start";
+            min-elements 1;
+            unique "id";
+            leaf id { type uint32 { range "0..2147483647"; } mandatory true; }
+            uses address-range;
+          }
+          list option {
+            key "position";
+            ordered-by user;
+            leaf position { type uint16 { range "1..max"; } }
+            leaf name {
+              type enumeration {
+                enum default-router; enum name-server; enum domain-name;
+                enum domain-search; enum ntp-server; enum server-identifier;
+              }
+              mandatory true;
+            }
+            leaf value { type string { length "1..253"; } mandatory true; }
+          }
+          list host {
+            key "name";
+            unique "address";
+            unique "mac";
+            leaf name { type identifier; }
+            leaf mac { type string { pattern '([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}'; } mandatory true; }
+            leaf address { type ip-literal; mandatory true; }
+          }
+        }
+      }
+    }
     container dhcp-relay {
       description "Profile-bound DHCP relay or UDP broadcast-helper configuration.";
       list relay {
@@ -2071,6 +2233,10 @@ module opennv-rosetta {
           leaf match-ipv6-prefix-list { type identifier; }
           leaf match-community { type identifier; }
           leaf match-as-path { type identifier; }
+          leaf nxos-match-rpki {
+            type enumeration { enum valid; enum invalid; enum not-found; }
+            description "NX-OS inbound BGP origin validation match. Never infer a state.";
+          }
           uses policy-actions;
         }
       }

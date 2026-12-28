@@ -139,6 +139,7 @@ iosxe_sdwan,typed,static-vrf-1,static-route-vrf,1
 iosxe_sdwan,typed,static-vrf-2,static-route-vrf,1
 iosxe_sdwan,typed,dhcp-relay-profile,dhcp-relay-vrf,1
 iosxe_sdwan,typed,dhcp-relay-profile,interface-vrf,1
+iosxe_sdwan,typed,dhcpserver-service-vpn,dhcp-server-vrf,1
 iosxe_sdwan,typed,pbr-binding-ipv4,pbr-route-map,1
 iosxe_sdwan,research,cedge-v4-add-community,route-map-prefix-list,1
 iosxe_sdwan,research,cedge-v4-local-preference,route-map-prefix-list,1
@@ -173,9 +174,12 @@ iosxe_sdwan,research,iosxe-sdwan-rip-v2-service-network,rip-vrf,2
 iosxe_sdwan,research,iosxe-sdwan-service-bgp-network,bgp-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-service-bgp-outbound-policy,bgp-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-service-bgp-redistribute-omp,bgp-vrf,1
+iosxe_sdwan,research,iosxe-sdwan-service-dhcp,dhcp-server-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-service-ethernet,interface-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-service-interface,interface-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-service-loopback,interface-vrf,1
+iosxe_sdwan,research,iosxe-sdwan-service-vpn-dhcp-24,dhcp-server-vrf,1
+iosxe_sdwan,research,iosxe-sdwan-standalone-service-vpn-25,dhcp-server-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-static-route-service-vrf,static-route-vrf,1
 iosxe_sdwan,hardware,iosxe-sdwan-l3-pbr,pbr-route-map,1
 nxos,typed,aclbind-ipv4-in,interface-acl,1
@@ -248,6 +252,9 @@ iosxr,research,iosxr-aaa-method-list-radius-fallback,aaa-radius-servers,1
 iosxr,research,iosxr-bgp-add-paths-ebgp,bgp-add-path-policy,1
 iosxr,research,iosxr-bgp-ipv4-ibgp-reflector-client-policy,bgp-route-policy,1
 iosxr,research,iosxr-bgp-session-group-template,bgp-template-source-interface,1
+iosxr,research,iosxr-dhcpv4-multi-daps-vrf-27,dhcp-server-vrf,1
+iosxr,research,iosxr-dhcpv4-multi-daps-vrf-27,dhcp-server-vrf,2
+iosxr,research,iosxr-dhcpv4-server-profile,dhcp-server-vrf,1
 iosxr,research,iosxr-evpn-bgp-control-plane,bgp-source-interface,1
 iosxr,research,iosxr-evpn-bridge-domain-evi-complete-ac,evpn-bridge-evi,1
 iosxr,research,iosxr-evpn-esi-single-active,evpn-segment-bundle,1
@@ -270,6 +277,7 @@ iosxr,research,iosxr-relay6-shared,dhcpv6-relay-interface,2
 iosxr,research,iosxr-relay6-single,dhcpv6-relay-interface,1
 iosxr,research,iosxr-rip-v2-interface,rip-interface,1
 iosxr,research,iosxr-route-policy,route-policy-prefix-set,1
+iosxr,research,iosxr-rpki-bind-source,rpki-source-interface,1
 iosxr,research,iosxr-sflow-sampler,sflow-exporter-source,1
 iosxr,research,iosxr-storm-control-broadcast,storm-attachment-circuit,1
 iosxr,research,iosxr-stp-bridge-domain-protection,xr-mstp-interface,1
