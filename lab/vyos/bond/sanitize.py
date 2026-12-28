@@ -51,6 +51,7 @@ def main() -> int:
     if not raw_path.is_file() or raw_path.stat().st_size == 0:
         print("No fresh private bond console transcript was produced.", file=sys.stderr)
         return 1
+    captured = datetime.fromtimestamp(raw_path.stat().st_mtime, timezone.utc)
     raw_path.chmod(0o600)
     source = re.sub(
         r"\x1b\[[0-?]*[ -/]*[@-~]", "", raw_path.read_text(encoding="utf-8", errors="replace")
@@ -80,6 +81,15 @@ def main() -> int:
         print("The readbacks are not complete and correctly ordered.", file=sys.stderr)
         return 1
 
+    session = source[initial_end:start]
+    position = 0
+    for command in [*expected_lines, "commit", "run show version", "exit"]:
+        echoes = list(re.finditer(r"(?m)^[^\n]*#[ \t]*" + re.escape(command) + r"[ \t]*$", session))
+        if len(echoes) != 1 or echoes[0].start() < position:
+            print("Missing, repeated or unordered bond configuration command.", file=sys.stderr)
+            return 1
+        position = echoes[0].end()
+
     boot_defaults: set[tuple[str, ...]] = set()
     present_members: set[str] = set()
     identities: set[str] = set()
@@ -93,29 +103,29 @@ def main() -> int:
                 return 1
             boot_defaults.add(item)
             continue
+        if item[:3] != ("set", "interfaces", "ethernet") or item[3:4] not in {("eth0",), ("eth1",)}:
+            continue
+        member = item[3]
+        if member in present_members:
+            print("A required guest Ethernet interface was duplicated.", file=sys.stderr)
+            return 1
         if (
             len(item) == 6
-            and item[:5]
-            in {
-                ("set", "interfaces", "ethernet", "eth0", "hw-id"),
-                ("set", "interfaces", "ethernet", "eth1", "hw-id"),
-            }
+            and item[4] == "hw-id"
             and re.fullmatch(r"(?i:[0-9a-f]{2}(?::[0-9a-f]{2}){5})", item[-1])
         ):
-            member = item[3]
-            if member in present_members or item[-1].lower() in identities:
+            if item[-1].lower() in identities:
                 print("A required guest Ethernet interface was ambiguous.", file=sys.stderr)
                 return 1
-            present_members.add(member)
             identities.add(item[-1].lower())
-            boot_defaults.add(item)
-        elif (
-            item
-            and item[:3] == ("set", "interfaces", "ethernet")
-            and item[3:4] in {("eth0",), ("eth1",)}
-        ):
+        elif len(item) != 4:
             print("A guest bond member has an unexpected initial setting.", file=sys.stderr)
             return 1
+        present_members.add(member)
+        boot_defaults.add(item)
+    if len(identities) == 1:
+        print("The guest Ethernet interfaces have inconsistent identity formats.", file=sys.stderr)
+        return 1
     if present_members != {"eth0", "eth1"}:
         print("Both fixed guest Ethernet interfaces were not present initially.", file=sys.stderr)
         return 1
@@ -125,7 +135,9 @@ def main() -> int:
     for line in source[final_show:end].splitlines():
         item = tokens(line)
         if item in allowed:
-            if item in observed or not line.isprintable():
+            plain = allowed[item]
+            quoted = plain.rsplit(" ", 1)[0] + " '" + item[-1] + "'"
+            if item in observed or line.strip() not in (plain, quoted):
                 print(
                     "The bond readback contains a duplicate or invalid candidate line.",
                     file=sys.stderr,
@@ -162,6 +174,8 @@ def main() -> int:
                 "guest_version": VERSION,
                 "phase": "bond",
                 "guest_interfaces": ["eth0", "eth1"],
+                "member_check": "name-and-hw-id" if identities else "name-only",
+                "readback_statement_count": len(observed),
                 "bond_mode": "active-backup",
                 "bond_member_count": 2,
                 "guest_network": "two QEMU virtio NICs on separate internal hubs without a host uplink",
@@ -173,7 +187,9 @@ def main() -> int:
                 "guest_resources": {"vcpus": 1, "memory_mib": 2048},
                 "container_limits": {"memory_gib": 3, "cpus": 1, "network": "none"},
                 "iso_sha256": ISO_SHA256,
-                "capture_time_utc": datetime.now(timezone.utc).isoformat(),
+                "capture_time_utc": captured.isoformat(),
+                "capture_clock": "host transcript last write",
+                "sanitized_utc": datetime.now(timezone.utc).isoformat(),
                 "raw_transcript_removed_after_sanitization": True,
             },
             indent=2,

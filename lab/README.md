@@ -64,6 +64,7 @@ Run a single command on an idle lab host. Wait for cleanup of `opennv-rosetta-la
 | `lab/eos/run.sh rip-peer` | [Isolated RIPv2 exchange](../fixtures/captures/eos/rip/) verified route selection, advertisement and withdrawal on the third trial. |
 | `lab/eos/run.sh campaign-wan` | [cEOS Ethernet and RIP](../fixtures/captures/eos/wan/) matched all four cases. |
 | `lab/sonic/run.sh campaign lab/sonic/campaign-wan-6.json` | [SONiC WAN handoffs](../fixtures/captures/sonic/campaigns/sonic-wan-6/) matched all six CONFIG_DB cases. |
+| `lab/vyos/run.sh bond` | [Two-port VyOS bond](vyos/bond/) matched all seven committed commands. No failover or recovery was attempted. |
 | `lab/vyos/run.sh wan` | [VyOS WAN and RIP](../fixtures/captures/vyos/wan/) matched 11 committed statements across Ethernet, VLAN 410, IPv4 RIP and RIPng. |
 | `lab/vyos/run.sh discovery` | [VyOS rolling](../fixtures/captures/vyos/discovery/) matched 11 Ethernet, LLDP, CDP and PIMv6 statements after commit. |
 | `lab/vyos/run.sh multicast` | [VyOS rolling](../fixtures/captures/vyos/multicast/) compared initial and final configuration around a commit for both address families and IPv4 RIP. The original timer failure is retained separately. |

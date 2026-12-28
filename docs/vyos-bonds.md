@@ -18,6 +18,12 @@ The pinned configuration tree is
 The CLI parser and renderer preserve only explicitly supplied settings, rather
 than materializing VyOS defaults.
 
+A [rolling image trial](../lab/vyos/bond/) confirmed an active-backup configuration
+with two named interfaces and an IPv4 /30. The ordinary commit also retained the
+history and recovery preferences. There was no timed commit or link failure.
+The [saved readback](../fixtures/captures/vyos/bond/running-readback.set) is
+checked against the original candidate on each regression run.
+
 This validates configuration shape only. A successful parse or native readback
 does not prove that the NICs support bonding, that the upstream LACP partner is
 matched, or that failover traffic behaves correctly. Review switch-side LACP,

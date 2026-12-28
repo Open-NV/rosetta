@@ -47,7 +47,11 @@ def raw_readback(
         "show configuration commands",
         *initial,
         "ROSETTA_BOND_INITIAL_END",
+        *[f"vyos@lab# {line}" for line in candidate_text().splitlines()],
+        "vyos@lab# commit",
+        "vyos@lab# run show version",
         f"Version: {version}",
+        "vyos@lab# exit",
         "ROSETTA_BOND_READBACK_START",
         "show configuration commands",
         *defaults,
@@ -192,3 +196,89 @@ def test_existing_candidate_or_unexpected_rows_cannot_certify_a_new_trial(tmp_pa
     scratch, capture = setup_scratch(tmp_path, raw=raw)
     assert sanitize(scratch, capture).returncode != 0
     assert not capture.exists()
+
+
+def test_bare_member_pair_is_accepted_if_unchanged(tmp_path):
+    raw = raw_readback(candidate_text().splitlines())
+    raw = raw.replace(f" hw-id {MAC0}", "").replace(f" hw-id {MAC1}", "")
+    scratch, capture = setup_scratch(tmp_path, raw=raw)
+    result = sanitize(scratch, capture)
+    assert result.returncode == 0, result.stderr
+    report = json.loads((capture / "provenance.json").read_text())
+    assert report["member_check"] == "name-only"
+    assert report["readback_statement_count"] == 7
+
+
+@pytest.mark.parametrize(
+    "mutation",
+    [
+        "mixed",
+        "missing",
+        "duplicate",
+        "extra-address",
+        "changed-format",
+        "no-commit",
+        "repeated-commit",
+        "pending-input",
+        "wrong-order",
+        "nonliteral",
+    ],
+)
+def test_bare_pair_does_not_relax_command_or_interface_checks(tmp_path, mutation):
+    raw = raw_readback(candidate_text().splitlines())
+    raw = raw.replace(f" hw-id {MAC0}", "")
+    if mutation != "mixed":
+        raw = raw.replace(f" hw-id {MAC1}", "")
+    one = "set interfaces ethernet eth1"
+    first = candidate_text().splitlines()[0]
+    if mutation == "missing":
+        raw = raw.replace(one, "", 1)
+    elif mutation == "duplicate":
+        raw = raw.replace(one, one + "\n" + one, 1)
+    elif mutation == "extra-address":
+        raw = raw.replace(one, one + " address 192.0.2.9/30")
+    elif mutation == "changed-format":
+        raw = raw.replace(one, one + f" hw-id {MAC1}")
+        raw = raw.replace(
+            "set interfaces ethernet eth0", f"set interfaces ethernet eth0 hw-id {MAC0}", 1
+        )
+    elif mutation == "no-commit":
+        raw = raw.replace("# commit", "# discard")
+    elif mutation == "repeated-commit":
+        raw = raw.replace("# commit", "# commit\nvyos@lab# commit")
+    elif mutation == "pending-input":
+        raw = raw.replace("# " + first, "#")
+    elif mutation == "wrong-order":
+        raw = raw.replace("# commit", "# exit").replace("# exit\nROSETTA", "# commit\nROSETTA")
+    elif mutation == "nonliteral":
+        raw = raw.replace("\n" + first, "\n" + first.replace("mode", "mo''de"))
+    scratch, capture = setup_scratch(tmp_path, raw=raw)
+    assert sanitize(scratch, capture).returncode != 0
+    assert not capture.exists()
+
+
+def test_recorded_bond_commit_matches_candidate_without_hardware_claims():
+    from opennv_rosetta import check_device
+
+    folder = REPO / "fixtures/captures/vyos/bond"
+    report = json.loads((folder / "provenance.json").read_text())
+    assert report["guest_version"] == "VyOS 2026.12.24-0014-rolling"
+    assert report["iso_sha256"] == (folder / "vyos-iso.sha256").read_text().split()[0]
+    assert report["member_check"] == "name-only"
+    assert report["guest_interfaces"] == ["eth0", "eth1"]
+    assert (
+        report["commit_readback_confirmed"] and report["raw_transcript_removed_after_sanitization"]
+    )
+    assert report["readback_statement_count"] == 7
+    assert not report["commit_confirm_experiment"]
+    assert not report["hardware_or_failover_behavior_asserted"]
+    assert not report["watchdog_or_reset_configured"]
+    assert report["container_limits"] == {"cpus": 1, "memory_gib": 3, "network": "none"}
+    assert (folder / "candidate.set").read_text() == candidate_text()
+    observed = (folder / "running-readback.set").read_text()
+    assert len(require_valid(observed).commands) == 7
+    model = parse("vyos", observed)
+    assert model == parse("vyos", candidate_text())
+    assert model == parse("vyos", translate("vyos", model))
+    report = check_device("vyos", candidate_text(), readback=observed)
+    assert report.comparison == "equivalent-model"

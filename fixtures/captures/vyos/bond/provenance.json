@@ -1,0 +1,32 @@
+{
+  "guest_version": "VyOS 2026.12.24-0014-rolling",
+  "phase": "bond",
+  "guest_interfaces": [
+    "eth0",
+    "eth1"
+  ],
+  "member_check": "name-only",
+  "readback_statement_count": 7,
+  "bond_mode": "active-backup",
+  "bond_member_count": 2,
+  "guest_network": "two QEMU virtio NICs on separate internal hubs without a host uplink",
+  "readback_command": "show configuration commands",
+  "commit_readback_confirmed": true,
+  "commit_confirm_experiment": false,
+  "watchdog_or_reset_configured": false,
+  "hardware_or_failover_behavior_asserted": false,
+  "guest_resources": {
+    "vcpus": 1,
+    "memory_mib": 2048
+  },
+  "container_limits": {
+    "memory_gib": 3,
+    "cpus": 1,
+    "network": "none"
+  },
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "capture_time_utc": "2026-12-28T00:43:20.171561+00:00",
+  "capture_clock": "host transcript last write",
+  "sanitized_utc": "2026-12-28T00:45:57.665125+00:00",
+  "raw_transcript_removed_after_sanitization": true
+}

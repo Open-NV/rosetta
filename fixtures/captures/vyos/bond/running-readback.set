@@ -1,0 +1,7 @@
+set interfaces bonding bond0 mode 'active-backup'
+set interfaces bonding bond0 member interface 'eth0'
+set interfaces bonding bond0 member interface 'eth1'
+set interfaces bonding bond0 address '192.0.2.10/30'
+set interfaces bonding bond0 description 'OpenNV isolated active-backup bond'
+set system config-management commit-revisions '25'
+set system config-management commit-confirm action 'reload'
