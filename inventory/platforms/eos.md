@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 208 feature families, **152** have primary examples, **101** have strict offline cases and **62** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **152** have primary examples, **103** have strict offline cases and **62** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -37,7 +37,7 @@ Example links open the first case in each group. Vector includes independent exp
 | RADIUS | V | — | [Path](../schema/search.md#match-eos-radius) | [Strict 1](../../fixtures/research/eos.json#L654) | Servers, groups, ports, retransmit, source, VRF and failover |
 | TACACS+ | V | — | [Path](../schema/search.md#match-eos-tacacs) | [Strict 1](../../fixtures/research/eos.json#L661) | Legacy hosts, named groups, deadtime and command authorization |
 | SSH | V | — | [Path](../schema/search.md#match-eos-ssh) | [Inspect 2](../../fixtures/research/eos.json#L668) | Version, source filtering, idle timeout, host key references and algorithms |
-| TLS and trust | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L1053) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
+| TLS and trust | P | — | — | [Strict 1](../../fixtures/research/eos.json#L1053) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L1179) | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | — | — | [Plan 2](../../fixtures/hardware/eos.json#L111) | Standby supervisor, SSO, NSF and switchover on redundant hardware |
 | Boot and upgrade | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L1193) | Image variables, install/boot modes, rollback, ISSU, warm restart |
@@ -64,7 +64,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SNMP | V | — | — | [Vector 2](../../fixtures/typed/eos.json#L1258) · [Strict 1](../../fixtures/research/eos.json#L353) | v2c/v3, views, groups, contexts, trap targets, informs and source |
 | NetFlow and IPFIX | P | — | — | [Strict 2](../../fixtures/research/eos.json#L1151) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | P | [local-readback 525](#source-525) | [Path](../schema/search.md#match-eos-sflow) | [Vector 3](../../fixtures/typed/eos.json#L3823) · [Strict 1](../../fixtures/research/eos.json#L192) | Collectors, polling, agent ID, ingress/egress and sample rates |
-| SPAN and ERSPAN | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L696) | Local, remote, tunnel session ID, filtering, truncation and replication |
+| SPAN and ERSPAN | P | — | — | [Strict 3](../../fixtures/research/eos.json#L696) | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | P | — | — | [Plan 1](../../fixtures/hardware/eos.json#L174) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | P | [local-rejection 512](#source-512) · [local-mismatch 521](#source-521) · [local-readback 522](#source-522) | — | [Strict 2](../../fixtures/research/eos.json#L710) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L1123) | Counter width, refresh, clear, link transitions, rates and storms |

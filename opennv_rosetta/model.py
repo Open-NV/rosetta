@@ -583,6 +583,11 @@ KEYS = {
     "line": ("name",),
     "remote-console-port": ("name",),
     "session": ("name",),
+    "mirror-session": ("id",),
+    "mirror-source": ("sequence",),
+    "port-mirror": ("interface", "direction"),
+    "trustpoint": ("name",),
+    "remote-syslog": ("address",),
     "cpu-mirror-session": ("name",),
     "source": ("interface",),
     "mc-member": ("interface",),
@@ -739,6 +744,10 @@ def merge(candidate, running):
     """Return a validated full candidate. Keyed lists merge, leaf lists replace atomically."""
 
     def overlay(old, new, member=None):
+        # Validated profile-bound subtrees are atomic. In particular, their
+        # local list keys need not match similarly named lists elsewhere.
+        if member in FEATURES and old == new:
+            return old
         if member in {"redistribute-omp", "stub"} and isinstance(new, dict):
             return new
         if (

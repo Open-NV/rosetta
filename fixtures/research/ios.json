@@ -1531,5 +1531,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-cr-book_chapter_01000.html",
     "assumption": "The vrf DHCP pool command is documented from IOS 12.2(8)T for association with a named VRF. This CLI shape is a scoped candidate, not proof that all classic IOS platforms implement ordinary dynamic host-address allocation from a VRF pool. Verify the target image's server behavior, VRF interface, and pool selection before use.",
     "native": "ip dhcp pool LAB-RED\n vrf RED\n network 192.0.2.0 255.255.255.0\n default-router 192.0.2.1\n"
+  },
+  {
+    "id": "ios-span-vlan-rx",
+    "feature": "span-and-erspan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/command/reference/cf_book/cf_m1.html",
+    "assumption": "IOS SPAN VLAN-source form documented by Cisco command reference. The example has one VLAN source and one physical destination. Verify session and VLAN feature support on the target switch release.",
+    "native": "monitor session 20 source vlan 120 rx\nmonitor session 20 destination interface GigabitEthernet1/0/24"
   }
 ]

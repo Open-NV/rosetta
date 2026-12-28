@@ -232,7 +232,31 @@
     "native_sha256": "0da152e664246e6b85faec5e735a4399074bc51f115ca1a3c8425145374fd003",
     "statements": 2,
     "syntax_sha256": "ce0e3294b8eaf17c028868f17444d0c90c51cf3dee8ecae379d39734f89cfc7d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "mirroring": {
+          "mirror-session": [
+            {
+              "destination": {
+                "interface": "GigabitEthernet1/0/2",
+                "kind": "interface"
+              },
+              "id": 2,
+              "kind": "local",
+              "mirror-source": [
+                {
+                  "direction": "both",
+                  "interface": "GigabitEthernet1/0/1",
+                  "kind": "interface",
+                  "sequence": 1
+                }
+              ]
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
   },
   "ios-lab-iosv-otv-unsupported-command": {
     "native_sha256": "7a912ec06786d42ba7e04663f5faa4606f547d8d63e3aab84e4fccbb03608745",

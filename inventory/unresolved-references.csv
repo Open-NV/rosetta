@@ -49,8 +49,12 @@ ios,research,ios-partner-ospf-static,ospfv2-process-route-map,1
 ios,research,ios-relay6-link-local,dhcpv6-outgoing-interface,1
 ios,research,ios-rip-conditional-default,rip-default-route-map,1
 ios,research,ios-rip-partner-key-reference,rip-external-key-chain,1
+ios,research,ios-span-vlan-rx,mirror-destination-interface,1
+ios,research,ios-span-vlan-rx,mirror-source-vlan,1
 ios,research,ios-v4-local-preference,route-map-prefix-list,1
 ios,research,ios-v6-add-community,route-map-prefix-list,1
+ios,hardware,ios-lab-hardware-span-session,mirror-destination-interface,1
+ios,hardware,ios-lab-hardware-span-session,mirror-source-interface,1
 iosxe,typed,aclbind-ipv4-in,interface-acl,1
 iosxe,typed,aclbind-ipv4-out,interface-acl,1
 iosxe,typed,aclbind-ipv6-in,interface-acl,1
@@ -96,6 +100,7 @@ iosxe,research,iosxe-bgp-peer-policy-template,bgp-template-route-map,1
 iosxe,research,iosxe-bgp-vrf,bgp-vrf,1
 iosxe,research,iosxe-bgp-vrf-prefix-limit-restart,bgp-vrf,1
 iosxe,research,iosxe-dhcp-vrf-pool-exclusion,dhcp-server-vrf,1
+iosxe,research,iosxe-erspan-source,mirror-source-interface,1
 iosxe,research,iosxe-evpn-distributed-anycast-gateway,interface-vrf,1
 iosxe,research,iosxe-evpn-mpls,evpn-peer,1
 iosxe,research,iosxe-explicit-deny-sequence,route-map-prefix-list,1
@@ -125,6 +130,10 @@ iosxe,research,iosxe-relay6-link-local,dhcpv6-outgoing-interface,1
 iosxe,research,iosxe-rip-conditional-default,rip-default-route-map,1
 iosxe,research,iosxe-rip-partner-key-reference,rip-external-key-chain,1
 iosxe,research,iosxe-route-map-local-pref,route-map-prefix-list,1
+iosxe,research,iosxe-span-local,mirror-destination-interface,1
+iosxe,research,iosxe-span-local,mirror-source-interface,1
+iosxe,research,iosxe-span-two-ingress-sources,mirror-destination-interface,1
+iosxe,research,iosxe-span-two-ingress-sources,mirror-source-interface,1
 iosxe,research,iosxe-v4-local-preference,route-map-prefix-list,1
 iosxe,research,iosxe-v6-add-community,route-map-prefix-list,1
 iosxe,research,iosxe-vrf-interface,interface-vrf,1
@@ -228,7 +237,9 @@ nxos,typed,pbr-binding-ipv6,pbr-route-map,1
 nxos,typed,pbr-ipv6-direct,pbr-acl,1
 nxos,research,nxos-bgp-policy-attachment,bgp-route-map,1
 nxos,research,nxos-bgp-template,bgp-template-source-interface,1
+nxos,research,nxos-capture-cpu-physical-rx,mirror-source-interface,1
 nxos,research,nxos-dhcp-snooping-alternate,snooping-vlan,1
+nxos,research,nxos-erspan-source-session,mirror-source-interface,1
 nxos,research,nxos-evpn-anycast-gateway-feature-complete,interface-vrf,1
 nxos,research,nxos-explicit-deny-sequence,route-map-prefix-list,1
 nxos,research,nxos-igmp-snooping-vlan,snooping-vlan,1
@@ -256,6 +267,12 @@ nxos,research,nxos-relay6-vrf,dhcpv6-server-vrf,1
 nxos,research,nxos-rip-redistribution-filter,rip-nxos-feature,1
 nxos,research,nxos-rip-redistribution-filter,rip-route-map,1
 nxos,research,nxos-sflow-collector-interface,sflow-data-source,1
+nxos,research,nxos-span-local-rx,mirror-destination-interface,1
+nxos,research,nxos-span-local-rx,mirror-source-interface,1
+nxos,research,nxos-span-multiple-sources-shut,mirror-destination-interface,1
+nxos,research,nxos-span-multiple-sources-shut,mirror-source-interface,1
+nxos,research,nxos-span-vlan-source,mirror-destination-interface,1
+nxos,research,nxos-span-vlan-source,mirror-source-vlan,1
 nxos,research,nxos-v4-local-preference,route-map-prefix-list,1
 nxos,research,nxos-v6-add-community,route-map-prefix-list,1
 nxos,research,nxos-vxlan-nve,nve-bgp-evpn,1
@@ -365,6 +382,11 @@ eos,research,eos-explicit-deny-sequence,route-map-prefix-list,1
 eos,research,eos-gre-tunnel,gre-source-interface,1
 eos,research,eos-igmp-snooping,snooping-vlan,1
 eos,research,eos-isis-redistribute-static,isis-process-route-map,1
+eos,research,eos-span-filtered-local-mirror,mirror-destination-interface,1
+eos,research,eos-span-filtered-local-mirror,mirror-source-interface,1
+eos,research,eos-span-gre-egress,mirror-source-interface,1
+eos,research,eos-span-port-channel-source,mirror-destination-interface,1
+eos,research,eos-span-port-channel-source,mirror-source-interface,1
 eos,research,eos-system-domain-resolver,resolver-vrf,1
 eos,research,eos-system-domain-resolver,resolver-vrf,2
 eos,research,eos-tracking-object-line-protocol,eos-track-interface,1
@@ -374,6 +396,7 @@ eos,research,eos-vrrp-tracked-object-decrement,eos-gateway-track,1
 eos,research,eos-vxlan-dci,vxlan-source-interface,1
 eos,research,eos-vxlan-dci,vxlan-vlan,1
 eos,research,eos-vxlan-vtep,vxlan-vlan,1
+eos,hardware,eos-mirror-to-cpu,mirror-source-interface,1
 sonic,typed,macsec-binding,interface-macsec-policy,1
 sonic,typed,vrf,interface-vrf,1
 sonic,typed,dhcp-relay-profile,dhcp-relay-interface,1
@@ -486,6 +509,10 @@ vyos,research,vyos-partner-ospf-connected,ospfv2-process-route-map,1
 vyos,research,vyos-partner-ospf-static,ospfv2-process-route-map,1
 vyos,research,vyos-phase3-access-port-native-vlan,bridge-member-interface,1
 vyos,research,vyos-phase3-access-port-tagged-vif,bridge-member-interface,1
+vyos,research,vyos-phase3-span-egress-mirror,mirror-destination-interface,1
+vyos,research,vyos-phase3-span-egress-mirror,mirror-source-interface,1
+vyos,research,vyos-phase3-span-ingress-mirror,mirror-destination-interface,1
+vyos,research,vyos-phase3-span-ingress-mirror,mirror-source-interface,1
 vyos,research,vyos-phase3-vlan-aware-bridge-qinq,bridge-member-interface,1
 vyos,research,vyos-phase3-vlan-aware-bridge-trunk,bridge-member-interface,1
 vyos,research,vyos-pim-igmp-query-settings,multicast-interface,1
@@ -506,6 +533,7 @@ vyos,research,vyos-sflow-dual-stack-export,sflow-interface,1
 vyos,research,vyos-sflow-ingress-egress-drop-monitor,sflow-agent-interface,1
 vyos,research,vyos-sflow-ingress-egress-drop-monitor,sflow-interface,1
 vyos,research,vyos-source-nat,nat-interface,1
+vyos,research,vyos-tls-syslog-name-validation,syslog-external-ca-certificate,1
 vyos,research,vyos-v4-local-preference,route-map-prefix-list,1
 vyos,research,vyos-v6-add-community,route-map-prefix-list,1
 vyos,research,vyos-vxlan-multicast-group,vxlan-source-interface,1

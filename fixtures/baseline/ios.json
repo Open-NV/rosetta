@@ -4233,7 +4233,19 @@
     "native_sha256": "956b2af95495cf3fbe8fc30a7e717ec71b88c79aa0f6604dae7ed90d84660dfe",
     "statements": 2,
     "syntax_sha256": "53a95b1ddcedb8db65a6855f5256d74147026dc84c43b5fc2c275369a3fc40d3",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "trust-profiles": {
+          "profile": "ios",
+          "trustpoint": [
+            {
+              "enrollment": "terminal",
+              "name": "LAB-CA"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-port-aggregation": {
     "native_sha256": "4f15a160f6011e650b1de4681cf78e74fcbedf9b71f42d2be9ce24fc59a34e18",
@@ -5106,6 +5118,36 @@
     "statements": 1,
     "syntax_sha256": "ed53473a0e64bc9b84ecb316252492fcad123591ba189bac20e31a7a577f5edd",
     "typed": null
+  },
+  "ios-span-vlan-rx": {
+    "native_sha256": "a303cec4afb995891c69f825ab9cb4c9b4fedfb0bfeda9587bb7541f780d431a",
+    "statements": 2,
+    "syntax_sha256": "2f2c3f5e51d1504ff0c9d13f7b6754f9291af7d17e1b6197eefaa46322c9a881",
+    "typed": {
+      "opennv-rosetta:device": {
+        "mirroring": {
+          "mirror-session": [
+            {
+              "destination": {
+                "interface": "GigabitEthernet1/0/24",
+                "kind": "interface"
+              },
+              "id": 20,
+              "kind": "local",
+              "mirror-source": [
+                {
+                  "direction": "rx",
+                  "kind": "vlan",
+                  "sequence": 1,
+                  "vlan": 120
+                }
+              ]
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
   },
   "ios-ssm": {
     "native_sha256": "6949bc20d344397107727ebbf1fee97db7e647cb4ef0881ad57164cbcfd1168a",

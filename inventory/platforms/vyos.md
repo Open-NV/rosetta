@@ -4,7 +4,7 @@
 
 Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
 
-Of 208 feature families, **141** have primary examples, **92** have strict offline cases and **53** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **141** have primary examples, **94** have strict offline cases and **53** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -38,7 +38,7 @@ Example links open the first case in each group. Vector includes independent exp
 | RADIUS | V | — | [Path](../schema/search.md#match-vyos-radius) | [Strict 1](../../fixtures/research/vyos.json#L1032) | Servers, groups, ports, retransmit, source, VRF and failover |
 | TACACS+ | P | — | [Path](../schema/search.md#match-vyos-tacacs) | [Strict 1](../../fixtures/research/vyos.json#L1200) | Legacy hosts, named groups, deadtime and command authorization |
 | SSH | V | [local-readback 208](#source-208) | [Path](../schema/search.md#match-vyos-ssh) | [Vector 1](../../fixtures/typed/vyos.json#L1100) · [Strict 1](../../fixtures/research/vyos.json#L353) · [Inspect 2](../../fixtures/research/vyos.json#L626) | Version, source filtering, idle timeout, host key references and algorithms |
-| TLS and trust | P | — | — | [Inspect 1](../../fixtures/research/vyos.json#L1207) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
+| TLS and trust | P | — | — | [Strict 1](../../fixtures/research/vyos.json#L1207) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | P | — | [Path](../schema/search.md#match-vyos-file-services) | [Inspect 1](../../fixtures/research/vyos.json#L654) | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | - | — | — | — | Standby supervisor, SSO, NSF and switchover on redundant hardware |
 | Boot and upgrade | P | — | — | [Inspect 1](../../fixtures/research/vyos.json#L1319) | Image variables, install/boot modes, rollback, ISSU, warm restart |
@@ -65,7 +65,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SNMP | V | — | [Path](../schema/search.md#match-vyos-snmp) | [Vector 2](../../fixtures/typed/vyos.json#L1059) · [Strict 1](../../fixtures/research/vyos.json#L360) · [Inspect 1](../../fixtures/research/vyos.json#L171) | v2c/v3, views, groups, contexts, trap targets, informs and source |
 | NetFlow and IPFIX | V | — | [Path](../schema/search.md#match-vyos-netflow-and-ipfix) | [Strict 2](../../fixtures/research/vyos.json#L647) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | V | [local-readback 529](#source-529) | [Path](../schema/search.md#match-vyos-sflow) | [Strict 2](../../fixtures/research/vyos.json#L1151) | Collectors, polling, agent ID, ingress/egress and sample rates |
-| SPAN and ERSPAN | P | — | [Path](../schema/search.md#match-vyos-span-and-erspan) | [Inspect 2](../../fixtures/research/vyos.json#L1039) | Local, remote, tunnel session ID, filtering, truncation and replication |
+| SPAN and ERSPAN | P | — | [Path](../schema/search.md#match-vyos-span-and-erspan) | [Strict 2](../../fixtures/research/vyos.json#L1039) | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | V | — | — | — | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | P | — | [Path](../schema/search.md#match-vyos-active-probes) | [Strict 1](../../fixtures/research/vyos.json#L976) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | — | — | [Inspect 1](../../fixtures/research/vyos.json#L1109) | Counter width, refresh, clear, link transitions, rates and storms |

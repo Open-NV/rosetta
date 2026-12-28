@@ -1769,5 +1769,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1718/b-1718-programmability-cg/Provisioning.html",
     "assumption": "Cisco IOS XE 17.18 documentation shows the VRF-qualified global excluded-address command and a pool using the same named VRF. The excluded interval is within the pool subnet. Configure an interface in Mgmt-vrf with a matching subnet and ensure the excluded addresses cover any statically assigned gateway or reserved hosts.",
     "native": "ip dhcp excluded-address vrf Mgmt-vrf 198.51.100.1 198.51.100.20\nip dhcp pool LAB-MGMT\n vrf Mgmt-vrf\n network 198.51.100.0 255.255.255.0\n default-router 198.51.100.1\n"
+  },
+  {
+    "id": "iosxe-trustpoint-url-subject-crl",
+    "feature": "tls-and-trust",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services.pdf#page=116",
+    "assumption": "IOS XE 17.x trustpoint declaration using an inert reserved .invalid URL and a synthetic subject. CRL checking is selected but no CA, certificate, key, or reachability is supplied. Confirm enrollment method and feature support on the target platform.",
+    "native": "crypto pki trustpoint LAB-CA\n enrollment url http://pki.example.invalid/scep\n subject-name CN=router-lab.example.invalid\n revocation-check crl\n"
+  },
+  {
+    "id": "iosxe-span-two-ingress-sources",
+    "feature": "span-and-erspan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/mgmt/management-configuration-guide/span.html",
+    "assumption": "Catalyst 9000 local SPAN variant with two interface sources in one session and one destination. The projection preserves source order. Verify port eligibility and session limits on the exact model and release.",
+    "native": "monitor session 21 source interface GigabitEthernet1/0/1 rx\nmonitor session 21 source interface GigabitEthernet1/0/2 rx\nmonitor session 21 destination interface GigabitEthernet1/0/24"
   }
 ]

@@ -1,6 +1,6 @@
 # Offline MACsec pair comparison
 
-Run the command on two sanitized endpoint fragments. Use `iosxe` for autonomous XE, `nxos` for Nexus, `iosxr` for XR and `eos` for Arista EOS.
+Run the command on two sanitized endpoint fragments. Use `iosxe` for autonomous XE, `nxos` for Nexus, `iosxr` for XR, `eos` for Arista EOS and `vyos` for a logical MKA interface on an Ethernet parent.
 
 ```sh
 rosetta check-macsec-pair iosxe left.cfg nxos right.cfg
@@ -48,3 +48,15 @@ ports support MACsec, that the peer uses matching CAK/CKN material, that MKA
 forms, or that protected traffic forwards. Secret material is intentionally
 not accepted or compared. Hardware, license, authentication, key provisioning,
 peer negotiation, and forwarding remain separate deployment checks.
+
+
+## VyOS encrypted Ethernet link
+
+```sh
+rosetta check-macsec-pair vyos fixtures/devices/macsec/vyos-a.set \
+  vyos fixtures/devices/macsec/vyos-b.set
+```
+
+The [first](../fixtures/devices/macsec/vyos-a.set) and [second](../fixtures/devices/macsec/vyos-b.set) endpoints are synthetic, key-free fragments. The [VyOS MACsec reference](https://docs.vyos.io/en/rolling/configuration/interfaces/macsec.html) distinguishes authentication from explicit encryption. A VyOS endpoint for this check needs `security encrypt`, a declared Ethernet source interface, one logical MACsec interface, an explicit cipher and an MKA priority. The checker rejects disabled logical or physical interfaces and static peers. A static association has no MKA priority election.
+
+A passing result compares the declared settings only. The examples deliberately leave MKA provisioning outside source control. Verify traffic actually uses the protected logical device, the negotiated parameters match deployment policy, and cleartext is suppressed during failure. The [separate software exchange](../lab/vyos/macsec/) used a Linux peer in the same guest. It does not validate this pair against two independent systems or Cisco hardware.

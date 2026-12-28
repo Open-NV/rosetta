@@ -40,10 +40,13 @@ def main() -> int:
         "fabric",
         "dhcp-rpki",
         "dhcp-lease",
+        "rip",
     } or len(sys.argv) not in {5, 6}:
         raise SystemExit("Unsupported VyOS lab phase")
     guest_probe = (
-        phase if phase in {"macsec", "nat44", "gre", "vxlan", "failover", "dhcp-lease"} else None
+        phase
+        if phase in {"macsec", "nat44", "gre", "vxlan", "failover", "dhcp-lease", "rip"}
+        else None
     )
     extra = phase == "extra"
     config_phase = (
@@ -105,7 +108,16 @@ def main() -> int:
             scratch_file = scratch_dir / f"{phase}.set"
             shutil.copyfile(candidate, scratch_file)
             scratch_file.chmod(0o600)
-        if guest_probe:
+        if guest_probe == "rip":
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(Path(__file__).parent / "rip/bundle.py"),
+                    str(scratch_dir / "probe.py"),
+                ],
+                check=True,
+            )
+        elif guest_probe:
             probe = Path(__file__).parent / guest_probe / "probe.py"
             shutil.copyfile(probe, scratch_dir / "probe.py")
         if config_phase:

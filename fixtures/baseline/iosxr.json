@@ -1733,11 +1733,107 @@
       }
     }
   },
+  "iosxr-erspan-gre-ipv6-bundle": {
+    "native_sha256": "7d9b997c00d89e59428e0ede531465ee09a2895986720d659863883d0b5b4577",
+    "statements": 10,
+    "syntax_sha256": "4309a50af0376d1c37c9d05e460c1624cc430a7ef2c6ae1cda364d0cbb5ef211",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ip-tunnel": {
+                  "destination": "2001:db8:2::1",
+                  "mode": "gre-ipv6",
+                  "profile": "iosxr",
+                  "source-address": "2001:db8:1::1"
+                },
+                "name": "tunnel-ip101"
+              },
+              "name": "tunnel-ip101"
+            },
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/14"
+              },
+              "name": "HundredGigE0/0/0/14"
+            },
+            {
+              "config": {
+                "name": "Bundle-Ether1"
+              },
+              "name": "Bundle-Ether1"
+            }
+          ]
+        },
+        "xr-mirroring": {
+          "profile": "iosxr",
+          "session": [
+            {
+              "destination": "tunnel-ip101",
+              "name": "LAB-ERSPAN",
+              "source": [
+                {
+                  "interface": "HundredGigE0/0/0/14",
+                  "receive-only": true
+                },
+                {
+                  "interface": "Bundle-Ether1",
+                  "receive-only": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-erspan-gre-tunnel": {
     "native_sha256": "755b4767387ee5aa1fcff395ace98e85ac11aedcfd2ae64bd955635fa6dd2d58",
     "statements": 8,
     "syntax_sha256": "21e93ded46f1624ea3fcb3d44e2236a1e2556774c6a2eca59c25b608a7661241",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ip-tunnel": {
+                  "destination": "192.0.2.2",
+                  "mode": "gre-ipv4",
+                  "profile": "iosxr",
+                  "source-address": "192.0.2.1"
+                },
+                "name": "tunnel-ip101"
+              },
+              "name": "tunnel-ip101"
+            },
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/14"
+              },
+              "name": "HundredGigE0/0/0/14"
+            }
+          ]
+        },
+        "xr-mirroring": {
+          "profile": "iosxr",
+          "session": [
+            {
+              "destination": "tunnel-ip101",
+              "name": "LAB-ERSPAN",
+              "source": [
+                {
+                  "interface": "HundredGigE0/0/0/14",
+                  "receive-only": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-ethernet-services-ingress": {
     "native_sha256": "424a9b33129cfec75e83c0d3878a3bcd818839657cd8ed522dcb2bc664ac91f1",
@@ -4693,7 +4789,21 @@
     "native_sha256": "c735d3297596cc2090dc49476c34fadb47257ffcd0c197387a30cd65cf62535d",
     "statements": 3,
     "syntax_sha256": "b5a6579c9e2d7d6234cdbcb212ac8e0c5bf6c3cda9955cee3ff219fa4335359f",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "trust-profiles": {
+          "profile": "iosxr",
+          "trustpoint": [
+            {
+              "enrollment": "url",
+              "name": "LAB-CA",
+              "subject-name": "CN=router-lab.example.invalid",
+              "url": "http://pki.example.invalid/scep"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-trunk-vlan-bridge-efp": {
     "native_sha256": "4b54bcb90eeaf2d1287e65de91b8bff450debc7f940446da1b671e66dd05df17",

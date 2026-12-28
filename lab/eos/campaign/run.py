@@ -342,6 +342,7 @@ MODES = {
     "rip": r"\(config-router-rip\)#",
     "management-console": r"\(config-mgmt-console\)#",
     "management-ssh": r"\(config-mgmt-ssh\)#",
+    "mgmt-api": r"\(config-mgmt-api-http-cmds\)#",
     "multicast": r"\(config-router-multicast\)#",
     "multicast-v4": r"\(config-router-multicast-ipv4\)#",
     "pim": r"\(config-router-pim-sparse\)#",
@@ -506,6 +507,8 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = SWITCH_CASE_SET_PATH.with_name("fabric-v1.json")
     elif case_set_id == "eos-access-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("access-v1.json")
+    elif case_set_id == "eos-mirror-security-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("mirror-security-v1.json")
     else:
         raise ValueError("unknown fixed EOS campaign case set")
     try:
@@ -566,7 +569,7 @@ def _parent_header(line: str) -> bool:
         re.match(
             r"^(?:interface\s+|vlan\s+\d+\b|vrf\s+instance\s+|route-map\s+|"
             r"ip access-list\s+|ipv6 access-list\s+|ipv6 prefix-list\s+|router ospf\s+|"
-            r"router isis\s+|ip nat profile\s+|mpls ldp(?:\s|$))",
+            r"router isis\s+|management api http-commands\s+|ip nat profile\s+|mpls ldp(?:\s|$))",
             line,
             re.IGNORECASE,
         )

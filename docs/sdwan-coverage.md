@@ -39,3 +39,12 @@ session, sensor counters, detachment and restored state.
 The guide does not give the generated session commands. The inventory leaves
 the native sample open. Generic SPAN, ERSPAN and arbitrary autonomous XE
 monitor commands still need their own managed-mode references.
+
+
+## Controller-mode onboarding
+
+The inventory groups onboarding under zero-touch provisioning. The controller-managed workflow uses PnP or a Manager bootstrap. Cisco's [17.2.1r and later installation guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/install-upgrade-17-2-later.html) explicitly excludes classic AutoInstall and ZTP in controller mode. DHCP discovery of those workflows can switch the device to autonomous mode. Keep an isolated controller lab for enrollment and verify the operating mode before applying policy.
+
+## Packet capture
+
+Cisco lists [embedded packet capture commands](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html) as privileged EXEC operations. The [read-only example](../fixtures/operations/iosxe_sdwan.json) checks existing state. A capture definition is operational and should stay out of Manager template rendering. Interface and direction, match criteria, authorized scope, bounded retention and removal all need separate verification. The existence of a capture command does not establish persistent SPAN support on a given router.

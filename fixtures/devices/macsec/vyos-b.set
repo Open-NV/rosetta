@@ -1,0 +1,6 @@
+set interfaces ethernet eth2 description 'Partner Ethernet handoff'
+set interfaces macsec macsec7 source-interface eth2
+set interfaces macsec macsec7 security cipher gcm-aes-256
+set interfaces macsec macsec7 security encrypt
+set interfaces macsec macsec7 security mka priority 96
+set interfaces macsec macsec7 security replay-window 64

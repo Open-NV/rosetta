@@ -43,7 +43,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Boot and upgrade | C | [documented 558](#source-558) | [Path](../schema/search.md#match-iosxe_sdwan-boot-and-upgrade) | — | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | C | [documented 132](#source-132) | [Path](../schema/search.md#match-iosxe_sdwan-configuration-transactions) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L363) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | C | [documented 128](#source-128) | — | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L345) | Applet, scheduler, event trigger, on-box script and restricted runtime |
-| Zero-touch provisioning | C | [documented 559](#source-559) | — | — | DHCP options, identity, bootstrap, template assignment, image drift |
+| Zero-touch provisioning | C | [documented 559](#source-559) · [caveat 584](#source-584) | — | — | DHCP options, identity, bootstrap, template assignment, image drift |
 | Licensing | C | [documented 196](#source-196) | [Path](../schema/search.md#match-iosxe_sdwan-licensing) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L766) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L354) | Entitlements, evaluation tags, feature gates and offline registration |
 
 ## API
@@ -1057,3 +1057,9 @@ Generic bootstrap is a Manager-generated artifact. Enrollment, device identity a
 **caveat** · [Catalyst SD-WAN multicast overlay](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide/multicast-overlay/multicast-overlay-routing-for-sd-wan.html)
 
 IGMP routing on a service VPN does not establish Ethernet snooping. Check the exact integrated switch, VLAN, release and configuration template.
+
+### Source 584
+
+**caveat** · [Controller-mode onboarding 17.2.1r and later](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/install-upgrade-17-2-later.html)
+
+Use PnP or bootstrap on managed edges. Classic AutoInstall and DHCP-based ZTP are excluded here and can trigger a switch to autonomous mode.

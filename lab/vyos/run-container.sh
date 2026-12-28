@@ -15,7 +15,7 @@ if [ "${1:-basic}" = extra ]; then
     exec timeout --signal=TERM --kill-after=20s 22m expect -f /lab/run-vyos-extra.exp "$iso" /scratch
 fi
 case "${1:-basic}" in
-    vxlan|macsec|nat44|gre|failover|dhcp-lease)
+    rip|vxlan|macsec|nat44|gre|failover|dhcp-lease)
         probe=/scratch/probe.py
         # Supply only the probe to the guest. Pad the raw read-only disk to a block boundary.
         n=$(stat -c %s "$probe")

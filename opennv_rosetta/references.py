@@ -363,6 +363,39 @@ def check_references(
                 ref("aaa-" + section + "-vrf", index, row["vrf"] in vrfs)
 
     vlans = {r["vlan-id"] for r in device.get("vlans", {}).get("vlan", [])}
+    for index, session in enumerate(device.get("eos-chassis", {}).get("cpu-mirror-session", []), 1):
+        for src in session["source"]:
+            ref("mirror-source-interface", index, src["interface"].casefold() in cli_interfaces)
+    if xr_mirrors := device.get("xr-mirroring"):
+        tunnels = {
+            r["name"]
+            for r in interfaces
+            if r["config"].get("ip-tunnel", {}).get("mode") in {"gre-ipv4", "gre-ipv6"}
+        }
+        for index, session in enumerate(xr_mirrors["session"], 1):
+            ref("mirror-destination-gre-tunnel", index, session["destination"] in tunnels)
+            for src in session["source"]:
+                ref("mirror-source-interface", index, src["interface"] in interface_names)
+    for index, binding in enumerate(device.get("mirroring", {}).get("port-mirror", []), 1):
+        ref("mirror-source-interface", index, binding["interface"] in interface_names)
+        ref("mirror-destination-interface", index, binding["destination"] in interface_names)
+    for index, session in enumerate(device.get("mirroring", {}).get("mirror-session", []), 1):
+        for src in session["mirror-source"]:
+            if "vlan" in src:
+                ref("mirror-source-vlan", index, src["vlan"] in vlans)
+            if "interface" in src:
+                ref("mirror-source-interface", index, src["interface"].casefold() in cli_interfaces)
+            if "access-list" in src:
+                ref(
+                    "mirror-source-acl",
+                    index,
+                    ("eos", "ipv4", src["access-list"]) in acl_definitions,
+                )
+        dst = session["destination"]
+        if dst["kind"] == "interface":
+            ref(
+                "mirror-destination-interface", index, dst["interface"].casefold() in cli_interfaces
+            )
     xr = device.get("xr-evpn", {})
     evis = {item["id"] for item in xr.get("evi", [])}
     for index, row in enumerate(xr.get("bridge-association", []), 1):
@@ -457,6 +490,10 @@ def check_references(
     for index, row in enumerate(routing.get("vrf-static-route", []), start=1):
         ref("static-route-vrf", index, row["vrf"] in vrfs)
 
+    if "nxapi" in device.get("trust-profiles", {}):
+        ref("nxapi-feature", 1, "nxapi" in nxos_features)
+    for index, _ in enumerate(device.get("trust-profiles", {}).get("remote-syslog", []), 1):
+        ref("syslog-external-ca-certificate", index, False)
     pools = device.get("dhcp-scopes", {})
     if pools.get("profile") == "vyos":
         local = {}
@@ -597,6 +634,9 @@ def check_references(
                         index,
                         definition is not None and definition["type"] == "standard",
                     )
+        for direction in ("in", "out"):
+            if policy_name := process.get("distribute-list-" + direction):
+                ref("rip-prefix-list", index, ("ipv4", policy_name) in prefix_lists)
         for interface in process.get("rip-interface", []):
             if "authentication-key-chain" in interface:
                 # Key provisioning and key material are outside the candidate.

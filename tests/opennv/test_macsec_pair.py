@@ -163,3 +163,97 @@ def test_eos_profile_and_nexus_xpn_intersection():
     assert not check_macsec_pair(
         "eos", left.replace("Ethernet1", "Ethernet1.100"), "nxos", xpn
     ).passed_pair_checks
+
+
+VYOS_A = Path("fixtures/devices/macsec/vyos-a.set").read_text()
+VYOS_B = Path("fixtures/devices/macsec/vyos-b.set").read_text()
+
+
+def test_vyos_public_mka_pair_has_no_implicit_provisioning_or_traffic_claim():
+    from opennv_rosetta.vyos_paths import require_valid
+
+    assert require_valid(VYOS_A).valid and require_valid(VYOS_B).valid
+    result = check_macsec_pair("vyos", VYOS_A, "vyos", VYOS_B)
+    assert result.passed_pair_checks and not result.issues
+    for side in ("left", "right"):
+        assert f"{side}-external-mka-provisioning-review-required" in result.reviews
+        assert f"{side}-logical-interface-traffic-selection-review-required" in result.reviews
+    for name in ("macsec0", "macsec7", "eth1", "eth2", "Partner", "gcm-aes-256"):
+        assert name not in repr(result)
+
+
+@pytest.mark.parametrize("peer", ["iosxe", "iosxr", "nxos"])
+@pytest.mark.parametrize("reverse", [False, True])
+def test_vyos_and_cisco_use_explicit_common_suite(peer, reverse):
+    other = CASES[peer][f"{peer}-macsec-link-b"]
+
+    def compare(native):
+        if reverse:
+            return check_macsec_pair(peer, other, "vyos", native)
+        return check_macsec_pair("vyos", native, peer, other)
+
+    success = compare(VYOS_A)
+    assert success.passed_pair_checks
+    assert "cross-platform-interoperability-review-required" in success.reviews
+    assert "cipher-suite-mismatch" in compare(VYOS_A.replace("aes-256", "aes-128")).issues
+    assert (
+        "key-server-priority-not-distinct"
+        in compare(VYOS_A.replace("priority 10", "priority 96")).issues
+    )
+    assert (
+        "replay-window-differs-by-direction"
+        in compare(VYOS_A.replace("window 64", "window 32")).reviews
+    )
+
+
+@pytest.mark.parametrize(
+    "source,issue",
+    [
+        (VYOS_A.split("\n", 1)[1], "left-source-interface-unresolved"),
+        (VYOS_A + "set interfaces ethernet eth1 disable\n", "left-attachment-shutdown"),
+        (VYOS_A + "set interfaces macsec macsec0 disable\n", "left-logical-interface-shutdown"),
+        (
+            VYOS_A.replace("set interfaces macsec macsec0 security encrypt\n", ""),
+            "left-encryption-not-enabled",
+        ),
+        (
+            VYOS_A.replace("mka priority 10", "static peer LAB mac 02:00:00:00:00:01"),
+            "left-static-peer-outside-mka-profile",
+        ),
+        (VYOS_A + VYOS_B, "left-attachment-count-invalid"),
+        (
+            VYOS_A + "set interfaces macsec macsec0 security mka cak DO-NOT-ECHO\n",
+            "left-configuration-invalid",
+        ),
+        (VYOS_A.replace("eth1", "eth01"), "left-attachment-not-physical"),
+    ],
+)
+def test_vyos_pair_rejects_unresolved_ambiguous_or_disabled_encrypted_links(source, issue):
+    result = check_macsec_pair("vyos", source, "vyos", VYOS_B)
+    assert not result.passed_pair_checks and issue in result.issues
+    assert "DO-NOT-ECHO" not in repr(result)
+
+
+@pytest.mark.parametrize(
+    "key,review",
+    [
+        ("mka priority", "key-server-priority-not-explicit-on-both"),
+        ("security cipher", "cipher-suite-not-explicit"),
+    ],
+)
+def test_vyos_no_implicit_priority_or_cipher(key, review):
+    text = "\n".join(line for line in VYOS_A.splitlines() if key not in line) + "\n"
+    result = check_macsec_pair("vyos", text, "vyos", VYOS_B)
+    assert not result.passed_pair_checks and review in result.reviews
+
+
+def test_device_flags_vyos_authentication_only_and_disabled_parent():
+    from opennv_rosetta import check_device
+
+    auth = VYOS_A.replace("set interfaces macsec macsec0 security encrypt\n", "")
+    assert (
+        "macsec-authentication-only-review-required" in check_device("vyos", auth).candidate.issues
+    )
+    for link in ("ethernet eth1", "macsec macsec0"):
+        disabled = VYOS_A + f"set interfaces {link} disable\n"
+        assert "macsec-disabled-interface" in check_device("vyos", disabled).candidate.issues

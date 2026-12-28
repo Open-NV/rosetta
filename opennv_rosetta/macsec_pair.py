@@ -9,7 +9,7 @@ from .model import ROOT, ConfigError
 from .parsers import parse
 from .render import translate
 
-SUPPORTED_PROFILES = {"iosxe", "nxos", "iosxr", "eos"}
+SUPPORTED_PROFILES = {"iosxe", "nxos", "iosxr", "eos", "vyos"}
 
 
 @dataclass(frozen=True)
@@ -34,6 +34,25 @@ def _endpoint(profile: str, text: str) -> _Endpoint:
     if parse(profile, rendered) != candidate:
         raise ConfigError("MACsec candidate changed during profile round trip")
     device = candidate[ROOT]
+    if profile == "vyos":
+        configs = {
+            row["name"]: row["config"] for row in device.get("interfaces", {}).get("interface", [])
+        }
+        # Keep the logical interface and its Ethernet parent separate. The
+        # parent may be absent in a fragment or administratively disabled.
+        attached = []
+        for cfg in configs.values():
+            if settings := cfg.get("vyos-macsec"):
+                parent = settings["source-interface"]
+                attached.append(
+                    {
+                        "interface": parent,
+                        "config": configs.get(parent, {}),
+                        "logical": cfg,
+                        "macsec": settings,
+                    }
+                )
+        return _Endpoint(profile, (), tuple(attached))
     policies = tuple(device.get("macsec", {}).get("policy", []))
     bindings = tuple(
         {"interface": row["name"], "config": row["config"], "macsec": row["config"]["macsec"]}
@@ -44,6 +63,14 @@ def _endpoint(profile: str, text: str) -> _Endpoint:
 
 
 def _policy_for(endpoint: _Endpoint, binding: dict) -> dict | None:
+    if endpoint.profile == "vyos":
+        settings = binding["macsec"]
+        public = {}
+        if "cipher" in settings:
+            public["cipher-suite"] = settings["cipher"].upper()
+        if "mka-priority" in settings:
+            public["key-server-priority"] = settings["mka-priority"]
+        return public
     name = binding["macsec"].get("policy")
     return next((row["config"] for row in endpoint.policies if row["name"] == name), None)
 
@@ -63,6 +90,7 @@ def _replay_window(endpoint: _Endpoint, policy: dict, binding: dict) -> int | No
 
 def _is_physical_attachment(profile: str, name: str) -> bool:
     patterns = {
+        "vyos": r"(?:eth|lan)(?:0|[1-9][0-9]*)",
         "eos": r"(?i)(?:Ethernet|Et)[1-9][0-9]*(?:/[0-9]+){0,2}",
         "iosxe": r"(?i)(?:GigabitEthernet|TenGigabitEthernet|TwentyFiveGigE|FortyGigabitEthernet|HundredGigE)[0-9]+(?:/[0-9]+){0,3}",
         "nxos": r"(?i)(?:Ethernet|Eth)[0-9]+(?:/[0-9]+){1,2}",
@@ -112,6 +140,16 @@ def check_macsec_pair(
         if binding["config"].get("enabled") is False:
             issues.add(f"{side}-attachment-shutdown")
             continue
+        if profile == "vyos":
+            if not binding["config"]:
+                issues.add(f"{side}-source-interface-unresolved")
+            if binding["logical"].get("enabled") is False:
+                issues.add(f"{side}-logical-interface-shutdown")
+            settings = binding["macsec"]
+            if "static-peer" in settings:
+                issues.add(f"{side}-static-peer-outside-mka-profile")
+            if settings.get("encrypt") is not True:
+                issues.add(f"{side}-encryption-not-enabled")
         policy = _policy_for(endpoint, binding)
         if policy is None:
             issues.add(f"{side}-local-policy-reference-unresolved")
@@ -120,6 +158,9 @@ def check_macsec_pair(
             reviews.add(f"{side}-key-chain-material-not-modeled")
         elif profile == "eos":
             reviews.add(f"{side}-profile-key-source-review-required")
+        elif profile == "vyos":
+            reviews.add(f"{side}-external-mka-provisioning-review-required")
+            reviews.add(f"{side}-logical-interface-traffic-selection-review-required")
         else:
             reviews.add(f"{side}-key-chain-reference-absent")
         if "enabled" not in binding["config"]:

@@ -1,0 +1,130 @@
+{
+  "case_set_id": "eos-mirror-security-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "EOS-MIRROR-LAB",
+    "EOS-MIRROR-ISIS",
+    "EOS-ISIS-LAB",
+    "192.0.2.200/32",
+    "management api http-commands"
+  ],
+  "cases": [
+    {
+      "id": "local-span-readback",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "EOS local mirror session candidate uses Ethernet1 as ingress source and isolated Ethernet2 as destination. No remote tunnel or extra forwarding is configured. Verify the platform supports the session and that no traffic is present during the readback.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "monitor session EOS-MIRROR-LAB source ethernet 1 rx",
+          "mode": "global"
+        },
+        {
+          "command": "monitor session EOS-MIRROR-LAB destination ethernet 2",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "monitor session EOS-MIRROR-LAB source ethernet 1 rx",
+        "monitor session EOS-MIRROR-LAB destination ethernet 2"
+      ]
+    },
+    {
+      "id": "https-client-certificate-shutdown",
+      "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+      "assumption": "EOS HTTPS API client-certificate request syntax is retained while management API access is explicitly shut down. No protocol activation, no-shutdown command, certificate/key material, listener access, or client connection is configured. Confirm exact release behavior in the local CLI.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "management api http-commands",
+          "mode": "mgmt-api"
+        },
+        {
+          "command": "protocol https certificate",
+          "mode": "mgmt-api"
+        },
+        {
+          "command": "shutdown",
+          "mode": "mgmt-api"
+        }
+      ],
+      "expected": [
+        "management api http-commands",
+        "   protocol https certificate",
+        "   shutdown"
+      ]
+    },
+    {
+      "id": "isis-connected-redistribution-filter",
+      "source": "https://www.arista.com/en/um-eos/eos-is-is",
+      "assumption": "EOS IS-IS connected redistribution is constrained by a route map matching one synthetic connected Loopback200 /32. The router instance has a NET but no interface is configured for IS-IS, so no adjacency or test packet is intended. This checks retained syntax only, not redistribution behavior or route advertisement.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip prefix-list EOS-MIRROR-ISIS seq 10 permit 192.0.2.200/32",
+          "mode": "global"
+        },
+        {
+          "command": "route-map EOS-MIRROR-ISIS permit 10",
+          "mode": "route-map"
+        },
+        {
+          "command": "match ip address prefix-list EOS-MIRROR-ISIS",
+          "mode": "route-map"
+        },
+        {
+          "command": "exit",
+          "mode": "global"
+        },
+        {
+          "command": "interface Loopback200",
+          "mode": "interface"
+        },
+        {
+          "command": "ip address 192.0.2.200/32",
+          "mode": "interface"
+        },
+        {
+          "command": "exit",
+          "mode": "global"
+        },
+        {
+          "command": "router isis EOS-ISIS-LAB",
+          "mode": "isis"
+        },
+        {
+          "command": "net 49.0001.1920.0000.0200.00",
+          "mode": "isis"
+        },
+        {
+          "command": "redistribute connected route-map EOS-MIRROR-ISIS",
+          "mode": "isis"
+        },
+        {
+          "command": "address-family ipv4 unicast",
+          "mode": "isis-af"
+        }
+      ],
+      "expected": [
+        "ip prefix-list EOS-MIRROR-ISIS seq 10 permit 192.0.2.200/32",
+        "route-map EOS-MIRROR-ISIS permit 10",
+        "   match ip address prefix-list EOS-MIRROR-ISIS",
+        "interface Loopback200",
+        "   ip address 192.0.2.200/32",
+        "router isis EOS-ISIS-LAB",
+        "   net 49.0001.1920.0000.0200.00",
+        "   redistribute connected route-map EOS-MIRROR-ISIS",
+        "   address-family ipv4 unicast"
+      ]
+    }
+  ]
+}

@@ -464,11 +464,30 @@ class Projection:
         ):
             self._attach(row, rest[1], **{rest[2] + "-version": rest[4]})
             return True
+        if family == "ipv4" and len(rest) == 2 and rest[0] == "passive-interface":
+            name = rest[1] if rest[1] == "default" else _iface(rest[1])
+            row.setdefault("rip-passive-interface", []).append({"name": name, "passive": True})
+            return True
+        if family == "ipv4" and rest[:1] == ("distribute-list",):
+            if len(rest) == 4 and rest[1] == "prefix-list" and rest[2] in ("in", "out"):
+                _put(row, "distribute-list-" + rest[2], rest[3])
+                return True
+            if (
+                len(rest) == 6
+                and rest[1] == "interface"
+                and rest[3] == "prefix-list"
+                and rest[4] in ("in", "out")
+            ):
+                self._attach(row, rest[2], **{"distribute-list-" + rest[4]: rest[5]})
+                return True
         if (
             len(rest) == 3
             and rest[0] == "timers"
-            and rest[1] in {"timeout", "garbage-collection"}
-            and re.fullmatch(r"[0-9]{1,5}", rest[2])
+            and (
+                rest[1] in {"timeout", "garbage-collection"}
+                or (family == "ipv4" and rest[1] == "update")
+            )
+            and re.fullmatch(r"[0-9]{1,10}", rest[2])
         ):
             _put(row, rest[1], int(rest[2]))
             return True
@@ -518,6 +537,9 @@ def validate(data):
             "maximum-paths",
             "redistribute-static-map",
             "redistribute-direct-map",
+            "distribute-list-in",
+            "distribute-list-out",
+            "update",
             "timeout",
             "garbage-collection",
             "enabled",
@@ -627,8 +649,18 @@ def validate(data):
                     _fail("Classic RIP selector contains subnet or host bits")
                 if syntax in {"nxos", "xr", "ripng"}:
                     _fail("This profile does not use RIP network statements")
+        vyos_v4 = syntax == "set" and family == "ipv4"
+        for filter_key in ("distribute-list-in", "distribute-list-out"):
+            if filter_key in row and (
+                not vyos_v4
+                or not isinstance(row[filter_key], str)
+                or not _IDENT.fullmatch(row[filter_key])
+            ):
+                _fail("Invalid process-wide RIP prefix filter")
+        if "update" in row and (not vyos_v4 or not _number(row["update"], 5, 2147483647)):
+            _fail("Unsupported RIP update timer")
         if "rip-passive-interface" in row:
-            if syntax not in {"classic", "managed"} or not isinstance(
+            if (not vyos_v4 and syntax not in {"classic", "managed"}) or not isinstance(
                 row["rip-passive-interface"], list
             ):
                 _fail("Unsupported RIP passive interface setting")
@@ -638,6 +670,7 @@ def validate(data):
                     not isinstance(item, dict)
                     or set(item) != {"name", "passive"}
                     or not isinstance(item["passive"], bool)
+                    or (vyos_v4 and item["passive"] is not True)
                 ):
                     _fail("Invalid RIP passive interface")
                 if item["name"] != "default":
@@ -706,16 +739,15 @@ def validate(data):
                     if key in link and (
                         not isinstance(link[key], str)
                         or not _IDENT.fullmatch(link[key])
-                        or profile not in CLASSIC
                         or family != "ipv4"
-                        or syntax != "classic"
+                        or not (vyos_v4 or (profile in CLASSIC and syntax == "classic"))
                     ):
                         _fail("Unsupported RIP interface distribute list")
         for key, low, high in (
             ("distance", 1, 255),
             ("maximum-paths", 1, 64),
-            ("timeout", 1, 65535),
-            ("garbage-collection", 1, 65535),
+            ("timeout", 5 if vyos_v4 else 1, 2147483647 if vyos_v4 else 65535),
+            ("garbage-collection", 5 if vyos_v4 else 1, 2147483647 if vyos_v4 else 65535),
         ):
             if key in row and (
                 not isinstance(row[key], int)
@@ -756,7 +788,19 @@ def render(platform, data):
                         lines.append(
                             f"set protocols {proto} interface '{link['name']}' {key.split('-')[0]} version '{link[key]}'"
                         )
-            for key in ("timeout", "garbage-collection"):
+                for direction in ("in", "out"):
+                    if policy := link.get("distribute-list-" + direction):
+                        lines.append(
+                            f"set protocols rip distribute-list interface '{link['name']}' prefix-list {direction} '{policy}'"
+                        )
+            for direction in ("in", "out"):
+                if policy := row.get("distribute-list-" + direction):
+                    lines.append(
+                        f"set protocols rip distribute-list prefix-list {direction} '{policy}'"
+                    )
+            for item in row.get("rip-passive-interface", []):
+                lines.append(f"set protocols rip passive-interface '{item['name']}'")
+            for key in ("update", "timeout", "garbage-collection"):
                 if key in row:
                     lines.append(f"set protocols {proto} timers {key} '{row[key]}'")
             continue

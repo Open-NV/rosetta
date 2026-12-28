@@ -1938,7 +1938,33 @@
     "native_sha256": "00bfd326194dc0c20381938fae340f91ff6e5e74329e89d1b7d619b5cedfeafd",
     "statements": 6,
     "syntax_sha256": "d91a71fe2587839c2f87b34d624c67fe33707a90cca9e59285d4ef3a6cf406ad",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "mirroring": {
+          "mirror-session": [
+            {
+              "destination": {
+                "address": "192.0.2.50",
+                "erspan-id": 11,
+                "kind": "erspan",
+                "origin": "192.0.2.51"
+              },
+              "id": 11,
+              "kind": "erspan-source",
+              "mirror-source": [
+                {
+                  "direction": "both",
+                  "interface": "GigabitEthernet1/0/2",
+                  "kind": "interface",
+                  "sequence": 1
+                }
+              ]
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-etherchannel-lacp": {
     "native_sha256": "eef44caa9eeac37efd7bdbdb6b7dc29bec867dd658d6b1cc5bf2c5ad72e4d251",
@@ -5557,7 +5583,67 @@
     "native_sha256": "a4d5395b721b4a3e22e192cb10fe05460896fd79eec78d97df5e309a181c98c6",
     "statements": 2,
     "syntax_sha256": "487e0e81fe959204af245109e55443072dd7e3cf96113dd0dd149f2ec6991e45",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "mirroring": {
+          "mirror-session": [
+            {
+              "destination": {
+                "interface": "GigabitEthernet1/0/24",
+                "kind": "interface"
+              },
+              "id": 10,
+              "kind": "local",
+              "mirror-source": [
+                {
+                  "direction": "both",
+                  "interface": "GigabitEthernet1/0/1",
+                  "kind": "interface",
+                  "sequence": 1
+                }
+              ]
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-span-two-ingress-sources": {
+    "native_sha256": "d8e501255bb65c00d299c27c0b99dc495ef4669ffea14a0ce87733f27c0a0382",
+    "statements": 3,
+    "syntax_sha256": "dbcf9f564e937238dea330788b30a95d7cf1e29c4d50a3e8beee8cc4196f54c1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "mirroring": {
+          "mirror-session": [
+            {
+              "destination": {
+                "interface": "GigabitEthernet1/0/24",
+                "kind": "interface"
+              },
+              "id": 21,
+              "kind": "local",
+              "mirror-source": [
+                {
+                  "direction": "rx",
+                  "interface": "GigabitEthernet1/0/1",
+                  "kind": "interface",
+                  "sequence": 1
+                },
+                {
+                  "direction": "rx",
+                  "interface": "GigabitEthernet1/0/2",
+                  "kind": "interface",
+                  "sequence": 2
+                }
+              ]
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-spanning-tree-mst": {
     "native_sha256": "73633253b63fd56d4ca9fc73bd4f4ecf743aa7d5c21155a881198545ff1df005",
@@ -5973,7 +6059,43 @@
     "native_sha256": "55a9fa9fd354f48fc691d615d993114e65e4865d51aaf65511031722354f3017",
     "statements": 4,
     "syntax_sha256": "53196c20fa6d95d6025c879f593edb1f95fc2579bb353257606390877b16e807",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "trust-profiles": {
+          "profile": "iosxe",
+          "trustpoint": [
+            {
+              "enrollment": "url",
+              "name": "LAB-CA",
+              "revocation-check": "none",
+              "subject-name": "CN=router-lab.example.invalid",
+              "url": "http://pki.example.invalid/scep"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-trustpoint-url-subject-crl": {
+    "native_sha256": "8381aa571bfe36d01e2fe12603ebba8064ff182b2635d606f643cbb3ae325a87",
+    "statements": 4,
+    "syntax_sha256": "4397841bad286da6ccedc1af3f9ece548d9b075e69e1f9a2ba5fc0026566945d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "trust-profiles": {
+          "profile": "iosxe",
+          "trustpoint": [
+            {
+              "enrollment": "url",
+              "name": "LAB-CA",
+              "revocation-check": "crl",
+              "subject-name": "CN=router-lab.example.invalid",
+              "url": "http://pki.example.invalid/scep"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-udld-link-detection": {
     "native_sha256": "59f6439cd4e584aa9c62c3714c5c5aec42907f7082410acad032906c87b7c330",

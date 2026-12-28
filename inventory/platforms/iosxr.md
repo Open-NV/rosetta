@@ -4,7 +4,7 @@
 
 Lab target — [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd.
 
-Of 208 feature families, **151** have primary examples, **82** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **151** have primary examples, **84** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -38,7 +38,7 @@ Example links open the first case in each group. Vector includes independent exp
 | RADIUS | V | — | [Path](../schema/search.md#match-iosxr-radius) | [Strict 1](../../fixtures/research/iosxr.json#L815) | Servers, groups, ports, retransmit, source, VRF and failover |
 | TACACS+ | V | — | [Path](../schema/search.md#match-iosxr-tacacs) | [Strict 1](../../fixtures/research/iosxr.json#L822) | Legacy hosts, named groups, deadtime and command authorization |
 | SSH | V | — | [Path](../schema/search.md#match-iosxr-ssh) | [Vector 1](../../fixtures/typed/iosxr.json#L1354) · [Candidate 1](../../fixtures/research/iosxr.json#L339) | Version, source filtering, idle timeout, host key references and algorithms |
-| TLS and trust | P | — | [Path](../schema/search.md#match-iosxr-tls-and-trust) | [Inspect 1](../../fixtures/research/iosxr.json#L829) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
+| TLS and trust | P | — | [Path](../schema/search.md#match-iosxr-tls-and-trust) | [Strict 1](../../fixtures/research/iosxr.json#L829) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | V | — | [Path](../schema/search.md#match-iosxr-file-services) | [Inspect 1](../../fixtures/research/iosxr.json#L1228) | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | — | — | [Plan 1](../../fixtures/hardware/iosxr.json#L129) | Standby supervisor, SSO, NSF and switchover on redundant hardware |
 | Boot and upgrade | P | — | — | — | Image variables, install/boot modes, rollback, ISSU, warm restart |
@@ -65,7 +65,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SNMP | V | — | [Path](../schema/search.md#match-iosxr-snmp) | [Vector 2](../../fixtures/typed/iosxr.json#L1289) · [Candidate 1](../../fixtures/research/iosxr.json#L346) · [Inspect 1](../../fixtures/research/iosxr.json#L136) | v2c/v3, views, groups, contexts, trap targets, informs and source |
 | NetFlow and IPFIX | P | — | [Path](../schema/search.md#match-iosxr-netflow-and-ipfix) | [Strict 1](../../fixtures/research/iosxr.json#L773) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | P | — | [Path](../schema/search.md#match-iosxr-sflow) | [Strict 1](../../fixtures/research/iosxr.json#L850) | Collectors, polling, agent ID, ingress/egress and sample rates |
-| SPAN and ERSPAN | P | — | [Path](../schema/search.md#match-iosxr-span-and-erspan) | [Inspect 1](../../fixtures/research/iosxr.json#L857) | Local, remote, tunnel session ID, filtering, truncation and replication |
+| SPAN and ERSPAN | P | — | [Path](../schema/search.md#match-iosxr-span-and-erspan) | [Strict 2](../../fixtures/research/iosxr.json#L857) | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | P | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L1165) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | V | — | [Path](../schema/search.md#match-iosxr-active-probes) | [Strict 1](../../fixtures/research/iosxr.json#L864) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L871) | Counter width, refresh, clear, link transitions, rates and storms |

@@ -856,8 +856,8 @@
   {
     "id": "iosxr-erspan-gre-tunnel",
     "feature": "span-and-erspan",
-    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/traffic-mirroring/b-traffic-mirroring-configuration-guide-cisco8k/erspan-overview/erspan-over-gre-ipv6-8k.html",
-    "assumption": "IOS XR 8000 ERSPAN over GRE pattern, Rx-only. The next hop, source interface and forwarding ASIC must support ERSPAN. Mirrored payload can contain sensitive traffic.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/interfaces/25xx/b-interfaces-hardware-component-cg-25xx-ncs540/config-traffic-mirroring.html",
+    "assumption": "NCS 540 IOS XR 25.x IPv4 GRE destination with receive-only Ethernet mirroring. Check the line card, tunnel source, transport route and destination permissions. The separate gre ipv4 encap mode remains distinct.",
     "native": "interface tunnel-ip101\n tunnel mode gre ipv4\n tunnel source 192.0.2.1\n tunnel destination 192.0.2.2\nmonitor-session LAB-ERSPAN ethernet\n destination interface tunnel-ip101\ninterface HundredGigE0/0/0/14\n monitor-session LAB-ERSPAN ethernet direction rx-only"
   },
   {
@@ -1594,5 +1594,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/ip-addresses/command/reference/b-ip-addresses-cr-asr9000/b-ipaddr-cr-asr9k_chapter_0100.pdf#page=40",
     "assumption": "The IOS XR DHCPv4 Server command reference documents lease { infinite | days minutes seconds } in server-profile mode, but publishes no numeric range and describes the tuple inconsistently as hours/minutes/seconds. The finite 0 12 0 tuple follows the documented positional form and means a 12-hour duration by the unit convention in the command description. Verify exact release parser semantics. Keep the DAPS network and router option in their documented pool scope.",
     "native": "pool vrf LAB-RED ipv4 LAB-LEASE\n network 198.51.100.0/24 default-router 198.51.100.1\n!\ndhcp ipv4\n profile LAB-LEASE-SERVER server\n  lease 0 12 0\n  pool LAB-LEASE\n !\n"
+  },
+  {
+    "id": "iosxr-erspan-gre-ipv6-bundle",
+    "feature": "span-and-erspan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/traffic-mirroring/b-traffic-mirroring-configuration-guide-cisco8k/erspan-overview/erspan-over-gre-ipv6-8k.html",
+    "assumption": "Cisco 8000 receive-only Ethernet and bundle attachments to one ERSPAN session. Check MTU, IPv6 adjacency, tunnel support, source availability and replication on the target ASIC.",
+    "native": "interface tunnel-ip101\n tunnel mode gre ipv6\n tunnel source 2001:db8:1::1\n tunnel destination 2001:db8:2::1\nmonitor-session LAB-ERSPAN ethernet\n destination interface tunnel-ip101\ninterface HundredGigE0/0/0/14\n monitor-session LAB-ERSPAN ethernet direction rx-only\ninterface Bundle-Ether1\n monitor-session LAB-ERSPAN ethernet direction rx-only\n"
   }
 ]

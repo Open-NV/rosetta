@@ -12,6 +12,7 @@ from . import (
     ethernet_oam,
     flow_export,
     mac_acl,
+    mirroring,
     mpls,
     multicast,
     multichassis,
@@ -27,11 +28,13 @@ from . import (
     sonic_mac,
     sonic_redistribution,
     sonic_storm,
+    trust_profiles,
     vyos_bridge_filter,
     vyos_vpn,
     vyos_vxlan,
     xr_evpn,
     xr_mab,
+    xr_mirror,
     xr_mstp,
     xr_services,
     xr_storm,
@@ -39,6 +42,8 @@ from . import (
 from .model import ConfigError
 
 FEATURES = {
+    "trust-profiles": trust_profiles,
+    "mirroring": mirroring,
     "rpki": rpki,
     "cisco-dhcp": cisco_dhcp,
     "dhcp-scopes": dhcp_scopes,
@@ -69,6 +74,7 @@ FEATURES = {
     "vyos-vpn": vyos_vpn,
     "xr-evpn": xr_evpn,
     "xr-mab": xr_mab,
+    "xr-mirroring": xr_mirror,
     "xr-mstp": xr_mstp,
     "xr-services": xr_services,
     "xr-storm": xr_storm,
@@ -87,6 +93,15 @@ def projections(platform):
 def validate(device):
     for key, module in FEATURES.items():
         if key in device:
+            if key == "mirroring" and device[key].get("profile") == "eos":
+                cpu = {
+                    s["name"] for s in device.get("eos-chassis", {}).get("cpu-mirror-session", [])
+                }
+                if any(
+                    s.get("id") in cpu or s.get("destination", {}).get("kind") == "cpu"
+                    for s in device[key].get("mirror-session", [])
+                ):
+                    raise ConfigError("EOS CPU mirror sessions belong to the chassis profile")
             if key == "sonic-redistribution":
                 sonic_redistribution.validate_ownership(device)
             if key == "pbr-policy":
@@ -97,7 +112,16 @@ def validate(device):
 
 # Definitions for these subtrees have to follow ACLs and precede the port
 # stanzas. VyOS emits a flat command set through render() as usual.
-EMBEDDED = ("rpki", "ethernet-oam", "pbr-policy", "flow-export", "xr-mab", "cisco-nve", "eos-vxlan")
+EMBEDDED = (
+    "rpki",
+    "ethernet-oam",
+    "pbr-policy",
+    "flow-export",
+    "xr-mab",
+    "xr-mirroring",
+    "cisco-nve",
+    "eos-vxlan",
+)
 
 
 def embedded(profile, device):

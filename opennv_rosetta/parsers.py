@@ -1381,6 +1381,18 @@ def parse(platform, text):
     )
     process = {"sonic": project.sonic, "vyos": project.vyos}.get(platform, project.cli)
     statements = snapshot.statements
+    # Reserve a complete EOS CPU session for the original chassis model, even
+    # when the source precedes the destination or another session interleaves.
+    cpu_sessions = (
+        {
+            m[1]
+            for statement in statements
+            if not statement.parents
+            and (m := re.fullmatch(r"monitor session (\S+) destination cpu", statement.command))
+        }
+        if platform == "eos"
+        else set()
+    )
     if "flow-export" in extensions:
         extensions["flow-export"].prepare(statements)
     if platform == "sonic":
@@ -1406,6 +1418,15 @@ def parse(platform, text):
                 continue
             if not project.vyos(stmt):
                 raise ConfigError(f"Unsupported VyOS bridge line {stmt.index}")
+            continue
+        if (
+            cpu_sessions
+            and not stmt.parents
+            and (match := re.match(r"monitor session (\S+) ", stmt.command))
+            and match[1] in cpu_sessions
+        ):
+            if not project.eos_chassis_config.consume(stmt):
+                raise ConfigError("Unsupported command for an EOS CPU mirror session")
             continue
         if any(extension.consume(stmt) for extension in extensions.values()):
             continue

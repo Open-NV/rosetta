@@ -1825,7 +1825,16 @@
     "native_sha256": "d01e0a7d334ed19ed60dbef2f839761cf8109ed132e352e76a63ed8b8e5cc0ad",
     "statements": 2,
     "syntax_sha256": "753972c25d9682b960ad445ff9f2b3455b1ce4fd81f08eca59f9e06a8ce442c6",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "trust-profiles": {
+          "http-commands": {
+            "request-client-certificate": true
+          },
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-igmp-interface": {
     "native_sha256": "b741e0e4d2b034a0e1acd969ede0d3acf87c1f16a2da39be9fcc9360e4680b30",
@@ -4249,7 +4258,129 @@
     "native_sha256": "8495109df8b24eaf9f9667487faf32d890dc96c38eaff7c0fec41a49894fc211",
     "statements": 5,
     "syntax_sha256": "1051896e0dce75c04bcea2fe653d2cc8bfda292e969c865c57035d5e28f72853",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "ip",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "192.0.2.0/24"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ip",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-MIRROR",
+              "platform": "eos",
+              "type": "extended"
+            }
+          ]
+        },
+        "mirroring": {
+          "mirror-session": [
+            {
+              "destination": {
+                "interface": "Ethernet2",
+                "kind": "interface"
+              },
+              "id": "LAB-MIRROR",
+              "kind": "local",
+              "mirror-source": [
+                {
+                  "access-list": "LAB-MIRROR",
+                  "direction": "rx",
+                  "interface": "Ethernet1",
+                  "kind": "interface",
+                  "sequence": 1
+                }
+              ]
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-span-gre-egress": {
+    "native_sha256": "bfecd972f9a9c9819e2cc93e44034ea0b50e13b4dc40d444b091d2062ae98491",
+    "statements": 2,
+    "syntax_sha256": "f86df1606140ac510d696143b7ad2fdb88ea6df16e7568e1c23bae9b34d6384e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "mirroring": {
+          "mirror-session": [
+            {
+              "destination": {
+                "destination-address": "192.0.2.20",
+                "kind": "gre",
+                "source-address": "192.0.2.10"
+              },
+              "id": "LAB-GRE-TX",
+              "kind": "erspan-source",
+              "mirror-source": [
+                {
+                  "direction": "tx",
+                  "interface": "Ethernet4",
+                  "kind": "interface",
+                  "sequence": 1
+                }
+              ]
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-span-port-channel-source": {
+    "native_sha256": "6791075775c9aa93bb7c90de688179e0f01a738bb3a4eb40454685eae24d2ee4",
+    "statements": 2,
+    "syntax_sha256": "0bc7acc4ab624d194371700a463dd639a805cdae29d23d2e046bef4b2848ba45",
+    "typed": {
+      "opennv-rosetta:device": {
+        "mirroring": {
+          "mirror-session": [
+            {
+              "destination": {
+                "interface": "Ethernet20",
+                "kind": "interface"
+              },
+              "id": "LAB-PO",
+              "kind": "local",
+              "mirror-source": [
+                {
+                  "direction": "rx",
+                  "interface": "Port-Channel10",
+                  "kind": "interface",
+                  "sequence": 1
+                }
+              ]
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-spanning-tree": {
     "native_sha256": "7f6fd0378a841a251c4584c20b74f1357a1f41767ce9ca8c7e68f70003da2555",

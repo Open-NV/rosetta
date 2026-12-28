@@ -4,7 +4,7 @@
 
 Lab target — [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset.
 
-Of 208 feature families, **158** have primary examples, **104** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **158** have primary examples, **107** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -39,7 +39,7 @@ Example links open the first case in each group. Vector includes independent exp
 | RADIUS | V | — | — | [Strict 1](../../fixtures/research/nxos.json#L724) | Servers, groups, ports, retransmit, source, VRF and failover |
 | TACACS+ | V | [documented 16](#source-16) | — | [Inspect 1](../../fixtures/research/nxos.json#L731) | Legacy hosts, named groups, deadtime and command authorization |
 | SSH | V | — | [Path](../schema/search.md#match-nxos-ssh) | [Inspect 1](../../fixtures/research/nxos.json#L738) | Version, source filtering, idle timeout, host key references and algorithms |
-| TLS and trust | P | — | [Path](../schema/search.md#match-nxos-tls-and-trust) | [Inspect 1](../../fixtures/research/nxos.json#L1277) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
+| TLS and trust | P | — | [Path](../schema/search.md#match-nxos-tls-and-trust) | [Strict 2](../../fixtures/research/nxos.json#L1277) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | V | — | — | [Inspect 1](../../fixtures/research/nxos.json#L745) | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | — | — | [Plan 2](../../fixtures/hardware/nxos.json#L111) | Standby supervisor, SSO, NSF and switchover on redundant hardware |
 | Boot and upgrade | P | — | — | [Inspect 1](../../fixtures/research/nxos.json#L1284) | Image variables, install/boot modes, rollback, ISSU, warm restart |
@@ -66,8 +66,8 @@ Example links open the first case in each group. Vector includes independent exp
 | SNMP | V | — | [Path](../schema/search.md#match-nxos-snmp) | [Vector 2](../../fixtures/typed/nxos.json#L1482) · [Strict 1](../../fixtures/research/nxos.json#L339) · [Inspect 2](../../fixtures/research/nxos.json#L101) | v2c/v3, views, groups, contexts, trap targets, informs and source |
 | NetFlow and IPFIX | P | — | [Path](../schema/search.md#match-nxos-netflow-and-ipfix) | [Strict 3](../../fixtures/research/nxos.json#L759) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | P | — | [Path](../schema/search.md#match-nxos-sflow) | [Strict 1](../../fixtures/research/nxos.json#L773) | Collectors, polling, agent ID, ingress/egress and sample rates |
-| SPAN and ERSPAN | P | — | — | [Inspect 3](../../fixtures/research/nxos.json#L780) | Local, remote, tunnel session ID, filtering, truncation and replication |
-| Packet capture | P | — | — | [Inspect 2](../../fixtures/research/nxos.json#L1480) | Embedded capture, direction, circular buffer, ACL and export |
+| SPAN and ERSPAN | P | — | — | [Strict 4](../../fixtures/research/nxos.json#L780) | Local, remote, tunnel session ID, filtering, truncation and replication |
+| Packet capture | P | — | — | [Strict 1](../../fixtures/research/nxos.json#L1480) · [Inspect 1](../../fixtures/research/nxos.json#L1487) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | P | — | [Path](../schema/search.md#match-nxos-active-probes) | [Strict 3](../../fixtures/research/nxos.json#L794) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | — | — | [Inspect 1](../../fixtures/research/nxos.json#L1298) | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | — | — | [Plan 1](../../fixtures/hardware/nxos.json#L138) | Power budget, sensors, fan thresholds and failure notifications |

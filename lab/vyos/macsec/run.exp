@@ -3,7 +3,7 @@
 log_user 0
 set timeout 720
 lassign $argv iso work disk size sha phase
-if {$phase ni {{} macsec nat44 gre failover vxlan dhcp-lease}} { exit 2 }
+if {$phase ni {{} macsec nat44 gre failover vxlan dhcp-lease rip}} { exit 2 }
 if {![regexp {^[1-9][0-9]{1,5}$} $size] || ![regexp {^[a-f0-9]{64}$} $sha]} {
     exit 2
 }
@@ -17,9 +17,11 @@ set qemu [list qemu-system-x86_64 -machine pc,accel=tcg -cpu qemu64 -smp 1 -m 20
     -display none -serial stdio -monitor none -no-reboot]
 # MACsec, GRE and VXLAN endpoints use one isolated link. NAT and bond probes
 # pair 0 with 2 and 1 with 3 on separate guest-only hubs. No user networking, bridge, tap or host uplink.
-set count [expr {$phase in {nat44 failover} ? 4 : ($phase eq "dhcp-lease" ? 1 : 2)}]
+set count [expr {$phase in {nat44 failover rip} ? 4 : ($phase eq "dhcp-lease" ? 1 : 2)}]
 for {set index 0} {$index < $count} {incr index} {
     set hub [expr {$phase in {nat44 failover} ? $index % 2 : 0}]
+    # RIP pairs eth0 with the peer eth1. The two exported networks have private hubs.
+    if {$phase eq "rip" && $index > 1} { set hub $index }
     set mac "52:54:00:12:34:[expr {56 + $index}]"
     lappend qemu -netdev "hubport,id=net$index,hubid=$hub" -device "virtio-net-pci,netdev=net$index,mac=$mac"
 }
@@ -176,6 +178,25 @@ if {$phase eq "nat44"} {
         -re {(^|\n)ROSETTA_EXIT\r*\n} { exit 1 }
         timeout { exit 124 }
         eof { exit 1 }
+    }
+}
+if {$phase eq "rip"} {
+    expect {
+        -re {(^|\n)ROSETTA_RIP_READBACK ([0-9,]{1,124})\r*\n} {
+            puts $out "readback $expect_out(2,string)"
+            exp_continue -continue_timer
+        }
+        -re {(^|\n)ROSETTA_RIP PASS\r*\n} {
+            puts $out "pass"
+            exit 0
+        }
+        -re {(^|\n)ROSETTA_RIP FAIL (ip_inspection_failed|peer_namespace_mismatch|interface_state_mismatch|address_mismatch|socket_setup_failed|send_failed|invalid_rip_packet|unexpected_router_export|control_timeout|unexpected_control|export_not_seen|worker_failure|cleanup|commit|configure|connected|default_route|denied_route|export_timeout|import_timeout|interfaces|internal|namespace|peer_exit|peer_failed|peer_output|peer_setup|peer_start|peer_timeout|preflight|readback|route_lookup|withdrawal|withdrawal_timeout|wrong_next_hop)\r*\n} {
+            puts $out "fail $expect_out(2,string)"
+            exit 1
+        }
+        -re {(^|\n)ROSETTA_EXIT\r*\n} { puts $out "fail internal"; exit 1 }
+        timeout { puts $out "fail internal"; exit 124 }
+        eof { puts $out "fail internal"; exit 1 }
     }
 }
 if {$phase eq "dhcp-lease"} {

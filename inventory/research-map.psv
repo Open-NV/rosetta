@@ -1783,3 +1783,11 @@ iosxe-dhcp-vrf-pool-exclusion|DHCP server
 iosxe-sdwan-dhcp-service-vpn-option|DHCP server
 iosxr-dhcp-daps-default-router-exclusion|DHCP server
 iosxr-dhcp-server-profile-lease|DHCP server
+eos-span-port-channel-source|SPAN and ERSPAN
+eos-span-gre-egress|SPAN and ERSPAN
+ios-span-vlan-rx|SPAN and ERSPAN
+iosxe-trustpoint-url-subject-crl|TLS and trust
+iosxe-span-two-ingress-sources|SPAN and ERSPAN
+iosxr-erspan-gre-ipv6-bundle|SPAN and ERSPAN
+nxos-tls12-and-tls13-without-sudi|TLS and trust
+nxos-span-multiple-sources-shut|SPAN and ERSPAN

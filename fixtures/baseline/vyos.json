@@ -3191,13 +3191,39 @@
     "native_sha256": "4fd59c3391d9dd4d6d3d58ba0ba732aa2902a22c537a5fdc2f0f6ac9b694fe50",
     "statements": 1,
     "syntax_sha256": "82f1dfc965ae78bf1776ab65b86ccfe07094c6ed3e6f5d0e0b160c4fe5948618",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "mirroring": {
+          "port-mirror": [
+            {
+              "destination": "eth3",
+              "direction": "egress",
+              "interface": "eth1"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-phase3-span-ingress-mirror": {
     "native_sha256": "6d78571467d013e9f7892f5ea127635347139e84fea7fa3b4a1ba5e6305403f3",
     "statements": 1,
     "syntax_sha256": "a3f5dd4614f57f6ea7392ad50bef83c1c78e485bd0ad5dd2adf2271a01511b7b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "mirroring": {
+          "port-mirror": [
+            {
+              "destination": "eth3",
+              "direction": "ingress",
+              "interface": "eth1"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-phase3-stp-basic-bridge": {
     "native_sha256": "4c24a43b792cdf82000b556ab4a8fea1a06f3922ed7173a43eed1c40b286e42e",
@@ -4474,7 +4500,24 @@
     "native_sha256": "95fb29d1f53d135262d5bc6db820dc97f9bb9f72f0995193e749ddafac2ceefd",
     "statements": 4,
     "syntax_sha256": "e8bf6f967cb17f6a55b1bcdb0d5d3741ddb0cabd5ad80fbcc087ecc78619510f",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "trust-profiles": {
+          "profile": "vyos",
+          "remote-syslog": [
+            {
+              "address": "192.0.2.45",
+              "protocol": "tcp",
+              "tls": {
+                "auth-mode": "name",
+                "ca-certificate": "LAB-CA",
+                "permitted-peer": "syslog.lab.example"
+              }
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-update-check-rolling-url": {
     "native_sha256": "7c445d24791fe955a2f2c837767ae70972d4721dee949aa9465fd73c17f134ca",

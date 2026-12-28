@@ -68,3 +68,9 @@ RIP support remains unresolved for the selected distribution. No RIP process map
 CLI recognized ten RIPv2 and RIPng examples and rejected four negative
 controls. `local-syntax` in the inventory records only this observation.
 The supported SONiC configuration workflow and route exchange remain open.
+
+## VyOS Ethernet partner filters
+
+The [rolling command reference](https://docs.vyos.io/en/rolling/configuration/protocols/rip.html) documents IPv4 prefix lists in both directions at process and interface scope. Rosetta keeps the two scopes separate. A filter on eth0 is not a process-wide default. A missing list or interface produces a reference issue. [FRR](https://docs.frrouting.org/en/latest/ripd.html) supplies the routing engine. Check the installed release and test the combined policy where both scopes apply.
+
+The [partner candidate](../lab/vyos/rip/candidate.set) uses exact prefixes with a final deny, explicit send and receive version 2, two passive interfaces and three independent timers. The IPv4 update, expiry and garbage-collection values use the documented 5–2147483647 second range. Rosetta preserves repeated identical filter assignments and rejects conflicting values. RIPng retains its separate existing timer subset. See the [guest exchange procedure](../lab/vyos/rip/) for route learning, export suppression and withdrawal.

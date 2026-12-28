@@ -187,3 +187,102 @@ def test_classic_rip_does_not_silently_widen_a_selector(profile, selector):
     model[ROOT]["rip"]["rip-process"][0]["rip-network"][0]["address"] = selector
     with pytest.raises(ConfigError):
         translate(profile, model)
+
+
+TAGGED = BASE / "tagged"
+TAGGED_AGREEMENT = (TAGGED / "agreement.json").read_text()
+TAGGED_LEFT = (TAGGED / "ios.cfg").read_text()
+TAGGED_RIGHT = (TAGGED / "iosxe.cfg").read_text()
+
+
+@pytest.mark.parametrize("vlan", [1, 217, 4094])
+@pytest.mark.parametrize(
+    "left_profile,right_profile",
+    [("ios", "iosxe"), ("iosxe", "ios"), ("ios", "ios"), ("iosxe", "iosxe")],
+)
+def test_tagged_partners_use_distinct_local_units_and_one_explicit_wire_tag(
+    vlan, left_profile, right_profile
+):
+    data = json.loads(TAGGED_AGREEMENT)
+    data["left"].update(platform=left_profile, vlan=vlan)
+    data["right"].update(platform=right_profile, vlan=vlan)
+    candidates = []
+    for platform, native in ((left_profile, TAGGED_LEFT), (right_profile, TAGGED_RIGHT)):
+        candidate = native.replace("dot1Q 217", f"dot1Q {vlan}")
+        candidates.append(translate(platform, parse(platform, candidate)))
+    assert check_extranet(json.dumps(data), *candidates).passed_agreement_checks
+
+
+@pytest.mark.parametrize("bad", [None, True, False, 0, -1, 4095, "217", 217.0, {}, []])
+def test_tagged_agreement_requires_canonical_vlan_number(bad):
+    data = json.loads(TAGGED_AGREEMENT)
+    for side in data.values():
+        side["vlan"] = bad
+    assert check_extranet(json.dumps(data), TAGGED_LEFT, TAGGED_RIGHT).issues == (
+        "invalid-agreement",
+    )
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "GigabitEthernet1",
+        "GigabitEthernet1.",
+        "GigabitEthernet1.0",
+        "GigabitEthernet1.0909",
+        "GigabitEthernet1.65536",
+        "GigabitEthernet1.9.9",
+        "Loopback1.909",
+        1,
+        None,
+    ],
+)
+def test_tagged_agreement_requires_ethernet_subinterface(name):
+    data = json.loads(TAGGED_AGREEMENT)
+    data["right"]["interface"] = name
+    assert check_extranet(json.dumps(data), TAGGED_LEFT, TAGGED_RIGHT).issues == (
+        "invalid-agreement",
+    )
+
+
+def test_tagged_contract_rejects_translation_and_implicit_tags():
+    data = json.loads(TAGGED_AGREEMENT)
+    data["right"]["vlan"] = 218
+    assert check_extranet(
+        json.dumps(data), TAGGED_LEFT, TAGGED_RIGHT.replace("dot1Q 217", "dot1Q 218")
+    ).issues == ("invalid-agreement",)
+    del data["right"]["vlan"]
+    assert check_extranet(json.dumps(data), TAGGED_LEFT, TAGGED_RIGHT).issues == (
+        "invalid-agreement",
+    )
+    data["right"] = json.loads(AGREEMENT)["right"]
+    assert check_extranet(json.dumps(data), TAGGED_LEFT, RIGHT).issues == ("invalid-agreement",)
+    assert not check_extranet(AGREEMENT, TAGGED_LEFT, TAGGED_RIGHT).passed_agreement_checks
+
+
+@pytest.mark.parametrize(
+    "before,after",
+    [
+        (" encapsulation dot1Q 217\n", ""),
+        ("dot1Q 217", "dot1Q 909"),
+        ("dot1Q 217", "dot1Q 217 native"),
+        ("dot1Q 217", "dot1Q 217 second-dot1q 218"),
+        ("interface GigabitEthernet1\n no shutdown\n!\n", ""),
+        ("interface GigabitEthernet1\n no shutdown", "interface GigabitEthernet1\n shutdown"),
+        (
+            "interface GigabitEthernet1\n no shutdown",
+            "interface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\n no shutdown",
+        ),
+        ("GigabitEthernet1.909", "GigabitEthernet1.217"),
+        ("no passive-interface GigabitEthernet1.909", "no passive-interface GigabitEthernet1"),
+        ("PARTNER-OUT out GigabitEthernet1.909", "PARTNER-OUT out GigabitEthernet1"),
+        ("permit 203.0.113.0/24", "permit 0.0.0.0/0 le 32"),
+        ("interface GigabitEthernet2\n", "interface GigabitEthernet2\n encapsulation dot1Q 217\n"),
+    ],
+)
+def test_tagged_exchange_fails_closed_on_parent_encapsulation_or_policy_drift(before, after):
+    assert before in TAGGED_RIGHT
+    result = check_extranet(TAGGED_AGREEMENT, TAGGED_LEFT, TAGGED_RIGHT.replace(before, after))
+    assert not result.passed_agreement_checks
+    assert result.issues and all(code.startswith("right-") for code in result.issues)
+    assert "GigabitEthernet" not in str(result)

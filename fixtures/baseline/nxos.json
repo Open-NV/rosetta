@@ -1211,7 +1211,32 @@
     "native_sha256": "ba8553d1c099baa4ce8bb9c94f9b312cb4b038e0521a45b679cfaa92a1b7ecf4",
     "statements": 4,
     "syntax_sha256": "a5049519bf8972e3826a4f94d0492e3aaee3f69ce1754b1caf043be99be7cd17",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "mirroring": {
+          "mirror-session": [
+            {
+              "destination": {
+                "interface": "sup-eth0",
+                "kind": "cpu"
+              },
+              "id": 9,
+              "kind": "local",
+              "mirror-source": [
+                {
+                  "direction": "rx",
+                  "interface": "Ethernet1/15",
+                  "kind": "interface",
+                  "sequence": 1
+                }
+              ],
+              "shutdown": true
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
   },
   "nxos-cdp-suppression": {
     "native_sha256": "6eb2c9da64cbfb0059c133b5da644ffa3ffe4b56e898a755d0a4f190d73cf28e",
@@ -1953,7 +1978,34 @@
     "native_sha256": "20a79b944aa9f6555b48674bb5dae5069c572549d3c9830f5ff9b3be2a1c7ebe",
     "statements": 5,
     "syntax_sha256": "c09e49a52fb1267d7a205acb856bb2d1e46fe85af4d38c022cdb4ca45ecbf965",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "mirroring": {
+          "erspan-origin": "192.0.2.41",
+          "mirror-session": [
+            {
+              "destination": {
+                "address": "192.0.2.40",
+                "kind": "erspan"
+              },
+              "erspan-id": 106,
+              "id": 6,
+              "kind": "erspan-source",
+              "mirror-source": [
+                {
+                  "direction": "both",
+                  "interface": "Ethernet1/10",
+                  "kind": "interface",
+                  "sequence": 1
+                }
+              ],
+              "shutdown": true
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
   },
   "nxos-evpn-anycast-gateway": {
     "native_sha256": "d269ce73e9cf2e9af160647bc07f65196732562aca63c74546489d8f11961119",
@@ -5084,13 +5136,99 @@
     "native_sha256": "7bb608c7234837994e5ef6a0cafa7f4a08615ff3542a606306dfa409926dee83",
     "statements": 3,
     "syntax_sha256": "24c29dc756b61c618018bc2e92502d8380a64afd7481453628ddc63b787d98b5",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "mirroring": {
+          "mirror-session": [
+            {
+              "destination": {
+                "interface": "Ethernet1/20",
+                "kind": "interface"
+              },
+              "id": 5,
+              "kind": "local",
+              "mirror-source": [
+                {
+                  "direction": "rx",
+                  "interface": "Ethernet1/10",
+                  "kind": "interface",
+                  "sequence": 1
+                }
+              ]
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-span-multiple-sources-shut": {
+    "native_sha256": "aefc18dc5d1be63896ace833cab3940780825ea447b343f6b15207f7239c7ad8",
+    "statements": 5,
+    "syntax_sha256": "0056be0402871af4155627e92dd66c5bbfa1739053a44218bafa286f201ea227",
+    "typed": {
+      "opennv-rosetta:device": {
+        "mirroring": {
+          "mirror-session": [
+            {
+              "destination": {
+                "interface": "Ethernet1/30",
+                "kind": "interface"
+              },
+              "id": 8,
+              "kind": "local",
+              "mirror-source": [
+                {
+                  "direction": "rx",
+                  "interface": "Ethernet1/11",
+                  "kind": "interface",
+                  "sequence": 1
+                },
+                {
+                  "direction": "tx",
+                  "interface": "Ethernet1/12",
+                  "kind": "interface",
+                  "sequence": 2
+                }
+              ],
+              "shutdown": true
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
   },
   "nxos-span-vlan-source": {
     "native_sha256": "c924e61425ac09408502b7f0f2c8db540ceb5de4bac232794497b41543f68bdc",
     "statements": 4,
     "syntax_sha256": "055314cb4a61e17c24c95b0dd79215a8846dab22df2a52923d3f0ebffee35e4d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "mirroring": {
+          "mirror-session": [
+            {
+              "destination": {
+                "interface": "Ethernet1/29",
+                "kind": "interface"
+              },
+              "id": 7,
+              "kind": "local",
+              "mirror-source": [
+                {
+                  "direction": "both",
+                  "kind": "vlan",
+                  "sequence": 1,
+                  "vlan": 120
+                }
+              ],
+              "shutdown": true
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
   },
   "nxos-sr-mpls-feature": {
     "native_sha256": "3a8f1a895549e1f68e8c76493262600c901e8a604676f4bfcc62a8becf175f18",
@@ -5461,10 +5599,54 @@
     "typed": null
   },
   "nxos-tls-nxapi-sudi-policy": {
-    "native_sha256": "5de8c6363ea6a32bef958d8a60af9725d4a9a1b8afc58ec495ac3f309baf02e3",
+    "native_sha256": "578fe7beebeb3b772268599ebaf50f7fcb2fb7da43a8add22fd775b638d8ba4e",
     "statements": 3,
-    "syntax_sha256": "f1837305d58a3f9484726ff1fd40271422f915a5aebc5f23a288d86ed9f99645",
-    "typed": null
+    "syntax_sha256": "222bafb5846739742effd28b5ad1ac7fe106fa32f856d3de50edda2bf993ad93",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "nxapi"
+            ]
+          }
+        },
+        "trust-profiles": {
+          "nxapi": {
+            "certificate": "sudi",
+            "protocols": [
+              "TLSv1.2"
+            ]
+          },
+          "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-tls12-and-tls13-without-sudi": {
+    "native_sha256": "95d9c008965d95097637d88849319377b47f189463aa4ec7b3a9e261bcde235d",
+    "statements": 2,
+    "syntax_sha256": "0639889ebd80d67cb1164aee14f5055366d9a1b09d8806a672d84b12473d7d23",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "nxapi"
+            ]
+          }
+        },
+        "trust-profiles": {
+          "nxapi": {
+            "protocols": [
+              "TLSv1.2",
+              "TLSv1.3"
+            ]
+          },
+          "profile": "nxos"
+        }
+      }
+    }
   },
   "nxos-trunk-port": {
     "native_sha256": "bb8428365415a6a8c0e4f5592ba9ff37ac5b98b9255de3cbba0b4b50ad82fdf5",

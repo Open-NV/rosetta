@@ -44,6 +44,22 @@ Arista's [Data Plane Security guide](https://www.arista.com/en/um-eos/eos-data-p
 
 The campaign sends no DHCP, ARP, or IPv6 relay traffic and does not validate bindings or forwarding. Static FDB state can override a dynamically learned MAC/VLAN entry. Release scopes and assumptions are in [switch-cases-v1.json](switch-cases-v1.json). The report uses `case_set_id=eos-l2-services-v1` and the existing report validator checks it.
 
+## Local mirror, disabled HTTPS client-certificate, and IS-IS readbacks
+
+`bash lab/eos/run.sh campaign-mirror-security` selects the fixed
+[mirror-security-v1.json](mirror-security-v1.json) set. The local SPAN case
+uses two guest-only Ethernet ports and no remote destination. The HTTPS case
+requests a client certificate syntactically, then explicitly shuts down the
+management API. It does not issue `no shutdown` or `protocol https`. The
+IS-IS case uses a route map to constrain connected redistribution to one
+documentation-prefix loopback. It does not enable IS-IS on an interface, so
+the campaign can check configuration retention without a peer or adjacency.
+
+These are CLI readback checks only. They do not test packet copying, TLS
+client validation, route-map behavior, IS-IS adjacency or route advertisement.
+The campaign has not been run in a guest. Verify release and cEOS support
+through the isolated campaign before interpreting any accepted command.
+
 
 The switch runner creates Ethernet2 through Ethernet7 inside the isolated
 guest. No physical or host link participates. Each case reads the running

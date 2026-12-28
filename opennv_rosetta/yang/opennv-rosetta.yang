@@ -1504,6 +1504,150 @@ module opennv-rosetta {
             leaf address { type string { length "1..64"; } }
         }
     }
+    container xr-mirroring {
+      presence "IOS XR ERSPAN source sessions using a GRE tunnel.";
+      leaf profile { type enumeration { enum iosxr; } mandatory true; }
+      list session {
+        key name;
+        min-elements 1;
+        leaf name { type identifier; }
+        leaf destination { type string { pattern 'tunnel-ip[1-9][0-9]{0,4}'; } mandatory true; }
+        list source {
+          key interface;
+          min-elements 1;
+          leaf interface { type identifier; }
+          leaf receive-only { type boolean; must ". = 'true'"; }
+          leaf port-level { type boolean; must ". = 'true'"; }
+          must "receive-only or port-level";
+        }
+      }
+    }
+    container mirroring {
+      presence "Explicit SPAN or selected ERSPAN configuration.";
+      leaf profile {
+        type enumeration { enum ios; enum iosxe; enum nxos; enum eos; enum vyos; }
+        mandatory true;
+      }
+      list port-mirror {
+        key "interface direction";
+        when "../profile = 'vyos'";
+        min-elements 1;
+        leaf interface { type identifier; }
+        leaf direction { type enumeration { enum ingress; enum egress; } }
+        leaf destination { type identifier; mandatory true; }
+        must "interface != destination";
+      }
+      leaf erspan-origin {
+        type string { length "2..45"; pattern '[0-9a-fA-F:.]+'; }
+        description "NX-OS global ERSPAN origin IP. Python validates the IP literal.";
+      }
+      list mirror-session {
+        when "../profile != 'vyos'";
+        key "id";
+        min-elements 1;
+        ordered-by user;
+        leaf id {
+          type union {
+            type uint8 { range "1..66"; }
+            type string { length "1..63"; pattern '[A-Za-z0-9][A-Za-z0-9_.-]*'; }
+          }
+        }
+        leaf kind { type enumeration { enum local; enum erspan-source; } mandatory true; }
+        leaf shutdown {
+          type boolean;
+          description "Only explicit NX-OS shut is represented; omitted means unspecified/default.";
+        }
+        leaf erspan-id {
+          type uint16 { range "1..1023"; }
+          description "NX-OS ERSPAN session ID.";
+        }
+        list mirror-source {
+          key "sequence";
+          min-elements 1;
+          ordered-by user;
+          leaf sequence { type uint16 { range "1..65535"; } }
+          leaf kind { type enumeration { enum interface; enum vlan; } mandatory true; }
+          leaf interface { type string { length "1..64"; } }
+          leaf vlan { type uint16 { range "1..4094"; } }
+          leaf direction { type enumeration { enum rx; enum tx; enum both; } }
+          leaf access-list { type string { length "1..63"; } }
+          must "(kind = 'interface' and interface and not(vlan)) or (kind = 'vlan' and vlan and not(interface))";
+          description "Order is preserved. EOS supports interface sources only in this subset.";
+        }
+        container destination {
+          presence "One explicit mirror destination.";
+          leaf kind { type enumeration { enum interface; enum cpu; enum erspan; enum gre; } mandatory true; }
+          leaf interface { type string { length "1..64"; } }
+          leaf address { type string { length "2..45"; pattern '[0-9a-fA-F:.]+'; } }
+          leaf origin { type string { length "2..45"; pattern '[0-9a-fA-F:.]+'; } }
+          leaf erspan-id { type uint16 { range "1..1023"; } }
+          leaf source-address { type string { length "2..45"; pattern '[0-9a-fA-F:.]+'; } }
+          leaf destination-address { type string { length "2..45"; pattern '[0-9a-fA-F:.]+'; } }
+          must "(kind = 'interface' and interface and not(address) and not(origin) and not(erspan-id) and not(source-address) and not(destination-address)) or (kind = 'cpu' and ((../../profile = 'eos' and not(interface)) or (../../profile = 'nxos' and interface = 'sup-eth0')) and not(address) and not(origin) and not(erspan-id) and not(source-address) and not(destination-address)) or (kind = 'erspan' and address and not(interface) and not(source-address) and not(destination-address) and ((../../profile = 'nxos' and ../erspan-id and not(origin) and not(erspan-id)) or (../../profile = 'iosxe' and origin and erspan-id and not(../erspan-id)))) or (kind = 'gre' and ../../profile = 'eos' and source-address and destination-address and not(interface) and not(address) and not(origin) and not(erspan-id))";
+        }
+      }
+    }
+    container trust-profiles {
+      presence "Explicit profile-scoped TLS and trust configuration.";
+      leaf profile {
+        type enumeration { enum ios; enum iosxe; enum iosxr; enum nxos; enum eos; enum vyos; }
+        mandatory true;
+      }
+      list trustpoint {
+        when "../profile = 'ios' or ../profile = 'iosxe' or ../profile = 'iosxr'";
+        key name;
+        min-elements 1;
+        leaf name { type identifier; }
+        leaf enrollment {
+          type enumeration { enum terminal; enum url; }
+          mandatory true;
+        }
+        leaf url {
+          when "../enrollment = 'url'";
+          type string { length "1..512"; }
+          mandatory true;
+        }
+        leaf subject-name { type string { length "1..256"; } }
+        leaf revocation-check {
+          type enumeration { enum none; enum crl; enum ocsp; }
+        }
+        must "(enrollment = 'url' and url) or (enrollment = 'terminal' and not(url))";
+      }
+      container nxapi {
+        when "../profile = 'nxos'";
+        presence "Explicit NX-API TLS settings.";
+        must "certificate or protocols";
+        leaf certificate { type enumeration { enum sudi; } }
+        leaf-list protocols {
+          type enumeration { enum TLSv1.2; enum TLSv1.3; }
+          ordered-by user;
+        }
+        must "not(certificate = 'sudi' and protocols = 'TLSv1.3')";
+      }
+      container http-commands {
+        when "../profile = 'eos'";
+        presence "Explicit EOS HTTP Commands API TLS setting.";
+        leaf enabled { type boolean; description "Explicit management API administrative state."; }
+        leaf request-client-certificate {
+          type boolean;
+          must ". = 'true'";
+          mandatory true;
+        }
+      }
+      list remote-syslog {
+        when "../profile = 'vyos'";
+        key address;
+        min-elements 1;
+        leaf address { type string { length "1..253"; } }
+        leaf protocol { type enumeration { enum tcp; } mandatory true; }
+        container tls {
+          presence "TLS is explicitly enabled for this remote syslog target.";
+          leaf auth-mode { type enumeration { enum name; } mandatory true; }
+          leaf ca-certificate { type identifier; mandatory true; }
+          leaf permitted-peer { type string { length "1..253"; } mandatory true; }
+        }
+      }
+    }
     container rip {
       presence "Profile-scoped RIP and RIPng configuration";
       leaf profile { type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; enum iosxr; enum eos; enum vyos; } mandatory true; }
@@ -1538,8 +1682,29 @@ module opennv-rosetta {
         leaf maximum-paths { type uint8 { range "1..64"; } }
         leaf redistribute-static-map { type identifier; }
         leaf redistribute-direct-map { type identifier; }
-        leaf timeout { type uint16 { range "1..65535"; } }
-        leaf garbage-collection { type uint16 { range "1..65535"; } }
+        leaf update {
+          type uint32 { range "5..2147483647"; }
+          units seconds;
+          must "../syntax = 'set' and ../family = 'ipv4'";
+        }
+        leaf timeout {
+          type uint32 { range "1..2147483647"; }
+          units seconds;
+          must "../syntax = 'set' and ((../family = 'ipv4' and . >= 5) or (../family = 'ipv6' and . <= 65535))";
+        }
+        leaf garbage-collection {
+          type uint32 { range "1..2147483647"; }
+          units seconds;
+          must "../syntax = 'set' and ((../family = 'ipv4' and . >= 5) or (../family = 'ipv6' and . <= 65535))";
+        }
+        leaf distribute-list-in {
+          type identifier;
+          must "../../profile = 'vyos' and ../syntax = 'set' and ../family = 'ipv4'";
+        }
+        leaf distribute-list-out {
+          type identifier;
+          must "../../profile = 'vyos' and ../syntax = 'set' and ../family = 'ipv4'";
+        }
         container basic-timers {
           presence "Explicit IOS RIP timer tuple in seconds.";
           must "../syntax = 'classic'";
@@ -1607,11 +1772,11 @@ module opennv-rosetta {
           }
           leaf distribute-list-in {
             type identifier;
-            must "(../../../profile = 'ios' or ../../../profile = 'iosxe') and ../../family = 'ipv4' and ../../syntax = 'classic'";
+            must "../../family = 'ipv4' and (((../../../profile = 'ios' or ../../../profile = 'iosxe') and ../../syntax = 'classic') or (../../../profile = 'vyos' and ../../syntax = 'set'))";
           }
           leaf distribute-list-out {
             type identifier;
-            must "(../../../profile = 'ios' or ../../../profile = 'iosxe') and ../../family = 'ipv4' and ../../syntax = 'classic'";
+            must "../../family = 'ipv4' and (((../../../profile = 'ios' or ../../../profile = 'iosxe') and ../../syntax = 'classic') or (../../../profile = 'vyos' and ../../syntax = 'set'))";
           }
         }
       }

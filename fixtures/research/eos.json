@@ -1489,5 +1489,19 @@
     "source": "https://www.arista.com/en/um-eos/eos-is-is",
     "assumption": "IS-IS process-level export with a referenced route map. Review the default level and allow only approved prefixes.",
     "native": "router isis LAB\n   net 49.0001.0000.0000.0002.00\n   redistribute static route-map LAB-STATIC\n   address-family ipv4 unicast\n"
+  },
+  {
+    "id": "eos-span-port-channel-source",
+    "feature": "span-and-erspan",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "EOS mirror source is a Port-Channel, destination is Ethernet, and the source direction is ingress. Confirm Port-Channel source state and per-platform mirroring limits. This does not model the referenced Port-Channel configuration.",
+    "native": "monitor session LAB-PO source port-channel 10 rx\nmonitor session LAB-PO destination ethernet 20"
+  },
+  {
+    "id": "eos-span-gre-egress",
+    "feature": "span-and-erspan",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "EOS GRE mirroring destination and egress source form documented in the EOS data-transfer guide. GRE support is limited to select platforms. The example uses reserved documentation addresses and does not model tunnel reachability or routing.",
+    "native": "monitor session LAB-GRE-TX source ethernet 4 tx\nmonitor session LAB-GRE-TX destination tunnel mode gre source 192.0.2.10 destination 192.0.2.20"
   }
 ]

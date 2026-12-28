@@ -44,6 +44,7 @@ class _Partner:
     interface: str
     address: IPv4Interface
     exports: frozenset[IPv4Network]
+    vlan: int | None
 
 
 def _require(condition):
@@ -52,10 +53,18 @@ def _require(condition):
 
 
 def _partner(data):
-    _require(
-        isinstance(data, dict) and data.keys() == {"platform", "interface", "address", "export"}
-    )
-    _require(data["platform"] in CLASSIC and _ETHERNET.fullmatch(data["interface"]))
+    keys = {"platform", "interface", "address", "export"}
+    _require(isinstance(data, dict) and data.keys() in (keys, keys | {"vlan"}))
+    _require(data["platform"] in CLASSIC and isinstance(data["interface"], str))
+    physical, _, unit = data["interface"].partition(".")
+    _require(_ETHERNET.fullmatch(physical))
+    vlan = data.get("vlan")
+    if "vlan" in data:
+        # The subinterface number is a local identifier, not the on-wire VID.
+        _require(type(vlan) is int and 1 <= vlan <= 4094)
+        _require(re.fullmatch("[1-9][0-9]{0,4}", unit) and int(unit) <= 65535)
+    else:
+        _require(physical == data["interface"])
     link = IPv4Interface(data["address"])
     _require(str(link) == data["address"] and link.network.prefixlen in (30, 31))
     _require(
@@ -68,7 +77,7 @@ def _partner(data):
     _require(len(exports) == len(values) and {str(n) for n in exports} == set(values))
     # Each export in this narrow profile has a distinct local Ethernet subnet.
     _require(all(8 <= n.prefixlen <= 31 for n in exports))
-    return _Partner(data["platform"], data["interface"], link, exports)
+    return _Partner(data["platform"], data["interface"], link, exports, vlan)
 
 
 def _agreement(text):
@@ -76,6 +85,7 @@ def _agreement(text):
     _require(isinstance(data, dict) and data.keys() == {"left", "right"})
     a, b = _partner(data["left"]), _partner(data["right"])
     _require(a.address.network == b.address.network and a.address.ip != b.address.ip)
+    _require(a.vlan == b.vlan)
     # Include excluded ranges so an overlap cannot be hidden by a broad summary.
     networks = sorted([*_UNSUITABLE, a.address.network, *a.exports, *b.exports])
     _require(all(not x.overlaps(y) for x, y in zip(networks, networks[1:])))
@@ -86,13 +96,23 @@ def _interface_addresses(device, partner, issues):
     local = set()
     handoff = None
     ports = set()
+    parent = partner.interface.split(".")[0] if partner.vlan is not None else None
     for port in device["interfaces"]["interface"]:
         name, cfg = port["name"], port["config"]
-        _require(_ETHERNET.fullmatch(name) and name not in ports)
+        _require(name not in ports and (name == partner.interface or _ETHERNET.fullmatch(name)))
         ports.add(name)
-        _require(cfg.keys() <= {"name", "description", "address", "enabled"})
         if cfg.get("enabled") is not True:
             issues.add("interface-not-explicitly-enabled")
+        allowed = {"name", "description", "enabled"}
+        if name == parent:
+            _require(cfg.keys() <= allowed)
+            continue
+        allowed.add("address")
+        if name == partner.interface and partner.vlan is not None:
+            allowed.add("dot1q")
+            if cfg.get("dot1q") != {"outer-id": partner.vlan}:
+                issues.add("handoff-vlan-mismatch")
+        _require(cfg.keys() <= allowed)
         (address,) = cfg["address"]
         ip = IPv4Interface(address)
         if name == partner.interface:
@@ -106,6 +126,8 @@ def _interface_addresses(device, partner, issues):
             if ip.network in local:
                 issues.add("duplicate-local-network")
             local.add(ip.network)
+    if parent is not None and parent not in ports:
+        issues.add("handoff-parent-missing")
     if handoff != partner.address:
         issues.add("handoff-address-or-port-mismatch")
     if local != partner.exports:

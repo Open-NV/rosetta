@@ -47,11 +47,20 @@ rosetta check-extranet fixtures/devices/extranet/agreement.json \
   fixtures/devices/extranet/ios.cfg fixtures/devices/extranet/iosxe.cfg
 ```
 
-The command accepts two isolated, untagged, default-VRF IPv4 fragments in either IOS profile. Each side needs one enabled /30 or /31 handoff, one enabled Ethernet interface per connected export and one RIPv2 process. Both ends must select the same subnet with distinct valid addresses. The checker requires disjoint export and transit networks, classful network selectors, explicit version settings in both directions, disabled automatic summarization and a single exception to the passive default.
+The command accepts two isolated, default-VRF IPv4 fragments on an untagged or single-tagged Ethernet handoff in either IOS profile. Each side needs one enabled /30 or /31 handoff, one enabled Ethernet interface per connected export and one RIPv2 process. Both ends must select the same subnet with distinct valid addresses. The checker requires disjoint export and transit networks, classful network selectors, explicit version settings in both directions, disabled automatic summarization and a single exception to the passive default.
+
+For the [single-tag agreement](../fixtures/devices/extranet/tagged/agreement.json), both partners specify VLAN 217. The [IOS endpoint](../fixtures/devices/extranet/tagged/ios.cfg) uses subinterface 17 and the [XE endpoint](../fixtures/devices/extranet/tagged/iosxe.cfg) uses 909. Those numbers are local. The two explicit `encapsulation dot1Q` commands determine the wire tag. Both must match the agreement, even if both routers change together.
+
+```sh
+rosetta check-extranet fixtures/devices/extranet/tagged/agreement.json \
+  fixtures/devices/extranet/tagged/ios.cfg fixtures/devices/extranet/tagged/iosxe.cfg
+```
+
+For a tagged service, set `interface` to the full subinterface name and `vlan` to an integer from 1 to 4094 at each end. This comparison accepts local units 1–65535 on explicitly enabled Ethernet parents without an address with no other services in the input. Bind the address, RIP versions, filters and passive exception to the subinterface. For an untagged service omit `vlan` on both sides and use the physical port. The [IOS guide](https://www.cisco.com/en/US/docs/ios-xml/ios/lanswitch/configuration/15-0sy/lsw-conf-rout-vlan.html) and [IOS XE guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_lsw-conf-rout-vlan.html) describe the encapsulation. Check port capabilities and reserved values for the chosen product. These paired tagged examples have offline coverage only.
 
 Each side needs separate named inbound and outbound prefix lists. Only exact permits are accepted. Each inbound set must equal the other company’s agreed exports. Each outbound set must equal its own agreed exports. A simultaneous change to both routers still fails if it differs from the agreement. The [regressions](../tests/opennv/test_extranet.py) include shared major networks, a /31, extra permits, denied routes, overlapping allocations and missing references.
 
-Exit code 0 means the selected configuration and agreement checks passed. Code 1 reports issue codes and code 2 indicates invocation or input errors. The report omits addresses, configuration and file paths. More complex policies, authentication, tagged links, redistribution, unrelated configuration and implicit interface defaults require separate review. A successful comparison provides no evidence of authentication, live exchange, suppression of unwanted routes, session recovery or packet forwarding. Verify those separately with the partner in an isolated lab.
+Exit code 0 means the selected configuration and agreement checks passed. Code 1 reports issue codes and code 2 indicates invocation or input errors. The report omits addresses, configuration and file paths. More complex policies, authentication, tag translation, stacked tags, redistribution, unrelated configuration and implicit interface defaults require separate review. A successful comparison provides no evidence of authentication, live exchange, suppression of unwanted routes, session recovery or packet forwarding. Verify those separately with the partner in an isolated lab.
 
 ## Physical validation
 

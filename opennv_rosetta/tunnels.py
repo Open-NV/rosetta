@@ -92,6 +92,9 @@ def cli(profile: str, interface: str, line: str, cfg: dict) -> bool:
     if m := re.fullmatch(r"tunnel destination (\S+)", line):
         _set(settings, "destination", ip(m[1]))
         return True
+    if profile == "iosxr" and line in {"tunnel mode gre ipv4", "tunnel mode gre ipv6"}:
+        _set(settings, "mode", "gre-" + line.split()[-1])
+        return True
     if line == "tunnel mode " + NATIVE_MODE[profile]:
         _set(settings, "mode", "gre-ipv4-encap" if profile == "iosxr" else "gre-ipv4")
         return True
@@ -210,7 +213,9 @@ def validate(profile: str, interface: str, settings: dict) -> None:
             raise ConfigError("Invalid GRE identifier")
     if profile in {"iosxr", "iosxe_sdwan"} and "source-interface" in settings:
         raise ConfigError("This GRE profile requires an explicit source address")
-    allowed_modes = {"gre-ipv4-encap"} if profile == "iosxr" else {"gre-ipv4"}
+    allowed_modes = (
+        {"gre-ipv4-encap", "gre-ipv4", "gre-ipv6"} if profile == "iosxr" else {"gre-ipv4"}
+    )
     if profile == "vyos":
         allowed_modes.add("gre-ipv6")
     if (
@@ -241,7 +246,10 @@ def render_cli(profile: str, interface: str, settings: dict) -> list[str]:
         raise ConfigError("Tunnel profile does not match render target")
     validate(profile, interface, settings)
     source = settings.get("source-address", settings.get("source-interface"))
-    lines = [" tunnel mode " + NATIVE_MODE[profile]]
+    native_mode = NATIVE_MODE[profile]
+    if profile == "iosxr" and settings["mode"] in {"gre-ipv4", "gre-ipv6"}:
+        native_mode = settings["mode"].replace("-", " ")
+    lines = [" tunnel mode " + native_mode]
     if profile == "eos" and "source-interface" in settings:
         lines.append(" tunnel source interface " + source)
     else:

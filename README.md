@@ -17,13 +17,14 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 
 - [Feature inventory and lab requirements](inventory/README.md) compares IOS, autonomous IOS XE, managed Catalyst SD-WAN IOS XE, Nexus NX-OS, IOS XR, Arista EOS, community SONiC and VyOS.
 - [Fleet comparison](docs/fleet.md) checks pairs of complete configurations serially and reports drift and missing coverage.
+- [Traffic mirroring](docs/mirroring.md) covers selected SPAN, ERSPAN and VyOS port bindings. [TLS and trust profiles](docs/trust-profiles.md) cover declarative settings and certificate review checks.
 - [Route redistribution](docs/redistribution.md) covers selected OSPF, IS-IS and RIP export policies and [SONiC exports into BGP](docs/sonic-redistribution.md).
 - [RPKI cache clients](docs/rpki.md) cover endpoint settings and dependencies for five profiles.
 - [SONiC DHCP tables](docs/sonic-dhcp.md) distinguish relay targets from server scopes, options and port or match assignments.
 - [Cisco DHCP servers](docs/cisco-dhcp.md) and [EOS and VyOS address pools](docs/dhcp-scopes.md) keep server settings separate from relay behavior.
 - [VPN route target check](docs/vpn-pair.md) compares explicit export and import directions, including one-way partner agreements. [VyOS VPN policy](docs/vyos-vpn.md) covers its VRF-specific settings.
 - [Ethernet pair checks](docs/ethernet-controls.md#compare-two-handoff-configurations) compare the configured rate, duplex, negotiation, FEC and pause directions at opposite ends.
-- [Partner route checks](docs/ethernet-wan.md#checking-an-extranet-agreement) compare two IOS or autonomous XE RIPv2 configurations against an independent exchange agreement.
+- [Partner route checks](docs/ethernet-wan.md#checking-an-extranet-agreement) compare two IOS or autonomous XE RIPv2 configurations against an independent exchange agreement for an untagged or single-tagged Ethernet handoff.
 - [Managed XE application visibility](docs/sdwan-coverage.md) covers Cloud OnRamp telemetry and documented limits.
 - [SONiC distribution scope](docs/sonic-coverage.md) distinguishes community CONFIG_DB from vendor MAC ACLs and [Dell DHCP snooping and PTP examples](docs/sonic-distribution.md).
 - [Hardware and controller qualification cases](inventory/hardware.md) give platform dependencies, documentation, candidate configurations and outstanding checks.

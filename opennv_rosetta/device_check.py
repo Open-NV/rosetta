@@ -70,6 +70,32 @@ def _check(profile, text, implicit_vrfs):
         or "evpn" in device.get("routing", {}).get("bgp", {})
     ):
         issues.add("fabric-underlay-and-forwarding-review-required")
+    if profile == "vyos" and any("vyos-macsec" in cfg for cfg in port_configs):
+        disabled = {cfg["name"] for cfg in port_configs if cfg.get("enabled") is False}
+        for cfg in port_configs:
+            if settings := cfg.get("vyos-macsec"):
+                if cfg["name"] in disabled or settings["source-interface"] in disabled:
+                    issues.add("macsec-disabled-interface")
+                if settings.get("encrypt") is not True:
+                    issues.add("macsec-authentication-only-review-required")
+    if "xr-mirroring" in device:
+        issues.add("mirror-session-capability-and-data-exposure-review-required")
+        issues.add("mirror-remote-destination-review-required")
+    if mirrors := device.get("mirroring"):
+        issues.add("mirror-session-capability-and-data-exposure-review-required")
+        if any(
+            row["destination"]["kind"] in {"erspan", "gre"}
+            for row in mirrors.get("mirror-session", [])
+        ):
+            issues.add("mirror-remote-destination-review-required")
+    if trust := device.get("trust-profiles"):
+        issues.add("tls-trust-anchor-and-peer-validation-review-required")
+        if any(row.get("revocation-check") == "none" for row in trust.get("trustpoint", [])):
+            issues.add("certificate-revocation-disabled")
+        if trust.get("http-commands", {}).get("enabled") is True:
+            issues.add("management-api-exposure-review-required")
+        if trust.get("nxapi", {}).get("certificate") == "sudi":
+            issues.add("nxapi-sudi-certificate-replacement-review-required")
     if "rpki" in device or origin_maps(device):
         issues.add("rpki-cache-reachability-and-origin-policy-review-required")
     if device.keys() & {"cisco-dhcp", "dhcp-scopes"}:
