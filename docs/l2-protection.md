@@ -46,3 +46,22 @@ A complete intended scope can still isolate clients if those assumptions fail.
 - Cisco IOS 15.2(2)E Catalyst 2960-XR DHCP trust, snooping limits, and VLAN range example: [Configuring DHCP](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_0101001.pdf#page=15).
 
 These references establish CLI forms and documented dependencies only. The offline parser and tests make no device acceptance, data-plane, security efficacy, or hardware-support claims. IOS XR, managed IOS XE SD-WAN, SONiC, and VyOS are excluded because this subset has no sufficiently grounded matching representation in the existing fixture/profile model.
+
+## Trust and binding checks
+
+The IOS, autonomous IOS XE and NX-OS examples for trusted trunks and
+source-guarded access ports include explicit VLAN definitions. Removing a
+protected VLAN produces an unresolved reference. A trusted port requires a
+review of the actual server or relay path regardless of the switchport mode.
+The trusted state is never inferred from trunk mode. For source guard,
+verify that the expected endpoints have valid DHCP or static bindings and
+that the bindings survive the intended restart sequence. These checks remain
+open after a successful configuration comparison.
+
+For an explicitly trusted port the offline check looks for overlap between
+its access VLAN or allowed trunk list and the applicable DHCP or DAI scope.
+For guarded Cisco clients it also checks for a modeled DHCP-trusted path
+carrying the client VLAN. DAI trust alone does not satisfy this check.
+The EOS subset models Option 82 and explicit trunk VLANs. It cannot establish
+DHCP trust. A complete configuration can pass the offline checks while the
+server remains unreachable or a client lacks a live binding.

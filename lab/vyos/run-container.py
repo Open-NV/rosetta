@@ -45,6 +45,7 @@ def main() -> int:
         "nat64",
         "cgnat",
         "filter",
+        "ipsec",
         "dhcp-rpki",
         "dhcp-lease",
         "dns-probe",
@@ -82,6 +83,7 @@ def main() -> int:
             "nat64",
             "cgnat",
             "filter",
+            "ipsec",
         }
         else None
     )
@@ -153,7 +155,7 @@ def main() -> int:
                 candidate = Path(__file__).parent / "pbr/candidate.set"
             elif config_phase == "edge-services":
                 candidate = Path(__file__).parent / "edge-services/candidate.set"
-            elif config_phase in {"mgmt", "nat64", "cgnat", "filter"}:
+            elif config_phase in {"mgmt", "nat64", "cgnat", "filter", "ipsec"}:
                 candidate = Path(__file__).parent / config_phase / "candidate.set"
             elif config_phase == "fabric":
                 candidate = (

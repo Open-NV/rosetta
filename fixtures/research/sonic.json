@@ -1993,5 +1993,257 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang",
     "assumption": "Synthetic VLAN 225 in VrfGREEN with both router advertisement fields. Confirm VRF binding and advertisement behavior on a live target.",
     "native": "{\n  \"VRF\": {\n    \"VrfGREEN\": {}\n  },\n  \"VLAN\": {\n    \"Vlan225\": {\n      \"vlanid\": \"225\"\n    }\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan225\": {\n      \"vrf_name\": \"VrfGREEN\",\n      \"nd_ra_interval\": \"60\",\n      \"nd_other_config_flag\": \"false\"\n    },\n    \"Vlan225|2001:db8:225::1/64\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-group-member",
+    "feature": "bgp-group-member",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-peergroup.yang",
+    "assumption": "A numbered peer inherits its AS from the named peer group. Preserve omitted member timers. Synthetic CONFIG_DB input. Check FRR management mode, peer reachability and effective routing state independently.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_PEER_GROUP\": {\n    \"default|EDGE\": {\n      \"asn\": \"64513\",\n      \"name\": \"external\",\n      \"admin_status\": \"up\",\n      \"holdtime\": \"90\",\n      \"keepalive\": \"30\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.2\": {\n      \"peer_group_name\": \"EDGE\",\n      \"local_addr\": \"192.0.2.1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-group-families",
+    "feature": "bgp-group-families",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-peergroup.yang",
+    "assumption": "An explicit disabled family differs from an omitted family. Check community handling in both contexts. Synthetic CONFIG_DB input. Check FRR management mode, peer reachability and effective routing state independently.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_PEER_GROUP\": {\n    \"default|EDGE\": {\n      \"asn\": \"64513\",\n      \"name\": \"external\",\n      \"admin_status\": \"up\",\n      \"holdtime\": \"90\",\n      \"keepalive\": \"30\"\n    }\n  },\n  \"BGP_PEER_GROUP_AF\": {\n    \"default|EDGE|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"send_community\": \"both\"\n    },\n    \"default|EDGE|ipv6_unicast\": {\n      \"admin_status\": \"down\",\n      \"send_community\": \"none\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-listen-extranet",
+    "feature": "bgp-listen-extranet",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-peergroup.yang",
+    "assumption": "A documentation prefix is associated with an external group. Review admission policy before enabling dynamic peers. Synthetic CONFIG_DB input. Check FRR management mode, peer reachability and effective routing state independently.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_PEER_GROUP\": {\n    \"default|EDGE\": {\n      \"asn\": \"64513\",\n      \"name\": \"external\",\n      \"admin_status\": \"up\",\n      \"holdtime\": \"90\",\n      \"keepalive\": \"30\"\n    }\n  },\n  \"BGP_GLOBALS_LISTEN_PREFIX\": {\n    \"default|198.51.100.0/28\": {\n      \"peer_group\": \"EDGE\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-peer-v6-source",
+    "feature": "bgp-peer-v6-source",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-neighbor.yang",
+    "assumption": "IPv6 transport with an explicit local address and a four-octet private AS. Synthetic CONFIG_DB input. Check FRR management mode, peer reachability and effective routing state independently.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|2001:db8::2\": {\n      \"asn\": \"4200000100\",\n      \"admin_status\": \"up\",\n      \"local_addr\": \"2001:db8::1\",\n      \"min_adv_interval\": \"0\",\n      \"conn_retry\": \"15\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-peer-shutdown",
+    "feature": "bgp-peer-shutdown",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "Stage a passive disabled neighbor with explicit capability intent. Synthetic CONFIG_DB input. Check FRR management mode, peer reachability and effective routing state independently.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.2\": {\n      \"asn\": \"64513\",\n      \"admin_status\": \"down\",\n      \"passive_mode\": \"true\",\n      \"enforce_first_as\": \"true\",\n      \"capability_ext_nexthop\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-peer-bfd",
+    "feature": "bgp-peer-bfd",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "BFD and single-hop TTL policy require a compatible neighbor and daemon configuration. Synthetic CONFIG_DB input. Check FRR management mode, peer reachability and effective routing state independently.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.2\": {\n      \"asn\": \"64513\",\n      \"bfd\": \"true\",\n      \"bfd_check_ctrl_plane_failure\": \"true\",\n      \"ttl_security_hops\": \"1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-group-multihop",
+    "feature": "bgp-group-multihop",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "Verify inherited TTL and reachability to the remote loopback. Synthetic CONFIG_DB input. Check FRR management mode, peer reachability and effective routing state independently.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_PEER_GROUP\": {\n    \"default|MULTI\": {\n      \"asn\": \"64513\",\n      \"ebgp_multihop\": \"true\",\n      \"ebgp_multihop_ttl\": \"5\",\n      \"passive_mode\": \"false\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|198.51.100.2\": {\n      \"peer_group_name\": \"MULTI\",\n      \"local_addr\": \"192.0.2.1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-dual-vrf-peer",
+    "feature": "bgp-dual-vrf-peer",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-global.yang",
+    "assumption": "The same address is reused in separate routing instances. Interface assignment is out of scope. Synthetic CONFIG_DB input. Check FRR management mode, peer reachability and effective routing state independently.",
+    "native": "{\n  \"VRF\": {\n    \"VrfBLUE\": {}\n  },\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    },\n    \"VrfBLUE\": {\n      \"local_asn\": \"64514\",\n      \"router_id\": \"192.0.2.9\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.2\": {\n      \"asn\": \"64513\"\n    },\n    \"VrfBLUE|192.0.2.2\": {\n      \"asn\": \"64515\",\n      \"admin_status\": \"up\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"VrfBLUE|192.0.2.2|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"nhself\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-vrf-import-map",
+    "feature": "bgp-vrf-import-map",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-global.yang",
+    "assumption": "The isolated VRF imports the default table through a synthetic policy. Review route selection and isolation. Synthetic CONFIG_DB input. Check FRR management mode, peer reachability and effective routing state independently.",
+    "native": "{\n  \"VRF\": {\n    \"VrfBLUE\": {}\n  },\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    },\n    \"VrfBLUE\": {\n      \"local_asn\": \"64514\",\n      \"router_id\": \"192.0.2.9\"\n    }\n  },\n  \"ROUTE_MAP\": {\n    \"LAB-IMPORT|10\": {\n      \"route_operation\": \"permit\",\n      \"set_local_pref\": \"180\"\n    }\n  },\n  \"BGP_GLOBALS_AF\": {\n    \"VrfBLUE|ipv4_unicast\": {\n      \"import_vrf\": \"default\",\n      \"import_vrf_route_map\": \"LAB-IMPORT\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-family-distance",
+    "feature": "bgp-family-distance",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-global.yang",
+    "assumption": "Preserve all three explicit distances and verify precedence with competing routes. Synthetic CONFIG_DB input. Check FRR management mode, peer reachability and effective routing state independently.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_GLOBALS_AF\": {\n    \"default|ipv4_unicast\": {\n      \"ebgp_route_distance\": \"21\",\n      \"ibgp_route_distance\": \"201\",\n      \"local_route_distance\": \"202\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-family-multipath",
+    "feature": "bgp-family-multipath",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-global.yang",
+    "assumption": "IPv6 external and internal multipath limits differ. Hardware ECMP capacity is independent. Synthetic CONFIG_DB input. Check FRR management mode, peer reachability and effective routing state independently.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_GLOBALS_AF\": {\n    \"default|ipv6_unicast\": {\n      \"max_ebgp_paths\": \"8\",\n      \"max_ibgp_paths\": \"4\",\n      \"ibgp_equal_cluster_length\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-family-apply-map",
+    "feature": "bgp-family-apply-map",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "The inbound and outbound policy names each use a single-entry leaf-list. Confirm list serialization and direction. Synthetic CONFIG_DB input. Check FRR management mode, peer reachability and effective routing state independently.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.2\": {\n      \"asn\": \"64513\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.2|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"route_map_in\": [\n        \"LAB-IN\"\n      ],\n      \"route_map_out\": [\n        \"LAB-OUT\"\n      ],\n      \"soft_reconfiguration_in\": \"true\"\n    }\n  },\n  \"ROUTE_MAP\": {\n    \"LAB-IN|10\": {\n      \"route_operation\": \"permit\",\n      \"set_local_pref\": \"180\"\n    },\n    \"LAB-OUT|20\": {\n      \"route_operation\": \"deny\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-family-prefix-in",
+    "feature": "bgp-family-prefix-in",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "This fragment tests the older PREFIX_LIST spelling with an IPv6 BGP policy attachment. The pinned YANG leafref requires a separate PREFIX_SET. Database readback can succeed while the binding remains unresolved.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|2001:db8::2\": {\n      \"asn\": \"64513\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|2001:db8::2|ipv6_unicast\": {\n      \"admin_status\": \"up\",\n      \"prefix_list_in\": \"LAB-V6\",\n      \"send_community\": \"all\"\n    }\n  },\n  \"PREFIX_LIST\": {\n    \"LAB-V6|2001:db8:10::/48\": {\n      \"seq\": \"10\",\n      \"family\": \"IPv6\",\n      \"action\": \"permit\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-family-default-map",
+    "feature": "bgp-family-default-map",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "Check default advertisement against the route map and reachability conditions. Synthetic CONFIG_DB input. Check FRR management mode, peer reachability and effective routing state independently.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.2\": {\n      \"asn\": \"64513\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.2|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"send_default_route\": \"true\",\n      \"default_rmap\": \"LAB-DEFAULT\"\n    }\n  },\n  \"ROUTE_MAP\": {\n    \"LAB-DEFAULT|10\": {\n      \"route_operation\": \"permit\",\n      \"set_local_pref\": \"180\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-family-reflect-self",
+    "feature": "bgp-family-reflect-self",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "The client is internal. Check next-hop rewriting on reflected routes and large community support. Synthetic CONFIG_DB input. Check FRR management mode, peer reachability and effective routing state independently.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.2\": {\n      \"asn\": \"64512\",\n      \"local_addr\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.2|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"rrclient\": \"true\",\n      \"nhself\": \"true\",\n      \"nexthop_self_force\": \"true\",\n      \"send_community\": \"large\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-family-explicit-limit",
+    "feature": "bgp-family-explicit-limit",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "An external session uses threshold and restart controls. Verify restart semantics on the selected build. Synthetic CONFIG_DB input. Check FRR management mode, peer reachability and effective routing state independently.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.2\": {\n      \"asn\": \"64513\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.2|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"nhself\": \"false\",\n      \"max_prefix_limit\": \"2000\",\n      \"max_prefix_warning_threshold\": \"80\",\n      \"max_prefix_warning_only\": \"false\",\n      \"max_prefix_restart_interval\": \"120\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-network-policy",
+    "feature": "bgp-network-policy",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-global.yang",
+    "assumption": "Distinct network statements separate a policy-bound prefix and a backdoor prefix. Verify import checks against the RIB. Synthetic CONFIG_DB input. Check FRR management mode, peer reachability and effective routing state independently.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"ROUTE_MAP\": {\n    \"LAB-ORIGIN|10\": {\n      \"route_operation\": \"permit\",\n      \"set_local_pref\": \"180\"\n    }\n  },\n  \"BGP_GLOBALS_AF_NETWORK\": {\n    \"default|ipv4_unicast|198.51.100.0/24\": {\n      \"backdoor\": \"false\",\n      \"policy\": \"LAB-ORIGIN\"\n    },\n    \"default|ipv4_unicast|203.0.113.0/24\": {\n      \"backdoor\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-aggregate-v6",
+    "feature": "bgp-aggregate-v6",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-global.yang",
+    "assumption": "Summary-only IPv6 aggregation assumes reachable contributing routes. AS set generation is explicitly disabled. Synthetic CONFIG_DB input. Check FRR management mode, peer reachability and effective routing state independently.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_GLOBALS_AF_AGGREGATE_ADDR\": {\n    \"default|ipv6_unicast|2001:db8:100::/48\": {\n      \"summary_only\": \"true\",\n      \"as_set\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-copp-group-sr-tcm-valid-cbs-cir",
+    "feature": "copp-group-sr-tcm-valid-cbs-cir",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-copp.yang",
+    "assumption": "Current pinned YANG valid policer shape with cbs equal to nonzero cir. Rates, queue and trap handling need target ASIC and control-plane engineering review.",
+    "native": "{\n  \"COPP_GROUP\": {\n    \"LAB_COPP_VALID\": {\n      \"cbs\": \"1000\",\n      \"cir\": \"1000\",\n      \"meter_type\": \"packets\",\n      \"mode\": \"sr_tcm\",\n      \"queue\": \"4\",\n      \"red_action\": \"drop\",\n      \"trap_action\": \"trap\",\n      \"trap_priority\": \"1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-copp-group-storm-default-omissions",
+    "feature": "copp-group-storm-default-omissions",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-copp.yang",
+    "assumption": "Current pinned YANG required trap-action, meter type and mode are explicit. CIR, CBS, queue, trap priority and red action are omitted so their schema defaults are not copied into CONFIG_DB by this case.",
+    "native": "{\n  \"COPP_GROUP\": {\n    \"LAB_COPP_STORM\": {\n      \"meter_type\": \"bytes\",\n      \"mode\": \"storm\",\n      \"trap_action\": \"drop\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-crm-route-percentage-thresholds",
+    "feature": "crm-route-percentage-thresholds",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-crm.yang",
+    "assumption": "Percentage thresholds remain below 100 and the high threshold exceeds low. CRM resource capacities and generated alert behavior vary by ASIC and platform build.",
+    "native": "{\n  \"CRM\": {\n    \"Config\": {\n      \"ipv4_route_threshold_type\": \"percentage\",\n      \"ipv4_route_high_threshold\": \"90\",\n      \"ipv4_route_low_threshold\": \"60\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-crm-route-used-counts",
+    "feature": "crm-route-used-counts",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-crm.yang",
+    "assumption": "Absolute used-resource thresholds use uint16 values with high greater than low. They are synthetic thresholds. capacity and alert behavior need platform validation.",
+    "native": "{\n  \"CRM\": {\n    \"Config\": {\n      \"ipv4_route_threshold_type\": \"used\",\n      \"ipv4_route_high_threshold\": \"12000\",\n      \"ipv4_route_low_threshold\": \"8000\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-warm-restart-bgp-min-timer-eoiu-off",
+    "feature": "warm-restart-bgp-min-timer-eoiu-off",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-warm-restart.yang",
+    "assumption": "Current pinned BGP warm-restart timer boundary (1 second) and explicit false EOIU setting. This tests CONFIG_DB shape only. recovery and convergence behavior require controlled restart qualification.",
+    "native": "{\n  \"WARM_RESTART\": {\n    \"bgp\": {\n      \"bgp_timer\": \"1\",\n      \"bgp_eoiu\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-warm-restart-bgp-max-timer-eoiu-omitted",
+    "feature": "warm-restart-bgp-max-timer-eoiu-omitted",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-warm-restart.yang",
+    "assumption": "Current pinned BGP timer upper boundary (3600 seconds). EOIU is omitted to preserve its absent state. restart compatibility is not inferred.",
+    "native": "{\n  \"WARM_RESTART\": {\n    \"bgp\": {\n      \"bgp_timer\": \"3600\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-ztp-active-dual-stack-inband",
+    "feature": "ztp-active-dual-stack-inband",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ztp.yang",
+    "assumption": "Current pinned profile enum active with explicit dual-stack in-band and out-of-band false. External provisioning services and network reachability are not part of this CONFIG_DB shape test.",
+    "native": "{\n  \"ZTP\": {\n    \"mode\": {\n      \"profile\": \"active\",\n      \"inband\": \"true\",\n      \"ipv4\": \"true\",\n      \"ipv6\": \"true\",\n      \"out-of-band\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-ztp-ipv6-explicit-off",
+    "feature": "ztp-ipv6-explicit-off",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ztp.yang",
+    "assumption": "Only ipv6=false is explicit. inband, ipv4, out-of-band and profile remain absent so this case does not rewrite upstream defaults.",
+    "native": "{\n  \"ZTP\": {\n    \"mode\": {\n      \"ipv6\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-srv6-locator-128-bit-length-budget",
+    "feature": "srv6-locator-128-bit-length-budget",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-srv6.yang",
+    "assumption": "Synthetic IPv6 locator with an explicit 128-bit block/node/function/argument length budget. This defines no local SID, VRF or route and does not establish SRv6 dataplane support.",
+    "native": "{\n  \"SRV6_MY_LOCATORS\": {\n    \"LABLOC128\": {\n      \"prefix\": \"2001:db8:128::\",\n      \"block_len\": \"32\",\n      \"node_len\": \"32\",\n      \"func_len\": \"48\",\n      \"arg_len\": \"16\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-srv6-locator-default-lengths-omitted",
+    "feature": "srv6-locator-default-lengths-omitted",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-srv6.yang",
+    "assumption": "Only the IPv6 locator address is explicit. Upstream length defaults are not materialized in this CONFIG_DB fragment and no dataplane capability is implied.",
+    "native": "{\n  \"SRV6_MY_LOCATORS\": {\n    \"LABLOCDEFAULT\": {\n      \"prefix\": \"2001:db8:129::\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-family-apply-map-sets",
+    "feature": "bgp-family-apply-map",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "Explicit ROUTE_MAP_SET declarations and corresponding permit or deny statements for each BGP policy reference. Compare to sonic-bgp-family-apply-map. Validate effective propagation, filtering and local policy before use.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.2\": {\n      \"asn\": \"64513\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.2|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"route_map_in\": [\n        \"LAB-IN\"\n      ],\n      \"route_map_out\": [\n        \"LAB-OUT\"\n      ],\n      \"soft_reconfiguration_in\": \"true\"\n    }\n  },\n  \"ROUTE_MAP\": {\n    \"LAB-IN|10\": {\n      \"route_operation\": \"permit\"\n    },\n    \"LAB-OUT|20\": {\n      \"route_operation\": \"deny\"\n    }\n  },\n  \"ROUTE_MAP_SET\": {\n    \"LAB-IN\": {\n      \"name\": \"LAB-IN\"\n    },\n    \"LAB-OUT\": {\n      \"name\": \"LAB-OUT\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-family-default-map-sets",
+    "feature": "bgp-family-default-map",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "Explicit ROUTE_MAP_SET declarations and corresponding permit or deny statements for each BGP policy reference. Compare to sonic-bgp-family-default-map. Validate effective propagation, filtering and local policy before use.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.2\": {\n      \"asn\": \"64513\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.2|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"send_default_route\": \"true\",\n      \"default_rmap\": \"LAB-DEFAULT\"\n    }\n  },\n  \"ROUTE_MAP\": {\n    \"LAB-DEFAULT|10\": {\n      \"route_operation\": \"permit\"\n    }\n  },\n  \"ROUTE_MAP_SET\": {\n    \"LAB-DEFAULT\": {\n      \"name\": \"LAB-DEFAULT\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-network-policy-sets",
+    "feature": "bgp-network-policy",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-global.yang",
+    "assumption": "Explicit ROUTE_MAP_SET declarations and corresponding permit or deny statements for each BGP policy reference. Compare to sonic-bgp-network-policy. Validate effective propagation, filtering and local policy before use.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"ROUTE_MAP\": {\n    \"LAB-ORIGIN|10\": {\n      \"route_operation\": \"permit\"\n    }\n  },\n  \"BGP_GLOBALS_AF_NETWORK\": {\n    \"default|ipv4_unicast|198.51.100.0/24\": {\n      \"backdoor\": \"false\",\n      \"policy\": \"LAB-ORIGIN\"\n    },\n    \"default|ipv4_unicast|203.0.113.0/24\": {\n      \"backdoor\": \"true\"\n    }\n  },\n  \"ROUTE_MAP_SET\": {\n    \"LAB-ORIGIN\": {\n      \"name\": \"LAB-ORIGIN\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-vrf-import-map-sets",
+    "feature": "bgp-vrf-import-map",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-global.yang",
+    "assumption": "Explicit ROUTE_MAP_SET declarations and corresponding permit or deny statements for each BGP policy reference. Compare to sonic-bgp-vrf-import-map. Validate effective propagation, filtering and local policy before use.",
+    "native": "{\n  \"VRF\": {\n    \"VrfBLUE\": {}\n  },\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    },\n    \"VrfBLUE\": {\n      \"local_asn\": \"64514\",\n      \"router_id\": \"192.0.2.9\"\n    }\n  },\n  \"ROUTE_MAP\": {\n    \"LAB-IMPORT|10\": {\n      \"route_operation\": \"permit\"\n    }\n  },\n  \"BGP_GLOBALS_AF\": {\n    \"VrfBLUE|ipv4_unicast\": {\n      \"import_vrf\": \"default\",\n      \"import_vrf_route_map\": \"LAB-IMPORT\"\n    }\n  },\n  \"ROUTE_MAP_SET\": {\n    \"LAB-IMPORT\": {\n      \"name\": \"LAB-IMPORT\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-aggregate-v6-sets",
+    "feature": "bgp-aggregate-v6",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-global.yang",
+    "assumption": "Explicit ROUTE_MAP_SET declarations and corresponding permit or deny statements for each BGP policy reference. Compare to sonic-bgp-aggregate-v6. Validate effective propagation, filtering and local policy before use.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_GLOBALS_AF_AGGREGATE_ADDR\": {\n    \"default|ipv6_unicast|2001:db8:100::/48\": {\n      \"summary_only\": \"true\",\n      \"as_set\": \"false\",\n      \"policy\": \"LAB-SUMMARY\"\n    }\n  },\n  \"ROUTE_MAP\": {\n    \"LAB-SUMMARY|10\": {\n      \"route_operation\": \"permit\"\n    }\n  },\n  \"ROUTE_MAP_SET\": {\n    \"LAB-SUMMARY\": {\n      \"name\": \"LAB-SUMMARY\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-prefix-set-ipv4-neighbor-in",
+    "feature": "bgp-prefix-set",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-routing-policy-sets.yang",
+    "assumption": "PREFIX_SET mode defaults to IPv4 and is omitted. PREFIX keys include the required exact masklength_range. Neighbor AF binding uses the current BGP_NEIGHBOR_AF prefix_list_in leaf; verify daemon application on the target image.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.11\": {\n      \"asn\": \"64512\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.11|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"prefix_list_in\": \"LAB-V4-IN\"\n    }\n  },\n  \"PREFIX_SET\": {\n    \"LAB-V4-IN\": {}\n  },\n  \"PREFIX\": {\n    \"LAB-V4-IN|10|198.51.100.0/24|exact\": {\n      \"action\": \"permit\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-prefix-set-ipv4-neighbor-out-range",
+    "feature": "bgp-prefix-set",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-routing-policy-sets.yang",
+    "assumption": "Explicit IPv4 set mode and a valid range from the base prefix length through /28. PREFIX sequence is unique within this set. Verify outbound prefix-set enforcement on the target image.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.12\": {\n      \"asn\": \"64512\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.12|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"prefix_list_out\": \"LAB-V4-OUT\"\n    }\n  },\n  \"PREFIX_SET\": {\n    \"LAB-V4-OUT\": {\n      \"mode\": \"IPv4\"\n    }\n  },\n  \"PREFIX\": {\n    \"LAB-V4-OUT|20|203.0.113.0/24|24..28\": {\n      \"action\": \"permit\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-prefix-set-ipv6-neighbor-in-out",
+    "feature": "bgp-prefix-set",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-routing-policy-sets.yang",
+    "assumption": "Explicit IPv6 mode, no-sequence PREFIX row, required exact masklength_range, and both inbound/outbound bindings to the same defined set. Confirm that the image accepts same-set dual-direction policy semantics.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|2001:db8::11\": {\n      \"asn\": \"64512\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|2001:db8::11|ipv6_unicast\": {\n      \"admin_status\": \"up\",\n      \"prefix_list_in\": \"LAB-V6\",\n      \"prefix_list_out\": \"LAB-V6\"\n    }\n  },\n  \"PREFIX_SET\": {\n    \"LAB-V6\": {\n      \"mode\": \"IPv6\"\n    }\n  },\n  \"PREFIX\": {\n    \"LAB-V6|2001:db8:120::/48|exact\": {\n      \"action\": \"permit\"\n    }\n  }\n}\n"
   }
 ]

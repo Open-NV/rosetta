@@ -109,6 +109,7 @@ iosxe,research,iosxe-igmp-snooping-address,snooping-vlan,1
 iosxe,research,iosxe-igmp-snooping-querier-off,snooping-vlan,1
 iosxe,research,iosxe-igmp-snooping-two-vlans,snooping-vlan,1
 iosxe,research,iosxe-igmp-snooping-two-vlans,snooping-vlan,2
+iosxe,research,iosxe-ipsec-ikev2-profile,ipsec-external-ike-authentication-material,1
 iosxe,research,iosxe-ldp-router-id,ldp-router-id-interface,1
 iosxe,research,iosxe-macsec-physical-link,interface-macsec-policy,1
 iosxe,research,iosxe-mgmt-vrf-port,interface-vrf,1
@@ -178,6 +179,9 @@ iosxe_sdwan,research,iosxe-sdwan-cedge-vrrp-ipv6,interface-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-dhcp-service-vpn-option,dhcp-server-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-dot1q-cos,qos-policy-class-map,1
 iosxe_sdwan,research,iosxe-sdwan-gre-service,interface-vrf,1
+iosxe_sdwan,research,iosxe-sdwan-ike-policy,ipsec-ike-proposal,1
+iosxe_sdwan,research,iosxe-sdwan-ikev2-ipsec-nonsecret,ipsec-external-ike-authentication-material,1
+iosxe_sdwan,research,iosxe-sdwan-ikev2-ipsec-nonsecret,ipsec-external-ike-keyring,1
 iosxe_sdwan,research,iosxe-sdwan-omp-bgp-policy,route-map-prefix-list,1
 iosxe_sdwan,research,iosxe-sdwan-oob-interface,interface-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-oob-reachability,static-route-vrf,1
@@ -189,6 +193,7 @@ iosxe_sdwan,research,iosxe-sdwan-relay6-server-vpn-1,interface-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-relay6-server-vpn-100,dhcpv6-outgoing-interface,1
 iosxe_sdwan,research,iosxe-sdwan-relay6-server-vpn-100,dhcpv6-server-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-relay6-server-vpn-100,interface-vrf,1
+iosxe_sdwan,research,iosxe-sdwan-remote-access-profile-reference,ipsec-transform-set,1
 iosxe_sdwan,research,iosxe-sdwan-rip-v2-interface-policy,rip-interface,1
 iosxe_sdwan,research,iosxe-sdwan-rip-v2-service-network,rip-vrf,2
 iosxe_sdwan,research,iosxe-sdwan-service-bgp-network,bgp-vrf,1
@@ -386,6 +391,7 @@ eos,research,eos-bgp-policy-attachment,bgp-neighbor-route-map,1
 eos,research,eos-explicit-deny-sequence,route-map-prefix-list,1
 eos,research,eos-gre-tunnel,gre-source-interface,1
 eos,research,eos-igmp-snooping,snooping-vlan,1
+eos,research,eos-ipsec-ike-sa-policy-reference,eos-ipsec-external-authentication-material,1
 eos,research,eos-isis-redistribute-static,isis-process-route-map,1
 eos,research,eos-management-vrf-http-api,eos-http-api-vrf,1
 eos,research,eos-mgmt-ssh-access-list,eos-ssh-ipv4-acl,1
@@ -418,6 +424,16 @@ sonic,typed,dhcpserver-match-ranges,dhcp-binding-condition,1
 sonic,typed,dhcpserver-match-ranges,dhcp-binding-range,1
 sonic,typed,dhcpserver-match-ranges,dhcp-binding-server,1
 sonic,research,sonic-aaa-auth-order,aaa-radius-servers,1
+sonic,research,sonic-bgp-family-apply-map,sonic-bgp-route-map-in,2
+sonic,research,sonic-bgp-family-apply-map,sonic-bgp-route-map-out,2
+sonic,research,sonic-bgp-family-default-map,sonic-bgp-default-route-map,2
+sonic,research,sonic-bgp-family-outbound,sonic-bgp-route-map-out,2
+sonic,research,sonic-bgp-family-prefix-in,sonic-bgp-prefix-list-in,2
+sonic,research,sonic-bgp-ipv6-neighbor,sonic-bgp-instance,1
+sonic,research,sonic-bgp-network-policy,sonic-bgp-route-map,1
+sonic,research,sonic-bgp-peer-group,sonic-bgp-instance,1
+sonic,research,sonic-bgp-peer-group,sonic-bgp-instance,2
+sonic,research,sonic-bgp-vrf-import-map,sonic-bgp-import-route-map,2
 sonic,research,sonic-dhcp-relay,dhcp-relay-interface,1
 sonic,research,sonic-dhcp4-and-ranges,dhcp-binding-circuit-id,2
 sonic,research,sonic-dhcp4-and-ranges,dhcp-server-vlan,1

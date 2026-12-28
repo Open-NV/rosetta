@@ -107,3 +107,15 @@ The last two campaigns retain negative cases. A nonzero result requires review o
 [Arista private VLANs](../fixtures/captures/eos/pvlan/) matched six CLI cases. The [combined subset](../fixtures/captures/eos/pvlan/combined-readback.cfg) preserves device command order within each case and uses plan order across cases. The hardware isolation and forwarding checks remain open.
 
 [VyOS edge services](vyos/edge-services/) matched nine committed statements for routed Ethernet, OSPF area selection, interface cost and timers, and DNS forwarding. The [readback](../fixtures/captures/vyos/edge-services/running-readback.set) uses the guest's quoting in candidate order. There was no OSPF peer or live DNS server.
+
+## BGP policy dependencies and IPsec proposals
+
+The [SONiC policy runs](sonic/README.md#scoped-bgp-named-policy-sets-and-operational-controls)
+matched 36 CONFIG_DB inputs. Five examples with unresolved policy dependencies
+also matched, so the tests verify declarations and address families separately.
+The [VyOS group trial](vyos/README.md#ikev2-and-esp-group-readback) matched
+all 13 statements on a fresh, signed ISO. The guest had no remote peer.
+
+Catalyst 8000V 17.18.5 [trial 15](../fixtures/captures/iosxe/c8000v-trial-15/result.json)
+rejected the first IKEv2 proposal command. Do not infer acceptance from
+the successful offline parse. No policy or peer negotiation was tested.

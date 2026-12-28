@@ -1,0 +1,15 @@
+# SONiC operational controls
+
+`sonic-non-bgp-ops` models selected `COPP_GROUP`, `CRM.Config`, `WARM_RESTART`, `ZTP.mode`, and `SRV6_MY_LOCATORS` fields. Fields absent from CONFIG_DB remain absent in the model and render. Although the upstream schemas define defaults for several of these fields, this profile does not materialize them.
+
+The CoPP subset supports named groups with meter type, policer mode, queue, trap priority/action, red action, CIR and CBS. Pinned YANG constrains a configured CBS to be at least its nonzero CIR. The existing captured VS readback has `cbs=100` and `cir=1000`, which violates that constraint. It is preserved with an explicit mismatch marker and a device-check issue; new policer intents must satisfy the pinned constraint. This subset does not bind `COPP_TRAP` names to real trap IDs, and configuration shape does not establish a safe CPU queue or policer rate on an ASIC.
+
+CRM coverage is limited to `ipv4_route_threshold_type`, `ipv4_route_high_threshold`, and `ipv4_route_low_threshold`. Percentage thresholds must each remain below 100, and configured high must exceed low. Absolute `used` and `free` threshold values are represented as uint16 counts. Capacity and alert behavior are hardware dependent.
+
+Warm restart coverage is the BGP row, including `bgp_timer` (1–3600 seconds) and `bgp_eoiu`. Restart compatibility, neighbor convergence and recovery need platform-level validation.
+
+ZTP mode covers explicit `inband`, `ipv4`, `ipv6`, `out-of-band`, and `profile=active`. The upstream YANG only permits the `active` profile enum. An existing readback uses a string profile value (`LAB-BASE`); that exact legacy shape is retained with a schema-mismatch marker and device-check issue. No server URL, credentials, DHCP service, or external provisioning behavior is inferred.
+
+SRv6 coverage is locator-only. `prefix` is an IPv6 address; block/node lengths range 1–128 and function/argument lengths range 0–128. The effective lengths, including upstream defaults for omitted fields, must total at most 128 bits. Omitted fields remain omitted on render. No local SID, endpoint behavior, VRF, routing protocol or dataplane capability is inferred.
+
+Field names, types and constraints follow the pinned community schemas for [CoPP](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-copp.yang), [CRM](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-crm.yang), [warm restart](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-warm-restart.yang), [ZTP](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ztp.yang), and [SRv6](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-srv6.yang). Docker VS readbacks demonstrate CONFIG_DB acceptance, not forwarding or control-plane behavior on a hardware platform.

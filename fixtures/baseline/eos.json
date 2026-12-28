@@ -2070,11 +2070,58 @@
       }
     }
   },
+  "eos-ipsec-ike-sa-policy-reference": {
+    "native_sha256": "b366af9829aff5a7fe7515377f717275d37bfbcd0583b160f5abbd68f97b7d39",
+    "statements": 16,
+    "syntax_sha256": "ed36ac62ff93edc8f5973c0b48accd6b69dc6e348ee98b2bc7d4fd51c962e19c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ipsec": {
+          "eos-ike-policy": [
+            {
+              "dh-group": 14,
+              "encryption": "aes256",
+              "integrity": "sha256",
+              "name": "LAB-IKE",
+              "version": 2
+            }
+          ],
+          "eos-ipsec-profile": [
+            {
+              "connection": "add",
+              "ike-policy": "LAB-IKE",
+              "mode": "tunnel",
+              "name": "LAB-IPSEC",
+              "sa-policy": "LAB-SA"
+            }
+          ],
+          "eos-sa-policy": [
+            {
+              "encryption": "aes256",
+              "integrity": "sha256",
+              "lifetime": 30,
+              "lifetime-unit": "minutes",
+              "name": "LAB-SA",
+              "pfs-group": 14
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
   "eos-ipsec-key-length-check": {
     "native_sha256": "02a16fa535053d3b24ed2d10acda3f198343547df9acea6f41735e9d245b84f2",
     "statements": 2,
     "syntax_sha256": "5b38b81d1c74b625ec9f12338a87e65b4f8bdf85d0004d7861bb324a884250c9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "ipsec": {
+          "key-length-aligned": true,
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-ipv4-acl": {
     "native_sha256": "e1b2e086feb598ef6a4a8a15aaaa5a2ec29694cf4e02218341db44143f2746a5",

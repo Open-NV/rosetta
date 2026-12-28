@@ -28,7 +28,7 @@ if {$phase eq "policy"} {
     set raw_file "$work/bgpcontrols.raw.txt"
     set readback_start "ROSETTA_BGPCONTROLS_READBACK_START"
     set readback_end "ROSETTA_BGPCONTROLS_READBACK_END"
-} elseif {$phase in {igp multicast discovery wan links access pbr fabric edge-services mgmt nat64 cgnat filter}} {
+} elseif {$phase in {igp multicast discovery wan links access pbr fabric edge-services mgmt nat64 cgnat filter ipsec}} {
     set candidate_file "$work/$phase.set"
     set raw_file "$work/$phase.raw.txt"
     set readback_start "ROSETTA_[string toupper $phase]_READBACK_START"
@@ -101,7 +101,7 @@ set op_prompt {vyos@[^\r\n]+\$ *$}
 set cfg_prompt {vyos@[^\r\n]+# *$}
 issue "set terminal length 0" $op_prompt
 log_file -a -noappend $raw_file
-if {$phase in {igp multicast discovery wan links bond access pbr fabric edge-services mgmt nat64 cgnat filter}} {
+if {$phase in {igp multicast discovery wan links bond access pbr fabric edge-services mgmt nat64 cgnat filter ipsec}} {
     send_log "\nROSETTA_[string toupper $phase]_INITIAL_START\n"
     issue "show configuration commands" $op_prompt
     send_log "\nROSETTA_[string toupper $phase]_INITIAL_END\n"

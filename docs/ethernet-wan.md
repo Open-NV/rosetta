@@ -87,3 +87,34 @@ For each target release and line card, verify link negotiation, optics, FEC, MTU
 ### Tagged VyOS trial
 
 The [VLAN 217 trial](../lab/vyos/rip_tagged/) verified the VyOS handoff with a synthetic peer, including RIPv2 learning, filtering, export and withdrawal. The Cisco end of the separate agreement remains an offline example.
+
+## Catalyst Ethernet ranges
+
+For classic IOS and autonomous IOS XE, a range applies the selected commands to
+each physical port. Rosetta retains the original spelling in `inspect` and
+expands a supported range during typed parsing. Rendering writes individual
+interface blocks. This makes a missing member or a change to just one member
+visible in `check_device`.
+
+```text
+interface range TenGigabitEthernet1/1/1 - 2 , TenGigabitEthernet2/1/1 - 2
+ channel-group 24 mode active
+interface Port-channel24
+ switchport mode trunk
+ switchport trunk native vlan 110
+ switchport trunk allowed vlan 110,120-122
+```
+
+The [Catalyst 2960 command reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_4_e/command/reference/cr_2960.pdf#page=155)
+and [Catalyst 9300 interface guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-10/configuration_guide/int_hw/b_1710_int_and_hw_9300_cg/configuring_interface_characteristics.html)
+describe range selection and spacing. Use the full port type for each of up
+to five selections and leave spaces around separators. The compact forms in
+`ios-lacp-port-channel` and `iosxe-etherchannel-lacp` are retained as
+negative tests. Do not use those spellings as deployment examples.
+
+The parser supports descriptions, shutdown state, selected switchport and VLAN
+commands, and channel-group membership. It rejects macros, overlapping blocks,
+nested contexts and address assignment. To bound offline expansion the parser
+limits a selection to 512 ports per range command and 65,536 generated
+statements across the input. These are parser safeguards. Check actual
+port numbering, membership limits, speed and peer compatibility on the device.

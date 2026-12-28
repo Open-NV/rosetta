@@ -128,3 +128,101 @@ interface TenGigE0/0/0/1
         parse(
             "iosxr", "interface Bundle-Ether10\n bundle minimum-active links " + "9" * 5000 + "\n"
         )
+
+
+def test_xr_bundle_maximum_active_hot_standby_and_non_revertive_round_trip():
+    source = """interface Bundle-Ether20
+ bundle minimum-active links 1
+ bundle maximum-active links 1 hot-standby
+ lacp non-revertive
+!
+interface HundredGigE0/0/0/1
+ bundle id 20 mode active
+!
+interface FourHundredGigE0/0/0/2
+ bundle id 20 mode passive
+commit
+"""
+    session = parse_xr_session(source)
+    assert session.boundary == "commit\n"
+    parent = next(
+        row["config"]["iosxr-bundle"]
+        for row in session.candidate[ROOT]["interfaces"]["interface"]
+        if row["name"] == "Bundle-Ether20"
+    )
+    assert parent == {
+        "profile": "iosxr",
+        "minimum-active-links": 1,
+        "maximum-active-links": 1,
+        "hot-standby": True,
+        "lacp-non-revertive": True,
+    }
+    rendered = translate("iosxr", session.candidate)
+    assert "bundle maximum-active links 1 hot-standby" in rendered
+    assert "lacp non-revertive" in rendered
+    assert parse_xr_session(rendered + session.boundary) == session
+    assert not rendered.rstrip().endswith("commit")
+
+
+@pytest.mark.parametrize(
+    "native",
+    [
+        "interface Bundle-Ether10\n bundle maximum-active links 0\n",
+        "interface Bundle-Ether10\n bundle maximum-active links 65\n",
+        "interface Bundle-Ether10\n bundle maximum-active links 1 hot-standby\n bundle minimum-active links 2\n",
+        "interface Bundle-Ether10\n bundle minimum-active links 2\n bundle maximum-active links 1\n",
+        "interface Bundle-Ether10\n bundle minimum-active links 1\n bundle minimum-active links 2\n",
+        "interface TenGigE0/0/0/0\n lacp non-revertive\n",
+    ],
+)
+def test_xr_bundle_parent_extended_settings_reject_invalid_scope_or_conflicts(native):
+    with pytest.raises(ConfigError):
+        parse("iosxr", native)
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "bundle maximum-active links 2",
+        "bundle maximum-active links 1 hot-standby",
+        "lacp non-revertive",
+        "no lacp non-revertive",
+    ],
+)
+def test_xr_bundle_parent_settings_can_be_read_back_without_losing_commit(line):
+    source = f"interface Bundle-Ether30\n {line}\ncommit\n"
+    session = parse_xr_session(source)
+    assert session.boundary == "commit\n"
+    rendered = translate("iosxr", session.candidate)
+    assert parse_xr_session(rendered + session.boundary) == session
+    assert not rendered.rstrip().endswith("commit")
+
+
+def test_xr_bundle_static_member_mode_on_remains_distinct_from_lacp_modes():
+    source = "interface Bundle-Ether31\n bundle minimum-active links 1\ninterface GigabitEthernet0/0/0/0\n bundle id 31 mode on"
+    candidate = parse("iosxr", source)
+    member = next(
+        row
+        for row in candidate[ROOT]["interfaces"]["interface"]
+        if row["name"].startswith("Gigabit")
+    )
+    assert member["config"]["channel-group"] == {"id": 31, "mode": "on"}
+    assert parse("iosxr", translate("iosxr", candidate)) == candidate
+
+
+@pytest.mark.parametrize(
+    "interface",
+    [
+        "TwentyFiveGigE0/0/0/0",
+        "FortyGigE0/0/0/0",
+        "FourHundredGigE0/0/0/0",
+        "HundredGigabitEthernet0/0/0/0",
+    ],
+)
+def test_xr_bundle_membership_consistency_covers_high_speed_ethernet_types(interface):
+    with pytest.raises(ConfigError):
+        parse(
+            "iosxr",
+            "interface Bundle-Ether10\n bundle minimum-active links 1\n"
+            f"interface {interface}\n bundle id 11 mode active\n",
+        )

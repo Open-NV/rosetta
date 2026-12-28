@@ -16,6 +16,7 @@ from . import (
     ethernet_breakout,
     ethernet_oam,
     flow_export,
+    ipsec_policy,
     ipv6_fhs,
     mac_acl,
     mirroring,
@@ -32,6 +33,7 @@ from . import (
     sflow,
     snmp_notifications,
     sonic_access,
+    sonic_bgp,
     sonic_chassis,
     sonic_dhcp,
     sonic_fabric,
@@ -39,6 +41,8 @@ from . import (
     sonic_flex,
     sonic_mac,
     sonic_management,
+    sonic_ops,
+    sonic_prefix_sets,
     sonic_redistribution,
     sonic_storm,
     sonic_switching,
@@ -46,6 +50,7 @@ from . import (
     trust_profiles,
     vyos_bridge_filter,
     vyos_firewall_base,
+    vyos_ipsec,
     vyos_management,
     vyos_nat,
     vyos_vpn,
@@ -61,6 +66,7 @@ from .model import ConfigError
 
 FEATURES = {
     "trust-profiles": trust_profiles,
+    "ipsec": ipsec_policy,
     "mirroring": mirroring,
     "sdwan-l2vpn": sdwan_l2vpn,
     "rpki": rpki,
@@ -76,6 +82,7 @@ FEATURES = {
     "pfc": pfc,
     "private-vlan": private_vlan,
     "snmp-notifications": snmp_notifications,
+    "sonic-bgp": sonic_bgp,
     "sonic-management": sonic_management,
     "sonic-chassis": sonic_chassis,
     "sonic-dhcp": sonic_dhcp,
@@ -86,6 +93,8 @@ FEATURES = {
     "sonic-storm-control": sonic_storm,
     "sonic-switching": sonic_switching,
     "sonic-fg-ecmp": sonic_fine_grained_ecmp,
+    "sonic-non-bgp-ops": sonic_ops,
+    "sonic-prefix-sets": sonic_prefix_sets,
     "sonic-flex-counters": sonic_flex,
     "flow-export": flow_export,
     "ethernet-breakout": ethernet_breakout,
@@ -103,6 +112,7 @@ FEATURES = {
     # pending headers before attachment-specific commands are dispatched.
     "multicast": multicast,
     "vyos-bridge-filter": vyos_bridge_filter,
+    "vyos-ipsec": vyos_ipsec,
     "vyos-firewall-base": vyos_firewall_base,
     "vyos-management": vyos_management,
     "vyos-nat": vyos_nat,
@@ -154,6 +164,8 @@ def validate(device):
                 pbr_policy.validate(device[key], device.get("access-lists", {}))
             else:
                 module.validate(device[key])
+                if key == "sonic-bgp":
+                    sonic_bgp.validate_ownership(device)
 
 
 # Definitions for these subtrees have to follow ACLs and precede the port
@@ -201,6 +213,13 @@ def render(profile, device, native):
         if profile == "sonic":
             tables = json.loads(native)
             for table, rows in module.config_db(data).items():
+                if key == "sonic-bgp" and table in sonic_bgp.SHARED:
+                    if set(tables.get(table, {})) & rows.keys():
+                        raise ConfigError(
+                            "Duplicate BGP session or instance across SONiC projections"
+                        )
+                    tables.setdefault(table, {}).update(rows)
+                    continue
                 if key == "sonic-mac" and table in {"ACL_TABLE", "ACL_RULE"}:
                     if set(tables.get(table, {})) & set(rows):
                         raise ConfigError("Conflicting MAC and IP ACL rows")

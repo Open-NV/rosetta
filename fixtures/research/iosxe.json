@@ -59,7 +59,7 @@
     "id": "iosxe-etherchannel-lacp",
     "feature": "switching-etherchannel",
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/etherchannel/etherchannel-configuration-guide/m_ethernetchannel.html",
-    "assumption": "EtherChannel guide documents channel-group configuration. physical port support and LACP limits vary.",
+    "assumption": "Historical compact range spelling. The Catalyst command reference calls for a space before the hyphen. Retained as a negative spelling case. Use the separate spaced range for typed expansion and verify physical port capabilities.",
     "native": "interface range TenGigabitEthernet1/0/1-2\n channel-group 12 mode active\ninterface Port-channel12\n description LAB-LACP\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n"
   },
   {
@@ -436,7 +436,7 @@
   {
     "id": "iosxe-ipsec-ikev2-profile",
     "feature": "ipsec-and-ike",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-key-exch-ipsec-0.html",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-ikev2-flex.html",
     "assumption": "IOS XE 17 route-based IKEv2 profile outline for router platforms. Peer address, authentication keyring, crypto proposal/policy, and interface tunnel binding are intentionally omitted. Validate as a complete design.",
     "native": "crypto ikev2 proposal LAB-IKEV2\n encryption aes-cbc-256\n integrity sha256\n group 14\ncrypto ikev2 policy LAB-IKEV2-POLICY\n proposal LAB-IKEV2\ncrypto ikev2 profile LAB-IKEV2-PROFILE\n match identity remote address 198.51.100.2 255.255.255.255\n authentication local pre-share\n authentication remote pre-share\n lifetime 3600"
   },
@@ -1790,5 +1790,47 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-cfg-0.html",
     "assumption": "Two different areas on an autonomous XE ABR. Check the area types on every neighbor and measure the effect of summary suppression.",
     "native": "router ospf 12\n area 10 stub no-summary\n area 10 default-cost 25\n area 20 nssa no-summary\n"
+  },
+  {
+    "id": "iosxe-ikev2-policy-independent",
+    "feature": "ipsec-and-ike",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-ikev2-flex.html",
+    "assumption": "The documented autonomous IOS XE spelling round-trips offline. Catalyst 8000V 17.18.5 trial 15 rejected the first proposal command. Subsequent fields were never attempted. Confirm feature set and release support before use.",
+    "native": "crypto ikev2 proposal LAB-IKE-VERIFY\n encryption aes-cbc-256\n integrity sha256\n group 14\n!\ncrypto ikev2 policy LAB-IKE-POLICY-VERIFY\n proposal LAB-IKE-VERIFY\n!\n"
+  },
+  {
+    "id": "iosxe-range-ten-gig-active",
+    "feature": "ethernet-interface-range",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-10/configuration_guide/int_hw/b_1710_int_and_hw_9300_cg/configuring_interface_characteristics.html",
+    "assumption": "Documentation-derived Ethernet port selection. Validate exact chassis numbering, VLAN database, switching mode and member consistency on the target. The model expands each port separately. No physical state or aggregation is inferred.",
+    "native": "interface range TenGigabitEthernet1/0/1 - 2\n channel-group 12 mode active\ninterface Port-channel12\n description LAB-LACP\n switchport mode trunk\n switchport trunk allowed vlan 120\n"
+  },
+  {
+    "id": "iosxe-range-stack-uplinks",
+    "feature": "ethernet-interface-range",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-10/configuration_guide/int_hw/b_1710_int_and_hw_9300_cg/configuring_interface_characteristics.html",
+    "assumption": "Documentation-derived Ethernet port selection. Validate exact chassis numbering, VLAN database, switching mode and member consistency on the target. The model expands each port separately. No physical state or aggregation is inferred.",
+    "native": "interface range TenGigabitEthernet1/1/1 - 2 , TenGigabitEthernet2/1/1 - 2\n channel-group 24 mode active\ninterface Port-channel24\n switchport mode trunk\n switchport trunk native vlan 110\n switchport trunk allowed vlan 110,120-122\n"
+  },
+  {
+    "id": "iosxe-range-trunk-native",
+    "feature": "ethernet-interface-range",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-10/configuration_guide/int_hw/b_1710_int_and_hw_9300_cg/configuring_interface_characteristics.html",
+    "assumption": "Documentation-derived Ethernet port selection. Validate exact chassis numbering, VLAN database, switching mode and member consistency on the target. The model expands each port separately. No physical state or aggregation is inferred.",
+    "native": "interface range GigabitEthernet 1/0/1 - 2 , GigabitEthernet 1/0/9\n switchport mode trunk\n switchport trunk native vlan 110\n switchport trunk allowed vlan 110,210-215\n"
+  },
+  {
+    "id": "iosxe-dhcp-snooping-trusted-trunk",
+    "feature": "security-dhcp-snooping",
+    "native": "vlan 120\n!\nip dhcp snooping\nip dhcp snooping vlan 120\ninterface GigabitEthernet1/0/48\n switchport\n switchport mode trunk\n ip dhcp snooping trust\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/sec-crypto/fhs-sisf/fhs-and-sisf-configuration-guide/dhcp-snooping.html",
+    "assumption": "Synthetic autonomous IOS XE trunk trust variant of the inventory case. The model records configuration intent and does not claim runtime enforcement. The protected VLANs are declared explicitly. Verify the trust boundary, server path, binding source and enforcement on the target switch."
+  },
+  {
+    "id": "iosxe-dai-ip-source-guard-access",
+    "feature": "arp-inspection-and-ip-source-guard",
+    "native": "vlan 10\n!\nvlan 20\n!\nip dhcp snooping\nip dhcp snooping vlan 10,20\nip arp inspection vlan 10,20\ninterface GigabitEthernet1/0/18\n switchport\n switchport mode access\n switchport access vlan 10\n ip verify source\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg/configuring_dynamic_arp_inspection.html",
+    "assumption": "Synthetic autonomous IOS XE access-port source guard with snooping and DAI scope. Platform-specific binding and hardware behavior are outside this projection. The protected VLANs are declared explicitly. Verify the trust boundary, server path, binding source and enforcement on the target switch."
   }
 ]

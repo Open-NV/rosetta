@@ -51,9 +51,12 @@ if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = servers ]; then
     esac
 fi
 
+if [ "${ROSETTA_C8000V_READBACK:-scoped}" = ipsec ]; then
+    rm -f /captures/c8000v-ipsec-status.txt /captures/c8000v-ipsec-status.txt.part
+fi
 case "${ROSETTA_C8000V_READBACK:-scoped}" in
     scoped) readback_heading='Matched lines from actual show running-config serial output:' ;;
-    full|rip|mpls|ethernet) readback_heading='Allowlisted lines matched while streaming full show running-config output:' ;;
+    full|rip|mpls|ethernet|ipsec) readback_heading='Allowlisted lines matched while streaming full show running-config output:' ;;
     fabric) readback_heading='Allowlisted final running-config lines matched:' ;;
     *) echo 'Unsupported C8000V readback mode.' >&2; exit 2 ;;
 esac
@@ -69,6 +72,12 @@ if [ "${ROSETTA_C8000V_READBACK:-scoped}" = full ]; then
         echo 'Full readback did not contain exactly eight allowlisted lines.' >&2
         exit 1
     }
+fi
+if [ "${ROSETTA_C8000V_READBACK:-scoped}" = ipsec ]; then
+    [ "$(cat /captures/c8000v-ipsec-status.txt)" = complete ] || exit 1
+    [ "$(printf '%s\n' "$readback" | wc -l | tr -d ' ')" = 6 ] || exit 1
+    echo 'C8000V independent IKEv2 proposal and policy readback completed.'
+    exit 0
 fi
 if [ "${ROSETTA_C8000V_READBACK:-scoped}" = rip ]; then
     # Expect validated line identity and parent context before writing the artifact.

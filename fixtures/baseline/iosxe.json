@@ -1522,6 +1522,66 @@
       }
     }
   },
+  "iosxe-dai-ip-source-guard-access": {
+    "native_sha256": "3054b8b7cc90cdeebbff1540989ef3854a0edc025d71fdc1e8729d92ff9f3690",
+    "statements": 10,
+    "syntax_sha256": "f4216a96e11c11c83eebab4dd45b110fccb36e8e4290918e1df51dbb51f17528",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 10,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/18",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/18"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dai-vlan": [
+            10,
+            20
+          ],
+          "dhcp-vlan": [
+            10,
+            20
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "GigabitEthernet1/0/18"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 10
+              },
+              "vlan-id": 10
+            },
+            {
+              "config": {
+                "vlan-id": 20
+              },
+              "vlan-id": 20
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-dhcp-relay": {
     "native_sha256": "f42db2f38037617bca1006d89bbe592d4dee4599feaa8efacc2d576a7c148e1d",
     "statements": 2,
@@ -1628,6 +1688,54 @@
     "statements": 4,
     "syntax_sha256": "97b82f53e608032c7e550f6401ac47f1ed2682ce3adfe068c8bfb7bc31e31bd7",
     "typed": null
+  },
+  "iosxe-dhcp-snooping-trusted-trunk": {
+    "native_sha256": "ba17411fd2b1519c0aa1179cf4d31fa6b9a234746ae0f6f75e40676170408f70",
+    "statements": 7,
+    "syntax_sha256": "eadae771d813e9ad69fb09f4120b1fb66bc08f9a21f038a419bd7648d0c312ea",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/48",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/48"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            120
+          ],
+          "interface": [
+            {
+              "config": {
+                "dhcp-trust": true
+              },
+              "name": "GigabitEthernet1/0/48"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-dhcp-vrf-pool-exclusion": {
     "native_sha256": "ba16722418ec8d0e87ef3031134ed6569eaecddc129202eff69636720680f610",
@@ -2724,6 +2832,40 @@
     "syntax_sha256": "cf7738563d3c3c30b2ce24071f2820dcb06b15da49bb862739c0498d13f5b014",
     "typed": null
   },
+  "iosxe-ikev2-policy-independent": {
+    "native_sha256": "637e48327fd5998405d43d40d805cd2fcf3aa12ac936b25e6b64a1bf49240b32",
+    "statements": 6,
+    "syntax_sha256": "8de49b863f926cb195520097ef314f05e922d16c74e5a30f11a27069165baa47",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ipsec": {
+          "ike-policy": [
+            {
+              "name": "LAB-IKE-POLICY-VERIFY",
+              "proposal": [
+                "LAB-IKE-VERIFY"
+              ]
+            }
+          ],
+          "ike-proposal": [
+            {
+              "encryption": [
+                "aes-cbc-256"
+              ],
+              "group": [
+                14
+              ],
+              "integrity": [
+                "sha256"
+              ],
+              "name": "LAB-IKE-VERIFY"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
   "iosxe-ip-sla-jitter": {
     "native_sha256": "ca0a8934aad11e5765617002b2a2853ab167426f1555624d7a439d85df85b51e",
     "statements": 4,
@@ -2767,7 +2909,48 @@
     "native_sha256": "ecd933d0ca01914e4fcf8b4ad5e4457c18cecf7d83e4ee34e813514c4687d4a6",
     "statements": 11,
     "syntax_sha256": "47bea70a76a93da2b008e04e9a6763ebc9b447884ba29b7e6a99428bf97f2824",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "ipsec": {
+          "ike-policy": [
+            {
+              "name": "LAB-IKEV2-POLICY",
+              "proposal": [
+                "LAB-IKEV2"
+              ]
+            }
+          ],
+          "ike-profile": [
+            {
+              "authentication-local": "pre-share",
+              "authentication-remote": "pre-share",
+              "lifetime": 3600,
+              "name": "LAB-IKEV2-PROFILE",
+              "remote-identity": {
+                "address": "198.51.100.2",
+                "kind": "ipv4",
+                "mask": "255.255.255.255"
+              }
+            }
+          ],
+          "ike-proposal": [
+            {
+              "encryption": [
+                "aes-cbc-256"
+              ],
+              "group": [
+                14
+              ],
+              "integrity": [
+                "sha256"
+              ],
+              "name": "LAB-IKEV2"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-ipv6-acl": {
     "native_sha256": "26219c81a917a6d8b62c9f35b2e288ff787cf053a218049d4c702052484b18a7",
@@ -5006,6 +5189,150 @@
     "statements": 4,
     "syntax_sha256": "ab71ca04e0f078bfe503f07c0316080d324e9c9eb9fafaf235515c8db52d3e8c",
     "typed": null
+  },
+  "iosxe-range-stack-uplinks": {
+    "native_sha256": "1c9ee6796be37b8df11ec272afb994c362fb1a14810754be6aa47c730803e570",
+    "statements": 6,
+    "syntax_sha256": "f485b0bc10a871ddca75c712394b59d9ba9b616438cd4897f6ba38a161436f75",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "channel-group": {
+                  "id": 24,
+                  "mode": "active"
+                },
+                "name": "TenGigabitEthernet1/1/1"
+              },
+              "name": "TenGigabitEthernet1/1/1"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 24,
+                  "mode": "active"
+                },
+                "name": "TenGigabitEthernet1/1/2"
+              },
+              "name": "TenGigabitEthernet1/1/2"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 24,
+                  "mode": "active"
+                },
+                "name": "TenGigabitEthernet2/1/1"
+              },
+              "name": "TenGigabitEthernet2/1/1"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 24,
+                  "mode": "active"
+                },
+                "name": "TenGigabitEthernet2/1/2"
+              },
+              "name": "TenGigabitEthernet2/1/2"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-channel24",
+                "native-vlan": 110,
+                "trunk-allowed": "110,120-122"
+              },
+              "name": "Port-channel24"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-range-ten-gig-active": {
+    "native_sha256": "d48a2cffe2e68e9af625974b0e55d13efbc8dcaadb4fe1c5810c3462c24a35f9",
+    "statements": 6,
+    "syntax_sha256": "9a0809bf3f0f6910c6ab53296028e2bee94410547b99a32c263630e056418779",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "name": "TenGigabitEthernet1/0/1"
+              },
+              "name": "TenGigabitEthernet1/0/1"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "name": "TenGigabitEthernet1/0/2"
+              },
+              "name": "TenGigabitEthernet1/0/2"
+            },
+            {
+              "config": {
+                "description": "LAB-LACP",
+                "mode": "trunk",
+                "name": "Port-channel12",
+                "trunk-allowed": "120"
+              },
+              "name": "Port-channel12"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-range-trunk-native": {
+    "native_sha256": "97b2dda098040f758a8508a0306bef2d67482754211b984f7e9c355642168f76",
+    "statements": 4,
+    "syntax_sha256": "0ca7704bbbeaf1065bf918e7d30ed709e3dfa9bd14de26c1e49f5e57c8339f72",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/1",
+                "native-vlan": 110,
+                "trunk-allowed": "110,210-215"
+              },
+              "name": "GigabitEthernet1/0/1"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/2",
+                "native-vlan": 110,
+                "trunk-allowed": "110,210-215"
+              },
+              "name": "GigabitEthernet1/0/2"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/9",
+                "native-vlan": 110,
+                "trunk-allowed": "110,210-215"
+              },
+              "name": "GigabitEthernet1/0/9"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-relay6-link-local": {
     "native_sha256": "428fd39515ced3f2a6a72f47a97378cafc6a09ffd58d3264bb2f3cf85ead0a7e",

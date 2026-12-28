@@ -4,15 +4,15 @@
 
 Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
 
-Of 208 feature families, **141** have primary examples, **108** have strict offline cases and **67** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **141** have primary examples, **109** have strict offline cases and **68** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | V | 99 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 40 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| P | 39 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 5 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | N | 3 | The cited platform source expressly limits support. Check the exact vendor distribution and release. |
-| ? | 16 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 17 | Unresolved applicability or lab path. Do not assume support. |
 | - | 45 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -195,7 +195,7 @@ Example links open the first case in each group. Vector includes independent exp
 | IGMP and MLD | V | [local-rejection 414](#source-414) · [local-readback 415](#source-415) | [Path](../schema/search.md#match-vyos-igmp-and-mld) | [Vector 3](../../fixtures/typed/vyos.json#L3395) · [Strict 6](../../fixtures/research/vyos.json#L500) · [Inspect 1](../../fixtures/research/vyos.json#L528) | Version, source filters, joins, querier, timers, last member and groups |
 | Snooping | P | — | [Path](../schema/search.md#match-vyos-snooping) | [Strict 1](../../fixtures/research/vyos.json#L682) | VLAN overrides, static router ports, fast leave, querier and flooding |
 | PIM | V | [local-readback 415](#source-415) · [local-readback 446](#source-446) | [Path](../schema/search.md#match-vyos-pim) | [Vector 3](../../fixtures/typed/vyos.json#L3317) · [Strict 8](../../fixtures/research/vyos.json#L493) | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
-| MSDP and anycast RP | P | [caveat 556](#source-556) | — | — | Peers, mesh groups, SA filtering, RP fallback and source address |
+| MSDP and anycast RP | ? | [caveat 556](#source-556) | — | — | Peers, mesh groups, SA filtering, RP fallback and source address |
 | VPN multicast | N | [platform-limit 218](#source-218) | — | — | MDT, mVPN, ingress replication, P-tunnels and selective forwarding |
 
 ## Transport
@@ -241,7 +241,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Threat and content policy | P | — | — | [Inspect 1](../../fixtures/research/vyos.json#L885) | IDS/IPS, URL filtering, app classification, update feeds and inspection |
 | MACsec policy | V | [local-incomplete 348](#source-348) · [local-incomplete 349](#source-349) · [local-incomplete 350](#source-350) · [local-incomplete 351](#source-351) · [local-incomplete 354](#source-354) · [local-incomplete 364](#source-364) · [local-incomplete 365](#source-365) · [local-incomplete 366](#source-366) · [local-commit 367](#source-367) · [local-commit 608](#source-608) | [Path](../schema/search.md#match-vyos-macsec-policy) | [Vector 7](../../fixtures/typed/vyos.json#L155) · [Inspect 3](../../fixtures/research/vyos.json#L87) | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
 | MACsec forwarding | P | [local-incomplete 348](#source-348) · [local-incomplete 349](#source-349) · [local-incomplete 350](#source-350) · [local-incomplete 351](#source-351) · [local-incomplete 354](#source-354) · [local-incomplete 364](#source-364) · [local-incomplete 365](#source-365) · [local-incomplete 366](#source-366) · [local-software-forwarding 368](#source-368) · [local-incomplete 606](#source-606) · [local-software-forwarding 609](#source-609) | — | [Strict 1](../../fixtures/research/vyos.json#L1193) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
-| IPsec and IKE | V | — | [Path](../schema/search.md#match-vyos-ipsec-and-ike) | [Inspect 2](../../fixtures/research/vyos.json#L584) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
+| IPsec and IKE | V | [local-readback 633](#source-633) | [Path](../schema/search.md#match-vyos-ipsec-and-ike) | [Strict 3](../../fixtures/research/vyos.json#L584) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
 | Remote access | V | — | [Path](../schema/search.md#match-vyos-remote-access) | [Inspect 2](../../fixtures/research/vyos.json#L962) | L2TP, SSL, user pools, split routing, accounting and policy |
 | WireGuard | V | — | [Path](../schema/search.md#match-vyos-wireguard) | [Inspect 1](../../fixtures/research/vyos.json#L136) | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
 | OpenVPN and SSTP | V | — | [Path](../schema/search.md#match-vyos-openvpn-and-sstp) | [Inspect 2](../../fixtures/research/vyos.json#L598) | Client/server, pool, PKI references, transport and tunnel options |
@@ -746,3 +746,9 @@ Nine statements matched after commit, including internal and external pools, the
 **local-readback** · [VyOS rolling 2026.12.24-0014 firewall trial 1](../../fixtures/captures/vyos/filter/provenance.json)
 
 All twelve statements matched after commit. Input default drop, established accept, a source-scoped ICMP rate and numeric DSCP 46 on a forward rule were retained. No packet filtering, burst rate, path MTU discovery or on-wire DSCP tested.
+
+### Source 633
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 IPsec trial 1](../../fixtures/captures/vyos/ipsec/provenance.json)
+
+Thirteen statements matched after commit, including the IKEv2 and ESP proposal groups. No credentials, peer, tunnel negotiation or traffic were involved.

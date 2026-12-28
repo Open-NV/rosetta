@@ -1741,5 +1741,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/chapter-2.html",
     "assumption": "Cisco Nexus 9000 NX-OS 10.7(x). Synthetic management service settings only. The explicit HTTPS listener is required by this strict projection, but authentication, access control, and platform support remain separate reviews.",
     "native": "feature nxapi\nnxapi https port 443\nfeature restconf\n"
+  },
+  {
+    "id": "nxos-dhcp-snooping-trusted-trunk",
+    "feature": "security-dhcp-snooping",
+    "native": "feature dhcp\nvlan 120\n!\nip dhcp snooping\nip dhcp snooping vlan 120\ninterface Ethernet1/48\n switchport\n switchport mode trunk\n ip dhcp snooping trust\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html",
+    "assumption": "Synthetic NX-OS trunk trust configuration. The explicit DHCP feature is retained as a prerequisite in the modeled candidate. The protected VLANs are declared explicitly. Verify the trust boundary, server path, binding source and enforcement on the target switch."
+  },
+  {
+    "id": "nxos-dai-ipsg-access",
+    "feature": "arp-inspection-and-ip-source-guard",
+    "native": "feature dhcp\nvlan 120\n!\nip dhcp snooping\nip dhcp snooping vlan 120\nip arp inspection vlan 120\ninterface Ethernet1/10\n switchport\n switchport mode access\n switchport access vlan 120\n ip verify source dhcp-snooping-vlan\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dai.html",
+    "assumption": "Synthetic NX-OS access-port IP source guard using the inventory command spelling. Feature availability and enforcement depend on target image and platform qualification. The protected VLANs are declared explicitly. Verify the trust boundary, server path, binding source and enforcement on the target switch."
   }
 ]

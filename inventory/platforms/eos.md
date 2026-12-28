@@ -4,14 +4,14 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 208 feature families, **152** have primary examples, **113** have strict offline cases and **68** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **152** have primary examples, **114** have strict offline cases and **68** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | V | 91 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 49 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| P | 48 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 15 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
-| ? | 15 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 16 | Unresolved applicability or lab path. Do not assume support. |
 | - | 38 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -108,7 +108,7 @@ Example links open the first case in each group. Vector includes independent exp
 | STP | V | [local-readback 499](#source-499) | [Path](../schema/search.md#match-eos-stp) | [Strict 1](../../fixtures/research/eos.json#L164) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | V | [local-readback 499](#source-499) | [Path](../schema/search.md#match-eos-stp-edge-protection) | [Strict 1](../../fixtures/research/eos.json#L738) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | P | [local-rejection 523](#source-523) | — | [Strict 2](../../fixtures/research/eos.json#L703) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
-| CDP | P | [caveat 389](#source-389) · [caveat 588](#source-588) | — | — | Version, timers, holdtime, global and per-interface overrides |
+| CDP | ? | [caveat 389](#source-389) · [caveat 588](#source-588) | — | — | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | — | [Path](../schema/search.md#match-eos-lldp) | [Vector 5](../../fixtures/typed/eos.json#L1310) · [Strict 2](../../fixtures/research/eos.json#L171) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | V | — | [Path](../schema/search.md#match-eos-multichassis-aggregation) | [Strict 1](../../fixtures/research/eos.json#L38) · [Plan 2](../../fixtures/hardware/eos.json#L183) | vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks |
 | Fabric extenders | ? | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing |
@@ -194,7 +194,7 @@ Example links open the first case in each group. Vector includes independent exp
 | IGMP and MLD | V | [local-readback 413](#source-413) | — | [Strict 2](../../fixtures/research/eos.json#L444) | Version, source filters, joins, querier, timers, last member and groups |
 | Snooping | P | [local-readback 413](#source-413) | — | [Strict 2](../../fixtures/research/eos.json#L451) | VLAN overrides, static router ports, fast leave, querier and flooding |
 | PIM | V | [local-readback 413](#source-413) · [local-mismatch 418](#source-418) · [local-readback 419](#source-419) | [Path](../schema/search.md#match-eos-pim) | [Vector 3](../../fixtures/typed/eos.json#L3991) · [Strict 5](../../fixtures/research/eos.json#L458) | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
-| MSDP and anycast RP | V | [local-readback 413](#source-413) | [Path](../schema/search.md#match-eos-msdp-and-anycast-rp) | [Strict 2](../../fixtures/research/eos.json#L465) | Peers, mesh groups, SA filtering, RP fallback and source address |
+| MSDP and anycast RP | V | [local-readback 413](#source-413) · [caveat 637](#source-637) | [Path](../schema/search.md#match-eos-msdp-and-anycast-rp) | [Strict 2](../../fixtures/research/eos.json#L465) | Peers, mesh groups, SA filtering, RP fallback and source address |
 | VPN multicast | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L1165) | MDT, mVPN, ingress replication, P-tunnels and selective forwarding |
 
 ## Transport
@@ -240,7 +240,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Threat and content policy | - | — | — | — | IDS/IPS, URL filtering, app classification, update feeds and inspection |
 | MACsec policy | P | — | [Path](../schema/search.md#match-eos-macsec-policy) | [Vector 6](../../fixtures/typed/eos.json#L397) · [Inspect 2](../../fixtures/research/eos.json#L87) | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
 | MACsec forwarding | H | — | — | [Plan 3](../../fixtures/hardware/eos.json#L57) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
-| IPsec and IKE | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L906) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
+| IPsec and IKE | P | — | — | [Strict 2](../../fixtures/research/eos.json#L906) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
 | Remote access | - | — | — | — | L2TP, SSL, user pools, split routing, accounting and policy |
 | WireGuard | - | — | — | — | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
 | OpenVPN and SSTP | - | — | — | — | Client/server, pool, PKI references, transport and tunnel options |
@@ -913,3 +913,9 @@ The CLI rejected the combined total and per-host limit command. Five other cases
 **local-readback** · [cEOSarm-lab 4.35.8M management trial 2](../../fixtures/captures/eos/management/trial-2.json)
 
 Seven cases matched the named IPv4 ACL and SSH binding, separate total and per-host limits, VRF, global HTTPS port and VRF administrative setting. No remote login, API connection, trust or limit enforcement tested.
+
+### Source 637
+
+**caveat** · [EOS MSDP restrictions](https://www.arista.com/en/um-eos/eos-multicast-source-discovery-protocol-msdp)
+
+Select either MSDP-based anycast or PIM-SM Anycast-RP. The EOS guide excludes enabling RFC 4610 PIM-SM Anycast-RP and MSDP together on one system.

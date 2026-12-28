@@ -421,6 +421,9 @@ def _cli(
         lines.extend(bmp.render(monitoring))
     if bgp := routing.get("bgp"):
         cfg = bgp["config"]
+        if "iosxr-graceful-restart" in cfg:
+            if os != "iosxr" or cfg["iosxr-graceful-restart"] is not True:
+                raise ConfigError("BGP graceful restart is bound to IOS XR")
         lines.append(f"router bgp {cfg['local-as']}")
         monitored = {}
         if monitoring and not xr:
@@ -429,6 +432,8 @@ def _cli(
         if "router-id" in cfg:
             command = "bgp router-id" if legacy or xr else "router-id"
             lines.append(f" {command} {cfg['router-id']}")
+        if cfg.get("iosxr-graceful-restart"):
+            lines.append(" bgp graceful-restart")
         lines.extend(bgp_paths.process_lines(cfg, os))
         if cfg.get("log-neighbor-changes") and legacy:
             lines.append(" bgp log-neighbor-changes")
@@ -798,6 +803,8 @@ def translate(platform, candidate):
         raise ConfigError("Unknown platform")
     device = validate(candidate)[ROOT]
     bgp = device.get("routing", {}).get("bgp", {})
+    if "iosxr-graceful-restart" in bgp.get("config", {}) and platform != "iosxr":
+        raise ConfigError("BGP graceful restart requires an IOS XR target")
     if bgp.get("evpn", {}).get("profile", platform) != platform or any(
         p["config"].get("update-source", {}).get("profile", platform) != platform
         for p in bgp.get("neighbor", [])

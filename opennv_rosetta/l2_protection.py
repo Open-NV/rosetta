@@ -389,3 +389,42 @@ def render(config, *, nxos_features=(), interface_rows=()):
                 " ip verify source dhcp-snooping-vlan" if profile == "nxos" else " ip verify source"
             )
     return lines, ports
+
+
+def scope_issues(device):
+    """Check the VLAN path in the supplied model without inferring live bindings."""
+    from .switching import expand
+
+    policy = device.get("l2-protection", {})
+    protected = policy.get("interface", [])
+    if not protected:
+        return set()
+    ports = {row["name"]: row["config"] for row in device["interfaces"]["interface"]}
+    issues = set()
+    upstream = set()
+    clients = set()
+    # EOS Option 82 has no modeled DHCP trust command. DAI trust is distinct
+    # and must not be taken as proof of a DHCP server path.
+    if policy["profile"] == "eos":
+        for port in ports.values():
+            if port.get("mode") == "trunk" and "trunk-allowed" in port:
+                upstream.update(expand(port["trunk-allowed"]))
+    for row in protected:
+        port = ports[row["name"]]
+        guard = row["config"]
+        if guard.get("dhcp-trust") or guard.get("dai-trust"):
+            scope = set()
+            if port.get("mode") == "trunk" and "trunk-allowed" in port:
+                scope.update(expand(port["trunk-allowed"]))
+            elif port.get("mode") == "access" and "access-vlan" in port:
+                scope.add(port["access-vlan"])
+            for trust, vlans in (("dhcp-trust", "dhcp-vlan"), ("dai-trust", "dai-vlan")):
+                if guard.get(trust) and scope.isdisjoint(policy.get(vlans, [])):
+                    issues.add("l2-protection-trusted-port-and-server-path-review-required")
+            if guard.get("dhcp-trust"):
+                upstream.update(scope)
+        if guard.get("ip-source-guard"):
+            clients.add(port["access-vlan"])
+    if not clients <= upstream:
+        issues.add("l2-protection-endpoint-binding-review-required")
+    return issues

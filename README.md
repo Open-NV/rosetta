@@ -113,6 +113,9 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [SONiC host files](docs/sonic-host.md) covers the RADIUS NSS privilege map and the in-band ZTP setting in their own file formats.
 - [SONiC static routes](docs/sonic-routes.md) covers positional next hops, VRF lookups, tags, distances, BFD and advertisement flags.
 - [Ethernet fabric qualification](docs/fabric.md) covers EVPN neighbor families, Ethernet segments, VXLAN mappings, anycast gateways and guest readbacks.
+- [SONiC BGP](docs/sonic-bgp.md) covers scoped sessions, peer groups, policy declarations, origination, listen ranges and reference checks.
+- [SONiC operational controls](docs/sonic-operational-controls.md) covers policing groups, route thresholds, warm restart, provisioning mode and SRv6 locators.
+- [Cisco and EOS IPsec policy](docs/ipsec-policy.md) and [VyOS VPNs](docs/vyos-ipsec.md) cover selected IKEv2 proposals, policy references, selectors and tunnel configuration without key material.
 - [SONiC VXLAN and EVPN](docs/sonic-vxlan.md) covers tunnel, VLAN, VNI, NVO and VRF mapping.
 - [SONiC path checker](docs/sonic-paths.md) compares CONFIG_DB table and field names with a pinned model extract.
 - [VyOS path checker](docs/vyos-paths.md) checks 9,489 paths and argument counts, including 618 paths with explicit literal choices. The [VyOS lab](lab/vyos/README-extra.md) records why this matters for ICMPv6 filters.

@@ -1594,5 +1594,12 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html",
     "assumption": "Two different Ethernet links on a single router. Match each remote end independently. The local interface definitions are outside the fragment.",
     "native": "set protocols ospf interface eth1 hello-interval 5\nset protocols ospf interface eth1 dead-interval 20\nset protocols ospf interface eth2 hello-interval 10\nset protocols ospf interface eth2 dead-interval 40\nset protocols ospf interface eth2 cost 30\n"
+  },
+  {
+    "id": "vyos-ipsec-group-only-ikev2",
+    "feature": "ipsec-and-ike",
+    "source": "https://docs.vyos.io/en/rolling/configuration/vpn/ipsec/site2site_ipsec.html",
+    "assumption": "Synthetic, group-only readback candidate based on documented non-secret IKE/ESP group structure; no peer, certificate, key, secret, WAN interface, or negotiated session is configured. Algorithm acceptance and interoperability are release and peer dependent.",
+    "native": "set vpn ipsec ike-group 'LAB-IKE' key-exchange 'ikev2'\nset vpn ipsec ike-group 'LAB-IKE' lifetime '28800'\nset vpn ipsec ike-group 'LAB-IKE' proposal 10 dh-group '14'\nset vpn ipsec ike-group 'LAB-IKE' proposal 10 encryption 'aes256'\nset vpn ipsec ike-group 'LAB-IKE' proposal 10 hash 'sha256'\nset vpn ipsec ike-group 'LAB-IKE' proposal 10 prf 'prfsha256'\nset vpn ipsec esp-group 'LAB-ESP' lifetime '3600'\nset vpn ipsec esp-group 'LAB-ESP' mode 'tunnel'\nset vpn ipsec esp-group 'LAB-ESP' pfs 'enable'\nset vpn ipsec esp-group 'LAB-ESP' proposal 10 encryption 'aes256'\nset vpn ipsec esp-group 'LAB-ESP' proposal 10 hash 'sha256'"
   }
 ]

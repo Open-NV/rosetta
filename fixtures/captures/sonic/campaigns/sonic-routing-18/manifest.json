@@ -1,0 +1,102 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-routing-18",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 18,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-bgp-group-member",
+      "status": "passed",
+      "input_sha256": "f039f96222031eda954d3afd02dcb2df8625e744d76d3a62d82d3b2956b8a1e0"
+    },
+    {
+      "case_id": "sonic-bgp-group-families",
+      "status": "passed",
+      "input_sha256": "b6f570fb98522241dc8879a37a4a52e5140b66dca7d844ead817c1bcdbec0d51"
+    },
+    {
+      "case_id": "sonic-bgp-listen-extranet",
+      "status": "passed",
+      "input_sha256": "b0ee5ed96d82e9ec167ce207319b22e56b66369228b0918a51173b3b3e7fb1ea"
+    },
+    {
+      "case_id": "sonic-bgp-peer-v6-source",
+      "status": "passed",
+      "input_sha256": "e0fa4c7e04d3a9a81d79d09e7174ffcf0f06e75359dfe993edf20697935cc279"
+    },
+    {
+      "case_id": "sonic-bgp-peer-shutdown",
+      "status": "passed",
+      "input_sha256": "53e2f2beba09a6cd4ebb8c0417b1a979fce4a6a9174b3ca85ab8382f6ed9b1c8"
+    },
+    {
+      "case_id": "sonic-bgp-peer-bfd",
+      "status": "passed",
+      "input_sha256": "8b3798015074bd013b3218fa3b8b14c2897c05b918dce8d8f549e77c62e2c5f3"
+    },
+    {
+      "case_id": "sonic-bgp-group-multihop",
+      "status": "passed",
+      "input_sha256": "ac6e3d4d38aa839969363dd51a01b5b2de21e5eb72115b17e67445186b9d29ad"
+    },
+    {
+      "case_id": "sonic-bgp-dual-vrf-peer",
+      "status": "passed",
+      "input_sha256": "1e0121a550ec4f6c170cdea4bf5e6a82eaf722f11a3dee00fa21b3b6f2c65633"
+    },
+    {
+      "case_id": "sonic-bgp-vrf-import-map",
+      "status": "passed",
+      "input_sha256": "e831a3efc1c21b752f6223f78027fa45b47910dc41c80c914df4d2f192ab7b9c"
+    },
+    {
+      "case_id": "sonic-bgp-family-distance",
+      "status": "passed",
+      "input_sha256": "410bc05bb7b54db7eecb3624e6cd58202512d6f37c381f781aff2604776920b2"
+    },
+    {
+      "case_id": "sonic-bgp-family-multipath",
+      "status": "passed",
+      "input_sha256": "cf45f2f1db224168202aaafb30398f6553873913a73a93c8dc0445fa8f18a96a"
+    },
+    {
+      "case_id": "sonic-bgp-family-apply-map",
+      "status": "passed",
+      "input_sha256": "2aefa0a2769b2b359b1ccba26fddc1165418e15f66bb665e940612e6653e27b3"
+    },
+    {
+      "case_id": "sonic-bgp-family-prefix-in",
+      "status": "passed",
+      "input_sha256": "c312fbaca7a5ef92193e26dfba60840679cb55359766c8550db7e8d3978ae85e"
+    },
+    {
+      "case_id": "sonic-bgp-family-default-map",
+      "status": "passed",
+      "input_sha256": "f02904d4bf00bdc69bf0f9acfbd40566d204ee3bff82ce0fa6e277858c9b4ee3"
+    },
+    {
+      "case_id": "sonic-bgp-family-reflect-self",
+      "status": "passed",
+      "input_sha256": "0c14a761eb23644216bd9c157e7d568193539eaf649d23bd09a0ceaa4f5cb183"
+    },
+    {
+      "case_id": "sonic-bgp-family-explicit-limit",
+      "status": "passed",
+      "input_sha256": "9b5ac3f5b94d80fd60b0ace02df213605b6a1671a4528f0b7900adf080715a2a"
+    },
+    {
+      "case_id": "sonic-bgp-network-policy",
+      "status": "passed",
+      "input_sha256": "9514d1c52aa101894dc9725c57ea52751b3af9d265daf3a26c4bc7af876c2b08"
+    },
+    {
+      "case_id": "sonic-bgp-aggregate-v6",
+      "status": "passed",
+      "input_sha256": "639236b156eb9eb73d95c0868e6197256784e2f9267d5ab91df78964caf7afe1"
+    }
+  ]
+}

@@ -21,8 +21,8 @@ System|Event automation|Applet, scheduler, event trigger, on-box script and rest
 System|Zero-touch provisioning|DHCP options, identity, bootstrap, template assignment, image drift|P|P|C|P|P|P|P|P
 System|Licensing|Entitlements, evaluation tags, feature gates and offline registration|P|P|C|P|P|P|P|-
 API|NETCONF|Capabilities, candidate, edit-config, locks, error handling and rollback|P|T|C|V|V|V|P|?
-API|RESTCONF|Data paths, media types, PATCH, DELETE and errors|?|T|C|V|P|V|P|-
-API|gNMI and OpenConfig|Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE|?|V|C|V|V|V|V|?
+API|RESTCONF|Data paths, media types, PATCH, DELETE and errors|?|T|?|V|P|V|P|-
+API|gNMI and OpenConfig|Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE|?|V|?|V|V|V|V|?
 API|Vendor APIs|NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework|-|P|C|V|V|V|V|V
 API|Telemetry|Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals|?|V|C|V|V|V|V|P
 Visibility|Syslog|Buffer, severity, facility, remote transport, VRF, timestamps and rate limit|V|V|C|V|V|V|V|V
@@ -63,7 +63,7 @@ Switching|Bridging and FDB|Bridge groups, STP domains, aging, static MAC and unk
 Switching|STP|Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST|T|P|C|T|P|V|P|V
 Switching|STP edge protection|PortFast/edge, BPDU guard/filter, root/loop guard and recovery|V|P|C|V|P|V|P|P
 Switching|Storm control|Broadcast/multicast thresholds, pps/bps, traps and shutdown action|P|P|?|P|P|P|P|?
-Switching|CDP|Version, timers, holdtime, global and per-interface overrides|T|T|C|T|V|P|?|P
+Switching|CDP|Version, timers, holdtime, global and per-interface overrides|T|T|C|T|V|?|?|P
 Switching|LLDP|Transmit/receive, timers, optional TLVs, management addresses and MED|V|V|C|V|V|V|V|V
 Switching|Multichassis aggregation|vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks|H|P|?|T|P|V|P|?
 Switching|Fabric extenders|FEX IDs, pinning, parent fabric, host ports, dual homing|-|?|-|H|?|?|-|-
@@ -104,7 +104,7 @@ Routing|OSPFv3|AF IPv4/IPv6, instances, per-link enablement and IPsec authentica
 Routing|OSPF areas|Stub/NSSA, no-summary, translation, virtual links, range cost and filters|V|V|C|V|V|V|P|V
 Routing|OSPF convergence|Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD|V|V|C|V|V|V|P|V
 Routing|IS-IS|NET, levels, topology, circuit type, wide metrics, authentication and overload|V|V|?|V|V|V|P|V
-Routing|IGP fast reroute|LFA, remote LFA, TI-LFA, repair paths and link/node protection|P|P|?|P|P|P|?|P
+Routing|IGP fast reroute|LFA, remote LFA, TI-LFA, repair paths and link/node protection|P|P|?|?|P|P|?|P
 Routing|Redistribution|Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention|V|V|C|V|V|V|V|V
 Routing|Prefix sets|Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny|V|V|C|V|V|V|V|V
 Routing|Community sets|Standard, expanded, extended, large, regex, exact and additive|V|V|C|V|V|V|V|V
@@ -121,15 +121,15 @@ BGP|Policy attachment|In/out, prefix/AS filters, community transmission, soft re
 BGP|Prefix limits|Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer|V|V|C|V|V|V|V|V
 BGP|Origination|Network mask, aggregate, summary-only, suppress and unsuppress, default originate|V|V|C|V|V|V|V|V
 BGP|Path selection|Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath|V|V|C|V|V|V|V|V
-BGP|Route reflection|Client, cluster ID, advertise additional paths, route server and next hop|V|V|C|V|V|V|V|V
+BGP|Route reflection|Client, cluster ID, advertise additional paths, route server and next hop|V|V|?|V|V|V|V|V
 BGP|RPKI|Validator endpoints, polling, source VRF, failure modes and origin validation policy|?|P|?|P|V|V|?|V
 BGP|BGP monitoring|BMP targets, pre/post policy, initial dump, VRF and timestamps|?|V|?|P|V|V|V|V
-BGP|FlowSpec|Match components, address families, validation, actions and TCAM distribution|?|P|?|P|P|P|?|P
+BGP|FlowSpec|Match components, address families, validation, actions and TCAM distribution|?|P|?|?|P|P|?|P
 BGP|Link state|BGP-LS, topology export, traffic engineering attributes and policy|?|V|?|P|V|V|?|P
 Multicast|IGMP and MLD|Version, source filters, joins, querier, timers, last member and groups|V|V|C|V|V|V|P|V
-Multicast|Snooping|VLAN overrides, static router ports, fast leave, querier and flooding|P|P|C|P|P|P|P|P
+Multicast|Snooping|VLAN overrides, static router ports, fast leave, querier and flooding|P|P|?|P|P|P|P|P
 Multicast|PIM|Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF|V|V|C|V|V|V|P|V
-Multicast|MSDP and anycast RP|Peers, mesh groups, SA filtering, RP fallback and source address|V|V|?|V|V|V|?|P
+Multicast|MSDP and anycast RP|Peers, mesh groups, SA filtering, RP fallback and source address|V|V|?|V|V|V|?|?
 Multicast|VPN multicast|MDT, mVPN, ingress replication, P-tunnels and selective forwarding|P|P|?|P|P|P|?|N
 Transport|MPLS forwarding|Label range, MTU, TTL, explicit/implicit null and forwarding state|V|P|?|P|V|P|P|V
 Transport|LDP|Router ID, discovery, sessions, targeted peers, sync, label policy and timers|V|V|?|P|V|V|?|V

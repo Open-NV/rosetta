@@ -1823,17 +1823,118 @@
       }
     }
   },
+  "vyos-ipsec-group-only-ikev2": {
+    "native_sha256": "cd863a8950f3db15f44d6f7542befc3ca5e0a443a158399b26a5bb0fe73fc5bc",
+    "statements": 11,
+    "syntax_sha256": "af7b8bbbb697cc44d1e77bb7c82156e447debcac73324a9af1648861ae1a5ebf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-ipsec": {
+          "esp-group": [
+            {
+              "lifetime": 3600,
+              "mode": "tunnel",
+              "name": "LAB-ESP",
+              "pfs": "enable",
+              "proposal": [
+                {
+                  "encryption": "aes256",
+                  "hash": "sha256",
+                  "number": 10
+                }
+              ]
+            }
+          ],
+          "ike-group": [
+            {
+              "key-exchange": "ikev2",
+              "lifetime": 28800,
+              "name": "LAB-IKE",
+              "proposal": [
+                {
+                  "dh-group": "14",
+                  "encryption": "aes256",
+                  "hash": "sha256",
+                  "number": 10,
+                  "prf": "prfsha256"
+                }
+              ]
+            }
+          ],
+          "profile": "vyos",
+          "site-to-site-peer": [],
+          "vti-interface": []
+        }
+      }
+    }
+  },
   "vyos-ipsec-policy-tunnel-description": {
     "native_sha256": "a177b7230087557e3868c66c45d79f79350695ee7464a3307dfc28e3c2b2ab99",
     "statements": 9,
     "syntax_sha256": "343037b654d5b7d8acf9cf31bd69627f07b937c8ec20bbae0aa0d8ce49f03f8c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-ipsec": {
+          "esp-group": [],
+          "ike-group": [],
+          "profile": "vyos",
+          "site-to-site-peer": [
+            {
+              "authentication-mode": "x509",
+              "certificate": "lab-cert",
+              "connection-type": "none",
+              "default-esp-group": "LAB-ESP",
+              "ike-group": "LAB-IKE",
+              "local-address": "192.0.2.91",
+              "name": "lab-policy",
+              "remote-address": "192.0.2.90",
+              "tunnel": [
+                {
+                  "local-prefix": "198.51.100.0/24",
+                  "name": 10,
+                  "remote-prefix": "203.0.113.0/24"
+                }
+              ]
+            }
+          ],
+          "vti-interface": []
+        }
+      }
+    }
   },
   "vyos-ipsec-route-based-peer": {
     "native_sha256": "853afc9cdcb6258440f442de53d8d9e127d90765cb233401d94480e7e3070b09",
     "statements": 8,
     "syntax_sha256": "cedcdc288573e628f1618184c8f240107741de235e1d25c9bcea641d4eff7542",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-ipsec": {
+          "disable-route-autoinstall": true,
+          "esp-group": [],
+          "ike-group": [],
+          "profile": "vyos",
+          "site-to-site-peer": [
+            {
+              "authentication-mode": "x509",
+              "certificate": "lab-cert",
+              "connection-type": "none",
+              "local-address": "192.0.2.81",
+              "name": "lab-peer",
+              "remote-address": "192.0.2.80",
+              "vti": "vti10"
+            }
+          ],
+          "vti-interface": [
+            {
+              "address": [
+                "198.51.100.1/30"
+              ],
+              "name": "vti10"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-ipv6-ra-zero-router-lifetime": {
     "native_sha256": "1212fed85c030cffc1eb1d3ffce08feeb4b227c9e1a0eac8ea9e5255f73bb9d2",

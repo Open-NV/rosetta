@@ -1538,5 +1538,12 @@
     "source": "https://aristanetworks.github.io/openmgmt/configuration/restconf/",
     "assumption": "Named transport and explicit port in the default scope. This is a fragment. Review the VRF, management access controls, TLS or SSH prerequisites and verify the actual listener before use.",
     "native": "management api restconf\n   transport https LAB\n      port 5900\n"
+  },
+  {
+    "id": "eos-ipsec-ike-sa-policy-reference",
+    "feature": "ipsec-and-ike",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "Synthetic EOS 4.37.1F IKE and SA policy definitions with named IPsec profile binding. The authentication material and interface/tunnel are deliberately external. Confirm supported crypto capabilities on the target SKU and release.",
+    "native": "ip security\n   ike policy LAB-IKE\n      encryption aes256\n      integrity sha256\n      dh-group 14\n      version 2\n   sa policy LAB-SA\n      esp encryption aes256\n      esp integrity sha256\n      pfs dh-group 14\n      sa lifetime 30 minutes\n   profile LAB-IPSEC\n      ike-policy LAB-IKE\n      sa-policy LAB-SA\n      mode tunnel\n      connection add\n"
   }
 ]

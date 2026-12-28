@@ -93,7 +93,7 @@ Example links open the first case in each group. Vector includes independent exp
 | 802.1Q subinterfaces | V | [documented 94](#source-94) · [caveat 95](#source-95) | [Path](../schema/search.md#match-iosxr-802-1q-subinterfaces) | [Vector 3](../../fixtures/typed/iosxr.json#L1153) · [Candidate 1](../../fixtures/research/iosxr.json#L10) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
 | QinQ and EVC | P | — | [Path](../schema/search.md#match-iosxr-qinq-and-evc) | [Vector 13](../../fixtures/typed/iosxr.json#L2635) · [Strict 2](../../fixtures/research/iosxr.json#L885) | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
 | Port aggregation | V | — | — | [Candidate 2](../../fixtures/research/iosxr.json#L52) | Static bundle, min-links, fallback, member inheritance, hashing |
-| LACP | V | — | [Path](../schema/search.md#match-iosxr-lacp) | [Strict 1](../../fixtures/research/iosxr.json#L892) | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
+| LACP | V | — | [Path](../schema/search.md#match-iosxr-lacp) | [Strict 7](../../fixtures/research/iosxr.json#L892) | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
 
 ## Switching
 
@@ -177,9 +177,9 @@ Example links open the first case in each group. Vector includes independent exp
 | Templates | V | — | [Path](../schema/search.md#match-iosxr-templates) | [Strict 2](../../fixtures/research/iosxr.json#L1074) | Peer groups, session/policy templates, inheritance order and overrides |
 | Address families | V | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L738) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
 | Session protection | V | — | — | [Vector 3](../../fixtures/typed/iosxr.json#L1955) | TTL security, multihop, password reference, update source and allowed AS |
-| Timers and restart | V | — | [Path](../schema/search.md#match-iosxr-timers-and-restart) | [Vector 1](../../fixtures/typed/iosxr.json#L1929) · [Inspect 1](../../fixtures/research/iosxr.json#L752) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
-| Policy attachment | V | — | — | [Candidate 1](../../fixtures/research/iosxr.json#L31) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
-| Prefix limits | V | — | [Path](../schema/search.md#match-iosxr-prefix-limits) | [Strict 4](../../fixtures/research/iosxr.json#L1312) · [Inspect 1](../../fixtures/research/iosxr.json#L178) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
+| Timers and restart | V | — | [Path](../schema/search.md#match-iosxr-timers-and-restart) | [Vector 1](../../fixtures/typed/iosxr.json#L1929) · [Strict 1](../../fixtures/research/iosxr.json#L752) · [Candidate 1](../../fixtures/research/iosxr.json#L1669) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
+| Policy attachment | V | — | — | [Candidate 3](../../fixtures/research/iosxr.json#L31) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
+| Prefix limits | V | — | [Path](../schema/search.md#match-iosxr-prefix-limits) | [Strict 4](../../fixtures/research/iosxr.json#L1312) · [Candidate 2](../../fixtures/research/iosxr.json#L1655) · [Inspect 1](../../fixtures/research/iosxr.json#L178) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | V | — | — | [Vector 2](../../fixtures/typed/iosxr.json#L2036) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | — | — | [Strict 2](../../fixtures/research/iosxr.json#L745) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
 | Route reflection | V | — | [Path](../schema/search.md#match-iosxr-route-reflection) | [Strict 3](../../fixtures/research/iosxr.json#L759) | Client, cluster ID, advertise additional paths, route server and next hop |

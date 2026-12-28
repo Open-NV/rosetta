@@ -1,0 +1,91 @@
+{
+  "schema": "opennv-rosetta-sonic-configdb-capture/v1",
+  "case_id": "sonic-prefix-set-ipv6-neighbor-in-out",
+  "status": "passed",
+  "input_sha256": "a93a559964dea9b84a9a4dd1f3bbaee2feaa6a9d7d9b1d14d81d95689165387b",
+  "artifact": {
+    "endpoint": "https://sonic-build.azurewebsites.net/api/sonic/artifacts?branchName=master&platform=vs&target=target/docker-sonic-vs.gz",
+    "branch": "master",
+    "target": "docker-sonic-vs.gz",
+    "sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+    "image_tag": "docker-sonic-vs:latest",
+    "platform_notice": "linux/amd64 image run under linux/arm64 host emulation",
+    "build_label": "master.1318746-cbd805516",
+    "config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934"
+  },
+  "provenance": {
+    "source_repository": "sonic-net/sonic-buildimage",
+    "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+    "db_config_source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/platform/vs/docker-sonic-vs/database_config.json",
+    "database": "CONFIG_DB",
+    "redis_database_id": 4,
+    "redis_socket": "/var/run/redis/redis.sock",
+    "isolated_container": {
+      "network": "none",
+      "cpus": 1,
+      "memory_bytes": 3221225472
+    },
+    "campaign_id": "sonic-policy-controls-18",
+    "source_fixture_id": "sonic-prefix-set-ipv6-neighbor-in-out",
+    "normalization": "JSON parser types preserved; no coercion"
+  },
+  "expected_config": {
+    "BGP_GLOBALS": {
+      "default": {
+        "local_asn": "64512"
+      }
+    },
+    "BGP_NEIGHBOR": {
+      "default|2001:db8::11": {
+        "asn": "64512"
+      }
+    },
+    "BGP_NEIGHBOR_AF": {
+      "default|2001:db8::11|ipv6_unicast": {
+        "admin_status": "up",
+        "prefix_list_in": "LAB-V6",
+        "prefix_list_out": "LAB-V6"
+      }
+    },
+    "PREFIX_SET": {
+      "LAB-V6": {
+        "mode": "IPv6"
+      }
+    },
+    "PREFIX": {
+      "LAB-V6|2001:db8:120::/48|exact": {
+        "action": "permit"
+      }
+    }
+  },
+  "sanitized_readback_config": {
+    "BGP_GLOBALS": {
+      "default": {
+        "local_asn": "64512"
+      }
+    },
+    "BGP_NEIGHBOR": {
+      "default|2001:db8::11": {
+        "asn": "64512"
+      }
+    },
+    "BGP_NEIGHBOR_AF": {
+      "default|2001:db8::11|ipv6_unicast": {
+        "admin_status": "up",
+        "prefix_list_in": "LAB-V6",
+        "prefix_list_out": "LAB-V6"
+      }
+    },
+    "PREFIX_SET": {
+      "LAB-V6": {
+        "mode": "IPv6"
+      }
+    },
+    "PREFIX": {
+      "LAB-V6|2001:db8:120::/48|exact": {
+        "action": "permit"
+      }
+    }
+  },
+  "issues": []
+}

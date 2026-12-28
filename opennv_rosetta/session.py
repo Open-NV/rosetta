@@ -1,9 +1,13 @@
 """Explicit transaction boundaries for IOS XR documentation sessions."""
 
+import re
 from dataclasses import dataclass
 
 from .model import ROOT, ConfigError
 from .parsers import parse
+from .render import translate
+
+_COMMIT = re.compile(r"[ \t]*commit[ \t]*(?:\r?\n)?")
 
 
 @dataclass(frozen=True)
@@ -19,7 +23,7 @@ def parse_xr_session(text: str) -> XRSession:
     if not isinstance(text, str):
         raise ConfigError("Expected IOS XR session text")
     lines = text.splitlines(keepends=True)
-    if not lines or lines[-1].strip() != "commit":
+    if not lines or not _COMMIT.fullmatch(lines[-1]):
         raise ConfigError("Expected a single final plain IOS XR commit")
     boundary = lines.pop()
     if any(
@@ -30,3 +34,16 @@ def parse_xr_session(text: str) -> XRSession:
     if not candidate[ROOT]:
         raise ConfigError("Empty IOS XR transaction")
     return XRSession(candidate, boundary)
+
+
+def render_xr_session(session: XRSession) -> str:
+    """Render the candidate and append only its explicit plain commit boundary."""
+    if not isinstance(session, XRSession) or not isinstance(session.boundary, str):
+        raise ConfigError("Expected an IOS XR session")
+    if not _COMMIT.fullmatch(session.boundary):
+        raise ConfigError("Invalid IOS XR commit boundary")
+    rendered = translate("iosxr", session.candidate) + session.boundary
+    # A caller may construct or mutate an XRSession independently. Recheck the
+    # rendered transaction for empty content or a nested transaction boundary.
+    parse_xr_session(rendered)
+    return rendered

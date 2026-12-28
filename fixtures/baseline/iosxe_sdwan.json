@@ -1950,7 +1950,89 @@
     "native_sha256": "ca1e7aa0efe57246c2882d287cd6bf470a889aa4309519644fc1078d8524cc32",
     "statements": 2,
     "syntax_sha256": "706021e09e8bf1a81b2b6e3c5f2082516f243f34bcf76529a7612e68455c9588",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "ipsec": {
+          "ike-policy": [
+            {
+              "name": "LAB-WAN",
+              "proposal": [
+                "LAB-PROPOSAL"
+              ]
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-ikev2-ipsec-nonsecret": {
+    "native_sha256": "6823ff14ad3d7fde960274f49a24a2e14e84a6939135037d9f74e937cb5a64aa",
+    "statements": 20,
+    "syntax_sha256": "d87ee4372b206ebd695affe46f89bc23c7d2b562f8ae0aa033b03749fc436511",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ipsec": {
+          "ike-policy": [
+            {
+              "name": "LAB-IKE-POLICY",
+              "proposal": [
+                "LAB-IKE"
+              ]
+            }
+          ],
+          "ike-profile": [
+            {
+              "authentication-local": "pre-share",
+              "authentication-remote": "pre-share",
+              "keyring-local": "LAB-EXTERNAL-KEYRING",
+              "lifetime": 86400,
+              "name": "LAB-IKE-PROFILE",
+              "remote-identity": {
+                "address": "192.0.2.2",
+                "kind": "ipv4"
+              }
+            }
+          ],
+          "ike-proposal": [
+            {
+              "encryption": [
+                "aes-cbc-256"
+              ],
+              "group": [
+                14,
+                16
+              ],
+              "integrity": [
+                "sha256"
+              ],
+              "name": "LAB-IKE"
+            }
+          ],
+          "ipsec-profile": [
+            {
+              "ike-profile": "LAB-IKE-PROFILE",
+              "name": "LAB-IPSEC",
+              "pfs-group": 16,
+              "replay-window": 512,
+              "sa-seconds": 3600,
+              "transform": [
+                "LAB-ESP"
+              ]
+            }
+          ],
+          "profile": "iosxe_sdwan",
+          "transform-set": [
+            {
+              "encryption": "esp-gcm",
+              "key-bits": 256,
+              "mode": "tunnel",
+              "name": "LAB-ESP"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-interface-tunnel-cli": {
     "native_sha256": "554b582d8b3f15565428a3ae3af3df162b9941daddcb5aed4dbc3bb6fc5788af",
@@ -2573,7 +2655,21 @@
     "native_sha256": "fe3d0f302fcf39ee6eae3b78df8b6f2b0d14f4ad5ffc3f31d28548b799a27bca",
     "statements": 2,
     "syntax_sha256": "22837a2040d4c721573bf4f5a59d84d14921a8b70c92953085f097f399ba19df",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "ipsec": {
+          "ipsec-profile": [
+            {
+              "name": "LAB-REMOTE",
+              "transform": [
+                "LAB-TRANSFORM"
+              ]
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
   },
   "iosxe-sdwan-remote-access-vt": {
     "native_sha256": "2d97ce81cdb2b4f4612ae0c29a8f2f05e00f84e0b6dc4977e3a588fc8e9dd936",

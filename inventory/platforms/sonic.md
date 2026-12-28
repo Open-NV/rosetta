@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 208 feature families, **114** have primary examples, **99** have strict offline cases and **99** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **114** have primary examples, **108** have strict offline cases and **99** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -44,7 +44,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Boot and upgrade | P | — | — | — | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | V | [local-readback 310](#source-310) | — | [Strict 1](../../fixtures/research/sonic.json#L885) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | P | — | — | — | Applet, scheduler, event trigger, on-box script and restricted runtime |
-| Zero-touch provisioning | P | [local-readback 262](#source-262) · [local-readback 263](#source-263) · [local-readback 264](#source-264) | [Path](../schema/search.md#match-sonic-zero-touch-provisioning) | [Inspect 3](../../fixtures/research/sonic.json#L633) | DHCP options, identity, bootstrap, template assignment, image drift |
+| Zero-touch provisioning | P | [local-readback 262](#source-262) · [local-readback 263](#source-263) · [local-readback 264](#source-264) · [local-readback 634](#source-634) | [Path](../schema/search.md#match-sonic-zero-touch-provisioning) | [Strict 5](../../fixtures/research/sonic.json#L633) | DHCP options, identity, bootstrap, template assignment, image drift |
 | Licensing | P | — | — | — | Entitlements, evaluation tags, feature gates and offline registration |
 
 ## API
@@ -68,7 +68,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SPAN and ERSPAN | P | [local-readback 40](#source-40) | [Path](../schema/search.md#match-sonic-span-and-erspan) | [Strict 1](../../fixtures/research/sonic.json#L129) | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | P | [local-readback 310](#source-310) | — | [Strict 1](../../fixtures/research/sonic.json#L899) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | ? | — | — | — | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
-| Counters and thresholds | P | [local-readback 232](#source-232) | — | [Inspect 1](../../fixtures/research/sonic.json#L423) | Counter width, refresh, clear, link transitions, rates and storms |
+| Counters and thresholds | P | [local-readback 232](#source-232) · [local-readback 634](#source-634) | — | [Strict 3](../../fixtures/research/sonic.json#L423) | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | [local-readback 607](#source-607) | — | [Strict 4](../../fixtures/research/sonic.json#L1809) · [Plan 1](../../fixtures/hardware/sonic.json#L93) | Power budget, sensors, fan thresholds and failure notifications |
 
 ## Interfaces
@@ -130,7 +130,7 @@ Example links open the first case in each group. Vector includes independent exp
 | IPv4 addressing | V | — | — | [Vector 3](../../fixtures/typed/sonic.json#L1395) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | V | [local-readback 36](#source-36) | — | [Vector 2](../../fixtures/typed/sonic.json#L1458) · [Strict 1](../../fixtures/research/sonic.json#L101) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | [local-readback 237](#source-237) · [local-readback 631](#source-631) | [Path](../schema/search.md#match-sonic-neighbor-discovery) | [Strict 6](../../fixtures/research/sonic.json#L458) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
-| VRF and route leaking | V | [local-readback 32](#source-32) · [local-readback 310](#source-310) · [local-mismatch 342](#source-342) · [local-mismatch 410](#source-410) | [Path](../schema/search.md#match-sonic-vrf-and-route-leaking) | [Vector 5](../../fixtures/typed/sonic.json#L236) · [Strict 3](../../fixtures/research/sonic.json#L66) | RD, import/export RTs, address families, shared services, default VRF |
+| VRF and route leaking | V | [local-readback 32](#source-32) · [local-readback 310](#source-310) · [local-mismatch 342](#source-342) · [local-mismatch 410](#source-410) · [local-readback 632](#source-632) · [local-readback 634](#source-634) | [Path](../schema/search.md#match-sonic-vrf-and-route-leaking) | [Vector 5](../../fixtures/typed/sonic.json#L236) · [Strict 6](../../fixtures/research/sonic.json#L66) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | P | [local-readback 269](#source-269) · [local-readback 270](#source-270) · [local-readback 271](#source-271) · [local-readback 272](#source-272) · [local-readback 273](#source-273) · [local-readback 567](#source-567) · [local-readback 568](#source-568) · [local-readback 569](#source-569) · [local-readback 570](#source-570) · [local-readback 571](#source-571) · [local-readback 572](#source-572) · [documented 576](#source-576) | [Path](../schema/search.md#match-sonic-dhcp-server) | [Vector 7](../../fixtures/typed/sonic.json#L2090) · [Strict 11](../../fixtures/research/sonic.json#L682) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | [local-readback 43](#source-43) · [local-readback 268](#source-268) | [Path](../schema/search.md#match-sonic-dhcp-relay) | [Vector 2](../../fixtures/typed/sonic.json#L1819) · [Strict 2](../../fixtures/research/sonic.json#L150) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | V | [local-readback 238](#source-238) · [local-readback 397](#source-397) | [Path](../schema/search.md#match-sonic-dhcpv6) | [Strict 3](../../fixtures/research/sonic.json#L465) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
@@ -152,7 +152,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Static routes | V | [local-readback 35](#source-35) · [local-readback 310](#source-310) | [Path](../schema/search.md#match-sonic-static-routes) | [Vector 9](../../fixtures/typed/sonic.json#L645) · [Strict 8](../../fixtures/research/sonic.json#L94) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
 | Policy-based routing | P | [caveat 561](#source-561) · [local-syntax 565](#source-565) | — | — | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | [local-readback 242](#source-242) · [local-readback 631](#source-631) | [Path](../schema/search.md#match-sonic-ecmp-and-hashing) | [Strict 5](../../fixtures/research/sonic.json#L493) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
-| BFD | P | [local-readback 310](#source-310) · [local-mismatch 409](#source-409) | [Path](../schema/search.md#match-sonic-bfd) | [Strict 3](../../fixtures/research/sonic.json#L913) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
+| BFD | P | [local-readback 310](#source-310) · [local-mismatch 409](#source-409) · [local-readback 632](#source-632) | [Path](../schema/search.md#match-sonic-bfd) | [Strict 4](../../fixtures/research/sonic.json#L913) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
 | RIP and RIPng | ? | [caveat 485](#source-485) · [local-syntax 542](#source-542) | — | — | Versions, default origination, authentication, passive interfaces, per-partner prefix filters, offset and timers |
 | EIGRP | ? | — | — | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | V | [local-readback 315](#source-315) · [local-readback 316](#source-316) · [local-readback 317](#source-317) · [local-readback 322](#source-322) · [local-readback 323](#source-323) · [local-readback 332](#source-332) · [local-readback 333](#source-333) · [local-mismatch 341](#source-341) · [local-readback 401](#source-401) · [local-readback 402](#source-402) · [local-readback 403](#source-403) · [local-readback 404](#source-404) · [local-readback 405](#source-405) · [local-readback 406](#source-406) · [local-readback 407](#source-407) · [local-readback 408](#source-408) · [local-mismatch 410](#source-410) | — | [Strict 15](../../fixtures/research/sonic.json#L1011) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
@@ -162,7 +162,7 @@ Example links open the first case in each group. Vector includes independent exp
 | IS-IS | P | [caveat 561](#source-561) · [local-syntax 565](#source-565) | — | — | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | ? | — | — | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | [local-readback 310](#source-310) | — | [Vector 3](../../fixtures/typed/sonic.json#L2001) · [Strict 1](../../fixtures/research/sonic.json#L927) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
-| Prefix sets | V | [local-readback 68](#source-68) · [local-readback 69](#source-69) · [local-readback 70](#source-70) · [local-readback 71](#source-71) | [Path](../schema/search.md#match-sonic-prefix-sets) | [Vector 7](../../fixtures/typed/sonic.json#L855) · [Strict 4](../../fixtures/research/sonic.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
+| Prefix sets | V | [local-readback 68](#source-68) · [local-readback 69](#source-69) · [local-readback 70](#source-70) · [local-readback 71](#source-71) · [local-readback 634](#source-634) | [Path](../schema/search.md#match-sonic-prefix-sets) | [Vector 7](../../fixtures/typed/sonic.json#L855) · [Strict 7](../../fixtures/research/sonic.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
 | Community sets | V | [local-readback 243](#source-243) | [Path](../schema/search.md#match-sonic-community-sets) | [Strict 1](../../fixtures/research/sonic.json#L500) | Standard, expanded, extended, large, regex, exact and additive |
 | AS path lists | V | [local-readback 244](#source-244) | [Path](../schema/search.md#match-sonic-as-path-lists) | [Strict 1](../../fixtures/research/sonic.json#L507) | Regex, AS sets, dotted notation, private AS and ordering |
 | Route maps | V | [local-readback 72](#source-72) · [local-readback 73](#source-73) · [local-readback 74](#source-74) · [local-readback 75](#source-75) | [Path](../schema/search.md#match-sonic-route-maps) | [Vector 3](../../fixtures/typed/sonic.json#L790) · [Strict 2](../../fixtures/research/sonic.json#L241) · [Inspect 2](../../fixtures/research/sonic.json#L255) | Sequence, match groups, set actions, continue, call, permit and deny |
@@ -173,16 +173,16 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Instance and AS | V | [local-readback 251](#source-251) | [Path](../schema/search.md#match-sonic-instance-and-as) | [Strict 1](../../fixtures/research/sonic.json#L556) | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
-| Neighbors | V | [local-readback 30](#source-30) · [local-readback 47](#source-47) | [Path](../schema/search.md#match-sonic-neighbors) | [Vector 3](../../fixtures/typed/sonic.json#L1640) · [Inspect 2](../../fixtures/research/sonic.json#L52) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
-| Templates | V | [local-readback 46](#source-46) | [Path](../schema/search.md#match-sonic-templates) | [Inspect 1](../../fixtures/research/sonic.json#L171) | Peer groups, session/policy templates, inheritance order and overrides |
-| Address families | P | [local-readback 258](#source-258) | [Path](../schema/search.md#match-sonic-address-families) | [Inspect 1](../../fixtures/research/sonic.json#L605) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
+| Neighbors | V | [local-readback 30](#source-30) · [local-readback 47](#source-47) · [local-readback 632](#source-632) | [Path](../schema/search.md#match-sonic-neighbors) | [Vector 3](../../fixtures/typed/sonic.json#L1640) · [Strict 4](../../fixtures/research/sonic.json#L52) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
+| Templates | V | [local-readback 46](#source-46) · [local-readback 632](#source-632) | [Path](../schema/search.md#match-sonic-templates) | [Strict 4](../../fixtures/research/sonic.json#L171) | Peer groups, session/policy templates, inheritance order and overrides |
+| Address families | P | [local-readback 258](#source-258) · [local-readback 632](#source-632) | [Path](../schema/search.md#match-sonic-address-families) | [Strict 2](../../fixtures/research/sonic.json#L605) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
 | Session protection | V | — | — | [Vector 3](../../fixtures/typed/sonic.json#L1738) | TTL security, multihop, password reference, update source and allowed AS |
 | Timers and restart | V | [local-readback 254](#source-254) | — | [Vector 1](../../fixtures/typed/sonic.json#L1712) · [Strict 1](../../fixtures/research/sonic.json#L577) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
-| Policy attachment | V | [local-readback 257](#source-257) | — | [Inspect 1](../../fixtures/research/sonic.json#L598) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
-| Prefix limits | V | [local-readback 256](#source-256) · [local-readback 359](#source-359) · [local-readback 360](#source-360) · [local-readback 361](#source-361) | — | [Strict 4](../../fixtures/research/sonic.json#L591) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
-| Origination | V | [local-readback 253](#source-253) | [Path](../schema/search.md#match-sonic-origination) | [Inspect 1](../../fixtures/research/sonic.json#L570) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
-| Path selection | V | [local-readback 252](#source-252) | — | [Strict 2](../../fixtures/research/sonic.json#L563) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
-| Route reflection | V | [local-readback 255](#source-255) · [local-readback 362](#source-362) · [local-readback 363](#source-363) | — | [Strict 3](../../fixtures/research/sonic.json#L584) | Client, cluster ID, advertise additional paths, route server and next hop |
+| Policy attachment | V | [local-readback 257](#source-257) · [local-readback 632](#source-632) · [local-readback 634](#source-634) | — | [Strict 4](../../fixtures/research/sonic.json#L598) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
+| Prefix limits | V | [local-readback 256](#source-256) · [local-readback 359](#source-359) · [local-readback 360](#source-360) · [local-readback 361](#source-361) · [local-readback 632](#source-632) | — | [Strict 5](../../fixtures/research/sonic.json#L591) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
+| Origination | V | [local-readback 253](#source-253) · [local-readback 632](#source-632) · [local-readback 634](#source-634) | [Path](../schema/search.md#match-sonic-origination) | [Strict 7](../../fixtures/research/sonic.json#L570) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
+| Path selection | V | [local-readback 252](#source-252) · [local-readback 632](#source-632) | — | [Strict 4](../../fixtures/research/sonic.json#L563) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
+| Route reflection | V | [local-readback 255](#source-255) · [local-readback 362](#source-362) · [local-readback 363](#source-363) · [local-readback 632](#source-632) | — | [Strict 4](../../fixtures/research/sonic.json#L584) | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | ? | — | — | — | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | V | [local-readback 245](#source-245) · [local-readback 310](#source-310) | [Path](../schema/search.md#match-sonic-bgp-monitoring) | [Strict 2](../../fixtures/research/sonic.json#L514) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
 | FlowSpec | ? | — | — | — | Match components, address families, validation, actions and TCAM distribution |
@@ -209,7 +209,7 @@ Example links open the first case in each group. Vector includes independent exp
 | VPLS | ? | — | — | — | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
 | L3VPN | P | [local-readback 250](#source-250) | — | [Strict 1](../../fixtures/research/sonic.json#L549) | VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export |
 | SR-MPLS | P | — | — | — | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
-| SRv6 | P | [local-readback 247](#source-247) | — | [Inspect 1](../../fixtures/research/sonic.json#L528) | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |
+| SRv6 | P | [local-readback 247](#source-247) · [local-readback 634](#source-634) | — | [Strict 3](../../fixtures/research/sonic.json#L528) | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |
 | SR policy and PCEP | ? | — | — | — | Color, binding SID, preference, segment lists, dynamic path and failover |
 | Ethernet OAM | H | — | — | — | CFM maintenance levels, MEP, CCM, Y.1731 delay, loss and faults |
 
@@ -236,7 +236,7 @@ Example links open the first case in each group. Vector includes independent exp
 | IPv6 ACLs | V | [local-readback 39](#source-39) · [local-readback 80](#source-80) · [local-readback 81](#source-81) | — | [Strict 3](../../fixtures/research/sonic.json#L122) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
 | MAC ACLs | P | [caveat 502](#source-502) | — | [Strict 2](../../fixtures/research/sonic.json#L1690) | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
 | ACL bindings | P | [local-readback 343](#source-343) | — | [Strict 1](../../fixtures/research/sonic.json#L1193) | Routed, bridged, management, control plane, ingress/egress and detach order |
-| Control-plane policing | P | [local-readback 282](#source-282) · [local-readback 293](#source-293) | [Path](../schema/search.md#match-sonic-control-plane-policing) | [Inspect 2](../../fixtures/research/sonic.json#L773) | Class maps, system policies, ACL match, exception rates and punt paths |
+| Control-plane policing | P | [local-readback 282](#source-282) · [local-readback 293](#source-293) · [local-readback 634](#source-634) | [Path](../schema/search.md#match-sonic-control-plane-policing) | [Strict 4](../../fixtures/research/sonic.json#L773) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | ? | — | — | — | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | - | — | — | — | IDS/IPS, URL filtering, app classification, update feeds and inspection |
 | MACsec policy | P | [local-readback 378](#source-378) | [Path](../schema/search.md#match-sonic-macsec-policy) | [Vector 1](../../fixtures/typed/sonic.json#L3) · [Inspect 2](../../fixtures/research/sonic.json#L87) | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
@@ -309,7 +309,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Device resource behavior | H | — | — | [Plan 1](../../fixtures/hardware/sonic.json#L120) | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
-| Failure and upgrade behavior | P | [local-readback 249](#source-249) | — | [Inspect 1](../../fixtures/research/sonic.json#L542) | Boot order, concurrent management, failover, restart, rollback and route convergence |
+| Failure and upgrade behavior | P | [local-readback 249](#source-249) · [local-readback 634](#source-634) | — | [Strict 3](../../fixtures/research/sonic.json#L542) | Boot order, concurrent management, failover, restart, rollback and route convergence |
 
 ## Services
 
@@ -1832,3 +1832,15 @@ All nine isolated CONFIG_DB projections retained the supplied fields and scalar 
 **local-readback** · [Docker VS master.1318746-cbd805516 ECMP and RA trial 1](../../fixtures/captures/sonic/campaigns/sonic-ecmp-ra-9/manifest.json)
 
 Four fine-grained ECMP cases and five VLAN router advertisement cases matched all CONFIG_DB fields and types. All three match modes, explicit prefix-mode limits, timer boundaries, omitted versus false flags and VRF scope were represented. No ASIC programming, hashing, packet or host behavior tested.
+
+### Source 632
+
+**local-readback** · [Docker VS master.1318746-cbd805516 routing trial 1](../../fixtures/captures/sonic/campaigns/sonic-routing-18/manifest.json)
+
+Eighteen CONFIG_DB row and field projections matched including identical peer addresses in two VRFs. Five tests retain missing named policy dependencies. No peer, BFD session, route installation or forwarding was tested.
+
+### Source 634
+
+**local-readback** · [Docker VS master.1318746-cbd805516 policy controls trial 1](../../fixtures/captures/sonic/campaigns/sonic-policy-controls-18/manifest.json)
+
+Eighteen isolated database projections matched. These include five route-map sets, three prefix-set bindings and ten operating controls. No enforcement, startup, warm restart or protocol behavior was exercised.

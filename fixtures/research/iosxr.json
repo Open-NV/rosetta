@@ -1137,7 +1137,7 @@
     "id": "iosxr-ikev2-profile-outline",
     "feature": "ipsec-and-ike",
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/ipsec-commands.html",
-    "assumption": "IOS XR IPsec transform-set syntax only. Tunnel/IKE peer authentication, keys, interfaces and policies are intentionally absent. Confirm supported cryptographic suites and platform licensing before use.",
+    "assumption": "Unverified inline syntax. The cited Cisco 8000 reference describes operational inspection. It does not establish this transform-set configuration mode on the target release. Preserve this historical fragment for native inspection only pending platform-specific documentation and a lab test.",
     "native": "crypto ipsec transform-set LAB-ESP esp-aes 256 esp-sha-hmac"
   },
   {
@@ -1601,5 +1601,82 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/traffic-mirroring/b-traffic-mirroring-configuration-guide-cisco8k/erspan-overview/erspan-over-gre-ipv6-8k.html",
     "assumption": "Cisco 8000 receive-only Ethernet and bundle attachments to one ERSPAN session. Check MTU, IPv6 adjacency, tunnel support, source availability and replication on the target ASIC.",
     "native": "interface tunnel-ip101\n tunnel mode gre ipv6\n tunnel source 2001:db8:1::1\n tunnel destination 2001:db8:2::1\nmonitor-session LAB-ERSPAN ethernet\n destination interface tunnel-ip101\ninterface HundredGigE0/0/0/14\n monitor-session LAB-ERSPAN ethernet direction rx-only\ninterface Bundle-Ether1\n monitor-session LAB-ERSPAN ethernet direction rx-only\n"
+  },
+  {
+    "id": "iosxr-xrlag-min-active-two-lacp-members",
+    "feature": "lacp",
+    "native": "interface Bundle-Ether20\n bundle minimum-active links 2\n!\ninterface TenGigE0/0/0/0\n bundle id 20 mode active\n!\ninterface TenGigE0/0/0/1\n bundle id 20 mode passive\n",
+    "assumption": "Synthetic Layer 3-independent bundle membership example. Minimum-active count, line-card support, peer mode and link compatibility need target-platform review.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/link-bundling-commands.html"
+  },
+  {
+    "id": "iosxr-xrlag-static-member-mode-on",
+    "feature": "lacp",
+    "native": "interface Bundle-Ether21\n bundle minimum-active links 1\n!\ninterface GigabitEthernet0/0/0/0\n bundle id 21 mode on\n",
+    "assumption": "The explicit on mode is static and does not run LACP. Use only when static bundling is intended at both ends and platform support is confirmed.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/link-bundling-commands.html"
+  },
+  {
+    "id": "iosxr-xrlag-hot-standby-single-active",
+    "feature": "lacp",
+    "native": "interface Bundle-Ether22\n bundle minimum-active links 1\n bundle maximum-active links 1 hot-standby\n!\ninterface TenGigE0/0/0/2\n bundle id 22 mode active\n!\ninterface TenGigE0/0/0/3\n bundle id 22 mode active\n",
+    "assumption": "Synthetic one-active-link hot-standby example from Cisco command-reference syntax. Peer agreement, port priorities and hardware behavior are not inferred.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/link-bundling-commands.html"
+  },
+  {
+    "id": "iosxr-xrlag-maximum-active-two",
+    "feature": "lacp",
+    "native": "interface Bundle-Ether23\n bundle minimum-active links 1\n bundle maximum-active links 2\n!\ninterface HundredGigE0/0/0/0\n bundle id 23 mode active\n!\ninterface FourHundredGigE0/0/0/1\n bundle id 23 mode passive\n",
+    "assumption": "Synthetic maximum-active count with two physical member types. Maximum supported links and mixed-speed compatibility are platform-specific.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/link-bundling-commands.html"
+  },
+  {
+    "id": "iosxr-xrlag-twentyfivegig-member",
+    "feature": "lacp",
+    "native": "interface Bundle-Ether24\n bundle minimum-active links 1\n!\ninterface TwentyFiveGigE0/0/0/0\n bundle id 24 mode active\n",
+    "assumption": "Synthetic 25G Ethernet member using the general Ethernet link-bundling workflow. This does not assert that a specific IOS XR chassis exposes this interface type or supports the requested bundle.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/25xx/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-25xx/configuring-link-bundling.html"
+  },
+  {
+    "id": "iosxr-xrlag-lacp-non-revertive",
+    "feature": "lacp",
+    "native": "interface Bundle-Ether25\n bundle minimum-active links 1\n lacp non-revertive\n!\ninterface TenGigE0/0/0/4\n bundle id 25 mode active\n!\ninterface TenGigE0/0/0/5\n bundle id 25 mode passive\n",
+    "assumption": "Synthetic non-revertive LACP parent setting. Failure recovery and peer behavior are outside the offline model.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/25xx/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-25xx/configuring-link-bundling.html"
+  },
+  {
+    "id": "iosxr-bgp-af-policy-in-out-and-prefix-limit",
+    "feature": "routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-core-bgp-configurations/r-neighbor-submode.html",
+    "assumption": "Cisco IOS XR neighbor IPv4 unicast AF. Both route-policy objects are defined in this candidate and attach in the documented neighbor AF submode. Explicit final commit is retained by the session wrapper. Verify policy intent and peer reachability before activation.",
+    "native": "route-policy LAB-IN\n pass\nend-policy\nroute-policy LAB-OUT\n pass\nend-policy\nrouter bgp 64512\n neighbor 192.0.2.21\n  remote-as 64521\n  address-family ipv4 unicast\n   route-policy LAB-IN in\n   route-policy LAB-OUT out\n   maximum-prefix 3000 90 warning-only\n  !\n !\ncommit\n"
+  },
+  {
+    "id": "iosxr-bgp-af-ipv4-max-prefix-warning",
+    "feature": "routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html",
+    "assumption": "Cisco NCS 5500/540/560 maximum-prefix syntax with a 3000-route cap, 90-percent threshold and warning-only behavior. This logs over-limit activity rather than using a restart timer; validate observed route counts and release behavior. Final commit is explicit.",
+    "native": "router bgp 64512\n neighbor 192.0.2.22\n  remote-as 64522\n  address-family ipv4 unicast\n   maximum-prefix 3000 90 warning-only\n  !\n !\ncommit\n"
+  },
+  {
+    "id": "iosxr-bgp-af-ipv6-max-prefix-restart",
+    "feature": "routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html",
+    "assumption": "Cisco NCS 5500/540/560 IPv6 unicast neighbor AF. The 9000-route limit uses an 80-percent warning threshold and five-minute restart interval. A breached cap can reset the peer and trigger recovery; use only with an intentional recovery design. Final commit is explicit.",
+    "native": "router bgp 64512\n neighbor 2001:db8:120::23\n  remote-as 64523\n  address-family ipv6 unicast\n   maximum-prefix 9000 80 restart 5\n  !\n !\ncommit\n"
+  },
+  {
+    "id": "iosxr-bgp-process-graceful-restart",
+    "feature": "routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/cumulative/command/reference/b-bgp-cr-cisco8000/m-bgp-commands-8k.html",
+    "assumption": "Cisco 8000 IOS XR process-level graceful restart with an IPv4 unicast eBGP peer. GR capability is negotiated; forwarding retention and compatible peer support must be qualified. Enabling after session establishment may require a peer reset. Final commit is explicit.",
+    "native": "route-policy LAB-IN\n pass\nend-policy\nrouter bgp 64512\n bgp router-id 192.0.2.10\n bgp graceful-restart\n neighbor 192.0.2.24\n  remote-as 64524\n  address-family ipv4 unicast\n   route-policy LAB-IN in\n  !\n !\ncommit\n"
+  },
+  {
+    "id": "iosxr-bgp-af-ipv6-outbound-policy",
+    "feature": "routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-core-bgp-configurations/r-neighbor-submode.html",
+    "assumption": "Cisco IOS XR IPv6 unicast neighbor AF with a referenced outbound RPL object. Synthetic documentation prefix and peer only. The definition is included so offline closed-world policy reference checks pass. Final commit is explicit.",
+    "native": "route-policy LAB-V6-OUT\n pass\nend-policy\nrouter bgp 64512\n neighbor 2001:db8:120::25\n  remote-as 64525\n  address-family ipv6 unicast\n   route-policy LAB-V6-OUT out\n  !\n !\ncommit\n"
   }
 ]

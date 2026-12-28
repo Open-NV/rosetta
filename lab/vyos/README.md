@@ -150,3 +150,13 @@ Run each named phase separately. Wait for its process to finish and confirm the 
 | `./lab/vyos/run.sh filter` | [12 statements](../../fixtures/captures/vyos/filter/running-readback.set) including the input policy, connection state, source-based ICMP rate and numeric DSCP | Live input traffic, established sessions, implicit burst, transit classification, forwarding and packet marking |
 
 The [NAT64 and CGNAT model](../../docs/vyos-nat64-cgnat.md) explains the address, port and capacity checks. The [regression suite](../../tests/opennv/test_vyos_edge_controls.py) includes malformed captures and deliberate changes to the translation settings. The guest is disposable. No settings are installed on the host or persisted across reboot.
+
+## IKEv2 and ESP group readback
+
+Run `./lab/vyos/run.sh ipsec` with the verified rolling ISO and the shared
+guest slot free. The [candidate](ipsec/candidate.set) configures a hostname,
+an isolated Ethernet interface and two named proposal groups. The harness
+compares the 13 statements after commit, rejects unexpected IPsec settings
+and discards the raw transcript. The [recorded result](../../fixtures/captures/vyos/ipsec/provenance.json)
+covers configuration acceptance. Peer negotiation, traffic, route selection
+and persistence after a reboot remain untested.

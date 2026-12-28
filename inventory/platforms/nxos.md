@@ -10,10 +10,10 @@ Of 208 feature families, **158** have primary examples, **115** have strict offl
 |---|---:|---|
 | T | 9 | Cisco reports a passing CML test for a subset. See the image-specific references below. |
 | V | 72 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 57 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| P | 55 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 21 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | X | 2 | Documented limitation of the selected virtual image. This says nothing about all physical SKUs. |
-| ? | 12 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 14 | Unresolved applicability or lab path. Do not assume support. |
 | - | 35 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -118,8 +118,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Storage Ethernet | H | — | [Path](../schema/search.md#match-nxos-storage-ethernet) | [Plan 1](../../fixtures/hardware/nxos.json#L183) | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | T | [vendor-pass 14](#source-14) | [Path](../schema/search.md#match-nxos-port-security) | [Strict 1](../../fixtures/research/nxos.json#L647) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
 | 802.1X and MAB | P | — | [Path](../schema/search.md#match-nxos-802-1x-and-mab) | [Vector 1](../../fixtures/typed/nxos.json#L3661) · [Strict 1](../../fixtures/research/nxos.json#L1606) · [Inspect 2](../../fixtures/research/nxos.json#L87) | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
-| DHCP snooping | P | — | — | [Strict 2](../../fixtures/research/nxos.json#L619) · [Inspect 1](../../fixtures/research/nxos.json#L73) | Trust, rate limits, Option 82, bindings and persistence |
-| ARP inspection and IP source guard | P | — | — | [Strict 2](../../fixtures/research/nxos.json#L1536) · [Inspect 1](../../fixtures/research/nxos.json#L626) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
+| DHCP snooping | P | — | — | [Strict 3](../../fixtures/research/nxos.json#L619) · [Inspect 1](../../fixtures/research/nxos.json#L73) | Trust, rate limits, Option 82, bindings and persistence |
+| ARP inspection and IP source guard | P | — | — | [Strict 3](../../fixtures/research/nxos.json#L1536) · [Inspect 1](../../fixtures/research/nxos.json#L626) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | P | — | — | [Strict 1](../../fixtures/research/nxos.json#L633) | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
 
 ## IP
@@ -132,7 +132,7 @@ Example links open the first case in each group. Vector includes independent exp
 | IPv6 addressing | V | — | — | [Vector 2](../../fixtures/typed/nxos.json#L1872) · [Strict 1](../../fixtures/research/nxos.json#L857) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | — | — | [Strict 4](../../fixtures/research/nxos.json#L1249) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
 | VRF and route leaking | V | — | [Path](../schema/search.md#match-nxos-vrf-and-route-leaking) | [Vector 5](../../fixtures/typed/nxos.json#L1914) · [Strict 1](../../fixtures/research/nxos.json#L199) | RD, import/export RTs, address families, shared services, default VRF |
-| DHCP server | X | [excluded 15](#source-15) · [caveat 491](#source-491) | — | — | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
+| DHCP server | X | [excluded 15](#source-15) · [caveat 491](#source-491) · [caveat 636](#source-636) | — | — | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | — | — | [Vector 1](../../fixtures/typed/nxos.json#L2913) · [Strict 5](../../fixtures/research/nxos.json#L80) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | P | — | — | [Strict 2](../../fixtures/research/nxos.json#L1550) · [Inspect 2](../../fixtures/research/nxos.json#L864) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
 | DNS proxy and forwarding | ? | — | — | — | Listen addresses, conditional forwarding, cache and static mappings |
@@ -161,7 +161,7 @@ Example links open the first case in each group. Vector includes independent exp
 | OSPF areas | V | — | — | [Strict 5](../../fixtures/research/nxos.json#L948) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | V | — | — | [Strict 1](../../fixtures/research/nxos.json#L955) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
 | IS-IS | V | [caveat 18](#source-18) | [Path](../schema/search.md#match-nxos-is-is) | [Inspect 4](../../fixtures/research/nxos.json#L969) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
-| IGP fast reroute | P | [caveat 492](#source-492) · [caveat 493](#source-493) | — | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
+| IGP fast reroute | ? | [caveat 492](#source-492) · [caveat 493](#source-493) | — | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | — | [Path](../schema/search.md#match-nxos-redistribution) | [Vector 6](../../fixtures/typed/nxos.json#L3136) · [Strict 6](../../fixtures/research/nxos.json#L990) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | — | — | [Vector 7](../../fixtures/typed/nxos.json#L1003) · [Strict 4](../../fixtures/research/nxos.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
 | Community sets | V | — | — | [Strict 2](../../fixtures/research/nxos.json#L1221) | Standard, expanded, extended, large, regex, exact and additive |
@@ -186,7 +186,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Route reflection | V | — | — | [Strict 2](../../fixtures/research/nxos.json#L465) | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | P | — | — | [Vector 4](../../fixtures/typed/nxos.json#L3264) · [Strict 3](../../fixtures/research/nxos.json#L1319) | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | P | — | [Path](../schema/search.md#match-nxos-bgp-monitoring) | [Strict 2](../../fixtures/research/nxos.json#L1326) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
-| FlowSpec | P | [caveat 494](#source-494) | — | — | Match components, address families, validation, actions and TCAM distribution |
+| FlowSpec | ? | [caveat 494](#source-494) | — | — | Match components, address families, validation, actions and TCAM distribution |
 | Link state | P | — | — | [Inspect 1](../../fixtures/research/nxos.json#L1333) | BGP-LS, topology export, traffic engineering attributes and policy |
 
 ## Multicast
@@ -441,3 +441,9 @@ The Layer 2 Fast Reroute example covers EVPN multihoming and host paths. IGP rep
 **caveat** · [Nexus 9000 NX-OS Unicast Routing Guide 10.7(x)](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide.pdf)
 
 The reviewed 10.7 unicast guide did not provide a FlowSpec configuration example or a release and platform support table. Applicability remains open.
+
+### Source 636
+
+**caveat** · [Nexus 9000 NX-OS 10.6(2) and later](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-106x/m-configuring-dhcp.html)
+
+A local Guest Shell or Docker server can be a relay destination under specific conditions. The server is a separate workload. This does not establish native DHCP server CLI or remove the CML exclusion.

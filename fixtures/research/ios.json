@@ -59,7 +59,7 @@
     "id": "ios-lacp-port-channel",
     "feature": "switching-etherchannel",
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_3_e/consolidated_guide/b_1523e_2960p_2960c_cg/b_1522e_2960_2960c_2960s_2960sf_2960p_cg_chapter_0100101.html",
-    "assumption": "LACP members must have compatible settings. Catalyst support varies by hardware and release.",
+    "assumption": "Historical compact range spelling. The Catalyst command reference calls for a space before the hyphen. Retained as a negative spelling case. Use the separate spaced range for typed expansion and verify physical port capabilities.",
     "native": "interface range GigabitEthernet1/0/11-12\n channel-group 7 mode active\ninterface Port-channel7\n description Lab LACP uplink\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n"
   },
   {
@@ -1545,5 +1545,40 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/15-e/iro-15-e-book/iro-ospfv2-nssa-cfg.html",
     "assumption": "Classic IOS ABR candidate. Confirm that suppressing summaries and redistribution into area 42 matches the route exchange agreement.",
     "native": "router ospf 12\n area 42 nssa no-redistribution no-summary\n"
+  },
+  {
+    "id": "ios-ikev2-proposal-nonsecret",
+    "feature": "ipsec-and-ike",
+    "source": "https://www.cisco.com/en/US/docs/ios-xml/ios/sec_conn_vpnips/configuration/15-1mt/sec-cfg-vpn-ipsec.html",
+    "assumption": "Synthetic autonomous classic IOS 15.x IKEv2 proposal parameters only. Qualify algorithm availability on the exact IOS image. Policy, authentication and tunnel attachment remain external.",
+    "native": "crypto ikev2 proposal LAB-IKE\n encryption aes-cbc-256\n integrity sha256\n group 14\n"
+  },
+  {
+    "id": "ios-range-access-ports",
+    "feature": "ethernet-interface-range",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_4_e/command/reference/cr_2960.pdf#page=155",
+    "assumption": "Documentation-derived Ethernet port selection. Validate exact chassis numbering, VLAN database, switching mode and member consistency on the target. The model expands each port separately. No physical state or aggregation is inferred.",
+    "native": "interface range GigabitEthernet1/0/3 - 6\n description LAB-PARTNER\n switchport mode access\n switchport access vlan 120\n no shutdown\n"
+  },
+  {
+    "id": "ios-range-lacp-passive",
+    "feature": "ethernet-interface-range",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_4_e/command/reference/cr_2960.pdf#page=155",
+    "assumption": "Documentation-derived Ethernet port selection. Validate exact chassis numbering, VLAN database, switching mode and member consistency on the target. The model expands each port separately. No physical state or aggregation is inferred.",
+    "native": "interface range GigabitEthernet1/0/11 - 12\n channel-group 7 mode passive\ninterface Port-channel7\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n"
+  },
+  {
+    "id": "ios-dhcp-snooping-trusted-trunk",
+    "feature": "dhcp-snooping",
+    "native": "vlan 120\n!\nip dhcp snooping\nip dhcp snooping vlan 120\ninterface GigabitEthernet0/24\n switchport\n switchport mode trunk\n ip dhcp snooping trust\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swdhcp82.html",
+    "assumption": "Synthetic autonomous IOS Ethernet trunk with VLAN 120 snooping and interface trust. The protected VLANs are declared explicitly. Verify the trust boundary, server path, binding source and enforcement on the target switch."
+  },
+  {
+    "id": "ios-dai-ip-source-guard-access",
+    "feature": "arp-inspection-and-ip-source-guard",
+    "native": "vlan 120\n!\nip dhcp snooping\nip dhcp snooping vlan 120\nip arp inspection vlan 120\ninterface GigabitEthernet0/3\n switchport\n switchport mode access\n switchport access vlan 120\n ip verify source\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_dynamic_arp_inspection.html",
+    "assumption": "Synthetic autonomous IOS access-port source guard within a DHCP-snooped and DAI-inspected VLAN. Binding population and target release behavior require independent qualification. The protected VLANs are declared explicitly. Verify the trust boundary, server path, binding source and enforcement on the target switch."
   }
 ]

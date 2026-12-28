@@ -144,7 +144,7 @@ On an idle lab host with the verified image loaded, run one campaign and wait fo
 
 ```sh
 bash lab/sonic/run.sh campaign lab/sonic/campaign-flex-30.json
-bash lab/sonic/run.sh export-campaign lab/sonic/campaign-flex-30.json .lab-cache/flex-comparison
+python3 lab/sonic/compare_campaign.py lab/sonic/campaign-flex-30.json
 ```
 
 All 30 cases matched on the pinned VS image. [Scope and constraints](../../docs/sonic-flex.md) distinguish CONFIG_DB storage from polling and ASIC support.
@@ -171,15 +171,40 @@ readback only. See the [field and reference model](../../docs/sonic-dhcp.md).
 
 ## Management and telemetry
 
-Use a fresh cache and a new comparison directory for each export.
+The comparison re-exports the private readback into a temporary directory under the allowed capture tree, checks the complete file set and contents, then removes the temporary copy.
 
 ```sh
 bash lab/sonic/run.sh campaign lab/sonic/campaign-management-9.json
-bash lab/sonic/run.sh export-campaign lab/sonic/campaign-management-9.json .lab-cache/management-comparison
+python3 lab/sonic/compare_campaign.py lab/sonic/campaign-management-9.json
 ```
 
 The [nine readbacks](../../fixtures/captures/sonic/campaigns/sonic-management-9/manifest.json) matched each supplied CONFIG_DB field and type in isolation. See [management fields and review flags](../../docs/sonic-management.md) for the gap between stored values and service behavior.
 
 ## Fine-grained ECMP and VLAN router advertisements
 
-Run `bash lab/sonic/run.sh campaign lab/sonic/campaign-ecmp-ra-9.json`, then `bash lab/sonic/run.sh export-campaign lab/sonic/campaign-ecmp-ra-9.json .lab-cache/ecmp-ra-comparison` with a new output directory. The [nine records](../../fixtures/captures/sonic/campaigns/sonic-ecmp-ra-9/manifest.json) preserve the supplied values and field types. The two prefix-based examples include the maximum next-hop count required by the [pinned model](../../docs/sonic-switching.md). The original prefix-based readback without that field remains a separate schema discrepancy. Database storage alone cannot confirm route installation, ECMP balancing or IPv6 advertisements on a VLAN.
+Run `bash lab/sonic/run.sh campaign lab/sonic/campaign-ecmp-ra-9.json`, then `python3 lab/sonic/compare_campaign.py lab/sonic/campaign-ecmp-ra-9.json`. The [nine records](../../fixtures/captures/sonic/campaigns/sonic-ecmp-ra-9/manifest.json) preserve the supplied values and field types. The two prefix-based examples include the maximum next-hop count required by the [pinned model](../../docs/sonic-switching.md). The original prefix-based readback without that field remains a separate schema discrepancy. Database storage alone cannot confirm route installation, ECMP balancing or IPv6 advertisements on a VLAN.
+
+## Scoped BGP, named policy sets and operational controls
+
+Run each campaign with the pinned Docker VS image. Wait for container cleanup
+before the next run. The comparison script reads the completed private cache
+and checks a fresh sanitized export against the tracked files.
+
+```sh
+set -e
+for trial in routing-18 policy-controls-18
+do
+    plan="lab/sonic/campaign-$trial.json"
+    bash lab/sonic/run.sh campaign "$plan"
+    python3 lab/sonic/compare_campaign.py "$plan"
+done
+```
+
+Both the [first 18 cases](../../fixtures/captures/sonic/campaigns/sonic-routing-18/manifest.json)
+and the [18 follow-ups](../../fixtures/captures/sonic/campaigns/sonic-policy-controls-18/manifest.json)
+matched the selected CONFIG_DB fields and types. The latter cover five named
+route-map policies, three [prefix set bindings](../../docs/sonic-prefix-sets.md)
+and ten [operational settings](../../docs/sonic-operational-controls.md).
+Compare the [unresolved policy examples](../../docs/sonic-bgp.md) with their
+declared variants. A database match cannot establish FRR policy application,
+BFD liveness, control-plane policing, switch recovery, provisioning or forwarding.

@@ -1055,5 +1055,12 @@
     "source": "https://www.findbugzero.com/operational-defect-database/vendors/cisco/defects/CSCwj48608",
     "assumption": "Reported defect CSCwj48608, reproduced here as a synthetic test input. The mirrored report describes a successful Manager 20.15.x push to cEdge 17.12.x followed by a missing command on device readback. The interface, VPN and template context were not published. The Ethernet interface is illustrative. Verify Manager delivery, both configuration views and forwarding separately. This native fragment has no qualified typed renderer or local controller result.",
     "native": "interface GigabitEthernet0/0/1\n ip verify unicast source reachable-via any allow-default\n"
+  },
+  {
+    "id": "iosxe-sdwan-ikev2-ipsec-nonsecret",
+    "feature": "ipsec-and-ike",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-crypto-commands.html",
+    "assumption": "Qualified managed XE CLI policy and IPsec transform/profile references. The separate service tunnel requires an independently provisioned keyring, tunnel attachment and peer. Manager preview, attachment, readback and rollback are external requirements.",
+    "native": "crypto ikev2 proposal LAB-IKE\n encryption aes-cbc-256\n integrity sha256\n group 14 16\n!\ncrypto ikev2 policy LAB-IKE-POLICY\n proposal LAB-IKE\n!\ncrypto ikev2 profile LAB-IKE-PROFILE\n match identity remote address 192.0.2.2\n authentication local pre-share\n authentication remote pre-share\n keyring local LAB-EXTERNAL-KEYRING\n lifetime 86400\n!\ncrypto ipsec transform-set LAB-ESP esp-gcm 256\n mode tunnel\n!\ncrypto ipsec profile LAB-IPSEC\n set transform-set LAB-ESP\n set ikev2-profile LAB-IKE-PROFILE\n set pfs group16\n set security-association lifetime seconds 3600\n set security-association replay window-size 512\n"
   }
 ]

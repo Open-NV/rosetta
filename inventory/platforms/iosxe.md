@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 208 feature families, **167** have primary examples, **119** have strict offline cases and **14** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **167** have primary examples, **120** have strict offline cases and **14** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -92,8 +92,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Routed Ethernet | V | [local-readback 504](#source-504) · [local-readback 530](#source-530) · [local-readback 591](#source-591) · [local-readback 602](#source-602) · [local-readback 612](#source-612) · [local-incomplete 613](#source-613) · [local-readback 619](#source-619) | — | [Strict 1](../../fixtures/research/iosxe.json#L1067) | No switchport, unnumbered, v4/v6, VRF, secondary address |
 | 802.1Q subinterfaces | T | [vendor-pass 12](#source-12) · [caveat 13](#source-13) · [documented 90](#source-90) | [Path](../schema/search.md#match-iosxe-802-1q-subinterfaces) | [Vector 4](../../fixtures/typed/iosxe.json#L1257) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
 | QinQ and EVC | P | [documented 91](#source-91) | [Path](../schema/search.md#match-iosxe-qinq-and-evc) | [Vector 1](../../fixtures/typed/iosxe.json#L1345) | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
-| Port aggregation | P | — | [Path](../schema/search.md#match-iosxe-port-aggregation) | [Vector 1](../../fixtures/typed/iosxe.json#L2802) | Static bundle, min-links, fallback, member inheritance, hashing |
-| LACP | P | — | [Path](../schema/search.md#match-iosxe-lacp) | [Vector 2](../../fixtures/typed/iosxe.json#L2758) · [Inspect 1](../../fixtures/research/iosxe.json#L59) | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
+| Port aggregation | P | — | [Path](../schema/search.md#match-iosxe-port-aggregation) | [Vector 1](../../fixtures/typed/iosxe.json#L2802) · [Strict 1](../../fixtures/research/iosxe.json#L1809) | Static bundle, min-links, fallback, member inheritance, hashing |
+| LACP | P | — | [Path](../schema/search.md#match-iosxe-lacp) | [Vector 2](../../fixtures/typed/iosxe.json#L2758) · [Strict 1](../../fixtures/research/iosxe.json#L1802) · [Inspect 1](../../fixtures/research/iosxe.json#L59) | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
 
 ## Switching
 
@@ -101,7 +101,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | VLAN database | P | — | [Path](../schema/search.md#match-iosxe-vlan-database) | [Vector 3](../../fixtures/typed/iosxe.json#L2454) · [Strict 1](../../fixtures/research/iosxe.json#L52) | Single, list, range, name, suspension and reserved IDs |
 | Access VLAN | P | — | [Path](../schema/search.md#match-iosxe-access-vlan) | [Vector 3](../../fixtures/typed/iosxe.json#L2473) | Untagged PVID, voice, auxiliary, access fallback and default VLAN |
-| Trunk VLANs | P | — | [Path](../schema/search.md#match-iosxe-trunk-vlans) | [Vector 9](../../fixtures/typed/iosxe.json#L2571) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
+| Trunk VLANs | P | — | [Path](../schema/search.md#match-iosxe-trunk-vlans) | [Vector 9](../../fixtures/typed/iosxe.json#L2571) · [Strict 1](../../fixtures/research/iosxe.json#L1816) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
 | SVI and IRB | P | — | [Path](../schema/search.md#match-iosxe-svi-and-irb) | [Strict 1](../../fixtures/research/iosxe.json#L164) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | P | — | [Path](../schema/search.md#match-iosxe-vtp-and-dtp) | [Inspect 2](../../fixtures/research/iosxe.json#L528) | Version, domain, pruning, server/client/transparent and negotiation |
 | Private VLAN | P | — | [Path](../schema/search.md#match-iosxe-private-vlan) | [Strict 2](../../fixtures/research/iosxe.json#L542) | Isolated, community, promiscuous, associations and trunk mapping |
@@ -117,8 +117,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | P | — | [Path](../schema/search.md#match-iosxe-port-security) | [Strict 1](../../fixtures/research/iosxe.json#L570) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
 | 802.1X and MAB | P | — | [Path](../schema/search.md#match-iosxe-802-1x-and-mab) | [Vector 3](../../fixtures/typed/iosxe.json#L3902) · [Strict 3](../../fixtures/research/iosxe.json#L108) · [Inspect 3](../../fixtures/research/iosxe.json#L115) | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
-| DHCP snooping | P | — | [Path](../schema/search.md#match-iosxe-dhcp-snooping) | [Strict 1](../../fixtures/research/iosxe.json#L1480) · [Inspect 2](../../fixtures/research/iosxe.json#L136) | Trust, rate limits, Option 82, bindings and persistence |
-| ARP inspection and IP source guard | P | — | [Path](../schema/search.md#match-iosxe-arp-inspection-and-ip-source-guard) | [Strict 2](../../fixtures/research/iosxe.json#L1487) · [Inspect 1](../../fixtures/research/iosxe.json#L591) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
+| DHCP snooping | P | — | [Path](../schema/search.md#match-iosxe-dhcp-snooping) | [Strict 2](../../fixtures/research/iosxe.json#L1480) · [Inspect 2](../../fixtures/research/iosxe.json#L136) | Trust, rate limits, Option 82, bindings and persistence |
+| ARP inspection and IP source guard | P | — | [Path](../schema/search.md#match-iosxe-arp-inspection-and-ip-source-guard) | [Strict 3](../../fixtures/research/iosxe.json#L1487) · [Inspect 1](../../fixtures/research/iosxe.json#L591) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | P | — | — | [Strict 2](../../fixtures/research/iosxe.json#L598) | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
 
 ## IP
@@ -241,7 +241,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Threat and content policy | P | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L1270) | IDS/IPS, URL filtering, app classification, update feeds and inspection |
 | MACsec policy | P | — | [Path](../schema/search.md#match-iosxe-macsec-policy) | [Vector 9](../../fixtures/typed/iosxe.json#L397) · [Strict 2](../../fixtures/research/iosxe.json#L199) · [Inspect 1](../../fixtures/research/iosxe.json#L66) | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
 | MACsec forwarding | H | — | — | [Plan 2](../../fixtures/hardware/iosxe.json#L57) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
-| IPsec and IKE | V | — | [Path](../schema/search.md#match-iosxe-ipsec-and-ike) | [Inspect 1](../../fixtures/research/iosxe.json#L437) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
+| IPsec and IKE | V | [local-rejection 638](#source-638) | [Path](../schema/search.md#match-iosxe-ipsec-and-ike) | [Strict 2](../../fixtures/research/iosxe.json#L437) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
 | Remote access | P | — | — | [Inspect 2](../../fixtures/research/iosxe.json#L1396) | L2TP, SSL, user pools, split routing, accounting and policy |
 | WireGuard | - | — | — | — | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
 | OpenVPN and SSTP | - | — | — | — | Client/server, pool, PKI references, transport and tunnel options |
@@ -482,3 +482,9 @@ The earlier BGP-only checkpoint did not match the strict verifier. This result i
 **local-readback** · [Catalyst 8000V 17.18.5 trial 14](../../fixtures/captures/iosxe/c8000v-trial-14/final-readback.cfg)
 
 The final twelve lines matched the original DHCP pool, Ethernet LAN, BGP process and configured RPKI TCP server address, port and refresh. No cache connectivity, origin validation or client lease tested.
+
+### Source 638
+
+**local-rejection** · [Catalyst 8000V 17.18.5 trial 15](../../fixtures/captures/iosxe/c8000v-trial-15/result.json)
+
+The first named IKEv2 proposal command returned invalid input after global configuration mode and the synthetic hostname were confirmed. The run stopped before any child command or policy. Boot level and rejection cause were not determined.

@@ -48,6 +48,45 @@ def check_references(
         # NX-OS provides the management VRF intrinsically; it need not be
         # redeclared in a fragment for its scoped route to resolve.
         vrfs.add("management")
+    if ipsec := device.get("ipsec"):
+        proposals = {row["name"] for row in ipsec.get("ike-proposal", [])}
+        ike_profiles = {row["name"] for row in ipsec.get("ike-profile", [])}
+        transforms = {row["name"] for row in ipsec.get("transform-set", [])}
+        trust = device.get("trust-profiles", {})
+        trustpoints = (
+            {row["name"] for row in trust.get("trustpoint", [])}
+            if trust.get("profile") == ipsec["profile"]
+            else set()
+        )
+        for index, row in enumerate(ipsec.get("ike-policy", []), 1):
+            for name in row["proposal"]:
+                ref("ipsec-ike-proposal", index, name in proposals)
+            if "match-fvrf" in row:
+                ref("ipsec-policy-fvrf", index, row["match-fvrf"] in vrfs | {"any", "default"})
+        for index, row in enumerate(ipsec.get("ike-profile", []), 1):
+            if "match-fvrf" in row:
+                ref("ipsec-profile-fvrf", index, row["match-fvrf"] in vrfs | {"any", "default"})
+            if "keyring-local" in row:
+                ref("ipsec-external-ike-keyring", index, False)
+            if "pre-share" in {row.get("authentication-local"), row.get("authentication-remote")}:
+                ref("ipsec-external-ike-authentication-material", index, False)
+            if "trustpoint" in row:
+                ref("ipsec-ike-trustpoint", index, row["trustpoint"] in trustpoints)
+            if row.get("remote-identity", {}).get("kind") == "certificate":
+                ref("ipsec-ike-certificate-map", index, False)
+        for index, row in enumerate(ipsec.get("ipsec-profile", []), 1):
+            for name in row.get("transform", []):
+                ref("ipsec-transform-set", index, name in transforms)
+            if "ike-profile" in row:
+                ref("ipsec-ike-profile", index, row["ike-profile"] in ike_profiles)
+        eos_ike = {row["name"] for row in ipsec.get("eos-ike-policy", [])}
+        eos_sa = {row["name"] for row in ipsec.get("eos-sa-policy", [])}
+        for index, row in enumerate(ipsec.get("eos-ipsec-profile", []), 1):
+            if "ike-policy" in row:
+                ref("eos-ipsec-ike-policy", index, row["ike-policy"] in eos_ike)
+            if "sa-policy" in row:
+                ref("eos-ipsec-sa-policy", index, row["sa-policy"] in eos_sa)
+            ref("eos-ipsec-external-authentication-material", index, False)
     interfaces = device.get("interfaces", {}).get("interface", [])
     interface_names = {row["name"] for row in interfaces}
     cli_interfaces = {name.casefold() for name in interface_names}
@@ -177,6 +216,10 @@ def check_references(
     route_maps = {row["name"] for row in policy.get("route-map", [])}
     route_policies = {row["name"] for row in policy.get("route-policy", [])}
     prefix_lists = {(row["family"], row["name"]) for row in policy.get("prefix-list", [])}
+    if "sonic-bgp" in device:
+        from . import sonic_bgp
+
+        sonic_bgp.references(device, ref, vrfs)
     prefix_sets = {row["name"] for row in policy.get("prefix-set", [])}
     bgp_filters = {(row["kind"], row["name"]) for row in policy.get("bgp-filter", [])}
     acl_definitions = {

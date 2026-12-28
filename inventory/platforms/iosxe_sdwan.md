@@ -4,14 +4,14 @@
 
 Lab target — [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab.
 
-Of 208 feature families, **137** have primary examples, **85** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **137** have primary examples, **87** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | P | 1 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
-| C | 136 | Controller-managed. Use an onboarded virtual cEdge and compatible Manager and control components. A standalone CLI cannot prove policy delivery. |
+| C | 132 | Controller-managed. Use an onboarded virtual cEdge and compatible Manager and control components. A standalone CLI cannot prove policy delivery. |
 | H | 11 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
-| ? | 46 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 50 | Unresolved applicability or lab path. Do not assume support. |
 | - | 14 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -51,8 +51,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | NETCONF | C | — | — | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L724) | Capabilities, candidate, edit-config, locks, error handling and rollback |
-| RESTCONF | C | [caveat 490](#source-490) · [caveat 557](#source-557) | [Path](../schema/search.md#match-iosxe_sdwan-restconf) | — | Data paths, media types, PATCH, DELETE and errors |
-| gNMI and OpenConfig | C | — | — | — | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
+| RESTCONF | ? | [caveat 490](#source-490) · [caveat 557](#source-557) | [Path](../schema/search.md#match-iosxe_sdwan-restconf) | — | Data paths, media types, PATCH, DELETE and errors |
+| gNMI and OpenConfig | ? | [caveat 635](#source-635) | — | — | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | C | [documented 295](#source-295) | — | — | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
 | Telemetry | C | [documented 503](#source-503) | — | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L969) | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
 
@@ -181,7 +181,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Prefix limits | C | [documented 116](#source-116) | [Path](../schema/search.md#match-iosxe_sdwan-prefix-limits) | [Strict 6](../../fixtures/research/iosxe_sdwan.json#L822) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L543) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | C | [documented 119](#source-119) | — | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L3822) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L164) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | C | [documented 118](#source-118) | [Path](../schema/search.md#match-iosxe_sdwan-path-selection) | [Strict 3](../../fixtures/research/iosxe_sdwan.json#L878) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L534) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
-| Route reflection | C | [caveat 514](#source-514) | [Path](../schema/search.md#match-iosxe_sdwan-route-reflection) | — | Client, cluster ID, advertise additional paths, route server and next hop |
+| Route reflection | ? | [caveat 514](#source-514) | [Path](../schema/search.md#match-iosxe_sdwan-route-reflection) | — | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-rpki) | — | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | ? | — | — | — | BMP targets, pre/post policy, initial dump, VRF and timestamps |
 | FlowSpec | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-flowspec) | — | Match components, address families, validation, actions and TCAM distribution |
@@ -192,7 +192,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | IGMP and MLD | C | [documented 160](#source-160) | [Path](../schema/search.md#match-iosxe_sdwan-igmp-and-mld) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L4052) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L549) | Version, source filters, joins, querier, timers, last member and groups |
-| Snooping | C | [caveat 515](#source-515) · [caveat 560](#source-560) | [Path](../schema/search.md#match-iosxe_sdwan-snooping) | — | VLAN overrides, static router ports, fast leave, querier and flooding |
+| Snooping | ? | [caveat 515](#source-515) · [caveat 560](#source-560) | [Path](../schema/search.md#match-iosxe_sdwan-snooping) | — | VLAN overrides, static router ports, fast leave, querier and flooding |
 | PIM | C | [documented 159](#source-159) | [Path](../schema/search.md#match-iosxe_sdwan-pim) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L489) | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
 | MSDP and anycast RP | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-msdp-and-anycast-rp) | — | Peers, mesh groups, SA filtering, RP fallback and source address |
 | VPN multicast | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-vpn-multicast) | — | MDT, mVPN, ingress replication, P-tunnels and selective forwarding |
@@ -240,8 +240,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Threat and content policy | C | [documented 203](#source-203) | — | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L619) | IDS/IPS, URL filtering, app classification, update feeds and inspection |
 | MACsec policy | C | [caveat 53](#source-53) | [Path](../schema/search.md#match-iosxe_sdwan-macsec-policy) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L57) | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
 | MACsec forwarding | H | [caveat 53](#source-53) | — | [Plan 2](../../fixtures/hardware/iosxe_sdwan.json#L66) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
-| IPsec and IKE | C | [documented 126](#source-126) | [Path](../schema/search.md#match-iosxe_sdwan-ipsec-and-ike) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L507) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
-| Remote access | C | — | — | [Inspect 2](../../fixtures/research/iosxe_sdwan.json#L738) | L2TP, SSL, user pools, split routing, accounting and policy |
+| IPsec and IKE | C | [documented 126](#source-126) | [Path](../schema/search.md#match-iosxe_sdwan-ipsec-and-ike) | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L507) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
+| Remote access | C | — | — | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L745) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L738) | L2TP, SSL, user pools, split routing, accounting and policy |
 | WireGuard | - | — | — | — | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
 | OpenVPN and SSTP | - | — | — | — | Client/server, pool, PKI references, transport and tunnel options |
 | TrustSec | C | [documented 123](#source-123) | [Path](../schema/search.md#match-iosxe_sdwan-trustsec) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L493) | SGT classification, exchange, inline tagging, SGACL and counters |
@@ -1093,3 +1093,9 @@ Control packets in multipoint and point-to-point services. Manager preview, atta
 **documented** · [cEdge 17.4.1a and vManage 20.4.1](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book/ethernet-cfm-support-cedge.html)
 
 Down MEPs on qualified GigabitEthernet ports. Validate CFM activation, EVC, VLAN and defect alarms in a Manager lab with a remote endpoint.
+
+### Source 635
+
+**caveat** · [Catalyst SD-WAN Manager and cEdge management channel](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/system-overview.html)
+
+The system overview describes controller communication and NETCONF access restrictions. Verify gNMI capability, origin and supported OpenConfig paths on an onboarded cEdge independently.

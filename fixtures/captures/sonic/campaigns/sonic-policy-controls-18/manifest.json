@@ -1,0 +1,102 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-policy-controls-18",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 18,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-copp-group-sr-tcm-valid-cbs-cir",
+      "status": "passed",
+      "input_sha256": "0b6e4dd579472cc70f308e71d87c9d1c6e9e4d1188dd9bf57cf0f5b075fa60c8"
+    },
+    {
+      "case_id": "sonic-copp-group-storm-default-omissions",
+      "status": "passed",
+      "input_sha256": "cb7eff351fc8c19a8557d66c5079f3e554dc1bd3dc5dba020d61b7ccd801defc"
+    },
+    {
+      "case_id": "sonic-crm-route-percentage-thresholds",
+      "status": "passed",
+      "input_sha256": "93bf8c393ace761a20fe6c9dd8d9daa1b0f45a3c20b942e1f20acb63190a9445"
+    },
+    {
+      "case_id": "sonic-crm-route-used-counts",
+      "status": "passed",
+      "input_sha256": "735a64713215f5a66d942b19c6795b06bbd77443eb890387ce868ce3f9d54b84"
+    },
+    {
+      "case_id": "sonic-warm-restart-bgp-min-timer-eoiu-off",
+      "status": "passed",
+      "input_sha256": "819fb3d23c512f1aa2b0c10d54159aa4b47fc6aafb89107e289fdca0fcb527dd"
+    },
+    {
+      "case_id": "sonic-warm-restart-bgp-max-timer-eoiu-omitted",
+      "status": "passed",
+      "input_sha256": "dd604f19e6efa5a97d14a82b74974ea411bb6305ccef9ed49345751e16719ea8"
+    },
+    {
+      "case_id": "sonic-ztp-active-dual-stack-inband",
+      "status": "passed",
+      "input_sha256": "ad9633067fb3d1016420791fd3c13fee40ab4dea565b1a1eafdef7df4651392c"
+    },
+    {
+      "case_id": "sonic-ztp-ipv6-explicit-off",
+      "status": "passed",
+      "input_sha256": "dd0bf61ec9c69409903c73dc40b7d8cb2b9ee5ab3ba3a31b0dd0071544310697"
+    },
+    {
+      "case_id": "sonic-srv6-locator-128-bit-length-budget",
+      "status": "passed",
+      "input_sha256": "0fabd592059874604ef71760b565e9f7ed34a9b57ae868b56a7f0be2169043b6"
+    },
+    {
+      "case_id": "sonic-srv6-locator-default-lengths-omitted",
+      "status": "passed",
+      "input_sha256": "358b6ac262a3d97e9d63f8f4fea8889cd4c1f0315e614c3f1f2f36ccd715af1e"
+    },
+    {
+      "case_id": "sonic-bgp-family-apply-map-sets",
+      "status": "passed",
+      "input_sha256": "664fa07518c19f7ac0dc94b9ef8ea0a2fa33143372e9ec365c78ec0637332311"
+    },
+    {
+      "case_id": "sonic-bgp-family-default-map-sets",
+      "status": "passed",
+      "input_sha256": "3c3544c55bc61aed727c7bce736e7cd99d62d50bb63064527a39bf605195442b"
+    },
+    {
+      "case_id": "sonic-bgp-network-policy-sets",
+      "status": "passed",
+      "input_sha256": "3aa69f8eb9b914a9ef57396ef139bcc6f86e8ef4b224958449e41e4c09de8b0f"
+    },
+    {
+      "case_id": "sonic-bgp-vrf-import-map-sets",
+      "status": "passed",
+      "input_sha256": "d21b457b8482ee6a23df26c05b4e9db75d605e273ec56e12acdf3a4a0a03dcc6"
+    },
+    {
+      "case_id": "sonic-bgp-aggregate-v6-sets",
+      "status": "passed",
+      "input_sha256": "fb5b2ffbf8ca3d42a0b8009e0478a304881633e3d326448f6c90543c17f70dae"
+    },
+    {
+      "case_id": "sonic-prefix-set-ipv4-neighbor-in",
+      "status": "passed",
+      "input_sha256": "a3ee2469aee16cffe7a462ff93d7280cb45601313e93c092425970d03bd7d912"
+    },
+    {
+      "case_id": "sonic-prefix-set-ipv4-neighbor-out-range",
+      "status": "passed",
+      "input_sha256": "5038e4fed76b7d2366381ce16ee35b579506cc6233f0a6ad3b0018389fc415ae"
+    },
+    {
+      "case_id": "sonic-prefix-set-ipv6-neighbor-in-out",
+      "status": "passed",
+      "input_sha256": "a93a559964dea9b84a9a4dd1f3bbaee2feaa6a9d7d9b1d14d81d95689165387b"
+    }
+  ]
+}

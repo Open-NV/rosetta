@@ -1575,6 +1575,58 @@
       }
     }
   },
+  "ios-dai-ip-source-guard-access": {
+    "native_sha256": "8c5df8b545d716b078149d6813504fdda9a49d6007abb4cd5bc2b121f0c255ab",
+    "statements": 9,
+    "syntax_sha256": "07b5784da0c6e5814a08493480c3c90fe25e0f5894a0c958056138313883816e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 120,
+                "mode": "access",
+                "name": "GigabitEthernet0/3",
+                "routed": false
+              },
+              "name": "GigabitEthernet0/3"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dai-vlan": [
+            120
+          ],
+          "dhcp-vlan": [
+            120
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "GigabitEthernet0/3"
+            }
+          ],
+          "profile": "ios"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-dhcp-pool": {
     "native_sha256": "345335c558cfcff7505a779c7ebe5f26019fa75be69f35c2985b64e87d7da470",
     "statements": 5,
@@ -1675,6 +1727,54 @@
             120
           ],
           "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-dhcp-snooping-trusted-trunk": {
+    "native_sha256": "e63d6b9b49bdfcd2d33f502043029c5e0706f9938d57b2c220de19981a51c4d6",
+    "statements": 7,
+    "syntax_sha256": "bc7069d832b96be8b9b89d9db30d018bd2e7058ae9c96a016d21df992e99829e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet0/24",
+                "routed": false
+              },
+              "name": "GigabitEthernet0/24"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            120
+          ],
+          "interface": [
+            {
+              "config": {
+                "dhcp-trust": true
+              },
+              "name": "GigabitEthernet0/24"
+            }
+          ],
+          "profile": "ios"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
         }
       }
     }
@@ -1955,7 +2055,42 @@
     "native_sha256": "54edcc3b1ee566ecd7f586c9e34eb3812bdf4d7a59e7661f798fa7e5eef5b006",
     "statements": 5,
     "syntax_sha256": "6258b601d152ad5a27f6ddab1e56ffd9854075eec4d53131504b435e2c1d458e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "channel-group": {
+                  "id": 10,
+                  "mode": "active"
+                },
+                "name": "GigabitEthernet1/0/21"
+              },
+              "name": "GigabitEthernet1/0/21"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 10,
+                  "mode": "active"
+                },
+                "name": "GigabitEthernet1/0/22"
+              },
+              "name": "GigabitEthernet1/0/22"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-channel10",
+                "trunk-allowed": "120,130"
+              },
+              "name": "Port-channel10"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-ethernet-wan-dot1q-routed-handoff": {
     "native_sha256": "17d9469d9d694121974e5a4b1f84fd8e2d6be9f9365d5a59b79c4df9314a15ce",
@@ -2297,6 +2432,32 @@
       }
     }
   },
+  "ios-ikev2-proposal-nonsecret": {
+    "native_sha256": "deb6e4db24cebeffa875889825cb410314341428db0cbc0d201d2990f3bebe3a",
+    "statements": 4,
+    "syntax_sha256": "4588d544e8b83469b76021437129e8f7aebcd5362576dc9ec199ce154518b29c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ipsec": {
+          "ike-proposal": [
+            {
+              "encryption": [
+                "aes-cbc-256"
+              ],
+              "group": [
+                14
+              ],
+              "integrity": [
+                "sha256"
+              ],
+              "name": "LAB-IKE"
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
   "ios-interface-logging": {
     "native_sha256": "396854334339402197cd78e9c42b6938d60aa6d83976d4c483854d745b5e4cbd",
     "statements": 2,
@@ -2366,7 +2527,21 @@
     "native_sha256": "b0e5475d6f63c7e14e34e842a57348da5c921bfbf9fe79ddda0b09a30fd8acab",
     "statements": 2,
     "syntax_sha256": "d563bc56703e5775182745ae11a4dbb5f556464a9f6e25c4969eef899eea8a16",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "ipsec": {
+          "profile": "ios",
+          "transform-set": [
+            {
+              "encryption": "esp-aes",
+              "integrity": "esp-sha-hmac",
+              "mode": "tunnel",
+              "name": "LAB-TRANSFORM"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-ipv4-prefix-list": {
     "native_sha256": "684ff67fa99bf3e45764331ebf93c9320f3abb4bb4b6987db408391f6c79ca00",
@@ -4658,6 +4833,100 @@
             }
           ],
           "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "ios-range-access-ports": {
+    "native_sha256": "1280bb55b29cc2c3d0a0aa665af58a76f6e5cf7ab97bd33abe648587d32095f2",
+    "statements": 5,
+    "syntax_sha256": "51c850f8be829bddbe728ce794b62c3e2c2a0315e9fe126b855e510a3912fa02",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 120,
+                "description": "LAB-PARTNER",
+                "enabled": true,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/3"
+              },
+              "name": "GigabitEthernet1/0/3"
+            },
+            {
+              "config": {
+                "access-vlan": 120,
+                "description": "LAB-PARTNER",
+                "enabled": true,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/4"
+              },
+              "name": "GigabitEthernet1/0/4"
+            },
+            {
+              "config": {
+                "access-vlan": 120,
+                "description": "LAB-PARTNER",
+                "enabled": true,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/5"
+              },
+              "name": "GigabitEthernet1/0/5"
+            },
+            {
+              "config": {
+                "access-vlan": 120,
+                "description": "LAB-PARTNER",
+                "enabled": true,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/6"
+              },
+              "name": "GigabitEthernet1/0/6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-range-lacp-passive": {
+    "native_sha256": "d38cef3cea30a37b4b6d8bf107b7ceb52dad16cffed051ab6fb26e35830bfa77",
+    "statements": 5,
+    "syntax_sha256": "8b285f0c1a18dbaeed132fec03fea0b6c3ec3bec2c541b4e736fa7d3882f42e6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "channel-group": {
+                  "id": 7,
+                  "mode": "passive"
+                },
+                "name": "GigabitEthernet1/0/11"
+              },
+              "name": "GigabitEthernet1/0/11"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 7,
+                  "mode": "passive"
+                },
+                "name": "GigabitEthernet1/0/12"
+              },
+              "name": "GigabitEthernet1/0/12"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-channel7",
+                "trunk-allowed": "120,130"
+              },
+              "name": "Port-channel7"
+            }
+          ]
         }
       }
     }

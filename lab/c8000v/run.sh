@@ -24,6 +24,7 @@ Commands:
   mpls     check isolated Ethernet /31 uRPF and MPLS/LDP configuration
   fabric   verify BGP EVPN first, then probe IOS XE NVE/VNI syntax
   servers  check DHCP server scope, then probe one BGP RPKI cache command
+  ipsec    verify only the independently allowlisted non-secret IKEv2 proposal and policy
   status   inspect only the recorded container after ownership checks
   cleanup  stop and remove only the recorded container after ownership checks
   help     print this help
@@ -156,6 +157,9 @@ start_container() {
     readback_env=(-e ROSETTA_C8000V_READBACK=fabric)
   elif [[ "$readback_mode" == 'servers' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=servers)
+  elif [[ "$readback_mode" == 'ipsec' ]]; then
+    rm -f "$CAPTURE_DIR/c8000v-ipsec-status.txt"
+    readback_env=(-e ROSETTA_C8000V_READBACK=ipsec)
   elif [[ "$readback_mode" != 'scoped' ]]; then
     echo 'Unsupported C8000V readback mode.' >&2
     exit 2
@@ -234,6 +238,16 @@ PY
       return 1
     fi
   fi
+  if [[ "$readback_mode" == 'ipsec' ]]; then
+    local ipsec_status_path="$CAPTURE_DIR/c8000v-ipsec-status.txt"
+    if docker cp "$OWNED_CID:/captures/c8000v-ipsec-status.txt" "$ipsec_status_path" >/dev/null 2>&1; then
+      chmod 600 "$ipsec_status_path"
+      PYTHONPATH="$SCRIPT_DIR/../.." python3 "$SCRIPT_DIR/replay_ipsec.py" --status "$ipsec_status_path" || return 1
+    elif [[ "$start_status" == 0 ]]; then
+      echo 'Missing independent IKEv2 result status.' >&2
+      return 1
+    fi
+  fi
   if [[ "$start_status" != 0 ]]; then
     if [[ "$readback_mode" == 'servers' ]]; then
       local server_base="$CAPTURE_DIR/c8000v-servers-dhcp-baseline.txt"
@@ -286,6 +300,10 @@ PY
     docker cp "$OWNED_CID:/captures/c8000v-fabric-bgp-checkpoint.txt" "$checkpoint_file" >/dev/null
     chmod 600 "$checkpoint_file"
   fi
+  if [[ "$readback_mode" == 'ipsec' ]]; then
+    [[ "$(cat "$CAPTURE_DIR/c8000v-ipsec-status.txt")" == complete ]] || return 1
+    PYTHONPATH="$SCRIPT_DIR/../.." python3 "$SCRIPT_DIR/replay_ipsec.py" "$capture_file" || return 1
+  fi
   echo 'C8000V runner completed; verified synthetic readback is in the external cache.'
 }
 
@@ -299,6 +317,7 @@ case "$command_name" in
   ethernet) start_container ethernet ;;
   fabric) start_container fabric ;;
   servers) start_container servers ;;
+  ipsec) start_container ipsec ;;
   status)
     need_cmd docker
     if [[ ! -s "$CONTAINER_PATH" ]]; then

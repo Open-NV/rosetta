@@ -2,7 +2,9 @@
 
 The typed BGP model supports address-family activation and optional inbound or
 outbound policy attachments inside an IOS XR or NX-OS neighbor address-family
-submode. It accepts only IPv4 and IPv6 unicast.
+submode. IOS XR neighbor AFs also accept the existing typed `maximum-prefix`
+controls. IOS XR process config supports explicit `bgp graceful-restart`.
+Address families are limited to IPv4 and IPv6 unicast.
 
 ## Native forms
 
@@ -15,6 +17,10 @@ router bgp 64512
   address-family ipv4 unicast
    route-policy EDGE-IN in
    route-policy EDGE-OUT out
+   maximum-prefix 3000 90 warning-only
+  !
+ !
+commit
 ```
 
 NX-OS uses `route-map` in the corresponding submode.
@@ -65,10 +71,32 @@ Unsupported nested statements, unsupported address families, wrong policy
 keywords, inactive rows, and conflicting assignments remain errors. Existing
 IOS, IOS XE, EOS, and global address-family handling retain their prior forms.
 
+## IOS XR commit boundary
+
+IOS XR BGP candidate changes are not active until committed. Plain `parse()`
+rejects a commit line so it cannot disappear during ordinary parse/translate.
+Use `parse_xr_session()` and `render_xr_session()` when a source explicitly
+contains one trailing plain `commit`; the wrapper retains the exact boundary,
+including its line ending. Other transaction commands and multiple commits are
+rejected. `bgp graceful-restart` is represented as
+`routing.bgp.config.iosxr-graceful-restart: true`; it is process-level, not a
+per-neighbor AF knob. Cisco notes that it is negotiated with peers and requires
+compatible peer support. Enabling it after sessions are established may require
+session resets for the capability to take effect.
+
+Cisco documents the [IOS XR BGP neighbor address-family submode and route-policy
+attachment](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-core-bgp-configurations/r-neighbor-submode.html),
+the [NCS 5500/540/560 maximum-prefix command and its warning/restart
+options](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html),
+and the [Cisco 8000 graceful-restart command reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/cumulative/command/reference/b-bgp-cr-cisco8000/m-bgp-commands-8k.html).
+Graceful restart requires compatible peer behavior and forwarding-state
+retention; verify negotiated capability, timers and recovery on the target.
+
 ## Scope
 
-This models only neighbor activation and one named in/out policy reference per
-direction. It does not model neighbor inheritance, peer-groups, policy bodies,
-additional BGP neighbor AF controls, or device-specific release differences.
+This models neighbor activation, one named in/out policy reference per
+direction, and the bounded maximum-prefix controls described in
+[BGP prefix limits](bgp-controls.md). It does not model neighbor inheritance,
+peer-groups, policy bodies, or device-specific release differences.
 Validate the rendered candidate on the target platform and release before
 deployment.

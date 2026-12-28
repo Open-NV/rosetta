@@ -1,0 +1,154 @@
+# Independent, non-secret IKEv2 proposal/policy acceptance and readback.
+proc ipsec_status {value} {
+    set path [file join [file dirname $::capture] c8000v-ipsec-status.txt]
+    set handle [open "$path.part" w]
+    puts $handle $value
+    close $handle
+    file rename -force -- "$path.part" $path
+}
+
+proc ipsec_mismatch {reason} {
+    ipsec_status "readback-mismatch $reason"
+    puts stderr "C8000V stage: IPsec readback mismatch: $reason"
+    exit 1
+}
+
+proc ipsec_command {command prompt index} {
+    global sent_commands terms_prompt_pattern command_timeout_seconds timeout
+    set_stage_timeout "IKEv2 command" $command_timeout_seconds "allowlisted command $index"
+    send -- "$command\r"
+    expect {
+        -nocase -re $terms_prompt_pattern {
+            puts stderr "Stopped at an explicit license or terms response prompt without accepting it."
+            exit 2
+        }
+        -nocase -re {% invalid input} { ipsec_status "rejected $index invalid-input"; exit 1 }
+        -nocase -re {% incomplete command} { ipsec_status "rejected $index incomplete-command"; exit 1 }
+        -nocase -re {% ambiguous command} { ipsec_status "rejected $index ambiguous-command"; exit 1 }
+        -nocase -re {% error|unknown command} { ipsec_status "rejected $index command-error"; exit 1 }
+        -re $prompt {}
+        timeout { puts stderr "C8000V stage: timed out during IKEv2 command $index"; exit 124 }
+        eof { qemu_failure "IKEv2 command" }
+    }
+    lappend sent_commands $command
+    puts stderr "C8000V stage: confirmed allowlisted IKEv2 command $index"
+}
+
+proc ipsec_close_block {} {
+    global ipsec_block ipsec_seen_child ipsec_children
+    if {$ipsec_block ne ""} {
+        foreach child $ipsec_children($ipsec_block) {
+            if {$child ni $ipsec_seen_child($ipsec_block)} {
+                ipsec_mismatch "incomplete-target-block"
+            }
+        }
+    }
+    set ipsec_block ""
+}
+
+proc ipsec_line {raw} {
+    global ipsec_block ipsec_seen ipsec_seen_child ipsec_children ipsec_end_seen ipsec_banner full_lines
+    if {[catch {full_clean_line $raw} line]} { ipsec_mismatch "control-sequence" }
+    if {$line eq ""} { return }
+    if {$ipsec_end_seen} { ipsec_mismatch "data-after-end" }
+    if {$line eq "show running-config" || [regexp {^ROSETTA-C8000V#[ \t]*show running-config$} $line]} { return }
+    if {$ipsec_banner ne ""} {
+        if {$line eq $ipsec_banner} { set ipsec_banner "" }
+        return
+    }
+    if {[regexp -nocase {(% invalid input|% incomplete command|% ambiguous command|% error|unknown command|--more--|press any key)} $line]} {
+        ipsec_mismatch "cli-error-or-pagination"
+    }
+    if {[regexp {^banner[ \t]+[^ \t]+[ \t]+(.+)$} $line -> delimiter]} {
+        ipsec_close_block
+        set ipsec_banner $delimiter
+        return
+    }
+    if {$line eq "!"} { ipsec_close_block; return }
+    if {$line eq "end"} {
+        ipsec_close_block
+        if {!$ipsec_seen(proposal) || !$ipsec_seen(policy)} {
+            ipsec_mismatch "missing-target-block"
+        }
+        set ipsec_end_seen 1
+        return
+    }
+    if {[string index $line 0] in {" " "\t"}} {
+        if {$ipsec_block eq ""} { return }
+        if {$line ni $ipsec_children($ipsec_block) || $line in $ipsec_seen_child($ipsec_block)} {
+            ipsec_mismatch "unexpected-target-child"
+        }
+        lappend ipsec_seen_child($ipsec_block) $line
+        lappend full_lines $line
+        return
+    }
+    ipsec_close_block
+    set target ""
+    if {$line eq "crypto ikev2 proposal LAB-IKE-VERIFY"} { set target proposal }
+    if {$line eq "crypto ikev2 policy LAB-IKE-POLICY-VERIFY"} { set target policy }
+    if {$target ne ""} {
+        if {$ipsec_seen($target)} { ipsec_mismatch "duplicate-target-block" }
+        set ipsec_seen($target) 1
+        lappend full_lines $line
+        set ipsec_block $target
+        set ipsec_seen_child($target) {}
+    }
+}
+
+proc ipsec_complete {} {
+    global ipsec_end_seen ipsec_banner full_lines
+    if {!$ipsec_end_seen} { ipsec_mismatch "missing-end-marker" }
+    if {$ipsec_banner ne ""} { ipsec_mismatch "unterminated-banner" }
+
+}
+
+proc ipsec_readback {} {
+    global full_command full_lines ipsec_end_seen ipsec_banner ipsec_block
+    global ipsec_seen ipsec_seen_child ipsec_children
+    set expected [join {
+        "crypto ikev2 proposal LAB-IKE-VERIFY"
+        " encryption aes-cbc-256"
+        " integrity sha256"
+        " group 14"
+        "!"
+        "crypto ikev2 policy LAB-IKE-POLICY-VERIFY"
+        " proposal LAB-IKE-VERIFY"
+        "!"
+    } "\n"]
+    append expected "\n"
+    set handle [open [file join [file dirname [info script]] ipsec.cfg] r]
+    set candidate [read $handle 4097]
+    close $handle
+    if {$candidate ne $expected} {
+        puts stderr "C8000V stage: IPsec candidate differs from the fixed allowlist."
+        exit 1
+    }
+    set steps {
+        {"crypto ikev2 proposal LAB-IKE-VERIFY" {ROSETTA-C8000V\(config-ikev2-proposal\)# *$}}
+        {"encryption aes-cbc-256" {ROSETTA-C8000V\(config-ikev2-proposal\)# *$}}
+        {"integrity sha256" {ROSETTA-C8000V\(config-ikev2-proposal\)# *$}}
+        {"group 14" {ROSETTA-C8000V\(config-ikev2-proposal\)# *$}}
+        {"exit" {ROSETTA-C8000V\(config\)# *$}}
+        {"crypto ikev2 policy LAB-IKE-POLICY-VERIFY" {ROSETTA-C8000V\(config-ikev2-policy\)# *$}}
+        {"proposal LAB-IKE-VERIFY" {ROSETTA-C8000V\(config-ikev2-policy\)# *$}}
+        {"exit" {ROSETTA-C8000V\(config\)# *$}}
+        {"end" {ROSETTA-C8000V# *$}}
+    }
+    set index 0
+    foreach step $steps {
+        incr index
+        lassign $step command prompt
+        ipsec_command $command $prompt $index
+    }
+    set full_command "show running-config"
+    set full_lines {}
+    set ipsec_end_seen 0
+    set ipsec_banner ""
+    set ipsec_block ""
+    set ipsec_seen(proposal) 0
+    set ipsec_seen(policy) 0
+    set ipsec_children(proposal) {" encryption aes-cbc-256" " integrity sha256" " group 14"}
+    set ipsec_children(policy) {" proposal LAB-IKE-VERIFY"}
+    stream_projection ipsec_line ipsec_complete
+    ipsec_status complete
+}

@@ -608,6 +608,142 @@
       }
     }
   },
+  "sonic-bgp-aggregate-v6": {
+    "native_sha256": "639236b156eb9eb73d95c0868e6197256784e2f9267d5ab91df78964caf7afe1",
+    "statements": 2,
+    "syntax_sha256": "2915489be57194a800c09e3a8cbba7114280b3b83b641b95c7cfad1b4beedd04",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "sonic-bgp": {
+          "aggregate-origin": [
+            {
+              "as-set": false,
+              "family": "ipv6-unicast",
+              "prefix": "2001:db8:100::/48",
+              "summary-only": true,
+              "vrf": "default"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-bgp-aggregate-v6-sets": {
+    "native_sha256": "fb5b2ffbf8ca3d42a0b8009e0478a304881633e3d326448f6c90543c17f70dae",
+    "statements": 4,
+    "syntax_sha256": "ce1bcd6d91a661dbef13c0dd5e4f3e2c2be24858c6bd2778df4977674966719e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "sonic-bgp": {
+          "aggregate-origin": [
+            {
+              "as-set": false,
+              "family": "ipv6-unicast",
+              "prefix": "2001:db8:100::/48",
+              "route-map": "LAB-SUMMARY",
+              "summary-only": true,
+              "vrf": "default"
+            }
+          ],
+          "profile": "sonic"
+        },
+        "sonic-redistribution": {
+          "profile": "sonic",
+          "route-map-set": [
+            {
+              "name": "LAB-SUMMARY"
+            }
+          ],
+          "route-map-statement": [
+            {
+              "action": "permit",
+              "name": "LAB-SUMMARY",
+              "sequence": 10
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-bgp-dual-vrf-peer": {
+    "native_sha256": "1e0121a550ec4f6c170cdea4bf5e6a82eaf722f11a3dee00fa21b3b6f2c65633",
+    "statements": 6,
+    "syntax_sha256": "aa516bdb9587339f28346442cffd3bc27147c5226ec742c9182baae603613646",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "VrfBLUE"
+              },
+              "name": "VrfBLUE"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        },
+        "sonic-bgp": {
+          "bgp-instance": [
+            {
+              "local-as": 64514,
+              "router-id": "192.0.2.9",
+              "vrf": "VrfBLUE"
+            }
+          ],
+          "profile": "sonic",
+          "scoped-session": [
+            {
+              "address": "192.0.2.2",
+              "admin-status": "up",
+              "remote-as": 64515,
+              "vrf": "VrfBLUE"
+            }
+          ],
+          "session-family": [
+            {
+              "address": "192.0.2.2",
+              "admin-status": "up",
+              "family": "ipv4-unicast",
+              "next-hop-self": true,
+              "vrf": "VrfBLUE"
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-bgp-explicit-med-flags": {
     "native_sha256": "8f22b38ae76c50df7e2be4a4388afa5956f8c349bb3252ed583289e3aaa048b2",
     "statements": 1,
@@ -627,6 +763,300 @@
               }
             }
           }
+        }
+      }
+    }
+  },
+  "sonic-bgp-family-apply-map": {
+    "native_sha256": "2aefa0a2769b2b359b1ccba26fddc1165418e15f66bb665e940612e6653e27b3",
+    "statements": 5,
+    "syntax_sha256": "5ff28b25b71f46dff56e84d0aa137beb175916b787c2be03776a67b2b33f84e6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "local-preference": 180,
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "name": "LAB-OUT",
+              "statement": [
+                {
+                  "action": "deny",
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        },
+        "sonic-bgp": {
+          "profile": "sonic",
+          "scoped-session": [
+            {
+              "address": "192.0.2.2",
+              "remote-as": 64513,
+              "vrf": "default"
+            }
+          ],
+          "session-family": [
+            {
+              "address": "192.0.2.2",
+              "admin-status": "up",
+              "family": "ipv4-unicast",
+              "route-map-in": "LAB-IN",
+              "route-map-out": "LAB-OUT",
+              "soft-reconfiguration-in": true,
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-bgp-family-apply-map-sets": {
+    "native_sha256": "664fa07518c19f7ac0dc94b9ef8ea0a2fa33143372e9ec365c78ec0637332311",
+    "statements": 7,
+    "syntax_sha256": "d0d3455701ee9751fc74c1521b6709cf510986952bec0311c32e1b7faca4840c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "sonic-bgp": {
+          "profile": "sonic",
+          "scoped-session": [
+            {
+              "address": "192.0.2.2",
+              "remote-as": 64513,
+              "vrf": "default"
+            }
+          ],
+          "session-family": [
+            {
+              "address": "192.0.2.2",
+              "admin-status": "up",
+              "family": "ipv4-unicast",
+              "route-map-in": "LAB-IN",
+              "route-map-out": "LAB-OUT",
+              "soft-reconfiguration-in": true,
+              "vrf": "default"
+            }
+          ]
+        },
+        "sonic-redistribution": {
+          "profile": "sonic",
+          "route-map-set": [
+            {
+              "name": "LAB-IN"
+            },
+            {
+              "name": "LAB-OUT"
+            }
+          ],
+          "route-map-statement": [
+            {
+              "action": "permit",
+              "name": "LAB-IN",
+              "sequence": 10
+            },
+            {
+              "action": "deny",
+              "name": "LAB-OUT",
+              "sequence": 20
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-bgp-family-default-map": {
+    "native_sha256": "f02904d4bf00bdc69bf0f9acfbd40566d204ee3bff82ce0fa6e277858c9b4ee3",
+    "statements": 4,
+    "syntax_sha256": "4dd5c805d092d58a84df442d99cedc24bd4ae0c059bf7e282b086be4ca3d86ba",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-DEFAULT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "local-preference": 180,
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "sonic-bgp": {
+          "profile": "sonic",
+          "scoped-session": [
+            {
+              "address": "192.0.2.2",
+              "remote-as": 64513,
+              "vrf": "default"
+            }
+          ],
+          "session-family": [
+            {
+              "address": "192.0.2.2",
+              "admin-status": "up",
+              "default-originate": true,
+              "default-route-map": "LAB-DEFAULT",
+              "family": "ipv4-unicast",
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-bgp-family-default-map-sets": {
+    "native_sha256": "3c3544c55bc61aed727c7bce736e7cd99d62d50bb63064527a39bf605195442b",
+    "statements": 5,
+    "syntax_sha256": "4520bda8c3d4fa323439c7fb9a62e1bd56470fd2a1ce7209f8a3546facef9a20",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "sonic-bgp": {
+          "profile": "sonic",
+          "scoped-session": [
+            {
+              "address": "192.0.2.2",
+              "remote-as": 64513,
+              "vrf": "default"
+            }
+          ],
+          "session-family": [
+            {
+              "address": "192.0.2.2",
+              "admin-status": "up",
+              "default-originate": true,
+              "default-route-map": "LAB-DEFAULT",
+              "family": "ipv4-unicast",
+              "vrf": "default"
+            }
+          ]
+        },
+        "sonic-redistribution": {
+          "profile": "sonic",
+          "route-map-set": [
+            {
+              "name": "LAB-DEFAULT"
+            }
+          ],
+          "route-map-statement": [
+            {
+              "action": "permit",
+              "name": "LAB-DEFAULT",
+              "sequence": 10
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-bgp-family-distance": {
+    "native_sha256": "410bc05bb7b54db7eecb3624e6cd58202512d6f37c381f781aff2604776920b2",
+    "statements": 2,
+    "syntax_sha256": "8f4ee628ca60008d0983ad7b9c839473e3ae81f21ad83974dc4c0e61c5ad2ff5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "sonic-bgp": {
+          "instance-family": [
+            {
+              "ebgp-distance": 21,
+              "family": "ipv4-unicast",
+              "ibgp-distance": 201,
+              "local-distance": 202,
+              "vrf": "default"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-bgp-family-explicit-limit": {
+    "native_sha256": "9b5ac3f5b94d80fd60b0ace02df213605b6a1671a4528f0b7900adf080715a2a",
+    "statements": 3,
+    "syntax_sha256": "e737ace6d833972cbb2dac731ebbaa2416f443ad319a4fde17635c204816575b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "sonic-bgp": {
+          "profile": "sonic",
+          "scoped-session": [
+            {
+              "address": "192.0.2.2",
+              "remote-as": 64513,
+              "vrf": "default"
+            }
+          ],
+          "session-family": [
+            {
+              "address": "192.0.2.2",
+              "admin-status": "up",
+              "family": "ipv4-unicast",
+              "maximum-prefix": 2000,
+              "next-hop-self": false,
+              "restart-seconds": 120,
+              "threshold-percent": 80,
+              "vrf": "default",
+              "warning-only": false
+            }
+          ]
         }
       }
     }
@@ -671,11 +1101,163 @@
       }
     }
   },
+  "sonic-bgp-family-multipath": {
+    "native_sha256": "cf45f2f1db224168202aaafb30398f6553873913a73a93c8dc0445fa8f18a96a",
+    "statements": 2,
+    "syntax_sha256": "2b3cbd55144626d663e9118a65da2a187bc14de6c144cf27e1686c2b351d03df",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "sonic-bgp": {
+          "instance-family": [
+            {
+              "equal-cluster-length": false,
+              "family": "ipv6-unicast",
+              "maximum-ebgp-paths": 8,
+              "maximum-ibgp-paths": 4,
+              "vrf": "default"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
   "sonic-bgp-family-outbound": {
     "native_sha256": "bfdf9ccef9f3f7a57db55e0a9547b8c9d47983254e01de524e70673621ac233a",
     "statements": 3,
     "syntax_sha256": "c967d998f140087acea0fd2dbb1c2a12177c56960c783627bc29bbf49813637c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "sonic-bgp": {
+          "profile": "sonic",
+          "scoped-session": [
+            {
+              "address": "192.0.2.11",
+              "remote-as": 64512,
+              "vrf": "default"
+            }
+          ],
+          "session-family": [
+            {
+              "address": "192.0.2.11",
+              "admin-status": "up",
+              "family": "ipv4-unicast",
+              "route-map-out": "LAB-EXPORT",
+              "route-map-out-scalar": true,
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-bgp-family-prefix-in": {
+    "native_sha256": "c312fbaca7a5ef92193e26dfba60840679cb55359766c8550db7e8d3978ae85e",
+    "statements": 4,
+    "syntax_sha256": "6f3cec14b2b919d56e7a2b9f192422e97e3fce159024fc785ff0ce44ae91ffb3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv6",
+              "name": "LAB-V6",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "2001:db8:10::/48",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "sonic-bgp": {
+          "profile": "sonic",
+          "scoped-session": [
+            {
+              "address": "2001:db8::2",
+              "remote-as": 64513,
+              "vrf": "default"
+            }
+          ],
+          "session-family": [
+            {
+              "address": "2001:db8::2",
+              "admin-status": "up",
+              "family": "ipv6-unicast",
+              "prefix-list-in": "LAB-V6",
+              "send-community": "all",
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-bgp-family-reflect-self": {
+    "native_sha256": "0c14a761eb23644216bd9c157e7d568193539eaf649d23bd09a0ceaa4f5cb183",
+    "statements": 3,
+    "syntax_sha256": "2a4025e0aa7a2e894a24fa364fef3621fcc566a7eec52367f4640f895e14dfb5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "sonic-bgp": {
+          "profile": "sonic",
+          "scoped-session": [
+            {
+              "address": "192.0.2.2",
+              "local-address": "192.0.2.1",
+              "remote-as": 64512,
+              "vrf": "default"
+            }
+          ],
+          "session-family": [
+            {
+              "address": "192.0.2.2",
+              "admin-status": "up",
+              "family": "ipv4-unicast",
+              "force-next-hop-self": true,
+              "next-hop-self": true,
+              "route-reflector-client": true,
+              "send-community": "large",
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-bgp-family-rr": {
     "native_sha256": "cf20282b50b125a5068054d5b3afdecdc811df290f7b4b3a23fc0d358e3223bd",
@@ -719,7 +1301,162 @@
     "native_sha256": "41005edef8187d5260b3e09f1f15ddac943d95331959e30625f92cd1b7a7fe20",
     "statements": 3,
     "syntax_sha256": "6fe0179d952e13c693620a69180b3a5c6c1ac07a3a658c7c36ba7dc057a746f6",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "sonic-bgp": {
+          "profile": "sonic",
+          "scoped-session": [
+            {
+              "address": "2001:db8::20",
+              "remote-as": 64512,
+              "vrf": "default"
+            }
+          ],
+          "session-family": [
+            {
+              "address": "2001:db8::20",
+              "admin-status": "up",
+              "family": "ipv6-unicast",
+              "next-hop-self": true,
+              "send-community": "both",
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-bgp-group-families": {
+    "native_sha256": "b6f570fb98522241dc8879a37a4a52e5140b66dca7d844ead817c1bcdbec0d51",
+    "statements": 4,
+    "syntax_sha256": "eb139ee6e16adc3530afe0deda33860db666a42f58289c210089cf25aa69a319",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "sonic-bgp": {
+          "group-family": [
+            {
+              "admin-status": "up",
+              "family": "ipv4-unicast",
+              "group-name": "EDGE",
+              "send-community": "both",
+              "vrf": "default"
+            },
+            {
+              "admin-status": "down",
+              "family": "ipv6-unicast",
+              "group-name": "EDGE",
+              "send-community": "none",
+              "vrf": "default"
+            }
+          ],
+          "profile": "sonic",
+          "session-group": [
+            {
+              "admin-status": "up",
+              "description": "external",
+              "group-name": "EDGE",
+              "hold-time": 90,
+              "keepalive": 30,
+              "remote-as": 64513,
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-bgp-group-member": {
+    "native_sha256": "f039f96222031eda954d3afd02dcb2df8625e744d76d3a62d82d3b2956b8a1e0",
+    "statements": 3,
+    "syntax_sha256": "54713df807ec805bdaa864bc5eacf7c3af835aa1dfb5732b498c6fed689b17be",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "sonic-bgp": {
+          "profile": "sonic",
+          "scoped-session": [
+            {
+              "address": "192.0.2.2",
+              "group-name": "EDGE",
+              "local-address": "192.0.2.1",
+              "vrf": "default"
+            }
+          ],
+          "session-group": [
+            {
+              "admin-status": "up",
+              "description": "external",
+              "group-name": "EDGE",
+              "hold-time": 90,
+              "keepalive": 30,
+              "remote-as": 64513,
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-bgp-group-multihop": {
+    "native_sha256": "ac6e3d4d38aa839969363dd51a01b5b2de21e5eb72115b17e67445186b9d29ad",
+    "statements": 3,
+    "syntax_sha256": "c68470d664c11ec0cb3546cee327bb3b038d99ee94a48f50cea0dc2b40ff31aa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "sonic-bgp": {
+          "profile": "sonic",
+          "scoped-session": [
+            {
+              "address": "198.51.100.2",
+              "group-name": "MULTI",
+              "local-address": "192.0.2.1",
+              "vrf": "default"
+            }
+          ],
+          "session-group": [
+            {
+              "ebgp-multihop": true,
+              "group-name": "MULTI",
+              "multihop-ttl": 5,
+              "passive-mode": false,
+              "remote-as": 64513,
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-bgp-instance-id": {
     "native_sha256": "b73939c57943f1ca25da20681fea96c027c39a275ddcb12cdc387ea63519576f",
@@ -742,7 +1479,60 @@
     "native_sha256": "4c2147fa6e8cd7746b83ee7c0c726462b1bfe573eb824f265deb0404ac14fd89",
     "statements": 1,
     "syntax_sha256": "187d02fa9bc3e3f3905c3460c1291cb8c7be10809f9337dfaa0658eeef600cd1",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-bgp": {
+          "profile": "sonic",
+          "scoped-session": [
+            {
+              "address": "2001:db8:1::2",
+              "description": "lab-peer-v6",
+              "local-address": "2001:db8:1::1",
+              "remote-as": 64513,
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-bgp-listen-extranet": {
+    "native_sha256": "b0ee5ed96d82e9ec167ce207319b22e56b66369228b0918a51173b3b3e7fb1ea",
+    "statements": 3,
+    "syntax_sha256": "e57eb45ed21bf7ea1359796931591b356c5ee8b9a7bbed23006b1d2a54ad2aa8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "sonic-bgp": {
+          "dynamic-range": [
+            {
+              "group-name": "EDGE",
+              "prefix": "198.51.100.0/28",
+              "vrf": "default"
+            }
+          ],
+          "profile": "sonic",
+          "session-group": [
+            {
+              "admin-status": "up",
+              "description": "external",
+              "group-name": "EDGE",
+              "hold-time": 90,
+              "keepalive": 30,
+              "remote-as": 64513,
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-bgp-med-selection": {
     "native_sha256": "ec86e199d2b4db8adf9e4afda1c109f7a579cd0a66a892c0f0ed1effa61b8bb3",
@@ -770,19 +1560,278 @@
     "native_sha256": "2c04cb75a5d2c32f00ad5843730bc1388a86eb6027d701cddc6807aef2fa331d",
     "statements": 2,
     "syntax_sha256": "6cc6c16e7d10a453a6f1ebc4f97c159ed0ba2e06fb984febeb1591bee3362991",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.10"
+            }
+          }
+        },
+        "sonic-bgp": {
+          "profile": "sonic",
+          "scoped-session": [
+            {
+              "address": "198.51.100.1",
+              "description": "lab-peer",
+              "local-address": "198.51.100.0",
+              "remote-as": 64513,
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-bgp-network-policy": {
+    "native_sha256": "9514d1c52aa101894dc9725c57ea52751b3af9d265daf3a26c4bc7af876c2b08",
+    "statements": 4,
+    "syntax_sha256": "736fb310db898fcc9f5fb141a7d0398a14979fd86ae63bbb7a5bc809d9d93dd5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-ORIGIN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "local-preference": 180,
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "sonic-bgp": {
+          "network-origin": [
+            {
+              "backdoor": false,
+              "family": "ipv4-unicast",
+              "prefix": "198.51.100.0/24",
+              "route-map": "LAB-ORIGIN",
+              "vrf": "default"
+            },
+            {
+              "backdoor": true,
+              "family": "ipv4-unicast",
+              "prefix": "203.0.113.0/24",
+              "vrf": "default"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-bgp-network-policy-sets": {
+    "native_sha256": "3aa69f8eb9b914a9ef57396ef139bcc6f86e8ef4b224958449e41e4c09de8b0f",
+    "statements": 5,
+    "syntax_sha256": "ae779509944e8a3cf111f650a04df291a819c40373020a4c4ee827737ef0ea7a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "sonic-bgp": {
+          "network-origin": [
+            {
+              "backdoor": false,
+              "family": "ipv4-unicast",
+              "prefix": "198.51.100.0/24",
+              "route-map": "LAB-ORIGIN",
+              "vrf": "default"
+            },
+            {
+              "backdoor": true,
+              "family": "ipv4-unicast",
+              "prefix": "203.0.113.0/24",
+              "vrf": "default"
+            }
+          ],
+          "profile": "sonic"
+        },
+        "sonic-redistribution": {
+          "profile": "sonic",
+          "route-map-set": [
+            {
+              "name": "LAB-ORIGIN"
+            }
+          ],
+          "route-map-statement": [
+            {
+              "action": "permit",
+              "name": "LAB-ORIGIN",
+              "sequence": 10
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-bgp-path-originate": {
     "native_sha256": "9782e43881bc401daff8687316fdb7288e71bf6a96a1cec9ca620638b818b852",
     "statements": 2,
     "syntax_sha256": "a984c80c41d221a88c52426effbcfffe350457304fda9fd64cc729e586b17983",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "sonic-bgp": {
+          "network-origin": [
+            {
+              "backdoor": false,
+              "family": "ipv4-unicast",
+              "prefix": "198.51.100.0/24",
+              "vrf": "default"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-bgp-peer-bfd": {
+    "native_sha256": "8b3798015074bd013b3218fa3b8b14c2897c05b918dce8d8f549e77c62e2c5f3",
+    "statements": 2,
+    "syntax_sha256": "767e74354e2194a6d205116ab744e1a3c9a4f912d32229d1cb7a76f11f043812",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "sonic-bgp": {
+          "profile": "sonic",
+          "scoped-session": [
+            {
+              "address": "192.0.2.2",
+              "bfd": true,
+              "bfd-check-control-plane": true,
+              "remote-as": 64513,
+              "ttl-security-hops": 1,
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-bgp-peer-group": {
     "native_sha256": "dd2465ac65512723852423e646161898406d57c2bdacce903203b9943f67adad",
     "statements": 2,
     "syntax_sha256": "27843c5645329baa937c32d7980d792c85b767328d4489bff504073346d7cc5d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-bgp": {
+          "profile": "sonic",
+          "scoped-session": [
+            {
+              "address": "198.51.100.1",
+              "group-name": "LAB-PEERS",
+              "local-address": "198.51.100.0",
+              "remote-as": 64513,
+              "vrf": "default"
+            }
+          ],
+          "session-group": [
+            {
+              "admin-status": "up",
+              "group-name": "LAB-PEERS",
+              "remote-as": 64513,
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-bgp-peer-shutdown": {
+    "native_sha256": "53e2f2beba09a6cd4ebb8c0417b1a979fce4a6a9174b3ca85ab8382f6ed9b1c8",
+    "statements": 2,
+    "syntax_sha256": "b657855644864d8e6e5a3a7a362779f53e30d38c99f8fa84dbf761957893f1d6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "sonic-bgp": {
+          "profile": "sonic",
+          "scoped-session": [
+            {
+              "address": "192.0.2.2",
+              "admin-status": "down",
+              "enforce-first-as": true,
+              "extended-next-hop": false,
+              "passive-mode": true,
+              "remote-as": 64513,
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-bgp-peer-v6-source": {
+    "native_sha256": "e0fa4c7e04d3a9a81d79d09e7174ffcf0f06e75359dfe993edf20697935cc279",
+    "statements": 2,
+    "syntax_sha256": "7bca383ea57e407e6f61cbcdfbe42534f8fadbe9a6ec12e01aeecb866efa9ae4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "sonic-bgp": {
+          "profile": "sonic",
+          "scoped-session": [
+            {
+              "address": "2001:db8::2",
+              "admin-status": "up",
+              "advertisement-interval": 0,
+              "connect-retry": 15,
+              "local-address": "2001:db8::1",
+              "remote-as": 4200000100,
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-bgp-timed-neighbor": {
     "native_sha256": "6a5f345d95b8bc92ac3e17c38a57280f48046eb13262e8cf832f06939e6170db",
@@ -809,6 +1858,125 @@
               }
             ]
           }
+        }
+      }
+    }
+  },
+  "sonic-bgp-vrf-import-map": {
+    "native_sha256": "e831a3efc1c21b752f6223f78027fa45b47910dc41c80c914df4d2f192ab7b9c",
+    "statements": 5,
+    "syntax_sha256": "d5cb10e618319891bf98c2132c4d2e1d3f0292c8ba101c66b1888188be2c2165",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "VrfBLUE"
+              },
+              "name": "VrfBLUE"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-IMPORT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "local-preference": 180,
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "sonic-bgp": {
+          "bgp-instance": [
+            {
+              "local-as": 64514,
+              "router-id": "192.0.2.9",
+              "vrf": "VrfBLUE"
+            }
+          ],
+          "instance-family": [
+            {
+              "family": "ipv4-unicast",
+              "import-route-map": "LAB-IMPORT",
+              "import-vrf": "default",
+              "vrf": "VrfBLUE"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-bgp-vrf-import-map-sets": {
+    "native_sha256": "d21b457b8482ee6a23df26c05b4e9db75d605e273ec56e12acdf3a4a0a03dcc6",
+    "statements": 6,
+    "syntax_sha256": "14a2ffc590548bf21dfaefecc19a9d03118d7830223ec31589c9978a061b2121",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "VrfBLUE"
+              },
+              "name": "VrfBLUE"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "sonic-bgp": {
+          "bgp-instance": [
+            {
+              "local-as": 64514,
+              "router-id": "192.0.2.9",
+              "vrf": "VrfBLUE"
+            }
+          ],
+          "instance-family": [
+            {
+              "family": "ipv4-unicast",
+              "import-route-map": "LAB-IMPORT",
+              "import-vrf": "default",
+              "vrf": "VrfBLUE"
+            }
+          ],
+          "profile": "sonic"
+        },
+        "sonic-redistribution": {
+          "profile": "sonic",
+          "route-map-set": [
+            {
+              "name": "LAB-IMPORT"
+            }
+          ],
+          "route-map-statement": [
+            {
+              "action": "permit",
+              "name": "LAB-IMPORT",
+              "sequence": 10
+            }
+          ]
         }
       }
     }
@@ -1062,11 +2230,101 @@
       }
     }
   },
+  "sonic-copp-group-sr-tcm-valid-cbs-cir": {
+    "native_sha256": "0b6e4dd579472cc70f308e71d87c9d1c6e9e4d1188dd9bf57cf0f5b075fa60c8",
+    "statements": 1,
+    "syntax_sha256": "5286f669afd0e076385617e3f5102b3ab1a980c59afcfe3db209cd920ed58319",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "copp-group": [
+            {
+              "cbs": "1000",
+              "cir": "1000",
+              "meter-type": "packets",
+              "mode": "sr_tcm",
+              "name": "LAB_COPP_VALID",
+              "queue": 4,
+              "red-action": "drop",
+              "trap-action": "trap",
+              "trap-priority": 1
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-copp-group-storm-default-omissions": {
+    "native_sha256": "cb7eff351fc8c19a8557d66c5079f3e554dc1bd3dc5dba020d61b7ccd801defc",
+    "statements": 1,
+    "syntax_sha256": "1373ece6f2d03b895be02c0c70759763b6fa42795e379ecade24c4cd67ce2799",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "copp-group": [
+            {
+              "meter-type": "bytes",
+              "mode": "storm",
+              "name": "LAB_COPP_STORM",
+              "trap-action": "drop"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
   "sonic-crm-route-limits": {
     "native_sha256": "b6b00cf7d1e60fd49cc01bf5e69fbcc6c7ae111ecf3b8b8871620182b001110a",
     "statements": 1,
     "syntax_sha256": "2a0294ab0e71992c2e9d8ff8d1d5991a07e49ebd584eb63f51e26ab150434ec0",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "crm-route": {
+            "high-threshold": 85,
+            "low-threshold": 70,
+            "threshold-type": "percentage"
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-crm-route-percentage-thresholds": {
+    "native_sha256": "93bf8c393ace761a20fe6c9dd8d9daa1b0f45a3c20b942e1f20acb63190a9445",
+    "statements": 1,
+    "syntax_sha256": "8217a45aefebb8b41f36a62fd575b7d213f4164ff3079d1bfda8cbc508b6f7b1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "crm-route": {
+            "high-threshold": 90,
+            "low-threshold": 60,
+            "threshold-type": "percentage"
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-crm-route-used-counts": {
+    "native_sha256": "735a64713215f5a66d942b19c6795b06bbd77443eb890387ce868ce3f9d54b84",
+    "statements": 1,
+    "syntax_sha256": "f0862d0fadb3290a29e8daa7e6cefad3b1eede9658372521e024f9e022975d36",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "crm-route": {
+            "high-threshold": 12000,
+            "low-threshold": 8000,
+            "threshold-type": "used"
+          },
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-dhcp-relay": {
     "native_sha256": "6c42a5ce5afe552bf5d3e5b1cf9749057f7fafc6d48dbcd437ff925510df2aba",
@@ -3464,13 +4722,53 @@
     "native_sha256": "1a4789c2182a08171251565ca476a103e10eb5e31c67282551d18f2e33d98f87",
     "statements": 1,
     "syntax_sha256": "856f45c15132fef6bf8b17fad270dd1552c91bfad97a96d3f56afafed994d8a3",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "copp-group": [
+            {
+              "cbs": "100",
+              "cir": "500",
+              "legacy-cbs-cir-schema-mismatch": true,
+              "meter-type": "packets",
+              "mode": "sr_tcm",
+              "name": "LAB_COPP_DROP",
+              "queue": 4,
+              "red-action": "drop",
+              "trap-action": "drop",
+              "trap-priority": 2
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-more-copp-meter-group": {
     "native_sha256": "11ec6f99158dcbd14932148a9ce3e28248ea7aca61c248e567d0cb607c33abe4",
     "statements": 1,
     "syntax_sha256": "16a16f2a207c4ccfc82e62b0c0653632a763f7e1a1aaccaf72339b7d19d6ab50",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "copp-group": [
+            {
+              "cbs": "100",
+              "cir": "1000",
+              "legacy-cbs-cir-schema-mismatch": true,
+              "meter-type": "packets",
+              "mode": "sr_tcm",
+              "name": "LAB_COPP",
+              "queue": 4,
+              "red-action": "drop",
+              "trap-action": "trap",
+              "trap-priority": 1
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-more-dhcp-server-custom-option": {
     "native_sha256": "1416d2fb27b28371c5df7aa9e507ed4bd2b875abf8b1ca7bca5a31b5b28475cd",
@@ -4081,19 +5379,53 @@
     "native_sha256": "3fe72a335d4ac5f0ca0cb80a74e1f1c2da8c216a1236e587ce4824c7f3e15f5a",
     "statements": 1,
     "syntax_sha256": "1088338c9192e9281b0cf9bb39ef5335907c5c092daf65cba6a68b750596450b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "profile": "sonic",
+          "ztp-mode": {
+            "inband": true,
+            "ipv4": true,
+            "ipv6": false,
+            "out-of-band": false
+          }
+        }
+      }
+    }
   },
   "sonic-more-ztp-outofband-v6": {
     "native_sha256": "80070eef00d6c98bff12a2007b8a425b5891c07751fb3f5a0f14444c91de158f",
     "statements": 1,
     "syntax_sha256": "d2f2e8b39d9f7d8708ce39410ff2890812844bf21ffef7e1a1c1afcba797b519",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "profile": "sonic",
+          "ztp-mode": {
+            "inband": false,
+            "ipv4": false,
+            "ipv6": true,
+            "out-of-band": true
+          }
+        }
+      }
+    }
   },
   "sonic-more-ztp-profile-default": {
     "native_sha256": "b1e8d3a59cf5397e2cc8023cd4a148280f019e782b0a2511040eac6c4058419a",
     "statements": 1,
     "syntax_sha256": "49d842ab64d57ab10284116e39c5adb667ddf9883ddec690fe47b1c2976d6e75",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "profile": "sonic",
+          "ztp-mode": {
+            "legacy-profile-schema-mismatch": true,
+            "legacy-profile-value": "LAB-BASE"
+          }
+        }
+      }
+    }
   },
   "sonic-mpls-interface-enable": {
     "native_sha256": "76ec1a029c3d9118e2fabf06766f0710e6c0119693172b4fd96822ef9bd64a0d",
@@ -5018,6 +6350,161 @@
       }
     }
   },
+  "sonic-prefix-set-ipv4-neighbor-in": {
+    "native_sha256": "a3ee2469aee16cffe7a462ff93d7280cb45601313e93c092425970d03bd7d912",
+    "statements": 5,
+    "syntax_sha256": "b098b21ee79e63dae1835f16bf439af23096a2404a55a29f9ef421b3842f1010",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        },
+        "sonic-bgp": {
+          "profile": "sonic",
+          "scoped-session": [
+            {
+              "address": "192.0.2.11",
+              "remote-as": 64512,
+              "vrf": "default"
+            }
+          ],
+          "session-family": [
+            {
+              "address": "192.0.2.11",
+              "admin-status": "up",
+              "family": "ipv4-unicast",
+              "prefix-list-in": "LAB-V4-IN",
+              "vrf": "default"
+            }
+          ]
+        },
+        "sonic-prefix-sets": {
+          "prefix-set": [
+            {
+              "name": "LAB-V4-IN",
+              "sequenced-prefix": [
+                {
+                  "action": "permit",
+                  "ip-prefix": "198.51.100.0/24",
+                  "masklength-range": "exact",
+                  "sequence-number": 10
+                }
+              ]
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-prefix-set-ipv4-neighbor-out-range": {
+    "native_sha256": "5038e4fed76b7d2366381ce16ee35b579506cc6233f0a6ad3b0018389fc415ae",
+    "statements": 5,
+    "syntax_sha256": "51de1fd087e4ad9987978fc8d084f0daf33f930ea1c6de109646b8265768e9af",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        },
+        "sonic-bgp": {
+          "profile": "sonic",
+          "scoped-session": [
+            {
+              "address": "192.0.2.12",
+              "remote-as": 64512,
+              "vrf": "default"
+            }
+          ],
+          "session-family": [
+            {
+              "address": "192.0.2.12",
+              "admin-status": "up",
+              "family": "ipv4-unicast",
+              "prefix-list-out": "LAB-V4-OUT",
+              "vrf": "default"
+            }
+          ]
+        },
+        "sonic-prefix-sets": {
+          "prefix-set": [
+            {
+              "mode": "IPv4",
+              "name": "LAB-V4-OUT",
+              "sequenced-prefix": [
+                {
+                  "action": "permit",
+                  "ip-prefix": "203.0.113.0/24",
+                  "masklength-range": "24..28",
+                  "sequence-number": 20
+                }
+              ]
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-prefix-set-ipv6-neighbor-in-out": {
+    "native_sha256": "a93a559964dea9b84a9a4dd1f3bbaee2feaa6a9d7d9b1d14d81d95689165387b",
+    "statements": 5,
+    "syntax_sha256": "14993c083e6582fdd9a0bb98b9983f68917c8094966026c7a94a4f3d1a03d0e1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        },
+        "sonic-bgp": {
+          "profile": "sonic",
+          "scoped-session": [
+            {
+              "address": "2001:db8::11",
+              "remote-as": 64512,
+              "vrf": "default"
+            }
+          ],
+          "session-family": [
+            {
+              "address": "2001:db8::11",
+              "admin-status": "up",
+              "family": "ipv6-unicast",
+              "prefix-list-in": "LAB-V6",
+              "prefix-list-out": "LAB-V6",
+              "vrf": "default"
+            }
+          ]
+        },
+        "sonic-prefix-sets": {
+          "prefix-set": [
+            {
+              "mode": "IPv6",
+              "name": "LAB-V6",
+              "unsequenced-prefix": [
+                {
+                  "action": "permit",
+                  "ip-prefix": "2001:db8:120::/48",
+                  "masklength-range": "exact"
+                }
+              ]
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
   "sonic-prefix-v4-exact": {
     "native_sha256": "7d758497d33d1f053a9e9eeed3212c366eb65fc89cf38d8adb0f961ec7320aa9",
     "statements": 2,
@@ -5538,7 +7025,63 @@
     "native_sha256": "55496a41855d0ff92db0618eeac7254cb2558f9e9bfc0b458709f8cd7ddd761c",
     "statements": 1,
     "syntax_sha256": "8dbb179053e82b726f685c66c935ef64713dc929793175a3c138b3c7d3a989a7",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "profile": "sonic",
+          "srv6-locator": [
+            {
+              "argument-length": 0,
+              "block-length": 32,
+              "function-length": 16,
+              "name": "LABLOC",
+              "node-length": 16,
+              "prefix": "2001:db8:11::"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-srv6-locator-128-bit-length-budget": {
+    "native_sha256": "0fabd592059874604ef71760b565e9f7ed34a9b57ae868b56a7f0be2169043b6",
+    "statements": 1,
+    "syntax_sha256": "c18837bead39ce133670d4797990f464e96dfdc0ff4780a9693db2b88eb6634a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "profile": "sonic",
+          "srv6-locator": [
+            {
+              "argument-length": 16,
+              "block-length": 32,
+              "function-length": 48,
+              "name": "LABLOC128",
+              "node-length": 32,
+              "prefix": "2001:db8:128::"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-srv6-locator-default-lengths-omitted": {
+    "native_sha256": "358b6ac262a3d97e9d63f8f4fea8889cd4c1f0315e614c3f1f2f36ccd715af1e",
+    "statements": 1,
+    "syntax_sha256": "9b9c164173129e19e39df1c16d2d61d77dc94c474fb4f36b2f232b5ead56bdad",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "profile": "sonic",
+          "srv6-locator": [
+            {
+              "name": "LABLOCDEFAULT",
+              "prefix": "2001:db8:129::"
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-ssh-policy": {
     "native_sha256": "c70ec991e3e485388872dec5414b336c01457a5a92435a79462f7297dd8cc627",
@@ -7122,10 +8665,94 @@
       }
     }
   },
+  "sonic-warm-restart-bgp-max-timer-eoiu-omitted": {
+    "native_sha256": "dd604f19e6efa5a97d14a82b74974ea411bb6305ccef9ed49345751e16719ea8",
+    "statements": 1,
+    "syntax_sha256": "df0fdbbbfe7539b091064f76da874ea92ffc0be1cd937dd4933d622764a3dd8e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "profile": "sonic",
+          "warm-restart-module": [
+            {
+              "module": "bgp",
+              "timer": 3600
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-warm-restart-bgp-min-timer-eoiu-off": {
+    "native_sha256": "819fb3d23c512f1aa2b0c10d54159aa4b47fc6aafb89107e289fdca0fcb527dd",
+    "statements": 1,
+    "syntax_sha256": "ae667aaa625668428210718596374a51eae8b28c920fbf92e5bd18efd3b1fb2f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "profile": "sonic",
+          "warm-restart-module": [
+            {
+              "eoiu": false,
+              "module": "bgp",
+              "timer": 1
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-warm-restart-timers": {
     "native_sha256": "c191de91fe0da02bc5647cf06f6459c51c908ba5a133be26ecb87d62a7aa0bc3",
     "statements": 1,
     "syntax_sha256": "feeb33f30e677d5d5d5b5bd795ac266042dc4bd4860e45a57eb638bfd3e798eb",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "profile": "sonic",
+          "warm-restart-module": [
+            {
+              "eoiu": true,
+              "module": "bgp",
+              "timer": 90
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-ztp-active-dual-stack-inband": {
+    "native_sha256": "ad9633067fb3d1016420791fd3c13fee40ab4dea565b1a1eafdef7df4651392c",
+    "statements": 1,
+    "syntax_sha256": "73785d5c88af994e84d68aef27b98e0f956c99a06480f7411a8b6c702bd87da0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "profile": "sonic",
+          "ztp-mode": {
+            "activation-profile": "active",
+            "inband": true,
+            "ipv4": true,
+            "ipv6": true,
+            "out-of-band": false
+          }
+        }
+      }
+    }
+  },
+  "sonic-ztp-ipv6-explicit-off": {
+    "native_sha256": "dd0bf61ec9c69409903c73dc40b7d8cb2b9ee5ab3ba3a31b0dd0071544310697",
+    "statements": 1,
+    "syntax_sha256": "ef172943a852be752d0e6157e7a13f54a012aec4130546e988d468684e632fda",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "profile": "sonic",
+          "ztp-mode": {
+            "ipv6": false
+          }
+        }
+      }
+    }
   }
 }

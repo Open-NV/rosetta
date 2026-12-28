@@ -208,3 +208,50 @@ The artifact retains only the fixed candidate input, matched BGP checkpoint, NVE
 ## DHCP and RPKI
 
 The [servers mode](../../docs/c8000v-servers.md) collects a DHCP checkpoint before a separate RPKI configuration check. It shares the disposable boot and uses the host Python environment for strict replay before reporting a match.
+
+### Independent IKEv2 policy readback
+
+`lab/c8000v/run.sh ipsec` selects only the fixed proposal and policy in
+`ipsec.cfg`. It configures no keyring, authentication secret, interface,
+tunnel or peer. The streaming readback validates exact child commands in
+their respective proposal and policy contexts. The sanitizer discards
+unrelated configuration, and failure metadata contains only the
+allowlisted command index and error category or a fixed readback mismatch.
+
+When the run succeeds, `replay_ipsec.py` verifies the sanitized readback.
+On explicit rejection, `--status` verifies the recorded category without
+a private transcript. A complete readback qualifies only the isolated
+configuration fragment, without asserting IKE negotiation or encrypted
+traffic.
+
+[Trial 15](../../fixtures/captures/iosxe/c8000v-trial-15/result.json) on
+17.18.5 reached the privileged prompt, entered global configuration and set
+the synthetic hostname. The guest reported invalid input for the first
+[proposal command](ipsec.cfg). The harness stopped there. No proposal children,
+policy or readback were attempted. The [status](../../fixtures/captures/iosxe/c8000v-trial-15/status.txt)
+records the one-based command index within the IKEv2 test, excluding shared
+setup. The regression test checks both this rejection and the independent
+offline round trip.
+
+Cisco's [8000V deployment guide](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/GCP/c8000v-deployment-guide-for-google-cloud-platform/deploying-cisco-catalyst-8000v-instance.html)
+describes a minimal default feature set in that deployment environment.
+A [community report](https://community.cisco.com/t5/routing-and-sd-wan/c8000v-day-0-config-using-custom-data-initial-bootup-feature-set/td-p/5570579)
+also reports IPsec command availability varying with the boot level. Neither
+source identifies this guest's active feature package or the cause of the
+rejection. Check the active boot level, feature package, exact CLI and
+entitlement on the intended target before a follow-up trial. The harness
+does not change licensing.
+
+For a fresh isolated trial, set `C8000V_IMAGE_PATH` to the verified local
+image and create a new private cache for the run. This keeps earlier attempt
+records separate. After the runner exits, validate the status independently.
+
+```sh
+export PATH="$PWD/.venv/bin:$PATH" PYTHONPATH="$PWD"
+export ROSETTA_CACHE_DIR="$(mktemp -d)"
+bash lab/c8000v/run.sh build && bash lab/c8000v/run.sh ipsec
+python3 lab/c8000v/replay_ipsec.py --status "$ROSETTA_CACHE_DIR/captures/c8000v-ipsec-status.txt"
+```
+
+A valid status file can describe a rejection. Only a complete status plus
+the separately verified readback constitutes a successful configuration trial.

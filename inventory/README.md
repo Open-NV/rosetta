@@ -66,8 +66,8 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Feature | IOS | XE | XE SD-WAN | NX-OS | XR | EOS | SONiC | VyOS | Variations to check |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | NETCONF | P | T | C | V | V | V | P | ? | Capabilities, candidate, edit-config, locks, error handling and rollback |
-| RESTCONF | ? | T | C | V | P | V | P | - | Data paths, media types, PATCH, DELETE and errors |
-| gNMI and OpenConfig | ? | V | C | V | V | V | V | ? | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
+| RESTCONF | ? | T | ? | V | P | V | P | - | Data paths, media types, PATCH, DELETE and errors |
+| gNMI and OpenConfig | ? | V | ? | V | V | V | V | ? | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | - | P | C | V | V | V | V | V | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
 | Telemetry | ? | V | C | V | V | V | V | P | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
 
@@ -123,7 +123,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | STP | T | P | C | T | P | V | P | V | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | V | P | C | V | P | V | P | P | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | P | P | ? | P | P | P | P | ? | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
-| CDP | T | T | C | T | V | P | ? | P | Version, timers, holdtime, global and per-interface overrides |
+| CDP | T | T | C | T | V | ? | ? | P | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | V | C | V | V | V | V | V | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | H | P | ? | T | P | V | P | ? | vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks |
 | Fabric extenders | - | ? | - | H | ? | ? | - | - | FEX IDs, pinning, parent fabric, host ports, dual homing |
@@ -174,7 +174,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | OSPF areas | V | V | C | V | V | V | P | V | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | V | V | C | V | V | V | P | V | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
 | IS-IS | V | V | ? | V | V | V | P | V | NET, levels, topology, circuit type, wide metrics, authentication and overload |
-| IGP fast reroute | P | P | ? | P | P | P | ? | P | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
+| IGP fast reroute | P | P | ? | ? | P | P | ? | P | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | V | C | V | V | V | V | V | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | V | C | V | V | V | V | V | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
 | Community sets | V | V | C | V | V | V | V | V | Standard, expanded, extended, large, regex, exact and additive |
@@ -196,10 +196,10 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Prefix limits | V | V | C | V | V | V | V | V | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | V | V | C | V | V | V | V | V | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | V | C | V | V | V | V | V | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
-| Route reflection | V | V | C | V | V | V | V | V | Client, cluster ID, advertise additional paths, route server and next hop |
+| Route reflection | V | V | ? | V | V | V | V | V | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | ? | P | ? | P | V | V | ? | V | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | ? | V | ? | P | V | V | V | V | BMP targets, pre/post policy, initial dump, VRF and timestamps |
-| FlowSpec | ? | P | ? | P | P | P | ? | P | Match components, address families, validation, actions and TCAM distribution |
+| FlowSpec | ? | P | ? | ? | P | P | ? | P | Match components, address families, validation, actions and TCAM distribution |
 | Link state | ? | V | ? | P | V | V | ? | P | BGP-LS, topology export, traffic engineering attributes and policy |
 
 ## Multicast
@@ -207,9 +207,9 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Feature | IOS | XE | XE SD-WAN | NX-OS | XR | EOS | SONiC | VyOS | Variations to check |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | IGMP and MLD | V | V | C | V | V | V | P | V | Version, source filters, joins, querier, timers, last member and groups |
-| Snooping | P | P | C | P | P | P | P | P | VLAN overrides, static router ports, fast leave, querier and flooding |
+| Snooping | P | P | ? | P | P | P | P | P | VLAN overrides, static router ports, fast leave, querier and flooding |
 | PIM | V | V | C | V | V | V | P | V | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
-| MSDP and anycast RP | V | V | ? | V | V | V | ? | P | Peers, mesh groups, SA filtering, RP fallback and source address |
+| MSDP and anycast RP | V | V | ? | V | V | V | ? | ? | Peers, mesh groups, SA filtering, RP fallback and source address |
 | VPN multicast | P | P | ? | P | P | P | ? | N | MDT, mVPN, ingress replication, P-tunnels and selective forwarding |
 
 ## Transport

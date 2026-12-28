@@ -5,7 +5,15 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 
-from . import sonic_management, sonic_paths, vyos_firewall_base, vyos_management, vyos_paths
+from . import (
+    sonic_management,
+    sonic_ops,
+    sonic_paths,
+    vyos_firewall_base,
+    vyos_ipsec,
+    vyos_management,
+    vyos_paths,
+)
 from .model import PLATFORMS, ROOT, ConfigError
 from .native import decode_json, inspect
 from .parsers import parse
@@ -41,7 +49,12 @@ def _check(profile, text, implicit_vrfs):
     count = 0
     issues = set()
     try:
-        count = len(inspect(profile, text).statements)
+        statements = inspect(profile, text).statements
+        count = len(statements)
+        if profile in {"ios", "iosxe"} and any(
+            s.command.startswith("interface range ") and not s.parents for s in statements
+        ):
+            issues.add("ethernet-range-port-and-capability-review-required")
         candidate = parse(profile, text)
         if not count or not candidate[ROOT]:
             return InputCheck(count, False, ("empty-configuration",), ()), None
@@ -65,6 +78,10 @@ def _check(profile, text, implicit_vrfs):
         "managed-switching" in system or any("managed-switching" in cfg for cfg in port_configs)
     ):
         issues.add("sdwan-lan-switching-manager-preview-and-topology-review-required")
+    if "l2-protection" in device:
+        from .l2_protection import scope_issues
+
+        issues.update(scope_issues(device))
     if "private-vlan" in device:
         issues.add("private-vlan-isolation-and-trunk-review-required")
     if apis := device.get("management-apis"):
@@ -108,6 +125,10 @@ def _check(profile, text, implicit_vrfs):
         issues.add("sonic-fdb-sync-transport-review-required")
     if any("sonic-ra" in cfg for cfg in port_configs):
         issues.add("sonic-vlan-router-advertisement-review-required")
+    if "sonic-bgp" in device:
+        from . import sonic_bgp
+
+        issues.update(sonic_bgp.issues(device))
     if "sonic-fg-ecmp" in device:
         issues.add("sonic-fg-ecmp-platform-capability-review-required")
         if any(
@@ -137,6 +158,10 @@ def _check(profile, text, implicit_vrfs):
         issues.add("breakout-hardware-and-port-migration-review-required")
         if profile == "iosxe_sdwan":
             issues.add("sdwan-breakout-manager-preview-review-required")
+    if ipsec := device.get("ipsec"):
+        from . import ipsec_policy
+
+        issues.update(ipsec_policy.issues(ipsec))
     if "pfc" in device:
         issues.add("pfc-queue-and-peer-review-required")
     if "cisco-trustsec" in device:
@@ -152,6 +177,8 @@ def _check(profile, text, implicit_vrfs):
             issues.add("vyos-nat-policy-interaction-review-required")
     if mgmt := device.get("vyos-management"):
         issues.update(vyos_management.issues(mgmt, device))
+    if ipsec := device.get("vyos-ipsec"):
+        issues.update(vyos_ipsec.issues(ipsec, device))
     if firewall := device.get("vyos-firewall-base"):
         issues.update(vyos_firewall_base.issues(firewall))
     if services := device.get("sonic-management"):
@@ -165,6 +192,8 @@ def _check(profile, text, implicit_vrfs):
             issues.add("voq-asic-topology-review-required")
         if "thermal-poller" in chassis:
             issues.add("thermal-sensor-polling-review-required")
+    if ops := device.get("sonic-non-bgp-ops"):
+        issues.update(sonic_ops.issues(ops))
     if device.keys() & {"eos-ptp", "cisco-ptp"}:
         issues.add("clock-hardware-profile-and-lock-review-required")
     if "telemetry" in device:

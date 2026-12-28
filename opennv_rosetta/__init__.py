@@ -7,7 +7,7 @@ from .model import PLATFORMS, ROOT, ConfigError, merge, validate
 from .native import inspect
 from .parsers import parse
 from .render import translate
-from .session import parse_xr_session
+from .session import parse_xr_session, render_xr_session
 
 __all__ = [
     "PLATFORMS",
@@ -21,6 +21,7 @@ __all__ = [
     "parse_cli_addon",
     "render_cli_addon",
     "parse_xr_session",
+    "render_xr_session",
     "translate",
     "validate",
 ]

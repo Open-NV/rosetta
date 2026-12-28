@@ -178,6 +178,8 @@ def native_profiles(node):
         for name, value in node.items():
             if name == "profile":
                 yield value
+            elif name == "iosxr-graceful-restart" and value is True:
+                yield "iosxr"
             else:
                 yield from native_profiles(value)
     elif isinstance(node, list):

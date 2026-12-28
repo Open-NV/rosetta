@@ -762,8 +762,10 @@ class Projection:
                 os, interface_name, line, cfg
             ):
                 return True
-            if xr and (bundle := xr_bundle.parse_minimum_active(interface_name, line)):
-                assign(cfg, "iosxr-bundle", bundle)
+            if xr and (bundle_setting := xr_bundle.parse_parent_setting(interface_name, line)):
+                bundle = cfg.setdefault("iosxr-bundle", {"profile": "iosxr"})
+                for setting, value in bundle_setting.items():
+                    assign(bundle, setting, value)
                 return True
             if irb.consume(os, interface_name, line, cfg):
                 return True
@@ -966,6 +968,9 @@ class Projection:
                 if af := family_header(os, s.parents[1]):
                     return self.bgp_af(af, line)
             if len(s.parents) == 1:
+                if os == "iosxr" and line == "bgp graceful-restart":
+                    assign(self.bgp, "iosxr-graceful-restart", True)
+                    return True
                 if os == "ios" and line == "address-family ipv4 mdt":
                     self.open_family = s.parents
                     assign(self.bgp, "ios-ipv4-mdt", True)
@@ -1452,6 +1457,10 @@ def parse(platform, text):
     )
     process = {"sonic": project.sonic, "vyos": project.vyos}.get(platform, project.cli)
     statements = snapshot.statements
+    if platform in {"ios", "iosxe"}:
+        from .ethernet_ranges import expand as expand_ranges
+
+        statements = expand_ranges(statements)
     # Reserve a complete EOS CPU session for the original chassis model, even
     # when the source precedes the destination or another session interleaves.
     cpu_sessions = (
@@ -1470,6 +1479,7 @@ def parse(platform, text):
         extensions["private-vlan"].prepare(statements)
     if platform == "sonic":
         extensions["sonic-mac"].prepare(statements)
+        extensions["sonic-bgp"].prepare(statements)
         extensions["sonic-redistribution"].prepare(statements)
     if platform == "sonic" and any(s.parents[0] == "ACL_TABLE_TYPE" for s in statements):
         # JSON object ordering cannot determine whether a custom type resolves.

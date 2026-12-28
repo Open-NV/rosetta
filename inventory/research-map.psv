@@ -1838,3 +1838,66 @@ sonic-vlan-ra-max-interval-o-flag|Neighbor discovery
 sonic-vlan-ra-interval-only|Neighbor discovery
 sonic-vlan-ra-explicit-o-flag-only|Neighbor discovery
 sonic-vlan-ra-inside-vrf|Neighbor discovery
+sonic-bgp-group-member|Templates
+sonic-bgp-group-families|Address families
+sonic-bgp-listen-extranet|Templates
+sonic-bgp-peer-v6-source|Neighbors
+sonic-bgp-peer-shutdown|Neighbors
+sonic-bgp-peer-bfd|BFD
+sonic-bgp-group-multihop|Templates
+sonic-bgp-dual-vrf-peer|VRF and route leaking
+sonic-bgp-vrf-import-map|VRF and route leaking
+sonic-bgp-family-distance|Path selection
+sonic-bgp-family-multipath|Path selection
+sonic-bgp-family-apply-map|Policy attachment
+sonic-bgp-family-prefix-in|Policy attachment
+sonic-bgp-family-default-map|Origination
+sonic-bgp-family-reflect-self|Route reflection
+sonic-bgp-family-explicit-limit|Prefix limits
+sonic-bgp-network-policy|Origination
+sonic-bgp-aggregate-v6|Origination
+vyos-ipsec-group-only-ikev2|IPsec and IKE
+ios-ikev2-proposal-nonsecret|IPsec and IKE
+iosxe-ikev2-policy-independent|IPsec and IKE
+iosxe-sdwan-ikev2-ipsec-nonsecret|IPsec and IKE
+eos-ipsec-ike-sa-policy-reference|IPsec and IKE
+sonic-copp-group-sr-tcm-valid-cbs-cir|Control-plane policing
+sonic-copp-group-storm-default-omissions|Control-plane policing
+sonic-crm-route-percentage-thresholds|Counters and thresholds
+sonic-crm-route-used-counts|Counters and thresholds
+sonic-warm-restart-bgp-min-timer-eoiu-off|Failure and upgrade behavior
+sonic-warm-restart-bgp-max-timer-eoiu-omitted|Failure and upgrade behavior
+sonic-ztp-active-dual-stack-inband|Zero-touch provisioning
+sonic-ztp-ipv6-explicit-off|Zero-touch provisioning
+sonic-srv6-locator-128-bit-length-budget|SRv6
+sonic-srv6-locator-default-lengths-omitted|SRv6
+sonic-bgp-family-apply-map-sets|Policy attachment
+sonic-bgp-family-default-map-sets|Origination
+sonic-bgp-network-policy-sets|Origination
+sonic-bgp-vrf-import-map-sets|VRF and route leaking
+sonic-bgp-aggregate-v6-sets|Origination
+sonic-prefix-set-ipv4-neighbor-in|Prefix sets
+sonic-prefix-set-ipv4-neighbor-out-range|Prefix sets
+sonic-prefix-set-ipv6-neighbor-in-out|Prefix sets
+ios-range-access-ports|Access VLAN
+ios-range-lacp-passive|LACP
+iosxe-range-ten-gig-active|LACP
+iosxe-range-stack-uplinks|Port aggregation
+iosxe-range-trunk-native|Trunk VLANs
+ios-dhcp-snooping-trusted-trunk|DHCP snooping
+ios-dai-ip-source-guard-access|ARP inspection and IP source guard
+iosxe-dhcp-snooping-trusted-trunk|DHCP snooping
+iosxe-dai-ip-source-guard-access|ARP inspection and IP source guard
+nxos-dhcp-snooping-trusted-trunk|DHCP snooping
+nxos-dai-ipsg-access|ARP inspection and IP source guard
+iosxr-xrlag-min-active-two-lacp-members|LACP
+iosxr-xrlag-static-member-mode-on|LACP
+iosxr-xrlag-hot-standby-single-active|LACP
+iosxr-xrlag-maximum-active-two|LACP
+iosxr-xrlag-twentyfivegig-member|LACP
+iosxr-xrlag-lacp-non-revertive|LACP
+iosxr-bgp-af-policy-in-out-and-prefix-limit|Policy attachment
+iosxr-bgp-af-ipv4-max-prefix-warning|Prefix limits
+iosxr-bgp-af-ipv6-max-prefix-restart|Prefix limits
+iosxr-bgp-process-graceful-restart|Timers and restart
+iosxr-bgp-af-ipv6-outbound-policy|Policy attachment

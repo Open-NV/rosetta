@@ -155,7 +155,11 @@ DHCP_SERVER = json.loads((ROOT / "lab/sonic/campaign-dhcp-6.json").read_text())
 CHASSIS = json.loads((ROOT / "lab/sonic/campaign-chassis-9.json").read_text())
 MANAGEMENT = json.loads((ROOT / "lab/sonic/campaign-management-9.json").read_text())
 ECMP_RA = json.loads((ROOT / "lab/sonic/campaign-ecmp-ra-9.json").read_text())
+ROUTING = json.loads((ROOT / "lab/sonic/campaign-routing-18.json").read_text())
+POLICY_CONTROLS = json.loads((ROOT / "lab/sonic/campaign-policy-controls-18.json").read_text())
 CAMPAIGNS = [
+    (ROUTING, 18, 0),
+    (POLICY_CONTROLS, 18, 0),
     (ECMP_RA, 9, 0),
     (MANAGEMENT, 9, 0),
     (CHASSIS, 9, 0),
@@ -283,8 +287,8 @@ def test_all_database_campaigns_are_accounted_for_without_double_counting():
         for manifest in CAPTURES.rglob("manifest.json")
         for case in json.loads(manifest.read_text())["cases"]
     ]
-    assert len(results) == len({row["case_id"] for row in results}) == 280
-    assert sum(row["status"] == "passed" for row in results) == 276
+    assert len(results) == len({row["case_id"] for row in results}) == 316
+    assert sum(row["status"] == "passed" for row in results) == 312
     assert {row["case_id"] for row in results if row["status"] == "failed"} == set(OBSERVED_TYPES)
 
 
@@ -317,3 +321,47 @@ def test_string_input_variants_reproduce_the_actual_observed_types(case_id):
     assert old["status"] == "failed" and retry["status"] == "passed"
     assert _READBACK._strict_equal(old["sanitized_readback_config"], retry["expected_config"])
     assert _READBACK._strict_equal(retry["expected_config"], retry["sanitized_readback_config"])
+
+
+@pytest.mark.parametrize("key", POLICY_CONTROLS["source_fixture_ids"])
+def test_operational_controls_and_complete_policy_dependencies(key):
+    from opennv_rosetta import check_device, parse, translate
+    from opennv_rosetta.sonic_paths import validate
+
+    folder = CAPTURES / "campaigns" / POLICY_CONTROLS["campaign_id"]
+    case = json.loads((folder / (key + ".json")).read_text())
+    data = case["expected_config"]
+    native = json.dumps(data)
+    paths = validate(native)
+    assert paths.unverified_fields == paths.unverified_tables == 0
+    observed = case["sanitized_readback_config"]
+    assert _READBACK._strict_equal(data, observed)
+    report = check_device("sonic", native, readback=json.dumps(observed))
+    assert report.candidate.round_trip and report.readback.round_trip
+    assert not report.candidate.unresolved
+    assert not report.passed_offline_checks
+    model = parse("sonic", native)
+    assert parse("sonic", json.dumps(observed)) == model
+    assert _READBACK._strict_equal(json.loads(translate("sonic", model)), observed)
+
+
+@pytest.mark.parametrize(
+    "key", ROUTING["source_fixture_ids"] + POLICY_CONTROLS["source_fixture_ids"]
+)
+def test_scoped_fields_never_silently_accept_containers_or_scalar_type_drift(key):
+    from opennv_rosetta import ConfigError, parse
+
+    native = _fixture_payloads()[key]
+    for entries in native.values():
+        for fields in entries.values():
+            for name, value in list(fields.items()):
+                variants = [None, [], {}]
+                if isinstance(value, str) and value.isdecimal():
+                    variants.append(int(value))
+                elif value in ("true", "false"):
+                    variants.append(value == "true")
+                for invalid in variants:
+                    fields[name] = invalid
+                    with pytest.raises(ConfigError):
+                        parse("sonic", json.dumps(native))
+                fields[name] = value

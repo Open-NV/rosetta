@@ -1,0 +1,43 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "7f43ff6b0cd81fea0cb1f64c3c115e8b357a8a8419fd44a248f99f392c75debb",
+    "lab/c8000v/run.sh": "85d74cb5533c243db66403541ca16f203e72a8e2ab398f48e3489ec424762faa",
+    "lab/c8000v/run-container.sh": "fdc85c484467fdd0438e7b27ea75d982e3a6966d3747111c90ff3cf46d37b05e",
+    "lab/c8000v/run-c8000v.exp": "ac6f968bdff286d387e3e691fa0b28a82bea1be14492e2aed7bf192aeac195ac",
+    "lab/c8000v/run-c8000v-full-readback.exp": "888cad6570635f1a6e673f390fb298da81f7f6b2bb55e538a65307613ee3b54a",
+    "lab/c8000v/run-c8000v-ipsec.exp": "3c3830e98aade7206b0bb13b56bb9339a73cbe975b7bd8f9f2e0d7bbe4312d56",
+    "lab/c8000v/ipsec.cfg": "637e48327fd5998405d43d40d805cd2fcf3aa12ac936b25e6b64a1bf49240b32",
+    "lab/c8000v/replay_ipsec.py": "2842f4ef4b4de73e291371e002ad71ab791f5ba9ba8d219f7cd28fddd6652c06"
+  },
+  "started_utc": "2026-12-28T08:47:55Z",
+  "finished_utc": "2026-12-28T09:09:59Z",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "status": "rejected",
+  "evidence": "command-rejection",
+  "planned_inputs": [
+    "lab/c8000v/ipsec.cfg"
+  ],
+  "candidate_id": "iosxe-ikev2-policy-independent",
+  "confirmed_setup": [
+    "configure terminal",
+    "hostname ROSETTA-C8000V"
+  ],
+  "rejected_command_index": 1,
+  "rejected_command": "crypto ikev2 proposal LAB-IKE-VERIFY",
+  "category": "invalid-input",
+  "readback_verified": false,
+  "subsequent_commands_attempted": false,
+  "license_state_verified": false,
+  "limitations": "First proposal command rejected on the isolated boot. No evidence for later proposal fields, policy, negotiation or forwarding. The cause and applicability to other feature packages remain unknown."
+}
