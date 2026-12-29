@@ -369,6 +369,22 @@ class Projection:
             if m:
                 family["redistribute-omp-route-map"] = m[1]
             return True
+        if m := re.fullmatch(
+            r"redistribute (connected|static)(?: route-map ([A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}))?",
+            line,
+        ):
+            if profile != "iosxe_sdwan" or name != "ipv4-unicast":
+                raise ConfigError(
+                    "Connected/static BGP redistribution is restricted to cEdge IPv4 service VRFs"
+                )
+            source, route_map = m.groups()
+            field = "redistribute-" + source
+            if family.get(field):
+                raise ConfigError("Duplicate BGP redistribution source")
+            family[field] = True
+            if route_map:
+                family[field + "-route-map"] = route_map
+            return True
         return False
 
     def interface(self, name):
@@ -378,7 +394,7 @@ class Projection:
         key = number(vid)
         return self.vlans.setdefault(key, {"vlan-id": key})
 
-    def vrf_route(self, vrf, prefix, hop, family, profile=None):
+    def vrf_route(self, vrf, prefix, hop, family, profile=None, distance=None, tracker=None):
         row = {
             "vrf": vrf,
             "prefix": ip(prefix, "network", family),
@@ -386,6 +402,10 @@ class Projection:
         }
         if profile:
             row["profile"] = profile
+        if distance is not None:
+            row["distance"] = number(distance)
+        if tracker is not None:
+            row["tracker"] = tracker
         self.scoped_routes.append(row)
 
     def ntp(self, server, **options):
@@ -800,6 +820,19 @@ class Projection:
                     management.ROUTING_FLAGS[m[2]],
                     not m[1],
                 )
+            elif os == "iosxe_sdwan" and (
+                m := re.fullmatch(
+                    r"ip route vrf (\S+) (\d+\.\d+\.\d+\.\d+) "
+                    r"(\d+\.\d+\.\d+\.\d+) (\d+\.\d+\.\d+\.\d+) "
+                    r"([1-9][0-9]{0,2}) track name (\S+)",
+                    line,
+                )
+            ):
+                from .sdwan import is_service_vpn
+
+                if not is_service_vpn(m[1]):
+                    raise ConfigError("Tracked static route requires a managed service VPN")
+                self.vrf_route(m[1], f"{m[2]}/{m[3]}", m[4], 4, "iosxe_sdwan", m[5], m[6])
             elif legacy and (
                 m := re.fullmatch(r"ip route vrf (\S+) (\S+) (\d+\.\d+\.\d+\.\d+) (\S+)", line)
             ):

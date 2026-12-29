@@ -7,6 +7,7 @@ import re
 from copy import deepcopy
 from dataclasses import dataclass, field
 from functools import lru_cache
+from itertools import groupby
 from pathlib import Path
 
 from yangson.datamodel import DataModel
@@ -23,9 +24,16 @@ DIRECTIONS = {
     CONTROL: {"in", "out"},
     DATA: {"from-service", "from-tunnel", "all"},
 }
-LISTS = {"vpn-list": "vpn", "site-list": "site-id", "prefix-list": "ip-prefix"}
+LISTS = {
+    "vpn-list": "vpn",
+    "site-list": "site-id",
+    "prefix-list": "ip-prefix",
+    "data-prefix-list": "ip-prefix",
+}
 SLA = ("latency", "jitter", "loss")
-IP_MATCH = {"source-ip", "destination-ip", "protocol"}
+PORTS = {"source-port", "destination-port"}
+DATA_LISTS = {"source-data-prefix-list", "destination-data-prefix-list"}
+IP_MATCH = {"source-ip", "destination-ip", "protocol", "plp", "dscp"} | PORTS | DATA_LISTS
 TAGS = {"source-tag-instance", "destination-tag-instance"}
 
 
@@ -92,36 +100,72 @@ def _sla(entry):
     return row
 
 
+def _interval(value):
+    parts = value.split("-")
+    _require(len(parts) in {1, 2})
+    interval = {"first": _number(parts[0])}
+    if len(parts) == 2:
+        interval["last"] = _number(parts[1])
+    return interval
+
+
+def _conditions(children):
+    conditions = {}
+    for item in children:
+        key, *values = item.words
+        _require(not item.children and values)
+        if key in PORTS:
+            value = [_interval(v) for v in values]
+        else:
+            _require(len(values) == 1)
+            value = values[0]
+            if key in {"protocol", "dscp"}:
+                value = _number(value)
+            elif key == "packet-length":
+                value = _interval(value)
+        _put(conditions, key, value)
+    return conditions
+
+
+def _action(kind, action):
+    label, *tail = action.words
+    _require(label == "action")
+    effect = {}
+    if kind == APP:
+        _require(not (tail and action.children))
+        children = [_Line(tail)] if tail else action.children
+    else:
+        _require(len(tail) == 1)
+        effect["disposition"] = tail[0]
+        children = action.children
+    for item in children:
+        _require(not item.children)
+        args = item.words
+        if kind == APP and args[0] == "sla-class" and len(args) in {2, 3}:
+            _put(effect, "sla-class", args[1])
+            if len(args) == 3:
+                _require(args[2] == "strict")
+                effect["strict"] = True
+        elif args in (["sig"], ["log"]):
+            _put(effect, args[0], True)
+        elif len(args) == 2 and args[0] == "count":
+            _put(effect, "count", args[1])
+        elif len(args) == 3 and args[:2] == ["set", "preference"]:
+            _put(effect, "preference", _number(args[2]))
+        else:
+            raise ConfigError("Unsupported Controller policy action")
+    return effect
+
+
 def _sequence(kind, entry):
     _require(len(entry.words) == 2 and entry.words[0] == "sequence" and len(entry.children) == 2)
     match, action = entry.children
     _require(match.words == (["match", "route"] if kind == CONTROL else ["match"]))
-    conditions = {}
-    for key, value in _leaf_pairs(match.children):
-        _put(conditions, key, _number(value) if key == "protocol" else value)
-    words = action.words
-    _require(words[0] == "action")
-    if kind == APP:
-        _require(len(words) in {3, 4} and words[1] == "sla-class" and not action.children)
-        effect = {"sla-class": words[2]}
-        if len(words) == 4:
-            _require(words[3] == "strict")
-            effect["strict"] = True
-    else:
-        _require(len(words) == 2)
-        effect = {"disposition": words[1]}
-        for item in action.children:
-            _require(not item.children)
-            args = item.words
-            if args == ["sig"]:
-                _put(effect, "sig", True)
-            elif len(args) == 2 and args[0] == "count":
-                _put(effect, "count", args[1])
-            elif len(args) == 3 and args[:2] == ["set", "preference"]:
-                _put(effect, "preference", _number(args[2]))
-            else:
-                raise ConfigError("Unsupported Controller policy action")
-    return {"id": _number(entry.words[1]), "match": conditions, "action": effect}
+    return {
+        "id": _number(entry.words[1]),
+        "match": _conditions(match.children),
+        "action": _action(kind, action),
+    }
 
 
 def _policy(entry):
@@ -132,14 +176,65 @@ def _policy(entry):
         _require(len(body) == 1 and len(body[0].words) == 2 and body[0].words[0] == "vpn-list")
         row["vpn-list"] = body[0].words[1]
         body = body[0].children
-    for item in body:
-        _require("default-action" not in row)
-        if item.words[0] == "default-action":
-            _require(len(item.words) == 2 and not item.children)
-            row["default-action"] = item.words[1]
-        else:
+    for index, item in enumerate(body):
+        if item.words[0] != "default-action":
             row["sequence"].append(_sequence(kind, item))
+            continue
+        _require(not item.children)
+        if kind == APP:
+            _require(
+                index in {0, len(body) - 1}
+                and len(item.words) == 3
+                and item.words[1] == "sla-class"
+            )
+            _put(row, "default-sla-class", item.words[2])
+        else:
+            _require(index == len(body) - 1 and len(item.words) == 2)
+            row["default-action"] = item.words[1]
     return row
+
+
+def _definitions(data, entries):
+    declared = set()
+    for item in entries:
+        args = item.words
+        _require(len(args) in {2, 4} and args[0] in LISTS)
+        kind, name = args[:2]
+        _require((kind, name) not in declared)
+        declared.add((kind, name))
+        if len(args) == 4:
+            _require(not item.children)
+            members = [_Line(args[2:])]
+        else:
+            _require(item.children)
+            members = item.children
+        for key, value in _leaf_pairs(members):
+            _require(key == LISTS[kind])
+            data.setdefault(kind, []).append(
+                {"name": name, key: value if key == "ip-prefix" else _number(value)}
+            )
+
+
+def _attachments(entries):
+    for entry in entries:
+        args = entry.words
+        _require(len(args) >= 2 and args[0] == "site-list")
+        if len(args) == 2:
+            _require(entry.children)
+            commands = entry.children
+        else:
+            _require(not entry.children)
+            commands = [_Line(args[2:])]
+        for child in commands:
+            words = child.words
+            _require(not child.children and len(words) in {2, 3} and words[0] in DIRECTIONS)
+            _require((len(words) == 2) == (words[0] == APP))
+            yield {
+                "site-list": args[1],
+                "kind": words[0],
+                "name": words[1],
+                "direction": "implicit" if len(words) == 2 else words[2],
+            }
 
 
 def parse(text: str) -> dict:
@@ -152,40 +247,14 @@ def parse(text: str) -> dict:
         if words == ["lists"]:
             _require(not lists_seen and entry.children)
             lists_seen = True
-            for item in entry.children:
-                args = item.words
-                _require(len(args) == 4 and not item.children and LISTS.get(args[0]) == args[2])
-                kind, name, field_name, value = args
-                data.setdefault(kind, []).append(
-                    {
-                        "name": name,
-                        field_name: value if field_name == "ip-prefix" else _number(value),
-                    }
-                )
+            _definitions(data, entry.children)
         elif words[0] == "sla-class" and len(words) >= 2:
             data.setdefault("sla-class", []).append(_sla(entry))
         else:
             _require(len(words) == 2 and words[0] in DIRECTIONS)
             data.setdefault("policy", []).append(_policy(entry))
     if len(sections) == 2:
-        for entry in sections[1].children:
-            args = entry.words
-            _require(args[0] == "site-list")
-            if len(args) == 2:
-                _require(len(entry.children) == 1 and not entry.children[0].children)
-                args = args + entry.children[0].words
-            else:
-                _require(not entry.children)
-            _require(len(args) in {4, 5} and args[2] in DIRECTIONS)
-            _require((len(args) == 4) == (args[2] == APP))
-            data.setdefault("apply-policy", []).append(
-                {
-                    "site-list": args[1],
-                    "kind": args[2],
-                    "name": args[3],
-                    "direction": "implicit" if len(args) == 4 else args[4],
-                }
-            )
+        data["apply-policy"] = list(_attachments(sections[1].children))
     return validate({ROOT: data})
 
 
@@ -201,16 +270,21 @@ def _validate_rule(kind, seq):
     _require(match and effect)
     for key in match.keys() & {"source-ip", "destination-ip"}:
         _require(ip(match[key], "network", 4) == match[key])
+    for key in match.keys() & PORTS:
+        ports = match[key]
+        _require(ports and (len(ports) == 1 or all("last" not in port for port in ports)))
+    if "tcp" in match:
+        _require(match.get("protocol", 6) == 6)
     if kind == APP:
         _require(match.keys() <= IP_MATCH)
-        _require("sla-class" in effect and effect.keys() <= {"sla-class", "strict"})
-        _require(effect.get("strict", True) is True)
+        _require("sla-class" in effect and effect.keys() <= {"sla-class", "strict", "log", "count"})
+        _require(effect.get("strict", True) is True and effect.get("log", True) is True)
     elif kind == CONTROL:
         _require(set(match) == {"prefix-list"})
         _require(effect.keys() <= {"disposition", "preference"})
         _require(effect.get("disposition") == "accept" or effect == {"disposition": "reject"})
     else:
-        _require(match.keys() <= IP_MATCH | TAGS)
+        _require(match.keys() <= IP_MATCH | TAGS | {"packet-length", "tcp"})
         _require(effect.keys() <= {"disposition", "sig", "count"})
         _require(effect.get("disposition") == "accept" or effect == {"disposition": "drop"})
         _require(effect.get("sig", True) is True)
@@ -240,36 +314,62 @@ def validate(candidate: dict) -> dict:
         raise ConfigError("Invalid SD-WAN Controller YANG data") from None
     data = raw[ROOT]
     _require(data.get("policy") and all(data.values()))
-    for group in data.get("prefix-list", []):
-        _require(ip(group["ip-prefix"], "network", 4) == group["ip-prefix"])
+    for kind in LISTS:
+        names = set()
+        for name, group in _groups(data.get(kind, [])):
+            _require(name not in names)
+            names.add(name)
+            if LISTS[kind] == "ip-prefix":
+                for item in group:
+                    _require(ip(item["ip-prefix"], "network", 4) == item["ip-prefix"])
     for sla in data.get("sla-class", []):
         _require(len(sla) > 1 and sla["name"].lower() != "default")
     for policy in data["policy"]:
         kind = policy["kind"]
         _require(("vpn-list" in policy) == (kind != CONTROL))
         if "default-action" in policy:
-            _require(kind == CONTROL and policy["default-action"] in {"accept", "reject"})
+            allowed = {CONTROL: {"accept", "reject"}, DATA: {"accept", "drop"}}
+            _require(policy["default-action"] in allowed.get(kind, set()))
+        if "default-sla-class" in policy:
+            _require(kind == APP)
         last = 0
         for seq in policy.get("sequence", []):
             _require(seq["id"] > last)
             _validate_rule(kind, seq)
             last = seq["id"]
         _require(last)
-    sites = {item["name"]: item["site-id"] for item in data.get("site-list", [])}
+    sites = {}
+    for item in data.get("site-list", []):
+        sites.setdefault(item["name"], set()).add(item["site-id"])
     seen = set()
     for link in data.get("apply-policy", []):
         kind = link["kind"]
         direction = link["direction"]
         _require(direction in DIRECTIONS[kind])
         directions = {"from-service", "from-tunnel"} if direction == "all" else {direction}
-        for scope in directions:
-            # Two differently named singleton lists can select the same
-            # site. Check their actual scope before accepting attachments.
-            site = sites.get(link["site-list"], link["site-list"])
-            identifier = (site, kind, scope)
-            _require(identifier not in seen)
-            seen.add(identifier)
+        for site in sites.get(link["site-list"], {link["site-list"]}):
+            for scope in directions:
+                identifier = (site, kind, scope)
+                _require(identifier not in seen)
+                seen.add(identifier)
     return raw
+
+
+def _groups(rows):
+    return groupby(rows, key=lambda row: row["name"])
+
+
+def _format_interval(item):
+    suffix = "-" + str(item["last"]) if "last" in item else ""
+    return str(item["first"]) + suffix
+
+
+def _match_text(key, value):
+    if key in PORTS:
+        return " ".join(_format_interval(port) for port in value)
+    if key == "packet-length":
+        return _format_interval(value)
+    return str(value)
 
 
 def render(candidate: dict) -> str:
@@ -279,8 +379,11 @@ def render(candidate: dict) -> str:
     if any(key in data for key in LISTS):
         lines.append(" lists")
         for key, attr in LISTS.items():
-            for item in data.get(key, []):
-                lines.append(f"  {key} {item['name']} {attr} {item[attr]}")
+            for name, members in _groups(data.get(key, [])):
+                lines.append(f"  {key} {name}")
+                for item in members:
+                    lines.append(f"   {attr} {item[attr]}")
+                lines.append("  !")
         lines.append(" !")
     for item in data.get("sla-class", []):
         lines.append(" sla-class " + item["name"])
@@ -295,20 +398,28 @@ def render(candidate: dict) -> str:
         if "vpn-list" in row:
             lines.append(tab + "vpn-list " + row["vpn-list"])
             tab += " "
+        if "default-sla-class" in row:
+            lines.append(tab + "default-action sla-class " + row["default-sla-class"])
         for seq in row["sequence"]:
             lines.append(tab + "sequence " + str(seq["id"]))
             lines.append(tab + (" match route" if kind == CONTROL else " match"))
             for field_name, value in sorted(seq["match"].items()):
-                lines.append(f"{tab}  {field_name} {value}")
+                lines.append(f"{tab}  {field_name} {_match_text(field_name, value)}")
             lines.append(tab + " !")
             effect = seq["action"]
             if kind == APP:
-                lines.append(
-                    tab
-                    + " action sla-class "
-                    + effect["sla-class"]
-                    + (" strict" if effect.get("strict") else "")
+                sla = (
+                    "sla-class " + effect["sla-class"] + (" strict" if effect.get("strict") else "")
                 )
+                if effect.keys() & {"count", "log"}:
+                    lines.append(tab + " action")
+                    if "count" in effect:
+                        lines.append(tab + "  count " + effect["count"])
+                    if "log" in effect:
+                        lines.append(tab + "  log")
+                    lines.append(tab + "  " + sla)
+                else:
+                    lines.append(tab + " action " + sla)
             else:
                 lines.append(tab + " action " + effect["disposition"])
                 if "preference" in effect:
@@ -324,9 +435,12 @@ def render(candidate: dict) -> str:
     lines.append("!")
     if "apply-policy" in data:
         lines.append("apply-policy")
-        for link in data["apply-policy"]:
-            suffix = "" if link["direction"] == "implicit" else " " + link["direction"]
-            lines.append(f" site-list {link['site-list']} {link['kind']} {link['name']}{suffix}")
+        for site, links in groupby(data["apply-policy"], key=lambda link: link["site-list"]):
+            lines.append(" site-list " + site)
+            for link in links:
+                suffix = "" if link["direction"] == "implicit" else " " + link["direction"]
+                lines.append(f"  {link['kind']} {link['name']}{suffix}")
+            lines.append(" !")
         lines.append("!")
     return "\n".join(lines) + "\n"
 
@@ -353,12 +467,21 @@ def audit(text: str) -> dict:
     for p in data["policy"]:
         if "vpn-list" in p and p["vpn-list"] not in definitions["vpn-list"]:
             missing.add("vpn-list")
+        if "default-sla-class" in p and p["default-sla-class"] not in definitions["sla-class"]:
+            missing.add("sla-class")
+        if p.get("default-action") == "drop":
+            reviews.add("default-drop-unmatched-traffic")
         if p["kind"] == CONTROL:
             reviews.add("omp-advertisement-and-filtering")
         for seq in p["sequence"]:
             match, action = seq["match"], seq["action"]
             if "prefix-list" in match and match["prefix-list"] not in definitions["prefix-list"]:
                 missing.add("prefix-list")
+            if any(
+                match[key] not in definitions["data-prefix-list"]
+                for key in match.keys() & DATA_LISTS
+            ):
+                missing.add("data-prefix-list")
             if match.keys() & TAGS:
                 missing.add("external-tag-instance")
             if "sla-class" in action:

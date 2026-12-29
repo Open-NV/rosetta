@@ -1,7 +1,7 @@
 # DHCPv6 relay and server pools
 
 The model preserves selected relay configuration on all eight profiles, plus
-documented server pool forms on classic IOS, autonomous IOS XE, and EOS. The [cEOSarm trial](../lab/eos/campaign-dhcpv6.md) checks DNS option readback.
+documented server pool forms on classic IOS, autonomous IOS XE, managed IOS XE Catalyst SD-WAN, and EOS. The [cEOSarm trial](../lab/eos/campaign-dhcpv6.md) checks DNS option readback.
 Client behavior, RA signaling, lease delivery and address allocation require separate tests.
 
 ## Server pools
@@ -64,3 +64,14 @@ Validation rejects IPv4 addresses, duplicate destinations, unknown fields, unsup
 - [Pinned SONiC DHCPv6 relay YANG](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcpv6-relay.yang)
 
 - [Cisco IOS IPv6 Command Reference, address prefix](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book.pdf#page=39) documents multiple per-pool prefixes and each lifetime form.
+
+## Managed IOS XE Catalyst SD-WAN DHCPv6 server
+
+Starting with IOS XE Catalyst SD-WAN 17.7.1a (Manager 20.7.1), DHCPv6 server pools can be configured through CLI. The typed managed form records the pool, its `ipv6 dhcp server <pool>` interface bindings, and the interface service VPN. It requires each bound interface to have an IPv6 address and a valid service VPN; every interface bound to one pool must use the same VPN. Pool names are unique in the model, meeting Cisco's restriction that a unique DHCPv6 pool name be provided for each VRF.
+
+The stateless information-option form supports DNS and domain-name settings with SLAAC/RA behavior kept in the interface's existing model. The stateful form supports `address prefix <prefix>` with finite valid and preferred lifetimes, plus DNS/domain options. Cisco documents the mode distinction with `ipv6 nd other-config-flag` for SLAAC plus DHCPv6 options and `ipv6 nd managed-config-flag` for DHCPv6 address assignment. Those RA commands remain separate from the DHCPv6 pool.
+
+There is no qualified DHCPv6 pool-mode `vrf` command in the SD-WAN command reference. The `vrf` subcommand under `ip dhcp pool` is IPv4-only. For DHCPv6, VPN association is the binding interface's VRF; no `vrf` line is rendered under `ipv6 dhcp pool`. The model also does not treat `information refresh` show output as a configurable pool subcommand.
+
+- [Cisco Catalyst SD-WAN DHCP for IPv6 guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/network/network-configuration-guide.pdf#page=115) (feature history, restrictions, stateless and stateful CLI examples)
+- [Cisco IOS XE Catalyst SD-WAN qualified IP command reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) (`ipv6 dhcp pool`, `address prefix`, and `ipv6 dhcp server`, introduced in 17.7.1a)

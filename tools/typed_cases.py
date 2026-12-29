@@ -8,13 +8,19 @@ from pathlib import Path
 if __package__:
     from .eos_forwarding_vectors import vectors as forwarding_vectors
     from .isis_vectors import vectors as isis_vectors
+    from .managed_bgp_vectors import vectors as managed_bgp_vectors
+    from .managed_dhcp_vectors import vectors as managed_dhcp_vectors
     from .provisioning_vectors import vectors as provisioning_vectors
+    from .tracker_vectors import vectors as tracker_vectors
     from .vyos_evpn_vectors import vectors as vyos_evpn_vectors
     from .vyos_qos_vectors import vectors as vyos_qos_vectors
 else:
     from eos_forwarding_vectors import vectors as forwarding_vectors
     from isis_vectors import vectors as isis_vectors
+    from managed_bgp_vectors import vectors as managed_bgp_vectors
+    from managed_dhcp_vectors import vectors as managed_dhcp_vectors
     from provisioning_vectors import vectors as provisioning_vectors
+    from tracker_vectors import vectors as tracker_vectors
     from vyos_evpn_vectors import vectors as vyos_evpn_vectors
     from vyos_qos_vectors import vectors as vyos_qos_vectors
 
@@ -4834,7 +4840,37 @@ def vectors(platform):
     yield from global_bgp_vectors(platform, case)
     yield from ethernet_access_vectors(platform, case)
     yield from vyos_qos_vectors(platform, case)
+    yield from managed_bgp_vectors(platform, case)
+    yield from managed_dhcp_vectors(platform, case)
+    yield from tracker_vectors(platform, case)
     yield from vyos_evpn_vectors(platform, case)
+
+    if platform == "eos":
+        for suffix, commands, values in (
+            ("both", ["4096 informational"], {"messages": 4096, "severity": "informational"}),
+            ("size", ["8192"], {"messages": 8192}),
+            ("level", ["warnings"], {"severity": "warnings"}),
+            ("split", ["2048", "alerts"], {"messages": 2048, "severity": "alerts"}),
+            ("split-reversed", ["critical", "16384"], {"severity": "critical", "messages": 16384}),
+            ("lower-limit", ["10 notifications"], {"messages": 10, "severity": "notifications"}),
+            (
+                "upper-limit",
+                ["214748364 debugging"],
+                {"messages": 214748364, "severity": "debugging"},
+            ),
+        ):
+            yield case(
+                "eoslog-" + suffix,
+                "\n".join("logging buffered " + token for token in commands),
+                system={"config": {"eos-log-buffer": values}},
+            )
+        yield case(
+            "eoslog-collectors",
+            "logging host 192.0.2.200\nlogging host 192.0.2.201",
+            system={
+                "config": {"log-server": [{"address": "192.0.2.200"}, {"address": "192.0.2.201"}]}
+            },
+        )
     yield from forwarding_vectors(platform, case)
     yield from isis_vectors(platform, case)
     yield from provisioning_vectors(platform, case)

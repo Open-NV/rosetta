@@ -43,6 +43,15 @@ def _interface(value):
     return value
 
 
+def _managed_ethernet_interface(value):
+    if not isinstance(value, str) or not re.fullmatch(
+        r"(?:Ethernet|GigabitEthernet|TenGigabitEthernet|FiveGigabitEthernet|TwoGigabitEthernet|TwentyFiveGigE|FortyGigabitEthernet|HundredGigabitEthernet)[0-9]+(?:/[0-9]+){0,3}(?:\.[0-9]+)?",
+        value,
+    ):
+        raise ConfigError("Managed DHCPv6 server requires a supported Ethernet interface")
+    return value
+
+
 class Projection:
     def __init__(self, platform):
         self.platform = platform
@@ -53,6 +62,7 @@ class Projection:
         self.xr_active = False
         self.server_pools = {}
         self.server_bindings = {}
+        self.managed_interface_vrfs = {}
         self.local_pools = []
         self.global_dns = []
 
@@ -95,10 +105,21 @@ class Projection:
     def cli(self, statement):
         parents = statement.parents
         line = statement.command
+        if (
+            self.platform == "iosxe_sdwan"
+            and len(parents) == 1
+            and parents[0].startswith("interface ")
+        ):
+            if m := re.fullmatch(r"vrf forwarding (\S+)", line):
+                interface = _interface(parents[0][10:])
+                if interface in self.managed_interface_vrfs:
+                    raise ConfigError("Duplicate managed DHCPv6 interface VPN")
+                self.managed_interface_vrfs[interface] = m[1]
+                return False
         # IOS/IOS XE DHCPv6 server pools are entered in a distinct global
         # submode. Keep this projection intentionally narrow: DNS, domain,
         # optional stateful address prefix, and interface attachment only.
-        if self.platform in {"ios", "iosxe"}:
+        if self.platform in {"ios", "iosxe", "iosxe_sdwan"}:
             if (
                 self.platform == "iosxe"
                 and not parents
@@ -386,7 +407,16 @@ class Projection:
                 raise ConfigError("DHCPv6 interface binding references an unknown pool")
             if (self.platform, interface) in self.rows:
                 raise ConfigError("DHCPv6 relay and server cannot share a client interface")
-            by_name[name].setdefault("interfaces", []).append(interface)
+            pool = by_name[name]
+            pool.setdefault("interfaces", []).append(interface)
+            if self.platform == "iosxe_sdwan":
+                _managed_ethernet_interface(interface)
+                vrf = self.managed_interface_vrfs.get(interface)
+                if not is_service_vpn(vrf):
+                    raise ConfigError("Managed DHCPv6 server binding requires a service VPN")
+                if "service-vpn" in pool and pool["service-vpn"] != vrf:
+                    raise ConfigError("A managed DHCPv6 pool cannot span service VPNs")
+                pool["service-vpn"] = vrf
         if pools:
             model["server-pool"] = pools
         if self.local_pools:
@@ -470,7 +500,7 @@ def validate(model):
             if (
                 not isinstance(row, dict)
                 or not required <= row.keys()
-                or row["profile"] not in ("ios", "iosxe", "eos")
+                or row["profile"] not in ("ios", "iosxe", "iosxe_sdwan", "eos")
             ):
                 raise ConfigError("Invalid DHCPv6 server pool")
             profiles_in_use.add(row["profile"])
@@ -486,7 +516,14 @@ def validate(model):
                 if (
                     set(row)
                     - required
-                    - {"mode", "domain-name", "address-prefix", "interfaces", "prefix-delegation"}
+                    - {
+                        "mode",
+                        "domain-name",
+                        "address-prefix",
+                        "interfaces",
+                        "prefix-delegation",
+                        "service-vpn",
+                    }
                 ):
                     raise ConfigError("Unsupported DHCPv6 server-pool attribute")
                 if "domain-name" in row:
@@ -502,6 +539,19 @@ def validate(model):
                         )
                     ):
                         raise ConfigError("Invalid DHCPv6 domain name")
+                if row["profile"] == "iosxe_sdwan":
+                    if "prefix-delegation" in row:
+                        raise ConfigError(
+                            "Managed DHCPv6 prefix delegation is outside this projection"
+                        )
+                    if "service-vpn" not in row or not is_service_vpn(row["service-vpn"]):
+                        raise ConfigError("Managed DHCPv6 pool requires a service VPN association")
+                    if "interfaces" not in row:
+                        raise ConfigError("Managed DHCPv6 pool requires an interface binding")
+                    for interface in row["interfaces"]:
+                        _managed_ethernet_interface(interface)
+                elif "service-vpn" in row:
+                    raise ConfigError("Service VPN association is managed-profile-only")
                 if "prefix-delegation" in row:
                     pd = row["prefix-delegation"]
                     if (

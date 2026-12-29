@@ -8,10 +8,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 |---|---:|---:|---:|---:|---:|
 | ios | [223](../fixtures/typed/ios.json) | [314](../fixtures/research/ios.json) | 300 | 0 | 144 |
 | iosxe | [255](../fixtures/typed/iosxe.json) | [389](../fixtures/research/iosxe.json) | 363 | 0 | 158 |
-| iosxe_sdwan | [237](../fixtures/typed/iosxe_sdwan.json) | [217](../fixtures/research/iosxe_sdwan.json) | 204 | 0 | 93 |
+| iosxe_sdwan | [252](../fixtures/typed/iosxe_sdwan.json) | [217](../fixtures/research/iosxe_sdwan.json) | 205 | 0 | 93 |
 | nxos | [224](../fixtures/typed/nxos.json) | [337](../fixtures/research/nxos.json) | 306 | 0 | 143 |
 | iosxr | [173](../fixtures/typed/iosxr.json) | [434](../fixtures/research/iosxr.json) | 353 | 51 | 138 |
-| eos | [193](../fixtures/typed/eos.json) | [313](../fixtures/research/eos.json) | 290 | 0 | 151 |
+| eos | [201](../fixtures/typed/eos.json) | [313](../fixtures/research/eos.json) | 291 | 0 | 151 |
 | sonic | [123](../fixtures/typed/sonic.json) | [388](../fixtures/research/sonic.json) | 385 | 0 | 172 |
 | vyos | [176](../fixtures/typed/vyos.json) | [397](../fixtures/research/vyos.json) | 385 | 0 | 165 |
 
@@ -738,7 +738,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-service-vrf | sdwan-service-vrf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/border-gateway-protocol/configure-bgp.html) |
 | iosxe-sdwan-service-interface | sdwan-service-interface | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/border-gateway-protocol/configure-bgp.html) |
 | iosxe-sdwan-omp-config | sdwan-omp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html) |
-| iosxe-sdwan-service-bgp | sdwan-routing-bgp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/border-gateway-protocol/configure-bgp.html) |
+| iosxe-sdwan-service-bgp | sdwan-routing-bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/border-gateway-protocol/configure-bgp.html) |
 | iosxe-sdwan-service-prefix-policy | sdwan-routing-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/border-gateway-protocol/configure-bgp.html) |
 | iosxe-sdwan-omp-bgp-policy | sdwan-routing-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide.pdf#page=73) |
 | iosxe-sdwan-omp-route-advertisement | sdwan-omp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html) |
@@ -1761,7 +1761,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-spanning-tree | spanning-tree | Typed | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
 | eos-lldp | lldp | Typed | [Source](https://www.arista.com/en/um-eos/eos-routing-and-forwarding) |
 | eos-ntp | ntp | Typed | [Source](https://www.arista.com/en/um-eos/eos-routing-and-forwarding) |
-| eos-logging | syslog | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-routing-and-forwarding) |
+| eos-logging | syslog | Typed | [Source](https://www.arista.com/en/um-eos/eos-switch-administration-commands) |
 | eos-sflow | sflow | Typed | [Source](https://www.arista.com/en/um-eos/eos-routing-and-forwarding) |
 | eos-qos-trust-dscp | qos-dscp | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
 | eos-routed-subinterface | routed-subinterface | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
@@ -1782,7 +1782,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-acl-ipv6-destination-tcp | acl-ipv6 | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 | eos-system-domain-resolver | domain-and-resolver | Typed | [Source](https://www.arista.com/en/um-eos/eos-managing-the-switch-name) |
 | eos-system-clock-ntp | clock | Typed | [Source](https://www.arista.com/en/um-eos/eos-system-clock-and-time-protocols) |
-| eos-system-syslog | syslog | Typed | [Source](https://www.arista.com/en/um-eos/eos-system-event-logging) |
+| eos-system-syslog | syslog | Typed | [Source](https://www.arista.com/en/um-eos/eos-switch-administration-commands) |
 | eos-system-banner | banners | Typed | [Source](https://www.arista.com/en/um-eos/eos-managing-display-attributes) |
 | eos-system-lldp-interface | lldp | Typed | [Source](https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol) |
 | eos-system-snmp-metadata | snmp | Typed | [Source](https://www.arista.com/en/um-eos/eos-snmp) |

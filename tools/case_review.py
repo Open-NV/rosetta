@@ -12,6 +12,7 @@ from collections import Counter
 from opennv_rosetta import check_device, parse_xr_session, render_xr_session
 from opennv_rosetta.capture_plan import parse_capture_plan, render_capture_plan
 from opennv_rosetta.change_marker import parse_change_marker, render_change_marker
+from opennv_rosetta.controller import audit as audit_controller
 from opennv_rosetta.render import normalized
 from opennv_rosetta.template_audit import audit_template
 from opennv_rosetta.xr_admin import parse_xr_admin, render_xr_admin
@@ -27,6 +28,12 @@ GROUPS = {
     "candidate_only_research": ("research", "XR candidate"),
     "inspect_only_research": ("research", "Inspection only"),
     "hardware_or_controller_cases": ("hardware", "Hardware or controller"),
+}
+CENTRAL_POLICIES = {
+    "iosxe-sdwan-controller-aar-policy",
+    "iosxe-sdwan-controller-omp-preference",
+    "iosxe-sdwan-policy-tag-count",
+    "iosxe-sdwan-sig-action",
 }
 CAPTURE_PLANS = {
     ("ios", "ios-epc-buffer-and-point"),
@@ -71,6 +78,10 @@ def key(row):
 def check_special(platform, field, case):
     """Test separate artifacts without granting a device pass."""
     native = case["native"]
+    if platform == "iosxe_sdwan" and case["id"] in CENTRAL_POLICIES:
+        if not audit_controller(native)["round_trip"]:
+            raise ValueError("Controller policy changed")
+        return "Controller policy"
     if (
         field == "hardware_or_controller_cases"
         and platform == "iosxr"
@@ -205,7 +216,7 @@ def report(matrix, rows):
         "",
         "An offline pass requires a stable native → model → native → model round trip with no review flags or unresolved references. Each input is checked in isolation. A complete device may supply missing objects. The CSV records only issue and dependency types. Locate the original text by fixture path and ID, then compare its UTF-8 SHA-256 digest.",
         "",
-        "Separate artifacts have their own replay check. IOS XR transactions preserve an explicit commit boundary. IOS XR administration commands stay outside the router and transaction parsers. Cisco and Arista MACsec templates preserve approved placeholders and block deployment. EOS session openers, NX-OS checkpoint commands and Cisco packet capture setup are checked separately. Ordinary device input checks reject these artifacts by design. Other untyped inputs include partial examples, deliberate negative controls and unsupported syntax.",
+        "Separate artifacts have their own replay check. [Controller policies](../docs/controller-policy.md) use a separate YANG model. Audit site, list and external tag dependencies before activation. IOS XR transactions preserve an explicit commit boundary. IOS XR administration commands stay outside the router and transaction parsers. Cisco and Arista MACsec templates preserve approved placeholders and block deployment. EOS session openers, NX-OS checkpoint commands and Cisco packet capture setup are checked separately. Ordinary device input checks reject these artifacts by design. Other untyped inputs include partial examples, deliberate negative controls and unsupported syntax.",
         "",
         "Mixed round trips means some examples for a feature round-trip as ordinary device input and others do not. Missing examples include unresolved applicability. Neither column establishes device support. Use the feature matrix for lab planning and read each capture for the exact commands, image and limits. An image observation never transfers to all examples in a family.",
         "",

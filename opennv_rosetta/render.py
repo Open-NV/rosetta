@@ -968,6 +968,9 @@ def translate(platform, candidate):
     if scoped_routes and any(route.get("profile") == "nxos" for route in scoped_routes):
         if platform != "nxos":
             raise ConfigError("NX-OS management VRF routes require an NX-OS target")
+    if scoped_routes and any(route.get("profile") == "iosxe_sdwan" for route in scoped_routes):
+        if platform != "iosxe_sdwan":
+            raise ConfigError("Managed IOS XE SD-WAN tracked routes require their source profile")
     args = (
         device.get("system", {}).get("config", {}),
         device.get("interfaces", {}).get("interface", []),

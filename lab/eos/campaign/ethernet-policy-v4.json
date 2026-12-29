@@ -1,0 +1,159 @@
+{
+  "case_set_id": "eos-ethernet-policy-v4",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "ipv6 router ospf",
+    "ipv6 unicast-routing",
+    "logging buffered",
+    "logging level all",
+    "logging host 192.0.2.200"
+  ],
+  "cases": [
+    {
+      "id": "enable-ipv6",
+      "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3",
+      "assumption": "Global IPv6 routing on the default router only.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ipv6 unicast-routing",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "ipv6 unicast-routing"
+      ]
+    },
+    {
+      "id": "ospf-v3-stub-rendered",
+      "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3",
+      "assumption": "A stub area on the local OSPFv3 instance. No neighbor. Submit and check dotted area notation.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ipv6 router ospf 10",
+          "mode": "ospfv3"
+        },
+        {
+          "command": "router-id 192.0.2.10",
+          "mode": "ospfv3"
+        },
+        {
+          "command": "area 0.0.0.45 stub",
+          "mode": "ospfv3"
+        }
+      ],
+      "expected": [
+        "ipv6 router ospf 10",
+        "   router-id 192.0.2.10",
+        "   area 0.0.0.45 stub"
+      ]
+    },
+    {
+      "id": "ospf-v3-range-rendered",
+      "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3",
+      "assumption": "Separate IPv6 summary in area 10. No ABR or LSA assertion. Submit and check dotted area notation.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ipv6 router ospf 10",
+          "mode": "ospfv3"
+        },
+        {
+          "command": "router-id 192.0.2.10",
+          "mode": "ospfv3"
+        },
+        {
+          "command": "area 0.0.0.10 range 2001:db8:100::/48",
+          "mode": "ospfv3"
+        }
+      ],
+      "expected": [
+        "ipv6 router ospf 10",
+        "   router-id 192.0.2.10",
+        "   area 0.0.0.10 range 2001:db8:100::/48"
+      ]
+    },
+    {
+      "id": "logging-v4",
+      "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+      "assumption": "Synthetic collector address in a disconnected lab. No delivery test.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "logging host 192.0.2.200",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "logging host 192.0.2.200"
+      ]
+    },
+    {
+      "id": "standalone-size",
+      "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+      "assumption": "Size set in a fresh lab with no prior explicit severity. Test exact standalone readback.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "logging buffered 8192",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "logging buffered 8192"
+      ]
+    },
+    {
+      "id": "logging-both",
+      "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+      "assumption": "Explicit size then severity as seen in two separate trials.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "logging buffered 4096 informational",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "logging buffered 4096 informational"
+      ]
+    },
+    {
+      "id": "logging-replace",
+      "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+      "assumption": "Change both fields together to nondefault values using the rendered form.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "logging buffered 8192 warnings",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "logging buffered 8192 warnings"
+      ]
+    }
+  ]
+}

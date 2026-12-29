@@ -111,7 +111,18 @@ def render_vrf_routes(platform, rows):
         vrf = row["vrf"]
         network = ip_network(row["prefix"])
         hop = row["next-hop"]
-        if network.version == 4:
+        if "tracker" in row:
+            if platform != "iosxe_sdwan" or row.get("profile") != "iosxe_sdwan":
+                raise ConfigError("Tracked static routes require the managed IOS XE SD-WAN profile")
+            if network.version != 4 or hop == "Null0":
+                raise ConfigError("Managed tracked static routes require IPv4 next hops")
+            lines.append(
+                f"ip route vrf {vrf} {network.network_address} {network.netmask} {hop} "
+                f"{row['distance']} track name {row['tracker']}"
+            )
+        elif platform == "iosxe_sdwan" and row.get("profile") == "iosxe_sdwan":
+            raise ConfigError("Managed IOS XE SD-WAN route profile requires a tracker")
+        elif network.version == 4:
             lines.append(f"ip route vrf {vrf} {network.network_address} {network.netmask} {hop}")
         else:
             lines.append(f"ipv6 route vrf {vrf} {network} {hop}")

@@ -88,9 +88,9 @@ def test_aar_strict_and_omitted_intent_are_not_interchangeable():
 def test_every_controller_example_has_a_separate_qualification_link():
     rows = list(csv.DictReader((BASE / "inventory/gaps.csv").read_text().splitlines()))
     expected = {
-        "Application-aware routing": ["aar"],
-        "Central data policy": ["tags", "sig"],
-        "Central control policy": ["omp"],
+        "Application-aware routing": ["aar", "applications"],
+        "Central data policy": ["tags", "sig", "services", "joint"],
+        "Central control policy": ["omp", "joint"],
         "Cloud and security integration": ["sig"],
     }
     assert {p.stem for p in EXAMPLES.glob("*.cfg")} == set(RESULTS)
@@ -103,9 +103,8 @@ def test_every_controller_example_has_a_separate_qualification_link():
         if row["controller_files"]:
             assert row["platform"] == "iosxe_sdwan"
             for relative in row["controller_files"].split():
-                assert (BASE / relative).resolve().parent == EXAMPLES and (
-                    BASE / relative
-                ).is_file()
+                path = (BASE / relative).resolve()
+                assert path.is_relative_to(EXAMPLES) and path.is_file()
 
 
 @pytest.mark.parametrize("direction", ["from-service", "all"])

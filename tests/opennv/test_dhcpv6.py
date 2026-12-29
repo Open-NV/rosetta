@@ -464,3 +464,94 @@ def test_delegation_keeps_prefix_size_and_pool_link():
 def test_delegation_rejects_bad_pool_relationships(text):
     with pytest.raises(ConfigError):
         parse("iosxe", text)
+
+
+@pytest.mark.parametrize(
+    "pool_lines,expected_pool",
+    [
+        (
+            " dns-server 2001:db8::53\n domain-name example.com\n",
+            {"dns-server": ["2001:db8::53"], "domain-name": "example.com"},
+        ),
+        (
+            " address prefix 2001:db8:25::/64 lifetime 3600 1800\n dns-server 2001:db8::53\n",
+            {
+                "mode": "stateful",
+                "address-prefix": [
+                    {
+                        "prefix": "2001:db8:25::/64",
+                        "valid-lifetime": 3600,
+                        "preferred-lifetime": 1800,
+                    }
+                ],
+                "dns-server": ["2001:db8::53"],
+            },
+        ),
+    ],
+)
+def test_managed_sdwan_dhcpv6_server_pool_roundtrip(pool_lines, expected_pool):
+    name = "MEDHCP6-25"
+    native = (
+        "interface GigabitEthernet2\n"
+        " vrf forwarding 25\n"
+        " ipv6 address 2001:db8:25::1/64\n"
+        f" ipv6 dhcp server {name}\n"
+        f"ipv6 dhcp pool {name}\n" + pool_lines
+    )
+    candidate = parse("iosxe_sdwan", native)
+    pool = candidate[ROOT]["dhcpv6"]["server-pool"][0]
+    assert pool == {
+        "profile": "iosxe_sdwan",
+        "name": name,
+        "interfaces": ["GigabitEthernet2"],
+        "service-vpn": "25",
+        **expected_pool,
+    }
+    assert parse("iosxe_sdwan", translate("iosxe_sdwan", candidate)) == candidate
+
+
+@pytest.mark.parametrize(
+    "native",
+    [
+        "ipv6 dhcp pool MISSING-VPN\n dns-server 2001:db8::53\n"
+        "interface GigabitEthernet2\n ipv6 dhcp server MISSING-VPN\n",
+        "interface GigabitEthernet2\n vrf forwarding 512\n ipv6 address 2001:db8::1/64\n"
+        " ipv6 dhcp server BAD-VPN\nipv6 dhcp pool BAD-VPN\n dns-server 2001:db8::53\n",
+        "interface GigabitEthernet2\n vrf forwarding 25\n ipv6 address 2001:db8::1/64\n"
+        " ipv6 dhcp server V6\ninterface GigabitEthernet3\n vrf forwarding 26\n"
+        " ipv6 address 2001:db8:1::1/64\n ipv6 dhcp server V6\nipv6 dhcp pool V6\n"
+        " dns-server 2001:db8::53\n",
+    ],
+)
+def test_managed_dhcpv6_requires_resolved_pool_and_consistent_service_vpn(native):
+    with pytest.raises(ConfigError):
+        parse("iosxe_sdwan", native)
+
+
+def test_managed_dhcpv6_pool_service_vpn_is_profile_bound():
+    native = (
+        "interface GigabitEthernet2\n vrf forwarding 25\n ipv6 address 2001:db8::1/64\n"
+        " ipv6 dhcp server V6\nipv6 dhcp pool V6\n dns-server 2001:db8::53\n"
+    )
+    candidate = parse("iosxe_sdwan", native)
+    with pytest.raises(ConfigError):
+        translate("iosxe", candidate)
+    changed = json.loads(json.dumps(candidate))
+    changed[ROOT]["dhcpv6"]["server-pool"][0]["service-vpn"] = "512"
+    with pytest.raises(ConfigError):
+        validate(changed)
+
+
+def test_managed_server_binding_requires_ipv6_ethernet_attachment():
+    with pytest.raises(ConfigError):
+        parse(
+            "iosxe_sdwan",
+            "interface Loopback10\n vrf forwarding 25\n ipv6 address 2001:db8::1/64\n"
+            " ipv6 dhcp server V6\nipv6 dhcp pool V6\n dns-server 2001:db8::53\n",
+        )
+    with pytest.raises(ConfigError):
+        parse(
+            "iosxe_sdwan",
+            "interface GigabitEthernet2\n vrf forwarding 25\n ipv6 dhcp server V6\n"
+            "ipv6 dhcp pool V6\n dns-server 2001:db8::53\n",
+        )

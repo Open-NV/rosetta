@@ -1,0 +1,116 @@
+[
+  {
+    "id": "macsec-ios-linksec-must-not-secure",
+    "profile": "ios",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/command/reference/3750xcr.pdf#page=72",
+    "scope": "Catalyst 3750-X/3560-X, IOS 15.0(2)SE; static LinkSec policy only.",
+    "native": "interface GigabitEthernet1/0/25\n authentication linksec policy must-not-secure\n"
+  },
+  {
+    "id": "macsec-ios-linksec-should-secure",
+    "profile": "ios",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/command/reference/3750xcr.pdf#page=72",
+    "scope": "Catalyst 3750-X/3560-X, IOS 15.0(2)SE; static LinkSec policy only.",
+    "native": "interface GigabitEthernet1/0/26\n authentication linksec policy should-secure\n"
+  },
+  {
+    "id": "macsec-iosxe-xpn-strict-link",
+    "profile": "iosxe",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/configuration_guide/sec/b_1718_sec_9500_cg/macsec_encryption.html",
+    "scope": "Catalyst 9500 IOS XE 17.18, policy cipher and physical point-to-point attachment; no key material.",
+    "native": "mka policy LAB-XPN\n macsec-cipher-suite gcm-aes-xpn-128\n key-server priority 32\n!\ninterface TenGigabitEthernet1/0/3\n mka policy LAB-XPN\n mka pre-shared-key key-chain LAB-KEYS\n macsec access-control must-secure\n macsec replay-protection window-size 0\n macsec network-link\n"
+  },
+  {
+    "id": "macsec-iosxe-fallback-should-secure",
+    "profile": "iosxe",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/configuration_guide/sec/b_1718_sec_9500_cg/macsec_encryption.html",
+    "scope": "Catalyst 9500 IOS XE 17.18, point-to-point MKA using named primary/fallback key chains; no key material.",
+    "native": "mka policy LAB-FALLBACK\n macsec-cipher-suite gcm-aes-256\n key-server priority 96\n!\ninterface TenGigabitEthernet1/0/4\n mka policy LAB-FALLBACK\n mka pre-shared-key key-chain LAB-PRIMARY fallback key-chain LAB-RESERVE\n macsec access-control should-secure\n macsec replay-protection window-size 128\n macsec network-link\n"
+  },
+  {
+    "id": "macsec-iosxe-sdwan-xpn-rekey-icv",
+    "profile": "iosxe_sdwan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html",
+    "scope": "Managed IOS XE Catalyst SD-WAN MACsec CLI qualified in 17.12.1a; synthetic policy and names only.",
+    "native": "mka policy LAB-XPN\n macsec-cipher-suite gcm-aes-xpn-256\n key-server priority 20\n delay-protection\n include-icv-indicator\n sak-rekey interval 900\n!\ninterface TenGigabitEthernet0/0/5\n macsec\n mka policy LAB-XPN\n mka pre-shared-key key-chain LAB-PSK\n macsec access-control must-secure\n macsec replay-protection window-size 64\n"
+  },
+  {
+    "id": "macsec-iosxe-sdwan-eapol-clear-vlan",
+    "profile": "iosxe_sdwan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html",
+    "scope": "Managed IOS XE Catalyst SD-WAN MACsec CLI; one VLAN tag permitted clear and synthetic EAPoL destination.",
+    "native": "mka policy LAB-CAMPUS\n macsec-cipher-suite gcm-aes-256\n key-server priority 96\n use-updated-eth-header\n!\ninterface TenGigabitEthernet0/0/6\n macsec\n mka policy LAB-CAMPUS\n mka pre-shared-key key-chain LAB-CAMPUS-KEYS\n macsec access-control should-secure\n macsec dot1q-in-clear 1\n eapol eth-type 0x888E\n eapol destination-address bridge-group-address\n"
+  },
+  {
+    "id": "macsec-iosxr-xpn-128-strict-window-zero",
+    "profile": "iosxr",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/macsec/configuration-guide/macsec-config-guide-cisco8000/fundamentals-of-macsec-encryption/configure-macsec-encryption.html",
+    "scope": "Cisco 8000 IOS XR; XPN cipher with strict replay checking; key-chain contents omitted.",
+    "native": "macsec-policy LAB-XPN128\n cipher-suite GCM-AES-XPN-128\n key-server-priority 10\n security-policy must-secure\n window-size 0\n!\ninterface HundredGigE0/0/0/1\n macsec psk-keychain LAB-KEYS policy LAB-XPN128\n"
+  },
+  {
+    "id": "macsec-iosxr-xpn-256-window-1024",
+    "profile": "iosxr",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/macsec/configuration-guide/macsec-config-guide-cisco8000.pdf#page=23",
+    "scope": "Cisco 8000 IOS XR; XPN-256 and maximum supported 1024 replay window for this profile.",
+    "native": "macsec-policy LAB-XPN256\n cipher-suite GCM-AES-XPN-256\n key-server-priority 200\n security-policy should-secure\n window-size 1024\n!\ninterface HundredGigE0/0/0/2\n macsec psk-keychain LAB-PRIMARY fallback-key-chain LAB-SECONDARY policy LAB-XPN256\n"
+  },
+  {
+    "id": "macsec-nxos-enforce-peer-cipher-sci",
+    "profile": "nxos",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html",
+    "scope": "Nexus 9000 NX-OS 10.7 policy enforcing peer cipher compatibility; physical port/line-card support required.",
+    "native": "feature macsec\nmacsec policy LAB-PEER-CIPHER\n cipher-suite enforce-peer GCM-AES-256 GCM-AES-128\n include-sci\n security-policy must-secure\n key-server-priority 32\n!\ninterface Ethernet1/3\n macsec keychain LAB-KEYS policy LAB-PEER-CIPHER\n"
+  },
+  {
+    "id": "macsec-nxos-replay-zero-should-secure",
+    "profile": "nxos",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html",
+    "scope": "Nexus 9000 NX-OS 10.7 policy with zero replay window and should-secure admission.",
+    "native": "feature macsec\nmacsec policy LAB-CAMPUS\n cipher-suite GCM-AES-XPN-256\n security-policy should-secure\n window-size 0\n key-server-priority 96\n!\ninterface Ethernet1/4\n macsec keychain LAB-CAMPUS-KEYS policy LAB-CAMPUS\n"
+  },
+  {
+    "id": "macsec-eos-mka-256-rekey-high",
+    "profile": "eos",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "scope": "EOS offline marker-only MKA profile; requires an EOS MACsec license and compatible point-to-point port.",
+    "template-id": "eos-macsec-mka-profile",
+    "native": "mac security\n   profile LAB-REKEY\n      cipher aes256-gcm-xpn\n      key ${LAB_CKN_HEX} 0 ${LAB_CAK_256_HEX}\n      mka key-server priority 255\n      mka session rekey-period 100000\ninterface Ethernet10\n   mac security profile LAB-REKEY\n"
+  },
+  {
+    "id": "macsec-eos-mka-128-priority-low",
+    "profile": "eos",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "scope": "EOS offline marker-only MKA profile at the low key-server priority boundary.",
+    "template-id": "eos-macsec-mka-profile",
+    "native": "mac security\n   profile LAB-EDGE\n      cipher aes128-gcm-xpn\n      key ${LAB_CKN_HEX} 0 ${LAB_CAK_128_HEX}\n      mka key-server priority 0\n      mka session rekey-period 30\ninterface Ethernet11\n   mac security profile LAB-EDGE\n"
+  },
+  {
+    "id": "macsec-sonic-xpn-256-rekey-fallback",
+    "profile": "sonic",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/macsec/MACsec_hld.md",
+    "scope": "Upstream SONiC CONFIG_DB MACSEC_PROFILE with synthetic marker keys; support depends on MACsec SAI/ASIC or VS driver.",
+    "native": "{\n  \"MACSEC_PROFILE\": {\n    \"LAB_XPN\": {\n      \"priority\": \"16\",\n      \"cipher_suite\": \"GCM-AES-XPN-256\",\n      \"primary_cak\": \"${LAB_CAK_256_HEX}\",\n      \"primary_ckn\": \"${LAB_CKN_HEX}\",\n      \"fallback_cak\": \"${LAB_FALLBACK_CAK_256_HEX}\",\n      \"fallback_ckn\": \"${LAB_FALLBACK_CKN_HEX}\",\n      \"policy\": \"security\",\n      \"enable_replay_protect\": \"true\",\n      \"replay_window\": \"256\",\n      \"send_sci\": \"true\",\n      \"rekey_period\": \"3600\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet4\": {\n      \"macsec\": \"LAB_XPN\"\n    }\n  }\n}"
+  },
+  {
+    "id": "macsec-sonic-integrity-only-no-sci",
+    "profile": "sonic",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/macsec/MACsec_hld.md",
+    "scope": "Upstream SONiC integrity-only MACsec policy; no traffic encryption is claimed.",
+    "native": "{\n  \"MACSEC_PROFILE\": {\n    \"LAB_INTEGRITY\": {\n      \"priority\": \"240\",\n      \"cipher_suite\": \"GCM-AES-128\",\n      \"primary_cak\": \"${LAB_CAK_128_HEX}\",\n      \"primary_ckn\": \"${LAB_CKN_HEX}\",\n      \"policy\": \"integrity_only\",\n      \"enable_replay_protect\": \"false\",\n      \"send_sci\": \"false\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet8\": {\n      \"macsec\": \"LAB_INTEGRITY\"\n    }\n  }\n}"
+  },
+  {
+    "id": "macsec-vyos-mka-128-strict-replay",
+    "profile": "vyos",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/macsec.html",
+    "scope": "VyOS rolling; MKA CAK/CKN are exact public markers and require secure provisioning.",
+    "native": "set interfaces macsec macsec4 source-interface eth4\nset interfaces macsec macsec4 security cipher gcm-aes-128\nset interfaces macsec macsec4 security encrypt\nset interfaces macsec macsec4 security mka cak ${LAB_CAK_128_HEX}\nset interfaces macsec macsec4 security mka ckn ${LAB_CKN_64_HEX}\nset interfaces macsec macsec4 security mka priority 0\nset interfaces macsec macsec4 security replay-window 0\n"
+  },
+  {
+    "id": "macsec-vyos-mka-auth-only-reorder-window",
+    "profile": "vyos",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/macsec.html",
+    "scope": "VyOS rolling; 128-bit MKA authentication-only mode with a nonzero replay reordering window. Encryption remains disabled by default.",
+    "native": "set interfaces macsec macsec5 source-interface eth5\nset interfaces macsec macsec5 security cipher gcm-aes-128\nset interfaces macsec macsec5 security mka cak ${LAB_CAK_128_HEX}\nset interfaces macsec macsec5 security mka ckn ${LAB_CKN_64_HEX}\nset interfaces macsec macsec5 security mka priority 255\nset interfaces macsec macsec5 security replay-window 256\n"
+  }
+]

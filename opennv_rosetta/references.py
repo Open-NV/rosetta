@@ -825,8 +825,13 @@ def check_references(
                     ref("bgp-route-map", index, peer["config"][field] in route_maps)
     for index, family in enumerate(bgp.get("vrf-afi-safi", []), start=1):
         ref("bgp-vrf", index, family["vrf"] in vrfs)
-        if "redistribute-omp-route-map" in family:
-            ref("bgp-route-map", index, family["redistribute-omp-route-map"] in route_maps)
+        for field in (
+            "redistribute-omp-route-map",
+            "redistribute-connected-route-map",
+            "redistribute-static-route-map",
+        ):
+            if field in family:
+                ref("bgp-route-map", index, family[field] in route_maps)
         for peer in family.get("neighbor", []):
             for field in ("route-map-in", "route-map-out"):
                 if field in peer.get("config", {}):
@@ -1246,8 +1251,20 @@ def check_references(
         if "ospfv3" in config and (pid := referenced_process(config["ospfv3"])):
             ref("interface-ospfv3-process", index, pid in v3_ids)
 
+    tracked_route_vrfs = {}
+    endpoint_trackers = {
+        tracker["name"]
+        for tracker in device.get("sd-wan", {}).get("endpoint-tracker", [])
+        if tracker.get("tracked") is True
+    }
     for index, row in enumerate(routing.get("vrf-static-route", []), start=1):
         ref("static-route-vrf", index, row["vrf"] in vrfs)
+        if row.get("profile") == "iosxe_sdwan" and row.get("tracker"):
+            tracker = row["tracker"]
+            ref("static-route-endpoint-tracker", index, tracker in endpoint_trackers)
+            prior_vrf = tracked_route_vrfs.setdefault(tracker, row["vrf"])
+            if prior_vrf != row["vrf"]:
+                issues.add(ReferenceIssue("static-route-tracker-cross-vrf", index))
 
     http_api = device.get("trust-profiles", {}).get("http-commands", {})
     for index, row in enumerate(http_api.get("vrf", []), 1):

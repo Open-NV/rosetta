@@ -1,6 +1,7 @@
 import pytest
 
-from opennv_rosetta import ConfigError, merge, parse, translate
+from opennv_rosetta import ConfigError, merge, parse, translate, validate
+from opennv_rosetta.references import check_references
 
 
 def vrf_families(candidate):
@@ -27,6 +28,103 @@ def test_cedge_vrf_neighbors_are_separate_from_global_neighbors_and_omp_is_scope
     assert row["redistribute-omp"] is True
     assert row["redistribute-omp-route-map"] == "OMP-TO-BGP"
     assert parse("iosxe_sdwan", translate("iosxe_sdwan", candidate)) == candidate
+
+
+def test_cedge_service_vrf_connected_static_and_omp_redistribution_round_trip():
+    native = (
+        "router bgp 64520\n"
+        " address-family ipv4 unicast vrf 10\n"
+        "  redistribute connected route-map CONNECTED-TO-BGP\n"
+        "  redistribute omp route-map OMP-TO-BGP\n"
+        "  redistribute static route-map STATIC-TO-BGP\n"
+        " exit-address-family\n"
+        "route-map CONNECTED-TO-BGP permit 10\n"
+        "route-map OMP-TO-BGP permit 10\n"
+        "route-map STATIC-TO-BGP permit 10\n"
+    )
+    candidate = parse("iosxe_sdwan", native)
+    row = vrf_families(candidate)[0]
+    assert row["redistribute-connected"] is True
+    assert row["redistribute-connected-route-map"] == "CONNECTED-TO-BGP"
+    assert row["redistribute-omp"] is True
+    assert row["redistribute-omp-route-map"] == "OMP-TO-BGP"
+    assert row["redistribute-static"] is True
+    assert row["redistribute-static-route-map"] == "STATIC-TO-BGP"
+    assert not check_references(candidate, implicit_vrfs=("10",))
+    rendered = translate("iosxe_sdwan", candidate)
+    assert "redistribute connected route-map CONNECTED-TO-BGP" in rendered
+    assert "redistribute static route-map STATIC-TO-BGP" in rendered
+    assert parse("iosxe_sdwan", rendered) == candidate
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "redistribute connected",
+        "redistribute connected route-map CONNECTED",
+        "redistribute static",
+        "redistribute static route-map STATIC",
+    ],
+)
+def test_cedge_service_vrf_rejects_duplicate_local_redistribution(command):
+    native = (
+        "router bgp 64520\n address-family ipv4 unicast vrf 10\n  "
+        + command
+        + "\n  "
+        + command
+        + "\n"
+    )
+    with pytest.raises(ConfigError):
+        parse("iosxe_sdwan", native)
+
+
+@pytest.mark.parametrize(
+    "profile,af",
+    [
+        ("ios", "ipv4 vrf CUST"),
+        ("iosxe", "ipv4 vrf CUST"),
+        ("iosxe_sdwan", "ipv6 unicast vrf 10"),
+    ],
+)
+@pytest.mark.parametrize("source", ["connected", "static"])
+def test_local_redistribution_is_limited_to_cedge_ipv4_service_vrf(profile, af, source):
+    with pytest.raises(ConfigError):
+        parse(profile, f"router bgp 64520\n address-family {af}\n  redistribute {source}\n")
+
+
+def test_local_redistribution_route_map_reference_is_checked():
+    candidate = parse(
+        "iosxe_sdwan",
+        "router bgp 64520\n address-family ipv4 unicast vrf 10\n"
+        "  redistribute connected route-map NOT-DEFINED\n",
+    )
+    assert [issue.code for issue in check_references(candidate, implicit_vrfs=("10",))] == [
+        "bgp-route-map"
+    ]
+
+
+@pytest.mark.parametrize("source", ["connected", "static"])
+def test_local_redistribution_rejects_false_model_values(source):
+    candidate = parse(
+        "iosxe_sdwan",
+        f"router bgp 64520\n address-family ipv4 unicast vrf 10\n  redistribute {source}\n",
+    )
+    vrf_families(candidate)[0][f"redistribute-{source}"] = False
+    with pytest.raises(ConfigError):
+        validate(candidate)
+    with pytest.raises(ConfigError, match="explicitly enabled"):
+        translate("iosxe_sdwan", candidate)
+
+
+def test_local_redistribution_route_map_requires_enabled_source():
+    candidate = parse(
+        "iosxe_sdwan",
+        "router bgp 64520\n address-family ipv4 unicast vrf 10\n"
+        "  redistribute connected route-map CONNECTED\n",
+    )
+    del vrf_families(candidate)[0]["redistribute-connected"]
+    with pytest.raises(ConfigError):
+        validate(candidate)
 
 
 @pytest.mark.parametrize("platform", ["ios", "iosxe"])

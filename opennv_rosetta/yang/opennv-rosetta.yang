@@ -5741,9 +5741,15 @@ module opennv-rosetta {
       list server-pool {
         key "profile name";
         ordered-by user;
+        must "profile != 'iosxe_sdwan' or (service-vpn and interfaces)";
         leaf profile { type cli-profile; mandatory true; }
         leaf name { type string { length "1..128"; } mandatory true; }
         leaf mode { type enumeration { enum stateful; enum subnet; } }
+        leaf service-vpn {
+          type identifier;
+          must "../profile = 'iosxe_sdwan'";
+          description "Derived service VPN context for a managed DHCPv6 server binding; no DHCPv6 pool vrf CLI command is emitted.";
+        }
         leaf-list dns-server { type ip-literal; max-elements 2; ordered-by user; }
         leaf domain-name { type string { length "1..253"; } }
         container prefix-delegation {
@@ -6241,6 +6247,12 @@ module opennv-rosetta {
         leaf log-trap-level { type identifier; }
         leaf log-source-interface { type identifier; }
         leaf log-origin-hostname { type boolean; }
+        container eos-log-buffer {
+          presence "Explicit EOS logging buffer settings.";
+          must "messages or severity";
+          leaf messages { type uint32 { range "10..214748364"; } units "messages"; }
+          leaf severity { type identifier; }
+        }
         container log-buffer {
           presence "Configured buffer size and severity.";
           leaf size { type uint32 { range "1..4294967295"; } mandatory true; }
@@ -8697,10 +8709,14 @@ module opennv-rosetta {
         leaf vrf { type identifier; }
         leaf prefix { type prefix; }
         leaf next-hop { type union { type ip-literal; type enumeration { enum Null0; } } }
+        leaf distance { type uint8 { range "1..255"; } }
+        leaf tracker { type identifier; }
         leaf profile {
           type cli-profile;
           description "Native profile required when route syntax has profile-specific semantics.";
         }
+        must "not(tracker) or (profile = 'iosxe_sdwan' and distance and not(contains(prefix, ':')) and not(contains(next-hop, ':')))";
+        must "not(distance) or tracker";
       }
       list static-route {
         key "prefix next-hop";
@@ -8887,6 +8903,10 @@ module opennv-rosetta {
           leaf-list network { type prefix; ordered-by user; }
           leaf redistribute-omp { type boolean; }
           leaf redistribute-omp-route-map { type identifier; }
+          leaf redistribute-connected { type boolean; }
+          leaf redistribute-connected-route-map { type identifier; }
+          leaf redistribute-static { type boolean; }
+          leaf redistribute-static-route-map { type identifier; }
           list neighbor {
             key "address";
             leaf address { type ip-literal; }

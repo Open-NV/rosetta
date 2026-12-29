@@ -82,6 +82,7 @@ def check_separate_artifacts():
     """Replay every special case from the ledger against the installed package."""
     from opennv_rosetta.capture_plan import parse_capture_plan
     from opennv_rosetta.change_marker import parse_change_marker
+    from opennv_rosetta.controller import audit as audit_controller
     from opennv_rosetta.operation_audit import audit_operation
     from opennv_rosetta.template_audit import audit_template
     from opennv_rosetta.xr_admin import parse_xr_admin, render_xr_admin
@@ -117,6 +118,8 @@ def check_separate_artifacts():
                     and result["deployment_blocked"]
                     and result["round_trip"]
                 ), identifier
+            elif group == "Controller policy":
+                assert profile == "iosxe_sdwan" and audit_controller(native)["round_trip"]
             elif group == "XR administration":
                 assert profile == "iosxr"
                 assert (
@@ -149,7 +152,15 @@ def main():
             separate = check_separate_artifacts()
             from opennv_rosetta import controller
 
-            for sample in ("aar", "omp", "sig", "tags"):
+            for sample in (
+                "aar",
+                "omp",
+                "sig",
+                "tags",
+                "variants/services",
+                "variants/joint",
+                "variants/applications",
+            ):
                 native = (FIXTURES / "controller" / f"{sample}.cfg").read_text()
                 review = controller.audit(native)
                 assert review["round_trip"] and bool(review["unresolved"]) == (sample == "tags")

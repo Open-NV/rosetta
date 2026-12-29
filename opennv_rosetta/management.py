@@ -73,6 +73,11 @@ def _ssh_source(name):
 
 
 def validate(cfg):
+    if "eos-log-buffer" in cfg:
+        buf = cfg["eos-log-buffer"]
+        if "log-buffer" in cfg or ("severity" in buf and buf["severity"] not in SEVERITIES):
+            raise ConfigError("Incompatible EOS logging buffer settings")
+
     if "nxos-ssh-source-interface" in cfg:
         _ssh_source(cfg["nxos-ssh-source-interface"])
     for row in cfg.get("nxos-ssh-vrf-source", []):
@@ -205,10 +210,19 @@ def cli(platform, cfg, line):
             "scoped-resolver",
             {"vrf": m[1], "address": ip(m[2]), "priority": decimal(m[3], 255)},
         )
-    elif platform == "eos" and (m := re.fullmatch(r"logging buffered (\S+) ([0-9]+)", line)):
-        if m[1] not in SEVERITIES:
-            return False
-        store(cfg, "log-buffer", {"severity": m[1], "size": decimal(m[2], 4294967295)})
+    elif platform == "eos" and (m := re.fullmatch(r"logging host (\S+)", line)):
+        log_target(cfg, m[1])
+    elif platform == "eos" and (m := re.fullmatch(r"logging buffered (\S+)(?: (\S+))?", line)):
+        # The manual also gives a severity-first spelling. cEOS 4.35.8M
+        # accepts the size first and stores both values on a single line.
+        buf = cfg.setdefault("eos-log-buffer", {})
+        for token in m.groups():
+            if token is None:
+                continue
+            if token in SEVERITIES:
+                store(buf, "severity", token)
+            else:
+                store(buf, "messages", decimal(token, 214748364))
     elif platform == "eos" and (m := re.fullmatch(r"logging level all (\S+)", line)):
         if m[1] not in SEVERITIES:
             return False
@@ -497,6 +511,8 @@ def lines(platform, cfg):
                 f" transport {row['transport']} port {row['port']}" if "transport" in row else ""
             )
             out.append(f"logging host {host}{suffix}")
+        elif platform == "eos" and set(row) == {"address"}:
+            out.append(f"logging host {host}")
         elif platform == "iosxr" and "vrf" in row:
             out.append(f"logging {host} vrf {row['vrf']}")
         elif platform == "nxos" and {"vrf", "severity"} <= row.keys():
@@ -507,11 +523,15 @@ def lines(platform, cfg):
             )
         else:
             raise ConfigError("No equivalent log target")
+    if buf := cfg.get("eos-log-buffer"):
+        if platform != "eos":
+            raise ConfigError("EOS logging buffers are measured in messages")
+        values = [str(buf[key]) for key in ("messages", "severity") if key in buf]
+        out.append("logging buffered " + " ".join(values))
     if buf := cfg.get("log-buffer"):
-        if platform == "eos":
-            out.append(f"logging buffered {buf['severity']} {buf['size']}")
-        else:
-            out.append(f"logging buffered {buf['size']} {buf['severity']}")
+        if platform not in IOS:
+            raise ConfigError("No equivalent IOS logging buffer")
+        out.append(f"logging buffered {buf['size']} {buf['severity']}")
     if level := cfg.get("log-all-level"):
         out.append("logging level all " + level)
     if level := cfg.get("log-trap-level"):

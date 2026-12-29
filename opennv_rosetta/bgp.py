@@ -217,6 +217,13 @@ def render_vrf_families(platform, bgp):
         lines.append(f" address-family {family}{suffix} vrf {row['vrf']}")
         for prefix in row.get("network", []):
             lines.append("  " + network_line(platform, prefix))
+        for source in ("connected", "static"):
+            field = "redistribute-" + source
+            if row.get(field):
+                command = f"  redistribute {source}"
+                if route_map := row.get(field + "-route-map"):
+                    command += " route-map " + route_map
+                lines.append(command)
         for peer in row.get("neighbor", []):
             lead = f"  neighbor {peer['address']} "
             cfg = peer["config"]
@@ -347,6 +354,16 @@ def validate_bgp(bgp):
                 raise ConfigError("OMP redistribution is supported only in cEdge IPv4 VRF BGP")
             if family.get("redistribute-omp-route-map") and not family.get("redistribute-omp"):
                 raise ConfigError("OMP route-map requires OMP redistribution")
+        for source in ("connected", "static"):
+            enabled = family.get("redistribute-" + source)
+            route_map = family.get("redistribute-" + source + "-route-map")
+            if enabled is not None or route_map is not None:
+                if family["profile"] != "iosxe_sdwan" or family["name"] != "ipv4-unicast":
+                    raise ConfigError(
+                        "Connected/static redistribution is supported only in cEdge IPv4 service BGP"
+                    )
+                if enabled is not True:
+                    raise ConfigError("Connected/static redistribution must be explicitly enabled")
         version = 4 if family["name"] == "ipv4-unicast" else 6
         for prefix in family.get("network", []):
             if ip(prefix, "network", version) != prefix:

@@ -70,3 +70,5 @@ switchport mode, and conflicting local server VRFs.
 These are relay settings only. No server pool has been configured. Validate
 a matching SKU, release, interface mode, VRFs, guest networking and server
 policy on hardware. Check the lease and return path on each segment.
+
+The hand-derived managed relay vectors use feature label `dhcp-relay-vrf` for the service-VPN interface scope, with one or multiple helper destinations. Cisco's [qualified SD-WAN IP command reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) lists `ip helper-address <address>` in interface configuration and permits multiple addresses per interface; the [cEdge segmentation guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/segmentation/ios-xe-17/segmentation-book-xe/segmentation.html) shows the helper under a service-side interface. The managed profile requires `vrf forwarding` to identify a valid service VPN (1–511 or 513–65530). A snippet containing only the helper command has no known service VPN and is intentionally rejected by the typed profile.

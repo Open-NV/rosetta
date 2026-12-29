@@ -1,0 +1,544 @@
+{
+  "case_set_id": "eos-ethernet-policy-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "router ospf",
+    "ipv6 router ospf",
+    "LAB-PARTNER-1",
+    "LAB-IBGP",
+    "ip name-server",
+    "clock timezone",
+    "logging buffered",
+    "channel-group ",
+    "no lldp transmit",
+    "no lldp receive",
+    "ipv6 unicast-routing"
+  ],
+  "cases": [
+    {
+      "id": "enable-ip",
+      "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+      "assumption": "Fresh, isolated instance. No external uplink.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip routing",
+          "mode": "global",
+          "retries": 6,
+          "retry_delay": 15
+        }
+      ],
+      "expected": [
+        "ip routing"
+      ]
+    },
+    {
+      "id": "enable-ipv6",
+      "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3",
+      "assumption": "Global IPv6 routing on the default router only.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ipv6 unicast-routing",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "ipv6 unicast-routing"
+      ]
+    },
+    {
+      "id": "ethernet-description",
+      "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+      "assumption": "A synthetic description on the first front-panel port.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "description LAB-PARTNER-1",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   description LAB-PARTNER-1"
+      ]
+    },
+    {
+      "id": "ethernet-shutdown",
+      "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+      "assumption": "Explicitly disable the first synthetic port. No physical link signal is inferred.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "shutdown",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   shutdown"
+      ]
+    },
+    {
+      "id": "lldp-no-tx",
+      "source": "https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol",
+      "assumption": "Disable LLDP transmission only on Ethernet2. Do not infer receive state.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet2",
+          "mode": "interface"
+        },
+        {
+          "command": "no lldp transmit",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet2",
+        "   no lldp transmit"
+      ]
+    },
+    {
+      "id": "lldp-no-rx",
+      "source": "https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol",
+      "assumption": "Disable LLDP reception separately on Ethernet3.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet3",
+          "mode": "interface"
+        },
+        {
+          "command": "no lldp receive",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet3",
+        "   no lldp receive"
+      ]
+    },
+    {
+      "id": "lacp-active",
+      "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
+      "assumption": "An active LACP member. No partner is connected.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet2",
+          "mode": "interface"
+        },
+        {
+          "command": "channel-group 7 mode active",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet2",
+        "   channel-group 7 mode active"
+      ]
+    },
+    {
+      "id": "lacp-passive",
+      "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
+      "assumption": "A different port-channel and passive member. No claim of bundle formation.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet3",
+          "mode": "interface"
+        },
+        {
+          "command": "channel-group 8 mode passive",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet3",
+        "   channel-group 8 mode passive"
+      ]
+    },
+    {
+      "id": "ospf-v3-stub",
+      "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3",
+      "assumption": "A stub area on the local OSPFv3 instance. No neighbor.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ipv6 router ospf 10",
+          "mode": "ospfv3"
+        },
+        {
+          "command": "router-id 192.0.2.10",
+          "mode": "ospfv3"
+        },
+        {
+          "command": "area 45 stub",
+          "mode": "ospfv3"
+        }
+      ],
+      "expected": [
+        "ipv6 router ospf 10",
+        "   router-id 192.0.2.10",
+        "   area 45 stub"
+      ]
+    },
+    {
+      "id": "ospf-v3-range",
+      "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3",
+      "assumption": "Separate IPv6 summary in area 10. No ABR or LSA assertion.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ipv6 router ospf 10",
+          "mode": "ospfv3"
+        },
+        {
+          "command": "router-id 192.0.2.10",
+          "mode": "ospfv3"
+        },
+        {
+          "command": "area 10 range 2001:db8:100::/48",
+          "mode": "ospfv3"
+        }
+      ],
+      "expected": [
+        "ipv6 router ospf 10",
+        "   router-id 192.0.2.10",
+        "   area 10 range 2001:db8:100::/48"
+      ]
+    },
+    {
+      "id": "ospf-passive",
+      "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2",
+      "assumption": "Default passive with a single port exception. Ethernet1 remains administratively disabled.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router ospf 20",
+          "mode": "ospf"
+        },
+        {
+          "command": "router-id 192.0.2.20",
+          "mode": "ospf"
+        },
+        {
+          "command": "passive-interface default",
+          "mode": "ospf"
+        },
+        {
+          "command": "no passive-interface Ethernet1",
+          "mode": "ospf"
+        }
+      ],
+      "expected": [
+        "router ospf 20",
+        "   router-id 192.0.2.20",
+        "   passive-interface default",
+        "   no passive-interface Ethernet1"
+      ]
+    },
+    {
+      "id": "ibgp-template",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Unused loopback is an external dependency. No session or inheritance test.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor LAB-IBGP peer group",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor LAB-IBGP remote-as 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor LAB-IBGP update-source Loopback0",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.2 peer group LAB-IBGP",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor LAB-IBGP peer group",
+        "   neighbor LAB-IBGP remote-as 64512",
+        "   neighbor LAB-IBGP update-source Loopback0",
+        "   neighbor 192.0.2.2 peer group LAB-IBGP"
+      ]
+    },
+    {
+      "id": "rr-ipv4",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "An isolated internal neighbor. No reflection, AF activation or reachability is inferred.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.11 remote-as 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.11 route-reflector-client",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.11 remote-as 64512",
+        "   neighbor 192.0.2.11 route-reflector-client"
+      ]
+    },
+    {
+      "id": "rr-ipv6",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "An isolated internal neighbor. No reflection, AF activation or reachability is inferred.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 2001:db8:100::2 remote-as 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 2001:db8:100::2 route-reflector-client",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 2001:db8:100::2 remote-as 64512",
+        "   neighbor 2001:db8:100::2 route-reflector-client"
+      ]
+    },
+    {
+      "id": "external-absolute-warning",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Separate documentation address for each external neighbor. Verify actual route behavior with an isolated partner.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.31 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.31 maximum-routes 1200 warning-limit 800",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.31 remote-as 64513",
+        "   neighbor 192.0.2.31 maximum-routes 1200 warning-limit 800"
+      ]
+    },
+    {
+      "id": "external-warning-only",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Separate documentation address for each external neighbor. Verify actual route behavior with an isolated partner.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.32 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.32 maximum-routes 300 warning-only",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.32 remote-as 64513",
+        "   neighbor 192.0.2.32 maximum-routes 300 warning-only"
+      ]
+    },
+    {
+      "id": "external-weight",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Separate documentation address for each external neighbor. Verify actual route behavior with an isolated partner.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.33 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.33 weight 125",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.33 remote-as 64513",
+        "   neighbor 192.0.2.33 weight 125"
+      ]
+    },
+    {
+      "id": "external-limit",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Separate documentation address for each external neighbor. Verify actual route behavior with an isolated partner.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.34 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.34 maximum-routes 10000",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.34 remote-as 64513",
+        "   neighbor 192.0.2.34 maximum-routes 10000"
+      ]
+    },
+    {
+      "id": "resolver",
+      "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+      "assumption": "Documentation address only. No DNS query or host resolution.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip name-server vrf default 192.0.2.101 priority 1",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "ip name-server vrf default 192.0.2.101 priority 1"
+      ]
+    },
+    {
+      "id": "timezone",
+      "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+      "assumption": "Select the New York timezone without touching the underlying clock.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "clock timezone America/New_York",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "clock timezone America/New_York"
+      ]
+    },
+    {
+      "id": "buffer-limit",
+      "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+      "assumption": "A nondefault logging buffer setting. No syslog endpoint.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "logging buffered informational 8192",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "logging buffered informational 8192"
+      ]
+    }
+  ]
+}

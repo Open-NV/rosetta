@@ -234,3 +234,31 @@ The [4.35.8M result](../../../fixtures/captures/eos/gtsm/trial-1.json)
 includes all three hop settings and their parent scopes. No peer was present
 to establish a session or test TTL enforcement. See the
 [model and test limits](../../../docs/bgp-session-policy.md).
+
+## Ethernet and routing
+
+Each plan uses a fresh, disconnected cEOSarm-lab 4.35.8M container. Choose
+one command from the table and wait for cleanup before starting another.
+The first three plans preserve failed expectations. The fourth checks the
+corrected forms. The [reports](../../../fixtures/captures/eos/ethernet-policy/)
+contain the selected statements and statuses. They omit raw terminal output.
+
+| Run from the repository root | Matched | Evidence |
+| --- | ---: | --- |
+| `bash lab/eos/run.sh campaign-ethernet-policy` | 18 of 21 | Global IPv4 and IPv6 routing, Ethernet description and shutdown, LLDP direction, active and passive LACP members in separate bundles, OSPF passive default and exception, peer group, IPv4 and IPv6 route reflection, three maximum-route forms, weight, DNS priority and timezone. Two decimal OSPFv3 area selections missed. The logging buffer command with severity first was rejected. |
+| `bash lab/eos/run.sh campaign-ethernet-policy-2` | 4 of 6 | Decimal area IDs came back in dotted notation. The size-first buffer command matched. Partial updates did not appear as separate lines. |
+| `bash lab/eos/run.sh campaign-ethernet-policy-3` | 8 of 9 | Dotted input matched. After setting both logging parameters, changing one preserved the other. The exact all-facilities informational line was absent. |
+| `bash lab/eos/run.sh campaign-ethernet-policy-4` | 7 of 7 | Dotted stub and summary IDs, global IPv6 routing, collector, initial size alone and two explicit size/severity pairs. |
+
+The [Arista logging reference](https://www.arista.com/en/um-eos/eos-switch-administration-commands)
+gives the buffer size in messages. The EOS-specific YANG field preserves
+that unit separately from IOS buffer sizes. The reader accepts the
+documented severity-first input and reports the observed rejection in
+`check_device`. The writer places the count first. The all-facility
+setting also requires readback review. Each [plan](ethernet-policy-v1.json)
+records the command sources and scope of the check.
+
+These trials check configuration retention only. They do not establish
+LACP negotiation, LLDP exchange, an OSPF adjacency, BGP route exchange,
+DNS resolution or log delivery. Replay offline with
+`python -m pytest -q tests/opennv/test_eos_ethernet_policy.py`.

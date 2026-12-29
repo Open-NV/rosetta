@@ -24,6 +24,10 @@ copp/trial-5.json|d1b249e43a660b1af82f5698aa3dd7cfa2753f8a1f6d859d3b8a9056330645
 counters/trial-1.json|ae85645cf84b57e99f50c1ce3fb541a116cfd8cfa5875d26a690f980e4b8dc8c|current-plan|0|2|0|0|0|0|0|0|0|
 dhcpv6/trial-1.json|86a50208d35a77a3a2ddf44b964999938d61b5ca3a8562edd1b984582c6ed2d0|current-plan|0|0|2|0|0|0|0|0|0|
 dhcpv6/trial-2.json|ee14deb126d4a06d639a03f0c435247934e8a52ede5c2577529792809e34c182|current-plan|3|0|0|0|3|0|0|0|0|
+ethernet-policy/trial-1.json|07f887a10e81b33e514b7aa34a84668066b3f59cfe92b84cfa8c593f086f9822|current-plan|18|1|0|2|18|0|0|0|16|
+ethernet-policy/trial-2.json|36fc6e089744d24192ce1c23b72574cd6e8786e94fae35cda2bb2e04cfb0b255|current-plan|4|0|0|2|4|0|0|0|4|
+ethernet-policy/trial-3.json|6fb9f63ee019165d9816756a87f4bf6799386b37f794447c60747d666f7e65ac|current-plan|8|0|0|1|8|0|0|0|8|
+ethernet-policy/trial-4.json|441e186ac53fbb274c27aa8c65296fbc2fa721e9f6a1f6e84e6333c200b3c131|current-plan|7|0|0|0|7|0|0|0|7|
 fabric/trial-1.json|bf3fa6a6a743cf5c7746bf27ffbf20021a3c97d99c238baef97598d5e4670623|current-plan|4|0|0|2|3|0|0|1|0|vxlan-flood
 fabric/trial-2.json|74074cf610e606f4ea606fc85dd80052a22bb20c454be64f43662448a3c7b209|current-plan|6|0|0|0|5|1|0|0|0|
 flowspec/trial-1.json|df5361d8515ba639b9fcc09cd836b17bc595323ec78de006f6fbdfb0978c72a5|current-plan|1|0|5|0|1|0|0|0|0|

@@ -184,8 +184,8 @@
   {
     "id": "eos-logging",
     "feature": "syslog",
-    "source": "https://www.arista.com/en/um-eos/eos-routing-and-forwarding",
-    "assumption": "EOS 4.x; management-plane reachability to the collector is required.",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+    "assumption": "cEOSarm-lab 4.35.8M returned both selected settings in Ethernet policy trial 4. No collector delivery test.",
     "native": "logging host 192.0.2.200\nlogging buffered 4096 informational\n"
   },
   {
@@ -331,8 +331,8 @@
   {
     "id": "eos-system-syslog",
     "feature": "syslog",
-    "source": "https://www.arista.com/en/um-eos/eos-system-event-logging",
-    "assumption": "Arista EOS 4.x. Local buffered logging with synthetic severity. Remote syslog destination is documentation-only. Verify management-plane reachability if added.",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+    "assumption": "Documentation input retained. cEOSarm-lab 4.35.8M rejected severity before size in trial 1. Rosetta normalizes to size first. The all-facilities line did not match readback in trial 3.",
     "native": "logging buffered informational 8192\nlogging level all informational\n"
   },
   {

@@ -262,3 +262,18 @@ def test_xr_server_and_relay_share_context_and_support_spaced_ethernet():
         parse_config(
             "iosxr", text.replace(" profile EDGE relay", " profile EDGE relay\n profile EDGE relay")
         )
+
+
+@pytest.mark.parametrize("vpn", ["1", "25", "511", "513", "65530"])
+def test_managed_helper_relay_service_vpn_variants_roundtrip(vpn):
+    native = (
+        f"interface GigabitEthernet3\n vrf forwarding {vpn}\n"
+        " ip address 192.0.2.1 255.255.255.0\n"
+        " ip helper-address 192.0.2.53\n"
+        " ip helper-address 192.0.2.54\n"
+    )
+    candidate = parse_config("iosxe_sdwan", native)
+    relay = candidate[ROOT]["dhcp-relay"]["relay"][0]
+    assert relay["interface-vrf"] == vpn
+    assert relay["servers"] == ["192.0.2.53", "192.0.2.54"]
+    assert parse_config("iosxe_sdwan", translate("iosxe_sdwan", candidate)) == candidate

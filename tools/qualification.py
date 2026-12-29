@@ -75,10 +75,10 @@ MANAGER_EXAMPLES = {
     ),
 }
 CONTROLLER_EXAMPLES = {
-    "Application-aware routing": ("aar",),
-    "Central data policy": ("tags", "sig"),
+    "Application-aware routing": ("aar", "variants/applications"),
+    "Central data policy": ("tags", "sig", "variants/services", "variants/joint"),
     "Cloud and security integration": ("sig",),
-    "Central control policy": ("omp",),
+    "Central control policy": ("omp", "variants/joint"),
 }
 FRR_EXAMPLES = {
     "SR-MPLS": ("lab/sonic/segment/cases.json",),
@@ -467,10 +467,14 @@ def build(csv_data, operations=None, hints=None):
         "distribution_case_ids",
         "frr_file_examples",
         "controller_files",
+        "macsec_variant_ids",
     ]
     table = io.StringIO()
     writer = csv.writer(table, lineterminator="\n")
     writer.writerow(fields)
+    macsec = defaultdict(list)
+    for case in json.loads((BASE / "fixtures/macsec-variants/variants.json").read_text()):
+        macsec[case["profile"]].append(case["id"])
     distribution = defaultdict(list)
     for item in json.loads((BASE / "fixtures/distribution/sonic-dell.json").read_text()):
         distribution[("sonic", item["feature"])].append(item["id"])
@@ -516,6 +520,7 @@ def build(csv_data, operations=None, hints=None):
                 )
                 if platform == "iosxe_sdwan"
                 else "",
+                " ".join(macsec[platform]) if row["feature"] == "MACsec policy" else "",
             )
         )
         bucket = stats[platform]
@@ -551,7 +556,7 @@ def build(csv_data, operations=None, hints=None):
             "",
             "Missing, native only and typed example partition the working set. The CSV indexes [SONiC PAC setup commands](../docs/sonic-pac.md), [SONiC host files](../docs/sonic-host.md), [IOS XR ZTP host files](../docs/iosxr-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.",
             "",
-            "The supplemental CSV columns point to [standalone Controller policy files](../docs/controller-policy.md), [Manager preview examples](../fixtures/manager/), [Cyber Vision profiles and bindings](../docs/cybervision.md), [Dell Enterprise SONiC case IDs](../fixtures/distribution/sonic-dell.json) and FRR files for [RIP](../docs/frr-rip.md), [OSPFv3, IS-IS and PBR](../docs/frr-split.md) or [experimental IS-IS SR-MPLS](../lab/sonic/segment/). These files include negative cases. Their presence alone gives no readback credit. The [RIP partners](../lab/sonic/rip/partner/) and [OSPFv3 and IS-IS endpoints](../lab/sonic/split/interior/) used the packaged daemons directly. Their readbacks and route checks leave native SONiC integration open. The local-reachability filter records endpoint replies separately from transit forwarding. It adds no forwarding credit. Use the linked tests to check the expected outcome.",
+            "The supplemental CSV columns point to [MACsec policy variants](../docs/macsec-variants.md), [standalone Controller policy files](../docs/controller-policy.md), [Manager preview examples](../fixtures/manager/), [Cyber Vision profiles and bindings](../docs/cybervision.md), [Dell Enterprise SONiC case IDs](../fixtures/distribution/sonic-dell.json) and FRR files for [RIP](../docs/frr-rip.md), [OSPFv3, IS-IS and PBR](../docs/frr-split.md) or [experimental IS-IS SR-MPLS](../lab/sonic/segment/). These files include negative cases. Their presence alone gives no readback credit. The [RIP partners](../lab/sonic/rip/partner/) and [OSPFv3 and IS-IS endpoints](../lab/sonic/split/interior/) used the packaged daemons directly. Their readbacks and route checks leave native SONiC integration open. The local-reachability filter records endpoint replies separately from transit forwarding. It adds no forwarding credit. Use the linked tests to check the expected outcome.",
             "",
             "Local columns overlap each other and the example counts. A local syntax check exercises the packaged CLI parser only and leaves native device support open. An incomplete lab attempt records a reached step or timeout and contributes no readback. A local commit alone leaves readback open. Software forwarding covers measured traffic on a virtual link and leaves hardware validation open. A configuration readback may be limited to a database row. A control-plane check may cover just one peer and family. Negative history retains mismatches and rejections even after later trials succeed. Evidence lines point to the original records. A readback from one example and a typed result from another cannot be combined into an end-to-end claim.",
             "",

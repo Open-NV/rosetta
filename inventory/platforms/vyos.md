@@ -4,7 +4,7 @@
 
 Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
 
-Of 208 feature families, **142** have primary examples, **140** have strict offline cases and **93** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **142** have primary examples, **140** have strict offline cases and **94** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -93,7 +93,7 @@ Example links open the first case in each group. Vector includes independent exp
 | 802.1Q subinterfaces | V | [documented 97](#source-97) · [local-readback 210](#source-210) · [local-readback 484](#source-484) · [local-readback 604](#source-604) · [local-control-plane 605](#source-605) | [Path](../schema/search.md#match-vyos-802-1q-subinterfaces) | [Vector 3](../../fixtures/typed/vyos.json#L937) · [Strict 1](../../fixtures/research/vyos.json#L10) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
 | QinQ and EVC | V | [local-readback 668](#source-668) · [local-software-forwarding 669](#source-669) | [Path](../schema/search.md#match-vyos-qinq-and-evc) | [Strict 9](../../fixtures/research/vyos.json#L738) | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
 | Port aggregation | V | [local-readback 501](#source-501) · [local-incomplete 505](#source-505) · [local-readback 506](#source-506) · [local-software-forwarding 507](#source-507) | [Path](../schema/search.md#match-vyos-port-aggregation) | [Strict 1](../../fixtures/research/vyos.json#L745) | Static bundle, min-links, fallback, member inheritance, hashing |
-| LACP | V | — | [Path](../schema/search.md#match-vyos-lacp) | [Strict 1](../../fixtures/research/vyos.json#L17) | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
+| LACP | V | [local-readback 903](#source-903) | [Path](../schema/search.md#match-vyos-lacp) | [Strict 1](../../fixtures/research/vyos.json#L17) | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
 
 ## Switching
 
@@ -1111,4 +1111,4 @@ The es-id numeric help lists a 24-bit maximum but the pinned validator ends at 6
 
 **local-readback** · [VyOS 2026.12.24-0014 rolling EVPN bond trial 1](../../fixtures/captures/vyos/evpnbond/provenance.json)
 
-Five statements matched after commit on one isolated guest. The bond mode, Ethernet member, numeric segment ID, system MAC and designated forwarder preference were present. No LACP partner, EVPN peer, DF election, failover or forwarding was tested.
+Five statements matched after commit on one isolated guest. The 802.3ad bond mode, Ethernet member, numeric segment ID, system MAC and designated forwarder preference were present. No LACP partner, EVPN peer, DF election, failover or forwarding was tested.

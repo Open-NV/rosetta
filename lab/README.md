@@ -53,6 +53,8 @@ matched both address pools and rejected the IKEv2 authorization policy on
 
 The [cEOS switching trials](../fixtures/captures/eos/switching-features/) verified selected DHCPv6 relay, snooping and static MAC readbacks. DAI and IP source guard returned unavailable. The earlier access-mode and static entry mismatches are retained.
 
+The [Ethernet and routing campaign](eos/campaign/README.md#ethernet-and-routing) includes four isolated runs with their original failures. Run the fourth plan for the corrected OSPFv3 and logging forms.
+
 Run `bash lab/eos/run.sh campaign-isis-mt` for the [multi-topology IS-IS campaign](eos/campaign/isis-mt-v1.json). The [five captured checks](../fixtures/captures/eos/isis-mt/trial-1.json) cover global address families, dual-stack Ethernet, per-family metrics and interface topology selection. See the [combined readback and its limits](../docs/nexus-isis.md).
 
 The [cEOS routing trials](../fixtures/captures/eos/routing-features/) confirmed BFD timers and passive IS-IS twice. The second run identified an unavailable NAT profile command on cEOSarm 4.35.8M. The overload child was never sent.

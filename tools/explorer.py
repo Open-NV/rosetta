@@ -91,6 +91,7 @@ def payload():
                 "setup_cli": qualification["setup_cli_examples"].split(),
                 "manager_files": qualification["manager_examples"].split(),
                 "controller_files": qualification["controller_files"].split(),
+                "macsec_variants": qualification["macsec_variant_ids"].split(),
                 "distribution_cases": qualification["distribution_case_ids"].split(),
                 "frr_files": qualification["frr_file_examples"].split(),
             }

@@ -26,6 +26,13 @@ module opennv-sdwan-controller {
   typedef disposition {
     type enumeration { enum accept; enum reject; enum drop; }
   }
+  grouping interval {
+    leaf first { type uint16; }
+    leaf last { type uint16; must ". > ../first"; }
+  }
+  typedef data-list-name {
+    type label { length "1..32"; }
+  }
   grouping sequences {
     list sequence {
       key "id";
@@ -34,6 +41,26 @@ module opennv-sdwan-controller {
       leaf id { type uint16 { range "1..65535"; } }
       container match {
         leaf protocol { type uint8; }
+        list source-port {
+          key "first";
+          ordered-by user;
+          uses interval;
+        }
+        list destination-port {
+          key "first";
+          ordered-by user;
+          uses interval;
+        }
+        container packet-length {
+          presence "Packet length or inclusive length range.";
+          must "first";
+          uses interval;
+        }
+        leaf dscp { type uint8 { range "0..63"; } }
+        leaf plp { type enumeration { enum high; enum low; } }
+        leaf tcp { type enumeration { enum syn; } }
+        leaf source-data-prefix-list { type data-list-name; }
+        leaf destination-data-prefix-list { type data-list-name; }
         leaf destination-ip { type string; }
         leaf source-ip { type string; }
         leaf source-tag-instance { type label; }
@@ -46,6 +73,7 @@ module opennv-sdwan-controller {
         leaf disposition { type disposition; }
         leaf preference { type uint32; }
         leaf count { type label; }
+        leaf log { type boolean; }
         leaf sig { type boolean; }
       }
     }
@@ -60,17 +88,22 @@ module opennv-sdwan-controller {
       leaf loss { type uint8 { range "1..100"; } units "percent"; }
     }
     list vpn-list {
-      key "name";
+      key "name vpn";
       leaf name { type label; }
       leaf vpn { type uint16 { range "1..511 | 513..65530"; } mandatory true; }
     }
     list site-list {
-      key "name";
+      key "name site-id";
       leaf name { type label; }
       leaf site-id { type uint32 { range "1..4294967295"; } mandatory true; }
     }
+    list data-prefix-list {
+      key "name ip-prefix";
+      leaf name { type data-list-name; }
+      leaf ip-prefix { type string; }
+    }
     list prefix-list {
-      key "name";
+      key "name ip-prefix";
       leaf name { type label; }
       leaf ip-prefix { type string; mandatory true; }
     }
@@ -81,6 +114,7 @@ module opennv-sdwan-controller {
       leaf vpn-list { type label; }
       uses sequences;
       leaf default-action { type disposition; }
+      leaf default-sla-class { type label; }
     }
     list apply-policy {
       key "site-list kind direction";

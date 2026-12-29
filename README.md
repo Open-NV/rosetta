@@ -35,6 +35,7 @@ Review [BGP timers and graceful restart](docs/bgp-process.md), [IS-IS paths and 
 - [Virtual gateway testing](docs/virtual-gateways.md) records readback, local state and routed packets before, during and after a VRRP shutdown.
 - [Campus switching](docs/campus-switching.md), [IOS XR gateway and relay profiles](docs/xr-gateways.md) and [managed XE LAN IP services](docs/managed-gateways.md) document the supported command forms and remaining checks.
 - [Managed IOS XE LAN switching](docs/managed-lan-switching.md) covers Ethernet bundles, VLANs, trunks, SVIs and spanning-tree controls on supported cEdge modules.
+- [cEOS Ethernet and routing trials](lab/eos/campaign/README.md#ethernet-and-routing) cover port settings, LACP, OSPFv3 area notation, BGP and system logging.
 - [EOS management services](docs/eos-management-services.md) covers SSH limits, service ACLs and HTTP Commands API scope.
 - [Ethernet queue controls](docs/ios-queues.md) cover IOS and both XE profiles, with separate guides for [NX-OS and EOS](docs/dc-queues.md) and [IOS XR and VyOS](docs/edge-queues.md). Compare [SONiC buffer readbacks](lab/sonic/README.md).
 - [SONiC password policy](docs/sonic-passwh.md) models global complexity and expiration fields without user credentials.
@@ -104,6 +105,7 @@ Review [BGP timers and graceful restart](docs/bgp-process.md), [IS-IS paths and 
 - [Storm control](docs/storm-control.md) covers interface rates and bridge attachments.
 - [Reverse-path validation](docs/urpf.md) describes strict and loose checks and their routing dependencies.
 - [Service VPN integration example](fixtures/devices/managed/README.md) combines [route targets](docs/iosxe-sdwan-l3vpn.md), [multicast](docs/sdwan-multicast.md) and [prefix translation](docs/managed-iosxe-nat.md) on a synthetic managed Ethernet edge.
+- [Service VPN BGP redistribution](docs/managed-bgp-service.md), [static route tracking](docs/managed-tracker-variants.md) and [DHCPv6 server pools](docs/dhcpv6.md) describe the managed IOS XE constraints and unresolved references.
 - [Managed IOS XE applicability](docs/managed-applicability.md) identifies seven release-specific controller and hardware test plans.
 - [MPLS and LDP](docs/mpls.md) covers forwarding commands, discovery, targeted neighbors and label distribution settings.
 - [Active probes](docs/active-probes.md) and [EOS tracking](docs/eos-tracking.md) distinguish a declaration from an operating probe or client.
@@ -154,6 +156,7 @@ Review [BGP timers and graceful restart](docs/bgp-process.md), [IS-IS paths and 
 - [NAT44 profiles](docs/nat44.md) preserve the native match and translation settings of static, pool, interface and selected service mappings.
 - [VyOS EVPN multihoming](docs/vyos-evpn-bond.md) covers Ethernet segment IDs, designated forwarder preference and uplink tracking on a bond.
 - [MACsec peer checks](docs/macsec-pair.md) and the [offline pair table](inventory/macsec-pairs.csv) compare explicit link settings on autonomous and managed XE, NX-OS, XR, EOS, VyOS and [redacted SONiC templates](docs/sonic-macsec.md).
+- [MACsec variants](docs/macsec-variants.md) include two offline examples for each of the eight profiles. The [configuration corpus](fixtures/macsec-variants/variants.json) keeps platform limits and sources with the inputs.
 - [MACsec support](docs/macsec.md) separates named policies, port bindings and physical acceptance checks.
 - [SONiC warm restart](docs/sonic-warm.md) and [event-driven diagnostic settings](docs/sonic-techsupport.md) cover process timers, collection triggers and storage limits.
 - [Standalone FRR configuration](docs/frr-split.md) covers OSPFv3, IS-IS and policy-based routing files separately from CONFIG_DB. [Ethernet link failure and recovery](lab/sonic/split/interior/) checks OSPFv3 and dual-stack IS-IS routes and reachability.

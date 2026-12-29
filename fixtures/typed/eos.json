@@ -4528,6 +4528,136 @@
     }
   },
   {
+    "id": "eoslog-both",
+    "native": "logging buffered 4096 informational\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "eos-log-buffer": {
+              "messages": 4096,
+              "severity": "informational"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "eoslog-size",
+    "native": "logging buffered 8192\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "eos-log-buffer": {
+              "messages": 8192
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "eoslog-level",
+    "native": "logging buffered warnings\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "eos-log-buffer": {
+              "severity": "warnings"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "eoslog-split",
+    "native": "logging buffered 2048\nlogging buffered alerts\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "eos-log-buffer": {
+              "messages": 2048,
+              "severity": "alerts"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "eoslog-split-reversed",
+    "native": "logging buffered critical\nlogging buffered 16384\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "eos-log-buffer": {
+              "severity": "critical",
+              "messages": 16384
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "eoslog-lower-limit",
+    "native": "logging buffered 10 notifications\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "eos-log-buffer": {
+              "messages": 10,
+              "severity": "notifications"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "eoslog-upper-limit",
+    "native": "logging buffered 214748364 debugging\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "eos-log-buffer": {
+              "messages": 214748364,
+              "severity": "debugging"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "eoslog-collectors",
+    "native": "logging host 192.0.2.200\nlogging host 192.0.2.201\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "log-server": [
+              {
+                "address": "192.0.2.200"
+              },
+              {
+                "address": "192.0.2.201"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "l2fwd-ethernet",
     "native": "l2-protocol\n   forwarding profile LAB-MACSEC-FWD\n      macsec tagged forward\ninterface Ethernet1/1\n   l2-protocol forwarding profile LAB-MACSEC-FWD\n",
     "expected": {

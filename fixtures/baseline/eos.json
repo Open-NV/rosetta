@@ -5146,7 +5146,23 @@
     "native_sha256": "ae13f7945554184ee790b9586cf6c141b3c9ccac3e008b991c1fcd7e1751fda0",
     "statements": 2,
     "syntax_sha256": "b0dfc3ea04e7041597b75a2dbc3d418d14a7c7b602b2480d8d626111daa54f4c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "eos-log-buffer": {
+              "messages": 4096,
+              "severity": "informational"
+            },
+            "log-server": [
+              {
+                "address": "192.0.2.200"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "eos-loopback-description": {
     "native_sha256": "1ef772a0949975706b43a22dd447e567b62f93a74031d71b9228c4a19645e1c9",
@@ -9096,11 +9112,11 @@
       "opennv-rosetta:device": {
         "system": {
           "config": {
-            "log-all-level": "informational",
-            "log-buffer": {
-              "severity": "informational",
-              "size": 8192
-            }
+            "eos-log-buffer": {
+              "messages": 8192,
+              "severity": "informational"
+            },
+            "log-all-level": "informational"
           }
         }
       }

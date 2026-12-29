@@ -417,6 +417,22 @@ def validate(candidate):
         vlan_names = {
             "Vlan" + str(row["vlan-id"]) for row in device.get("vlans", {}).get("vlan", [])
         }
+        for pool in device["dhcpv6"].get("server-pool", []):
+            if pool.get("profile") != "iosxe_sdwan":
+                continue
+            from .sdwan import is_service_vpn
+
+            service_vpn = pool.get("service-vpn")
+            if not is_service_vpn(service_vpn):
+                raise ConfigError("Managed DHCPv6 pool requires a valid service VPN")
+            for interface in pool.get("interfaces", []):
+                config = interfaces_by_name.get(interface)
+                if config is None or config.get("vrf") != service_vpn:
+                    raise ConfigError(
+                        "Managed DHCPv6 pool binding must match its interface service VPN"
+                    )
+                if not any(":" in address for address in config.get("address", [])):
+                    raise ConfigError("Managed DHCPv6 server needs an IPv6-enabled interface")
         for row in device["dhcpv6"].get("relay", []):
             iface = interfaces_by_name.get(row["interface"], {})
             if row["profile"] in dhcpv6.CLI_PROFILES | {"iosxe_sdwan", "iosxr"} and (
@@ -617,8 +633,22 @@ def validate(candidate):
             hop != "Null0" and ip(hop, family=ip_network(prefix).version) != hop
         ):
             raise ConfigError("Use canonical VRF route keys")
-        if "profile" in row and row["profile"] != "nxos":
-            raise ConfigError("Unsupported native profile on VRF route")
+        if row.get("profile") == "nxos":
+            if "tracker" in row or "distance" in row:
+                raise ConfigError("NX-OS management route does not support SD-WAN tracking")
+        elif row.get("profile") == "iosxe_sdwan":
+            from .sdwan import is_service_vpn
+
+            if (
+                "tracker" not in row
+                or "distance" not in row
+                or not is_service_vpn(row["vrf"])
+                or ip_network(prefix).version != 4
+                or hop == "Null0"
+            ):
+                raise ConfigError("Managed tracked route requires an IPv4 service-VPN next hop")
+        elif "profile" in row or "tracker" in row or "distance" in row:
+            raise ConfigError("Unsupported native profile or tracking on VRF route")
         if row.get("profile") == "nxos" and (
             row["vrf"] != "management" or ip_network(prefix).version != 4 or hop == "Null0"
         ):

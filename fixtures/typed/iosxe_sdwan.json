@@ -4538,6 +4538,466 @@
     }
   },
   {
+    "id": "mebgp-service-vrf-redistribution-all",
+    "native": "router bgp 64520\n address-family ipv4 unicast vrf 10\n  redistribute connected\n  redistribute omp\n  redistribute static\n exit-address-family\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64520
+            },
+            "vrf-afi-safi": [
+              {
+                "profile": "iosxe_sdwan",
+                "vrf": "10",
+                "name": "ipv4-unicast",
+                "redistribute-connected": true,
+                "redistribute-omp": true,
+                "redistribute-static": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "mebgp-service-vrf-redistribution-connected",
+    "native": "router bgp 64520\n address-family ipv4 unicast vrf 10\n  redistribute connected\n exit-address-family\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64520
+            },
+            "vrf-afi-safi": [
+              {
+                "profile": "iosxe_sdwan",
+                "vrf": "10",
+                "name": "ipv4-unicast",
+                "redistribute-connected": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "mebgp-service-vrf-redistribution-static",
+    "native": "router bgp 64520\n address-family ipv4 unicast vrf 10\n  redistribute static\n exit-address-family\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64520
+            },
+            "vrf-afi-safi": [
+              {
+                "profile": "iosxe_sdwan",
+                "vrf": "10",
+                "name": "ipv4-unicast",
+                "redistribute-static": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "medhcp4-helper-vpn-1",
+    "native": "interface GigabitEthernet3\n vrf forwarding 1\n ip address 192.0.2.1 255.255.255.0\n ip helper-address 192.0.2.53\n\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet3",
+              "config": {
+                "name": "GigabitEthernet3",
+                "vrf": "1",
+                "address": [
+                  "192.0.2.1/24"
+                ]
+              }
+            }
+          ]
+        },
+        "dhcp-relay": {
+          "relay": [
+            {
+              "profile": "iosxe_sdwan",
+              "kind": "udp-broadcast-helper",
+              "interface": "GigabitEthernet3",
+              "family": "ipv4",
+              "servers": [
+                "192.0.2.53"
+              ],
+              "interface-vrf": "1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "medhcp4-helper-vpn-25-multiple",
+    "native": "interface GigabitEthernet3\n vrf forwarding 25\n ip address 192.0.2.1 255.255.255.0\n ip helper-address 192.0.2.53\n ip helper-address 192.0.2.54\n\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet3",
+              "config": {
+                "name": "GigabitEthernet3",
+                "vrf": "25",
+                "address": [
+                  "192.0.2.1/24"
+                ]
+              }
+            }
+          ]
+        },
+        "dhcp-relay": {
+          "relay": [
+            {
+              "profile": "iosxe_sdwan",
+              "kind": "udp-broadcast-helper",
+              "interface": "GigabitEthernet3",
+              "family": "ipv4",
+              "servers": [
+                "192.0.2.53",
+                "192.0.2.54"
+              ],
+              "interface-vrf": "25"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "medhcp4-helper-vpn-511",
+    "native": "interface GigabitEthernet3\n vrf forwarding 511\n ip address 192.0.2.1 255.255.255.0\n ip helper-address 198.51.100.53\n\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet3",
+              "config": {
+                "name": "GigabitEthernet3",
+                "vrf": "511",
+                "address": [
+                  "192.0.2.1/24"
+                ]
+              }
+            }
+          ]
+        },
+        "dhcp-relay": {
+          "relay": [
+            {
+              "profile": "iosxe_sdwan",
+              "kind": "udp-broadcast-helper",
+              "interface": "GigabitEthernet3",
+              "family": "ipv4",
+              "servers": [
+                "198.51.100.53"
+              ],
+              "interface-vrf": "511"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "medhcp4-helper-vpn-513",
+    "native": "interface GigabitEthernet3\n vrf forwarding 513\n ip address 192.0.2.1 255.255.255.0\n ip helper-address 198.51.100.54\n\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet3",
+              "config": {
+                "name": "GigabitEthernet3",
+                "vrf": "513",
+                "address": [
+                  "192.0.2.1/24"
+                ]
+              }
+            }
+          ]
+        },
+        "dhcp-relay": {
+          "relay": [
+            {
+              "profile": "iosxe_sdwan",
+              "kind": "udp-broadcast-helper",
+              "interface": "GigabitEthernet3",
+              "family": "ipv4",
+              "servers": [
+                "198.51.100.54"
+              ],
+              "interface-vrf": "513"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "medhcp4-helper-vpn-65530",
+    "native": "interface GigabitEthernet3\n vrf forwarding 65530\n ip address 192.0.2.1 255.255.255.0\n ip helper-address 203.0.113.53\n\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet3",
+              "config": {
+                "name": "GigabitEthernet3",
+                "vrf": "65530",
+                "address": [
+                  "192.0.2.1/24"
+                ]
+              }
+            }
+          ]
+        },
+        "dhcp-relay": {
+          "relay": [
+            {
+              "profile": "iosxe_sdwan",
+              "kind": "udp-broadcast-helper",
+              "interface": "GigabitEthernet3",
+              "family": "ipv4",
+              "servers": [
+                "203.0.113.53"
+              ],
+              "interface-vrf": "65530"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "medhcp6-stateless-options",
+    "native": "interface GigabitEthernet2\n vrf forwarding 25\n ipv6 address 2001:db8:25::1/64\n ipv6 dhcp server MEDHCP6-25\nipv6 dhcp pool MEDHCP6-25\n dns-server 2001:db8::53\n domain-name example.com\n\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2",
+                "vrf": "25",
+                "address": [
+                  "2001:db8:25::1/64"
+                ]
+              }
+            }
+          ]
+        },
+        "dhcpv6": {
+          "server-pool": [
+            {
+              "profile": "iosxe_sdwan",
+              "name": "MEDHCP6-25",
+              "dns-server": [
+                "2001:db8::53"
+              ],
+              "interfaces": [
+                "GigabitEthernet2"
+              ],
+              "service-vpn": "25",
+              "domain-name": "example.com"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "medhcp6-stateful-address",
+    "native": "interface GigabitEthernet2\n vrf forwarding 26\n ipv6 address 2001:db8:26::1/64\n ipv6 dhcp server MEDHCP6-26\nipv6 dhcp pool MEDHCP6-26\n address prefix 2001:db8:26::/64 lifetime 3600 1800\n dns-server 2001:db8::54\n\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2",
+                "vrf": "26",
+                "address": [
+                  "2001:db8:26::1/64"
+                ]
+              }
+            }
+          ]
+        },
+        "dhcpv6": {
+          "server-pool": [
+            {
+              "profile": "iosxe_sdwan",
+              "name": "MEDHCP6-26",
+              "dns-server": [
+                "2001:db8::54"
+              ],
+              "interfaces": [
+                "GigabitEthernet2"
+              ],
+              "service-vpn": "26",
+              "mode": "stateful",
+              "address-prefix": [
+                {
+                  "prefix": "2001:db8:26::/64",
+                  "valid-lifetime": 3600,
+                  "preferred-lifetime": 1800
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "metrack-endpoint-ip",
+    "native": "endpoint-tracker ICMP\n tracker-type static-route\n endpoint-ip 192.0.2.53\n threshold 100\n interval 20\n multiplier 1\ntrack ICMP endpoint-tracker\n\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "endpoint-tracker": [
+            {
+              "name": "ICMP",
+              "tracker-type": "static-route",
+              "endpoint-ip": "192.0.2.53",
+              "threshold": 100,
+              "interval": 20,
+              "multiplier": 1,
+              "tracked": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "metrack-endpoint-tcp-443",
+    "native": "endpoint-tracker HTTPS\n tracker-type static-route\n endpoint-ip 192.0.2.54 tcp 443\n threshold 250\n interval 30\n multiplier 2\ntrack HTTPS endpoint-tracker\n\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "endpoint-tracker": [
+            {
+              "name": "HTTPS",
+              "tracker-type": "static-route",
+              "endpoint-ip": "192.0.2.54",
+              "threshold": 250,
+              "interval": 30,
+              "multiplier": 2,
+              "tracked": true,
+              "protocol": "tcp",
+              "port": 443
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "metrack-endpoint-tcp-10001",
+    "native": "endpoint-tracker APP\n tracker-type static-route\n endpoint-ip 198.51.100.20 tcp 10001\n threshold 1000\n interval 600\n multiplier 10\ntrack APP endpoint-tracker\n\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "endpoint-tracker": [
+            {
+              "name": "APP",
+              "tracker-type": "static-route",
+              "endpoint-ip": "198.51.100.20",
+              "threshold": 1000,
+              "interval": 600,
+              "multiplier": 10,
+              "tracked": true,
+              "protocol": "tcp",
+              "port": 10001
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "metrack-endpoint-udp-53",
+    "native": "endpoint-tracker DNS\n tracker-type static-route\n endpoint-ip 192.0.2.55 udp 53\n threshold 300\n interval 60\n multiplier 3\ntrack DNS endpoint-tracker\n\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "endpoint-tracker": [
+            {
+              "name": "DNS",
+              "tracker-type": "static-route",
+              "endpoint-ip": "192.0.2.55",
+              "threshold": 300,
+              "interval": 60,
+              "multiplier": 3,
+              "tracked": true,
+              "protocol": "udp",
+              "port": 53
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "metrack-route-tcp-vpn-101",
+    "native": "endpoint-tracker ROUTE-TCP\n tracker-type static-route\n endpoint-ip 192.0.2.66 tcp 443\n threshold 200\n interval 20\n multiplier 3\ntrack ROUTE-TCP endpoint-tracker\nip route vrf 101 198.51.100.0 255.255.255.0 192.0.2.1 10 track name ROUTE-TCP\n\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "endpoint-tracker": [
+            {
+              "name": "ROUTE-TCP",
+              "tracker-type": "static-route",
+              "endpoint-ip": "192.0.2.66",
+              "protocol": "tcp",
+              "port": 443,
+              "threshold": 200,
+              "interval": 20,
+              "multiplier": 3,
+              "tracked": true
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "vrf": "101",
+              "prefix": "198.51.100.0/24",
+              "next-hop": "192.0.2.1",
+              "distance": 10,
+              "tracker": "ROUTE-TCP",
+              "profile": "iosxe_sdwan"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "bgp-process-min-hold-0",
     "native": "router bgp 64512\n timers bgp 30 90 0\n",
     "expected": {

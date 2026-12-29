@@ -39,14 +39,32 @@ The [AAR](../fixtures/controller/aar.cfg), [OMP preference](../fixtures/controll
 
 ## Supported policy subset
 
-The input is one `policy` block, optionally followed by `apply-policy`. The
-selected model covers:
+Use one `policy` block and an optional `apply-policy` block. The reader accepts
+both compact single-member definitions and indented definitions. A list may
+contain multiple distinct site IDs, service VPNs or IPv4 prefixes. The model
+keys each membership by name and value. Keep entries with the same name
+together. The writer emits nested list and attachment blocks.
 
-| Policy | Modeled fields |
+| Example | Checks |
 | --- | --- |
-| Application-aware routing | Named SLA classes with latency, jitter and loss; named VPN and site lists; IPv4 source/destination prefixes and protocol matches; named SLA action with optional strict behavior; site attachment with implicit direction |
-| Centralized control | IPv4 prefix lists; route-prefix match; accept or reject; optional preference; default accept or reject; site attachment with `in` or `out` direction |
-| Centralized data | Named VPN and site lists; IPv4 source/destination prefixes, protocol and source/destination tag-instance matches; accept or drop with optional count or SIG flag; attachment in `from-service`, `from-tunnel` or `all` direction |
+| [Application routing](../fixtures/controller/variants/applications.cfg) | Multiple VPNs and sites, data prefixes, UDP port range, DSCP, packet loss priority, log and count, strict SLA and a default SLA class |
+| [Central data](../fixtures/controller/variants/services.cfg) | A TCP SYN match, several destination ports, two packet-length forms, default accept and an explicit drop |
+| [Combined control and data](../fixtures/controller/variants/joint.cfg) | Independent outbound control and tunnel-side data attachments to one site, OMP preference, default reject and default drop |
+
+The [Cisco qualified policy commands](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html)
+show nested site and VPN membership, application actions and match forms.
+The [central policy examples in Cisco's 26.x policy guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/policies/policies-configuration-guide.pdf#page=86)
+describe default actions and policy direction. All three files use synthetic
+values. No Manager activation, live Controller readback, tunnel measurement
+or site forwarding test was available.
+
+A port selector can contain one number, a space-separated list of distinct
+numbers or one ascending inclusive range. Packet length accepts a single
+value or one range. Both use 0–65535. DSCP uses 0–63. The parser rejects
+mixed range/list expressions, overlapping sites in the same direction,
+invalid action combinations and TCP SYN with an explicit non-TCP protocol.
+An unresolved data prefix or default SLA class appears in the audit even
+when the remaining objects are complete.
 
 Sequences must be numbered in increasing order. The parser rejects duplicate
 sequence numbers and duplicate fields. Named site, VPN, prefix and SLA
@@ -55,7 +73,7 @@ instances are external dependencies and are reported unresolved because this
 subset does not include tag-instance definitions.
 
 This is not the full Manager policy language. It omits many selectors and
-actions, including ports, DSCP, application and application-group lists,
+actions, including application and application-group lists,
 tag-instance definitions, color preferences, fallback-best-tunnel, IPv6
 policy matches, TLOC and community-based control policy, and many data-policy
 actions. It also does not model Manager-generated policy wrappers, topology,
@@ -76,9 +94,9 @@ Policy defaults differ by kind. Cisco documents nonmatching AAR traffic as
 forwarded without SLA consideration unless a default SLA action is configured.
 Control policy defaults to rejecting a route when no sequence matches, and
 centralized data policy defaults to dropping a packet when no sequence
-matches. The bounded model does not represent an AAR default SLA action or a
-data-policy default action. Review the effective Manager preview so an omitted
-default does not get mistaken for a permissive fallback.
+matches. Rosetta records explicit defaults and leaves omitted ones absent.
+Review the effective Manager preview for the intended fallback. The audit
+flags explicit data-policy default drops for an unmatched-traffic review.
 
 ## VPN, site and Ethernet scope
 
@@ -125,11 +143,10 @@ behavior, so review the combined policy sequence and intended traffic path.
 
 Site overlap and multiple attachments require particular care. Cisco warns
 that a site must not receive multiple policies of the same type through
-overlapping site lists; Controller validation may not detect every such
-conflict. This offline audit catches duplicate `(site-list, kind, direction)`
-keys in the supplied candidate, but it does not compare site IDs across
-different lists or see other policy documents already configured in Manager
-or on the Controller.
+overlapping site lists. Rosetta checks every supplied site ID across lists,
+including data-policy direction overlap when one attachment specifies both
+directions. It cannot see memberships behind unresolved list names or other
+documents already active on Manager or the Controller.
 
 ## Qualification and release checks
 

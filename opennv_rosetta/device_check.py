@@ -68,6 +68,19 @@ def _check(profile, text, implicit_vrfs):
             s.command.startswith("interface range ") and not s.parents for s in statements
         ):
             issues.add("ethernet-range-port-and-capability-review-required")
+        if profile == "eos":
+            for stmt in statements:
+                if stmt.parents:
+                    continue
+                fields = stmt.command.split()
+                if (
+                    fields[:2] == ["logging", "buffered"]
+                    and len(fields) == 4
+                    and fields[3].isdigit()
+                ):
+                    issues.add("eos-log-buffer-severity-first-rejected-on-ceos-4-35-8m")
+                if fields[:3] == ["logging", "level", "all"]:
+                    issues.add("eos-log-facility-readback-review-required")
         candidate = parse(profile, text)
         if not count or not candidate[ROOT]:
             return InputCheck(count, False, ("empty-configuration",), ()), None

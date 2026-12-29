@@ -4366,7 +4366,34 @@
     "native_sha256": "580ed93a924c9ab4b245a64594036fb4c91985d9d574d2f36d0e2fb00a0600a3",
     "statements": 5,
     "syntax_sha256": "0034fc896690ddf8c9c25a8f2d8db1256836fb3e77346d061817361102584b10",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vrf-afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "neighbor": [
+                  {
+                    "address": "10.10.10.2",
+                    "config": {
+                      "activate": true,
+                      "remote-as": 64513
+                    }
+                  }
+                ],
+                "profile": "iosxe_sdwan",
+                "redistribute-connected": true,
+                "vrf": "10"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxe-sdwan-service-bgp-network": {
     "native_sha256": "29391e75c72ab4e80a6e95c53e6e60783d410896906578ba499a0b252bac4dd6",

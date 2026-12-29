@@ -13,6 +13,11 @@ from opennv_rosetta import PLATFORMS
 BASE = Path(__file__).resolve().parents[1]
 
 VECTOR_FEATURE = {
+    "eoslog": "Syslog",
+    "medhcp6": "DHCPv6",
+    "medhcp4": "DHCP relay",
+    "metrack": "Endpoint tracking",
+    "mebgp": "Redistribution",
     "webproxy": "Threat and content policy",
     "x509vpn": "Remote access",
     "provision": "Zero-touch provisioning",

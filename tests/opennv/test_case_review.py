@@ -24,9 +24,15 @@ def test_all_primary_example_results_are_current():
         groups[typed, missing, flagged] += 1
         if row["special_handling"]:
             assert not typed and row["offline_pass"] == "no"
-            assert row["collection"] == (
-                "hardware" if row["special_handling"] == "XR administration" else "research"
-            )
+            if row["special_handling"] == "Controller policy":
+                assert row["platform"] == "iosxe_sdwan"
+                assert row["collection"] == (
+                    "research" if row["id"] == "iosxe-sdwan-sig-action" else "hardware"
+                )
+            else:
+                assert row["collection"] == (
+                    "hardware" if row["special_handling"] == "XR administration" else "research"
+                )
         if row["special_handling"] == "XR transaction":
             assert row["platform"] == "iosxr"
         assert len(row["native_sha256"]) == 64
