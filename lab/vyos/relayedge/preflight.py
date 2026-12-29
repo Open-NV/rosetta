@@ -52,24 +52,30 @@ EXPECTED_MODEL = {
 }
 
 
-def validate(candidate: Path) -> tuple[str, ...]:
+def check_fixed(
+    candidate: Path, expected: tuple[str, ...], digest: str, oracle: dict
+) -> tuple[str, ...]:
     raw = candidate.read_bytes()
     try:
         text = raw.decode("ascii")
     except UnicodeDecodeError:
         raise ConfigError("DHCP relay candidate is not ASCII") from None
-    if text != "\n".join(EXPECTED) + "\n":
+    if text != "\n".join(expected) + "\n":
         raise ConfigError("DHCP relay candidate differs from its fixed allowlist")
-    if hashlib.sha256(raw).hexdigest() != CANDIDATE_SHA256:
+    if hashlib.sha256(raw).hexdigest() != digest:
         raise ConfigError("DHCP relay candidate hash does not match its pin")
-    if len(require_valid(text).commands) != len(EXPECTED):
+    if len(require_valid(text).commands) != len(expected):
         raise ConfigError("DHCP relay candidate statement count differs")
     model = parse("vyos", text)
-    if model != EXPECTED_MODEL:
+    if model != oracle:
         raise ConfigError("DHCP relay candidate projection differs")
     if parse("vyos", translate("vyos", model)) != model:
         raise ConfigError("DHCP relay candidate did not round-trip")
-    return EXPECTED
+    return expected
+
+
+def validate(candidate: Path) -> tuple[str, ...]:
+    return check_fixed(candidate, EXPECTED, CANDIDATE_SHA256, EXPECTED_MODEL)
 
 
 def main() -> int:

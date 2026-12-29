@@ -320,11 +320,18 @@ class Projection:
             values.append(value)
             return True
         if len(tail) == 4 and tail[0] == "listen-interface" and tail[2] == "address":
+            interface = _interface(tail[1])
             value = _address(tail[3])
+            # VyOS accepts the address leaf below listen-interface as a
+            # complete listener declaration. Preserve the interface in the
+            # projected listener set even when the bare parent is omitted.
+            listeners = row.setdefault("listen-interface", [])
+            if interface not in listeners:
+                listeners.append(interface)
             addresses = row.setdefault("listen-address", [])
-            if any(item["interface"] == tail[1] for item in addresses):
+            if any(item["interface"] == interface for item in addresses):
                 raise ConfigError("Duplicate DHCPv6 listen-interface address")
-            addresses.append({"interface": _interface(tail[1]), "address": value})
+            addresses.append({"interface": interface, "address": value})
             return True
         if len(tail) == 4 and tail[0] == "upstream-interface" and tail[2] == "address":
             upstream = {"interface": _interface(tail[1]), "address": _address(tail[3])}

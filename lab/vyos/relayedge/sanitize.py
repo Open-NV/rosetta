@@ -69,14 +69,30 @@ def fail(message: str) -> int:
     return 1
 
 
-def sanitize(scratch: Path, capture: Path) -> int:
-    candidate_path = scratch / "relayedge.set"
-    raw_path = scratch / "relayedge.raw.txt"
-    fixed_candidate = Path(__file__).with_name("candidate.set")
+def sanitize(scratch: Path, capture: Path, phase: str = "relayedge") -> int:
+    if phase == "relayedge":
+        commands, check, digest = EXPECTED, validate, CANDIDATE_SHA256
+        scope = "DHCPv4 relay listen/upstream interfaces, server and relay-agent packet policy"
+    elif phase == "relaydual":
+        from lab.vyos.relaydual import preflight as dual
+
+        commands, check, digest = dual.EXPECTED, dual.validate, dual.CANDIDATE_SHA256
+        scope = "Two dual-stack Ethernet ports, DHCPv4 server pair, DHCPv6 relay addresses, hop limits and interface ID"
+    else:
+        return fail("Unknown DHCP relay phase.")
+    prefix = "ROSETTA_" + phase.upper()
+    markers = tuple(
+        prefix + "_" + name
+        for name in ("INITIAL_START", "INITIAL_END", "READBACK_START", "READBACK_END")
+    )
+
+    candidate_path = scratch / f"{phase}.set"
+    raw_path = scratch / f"{phase}.raw.txt"
+    fixed_candidate = Path(__file__).parent.parent / phase / "candidate.set"
     if not candidate_path.is_file() or candidate_path.read_bytes() != fixed_candidate.read_bytes():
         return fail("Private DHCP relay candidate differs from its fixed input.")
     try:
-        validate(candidate_path)
+        check(candidate_path)
     except Exception:
         return fail("Private DHCP relay candidate failed pinned preflight.")
     if not raw_path.is_file() or not 0 < raw_path.stat().st_size <= 1_000_000:
@@ -86,11 +102,10 @@ def sanitize(scratch: Path, capture: Path) -> int:
     source = re.sub(
         r"\x1b\[[0-?]*[ -/]*[@-~]", "", raw_path.read_text(encoding="utf-8", errors="replace")
     ).replace("\r", "\n")
-    markers = (INITIAL_START, INITIAL_END, READBACK_START, READBACK_END)
     if any(source.count(marker) != 1 for marker in markers):
         return fail("Initial and final DHCP relay readback markers are incomplete.")
-    initial_start, initial_end = source.index(INITIAL_START), source.index(INITIAL_END)
-    readback_start, readback_end = source.index(READBACK_START), source.index(READBACK_END)
+    initial_start, initial_end = source.index(markers[0]), source.index(markers[1])
+    readback_start, readback_end = source.index(markers[2]), source.index(markers[3])
     initial_show = source.find("show configuration commands", initial_start, initial_end)
     final_show = source.find("show configuration commands", readback_start, readback_end)
     if not (
@@ -102,7 +117,7 @@ def sanitize(scratch: Path, capture: Path) -> int:
 
     session = source[initial_end:readback_start]
     position = 0
-    for command in (*EXPECTED, "commit", "run show version", "exit"):
+    for command in (*commands, "commit", "run show version", "exit"):
         echoes = list(re.finditer(r"(?m)^[^\n]*#[ \t]*" + re.escape(command) + r"[ \t]*$", session))
         if len(echoes) != 1 or echoes[0].start() < position:
             return fail("Missing, repeated, or unordered DHCP relay configuration command.")
@@ -111,7 +126,7 @@ def sanitize(scratch: Path, capture: Path) -> int:
     initial = baseline(source[initial_show:initial_end].splitlines())
     if initial is None:
         return fail("Initial guest did not expose exactly eth0 and eth1.")
-    expected = {tokens(line) for line in EXPECTED}
+    expected = {tokens(line) for line in commands}
     observed: set[tuple[str, ...]] = set()
     defaults: list[str] = []
     readback: list[str] = []
@@ -122,7 +137,7 @@ def sanitize(scratch: Path, capture: Path) -> int:
         if not item:
             return fail("Unparseable DHCP relay configuration readback.")
         if item in expected:
-            if item in observed or not re.fullmatch(r"[A-Za-z0-9./' -]+", line.strip()):
+            if item in observed or not re.fullmatch(r"[A-Za-z0-9:./' -]+", line.strip()):
                 return fail("Duplicate or unexpected quoting in DHCP relay readback.")
             observed.add(item)
             readback.append(line.strip())
@@ -138,19 +153,19 @@ def sanitize(scratch: Path, capture: Path) -> int:
 
     capture.mkdir(parents=True, exist_ok=True)
     capture.chmod(0o700)
-    write_private(capture / "candidate.set", "\n".join(EXPECTED) + "\n")
+    write_private(capture / "candidate.set", "\n".join(commands) + "\n")
     write_private(capture / "running-readback.set", "\n".join(readback) + "\n")
     write_private(
         capture / "provenance.json",
         json.dumps(
             {
-                "phase": "relayedge",
+                "phase": phase,
                 "guest_version": VERSION,
-                "candidate_sha256": CANDIDATE_SHA256,
+                "candidate_sha256": digest,
                 "iso_sha256": ISO_SHA256,
                 "capture_time_utc": captured_at.isoformat(),
-                "readback_scope": "DHCPv4 relay listen/upstream interfaces, server and relay-agent packet policy",
-                "candidate_statement_count": len(EXPECTED),
+                "readback_scope": scope,
+                "candidate_statement_count": len(commands),
                 "readback_statement_count": len(observed),
                 "commit_readback_confirmed": True,
                 "hardware_identity_exported": False,

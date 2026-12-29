@@ -11,6 +11,7 @@ from pathlib import Path
 
 import pytest
 
+from lab.vyos.relaydual import preflight as dual
 from lab.vyos.relayedge import preflight, sanitize
 from opennv_rosetta import parse, translate
 from opennv_rosetta.model import ConfigError
@@ -111,8 +112,8 @@ def test_relayedge_is_registered_as_an_isolated_two_hub_config_phase():
     assert '"relayedge/preflight.py"' in container
     assert '"relayedge/sanitize.py"' in container
     assert "|relayedge|" in container_shell
-    assert "bridgevlans relayedge bgpedge" in expect
-    assert "{access bridgevlans relayedge}" in expect
+    assert "bridgevlans relayedge relaydual bgpedge" in expect
+    assert "{access bridgevlans relayedge relaydual}" in expect
     assert 'send_log "\\nROSETTA_[string toupper $phase]_INITIAL_START\\n"' in expect
 
 
@@ -133,6 +134,9 @@ assert prompt("Password: ") == "DO_NOT_EXPORT"
 print(op, end="", flush=True)
 assert prompt(op) == "set terminal length 0"
 print(op, end="", flush=True)
+if os.environ.get("VYOS_RELAY_PHASE") == "relaydual":
+    assert prompt(op) == "stty cols 180"
+    print(op, end="", flush=True)
 assert prompt(op) == "show configuration commands"
 print("set interfaces ethernet eth0 hw-id '02:00:00:00:00:10'")
 print("set interfaces ethernet eth1 hw-id '02:00:00:00:00:11'")
@@ -167,20 +171,22 @@ assert prompt(op) == "sudo poweroff"
 
 @pytest.mark.skipif(not shutil.which("expect"), reason="requires Tcl Expect")
 @pytest.mark.parametrize("case", ["success", "reject-command", "reject-commit"])
-def test_relayedge_expect_fake_serial_and_sanitizer_handoff(tmp_path: Path, case: str):
+@pytest.mark.parametrize("phase", ["relayedge", "relaydual"])
+def test_relayedge_expect_fake_serial_and_sanitizer_handoff(tmp_path: Path, case: str, phase: str):
     runner = VYOS / "run-vyos-config.exp"
     fake_qemu = tmp_path / "qemu-system-x86_64"
     fake_qemu.write_text(FAKE_SERIAL, encoding="utf-8")
     fake_qemu.chmod(0o700)
     (tmp_path / "vyos-password").write_text("DO_NOT_EXPORT\n", encoding="ascii")
-    candidate_path = tmp_path / "relayedge.set"
-    shutil.copyfile(LAB / "candidate.set", candidate_path)
+    candidate_path = tmp_path / f"{phase}.set"
+    shutil.copyfile(VYOS / phase / "candidate.set", candidate_path)
     result = subprocess.run(
-        ["expect", "-f", str(runner), "unused.iso", str(tmp_path), "relayedge"],
+        ["expect", "-f", str(runner), "unused.iso", str(tmp_path), phase],
         env={
             **os.environ,
             "PATH": str(tmp_path) + os.pathsep + os.environ["PATH"],
             "VYOS_RELAYEDGE_CASE": case,
+            "VYOS_RELAY_PHASE": phase,
             "VYOS_RELAYEDGE_CANDIDATE": str(candidate_path),
         },
         capture_output=True,
@@ -191,12 +197,12 @@ def test_relayedge_expect_fake_serial_and_sanitizer_handoff(tmp_path: Path, case
     failed = case != "success"
     assert (result.returncode != 0) is failed
     capture = tmp_path / "capture"
-    sanitized = sanitize.sanitize(tmp_path, capture)
+    sanitized = sanitize.sanitize(tmp_path, capture, phase)
     assert (sanitized != 0) is failed
     if failed:
         assert not capture.exists()
     else:
-        assert not (tmp_path / "relayedge.raw.txt").exists()
+        assert not (tmp_path / f"{phase}.raw.txt").exists()
         assert (capture / "running-readback.set").read_text(encoding="ascii") == (
             candidate_path.read_text(encoding="ascii")
         )
@@ -238,3 +244,20 @@ def test_relayedge_preserves_identity_when_children_replace_empty_parent_rows(tm
     raw.write_text(text)
     assert sanitize.sanitize(scratch, capture) == 0
     assert (capture / "running-readback.set").read_text() == candidate
+
+
+def test_relaydual_has_the_pinned_dual_stack_addresses_and_servers(tmp_path):
+    candidate = VYOS / "relaydual/candidate.set"
+    commands = dual.validate(candidate)
+    assert len(commands) == 14
+    assert "set service dhcpv6-relay listen-interface eth1" not in commands
+    assert "set service dhcpv6-relay listen-interface eth1 address 2001:db8:200::1" in commands
+    assert dual.EXPECTED_MODEL["opennv-rosetta:device"]["dhcp-relay"]["relay"][0]["servers"] == [
+        "198.51.100.2",
+        "198.51.100.3",
+    ]
+    with pytest.raises(ConfigError):
+        dual.validate(LAB / "candidate.set")
+    with pytest.raises(ConfigError):
+        preflight.validate(candidate)
+    assert sanitize.sanitize(tmp_path, tmp_path / "export", "unknown") == 1

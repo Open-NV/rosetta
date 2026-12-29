@@ -1355,6 +1355,9 @@ def check_references(
     for index, row in enumerate(device.get("dhcpv6", {}).get("relay", []), start=1):
         if row["profile"] not in {"sonic", "vyos"}:
             ref("dhcpv6-relay-interface", index, row["interface"] in interface_names)
+        if row["profile"] == "vyos":
+            for interface in row.get("listen-interface", []):
+                ref("dhcpv6-listen-interface", index, interface in interface_names)
         if "server-vrf" in row:
             ref("dhcpv6-server-vrf", index, row["server-vrf"] in vrfs)
         if "outgoing-interface" in row:

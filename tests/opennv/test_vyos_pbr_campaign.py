@@ -232,7 +232,10 @@ def test_runner_mode_is_literal_and_uses_one_isolated_port():
         in shell
     )
     assert "    pbr)" in run and "lab/vyos/pbr/validate.py" in run
-    assert "igp multicast discovery wan links bridgevlans bgpedge access pbr fabric" in expect
+    assert (
+        "igp multicast discovery wan links bridgevlans relayedge relaydual bgpedge access pbr fabric"
+        in expect
+    )
     assert 'set readback_start "ROSETTA_[string toupper $phase]_READBACK_START"' in expect
 
 

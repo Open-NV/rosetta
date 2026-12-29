@@ -1,0 +1,78 @@
+{
+  "opennv-rosetta:device": {
+    "dhcp-relay": {
+      "relay": [
+        {
+          "profile": "vyos",
+          "kind": "dhcp-relay-service",
+          "interface": "service",
+          "family": "ipv4",
+          "listen-interface": [
+            "eth1"
+          ],
+          "upstream-interface": [
+            "eth0"
+          ],
+          "servers": [
+            "198.51.100.2",
+            "198.51.100.3"
+          ],
+          "relay-agents-packets": "discard",
+          "hop-count": 5
+        }
+      ]
+    },
+    "interfaces": {
+      "interface": [
+        {
+          "name": "eth0",
+          "config": {
+            "name": "eth0",
+            "address": [
+              "198.51.100.1/24",
+              "2001:db8:100::1/64"
+            ]
+          }
+        },
+        {
+          "name": "eth1",
+          "config": {
+            "name": "eth1",
+            "address": [
+              "192.0.2.1/24",
+              "2001:db8:200::1/64"
+            ]
+          }
+        }
+      ]
+    },
+    "dhcpv6": {
+      "relay": [
+        {
+          "profile": "vyos",
+          "interface": "service",
+          "servers": [
+            "2001:db8:100::2"
+          ],
+          "listen-interface": [
+            "eth1"
+          ],
+          "listen-address": [
+            {
+              "interface": "eth1",
+              "address": "2001:db8:200::1"
+            }
+          ],
+          "upstream": [
+            {
+              "interface": "eth0",
+              "address": "2001:db8:100::2"
+            }
+          ],
+          "max-hop-count": 5,
+          "interface-id-option": true
+        }
+      ]
+    }
+  }
+}
