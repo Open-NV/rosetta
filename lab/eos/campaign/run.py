@@ -727,6 +727,8 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = Path(__file__).with_name("pref64-v1.json")
     elif case_set_id == "eos-pref64-multi-v1":
         manifest_path = Path(__file__).with_name("pref64-multi-v1.json")
+    elif case_set_id == "eos-largecomm-decimal-v1":
+        manifest_path = Path(__file__).with_name("largecomm-decimal-v1.json")
     elif case_set_id == "eos-largecomm-v1":
         manifest_path = Path(__file__).with_name("largecomm-v1.json")
     elif case_set_id == "eos-communities-v1":
@@ -1186,6 +1188,7 @@ def run_campaign(
             "eos-wired-auth-v1",
             "eos-pref64-multi-v1",
             "eos-largecomm-v1",
+            "eos-largecomm-decimal-v1",
             "eos-interconnect-dci-v2",
             "eos-interconnect-dci-v3",
             "eos-link-v1",
