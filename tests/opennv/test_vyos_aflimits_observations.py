@@ -26,6 +26,8 @@ ARCHIVED_RUNNER_SHA256 = {
     "lab/vyos/run.sh": "c956ae181f25e46d62e9f2fe04fbff58d6a01110672415941386994ccd329650",
     "lab/vyos/run-container.py": "178366612ae74f1991057891dbeb9b28ccc7e2a3c73705ac3f1017ad9e39d30d",
     "lab/vyos/run-container.sh": "98fa6bb7ba43e3fefb8a1280748a231699a2ca585133aec63e6e3aa99fffb80f",
+    "lab/vyos/run-vyos-config.exp": "88a6b9ab237584c8dbe11be5b7780d62208f50008bd2d743c35c0e017a2ff6b0",
+    "lab/vyos/sanitize-config-capture.py": "56b06bab1c338ae47be0221ebd39b89d51f6ba32a487b5546bd59debf65323fa",
 }
 
 

@@ -95,6 +95,11 @@ def render_peer_families(platform, peer):
         for direction in ("in", "out"):
             if name := cfg.get(route_key + direction):
                 lines.append(f"   {route_key[:-1]} {name} {direction}")
+        if state := cfg.get("iosxr-send-community-ebgp"):
+            lines.append(
+                "   send-community-ebgp"
+                + (" inheritance-disable" if state == "inheritance-disable" else "")
+            )
         if value := cfg.get("send-community"):
             if platform != "nxos" or row["name"] not in bgp_controls.FAMILIES:
                 raise ConfigError("Expected Nexus unicast community setting")
@@ -162,6 +167,9 @@ def render_families(platform, bgp):
         if af.get("profile") and af["profile"] != platform:
             raise ConfigError("BGP address family is bound to another native profile")
         name = af["name"]
+        origination = {row["prefix"]: row["route-map"] for row in af.get("eos-network-policy", [])}
+        if origination and platform != "eos":
+            raise ConfigError("Per-network policy requires EOS")
         if name in XR_VPN_FAMILIES:
             if platform != "iosxr" or af.get("profile") != "iosxr":
                 raise ConfigError("Provider VPN families require IOS XR")
@@ -202,7 +210,8 @@ def render_families(platform, bgp):
         lines.append(f" address-family {family}{suffix}")
         lines.extend(bgp_paths.family_lines(af, platform))
         for prefix in af.get("network", []):
-            lines.append("  " + network_line(platform, prefix))
+            suffix = " route-map " + origination[prefix] if prefix in origination else ""
+            lines.append("  " + network_line(platform, prefix) + suffix)
         for peer in af.get("peer", []):
             if platform not in PEER_ACTIVATION:
                 raise ConfigError("No peer activation mapping in this address family")
@@ -213,8 +222,10 @@ def render_families(platform, bgp):
                 lines.append(neighbor + " activate")
             if "inherit-policy" in cfg:
                 lines.append(neighbor + " inherit peer-policy " + cfg["inherit-policy"])
-            if cfg.get("send-community"):
-                lines.append(neighbor + " send-community " + cfg["send-community"])
+            if selector := cfg.get("send-community"):
+                lines.append(
+                    neighbor + " send-community" + ("" if selector == "bare" else " " + selector)
+                )
             for direction in ("in", "out"):
                 if route_map := cfg.get("route-map-" + direction):
                     lines.append(f"{neighbor} route-map {route_map} {direction}")
@@ -315,6 +326,14 @@ def validate_bgp(bgp):
                 raise ConfigError("Unsupported IOS XR provider VPN family option")
             if cfg.get("activate") is not True:
                 raise ConfigError("BGP neighbor address family must be activated")
+            if "iosxr-send-community-ebgp" in cfg and (
+                row["profile"] != "iosxr"
+                or row["name"] not in bgp_controls.FAMILIES
+                or not local_as
+                or not peer["config"].get("remote-as")
+                or peer["config"]["remote-as"] == local_as
+            ):
+                raise ConfigError("Expected an explicit external IOS XR unicast peer")
             if "send-community" in cfg and (
                 row["profile"] != "nxos" or row["name"] not in bgp_controls.FAMILIES
             ):
@@ -360,6 +379,18 @@ def validate_bgp(bgp):
                 if peer.get("config") != {"activate": True} or peer["address"] not in neighbors:
                     raise ConfigError("BGP Link-State activation requires a configured neighbor")
             continue
+        if "eos-network-policy" in family:
+            bound = [row["prefix"] for row in family["eos-network-policy"]]
+            prefixes = set(bound)
+            if (
+                not bound
+                or "profile" in family
+                or family["name"] not in bgp_controls.FAMILIES
+                or [prefix for prefix in family.get("network", []) if prefix in prefixes] != bound
+            ):
+                raise ConfigError(
+                    "EOS origination policies must follow the networks in this family"
+                )
         if family.get("redistribute-omp") or family.get("redistribute-omp-route-map"):
             if family.get("profile") != "iosxe_sdwan" or family["name"] != "ipv4-unicast":
                 raise ConfigError("OMP redistribution is supported only in cEdge IPv4 BGP")
@@ -370,13 +401,12 @@ def validate_bgp(bgp):
             if ip(prefix, "network", version) != prefix:
                 raise ConfigError("Invalid BGP address-family prefix")
         for peer in family.get("peer", []):
-            if (
-                "send-community" in peer.get("config", {})
-                and family.get("profile") != "iosxe_sdwan"
-            ):
-                raise ConfigError(
-                    "Default AF community transmission requires the managed XE profile"
-                )
+            if selector := peer.get("config", {}).get("send-community"):
+                profile = family.get("profile")
+                if family["name"] not in bgp_controls.FAMILIES or (
+                    profile != "iosxe" and not (profile == "iosxe_sdwan" and selector == "both")
+                ):
+                    raise ConfigError("Expected a qualified XE unicast community selector")
             if peer["address"] not in neighbors or not peer.get("config"):
                 raise ConfigError("Address-family peer has no matching neighbor or settings")
             if (peer["address"], family["name"]) in nested_families:

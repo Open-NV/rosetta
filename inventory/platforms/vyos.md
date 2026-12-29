@@ -4,11 +4,11 @@
 
 Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
 
-Of 209 feature families, **143** have primary examples, **141** have strict offline cases and **107** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **144** have primary examples, **142** have strict offline cases and **107** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
-| V | 100 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
+| V | 101 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
 | P | 41 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 4 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | N | 4 | The cited platform source expressly limits support. Check the exact vendor distribution and release. |
@@ -164,7 +164,8 @@ Example links open the first case in each group. Vector includes independent exp
 | IGP fast reroute | P | — | [Path](../schema/search.md#match-vyos-igp-fast-reroute) | [Strict 3](../../fixtures/research/vyos.json#L1907) · [Inspect 1](../../fixtures/research/vyos.json#L836) | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | [local-readback 924](#source-924) · [local-readback 926](#source-926) | [Path](../schema/search.md#match-vyos-redistribution) | [Vector 2](../../fixtures/typed/vyos.json#L1995) · [Strict 9](../../fixtures/research/vyos.json#L829) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | [local-readback 208](#source-208) · [local-readback 309](#source-309) · [local-readback 646](#source-646) · [local-readback 774](#source-774) | [Path](../schema/search.md#match-vyos-prefix-sets) | [Vector 7](../../fixtures/typed/vyos.json#L770) · [Strict 4](../../fixtures/research/vyos.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
-| Community sets | V | [local-readback 309](#source-309) | [Path](../schema/search.md#match-vyos-community-sets) | [Strict 1](../../fixtures/research/vyos.json#L843) | Standard, expanded, extended, large, regex, exact and additive |
+| Community sets | V | [local-readback 309](#source-309) | [Path](../schema/search.md#match-vyos-community-sets) | [Strict 1](../../fixtures/research/vyos.json#L843) | Standard, expanded, extended, regex, exact and additive |
+| BGP large communities | V | [documented 1053](#source-1053) | [Path](../schema/search.md#match-vyos-bgp-large-communities) | [Vector 5](../../fixtures/typed/vyos.json#L4298) · [Strict 3](../../fixtures/research/vyos.json#L3202) | RFC 8092 triples, lists, regex, exact matching, add, replace, selective delete, clear and peer export |
 | AS path lists | V | [local-readback 309](#source-309) | [Path](../schema/search.md#match-vyos-as-path-lists) | [Strict 1](../../fixtures/research/vyos.json#L850) | Regex, AS sets, dotted notation, private AS and ordering |
 | Route maps | V | [local-readback 208](#source-208) · [local-readback 309](#source-309) · [local-readback 646](#source-646) · [documented 995](#source-995) · [local-readback 1004](#source-1004) | [Path](../schema/search.md#match-vyos-route-maps) | [Vector 9](../../fixtures/typed/vyos.json#L556) · [Strict 14](../../fixtures/research/vyos.json#L59) · [Inspect 1](../../fixtures/research/vyos.json#L262) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
 | Routing Policy Language | - | — | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
@@ -1299,3 +1300,9 @@ Eight commands matched, including all six lengths, three explicit lifetimes and 
 **local-control-plane** · [VyOS rolling 2026.12.24-0014 RA receipt](../../fixtures/captures/vyos/pref64/trial-2/trial.json)
 
 The second Ethernet port received all six option 38 values in one checksum-valid RA. Implicit lifetimes were 65528 seconds. No client synthesis, withdrawal or forwarded traffic tested.
+
+### Source 1053
+
+**documented** · [VyOS rolling policy](https://docs.vyos.io/en/rolling/configuration/policy/route-map.html)
+
+Large-community route map matches and add, replace, delete and clear actions. Verify rule scope and FRR behavior separately.

@@ -4646,6 +4646,222 @@
     }
   },
   {
+    "id": "largecomm-nxos-match",
+    "native": "ip large-community-list standard LC seq 10 permit 4200000001:100:7 4200000001:200:8\nroute-map LC permit 10\n match large-community LC exact-match\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "kind": "large-community",
+              "name": "LC",
+              "profile": "nxos",
+              "list-type": "standard",
+              "filter-rule": [
+                {
+                  "position": 1,
+                  "action": "permit",
+                  "member": [
+                    "4200000001:100:7",
+                    "4200000001:200:8"
+                  ],
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LC",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "match-large-community": {
+                    "profile": "nxos",
+                    "operator": "exact",
+                    "list-ref": "LC"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "largecomm-nxos-expanded",
+    "native": "ip large-community-list expanded LX seq 20 permit \"^4200000001:.*$\"\nroute-map LX permit 10\n match large-community LX\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "kind": "large-community",
+              "name": "LX",
+              "profile": "nxos",
+              "list-type": "expanded",
+              "filter-rule": [
+                {
+                  "position": 1,
+                  "action": "permit",
+                  "member": [
+                    "^4200000001:.*$"
+                  ],
+                  "sequence": 20
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LX",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "match-large-community": {
+                    "profile": "nxos",
+                    "operator": "match",
+                    "list-ref": "LX"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "largecomm-nxos-replace",
+    "native": "route-map LC permit 10\n set large-community 4200000001:100:7 4200000001:200:8\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LC",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "set-large-community": {
+                    "profile": "nxos",
+                    "operation": "replace",
+                    "member": [
+                      "4200000001:100:7",
+                      "4200000001:200:8"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "largecomm-nxos-add",
+    "native": "route-map LC permit 10\n set large-community 4200000001:100:7 additive\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LC",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "set-large-community": {
+                    "profile": "nxos",
+                    "operation": "add",
+                    "member": [
+                      "4200000001:100:7"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "largecomm-nxos-delete",
+    "native": "ip large-community-list standard LC seq 10 permit 4200000001:100:7 4200000001:200:8\nroute-map LC permit 10\n set large-community-list LC delete\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "kind": "large-community",
+              "name": "LC",
+              "profile": "nxos",
+              "list-type": "standard",
+              "filter-rule": [
+                {
+                  "position": 1,
+                  "action": "permit",
+                  "member": [
+                    "4200000001:100:7",
+                    "4200000001:200:8"
+                  ],
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LC",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "set-large-community": {
+                    "profile": "nxos",
+                    "operation": "delete",
+                    "list-ref": "LC"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "largecomm-nxos-clear",
+    "native": "route-map LC permit 10\n set large-community none\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LC",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "set-large-community": {
+                    "profile": "nxos",
+                    "operation": "none"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "provision-poap-enable",
     "native": "boot poap enable\n",
     "expected": {

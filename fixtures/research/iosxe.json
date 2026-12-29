@@ -3141,5 +3141,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html",
     "assumption": "Paired 75 percent and implicit thresholds with a non-default restart control. Compare the device spelling separately from the submitted command and inspect active state before reconciliation.",
     "native": "router bgp 64512\n bgp router-id 192.0.2.201\n neighbor 192.0.2.19 remote-as 64513\n neighbor 192.0.2.19 maximum-prefix 180 75\n neighbor 192.0.2.20 remote-as 64513\n neighbor 192.0.2.20 maximum-prefix 180\n neighbor 192.0.2.21 remote-as 64513\n neighbor 192.0.2.21 maximum-prefix 190 75 warning-only\n neighbor 192.0.2.22 remote-as 64513\n neighbor 192.0.2.22 maximum-prefix 200 85 restart 7\n neighbor 192.0.2.23 remote-as 64513\n neighbor 192.0.2.23 maximum-prefix 210 75 discard-extra\n"
+  },
+  {
+    "id": "iosxe-largecomm-autonomous-policy",
+    "feature": "bgp-large-communities",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-large-comm.html",
+    "assumption": "Exact fixed C8000V candidate with no peer attachment. Review observed order, filtering, deletion and transmission independently.",
+    "native": "ip large-community-list 20 permit 4200000001:10:7\nip large-community-list 20 deny 4200000001:20:8\nip large-community-list standard LAB-LC permit 64512:30:1 64512:30:2\nip large-community-list expanded LAB-RX permit ^64512:40:.*$\nip large-community-list 120 deny ^64512:50:.*$\nroute-map LAB-LARGE permit 10\n match large-community 20\n set large-community 4200000001:10:7 additive\nroute-map LAB-LARGE permit 20\n match large-community LAB-LC exact-match\n set large-community 64512:30:1 64512:30:2\nroute-map LAB-LARGE permit 30\n match large-community LAB-RX\n set large-community none\nroute-map LAB-LARGE permit 40\n set large-community 64512:50:1 64512:50:2 additive\nroute-map LAB-LARGE permit 50\n set largecomm-list 20 delete\n"
+  },
+  {
+    "id": "iosxe-largecomm-same-number",
+    "feature": "bgp-large-communities",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-large-comm.html",
+    "assumption": "The same list number occupies separate standard and large-community namespaces. Both matches are intentional. Check AND behavior with real routes.",
+    "native": "ip community-list 42 permit 425984001\nip large-community-list 42 permit 4200000001:0:1\nroute-map EXTRANET permit 10\n match community 42\n match large-community 42 exact-match\n set large-community 4200000001:0:2 additive\nroute-map EXTRANET deny 100\n"
+  },
+  {
+    "id": "iosxe-largecomm-outbound-guard",
+    "feature": "bgp-large-communities",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-large-comm.html",
+    "assumption": "The IOS XE guide includes large communities in standard send mode. Confirm the attribute at an isolated peer before exporting this policy.",
+    "native": "ip large-community-list standard SITE permit 4200000001:10:10\nroute-map SITE-EXPORT permit 10\n match large-community SITE\n set large-community 4200000001:20:30 additive\nrouter bgp 64512\n bgp router-id 192.0.2.11\n neighbor 192.0.2.12 remote-as 64513\n address-family ipv4\n  neighbor 192.0.2.12 activate\n  neighbor 192.0.2.12 send-community standard\n  neighbor 192.0.2.12 route-map SITE-EXPORT out\n exit-address-family\n"
   }
 ]

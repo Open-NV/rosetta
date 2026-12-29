@@ -3365,5 +3365,40 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html",
     "assumption": "NCS 5500 IOS XR 7.10.1 or later. The neighbor seconds and the AF minutes are distinct settings. Their coexistence and precedence need device testing. Do not infer an effective interval.",
     "native": "router bgp 64512\n neighbor 2001:db8:120::75\n  remote-as 64513\n  maximum-prefix-restart-time 91\n  address-family ipv6 unicast\n   maximum-prefix 900 80 restart 3\n"
+  },
+  {
+    "id": "iosxr-largecomm-named-match",
+    "feature": "bgp-large-communities",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/26xx/configuration/guide/b-bgp-cg-ncs5500-26xx/implementing-bgp.html",
+    "assumption": "RPL condition uses a literal named set. Explicitly drop nonmatches and confirm export behavior separately from the policy definition.",
+    "native": "large-community-set PRIVATE\n  4200000001:10:1, 4200000001:10:2\nend-set\nroute-policy EDGE-OUT\n if large-community matches-any PRIVATE then\n  set large-community (64512:200:0) additive\n  pass\n else\n  drop\n endif\nend-policy\n"
+  },
+  {
+    "id": "iosxr-largecomm-all-terms",
+    "feature": "bgp-large-communities",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/26xx/configuration/guide/b-bgp-cg-ncs5500-26xx/implementing-bgp.html",
+    "assumption": "Each wildcard represents one complete field. Match every specified pattern and replace with a named literal set. Confirm with routes carrying extra values.",
+    "native": "large-community-set MARK\n  64512:0:1,\n  64512:0:2\nend-set\nroute-policy EXCHANGE\n if large-community matches-every (4200000001:100:*, 4200000001:200:*) then\n  set large-community MARK\n  pass\n else\n  drop\n endif\nend-policy\n"
+  },
+  {
+    "id": "iosxr-largecomm-within",
+    "feature": "bgp-large-communities",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/26xx/configuration/guide/b-bgp-cg-ncs5500-26xx/implementing-bgp.html",
+    "assumption": "Within has different semantics from every. Include empty-attribute and extra-member control routes in a peer lab.",
+    "native": "route-policy PRIVATE\n if large-community matches-within (64512:*:*, 64513:*:*) then\n  delete large-community not in (64512:10:*)\n  pass\n else\n  drop\n endif\nend-policy\n"
+  },
+  {
+    "id": "iosxr-largecomm-delete-set",
+    "feature": "bgp-large-communities",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/b-ncs5500-routing-cli-reference_chapter_0101.html",
+    "assumption": "A named delete removes matching triples only. Verify no other attribute changes and that a different set with the same name cannot satisfy this reference.",
+    "native": "large-community-set STRIP\n  4200000001:0:7\nend-set\nroute-policy CLEAN\n delete large-community in STRIP\n pass\nend-policy\n"
+  },
+  {
+    "id": "iosxr-largecomm-clear",
+    "feature": "bgp-large-communities",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/26xx/configuration/guide/b-bgp-cg-ncs5500-26xx/implementing-bgp.html",
+    "assumption": "Unconditional removal uses delete all. Check addresses with no existing large-community attribute and with other community types.",
+    "native": "route-policy CLEAR\n delete large-community all\n pass\nend-policy\n"
   }
 ]

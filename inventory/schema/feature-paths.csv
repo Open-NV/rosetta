@@ -88,6 +88,7 @@ iosxe,IGP fast reroute,fast-reroute,Cisco-IOS-XE-ospf-obsolete.yang,native/route
 iosxe,Redistribution,redistribute,Cisco-IOS-XE-multicast.yang,native/ip/msdp/redistribute/asn,uint16,74bed4607122cf97a706f8af0931bcb958fae5725c2f79c18e703d7c67a48fff
 iosxe,Prefix sets,prefix-list,Cisco-IOS-XE-ip.yang,native/ip/prefix-list/sequence-number,empty,9af2e2feab85540a5c5cb85c8db9427e7c92a7a95e6a7489566de953d37546d7
 iosxe,Community sets,community-list,Cisco-IOS-XE-bgp.yang,native/ip/community-list/expanded/name,string,badae1674c2f02bfc37d8240b8d7c19968aa43bdc844bcc516afa937c88eeaf1
+iosxe,BGP large communities,large-community-list,Cisco-IOS-XE-bgp.yang,native/ip/large-community-list/expanded/name,ios-types:community-name-string,badae1674c2f02bfc37d8240b8d7c19968aa43bdc844bcc516afa937c88eeaf1
 iosxe,AS path lists,as-path/access-list,Cisco-IOS-XE-bgp.yang,native/ip/as-path/access-list/name,uint16,badae1674c2f02bfc37d8240b8d7c19968aa43bdc844bcc516afa937c88eeaf1
 iosxe,Route maps,route-map,Cisco-IOS-XE-native.yang,native/route-map/name,string,33dcdbf1e628572fbb0ba7cb4d8d4bc92b581052db1868a7930f274bc91d24d0
 iosxe,Instance and AS,router/bgp,Cisco-IOS-XE-bgp.yang,native/router/bgp/id,ios-types:bgp-as-number-type,9e02dec54cfb6f254a5962a2fa1e164a313d541e5363c9ce884e470c7a55007c
@@ -413,6 +414,7 @@ iosxr,IGP fast reroute,remote-lfa,Cisco-IOS-XR-infra-rcmd-cfg.yang,router-conver
 iosxr,Redistribution,redistribute,Cisco-IOS-XR-um-router-rip-cfg.yang,router/rip/redistribute/isis/level,enumeration,1d4182fd83b746033134aaf5578d483d34611688f47962cbbe9324d4c3462d49
 iosxr,Prefix sets,prefix-lists,Cisco-IOS-XR-um-ipv4-prefix-list-cfg.yang,ipv4/prefix-lists/prefix-list/prefix-list-name,xr:Cisco-ios-xr-string,0980d31d9bb19862d535077cdd5dd9924c05bbb351d87778073817d2439c2e54
 iosxr,Community sets,community-sets,Cisco-IOS-XR-policy-repository-cfg.yang,routing-policy/sets/community-sets/community-set/set-name,xr:Cisco-ios-xr-string,c280f3fde53ae9de50245cd55733dcb520a276b3c7ec64a5dceafc214d878ee7
+iosxr,BGP large communities,large-community-sets,Cisco-IOS-XR-policy-repository-cfg.yang,routing-policy/sets/large-community-sets/large-community-set/set-name,xr:Cisco-ios-xr-string,c280f3fde53ae9de50245cd55733dcb520a276b3c7ec64a5dceafc214d878ee7
 iosxr,AS path lists,as-path-sets,Cisco-IOS-XR-policy-repository-cfg.yang,routing-policy/sets/as-path-sets/as-path-set/set-name,xr:Cisco-ios-xr-string,c280f3fde53ae9de50245cd55733dcb520a276b3c7ec64a5dceafc214d878ee7
 iosxr,Routing Policy Language,route-policies,Cisco-IOS-XR-policy-repository-cfg.yang,routing-policy/route-policies/route-policy/rpl-route-policy,xr:Rpl-policy,c280f3fde53ae9de50245cd55733dcb520a276b3c7ec64a5dceafc214d878ee7
 iosxr,Instance and AS,bgp/instance,Cisco-IOS-XR-ipv4-bgp-cfg.yang,bgp/instance/instance-name,xr:Cisco-ios-xr-string,c86f9b80b906c15e6d4bf99d442042a629591bb9c9cf844f68e7ee1964b2e908
@@ -641,6 +643,7 @@ vyos,IGP fast reroute,fast-reroute,protocols_isis.xml.in,protocols/isis/fast-rer
 vyos,Redistribution,redistribute,protocols_eigrp.xml.in,protocols/eigrp/redistribute,multi,93c1e9cc3ac8483cb2b768b180640d72eea026a9e0c77a2ce152425b4109ef7a
 vyos,Prefix sets,prefix-list,policy.xml.in,policy/prefix-list/{key}/description,value,954df48587149881424a0fad17d78a384c72f311d4eec48a5c3bc40614516b3c
 vyos,Community sets,community-list,policy.xml.in,policy/community-list/{key}/description,value,e49567b9d046d6a93ba6aca452067e9bf15650c4c31dae791bd757d3556f5ddb
+vyos,BGP large communities,large-community-list,policy.xml.in,policy/large-community-list/{key}/description,value,d4edaa83c947f6c13a85ccfe047addac92efe05f5861435fa5a84b42d4c6f14a
 vyos,AS path lists,as-path-list,policy.xml.in,policy/as-path-list/{key}/description,value,1b3d9c2be453942fc70b0abec3e3ed723cab7cc749e055ef69a83fbbe0374fbb
 vyos,Route maps,route-map,policy.xml.in,policy/route-map/{key}/description,value,9c5f59cdcf87efbf1be468e6c4a6cc31d4026722cd6cfdbfe5390285eb50cbb7
 vyos,Instance and AS,protocols/bgp,protocols_bgp.xml.in,protocols/bgp/system-as,value,e161465d78e68058cff89c33ff14140765aa71cc8cee7ac7d57c8343b319c239

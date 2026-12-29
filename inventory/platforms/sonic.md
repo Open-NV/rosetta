@@ -4,12 +4,12 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 209 feature families, **118** have primary examples, **116** have strict offline cases and **116** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **118** have primary examples, **116** have strict offline cases and **117** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | V | 57 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 56 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| P | 57 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 12 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | N | 1 | The cited platform source expressly limits support. Check the exact vendor distribution and release. |
 | ? | 43 | Unresolved applicability or lab path. Do not assume support. |
@@ -164,7 +164,8 @@ Example links open the first case in each group. Vector includes independent exp
 | IGP fast reroute | ? | — | — | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | [local-readback 310](#source-310) | — | [Vector 3](../../fixtures/typed/sonic.json#L2001) · [Strict 1](../../fixtures/research/sonic.json#L927) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | [local-readback 68](#source-68) · [local-readback 69](#source-69) · [local-readback 70](#source-70) · [local-readback 71](#source-71) · [local-readback 634](#source-634) | [Path](../schema/search.md#match-sonic-prefix-sets) | [Vector 7](../../fixtures/typed/sonic.json#L855) · [Strict 7](../../fixtures/research/sonic.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
-| Community sets | V | [local-readback 243](#source-243) | [Path](../schema/search.md#match-sonic-community-sets) | [Strict 1](../../fixtures/research/sonic.json#L500) | Standard, expanded, extended, large, regex, exact and additive |
+| Community sets | V | [local-readback 243](#source-243) | [Path](../schema/search.md#match-sonic-community-sets) | [Strict 1](../../fixtures/research/sonic.json#L500) | Standard, expanded, extended, regex, exact and additive |
+| BGP large communities | P | [documented 1054](#source-1054) · [caveat 1055](#source-1055) · [local-readback 1056](#source-1056) | — | — | RFC 8092 triples, lists, regex, exact matching, add, replace, selective delete, clear and peer export |
 | AS path lists | V | [local-readback 244](#source-244) | [Path](../schema/search.md#match-sonic-as-path-lists) | [Strict 1](../../fixtures/research/sonic.json#L507) | Regex, AS sets, dotted notation, private AS and ordering |
 | Route maps | V | [local-readback 72](#source-72) · [local-readback 73](#source-73) · [local-readback 74](#source-74) · [local-readback 75](#source-75) · [documented 996](#source-996) · [local-readback 1003](#source-1003) | [Path](../schema/search.md#match-sonic-route-maps) | [Vector 3](../../fixtures/typed/sonic.json#L790) · [Strict 14](../../fixtures/research/sonic.json#L241) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
 | Routing Policy Language | ? | — | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
@@ -2247,3 +2248,21 @@ Nine IPv4 neighbor AF projections matched including unsigned limits, threshold e
 **caveat** · [D-Link DQS-5000-56ZS SONiC image datasheet v1.02](https://www.dlink.com/en/-/media/product-pages/dqs/dqs-5000-56zs/dqs500056zsa1datasheetv102ww.pdf#page=3)
 
 D-Link lists RIPv1, RIPv2 and RIPng, including BFD for RIP and RIPng, on this switch. The product sheet leaves the daemon controls, persistence and CONFIG_DB representation on community SONiC VS open.
+
+### Source 1054
+
+**documented** · [SONiC BGP YANG 07b0b1a](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-common.yang)
+
+Neighbor AF send_community supports large. Do not infer matching or mutation from peer selection.
+
+### Source 1055
+
+**caveat** · [SONiC route-map YANG 07b0b1a](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang)
+
+The referenced CONFIG_DB model has standard and extended community actions. No equivalent large-community match or action is established here.
+
+### Source 1056
+
+**local-readback** · [SONiC VS master.1318746-cbd805516](../../fixtures/captures/sonic/campaigns/sonic-routing-18/sonic-bgp-family-reflect-self.json)
+
+The neighbor IPv4 unicast family retained send_community large in CONFIG_DB. No daemon, route policy or BGP UPDATE assertion.

@@ -6719,6 +6719,314 @@
       }
     }
   },
+  "iosxe-largecomm-autonomous-policy": {
+    "native_sha256": "a18d695a9a0bb13bf1529566541450a4fefff2155556a3b532271b5ee60e9347",
+    "statements": 18,
+    "syntax_sha256": "99b9f5b79a4e92cc261206d9203113b9a1e171e68de1bf7c051c7a22e1cf73d8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "4200000001:10:7"
+                  ],
+                  "position": 1
+                },
+                {
+                  "action": "deny",
+                  "member": [
+                    "4200000001:20:8"
+                  ],
+                  "position": 2
+                }
+              ],
+              "kind": "large-community",
+              "list-type": "standard",
+              "name": "20",
+              "profile": "iosxe"
+            },
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "64512:30:1",
+                    "64512:30:2"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "large-community",
+              "list-type": "standard",
+              "name": "LAB-LC",
+              "profile": "iosxe"
+            },
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "^64512:40:.*$"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "large-community",
+              "list-type": "expanded",
+              "name": "LAB-RX",
+              "profile": "iosxe"
+            },
+            {
+              "filter-rule": [
+                {
+                  "action": "deny",
+                  "member": [
+                    "^64512:50:.*$"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "large-community",
+              "list-type": "expanded",
+              "name": "120",
+              "profile": "iosxe"
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB-LARGE",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-large-community": {
+                    "list-ref": "20",
+                    "operator": "match",
+                    "profile": "iosxe"
+                  },
+                  "sequence": 10,
+                  "set-large-community": {
+                    "member": [
+                      "4200000001:10:7"
+                    ],
+                    "operation": "add",
+                    "profile": "iosxe"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "match-large-community": {
+                    "list-ref": "LAB-LC",
+                    "operator": "exact",
+                    "profile": "iosxe"
+                  },
+                  "sequence": 20,
+                  "set-large-community": {
+                    "member": [
+                      "64512:30:1",
+                      "64512:30:2"
+                    ],
+                    "operation": "replace",
+                    "profile": "iosxe"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "match-large-community": {
+                    "list-ref": "LAB-RX",
+                    "operator": "match",
+                    "profile": "iosxe"
+                  },
+                  "sequence": 30,
+                  "set-large-community": {
+                    "operation": "none",
+                    "profile": "iosxe"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "sequence": 40,
+                  "set-large-community": {
+                    "member": [
+                      "64512:50:1",
+                      "64512:50:2"
+                    ],
+                    "operation": "add",
+                    "profile": "iosxe"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "sequence": 50,
+                  "set-large-community": {
+                    "list-ref": "20",
+                    "operation": "delete",
+                    "profile": "iosxe"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-largecomm-outbound-guard": {
+    "native_sha256": "99e84f6b7894de1a4ee1144c501c1b2ccf151b67c9eb0d1fbb91a1f7a1352e8d",
+    "statements": 12,
+    "syntax_sha256": "5a8957828ba128e95daaa3c6c923e5e53dfed28fd686701570747be08ed83cd5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "peer": [
+                  {
+                    "address": "192.0.2.12",
+                    "config": {
+                      "activate": true,
+                      "route-map-out": "SITE-EXPORT",
+                      "send-community": "standard"
+                    }
+                  }
+                ],
+                "profile": "iosxe"
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.11"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.12",
+                "config": {
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "4200000001:10:10"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "large-community",
+              "list-type": "standard",
+              "name": "SITE",
+              "profile": "iosxe"
+            }
+          ],
+          "route-map": [
+            {
+              "name": "SITE-EXPORT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-large-community": {
+                    "list-ref": "SITE",
+                    "operator": "match",
+                    "profile": "iosxe"
+                  },
+                  "sequence": 10,
+                  "set-large-community": {
+                    "member": [
+                      "4200000001:20:30"
+                    ],
+                    "operation": "add",
+                    "profile": "iosxe"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-largecomm-same-number": {
+    "native_sha256": "45660413b3971c3a0da79695d15a81abdd6b8ef02f50d3bdda007f1de1b1e921",
+    "statements": 7,
+    "syntax_sha256": "ea51c561660804bb7b9bfa127ce5c4bc3672d656622e21d0c6e3f7cfdfcad307",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "425984001"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "community",
+              "name": "42",
+              "profile": "iosxe"
+            },
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "4200000001:0:1"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "large-community",
+              "list-type": "standard",
+              "name": "42",
+              "profile": "iosxe"
+            }
+          ],
+          "route-map": [
+            {
+              "name": "EXTRANET",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-community": "42",
+                  "match-large-community": {
+                    "list-ref": "42",
+                    "operator": "exact",
+                    "profile": "iosxe"
+                  },
+                  "sequence": 10,
+                  "set-large-community": {
+                    "member": [
+                      "4200000001:0:2"
+                    ],
+                    "operation": "add",
+                    "profile": "iosxe"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "sequence": 100
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-ldp-router-id": {
     "native_sha256": "fe8be25ac57b710d4d7340aba7836b44a878ed41bb7c2ab57b05d2c9d2810048",
     "statements": 2,

@@ -100,7 +100,8 @@ IS-IS|isis is-is isis-process
 IGP fast reroute|fast-reroute ti-lfa remote-lfa
 Redistribution|redistribute redistribution
 Prefix sets|prefix-list prefix-list6 prefix-sets prefix-set prefix-lists
-Community sets|community-set community-sets community-list large-community-list extcommunity-list
+Community sets|community-set community-sets community-list extcommunity-list
+BGP large communities|large-community-list large-community-set large-community-sets large-community largecomm-list large-comm-list
 AS path lists|as-path-set as-path-list as-path/access-list as-path-sets
 Route maps|route-map route-maps
 Routing Policy Language|route-policies route-policy/route-policies

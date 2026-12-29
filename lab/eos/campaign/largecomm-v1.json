@@ -1,0 +1,160 @@
+{
+  "case_set_id": "eos-largecomm-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "EOS-LC-REPLACE",
+    "EOS-LC-ADDITIVE",
+    "EOS-LC-LIST-REPLACE",
+    "EOS-LC-LIST-ADDITIVE",
+    "EOS-LC-LIST-DELETE",
+    "EOS-LC-LIST-MATCH",
+    "EOS-LC-REGEX",
+    "EOS-LC-OVERFLOW"
+  ],
+  "cases": [
+    {
+      "id": "literal-replace-multiple",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Probe direct values, multiple values in one clause, and documented as-dot leading ASN spelling on EOS 4.35.8M. This is configuration readback only.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "route-map EOS-LC-REPLACE permit 10", "mode": "route-map"},
+        {"command": "set large-community 10.10:20:30 40.40:50:60 1000:80:90", "mode": "route-map"}
+      ],
+      "expected": [
+        "route-map EOS-LC-REPLACE permit 10",
+        "   set large-community 10.10:20:30 40.40:50:60 1000:80:90"
+      ]
+    },
+    {
+      "id": "literal-additive-multiple",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Probe documented additive spelling with multiple values. No BGP route is evaluated, so preservation and deduplication behavior remain unqualified.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "route-map EOS-LC-ADDITIVE permit 10", "mode": "route-map"},
+        {"command": "set large-community 64512:100:1 64512:100:2 additive", "mode": "route-map"}
+      ],
+      "expected": [
+        "route-map EOS-LC-ADDITIVE permit 10",
+        "   set large-community 64512:100:1 64512:100:2 additive"
+      ]
+    },
+    {
+      "id": "list-replace-multiple-references",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Probe explicit list definitions, multiple list references, and replacement form. Arista documents concatenation of permit-sequence values from referenced lists.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "ip large-community-list EOS-LC-LIST-REPLACE-A permit 64512:10:1 64512:10:2", "mode": "global"},
+        {"command": "ip large-community-list EOS-LC-LIST-REPLACE-B permit 64512:20:1", "mode": "global"},
+        {"command": "route-map EOS-LC-LIST-REPLACE permit 10", "mode": "route-map"},
+        {"command": "set large-community large-community-list EOS-LC-LIST-REPLACE-A EOS-LC-LIST-REPLACE-B", "mode": "route-map"}
+      ],
+      "expected": [
+        "ip large-community-list EOS-LC-LIST-REPLACE-A permit 64512:10:1 64512:10:2",
+        "ip large-community-list EOS-LC-LIST-REPLACE-B permit 64512:20:1",
+        "route-map EOS-LC-LIST-REPLACE permit 10",
+        "   set large-community large-community-list EOS-LC-LIST-REPLACE-A EOS-LC-LIST-REPLACE-B"
+      ]
+    },
+    {
+      "id": "list-additive",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Probe additive use of a named list. No route is evaluated; runtime list expansion and attribute preservation are not qualified.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "ip large-community-list EOS-LC-LIST-ADDITIVE permit 64512:30:1 64512:30:2", "mode": "global"},
+        {"command": "route-map EOS-LC-LIST-ADDITIVE permit 10", "mode": "route-map"},
+        {"command": "set large-community large-community-list EOS-LC-LIST-ADDITIVE additive", "mode": "route-map"}
+      ],
+      "expected": [
+        "ip large-community-list EOS-LC-LIST-ADDITIVE permit 64512:30:1 64512:30:2",
+        "route-map EOS-LC-LIST-ADDITIVE permit 10",
+        "   set large-community large-community-list EOS-LC-LIST-ADDITIVE additive"
+      ]
+    },
+    {
+      "id": "list-delete",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Probe documented list-reference delete form. The campaign does not inject input communities or claim route-policy behavior.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "ip large-community-list EOS-LC-LIST-DELETE permit 64512:40:1 64512:40:2", "mode": "global"},
+        {"command": "route-map EOS-LC-LIST-DELETE permit 10", "mode": "route-map"},
+        {"command": "set large-community large-community-list EOS-LC-LIST-DELETE delete", "mode": "route-map"}
+      ],
+      "expected": [
+        "ip large-community-list EOS-LC-LIST-DELETE permit 64512:40:1 64512:40:2",
+        "route-map EOS-LC-LIST-DELETE permit 10",
+        "   set large-community large-community-list EOS-LC-LIST-DELETE delete"
+      ]
+    },
+    {
+      "id": "list-match-exact-multiple",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Probe documented match large-community syntax with two explicit lists and exact_match, keeping match and set children under their intended route-map sequence.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "ip large-community-list EOS-LC-LIST-MATCH-A permit 64512:50:1 64512:50:2", "mode": "global"},
+        {"command": "ip large-community-list EOS-LC-LIST-MATCH-B permit 64512:60:1", "mode": "global"},
+        {"command": "route-map EOS-LC-LIST-MATCH permit 10", "mode": "route-map"},
+        {"command": "match large-community EOS-LC-LIST-MATCH-A EOS-LC-LIST-MATCH-B exact_match", "mode": "route-map"},
+        {"command": "set local-preference 111", "mode": "route-map"}
+      ],
+      "expected": [
+        "ip large-community-list EOS-LC-LIST-MATCH-A permit 64512:50:1 64512:50:2",
+        "ip large-community-list EOS-LC-LIST-MATCH-B permit 64512:60:1",
+        "route-map EOS-LC-LIST-MATCH permit 10",
+        "   match large-community EOS-LC-LIST-MATCH-A EOS-LC-LIST-MATCH-B exact_match",
+        "   set local-preference 111"
+      ]
+    },
+    {
+      "id": "regexp-list-match",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Probe the documented regexp-list form and its use by match large-community. Regex boundary and matching semantics are not evaluated by this configuration-only case.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "ip large-community-list regexp EOS-LC-REGEX permit 10:[2-3][0-4]:_", "mode": "global"},
+        {"command": "route-map EOS-LC-REGEX permit 10", "mode": "route-map"},
+        {"command": "match large-community EOS-LC-REGEX", "mode": "route-map"}
+      ],
+      "expected": [
+        "ip large-community-list regexp EOS-LC-REGEX permit 10:[2-3][0-4]:_",
+        "route-map EOS-LC-REGEX permit 10",
+        "   match large-community EOS-LC-REGEX"
+      ]
+    },
+    {
+      "id": "neighbor-send-large",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Probe the documented BGP neighbor send-community large spelling and configuration readback. No routes or wire attributes are tested.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "router bgp 64512", "mode": "fabric-bgp"},
+        {"command": "neighbor 192.0.2.181 remote-as 64513", "mode": "fabric-bgp"},
+        {"command": "neighbor 192.0.2.181 send-community large", "mode": "fabric-bgp"}
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.181 remote-as 64513",
+        "   neighbor 192.0.2.181 send-community large"
+      ]
+    },
+    {
+      "id": "literal-uint32-overflow-control",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Probe rejection of a first component above the documented unsigned 32-bit maximum. Track the child independently. Only an explicit CLI rejection of this value counts as rejection evidence.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "route-map EOS-LC-OVERFLOW permit 10", "mode": "route-map"},
+        {"command": "set large-community 4294967296:1:1", "mode": "route-map"}
+      ],
+      "expected": [
+        "route-map EOS-LC-OVERFLOW permit 10",
+        "   set large-community 4294967296:1:1"
+      ]
+    }
+  ]
+}

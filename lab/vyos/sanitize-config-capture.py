@@ -52,6 +52,18 @@ PHASES: dict[str, dict[str, Any]] = {
         "count": 6,
         "strict_prefixes": ("set protocols bgp ",),
     },
+    "largecomm": {
+        "candidate": "largecomm.set",
+        "raw": "largecomm.raw.txt",
+        "fixture": None,
+        "start": "ROSETTA_LARGECOMM_READBACK_START",
+        "end": "ROSETTA_LARGECOMM_READBACK_END",
+        "count": 16,
+        "strict_prefixes": (
+            "set policy large-community-list ",
+            "set policy route-map ",
+        ),
+    },
     "updates": {
         "candidate": "updates.set",
         "raw": "updates.raw.txt",
@@ -617,7 +629,10 @@ def main() -> int:
     if not fixture_path.is_file() or candidate_path.read_bytes() != fixture_path.read_bytes():
         print("The private candidate differs from the literal phase fixture.", file=sys.stderr)
         return 1
-    if spec.get("sha256") and hashlib.sha256(candidate_path.read_bytes()).hexdigest() != spec["sha256"]:
+    if (
+        spec.get("sha256")
+        and hashlib.sha256(candidate_path.read_bytes()).hexdigest() != spec["sha256"]
+    ):
         print("The private candidate differs from its reviewed digest.", file=sys.stderr)
         return 1
     raw_path.chmod(0o600)
@@ -673,6 +688,7 @@ def main() -> int:
     boot_defaults = set()
     if phase in {
         "aflimits",
+        "largecomm",
         "segment",
         "igp",
         "multicast",
@@ -742,6 +758,7 @@ def main() -> int:
                 "containeridle": ("set", "container"),
                 "containerlog": ("set", "container"),
                 "aflimits": ("set", "protocols", "bgp"),
+                "largecomm": ("set", "policy"),
                 "monitoring": ("set", "service", "monitoring"),
                 "conntrack": ("set", "system", "conntrack"),
                 "webproxy": ("set", "service", "webproxy"),
@@ -834,7 +851,17 @@ def main() -> int:
     bare_eth0 = ("set", "interfaces", "ethernet", "eth0")
     required_readback = set(allowed) - optional_readback - readback_aliases
     populated = (
-        phase in {"segment", "pbr", "fabric", "edge-services", "webproxy", "mgmt", "v3links", *EDGE_PHASES}
+        phase
+        in {
+            "segment",
+            "pbr",
+            "fabric",
+            "edge-services",
+            "webproxy",
+            "mgmt",
+            "v3links",
+            *EDGE_PHASES,
+        }
         and bare_eth0 in boot_defaults
         and required_readback <= observed.keys()
         and observed.keys() <= allowed.keys()
@@ -844,8 +871,12 @@ def main() -> int:
     if phase == "ipoe":
         # A populated MAC entry may appear only as its child statements.
         # Require every child of this one synthetic key, including both rates.
-        parent = normalize("set service ipoe-server authentication interface eth0 mac 02:00:00:00:00:10")
-        children = {tokens for tokens in required_readback if tokens[:-2] == parent or tokens[:-3] == parent}
+        parent = normalize(
+            "set service ipoe-server authentication interface eth0 mac 02:00:00:00:00:10"
+        )
+        children = {
+            tokens for tokens in required_readback if tokens[:-2] == parent or tokens[:-3] == parent
+        }
         if parent not in required_readback or len(children) != 3:
             print("IPoE candidate is missing its fixed subscriber or rate pair.", file=sys.stderr)
             return 1
@@ -854,7 +885,8 @@ def main() -> int:
             required_readback.remove(parent)
         if not required_readback <= observed.keys():
             missing = [
-                str(i) for i, line in enumerate(expected, 1)
+                str(i)
+                for i, line in enumerate(expected, 1)
                 if normalize(line) in required_readback - observed.keys()
             ]
             print("IPoE missing required candidate lines " + ",".join(missing), file=sys.stderr)
@@ -886,12 +918,13 @@ def main() -> int:
         return 1
     if phase == "ipoe":
         interface_defaults = {
-            normalize(line)
-            for line in spec["optional_readback"]
-            if "interface eth0 " in line
+            normalize(line) for line in spec["optional_readback"] if "interface eth0 " in line
         }
         if not (readback_aliases | interface_defaults) & observed.keys():
-            print("IPoE interface presence is missing from the running configuration.", file=sys.stderr)
+            print(
+                "IPoE interface presence is missing from the running configuration.",
+                file=sys.stderr,
+            )
             return 1
 
     if phase == "mgmt":
@@ -938,7 +971,17 @@ def main() -> int:
             ["eth0", "eth1"]
             if phase == "access"
             else ["eth0"]
-            if phase in {"segment", "pbr", "fabric", "edge-services", "webproxy", "ipoe", "mgmt", *EDGE_PHASES}
+            if phase
+            in {
+                "segment",
+                "pbr",
+                "fabric",
+                "edge-services",
+                "webproxy",
+                "ipoe",
+                "mgmt",
+                *EDGE_PHASES,
+            }
             else ["eth0", "lo"]
             if phase in {"ospfv3", "igp", "multicast", "discovery", "wan", "links", "v3links"}
             else []
@@ -1173,11 +1216,17 @@ def main() -> int:
                 "subscriber_forwarding_asserted": False,
                 "known_defaults_may_be_omitted": True,
                 "mac_parent_represented_by_children": implicit_mac,
-                "interface_presence_read_back": bool((readback_aliases | {
-                    normalize(line)
-                    for line in spec["optional_readback"]
-                    if "interface eth0 " in line
-                }) & observed.keys()),
+                "interface_presence_read_back": bool(
+                    (
+                        readback_aliases
+                        | {
+                            normalize(line)
+                            for line in spec["optional_readback"]
+                            if "interface eth0 " in line
+                        }
+                    )
+                    & observed.keys()
+                ),
                 "bare_ethernet_parent_replaced_by_address": populated,
             }
         )

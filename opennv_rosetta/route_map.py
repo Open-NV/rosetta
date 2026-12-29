@@ -4,6 +4,8 @@ import re
 from dataclasses import dataclass, field
 
 from . import bgp_filters, pbr, route_metric, sonic_policy_actions
+from . import large_community as large
+from . import xr_large_community as xr_large
 from .bgp_filters import community
 from .model import ConfigError
 from .policy import LIST_PLATFORMS, decimal, store
@@ -86,6 +88,11 @@ def _validate_flow(statements, target=None):
     source = target
     vector = None
     for row in statements:
+        for key in row.keys() & large.SELECT:
+            native = row[key]["profile"]
+            if native not in large.MAPS or source not in {None, native}:
+                raise ConfigError("Native large-community policy requires the same platform")
+            source = native
         if "set-metric" in row:
             metric = row["set-metric"]
             source = route_metric.validate(metric, source)
@@ -117,7 +124,9 @@ def _validate_flow(statements, target=None):
             raise ConfigError("Expected exactly one route-map continuation target")
     if source is not None and highest > _limit(source):
         raise ConfigError("Route-map sequence exceeds the profile range")
-    if vector is not None or any("on-match" in row for row in statements):
+    if vector is not None or any(
+        "on-match" in row or row.keys() & large.SELECT for row in statements
+    ):
         if any("pbr" in row or "sonic-actions" in row for row in statements):
             raise ConfigError("Route-map continuation or metric requires a routing policy")
         if source != "nxos" and any("nxos-match-rpki" in row for row in statements):
@@ -126,6 +135,11 @@ def _validate_flow(statements, target=None):
 
 def validate_maps(policy):
     bgp_filters.validate(policy)
+    large_lists = {
+        (group["profile"], group["name"]): group
+        for group in policy.get("bgp-filter", [])
+        if group["kind"] == large.KIND
+    }
     definitions = {
         (row["kind"], row["name"])
         for row in policy.get("bgp-filter", [])
@@ -135,6 +149,7 @@ def validate_maps(policy):
         pbr.validate_map(item)
         _validate_flow(item["statement"])
         for row in item["statement"]:
+            large.validate(row, large_lists)
             for kind in ("community", "as-path"):
                 name = row.get("match-" + kind)
                 if name is not None and (kind, name) not in definitions:
@@ -146,12 +161,14 @@ def validate_maps(policy):
                     raise ConfigError("Cannot mix SONiC set actions with other route-map dialects")
                 sonic_policy_actions.validate(row)
             if row["action"] == "deny" and (
-                {"add-community", "local-preference"}.intersection(row) or "sonic-actions" in row
+                {"add-community", "local-preference", large.SET}.intersection(row)
+                or "sonic-actions" in row
             ):
                 raise ConfigError("Deny with set actions is outside this profile")
             if len(set(MATCH.values()).intersection(row)) > 1:
                 raise ConfigError("Combining match families is outside this profile")
     for row in policy.get("route-policy", []):
+        large.validate(row, large_lists, xr=True)
         if "drop-all" in row and (row["drop-all"] is not True or set(row) != {"name", "drop-all"}):
             raise ConfigError("An unconditional drop cannot carry actions or match conditions")
         if "add-community" in row:
@@ -187,13 +204,19 @@ class RouteMaps:
         if self.phase == "start" and (m := re.fullmatch(r"if destination in (\S+) then", cmd)):
             row["prefix-set-ref"] = m[1]
             self.phase = "actions"
+        elif self.phase == "start" and (condition := xr_large.parse_condition(cmd)):
+            row[large.MATCH] = condition
+            self.phase = "actions"
+        elif self.phase in {"start", "actions"} and (mutation := xr_large.parse_action(cmd)):
+            store(row, large.SET, mutation)
+            self.phase = "actions"
         elif self.phase == "start" and cmd == "drop":
             row["drop-all"] = True
             self.phase = "end-policy"
         elif self.phase in {"start", "actions"} and action(row, cmd, True):
             self.phase = "actions"
         elif self.phase in {"start", "actions"} and cmd == "pass":
-            self.phase = "else" if "prefix-set-ref" in row else "end-policy"
+            self.phase = "else" if "prefix-set-ref" in row or large.MATCH in row else "end-policy"
         elif self.phase == "else" and cmd == "else":
             self.phase = "drop"
         elif self.phase == "drop" and cmd == "drop":
@@ -218,6 +241,8 @@ class RouteMaps:
             return True
         if len(s.parents) == 1 and (header := re.fullmatch(CLAUSE, s.parents[0])):
             row = self.statement(header[1], header[3], platform)
+            if large.cli(platform, row, s.command):
+                return True
             if s.command.startswith("set metric "):
                 store(
                     row,
@@ -253,6 +278,8 @@ class RouteMaps:
         match fields:
             case ("set", "policy", "route-map", name, "rule", number, *rest):
                 row = self.statement(name, number)
+                if large.vyos(row, rest):
+                    return True
                 match rest:
                     case ("on-match", "next"):
                         store(row, "on-match", {"profile": "vyos", "next": True})
@@ -323,7 +350,12 @@ def render(platform, policy, db=None):
         ref = row.get("prefix-set-ref")
         if ref:
             lines.append(f" if destination in {ref} then")
-        indent = "  " if ref else " "
+        elif large.MATCH in row:
+            lines.append(" " + xr_large.render_condition(row[large.MATCH]))
+        conditional = bool(ref or large.MATCH in row)
+        indent = "  " if conditional else " "
+        if large.SET in row:
+            lines.append(indent + xr_large.render_action(row[large.SET]))
         if "local-preference" in row:
             lines.append(indent + f"set local-preference {row['local-preference']}")
         if "add-community" in row:
@@ -331,7 +363,7 @@ def render(platform, policy, db=None):
         if "set-med" in row:
             lines.append(indent + "set med " + route_metric.render_xr(row["set-med"]))
         lines.append(indent + "pass")
-        if ref:
+        if conditional:
             lines.extend([" else", "  drop", " endif"])
         lines.append("end-policy")
     for item in policy.get("route-map", []):
@@ -367,6 +399,15 @@ def render(platform, policy, db=None):
             for kind in ("community", "as-path"):
                 if "match-" + kind in row:
                     lines.append(body + f"match {kind} " + row["match-" + kind])
+            if large.MATCH in row:
+                lines.append(body + large.render_match(platform, row[large.MATCH]))
+            if large.SET in row:
+                update = row[large.SET]
+                if platform == "vyos" and "member" in update:
+                    for value in update["member"]:
+                        lines.append(body + f"set large-community {update['operation']} '{value}'")
+                else:
+                    lines.append(body + large.render_action(platform, update))
             if "local-preference" in row:
                 lines.append(body + f"set local-preference {row['local-preference']}")
             if "add-community" in row:

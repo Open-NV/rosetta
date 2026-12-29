@@ -727,6 +727,8 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = Path(__file__).with_name("pref64-v1.json")
     elif case_set_id == "eos-pref64-multi-v1":
         manifest_path = Path(__file__).with_name("pref64-multi-v1.json")
+    elif case_set_id == "eos-largecomm-v1":
+        manifest_path = Path(__file__).with_name("largecomm-v1.json")
     elif case_set_id == "eos-communities-v1":
         manifest_path = Path(__file__).with_name("communities-v1.json")
     elif case_set_id == "eos-prefix-limits-v2":
@@ -816,6 +818,7 @@ def _global_statement(line: str) -> bool:
             "ip routing vrf ",
             "ip prefix-list ",
             "ip community-list ",
+            "ip large-community-list ",
             "ip as-path access-list ",
             "ip dhcp snooping vlan ",
             "ip arp inspection vlan ",
@@ -869,7 +872,9 @@ def filter_readback(config: str, expected: list[str]) -> tuple[list[str], list[s
             raise ValueError("Expected individually scoped lines")
         actual = []
         seen = set()
-        strict_metric = expected[0].startswith(("route-map EOS-ROUTE-METRIC-LAB ", "route-map EOS-MED-"))
+        strict_metric = expected[0].startswith(
+            ("route-map EOS-ROUTE-METRIC-LAB ", "route-map EOS-MED-")
+        )
         metric_header = " ".join(expected[0].split()[:2]) + " "
         extra_metric = False
         for path, _ in _scoped_lines(config.splitlines()):
@@ -1180,6 +1185,7 @@ def run_campaign(
             "eos-dhcp-client-v1",
             "eos-wired-auth-v1",
             "eos-pref64-multi-v1",
+            "eos-largecomm-v1",
             "eos-interconnect-dci-v2",
             "eos-interconnect-dci-v3",
             "eos-link-v1",

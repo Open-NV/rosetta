@@ -79,3 +79,4 @@ PTP and SyncE|hardware|Identify hardware timestamping and clock-source support. 
 Environmental alarms|hardware|Verify physical sensor identities and thresholds. Use the vendor test method for alarm generation and clearing without stressing components.
 Port security|peer|Confirm enforcement on an access port. Verify address learning, the configured maximum, violation response and recovery.
 PREF64 router advertisements|peer|Confirm native support for RFC 8781. Capture option 38 at an isolated client, verify prefix lengths and lifetime scaling, then test withdrawal separately from DNS64 and translation.
+BGP large communities|peer|Confirm native RFC 8092 policy support and the export selector separately. Advertise a test route to an isolated peer, verify all three 32-bit fields, then check replacement, deletion, suppression and withdrawal.

@@ -4,14 +4,14 @@
 
 Lab target — [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab.
 
-Of 209 feature families, **145** have primary examples, **115** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **145** have primary examples, **115** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | P | 2 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | C | 138 | Controller-managed. Use an onboarded virtual cEdge and compatible Manager and control components. A standalone CLI cannot prove policy delivery. |
 | H | 12 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
-| ? | 43 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 44 | Unresolved applicability or lab path. Do not assume support. |
 | - | 14 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -163,7 +163,8 @@ Example links open the first case in each group. Vector includes independent exp
 | IGP fast reroute | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-igp-fast-reroute) | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | C | [documented 120](#source-120) | [Path](../schema/search.md#match-iosxe_sdwan-redistribution) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L4856) · [Strict 3](../../fixtures/research/iosxe_sdwan.json#L171) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | C | [documented 186](#source-186) | [Path](../schema/search.md#match-iosxe_sdwan-prefix-sets) | [Vector 7](../../fixtures/typed/iosxe_sdwan.json#L2751) · [Strict 6](../../fixtures/research/iosxe_sdwan.json#L52) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
-| Community sets | C | [documented 158](#source-158) | [Path](../schema/search.md#match-iosxe_sdwan-community-sets) | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L535) | Standard, expanded, extended, large, regex, exact and additive |
+| Community sets | C | [documented 158](#source-158) | [Path](../schema/search.md#match-iosxe_sdwan-community-sets) | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L535) | Standard, expanded, extended, regex, exact and additive |
+| BGP large communities | ? | — | — | — | RFC 8092 triples, lists, regex, exact matching, add, replace, selective delete, clear and peer export |
 | AS path lists | C | [documented 176](#source-176) | [Path](../schema/search.md#match-iosxe_sdwan-as-path-lists) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L556) | Regex, AS sets, dotted notation, private AS and ordering |
 | Route maps | C | [documented 187](#source-187) · [documented 991](#source-991) | [Path](../schema/search.md#match-iosxe_sdwan-route-maps) | [Vector 7](../../fixtures/typed/iosxe_sdwan.json#L2595) · [Strict 6](../../fixtures/research/iosxe_sdwan.json#L241) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
 | Routing Policy Language | - | — | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |

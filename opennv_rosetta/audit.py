@@ -111,7 +111,9 @@ def _cli_units(snapshot: Snapshot, text: str) -> tuple[_Unit, ...]:
         starts.append(statement.index)
         if snapshot.platform == "iosxr":
             # RPL is delimited by explicit terminators, even on unindented input.
-            if statement.command.startswith(("prefix-set ", "community-set ", "as-path-set ")):
+            if statement.command.startswith(
+                ("prefix-set ", "community-set ", "as-path-set ", "large-community-set ")
+            ):
                 closing = "end-set"
             elif statement.command.startswith("route-policy "):
                 closing = "end-policy"

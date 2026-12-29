@@ -1,6 +1,6 @@
 # Rosetta feature and lab inventory
 
-209 feature families across 8 operating profiles. Each cell is a **test plan**. Only T and X report an external virtual test result or explicit limitation. N records an explicit platform limitation. Local captures and offline translation results have separate evidence.
+210 feature families across 8 operating profiles. Each cell is a **test plan**. Only T and X report an external virtual test result or explicit limitation. N records an explicit platform limitation. Local captures and offline translation results have separate evidence.
 
 The physical data-link scope is Ethernet, including WAN handoffs. Management consoles are a separate access path. The variation column is a set of cases to investigate across the row. A cell does not imply that every variation exists on that platform. Version, hardware, role, license, interface type and dependencies must be recorded before qualifying a feature.
 
@@ -178,7 +178,8 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | IGP fast reroute | P | P | ? | ? | P | P | ? | P | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | V | C | V | V | V | V | V | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | V | C | V | V | V | V | V | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
-| Community sets | V | V | C | V | V | V | V | V | Standard, expanded, extended, large, regex, exact and additive |
+| Community sets | V | V | C | V | V | V | V | V | Standard, expanded, extended, regex, exact and additive |
+| BGP large communities | ? | V | ? | V | V | V | P | V | RFC 8092 triples, lists, regex, exact matching, add, replace, selective delete, clear and peer export |
 | AS path lists | V | V | C | V | V | V | V | V | Regex, AS sets, dotted notation, private AS and ordering |
 | Route maps | V | V | C | V | - | V | V | V | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
 | Routing Policy Language | - | - | - | - | V | ? | ? | - | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |

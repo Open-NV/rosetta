@@ -760,6 +760,13 @@ def check_references(
             for key in ("inside-vrf", "outside-vrf"):
                 ref("nat-" + key, index, mapping[key] in vrfs)
 
+    from . import large_community as large
+
+    def large_refs(row, index):
+        for field in sorted(large.SELECT & row.keys()):
+            for name in large.references(row[field]):
+                ref("large-community-list", index, (large.KIND, name) in bgp_filters)
+
     position = 0
     for route_map in policy.get("route-map", []):
         for statement in route_map.get("statement", []):
@@ -783,11 +790,13 @@ def check_references(
                         position,
                         (family, statement[field]) in prefix_lists,
                     )
+            large_refs(statement, position)
             for field, kind in (("match-community", "community"), ("match-as-path", "as-path")):
                 if field in statement:
                     ref("route-map-bgp-filter", position, (kind, statement[field]) in bgp_filters)
 
     for index, row in enumerate(policy.get("route-policy", []), start=1):
+        large_refs(row, index)
         if "prefix-set-ref" in row:
             ref("route-policy-prefix-set", index, row["prefix-set-ref"] in prefix_sets)
 
@@ -856,6 +865,8 @@ def check_references(
                 if name := peer.get(f"{kind}-{direction}"):
                     ref("evpn-" + kind, index, name in definitions)
     for index, family in enumerate(bgp.get("afi-safi", []), start=1):
+        for position, binding in enumerate(family.get("eos-network-policy", []), start=1):
+            ref("bgp-network-route-map", position, binding["route-map"] in route_maps)
         for position, _ in enumerate(family.get("peer-group-limit", []), start=1):
             # This profile does not model creation of a peer group. Never
             # resolve a name against a direct peer, policy or Manager object.

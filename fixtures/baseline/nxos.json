@@ -6136,6 +6136,181 @@
       }
     }
   },
+  "nxos-largecomm-expanded-delete": {
+    "native_sha256": "90dd51db74c45239db00dcb46b88108064b442b0d43539275406cf0133056311",
+    "statements": 4,
+    "syntax_sha256": "27314c142615ba91f244e0c221bb9c6efdcd35bbe7f73c32f28aafb17d9041c4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "^64512:40:1$"
+                  ],
+                  "position": 1,
+                  "sequence": 20
+                }
+              ],
+              "kind": "large-community",
+              "list-type": "expanded",
+              "name": "EXPORT",
+              "profile": "nxos"
+            }
+          ],
+          "route-map": [
+            {
+              "name": "EDGE",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-large-community": {
+                    "list-ref": "EXPORT",
+                    "operator": "match",
+                    "profile": "nxos"
+                  },
+                  "sequence": 10,
+                  "set-large-community": {
+                    "list-ref": "EXPORT",
+                    "operation": "delete",
+                    "profile": "nxos"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-largecomm-ordered-members": {
+    "native_sha256": "c38c32b8bbc556c798e85a79a4e613f3a0f84293b661f69bf4baf2518c039e8d",
+    "statements": 6,
+    "syntax_sha256": "a995286b1f49f3b87a92cec3829bb26c32e94099f355bbb1f4981decd6b166f6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "deny",
+                  "member": [
+                    "64512:100:8"
+                  ],
+                  "position": 1,
+                  "sequence": 5
+                },
+                {
+                  "action": "permit",
+                  "member": [
+                    "64512:100:7"
+                  ],
+                  "position": 2,
+                  "sequence": 15
+                }
+              ],
+              "kind": "large-community",
+              "list-type": "standard",
+              "name": "SITE",
+              "profile": "nxos"
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LARGE",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-large-community": {
+                    "list-ref": "SITE",
+                    "operator": "exact",
+                    "profile": "nxos"
+                  },
+                  "sequence": 10,
+                  "set-large-community": {
+                    "member": [
+                      "4200000001:30:1"
+                    ],
+                    "operation": "add",
+                    "profile": "nxos"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-largecomm-replace-and-clear": {
+    "native_sha256": "565807e75c043e62e651bbc7c595726da85ff74edca8d2d84558abd0534d6aa0",
+    "statements": 6,
+    "syntax_sha256": "f508e0b1839f42126b8534b02bbc719c032009c350826c2d493d00c0545a5f8c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "4200000001:200:1"
+                  ],
+                  "position": 1,
+                  "sequence": 10
+                }
+              ],
+              "kind": "large-community",
+              "list-type": "standard",
+              "name": "SERVICE",
+              "profile": "nxos"
+            }
+          ],
+          "route-map": [
+            {
+              "name": "EXTRANET",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-large-community": {
+                    "list-ref": "SERVICE",
+                    "operator": "match",
+                    "profile": "nxos"
+                  },
+                  "sequence": 10,
+                  "set-large-community": {
+                    "member": [
+                      "64512:200:20",
+                      "64512:200:21"
+                    ],
+                    "operation": "replace",
+                    "profile": "nxos"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "sequence": 30,
+                  "set-large-community": {
+                    "operation": "none",
+                    "profile": "nxos"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-ldp-router-id": {
     "native_sha256": "5b9956c5b70efbbd9b9f6f4e356010d28f144567e88d58e0468cea10bdc488ef",
     "statements": 3,

@@ -9574,6 +9574,185 @@
       }
     }
   },
+  "iosxr-largecomm-all-terms": {
+    "native_sha256": "4cba7935fb551a6ec9e199f6c0c95c4d2e8dbc03fb815be0eb9a38c64ca22186",
+    "statements": 12,
+    "syntax_sha256": "947363a15c0e9f781e63a72d9ff2e3e6661899e7f3eda97971b528e7d56b1ef7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "member": [
+                    "64512:0:1",
+                    "64512:0:2"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "large-community",
+              "list-type": "standard",
+              "name": "MARK",
+              "profile": "iosxr"
+            }
+          ],
+          "route-policy": [
+            {
+              "match-large-community": {
+                "member": [
+                  "4200000001:100:*",
+                  "4200000001:200:*"
+                ],
+                "operator": "matches-every",
+                "profile": "iosxr"
+              },
+              "name": "EXCHANGE",
+              "set-large-community": {
+                "list-ref": "MARK",
+                "operation": "replace",
+                "profile": "iosxr"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-largecomm-clear": {
+    "native_sha256": "989efaced84e3b1ace7e7161616aa1376a3d4b171723eaded0ea274ba3e04b44",
+    "statements": 4,
+    "syntax_sha256": "284be442e71d6d8bd7767daf6cc1d907a1b66a02eca18587571ced5486b307e5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-policy": [
+            {
+              "name": "CLEAR",
+              "set-large-community": {
+                "operation": "none",
+                "profile": "iosxr"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-largecomm-delete-set": {
+    "native_sha256": "16461f59cd752717d00f82e8ef6faade2e5581212c796af2f1291e049d537b79",
+    "statements": 7,
+    "syntax_sha256": "6cfb9c674b732c16abc7b9a725b91b904758483b99569de16536b13dc577d3f5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "member": [
+                    "4200000001:0:7"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "large-community",
+              "list-type": "standard",
+              "name": "STRIP",
+              "profile": "iosxr"
+            }
+          ],
+          "route-policy": [
+            {
+              "name": "CLEAN",
+              "set-large-community": {
+                "list-ref": "STRIP",
+                "operation": "delete",
+                "profile": "iosxr"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-largecomm-named-match": {
+    "native_sha256": "133f7aa29cfff5315e9bf8ea0babe16cf27ac5bd1f208350473b467cc6ef9324",
+    "statements": 11,
+    "syntax_sha256": "2a93737fd05498fdcdc72523be2646654432e1005845718cfcc71ad2d66e1143",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "member": [
+                    "4200000001:10:1",
+                    "4200000001:10:2"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "large-community",
+              "list-type": "standard",
+              "name": "PRIVATE",
+              "profile": "iosxr"
+            }
+          ],
+          "route-policy": [
+            {
+              "match-large-community": {
+                "list-ref": "PRIVATE",
+                "operator": "matches-any",
+                "profile": "iosxr"
+              },
+              "name": "EDGE-OUT",
+              "set-large-community": {
+                "member": [
+                  "64512:200:0"
+                ],
+                "operation": "add",
+                "profile": "iosxr"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-largecomm-within": {
+    "native_sha256": "cb02663f173fb322a7056043396fdbaf640189c435ced7a8ccca071571823340",
+    "statements": 8,
+    "syntax_sha256": "58faf6bec6eb190ed5f22c972ec9d5b09295029ef96c2fa3c361b9619f3a2bdd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-policy": [
+            {
+              "match-large-community": {
+                "member": [
+                  "64512:*:*",
+                  "64513:*:*"
+                ],
+                "operator": "matches-within",
+                "profile": "iosxr"
+              },
+              "name": "PRIVATE",
+              "set-large-community": {
+                "member": [
+                  "64512:10:*"
+                ],
+                "operation": "delete-except",
+                "profile": "iosxr"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-licensing-disconnected": {
     "native_sha256": "8a751af32ca3a29ab4801eac5ca72bb977930b513b8db40efd5c85468392bd56",
     "statements": 1,

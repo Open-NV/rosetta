@@ -27,6 +27,7 @@ def main() -> int:
         "ospfv3",
         "bgpcontrols",
         "aflimits",
+        "largecomm",
         "updates",
         "reststrict",
         "restauth",
@@ -127,6 +128,7 @@ def main() -> int:
             "ospfv3",
             "bgpcontrols",
             "aflimits",
+            "largecomm",
             "updates",
             "reststrict",
             "restauth",
@@ -281,6 +283,8 @@ def main() -> int:
                 candidate = Path(__file__).parent / "bgpedge/candidate.set"
             elif config_phase == "aflimits":
                 candidate = Path(__file__).parent / "aflimits/candidate.set"
+            elif config_phase == "largecomm":
+                candidate = Path(__file__).parent / "largecomm/candidate.set"
             elif config_phase == "access":
                 candidate = Path(__file__).parent / "access/candidate.set"
             elif config_phase == "pbr":

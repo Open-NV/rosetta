@@ -7,13 +7,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
 | ios | [226](../fixtures/typed/ios.json) | [365](../fixtures/research/ios.json) | 352 | 0 | 148 |
-| iosxe | [255](../fixtures/typed/iosxe.json) | [449](../fixtures/research/iosxe.json) | 424 | 0 | 161 |
+| iosxe | [261](../fixtures/typed/iosxe.json) | [452](../fixtures/research/iosxe.json) | 427 | 0 | 162 |
 | iosxe_sdwan | [271](../fixtures/typed/iosxe_sdwan.json) | [227](../fixtures/research/iosxe_sdwan.json) | 216 | 0 | 95 |
-| nxos | [224](../fixtures/typed/nxos.json) | [386](../fixtures/research/nxos.json) | 357 | 0 | 145 |
-| iosxr | [173](../fixtures/typed/iosxr.json) | [481](../fixtures/research/iosxr.json) | 404 | 52 | 139 |
-| eos | [201](../fixtures/typed/eos.json) | [390](../fixtures/research/eos.json) | 369 | 0 | 155 |
+| nxos | [230](../fixtures/typed/nxos.json) | [389](../fixtures/research/nxos.json) | 360 | 0 | 146 |
+| iosxr | [179](../fixtures/typed/iosxr.json) | [486](../fixtures/research/iosxr.json) | 409 | 52 | 140 |
+| eos | [206](../fixtures/typed/eos.json) | [401](../fixtures/research/eos.json) | 380 | 0 | 156 |
 | sonic | [123](../fixtures/typed/sonic.json) | [483](../fixtures/research/sonic.json) | 480 | 0 | 179 |
-| vyos | [178](../fixtures/typed/vyos.json) | [457](../fixtures/research/vyos.json) | 446 | 0 | 167 |
+| vyos | [183](../fixtures/typed/vyos.json) | [460](../fixtures/research/vyos.json) | 449 | 0 | 168 |
 
 ## ios
 
@@ -838,6 +838,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-bgp-discard-extra-ipv6 | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html) |
 | iosxe-bgp-cap-trial-limits | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html) |
 | iosxe-bgp-cap-trial-limitdefaults | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html) |
+| iosxe-largecomm-autonomous-policy | bgp-large-communities | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-large-comm.html) |
+| iosxe-largecomm-same-number | bgp-large-communities | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-large-comm.html) |
+| iosxe-largecomm-outbound-guard | bgp-large-communities | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-large-comm.html) |
 
 ## iosxe_sdwan
 
@@ -1461,6 +1464,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-bgp-advertise-extended | routing-bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_s_cmds.html) |
 | nxos-bgp-advertise-both-discard | routing-bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_s_cmds.html) |
 | nxos-bgp-advertise-v6-bare-restart | routing-bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_s_cmds.html) |
+| nxos-largecomm-ordered-members | bgp-large-communities | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_route_policy_manager.html) |
+| nxos-largecomm-expanded-delete | bgp-large-communities | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_route_policy_manager.html) |
+| nxos-largecomm-replace-and-clear | bgp-large-communities | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_route_policy_manager.html) |
 
 ## iosxr
 
@@ -1947,6 +1953,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-bgp-threshold-only | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
 | iosxr-bgp-neighbor-restart-seconds | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
 | iosxr-bgp-neighbor-and-family-restart | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
+| iosxr-largecomm-named-match | bgp-large-communities | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/26xx/configuration/guide/b-bgp-cg-ncs5500-26xx/implementing-bgp.html) |
+| iosxr-largecomm-all-terms | bgp-large-communities | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/26xx/configuration/guide/b-bgp-cg-ncs5500-26xx/implementing-bgp.html) |
+| iosxr-largecomm-within | bgp-large-communities | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/26xx/configuration/guide/b-bgp-cg-ncs5500-26xx/implementing-bgp.html) |
+| iosxr-largecomm-delete-set | bgp-large-communities | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/b-ncs5500-routing-cli-reference_chapter_0101.html) |
+| iosxr-largecomm-clear | bgp-large-communities | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/26xx/configuration/guide/b-bgp-cg-ncs5500-26xx/implementing-bgp.html) |
 
 ## eos
 
@@ -2342,6 +2353,17 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-pref64-prefix-48 | pref64 | Typed | [Source](https://www.arista.com/en/support/toi/tag/pref64) |
 | eos-pref64-prefix-40 | pref64 | Typed | [Source](https://www.arista.com/en/support/toi/tag/pref64) |
 | eos-pref64-prefix-32 | pref64 | Typed | [Source](https://www.arista.com/en/support/toi/tag/pref64) |
+| eos-largecomm-literal-replace-multiple | bgp-large-communities | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-largecomm-literal-additive-multiple | bgp-large-communities | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-largecomm-list-replace-multiple-references | bgp-large-communities | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-largecomm-list-additive | bgp-large-communities | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-largecomm-list-delete | bgp-large-communities | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-largecomm-list-match-exact-multiple | bgp-large-communities | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-largecomm-regexp-list-match | bgp-large-communities | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-largecomm-neighbor-send-large | bgp-large-communities | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-largecomm-peer-large | bgp-large-communities | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-largecomm-peer-large-additive | bgp-large-communities | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-largecomm-peer-large-disabled | bgp-large-communities | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 
 ## sonic
 
@@ -3292,3 +3314,6 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-pref64-maximum | pref64 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/router-advert.html) |
 | vyos-pref64-wire-rounding | pref64 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/router-advert.html) |
 | vyos-pref64-ordinary-prefix | pref64 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/router-advert.html) |
+| vyos-largecomm-policy | bgp-large-communities | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/policy/route-map.html) |
+| vyos-largecomm-interleaved | bgp-large-communities | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/policy/large-community-list.html) |
+| vyos-largecomm-field-bounds | bgp-large-communities | Typed | [Source](https://raw.githubusercontent.com/vyos/vyos-1x/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/validators/bgp-large-community) |

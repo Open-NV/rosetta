@@ -97,7 +97,10 @@ def test_earlier_accepted_commands_without_neighbor_readback_remain_unresolved()
     assert record["runner_revision"] == "077bd7caf9bed177de69e3bc5f0000787b3f5790"
     assert record["readback_verified"] is False
     historical = {
+        "lab/c8000v/Dockerfile": "dbdf87f5af469ec495429cffd26f40bf16116956473884cb5319ff4a08bd5be5",
         "lab/c8000v/run.sh": "a0a8cb299057b741477cdfe1d9e1b4991272ca6b4ee82559fbcba9c2b2f9662c",
+        "lab/c8000v/run-container.sh": "2ff60eec944e362749f1974bbc2e6fa2475e90442e47fee4b70776dd43da4e11",
+        "lab/c8000v/run-c8000v.exp": "6de84bcc82a96ec3aef8596307a3403a70d4c0e789fda4b3085bb52eb4559c61",
         "lab/c8000v/run-c8000v-tuning.exp": "e4d2774899bbfa6d6a2f17be73a7114f63c1df00f61a2914d6747afdb22765c7",
     }
     assert len(record["runner_sha256"]) == 8
@@ -126,6 +129,15 @@ DEFAULT_SPELLINGS = [
 CONTROLS = CAPTURE.with_name("c8000v-limitdefaults")
 
 
+# SHA-256 of the files in the recorded commits before largecomm was added.
+SCAN_RUNNERS = {
+    "lab/c8000v/Dockerfile": "dbdf87f5af469ec495429cffd26f40bf16116956473884cb5319ff4a08bd5be5",
+    "lab/c8000v/run.sh": "a3eaa6f71e989908cea983f20347fd8e55dd4f6c74fb9ee83b3a2a21f2763a49",
+    "lab/c8000v/run-container.sh": "2ff60eec944e362749f1974bbc2e6fa2475e90442e47fee4b70776dd43da4e11",
+    "lab/c8000v/run-c8000v.exp": "6de84bcc82a96ec3aef8596307a3403a70d4c0e789fda4b3085bb52eb4559c61",
+}
+
+
 def _scans(index, revision, old_runner=None, *, delay=30):
     first = json.loads((CAPTURE / "trial-1.json").read_text())
     before = json.loads((CONTROLS / f"trial-{index - 1}.json").read_text())
@@ -146,6 +158,8 @@ def _scans(index, revision, old_runner=None, *, delay=30):
     for name, digest in trial["runner_sha256"].items():
         if old_runner and name == "lab/c8000v/run-c8000v-tuning.exp":
             assert old_runner == digest
+        elif name in SCAN_RUNNERS:
+            assert digest == SCAN_RUNNERS[name]
         else:
             assert hashlib.sha256((ROOT_DIR / name).read_bytes()).hexdigest() == digest
     for field in ["peer_tested", "forwarding_tested", "persistence_tested", "restart_tested"]:

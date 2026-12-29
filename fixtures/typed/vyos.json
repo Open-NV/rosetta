@@ -4295,6 +4295,176 @@
     }
   },
   {
+    "id": "largecomm-vyos-match-expanded",
+    "native": "set policy large-community-list LC rule 10 action permit\nset policy large-community-list LC rule 10 regex '^4200000001:.*$'\nset policy route-map LC rule 10 action permit\nset policy route-map LC rule 10 match large-community large-community-list LC\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "kind": "large-community",
+              "name": "LC",
+              "profile": "vyos",
+              "list-type": "expanded",
+              "filter-rule": [
+                {
+                  "position": 1,
+                  "action": "permit",
+                  "member": [
+                    "^4200000001:.*$"
+                  ],
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LC",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "match-large-community": {
+                    "profile": "vyos",
+                    "operator": "match",
+                    "list-ref": "LC"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "largecomm-vyos-add-two",
+    "native": "set policy route-map LC rule 10 action permit\nset policy route-map LC rule 10 set large-community add 4200000001:100:7\nset policy route-map LC rule 10 set large-community add 4200000001:200:8\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LC",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "set-large-community": {
+                    "profile": "vyos",
+                    "operation": "add",
+                    "member": [
+                      "4200000001:100:7",
+                      "4200000001:200:8"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "largecomm-vyos-replace",
+    "native": "set policy route-map LC rule 10 action permit\nset policy route-map LC rule 10 set large-community replace 4200000001:100:7\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LC",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "set-large-community": {
+                    "profile": "vyos",
+                    "operation": "replace",
+                    "member": [
+                      "4200000001:100:7"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "largecomm-vyos-delete-list",
+    "native": "set policy large-community-list LC rule 10 action permit\nset policy large-community-list LC rule 10 regex '^4200000001:.*$'\nset policy route-map LC rule 10 action permit\nset policy route-map LC rule 10 set large-community delete LC\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "kind": "large-community",
+              "name": "LC",
+              "profile": "vyos",
+              "list-type": "expanded",
+              "filter-rule": [
+                {
+                  "position": 1,
+                  "action": "permit",
+                  "member": [
+                    "^4200000001:.*$"
+                  ],
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LC",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "set-large-community": {
+                    "profile": "vyos",
+                    "operation": "delete",
+                    "list-ref": "LC"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "largecomm-vyos-clear",
+    "native": "set policy route-map LC rule 10 action permit\nset policy route-map LC rule 10 set large-community none\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LC",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "set-large-community": {
+                    "profile": "vyos",
+                    "operation": "none"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "bgp-process-stalepath-1",
     "native": "set protocols bgp system-as 64512\nset protocols bgp parameters graceful-restart stalepath-time 1\n",
     "expected": {

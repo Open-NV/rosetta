@@ -3197,5 +3197,26 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/service/router-advert.html",
     "assumption": "Use an ordinary IPv6 prefix and a separate NAT64 prefix in the same service. Check both options on the client.",
     "native": "set service router-advert interface eth0 prefix 2001:db8:aa::/64 valid-lifetime 3600\nset service router-advert interface eth0 nat64prefix 64:ff9b::/96 valid-lifetime 1200\n"
+  },
+  {
+    "id": "vyos-largecomm-policy",
+    "feature": "bgp-large-communities",
+    "source": "https://docs.vyos.io/en/rolling/configuration/policy/route-map.html",
+    "assumption": "The isolated candidate uses two separate replace leaves, one triple per invocation. Confirm native storage and the corresponding FRR policy independently.",
+    "native": "set policy large-community-list LC-LAB-NUMERIC rule 10 action permit\nset policy large-community-list LC-LAB-NUMERIC rule 10 regex '4200000001:100:7'\nset policy large-community-list LC-LAB-NUMERIC rule 20 action deny\nset policy large-community-list LC-LAB-NUMERIC rule 20 regex '4200000001:100:8'\nset policy large-community-list LC-LAB-RANGE rule 10 action permit\nset policy large-community-list LC-LAB-RANGE rule 10 regex '4200000001:100:[0-9]{1,2}'\nset policy route-map LC-LAB-ADD rule 10 action permit\nset policy route-map LC-LAB-ADD rule 10 match large-community large-community-list LC-LAB-NUMERIC\nset policy route-map LC-LAB-ADD rule 10 set large-community add '4200000001:100:7'\nset policy route-map LC-LAB-REPLACE rule 10 action permit\nset policy route-map LC-LAB-REPLACE rule 10 set large-community replace '4200000001:100:8'\nset policy route-map LC-LAB-REPLACE rule 10 set large-community replace '4200000001:100:9'\nset policy route-map LC-LAB-DELETE rule 10 action permit\nset policy route-map LC-LAB-DELETE rule 10 set large-community delete LC-LAB-RANGE\nset policy route-map LC-LAB-CLEAR rule 10 action permit\nset policy route-map LC-LAB-CLEAR rule 10 set large-community none\n"
+  },
+  {
+    "id": "vyos-largecomm-interleaved",
+    "feature": "bgp-large-communities",
+    "source": "https://docs.vyos.io/en/rolling/configuration/policy/large-community-list.html",
+    "assumption": "The rule number determines first-match order. Check the regex against individual triples and against routes with multiple large communities.",
+    "native": "set policy large-community-list SITE rule 20 action permit\nset policy large-community-list SITE rule 10 action deny\nset policy large-community-list SITE rule 10 regex '64512:30:1'\nset policy large-community-list SITE rule 20 regex '64512:30:[2-5]'\nset policy route-map IMPORT rule 10 action permit\nset policy route-map IMPORT rule 10 match large-community large-community-list SITE\nset policy route-map IMPORT rule 10 set large-community add '4200000001:10:1'\nset policy route-map IMPORT rule 10 set large-community add '4200000001:10:2'\nset policy route-map IMPORT rule 20 action deny\n"
+  },
+  {
+    "id": "vyos-largecomm-field-bounds",
+    "feature": "bgp-large-communities",
+    "source": "https://raw.githubusercontent.com/vyos/vyos-1x/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/validators/bgp-large-community",
+    "assumption": "The upstream field validator allows 32-bit local data including zero. Confirm target release compatibility and reserved administrator policy.",
+    "native": "set policy route-map LIMITS rule 30 action permit\nset policy route-map LIMITS rule 30 set large-community replace '4200000001:0:4294967295'\n"
   }
 ]

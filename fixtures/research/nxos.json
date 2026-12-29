@@ -2700,5 +2700,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_s_cmds.html",
     "assumption": "Nexus 9000 neighbor unicast family. A bare outbound send-community setting shares this AF with an incoming prefix cap and a five-minute restart. Confirm effective export and any refresh on the exact release.",
     "native": "feature bgp\nrouter bgp 64512\n neighbor 2001:db8:53::13\n  remote-as 64513\n  address-family ipv6 unicast\n   send-community\n   maximum-prefix 900 restart 5\n"
+  },
+  {
+    "id": "nxos-largecomm-ordered-members",
+    "feature": "bgp-large-communities",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_route_policy_manager.html",
+    "assumption": "Use an unicast policy on a qualified 10.6(x) target. Check first-match order where members overlap and test exact-set comparison separately.",
+    "native": "ip large-community-list standard SITE seq 5 deny 64512:100:8\nip large-community-list standard SITE seq 15 permit 64512:100:7\nroute-map LARGE permit 10\n match large-community SITE exact-match\n set large-community 4200000001:30:1 additive\nroute-map LARGE deny 20\n"
+  },
+  {
+    "id": "nxos-largecomm-expanded-delete",
+    "feature": "bgp-large-communities",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_route_policy_manager.html",
+    "assumption": "NX-OS uses the full large-community-list keyword for deletion. Confirm regex behavior and whether unrelated triples survive.",
+    "native": "ip large-community-list expanded EXPORT seq 20 permit \"^64512:40:1$\"\nroute-map EDGE permit 10\n match large-community EXPORT\n set large-community-list EXPORT delete\n"
+  },
+  {
+    "id": "nxos-largecomm-replace-and-clear",
+    "feature": "bgp-large-communities",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_route_policy_manager.html",
+    "assumption": "Separate replacement from clearing, with no implicit fall-through or assumption of EVPN AF availability before 10.6(2)F.",
+    "native": "ip large-community-list standard SERVICE seq 10 permit 4200000001:200:1\nroute-map EXTRANET permit 10\n match large-community SERVICE\n set large-community 64512:200:20 64512:200:21\nroute-map EXTRANET permit 30\n set large-community none\n"
   }
 ]

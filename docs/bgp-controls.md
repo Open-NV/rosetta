@@ -1,5 +1,7 @@
 # BGP prefix limits and route reflection
 
+See [large-community policy and export controls](bgp-large-communities.md) for native lists, XR matching and release-specific neighbor settings.
+
 The typed model retains a neighbor's native command scope. A `peer-controls` container can occur on the global neighbor, on an address-family peer, on a VRF-specific neighbor or under a neighbor's own address family. It includes a platform profile. The renderer checks this profile before emitting native commands. Missing options remain unspecified. Use explicit autonomous and controller-managed XE profiles.
 
 | Target | Supported examples | Important constraints |

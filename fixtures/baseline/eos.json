@@ -6946,6 +6946,871 @@
       }
     }
   },
+  "eos-largecomm-list-additive": {
+    "native_sha256": "fd2d8dc4a7fbdd8dfc4ecf379a11ee5b32132c97000d76d9cda9cc9656478544",
+    "statements": 3,
+    "syntax_sha256": "c0c5c6fe70b0faff8454cc524900c07597309e663a933d6ee169c1edc832ca13",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "64512:30:1",
+                    "64512:30:2"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "large-community",
+              "list-type": "standard",
+              "name": "EOS-LC-LIST-ADDITIVE",
+              "profile": "eos"
+            }
+          ],
+          "route-map": [
+            {
+              "name": "EOS-LC-LIST-ADDITIVE",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-large-community": {
+                    "list-refs": [
+                      "EOS-LC-LIST-ADDITIVE"
+                    ],
+                    "operation": "add",
+                    "profile": "eos"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-largecomm-list-delete": {
+    "native_sha256": "b789ef485c1ca895b854af8b860550efc4db65827b6e5f3750fb263a66e2a152",
+    "statements": 3,
+    "syntax_sha256": "5f44aac49e22c0e36df34c529e1c6c5cb38564060b01d15a34775a677508d532",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "64512:40:1",
+                    "64512:40:2"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "large-community",
+              "list-type": "standard",
+              "name": "EOS-LC-LIST-DELETE",
+              "profile": "eos"
+            }
+          ],
+          "route-map": [
+            {
+              "name": "EOS-LC-LIST-DELETE",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-large-community": {
+                    "list-refs": [
+                      "EOS-LC-LIST-DELETE"
+                    ],
+                    "operation": "delete",
+                    "profile": "eos"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-largecomm-list-match-exact-multiple": {
+    "native_sha256": "8afb7cbefec0925fcced4a5cdf92246c02046ac20f4bcd33bf5771d5b09b5b22",
+    "statements": 5,
+    "syntax_sha256": "42f19e34f8626d0401718b1324ca4e9bcb0abe51b0235d4bedb348b2eecbc735",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "64512:50:1",
+                    "64512:50:2"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "large-community",
+              "list-type": "standard",
+              "name": "EOS-LC-LIST-MATCH-A",
+              "profile": "eos"
+            },
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "64512:60:1"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "large-community",
+              "list-type": "standard",
+              "name": "EOS-LC-LIST-MATCH-B",
+              "profile": "eos"
+            }
+          ],
+          "route-map": [
+            {
+              "name": "EOS-LC-LIST-MATCH",
+              "statement": [
+                {
+                  "action": "permit",
+                  "local-preference": 111,
+                  "match-large-community": {
+                    "list-refs": [
+                      "EOS-LC-LIST-MATCH-A",
+                      "EOS-LC-LIST-MATCH-B"
+                    ],
+                    "operator": "exact",
+                    "profile": "eos"
+                  },
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-largecomm-list-replace-multiple-references": {
+    "native_sha256": "291f6be1f31f2df951f0ba47d68769aa79eab3b9f4db9e9193e11c71006ce53f",
+    "statements": 4,
+    "syntax_sha256": "d27df0eda5104e44c5e5f6aad6c8319a8ff330738e2bfd3be81e7f28bbafff48",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "64512:10:1",
+                    "64512:10:2"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "large-community",
+              "list-type": "standard",
+              "name": "EOS-LC-LIST-REPLACE-A",
+              "profile": "eos"
+            },
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "64512:20:1"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "large-community",
+              "list-type": "standard",
+              "name": "EOS-LC-LIST-REPLACE-B",
+              "profile": "eos"
+            }
+          ],
+          "route-map": [
+            {
+              "name": "EOS-LC-LIST-REPLACE",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-large-community": {
+                    "list-refs": [
+                      "EOS-LC-LIST-REPLACE-A",
+                      "EOS-LC-LIST-REPLACE-B"
+                    ],
+                    "operation": "replace",
+                    "profile": "eos"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-largecomm-literal-additive-multiple": {
+    "native_sha256": "37776c2f76003c0deb3c0aaae3f04acb58426edd95a31072d5f4e40b4db803d2",
+    "statements": 2,
+    "syntax_sha256": "0bb33da47649fd9668367f4762800e4fe932afe23daebf38c2ef4a0bb28bbdb6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "EOS-LC-ADDITIVE",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-large-community": {
+                    "member": [
+                      "64512:100:1",
+                      "64512:100:2"
+                    ],
+                    "operation": "add",
+                    "profile": "eos"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-largecomm-literal-replace-multiple": {
+    "native_sha256": "c105706b0d605858b159dc17eff6c90584c6c736087170c833fe8172ec949069",
+    "statements": 2,
+    "syntax_sha256": "f18c5e217a10bc57f7f16e37f163d9c513c82d896ec8c5619bffd307bc8228fb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "EOS-LC-REPLACE",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-large-community": {
+                    "member": [
+                      "10.10:20:30",
+                      "40.40:50:60",
+                      "1000:80:90"
+                    ],
+                    "operation": "replace",
+                    "profile": "eos"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-largecomm-neighbor-send-large": {
+    "native_sha256": "0ef58f5cee802c1e74b2f995ce2f9ce8eb56386c4669c72f8c9e4cb43458c485",
+    "statements": 3,
+    "syntax_sha256": "9125394220784f09ddd3f7697c27aa57d7cdfa3a6cdb72d5eb4c83f59a6a4ec0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.181",
+                "config": {
+                  "peer-controls": {
+                    "eos-send-community": [
+                      "large"
+                    ],
+                    "profile": "eos"
+                  },
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "eos-largecomm-peer-large": {
+    "native_sha256": "2d6f3c23d7f35f006f4e6b0b04f4f21f9dd0d30fb3c8874f3d49e2a53cdad61c",
+    "statements": 30,
+    "syntax_sha256": "cd13bc57e27e11e7127b006da017b99241997be9d59ff90914da65407908fc40",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.10/32"
+                ],
+                "description": "LAB-ROSETTA-BGP-POLICY-ROUTER-ID",
+                "name": "Loopback101"
+              },
+              "name": "Loopback101"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/30"
+                ],
+                "description": "LAB-ROSETTA-BGP-POLICY-PEER-LINK",
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "eos-network-policy": [
+                  {
+                    "prefix": "198.51.100.0/25",
+                    "route-map": "LAB-EOS-SEED"
+                  }
+                ],
+                "name": "ipv4-unicast",
+                "network": [
+                  "198.51.100.0/25",
+                  "198.51.100.128/25"
+                ],
+                "peer": [
+                  {
+                    "address": "192.0.2.102",
+                    "config": {
+                      "activate": true
+                    }
+                  }
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.101"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.102",
+                "config": {
+                  "peer-controls": {
+                    "eos-send-community": [
+                      "large"
+                    ],
+                    "profile": "eos",
+                    "route-map-in": "LAB-PEER-IN",
+                    "route-map-out": "LAB-EOS-OUT"
+                  },
+                  "remote-as": 64513
+                }
+              }
+            ]
+          },
+          "static-route": [
+            {
+              "next-hop": "Null0",
+              "prefix": "198.51.100.0/25"
+            },
+            {
+              "next-hop": "Null0",
+              "prefix": "198.51.100.128/25"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-PEER-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/25",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "LAB-EOS-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/25",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB-PEER-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "LAB-PEER-IN",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "name": "LAB-EOS-OUT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "LAB-EOS-OUT",
+                  "sequence": 10,
+                  "set-large-community": {
+                    "member": [
+                      "64512:120:1",
+                      "4200000001:4294967295:4294967294"
+                    ],
+                    "operation": "replace",
+                    "profile": "eos"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "LAB-EOS-SEED",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-large-community": {
+                    "member": [
+                      "64512:120:99"
+                    ],
+                    "operation": "replace",
+                    "profile": "eos"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "hostname": "ROSETTA-EOS-BGP-POLICY",
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  "eos-largecomm-peer-large-additive": {
+    "native_sha256": "794c1fc7877be9724979d4177091139904ff3534908558e2c784a3d61bdf523e",
+    "statements": 30,
+    "syntax_sha256": "67acd47e6cd2954beeeb4cd2d44547aae428263c40ef0d9c76a1e914ce6f6ea1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.10/32"
+                ],
+                "description": "LAB-ROSETTA-BGP-POLICY-ROUTER-ID",
+                "name": "Loopback101"
+              },
+              "name": "Loopback101"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/30"
+                ],
+                "description": "LAB-ROSETTA-BGP-POLICY-PEER-LINK",
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "eos-network-policy": [
+                  {
+                    "prefix": "198.51.100.0/25",
+                    "route-map": "LAB-EOS-SEED"
+                  }
+                ],
+                "name": "ipv4-unicast",
+                "network": [
+                  "198.51.100.0/25",
+                  "198.51.100.128/25"
+                ],
+                "peer": [
+                  {
+                    "address": "192.0.2.102",
+                    "config": {
+                      "activate": true
+                    }
+                  }
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.101"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.102",
+                "config": {
+                  "peer-controls": {
+                    "eos-send-community": [
+                      "large"
+                    ],
+                    "profile": "eos",
+                    "route-map-in": "LAB-PEER-IN",
+                    "route-map-out": "LAB-EOS-OUT"
+                  },
+                  "remote-as": 64513
+                }
+              }
+            ]
+          },
+          "static-route": [
+            {
+              "next-hop": "Null0",
+              "prefix": "198.51.100.0/25"
+            },
+            {
+              "next-hop": "Null0",
+              "prefix": "198.51.100.128/25"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-PEER-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/25",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "LAB-EOS-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/25",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB-PEER-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "LAB-PEER-IN",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "name": "LAB-EOS-OUT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "LAB-EOS-OUT",
+                  "sequence": 10,
+                  "set-large-community": {
+                    "member": [
+                      "64512:120:1",
+                      "4200000001:4294967295:4294967294"
+                    ],
+                    "operation": "add",
+                    "profile": "eos"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "LAB-EOS-SEED",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-large-community": {
+                    "member": [
+                      "64512:120:99"
+                    ],
+                    "operation": "replace",
+                    "profile": "eos"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "hostname": "ROSETTA-EOS-BGP-POLICY",
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  "eos-largecomm-peer-large-disabled": {
+    "native_sha256": "21d2be51caf8c746547e08bb4b026f91f04229fdb8e70bfd880b31b2e0de7811",
+    "statements": 30,
+    "syntax_sha256": "45e21aeaf5d2c11e47ce782401c7e6693fd49e259cf09eb95cbb2eac007093b8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.10/32"
+                ],
+                "description": "LAB-ROSETTA-BGP-POLICY-ROUTER-ID",
+                "name": "Loopback101"
+              },
+              "name": "Loopback101"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/30"
+                ],
+                "description": "LAB-ROSETTA-BGP-POLICY-PEER-LINK",
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "eos-network-policy": [
+                  {
+                    "prefix": "198.51.100.0/25",
+                    "route-map": "LAB-EOS-SEED"
+                  }
+                ],
+                "name": "ipv4-unicast",
+                "network": [
+                  "198.51.100.0/25",
+                  "198.51.100.128/25"
+                ],
+                "peer": [
+                  {
+                    "address": "192.0.2.102",
+                    "config": {
+                      "activate": true
+                    }
+                  }
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.101"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.102",
+                "config": {
+                  "peer-controls": {
+                    "eos-send-community": [
+                      "standard"
+                    ],
+                    "profile": "eos",
+                    "route-map-in": "LAB-PEER-IN",
+                    "route-map-out": "LAB-EOS-OUT"
+                  },
+                  "remote-as": 64513
+                }
+              }
+            ]
+          },
+          "static-route": [
+            {
+              "next-hop": "Null0",
+              "prefix": "198.51.100.0/25"
+            },
+            {
+              "next-hop": "Null0",
+              "prefix": "198.51.100.128/25"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-PEER-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/25",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "LAB-EOS-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/25",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB-PEER-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "LAB-PEER-IN",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "name": "LAB-EOS-OUT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "LAB-EOS-OUT",
+                  "sequence": 10,
+                  "set-large-community": {
+                    "member": [
+                      "64512:120:1",
+                      "4200000001:4294967295:4294967294"
+                    ],
+                    "operation": "replace",
+                    "profile": "eos"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "LAB-EOS-SEED",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-large-community": {
+                    "member": [
+                      "64512:120:99"
+                    ],
+                    "operation": "replace",
+                    "profile": "eos"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "hostname": "ROSETTA-EOS-BGP-POLICY",
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  "eos-largecomm-regexp-list-match": {
+    "native_sha256": "4a9fd3b26e9a045f1aa76ca705851b4c47f61e197f5c93befcbe73cb1a382fb3",
+    "statements": 3,
+    "syntax_sha256": "d826d470fd61faeecc566e3783e27b79f407adfd40e9c6b4da164db1a05cd88c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "10:[2-3][0-4]:_"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "large-community",
+              "list-type": "expanded",
+              "name": "EOS-LC-REGEX",
+              "profile": "eos"
+            }
+          ],
+          "route-map": [
+            {
+              "name": "EOS-LC-REGEX",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-large-community": {
+                    "list-refs": [
+                      "EOS-LC-REGEX"
+                    ],
+                    "operator": "match",
+                    "profile": "eos"
+                  },
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-ldp-patch-port": {
     "native_sha256": "92ec8425e9e5fe92445cf74f609f903baaaca4df7168f1c578dddeea6a2e6022",
     "statements": 13,

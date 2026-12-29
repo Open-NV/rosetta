@@ -1121,6 +1121,7 @@ KEYS = {
     "static-map": ("protocol-address",),
     "nhs": ("protocol-address",),
     "afi-safi": ("name",),
+    "eos-network-policy": ("prefix",),
     "peer-group-limit": ("name",),
     "neighbor-afi-safi": ("profile", "name"),
     "vrf-afi-safi": ("profile", "vrf", "name"),
@@ -1215,10 +1216,33 @@ def merge(candidate, running):
             raise ConfigError("Review SSH client source changes separately")
         if member == "config-archive" and old != new:
             raise ConfigError("Review configuration history changes separately")
+        if member == "afi-safi" and isinstance(old, list):
+            families = {row["name"]: row for row in old}
+            for row in new:
+                prior = families.get(row["name"])
+                if (
+                    prior
+                    and prior != row
+                    and ("eos-network-policy" in prior or "eos-network-policy" in row)
+                    and ("network" in row or "eos-network-policy" in row)
+                    and any(
+                        row.get(field) != prior.get(field)
+                        for field in ("network", "eos-network-policy")
+                    )
+                ):
+                    raise ConfigError("Review EOS origination bindings and prefixes as a unit")
         if member == "route-policy" and isinstance(old, list):
             existing = {item["name"]: item for item in old}
             for item in new:
                 prior = existing.get(item["name"])
+                if (
+                    prior
+                    and item != prior
+                    and {"match-large-community", "set-large-community"}.intersection(
+                        prior.keys() | item.keys()
+                    )
+                ):
+                    raise ConfigError("Review an IOS XR large-community policy as a unit")
                 if prior and item != prior and ("set-med" in item or "set-med" in prior):
                     raise ConfigError("Review an IOS XR MED policy as a unit")
             before = {item["name"]: item.get("drop-all") for item in old}
@@ -1309,6 +1333,15 @@ def merge(candidate, running):
             previous = {group["name"]: group for group in old}
             for group in new:
                 prior = previous.get(group["name"])
+                if (
+                    prior
+                    and prior != group
+                    and any(
+                        row.keys() & {"match-large-community", "set-large-community"}
+                        for row in prior["statement"] + group["statement"]
+                    )
+                ):
+                    raise ConfigError("Review replacement of large-community policies as a unit")
                 if (
                     prior
                     and prior != group

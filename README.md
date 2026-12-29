@@ -61,6 +61,8 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 
 ## Coverage
 
+[Compare BGP large-community policies](docs/bgp-large-communities.md) across the eight profiles. The [five export examples](fixtures/devices/large-communities/README.md) use the same prefix, two 32-bit triples and a final deny. Each example marks where to verify the sender and the receiving peer.
+
 [IPv6 PREF64 advertisements](docs/pref64.md) cover EOS, Catalyst hardware examples and VyOS. The [managed IOS XE BFD examples](docs/sdwan-bfd.md) distinguish transport liveness, ordinary and enhanced application measurements and SLA recovery.
 
 [Compare BGP export metrics on all eight profiles](docs/route-metrics.md). The [device examples](fixtures/devices/route-metrics/README.md) include route filters, direction, named dependencies and drift checks. The SONiC example is an unfiltered CONFIG_DB test for an isolated lab. A [cEOS peer received MED 75](docs/route-metrics.md#eos-syntax-and-peer-observation) after outbound continuation. Both ambiguous signed inputs remain visible beside the five matching forms.

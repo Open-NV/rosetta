@@ -217,6 +217,13 @@ class Projection:
         if bgp_paths.family_cli(af, self.platform, line):
             return True
         version = 4 if name == "ipv4-unicast" else 6
+        if self.platform == "eos" and (
+            bound := re.fullmatch(r"network (\S+/[0-9]+) route-map (\S+)", line)
+        ):
+            prefix = ip(bound[1], "network", version)
+            append(af, "network", prefix)
+            append(af, "eos-network-policy", {"prefix": prefix, "route-map": bound[2]})
+            return True
         if prefix := network_prefix(self.platform, line, version):
             append(af, "network", prefix)
             return True
@@ -250,15 +257,23 @@ class Projection:
                 raise ConfigError("Duplicate BGP peer policy assignment")
             peer["config"]["inherit-policy"] = m[2]
             return True
-        if self.platform == "iosxe_sdwan" and (
-            m := re.fullmatch(r"neighbor (\S+) send-community both", line)
+        if (
+            self.platform in {"iosxe", "iosxe_sdwan"}
+            and name in bgp_controls.FAMILIES
+            and (
+                m := re.fullmatch(
+                    r"neighbor (\S+) send-community(?: (both|extended|standard))?", line
+                )
+            )
         ):
+            if self.platform == "iosxe_sdwan" and m[2] != "both":
+                raise ConfigError("Unqualified managed community transmission selector")
             addr = ip(m[1])
             af["profile"] = self.platform
             peer = af.setdefault("peer", {}).setdefault(addr, {"address": addr, "config": {}})
             if "send-community" in peer["config"]:
                 raise ConfigError("Duplicate community transmission command")
-            peer["config"]["send-community"] = "both"
+            peer["config"]["send-community"] = m[2] or "bare"
             return True
         if self.platform in bgp_controls.IOS and (m := re.fullmatch(r"neighbor (\S+) (.+)", line)):
             if options := bgp_controls.parse_cli(self.platform, m[2]):
@@ -312,6 +327,13 @@ class Projection:
             {"profile": profile, "name": name, "config": {"activate": True}},
         )
         if line is None:
+            return True
+        if profile == "iosxr" and (
+            send := re.fullmatch(r"send-community-ebgp(?: (inheritance-disable))?", line)
+        ):
+            if "iosxr-send-community-ebgp" in row["config"]:
+                raise ConfigError("Duplicate IOS XR community transmission command")
+            row["config"]["iosxr-send-community-ebgp"] = send[1] or "enabled"
             return True
         if profile == "nxos" and (
             send := re.fullmatch(r"send-community(?: (standard|extended|both))?", line)

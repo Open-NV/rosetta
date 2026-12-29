@@ -4,12 +4,12 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 209 feature families, **168** have primary examples, **152** have strict offline cases and **31** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **169** have primary examples, **153** have strict offline cases and **31** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | T | 8 | Cisco reports a passing CML test for a subset. See the image-specific references below. |
-| V | 78 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
+| V | 79 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
 | P | 65 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 18 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | ? | 9 | Unresolved applicability or lab path. Do not assume support. |
@@ -44,7 +44,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Boot and upgrade | P | — | [Path](../schema/search.md#match-iosxe-boot-and-upgrade) | [Strict 3](../../fixtures/research/iosxe.json#L1053) | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | V | — | [Path](../schema/search.md#match-iosxe-configuration-transactions) | [Strict 5](../../fixtures/research/iosxe.json#L1060) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | — | — | [Strict 4](../../fixtures/research/iosxe.json#L451) | Applet, scheduler, event trigger, on-box script and restricted runtime |
-| Zero-touch provisioning | P | — | — | [Vector 5](../../fixtures/typed/iosxe.json#L5278) · [Strict 4](../../fixtures/research/iosxe.json#L1277) | DHCP options, identity, bootstrap, template assignment, image drift |
+| Zero-touch provisioning | P | — | — | [Vector 5](../../fixtures/typed/iosxe.json#L5491) · [Strict 4](../../fixtures/research/iosxe.json#L1277) | DHCP options, identity, bootstrap, template assignment, image drift |
 | Licensing | P | — | [Path](../schema/search.md#match-iosxe-licensing) | [Vector 2](../../fixtures/typed/iosxe.json#L4706) · [Strict 5](../../fixtures/research/iosxe.json#L1284) | Entitlements, evaluation tags, feature gates and offline registration |
 
 ## API
@@ -164,7 +164,8 @@ Example links open the first case in each group. Vector includes independent exp
 | IGP fast reroute | P | [local-incomplete 708](#source-708) · [local-rejection 710](#source-710) | [Path](../schema/search.md#match-iosxe-igp-fast-reroute) | [Strict 3](../../fixtures/research/iosxe.json#L724) | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | [caveat 990](#source-990) | [Path](../schema/search.md#match-iosxe-redistribution) | [Vector 2](../../fixtures/typed/iosxe.json#L3544) · [Strict 2](../../fixtures/research/iosxe.json#L1753) · [Inspect 1](../../fixtures/research/iosxe.json#L731) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | [local-readback 504](#source-504) · [local-readback 997](#source-997) | [Path](../schema/search.md#match-iosxe-prefix-sets) | [Vector 7](../../fixtures/typed/iosxe.json#L1142) · [Strict 4](../../fixtures/research/iosxe.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
-| Community sets | V | [local-readback 997](#source-997) | [Path](../schema/search.md#match-iosxe-community-sets) | [Strict 2](../../fixtures/research/iosxe.json#L969) | Standard, expanded, extended, large, regex, exact and additive |
+| Community sets | V | [local-readback 997](#source-997) | [Path](../schema/search.md#match-iosxe-community-sets) | [Strict 2](../../fixtures/research/iosxe.json#L969) | Standard, expanded, extended, regex, exact and additive |
+| BGP large communities | V | [documented 1049](#source-1049) | [Path](../schema/search.md#match-iosxe-bgp-large-communities) | [Vector 6](../../fixtures/typed/iosxe.json#L5278) · [Strict 3](../../fixtures/research/iosxe.json#L3146) | RFC 8092 triples, lists, regex, exact matching, add, replace, selective delete, clear and peer export |
 | AS path lists | V | [local-readback 997](#source-997) | [Path](../schema/search.md#match-iosxe-as-path-lists) | [Strict 2](../../fixtures/research/iosxe.json#L983) | Regex, AS sets, dotted notation, private AS and ordering |
 | Route maps | V | [documented 989](#source-989) · [caveat 990](#source-990) · [local-readback 997](#source-997) | [Path](../schema/search.md#match-iosxe-route-maps) | [Vector 9](../../fixtures/typed/iosxe.json#L928) · [Strict 14](../../fixtures/research/iosxe.json#L192) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
 | Routing Policy Language | - | — | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
@@ -777,3 +778,9 @@ The first query after twelve accepted commands failed the console framing checks
 **documented** · [Catalyst 9600 IOS XE 17.11.1](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-11/release_notes/ol-17-11-9600/whats_new_in_cisco_ios_dublin_1711x.html)
 
 Release-specific command on an eligible switch. No claim about C8000V or controller-managed equipment.
+
+### Source 1049
+
+**documented** · [Autonomous IOS XE 17.x](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-large-comm.html)
+
+Introduced on specified platforms in 17.4.1a. Standard and expanded lists differ. Exact matching requires a standard list. Do not infer managed support.

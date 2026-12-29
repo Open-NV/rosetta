@@ -2728,5 +2728,82 @@
     "source": "https://www.arista.com/en/support/toi/tag/pref64",
     "assumption": "cEOSarm 4.35.8M retained this option on an isolated SVI. Verify advertisement, client support and a reachable translator separately.",
     "native": "interface Vlan876\n   ipv6 nd ra pref64 2001:db8::/32\n"
+  },
+  {
+    "id": "eos-largecomm-literal-replace-multiple",
+    "feature": "bgp-large-communities",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Probe direct values, multiple values in one clause, and documented as-dot leading ASN spelling on EOS 4.35.8M. This is configuration readback only.",
+    "native": "route-map EOS-LC-REPLACE permit 10\n   set large-community 10.10:20:30 40.40:50:60 1000:80:90\n"
+  },
+  {
+    "id": "eos-largecomm-literal-additive-multiple",
+    "feature": "bgp-large-communities",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Probe documented additive spelling with multiple values. No BGP route is evaluated, so preservation and deduplication behavior remain unqualified.",
+    "native": "route-map EOS-LC-ADDITIVE permit 10\n   set large-community 64512:100:1 64512:100:2 additive\n"
+  },
+  {
+    "id": "eos-largecomm-list-replace-multiple-references",
+    "feature": "bgp-large-communities",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Probe explicit list definitions, multiple list references, and replacement form. Arista documents concatenation of permit-sequence values from referenced lists.",
+    "native": "ip large-community-list EOS-LC-LIST-REPLACE-A permit 64512:10:1 64512:10:2\nip large-community-list EOS-LC-LIST-REPLACE-B permit 64512:20:1\nroute-map EOS-LC-LIST-REPLACE permit 10\n   set large-community large-community-list EOS-LC-LIST-REPLACE-A EOS-LC-LIST-REPLACE-B\n"
+  },
+  {
+    "id": "eos-largecomm-list-additive",
+    "feature": "bgp-large-communities",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Probe additive use of a named list. No route is evaluated; runtime list expansion and attribute preservation are not qualified.",
+    "native": "ip large-community-list EOS-LC-LIST-ADDITIVE permit 64512:30:1 64512:30:2\nroute-map EOS-LC-LIST-ADDITIVE permit 10\n   set large-community large-community-list EOS-LC-LIST-ADDITIVE additive\n"
+  },
+  {
+    "id": "eos-largecomm-list-delete",
+    "feature": "bgp-large-communities",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Probe documented list-reference delete form. The campaign does not inject input communities or claim route-policy behavior.",
+    "native": "ip large-community-list EOS-LC-LIST-DELETE permit 64512:40:1 64512:40:2\nroute-map EOS-LC-LIST-DELETE permit 10\n   set large-community large-community-list EOS-LC-LIST-DELETE delete\n"
+  },
+  {
+    "id": "eos-largecomm-list-match-exact-multiple",
+    "feature": "bgp-large-communities",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Probe documented match large-community syntax with two explicit lists and exact_match, keeping match and set children under their intended route-map sequence.",
+    "native": "ip large-community-list EOS-LC-LIST-MATCH-A permit 64512:50:1 64512:50:2\nip large-community-list EOS-LC-LIST-MATCH-B permit 64512:60:1\nroute-map EOS-LC-LIST-MATCH permit 10\n   match large-community EOS-LC-LIST-MATCH-A EOS-LC-LIST-MATCH-B exact_match\n   set local-preference 111\n"
+  },
+  {
+    "id": "eos-largecomm-regexp-list-match",
+    "feature": "bgp-large-communities",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Probe the documented regexp-list form and its use by match large-community. Regex boundary and matching semantics are not evaluated by this configuration-only case.",
+    "native": "ip large-community-list regexp EOS-LC-REGEX permit 10:[2-3][0-4]:_\nroute-map EOS-LC-REGEX permit 10\n   match large-community EOS-LC-REGEX\n"
+  },
+  {
+    "id": "eos-largecomm-neighbor-send-large",
+    "feature": "bgp-large-communities",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Probe the documented BGP neighbor send-community large spelling and configuration readback. No routes or wire attributes are tested.",
+    "native": "router bgp 64512\n   neighbor 192.0.2.181 remote-as 64513\n   neighbor 192.0.2.181 send-community large\n"
+  },
+  {
+    "id": "eos-largecomm-peer-large",
+    "feature": "bgp-large-communities",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "One synthetic Ethernet eBGP link. Seed the permitted prefix with 64512:120:99 on origination. Require exactly the two new values after replacement.",
+    "native": "hostname ROSETTA-EOS-BGP-POLICY\nip routing\ninterface Loopback101\n   description LAB-ROSETTA-BGP-POLICY-ROUTER-ID\n   ip address 192.0.2.10/32\ninterface Ethernet1\n   description LAB-ROSETTA-BGP-POLICY-PEER-LINK\n   no switchport\n   ip address 192.0.2.101/30\nip route 198.51.100.0/25 Null0\nip route 198.51.100.128/25 Null0\nip prefix-list LAB-PEER-IN seq 10 permit 203.0.113.0/25\nip prefix-list LAB-EOS-OUT seq 10 permit 198.51.100.0/25\nroute-map LAB-PEER-IN permit 10\n   match ip address prefix-list LAB-PEER-IN\nroute-map LAB-EOS-OUT permit 10\n   match ip address prefix-list LAB-EOS-OUT\n   set large-community 64512:120:1 4200000001:4294967295:4294967294\nroute-map LAB-EOS-SEED permit 10\n   set large-community 64512:120:99\nrouter bgp 64512\n   router-id 192.0.2.101\n   neighbor 192.0.2.102 remote-as 64513\n   neighbor 192.0.2.102 route-map LAB-PEER-IN in\n   neighbor 192.0.2.102 route-map LAB-EOS-OUT out\n   neighbor 192.0.2.102 send-community large\n   address-family ipv4\n      neighbor 192.0.2.102 activate\n      network 198.51.100.0/25 route-map LAB-EOS-SEED\n      network 198.51.100.128/25\n"
+  },
+  {
+    "id": "eos-largecomm-peer-large-additive",
+    "feature": "bgp-large-communities",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "One synthetic Ethernet eBGP link. Seed the permitted prefix with 64512:120:99 on origination. Require the original value alongside both appended values.",
+    "native": "hostname ROSETTA-EOS-BGP-POLICY\nip routing\ninterface Loopback101\n   description LAB-ROSETTA-BGP-POLICY-ROUTER-ID\n   ip address 192.0.2.10/32\ninterface Ethernet1\n   description LAB-ROSETTA-BGP-POLICY-PEER-LINK\n   no switchport\n   ip address 192.0.2.101/30\nip route 198.51.100.0/25 Null0\nip route 198.51.100.128/25 Null0\nip prefix-list LAB-PEER-IN seq 10 permit 203.0.113.0/25\nip prefix-list LAB-EOS-OUT seq 10 permit 198.51.100.0/25\nroute-map LAB-PEER-IN permit 10\n   match ip address prefix-list LAB-PEER-IN\nroute-map LAB-EOS-OUT permit 10\n   match ip address prefix-list LAB-EOS-OUT\n   set large-community 64512:120:1 4200000001:4294967295:4294967294 additive\nroute-map LAB-EOS-SEED permit 10\n   set large-community 64512:120:99\nrouter bgp 64512\n   router-id 192.0.2.101\n   neighbor 192.0.2.102 remote-as 64513\n   neighbor 192.0.2.102 route-map LAB-PEER-IN in\n   neighbor 192.0.2.102 route-map LAB-EOS-OUT out\n   neighbor 192.0.2.102 send-community large\n   address-family ipv4\n      neighbor 192.0.2.102 activate\n      network 198.51.100.0/25 route-map LAB-EOS-SEED\n      network 198.51.100.128/25\n"
+  },
+  {
+    "id": "eos-largecomm-peer-large-disabled",
+    "feature": "bgp-large-communities",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "One synthetic Ethernet eBGP link. Seed the permitted prefix with 64512:120:99 on origination. Select only standard communities. Require the route to arrive without type 32.",
+    "native": "hostname ROSETTA-EOS-BGP-POLICY\nip routing\ninterface Loopback101\n   description LAB-ROSETTA-BGP-POLICY-ROUTER-ID\n   ip address 192.0.2.10/32\ninterface Ethernet1\n   description LAB-ROSETTA-BGP-POLICY-PEER-LINK\n   no switchport\n   ip address 192.0.2.101/30\nip route 198.51.100.0/25 Null0\nip route 198.51.100.128/25 Null0\nip prefix-list LAB-PEER-IN seq 10 permit 203.0.113.0/25\nip prefix-list LAB-EOS-OUT seq 10 permit 198.51.100.0/25\nroute-map LAB-PEER-IN permit 10\n   match ip address prefix-list LAB-PEER-IN\nroute-map LAB-EOS-OUT permit 10\n   match ip address prefix-list LAB-EOS-OUT\n   set large-community 64512:120:1 4200000001:4294967295:4294967294\nroute-map LAB-EOS-SEED permit 10\n   set large-community 64512:120:99\nrouter bgp 64512\n   router-id 192.0.2.101\n   neighbor 192.0.2.102 remote-as 64513\n   neighbor 192.0.2.102 route-map LAB-PEER-IN in\n   neighbor 192.0.2.102 route-map LAB-EOS-OUT out\n   neighbor 192.0.2.102 send-community standard\n   address-family ipv4\n      neighbor 192.0.2.102 activate\n      network 198.51.100.0/25 route-map LAB-EOS-SEED\n      network 198.51.100.128/25\n"
   }
 ]

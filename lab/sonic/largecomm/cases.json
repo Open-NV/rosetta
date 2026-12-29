@@ -1,0 +1,93 @@
+[
+  {
+    "id": "largecomm-standard-list",
+    "feature": "BGP large community",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/stable-10.3/bgp.html",
+    "native": "bgp large-community-list standard LC-STD permit 65000:1:2\nbgp large-community-list standard LC-STD deny 65000:9:9\n"
+  },
+  {
+    "id": "largecomm-expanded-list",
+    "feature": "BGP large community",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/stable-10.3/bgp.html",
+    "native": "bgp large-community-list expanded LC-EXP permit ^65000:.*:2$\n"
+  },
+  {
+    "id": "largecomm-match-exact",
+    "feature": "BGP large community",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/stable-10.3/bgp.html",
+    "native": "route-map LC-MATCH permit 10\n match large-community 65000:1:2 exact-match\n!\n"
+  },
+  {
+    "id": "largecomm-set-additive",
+    "feature": "BGP large community",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/stable-10.3/bgp.html",
+    "native": "route-map LC-ADD permit 10\n set large-community 65000:1:2 additive\n!\n"
+  },
+  {
+    "id": "largecomm-set-replace",
+    "feature": "BGP large community",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/stable-10.3/bgp.html",
+    "native": "route-map LC-REPLACE permit 10\n set large-community 65000:1:2 65000:3:4\n!\n"
+  },
+  {
+    "id": "largecomm-set-none-control",
+    "feature": "BGP large community",
+    "expect_syntax": false,
+    "source": "https://docs.frrouting.org/en/stable-10.3/bgp.html",
+    "native": "route-map LC-NONE permit 10\n set large-community none\n!\n"
+  },
+  {
+    "id": "largecomm-selective-delete",
+    "feature": "BGP large community",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/latest/bgp.html",
+    "native": "bgp large-community-list standard LC-DEL permit 65000:5:6\nroute-map LC-DELETE permit 10\n set large-comm-list delete LC-DEL\n!\n"
+  },
+  {
+    "id": "largecomm-neighbor-send-large",
+    "feature": "BGP large community",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/stable-10.3/bgp.html",
+    "native": "router bgp 65000\n neighbor 192.0.2.2 remote-as 65001\n neighbor 192.0.2.2 send-community large\n!\n"
+  },
+  {
+    "id": "largecomm-malformed-triple",
+    "feature": "BGP large community",
+    "expect_syntax": false,
+    "source": "https://docs.frrouting.org/en/stable-10.3/bgp.html",
+    "native": "route-map LC-BAD permit 10\n set large-community 65000:1\n!\n"
+  },
+  {
+    "id": "largecomm-malformed-send-option",
+    "feature": "BGP large community",
+    "expect_syntax": false,
+    "source": "https://docs.frrouting.org/en/stable-10.3/bgp.html",
+    "native": "router bgp 65000\n neighbor 192.0.2.2 remote-as 65001\n neighbor 192.0.2.2 send-community enormous\n!\n"
+  },
+  {
+    "id": "largecomm-named-match",
+    "feature": "BGP large community",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/stable-10.3/bgp.html",
+    "native": "bgp large-community-list standard PRIVATE permit 4200000001:0:4294967295\nroute-map LAB permit 10\n match large-community PRIVATE exact-match\n set large-community 64512:1:1 additive\n!\n"
+  },
+  {
+    "id": "largecomm-regexp-match",
+    "feature": "BGP large community",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/stable-10.3/bgp.html",
+    "native": "bgp large-community-list expanded FILTER permit ^64512:30:.*$\nroute-map LAB deny 10\n match large-community FILTER\n!\n"
+  },
+  {
+    "id": "largecomm-overflow",
+    "feature": "BGP large community",
+    "expect_syntax": false,
+    "source": "https://docs.frrouting.org/en/stable-10.3/bgp.html",
+    "native": "route-map LAB permit 10\n set large-community 4294967296:1:1\n!\n"
+  }
+]

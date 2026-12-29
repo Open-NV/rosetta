@@ -5275,6 +5275,219 @@
     }
   },
   {
+    "id": "largecomm-iosxe-match",
+    "native": "ip large-community-list standard LC permit 4200000001:100:7 4200000001:200:8\nroute-map LC permit 10\n match large-community LC exact-match\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "kind": "large-community",
+              "name": "LC",
+              "profile": "iosxe",
+              "list-type": "standard",
+              "filter-rule": [
+                {
+                  "position": 1,
+                  "action": "permit",
+                  "member": [
+                    "4200000001:100:7",
+                    "4200000001:200:8"
+                  ]
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LC",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "match-large-community": {
+                    "profile": "iosxe",
+                    "operator": "exact",
+                    "list-ref": "LC"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "largecomm-iosxe-expanded",
+    "native": "ip large-community-list expanded LX permit ^4200000001:.*$\nroute-map LX permit 10\n match large-community LX\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "kind": "large-community",
+              "name": "LX",
+              "profile": "iosxe",
+              "list-type": "expanded",
+              "filter-rule": [
+                {
+                  "position": 1,
+                  "action": "permit",
+                  "member": [
+                    "^4200000001:.*$"
+                  ]
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LX",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "match-large-community": {
+                    "profile": "iosxe",
+                    "operator": "match",
+                    "list-ref": "LX"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "largecomm-iosxe-replace",
+    "native": "route-map LC permit 10\n set large-community 4200000001:100:7 4200000001:200:8\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LC",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "set-large-community": {
+                    "profile": "iosxe",
+                    "operation": "replace",
+                    "member": [
+                      "4200000001:100:7",
+                      "4200000001:200:8"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "largecomm-iosxe-add",
+    "native": "route-map LC permit 10\n set large-community 4200000001:100:7 additive\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LC",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "set-large-community": {
+                    "profile": "iosxe",
+                    "operation": "add",
+                    "member": [
+                      "4200000001:100:7"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "largecomm-iosxe-delete",
+    "native": "ip large-community-list standard LC permit 4200000001:100:7 4200000001:200:8\nroute-map LC permit 10\n set largecomm-list LC delete\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "kind": "large-community",
+              "name": "LC",
+              "profile": "iosxe",
+              "list-type": "standard",
+              "filter-rule": [
+                {
+                  "position": 1,
+                  "action": "permit",
+                  "member": [
+                    "4200000001:100:7",
+                    "4200000001:200:8"
+                  ]
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LC",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "set-large-community": {
+                    "profile": "iosxe",
+                    "operation": "delete",
+                    "list-ref": "LC"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "largecomm-iosxe-clear",
+    "native": "route-map LC permit 10\n set large-community none\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LC",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "set-large-community": {
+                    "profile": "iosxe",
+                    "operation": "none"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "provision-pnp-host",
     "native": "pnp profile EDGE\n transport https host enroll.example.net\n",
     "expected": {

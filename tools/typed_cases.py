@@ -9,6 +9,7 @@ if __package__:
     from .eos_forwarding_vectors import vectors as forwarding_vectors
     from .ios_reflector_vectors import vectors as ios_reflector_vectors
     from .isis_vectors import vectors as isis_vectors
+    from .large_community_vectors import vectors as large_community_vectors
     from .managed_bgp_vectors import vectors as managed_bgp_vectors
     from .managed_dhcp_vectors import vectors as managed_dhcp_vectors
     from .provisioning_vectors import vectors as provisioning_vectors
@@ -20,6 +21,7 @@ else:
     from eos_forwarding_vectors import vectors as forwarding_vectors
     from ios_reflector_vectors import vectors as ios_reflector_vectors
     from isis_vectors import vectors as isis_vectors
+    from large_community_vectors import vectors as large_community_vectors
     from managed_bgp_vectors import vectors as managed_bgp_vectors
     from managed_dhcp_vectors import vectors as managed_dhcp_vectors
     from provisioning_vectors import vectors as provisioning_vectors
@@ -4961,6 +4963,7 @@ def vectors(platform):
         )
     yield from forwarding_vectors(platform, case)
     yield from isis_vectors(platform, case)
+    yield from large_community_vectors(platform, case)
     yield from provisioning_vectors(platform, case)
     if platform == "iosxr":
         for interval, delay in [(1, 1), (456, 20), (65535, 30)]:

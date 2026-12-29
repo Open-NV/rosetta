@@ -4,11 +4,11 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 209 feature families, **153** have primary examples, **137** have strict offline cases and **105** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **154** have primary examples, **138** have strict offline cases and **105** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
-| V | 92 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
+| V | 93 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
 | P | 48 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 15 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | ? | 16 | Unresolved applicability or lab path. Do not assume support. |
@@ -38,11 +38,11 @@ Example links open the first case in each group. Vector includes independent exp
 | TACACS+ | V | [local-readback 776](#source-776) | [Path](../schema/search.md#match-eos-tacacs) | [Strict 4](../../fixtures/research/eos.json#L661) | Endpoints, VRFs, ordered groups, deadtime and command authorization |
 | SSH | V | [local-rejection 623](#source-623) · [local-readback 624](#source-624) | [Path](../schema/search.md#match-eos-ssh) | [Strict 2](../../fixtures/research/eos.json#L668) | Version, client source interface and VRF, source filtering, idle timeout, host key references and algorithms |
 | TLS and trust | P | [local-incomplete 593](#source-593) · [local-incomplete 601](#source-601) | — | [Strict 1](../../fixtures/research/eos.json#L1053) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
-| File services | V | — | — | [Vector 3](../../fixtures/typed/eos.json#L4795) · [Strict 1](../../fixtures/research/eos.json#L1179) | SCP, SFTP and TFTP source, VRF and permissions |
+| File services | V | — | — | [Vector 3](../../fixtures/typed/eos.json#L4989) · [Strict 1](../../fixtures/research/eos.json#L1179) | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | — | — | [Plan 8](../../fixtures/hardware/eos.json#L111) | Standby supervisor, SSO, NSF, BGP NSR, switchover, redundant power feeds and managed application HA |
 | Boot and upgrade | P | — | — | [Strict 5](../../fixtures/research/eos.json#L1193) | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L675) | Archive, checkpoint, rollback, commit confirmed and persistence |
-| Event automation | V | — | — | [Vector 3](../../fixtures/typed/eos.json#L4849) · [Strict 1](../../fixtures/research/eos.json#L1046) | Applet, scheduler, event trigger, on-box script and restricted runtime |
+| Event automation | V | — | — | [Vector 3](../../fixtures/typed/eos.json#L5043) · [Strict 1](../../fixtures/research/eos.json#L1046) | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | [documented 390](#source-390) | — | — | DHCP options, identity, bootstrap, template assignment, image drift |
 | Licensing | P | — | — | — | Entitlements, evaluation tags, feature gates and offline registration |
 
@@ -163,7 +163,8 @@ Example links open the first case in each group. Vector includes independent exp
 | IGP fast reroute | P | [local-readback 698](#source-698) | — | [Strict 4](../../fixtures/research/eos.json#L1655) · [Inspect 1](../../fixtures/research/eos.json#L857) | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | [local-readback 595](#source-595) | [Path](../schema/search.md#match-eos-redistribution) | [Vector 2](../../fixtures/typed/eos.json#L2986) · [Strict 2](../../fixtures/research/eos.json#L864) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | [local-rejection 212](#source-212) · [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 352](#source-352) · [local-control-plane 353](#source-353) · [local-control-plane 640](#source-640) · [local-control-plane 641](#source-641) · [local-readback 767](#source-767) · [local-control-plane 869](#source-869) · [local-readback 884](#source-884) · [local-readback 1001](#source-1001) · [local-control-plane 1002](#source-1002) | [Path](../schema/search.md#match-eos-prefix-sets) | [Vector 7](../../fixtures/typed/eos.json#L907) · [Strict 4](../../fixtures/research/eos.json#L220) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
-| Community sets | V | [local-rejection 304](#source-304) · [local-readback 307](#source-307) · [local-readback 1028](#source-1028) · [local-control-plane 1029](#source-1029) · [local-readback 1030](#source-1030) · [local-control-plane 1031](#source-1031) | [Path](../schema/search.md#match-eos-community-sets) | [Strict 1](../../fixtures/research/eos.json#L871) | Standard, expanded, extended, large, regex, exact and additive |
+| Community sets | V | [local-rejection 304](#source-304) · [local-readback 307](#source-307) · [local-readback 1028](#source-1028) · [local-control-plane 1029](#source-1029) · [local-readback 1030](#source-1030) · [local-control-plane 1031](#source-1031) | [Path](../schema/search.md#match-eos-community-sets) | [Strict 1](../../fixtures/research/eos.json#L871) | Standard, expanded, extended, regex, exact and additive |
+| BGP large communities | V | [documented 1052](#source-1052) | — | [Vector 5](../../fixtures/typed/eos.json#L4795) · [Strict 11](../../fixtures/research/eos.json#L2733) | RFC 8092 triples, lists, regex, exact matching, add, replace, selective delete, clear and peer export |
 | AS path lists | V | [local-mismatch 305](#source-305) · [local-readback 307](#source-307) | [Path](../schema/search.md#match-eos-as-path-lists) | [Strict 1](../../fixtures/research/eos.json#L878) | Regex, AS sets, dotted notation, private AS and ordering |
 | Route maps | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 307](#source-307) · [local-readback 352](#source-352) · [local-control-plane 353](#source-353) · [local-control-plane 640](#source-640) · [local-control-plane 641](#source-641) · [local-control-plane 869](#source-869) · [documented 994](#source-994) · [local-rejection 998](#source-998) · [local-rejection 999](#source-999) · [local-readback 1000](#source-1000) · [local-readback 1001](#source-1001) · [local-control-plane 1002](#source-1002) · [local-readback 1028](#source-1028) · [local-control-plane 1029](#source-1029) · [local-readback 1030](#source-1030) · [local-control-plane 1031](#source-1031) | — | [Vector 9](../../fixtures/typed/eos.json#L693) · [Strict 11](../../fixtures/research/eos.json#L248) · [Inspect 1](../../fixtures/research/eos.json#L59) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
 | Routing Policy Language | ? | [caveat 919](#source-919) | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
@@ -1742,3 +1743,9 @@ The /72 input returned invalid input. Only the interface remained in the selecte
 **local-mismatch** · [cEOSarm 4.35.8M same-interface order reversal](../../fixtures/captures/eos/pref64-multi/trial-1.json)
 
 Both commands were accepted. Only the last prefix remained on each of two fresh SVIs when the well-known and network-specific prefixes were applied in opposite orders.
+
+### Source 1052
+
+**documented** · [EOS BGP command reference](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp)
+
+Large-community list, mutation and send selectors are distinct. Check release-specific match spelling and wire attributes.

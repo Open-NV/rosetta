@@ -3743,6 +3743,150 @@
     }
   },
   {
+    "id": "largecomm-iosxr-match-wildcard",
+    "native": "route-policy LC\n if large-community matches-any (4200000001:*:7) then\n  pass\n else\n  drop\n endif\nend-policy\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-policy": [
+            {
+              "name": "LC",
+              "match-large-community": {
+                "profile": "iosxr",
+                "operator": "matches-any",
+                "member": [
+                  "4200000001:*:7"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "largecomm-iosxr-match-set",
+    "native": "large-community-set LC\n 4200000001:100:7\nend-set\nroute-policy LC\n if large-community matches-every LC then\n  pass\n else\n  drop\n endif\nend-policy\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "kind": "large-community",
+              "name": "LC",
+              "profile": "iosxr",
+              "list-type": "standard",
+              "filter-rule": [
+                {
+                  "position": 1,
+                  "member": [
+                    "4200000001:100:7"
+                  ]
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "name": "LC",
+              "match-large-community": {
+                "profile": "iosxr",
+                "operator": "matches-every",
+                "list-ref": "LC"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "largecomm-iosxr-replace",
+    "native": "route-policy LC\n set large-community (4200000001:100:7, 4200000001:200:8)\n pass\nend-policy\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-policy": [
+            {
+              "name": "LC",
+              "set-large-community": {
+                "profile": "iosxr",
+                "operation": "replace",
+                "member": [
+                  "4200000001:100:7",
+                  "4200000001:200:8"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "largecomm-iosxr-add",
+    "native": "route-policy LC\n set large-community (4200000001:100:7) additive\n pass\nend-policy\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-policy": [
+            {
+              "name": "LC",
+              "set-large-community": {
+                "profile": "iosxr",
+                "operation": "add",
+                "member": [
+                  "4200000001:100:7"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "largecomm-iosxr-delete-except-wildcard",
+    "native": "route-policy LC\n delete large-community not in (4200000001:*:7)\n pass\nend-policy\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-policy": [
+            {
+              "name": "LC",
+              "set-large-community": {
+                "profile": "iosxr",
+                "operation": "delete-except",
+                "member": [
+                  "4200000001:*:7"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "largecomm-iosxr-clear",
+    "native": "route-policy LC\n delete large-community all\n pass\nend-policy\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-policy": [
+            {
+              "name": "LC",
+              "set-large-community": {
+                "profile": "iosxr",
+                "operation": "none"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "eventreg-health",
     "native": "event manager policy health.tcl username lab.user type user\n",
     "expected": {

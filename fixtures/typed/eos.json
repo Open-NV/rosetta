@@ -4792,6 +4792,200 @@
     }
   },
   {
+    "id": "largecomm-eos-match-exact",
+    "native": "ip large-community-list LC permit 4200000001:100:7 4200000001:200:8\nroute-map LC permit 10\n match large-community LC exact_match\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "kind": "large-community",
+              "name": "LC",
+              "profile": "eos",
+              "list-type": "standard",
+              "filter-rule": [
+                {
+                  "position": 1,
+                  "action": "permit",
+                  "member": [
+                    "4200000001:100:7",
+                    "4200000001:200:8"
+                  ]
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LC",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "match-large-community": {
+                    "profile": "eos",
+                    "operator": "exact",
+                    "list-refs": [
+                      "LC"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "largecomm-eos-match-expanded",
+    "native": "ip large-community-list regexp LX permit ^4200000001:.*$\nroute-map LX permit 10\n match large-community LX\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "kind": "large-community",
+              "name": "LX",
+              "profile": "eos",
+              "list-type": "expanded",
+              "filter-rule": [
+                {
+                  "position": 1,
+                  "action": "permit",
+                  "member": [
+                    "^4200000001:.*$"
+                  ]
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LX",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "match-large-community": {
+                    "profile": "eos",
+                    "operator": "match",
+                    "list-refs": [
+                      "LX"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "largecomm-eos-replace",
+    "native": "route-map LC permit 10\n set large-community 4200000001:100:7 4200000001:200:8\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LC",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "set-large-community": {
+                    "profile": "eos",
+                    "operation": "replace",
+                    "member": [
+                      "4200000001:100:7",
+                      "4200000001:200:8"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "largecomm-eos-add",
+    "native": "route-map LC permit 10\n set large-community 4200000001:100:7 additive\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LC",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "set-large-community": {
+                    "profile": "eos",
+                    "operation": "add",
+                    "member": [
+                      "4200000001:100:7"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "largecomm-eos-delete-list",
+    "native": "ip large-community-list LC permit 4200000001:100:7 4200000001:200:8\nroute-map LC permit 10\n set large-community large-community-list LC delete\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "kind": "large-community",
+              "name": "LC",
+              "profile": "eos",
+              "list-type": "standard",
+              "filter-rule": [
+                {
+                  "position": 1,
+                  "action": "permit",
+                  "member": [
+                    "4200000001:100:7",
+                    "4200000001:200:8"
+                  ]
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LC",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "set-large-community": {
+                    "profile": "eos",
+                    "operation": "delete",
+                    "list-refs": [
+                      "LC"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "filesvc-crash",
     "native": "management file-systems\n nfs crash:\n",
     "expected": {

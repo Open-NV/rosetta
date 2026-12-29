@@ -383,7 +383,50 @@ module opennv-rosetta {
       must "med or community-inline";
     }
   }
+  typedef large-community-profile {
+    type enumeration { enum iosxe; enum nxos; enum iosxr; enum eos; enum vyos; }
+  }
+  grouping large-community-operand {
+    leaf profile { type large-community-profile; mandatory true; }
+    choice operand {
+      leaf list-ref { type identifier; }
+      leaf-list list-refs {
+        type identifier;
+        min-elements 1;
+        ordered-by user;
+        description "An ordered group of explicit EOS lists.";
+      }
+      leaf-list member {
+        type string { length "5..32"; pattern '[0-9.*]+:[0-9*]+:[0-9*]+'; }
+        min-elements 1;
+        ordered-by user;
+        description
+          "Large-community literal. The profile checks each field, EOS
+           dotted ASNs, and wildcards in IOS XR match or delete terms.";
+      }
+    }
+  }
   grouping policy-actions {
+    container match-large-community {
+      presence "A native large-community predicate.";
+      uses large-community-operand;
+      must "list-ref or list-refs or member";
+      leaf operator {
+        type enumeration {
+          enum match; enum exact; enum matches-any; enum matches-every; enum matches-within;
+        }
+        mandatory true;
+      }
+    }
+    container set-large-community {
+      presence "Mutate a BGP large-community attribute.";
+      uses large-community-operand;
+      leaf operation {
+        type enumeration { enum replace; enum add; enum delete; enum delete-except; enum none; }
+        mandatory true;
+      }
+      must "(operation = 'none') = not(list-ref or list-refs or member)";
+    }
     leaf local-preference { type uint32; }
     leaf add-community { type string { pattern '[0-9]{1,5}:[0-9]{1,5}'; } }
   }
@@ -5925,7 +5968,12 @@ module opennv-rosetta {
         description
           "Native lists preserve implicit order, explicit sequences and set
            membership. Regular expressions remain opaque and profile-specific.";
-        leaf kind { type enumeration { enum community; enum as-path; } }
+        leaf kind { type enumeration { enum community; enum as-path; enum large-community; } }
+        leaf list-type {
+          type enumeration { enum standard; enum expanded; }
+          description "Explicit versus regular expression large-community list.";
+        }
+        must "(kind = 'large-community') = boolean(list-type)";
         leaf name { type identifier; }
         leaf profile { type cli-profile; mandatory true; }
         list filter-rule {
@@ -6050,10 +6098,10 @@ module opennv-rosetta {
       list route-policy {
         key "name";
         description "IOS XR unconditional drop, unconditional action then pass, or
-          action and pass for a named prefix set with an explicit drop otherwise.";
+          action and pass conditional on a prefix set or large communities with an explicit drop otherwise.";
         leaf drop-all {
           type boolean;
-          must ". = 'true' and not(../prefix-set-ref or ../add-community or ../local-preference or ../set-med)";
+          must ". = 'true' and not(../prefix-set-ref or ../add-community or ../local-preference or ../set-med or ../match-large-community or ../set-large-community)";
           description "Unconditional drop with no match or attribute changes.";
         }
         leaf name { type identifier; }
@@ -9230,6 +9278,15 @@ module opennv-rosetta {
           must "not(name='vpnv4-unicast' or name='vpnv6-unicast') or profile='iosxr'";
           leaf profile { type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum iosxr; enum nxos; enum vyos; } }
           leaf-list network { type prefix; ordered-by user; }
+          list eos-network-policy {
+            key "prefix";
+            must "../name='ipv4-unicast' or ../name='ipv6-unicast'";
+            description
+              "Per-network route map for EOS BGP origination, separate
+               from any neighbor import or export policy.";
+            leaf prefix { type leafref { path "../../network"; } }
+            leaf route-map { type identifier; mandatory true; }
+          }
           leaf redistribute-omp { type boolean; }
           leaf redistribute-omp-route-map { type identifier; }
           leaf redistribute-connected {
@@ -9269,7 +9326,12 @@ module opennv-rosetta {
             key "address";
             leaf address { type leafref { path "../../../neighbor/address"; } }
             container config {
-              leaf send-community { type enumeration { enum both; } }
+              leaf send-community {
+                type enumeration { enum bare; enum standard; enum extended; enum both; }
+                description
+                  "Autonomous XE neighbor export selector. Preserve implicit and
+                   explicit spelling. Managed XE permits only qualified both.";
+              }
               leaf inherit-policy { type identifier; }
               uses bgp-peer-controls;
               leaf activate { type boolean; }
@@ -9386,6 +9448,13 @@ module opennv-rosetta {
             container config {
               uses bgp-peer-controls;
               leaf activate { type boolean; mandatory true; }
+              leaf iosxr-send-community-ebgp {
+                type enumeration { enum enabled; enum inheritance-disable; }
+                must "../../profile='iosxr' and (../../name='ipv4-unicast' or ../../name='ipv6-unicast')";
+                description
+                  "Explicit IOS XR eBGP community transmission or suppression of
+                   inheritance. Confirm native command availability by release.";
+              }
               leaf send-community {
                 type enumeration { enum bare; enum standard; enum extended; enum both; }
                 must "../../profile='nxos' and (../../name='ipv4-unicast' or ../../name='ipv6-unicast')";

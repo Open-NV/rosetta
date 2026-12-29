@@ -3,6 +3,7 @@
 import re
 from dataclasses import dataclass, field
 
+from . import large_community as large
 from .model import ConfigError
 from .policy import LIST_PLATFORMS, decimal, seq, store
 
@@ -40,7 +41,10 @@ def check_name(platform, kind, name):
 def validate(policy):
     for group in policy.get("bgp-filter", []):
         platform, kind = group["profile"], group["kind"]
-        check_name(platform, kind, group["name"])
+        if kind == large.KIND:
+            large.check_group(group)
+        else:
+            check_name(platform, kind, group["name"])
         rules = group["filter-rule"]
         if platform in {"sonic", "iosxr"} and len(rules) != 1:
             raise ConfigError("One member set required")
@@ -49,7 +53,8 @@ def validate(policy):
             if row["position"] != index or ("action" in row) != (platform != "iosxr"):
                 raise ConfigError("Inconsistent filter order or action")
             is_numbered = platform == "vyos" or (
-                platform == "nxos" and kind == "community" and "sequence" in rules[0]
+                platform == "nxos"
+                and (kind == large.KIND or (kind == "community" and "sequence" in rules[0]))
             )
             if ("sequence" in row) != is_numbered:
                 raise ConfigError("Unexpected filter sequence")
@@ -67,6 +72,9 @@ def validate(policy):
                 platform == "vyos" or (kind == "as-path" and platform in LIST_PLATFORMS)
             ):
                 raise ConfigError("Expected one regular expression per rule")
+            if kind == large.KIND:
+                large.check_values(platform, group["list-type"], members)
+                continue
             for value in members:
                 if kind == "community" and platform != "vyos":
                     if platform in IOS and value.isdecimal() and decimal(value, 4294967200):
@@ -101,6 +109,8 @@ class Filters:
     def cli(self, platform, s):
         if platform == "iosxr":
             return self.xr(s)
+        if not s.parents and large.list_cli(self, platform, s.command):
+            return True
         if platform not in LIST_PLATFORMS or s.parents or not (m := COMMAND.fullmatch(s.command)):
             return False
         if m[1] == "ip community-list":
@@ -124,12 +134,16 @@ class Filters:
 
     def xr(self, s):
         if self.opened is None:
-            if s.parents or not (m := re.fullmatch(r"(community|as-path)-set (\S+)", s.command)):
+            if s.parents or not (
+                m := re.fullmatch(r"(community|large-community|as-path)-set (\S+)", s.command)
+            ):
                 return False
             self.opened = m[1], m[2]
             if self.opened in self.groups:
                 raise ConfigError("Duplicate XR set")
             self.add("iosxr", *self.opened).append({"position": 1, "member": []})
+            if m[1] == large.KIND:
+                self.groups[self.opened]["list-type"] = "standard"
             self.comma = False
             return True
         kind, name = self.opened
@@ -157,7 +171,7 @@ class Filters:
             case (
                 "set",
                 "policy",
-                ("as-path-list" | "community-list") as item,
+                ("as-path-list" | "community-list" | "large-community-list") as item,
                 name,
                 "rule",
                 number,
@@ -167,6 +181,8 @@ class Filters:
                 sequence = seq("vyos", number)
                 # The set tree may interleave leaves from different rules.
                 rules = self.add("vyos", item.removesuffix("-list"), name)
+                if item == "large-community-list":
+                    self.groups[large.KIND, name]["list-type"] = "expanded"
                 rule = self.vyos_rows.setdefault((item, name, sequence), {"sequence": sequence})
                 if len(rule) == 1:
                     rules.append(rule)
@@ -227,6 +243,8 @@ def render(platform, policy, db):
             elif platform == "vyos":
                 base = f"set policy {kind}-list {name} rule {row['sequence']}"
                 lines.extend([f"{base} action {row['action']}", f"{base} regex '{members[0]}'"])
+            elif kind == large.KIND:
+                lines.append(large.list_line(group, row))
             elif platform == "sonic":
                 if kind == "community":
                     db.setdefault("COMMUNITY_SET", {})[name] = {

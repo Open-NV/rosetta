@@ -108,7 +108,8 @@ Routing|IS-IS|NET, levels, topology, circuit type, wide metrics, authentication 
 Routing|IGP fast reroute|LFA, remote LFA, TI-LFA, repair paths and link/node protection|P|P|?|?|P|P|?|P
 Routing|Redistribution|Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention|V|V|C|V|V|V|V|V
 Routing|Prefix sets|Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny|V|V|C|V|V|V|V|V
-Routing|Community sets|Standard, expanded, extended, large, regex, exact and additive|V|V|C|V|V|V|V|V
+Routing|Community sets|Standard, expanded, extended, regex, exact and additive|V|V|C|V|V|V|V|V
+Routing|BGP large communities|RFC 8092 triples, lists, regex, exact matching, add, replace, selective delete, clear and peer export|?|V|?|V|V|V|P|V
 Routing|AS path lists|Regex, AS sets, dotted notation, private AS and ordering|V|V|C|V|V|V|V|V
 Routing|Route maps|Sequence, match groups, set actions, next and numbered continuation, call, permit and deny|V|V|C|V|-|V|V|V
 Routing|Routing Policy Language|Parameter sets, nested apply, pass/drop/done, elseif and end-policy|-|-|-|-|V|?|?|-

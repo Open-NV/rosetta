@@ -219,17 +219,27 @@ def _check(profile, text, implicit_vrfs):
         issues.add("bgp-prefix-discard-release-and-route-recovery-review-required")
     if any(p["config"].get("peer-controls", {}).get("threshold-routes") == 0 for p in peer_rows):
         issues.add("eos-bgp-zero-warning-count-readback-review-required")
+    if any("iosxr-send-community-ebgp" in peer.get("config", {}) for peer in scopes):
+        issues.add("iosxr-community-native-release-and-peer-review-required")
     if any(
         row["profile"] == "nxos" and "send-community" in row["config"]
         for neighbor in peer_rows
         for row in neighbor.get("neighbor-afi-safi", [])
     ):
         issues.add("nxos-bgp-community-export-and-peer-refresh-review-required")
+    if any(
+        family.get("profile") == "iosxe" and "send-community" in peer["config"]
+        for family in global_bgp.get("afi-safi", [])
+        for peer in family.get("peer", [])
+    ):
+        issues.add("iosxe-bgp-community-advertisement-review-required")
     if any("eos-send-community" in p["config"].get("peer-controls", {}) for p in peer_rows) or any(
         "eos-send-community" in row["config"]
         for row in global_bgp.get("peer-templates", {}).get("definition", [])
     ):
         issues.add("eos-bgp-community-advertisement-review-required")
+    if any(af.get("eos-network-policy") for af in global_bgp.get("afi-safi", [])):
+        issues.add("eos-bgp-network-origination-and-export-review-required")
     if any(af.get("eos-activate-peer-group") for af in global_bgp.get("afi-safi", [])):
         issues.add("eos-bgp-family-and-group-inheritance-review-required")
     if any(af.get("peer-group-limit") for af in global_bgp.get("afi-safi", [])):
@@ -947,6 +957,16 @@ def _check(profile, text, implicit_vrfs):
         for row in group["statement"]
     ):
         issues.add("route-map-continuation-and-set-order-review-required")
+    policy = device.get("routing-policy", {})
+    if any(item["kind"] == "large-community" for item in policy.get("bgp-filter", [])) or any(
+        row.keys() & {"match-large-community", "set-large-community"}
+        for rows in [
+            policy.get("route-policy", []),
+            *(group["statement"] for group in policy.get("route-map", [])),
+        ]
+        for row in rows
+    ):
+        issues.add("bgp-large-community-policy-and-advertisement-review-required")
     if any("set-med" in row for row in device.get("routing-policy", {}).get("route-policy", [])):
         issues.add("iosxr-bgp-med-and-attachment-review-required")
     if any(

@@ -6343,6 +6343,220 @@
       }
     }
   },
+  "vyos-largecomm-field-bounds": {
+    "native_sha256": "5c11d8e25dd9df996c33f977c6347a3abc4640210bafbf058cfa1a7837385bc0",
+    "statements": 2,
+    "syntax_sha256": "5a2a925ffe51b33287ad458033d240e3c292aede7b201b1e6d7d103a384d1edc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LIMITS",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 30,
+                  "set-large-community": {
+                    "member": [
+                      "4200000001:0:4294967295"
+                    ],
+                    "operation": "replace",
+                    "profile": "vyos"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-largecomm-interleaved": {
+    "native_sha256": "0365f34bdcc5e07ac3d6b41c9d6142f835ca9b51ec16100a943093e2a42f29d9",
+    "statements": 9,
+    "syntax_sha256": "2e6166549f47c7d1f7caf70e1da440b1bb7fb4efd8b3c0766f8ab0636aaf13e7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "deny",
+                  "member": [
+                    "64512:30:1"
+                  ],
+                  "position": 1,
+                  "sequence": 10
+                },
+                {
+                  "action": "permit",
+                  "member": [
+                    "64512:30:[2-5]"
+                  ],
+                  "position": 2,
+                  "sequence": 20
+                }
+              ],
+              "kind": "large-community",
+              "list-type": "expanded",
+              "name": "SITE",
+              "profile": "vyos"
+            }
+          ],
+          "route-map": [
+            {
+              "name": "IMPORT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-large-community": {
+                    "list-ref": "SITE",
+                    "operator": "match",
+                    "profile": "vyos"
+                  },
+                  "sequence": 10,
+                  "set-large-community": {
+                    "member": [
+                      "4200000001:10:1",
+                      "4200000001:10:2"
+                    ],
+                    "operation": "add",
+                    "profile": "vyos"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-largecomm-policy": {
+    "native_sha256": "6eeb604211a5f10920270281c1167c7f4b055104621791e50445bf45645bc472",
+    "statements": 16,
+    "syntax_sha256": "ba898ebe0a489c7c985be3fd7e8cfca8b416ec8b75e3f0340ebbf76673e4f3da",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "4200000001:100:7"
+                  ],
+                  "position": 1,
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "member": [
+                    "4200000001:100:8"
+                  ],
+                  "position": 2,
+                  "sequence": 20
+                }
+              ],
+              "kind": "large-community",
+              "list-type": "expanded",
+              "name": "LC-LAB-NUMERIC",
+              "profile": "vyos"
+            },
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "4200000001:100:[0-9]{1,2}"
+                  ],
+                  "position": 1,
+                  "sequence": 10
+                }
+              ],
+              "kind": "large-community",
+              "list-type": "expanded",
+              "name": "LC-LAB-RANGE",
+              "profile": "vyos"
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LC-LAB-ADD",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-large-community": {
+                    "list-ref": "LC-LAB-NUMERIC",
+                    "operator": "match",
+                    "profile": "vyos"
+                  },
+                  "sequence": 10,
+                  "set-large-community": {
+                    "member": [
+                      "4200000001:100:7"
+                    ],
+                    "operation": "add",
+                    "profile": "vyos"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "LC-LAB-REPLACE",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-large-community": {
+                    "member": [
+                      "4200000001:100:8",
+                      "4200000001:100:9"
+                    ],
+                    "operation": "replace",
+                    "profile": "vyos"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "LC-LAB-DELETE",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-large-community": {
+                    "list-ref": "LC-LAB-RANGE",
+                    "operation": "delete",
+                    "profile": "vyos"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "LC-LAB-CLEAR",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-large-community": {
+                    "operation": "none",
+                    "profile": "vyos"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-lldp": {
     "native_sha256": "e16189cba7b21c303fbcf0471a5ca3096c3500cd42b3d91741f59cc18fb94029",
     "statements": 2,
