@@ -239,6 +239,11 @@ if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) 
     policy_run largecomm
     exit 0
 }
+if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "urpf"} {
+    source [file join [file dirname [info script]] run-c8000v-urpf.exp]
+    urpf_run
+    exit 0
+}
 if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "track"} {
     source [file join [file dirname [info script]] run-c8000v-full-readback.exp]
     source [file join [file dirname [info script]] run-c8000v-tuning.exp]

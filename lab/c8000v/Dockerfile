@@ -10,6 +10,7 @@ RUN mkdir -p /inputs /captures \
 
 COPY run-container.sh /lab/run-container.sh
 COPY ethernet.cfg run-c8000v-ethernet.exp /lab/
+COPY urpf.cfg run-c8000v-urpf.exp replay_urpf.py /lab/
 COPY rip.cfg run-c8000v-rip.exp mpls.cfg run-c8000v-mpls.exp /lab/
 COPY run-c8000v.exp /lab/run-c8000v.exp
 COPY ipsec.cfg run-c8000v-ipsec.exp /lab/
@@ -25,6 +26,6 @@ COPY fabric.cfg fabric-nve-probe.cfg run-c8000v-fabric.exp /lab/
 COPY te.psv run-c8000v-te.exp /lab/
 COPY run-c8000v-servers.exp /lab/run-c8000v-servers.exp
 COPY servers/ /lab/servers/
-RUN chmod 0555 /lab/run-container.sh /lab/run-c8000v.exp /lab/run-c8000v-full-readback.exp /lab/run-c8000v-fabric.exp /lab/run-c8000v-servers.exp /lab/run-c8000v-ospfv3.exp /lab/replay_ospfv3.py /lab/run-c8000v-bgp.exp /lab/replay_bgp.py /lab/run-c8000v-tuning.exp /lab/replay_tuning.py /lab/run-c8000v-track.exp /lab/replay_track.py /lab/run-c8000v-aaa.exp /lab/replay_aaa.py
+RUN chmod 0555 /lab/run-container.sh /lab/run-c8000v.exp /lab/run-c8000v-full-readback.exp /lab/run-c8000v-fabric.exp /lab/run-c8000v-servers.exp /lab/run-c8000v-ospfv3.exp /lab/replay_ospfv3.py /lab/run-c8000v-bgp.exp /lab/replay_bgp.py /lab/run-c8000v-tuning.exp /lab/replay_tuning.py /lab/run-c8000v-track.exp /lab/replay_track.py /lab/run-c8000v-aaa.exp /lab/replay_aaa.py /lab/run-c8000v-urpf.exp /lab/replay_urpf.py
 
 ENTRYPOINT ["/lab/run-container.sh"]

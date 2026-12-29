@@ -27,6 +27,13 @@ if [ "${ROSETTA_C8000V_READBACK:-scoped}" = nat64 ]; then
     exit 0
 fi
 
+if [ "${ROSETTA_C8000V_READBACK:-scoped}" = urpf ]; then
+    export ROSETTA_C8000V_SETTLE=1
+    timeout --signal=TERM --kill-after=30s 50m expect -f /lab/run-c8000v.exp "$image" "$capture"
+    test -s "$capture" || { echo 'C8000V uRPF sanitized capture was not produced.' >&2; exit 1; }
+    exit 0
+fi
+
 if [ "${ROSETTA_C8000V_READBACK:-scoped}" = bgp ]; then
     status=/captures/c8000v-bgp-status.txt
     rm -f "$status" "$status.part"

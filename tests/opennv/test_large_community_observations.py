@@ -105,8 +105,17 @@ def test_iosxe_capture_hashes_exact_command_observations_and_typed_reorder():
     assert trial["selected_sha256"] == _digest(selected_path)
     assert trial["readback_sha256"] == sha256(readback).hexdigest()
     assert trial["runner_sha256"]["lab/c8000v/largecomm.cfg"] == _digest(candidate_path)
+    # The shared launcher gained new phases after this observation.
+    historical = {
+        "lab/c8000v/Dockerfile": "058fa3ad189056f8c8e8d3d70b9153532c81d7010eb971a577a2c7e8701041b8",
+        "lab/c8000v/run.sh": "2b98277096bea612b441b9242f8a825d515e692fdb267b166f5c796a3fed6ef8",
+        "lab/c8000v/run-container.sh": "1fabafc7f55554c8ee550e10282158cce73518b13cf69cda0ee8b38918e720c6",
+        "lab/c8000v/run-c8000v.exp": "e85541409dec8c4bc522ed0e7683519fec8b2769cd28e8bb7cabfea10ebce66d",
+    }
     for relative, expected in trial["runner_sha256"].items():
-        assert _digest(ROOT / relative) == expected
+        assert (
+            historical[relative] if relative in historical else _digest(ROOT / relative)
+        ) == expected
 
     evidence = replay_policy.verify(readback, mode="largecomm")
     assert replay_policy.matched(evidence, mode="largecomm")

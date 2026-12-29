@@ -21,6 +21,7 @@ Commands:
   full     start once with the isolated streaming full-config readback mode
   rip      check two isolated Ethernet ports and RIPv2 prefix filters
   ethernet check Ethernet first and record individual uRPF/MPLS/LDP parser outcomes
+  urpf     check fixed isolated dual-stack strict/loose uRPF command forms
   mpls     check isolated Ethernet /31 uRPF and MPLS/LDP configuration
   fabric   verify BGP EVPN first, then probe IOS XE NVE/VNI syntax
   te       probe Ethernet RSVP, OSPF repairs and segment routing in one disposable boot
@@ -166,6 +167,8 @@ start_container() {
     readback_env=(-e ROSETTA_C8000V_READBACK=rip)
   elif [[ "$readback_mode" == 'ethernet' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=ethernet)
+  elif [[ "$readback_mode" == 'urpf' ]]; then
+    readback_env=(-e ROSETTA_C8000V_READBACK=urpf)
   elif [[ "$readback_mode" == 'mpls' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=mpls)
   elif [[ "$readback_mode" == 'fabric' ]]; then
@@ -260,6 +263,14 @@ PY
     docker cp "$OWNED_CID:/captures/c8000v-te.psv" "$CAPTURE_DIR/c8000v-te.psv"
     chmod 600 "$CAPTURE_DIR/c8000v-te.psv"
     python3 "$SCRIPT_DIR/replay_te.py" "$CAPTURE_DIR/c8000v-te.psv"
+    return $?
+  fi
+  if [[ "$readback_mode" == 'urpf' ]]; then
+    [[ "$start_status" == 0 ]] || return "$start_status"
+    local urpf_capture="$CAPTURE_DIR/c8000v-readback-verified.txt"
+    docker cp "$OWNED_CID:/captures/c8000v-readback-verified.txt" "$urpf_capture" >/dev/null || return 1
+    chmod 600 "$urpf_capture"
+    PYTHONPATH="$SCRIPT_DIR/../.." python3 "$SCRIPT_DIR/replay_urpf.py" "$urpf_capture"
     return $?
   fi
   if [[ "$readback_mode" == 'fabric' ]]; then
@@ -463,6 +474,7 @@ case "$command_name" in
   rip) start_container rip ;;
   mpls) start_container mpls ;;
   ethernet) start_container ethernet ;;
+  urpf) start_container urpf ;;
   fabric) start_container fabric ;;
   te) start_container te ;;
   servers) start_container servers ;;

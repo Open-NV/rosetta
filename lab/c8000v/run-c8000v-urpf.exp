@@ -1,0 +1,143 @@
+# Fixed, isolated, dual-stack uRPF CLI and bounded readback trial.
+proc urpf_apply {command prompt label {reject_prompt ""}} {
+    global timeout terms_prompt_pattern urpf_results sent_commands
+    if {$reject_prompt eq ""} { set reject_prompt $prompt }
+    lappend sent_commands $command
+    send -- "$command\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { puts stderr "C8000V uRPF stopped at a terms prompt"; exit 2 }
+        -nocase -re {(% invalid input|% incomplete command|% ambiguous command|% error|unknown command)[^\r\n]*[\r\n]+} {
+            expect {
+                -nocase -re $terms_prompt_pattern { puts stderr "C8000V uRPF stopped at a terms prompt"; exit 2 }
+                -re $reject_prompt { }
+                timeout { puts stderr "C8000V uRPF timed out after rejection at $label"; exit 124 }
+                eof { qemu_failure "uRPF rejected $label" }
+            }
+            puts stderr "C8000V uRPF: rejected $label"
+            if {[info exists urpf_results($label)]} { set urpf_results($label) rejected }
+        }
+        -re $prompt {
+            puts stderr "C8000V uRPF: accepted $label"
+            if {[info exists urpf_results($label)]} { set urpf_results($label) confirmed }
+        }
+        timeout { puts stderr "C8000V uRPF timed out at $label"; exit 124 }
+        eof { qemu_failure "uRPF $label" }
+    }
+}
+
+proc urpf_capture_section {command prompt expected selected_name} {
+    global urpf_selected
+    set seen {}
+    send -- "$command\r"
+    expect {
+        -nocase -re $::terms_prompt_pattern { puts stderr "C8000V uRPF stopped at a terms prompt"; exit 2 }
+        -re {^([^\r\n]*)[\r\n]+} {
+            set line $expect_out(1,string)
+            if {$line eq $command || $line eq "Building configuration..." || [regexp {^Current configuration : [0-9]+ bytes$} $line]} {
+                exp_continue
+            }
+            if {$line in $expected} {
+                if {$line in $seen} { puts stderr "C8000V uRPF duplicate selected readback"; exit 1 }
+                lappend seen $line
+                lappend urpf_selected $line
+            }
+            exp_continue
+        }
+        -re $prompt { }
+        timeout { puts stderr "C8000V uRPF timed out during $selected_name readback"; exit 124 }
+        eof { qemu_failure "uRPF $selected_name readback" }
+    }
+}
+
+proc urpf_readback {} {
+    global capture urpf_results sent_commands urpf_selected
+    set urpf_selected {}
+    set candidate_commands $sent_commands
+    urpf_apply "terminal length 0" {ROSETTA-C8000V# *$} "disable pagination"
+    urpf_apply "terminal width 512" {ROSETTA-C8000V# *$} "set readback width"
+    set selected [list \
+        "ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS" \
+        " sequence 10 permit ipv6 2001:DB8:2::/64 any" \
+        " permit ipv6 2001:DB8:2::/64 any" \
+        "interface GigabitEthernet1" \
+        " description LAB-URPF-STRICT-DUAL-STACK" \
+        " ip address 192.0.2.1 255.255.255.0" \
+        " ipv6 address 2001:DB8:1::1/64" \
+        " ip verify unicast source reachable-via rx" \
+        " ipv6 verify unicast source reachable-via rx" \
+        "interface GigabitEthernet2" \
+        " description LAB-URPF-LOOSE-DUAL-STACK" \
+        " ip address 198.51.100.1 255.255.255.0" \
+        " ipv6 address 2001:DB8:2::1/64" \
+        " ip verify unicast source reachable-via any" \
+        " ipv6 verify unicast source reachable-via any ROSETTA-URPF-V6-EXCEPTIONS"]
+    urpf_capture_section "show running-config | section ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS$" {ROSETTA-C8000V# *$} $selected "IPv6 exception ACL"
+    urpf_capture_section "show running-config | section interface GigabitEthernet1$" {ROSETTA-C8000V# *$} $selected "GigabitEthernet1"
+    urpf_capture_section "show running-config | section interface GigabitEthernet2$" {ROSETTA-C8000V# *$} $selected "GigabitEthernet2"
+    set fd [open "$capture.part" w]
+    fconfigure $fd -encoding ascii -translation lf
+    puts $fd "Probe v6-acl-defined $urpf_results(v6-acl-defined)"
+    puts $fd "Probe gi1-present $urpf_results(gi1-present)"
+    puts $fd "Probe v4-strict $urpf_results(v4-strict)"
+    puts $fd "Probe v6-strict $urpf_results(v6-strict)"
+    puts $fd "Probe gi2-present $urpf_results(gi2-present)"
+    puts $fd "Probe v4-loose $urpf_results(v4-loose)"
+    puts $fd "Probe v6-loose-named-acl $urpf_results(v6-loose-named-acl)"
+    puts $fd "Candidate commands sent in fixed order:"
+    foreach command $candidate_commands { puts $fd $command }
+    puts $fd "terminal length 0"
+    puts $fd "terminal width 512"
+    puts $fd "Allowlisted uRPF running-config lines matched:"
+    foreach line $urpf_selected { puts $fd $line }
+    close $fd
+    file rename -force "$capture.part" $capture
+    puts stderr "C8000V uRPF: sanitized dual-stack configuration readback captured"
+}
+
+proc urpf_run {} {
+    global urpf_results sent_commands
+    array set urpf_results {
+        v6-acl-defined rejected
+        gi1-present rejected
+        gi2-present rejected
+        v4-strict rejected
+        v6-strict rejected
+        v4-loose rejected
+        v6-loose-named-acl rejected
+    }
+    set sent_commands {}
+    set config {ROSETTA-C8000V\(config\)# *$}
+    set ifconfig {ROSETTA-C8000V\(config-if\)# *$}
+    set aclconfig {ROSETTA-C8000V\(config-ipv6-acl\)# *$}
+    urpf_apply "ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS" $aclconfig "v6-acl-defined" $config
+    if {$urpf_results(v6-acl-defined) eq "confirmed"} {
+        urpf_apply "permit ipv6 2001:DB8:2::/64 any" $aclconfig "add synthetic IPv6 ACL entry"
+        urpf_apply "exit" $config "leave named IPv6 ACL"
+    }
+    urpf_apply "interface GigabitEthernet1" $ifconfig "gi1-present" $config
+    if {$urpf_results(gi1-present) eq "confirmed"} {
+        urpf_apply "description LAB-URPF-STRICT-DUAL-STACK" $ifconfig "strict interface description"
+        urpf_apply "ip address 192.0.2.1 255.255.255.0" $ifconfig "strict IPv4 address"
+        urpf_apply "ipv6 address 2001:DB8:1::1/64" $ifconfig "strict IPv6 address"
+        urpf_apply "ip verify unicast source reachable-via rx" $ifconfig "v4-strict"
+        urpf_apply "ipv6 verify unicast source reachable-via rx" $ifconfig "v6-strict"
+        urpf_apply "exit" $config "leave strict test interface"
+    } else {
+        set urpf_results(v4-strict) rejected
+        set urpf_results(v6-strict) rejected
+    }
+    urpf_apply "interface GigabitEthernet2" $ifconfig "gi2-present" $config
+    if {$urpf_results(gi2-present) eq "confirmed"} {
+        urpf_apply "description LAB-URPF-LOOSE-DUAL-STACK" $ifconfig "loose interface description"
+        urpf_apply "ip address 198.51.100.1 255.255.255.0" $ifconfig "loose IPv4 address"
+        urpf_apply "ipv6 address 2001:DB8:2::1/64" $ifconfig "loose IPv6 address"
+        urpf_apply "ip verify unicast source reachable-via any" $ifconfig "v4-loose"
+        urpf_apply "ipv6 verify unicast source reachable-via any ROSETTA-URPF-V6-EXCEPTIONS" $ifconfig "v6-loose-named-acl"
+        urpf_apply "exit" $config "leave loose test interface"
+    } else {
+        set urpf_results(v4-loose) rejected
+        set urpf_results(v6-loose-named-acl) rejected
+    }
+    urpf_apply "end" {ROSETTA-C8000V# *$} "return to privileged EXEC"
+    urpf_readback
+}

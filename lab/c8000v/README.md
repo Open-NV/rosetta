@@ -583,3 +583,25 @@ skipped the delayed query. Both saved files represent one unavailable
 observation. The new prompt check was exercised in the console simulations
 only. Recheck on a stable console before drawing a conclusion about
 repeatability or effective defaults.
+
+## Dual-stack source validation
+
+`bash lab/c8000v/run.sh urpf` uses the [fixed candidate](urpf.cfg)
+on a fresh autonomous image with two unconnected virtual Ethernet ports.
+Build the runner first with `bash lab/c8000v/run.sh build`. Use the local
+Rosetta environment for the offline replay step. Keep the private image,
+cache and session output out of the repository.
+
+The first port tests both strict forms. The second tests loose IPv4
+and loose IPv6 with a named exception ACL. The trial records the actual
+commands sent and explicit CLI rejection separately from exact allowlisted
+lines in three running configuration sections. The [decoder](replay_urpf.py)
+checks section ownership and accepts reordering within one port. A rejected
+parent means its children were skipped. A prompt on its own is insufficient
+for a positive result. A rejected probe with an absent statement is a valid
+negative observation. The runner can return zero for a consistent negative
+observation, so check the outcome of each probe.
+
+This is a readback experiment. The capture omits other configuration
+and cannot demonstrate packet drops, routing symmetry, ACL hit counts,
+managed-mode support, or persistence across a reload.
