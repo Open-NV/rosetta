@@ -143,6 +143,19 @@ def _check(profile, text, implicit_vrfs):
         return InputCheck(count, False, ("invalid-or-unsupported-configuration",), ()), None
 
     device = candidate[ROOT]
+    if profile == "nxos" and "qos" in device:
+        qos = device["qos"]
+        types = (
+            {item["map-type"] for item in qos["qos-class-map"]}
+            | {item["policy-type"] for item in qos["qos-policy-map"]}
+            | {item["policy-type"] for item in qos["qos-service-policy-binding"]}
+        )
+        if "network-qos" in types:
+            issues.add("nxos-network-qos-buffer-and-pause-review-required")
+        if "queuing" in types:
+            issues.add("nxos-queuing-system-class-and-capacity-review-required")
+        if any(row["target-kind"] == "system-qos" for row in qos["qos-service-policy-binding"]):
+            issues.add("nxos-system-qos-disruption-review-required")
     if "iosxe-srv6" in device:
         issues.add("iosxe-srv6-locator-platform-and-forwarding-review-required")
     if "ios-cgn" in device:
@@ -1246,6 +1259,22 @@ def _check(profile, text, implicit_vrfs):
                 issues.add("sonic-mac-move-enforcement-unverified")
             if "pac-port" in access or "system-auth-control" in access:
                 issues.add("sonic-pac-release-and-dialect-unverified")
+        if any(
+            "vlan-encoding" in item
+            for item in device.get("overlays", {}).get("vxlan", {}).get("vlan-vni", [])
+        ):
+            issues.add("sonic-vxlan-numeric-vlan-release-review-required")
+        for binding in device.get("sonic-qos", {}).get("qos-binding", []):
+            if binding.keys() & {
+                "tc-to-pg",
+                "pfc-to-pg",
+                "pfc-to-queue",
+                "pfc-priority",
+                "watchdog-priority",
+            }:
+                issues.add("sonic-qos-priority-headroom-and-pause-review-required")
+            if binding.keys() & {"scheduler", "tc-to-queue", "pfc-to-queue"}:
+                issues.add("sonic-qos-egress-queue-capability-review-required")
         if watchdog := device.get("sonic-pfc-watchdog"):
             issues.add("sonic-pfc-watchdog-buffer-and-asic-review-required")
             if any(row.get("big-red-switch") == "enable" for row in watchdog["row"]):

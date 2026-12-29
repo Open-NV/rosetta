@@ -681,9 +681,9 @@
   {
     "id": "nxos-qos-lossless",
     "feature": "lossless-ethernet",
-    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-network-qos/network-qos-policy-configurations.html",
-    "assumption": "Candidate network-QoS object is not attached to system QoS. PFC can cause head-of-line effects and requires a matching end-to-end lossless design and supported ASIC.",
-    "native": "class-map type network-qos match-any LAB-LOSSLESS\n  match qos-group 2\npolicy-map type network-qos LAB-NQ\n  class type network-qos LAB-LOSSLESS\n    pause\n    pfc-cos 2"
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/qos/cisco-nexus-9000-series-nx-os-quality-of-service-configuration-guide-106x.pdf#page=191",
+    "assumption": "The 10.7 network QoS example wraps pause and pfc-cos across lines. Use one command as in the 10.6 PFC procedure. The policy is unattached and requires hardware and peer review.",
+    "native": "class-map type network-qos match-any LAB-LOSSLESS\n  match qos-group 2\npolicy-map type network-qos LAB-NQ\n  class type network-qos LAB-LOSSLESS\n    pause pfc-cos 2"
   },
   {
     "id": "nxos-qos-wred",
@@ -2420,5 +2420,96 @@
     "native": "interface mgmt0\n ip address dhcp\n ipv6 address use-link-local-only\n ipv6 address dhcp\n",
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html",
     "assumption": "Nexus 9000 NX-OS 10.7(x). Verify SKU, routed interface state and SVI prerequisites. No concurrent DHCP relay on the switch. The IPv6 client requires the link-local command first."
+  },
+  {
+    "id": "nxos-fabric-group-zero",
+    "feature": "lossless-ethernet",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-network-qos/network-qos-policy-configurations.html",
+    "assumption": "Lower QoS group and CoS boundary. Verify priority zero mapping, local reservations and peer pause configuration before use.",
+    "native": "class-map type network-qos match-any LAB-NQ0\n  match qos-group 0\npolicy-map type network-qos LAB-P0\n  class type network-qos LAB-NQ0\n    pause pfc-cos 0"
+  },
+  {
+    "id": "nxos-fabric-receive-only",
+    "feature": "lossless-ethernet",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-priority-flow-control/enable-priority-flow-control-on-a-traffic-class.html",
+    "assumption": "Honor received pause frames only. Interface PFC activation, remote transmission, watchdog operation and deadlock prevention remain external.",
+    "native": "class-map type network-qos match-any LAB-NQ3\n  match qos-group 3\npolicy-map type network-qos LAB-P3\n  class type network-qos LAB-NQ3\n    pause pfc-cos 3 receive"
+  },
+  {
+    "id": "nxos-fabric-independent-cos",
+    "feature": "lossless-ethernet",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-priority-flow-control/enable-priority-flow-control-on-a-traffic-class.html",
+    "assumption": "CoS and internal group are distinct fields. Confirm the 7 to 1 mapping and traffic design on the exact ASIC. Cisco generally recommends matching values.",
+    "native": "class-map type network-qos match-any LAB-NQ1\n  match qos-group 1\npolicy-map type network-qos LAB-P1\n  class type network-qos LAB-NQ1\n    pause pfc-cos 7 receive"
+  },
+  {
+    "id": "nxos-fabric-system-attachment",
+    "feature": "lossless-ethernet",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-network-qos/network-qos-policy-configurations.html",
+    "assumption": "Attachment is global and potentially disruptive. Verify existing profiles, buffer carving, class coverage, port modes and a rollback procedure.",
+    "native": "class-map type network-qos match-any LAB-NQ2\n  match qos-group 2\npolicy-map type network-qos LAB-P2\n  class type network-qos LAB-NQ2\n    pause pfc-cos 2\nsystem qos\n  service-policy type network-qos LAB-P2"
+  },
+  {
+    "id": "nxos-fabric-system-default",
+    "feature": "lossless-ethernet",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-network-qos/network-qos-policy-configurations.html",
+    "assumption": "System-provided name is deliberately unresolved without switch inventory. Replacing the active policy can change queue behavior.",
+    "native": "system qos\n  service-policy type network-qos default-nq-policy"
+  },
+  {
+    "id": "nxos-fabric-system-eight-queues",
+    "feature": "lossless-ethernet",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-mqc/changing-to-8q-mode.html",
+    "assumption": "Requires the platform-specific eight-queue mode and compatible scheduling policy. The system-provided policy remains external.",
+    "native": "system qos\n  service-policy type network-qos default-8q-nq-policy"
+  },
+  {
+    "id": "nxos-fabric-mtu-and-pause",
+    "feature": "lossless-ethernet",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-mqc/changing-to-8q-mode.html",
+    "assumption": "Combine the 8Q guide's intermediate MTU with the receive-only PFC form. This synthetic order exercises two independent actions. Check system jumbo MTU and buffer reservations.",
+    "native": "class-map type network-qos match-any LAB-NQ2\n  match qos-group 2\npolicy-map type network-qos LAB-P2\n  class type network-qos LAB-NQ2\n    mtu 2240\n    pause pfc-cos 2 receive"
+  },
+  {
+    "id": "nxos-fabric-pause-and-jumbo",
+    "feature": "lossless-ethernet",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-mqc/changing-to-8q-mode.html",
+    "assumption": "Jumbo buffer example. Per-class MTU does not change interface MTU. Validate platform limits and headroom.",
+    "native": "class-map type network-qos match-any LAB-NQ3\n  match qos-group 3\npolicy-map type network-qos LAB-P3\n  class type network-qos LAB-NQ3\n    pause pfc-cos 3\n    mtu 9216"
+  },
+  {
+    "id": "nxos-fabric-mtu-eight-queues",
+    "feature": "lossless-ethernet",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-mqc/changing-to-8q-mode.html",
+    "assumption": "Partial representation of an eight-queue system policy copy. Built-in classes remain unresolved and queue mode, system MTU and buffer layout require independent confirmation.",
+    "native": "policy-map type network-qos LAB-COPY\n  class type network-qos c-8q-nq7\n    mtu 9216\n  class type network-qos c-8q-nq6\n    mtu 2240\n  class type network-qos c-8q-nq-default\n    mtu 1500"
+  },
+  {
+    "id": "nxos-fabric-two-priorities",
+    "feature": "lossless-ethernet",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-priority-flow-control/enable-priority-flow-control-on-a-traffic-class.html",
+    "assumption": "Two classes preserve opposite policy and declaration order. Check asymmetric PFC support, class count limits, no-drop headroom and interface enablement.",
+    "native": "class-map type network-qos match-any LAB-ONE\n  match qos-group 1\nclass-map type network-qos match-any LAB-TWO\n  match qos-group 2\npolicy-map type network-qos LAB-DUAL\n  class type network-qos LAB-TWO\n    pause pfc-cos 2 receive\n  class type network-qos LAB-ONE\n    pause pfc-cos 1"
+  },
+  {
+    "id": "nxos-fabric-queue-wred-1",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/configuration-examples-for-queuing-and-scheduling.html",
+    "assumption": "Read as a declaration from system configuration. The example assumes the system queue matches its numeric group. Confirm actual mapping, threshold granularity and drop probability on hardware.",
+    "native": "class-map type queuing match-any c-out-q1\n  match qos-group 1\npolicy-map type queuing LAB-W1\n  class type queuing c-out-q1\n    random-detect minimum-threshold 128 kbytes maximum-threshold 256 kbytes"
+  },
+  {
+    "id": "nxos-fabric-queue-wred-2",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/configuration-examples-for-queuing-and-scheduling.html",
+    "assumption": "Read as a declaration from system configuration. The example assumes the system queue matches its numeric group. Confirm actual mapping, threshold granularity and drop probability on hardware.",
+    "native": "class-map type queuing match-any c-out-q2\n  match qos-group 2\npolicy-map type queuing LAB-W2\n  class type queuing c-out-q2\n    random-detect minimum-threshold 256 kbytes maximum-threshold 512 kbytes drop-probability 90"
+  },
+  {
+    "id": "nxos-fabric-queue-shaping",
+    "feature": "shaping-and-scheduling",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/configuration-examples-for-queuing-and-scheduling.html",
+    "assumption": "System-derived queue declarations are modeled for comparison. Verify eight-queue mode, QoS-group correspondence and bandwidth support. This is not a procedure to create queue classes.",
+    "native": "class-map type queuing match-any c-out-8q-q2\n  match qos-group 2\nclass-map type queuing match-any c-out-8q-q3\n  match qos-group 3\npolicy-map type queuing LAB-RATES\n  class type queuing c-out-8q-q3\n    bandwidth percent 20\n    shape min 100 mbps max 500 mbps\n  class type queuing c-out-8q-q2\n    bandwidth percent 30\n    shape min 200 mbps max 1000 mbps"
   }
 ]

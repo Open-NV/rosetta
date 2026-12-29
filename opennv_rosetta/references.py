@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from ipaddress import IPv4Address, IPv4Interface, ip_interface
 from typing import Any
 
-from . import cisco_provisioning, vyos_offload, xr_sid
+from . import cisco_provisioning, sonic, vyos_offload, xr_sid
 from .model import ROOT, ConfigError
 from .model import validate as validate_model
 from .sdwan import is_service_vpn
@@ -451,6 +451,26 @@ def check_references(
         for domain in group["bridge-domain"]:
             for attachment in domain["attachment-circuit"]:
                 ref("storm-attachment-circuit", index, attachment["interface"] in interface_names)
+    # Mirror sonic.write_interface. Address-only and aggregate-member rows
+    # identify an interface but do not declare a CONFIG_DB PORT record.
+    physical_ports = {
+        row["name"]
+        for row in interfaces
+        if row["name"].startswith("Ethernet")
+        and (
+            len(row["config"]) == 1 or not set(row["config"]).isdisjoint(sonic.PORT_FIELDS.values())
+        )
+    }
+    schedulers = {
+        item["key"]
+        for item in device.get("sonic-buffers", {}).get("entry", [])
+        if item["kind"] == "scheduler"
+    }
+    for index, binding in enumerate(device.get("sonic-qos", {}).get("qos-binding", []), start=1):
+        if binding["port"] != "global":
+            ref("sonic-qos-port", index, binding["port"] in physical_ports)
+        if "scheduler" in binding:
+            ref("sonic-qos-scheduler", index, binding["scheduler"] in schedulers)
     for index, cable in enumerate(device.get("sonic-mux", {}).get("cable", []), start=1):
         ref("sonic-mux-port", index, cable["interface"] in interface_names)
     for index, port in enumerate(device.get("sonic-access", {}).get("pac-port", []), start=1):

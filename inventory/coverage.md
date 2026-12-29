@@ -9,10 +9,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios | [226](../fixtures/typed/ios.json) | [336](../fixtures/research/ios.json) | 322 | 0 | 146 |
 | iosxe | [255](../fixtures/typed/iosxe.json) | [411](../fixtures/research/iosxe.json) | 385 | 0 | 160 |
 | iosxe_sdwan | [252](../fixtures/typed/iosxe_sdwan.json) | [221](../fixtures/research/iosxe_sdwan.json) | 209 | 0 | 95 |
-| nxos | [224](../fixtures/typed/nxos.json) | [346](../fixtures/research/nxos.json) | 315 | 0 | 144 |
+| nxos | [224](../fixtures/typed/nxos.json) | [359](../fixtures/research/nxos.json) | 329 | 0 | 144 |
 | iosxr | [173](../fixtures/typed/iosxr.json) | [466](../fixtures/research/iosxr.json) | 388 | 52 | 139 |
 | eos | [201](../fixtures/typed/eos.json) | [321](../fixtures/research/eos.json) | 299 | 0 | 153 |
-| sonic | [123](../fixtures/typed/sonic.json) | [410](../fixtures/research/sonic.json) | 407 | 0 | 178 |
+| sonic | [123](../fixtures/typed/sonic.json) | [440](../fixtures/research/sonic.json) | 437 | 0 | 178 |
 | vyos | [178](../fixtures/typed/vyos.json) | [427](../fixtures/research/vyos.json) | 416 | 0 | 166 |
 
 ## ios
@@ -1099,7 +1099,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-qos-marking | marking-and-trust | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-marking/marking-configurations.html) |
 | nxos-qos-policing | policing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-policing/policing-configurations.html) |
 | nxos-qos-shaping-scheduling | shaping-and-scheduling | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/configuration-examples-for-queuing-and-scheduling.html) |
-| nxos-qos-lossless | lossless-ethernet | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-network-qos/network-qos-policy-configurations.html) |
+| nxos-qos-lossless | lossless-ethernet | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/qos/cisco-nexus-9000-series-nx-os-quality-of-service-configuration-guide-106x.pdf#page=191) |
 | nxos-qos-wred | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/congestion-avoidance-configurations.html) |
 | nxos-management-mgmt0-vrf | management-vrf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/configuration/label-switching/cisco-nexus-9000-series-nx-os-label-switching-configuration-guide-103x/m-configuring-segment-routing.pdf#page=13) |
 | nxos-console-line-timeout | console-and-vty | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/102x/configuration/fundamentals/cisco-nexus-9000-nx-os-fundamentals-configuration-guide-102x/m-configuring-terninal-settings.html) |
@@ -1348,6 +1348,19 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-address-client-v4-mgmt | ipv4-addressing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
 | nxos-address-client-v6-mgmt | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
 | nxos-address-client-dual-mgmt | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
+| nxos-fabric-group-zero | lossless-ethernet | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-network-qos/network-qos-policy-configurations.html) |
+| nxos-fabric-receive-only | lossless-ethernet | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-priority-flow-control/enable-priority-flow-control-on-a-traffic-class.html) |
+| nxos-fabric-independent-cos | lossless-ethernet | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-priority-flow-control/enable-priority-flow-control-on-a-traffic-class.html) |
+| nxos-fabric-system-attachment | lossless-ethernet | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-network-qos/network-qos-policy-configurations.html) |
+| nxos-fabric-system-default | lossless-ethernet | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-network-qos/network-qos-policy-configurations.html) |
+| nxos-fabric-system-eight-queues | lossless-ethernet | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-mqc/changing-to-8q-mode.html) |
+| nxos-fabric-mtu-and-pause | lossless-ethernet | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-mqc/changing-to-8q-mode.html) |
+| nxos-fabric-pause-and-jumbo | lossless-ethernet | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-mqc/changing-to-8q-mode.html) |
+| nxos-fabric-mtu-eight-queues | lossless-ethernet | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-mqc/changing-to-8q-mode.html) |
+| nxos-fabric-two-priorities | lossless-ethernet | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-priority-flow-control/enable-priority-flow-control-on-a-traffic-class.html) |
+| nxos-fabric-queue-wred-1 | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/configuration-examples-for-queuing-and-scheduling.html) |
+| nxos-fabric-queue-wred-2 | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/configuration-examples-for-queuing-and-scheduling.html) |
+| nxos-fabric-queue-shaping | shaping-and-scheduling | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/configuration-examples-for-queuing-and-scheduling.html) |
 
 ## iosxr
 
@@ -2560,6 +2573,36 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-edge-multihop-maximum | multihop | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
 | sonic-edge-multihop-dual | multihop | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
 | sonic-edge-description-lanes | description | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-port.yang) |
+| sonic-fabric-tc-pg-global | lossless-ethernet | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-tc-priority-group-map.yang) |
+| sonic-fabric-tc-pg-ethernet0 | lossless-ethernet | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-tc-priority-group-map.yang) |
+| sonic-fabric-pfc-queue-global | lossless-ethernet | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-pfc-priority-queue-map.yang) |
+| sonic-fabric-pfc-queue-ethernet0 | lossless-ethernet | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-pfc-priority-queue-map.yang) |
+| sonic-fabric-pfc-pg-global | lossless-ethernet | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-pfc-priority-priority-group-map.yang) |
+| sonic-fabric-pfc-pg-ethernet0 | lossless-ethernet | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-pfc-priority-priority-group-map.yang) |
+| sonic-fabric-dscp-fc-sparse | classification | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dscp-fc-map.yang) |
+| sonic-fabric-dscp-fc-dense | classification | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dscp-fc-map.yang) |
+| sonic-fabric-mpls-tc-sparse | classification | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mpls-tc-map.yang) |
+| sonic-fabric-mpls-tc-dense | classification | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mpls-tc-map.yang) |
+| sonic-fabric-flow-omitted | lossless-ethernet | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang) |
+| sonic-fabric-flow-paused | lossless-ethernet | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang) |
+| sonic-fabric-flow-watchdog | lossless-ethernet | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang) |
+| sonic-fabric-flow-clear | lossless-ethernet | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang) |
+| sonic-fabric-flow-two-ports | lossless-ethernet | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang) |
+| sonic-fabric-flow-override | lossless-ethernet | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang) |
+| sonic-fabric-physical-queue-global | classification | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang) |
+| sonic-fabric-physical-queue-ethernet0 | classification | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang) |
+| sonic-fabric-schedule-byte-rate | shaping-and-scheduling | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang) |
+| sonic-fabric-schedule-packet-rate | shaping-and-scheduling | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang) |
+| sonic-fabric-peer-dual-ipv4-maps | vxlan | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md#vxlan) |
+| sonic-fabric-peer-dual-ipv6-maps | vxlan | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md#vxlan) |
+| sonic-fabric-peer-dual-family-maps | evpn | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vxlan.yang) |
+| sonic-fabric-peer-nvo-selects-second | evpn | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vxlan.yang) |
+| sonic-fabric-peer-vni-low-boundary | vxlan | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-types.yang) |
+| sonic-fabric-peer-vni-high-boundary | vxlan | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-types.yang) |
+| sonic-fabric-peer-l3-vni-association | l3vpn | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/vxlan/EVPN/EVPN_VXLAN_HLD.md) |
+| sonic-fabric-peer-l3-vni-ipv6-underlay-addresses | l3vpn | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/vxlan/EVPN/EVPN_VXLAN_HLD.md) |
+| sonic-fabric-peer-numeric-vlan-map-values | vxlan | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md#vxlan) |
+| sonic-fabric-peer-standalone-dynamic-map-name | evpn | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vxlan.yang) |
 
 ## vyos
 

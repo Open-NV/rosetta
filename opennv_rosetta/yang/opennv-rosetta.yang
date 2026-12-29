@@ -4075,6 +4075,8 @@ module opennv-rosetta {
                 enum set-cos;
                 enum set-dscp;
                 enum set-qos-group;
+                enum pause-pfc-cos;
+                enum network-mtu;
                 enum shape-average;
                 enum shape-percent;
                 enum shape-range;
@@ -4109,6 +4111,15 @@ module opennv-rosetta {
               leaf percent { type uint8 { range "1..100"; } units percent; }
             }
             must "(kind = 'wred-dscp-threshold' and dscp-entry) or (kind = 'wred-dscp-percent' and dscp-entry) or (kind = 'queue-limit-dscp-percent' and dscp-entry) or (kind != 'wred-dscp-threshold' and kind != 'wred-dscp-percent' and kind != 'queue-limit-dscp-percent' and not(dscp-entry))";
+            leaf nx-pfc-cos { type uint8 { range "0..7"; } }
+            leaf receive-only { type boolean; }
+            leaf nx-mtu {
+              type uint16 { range "1500..9216"; }
+              description "Conservative Nexus network QoS profile. Check platform buffer and jumbo limits.";
+            }
+            must "(kind = 'pause-pfc-cos') = boolean(nx-pfc-cos)";
+            must "not(receive-only) or (kind = 'pause-pfc-cos' and receive-only = 'true')";
+            must "(kind = 'network-mtu') = boolean(nx-mtu)";
             leaf nx-minimum { type uint32 { range "1..52428800"; } }
             leaf nx-maximum { type uint32 { range "2..52428800"; } }
             leaf nx-unit { type enumeration { enum packets; enum bytes; enum kbytes; enum mbytes; } }
@@ -4119,10 +4130,13 @@ module opennv-rosetta {
       list qos-service-policy-binding {
         key "target-kind target direction policy-name";
         ordered-by user;
-        leaf target-kind { type enumeration { enum control-plane; enum interface; enum interface-control-plane; } }
+        leaf target-kind { type enumeration { enum control-plane; enum interface; enum interface-control-plane; enum system-qos; } }
         must "target-kind != 'interface-control-plane' or ../profile = 'iosxe_sdwan'";
         leaf target { type string; }
-        leaf direction { type enumeration { enum input; enum output; } }
+        leaf direction { type enumeration { enum input; enum output; enum system; } }
+        must "(target-kind = 'system-qos') = (direction = 'system')";
+        must "(target-kind = 'system-qos') = (policy-type = 'network-qos')";
+        must "target-kind != 'system-qos' or (../profile = 'nxos' and target = 'system-qos')";
         leaf policy-name { type string; }
         leaf policy-type { type string; mandatory true; }
       }
@@ -6462,7 +6476,11 @@ module opennv-rosetta {
       list qos-map {
         key "kind name";
         leaf kind {
-          type enumeration { enum dscp-to-tc; enum dot1p-to-tc; enum tc-to-queue; enum tc-to-dscp; }
+          type enumeration {
+            enum dscp-to-tc; enum dot1p-to-tc; enum tc-to-queue; enum tc-to-dscp;
+            enum tc-to-pg; enum pfc-to-pg; enum pfc-to-queue;
+            enum mpls-tc-to-tc; enum dscp-to-fc;
+          }
         }
         leaf name { type sonic-qos-name; }
         list map-entry {
@@ -6479,6 +6497,13 @@ module opennv-rosetta {
         leaf dot1p-to-tc { type sonic-qos-name; }
         leaf tc-to-queue { type sonic-qos-name; }
         leaf tc-to-dscp { type sonic-qos-name; }
+        leaf tc-to-pg { type sonic-qos-name; }
+        leaf pfc-to-pg { type sonic-qos-name; }
+        leaf pfc-to-queue { type sonic-qos-name; }
+        leaf scheduler {
+          type string { length "1..64"; pattern '[a-zA-Z0-9][-a-zA-Z0-9_.]*'; }
+          description "Same local key syntax as SCHEDULER entries.";
+        }
         container pfc-priority {
           presence "PFC mask. An empty mask disables all priorities.";
           leaf-list priority { type uint8 { range "0..7"; } ordered-by user; }
@@ -6600,6 +6625,12 @@ module opennv-rosetta {
           leaf tunnel { type leafref { path "../../tunnel/name"; } }
           leaf map-name { type identifier; }
           leaf vlan { type uint16 { range "2..4094"; } mandatory true; }
+          leaf vlan-encoding {
+            type enumeration { enum numeric-string; }
+            description
+              "Preserve a CONFIG_DB map value written as decimal digits.
+               Without this extension render the pinned YANG Vlan-prefixed form.";
+          }
           leaf vni { type uint32 { range "1..16777215"; } mandatory true; }
         }
         list nvo {

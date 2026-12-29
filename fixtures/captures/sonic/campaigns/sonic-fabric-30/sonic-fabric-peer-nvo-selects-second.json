@@ -1,0 +1,101 @@
+{
+  "schema": "opennv-rosetta-sonic-configdb-capture/v1",
+  "case_id": "sonic-fabric-peer-nvo-selects-second",
+  "status": "passed",
+  "input_sha256": "ef09ad2616b58b967fbb4be3861760af37a7ede4f614282aabba7e4c498fa5f3",
+  "artifact": {
+    "endpoint": "https://sonic-build.azurewebsites.net/api/sonic/artifacts?branchName=master&platform=vs&target=target/docker-sonic-vs.gz",
+    "branch": "master",
+    "target": "docker-sonic-vs.gz",
+    "sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+    "image_tag": "docker-sonic-vs:latest",
+    "platform_notice": "linux/amd64 image run under linux/arm64 host emulation",
+    "build_label": "master.1318746-cbd805516",
+    "config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934"
+  },
+  "provenance": {
+    "source_repository": "sonic-net/sonic-buildimage",
+    "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+    "db_config_source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/platform/vs/docker-sonic-vs/database_config.json",
+    "database": "CONFIG_DB",
+    "redis_database_id": 4,
+    "redis_socket": "/var/run/redis/redis.sock",
+    "isolated_container": {
+      "network": "none",
+      "cpus": 1,
+      "memory_bytes": 3221225472
+    },
+    "campaign_id": "sonic-fabric-30",
+    "source_fixture_id": "sonic-fabric-peer-nvo-selects-second",
+    "normalization": "JSON parser types preserved; no coercion"
+  },
+  "expected_config": {
+    "VLAN": {
+      "Vlan123": {
+        "vlanid": "123"
+      },
+      "Vlan223": {
+        "vlanid": "223"
+      }
+    },
+    "VXLAN_TUNNEL": {
+      "vtep1": {
+        "src_ip": "192.0.2.50"
+      },
+      "vtep2": {
+        "src_ip": "192.0.2.60",
+        "ttl_mode": "pipe"
+      }
+    },
+    "VXLAN_TUNNEL_MAP": {
+      "vtep1|map_10123_Vlan123": {
+        "vlan": "Vlan123",
+        "vni": "10123"
+      },
+      "vtep2|map_20223_Vlan223": {
+        "vlan": "Vlan223",
+        "vni": "20223"
+      }
+    },
+    "VXLAN_EVPN_NVO": {
+      "nvo1": {
+        "source_vtep": "vtep2"
+      }
+    }
+  },
+  "sanitized_readback_config": {
+    "VLAN": {
+      "Vlan123": {
+        "vlanid": "123"
+      },
+      "Vlan223": {
+        "vlanid": "223"
+      }
+    },
+    "VXLAN_TUNNEL": {
+      "vtep1": {
+        "src_ip": "192.0.2.50"
+      },
+      "vtep2": {
+        "src_ip": "192.0.2.60",
+        "ttl_mode": "pipe"
+      }
+    },
+    "VXLAN_TUNNEL_MAP": {
+      "vtep1|map_10123_Vlan123": {
+        "vlan": "Vlan123",
+        "vni": "10123"
+      },
+      "vtep2|map_20223_Vlan223": {
+        "vlan": "Vlan223",
+        "vni": "20223"
+      }
+    },
+    "VXLAN_EVPN_NVO": {
+      "nvo1": {
+        "source_vtep": "vtep2"
+      }
+    }
+  },
+  "issues": []
+}

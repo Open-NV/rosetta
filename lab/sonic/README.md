@@ -2,6 +2,10 @@
 
 This runner tests synthetic CONFIG_DB fixtures against the official SONiC VS image. The archive is cached outside the repository at `~/Library/Caches/opennv-rosetta/docker-sonic-vs.gz`. Its SHA-256 is checked before inspection and load.
 
+## Priority maps, scheduling and VXLAN
+
+The [30-case fabric run](campaign-fabric-30.json) covers global and local port bindings, mask presence, scheduler rates, two tunnels, L3 VNIs and VLAN string encodings. See [replay commands and limits](../../docs/sonic-fabric-variants.md) and the [capture manifest](../../fixtures/captures/sonic/campaigns/sonic-fabric-30/manifest.json).
+
 ## Ethernet and multihop eBGP
 
 The [fixed manifest](campaign-ethernet-22.json) selects 22 synthetic inputs by ID. Review the [field assertions and boundaries](../../docs/sonic-ethernet-variants.md) and [observed results](../../fixtures/captures/sonic/campaigns/sonic-ethernet-22/manifest.json). Reproduce locally from the repository root after following the image setup below. Export to a new directory to preserve historical evidence.

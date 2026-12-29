@@ -4,7 +4,7 @@
 
 Lab target — [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset.
 
-Of 208 feature families, **159** have primary examples, **142** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **159** have primary examples, **143** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -261,9 +261,9 @@ Example links open the first case in each group. Vector includes independent exp
 | Classification | P | — | — | [Strict 1](../../fixtures/research/nxos.json#L654) | Class maps, match-any/all, ACL, DSCP, CoS, precedence, traffic class and metadata |
 | Marking and trust | P | — | — | [Strict 1](../../fixtures/research/nxos.json#L661) | DSCP rewrite, CoS, MPLS EXP, maps, trust boundary and tunnel propagation |
 | Policing | P | — | [Path](../schema/search.md#match-nxos-policing) | [Strict 1](../../fixtures/research/nxos.json#L668) | Single/two rate, burst, units, color actions, counters and service hierarchy |
-| Shaping and scheduling | P | — | [Path](../schema/search.md#match-nxos-shaping-and-scheduling) | [Strict 1](../../fixtures/research/nxos.json#L675) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
-| Buffers and WRED | H | — | — | [Strict 7](../../fixtures/research/nxos.json#L689) · [Plan 1](../../fixtures/hardware/nxos.json#L30) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
-| Lossless Ethernet | H | — | — | [Inspect 1](../../fixtures/research/nxos.json#L682) · [Plan 2](../../fixtures/hardware/nxos.json#L3) | PFC, watchdog actions and timers, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
+| Shaping and scheduling | P | [caveat 946](#source-946) | [Path](../schema/search.md#match-nxos-shaping-and-scheduling) | [Strict 2](../../fixtures/research/nxos.json#L675) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
+| Buffers and WRED | H | [caveat 946](#source-946) | — | [Strict 9](../../fixtures/research/nxos.json#L689) · [Plan 1](../../fixtures/hardware/nxos.json#L30) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
+| Lossless Ethernet | H | [caveat 945](#source-945) | — | [Strict 11](../../fixtures/research/nxos.json#L682) · [Plan 2](../../fixtures/hardware/nxos.json#L3) | PFC, watchdog actions and timers, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
 | TCAM and hardware profiles | H | [caveat 810](#source-810) | — | [Plan 7](../../fixtures/hardware/nxos.json#L21) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 
 ## SD-WAN
@@ -513,3 +513,15 @@ Routed port mode and IPv6 addressing are interface settings. The cited command s
 **documented** · [Nexus 7000 NX-OS 8.2(1) line cards](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/sw/nx-os/lisp/configuration/guide/b_NX-OS_LISP_Configuration_Guide/b_NX-OS_LISP_Configuration_Guide_chapter_01.html)
 
 Global IPv4 and IPv6 ITR and resolver forms on supported hardware. F3 and M3 from 8.2(1), F2 excluded. No 9300v Lite validation.
+
+### Source 945
+
+**caveat** · [Nexus 9000 10.7(x) network policy](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-priority-flow-control/enable-priority-flow-control-on-a-traffic-class.html)
+
+Pause and receive-only PFC require compatible classes, interface activation and ASIC headroom. A CONFIG_DB or CLI round trip cannot establish peer behavior. Check the release and line card before applying a global policy.
+
+### Source 946
+
+**caveat** · [Nexus 9000 10.6(x) queue classes](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/qos/cisco-nexus-9000-series-nx-os-quality-of-service-configuration-guide-106x.pdf#page=40)
+
+Queue class declarations describe system classes. Confirm active queue mode and actual class-to-group mapping before interpreting WRED and scheduler settings. Creating custom queue classes is outside the documented MQC procedure.

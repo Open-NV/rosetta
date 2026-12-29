@@ -11,6 +11,7 @@ from typing import Any
 from opennv_rosetta.model import ConfigError
 from opennv_rosetta.native import decode_json
 
+BOUNDED_MAP_VALUES = {"tc", "dscp", "priority-group", "pfc-queue", "forwarding-class"}
 MODEL_PATH = Path(__file__).with_name("yang") / "sonic-paths.json"
 
 
@@ -95,9 +96,9 @@ def _model() -> dict[str, Any]:
                 or type(nested.get("key_max")) is not int
                 or nested["key_min"] < 0
                 or nested["key_min"] > nested["key_max"]
-                or nested.get("value_kind") not in {"tc", "dscp", "queue-index"}
+                or nested.get("value_kind") not in BOUNDED_MAP_VALUES | {"queue-index"}
                 or (
-                    nested.get("value_kind") in {"tc", "dscp"}
+                    nested.get("value_kind") in BOUNDED_MAP_VALUES
                     and (
                         type(nested.get("value_min")) is not int
                         or type(nested.get("value_max")) is not int
@@ -131,7 +132,9 @@ def _nested_map_status(record: dict[str, Any], key: Any, value: Any) -> str:
     if not isinstance(value, str):
         return "invalid_value"
     value_kind = spec["value_kind"]
-    if value_kind in {"tc", "dscp"}:
+    if value_kind in BOUNDED_MAP_VALUES:
+        if value == "" and value_kind in {"priority-group", "pfc-queue", "forwarding-class"}:
+            return "unverified_field"
         if (
             len(value) > 2
             or not value.isascii()

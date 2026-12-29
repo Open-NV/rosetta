@@ -262,7 +262,29 @@ def test_shared_sonic_renderer_does_not_create_unrequested_tables(vrf, use_map, 
 
 
 @pytest.mark.parametrize("vlan", ["100", "Vlan100"])
-def test_candidate_normalizes_vlan_reference_to_sonic_yang(vlan):
+def test_candidate_retains_native_vlan_encoding_and_numeric_vlan_id(vlan):
     native = native_config(vlan=vlan)
-    output = json.loads(translate("sonic", parse_candidate("sonic", native)))
-    assert output == json.loads(native_config(vlan="Vlan100"))
+    model = parse_candidate("sonic", native)
+    row = model[ROOT]["overlays"]["vxlan"]["vlan-vni"][0]
+    assert row["vlan"] == 100
+    assert row.get("vlan-encoding") == ("numeric-string" if vlan == "100" else None)
+    output = json.loads(translate("sonic", model))
+    assert output == json.loads(native)
+
+
+def test_map_encoding_is_local_to_each_mapping():
+    db = json.loads(native_config(vlan="100"))
+    db["VLAN"]["Vlan200"] = {"vlanid": "200"}
+    db["VXLAN_TUNNEL_MAP"]["vtep1|map_10200_Vlan200"] = {"vni": "10200", "vlan": "Vlan200"}
+    candidate = parse_candidate("sonic", json.dumps(db))
+    rows = candidate[ROOT]["overlays"]["vxlan"]["vlan-vni"]
+    assert {r["vlan"]: r.get("vlan-encoding") for r in rows} == {100: "numeric-string", 200: None}
+    assert json.loads(translate("sonic", candidate)) == db
+
+
+@pytest.mark.parametrize("encoding", [None, True, 100, {}, "numeric", "Vlan", ""])
+def test_unknown_map_encodings_cannot_change_native_output(encoding):
+    candidate = parse_candidate("sonic", native_config())
+    candidate[ROOT]["overlays"]["vxlan"]["vlan-vni"][0]["vlan-encoding"] = encoding
+    with pytest.raises(ConfigError):
+        translate("sonic", candidate)

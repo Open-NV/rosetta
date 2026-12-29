@@ -9,12 +9,12 @@ Each example appears once. The four outcome columns partition the examples. The 
 | [ios](platforms/ios.md) | 611 | 284 | 308 | 1 | 18 | 17 | 21 |
 | [iosxe](platforms/iosxe.md) | 709 | 272 | 410 | 2 | 25 | 23 | 11 |
 | [iosxe_sdwan](platforms/iosxe_sdwan.md) | 646 | 276 | 347 | 7 | 16 | 14 | 49 |
-| [nxos](platforms/nxos.md) | 627 | 263 | 333 | 3 | 28 | 20 | 14 |
+| [nxos](platforms/nxos.md) | 640 | 263 | 347 | 3 | 27 | 19 | 14 |
 | [iosxr](platforms/iosxr.md) | 689 | 194 | 409 | 60 | 26 | 39 | 18 |
 | [eos](platforms/eos.md) | 573 | 224 | 326 | 3 | 20 | 19 | 18 |
-| [sonic](platforms/sonic.md) | 552 | 237 | 311 | 0 | 4 | 4 | 49 |
+| [sonic](platforms/sonic.md) | 582 | 243 | 335 | 0 | 4 | 4 | 49 |
 | [vyos](platforms/vyos.md) | 614 | 178 | 424 | 0 | 12 | 11 | 17 |
-| Total | 5,021 | 1,928 | 2,868 | 76 | 149 | 147 | 197 |
+| Total | 5,064 | 1,934 | 2,906 | 76 | 148 | 146 | 197 |
 
 An offline pass requires a stable native → model → native → model round trip with no review flags or unresolved references. Each input is checked in isolation. A complete device may supply missing objects. The CSV records only issue and dependency types. Locate the original text by fixture path and ID, then compare its UTF-8 SHA-256 digest.
 

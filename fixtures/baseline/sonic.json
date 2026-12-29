@@ -3787,6 +3787,2271 @@
       }
     }
   },
+  "sonic-fabric-dscp-fc-dense": {
+    "native_sha256": "679b42ad65e70acb2e37dac74a49b0614cca1d02463529d269c91b46ae8b7f53",
+    "statements": 1,
+    "syntax_sha256": "040822598b2f0afdbfcaeb07e6302e4ade638c779a8ec65c3fa154c88f82c9fd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-qos": {
+          "qos-map": [
+            {
+              "kind": "dscp-to-fc",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 1,
+                  "output": 1
+                },
+                {
+                  "input": 10,
+                  "output": 2
+                },
+                {
+                  "input": 11,
+                  "output": 3
+                },
+                {
+                  "input": 12,
+                  "output": 4
+                },
+                {
+                  "input": 13,
+                  "output": 5
+                },
+                {
+                  "input": 14,
+                  "output": 6
+                },
+                {
+                  "input": 15,
+                  "output": 7
+                },
+                {
+                  "input": 16,
+                  "output": 0
+                },
+                {
+                  "input": 17,
+                  "output": 1
+                },
+                {
+                  "input": 18,
+                  "output": 2
+                },
+                {
+                  "input": 19,
+                  "output": 3
+                },
+                {
+                  "input": 2,
+                  "output": 2
+                },
+                {
+                  "input": 20,
+                  "output": 4
+                },
+                {
+                  "input": 21,
+                  "output": 5
+                },
+                {
+                  "input": 22,
+                  "output": 6
+                },
+                {
+                  "input": 23,
+                  "output": 7
+                },
+                {
+                  "input": 24,
+                  "output": 0
+                },
+                {
+                  "input": 25,
+                  "output": 1
+                },
+                {
+                  "input": 26,
+                  "output": 2
+                },
+                {
+                  "input": 27,
+                  "output": 3
+                },
+                {
+                  "input": 28,
+                  "output": 4
+                },
+                {
+                  "input": 29,
+                  "output": 5
+                },
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 30,
+                  "output": 6
+                },
+                {
+                  "input": 31,
+                  "output": 7
+                },
+                {
+                  "input": 32,
+                  "output": 0
+                },
+                {
+                  "input": 33,
+                  "output": 1
+                },
+                {
+                  "input": 34,
+                  "output": 2
+                },
+                {
+                  "input": 35,
+                  "output": 3
+                },
+                {
+                  "input": 36,
+                  "output": 4
+                },
+                {
+                  "input": 37,
+                  "output": 5
+                },
+                {
+                  "input": 38,
+                  "output": 6
+                },
+                {
+                  "input": 39,
+                  "output": 7
+                },
+                {
+                  "input": 4,
+                  "output": 4
+                },
+                {
+                  "input": 40,
+                  "output": 0
+                },
+                {
+                  "input": 41,
+                  "output": 1
+                },
+                {
+                  "input": 42,
+                  "output": 2
+                },
+                {
+                  "input": 43,
+                  "output": 3
+                },
+                {
+                  "input": 44,
+                  "output": 4
+                },
+                {
+                  "input": 45,
+                  "output": 5
+                },
+                {
+                  "input": 46,
+                  "output": 6
+                },
+                {
+                  "input": 47,
+                  "output": 7
+                },
+                {
+                  "input": 48,
+                  "output": 0
+                },
+                {
+                  "input": 49,
+                  "output": 1
+                },
+                {
+                  "input": 5,
+                  "output": 5
+                },
+                {
+                  "input": 50,
+                  "output": 2
+                },
+                {
+                  "input": 51,
+                  "output": 3
+                },
+                {
+                  "input": 52,
+                  "output": 4
+                },
+                {
+                  "input": 53,
+                  "output": 5
+                },
+                {
+                  "input": 54,
+                  "output": 6
+                },
+                {
+                  "input": 55,
+                  "output": 7
+                },
+                {
+                  "input": 56,
+                  "output": 0
+                },
+                {
+                  "input": 57,
+                  "output": 1
+                },
+                {
+                  "input": 58,
+                  "output": 2
+                },
+                {
+                  "input": 59,
+                  "output": 3
+                },
+                {
+                  "input": 6,
+                  "output": 6
+                },
+                {
+                  "input": 60,
+                  "output": 4
+                },
+                {
+                  "input": 61,
+                  "output": 5
+                },
+                {
+                  "input": 62,
+                  "output": 6
+                },
+                {
+                  "input": 63,
+                  "output": 7
+                },
+                {
+                  "input": 7,
+                  "output": 7
+                },
+                {
+                  "input": 8,
+                  "output": 0
+                },
+                {
+                  "input": 9,
+                  "output": 1
+                }
+              ],
+              "name": "Full"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-dscp-fc-sparse": {
+    "native_sha256": "fd25d7abdb75a53f7a5eb5e7cf3eb67394623d4249638fd74540952453b618fe",
+    "statements": 1,
+    "syntax_sha256": "cdfb0da0a72e283eff28b869cf9bdb0ce86b1050e594dafc5eb9c31ddaa864d2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-qos": {
+          "qos-map": [
+            {
+              "kind": "dscp-to-fc",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 63,
+                  "output": 7
+                }
+              ],
+              "name": "Sparse"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-flow-clear": {
+    "native_sha256": "490a5394747a37ce390267a1e667e253720c6b1320566c1c0ab98c755cc3476b",
+    "statements": 7,
+    "syntax_sha256": "bbb2c2e8e1fac0774f7e08b9e435faeb3badd9c4aa051019538e9835ec3b5a01",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "alias": "Eth1/1",
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "port-index": 0,
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-qos": {
+          "qos-binding": [
+            {
+              "dscp-to-tc": "Classify",
+              "pfc-priority": {},
+              "pfc-to-pg": "PauseGroup",
+              "pfc-to-queue": "PauseQueue",
+              "port": "Ethernet0",
+              "tc-to-pg": "Ingress",
+              "tc-to-queue": "Egress",
+              "watchdog-priority": {}
+            }
+          ],
+          "qos-map": [
+            {
+              "kind": "dscp-to-tc",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 26,
+                  "output": 3
+                },
+                {
+                  "input": 34,
+                  "output": 4
+                },
+                {
+                  "input": 63,
+                  "output": 15
+                }
+              ],
+              "name": "Classify"
+            },
+            {
+              "kind": "pfc-to-queue",
+              "map-entry": [
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 4,
+                  "output": 4
+                }
+              ],
+              "name": "PauseQueue"
+            },
+            {
+              "kind": "pfc-to-pg",
+              "map-entry": [
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 4,
+                  "output": 4
+                }
+              ],
+              "name": "PauseGroup"
+            },
+            {
+              "kind": "tc-to-pg",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 15,
+                  "output": 7
+                },
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 4,
+                  "output": 4
+                }
+              ],
+              "name": "Ingress"
+            },
+            {
+              "kind": "tc-to-queue",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 15,
+                  "output": 7
+                },
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 4,
+                  "output": 4
+                }
+              ],
+              "name": "Egress"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-flow-omitted": {
+    "native_sha256": "da36c560604c356c2d11496bdb2f1665f435c114ccd024edbd4d4b84e73f906c",
+    "statements": 7,
+    "syntax_sha256": "31eb740fd9f78b6d6697337e8f68bbbbf4a5da1790da8d3a6bb551d141a03130",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "alias": "Eth1/1",
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "port-index": 0,
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-qos": {
+          "qos-binding": [
+            {
+              "dscp-to-tc": "Classify",
+              "pfc-to-pg": "PauseGroup",
+              "pfc-to-queue": "PauseQueue",
+              "port": "Ethernet0",
+              "tc-to-pg": "Ingress",
+              "tc-to-queue": "Egress"
+            }
+          ],
+          "qos-map": [
+            {
+              "kind": "dscp-to-tc",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 26,
+                  "output": 3
+                },
+                {
+                  "input": 34,
+                  "output": 4
+                },
+                {
+                  "input": 63,
+                  "output": 15
+                }
+              ],
+              "name": "Classify"
+            },
+            {
+              "kind": "pfc-to-queue",
+              "map-entry": [
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 4,
+                  "output": 4
+                }
+              ],
+              "name": "PauseQueue"
+            },
+            {
+              "kind": "pfc-to-pg",
+              "map-entry": [
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 4,
+                  "output": 4
+                }
+              ],
+              "name": "PauseGroup"
+            },
+            {
+              "kind": "tc-to-pg",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 15,
+                  "output": 7
+                },
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 4,
+                  "output": 4
+                }
+              ],
+              "name": "Ingress"
+            },
+            {
+              "kind": "tc-to-queue",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 15,
+                  "output": 7
+                },
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 4,
+                  "output": 4
+                }
+              ],
+              "name": "Egress"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-flow-override": {
+    "native_sha256": "64ffdcd438aea8a15652ad20ee22cafd92e25ca0d7f4537ed07452cbf65786d2",
+    "statements": 9,
+    "syntax_sha256": "283d5294e8de74e3958fa9f3bec4075812e9f9a455d2c64dbedc62645096d274",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "alias": "Eth1/2",
+                "lanes": "4,5,6,7",
+                "name": "Ethernet4",
+                "port-index": 1,
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        },
+        "sonic-qos": {
+          "qos-binding": [
+            {
+              "port": "Ethernet4",
+              "tc-to-pg": "Local"
+            },
+            {
+              "dscp-to-tc": "Classify",
+              "pfc-to-pg": "PauseGroup",
+              "pfc-to-queue": "PauseQueue",
+              "port": "global",
+              "tc-to-pg": "Ingress",
+              "tc-to-queue": "Egress"
+            }
+          ],
+          "qos-map": [
+            {
+              "kind": "dscp-to-tc",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 26,
+                  "output": 3
+                },
+                {
+                  "input": 34,
+                  "output": 4
+                },
+                {
+                  "input": 63,
+                  "output": 15
+                }
+              ],
+              "name": "Classify"
+            },
+            {
+              "kind": "pfc-to-queue",
+              "map-entry": [
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 4,
+                  "output": 4
+                }
+              ],
+              "name": "PauseQueue"
+            },
+            {
+              "kind": "pfc-to-pg",
+              "map-entry": [
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 4,
+                  "output": 4
+                }
+              ],
+              "name": "PauseGroup"
+            },
+            {
+              "kind": "tc-to-pg",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 15,
+                  "output": 7
+                },
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 4,
+                  "output": 4
+                }
+              ],
+              "name": "Ingress"
+            },
+            {
+              "kind": "tc-to-pg",
+              "map-entry": [
+                {
+                  "input": 3,
+                  "output": 2
+                },
+                {
+                  "input": 4,
+                  "output": 6
+                }
+              ],
+              "name": "Local"
+            },
+            {
+              "kind": "tc-to-queue",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 15,
+                  "output": 7
+                },
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 4,
+                  "output": 4
+                }
+              ],
+              "name": "Egress"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-flow-paused": {
+    "native_sha256": "fccb0b37e6834c3b87517409235ed6196828e50b0bac4796089bbc26b8692ed5",
+    "statements": 7,
+    "syntax_sha256": "22f9f620c8fd4e94c14f4d139f24d467523fae46ec6e4986c30ba3d2a4e214ea",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "alias": "Eth1/1",
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "port-index": 0,
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-qos": {
+          "qos-binding": [
+            {
+              "dscp-to-tc": "Classify",
+              "pfc-priority": {
+                "priority": [
+                  3,
+                  4
+                ]
+              },
+              "pfc-to-pg": "PauseGroup",
+              "pfc-to-queue": "PauseQueue",
+              "port": "Ethernet0",
+              "tc-to-pg": "Ingress",
+              "tc-to-queue": "Egress"
+            }
+          ],
+          "qos-map": [
+            {
+              "kind": "dscp-to-tc",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 26,
+                  "output": 3
+                },
+                {
+                  "input": 34,
+                  "output": 4
+                },
+                {
+                  "input": 63,
+                  "output": 15
+                }
+              ],
+              "name": "Classify"
+            },
+            {
+              "kind": "pfc-to-queue",
+              "map-entry": [
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 4,
+                  "output": 4
+                }
+              ],
+              "name": "PauseQueue"
+            },
+            {
+              "kind": "pfc-to-pg",
+              "map-entry": [
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 4,
+                  "output": 4
+                }
+              ],
+              "name": "PauseGroup"
+            },
+            {
+              "kind": "tc-to-pg",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 15,
+                  "output": 7
+                },
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 4,
+                  "output": 4
+                }
+              ],
+              "name": "Ingress"
+            },
+            {
+              "kind": "tc-to-queue",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 15,
+                  "output": 7
+                },
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 4,
+                  "output": 4
+                }
+              ],
+              "name": "Egress"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-flow-two-ports": {
+    "native_sha256": "ce3437f1177f61c02f314012859e6dcbe1bf48a8e556107d831b844cddbdcaed",
+    "statements": 9,
+    "syntax_sha256": "20b14ae26f7e2ece7ec69776ba1117ed8f6de8cf5497339daf8f94d3ab790565",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "alias": "Eth1/1",
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "port-index": 0,
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            },
+            {
+              "config": {
+                "alias": "Eth1/2",
+                "lanes": "4,5,6,7",
+                "name": "Ethernet4",
+                "port-index": 1,
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        },
+        "sonic-qos": {
+          "qos-binding": [
+            {
+              "dscp-to-tc": "Classify",
+              "pfc-priority": {
+                "priority": [
+                  3
+                ]
+              },
+              "pfc-to-pg": "PauseGroup",
+              "pfc-to-queue": "PauseQueue",
+              "port": "Ethernet0",
+              "tc-to-pg": "Ingress",
+              "tc-to-queue": "Egress"
+            },
+            {
+              "dscp-to-tc": "Classify",
+              "pfc-priority": {
+                "priority": [
+                  4
+                ]
+              },
+              "pfc-to-pg": "PauseGroup",
+              "pfc-to-queue": "PauseQueue",
+              "port": "Ethernet4",
+              "tc-to-pg": "Ingress",
+              "tc-to-queue": "Egress"
+            }
+          ],
+          "qos-map": [
+            {
+              "kind": "dscp-to-tc",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 26,
+                  "output": 3
+                },
+                {
+                  "input": 34,
+                  "output": 4
+                },
+                {
+                  "input": 63,
+                  "output": 15
+                }
+              ],
+              "name": "Classify"
+            },
+            {
+              "kind": "pfc-to-queue",
+              "map-entry": [
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 4,
+                  "output": 4
+                }
+              ],
+              "name": "PauseQueue"
+            },
+            {
+              "kind": "pfc-to-pg",
+              "map-entry": [
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 4,
+                  "output": 4
+                }
+              ],
+              "name": "PauseGroup"
+            },
+            {
+              "kind": "tc-to-pg",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 15,
+                  "output": 7
+                },
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 4,
+                  "output": 4
+                }
+              ],
+              "name": "Ingress"
+            },
+            {
+              "kind": "tc-to-queue",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 15,
+                  "output": 7
+                },
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 4,
+                  "output": 4
+                }
+              ],
+              "name": "Egress"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-flow-watchdog": {
+    "native_sha256": "2567c5dff01b523c3c7f278b9611effcf9c238f949f8a9d5593cea67123ad069",
+    "statements": 7,
+    "syntax_sha256": "65982e55a45806156003550f2a92649da942268ab7a6e7879243f5b24d070715",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "alias": "Eth1/1",
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "port-index": 0,
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-qos": {
+          "qos-binding": [
+            {
+              "dscp-to-tc": "Classify",
+              "pfc-priority": {
+                "priority": [
+                  3,
+                  4
+                ]
+              },
+              "pfc-to-pg": "PauseGroup",
+              "pfc-to-queue": "PauseQueue",
+              "port": "Ethernet0",
+              "tc-to-pg": "Ingress",
+              "tc-to-queue": "Egress",
+              "watchdog-priority": {
+                "priority": [
+                  4
+                ]
+              }
+            }
+          ],
+          "qos-map": [
+            {
+              "kind": "dscp-to-tc",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 26,
+                  "output": 3
+                },
+                {
+                  "input": 34,
+                  "output": 4
+                },
+                {
+                  "input": 63,
+                  "output": 15
+                }
+              ],
+              "name": "Classify"
+            },
+            {
+              "kind": "pfc-to-queue",
+              "map-entry": [
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 4,
+                  "output": 4
+                }
+              ],
+              "name": "PauseQueue"
+            },
+            {
+              "kind": "pfc-to-pg",
+              "map-entry": [
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 4,
+                  "output": 4
+                }
+              ],
+              "name": "PauseGroup"
+            },
+            {
+              "kind": "tc-to-pg",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 15,
+                  "output": 7
+                },
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 4,
+                  "output": 4
+                }
+              ],
+              "name": "Ingress"
+            },
+            {
+              "kind": "tc-to-queue",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 15,
+                  "output": 7
+                },
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 4,
+                  "output": 4
+                }
+              ],
+              "name": "Egress"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-mpls-tc-dense": {
+    "native_sha256": "6e49d9ba61e69530d254be2844dd349989f0f5119c847e3149f6090d5e827a9a",
+    "statements": 1,
+    "syntax_sha256": "9558e820a8bc95b154c88da903e79c5c51131e57c1268037aa6e4a3fa7bc736d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-qos": {
+          "qos-map": [
+            {
+              "kind": "mpls-tc-to-tc",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 1,
+                  "output": 1
+                },
+                {
+                  "input": 2,
+                  "output": 2
+                },
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 4,
+                  "output": 4
+                },
+                {
+                  "input": 5,
+                  "output": 5
+                },
+                {
+                  "input": 6,
+                  "output": 6
+                },
+                {
+                  "input": 7,
+                  "output": 7
+                }
+              ],
+              "name": "Full"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-mpls-tc-sparse": {
+    "native_sha256": "f4727950897f65718f33f8e8bb0a16cf4725f13799527bb9d5a1fe31b66f9ccd",
+    "statements": 1,
+    "syntax_sha256": "5cd418bfc396cfe168ae0bc66234a92cce6b7f845dd2f96d96db05a67132748b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-qos": {
+          "qos-map": [
+            {
+              "kind": "mpls-tc-to-tc",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 7,
+                  "output": 15
+                }
+              ],
+              "name": "Sparse"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-peer-dual-family-maps": {
+    "native_sha256": "12720462276d471237b704352b663159c11420d5099feaa81a19301e7a8e655f",
+    "statements": 7,
+    "syntax_sha256": "146aef1a7c7342a022244f88d5318566417453eb5f8c62d79ccd33fb888ac2c4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "overlays": {
+          "vxlan": {
+            "nvo": [
+              {
+                "name": "nvo1",
+                "source-vtep": "vtep1"
+              }
+            ],
+            "tunnel": [
+              {
+                "destination-ip": "192.0.2.43",
+                "name": "vtep1",
+                "source-ip": "192.0.2.42"
+              },
+              {
+                "destination-ip": "2001:db8:22::43",
+                "name": "vtep2",
+                "source-ip": "2001:db8:22::42"
+              }
+            ],
+            "vlan-vni": [
+              {
+                "map-name": "map_1122_Vlan122",
+                "tunnel": "vtep1",
+                "vlan": 122,
+                "vni": 1122
+              },
+              {
+                "map-name": "map_2222_Vlan222",
+                "tunnel": "vtep2",
+                "vlan": 222,
+                "vni": 2222
+              }
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 122
+              },
+              "vlan-id": 122
+            },
+            {
+              "config": {
+                "vlan-id": 222
+              },
+              "vlan-id": 222
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-peer-dual-ipv4-maps": {
+    "native_sha256": "532724c953ec2da226e617077c76088cba784e4d22a8b505e6a77695f40dc341",
+    "statements": 7,
+    "syntax_sha256": "b755deb98358063c498f0f08f2765548ed2b6be346c67d0575d04c1817dd8334",
+    "typed": {
+      "opennv-rosetta:device": {
+        "overlays": {
+          "vxlan": {
+            "nvo": [
+              {
+                "name": "nvo1",
+                "source-vtep": "vtep1"
+              }
+            ],
+            "tunnel": [
+              {
+                "destination-ip": "192.0.2.21",
+                "name": "vtep1",
+                "source-ip": "192.0.2.20",
+                "ttl-mode": "pipe"
+              },
+              {
+                "destination-ip": "192.0.2.31",
+                "name": "vtep2",
+                "source-ip": "192.0.2.30",
+                "ttl-mode": "uniform"
+              }
+            ],
+            "vlan-vni": [
+              {
+                "map-name": "map_10120_Vlan120",
+                "tunnel": "vtep1",
+                "vlan": 120,
+                "vni": 10120
+              },
+              {
+                "map-name": "map_20220_Vlan220",
+                "tunnel": "vtep2",
+                "vlan": 220,
+                "vni": 20220
+              }
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            },
+            {
+              "config": {
+                "vlan-id": 220
+              },
+              "vlan-id": 220
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-peer-dual-ipv6-maps": {
+    "native_sha256": "a55dd6b77b2544f2673396267a13879863dfacce719fac44e1e28ab9c298636d",
+    "statements": 7,
+    "syntax_sha256": "25d31edb38f319552b32e43735edd556f96f93c1b81261056e21f8c6a2e7bfc5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "overlays": {
+          "vxlan": {
+            "nvo": [
+              {
+                "name": "nvo1",
+                "source-vtep": "vtep2"
+              }
+            ],
+            "tunnel": [
+              {
+                "destination-ip": "2001:db8:1::21",
+                "name": "vtep1",
+                "source-ip": "2001:db8:1::20",
+                "ttl-mode": "uniform"
+              },
+              {
+                "destination-ip": "2001:db8:2::21",
+                "name": "vtep2",
+                "source-ip": "2001:db8:2::20",
+                "ttl-mode": "pipe"
+              }
+            ],
+            "vlan-vni": [
+              {
+                "map-name": "map_10121_Vlan121",
+                "tunnel": "vtep1",
+                "vlan": 121,
+                "vni": 10121
+              },
+              {
+                "map-name": "map_20221_Vlan221",
+                "tunnel": "vtep2",
+                "vlan": 221,
+                "vni": 20221
+              }
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 121
+              },
+              "vlan-id": 121
+            },
+            {
+              "config": {
+                "vlan-id": 221
+              },
+              "vlan-id": 221
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-peer-l3-vni-association": {
+    "native_sha256": "f356c2641003bead49792ee85a12147c8218924d634b0ac0b91804cf7095e42d",
+    "statements": 10,
+    "syntax_sha256": "93e603e96b979a881f68cced44f221559c2e907427be73aa32f69233de46b21c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vlan214",
+                "vrf": "VrfTenant"
+              },
+              "name": "Vlan214"
+            },
+            {
+              "config": {
+                "name": "Vlan216",
+                "vrf": "VrfEast"
+              },
+              "name": "Vlan216"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "VrfTenant",
+                "vni": 50214
+              },
+              "name": "VrfTenant"
+            },
+            {
+              "config": {
+                "name": "VrfEast",
+                "vni": 50216
+              },
+              "name": "VrfEast"
+            }
+          ]
+        },
+        "overlays": {
+          "vxlan": {
+            "nvo": [
+              {
+                "name": "nvo1",
+                "source-vtep": "vtep1"
+              }
+            ],
+            "tunnel": [
+              {
+                "name": "vtep1",
+                "source-ip": "192.0.2.22"
+              }
+            ],
+            "vlan-vni": [
+              {
+                "map-name": "map_50214_Vlan214",
+                "tunnel": "vtep1",
+                "vlan": 214,
+                "vni": 50214
+              },
+              {
+                "map-name": "map_50216_Vlan216",
+                "tunnel": "vtep1",
+                "vlan": 216,
+                "vni": 50216
+              }
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 214
+              },
+              "vlan-id": 214
+            },
+            {
+              "config": {
+                "vlan-id": 216
+              },
+              "vlan-id": 216
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-peer-l3-vni-ipv6-underlay-addresses": {
+    "native_sha256": "badc4cab27b184f102d5db26ea1ee195399f6722922831c8907ebe76e081873c",
+    "statements": 9,
+    "syntax_sha256": "18bde9b1c2dd7142ff8a7a7d6945d07500b3cabf7d7b3778663768fb52abb6f6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vlan315",
+                "vrf": "VrfBlue"
+              },
+              "name": "Vlan315"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "VrfBlue",
+                "vni": 60315
+              },
+              "name": "VrfBlue"
+            }
+          ]
+        },
+        "overlays": {
+          "vxlan": {
+            "nvo": [
+              {
+                "name": "nvo1",
+                "source-vtep": "vtep2"
+              }
+            ],
+            "tunnel": [
+              {
+                "destination-ip": "2001:db8:315::2",
+                "name": "vtep1",
+                "source-ip": "2001:db8:315::1",
+                "ttl-mode": "pipe"
+              },
+              {
+                "name": "vtep2",
+                "source-ip": "2001:db8:316::1",
+                "ttl-mode": "uniform"
+              }
+            ],
+            "vlan-vni": [
+              {
+                "map-name": "map_60315_Vlan315",
+                "tunnel": "vtep1",
+                "vlan": 315,
+                "vni": 60315
+              },
+              {
+                "map-name": "map_60316_Vlan316",
+                "tunnel": "vtep2",
+                "vlan": 316,
+                "vni": 60316
+              }
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 315
+              },
+              "vlan-id": 315
+            },
+            {
+              "config": {
+                "vlan-id": 316
+              },
+              "vlan-id": 316
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-peer-numeric-vlan-map-values": {
+    "native_sha256": "74ad562f38270c53d961bf6d425f637aa9e7304172880140658cd14aec588f47",
+    "statements": 6,
+    "syntax_sha256": "b5bcaafd95eecfdc33ab0e1149dfdfb7ac87ebcfe7c454f520a9d080b6ea58e4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "overlays": {
+          "vxlan": {
+            "nvo": [
+              {
+                "name": "nvo1",
+                "source-vtep": "vtep1"
+              }
+            ],
+            "tunnel": [
+              {
+                "destination-ip": "192.0.2.71",
+                "name": "vtep1",
+                "source-ip": "192.0.2.70"
+              }
+            ],
+            "vlan-vni": [
+              {
+                "map-name": "map_1000_Vlan100",
+                "tunnel": "vtep1",
+                "vlan": 100,
+                "vlan-encoding": "numeric-string",
+                "vni": 1000
+              },
+              {
+                "map-name": "map_22000_Vlan70",
+                "tunnel": "vtep1",
+                "vlan": 70,
+                "vlan-encoding": "numeric-string",
+                "vni": 22000
+              }
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            },
+            {
+              "config": {
+                "vlan-id": 70
+              },
+              "vlan-id": 70
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-peer-nvo-selects-second": {
+    "native_sha256": "a3ed2b9b69e0c52bca5a5457990abc93a5d70ef9ecabbcbec103d663987ece6d",
+    "statements": 7,
+    "syntax_sha256": "fb821016138a0d29e8cdfb54f37a296246dd15dc90eef0dafbe5cbd64c994985",
+    "typed": {
+      "opennv-rosetta:device": {
+        "overlays": {
+          "vxlan": {
+            "nvo": [
+              {
+                "name": "nvo1",
+                "source-vtep": "vtep2"
+              }
+            ],
+            "tunnel": [
+              {
+                "name": "vtep1",
+                "source-ip": "192.0.2.50"
+              },
+              {
+                "name": "vtep2",
+                "source-ip": "192.0.2.60",
+                "ttl-mode": "pipe"
+              }
+            ],
+            "vlan-vni": [
+              {
+                "map-name": "map_10123_Vlan123",
+                "tunnel": "vtep1",
+                "vlan": 123,
+                "vni": 10123
+              },
+              {
+                "map-name": "map_20223_Vlan223",
+                "tunnel": "vtep2",
+                "vlan": 223,
+                "vni": 20223
+              }
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 123
+              },
+              "vlan-id": 123
+            },
+            {
+              "config": {
+                "vlan-id": 223
+              },
+              "vlan-id": 223
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-peer-standalone-dynamic-map-name": {
+    "native_sha256": "dfc3a4fd33e230f4b191058bfbdc9c9448acba97dddaa133347def63ed91c58c",
+    "statements": 4,
+    "syntax_sha256": "3c44c2199a2de360e16ce6f126eb387f99a25480f83f4f9c784bce037f575119",
+    "typed": {
+      "opennv-rosetta:device": {
+        "overlays": {
+          "vxlan": {
+            "nvo": [
+              {
+                "name": "tenantNvo",
+                "source-vtep": "vtepBlue"
+              }
+            ],
+            "tunnel": [
+              {
+                "destination-ip": "2001:db8:402::2",
+                "name": "vtepBlue",
+                "source-ip": "2001:db8:402::1",
+                "ttl-mode": "uniform"
+              }
+            ],
+            "vlan-vni": [
+              {
+                "map-name": "tenant-blue",
+                "tunnel": "vtepBlue",
+                "vlan": 402,
+                "vni": 40200
+              }
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 402
+              },
+              "vlan-id": 402
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-peer-vni-high-boundary": {
+    "native_sha256": "65f825813d9df5405e7dba2ef05cd388589dd0b3f0e4c20bcc3e2d0faf88212a",
+    "statements": 3,
+    "syntax_sha256": "d10da1218c18b0720ec621ea1b6008b5f535ec494d0633d7cfe6f7e0c8d3ed9c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "overlays": {
+          "vxlan": {
+            "tunnel": [
+              {
+                "name": "vtep1",
+                "source-ip": "192.0.2.4",
+                "ttl-mode": "uniform"
+              }
+            ],
+            "vlan-vni": [
+              {
+                "map-name": "map_16777215_Vlan4094",
+                "tunnel": "vtep1",
+                "vlan": 4094,
+                "vni": 16777215
+              }
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 4094
+              },
+              "vlan-id": 4094
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-peer-vni-low-boundary": {
+    "native_sha256": "be7bebef8f6372458c06959208bb5474c6c60668b19078074878467a7bf01bbe",
+    "statements": 3,
+    "syntax_sha256": "a71a4b5282c91cbef0ee4c713d7f792e4acee5ee7d3a27d48dfbf4e451ef1d3f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "overlays": {
+          "vxlan": {
+            "tunnel": [
+              {
+                "name": "vtep1",
+                "source-ip": "192.0.2.2"
+              }
+            ],
+            "vlan-vni": [
+              {
+                "map-name": "map_1_Vlan2",
+                "tunnel": "vtep1",
+                "vlan": 2,
+                "vni": 1
+              }
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 2
+              },
+              "vlan-id": 2
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-pfc-pg-ethernet0": {
+    "native_sha256": "16bf68110410db11292aa518d2721473f7052178d961eb02cfa1e6593c69b4da",
+    "statements": 3,
+    "syntax_sha256": "ff3598d69037f9822bbb6c25fe544204838a2c57ff6492085a28d97e9182a291",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "alias": "Eth1/1",
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "port-index": 0,
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-qos": {
+          "qos-binding": [
+            {
+              "pfc-to-pg": "PriorityMap",
+              "port": "Ethernet0"
+            }
+          ],
+          "qos-map": [
+            {
+              "kind": "pfc-to-pg",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 7,
+                  "output": 7
+                }
+              ],
+              "name": "PriorityMap"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-pfc-pg-global": {
+    "native_sha256": "95b43c04bf30cf8a4fe58449fdd54bdcdd86d83aa8ad160a142b561fb740dc18",
+    "statements": 2,
+    "syntax_sha256": "79657611004550ef81abaa427208113ec03812c4fbc3440ca590dae9bbe97bc0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-qos": {
+          "qos-binding": [
+            {
+              "pfc-to-pg": "PriorityMap",
+              "port": "global"
+            }
+          ],
+          "qos-map": [
+            {
+              "kind": "pfc-to-pg",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 7,
+                  "output": 7
+                }
+              ],
+              "name": "PriorityMap"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-pfc-queue-ethernet0": {
+    "native_sha256": "f83a50924e0da450e02720437bd25a499e09c10747d2b7faf8433cdb3515a60b",
+    "statements": 3,
+    "syntax_sha256": "cd5ed16c0c016f9a351117c8ddc0e1e830fc0354008def99f2e8f7076e2a21a1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "alias": "Eth1/1",
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "port-index": 0,
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-qos": {
+          "qos-binding": [
+            {
+              "pfc-to-queue": "PriorityMap",
+              "port": "Ethernet0"
+            }
+          ],
+          "qos-map": [
+            {
+              "kind": "pfc-to-queue",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 7,
+                  "output": 7
+                }
+              ],
+              "name": "PriorityMap"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-pfc-queue-global": {
+    "native_sha256": "d0ad914ac91281c64e86da8c765c0793e196dc959376fcbee8bd3aa0abdc0a0d",
+    "statements": 2,
+    "syntax_sha256": "81fffc6632a6db266387ea611bde828526c777da0c6e69dc1384802cca2ba30d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-qos": {
+          "qos-binding": [
+            {
+              "pfc-to-queue": "PriorityMap",
+              "port": "global"
+            }
+          ],
+          "qos-map": [
+            {
+              "kind": "pfc-to-queue",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 3,
+                  "output": 3
+                },
+                {
+                  "input": 7,
+                  "output": 7
+                }
+              ],
+              "name": "PriorityMap"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-physical-queue-ethernet0": {
+    "native_sha256": "18e8c9918259fe7f3f1366e4f55c2cb71bf3ac9436d44251d1d5b96688398558",
+    "statements": 3,
+    "syntax_sha256": "733353d0889d1d3b406dd4334e6064fffb7059f224c11591976411bca86ce062",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "alias": "Eth1/1",
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "port-index": 0,
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-qos": {
+          "qos-binding": [
+            {
+              "port": "Ethernet0",
+              "tc-to-queue": "LAB_TC_QUEUE_PC"
+            }
+          ],
+          "qos-map": [
+            {
+              "kind": "tc-to-queue",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 5,
+                  "output": 5
+                }
+              ],
+              "name": "LAB_TC_QUEUE_PC"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-physical-queue-global": {
+    "native_sha256": "eea2ef8b960986a69cdb696063817008774c22f1f81c90a5cbbbfe8ea5d3876f",
+    "statements": 2,
+    "syntax_sha256": "b055183a9c8ae0289441ef2c437ea09d14b22f3a843cac59e06cfec2db1fbc92",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-qos": {
+          "qos-binding": [
+            {
+              "port": "global",
+              "tc-to-queue": "LAB_TC_QUEUE_PC"
+            }
+          ],
+          "qos-map": [
+            {
+              "kind": "tc-to-queue",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 5,
+                  "output": 5
+                }
+              ],
+              "name": "LAB_TC_QUEUE_PC"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-schedule-byte-rate": {
+    "native_sha256": "ceccbffda57d71e257345c37902055e4a8020b2db04f4b1e40b7fa9a3cfbe863",
+    "statements": 3,
+    "syntax_sha256": "760093ff7dfdadccb5ac0d4a75bc451bf7a4d878db2f8c05da825fa0eb476a55",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "alias": "Eth1/1",
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "port-index": 0,
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-buffers": {
+          "entry": [
+            {
+              "fields": {
+                "cbs": 32000,
+                "cir": "1000000",
+                "meter_type": "bytes"
+              },
+              "key": "RateProfile",
+              "kind": "scheduler"
+            }
+          ],
+          "profile": "sonic"
+        },
+        "sonic-qos": {
+          "qos-binding": [
+            {
+              "port": "Ethernet0",
+              "scheduler": "RateProfile"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-schedule-packet-rate": {
+    "native_sha256": "d4cf038e6a6eb3b33efca07fdce7b91a6b73c1a47a1077b0806a371c21e704bb",
+    "statements": 3,
+    "syntax_sha256": "4a33fe7c96c2e0628b00aa53b478104fdc160ebed64fb4fe9142fedfae73351c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "alias": "Eth1/1",
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "port-index": 0,
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-buffers": {
+          "entry": [
+            {
+              "fields": {
+                "cbs": 100,
+                "cir": "1000",
+                "meter_type": "packets"
+              },
+              "key": "RateProfile",
+              "kind": "scheduler"
+            }
+          ],
+          "profile": "sonic"
+        },
+        "sonic-qos": {
+          "qos-binding": [
+            {
+              "port": "Ethernet0",
+              "scheduler": "RateProfile"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-tc-pg-ethernet0": {
+    "native_sha256": "9552b0b43bb3c4f57fa5b6b0cbd88b919cbc673a387bf3de1e23da66b789a4e8",
+    "statements": 3,
+    "syntax_sha256": "79e456a2d7f3f9bdab3a54f0476988d022218d3cddabdd003e650cee724cf290",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "alias": "Eth1/1",
+                "lanes": "0,1,2,3",
+                "name": "Ethernet0",
+                "port-index": 0,
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-qos": {
+          "qos-binding": [
+            {
+              "port": "Ethernet0",
+              "tc-to-pg": "PriorityMap"
+            }
+          ],
+          "qos-map": [
+            {
+              "kind": "tc-to-pg",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 15,
+                  "output": 7
+                },
+                {
+                  "input": 3,
+                  "output": 3
+                }
+              ],
+              "name": "PriorityMap"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-fabric-tc-pg-global": {
+    "native_sha256": "faacab9a46ecdb99e8de33c10dc18802e0e3c8c35420c9a0fe895c4d184ad611",
+    "statements": 2,
+    "syntax_sha256": "9cbe0e2b7f2bc2ab96199a0ee74af18500913abc8bd119c9e330cb0d7f4ae651",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-qos": {
+          "qos-binding": [
+            {
+              "port": "global",
+              "tc-to-pg": "PriorityMap"
+            }
+          ],
+          "qos-map": [
+            {
+              "kind": "tc-to-pg",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 15,
+                  "output": 7
+                },
+                {
+                  "input": 3,
+                  "output": 3
+                }
+              ],
+              "name": "PriorityMap"
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-fast-linkup-port": {
     "native_sha256": "95e73bed08e383b4740250b5b35d9fa5b2eeb13189cb6fa6e576389c8a366b80",
     "statements": 2,

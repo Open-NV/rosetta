@@ -2868,5 +2868,215 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-port.yang",
     "assumption": "SONiC VS master.1318746. Two independent aliases and two-lane maps at 50 Gb/s. No physical lane configuration, optical or speed validation on VS.",
     "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"alias\": \"Eth1/1\",\n      \"index\": \"0\",\n      \"lanes\": \"0,1\",\n      \"speed\": \"50000\",\n      \"description\": \"Transit port 0\"\n    },\n    \"Ethernet2\": {\n      \"alias\": \"Eth1/2\",\n      \"index\": \"1\",\n      \"lanes\": \"2,3\",\n      \"speed\": \"50000\",\n      \"description\": \"Transit port 2\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fabric-tc-pg-global",
+    "feature": "lossless-ethernet",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-tc-priority-group-map.yang",
+    "assumption": "Exercise the lowest and highest string keys and priority targets. Confirm effective headroom, pause direction and mapping on the selected ASIC and release.",
+    "native": "{\n  \"PORT_QOS_MAP\": {\n    \"global\": {\n      \"tc_to_pg_map\": \"PriorityMap\"\n    }\n  },\n  \"TC_TO_PRIORITY_GROUP_MAP\": {\n    \"PriorityMap\": {\n      \"0\": \"0\",\n      \"15\": \"7\",\n      \"3\": \"3\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fabric-tc-pg-ethernet0",
+    "feature": "lossless-ethernet",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-tc-priority-group-map.yang",
+    "assumption": "Exercise the lowest and highest string keys and priority targets. Confirm effective headroom, pause direction and mapping on the selected ASIC and release.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"alias\": \"Eth1/1\",\n      \"index\": \"0\",\n      \"lanes\": \"0,1,2,3\",\n      \"speed\": \"100000\"\n    }\n  },\n  \"PORT_QOS_MAP\": {\n    \"Ethernet0\": {\n      \"tc_to_pg_map\": \"PriorityMap\"\n    }\n  },\n  \"TC_TO_PRIORITY_GROUP_MAP\": {\n    \"PriorityMap\": {\n      \"0\": \"0\",\n      \"15\": \"7\",\n      \"3\": \"3\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fabric-pfc-queue-global",
+    "feature": "lossless-ethernet",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-pfc-priority-queue-map.yang",
+    "assumption": "Exercise the lowest and highest string keys and priority targets. Confirm effective headroom, pause direction and mapping on the selected ASIC and release.",
+    "native": "{\n  \"MAP_PFC_PRIORITY_TO_QUEUE\": {\n    \"PriorityMap\": {\n      \"0\": \"0\",\n      \"3\": \"3\",\n      \"7\": \"7\"\n    }\n  },\n  \"PORT_QOS_MAP\": {\n    \"global\": {\n      \"pfc_to_queue_map\": \"PriorityMap\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fabric-pfc-queue-ethernet0",
+    "feature": "lossless-ethernet",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-pfc-priority-queue-map.yang",
+    "assumption": "Exercise the lowest and highest string keys and priority targets. Confirm effective headroom, pause direction and mapping on the selected ASIC and release.",
+    "native": "{\n  \"MAP_PFC_PRIORITY_TO_QUEUE\": {\n    \"PriorityMap\": {\n      \"0\": \"0\",\n      \"3\": \"3\",\n      \"7\": \"7\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"alias\": \"Eth1/1\",\n      \"index\": \"0\",\n      \"lanes\": \"0,1,2,3\",\n      \"speed\": \"100000\"\n    }\n  },\n  \"PORT_QOS_MAP\": {\n    \"Ethernet0\": {\n      \"pfc_to_queue_map\": \"PriorityMap\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fabric-pfc-pg-global",
+    "feature": "lossless-ethernet",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-pfc-priority-priority-group-map.yang",
+    "assumption": "Exercise the lowest and highest string keys and priority targets. Confirm effective headroom, pause direction and mapping on the selected ASIC and release.",
+    "native": "{\n  \"PFC_PRIORITY_TO_PRIORITY_GROUP_MAP\": {\n    \"PriorityMap\": {\n      \"0\": \"0\",\n      \"3\": \"3\",\n      \"7\": \"7\"\n    }\n  },\n  \"PORT_QOS_MAP\": {\n    \"global\": {\n      \"pfc_to_pg_map\": \"PriorityMap\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fabric-pfc-pg-ethernet0",
+    "feature": "lossless-ethernet",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-pfc-priority-priority-group-map.yang",
+    "assumption": "Exercise the lowest and highest string keys and priority targets. Confirm effective headroom, pause direction and mapping on the selected ASIC and release.",
+    "native": "{\n  \"PFC_PRIORITY_TO_PRIORITY_GROUP_MAP\": {\n    \"PriorityMap\": {\n      \"0\": \"0\",\n      \"3\": \"3\",\n      \"7\": \"7\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"alias\": \"Eth1/1\",\n      \"index\": \"0\",\n      \"lanes\": \"0,1,2,3\",\n      \"speed\": \"100000\"\n    }\n  },\n  \"PORT_QOS_MAP\": {\n    \"Ethernet0\": {\n      \"pfc_to_pg_map\": \"PriorityMap\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fabric-dscp-fc-sparse",
+    "feature": "classification",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dscp-fc-map.yang",
+    "assumption": "The named map tests the upper value limit on a sparse key set. No port binding is implied by this map definition.",
+    "native": "{\n  \"DSCP_TO_FC_MAP\": {\n    \"Sparse\": {\n      \"0\": \"0\",\n      \"63\": \"7\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fabric-dscp-fc-dense",
+    "feature": "classification",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dscp-fc-map.yang",
+    "assumption": "Map every input value. The pinned shape validates table values independently of queue capacity or forwarding-class installation.",
+    "native": "{\n  \"DSCP_TO_FC_MAP\": {\n    \"Full\": {\n      \"0\": \"0\",\n      \"1\": \"1\",\n      \"10\": \"2\",\n      \"11\": \"3\",\n      \"12\": \"4\",\n      \"13\": \"5\",\n      \"14\": \"6\",\n      \"15\": \"7\",\n      \"16\": \"0\",\n      \"17\": \"1\",\n      \"18\": \"2\",\n      \"19\": \"3\",\n      \"2\": \"2\",\n      \"20\": \"4\",\n      \"21\": \"5\",\n      \"22\": \"6\",\n      \"23\": \"7\",\n      \"24\": \"0\",\n      \"25\": \"1\",\n      \"26\": \"2\",\n      \"27\": \"3\",\n      \"28\": \"4\",\n      \"29\": \"5\",\n      \"3\": \"3\",\n      \"30\": \"6\",\n      \"31\": \"7\",\n      \"32\": \"0\",\n      \"33\": \"1\",\n      \"34\": \"2\",\n      \"35\": \"3\",\n      \"36\": \"4\",\n      \"37\": \"5\",\n      \"38\": \"6\",\n      \"39\": \"7\",\n      \"4\": \"4\",\n      \"40\": \"0\",\n      \"41\": \"1\",\n      \"42\": \"2\",\n      \"43\": \"3\",\n      \"44\": \"4\",\n      \"45\": \"5\",\n      \"46\": \"6\",\n      \"47\": \"7\",\n      \"48\": \"0\",\n      \"49\": \"1\",\n      \"5\": \"5\",\n      \"50\": \"2\",\n      \"51\": \"3\",\n      \"52\": \"4\",\n      \"53\": \"5\",\n      \"54\": \"6\",\n      \"55\": \"7\",\n      \"56\": \"0\",\n      \"57\": \"1\",\n      \"58\": \"2\",\n      \"59\": \"3\",\n      \"6\": \"6\",\n      \"60\": \"4\",\n      \"61\": \"5\",\n      \"62\": \"6\",\n      \"63\": \"7\",\n      \"7\": \"7\",\n      \"8\": \"0\",\n      \"9\": \"1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fabric-mpls-tc-sparse",
+    "feature": "classification",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mpls-tc-map.yang",
+    "assumption": "The named map tests the upper value limit on a sparse key set. No port binding is implied by this map definition.",
+    "native": "{\n  \"MPLS_TC_TO_TC_MAP\": {\n    \"Sparse\": {\n      \"0\": \"0\",\n      \"7\": \"15\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fabric-mpls-tc-dense",
+    "feature": "classification",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mpls-tc-map.yang",
+    "assumption": "Map every input value. The pinned shape validates table values independently of queue capacity or forwarding-class installation.",
+    "native": "{\n  \"MPLS_TC_TO_TC_MAP\": {\n    \"Full\": {\n      \"0\": \"0\",\n      \"1\": \"1\",\n      \"2\": \"2\",\n      \"3\": \"3\",\n      \"4\": \"4\",\n      \"5\": \"5\",\n      \"6\": \"6\",\n      \"7\": \"7\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fabric-flow-omitted",
+    "feature": "lossless-ethernet",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang",
+    "assumption": "Check mask presence separately from an empty value. Application needs compatible peer priorities, switch headroom and independent watchdog configuration.",
+    "native": "{\n  \"DSCP_TO_TC_MAP\": {\n    \"Classify\": {\n      \"0\": \"0\",\n      \"26\": \"3\",\n      \"34\": \"4\",\n      \"63\": \"15\"\n    }\n  },\n  \"MAP_PFC_PRIORITY_TO_QUEUE\": {\n    \"PauseQueue\": {\n      \"3\": \"3\",\n      \"4\": \"4\"\n    }\n  },\n  \"PFC_PRIORITY_TO_PRIORITY_GROUP_MAP\": {\n    \"PauseGroup\": {\n      \"3\": \"3\",\n      \"4\": \"4\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"alias\": \"Eth1/1\",\n      \"index\": \"0\",\n      \"lanes\": \"0,1,2,3\",\n      \"speed\": \"100000\"\n    }\n  },\n  \"PORT_QOS_MAP\": {\n    \"Ethernet0\": {\n      \"dscp_to_tc_map\": \"Classify\",\n      \"pfc_to_pg_map\": \"PauseGroup\",\n      \"pfc_to_queue_map\": \"PauseQueue\",\n      \"tc_to_pg_map\": \"Ingress\",\n      \"tc_to_queue_map\": \"Egress\"\n    }\n  },\n  \"TC_TO_PRIORITY_GROUP_MAP\": {\n    \"Ingress\": {\n      \"0\": \"0\",\n      \"15\": \"7\",\n      \"3\": \"3\",\n      \"4\": \"4\"\n    }\n  },\n  \"TC_TO_QUEUE_MAP\": {\n    \"Egress\": {\n      \"0\": \"0\",\n      \"15\": \"7\",\n      \"3\": \"3\",\n      \"4\": \"4\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fabric-flow-paused",
+    "feature": "lossless-ethernet",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang",
+    "assumption": "Check mask presence separately from an empty value. Application needs compatible peer priorities, switch headroom and independent watchdog configuration.",
+    "native": "{\n  \"DSCP_TO_TC_MAP\": {\n    \"Classify\": {\n      \"0\": \"0\",\n      \"26\": \"3\",\n      \"34\": \"4\",\n      \"63\": \"15\"\n    }\n  },\n  \"MAP_PFC_PRIORITY_TO_QUEUE\": {\n    \"PauseQueue\": {\n      \"3\": \"3\",\n      \"4\": \"4\"\n    }\n  },\n  \"PFC_PRIORITY_TO_PRIORITY_GROUP_MAP\": {\n    \"PauseGroup\": {\n      \"3\": \"3\",\n      \"4\": \"4\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"alias\": \"Eth1/1\",\n      \"index\": \"0\",\n      \"lanes\": \"0,1,2,3\",\n      \"speed\": \"100000\"\n    }\n  },\n  \"PORT_QOS_MAP\": {\n    \"Ethernet0\": {\n      \"dscp_to_tc_map\": \"Classify\",\n      \"pfc_enable\": \"3,4\",\n      \"pfc_to_pg_map\": \"PauseGroup\",\n      \"pfc_to_queue_map\": \"PauseQueue\",\n      \"tc_to_pg_map\": \"Ingress\",\n      \"tc_to_queue_map\": \"Egress\"\n    }\n  },\n  \"TC_TO_PRIORITY_GROUP_MAP\": {\n    \"Ingress\": {\n      \"0\": \"0\",\n      \"15\": \"7\",\n      \"3\": \"3\",\n      \"4\": \"4\"\n    }\n  },\n  \"TC_TO_QUEUE_MAP\": {\n    \"Egress\": {\n      \"0\": \"0\",\n      \"15\": \"7\",\n      \"3\": \"3\",\n      \"4\": \"4\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fabric-flow-watchdog",
+    "feature": "lossless-ethernet",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang",
+    "assumption": "Check mask presence separately from an empty value. Application needs compatible peer priorities, switch headroom and independent watchdog configuration.",
+    "native": "{\n  \"DSCP_TO_TC_MAP\": {\n    \"Classify\": {\n      \"0\": \"0\",\n      \"26\": \"3\",\n      \"34\": \"4\",\n      \"63\": \"15\"\n    }\n  },\n  \"MAP_PFC_PRIORITY_TO_QUEUE\": {\n    \"PauseQueue\": {\n      \"3\": \"3\",\n      \"4\": \"4\"\n    }\n  },\n  \"PFC_PRIORITY_TO_PRIORITY_GROUP_MAP\": {\n    \"PauseGroup\": {\n      \"3\": \"3\",\n      \"4\": \"4\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"alias\": \"Eth1/1\",\n      \"index\": \"0\",\n      \"lanes\": \"0,1,2,3\",\n      \"speed\": \"100000\"\n    }\n  },\n  \"PORT_QOS_MAP\": {\n    \"Ethernet0\": {\n      \"dscp_to_tc_map\": \"Classify\",\n      \"pfc_enable\": \"3,4\",\n      \"pfc_to_pg_map\": \"PauseGroup\",\n      \"pfc_to_queue_map\": \"PauseQueue\",\n      \"pfcwd_sw_enable\": \"4\",\n      \"tc_to_pg_map\": \"Ingress\",\n      \"tc_to_queue_map\": \"Egress\"\n    }\n  },\n  \"TC_TO_PRIORITY_GROUP_MAP\": {\n    \"Ingress\": {\n      \"0\": \"0\",\n      \"15\": \"7\",\n      \"3\": \"3\",\n      \"4\": \"4\"\n    }\n  },\n  \"TC_TO_QUEUE_MAP\": {\n    \"Egress\": {\n      \"0\": \"0\",\n      \"15\": \"7\",\n      \"3\": \"3\",\n      \"4\": \"4\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fabric-flow-clear",
+    "feature": "lossless-ethernet",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang",
+    "assumption": "Check mask presence separately from an empty value. Application needs compatible peer priorities, switch headroom and independent watchdog configuration.",
+    "native": "{\n  \"DSCP_TO_TC_MAP\": {\n    \"Classify\": {\n      \"0\": \"0\",\n      \"26\": \"3\",\n      \"34\": \"4\",\n      \"63\": \"15\"\n    }\n  },\n  \"MAP_PFC_PRIORITY_TO_QUEUE\": {\n    \"PauseQueue\": {\n      \"3\": \"3\",\n      \"4\": \"4\"\n    }\n  },\n  \"PFC_PRIORITY_TO_PRIORITY_GROUP_MAP\": {\n    \"PauseGroup\": {\n      \"3\": \"3\",\n      \"4\": \"4\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"alias\": \"Eth1/1\",\n      \"index\": \"0\",\n      \"lanes\": \"0,1,2,3\",\n      \"speed\": \"100000\"\n    }\n  },\n  \"PORT_QOS_MAP\": {\n    \"Ethernet0\": {\n      \"dscp_to_tc_map\": \"Classify\",\n      \"pfc_enable\": \"\",\n      \"pfc_to_pg_map\": \"PauseGroup\",\n      \"pfc_to_queue_map\": \"PauseQueue\",\n      \"pfcwd_sw_enable\": \"\",\n      \"tc_to_pg_map\": \"Ingress\",\n      \"tc_to_queue_map\": \"Egress\"\n    }\n  },\n  \"TC_TO_PRIORITY_GROUP_MAP\": {\n    \"Ingress\": {\n      \"0\": \"0\",\n      \"15\": \"7\",\n      \"3\": \"3\",\n      \"4\": \"4\"\n    }\n  },\n  \"TC_TO_QUEUE_MAP\": {\n    \"Egress\": {\n      \"0\": \"0\",\n      \"15\": \"7\",\n      \"3\": \"3\",\n      \"4\": \"4\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fabric-flow-two-ports",
+    "feature": "lossless-ethernet",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang",
+    "assumption": "The two physical ports use the same class definitions but distinct pause masks. No peer or buffer negotiation is assumed.",
+    "native": "{\n  \"DSCP_TO_TC_MAP\": {\n    \"Classify\": {\n      \"0\": \"0\",\n      \"26\": \"3\",\n      \"34\": \"4\",\n      \"63\": \"15\"\n    }\n  },\n  \"MAP_PFC_PRIORITY_TO_QUEUE\": {\n    \"PauseQueue\": {\n      \"3\": \"3\",\n      \"4\": \"4\"\n    }\n  },\n  \"PFC_PRIORITY_TO_PRIORITY_GROUP_MAP\": {\n    \"PauseGroup\": {\n      \"3\": \"3\",\n      \"4\": \"4\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"alias\": \"Eth1/1\",\n      \"index\": \"0\",\n      \"lanes\": \"0,1,2,3\",\n      \"speed\": \"100000\"\n    },\n    \"Ethernet4\": {\n      \"alias\": \"Eth1/2\",\n      \"index\": \"1\",\n      \"lanes\": \"4,5,6,7\",\n      \"speed\": \"100000\"\n    }\n  },\n  \"PORT_QOS_MAP\": {\n    \"Ethernet0\": {\n      \"dscp_to_tc_map\": \"Classify\",\n      \"pfc_enable\": \"3\",\n      \"pfc_to_pg_map\": \"PauseGroup\",\n      \"pfc_to_queue_map\": \"PauseQueue\",\n      \"tc_to_pg_map\": \"Ingress\",\n      \"tc_to_queue_map\": \"Egress\"\n    },\n    \"Ethernet4\": {\n      \"dscp_to_tc_map\": \"Classify\",\n      \"pfc_enable\": \"4\",\n      \"pfc_to_pg_map\": \"PauseGroup\",\n      \"pfc_to_queue_map\": \"PauseQueue\",\n      \"tc_to_pg_map\": \"Ingress\",\n      \"tc_to_queue_map\": \"Egress\"\n    }\n  },\n  \"TC_TO_PRIORITY_GROUP_MAP\": {\n    \"Ingress\": {\n      \"0\": \"0\",\n      \"15\": \"7\",\n      \"3\": \"3\",\n      \"4\": \"4\"\n    }\n  },\n  \"TC_TO_QUEUE_MAP\": {\n    \"Egress\": {\n      \"0\": \"0\",\n      \"15\": \"7\",\n      \"3\": \"3\",\n      \"4\": \"4\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fabric-flow-override",
+    "feature": "lossless-ethernet",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang",
+    "assumption": "Global and port-level maps are separate bindings. Verify platform precedence on Ethernet4 before rollout.",
+    "native": "{\n  \"DSCP_TO_TC_MAP\": {\n    \"Classify\": {\n      \"0\": \"0\",\n      \"26\": \"3\",\n      \"34\": \"4\",\n      \"63\": \"15\"\n    }\n  },\n  \"MAP_PFC_PRIORITY_TO_QUEUE\": {\n    \"PauseQueue\": {\n      \"3\": \"3\",\n      \"4\": \"4\"\n    }\n  },\n  \"PFC_PRIORITY_TO_PRIORITY_GROUP_MAP\": {\n    \"PauseGroup\": {\n      \"3\": \"3\",\n      \"4\": \"4\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet4\": {\n      \"alias\": \"Eth1/2\",\n      \"index\": \"1\",\n      \"lanes\": \"4,5,6,7\",\n      \"speed\": \"100000\"\n    }\n  },\n  \"PORT_QOS_MAP\": {\n    \"Ethernet4\": {\n      \"tc_to_pg_map\": \"Local\"\n    },\n    \"global\": {\n      \"dscp_to_tc_map\": \"Classify\",\n      \"pfc_to_pg_map\": \"PauseGroup\",\n      \"pfc_to_queue_map\": \"PauseQueue\",\n      \"tc_to_pg_map\": \"Ingress\",\n      \"tc_to_queue_map\": \"Egress\"\n    }\n  },\n  \"TC_TO_PRIORITY_GROUP_MAP\": {\n    \"Ingress\": {\n      \"0\": \"0\",\n      \"15\": \"7\",\n      \"3\": \"3\",\n      \"4\": \"4\"\n    },\n    \"Local\": {\n      \"3\": \"2\",\n      \"4\": \"6\"\n    }\n  },\n  \"TC_TO_QUEUE_MAP\": {\n    \"Egress\": {\n      \"0\": \"0\",\n      \"15\": \"7\",\n      \"3\": \"3\",\n      \"4\": \"4\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fabric-physical-queue-global",
+    "feature": "classification",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang",
+    "assumption": "Positive reference for the older unsupported PortChannel binding. Use the same two traffic classes with a permitted target. Confirm ASIC queue programming separately.",
+    "native": "{\n  \"PORT_QOS_MAP\": {\n    \"global\": {\n      \"tc_to_queue_map\": \"LAB_TC_QUEUE_PC\"\n    }\n  },\n  \"TC_TO_QUEUE_MAP\": {\n    \"LAB_TC_QUEUE_PC\": {\n      \"0\": \"0\",\n      \"5\": \"5\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fabric-physical-queue-ethernet0",
+    "feature": "classification",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang",
+    "assumption": "Positive reference for the older unsupported PortChannel binding. Use the same two traffic classes with a permitted target. Confirm ASIC queue programming separately.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"alias\": \"Eth1/1\",\n      \"index\": \"0\",\n      \"lanes\": \"0,1,2,3\",\n      \"speed\": \"100000\"\n    }\n  },\n  \"PORT_QOS_MAP\": {\n    \"Ethernet0\": {\n      \"tc_to_queue_map\": \"LAB_TC_QUEUE_PC\"\n    }\n  },\n  \"TC_TO_QUEUE_MAP\": {\n    \"LAB_TC_QUEUE_PC\": {\n      \"0\": \"0\",\n      \"5\": \"5\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fabric-schedule-byte-rate",
+    "feature": "shaping-and-scheduling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang",
+    "assumption": "Bind an explicit scheduler on an Ethernet port. Confirm support for the chosen units, rate granularity and burst size on the target image and ASIC.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"alias\": \"Eth1/1\",\n      \"index\": \"0\",\n      \"lanes\": \"0,1,2,3\",\n      \"speed\": \"100000\"\n    }\n  },\n  \"PORT_QOS_MAP\": {\n    \"Ethernet0\": {\n      \"scheduler\": \"RateProfile\"\n    }\n  },\n  \"SCHEDULER\": {\n    \"RateProfile\": {\n      \"cbs\": \"32000\",\n      \"cir\": \"1000000\",\n      \"meter_type\": \"bytes\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fabric-schedule-packet-rate",
+    "feature": "shaping-and-scheduling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang",
+    "assumption": "Bind an explicit scheduler on an Ethernet port. Confirm support for the chosen units, rate granularity and burst size on the target image and ASIC.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"alias\": \"Eth1/1\",\n      \"index\": \"0\",\n      \"lanes\": \"0,1,2,3\",\n      \"speed\": \"100000\"\n    }\n  },\n  \"PORT_QOS_MAP\": {\n    \"Ethernet0\": {\n      \"scheduler\": \"RateProfile\"\n    }\n  },\n  \"SCHEDULER\": {\n    \"RateProfile\": {\n      \"cbs\": \"100\",\n      \"cir\": \"1000\",\n      \"meter_type\": \"packets\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fabric-peer-dual-ipv4-maps",
+    "feature": "vxlan",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md#vxlan",
+    "assumption": "Two IPv4 VTEPs each carry distinct VLAN/VNI mappings. Both VLAN rows exist. the NVO selects vtep1. Candidate values follow CONFIG_DB string serialization.",
+    "native": "{\n  \"VLAN\": {\"Vlan120\": {\"vlanid\": \"120\"}, \"Vlan220\": {\"vlanid\": \"220\"}},\n  \"VXLAN_TUNNEL\": {\"vtep1\": {\"src_ip\": \"192.0.2.20\", \"dst_ip\": \"192.0.2.21\", \"ttl_mode\": \"pipe\"}, \"vtep2\": {\"src_ip\": \"192.0.2.30\", \"dst_ip\": \"192.0.2.31\", \"ttl_mode\": \"uniform\"}},\n  \"VXLAN_TUNNEL_MAP\": {\"vtep1|map_10120_Vlan120\": {\"vlan\": \"Vlan120\", \"vni\": \"10120\"}, \"vtep2|map_20220_Vlan220\": {\"vlan\": \"Vlan220\", \"vni\": \"20220\"}},\n  \"VXLAN_EVPN_NVO\": {\"nvo1\": {\"source_vtep\": \"vtep1\"}}\n}"
+  },
+  {
+    "id": "sonic-fabric-peer-dual-ipv6-maps",
+    "feature": "vxlan",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md#vxlan",
+    "assumption": "Two IPv6 VTEPs each carry a distinct VLAN/VNI mapping. This tests IPv6 tunnel addresses and both documented TTL modes. it does not imply underlay or ASIC support.",
+    "native": "{\n  \"VLAN\": {\"Vlan121\": {\"vlanid\": \"121\"}, \"Vlan221\": {\"vlanid\": \"221\"}},\n  \"VXLAN_TUNNEL\": {\"vtep1\": {\"src_ip\": \"2001:db8:1::20\", \"dst_ip\": \"2001:db8:1::21\", \"ttl_mode\": \"uniform\"}, \"vtep2\": {\"src_ip\": \"2001:db8:2::20\", \"dst_ip\": \"2001:db8:2::21\", \"ttl_mode\": \"pipe\"}},\n  \"VXLAN_TUNNEL_MAP\": {\"vtep1|map_10121_Vlan121\": {\"vlan\": \"Vlan121\", \"vni\": \"10121\"}, \"vtep2|map_20221_Vlan221\": {\"vlan\": \"Vlan221\", \"vni\": \"20221\"}},\n  \"VXLAN_EVPN_NVO\": {\"nvo1\": {\"source_vtep\": \"vtep2\"}}\n}"
+  },
+  {
+    "id": "sonic-fabric-peer-dual-family-maps",
+    "feature": "evpn",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vxlan.yang",
+    "assumption": "Each tunnel's source and destination use the same family, while independent tunnels exercise IPv4 and IPv6 in one two-tunnel database.",
+    "native": "{\n  \"VLAN\": {\"Vlan122\": {\"vlanid\": \"122\"}, \"Vlan222\": {\"vlanid\": \"222\"}},\n  \"VXLAN_TUNNEL\": {\"vtep1\": {\"src_ip\": \"192.0.2.42\", \"dst_ip\": \"192.0.2.43\"}, \"vtep2\": {\"src_ip\": \"2001:db8:22::42\", \"dst_ip\": \"2001:db8:22::43\"}},\n  \"VXLAN_TUNNEL_MAP\": {\"vtep1|map_1122_Vlan122\": {\"vlan\": \"Vlan122\", \"vni\": \"1122\"}, \"vtep2|map_2222_Vlan222\": {\"vlan\": \"Vlan222\", \"vni\": \"2222\"}},\n  \"VXLAN_EVPN_NVO\": {\"nvo1\": {\"source_vtep\": \"vtep1\"}}\n}"
+  },
+  {
+    "id": "sonic-fabric-peer-nvo-selects-second",
+    "feature": "evpn",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vxlan.yang",
+    "assumption": "A single NVO references the second of two configured VTEPs. map ownership and NVO source reference remain independent.",
+    "native": "{\n  \"VLAN\": {\"Vlan123\": {\"vlanid\": \"123\"}, \"Vlan223\": {\"vlanid\": \"223\"}},\n  \"VXLAN_TUNNEL\": {\"vtep1\": {\"src_ip\": \"192.0.2.50\"}, \"vtep2\": {\"src_ip\": \"192.0.2.60\", \"ttl_mode\": \"pipe\"}},\n  \"VXLAN_TUNNEL_MAP\": {\"vtep1|map_10123_Vlan123\": {\"vlan\": \"Vlan123\", \"vni\": \"10123\"}, \"vtep2|map_20223_Vlan223\": {\"vlan\": \"Vlan223\", \"vni\": \"20223\"}},\n  \"VXLAN_EVPN_NVO\": {\"nvo1\": {\"source_vtep\": \"vtep2\"}}\n}"
+  },
+  {
+    "id": "sonic-fabric-peer-vni-low-boundary",
+    "feature": "vxlan",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-types.yang",
+    "assumption": "Uses the minimum nonzero 24-bit VNI and a valid VLAN 2. checks the lower VNI boundary in typed parsing and rendering.",
+    "native": "{\n  \"VLAN\": {\"Vlan2\": {\"vlanid\": \"2\"}},\n  \"VXLAN_TUNNEL\": {\"vtep1\": {\"src_ip\": \"192.0.2.2\"}},\n  \"VXLAN_TUNNEL_MAP\": {\"vtep1|map_1_Vlan2\": {\"vlan\": \"Vlan2\", \"vni\": \"1\"}}\n}"
+  },
+  {
+    "id": "sonic-fabric-peer-vni-high-boundary",
+    "feature": "vxlan",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-types.yang",
+    "assumption": "Uses the maximum 24-bit VNI with VLAN 4094. tests upper boundaries without asserting platform capacity.",
+    "native": "{\n  \"VLAN\": {\"Vlan4094\": {\"vlanid\": \"4094\"}},\n  \"VXLAN_TUNNEL\": {\"vtep1\": {\"src_ip\": \"192.0.2.4\", \"ttl_mode\": \"uniform\"}},\n  \"VXLAN_TUNNEL_MAP\": {\"vtep1|map_16777215_Vlan4094\": {\"vlan\": \"Vlan4094\", \"vni\": \"16777215\"}}\n}"
+  },
+  {
+    "id": "sonic-fabric-peer-l3-vni-association",
+    "feature": "l3vpn",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/vxlan/EVPN/EVPN_VXLAN_HLD.md",
+    "assumption": "Two VRFs share one NVO. Each L3 VNI requires its own map and corresponding VLAN interface on the same VRF. Check release-specific support and BGP EVPN independently.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan214\": {\n      \"vlanid\": \"214\"\n    },\n    \"Vlan216\": {\n      \"vlanid\": \"216\"\n    }\n  },\n  \"VRF\": {\n    \"VrfTenant\": {\n      \"vni\": \"50214\"\n    },\n    \"VrfEast\": {\n      \"vni\": \"50216\"\n    }\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan214\": {\n      \"vrf_name\": \"VrfTenant\"\n    },\n    \"Vlan216\": {\n      \"vrf_name\": \"VrfEast\"\n    }\n  },\n  \"VXLAN_TUNNEL\": {\n    \"vtep1\": {\n      \"src_ip\": \"192.0.2.22\"\n    }\n  },\n  \"VXLAN_TUNNEL_MAP\": {\n    \"vtep1|map_50214_Vlan214\": {\n      \"vlan\": \"Vlan214\",\n      \"vni\": \"50214\"\n    },\n    \"vtep1|map_50216_Vlan216\": {\n      \"vlan\": \"Vlan216\",\n      \"vni\": \"50216\"\n    }\n  },\n  \"VXLAN_EVPN_NVO\": {\n    \"nvo1\": {\n      \"source_vtep\": \"vtep1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fabric-peer-l3-vni-ipv6-underlay-addresses",
+    "feature": "l3vpn",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/vxlan/EVPN/EVPN_VXLAN_HLD.md",
+    "assumption": "A second L3 VNI/VRF association uses IPv6 VTEP addresses and the maximum supported two-tunnel pattern. the VRF VNI equals the mapped VNI and its VLAN interface names the same VRF.",
+    "native": "{\n  \"VRF\": {\"VrfBlue\": {\"vni\": \"60315\"}},\n  \"VLAN_INTERFACE\": {\"Vlan315\": {\"vrf_name\": \"VrfBlue\"}},\n  \"VXLAN_TUNNEL\": {\"vtep1\": {\"src_ip\": \"2001:db8:315::1\", \"dst_ip\": \"2001:db8:315::2\", \"ttl_mode\": \"pipe\"}, \"vtep2\": {\"src_ip\": \"2001:db8:316::1\", \"ttl_mode\": \"uniform\"}},\n  \"VXLAN_TUNNEL_MAP\": {\"vtep1|map_60315_Vlan315\": {\"vlan\": \"Vlan315\", \"vni\": \"60315\"}, \"vtep2|map_60316_Vlan316\": {\"vlan\": \"Vlan316\", \"vni\": \"60316\"}},\n  \"VLAN\": {\"Vlan315\": {\"vlanid\": \"315\"}, \"Vlan316\": {\"vlanid\": \"316\"}},\n  \"VXLAN_EVPN_NVO\": {\"nvo1\": {\"source_vtep\": \"vtep2\"}}\n}"
+  },
+  {
+    "id": "sonic-fabric-peer-numeric-vlan-map-values",
+    "feature": "vxlan",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md#vxlan",
+    "assumption": "Upstream CONFIG_DB examples use numeric VLAN ID strings in map rows. two maps on one tunnel verify explicit VLAN fields, preserved numeric spellings, and distinct VNI assignments.",
+    "native": "{\n  \"VLAN\": {\"Vlan100\": {\"vlanid\": \"100\"}, \"Vlan70\": {\"vlanid\": \"70\"}},\n  \"VXLAN_TUNNEL\": {\"vtep1\": {\"src_ip\": \"192.0.2.70\", \"dst_ip\": \"192.0.2.71\"}},\n  \"VXLAN_TUNNEL_MAP\": {\"vtep1|map_1000_Vlan100\": {\"vlan\": \"100\", \"vni\": \"1000\"}, \"vtep1|map_22000_Vlan70\": {\"vlan\": \"70\", \"vni\": \"22000\"}},\n  \"VXLAN_EVPN_NVO\": {\"nvo1\": {\"source_vtep\": \"vtep1\"}}\n}"
+  },
+  {
+    "id": "sonic-fabric-peer-standalone-dynamic-map-name",
+    "feature": "evpn",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vxlan.yang",
+    "assumption": "The YANG mapname key is an independent string and need not encode its VLAN or VNI. the mandatory VLAN leaf and tunnel reference carry those relationships.",
+    "native": "{\n  \"VLAN\": {\"Vlan402\": {\"vlanid\": \"402\"}},\n  \"VXLAN_TUNNEL\": {\"vtepBlue\": {\"src_ip\": \"2001:db8:402::1\", \"dst_ip\": \"2001:db8:402::2\", \"ttl_mode\": \"uniform\"}},\n  \"VXLAN_TUNNEL_MAP\": {\"vtepBlue|tenant-blue\": {\"vlan\": \"Vlan402\", \"vni\": \"40200\"}},\n  \"VXLAN_EVPN_NVO\": {\"tenantNvo\": {\"source_vtep\": \"vtepBlue\"}}\n}"
   }
 ]

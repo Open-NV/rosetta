@@ -426,6 +426,11 @@ nxos,research,nxos-dhcp-snooping-alternate,snooping-vlan,1
 nxos,research,nxos-erspan-source-session,mirror-source-interface,1
 nxos,research,nxos-evpn-anycast-gateway-feature-complete,interface-vrf,1
 nxos,research,nxos-explicit-deny-sequence,route-map-prefix-list,1
+nxos,research,nxos-fabric-mtu-eight-queues,qos-policy-class-map,1
+nxos,research,nxos-fabric-mtu-eight-queues,qos-policy-class-map,2
+nxos,research,nxos-fabric-mtu-eight-queues,qos-policy-class-map,3
+nxos,research,nxos-fabric-system-default,qos-service-policy,1
+nxos,research,nxos-fabric-system-eight-queues,qos-service-policy,1
 nxos,research,nxos-igmp-snooping-vlan,snooping-vlan,1
 nxos,research,nxos-ipv4-rip-redistribute-connected,rip-nxos-feature,1
 nxos,research,nxos-ipv4-rip-redistribute-connected,rip-route-map,1
@@ -803,6 +808,9 @@ sonic,research,sonic-more-dhcp-server-port-ranges,dhcp-binding-port,1
 sonic,research,sonic-more-dhcp-server-port-ranges,dhcp-binding-range,1
 sonic,research,sonic-more-dhcp-server-port-ranges,dhcp-binding-server,1
 sonic,research,sonic-more-dhcp-server-vlan-pool,dhcp-server-vlan,1
+sonic,research,sonic-more-qos-dot1p-port-map,sonic-qos-port,1
+sonic,research,sonic-more-qos-port-classifier-map,sonic-qos-port,1
+sonic,research,sonic-more-qos-port-marking-map,sonic-qos-port,1
 sonic,research,sonic-mux-active-active,sonic-mux-port,1
 sonic,research,sonic-mux-active-standby,sonic-mux-port,1
 sonic,research,sonic-mux-hardware-prober,sonic-mux-port,1
@@ -823,6 +831,8 @@ sonic,research,sonic-pfcwd-mixed,sonic-pfc-watchdog-port,2
 sonic,research,sonic-pfcwd-mixed,sonic-pfc-watchdog-port,3
 sonic,research,sonic-pfcwd-poll-max,sonic-pfc-watchdog-port,1
 sonic,research,sonic-pfcwd-priorities,sonic-pfc-watchdog-port,1
+sonic,research,sonic-pfcwd-priorities,sonic-qos-port,1
+sonic,research,sonic-qos-queue-map,sonic-qos-port,1
 sonic,research,sonic-sflow-port,sflow-session-port,1
 sonic,research,sonic-static-explicit-default,static-route-vrf,1
 sonic,research,sonic-static-vrf-ecmp,static-route-vrf,1
@@ -834,7 +844,10 @@ sonic,research,sonic-storm-unknown,sonic-storm-port,1
 sonic,research,sonic-storm-unknown,sonic-storm-port,2
 sonic,research,sonic-stp-global,sonic-stp-port,1
 sonic,research,sonic-stp-host-guard,sonic-stp-port,1
+sonic,hardware,sonic-hw-pfc-disable-masks,sonic-qos-port,1
+sonic,hardware,sonic-hw-pfc-priorities,sonic-qos-port,1
 sonic,hardware,sonic-hw-pfc-watchdog,sonic-pfc-watchdog-port,1
+sonic,hardware,sonic-hw-tc-queue-high,sonic-qos-port,1
 vyos,typed,macsec-logical-128-0,macsec-source-interface,1
 vyos,typed,macsec-logical-128-64,macsec-source-interface,1
 vyos,typed,macsec-logical-128-4294967295,macsec-source-interface,1

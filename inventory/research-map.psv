@@ -2937,3 +2937,46 @@ vyos-relay-append-hop-255-size-1400|DHCP relay
 vyos-relay-replace-hop-8-size-576|DHCP relay
 vyos-relay-discard-hop-2-size-1200|DHCP relay
 vyos-relay-forward-hop-10-size-576|DHCP relay
+sonic-fabric-tc-pg-global|Lossless Ethernet
+sonic-fabric-tc-pg-ethernet0|Lossless Ethernet
+sonic-fabric-pfc-queue-global|Lossless Ethernet
+sonic-fabric-pfc-queue-ethernet0|Lossless Ethernet
+sonic-fabric-pfc-pg-global|Lossless Ethernet
+sonic-fabric-pfc-pg-ethernet0|Lossless Ethernet
+sonic-fabric-dscp-fc-sparse|Classification
+sonic-fabric-dscp-fc-dense|Classification
+sonic-fabric-mpls-tc-sparse|Classification
+sonic-fabric-mpls-tc-dense|Classification
+sonic-fabric-flow-omitted|Lossless Ethernet
+sonic-fabric-flow-paused|Lossless Ethernet
+sonic-fabric-flow-watchdog|Lossless Ethernet
+sonic-fabric-flow-clear|Lossless Ethernet
+sonic-fabric-flow-two-ports|Lossless Ethernet
+sonic-fabric-flow-override|Lossless Ethernet
+sonic-fabric-physical-queue-global|Classification
+sonic-fabric-physical-queue-ethernet0|Classification
+sonic-fabric-schedule-byte-rate|Shaping and scheduling
+sonic-fabric-schedule-packet-rate|Shaping and scheduling
+sonic-fabric-peer-dual-ipv4-maps|VXLAN
+sonic-fabric-peer-dual-ipv6-maps|VXLAN
+sonic-fabric-peer-dual-family-maps|EVPN
+sonic-fabric-peer-nvo-selects-second|EVPN
+sonic-fabric-peer-vni-low-boundary|VXLAN
+sonic-fabric-peer-vni-high-boundary|VXLAN
+sonic-fabric-peer-l3-vni-association|L3VPN
+sonic-fabric-peer-l3-vni-ipv6-underlay-addresses|L3VPN
+sonic-fabric-peer-numeric-vlan-map-values|VXLAN
+sonic-fabric-peer-standalone-dynamic-map-name|EVPN
+nxos-fabric-group-zero|Lossless Ethernet
+nxos-fabric-receive-only|Lossless Ethernet
+nxos-fabric-independent-cos|Lossless Ethernet
+nxos-fabric-system-attachment|Lossless Ethernet
+nxos-fabric-system-default|Lossless Ethernet
+nxos-fabric-system-eight-queues|Lossless Ethernet
+nxos-fabric-mtu-and-pause|Lossless Ethernet
+nxos-fabric-pause-and-jumbo|Lossless Ethernet
+nxos-fabric-mtu-eight-queues|Lossless Ethernet
+nxos-fabric-two-priorities|Lossless Ethernet
+nxos-fabric-queue-wred-1|Buffers and WRED
+nxos-fabric-queue-wred-2|Buffers and WRED
+nxos-fabric-queue-shaping|Shaping and scheduling

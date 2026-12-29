@@ -28,6 +28,41 @@ UNVERIFIED_TABLES = [
 
 # Dynamic CONFIG_DB child keys and scalar domains for pinned QoS mapping YANG.
 NESTED_MAPS = {
+    "TC_TO_PRIORITY_GROUP_MAP": {
+        "key_min": 0,
+        "key_max": 15,
+        "value_kind": "priority-group",
+        "value_min": 0,
+        "value_max": 7,
+    },
+    "PFC_PRIORITY_TO_PRIORITY_GROUP_MAP": {
+        "key_min": 0,
+        "key_max": 7,
+        "value_kind": "priority-group",
+        "value_min": 0,
+        "value_max": 7,
+    },
+    "MAP_PFC_PRIORITY_TO_QUEUE": {
+        "key_min": 0,
+        "key_max": 7,
+        "value_kind": "pfc-queue",
+        "value_min": 0,
+        "value_max": 7,
+    },
+    "MPLS_TC_TO_TC_MAP": {
+        "key_min": 0,
+        "key_max": 7,
+        "value_kind": "tc",
+        "value_min": 0,
+        "value_max": 15,
+    },
+    "DSCP_TO_FC_MAP": {
+        "key_min": 0,
+        "key_max": 63,
+        "value_kind": "forwarding-class",
+        "value_min": 0,
+        "value_max": 7,
+    },
     "DSCP_TO_TC_MAP": {
         "key_min": 0,
         "key_max": 63,
@@ -90,9 +125,9 @@ def generate() -> dict[str, object]:
         "unverified_tables": UNVERIFIED_TABLES,
         "limitations": {
             "missing_yang_imports": schema.get("pyang_error_counts", {}).get("MODULE_NOT_FOUND", 0),
-            "value_validation": "four-qos-maps-only",
-            "entry_key_validation": "four-qos-maps-only",
-            "field_presence": "schema-path-presence-only-except-four-qos-maps",
+            "value_validation": "nine-qos-maps-only",
+            "entry_key_validation": "nine-qos-maps-only",
+            "field_presence": "schema-path-presence-only-except-nine-qos-maps",
         },
     }
 

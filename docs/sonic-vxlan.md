@@ -25,8 +25,11 @@ range `1..16777215`. The pinned VXLAN
 YANG model's VLAN pattern names the VLAN (`Vlan100`), while upstream
 `Configuration.md` examples show the numeric ID (`100`) in the VXLAN map's
 `vlan` value. The parser accepts both documented forms and preserves the input
-form in the low-level VXLAN module. The shared YANG model carries
-a numeric VLAN ID and renders the map value as `Vlan<number>` to match the pinned schema. `VLAN_INTERFACE` and `VLAN` row keys use `Vlan<number>`.
+form through the shared YANG model. Each map carries an integer VLAN ID.
+The optional `vlan-encoding` leaf is `numeric-string` only for the numeric
+spelling. An absent leaf renders `Vlan<number>`, as do `VLAN_INTERFACE`
+and `VLAN` row keys. The device check flags numeric map values for release
+review because the pinned YANG pattern expects the prefixed form.
 
 `render(config)` returns a native table fragment. `render(config, db)` merges
 the typed rows into an existing database object and keeps unrelated tables,

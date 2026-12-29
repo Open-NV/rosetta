@@ -3243,6 +3243,638 @@
       }
     }
   },
+  "nxos-fabric-group-zero": {
+    "native_sha256": "b2e5ceac52ad7cd60b96a2eb27bca8403429509e0821ac2767d0ae4d955a22aa",
+    "statements": 5,
+    "syntax_sha256": "57e05bc2c23a81ca5561532db7a08a9e76919eed011d3e0de270cfda929a6322",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "nxos",
+          "qos-class-map": [
+            {
+              "map-type": "network-qos",
+              "match-mode": "match-any",
+              "name": "LAB-NQ0",
+              "qos-match": [
+                {
+                  "kind": "qos-group",
+                  "value": "0"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-P0",
+              "policy-type": "network-qos",
+              "qos-policy-class": [
+                {
+                  "class-type": "network-qos",
+                  "name": "LAB-NQ0",
+                  "qos-action": [
+                    {
+                      "kind": "pause-pfc-cos",
+                      "nx-pfc-cos": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "nxos-fabric-independent-cos": {
+    "native_sha256": "fd986229c737a74012ecdc0e31d938a1cc9315e4e368a9a78f2c46c02efe1460",
+    "statements": 5,
+    "syntax_sha256": "30f24a470b88f7b1b6171c30044b15790c986adf7f06b169c98ce032fb0bfe94",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "nxos",
+          "qos-class-map": [
+            {
+              "map-type": "network-qos",
+              "match-mode": "match-any",
+              "name": "LAB-NQ1",
+              "qos-match": [
+                {
+                  "kind": "qos-group",
+                  "value": "1"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-P1",
+              "policy-type": "network-qos",
+              "qos-policy-class": [
+                {
+                  "class-type": "network-qos",
+                  "name": "LAB-NQ1",
+                  "qos-action": [
+                    {
+                      "kind": "pause-pfc-cos",
+                      "nx-pfc-cos": 7,
+                      "receive-only": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "nxos-fabric-mtu-and-pause": {
+    "native_sha256": "53db5e9b20d14e7b4f3b2253a76c4449f16d7ba23ede598bf3f2cb502916242f",
+    "statements": 6,
+    "syntax_sha256": "1f9c3accfb3636f8bb79bf47bd83f35f520713f7fca406bfe6dabd4e4960e6cf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "nxos",
+          "qos-class-map": [
+            {
+              "map-type": "network-qos",
+              "match-mode": "match-any",
+              "name": "LAB-NQ2",
+              "qos-match": [
+                {
+                  "kind": "qos-group",
+                  "value": "2"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-P2",
+              "policy-type": "network-qos",
+              "qos-policy-class": [
+                {
+                  "class-type": "network-qos",
+                  "name": "LAB-NQ2",
+                  "qos-action": [
+                    {
+                      "kind": "network-mtu",
+                      "nx-mtu": 2240
+                    },
+                    {
+                      "kind": "pause-pfc-cos",
+                      "nx-pfc-cos": 2,
+                      "receive-only": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "nxos-fabric-mtu-eight-queues": {
+    "native_sha256": "7870e11095d54f0c81a787d09a0b4124942f7354c2c09a6c0621a3e1c7cc14ea",
+    "statements": 7,
+    "syntax_sha256": "d3c281e74c83f5ebfe9ffc2c67900f899ef0b8ab6f407bfea38bd131346605a2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "nxos",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-COPY",
+              "policy-type": "network-qos",
+              "qos-policy-class": [
+                {
+                  "class-type": "network-qos",
+                  "name": "c-8q-nq7",
+                  "qos-action": [
+                    {
+                      "kind": "network-mtu",
+                      "nx-mtu": 9216
+                    }
+                  ]
+                },
+                {
+                  "class-type": "network-qos",
+                  "name": "c-8q-nq6",
+                  "qos-action": [
+                    {
+                      "kind": "network-mtu",
+                      "nx-mtu": 2240
+                    }
+                  ]
+                },
+                {
+                  "class-type": "network-qos",
+                  "name": "c-8q-nq-default",
+                  "qos-action": [
+                    {
+                      "kind": "network-mtu",
+                      "nx-mtu": 1500
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "nxos-fabric-pause-and-jumbo": {
+    "native_sha256": "56830417e7619516b29d44bb7bd9f971a4c08a57a217bfbc9b62ba217bdad4d5",
+    "statements": 6,
+    "syntax_sha256": "71efbf196d5b1b8e519008002aa185c4f1047f058f6a11f049915a1bd807b8d7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "nxos",
+          "qos-class-map": [
+            {
+              "map-type": "network-qos",
+              "match-mode": "match-any",
+              "name": "LAB-NQ3",
+              "qos-match": [
+                {
+                  "kind": "qos-group",
+                  "value": "3"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-P3",
+              "policy-type": "network-qos",
+              "qos-policy-class": [
+                {
+                  "class-type": "network-qos",
+                  "name": "LAB-NQ3",
+                  "qos-action": [
+                    {
+                      "kind": "pause-pfc-cos",
+                      "nx-pfc-cos": 3
+                    },
+                    {
+                      "kind": "network-mtu",
+                      "nx-mtu": 9216
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "nxos-fabric-queue-shaping": {
+    "native_sha256": "0d2f8090ab18e986a53678174526d6b406baddea915830ad057236294b244464",
+    "statements": 11,
+    "syntax_sha256": "64878e75a1260c6d3cda252c3fae7a468e336d26fe3d39919af3b72b4035e693",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "nxos",
+          "qos-class-map": [
+            {
+              "map-type": "queuing",
+              "match-mode": "match-any",
+              "name": "c-out-8q-q2",
+              "qos-match": [
+                {
+                  "kind": "qos-group",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "map-type": "queuing",
+              "match-mode": "match-any",
+              "name": "c-out-8q-q3",
+              "qos-match": [
+                {
+                  "kind": "qos-group",
+                  "value": "3"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-RATES",
+              "policy-type": "queuing",
+              "qos-policy-class": [
+                {
+                  "class-type": "queuing",
+                  "name": "c-out-8q-q3",
+                  "qos-action": [
+                    {
+                      "kind": "bandwidth-percent",
+                      "value": "20"
+                    },
+                    {
+                      "kind": "shape-range",
+                      "maximum-rate": "500",
+                      "maximum-unit": "mbps",
+                      "rate": "100",
+                      "unit": "mbps"
+                    }
+                  ]
+                },
+                {
+                  "class-type": "queuing",
+                  "name": "c-out-8q-q2",
+                  "qos-action": [
+                    {
+                      "kind": "bandwidth-percent",
+                      "value": "30"
+                    },
+                    {
+                      "kind": "shape-range",
+                      "maximum-rate": "1000",
+                      "maximum-unit": "mbps",
+                      "rate": "200",
+                      "unit": "mbps"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "nxos-fabric-queue-wred-1": {
+    "native_sha256": "c95f7a71805b73659bd1af2ffd62828f22aa388c6f72e87513a6b2533a550a3b",
+    "statements": 5,
+    "syntax_sha256": "d9b67c83666c8bc3b3517e69735660df811f0c6d35465d9875d64ebb40e956cf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "nxos",
+          "qos-class-map": [
+            {
+              "map-type": "queuing",
+              "match-mode": "match-any",
+              "name": "c-out-q1",
+              "qos-match": [
+                {
+                  "kind": "qos-group",
+                  "value": "1"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-W1",
+              "policy-type": "queuing",
+              "qos-policy-class": [
+                {
+                  "class-type": "queuing",
+                  "name": "c-out-q1",
+                  "qos-action": [
+                    {
+                      "kind": "wred",
+                      "nx-maximum": 256,
+                      "nx-minimum": 128,
+                      "nx-unit": "kbytes"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "nxos-fabric-queue-wred-2": {
+    "native_sha256": "4679251c05284be78de45daa720cd6c5faa9c4dbff3238639cc864266f65e3e0",
+    "statements": 5,
+    "syntax_sha256": "18309c9e44d617c68a73f03cd01d5d3ec945709c796e0d99b151b2cbc1594e18",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "nxos",
+          "qos-class-map": [
+            {
+              "map-type": "queuing",
+              "match-mode": "match-any",
+              "name": "c-out-q2",
+              "qos-match": [
+                {
+                  "kind": "qos-group",
+                  "value": "2"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-W2",
+              "policy-type": "queuing",
+              "qos-policy-class": [
+                {
+                  "class-type": "queuing",
+                  "name": "c-out-q2",
+                  "qos-action": [
+                    {
+                      "kind": "wred",
+                      "nx-drop-probability": 90,
+                      "nx-maximum": 512,
+                      "nx-minimum": 256,
+                      "nx-unit": "kbytes"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "nxos-fabric-receive-only": {
+    "native_sha256": "5adab647201d8dae2f8dc9c2ee52a56e1ed037031939c7d03956ea279a91e984",
+    "statements": 5,
+    "syntax_sha256": "bd5c066bc56114f1345272c775dfa9d222a2c975931a905e4cfaf9278aab1df9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "nxos",
+          "qos-class-map": [
+            {
+              "map-type": "network-qos",
+              "match-mode": "match-any",
+              "name": "LAB-NQ3",
+              "qos-match": [
+                {
+                  "kind": "qos-group",
+                  "value": "3"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-P3",
+              "policy-type": "network-qos",
+              "qos-policy-class": [
+                {
+                  "class-type": "network-qos",
+                  "name": "LAB-NQ3",
+                  "qos-action": [
+                    {
+                      "kind": "pause-pfc-cos",
+                      "nx-pfc-cos": 3,
+                      "receive-only": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "nxos-fabric-system-attachment": {
+    "native_sha256": "1b60b8e9a93ebae1df99ec1e06a436fc906519b4f8dacfd38ede030b61e534dc",
+    "statements": 7,
+    "syntax_sha256": "eaa0107f6536bb97609a4357d31f0d1e64020376f5dad34232712d70de1aed29",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "nxos",
+          "qos-class-map": [
+            {
+              "map-type": "network-qos",
+              "match-mode": "match-any",
+              "name": "LAB-NQ2",
+              "qos-match": [
+                {
+                  "kind": "qos-group",
+                  "value": "2"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-P2",
+              "policy-type": "network-qos",
+              "qos-policy-class": [
+                {
+                  "class-type": "network-qos",
+                  "name": "LAB-NQ2",
+                  "qos-action": [
+                    {
+                      "kind": "pause-pfc-cos",
+                      "nx-pfc-cos": 2
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": [
+            {
+              "direction": "system",
+              "policy-name": "LAB-P2",
+              "policy-type": "network-qos",
+              "target": "system-qos",
+              "target-kind": "system-qos"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-fabric-system-default": {
+    "native_sha256": "87d6bcdd35625f9c0a9dd16dbf85593b2a41748b6e7093817b53ae5275b420dc",
+    "statements": 2,
+    "syntax_sha256": "73374e13ef1498c471893b99f1dba68818102a5ebf1bbc7905fb50be61da5f61",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "nxos",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [],
+          "qos-service-policy-binding": [
+            {
+              "direction": "system",
+              "policy-name": "default-nq-policy",
+              "policy-type": "network-qos",
+              "target": "system-qos",
+              "target-kind": "system-qos"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-fabric-system-eight-queues": {
+    "native_sha256": "9112a469f4d81125e567b81a027fe73495575aade29ce25aece47a6db56afdcd",
+    "statements": 2,
+    "syntax_sha256": "cfda7f4b15f395903385fe2efa1b562ad001809a707b00942a9ea86fc758db11",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "nxos",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [],
+          "qos-service-policy-binding": [
+            {
+              "direction": "system",
+              "policy-name": "default-8q-nq-policy",
+              "policy-type": "network-qos",
+              "target": "system-qos",
+              "target-kind": "system-qos"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-fabric-two-priorities": {
+    "native_sha256": "dba08494dd1166e0a9cf85173aee75975abe2207c7c56bca6dfbddcb0504f206",
+    "statements": 9,
+    "syntax_sha256": "2b84bb19a55363fcae91790266494f0ecfc3ddc5735cc850fa7412384a79bee3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "nxos",
+          "qos-class-map": [
+            {
+              "map-type": "network-qos",
+              "match-mode": "match-any",
+              "name": "LAB-ONE",
+              "qos-match": [
+                {
+                  "kind": "qos-group",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "map-type": "network-qos",
+              "match-mode": "match-any",
+              "name": "LAB-TWO",
+              "qos-match": [
+                {
+                  "kind": "qos-group",
+                  "value": "2"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-DUAL",
+              "policy-type": "network-qos",
+              "qos-policy-class": [
+                {
+                  "class-type": "network-qos",
+                  "name": "LAB-TWO",
+                  "qos-action": [
+                    {
+                      "kind": "pause-pfc-cos",
+                      "nx-pfc-cos": 2,
+                      "receive-only": true
+                    }
+                  ]
+                },
+                {
+                  "class-type": "network-qos",
+                  "name": "LAB-ONE",
+                  "qos-action": [
+                    {
+                      "kind": "pause-pfc-cos",
+                      "nx-pfc-cos": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
   "nxos-fixed-access": {
     "native_sha256": "3d7b9afc2119c10f354f0c06b4ff52d58a1c5d17f1cb37af067672a981119a44",
     "statements": 3,
@@ -7089,10 +7721,49 @@
     }
   },
   "nxos-qos-lossless": {
-    "native_sha256": "30d690e7437aadcced376749a9a900a5c47f04e734ff2dcee5fe780f4c4305fc",
-    "statements": 6,
-    "syntax_sha256": "d4077abee26fc46663bf9d4099769651bdc9eadf0ee4710bcad7962d176e1b7b",
-    "typed": null
+    "native_sha256": "0af0985e909604251d1ce4667372fa64aa8c49aa9ec902b2b065db5c52aa729b",
+    "statements": 5,
+    "syntax_sha256": "5f3ce882ed202d0e95d9c50639376f4c35b1273d7729254a7e5d6a24f2d579b6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "nxos",
+          "qos-class-map": [
+            {
+              "map-type": "network-qos",
+              "match-mode": "match-any",
+              "name": "LAB-LOSSLESS",
+              "qos-match": [
+                {
+                  "kind": "qos-group",
+                  "value": "2"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-NQ",
+              "policy-type": "network-qos",
+              "qos-policy-class": [
+                {
+                  "class-type": "network-qos",
+                  "name": "LAB-LOSSLESS",
+                  "qos-action": [
+                    {
+                      "kind": "pause-pfc-cos",
+                      "nx-pfc-cos": 2
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
   },
   "nxos-qos-marking": {
     "native_sha256": "b78c45c3438f9c4d9c2a597ea71982dc0c4740b36c916ca7cb9724cf1db22b69",

@@ -10,9 +10,25 @@ KINDS = {
     "DOT1P_TO_TC_MAP": "dot1p-to-tc",
     "TC_TO_QUEUE_MAP": "tc-to-queue",
     "TC_TO_DSCP_MAP": "tc-to-dscp",
+    "TC_TO_PRIORITY_GROUP_MAP": "tc-to-pg",
+    "PFC_PRIORITY_TO_PRIORITY_GROUP_MAP": "pfc-to-pg",
+    "MAP_PFC_PRIORITY_TO_QUEUE": "pfc-to-queue",
+    "MPLS_TC_TO_TC_MAP": "mpls-tc-to-tc",
+    "DSCP_TO_FC_MAP": "dscp-to-fc",
 }
 TABLES = {kind: name for name, kind in KINDS.items()}
-BINDINGS = {name.lower(): kind for name, kind in KINDS.items()}
+# PORT_QOS_MAP uses abbreviated keys, and the pinned binding model has no
+# per-port fields for MPLS_TC_TO_TC_MAP or DSCP_TO_FC_MAP.
+BINDINGS = {
+    "dscp_to_tc_map": "dscp-to-tc",
+    "dot1p_to_tc_map": "dot1p-to-tc",
+    "tc_to_queue_map": "tc-to-queue",
+    "tc_to_dscp_map": "tc-to-dscp",
+    "tc_to_pg_map": "tc-to-pg",
+    "pfc_to_pg_map": "pfc-to-pg",
+    "pfc_to_queue_map": "pfc-to-queue",
+    "scheduler": "scheduler",
+}
 MASKS = {"pfc_enable": "pfc-priority", "pfcwd_sw_enable": "watchdog-priority"}
 
 

@@ -23,7 +23,7 @@ The path snapshot contains 1,841 leaves from 144 source modules and records
 five unresolved YANG imports. Common ACL CONFIG_DB tables remain unverified
 because the available extraction does not include their schema.
 
-Four QoS mapping tables have additional shape checks based on the pinned YANG:
+Nine QoS mapping tables have additional shape checks based on the pinned YANG. See the [fabric trials](sonic-fabric-variants.md) for per-table sources and readbacks.
 
 | Table | Child key domain | Child value |
 | --- | --- | --- |
@@ -31,6 +31,11 @@ Four QoS mapping tables have additional shape checks based on the pinned YANG:
 | `DOT1P_TO_TC_MAP` | dot1p 0–7 | traffic class 0–15 |
 | `TC_TO_DSCP_MAP` | traffic class 0–15 | DSCP 0–63 |
 | `TC_TO_QUEUE_MAP` | traffic class 0–15 | queue index 0–9 |
+| `TC_TO_PRIORITY_GROUP_MAP` | traffic class 0–15 | priority group 0–7 |
+| `PFC_PRIORITY_TO_PRIORITY_GROUP_MAP` | priority 0–7 | priority group 0–7 |
+| `MAP_PFC_PRIORITY_TO_QUEUE` | priority 0–7 | queue index 0–7 |
+| `DSCP_TO_FC_MAP` | DSCP 0–63 | forwarding class 0–7 |
+| `MPLS_TC_TO_TC_MAP` | MPLS TC 0–7 | traffic class 0–15 |
 
 The dynamic child values must use CONFIG_DB's serialized string form. Nested
 objects, arrays, and non-string scalars are rejected. Numeric keys outside the
@@ -59,8 +64,8 @@ generated index is `opennv_rosetta/yang/sonic-paths.json`.
 
 ## Strict QoS translation
 
-The OpenNV `sonic-qos` container carries the four maps above and their
-`PORT_QOS_MAP` bindings. Supply the referenced map in the same model.
+The OpenNV `sonic-qos` container carries the nine maps above. Seven have
+`PORT_QOS_MAP` bindings in the pinned schema. DSCP-to-FC and MPLS-TC-to-TC are standalone. Supply the referenced map in the same model.
 Map edits match the kind, name and numeric input. This keeps equal names in
 different tables independent. The parser accepts `global` and numbered
 `Ethernet` targets. A port's existence and physical capabilities still need

@@ -105,7 +105,8 @@ def _class_header(platform: str, line: str):
         return None
     if platform == "nxos":
         match = re.fullmatch(
-            r"class-map type (qos|control-plane) (match-any|match-all) (\S+)", line
+            r"class-map type (qos|control-plane|queuing|network-qos) (match-any|match-all) (\S+)",
+            line,
         )
         if match:
             return match[1], match[2], _name(match[3])
@@ -125,7 +126,7 @@ def _policy_header(platform: str, line: str):
             return "quality-of-service", _name(match[1])
         return None
     if platform == "nxos":
-        match = re.fullmatch(r"policy-map type (qos|queuing) (\S+)", line)
+        match = re.fullmatch(r"policy-map type (qos|queuing|network-qos) (\S+)", line)
         if match:
             return match[1], _name(match[2])
         return None
@@ -347,6 +348,7 @@ class Projection:
         self._xr_policy_open = False
         self._xr_policy_class_open = False
         self._control_plane_header = False
+        self._system_qos_header = False
 
     def _class_map(self, name: str) -> dict:
         return self.class_maps.setdefault(name, {"name": name, "match": []})
@@ -402,6 +404,18 @@ class Projection:
                     action["nx-drop-probability"] = _uint(
                         probability, 1, 100, label="NX-OS drop probability"
                     )
+        if policy["policy-type"] == "network-qos":
+            if m := re.fullmatch(r"pause pfc-cos ([0-7])( receive)?", line):
+                action = {"kind": "pause-pfc-cos", "nx-pfc-cos": int(m[1])}
+                if m[2]:
+                    action["receive-only"] = True
+            elif m := re.fullmatch(r"mtu ([0-9]+)", line):
+                action = {
+                    "kind": "network-mtu",
+                    "nx-mtu": _uint(m[1], 1500, 9216, label="network QoS MTU"),
+                }
+            else:
+                raise ConfigError("Unsupported NX-OS network QoS action")
         if action is None:
             action = _action(self.platform, line)
         if action is None:
@@ -455,6 +469,11 @@ class Projection:
                     self._xr_policy_class_open = False
                     return True
                 return False
+            if self.platform == "nxos" and line == "system qos":
+                if self._system_qos_header:
+                    raise ConfigError("Duplicate NX-OS system QoS scope")
+                self._system_qos_header = True
+                return True
             if header := _class_header(self.platform, line):
                 map_type, mode, name = header
                 row = self._class_map(name)
@@ -465,7 +484,10 @@ class Projection:
                 if self.platform == "iosxr":
                     self._xr_class_map_open = True
                 return True
-            if line.startswith("class-map type qos ") or line.startswith("class-map match-"):
+            if line.startswith(("class-map type qos ", "class-map match-")) or (
+                self.platform == "nxos"
+                and line.startswith(("class-map type queuing ", "class-map type network-qos "))
+            ):
                 raise ConfigError("Unsupported QoS class-map form")
             if header := _policy_header(self.platform, line):
                 policy_type, name = header
@@ -521,7 +543,7 @@ class Projection:
             if header is None:
                 return False
             if self.platform == "nxos":
-                match = re.fullmatch(r"class type (qos|queuing) (\S+)", line)
+                match = re.fullmatch(r"class type (qos|queuing|network-qos) (\S+)", line)
                 if not match or match[1] != header[0]:
                     raise ConfigError("QoS policy class type does not match policy map")
                 class_type, class_name = match[1], _name(match[2])
@@ -550,6 +572,13 @@ class Projection:
                 return False
             return False
 
+        if self.platform == "nxos" and line.startswith(("pause", "pfc-cos", "mtu ")):
+            if parents[0].startswith("policy-map ") and (
+                len(parents) != 2
+                or not parents[0].startswith("policy-map type network-qos ")
+                or not parents[1].startswith("class type network-qos ")
+            ):
+                raise ConfigError("Expected a direct NX-OS network QoS class action")
         if self.platform == "nxos" and line.startswith("random-detect "):
             if (
                 len(parents) != 2
@@ -568,7 +597,9 @@ class Projection:
                 return False
             class_parent = parents[-1]
             if self.platform == "nxos":
-                class_match = re.fullmatch(r"class type (qos|queuing) (\S+)", class_parent)
+                class_match = re.fullmatch(
+                    r"class type (qos|queuing|network-qos) (\S+)", class_parent
+                )
                 if not class_match or class_match[1] != header[0]:
                     raise ConfigError("QoS policy class type does not match policy map")
                 class_name = _name(class_match[2])
@@ -632,6 +663,21 @@ class Projection:
                 "direction": match[1],
                 "policy-name": _name(match[2]),
                 "policy-type": "class-based",
+            }
+            return True
+        if self.platform == "nxos" and parents[0] == "system qos":
+            match = re.fullmatch(r"service-policy type network-qos (\S+)", line)
+            if len(parents) != 1 or not match or not self._system_qos_header:
+                raise ConfigError("Unsupported NX-OS system QoS attachment")
+            key = ("system-qos", "system-qos", "system")
+            if key in self.bindings:
+                raise ConfigError("Conflicting NX-OS system QoS policies")
+            self.bindings[key] = {
+                "target-kind": "system-qos",
+                "target": "system-qos",
+                "direction": "system",
+                "policy-type": "network-qos",
+                "policy-name": _name(match[1]),
             }
             return True
         if line.startswith("service-policy "):
@@ -699,6 +745,10 @@ class Projection:
         return False
 
     def data(self) -> dict | None:
+        if self._system_qos_header and not any(
+            item["target-kind"] == "system-qos" for item in self.bindings.values()
+        ):
+            raise ConfigError("Empty NX-OS system QoS scope")
         if self._control_plane_header and not any(
             item["target-kind"] == "control-plane" for item in self.bindings.values()
         ):
@@ -774,10 +824,13 @@ def validate(data: dict) -> None:
         expected_type = (
             "standard" if platform in {"ios", "iosxe", "iosxe_sdwan", "iosxr"} else "qos"
         )
-        if row["map-type"] not in {
+        allowed_map_types = {
             expected_type,
             "control-plane" if platform == "nxos" else expected_type,
-        }:
+        }
+        if platform == "nxos":
+            allowed_map_types.update({"queuing", "network-qos"})
+        if row["map-type"] not in allowed_map_types:
             raise ConfigError("QoS class-map type is not supported by this profile")
         seen = set()
         for item in row["qos-match"]:
@@ -790,6 +843,12 @@ def validate(data: dict) -> None:
             kind, value = item["kind"], item["value"]
             if not isinstance(kind, str) or not isinstance(value, str):
                 raise ConfigError("Invalid QoS class match")
+            if row["map-type"] in {"queuing", "network-qos"} and (
+                row["match-mode"] != "match-any"
+                or kind != "qos-group"
+                or set(item) != {"kind", "value"}
+            ):
+                raise ConfigError("Expected NX-OS match-any QoS-group classification")
             if kind == "dscp":
                 if not isinstance(value, str) or (
                     value not in DSCP_NAMES
@@ -799,7 +858,14 @@ def validate(data: dict) -> None:
             elif kind == "cos":
                 _uint(value, 0, 7, label="CoS match")
             elif kind == "qos-group" and platform == "nxos":
-                _uint(value, 0, 7, label="QoS-group match")
+                if row["map-type"] not in {"queuing", "network-qos"}:
+                    raise ConfigError("NX-OS qos-group matches require queuing or network QoS")
+                # User-defined network classifiers are documented for groups
+                # 0..3. The eight-queue system can also expose groups 4..7.
+                high = 7
+                if row["map-type"] == "network-qos" and not re.fullmatch(r"c-8q-nq[4-7]", name):
+                    high = 3
+                _uint(value, 0, high, label="QoS-group match")
             elif kind == "access-group":
                 _name(value)
                 if "named" in item and type(item["named"]) is not bool:
@@ -828,7 +894,7 @@ def validate(data: dict) -> None:
             if platform == "eos"
             else None
         )
-        allowed_types = {expected_type} if expected_type else {"qos", "queuing"}
+        allowed_types = {expected_type} if expected_type else {"qos", "queuing", "network-qos"}
         if (
             name in policies
             or not isinstance(row["policy-type"], str)
@@ -868,6 +934,10 @@ def validate(data: dict) -> None:
             actions = item["qos-action"]
             for action in item["qos-action"]:
                 _validate_action(platform, action)
+                if (row["policy-type"] == "network-qos") != (
+                    action["kind"] in {"pause-pfc-cos", "network-mtu"}
+                ):
+                    raise ConfigError("Wrong action for NX-OS network QoS policy type")
                 if action["kind"] == "wred" and (
                     platform != "nxos"
                     or row["policy-type"] != "queuing"
@@ -900,11 +970,19 @@ def validate(data: dict) -> None:
             "interface",
             "control-plane",
             "interface-control-plane",
-        } or row["direction"] not in {
-            "input",
-            "output",
-        }:
+            "system-qos",
+        } or row["direction"] not in {"input", "output", "system"}:
             raise ConfigError("Invalid QoS binding scope")
+        if row["target-kind"] == "system-qos":
+            if (
+                platform != "nxos"
+                or row["direction"] != "system"
+                or row["target"] != "system-qos"
+                or row["policy-type"] != "network-qos"
+            ):
+                raise ConfigError("Invalid NX-OS system QoS attachment")
+        elif row["direction"] == "system" or row["policy-type"] == "network-qos":
+            raise ConfigError("Network QoS requires the NX-OS system QoS scope")
         if row["target-kind"] == "control-plane" and (
             platform not in {"ios", "iosxe", "iosxe_sdwan"}
             or row["target"] != "control-plane"
@@ -936,7 +1014,7 @@ def validate(data: dict) -> None:
             "iosxe_sdwan": {"class-based"},
             "iosxr": {"class-based"},
             "eos": {"quality-of-service"},
-            "nxos": {"qos", "queuing"},
+            "nxos": {"qos", "queuing", "network-qos"},
         }
         if row["policy-type"] not in expected_types[platform]:
             raise ConfigError("QoS binding type is not supported")
@@ -971,6 +1049,20 @@ def _validate_action(platform: str, action: dict) -> None:
     kind = action["kind"]
     if not isinstance(kind, str):
         raise ConfigError("Invalid QoS action")
+    if kind == "pause-pfc-cos":
+        if (
+            platform != "nxos"
+            or set(action) - {"receive-only"} != {"kind", "nx-pfc-cos"}
+            or action.get("receive-only", True) is not True
+        ):
+            raise ConfigError("Invalid NX-OS PFC pause action")
+        _leaf_uint(action["nx-pfc-cos"], 0, 7, label="PFC CoS")
+        return
+    if kind == "network-mtu":
+        if platform != "nxos" or set(action) != {"kind", "nx-mtu"}:
+            raise ConfigError("Invalid NX-OS network QoS MTU")
+        _leaf_uint(action["nx-mtu"], 1500, 9216, label="network QoS MTU")
+        return
     schemas = {
         "wred": {"kind", "nx-minimum", "nx-maximum", "nx-unit", "nx-drop-probability"},
         "set-dscp": {"kind", "value"},
@@ -1266,6 +1358,11 @@ def render(platform: str, data: dict, *, include_ports=True) -> str:
         if platform == "iosxr":
             lines.append("end-policy-map")
     for binding in data["qos-service-policy-binding"]:
+        if binding["target-kind"] == "system-qos":
+            lines.extend(
+                ["system qos", f"  service-policy type network-qos {binding['policy-name']}"]
+            )
+            continue
         if not include_ports and binding["target-kind"] != "control-plane":
             continue
         if binding["target-kind"] == "interface-control-plane":
@@ -1294,6 +1391,11 @@ def render(platform: str, data: dict, *, include_ports=True) -> str:
 
 def _render_action(platform: str, action: dict) -> list[str]:
     kind = action["kind"]
+    if kind == "pause-pfc-cos":
+        suffix = " receive" if action.get("receive-only") else ""
+        return [f"    pause pfc-cos {action['nx-pfc-cos']}{suffix}"]
+    if kind == "network-mtu":
+        return [f"    mtu {action['nx-mtu']}"]
     if kind == "wred":
         return [
             "    random-detect minimum-threshold "

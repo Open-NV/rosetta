@@ -1,0 +1,162 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-fabric-30",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 30,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-fabric-tc-pg-global",
+      "status": "passed",
+      "input_sha256": "faacab9a46ecdb99e8de33c10dc18802e0e3c8c35420c9a0fe895c4d184ad611"
+    },
+    {
+      "case_id": "sonic-fabric-tc-pg-ethernet0",
+      "status": "passed",
+      "input_sha256": "9552b0b43bb3c4f57fa5b6b0cbd88b919cbc673a387bf3de1e23da66b789a4e8"
+    },
+    {
+      "case_id": "sonic-fabric-pfc-queue-global",
+      "status": "passed",
+      "input_sha256": "d0ad914ac91281c64e86da8c765c0793e196dc959376fcbee8bd3aa0abdc0a0d"
+    },
+    {
+      "case_id": "sonic-fabric-pfc-queue-ethernet0",
+      "status": "passed",
+      "input_sha256": "f83a50924e0da450e02720437bd25a499e09c10747d2b7faf8433cdb3515a60b"
+    },
+    {
+      "case_id": "sonic-fabric-pfc-pg-global",
+      "status": "passed",
+      "input_sha256": "95b43c04bf30cf8a4fe58449fdd54bdcdd86d83aa8ad160a142b561fb740dc18"
+    },
+    {
+      "case_id": "sonic-fabric-pfc-pg-ethernet0",
+      "status": "passed",
+      "input_sha256": "16bf68110410db11292aa518d2721473f7052178d961eb02cfa1e6593c69b4da"
+    },
+    {
+      "case_id": "sonic-fabric-dscp-fc-sparse",
+      "status": "passed",
+      "input_sha256": "fd25d7abdb75a53f7a5eb5e7cf3eb67394623d4249638fd74540952453b618fe"
+    },
+    {
+      "case_id": "sonic-fabric-dscp-fc-dense",
+      "status": "passed",
+      "input_sha256": "679b42ad65e70acb2e37dac74a49b0614cca1d02463529d269c91b46ae8b7f53"
+    },
+    {
+      "case_id": "sonic-fabric-mpls-tc-sparse",
+      "status": "passed",
+      "input_sha256": "f4727950897f65718f33f8e8bb0a16cf4725f13799527bb9d5a1fe31b66f9ccd"
+    },
+    {
+      "case_id": "sonic-fabric-mpls-tc-dense",
+      "status": "passed",
+      "input_sha256": "6e49d9ba61e69530d254be2844dd349989f0f5119c847e3149f6090d5e827a9a"
+    },
+    {
+      "case_id": "sonic-fabric-flow-omitted",
+      "status": "passed",
+      "input_sha256": "da36c560604c356c2d11496bdb2f1665f435c114ccd024edbd4d4b84e73f906c"
+    },
+    {
+      "case_id": "sonic-fabric-flow-paused",
+      "status": "passed",
+      "input_sha256": "fccb0b37e6834c3b87517409235ed6196828e50b0bac4796089bbc26b8692ed5"
+    },
+    {
+      "case_id": "sonic-fabric-flow-watchdog",
+      "status": "passed",
+      "input_sha256": "2567c5dff01b523c3c7f278b9611effcf9c238f949f8a9d5593cea67123ad069"
+    },
+    {
+      "case_id": "sonic-fabric-flow-clear",
+      "status": "passed",
+      "input_sha256": "490a5394747a37ce390267a1e667e253720c6b1320566c1c0ab98c755cc3476b"
+    },
+    {
+      "case_id": "sonic-fabric-flow-two-ports",
+      "status": "passed",
+      "input_sha256": "ce3437f1177f61c02f314012859e6dcbe1bf48a8e556107d831b844cddbdcaed"
+    },
+    {
+      "case_id": "sonic-fabric-flow-override",
+      "status": "passed",
+      "input_sha256": "64ffdcd438aea8a15652ad20ee22cafd92e25ca0d7f4537ed07452cbf65786d2"
+    },
+    {
+      "case_id": "sonic-fabric-physical-queue-global",
+      "status": "passed",
+      "input_sha256": "eea2ef8b960986a69cdb696063817008774c22f1f81c90a5cbbbfe8ea5d3876f"
+    },
+    {
+      "case_id": "sonic-fabric-physical-queue-ethernet0",
+      "status": "passed",
+      "input_sha256": "18e8c9918259fe7f3f1366e4f55c2cb71bf3ac9436d44251d1d5b96688398558"
+    },
+    {
+      "case_id": "sonic-fabric-schedule-byte-rate",
+      "status": "passed",
+      "input_sha256": "ceccbffda57d71e257345c37902055e4a8020b2db04f4b1e40b7fa9a3cfbe863"
+    },
+    {
+      "case_id": "sonic-fabric-schedule-packet-rate",
+      "status": "passed",
+      "input_sha256": "d4cf038e6a6eb3b33efca07fdce7b91a6b73c1a47a1077b0806a371c21e704bb"
+    },
+    {
+      "case_id": "sonic-fabric-peer-dual-ipv4-maps",
+      "status": "passed",
+      "input_sha256": "c0fcdc9b45662d47b1a0606d01249f245da6f89cb14dae51461f32434cee3114"
+    },
+    {
+      "case_id": "sonic-fabric-peer-dual-ipv6-maps",
+      "status": "passed",
+      "input_sha256": "f1b690f9da6818f860ff524edd920fe2be407dc62392551a756f136f00cd566f"
+    },
+    {
+      "case_id": "sonic-fabric-peer-dual-family-maps",
+      "status": "passed",
+      "input_sha256": "8cdb902c58e0fd6c135f84576a113f60514de2c1988f0479d313a7d41fa7e448"
+    },
+    {
+      "case_id": "sonic-fabric-peer-nvo-selects-second",
+      "status": "passed",
+      "input_sha256": "ef09ad2616b58b967fbb4be3861760af37a7ede4f614282aabba7e4c498fa5f3"
+    },
+    {
+      "case_id": "sonic-fabric-peer-vni-low-boundary",
+      "status": "passed",
+      "input_sha256": "73096d2702f6141aa914c63871e71a8c16d0c7f8a0502ad91c1fba6f0dc52d9b"
+    },
+    {
+      "case_id": "sonic-fabric-peer-vni-high-boundary",
+      "status": "passed",
+      "input_sha256": "f7e3a409e40e44e094168c55f7f46c9af14f3b6aedff53cab337166dae9db38e"
+    },
+    {
+      "case_id": "sonic-fabric-peer-l3-vni-association",
+      "status": "passed",
+      "input_sha256": "f356c2641003bead49792ee85a12147c8218924d634b0ac0b91804cf7095e42d"
+    },
+    {
+      "case_id": "sonic-fabric-peer-l3-vni-ipv6-underlay-addresses",
+      "status": "passed",
+      "input_sha256": "46bd130bffb0ac98387f09bcf70604a1729a5c391f8a28adf41f2ec577e5ba3a"
+    },
+    {
+      "case_id": "sonic-fabric-peer-numeric-vlan-map-values",
+      "status": "passed",
+      "input_sha256": "78777927301f4ebd8290a5ae97120aa1d3acf499700b6929831f80af5b9780bf"
+    },
+    {
+      "case_id": "sonic-fabric-peer-standalone-dynamic-map-name",
+      "status": "passed",
+      "input_sha256": "78342d6871e9044084801c17212901e24752c9b3c374f720e6ee7f0fdcd53bd8"
+    }
+  ]
+}

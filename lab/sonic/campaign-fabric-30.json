@@ -1,0 +1,51 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign/v1",
+  "campaign_id": "sonic-fabric-30",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "source_fixture_ids": [
+    "sonic-fabric-tc-pg-global",
+    "sonic-fabric-tc-pg-ethernet0",
+    "sonic-fabric-pfc-queue-global",
+    "sonic-fabric-pfc-queue-ethernet0",
+    "sonic-fabric-pfc-pg-global",
+    "sonic-fabric-pfc-pg-ethernet0",
+    "sonic-fabric-dscp-fc-sparse",
+    "sonic-fabric-dscp-fc-dense",
+    "sonic-fabric-mpls-tc-sparse",
+    "sonic-fabric-mpls-tc-dense",
+    "sonic-fabric-flow-omitted",
+    "sonic-fabric-flow-paused",
+    "sonic-fabric-flow-watchdog",
+    "sonic-fabric-flow-clear",
+    "sonic-fabric-flow-two-ports",
+    "sonic-fabric-flow-override",
+    "sonic-fabric-physical-queue-global",
+    "sonic-fabric-physical-queue-ethernet0",
+    "sonic-fabric-schedule-byte-rate",
+    "sonic-fabric-schedule-packet-rate",
+    "sonic-fabric-peer-dual-ipv4-maps",
+    "sonic-fabric-peer-dual-ipv6-maps",
+    "sonic-fabric-peer-dual-family-maps",
+    "sonic-fabric-peer-nvo-selects-second",
+    "sonic-fabric-peer-vni-low-boundary",
+    "sonic-fabric-peer-vni-high-boundary",
+    "sonic-fabric-peer-l3-vni-association",
+    "sonic-fabric-peer-l3-vni-ipv6-underlay-addresses",
+    "sonic-fabric-peer-numeric-vlan-map-values",
+    "sonic-fabric-peer-standalone-dynamic-map-name"
+  ],
+  "excluded": [
+    "MACsec fixtures"
+  ],
+  "limits": {
+    "container_name": "opennv-rosetta-lab",
+    "network": "none",
+    "cpus": 1,
+    "memory_bytes": 3221225472,
+    "host_mounts": false,
+    "privileged": false
+  }
+}

@@ -87,6 +87,7 @@ def to_candidate(config: SonicVxlanConfig) -> dict[str, Any]:
                 "tunnel": item.tunnel,
                 "map-name": item.map_name,
                 "vlan": _vlan_id(item.vlan),
+                **({"vlan-encoding": "numeric-string"} if item.vlan.isdecimal() else {}),
                 "vni": item.vni,
             }
             for item in config.vlan_vni
@@ -142,9 +143,16 @@ def from_candidate(
             and {"name", "source-ip"} <= set(row)
         )
         vlan_vni = tuple(
-            VlanVniMap(row["tunnel"], row["map-name"], f"Vlan{row['vlan']}", row["vni"])
+            VlanVniMap(
+                row["tunnel"],
+                row["map-name"],
+                str(row["vlan"]) if "vlan-encoding" in row else f"Vlan{row['vlan']}",
+                row["vni"],
+            )
             for row in value.get("vlan-vni", [])
-            if set(row) == {"tunnel", "map-name", "vlan", "vni"}
+            if set(row) - {"vlan-encoding"} == {"tunnel", "map-name", "vlan", "vni"}
+            and type(row["vlan"]) is int
+            and row.get("vlan-encoding", "numeric-string") == "numeric-string"
         )
         nvos = tuple(
             EvpnNvo(row["name"], row["source-vtep"])

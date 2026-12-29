@@ -218,7 +218,9 @@ ROUTING = json.loads((ROOT / "lab/sonic/campaign-routing-18.json").read_text())
 POLICY_CONTROLS = json.loads((ROOT / "lab/sonic/campaign-policy-controls-18.json").read_text())
 PFCWD = json.loads((ROOT / "lab/sonic/campaign-pfcwd-9.json").read_text())
 ETHERNET = json.loads((ROOT / "lab/sonic/campaign-ethernet-22.json").read_text())
+FABRIC_VARIANTS = json.loads((ROOT / "lab/sonic/campaign-fabric-30.json").read_text())
 CAMPAIGNS = [
+    (FABRIC_VARIANTS, 30, 0),
     (ETHERNET, 22, 0),
     (PFCWD, 9, 0),
     (ROUTING, 18, 0),
@@ -334,7 +336,16 @@ def test_sonic_campaign_pins_exact_observed_values(plan, key):
     "plan,key",
     [
         pytest.param(plan, key, id=key)
-        for plan in (GATEWAY, RESOURCES, RESTART_EVENTS, PASSWH, MUX, PFCWD, ETHERNET)
+        for plan in (
+            GATEWAY,
+            RESOURCES,
+            RESTART_EVENTS,
+            PASSWH,
+            MUX,
+            PFCWD,
+            ETHERNET,
+            FABRIC_VARIANTS,
+        )
         for key in plan["source_fixture_ids"]
     ],
 )
@@ -361,8 +372,8 @@ def test_all_database_campaigns_are_accounted_for_without_double_counting():
         for manifest in CAPTURES.rglob("manifest.json")
         for case in json.loads(manifest.read_text())["cases"]
     ]
-    assert len(results) == len({row["case_id"] for row in results}) == 388
-    assert sum(row["status"] == "passed" for row in results) == 384
+    assert len(results) == len({row["case_id"] for row in results}) == 418
+    assert sum(row["status"] == "passed" for row in results) == 414
     assert {row["case_id"] for row in results if row["status"] == "failed"} == set(OBSERVED_TYPES)
 
 
