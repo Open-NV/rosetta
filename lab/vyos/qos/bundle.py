@@ -18,12 +18,20 @@ MEMBERS = (
 
 
 def archive(*, trial=3) -> bytes:
-    if trial not in (1, 2, 3):
+    if trial not in (1, 2, 3, 4):
         raise ValueError("Unknown trial")
     stream = io.BytesIO()
     with zipfile.ZipFile(stream, "w", compression=zipfile.ZIP_STORED) as bundle:
         entries = MEMBERS
-        if trial == 3:
+        if trial == 4:
+            entries = (
+                ("__main__.py", ROOT / "ethernet.py"),
+                ("isolated.py", ROOT / "isolated.py"),
+                ("worker.py", ROOT / "probe.py"),
+                MEMBERS[1],
+                ("candidate.set", ROOT / "ethernet.set"),
+            )
+        elif trial == 3:
             entries = (
                 ("__main__.py", ROOT / "isolated.py"),
                 ("worker.py", ROOT / "probe.py"),
@@ -49,7 +57,7 @@ def archive(*, trial=3) -> bytes:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) != 2 and sys.argv[2:] != ["qos-ethernet"]:
         raise SystemExit(2)
     with Path(sys.argv[1]).open("xb") as handle:
-        handle.write(archive())
+        handle.write(archive(trial=4 if len(sys.argv) == 3 else 3))

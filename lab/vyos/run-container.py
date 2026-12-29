@@ -91,6 +91,7 @@ def main() -> int:
         "bridgepolicy",
         "observability",
         "ipfix",
+        "qos-ethernet",
         "rpfpolicy",
         "urpf",
         "rip",
@@ -195,6 +196,9 @@ def main() -> int:
         guest_probe = "macsec_recovery"
     if phase == "rip-guard":
         guest_probe = "rip_guard"
+    if phase == "qos-ethernet":
+        guest_probe = "qos"
+        phase_args = ["qos"]
     if phase == "rip-tagged":
         # Both trials use the same QEMU hubs and serial event protocol.
         # Only the digest-bound guest code and candidate differ.
@@ -268,7 +272,7 @@ def main() -> int:
                     sys.executable,
                     str(Path(__file__).parent / guest_probe / "bundle.py"),
                     str(scratch_dir / "probe.py"),
-                    *(["ipfix"] if phase_args == ["ipfix"] else []),
+                    *([phase] if phase in {"ipfix", "qos-ethernet"} else []),
                 ],
                 check=True,
             )
@@ -545,7 +549,7 @@ def main() -> int:
                     str(scratch_dir),
                     str(capture_dir),
                     str(return_code),
-                    *(["ipfix"] if phase_args == ["ipfix"] else []),
+                    *([phase] if phase in {"ipfix", "qos-ethernet"} else []),
                 ],
                 check=False,
             )

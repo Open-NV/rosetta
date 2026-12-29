@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from lab.vyos.qinq.report import BOOT_FAILURES, DIGEST, ISO
-from lab.vyos.qos import bundle, probe
+from lab.vyos.qos import bundle, ethernet, probe
 
 
 def decode_readback(mask, expected):
@@ -35,12 +35,13 @@ def decode(progress, digest, code, *, trial=3):
         raise ValueError("Invalid QoS probe identity")
     if digest != hashlib.sha256(bundle.archive(trial=trial)).hexdigest():
         raise ValueError("Unrecognized QoS probe")
+    plan = ethernet if trial == 4 else probe
     commands = (
         (bundle.ROOT / ("original.set" if trial == 1 else "second.set"))
         .read_text("ascii")
         .splitlines()
         if trial in (1, 2)
-        else probe.candidate()
+        else plan.candidate()
     )
     header = ["start " + digest, "login", "shell", "verified", "started"]
     rows = progress.splitlines()
@@ -60,7 +61,7 @@ def decode(progress, digest, code, *, trial=3):
     )
     saved = []
     if stage == len(header):
-        for label, dev, kind, lo, hi in probe.CASES:
+        for label, dev, kind, lo, hi in plan.CASES:
             if not rows or not rows[0].startswith(("observed ", "rejected ")):
                 break
             fields = rows.pop(0).split(" ")
@@ -80,7 +81,7 @@ def decode(progress, digest, code, *, trial=3):
                 raise ValueError("Unexpected QoS event")
             report["cases"].append(entry)
             report["last_step"] = label
-    if len(report["cases"]) == len(probe.CASES) and rows in (["pass"], ["partial"]):
+    if len(report["cases"]) == len(plan.CASES) and rows in (["pass"], ["partial"]):
         passed = all(c["status"] == "matched" for c in report["cases"])
         if rows != ["pass" if passed else "partial"] or code != int(not passed):
             raise ValueError("QoS outcome mismatch")
@@ -104,8 +105,13 @@ def decode(progress, digest, code, *, trial=3):
 
 def main():
     scratch, output = map(Path, sys.argv[1:3])
-    digest = hashlib.sha256(bundle.archive()).hexdigest()
-    record, text = decode((scratch / "progress").read_text("ascii"), digest, int(sys.argv[3]))
+    if len(sys.argv) != 4 and sys.argv[4:] != ["qos-ethernet"]:
+        raise SystemExit(2)
+    trial = 4 if len(sys.argv) == 5 else 3
+    digest = hashlib.sha256(bundle.archive(trial=trial)).hexdigest()
+    record, text = decode(
+        (scratch / "progress").read_text("ascii"), digest, int(sys.argv[3]), trial=trial
+    )
     record["capture_time_utc"] = datetime.now(timezone.utc).isoformat()
     if text:
         with (output / "running-readback.set").open("x", encoding="ascii") as out:
