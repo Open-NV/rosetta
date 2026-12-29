@@ -164,7 +164,42 @@ def event(reader, *allowed, timeout=12):
     return line[6:]
 
 
-def observe(mode, query, reader, send, results):
+def peer_log_counts(output):
+    """Return only the event codes and counts from this synthetic BGP peer."""
+    counts = {}
+    for line in output.splitlines():
+        event = re.search(r"%(BGP[A-Z0-9_]{0,24}-[0-7]-[A-Z0-9_]{1,56}):\s*(.*)", line)
+        if not event or not re.search(r"(?<![0-9.])192\.0\.2\.102(?![0-9.])", event[2]):
+            continue
+        if re.search(r"max(?:imum)?[\s_-]*(?:prefix|route)|threshold|limit", event[0], re.I):
+            code = event[1]
+            counts[code] = counts.get(code, 0) + 1
+    return counts
+
+
+def log_sample(cid):
+    """A missing line in a buffered log cannot establish that no warning was sent."""
+    try:
+        result = peer.docker(
+            "exec",
+            cid,
+            "Cli",
+            "-p",
+            "15",
+            "-c",
+            "show logging",
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+    except (OSError, subprocess.SubprocessError, UnicodeError):
+        return None
+    if result.returncode or not result.stdout.strip() or "invalid input" in result.stdout.lower():
+        return None
+    return peer_log_counts(result.stdout)
+
+
+def observe(mode, query, reader, send, results, sample=None):
     """Use one connection from the first accepted route until Cease or the last withdrawal."""
     event(reader, "peer_listener_ready")
     event(reader, "bgp_established", timeout=50)
@@ -172,13 +207,19 @@ def observe(mode, query, reader, send, results):
     results["control_prefix_received"] = True
     table = results["selected"] = {}
     table["baseline"] = stable(query, {()})
+    if sample:
+        results["peer_log_samples"] = {"baseline": sample()}
     for label, index in STEPS:
         send(label)
         event(reader, label)
         if label != "excess":
             table[label] = stable(query, {PREFIXES[: index + 1]})
+            if sample:
+                results["peer_log_samples"][label] = sample()
     signal = event(reader, "maximum_cease", "generic_cease", "no_cease_in_window", timeout=18)
     results["signal"] = signal
+    if sample:
+        results["peer_log_samples"]["excess"] = sample()
     if signal != "no_cease_in_window":
         table["excess"] = stable(query, {()})
     else:
@@ -205,7 +246,6 @@ def observe(mode, query, reader, send, results):
 
 
 def run(cid, root, mode):
-    peer.verify_container(cid)
     path = root / "exchange.json"
     if mode not in MODES or path.exists() or not root.is_dir():
         raise peer.CheckError("use a new limits capture directory and a fixed mode")
@@ -216,16 +256,17 @@ def run(cid, root, mode):
         "namespace": "rosetta-peer",
         "max_command": limit_line(mode),
         "result": "incomplete",
-        "stage": "configuration",
+        "stage": "namespace",
         "forwarding_tested": False,
-        "warning_log_tested": False,
+        "warning_timing_verified": False,
         "persistence_tested": False,
     }
     proc = None
     try:
-        configure(cid, root, mode)
-        report["stage"] = "namespace"
         prepare(cid)
+        peer.verify_container(cid)
+        report["stage"] = "configuration"
+        configure(cid, root, mode)
         report["stage"] = "exchange"
         proc = subprocess.Popen(
             peer.peer_command(cid, worker_source()),
@@ -240,6 +281,7 @@ def run(cid, root, mode):
             peer.EventReader(proc),
             lambda cmd: peer.control(proc, cmd),
             report,
+            lambda: log_sample(cid),
         )
         if proc.wait(timeout=7) != 0:
             raise peer.CheckError("peer failed to finish")

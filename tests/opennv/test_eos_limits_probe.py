@@ -165,3 +165,46 @@ def test_guest_uses_one_session_and_a_duplicate_update(monkeypatch):
             assert kind == 2 and codec.parse_update(payload) == ([], [P[index]])
         assert source.recv(1) == b""
     compile(lab.worker_source(), "<isolated peer>", "exec")
+
+
+def test_check_namespace_before_configuring(monkeypatch, tmp_path):
+    order = []
+    monkeypatch.setattr(lab, "prepare", lambda cid: order.append("create"))
+    monkeypatch.setattr(lab.peer, "verify_container", lambda cid: order.append("inspect"))
+
+    def abort(cid, root, mode):
+        order.append("configure")
+        raise CheckError("stop before starting peer")
+
+    monkeypatch.setattr(lab, "configure", abort)
+    with pytest.raises(CheckError, match="stop before starting peer"):
+        lab.run("id", tmp_path, "limit-hard")
+    assert order == ["create", "inspect", "configure"]
+    with pytest.raises(CheckError, match="new limits capture"):
+        lab.run("id", tmp_path, "limit-hard")
+    assert order == ["create", "inspect", "configure"]
+
+
+def test_reject_failed_namespace_before_configuring(monkeypatch, tmp_path):
+    def fail(cid):
+        raise CheckError("unverified guest")
+
+    monkeypatch.setattr(lab, "prepare", lambda cid: None)
+    monkeypatch.setattr(lab.peer, "verify_container", fail)
+    monkeypatch.setattr(lab, "configure", lambda *_: pytest.fail("must not issue configuration"))
+    with pytest.raises(CheckError, match="unverified guest"):
+        lab.run("id", tmp_path, "limit-count")
+
+
+def test_log_samples_keep_only_pinned_peer_limit_codes():
+    message = "%BGP-4-MAXROUTESLIMIT: Peer 192.0.2.102 exceeded configured route count\n"
+    output = (
+        message * 2
+        + message.replace(".102", ".1021")
+        + message.replace(".102", ".103")
+        + message.replace("%BGP", "%OTHER")
+        + "%BGP-4-ADJCHANGE: peer 192.0.2.102 up\n"
+        + "%BGP-4-RECEIVED: neighbor 192.0.2.102 exceeds threshold\n"
+        + "unrelated private output\n"
+    )
+    assert lab.peer_log_counts(output) == {"BGP-4-MAXROUTESLIMIT": 2, "BGP-4-RECEIVED": 1}
