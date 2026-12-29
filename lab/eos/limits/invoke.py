@@ -24,6 +24,7 @@ MODES = {
     "limit-count": "3 warning-limit 2",
     "limit-percent": "3 warning-limit 50 percent",
     "limit-warning": "3 warning-only",
+    "limit-combined": "3 warning-limit 2 warning-only",
     "limit-unlimited": "0",
 }
 

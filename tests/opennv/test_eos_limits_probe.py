@@ -77,6 +77,8 @@ def test_invalid_readbacks_are_not_withdrawals(bad):
         ("limit-hard", "generic_cease", 0, False),
         ("limit-count", "maximum_cease", 0, True),
         ("limit-percent", "maximum_cease", 0, True),
+        ("limit-combined", "no_cease_in_window", 3, True),
+        ("limit-combined", "no_cease_in_window", 4, False),
         ("limit-warning", "no_cease_in_window", 3, True),
         ("limit-warning", "no_cease_in_window", 4, False),
         ("limit-warning", "maximum_cease", 0, False),

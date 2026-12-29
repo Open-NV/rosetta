@@ -1,0 +1,233 @@
+{
+  "case_set_id": "eos-prefix-limits-v2",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "router bgp "
+  ],
+  "cases": [
+    {
+      "id": "caps-zero-count-bare",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Test whether the literal absent from trial 1 returns without the zero count. Synthetic isolated IPv4 or IPv6 peer without session establishment.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.61 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.61 maximum-routes 1500 warning-limit 0",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.61 remote-as 64513",
+        "   neighbor 192.0.2.61 maximum-routes 1500"
+      ]
+    },
+    {
+      "id": "caps-bare-control",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "The same count with no explicit warning option is a separate control. Synthetic isolated IPv4 or IPv6 peer without session establishment.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.62 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.62 maximum-routes 1500",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.62 remote-as 64513",
+        "   neighbor 192.0.2.62 maximum-routes 1500"
+      ]
+    },
+    {
+      "id": "caps-count-one",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Smallest positive count beside the zero-count probe. Synthetic isolated IPv4 or IPv6 peer without session establishment.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.63 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.63 maximum-routes 1500 warning-limit 1",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.63 remote-as 64513",
+        "   neighbor 192.0.2.63 maximum-routes 1500 warning-limit 1"
+      ]
+    },
+    {
+      "id": "caps-percentage-warning-only",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Test the percentage form and warning-only together. Synthetic isolated IPv4 or IPv6 peer without session establishment.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.64 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.64 maximum-routes 600 warning-limit 75 percent warning-only",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.64 remote-as 64513",
+        "   neighbor 192.0.2.64 maximum-routes 600 warning-limit 75 percent warning-only"
+      ]
+    },
+    {
+      "id": "caps-zero-count-warning-only",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Check the hypothesis that zero suppresses only the count portion of the readback. Synthetic isolated IPv4 or IPv6 peer without session establishment.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.65 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.65 maximum-routes 1500 warning-limit 0 warning-only",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.65 remote-as 64513",
+        "   neighbor 192.0.2.65 maximum-routes 1500 warning-only"
+      ]
+    },
+    {
+      "id": "caps-warning-only-control",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Independent warning-only control with no count supplied. Synthetic isolated IPv4 or IPv6 peer without session establishment.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.66 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.66 maximum-routes 1500 warning-only",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.66 remote-as 64513",
+        "   neighbor 192.0.2.66 maximum-routes 1500 warning-only"
+      ]
+    },
+    {
+      "id": "caps-v6-count-warning-only",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Check the combined syntax on IPv6 transport. Synthetic isolated IPv4 or IPv6 peer without session establishment.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 2001:db8:110::67 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 2001:db8:110::67 maximum-routes 600 warning-limit 450 warning-only",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 2001:db8:110::67 remote-as 64513",
+        "   neighbor 2001:db8:110::67 maximum-routes 600 warning-limit 450 warning-only"
+      ]
+    },
+    {
+      "id": "caps-v6-percent-warning-only",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Compare the corresponding percentage syntax on another IPv6 peer. Synthetic isolated IPv4 or IPv6 peer without session establishment.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 2001:db8:110::68 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 2001:db8:110::68 maximum-routes 600 warning-limit 75 percent warning-only",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 2001:db8:110::68 remote-as 64513",
+        "   neighbor 2001:db8:110::68 maximum-routes 600 warning-limit 75 percent warning-only"
+      ]
+    }
+  ]
+}

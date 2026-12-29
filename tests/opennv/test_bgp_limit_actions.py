@@ -203,7 +203,7 @@ def test_eos_percentage_does_not_alias_count_or_lose_weight(amount):
 
 @pytest.mark.parametrize(
     "suffix",
-    ["50%", "50 percent warning-only", "01 percent", "0 percent", "101 percent", "45 pct", "401"],
+    ["50%", "50 warning-only percent", "01 percent", "0 percent", "101 percent", "45 pct", "401"],
 )
 def test_eos_unsupported_or_ambiguous_unit(suffix):
     with pytest.raises(ConfigError):
@@ -271,3 +271,26 @@ def test_live_candidate_replay_checks_multiple_peers():
         check_device("iosxe", native, readback=native.replace("64513", "64514", 1)).comparison
         != "identical"
     )
+
+
+@pytest.mark.parametrize(
+    "suffix,key,value", [("2", "threshold-routes", 2), ("50 percent", "threshold-percent", 50)]
+)
+def test_eos_warning_only_can_follow_an_advance_warning(suffix, key, value):
+    line = GLOBAL + f"maximum-routes 3 warning-limit {suffix} warning-only\n"
+    data = parse("eos", line)
+    assert options(data) == {
+        "profile": "eos",
+        "maximum-prefix": 3,
+        key: value,
+        "warning-only": True,
+    }
+    assert parse("eos", translate("eos", data)) == data
+    assert line.splitlines()[-1] in translate("eos", data)
+    plain = parse("eos", GLOBAL + "maximum-routes 3\n")
+    assert merge(plain, data) == plain
+    assert merge(data, plain) == data
+    opts = options(data)
+    opts.update({"threshold-routes": 2, "threshold-percent": 50})
+    with pytest.raises(ConfigError):
+        translate("eos", data)

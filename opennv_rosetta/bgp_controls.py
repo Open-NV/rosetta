@@ -58,10 +58,13 @@ def parse_cli(profile, command):
         if match := re.fullmatch(r"route-map (\S+) (in|out)", command):
             return {"route-map-" + match[2]: match[1]}
         if match := re.fullmatch(
-            r"maximum-routes ([0-9]+) warning-limit ([0-9]+)( percent)?", command
+            r"maximum-routes ([0-9]+) warning-limit ([0-9]+)( percent)?( warning-only)?", command
         ):
             threshold = "threshold-percent" if match[3] else "threshold-routes"
-            return {"maximum-prefix": decimal(match[1]), threshold: decimal(match[2])}
+            values = {"maximum-prefix": decimal(match[1]), threshold: decimal(match[2])}
+            if match[4]:
+                values["warning-only"] = True
+            return values
         if match := re.fullmatch(r"maximum-routes ([0-9]+)( warning-only)?", command):
             values = {"maximum-prefix": decimal(match[1])}
             if match[2]:
@@ -266,7 +269,7 @@ def _validate(config, allowed, local_as, remote_as, *, session_address=None):
     if profile == "eos":
         if (
             options.get("threshold-percent") == 0
-            or len(actions) > 1
+            or {"threshold-routes", "threshold-percent"} <= actions
             or options.get("maximum-prefix", 0) > 4294967294
         ):
             raise ConfigError("Invalid EOS maximum-routes action or count")
