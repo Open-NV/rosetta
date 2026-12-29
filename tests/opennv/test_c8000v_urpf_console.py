@@ -77,76 +77,101 @@ print(state, end="", flush=True)
 assert prompt("ROSETTA-C8000V#") == "terminal width 512"
 print(state, end="", flush=True)
 
-assert prompt("ROSETTA-C8000V#") == "show running-config"
-if case == "repaint":
-    print("console ready")
-    print("\x1b[2Kshow running-config")
-if case == "before-parent":
-    print("ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS")
-if case == "before-entry":
-    print(" sequence 10 permit ipv6 2001:DB8:2::/64 any")
-if case == "before-error":
-    print("% Invalid input detected")
-if case == "preamble-limit":
-    for i in range(40):
-        print("console ready")
-if case == "config-notice":
-    print("*Dec 29 11:00:00.800: %SYS-5-CONFIG_I: Configured from console by console")
-print("Building configuration...")
-print("Current configuration : 4096 bytes")
-if case == "duplicate-frame":
-    print("Current configuration : 1024 bytes")
-if case == "banner-echo":
-    print("banner login ^C")
-    print("ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS")
-    print(" sequence 10 permit ipv6 2001:DB8:2::/64 any")
-    print("^C")
-print("username private never-export")
-print("hostname ROSETTA-C8000V")
-if case=="premature-end":
-    print("end")
-if "ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS" not in rejected:
-    if case == "duplicate-header":
-        print("ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS")
-    elif case == "wrong-parent":
-        print("ipv6 access-list OTHER-EXCEPTIONS")
-        print(" sequence 10 permit ipv6 2001:DB8:2::/64 any")
-        print("!")
-        print("ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS")
-    else:
-        print("\x1b[32mipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS\x1b[0m" if case == "banner-echo" else "ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS")
-        ace = "sequence 10 permit ipv6 2001:DB8:2::/64 any" if case != "plain-ace" else "permit ipv6 2001:DB8:2::/64 any"
-        if case == "wrong-case":
-            ace = ace.replace("DB8", "db8")
-        if case == "ansi-whitespace":
-            print("\x1b[1m  sequence   10 permit ipv6 2001:DB8:2::/64 any  \x1b[0m")
-        else:
-            print(" " + ace)
-        if case == "duplicate-ace":
-            print(" " + ace)
-        if case == "extra-ace":
+first="show running-config | section ^ipv6 access-list ROSETTA-"
+second="show running-config | section ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS$"
+if case.startswith("filtered-"):
+    for index,command in enumerate((first,second)):
+        assert input()==command
+        if case=="filtered-duplicate-echo":
+            print(command)
+        if case!="filtered-missing":
+            header="ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS"
+            if case=="filtered-wrong":
+                header="ipv6 access-list OTHER"
+            if case=="filtered-sgr":
+                header="\x1b[32m"+header+"\x1b[0m   "
+            print(header)
+        number="" if case=="filtered-disagree" and index else "sequence 10 "
+        print(" "+number+"permit ipv6 2001:DB8:2::/64 any")
+        if case=="filtered-extra":
             print(" deny ipv6 any any")
-print("!")
-print("interface GigabitEthernet1")
-print(" description LAB-URPF-STRICT-DUAL-STACK")
-print(" ip address 192.0.2.1 255.255.255.0")
-print(" ipv6 address 2001:DB8:1::1/64")
-if "ip verify unicast source reachable-via rx" not in rejected:
-    print(" ip verify unicast source reachable-via rx")
-if "ipv6 verify unicast source reachable-via rx" not in rejected:
-    print(" ipv6 verify unicast source reachable-via rx")
-print("!")
-print("interface GigabitEthernet2")
-print(" description LAB-URPF-LOOSE-DUAL-STACK")
-print(" ip address 198.51.100.1 255.255.255.0")
-print(" ipv6 address 2001:DB8:2::1/64")
-if "ip verify unicast source reachable-via any" not in rejected:
-    print(" ip verify unicast source reachable-via any")
-if "ipv6 verify unicast source reachable-via any ROSETTA-URPF-V6-EXCEPTIONS" not in rejected:
-    print(" ipv6 verify unicast source reachable-via any ROSETTA-URPF-V6-EXCEPTIONS")
-if case not in {"missing-end","premature-end"}:
-    print("end")
-print("ROSETTA-C8000V#", end="", flush=True)
+        print(state,end="",flush=True)
+else:
+    if case!="v6-acl-defined":
+        assert input()==first
+        print("% Invalid input detected at '^' marker.")
+        print(state,end="",flush=True)
+    assert prompt("ROSETTA-C8000V#") == "show running-config"
+    if case == "repaint":
+        print("console ready")
+        print("\x1b[2Kshow running-config")
+    if case == "before-parent":
+        print("ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS")
+    if case == "before-entry":
+        print(" sequence 10 permit ipv6 2001:DB8:2::/64 any")
+    if case == "before-error":
+        print("% Invalid input detected")
+    if case == "preamble-limit":
+        for i in range(40):
+            print("console ready")
+    if case == "config-notice":
+        print("*Dec 29 11:00:00.800: %SYS-5-CONFIG_I: Configured from console by console")
+    print("Building configuration...")
+    print("Current configuration : 4096 bytes")
+    if case == "duplicate-frame":
+        print("Current configuration : 1024 bytes")
+    if case == "banner-echo":
+        print("banner login ^C")
+        print("ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS")
+        print(" sequence 10 permit ipv6 2001:DB8:2::/64 any")
+        print("^C")
+    print("username private never-export")
+    print("hostname ROSETTA-C8000V")
+    if case=="premature-end":
+        print("end")
+    if "ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS" not in rejected:
+        if case == "duplicate-header":
+            print("ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS")
+        elif case == "wrong-parent":
+            print("ipv6 access-list OTHER-EXCEPTIONS")
+            print(" sequence 10 permit ipv6 2001:DB8:2::/64 any")
+            print("!")
+            print("ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS")
+        else:
+            print("\x1b[32mipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS\x1b[0m" if case == "banner-echo" else "ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS")
+            ace = "sequence 10 permit ipv6 2001:DB8:2::/64 any" if case != "plain-ace" else "permit ipv6 2001:DB8:2::/64 any"
+            if case == "wrong-case":
+                ace = ace.replace("DB8", "db8")
+            if case == "ansi-whitespace":
+                print("\x1b[1m  sequence   10 permit ipv6 2001:DB8:2::/64 any  \x1b[0m")
+            else:
+                print(" " + ace)
+            if case == "duplicate-ace":
+                print(" " + ace)
+            if case == "extra-ace":
+                print(" deny ipv6 any any")
+    print("!")
+    print("interface GigabitEthernet1")
+    print(" description LAB-URPF-STRICT-DUAL-STACK")
+    print(" ip address 192.0.2.1 255.255.255.0")
+    print(" ipv6 address 2001:DB8:1::1/64")
+    if "ip verify unicast source reachable-via rx" not in rejected:
+        print(" ip verify unicast source reachable-via rx")
+    if "ipv6 verify unicast source reachable-via rx" not in rejected:
+        print(" ipv6 verify unicast source reachable-via rx")
+    print("!")
+    print("interface GigabitEthernet2")
+    print(" description LAB-URPF-LOOSE-DUAL-STACK")
+    print(" ip address 198.51.100.1 255.255.255.0")
+    print(" ipv6 address 2001:DB8:2::1/64")
+    if "ip verify unicast source reachable-via any" not in rejected:
+        print(" ip verify unicast source reachable-via any")
+    if "ipv6 verify unicast source reachable-via any ROSETTA-URPF-V6-EXCEPTIONS" not in rejected:
+        print(" ipv6 verify unicast source reachable-via any ROSETTA-URPF-V6-EXCEPTIONS")
+    if case not in {"missing-end","premature-end"}:
+        print("end")
+    print("ROSETTA-C8000V#", end="", flush=True)
+
 
 sections = {
     "show running-config | section interface GigabitEthernet1$": [
@@ -201,6 +226,8 @@ def run_console(tmp_path: Path, case: str):
         "sequence",
         "config-notice",
         "repaint",
+        "filtered-both",
+        "filtered-sgr",
         "plain-ace",
         "ansi-whitespace",
         "banner-echo",
@@ -236,6 +263,11 @@ def test_acl_reader_accepts_only_one_ace_in_the_exact_framed_parent(tmp_path, ca
         "before-entry",
         "before-error",
         "preamble-limit",
+        "filtered-extra",
+        "filtered-wrong",
+        "filtered-missing",
+        "filtered-disagree",
+        "filtered-duplicate-echo",
     ],
 )
 def test_acl_reader_rejects_wrong_or_ambiguous_framed_readback(tmp_path, case):
@@ -247,7 +279,8 @@ def test_acl_reader_rejects_wrong_or_ambiguous_framed_readback(tmp_path, case):
 
 def test_interface_queries_remain_separate_and_bounded(tmp_path):
     runner = (ROOT / "lab/c8000v/run-c8000v-urpf.exp").read_text(encoding="utf-8")
-    assert "urpf_capture_acl {ROSETTA-C8000V# *$}" in runner
+    assert "urpf_select_acl {ROSETTA-C8000V# *$}" in runner
+    assert "urpf_capture_acl $prompt $expected $accepted" in runner
     assert (
         'urpf_capture_section "show running-config | section interface GigabitEthernet1$"' in runner
     )

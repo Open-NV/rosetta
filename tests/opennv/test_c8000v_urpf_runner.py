@@ -202,6 +202,10 @@ assert input() == "terminal length 0"
 print(state, end="", flush=True)
 assert input() == "terminal width 512"
 print(state, end="", flush=True)
+if scenario != "v6-acl-defined":
+    assert input() == "show running-config | section ^ipv6 access-list ROSETTA-"
+    print("% Invalid input detected at '^' marker.")
+    print(state, end="", flush=True)
 assert input() == "show running-config"
 print("Building configuration...")
 print("Current configuration : 4096 bytes")

@@ -153,6 +153,80 @@ proc urpf_capture_acl {prompt expected accepted} {
     }
 }
 
+# Two different IOS section filters must return exactly the same parent
+# and child. Discard every other console line. An unrecognized reply or
+# a missing header is a failed measurement, never an inferred ACL.
+proc urpf_section_acl {query prompt expected} {
+    set_stage_timeout "source validation" $::readback_timeout_seconds "read ACL section"
+    set rows {}
+    set echoed 0
+    set unsupported 0
+    send -- "$query\r"
+    expect {
+        -nocase -re $::terms_prompt_pattern { exit 2 }
+        -re {^([^\r\n]*)[\r\n]+} {
+            set raw $expect_out(1,string)
+            regsub -all {\x1b\[[0-9;]*m} $raw "" raw
+            regsub -all {[ \t]+} [string trim $raw] { } line
+            if {$line eq ""} { exp_continue -continue_timer }
+            if {$line eq $query || $line eq "ROSETTA-C8000V#$query"} {
+                if {[incr echoed] > 1 || [llength $rows]} {
+                    puts stderr "C8000V stage: duplicate or late ACL query echo"
+                    exit 1
+                }
+                exp_continue -continue_timer
+            }
+            if {[regexp {^% (Invalid input|Incomplete command|Ambiguous command)} $line]} {
+                set unsupported 1
+                exp_continue -continue_timer
+            }
+            if {$line eq "!" || $line eq "^"} { exp_continue -continue_timer }
+            if {!$echoed && [regexp {^[*A-Za-z0-9:. ]*%SYS-5-CONFIG_I: } $line]} {
+                exp_continue -continue_timer
+            }
+            if {$line eq "ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS" &&
+                ![llength $rows] && ![regexp {^[ \t]} $raw]} {
+                lappend rows $line
+            } elseif {[llength $rows] == 1 && [regexp {^[ \t]} $raw] && $line in $expected} {
+                lappend rows " $line"
+            } else {
+                puts stderr "C8000V stage: unexpected ACL section content at row [llength $rows]"
+                exit 1
+            }
+            exp_continue -continue_timer
+        }
+        -re $prompt { }
+        timeout { puts stderr "C8000V stage: ACL section timeout"; exit 124 }
+        eof { qemu_failure "uRPF ACL section" }
+    }
+    if {$unsupported && ![llength $rows]} { return {} }
+    if {$unsupported || !$echoed || [llength $rows] != 2} {
+        puts stderr "C8000V stage: incomplete ACL section, echo=$echoed rows=[llength $rows]"
+        exit 1
+    }
+    return $rows
+}
+
+proc urpf_select_acl {prompt expected accepted} {
+    global urpf_selected
+    if {$accepted eq "confirmed"} {
+        set a [urpf_section_acl "show running-config | section ^ipv6 access-list ROSETTA-" $prompt $expected]
+        if {[llength $a]} {
+            set b [urpf_section_acl "show running-config | section ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS$" $prompt $expected]
+            if {$a ne $b} {
+                puts stderr "C8000V stage: ACL section reads disagree"
+                exit 1
+            }
+            lappend urpf_selected {*}$a
+            puts stderr "C8000V stage: both scoped ACL reads matched the same parent and entry"
+            return
+        }
+    }
+    # For rejected ACLs or unavailable section syntax, the full framed
+    # reader checks presence or absence. Never retry ambiguous evidence.
+    urpf_capture_acl $prompt $expected $accepted
+}
+
 proc urpf_readback {} {
     global capture urpf_results sent_commands urpf_selected
     set urpf_selected {}
@@ -175,7 +249,7 @@ proc urpf_readback {} {
         " ipv6 address 2001:DB8:2::1/64" \
         " ip verify unicast source reachable-via any" \
         " ipv6 verify unicast source reachable-via any ROSETTA-URPF-V6-EXCEPTIONS"]
-    urpf_capture_acl {ROSETTA-C8000V# *$} [list \
+    urpf_select_acl {ROSETTA-C8000V# *$} [list \
         "permit ipv6 2001:DB8:2::/64 any" \
         "sequence 10 permit ipv6 2001:DB8:2::/64 any"] $urpf_results(v6-acl-defined)
     urpf_capture_section "show running-config | section interface GigabitEthernet1$" {ROSETTA-C8000V# *$} $selected "GigabitEthernet1"
@@ -245,5 +319,6 @@ proc urpf_run {} {
         set urpf_results(v6-loose-named-acl) rejected
     }
     urpf_apply "end" {ROSETTA-C8000V# *$} "return to privileged EXEC"
+    if {[info exists ::env(ROSETTA_C8000V_SETTLE)] && $::env(ROSETTA_C8000V_SETTLE) eq "1"} { after 15000 }
     urpf_readback
 }
