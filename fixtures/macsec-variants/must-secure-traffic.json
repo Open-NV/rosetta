@@ -15,12 +15,18 @@
       "left": {
         "carrier": true,
         "secured": true,
-        "cipher": "GCM-AES-256"
+        "cipher": "GCM-AES-256",
+        "counter_resets": 0,
+        "counter_wraps": 0,
+        "association_changes": 0
       },
       "right": {
         "carrier": true,
         "secured": true,
-        "cipher": "GCM-AES-256"
+        "cipher": "GCM-AES-256",
+        "counter_resets": 0,
+        "counter_wraps": 0,
+        "association_changes": 0
       },
       "monitor_drops": 0,
       "left_to_right": {
@@ -34,7 +40,16 @@
         "validated_rx": [
           1107,
           1139
-        ]
+        ],
+        "reference_before": [
+          3,
+          3
+        ],
+        "reference_after": [
+          4,
+          4
+        ],
+        "encrypted_seen": 32
       },
       "right_to_left": {
         "offered": 16,
@@ -47,7 +62,16 @@
         "validated_rx": [
           507,
           523
-        ]
+        ],
+        "reference_before": [
+          3,
+          3
+        ],
+        "reference_after": [
+          4,
+          4
+        ],
+        "encrypted_seen": 16
       }
     },
     {
@@ -55,12 +79,18 @@
       "left": {
         "carrier": true,
         "secured": false,
-        "cipher": null
+        "cipher": null,
+        "counter_resets": 0,
+        "counter_wraps": 0,
+        "association_changes": 0
       },
       "right": {
         "carrier": true,
         "secured": false,
-        "cipher": null
+        "cipher": null,
+        "counter_resets": 0,
+        "counter_wraps": 0,
+        "association_changes": 0
       },
       "monitor_drops": 0,
       "left_to_right": {
@@ -74,7 +104,16 @@
         "validated_rx": [
           1407,
           1407
-        ]
+        ],
+        "reference_before": [
+          3,
+          3
+        ],
+        "reference_after": [
+          4,
+          4
+        ],
+        "encrypted_seen": 0
       },
       "right_to_left": {
         "offered": 17,
@@ -87,7 +126,16 @@
         "validated_rx": [
           657,
           657
-        ]
+        ],
+        "reference_before": [
+          3,
+          3
+        ],
+        "reference_after": [
+          4,
+          4
+        ],
+        "encrypted_seen": 0
       }
     },
     {
@@ -95,12 +143,18 @@
       "left": {
         "carrier": true,
         "secured": true,
-        "cipher": "GCM-AES-256"
+        "cipher": "GCM-AES-256",
+        "counter_resets": 0,
+        "counter_wraps": 0,
+        "association_changes": 0
       },
       "right": {
         "carrier": true,
         "secured": true,
-        "cipher": "GCM-AES-256"
+        "cipher": "GCM-AES-256",
+        "counter_resets": 0,
+        "counter_wraps": 0,
+        "association_changes": 0
       },
       "monitor_drops": 0,
       "left_to_right": {
@@ -114,7 +168,16 @@
         "validated_rx": [
           1707,
           1741
-        ]
+        ],
+        "reference_before": [
+          3,
+          3
+        ],
+        "reference_after": [
+          4,
+          4
+        ],
+        "encrypted_seen": 34
       },
       "right_to_left": {
         "offered": 18,
@@ -127,7 +190,16 @@
         "validated_rx": [
           807,
           825
-        ]
+        ],
+        "reference_before": [
+          3,
+          3
+        ],
+        "reference_after": [
+          4,
+          4
+        ],
+        "encrypted_seen": 18
       }
     }
   ]

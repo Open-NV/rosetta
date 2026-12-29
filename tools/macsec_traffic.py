@@ -73,11 +73,29 @@ def _pair(obj):
 
 
 def _burst(sample, secured):
-    _keys(sample, "offered", "delivered", "clear_seen", "encrypted_tx", "validated_rx")
+    _keys(
+        sample,
+        "offered",
+        "delivered",
+        "clear_seen",
+        "encrypted_tx",
+        "validated_rx",
+        "reference_before",
+        "reference_after",
+        "encrypted_seen",
+    )
+    for key in ("reference_before", "reference_after"):
+        control = sample[key]
+        _require(isinstance(control, list) and len(control) == 2, "missing monitor control")
+        offered, observed = map(_counter, control)
+        _require(
+            offered > 0 and observed == offered, "monitor reference burst missing or incomplete"
+        )
     sent = _counter(sample["offered"])
     _require(sent > 0, "empty test burst")
     expected = sent if secured else 0
     _require(_counter(sample["clear_seen"]) == 0, "clear user frame observed")
+    _require(_counter(sample["encrypted_seen"]) == expected, "unexpected encrypted frames on link")
     _require(_counter(sample["delivered"]) == expected, "unexpected delivered count")
     _require(_delta(sample["encrypted_tx"]) == expected, "unexpected encrypted TX count")
     _require(_delta(sample["validated_rx"]) == expected, "unexpected peer validated RX count")
@@ -103,7 +121,17 @@ def replay(raw: bytes) -> dict:
         _require(_counter(window["monitor_drops"]) == 0, "incomplete link observation")
         for side in ("left", "right"):
             state = window[side]
-            _keys(state, "carrier", "secured", "cipher")
+            _keys(
+                state,
+                "carrier",
+                "secured",
+                "cipher",
+                "counter_resets",
+                "counter_wraps",
+                "association_changes",
+            )
+            for key in ("counter_resets", "counter_wraps", "association_changes"):
+                _require(_counter(state[key]) == 0, f"{phase} {side} discontinuity reported")
             _require(state["carrier"] is True, f"{phase} {side} carrier missing")
             _require(state["secured"] is secured, f"{phase} {side} secured state differs")
             _require(

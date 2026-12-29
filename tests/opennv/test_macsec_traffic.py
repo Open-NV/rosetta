@@ -78,7 +78,17 @@ def test_every_pair_uses_its_own_cipher_and_requires_two_explicit_strict_policie
 @pytest.mark.parametrize("index", range(3))
 @pytest.mark.parametrize("direction", DIRECTIONS)
 @pytest.mark.parametrize(
-    "field", ["offered", "delivered", "clear_seen", "encrypted_tx", "validated_rx"]
+    "field",
+    [
+        "offered",
+        "delivered",
+        "clear_seen",
+        "encrypted_tx",
+        "validated_rx",
+        "reference_before",
+        "reference_after",
+        "encrypted_seen",
+    ],
 )
 def test_each_burst_and_direction_is_checked_independently(index, direction, field):
     data = load()
@@ -152,13 +162,14 @@ def test_incomplete_report_cannot_pass(fault):
     elif fault == "unrecognized":
         first["left"]["key"] = "private-marker"
     elif fault == "empty-burst":
-        first["right_to_left"] = {
-            "offered": 0,
-            "delivered": 0,
-            "clear_seen": 0,
-            "validated_rx": [0, 0],
-            "encrypted_tx": [0, 0],
-        }
+        first["right_to_left"].update(
+            offered=0,
+            delivered=0,
+            clear_seen=0,
+            encrypted_tx=[0, 0],
+            validated_rx=[0, 0],
+            encrypted_seen=0,
+        )
     elif fault == "boolean":
         first["left"]["secured"] = 1
     elif fault == "unknown-case":
@@ -196,3 +207,23 @@ def test_cli_never_prints_unknown_input_fields_or_values(tmp_path):
     assert result.returncode == 1
     assert not result.stdout
     assert result.stderr == "MACsec report rejected (unexpected report fields).\n"
+
+
+@pytest.mark.parametrize("field", ["counter_resets", "counter_wraps", "association_changes"])
+@pytest.mark.parametrize("index", range(3))
+@pytest.mark.parametrize("side", ["left", "right"])
+def test_event_history_invalidates_even_a_plausible_positive_delta(index, side, field):
+    data = load()
+    data["windows"][index][side][field] = 1
+    with pytest.raises(ValueError, match="discontinuity"):
+        check(data)
+
+
+@pytest.mark.parametrize("direction", DIRECTIONS)
+@pytest.mark.parametrize("field", ["reference_before", "reference_after"])
+@pytest.mark.parametrize("control", [[0, 0], [1, 0], [True, True], [0], None])
+def test_no_observation_of_clear_traffic_requires_a_working_monitor(direction, field, control):
+    data = load()
+    data["windows"][1][direction][field] = control
+    with pytest.raises(ValueError, match=direction):
+        check(data)
