@@ -26,6 +26,10 @@ values. `require_resolved()` returns the validated candidate or raises a
 The checker covers these references.
 
 - Route-map IPv4/IPv6 prefix-list, community-list, and AS-path-list matches.
+- [Configured minimums](aggregation-labs.md#checking-configured-minimums) for
+  IOS XR Bundle-Ether, VyOS bonds and SONiC PortChannels. A shortfall points
+  to the aggregate interface. An administratively disabled member can still
+  be declared. Verify active links on the target.
 - GRE source interfaces and SONiC NVGRE VLAN mappings.
 - VyOS operator group membership.
 - VyOS BFD source interfaces, VRFs and named profiles.

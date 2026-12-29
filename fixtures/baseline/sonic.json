@@ -7640,6 +7640,194 @@
       }
     }
   },
+  "sonic-lacp-one-of-two": {
+    "native_sha256": "83aeb5f82ade435e0091a794c054005189a443265ef64cd4b55c7120af7bedf3",
+    "statements": 5,
+    "syntax_sha256": "f5dd5f3c96cb1482a9e46ac754d83335932b1859e8f5ece965afcfbf469bd733",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel10"
+              },
+              "name": "PortChannel10"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel10",
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel10",
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-lacp-tagged-route": {
+    "native_sha256": "387c0508be0c8288fa97547a12209fdcfc195e7bfc194c576aacf53bd1a47c5c",
+    "statements": 8,
+    "syntax_sha256": "72fac2084a32695b2a19aa80afd75dc93e6c0b426bef140ade4e94f15ff39a74",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel24"
+              },
+              "name": "PortChannel24"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.146/30"
+                ],
+                "enabled": true,
+                "name": "PortChannel24.345"
+              },
+              "name": "PortChannel24.345"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel24",
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel24",
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.145",
+              "outgoing-interface": "PortChannel24.345",
+              "prefix": "203.0.113.64/26",
+              "sonic-options": {
+                "distance": 12,
+                "tag": 345
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-lacp-two-of-three": {
+    "native_sha256": "81021f211c46e30c4656614af3070b6db1e32e7dbfbf3df3a39a80418bfd88af",
+    "statements": 7,
+    "syntax_sha256": "a505c68881dd58131416d9883fa51ef5862b1bf1f0b9c75e5388f453046dc666",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 2,
+                "name": "PortChannel10"
+              },
+              "name": "PortChannel10"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel10",
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel10",
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel10",
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet8"
+              },
+              "name": "Ethernet8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-lacp-two-of-two": {
+    "native_sha256": "f5df423a7ddafea0b46416105e795400f78f61524378aa3c912bc4e242e70032",
+    "statements": 5,
+    "syntax_sha256": "7924f55052693b71a8dd86dcc42f7c264cf0804cc317ebed998fee045304f67c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 2,
+                "name": "PortChannel10"
+              },
+              "name": "PortChannel10"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel10",
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            },
+            {
+              "config": {
+                "aggregate-id": "PortChannel10",
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-linked-default-bare": {
     "native_sha256": "b38988ca3123b78a0b7f3c35f99c94cd44463ad89b476c4961bf393bc587e72a",
     "statements": 4,

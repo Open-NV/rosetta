@@ -53,6 +53,8 @@ def test_course_and_source_hashes(tmp_path):
     events = SUCCESS
     for event in ("loss0", "restored0", "loss1", "restored1"):
         events = events.replace(f"{event} 3 3", f"carrier {event}\n{event} 3 3")
+    for event in ("loss0", "loss1"):
+        events = events.replace(f"{event} 3 3", f"{event} 3 3 15 15 15 15")
     (tmp_path / "progress").write_text(PREAMBLE.replace(SHA, digest) + events, encoding="ascii")
     result = report.build_report(tmp_path, 0)
     assert result["probe_sha256"] == digest
@@ -167,6 +169,7 @@ def test_carrier_failure_cleans_namespace_without_changing_member_admin_state(mo
     def sample(wanted):
         if wanted == (1,):
             raise probe.TrialError("negotiation")
+        return []
 
     monkeypatch.setattr(probe, "sample", sample)
     monkeypatch.setattr(
@@ -237,3 +240,32 @@ def test_final_mismatch_exports_only_the_projection_and_small_counts(monkeypatch
     assert output[:2] == ["ROSETTA_LACP", "diag"]
     assert 0 < int(output[2]) < 1000
     assert output[3:] == ["2", "1", "2", "1"]
+
+
+def test_reporter_rechecks_every_withdrawn_state_independently():
+    template = PAIRED.replace("loss0 3 3", "loss0 3 3 15 15 15 15")
+    template = template.replace("loss1 3 3", "loss1 3 3 - - - -")
+    for index in range(4):
+        for state in range(256):
+            flags = ["15"] * 4
+            flags[index] = str(state)
+            event = template.replace("15 15 15 15", " ".join(flags))
+            if state & 0x30:
+                with pytest.raises(ValueError):
+                    report.decode(PREAMBLE + event, SHA, 0, paired=True, actors=True)
+            else:
+                decoded = report.decode(PREAMBLE + event, SHA, 0, paired=True, actors=True)
+                assert decoded["status"] == "pass"
+                observed = decoded["observations"][1]["withdrawn_actor_states"]
+                assert (
+                    observed["after" if index >= 2 else "before"]["peer" if index % 2 else "local"]
+                    == state
+                )
+                assert (
+                    decoded["observations"][3]["withdrawn_actor_states"]["before"]["peer"] is None
+                )
+    for invalid in ("256", "999", "PRIVATE", "", "-1"):
+        with pytest.raises(ValueError):
+            report.decode(
+                PREAMBLE + template.replace("15", invalid, 1), SHA, 0, paired=True, actors=True
+            )

@@ -3086,3 +3086,18 @@ eos-lacp-zero-priority|LACP
 eos-lacp-immediate-review|LACP
 eos-lacp-minimum-two-routed-bundle|Port aggregation
 eos-lacp-minimum-topology|LACP
+vyos-lacp-isolated-peer|LACP
+vyos-lacp-layer2-slow|LACP
+vyos-lacp-layer2-fast|LACP
+vyos-lacp-layer2-3-slow|Port aggregation
+vyos-lacp-layer2-3-fast|LACP
+vyos-lacp-layer3-4-slow|LACP
+vyos-lacp-layer3-4-fast|Port aggregation
+vyos-lacp-encap2-3-slow|LACP
+vyos-lacp-encap2-3-fast|LACP
+vyos-lacp-encap3-4-slow|Port aggregation
+vyos-lacp-encap3-4-fast|Port aggregation
+sonic-lacp-one-of-two|LACP
+sonic-lacp-two-of-two|Port aggregation
+sonic-lacp-two-of-three|LACP
+sonic-lacp-tagged-route|Static routes

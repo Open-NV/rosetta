@@ -2987,5 +2987,82 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html",
     "assumption": "Explicit documented defaults must remain distinct from omission. Verify behavior on the selected image.",
     "native": "set interfaces ethernet eth0 address 198.51.100.1/24\nset interfaces ethernet eth1 address 192.0.2.1/24\nset service dhcp-relay listen-interface eth1\nset service dhcp-relay upstream-interface eth0\nset service dhcp-relay server 198.51.100.2\nset service dhcp-relay relay-options hop-count 10\nset service dhcp-relay relay-options max-size 576\nset service dhcp-relay relay-options relay-agents-packets forward\n"
+  },
+  {
+    "id": "vyos-lacp-isolated-peer",
+    "feature": "bond-lacp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bonding.html",
+    "assumption": "Use only on the isolated four-port live guest with one local 802.3ad peer on two private Ethernet links. The two bond members share one /30. History depth is included to check the committed configuration. Use the separate trial record to assess negotiation and traffic.",
+    "native": "set interfaces bonding bond0 mode 802.3ad\nset interfaces bonding bond0 member interface eth0\nset interfaces bonding bond0 member interface eth1\nset interfaces bonding bond0 address 192.0.2.10/30\nset interfaces bonding bond0 lacp-rate fast\nset interfaces bonding bond0 min-links 1\nset interfaces bonding bond0 hash-policy layer2+3\nset system config-management commit-revisions 25\n"
+  },
+  {
+    "id": "vyos-lacp-layer2-slow",
+    "feature": "bond-lacp",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bonding.xml.in#L110-L143",
+    "assumption": "Endpoints vary by MAC. Confirm how non-IP frames map to members. Explicit minimum 0 on 2 synthetic Ethernet members. A compatible LACP peer is assumed. Only the syntax and offline model are checked.",
+    "native": "set interfaces bonding bond1 mode 802.3ad\nset interfaces bonding bond1 lacp-rate slow\nset interfaces bonding bond1 hash-policy layer2\nset interfaces bonding bond1 min-links 0\nset interfaces bonding bond1 member interface eth1\nset interfaces bonding bond1 member interface eth2\n"
+  },
+  {
+    "id": "vyos-lacp-layer2-fast",
+    "feature": "bond-lacp",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bonding.xml.in#L110-L143",
+    "assumption": "Endpoints vary by MAC. Confirm how non-IP frames map to members. Explicit minimum 1 on 3 synthetic Ethernet members. A compatible LACP peer is assumed. Only the syntax and offline model are checked.",
+    "native": "set interfaces bonding bond2 mode 802.3ad\nset interfaces bonding bond2 lacp-rate fast\nset interfaces bonding bond2 hash-policy layer2\nset interfaces bonding bond2 min-links 1\nset interfaces bonding bond2 member interface eth1\nset interfaces bonding bond2 member interface eth2\nset interfaces bonding bond2 member interface eth3\n"
+  },
+  {
+    "id": "vyos-lacp-layer2-3-slow",
+    "feature": "bond-lacp",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bonding.xml.in#L110-L143",
+    "assumption": "Compare multiple routed flows sharing the same next-hop MAC. Explicit minimum 4 on 4 synthetic Ethernet members. A compatible LACP peer is assumed. Only the syntax and offline model are checked.",
+    "native": "set interfaces bonding bond3 mode 802.3ad\nset interfaces bonding bond3 lacp-rate slow\nset interfaces bonding bond3 hash-policy layer2+3\nset interfaces bonding bond3 min-links 4\nset interfaces bonding bond3 member interface eth1\nset interfaces bonding bond3 member interface eth2\nset interfaces bonding bond3 member interface eth3\nset interfaces bonding bond3 member interface eth4\n"
+  },
+  {
+    "id": "vyos-lacp-layer2-3-fast",
+    "feature": "bond-lacp",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bonding.xml.in#L110-L143",
+    "assumption": "Compare multiple routed flows sharing the same next-hop MAC. Explicit minimum 0 on 2 synthetic Ethernet members. A compatible LACP peer is assumed. Only the syntax and offline model are checked.",
+    "native": "set interfaces bonding bond4 mode 802.3ad\nset interfaces bonding bond4 lacp-rate fast\nset interfaces bonding bond4 hash-policy layer2+3\nset interfaces bonding bond4 min-links 0\nset interfaces bonding bond4 member interface eth1\nset interfaces bonding bond4 member interface eth2\n"
+  },
+  {
+    "id": "vyos-lacp-layer3-4-slow",
+    "feature": "bond-lacp",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bonding.xml.in#L110-L143",
+    "assumption": "Check fragmented traffic and packet ordering independently of transport ports. Explicit minimum 1 on 3 synthetic Ethernet members. A compatible LACP peer is assumed. Only the syntax and offline model are checked.",
+    "native": "set interfaces bonding bond5 mode 802.3ad\nset interfaces bonding bond5 lacp-rate slow\nset interfaces bonding bond5 hash-policy layer3+4\nset interfaces bonding bond5 min-links 1\nset interfaces bonding bond5 member interface eth1\nset interfaces bonding bond5 member interface eth2\nset interfaces bonding bond5 member interface eth3\n"
+  },
+  {
+    "id": "vyos-lacp-layer3-4-fast",
+    "feature": "bond-lacp",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bonding.xml.in#L110-L143",
+    "assumption": "Check fragmented traffic and packet ordering independently of transport ports. Explicit minimum 4 on 4 synthetic Ethernet members. A compatible LACP peer is assumed. Only the syntax and offline model are checked.",
+    "native": "set interfaces bonding bond6 mode 802.3ad\nset interfaces bonding bond6 lacp-rate fast\nset interfaces bonding bond6 hash-policy layer3+4\nset interfaces bonding bond6 min-links 4\nset interfaces bonding bond6 member interface eth1\nset interfaces bonding bond6 member interface eth2\nset interfaces bonding bond6 member interface eth3\nset interfaces bonding bond6 member interface eth4\n"
+  },
+  {
+    "id": "vyos-lacp-encap2-3-slow",
+    "feature": "bond-lacp",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bonding.xml.in#L110-L143",
+    "assumption": "Vary inner Ethernet and IP headers inside the same outer tunnel. Verify actual inner-header parsing. Explicit minimum 0 on 2 synthetic Ethernet members. A compatible LACP peer is assumed. Only the syntax and offline model are checked.",
+    "native": "set interfaces bonding bond7 mode 802.3ad\nset interfaces bonding bond7 lacp-rate slow\nset interfaces bonding bond7 hash-policy encap2+3\nset interfaces bonding bond7 min-links 0\nset interfaces bonding bond7 member interface eth1\nset interfaces bonding bond7 member interface eth2\n"
+  },
+  {
+    "id": "vyos-lacp-encap2-3-fast",
+    "feature": "bond-lacp",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bonding.xml.in#L110-L143",
+    "assumption": "Vary inner Ethernet and IP headers inside the same outer tunnel. Verify actual inner-header parsing. Explicit minimum 1 on 3 synthetic Ethernet members. A compatible LACP peer is assumed. Only the syntax and offline model are checked.",
+    "native": "set interfaces bonding bond8 mode 802.3ad\nset interfaces bonding bond8 lacp-rate fast\nset interfaces bonding bond8 hash-policy encap2+3\nset interfaces bonding bond8 min-links 1\nset interfaces bonding bond8 member interface eth1\nset interfaces bonding bond8 member interface eth2\nset interfaces bonding bond8 member interface eth3\n"
+  },
+  {
+    "id": "vyos-lacp-encap3-4-slow",
+    "feature": "bond-lacp",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bonding.xml.in#L110-L143",
+    "assumption": "Vary inner flows independently of the outer tunnel. Check encapsulation and fragment support on the target kernel. Explicit minimum 4 on 4 synthetic Ethernet members. A compatible LACP peer is assumed. Only the syntax and offline model are checked.",
+    "native": "set interfaces bonding bond9 mode 802.3ad\nset interfaces bonding bond9 lacp-rate slow\nset interfaces bonding bond9 hash-policy encap3+4\nset interfaces bonding bond9 min-links 4\nset interfaces bonding bond9 member interface eth1\nset interfaces bonding bond9 member interface eth2\nset interfaces bonding bond9 member interface eth3\nset interfaces bonding bond9 member interface eth4\n"
+  },
+  {
+    "id": "vyos-lacp-encap3-4-fast",
+    "feature": "bond-lacp",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bonding.xml.in#L110-L143",
+    "assumption": "Vary inner flows independently of the outer tunnel. Check encapsulation and fragment support on the target kernel. Explicit minimum 16 on 16 synthetic Ethernet members. A compatible LACP peer is assumed. Only the syntax and offline model are checked.",
+    "native": "set interfaces bonding bond10 mode 802.3ad\nset interfaces bonding bond10 lacp-rate fast\nset interfaces bonding bond10 hash-policy encap3+4\nset interfaces bonding bond10 min-links 16\nset interfaces bonding bond10 member interface eth1\nset interfaces bonding bond10 member interface eth2\nset interfaces bonding bond10 member interface eth3\nset interfaces bonding bond10 member interface eth4\nset interfaces bonding bond10 member interface eth5\nset interfaces bonding bond10 member interface eth6\nset interfaces bonding bond10 member interface eth7\nset interfaces bonding bond10 member interface eth8\nset interfaces bonding bond10 member interface eth9\nset interfaces bonding bond10 member interface eth10\nset interfaces bonding bond10 member interface eth11\nset interfaces bonding bond10 member interface eth12\nset interfaces bonding bond10 member interface eth13\nset interfaces bonding bond10 member interface eth14\nset interfaces bonding bond10 member interface eth15\nset interfaces bonding bond10 member interface eth16\n"
   }
 ]

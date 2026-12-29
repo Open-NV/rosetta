@@ -18,6 +18,8 @@ OK = [
 ]
 for stage in ("loss0", "restored0", "loss1", "restored1"):
     OK.insert(OK.index(stage + " 3 3"), "carrier " + stage)
+for stage in ("loss0", "loss1"):
+    OK[OK.index(stage + " 3 3")] += " 15 15 15 15"
 STEPS = "\n".join("ROSETTA_LACP " + x for x in OK)
 
 
@@ -32,6 +34,9 @@ STEPS = "\n".join("ROSETTA_LACP " + x for x in OK)
         ("ROSETTA_LACP fail PRIVATE\nROSETTA_EXIT 1", "fail internal"),
         ("ROSETTA_LACP fail peer_cleanup\nROSETTA_EXIT 1", "fail peer_cleanup"),
         ("ROSETTA_EXIT 0", "fail internal"),
+        ("bad_local_ack", "fail carrier"),
+        ("bad_peer_ack", "fail carrier"),
+        ("bad_order", "fail carrier"),
     ],
 )
 def test_lacp_topology_and_safe_progress(tmp_path, terminal, expected):
@@ -77,6 +82,9 @@ with open(pipe[5:]+".in") as requests, open(pipe[5:]+".out", "w", buffering=1) a
             req = json.loads(requests.readline())
             assert req == {"execute":"set_link",
                            "arguments":{"name":f"wire{number}","up":cmd.startswith("restored")}}
+            if (os.environ["FINAL"], number) in (("bad_local_ack", 0), ("bad_peer_ack", 2)):
+                print('{"error":{"desc":"PRIVATE"}}',file=replies)
+                sys.exit(0)
             print('{"event":"LINK"}', file=replies)
             print('{"return": {}}',file=replies)
 print(os.environ["FINAL"])
@@ -103,7 +111,9 @@ print(os.environ["FINAL"])
         env={
             **os.environ,
             "PATH": str(tmp_path) + os.pathsep + os.environ["PATH"],
-            "STAGES": STEPS,
+            "STAGES": STEPS.replace("carrier loss0", "carrier loss1", 1)
+            if terminal == "bad_order"
+            else STEPS,
             "FINAL": terminal,
         },
     )
@@ -115,6 +125,6 @@ print(os.environ["FINAL"])
         "shell",
         "verified",
         "started",
-        *OK,
+        *(OK[:2] if expected == "fail carrier" else OK),
         expected,
     ]

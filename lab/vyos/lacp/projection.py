@@ -96,7 +96,9 @@ def _parse(text: str) -> dict:
     return {"meta": meta, "ports": ports}
 
 
-def synchronized(local: str, peer: str, wanted: tuple[int, ...], *, paired=False) -> bool:
+def synchronized(
+    local: str, peer: str, wanted: tuple[int, ...], *, paired=False, withdrawn=None
+) -> bool:
     """Return true only for the requested, reciprocal forwarding members.
 
     Raises ValueError when either proc snapshot is malformed or inconsistent.
@@ -118,6 +120,7 @@ def synchronized(local: str, peer: str, wanted: tuple[int, ...], *, paired=False
             _need(meta["Aggregator ID"].isdigit() and int(meta["Aggregator ID"]) > 0)
         else:
             _need(meta["Number of ports"] == "0")
+    inactive = []
     local_ids, peer_ids = set(), set()
     if wanted:
         _need(ma["Partner Mac Address"].lower() != mb["Partner Mac Address"].lower())
@@ -129,8 +132,15 @@ def synchronized(local: str, peer: str, wanted: tuple[int, ...], *, paired=False
             if paired:
                 _need(y["status"]["MII Status"] == "down")
             for item in (x, y):
-                if item["actor"] is not None:
-                    _need(not (int(item["actor"]["port state"]) & 0x38))
+                if item["actor"] is None:
+                    inactive.append("-")
+                    continue
+                state = int(item["actor"]["port state"])
+                # Linux AD_MUX_ATTACHED can retain synchronization on an
+                # attached port with collection and distribution disabled.
+                # Only accept that case after confirming both carriers down.
+                _need(0 <= state <= 255 and not (state & (0x30 if paired else 0x38)))
+                inactive.append(str(state))
             continue
         _need(x["status"]["MII Status"] == "up" and y["status"]["MII Status"] == "up")
         _need(x["status"].get("Aggregator ID", "N/A") == ma["Aggregator ID"])
@@ -156,4 +166,6 @@ def synchronized(local: str, peer: str, wanted: tuple[int, ...], *, paired=False
             number = int(actor["port number"])
             _need(1 <= number <= 65535 and number not in ids)
             ids.add(number)
+    if withdrawn is not None:
+        withdrawn.extend(inactive)
     return True

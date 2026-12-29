@@ -3246,5 +3246,33 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
     "assumption": "Companion to sonic-static-vrf-ecmp. Preserve every path position when an interface or lookup VRF slot is blank. Empty lookup selects the route table. Check actual recursive lookup and ECMP membership on the target release.",
     "native": "{\n  \"STATIC_ROUTE\": {\n    \"VrfLAB|198.51.100.0/24\": {\n      \"nexthop\": \"192.0.2.37,192.0.2.33\",\n      \"ifname\": \",Ethernet32\",\n      \"distance\": \"20,20\",\n      \"tag\": \"56,55\",\n      \"nexthop-vrf\": \"VrfGREEN,\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet32\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    },\n    \"Ethernet36\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"VRF\": {\n    \"VrfLAB\": {},\n    \"VrfGREEN\": {}\n  },\n  \"INTERFACE\": {\n    \"Ethernet32\": {\n      \"vrf_name\": \"VrfLAB\"\n    },\n    \"Ethernet32|192.0.2.34/30\": {},\n    \"Ethernet36\": {\n      \"vrf_name\": \"VrfGREEN\"\n    },\n    \"Ethernet36|192.0.2.38/30\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-lacp-one-of-two",
+    "feature": "lacp-port-channel",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-portchannel.yang",
+    "assumption": "Use 2 distinct Ethernet members with minimum 1. The target port layout, LACP state and actual hardware capacity still require verification.",
+    "native": "{\n  \"PORTCHANNEL\": {\n    \"PortChannel10\": {\n      \"admin_status\": \"up\",\n      \"min_links\": \"1\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    },\n    \"Ethernet4\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"PORTCHANNEL_MEMBER\": {\n    \"PortChannel10|Ethernet0\": {},\n    \"PortChannel10|Ethernet4\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lacp-two-of-two",
+    "feature": "lacp-port-channel",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-portchannel.yang",
+    "assumption": "Use 2 distinct Ethernet members with minimum 2. The target port layout, LACP state and actual hardware capacity still require verification.",
+    "native": "{\n  \"PORTCHANNEL\": {\n    \"PortChannel10\": {\n      \"admin_status\": \"up\",\n      \"min_links\": \"2\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    },\n    \"Ethernet4\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"PORTCHANNEL_MEMBER\": {\n    \"PortChannel10|Ethernet0\": {},\n    \"PortChannel10|Ethernet4\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lacp-two-of-three",
+    "feature": "lacp-port-channel",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-portchannel.yang",
+    "assumption": "Use 3 distinct Ethernet members with minimum 2. The target port layout, LACP state and actual hardware capacity still require verification.",
+    "native": "{\n  \"PORTCHANNEL\": {\n    \"PortChannel10\": {\n      \"admin_status\": \"up\",\n      \"min_links\": \"2\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    },\n    \"Ethernet4\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    },\n    \"Ethernet8\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"PORTCHANNEL_MEMBER\": {\n    \"PortChannel10|Ethernet0\": {},\n    \"PortChannel10|Ethernet4\": {},\n    \"PortChannel10|Ethernet8\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-lacp-tagged-route",
+    "feature": "static-routes",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-portchannel.yang",
+    "assumption": "Supply the physical ports missing from sonic-linked-static-tagged-uplink. Use 2 distinct Ethernet members with minimum 1. The target port layout, LACP state and actual hardware capacity still require verification.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"203.0.113.64/26\": {\n      \"nexthop\": \"192.0.2.145\",\n      \"ifname\": \"PortChannel24.345\",\n      \"distance\": \"12\",\n      \"tag\": \"345\"\n    }\n  },\n  \"PORTCHANNEL\": {\n    \"PortChannel24\": {\n      \"admin_status\": \"up\",\n      \"min_links\": \"1\"\n    }\n  },\n  \"VLAN_SUB_INTERFACE\": {\n    \"PortChannel24.345\": {\n      \"admin_status\": \"up\"\n    },\n    \"PortChannel24.345|192.0.2.146/30\": {}\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    },\n    \"Ethernet4\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"PORTCHANNEL_MEMBER\": {\n    \"PortChannel24|Ethernet0\": {},\n    \"PortChannel24|Ethernet4\": {}\n  }\n}\n"
   }
 ]

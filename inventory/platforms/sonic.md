@@ -84,16 +84,16 @@ Example links open the first case in each group. Vector includes independent exp
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | H | [local-readback 49](#source-49) | [Path](../schema/search.md#match-sonic-breakout-and-lanes) | [Vector 1](../../fixtures/typed/sonic.json#L214) · [Strict 1](../../fixtures/research/sonic.json#L192) · [Plan 1](../../fixtures/hardware/sonic.json#L3) | Profile selection, child interfaces, naming, reload and dependency order |
-| PoE | ? | — | — | — | Inline power, class, policing, negotiation and fault recovery |
+| PoE | ? | [caveat 977](#source-977) | — | — | Inline power, class, policing, negotiation and fault recovery |
 | Chassis and stacking | H | [local-readback 607](#source-607) | [Path](../schema/search.md#match-sonic-chassis-and-stacking) | [Strict 3](../../fixtures/research/sonic.json#L1837) · [Plan 1](../../fixtures/hardware/sonic.json#L102) | Stack member IDs, priorities, virtual chassis, SVL and dual-active detection, VDC, slot power and module provisioning |
 | Link detection | P | [local-readback 310](#source-310) | — | [Strict 1](../../fixtures/research/sonic.json#L906) · [Plan 1](../../fixtures/hardware/sonic.json#L165) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | V | [local-readback 28](#source-28) · [local-readback 41](#source-41) | [Path](../schema/search.md#match-sonic-loopback) | [Strict 2](../../fixtures/research/sonic.json#L38) | Numbered, host routes, secondary addresses, VRF, source use |
 | Ethernet WAN | P | [documented 442](#source-442) · [documented 443](#source-443) · [local-readback 478](#source-478) · [local-readback 479](#source-479) · [local-readback 480](#source-480) · [local-readback 481](#source-481) · [local-readback 482](#source-482) · [local-readback 483](#source-483) | [Path](../schema/search.md#match-sonic-ethernet-wan) | [Strict 6](../../fixtures/research/sonic.json#L1648) | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |
 | Routed Ethernet | V | [local-readback 27](#source-27) | — | [Strict 1](../../fixtures/research/sonic.json#L31) | No switchport, unnumbered, v4/v6, VRF, secondary address |
 | 802.1Q subinterfaces | V | [local-readback 33](#source-33) | [Path](../schema/search.md#match-sonic-802-1q-subinterfaces) | [Vector 4](../../fixtures/typed/sonic.json#L485) · [Strict 1](../../fixtures/research/sonic.json#L73) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
-| QinQ and EVC | ? | — | — | — | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
-| Port aggregation | V | [local-readback 29](#source-29) · [local-readback 38](#source-38) · [local-readback 676](#source-676) · [local-readback 677](#source-677) | [Path](../schema/search.md#match-sonic-port-aggregation) | [Vector 6](../../fixtures/typed/sonic.json#L443) · [Strict 2](../../fixtures/research/sonic.json#L45) | Static bundle, min-links, fallback, member inheritance, hashing |
-| LACP | V | [local-readback 25](#source-25) | — | [Strict 1](../../fixtures/research/sonic.json#L17) | Active and passive, member timers, system and port priorities, minimum links and review interval, maximum active members, standby, suspension and fallback |
+| QinQ and EVC | ? | [caveat 976](#source-976) | — | — | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
+| Port aggregation | V | [local-readback 29](#source-29) · [local-readback 38](#source-38) · [local-readback 676](#source-676) · [local-readback 677](#source-677) · [local-readback 985](#source-985) | [Path](../schema/search.md#match-sonic-port-aggregation) | [Vector 6](../../fixtures/typed/sonic.json#L443) · [Strict 3](../../fixtures/research/sonic.json#L45) | Static bundle, min-links, fallback, member inheritance, hashing |
+| LACP | V | [local-readback 25](#source-25) · [local-readback 985](#source-985) | — | [Strict 3](../../fixtures/research/sonic.json#L17) | Active and passive, member timers, system and port priorities, minimum links and review interval, maximum active members, standby, suspension and fallback |
 
 ## Switching
 
@@ -149,7 +149,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Static routes | V | [local-readback 35](#source-35) · [local-readback 310](#source-310) · [local-readback 948](#source-948) | [Path](../schema/search.md#match-sonic-static-routes) | [Vector 9](../../fixtures/typed/sonic.json#L645) · [Strict 16](../../fixtures/research/sonic.json#L94) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
+| Static routes | V | [local-readback 35](#source-35) · [local-readback 310](#source-310) · [local-readback 948](#source-948) · [local-readback 986](#source-986) | [Path](../schema/search.md#match-sonic-static-routes) | [Vector 9](../../fixtures/typed/sonic.json#L645) · [Strict 17](../../fixtures/research/sonic.json#L94) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
 | Policy-based routing | P | [caveat 561](#source-561) · [local-syntax 565](#source-565) | — | — | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | [local-readback 242](#source-242) · [local-readback 631](#source-631) | [Path](../schema/search.md#match-sonic-ecmp-and-hashing) | [Strict 5](../../fixtures/research/sonic.json#L493) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | P | [local-readback 310](#source-310) · [local-mismatch 409](#source-409) · [local-readback 632](#source-632) · [local-readback 948](#source-948) | [Path](../schema/search.md#match-sonic-bfd) | [Strict 7](../../fixtures/research/sonic.json#L913) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles and protocol binding |
@@ -2198,3 +2198,27 @@ The relay and its VLAN interface retained the submitted values. No relay deliver
 **local-readback** · [SONiC VS master.1318746-cbd805516 port QoS references](../../fixtures/captures/sonic/campaigns/sonic-linked-24/manifest.json)
 
 Three port and map combinations retained their values. No traffic classification, marking or hardware queue programming was measured.
+
+### Source 976
+
+**caveat** · [Community SONiC VLAN stacking proposal 915](https://github.com/sonic-net/SONiC/pull/915)
+
+The upstream design proposes VLAN stacking. Confirm an implemented schema and release before building service instances. Verify outer and inner tag behavior on physical Ethernet ports.
+
+### Source 977
+
+**caveat** · [Community SONiC pinned YANG 07b0b1a PoE review](https://github.com/sonic-net/sonic-buildimage/tree/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models)
+
+No dedicated power sourcing table was identified in the pinned community index. Establish configuration ownership on the target SKU and measure power delivery and budget enforcement with a physical load.
+
+### Source 985
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 Ethernet member minima](../../fixtures/captures/sonic/campaigns/sonic-lacp-4/manifest.json)
+
+Four isolated CONFIG_DB writes and readbacks matched submitted values and types, with one or two required links and two or three declared members per group. No LACP negotiation, active-link threshold enforcement or data plane tested.
+
+### Source 986
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 tagged PortChannel route](../../fixtures/captures/sonic/campaigns/sonic-lacp-4/sonic-lacp-tagged-route.json)
+
+The route through PortChannel24.345, tagged subinterface, parent, two members and port definitions matched as stored CONFIG_DB rows. Route installation and traffic remain unverified.

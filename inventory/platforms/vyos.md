@@ -92,8 +92,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Routed Ethernet | V | [local-readback 615](#source-615) · [local-readback 625](#source-625) | — | [Strict 1](../../fixtures/research/vyos.json#L731) | No switchport, unnumbered, v4/v6, VRF, secondary address |
 | 802.1Q subinterfaces | V | [documented 97](#source-97) · [local-readback 210](#source-210) · [local-readback 484](#source-484) · [local-readback 604](#source-604) · [local-control-plane 605](#source-605) | [Path](../schema/search.md#match-vyos-802-1q-subinterfaces) | [Vector 3](../../fixtures/typed/vyos.json#L937) · [Strict 1](../../fixtures/research/vyos.json#L10) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
 | QinQ and EVC | V | [local-readback 668](#source-668) · [local-software-forwarding 669](#source-669) | [Path](../schema/search.md#match-vyos-qinq-and-evc) | [Strict 9](../../fixtures/research/vyos.json#L738) | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
-| Port aggregation | V | [local-readback 501](#source-501) · [local-incomplete 505](#source-505) · [local-readback 506](#source-506) · [local-software-forwarding 507](#source-507) | [Path](../schema/search.md#match-vyos-port-aggregation) | [Strict 1](../../fixtures/research/vyos.json#L745) | Static bundle, min-links, fallback, member inheritance, hashing |
-| LACP | V | [local-readback 903](#source-903) | [Path](../schema/search.md#match-vyos-lacp) | [Strict 1](../../fixtures/research/vyos.json#L17) | Active and passive, member timers, system and port priorities, minimum links and review interval, maximum active members, standby, suspension and fallback |
+| Port aggregation | V | [local-readback 501](#source-501) · [local-incomplete 505](#source-505) · [local-readback 506](#source-506) · [local-software-forwarding 507](#source-507) · [local-readback 970](#source-970) · [local-incomplete 971](#source-971) · [local-readback 972](#source-972) · [local-control-plane 973](#source-973) · [local-software-forwarding 974](#source-974) · [local-incomplete 975](#source-975) · [local-readback 978](#source-978) · [local-control-plane 979](#source-979) · [local-software-forwarding 980](#source-980) · [local-incomplete 981](#source-981) · [local-readback 982](#source-982) · [local-control-plane 983](#source-983) · [local-software-forwarding 984](#source-984) | [Path](../schema/search.md#match-vyos-port-aggregation) | [Strict 5](../../fixtures/research/vyos.json#L745) | Static bundle, min-links, fallback, member inheritance, hashing |
+| LACP | V | [local-readback 903](#source-903) · [local-readback 970](#source-970) · [local-incomplete 971](#source-971) · [local-readback 972](#source-972) · [local-control-plane 973](#source-973) · [local-software-forwarding 974](#source-974) · [local-incomplete 975](#source-975) · [local-readback 978](#source-978) · [local-control-plane 979](#source-979) · [local-software-forwarding 980](#source-980) · [local-incomplete 981](#source-981) · [local-readback 982](#source-982) · [local-control-plane 983](#source-983) · [local-software-forwarding 984](#source-984) | [Path](../schema/search.md#match-vyos-lacp) | [Strict 8](../../fixtures/research/vyos.json#L17) | Active and passive, member timers, system and port priorities, minimum links and review interval, maximum active members, standby, suspension and fallback |
 
 ## Switching
 
@@ -127,7 +127,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Global IPv4 routing | P | [documented 580](#source-580) · [local-readback 625](#source-625) · [local-readback 626](#source-626) | — | [Strict 1](../../fixtures/research/vyos.json#L941) | Enable, disable, omission, default VRF, route retention and hardware prerequisites |
 | Global IPv6 unicast routing | P | [documented 581](#source-581) · [local-readback 625](#source-625) · [local-readback 626](#source-626) | — | [Strict 1](../../fixtures/research/vyos.json#L948) | Independent activation, route removal, resource template and router advertisements |
-| IPv4 addressing | V | [local-readback 22](#source-22) · [local-readback 208](#source-208) · [local-readback 375](#source-375) · [local-readback 379](#source-379) · [local-readback 385](#source-385) · [local-readback 484](#source-484) · [local-readback 501](#source-501) · [local-readback 506](#source-506) · [local-readback 534](#source-534) · [local-readback 604](#source-604) · [local-readback 615](#source-615) · [local-readback 625](#source-625) · [local-readback 644](#source-644) · [local-readback 668](#source-668) · [local-software-forwarding 669](#source-669) · [local-readback 928](#source-928) · [local-readback 931](#source-931) · [local-readback 938](#source-938) | — | [Vector 3](../../fixtures/typed/vyos.json#L1357) · [Strict 3](../../fixtures/research/vyos.json#L3) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
+| IPv4 addressing | V | [local-readback 22](#source-22) · [local-readback 208](#source-208) · [local-readback 375](#source-375) · [local-readback 379](#source-379) · [local-readback 385](#source-385) · [local-readback 484](#source-484) · [local-readback 501](#source-501) · [local-readback 506](#source-506) · [local-readback 534](#source-534) · [local-readback 604](#source-604) · [local-readback 615](#source-615) · [local-readback 625](#source-625) · [local-readback 644](#source-644) · [local-readback 668](#source-668) · [local-software-forwarding 669](#source-669) · [local-readback 928](#source-928) · [local-readback 931](#source-931) · [local-readback 938](#source-938) · [local-readback 970](#source-970) · [local-readback 972](#source-972) · [local-readback 978](#source-978) · [local-readback 982](#source-982) | — | [Vector 3](../../fixtures/typed/vyos.json#L1357) · [Strict 3](../../fixtures/research/vyos.json#L3) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | V | [local-readback 22](#source-22) · [local-readback 208](#source-208) · [local-readback 314](#source-314) · [local-readback 379](#source-379) · [local-readback 484](#source-484) · [local-readback 534](#source-534) · [local-readback 625](#source-625) · [local-readback 644](#source-644) · [local-readback 668](#source-668) · [local-software-forwarding 669](#source-669) · [local-readback 761](#source-761) · [local-readback 931](#source-931) | — | [Vector 2](../../fixtures/typed/vyos.json#L1420) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | [local-readback 625](#source-625) · [local-readback 626](#source-626) | [Path](../schema/search.md#match-vyos-neighbor-discovery) | [Strict 1](../../fixtures/research/vyos.json#L920) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
 | VRF and route leaking | V | [documented 220](#source-220) · [local-readback 625](#source-625) | [Path](../schema/search.md#match-vyos-vrf-and-route-leaking) | [Vector 2](../../fixtures/typed/vyos.json#L1462) · [Strict 1](../../fixtures/research/vyos.json#L31) | RD, import/export RTs, address families, shared services, default VRF |
@@ -309,7 +309,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Device resource behavior | P | [caveat 815](#source-815) · [local-readback 817](#source-817) | — | [Strict 5](../../fixtures/research/vyos.json#L1186) | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
-| Failure and upgrade behavior | P | [local-readback 501](#source-501) · [local-incomplete 505](#source-505) · [local-readback 506](#source-506) · [local-software-forwarding 507](#source-507) | — | [Strict 3](../../fixtures/research/vyos.json#L1431) · [Plan 1](../../fixtures/hardware/vyos.json#L66) | Boot order, concurrent management, failover, restart, rollback and route convergence |
+| Failure and upgrade behavior | P | [local-readback 501](#source-501) · [local-incomplete 505](#source-505) · [local-readback 506](#source-506) · [local-software-forwarding 507](#source-507) · [local-incomplete 975](#source-975) · [local-incomplete 981](#source-981) · [local-software-forwarding 984](#source-984) | — | [Strict 3](../../fixtures/research/vyos.json#L1431) · [Plan 1](../../fixtures/hardware/vyos.json#L66) | Boot order, concurrent management, failover, restart, rollback and route convergence |
 
 ## Services
 
@@ -1178,3 +1178,81 @@ The three six-command snapshots retained forward, discard, then forward. The fir
 **local-control-plane** · [VyOS rolling 2026.12.24-0014 DHCP relay Option 82 trial 1](../../fixtures/captures/vyos/relayguard/trial-1/trial.json)
 
 The upstream server received 3 of 3 existing Circuit IDs in forward, 0 of 3 in discard, and 3 of 3 after restore with an external nonzero giaddr. All six unmarked controls arrived. Each phase observed seven seconds in a single isolated guest.
+
+### Source 970
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 LACP trial 1](../../fixtures/captures/vyos/lacp/trial-1.json)
+
+All eight selected statements matched after commit, including both members, a minimum of one, fast LACP, transmit hash and IPv4 /30.
+
+### Source 971
+
+**local-incomplete** · [VyOS rolling 2026.12.24-0014 LACP trial 1](../../fixtures/captures/vyos/lacp/trial-1.json)
+
+The reciprocal state check timed out before the first sample on default virtual link settings. No negotiated membership or traffic verified.
+
+### Source 972
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 LACP trial 2](../../fixtures/captures/vyos/lacp/trial-2.json)
+
+The same eight commands matched after commit on a fresh guest with four virtual adapters advertising 1000 Mb/s and full duplex.
+
+### Source 973
+
+**local-control-plane** · [VyOS rolling 2026.12.24-0014 LACP trial 2 negotiation](../../fixtures/captures/vyos/lacp/trial-2.json)
+
+With both links up, both endpoints reported matching LACP keys, identities and both members synchronized, collecting and distributing before and after traffic.
+
+### Source 974
+
+**local-software-forwarding** · [VyOS rolling 2026.12.24-0014 LACP trial 2 baseline](../../fixtures/captures/vyos/lacp/trial-2.json)
+
+At the two-member baseline, three of three IPv4 ICMP requests succeeded in each direction between the VyOS bond and a Linux bond in a separate namespace. No other traffic outcome recorded.
+
+### Source 975
+
+**local-incomplete** · [VyOS rolling 2026.12.24-0014 LACP trial 2 withdrawal](../../fixtures/captures/vyos/lacp/trial-2.json)
+
+The state check timed out after disabling eth0 on one end. No validated single-member traffic or recovery result from this attempt.
+
+### Source 978
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 LACP trial 3](../../fixtures/captures/vyos/lacp/trial-3.json)
+
+All eight selected settings matched after commit before QEMU carrier changes.
+
+### Source 979
+
+**local-control-plane** · [VyOS rolling 2026.12.24-0014 LACP trial 3 negotiation](../../fixtures/captures/vyos/lacp/trial-3.json)
+
+Both members negotiated at baseline. During loss of the first pair both endpoints reported one active port and only the second carrier up. The test rejected withdrawn actor flags before recording a traffic sample for that stage.
+
+### Source 980
+
+**local-software-forwarding** · [VyOS rolling 2026.12.24-0014 LACP trial 3 baseline](../../fixtures/captures/vyos/lacp/trial-3.json)
+
+The two-member baseline returned three of three pings in each direction. No validated survivor traffic on this run.
+
+### Source 981
+
+**local-incomplete** · [VyOS rolling 2026.12.24-0014 LACP trial 3 withdrawal](../../fixtures/captures/vyos/lacp/trial-3.json)
+
+The first carrier withdrawal reached a state that failed the combined synchronization, collection and distribution flag check. The report cannot distinguish which of the three flags was set.
+
+### Source 982
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 LACP trial 4](../../fixtures/captures/vyos/lacp/trial-4.json)
+
+All eight selected commands matched after commit including the two Ethernet members, fast rate, hash policy, minimum of one link and IPv4 address.
+
+### Source 983
+
+**local-control-plane** · [VyOS rolling 2026.12.24-0014 LACP trial 4 negotiation](../../fixtures/captures/vyos/lacp/trial-4.json)
+
+At both ends the selected members negotiated reciprocal identities, keys and state before and after traffic at five checkpoints. Each withdrawn pair had both carriers down and actor state 15 with collection and distribution off.
+
+### Source 984
+
+**local-software-forwarding** · [VyOS rolling 2026.12.24-0014 LACP trial 4 reachability](../../fixtures/captures/vyos/lacp/trial-4.json)
+
+Three of three replies in each direction with both links, each surviving member alone and each restored pair. Both endpoints shared one kernel. No timing, physical switch interoperability or throughput measurement.

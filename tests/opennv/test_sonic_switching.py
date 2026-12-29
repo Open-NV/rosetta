@@ -335,7 +335,8 @@ def test_mclag_bundle_needs_ethernet_members(absent, issue):
         k: v for k, v in db["PORTCHANNEL_MEMBER"].items() if k.split("|")[0] != absent
     }
     candidate = check_device("sonic", json.dumps(db)).candidate
-    assert candidate.round_trip and {r.code for r in candidate.unresolved} == {issue}
+    assert candidate.round_trip
+    assert {r.code for r in candidate.unresolved} == {issue, "sonic-portchannel-minimum-members"}
 
 
 def test_portchannel_profile_rejects_physical_location_and_foreign_translation():

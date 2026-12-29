@@ -44,7 +44,9 @@ READBACK = "readback 1,1,1,1,1,1,1,1"
 PHASES = ("both", "loss0", "restored0", "loss1", "restored1")
 
 
-def decode(progress: str, probe_sha256: str, return_code: int, *, paired=False) -> dict:
+def decode(
+    progress: str, probe_sha256: str, return_code: int, *, paired=False, actors=False
+) -> dict:
     if (
         not re.fullmatch(r"[0-9a-f]{64}", probe_sha256)
         or type(return_code) is not int
@@ -95,7 +97,9 @@ def decode(progress: str, probe_sha256: str, return_code: int, *, paired=False) 
             result["confirmed_carrier_events"].append(phase)
             if not rows:
                 break
-        match = re.fullmatch(rf"{phase} (3) (3)", rows[0])
+        capture = actors and phase in {"loss0", "loss1"}
+        suffix = r" ((?:[0-9]{1,3}|-))" * 4 if capture else ""
+        match = re.fullmatch(rf"{phase} (3) (3)" + suffix, rows[0])
         if not match:
             break
         rows.pop(0)
@@ -111,6 +115,14 @@ def decode(progress: str, probe_sha256: str, return_code: int, *, paired=False) 
                 "both_endpoints_synchronized_collecting_distributing": True,
             }
         )
+        if capture:
+            states = [int(value) if value != "-" else None for value in match.groups()[2:]]
+            if any(state is not None and (state > 255 or state & 0x30) for state in states):
+                raise ValueError("withdrawn port state inconsistent")
+            observations[-1]["withdrawn_actor_states"] = {
+                "before": {"local": states[0], "peer": states[1]},
+                "after": {"local": states[2], "peer": states[3]},
+            }
         result["last_step"] = phase
         phase_index += 1
     result["observations"] = observations
@@ -166,8 +178,8 @@ def build_report(scratch: Path, return_code: int) -> dict:
     candidate = (REFERENCE_DIR / "candidate.set").read_bytes()
     candidate.decode("ascii", errors="strict")
     return {
-        "schema": "opennv-vyos-lacp-8023ad-single-guest/v2",
-        **decode(progress, probe_sha256, return_code, paired=True),
+        "schema": "opennv-vyos-lacp-8023ad-single-guest/v3",
+        **decode(progress, probe_sha256, return_code, paired=True, actors=True),
         "stimulus": "QEMU set_link on both endpoints of one private link at a time",
         "carrier_script_sha256": hashlib.sha256(
             (REFERENCE_DIR / "carrier.tcl").read_bytes()

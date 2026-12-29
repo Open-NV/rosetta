@@ -128,6 +128,7 @@ Run a single command on an idle lab host. Wait for cleanup of `opennv-rosetta-la
 | `lab/eos/run.sh campaign-wan` | [cEOS Ethernet and RIP](../fixtures/captures/eos/wan/) matched all four cases. |
 | `lab/sonic/run.sh campaign lab/sonic/campaign-wan-6.json` | [SONiC WAN handoffs](../fixtures/captures/sonic/campaigns/sonic-wan-6/) matched all six CONFIG_DB cases. |
 | `lab/vyos/run.sh failover` | [VyOS active-backup](vyos/failover/) switched to the other member. All three pings succeeded at each of three checkpoints on a guest-only link. |
+| `lab/vyos/run.sh lacp` | [VyOS 802.3ad](vyos/lacp/) returned 30 of 30 replies over five checkpoints, including each surviving Ethernet member and both restorations. |
 | `lab/vyos/run.sh bond` | [Two-port VyOS bond](vyos/bond/) matched all seven committed commands. No failover or recovery was attempted. |
 | `lab/vyos/run.sh wan` | [VyOS WAN and RIP](../fixtures/captures/vyos/wan/) matched 11 committed statements across Ethernet, VLAN 410, IPv4 RIP and RIPng. |
 | `lab/vyos/run.sh discovery` | [VyOS rolling](../fixtures/captures/vyos/discovery/) matched 11 Ethernet, LLDP, CDP and PIMv6 statements after commit. |

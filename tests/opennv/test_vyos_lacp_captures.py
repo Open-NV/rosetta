@@ -5,7 +5,7 @@ from datetime import datetime, timedelta
 from hashlib import sha256
 from pathlib import Path
 
-from lab.vyos.lacp import report
+from lab.vyos.lacp import bundle, report
 
 ROOT = Path(__file__).resolve().parents[2]
 LAB = ROOT / "lab/vyos/lacp"
@@ -19,12 +19,13 @@ ISO = "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7"
 def trial(number, probe, last, code):
     saved = json.loads((CAPTURE / f"trial-{number}.json").read_text())
     paired = number >= 3
-    assert saved["schema"] == f"opennv-vyos-lacp-8023ad-single-guest/v{2 if paired else 1}"
+    assert saved["schema"] == f"opennv-vyos-lacp-8023ad-single-guest/v{max(1, number - 1)}"
     expected = report.decode(
         f"start {probe}\nlogin\nshell\nverified\nstarted\nreadback 1,1,1,1,1,1,1,1\n" + last,
         probe,
         code,
         paired=paired,
+        actors=number >= 4,
     )
     assert {k: saved[k] for k in expected} == expected
     assert saved["candidate_sha256"] == CANDIDATE
@@ -72,3 +73,30 @@ def test_incomplete_first_carrier_trial():
         "peer_up_mask": 2,
     }
     assert "loss0_local_to_peer" not in saved["metrics"]
+
+
+def test_simulated_carrier_observations():
+    digest = sha256(bundle.archive()).hexdigest()
+    assert digest == "92d38aac87ec57f80e601396670487e28678733514ccca681a046dc910e89a64"
+    events = (
+        "both 3 3\ncarrier loss0\nloss0 3 3 15 15 15 15\ncarrier restored0\nrestored0 3 3\n"
+        "carrier loss1\nloss1 3 3 15 15 15 15\ncarrier restored1\nrestored1 3 3\npass\n"
+    )
+    saved = trial(4, digest, events, 0)
+    assert (
+        saved["topology_script_sha256"]
+        == sha256((LAB.parent / "macsec/run.exp").read_bytes()).hexdigest()
+    )
+    assert saved["carrier_script_sha256"] == sha256((LAB / "carrier.tcl").read_bytes()).hexdigest()
+    assert saved["virtio_advertised_mbps"] == 1000 and saved["virtio_advertised_duplex"] == "full"
+    assert saved["confirmed_carrier_events"] == ["loss0", "restored0", "loss1", "restored1"]
+    assert [r["selected_local_members"] for r in saved["observations"]] == [
+        [0, 1],
+        [1],
+        [0, 1],
+        [0],
+        [0, 1],
+    ]
+    assert sum(saved["metrics"].values()) == 30
+    assert saved["status"] == "pass" and saved["reason"] is None
+    assert "diagnostic" not in saved

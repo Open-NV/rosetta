@@ -5679,6 +5679,446 @@
       }
     }
   },
+  "vyos-lacp-encap2-3-fast": {
+    "native_sha256": "d208e18595528174b60b7cb46c9b94e87488eace60a58b99912fd638f6d4ec40",
+    "statements": 7,
+    "syntax_sha256": "f0e2d953ef4c9487de2ef8a1c1d19eaf1c5b3280c2737215e1cdf7ab6d9337f8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "bond8",
+                "vyos-bonding": {
+                  "bond-member": [
+                    {
+                      "interface": "eth1"
+                    },
+                    {
+                      "interface": "eth2"
+                    },
+                    {
+                      "interface": "eth3"
+                    }
+                  ],
+                  "hash-policy": "encap2+3",
+                  "lacp-rate": "fast",
+                  "min-links": 1,
+                  "mode": "802.3ad"
+                }
+              },
+              "name": "bond8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-lacp-encap2-3-slow": {
+    "native_sha256": "4e65469326e775b90fff5fe9f15db6f13c20ca4170a04ce488d1e174ab7b0cb0",
+    "statements": 6,
+    "syntax_sha256": "fc7cfc6be298741ee24326c06393e600ae0a94735416df49dd91c012830e0650",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "bond7",
+                "vyos-bonding": {
+                  "bond-member": [
+                    {
+                      "interface": "eth1"
+                    },
+                    {
+                      "interface": "eth2"
+                    }
+                  ],
+                  "hash-policy": "encap2+3",
+                  "lacp-rate": "slow",
+                  "min-links": 0,
+                  "mode": "802.3ad"
+                }
+              },
+              "name": "bond7"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-lacp-encap3-4-fast": {
+    "native_sha256": "b7b2efea974726b595f5be9d12a9ccb29bd8cffab144f3f5a6f95aee6e64de4c",
+    "statements": 20,
+    "syntax_sha256": "71dc288e8671de14a7443f24ce1368b08e6ef60ebb772d2d49b953f323e3d0c2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "bond10",
+                "vyos-bonding": {
+                  "bond-member": [
+                    {
+                      "interface": "eth1"
+                    },
+                    {
+                      "interface": "eth2"
+                    },
+                    {
+                      "interface": "eth3"
+                    },
+                    {
+                      "interface": "eth4"
+                    },
+                    {
+                      "interface": "eth5"
+                    },
+                    {
+                      "interface": "eth6"
+                    },
+                    {
+                      "interface": "eth7"
+                    },
+                    {
+                      "interface": "eth8"
+                    },
+                    {
+                      "interface": "eth9"
+                    },
+                    {
+                      "interface": "eth10"
+                    },
+                    {
+                      "interface": "eth11"
+                    },
+                    {
+                      "interface": "eth12"
+                    },
+                    {
+                      "interface": "eth13"
+                    },
+                    {
+                      "interface": "eth14"
+                    },
+                    {
+                      "interface": "eth15"
+                    },
+                    {
+                      "interface": "eth16"
+                    }
+                  ],
+                  "hash-policy": "encap3+4",
+                  "lacp-rate": "fast",
+                  "min-links": 16,
+                  "mode": "802.3ad"
+                }
+              },
+              "name": "bond10"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-lacp-encap3-4-slow": {
+    "native_sha256": "b4f2ed0ec6393182f9438d9cf7d9cad275fbef47aa47c77070e6badfce2ed00e",
+    "statements": 8,
+    "syntax_sha256": "ddadaa578190bed505b6fddbbf6db947ff7695d6c54f4ebabf6aeccb78d22264",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "bond9",
+                "vyos-bonding": {
+                  "bond-member": [
+                    {
+                      "interface": "eth1"
+                    },
+                    {
+                      "interface": "eth2"
+                    },
+                    {
+                      "interface": "eth3"
+                    },
+                    {
+                      "interface": "eth4"
+                    }
+                  ],
+                  "hash-policy": "encap3+4",
+                  "lacp-rate": "slow",
+                  "min-links": 4,
+                  "mode": "802.3ad"
+                }
+              },
+              "name": "bond9"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-lacp-isolated-peer": {
+    "native_sha256": "55e8ce840e19b55d3f1f4c312e3163ab76ca5177acc048d21eecd431bc315347",
+    "statements": 8,
+    "syntax_sha256": "79edab10e3731bf017459f177099a81f348e53bb9146a6dd295007765e99b3a8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.10/30"
+                ],
+                "name": "bond0",
+                "vyos-bonding": {
+                  "bond-member": [
+                    {
+                      "interface": "eth0"
+                    },
+                    {
+                      "interface": "eth1"
+                    }
+                  ],
+                  "hash-policy": "layer2+3",
+                  "lacp-rate": "fast",
+                  "min-links": 1,
+                  "mode": "802.3ad"
+                }
+              },
+              "name": "bond0"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "vyos-commit-revisions": 25
+          }
+        }
+      }
+    }
+  },
+  "vyos-lacp-layer2-3-fast": {
+    "native_sha256": "b54d8a727f78baed9c54e16ba87efb4e2a38bfd55032718814ed8ee404823774",
+    "statements": 6,
+    "syntax_sha256": "61bb0c4c9c6f7d460e29358e05c269dd778470cc75598f1945697d08c5686c8d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "bond4",
+                "vyos-bonding": {
+                  "bond-member": [
+                    {
+                      "interface": "eth1"
+                    },
+                    {
+                      "interface": "eth2"
+                    }
+                  ],
+                  "hash-policy": "layer2+3",
+                  "lacp-rate": "fast",
+                  "min-links": 0,
+                  "mode": "802.3ad"
+                }
+              },
+              "name": "bond4"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-lacp-layer2-3-slow": {
+    "native_sha256": "1cb2a48cf7d95e40d68af15343debec63c499c1d9f24490d0460af404b5159e4",
+    "statements": 8,
+    "syntax_sha256": "9c63d5124cdcf91f083532a8ddad091618918ac20ea758cca2be7025281bf012",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "bond3",
+                "vyos-bonding": {
+                  "bond-member": [
+                    {
+                      "interface": "eth1"
+                    },
+                    {
+                      "interface": "eth2"
+                    },
+                    {
+                      "interface": "eth3"
+                    },
+                    {
+                      "interface": "eth4"
+                    }
+                  ],
+                  "hash-policy": "layer2+3",
+                  "lacp-rate": "slow",
+                  "min-links": 4,
+                  "mode": "802.3ad"
+                }
+              },
+              "name": "bond3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-lacp-layer2-fast": {
+    "native_sha256": "009da528b3bf0d719466323a43fdb73f7fd0013657ed3c2745121d8b9c0956ff",
+    "statements": 7,
+    "syntax_sha256": "4255d3046da4fb8ebe26f4c4b64de7c8221fa80ad7d743ea1d57ee90f429b48a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "bond2",
+                "vyos-bonding": {
+                  "bond-member": [
+                    {
+                      "interface": "eth1"
+                    },
+                    {
+                      "interface": "eth2"
+                    },
+                    {
+                      "interface": "eth3"
+                    }
+                  ],
+                  "hash-policy": "layer2",
+                  "lacp-rate": "fast",
+                  "min-links": 1,
+                  "mode": "802.3ad"
+                }
+              },
+              "name": "bond2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-lacp-layer2-slow": {
+    "native_sha256": "cd4f1ad58dfb032d3d7dc635ac13e06689160347fcd5f8cc0f29f44a193749d2",
+    "statements": 6,
+    "syntax_sha256": "f975b4fe1c9fe3484d281660085cad42254b77c69cd35ca2accdf8e1439178d2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "bond1",
+                "vyos-bonding": {
+                  "bond-member": [
+                    {
+                      "interface": "eth1"
+                    },
+                    {
+                      "interface": "eth2"
+                    }
+                  ],
+                  "hash-policy": "layer2",
+                  "lacp-rate": "slow",
+                  "min-links": 0,
+                  "mode": "802.3ad"
+                }
+              },
+              "name": "bond1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-lacp-layer3-4-fast": {
+    "native_sha256": "69408916321a252e07adcf9a735398676c3299d3db226875c1ee54f8dbdf7fde",
+    "statements": 8,
+    "syntax_sha256": "569032187a89d3f82f1fb9081c85a2875a75ef7a8971d84c912c8101f46d53b5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "bond6",
+                "vyos-bonding": {
+                  "bond-member": [
+                    {
+                      "interface": "eth1"
+                    },
+                    {
+                      "interface": "eth2"
+                    },
+                    {
+                      "interface": "eth3"
+                    },
+                    {
+                      "interface": "eth4"
+                    }
+                  ],
+                  "hash-policy": "layer3+4",
+                  "lacp-rate": "fast",
+                  "min-links": 4,
+                  "mode": "802.3ad"
+                }
+              },
+              "name": "bond6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-lacp-layer3-4-slow": {
+    "native_sha256": "120e07352830c2fbe4458b1500527aefb45836e20dd151c627630aad786cec61",
+    "statements": 7,
+    "syntax_sha256": "088dae1848a295d10c07305e26d55b46ad5cb146a55e9e69edc18b5974567d51",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "bond5",
+                "vyos-bonding": {
+                  "bond-member": [
+                    {
+                      "interface": "eth1"
+                    },
+                    {
+                      "interface": "eth2"
+                    },
+                    {
+                      "interface": "eth3"
+                    }
+                  ],
+                  "hash-policy": "layer3+4",
+                  "lacp-rate": "slow",
+                  "min-links": 1,
+                  "mode": "802.3ad"
+                }
+              },
+              "name": "bond5"
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-lldp": {
     "native_sha256": "e16189cba7b21c303fbcf0471a5ca3096c3500cd42b3d91741f59cc18fb94029",
     "statements": 2,

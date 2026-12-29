@@ -2,6 +2,15 @@
 
 This runner tests synthetic CONFIG_DB fixtures against the official SONiC VS image. The archive is cached outside the repository at `~/Library/Caches/opennv-rosetta/docker-sonic-vs.gz`. Its SHA-256 is checked before inspection and load.
 
+## PortChannel minimums and tagged routing
+
+The [four-case plan](campaign-lacp-4.json) checks declared membership and a route over a tagged PortChannel. See [per-case results and remaining checks](../../docs/sonic-routes.md#portchannel-member-readbacks). Run only when all other network guests are stopped. Start with the verified cache and an unused campaign directory. Export a replay outside the recorded captures.
+
+~~~sh
+bash lab/sonic/run.sh campaign lab/sonic/campaign-lacp-4.json
+bash lab/sonic/run.sh export-campaign lab/sonic/campaign-lacp-4.json .lab-cache/sonic-lacp-replay
+~~~
+
 ## Priority maps, scheduling and VXLAN
 
 The [24-case linked configuration run](campaign-linked-24.json) covers static routes and their dependencies, empty ECMP positions, relay and QoS references. See the [saved results, limits and replay commands](../../docs/sonic-routes.md#saved-sonic-vs-trial).

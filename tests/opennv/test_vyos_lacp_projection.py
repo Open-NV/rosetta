@@ -79,6 +79,34 @@ class ProjectionTests(unittest.TestCase):
             )
             self.assertTrue(synchronized(local, offline, wanted, paired=True))
 
+    def test_all_withdrawn_actor_bytes_with_both_carriers_down(self):
+        local = bond("a", (1,))
+        peer = bond("b", (1,)).replace(
+            "Slave Interface: eth2\nMII Status: up", "Slave Interface: eth2\nMII Status: down"
+        )
+        for state in range(256):
+            for on_local in (True, False):
+                inputs = [local, peer]
+                index = 0 if on_local else 1
+                inputs[index] = inputs[index].replace("port state: 0", f"port state: {state}", 1)
+                observed = []
+                if state & 0x30:  # Either collecting or distributing disqualifies the sample.
+                    with self.assertRaises(ValueError):
+                        synchronized(*inputs, (1,), paired=True, withdrawn=observed)
+                    self.assertEqual(observed, [])
+                else:
+                    self.assertTrue(synchronized(*inputs, (1,), paired=True, withdrawn=observed))
+                    self.assertEqual(observed[index], str(state))
+                    self.assertEqual(observed[1 - index], "0")
+
+    def test_synchronization_alone_cannot_replace_active_forwarding(self):
+        for state in range(256):
+            if state == 63:
+                continue
+            local = bond("a").replace("port state: 63", f"port state: {state}", 1)
+            with self.assertRaises(ValueError):
+                synchronized(local, bond("b"), (0, 1), paired=True)
+
     def test_rejects_nonreciprocal_system(self):
         peer = bond("b").replace(MAC_B, "02:00:00:00:00:cc", 1)
         with self.assertRaises(ValueError):

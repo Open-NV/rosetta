@@ -220,7 +220,9 @@ PFCWD = json.loads((ROOT / "lab/sonic/campaign-pfcwd-9.json").read_text())
 ETHERNET = json.loads((ROOT / "lab/sonic/campaign-ethernet-22.json").read_text())
 FABRIC_VARIANTS = json.loads((ROOT / "lab/sonic/campaign-fabric-30.json").read_text())
 LINKED = json.loads((ROOT / "lab/sonic/campaign-linked-24.json").read_text())
+LACP = json.loads((ROOT / "lab/sonic/campaign-lacp-4.json").read_text())
 CAMPAIGNS = [
+    (LACP, 4, 0),
     (LINKED, 24, 0),
     (FABRIC_VARIANTS, 30, 0),
     (ETHERNET, 22, 0),
@@ -348,6 +350,7 @@ def test_sonic_campaign_pins_exact_observed_values(plan, key):
             ETHERNET,
             FABRIC_VARIANTS,
             LINKED,
+            LACP,
         )
         for key in plan["source_fixture_ids"]
     ],
@@ -401,8 +404,8 @@ def test_all_database_campaigns_are_accounted_for_without_double_counting():
         for manifest in CAPTURES.rglob("manifest.json")
         for case in json.loads(manifest.read_text())["cases"]
     ]
-    assert len(results) == len({row["case_id"] for row in results}) == 442
-    assert sum(row["status"] == "passed" for row in results) == 438
+    assert len(results) == len({row["case_id"] for row in results}) == 446
+    assert sum(row["status"] == "passed" for row in results) == 442
     assert {row["case_id"] for row in results if row["status"] == "failed"} == set(OBSERVED_TYPES)
 
 
@@ -489,7 +492,12 @@ def test_linked_route_and_service_dependencies_and_release_reviews(case_id):
     case = json.loads((folder / (case_id + ".json")).read_text())
     native = case["sanitized_readback_config"]
     report = check_device("sonic", json.dumps(native)).candidate
-    assert report.round_trip and not report.unresolved
+    assert report.round_trip
+    assert [(issue.code, issue.item) for issue in report.unresolved] == (
+        [("sonic-portchannel-minimum-members", 1)]
+        if case_id == "sonic-linked-static-tagged-uplink"
+        else []
+    )
     if case_id.startswith("sonic-linked-slot-"):
         assert report.issues == ("sonic-static-route-empty-path-slot-review-required",)
     elif case_id == "sonic-linked-more-qos-port-classifier-map":
@@ -525,3 +533,39 @@ def test_each_observed_slot_stays_attached_to_its_original_path(variant):
     ]
     assert paths("forward") == expected
     assert paths("reverse") == expected[::-1]
+
+
+@pytest.mark.parametrize(
+    "key,minimum,members",
+    [
+        ("sonic-lacp-one-of-two", 1, 2),
+        ("sonic-lacp-two-of-two", 2, 2),
+        ("sonic-lacp-two-of-three", 2, 3),
+        ("sonic-lacp-tagged-route", 1, 2),
+    ],
+)
+def test_captured_aggregate_and_member_withdrawal(key, minimum, members):
+    from opennv_rosetta import check_device
+    from opennv_rosetta.sonic_paths import validate
+
+    path = CAPTURES / "campaigns" / LACP["campaign_id"] / f"{key}.json"
+    case = json.loads(path.read_text())
+    db = case["sanitized_readback_config"]
+    original = json.dumps(case["expected_config"])
+    coverage = validate(original)
+    assert coverage.unverified_fields == coverage.unverified_tables == 0
+    assert check_device("sonic", original, readback=json.dumps(db)).passed_offline_checks
+    (name,) = db["PORTCHANNEL"]
+    assert db["PORTCHANNEL"][name]["min_links"] == str(minimum)
+    assert len(db["PORT"]) == members
+    assert set(db["PORTCHANNEL_MEMBER"]) == {f"{name}|{port}" for port in db["PORT"]}
+    for remaining in range(members - 1, -1, -1):
+        db["PORTCHANNEL_MEMBER"].popitem()
+        if not remaining:
+            del db["PORTCHANNEL_MEMBER"]
+        result = check_device("sonic", original, readback=json.dumps(db))
+        assert result.comparison == "different" and not result.passed_offline_checks
+        assert result.readback.round_trip
+        assert [issue.code for issue in result.readback.unresolved] == (
+            ["sonic-portchannel-minimum-members"] if remaining < minimum else []
+        )

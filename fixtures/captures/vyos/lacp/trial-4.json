@@ -1,0 +1,121 @@
+{
+  "both_endpoints_synchronized_collecting_distributing": true,
+  "candidate_sha256": "55e8ce840e19b55d3f1f4c312e3163ab76ca5177acc048d21eecd431bc315347",
+  "carrier_script_sha256": "0d942feca5f6b96cf4f1d4bc2d64a94d39e3259ca93e5df69a4975408325c9e4",
+  "configuration_readback_verified": true,
+  "confirmed_carrier_events": [
+    "loss0",
+    "restored0",
+    "loss1",
+    "restored1"
+  ],
+  "container": {
+    "cpus": 1,
+    "memory_gib": 3,
+    "network": "none"
+  },
+  "guest": {
+    "emulation": "qemu-system-x86_64 TCG",
+    "memory_mib": 2048,
+    "vcpus": 1
+  },
+  "iso": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "last_step": "complete",
+  "metrics": {
+    "both_local_to_peer": 3,
+    "both_peer_to_local": 3,
+    "loss0_local_to_peer": 3,
+    "loss0_peer_to_local": 3,
+    "loss1_local_to_peer": 3,
+    "loss1_peer_to_local": 3,
+    "restored0_local_to_peer": 3,
+    "restored0_peer_to_local": 3,
+    "restored1_local_to_peer": 3,
+    "restored1_peer_to_local": 3
+  },
+  "observations": [
+    {
+      "both_endpoints_synchronized_collecting_distributing": true,
+      "local_to_peer_replies": 3,
+      "peer_to_local_replies": 3,
+      "phase": "both",
+      "selected_local_members": [
+        0,
+        1
+      ]
+    },
+    {
+      "both_endpoints_synchronized_collecting_distributing": true,
+      "local_to_peer_replies": 3,
+      "peer_to_local_replies": 3,
+      "phase": "loss0",
+      "selected_local_members": [
+        1
+      ],
+      "withdrawn_actor_states": {
+        "after": {
+          "local": 15,
+          "peer": 15
+        },
+        "before": {
+          "local": 15,
+          "peer": 15
+        }
+      }
+    },
+    {
+      "both_endpoints_synchronized_collecting_distributing": true,
+      "local_to_peer_replies": 3,
+      "peer_to_local_replies": 3,
+      "phase": "restored0",
+      "selected_local_members": [
+        0,
+        1
+      ]
+    },
+    {
+      "both_endpoints_synchronized_collecting_distributing": true,
+      "local_to_peer_replies": 3,
+      "peer_to_local_replies": 3,
+      "phase": "loss1",
+      "selected_local_members": [
+        0
+      ],
+      "withdrawn_actor_states": {
+        "after": {
+          "local": 15,
+          "peer": 15
+        },
+        "before": {
+          "local": 15,
+          "peer": 15
+        }
+      }
+    },
+    {
+      "both_endpoints_synchronized_collecting_distributing": true,
+      "local_to_peer_replies": 3,
+      "peer_to_local_replies": 3,
+      "phase": "restored1",
+      "selected_local_members": [
+        0,
+        1
+      ]
+    }
+  ],
+  "observed_utc": "2026-12-29T11:13:26.526555+00:00",
+  "physical_failover_asserted": false,
+  "physical_interfaces_or_identifiers_exported": false,
+  "pings_per_direction": 3,
+  "probe_sha256": "92d38aac87ec57f80e601396670487e28678733514ccca681a046dc910e89a64",
+  "readback_statement_count": 8,
+  "reason": null,
+  "schema": "opennv-vyos-lacp-8023ad-single-guest/v3",
+  "status": "pass",
+  "stimulus": "QEMU set_link on both endpoints of one private link at a time",
+  "topology": "one VyOS guest with two bonded members and two peer ports on private guest-only links",
+  "topology_script_sha256": "306e521e19fc4b2d465a942a60742669d02a3f0b00c11a5b9da560b4100b6b48",
+  "virtio_advertised_duplex": "full",
+  "virtio_advertised_mbps": 1000
+}

@@ -404,9 +404,9 @@ def check_references(
         ref("sonic-stp-port", index, port["interface"] in interface_names)
     switching = device.get("sonic-switching", {})
     mclag_domains = {row["domain-id"] for row in switching.get("mclag-domain", [])}
-    member_links = {
+    member_links = Counter(
         row["config"]["aggregate-id"] for row in interfaces if "aggregate-id" in row["config"]
-    }
+    )
     for index, domain in enumerate(switching.get("mclag-domain", []), start=1):
         ref("sonic-mclag-peer-link", index, domain["peer-link"] in interface_names)
         if domain["peer-link"].startswith("PortChannel"):
@@ -1177,8 +1177,31 @@ def check_references(
         for interface in row.get("backbone-interface", []):
             ref("xr-iccp-backbone-interface", index, interface in interface_names)
 
+    # Keep sparse snippets representable. Closed-world checks can only count
+    # locally declared membership, never partner selection or carrier state.
+    xr_member_counts = Counter(
+        f"Bundle-Ether{membership['id']}"
+        for port in interfaces
+        if (membership := port["config"].get("channel-group")) and xr_bundle.is_member(port["name"])
+    )
     for index, entry in enumerate(interfaces, 1):
         name, cfg = entry["name"], entry["config"]
+        if "min-links" in cfg:
+            ref("sonic-portchannel-minimum-members", index, member_links[name] >= cfg["min-links"])
+        bond = cfg.get("vyos-bonding", {})
+        if "min-links" in bond:
+            ref(
+                "vyos-bond-minimum-members",
+                index,
+                len(bond.get("bond-member", ())) >= bond["min-links"],
+            )
+        xr_parent = cfg.get("iosxr-bundle", {})
+        if "minimum-active-links" in xr_parent:
+            ref(
+                "xr-bundle-minimum-members",
+                index,
+                xr_member_counts[name] >= xr_parent["minimum-active-links"],
+            )
         if group := cfg.get("channel-group"):
             if xr_bundle.is_member(name):
                 ref("xr-bundle-parent", index, f"Bundle-Ether{group['id']}" in interface_names)

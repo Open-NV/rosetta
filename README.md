@@ -167,6 +167,7 @@ Review [tracked static routes on IOS and IOS XE](docs/tracked-static-routes.md),
 - [EOS spanning tree](docs/eos-spanning-tree.md) covers MST priorities, port types and BPDU Guard.
 - [Aggregation across eight profiles](docs/aggregation-labs.md) explains the generated configurations, changed readbacks and field checks for Ethernet bundles.
 - [Ethernet LACP](docs/lacp.md) covers Catalyst, Nexus and EOS controls and a [two-member failover trial](lab/eos/lacp/README.md) with a Linux bond.
+- [VyOS LACP trial](lab/vyos/lacp/README.md) covers a two-member bond and a Linux peer on private virtual links.
 - [IOS XR Ethernet bundles](docs/xr-bundles.md) and [VyOS bonding](docs/vyos-bonds.md) cover member links and thresholds.
 - [NX-OS management routes](docs/nxos-vrf-routes.md) covers IPv4 next hops inside the management VRF.
 - [Hardware profiles and capacity alerts](docs/resource-controls.md) cover SDM, egress TCAM budgets, XR classifier keys, routing scale, EOS slice alerts, QFP loads and VyOS connection limits.

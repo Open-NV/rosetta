@@ -1,0 +1,32 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-lacp-4",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 4,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-lacp-one-of-two",
+      "status": "passed",
+      "input_sha256": "83aeb5f82ade435e0091a794c054005189a443265ef64cd4b55c7120af7bedf3"
+    },
+    {
+      "case_id": "sonic-lacp-two-of-two",
+      "status": "passed",
+      "input_sha256": "f5df423a7ddafea0b46416105e795400f78f61524378aa3c912bc4e242e70032"
+    },
+    {
+      "case_id": "sonic-lacp-two-of-three",
+      "status": "passed",
+      "input_sha256": "81021f211c46e30c4656614af3070b6db1e32e7dbfbf3df3a39a80418bfd88af"
+    },
+    {
+      "case_id": "sonic-lacp-tagged-route",
+      "status": "passed",
+      "input_sha256": "387c0508be0c8288fa97547a12209fdcfc195e7bfc194c576aacf53bd1a47c5c"
+    }
+  ]
+}

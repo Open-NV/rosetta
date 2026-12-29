@@ -814,6 +814,9 @@ eos,research,eos-wired-six-ports,dot1x-radius-server,5
 eos,research,eos-wired-six-ports,dot1x-radius-server,6
 eos,hardware,eos-mirror-to-cpu,mirror-source-interface,1
 sonic,typed,macsec-binding,interface-macsec-policy,1
+sonic,typed,bundle-minimum-1,sonic-portchannel-minimum-members,1
+sonic,typed,bundle-minimum-2,sonic-portchannel-minimum-members,1
+sonic,typed,bundle-minimum-1024,sonic-portchannel-minimum-members,1
 sonic,typed,static-ifname,static-route-interface,1
 sonic,typed,static-paired-0,static-route-interface,1
 sonic,typed,static-paired-0,static-route-interface,2
@@ -862,6 +865,7 @@ sonic,research,sonic-dhcp4-port-ips,dhcp-binding-port,1
 sonic,research,sonic-dhcp4-port-ips,dhcp-server-vlan,1
 sonic,research,sonic-dhcp4-port-ranges,dhcp-binding-port,1
 sonic,research,sonic-dhcp4-port-ranges,dhcp-server-vlan,1
+sonic,research,sonic-linked-static-tagged-uplink,sonic-portchannel-minimum-members,1
 sonic,research,sonic-mclag-domain-and-member,sonic-mclag-member-links,1
 sonic,research,sonic-mclag-domain-and-member,sonic-mclag-peer-link,1
 sonic,research,sonic-mclag-domain-and-member,sonic-mclag-peer-member-links,1

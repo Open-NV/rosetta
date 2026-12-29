@@ -142,12 +142,12 @@ def peer_setup():
     ip("address", "add", base_probe.PEER_IP + "/30", "dev", "bond0")
 
 
-def matched(wanted, *, final=False):
+def matched(wanted, *, final=False, withdrawn=None):
     status = "/proc/net/bonding/bond0"
     local = run(["cat", status], "bond_baseline")
     peer = run(["ip", "netns", "exec", PEER, "cat", status], "bond_baseline")
     try:
-        return synchronized(local, peer, wanted, paired=True)
+        return synchronized(local, peer, wanted, paired=True, withdrawn=withdrawn)
     except ValueError as exc:
         if final:
             # Export only an assertion line, member counts and two-bit carrier masks.
@@ -168,10 +168,11 @@ def matched(wanted, *, final=False):
 
 
 def sample(wanted):
+    states = []
     deadline = time.monotonic() + 45
-    while not matched(wanted):
+    while not matched(wanted, withdrawn=states):
         if time.monotonic() >= deadline:
-            if matched(wanted, final=True):
+            if matched(wanted, final=True, withdrawn=states):
                 break
             raise TrialError("negotiation")
         time.sleep(1)
@@ -186,8 +187,9 @@ def sample(wanted):
         )
         if base_probe.parse_ping(output) != (3, 3):
             raise TrialError("traffic")
-    if not matched(wanted, final=True):
+    if not matched(wanted, final=True, withdrawn=states):
         raise TrialError("negotiation")
+    return states
 
 
 def probe():
@@ -202,8 +204,8 @@ def probe():
         for stage, wanted in PHASES:
             if stage != "both":
                 print("ROSETTA_LACP carrier " + stage, flush=True)
-            sample(wanted)
-            print("ROSETTA_LACP " + stage + " 3 3", flush=True)
+            states = sample(wanted)
+            print("ROSETTA_LACP " + stage + " 3 3", *states, flush=True)
     finally:
         if not base_probe._cleanup(created):
             raise TrialError("peer_cleanup")

@@ -25,6 +25,8 @@ The optional closed-world check examines each explicit egress, destination VRF a
 
 The [24-case plan](../lab/sonic/campaign-linked-24.json) combines 20 routes, a DHCP relay SVI and three port QoS examples with their local references. The [capture manifest](../fixtures/captures/sonic/campaigns/sonic-linked-24/manifest.json) records the results on `master.1318746-cbd805516`. All 24 CONFIG_DB readbacks matched the submitted values and types. Six cases exercise empty slots with the order reversed in each pair. Other cases include VRF leaking, IPv6, BFD enabled or explicitly disabled, a VLAN interface, a tagged PortChannel and unequal distances. The earlier fragments remain available to exercise missing dependencies.
 
+The tagged route in `sonic-linked-static-tagged-uplink` names a PortChannel with an explicit minimum but omits its member rows. The saved readback remains valid. Checking that fragment as a complete device now raises `sonic-portchannel-minimum-members`. The companion [research case](../fixtures/research/sonic.json) `sonic-lacp-tagged-route` supplies the physical ports and member rows for a separate four-case trial. Only the original fragment was part of the 24-case run.
+
 The test compared database contents. It did not measure route installation, ECMP distribution, timers, relay delivery or physical queues. Keep the six empty-slot cases under release review and check the classifier's egress queues on the target ASIC.
 
 Replay the saved readbacks and negative cases offline.
@@ -39,3 +41,16 @@ For a fresh trial, follow the [lab preparation steps](../lab/sonic/README.md) wi
 bash lab/sonic/run.sh campaign lab/sonic/campaign-linked-24.json
 bash lab/sonic/run.sh export-campaign lab/sonic/campaign-linked-24.json "$(mktemp -d)/sonic-linked-replay"
 ```
+
+## PortChannel member readbacks
+
+The [four-case manifest](../fixtures/captures/sonic/campaigns/sonic-lacp-4/manifest.json) records an isolated CONFIG_DB write and read for each of four Ethernet configurations on the same VS build. All four retained every submitted value and type. See the [pinned table definitions](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-portchannel.yang) and the [input list](../lab/sonic/campaign-lacp-4.json).
+
+| Case | Members | Required | Additional dependency |
+| --- | ---: | ---: | --- |
+| [One of two](../fixtures/captures/sonic/campaigns/sonic-lacp-4/sonic-lacp-one-of-two.json) | 2 | 1 | None |
+| [Two of two](../fixtures/captures/sonic/campaigns/sonic-lacp-4/sonic-lacp-two-of-two.json) | 2 | 2 | None |
+| [Two of three](../fixtures/captures/sonic/campaigns/sonic-lacp-4/sonic-lacp-two-of-three.json) | 3 | 2 | None |
+| [Tagged route](../fixtures/captures/sonic/campaigns/sonic-lacp-4/sonic-lacp-tagged-route.json) | 2 | 1 | IPv4 route via PortChannel24.345 |
+
+Each minimum counts only the declared members of its own PortChannel. Removing a required member must trigger a review even if the rest of the database remains unchanged. These readbacks do not establish service consumption, negotiation, route installation, physical link failure or packet delivery. Verify team state on the target, check the route and the next hop on the tagged subinterface, then withdraw and restore each member individually while measuring traffic in both directions.

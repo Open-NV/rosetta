@@ -16,11 +16,17 @@ Each positive case checks the exact modeled fields after parsing and the complet
 | [Managed XE](managed-lan-switching.md) | 36 | Three group numbers, independent active and passive choices on two ports, and zero, default and highest numeric priorities. Requires the appropriate LAN hardware, a Manager preview and controller acceptance. |
 | [IOS XR](xr-bundles.md) | 48 | Minimum one or two, both member modes, three priority values and short period present or omitted. No protection or standby timing is inferred. |
 | SONiC | 12 | Two administrative states, minimum one or two and three member sets. Table keys and string leaf values must survive JSON round trips. Port availability and LACP team state remain external. |
-| [VyOS](vyos-bonds.md) | 60 | Two member pairs, five transmit hash choices, both LACP rates and explicit minima of zero, one and two. Even where zero and one have the same operational effect, Rosetta keeps the configured number. |
+| [VyOS](vyos-bonds.md) | 60 | Two member pairs, five transmit hash choices, both LACP rates and explicit minima of zero, one and two. Rosetta retains the configured number. See the [separate trial with a Linux peer](../lab/vyos/lacp/README.md) for the hardware-independent checks on one configuration. |
 
 In total, the tests check 408 configurations and 1,284 changes within those configurations. Another 84 tests try rendering explicit system, member and aggregate settings from the four switch profiles to each of the other seven targets. Each attempt must stop on the profile mismatch. These generated combinations reuse syntax already represented by the source and tests. They contribute no new primary inventory entries or device observations.
 
 The [managed interface reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html) and [XR bundle commands](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/link-bundling-commands.html) use different ranges for member priority. The [SONiC PortChannel schema](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-portchannel.yang) defines the minimum in CONFIG_DB. The [VyOS rolling guide](https://docs.vyos.io/en/rolling/configuration/interfaces/bonding.html) explains the mode dependencies and hashing choices.
+
+## Checking configured minimums
+
+[Threshold tests](../tests/opennv/test_aggregate_minimums.py) vary the required and available counts independently. The complete-device check counts members separately for each IOS XR bundle, VyOS bond and SONiC PortChannel. A missing member can appear on the candidate, the readback, or both. Check both sides even when the configurations agree. A matching but incomplete configuration still requires review.
+
+In the [SONiC fixtures](../fixtures/typed/sonic.json), `bundle-minimum-1`, `bundle-minimum-2`, `bundle-minimum-1024` and [the tagged uplink](sonic-routes.md#saved-sonic-vs-trial) retain their original inputs. All four need more member rows when evaluated alone. The 1,023 and 1,024 member tests exercise the [schema boundary](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-portchannel.yang#L80-L85) with synthetic input. They make no claim about switch capacity.
 
 ## Qualifying the complete Ethernet path
 

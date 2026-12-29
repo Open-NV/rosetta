@@ -40,6 +40,10 @@ The same-profile parser and renderer cover selected IOS, autonomous IOS XE, NX-O
 
 A complete configuration must resolve any explicit member controls to dynamic membership and its aggregate. The checker counts configured active and passive members when comparing a threshold. Even at an explicit minimum of zero, an empty aggregate with LACP controls still lacks members. Negotiation can reduce the usable count further. A matching readback preserves review flags for hardware limits, peer settings and failure policy.
 
+For IOS XR, SONiC and VyOS, [complete-device checks](aggregation-labs.md#checking-configured-minimums) also compare the declared minimum with configured membership. Only a live check can establish how many ports negotiated and forwarded.
+
+The [VyOS 802.3ad trial](../lab/vyos/lacp/README.md) recorded 30 replies across five checkpoints with a minimum of one. Both disconnected endpoints retained the synchronization flag while collection and distribution were clear. Check carrier, selected membership, forwarding flags and actual traffic together.
+
 The [isolated cEOSarm 4.35.8M trial](../lab/eos/lacp/README.md) reached both peers over either single surviving link under the baseline settings. With a minimum of two and review interval zero together, losing one member took the aggregate down. The [command and traffic evidence](../fixtures/captures/eos/lacp/) includes the earlier interrupted check. Test the target pair separately before relying on fallback, hashing or convergence timing.
 
 ## Negotiation and forwarding validation

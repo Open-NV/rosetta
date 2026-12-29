@@ -12,8 +12,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos | [224](../fixtures/typed/nxos.json) | [370](../fixtures/research/nxos.json) | 340 | 0 | 145 |
 | iosxr | [173](../fixtures/typed/iosxr.json) | [466](../fixtures/research/iosxr.json) | 388 | 52 | 139 |
 | eos | [201](../fixtures/typed/eos.json) | [349](../fixtures/research/eos.json) | 327 | 0 | 153 |
-| sonic | [123](../fixtures/typed/sonic.json) | [464](../fixtures/research/sonic.json) | 461 | 0 | 178 |
-| vyos | [178](../fixtures/typed/vyos.json) | [427](../fixtures/research/vyos.json) | 416 | 0 | 166 |
+| sonic | [123](../fixtures/typed/sonic.json) | [468](../fixtures/research/sonic.json) | 465 | 0 | 179 |
+| vyos | [178](../fixtures/typed/vyos.json) | [438](../fixtures/research/vyos.json) | 427 | 0 | 166 |
 
 ## ios
 
@@ -2709,6 +2709,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-linked-slot-lookup-reverse | vrf-and-route-leaking | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
 | sonic-linked-slot-both-forward | vrf-and-route-leaking | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
 | sonic-linked-slot-both-reverse | vrf-and-route-leaking | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
+| sonic-lacp-one-of-two | lacp-port-channel | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-portchannel.yang) |
+| sonic-lacp-two-of-two | lacp-port-channel | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-portchannel.yang) |
+| sonic-lacp-two-of-three | lacp-port-channel | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-portchannel.yang) |
+| sonic-lacp-tagged-route | static-routes | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-portchannel.yang) |
 
 ## vyos
 
@@ -3141,3 +3145,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-relay-replace-hop-8-size-576 | dhcp-relay | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |
 | vyos-relay-discard-hop-2-size-1200 | dhcp-relay | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |
 | vyos-relay-forward-hop-10-size-576 | dhcp-relay | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |
+| vyos-lacp-isolated-peer | bond-lacp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bonding.html) |
+| vyos-lacp-layer2-slow | bond-lacp | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bonding.xml.in#L110-L143) |
+| vyos-lacp-layer2-fast | bond-lacp | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bonding.xml.in#L110-L143) |
+| vyos-lacp-layer2-3-slow | bond-lacp | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bonding.xml.in#L110-L143) |
+| vyos-lacp-layer2-3-fast | bond-lacp | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bonding.xml.in#L110-L143) |
+| vyos-lacp-layer3-4-slow | bond-lacp | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bonding.xml.in#L110-L143) |
+| vyos-lacp-layer3-4-fast | bond-lacp | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bonding.xml.in#L110-L143) |
+| vyos-lacp-encap2-3-slow | bond-lacp | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bonding.xml.in#L110-L143) |
+| vyos-lacp-encap2-3-fast | bond-lacp | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bonding.xml.in#L110-L143) |
+| vyos-lacp-encap3-4-slow | bond-lacp | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bonding.xml.in#L110-L143) |
+| vyos-lacp-encap3-4-fast | bond-lacp | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bonding.xml.in#L110-L143) |
