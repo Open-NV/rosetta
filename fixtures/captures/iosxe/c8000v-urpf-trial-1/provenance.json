@@ -1,0 +1,50 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "started_utc": "2026-12-29T17:44:55Z",
+  "finished_utc": "2026-12-29T18:14:52Z",
+  "candidate": "lab/c8000v/urpf.cfg",
+  "status": "incomplete",
+  "exit_code": 1,
+  "command_results": {
+    "v6-acl-defined": "confirmed",
+    "gi1-present": "confirmed",
+    "v4-strict": "confirmed",
+    "v6-strict": "confirmed",
+    "gi2-present": "confirmed",
+    "v4-loose": "confirmed",
+    "v6-loose-named-acl": "confirmed"
+  },
+  "selected_lines": 13,
+  "verified_full_scope": false,
+  "missing": [
+    "ACL header"
+  ],
+  "forwarding_tested": false,
+  "persistence_tested": false,
+  "managed_tested": false,
+  "runner_revision": "13ab904f94006cd63eac18d4431b17b810ac0121",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "8d1120f71ee77b3e9042dacf191e7aaf83e3fb6d9d2eea7f716b8bb2189fb4fe",
+    "lab/c8000v/run.sh": "2ae71d844afc8b0186d0c5314c14de957bebd149e5d1c146bfc625209afe9e22",
+    "lab/c8000v/run-container.sh": "373b320c1066b4add2cc6e8be1d568a966e23c817d643c3cffe4e35ef5bbb71f",
+    "lab/c8000v/run-c8000v.exp": "3f5d73684b71ffb48377ee552c49063ae1b449e780a272d1d1929d7e9e09dc4c",
+    "lab/c8000v/run-c8000v-urpf.exp": "937d955cfa56bb9ff3e6b531e0eca3848315ea78e2fd5d2f22e1bf297f36e5d3",
+    "lab/c8000v/urpf.cfg": "a3af8681c4551a0f254b96292f83b04b126b3f8b43866caf009ee1a583e3ba12",
+    "lab/c8000v/replay_urpf.py": "7e86182d4042e4c41d5573e6a06b9b2c624abba64209615289617e3577447a77"
+  },
+  "scope": "All CLI probes returned their expected prompts. Two interface blocks matched in isolation. The sequence entry lacks its ACL header in the selected text, so the host verifier rejected the readback. Missing header cause unknown. No whole ACL, exception behavior, packet delivery or controller claim.",
+  "artifact_sha256": {
+    "readback.txt": "7aaf9585e8763a68ae469a831b03f016b1686e2bc6f9f08fe90bc5525c87f103"
+  }
+}

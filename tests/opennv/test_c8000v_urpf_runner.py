@@ -202,10 +202,34 @@ assert input() == "terminal length 0"
 print(state, end="", flush=True)
 assert input() == "terminal width 512"
 print(state, end="", flush=True)
+assert input() == "show running-config"
+print("Building configuration...")
+print("Current configuration : 4096 bytes")
+print("hostname ROSETTA-C8000V")
+if "ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS" not in rejected:
+    print("ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS")
+    print(" permit ipv6 2001:DB8:2::/64 any")
+print("!")
+print("interface GigabitEthernet1")
+print(" description LAB-URPF-STRICT-DUAL-STACK")
+print(" ip address 192.0.2.1 255.255.255.0")
+print(" ipv6 address 2001:DB8:1::1/64")
+if "ip verify unicast source reachable-via rx" not in rejected:
+    print(" ip verify unicast source reachable-via rx")
+if "ipv6 verify unicast source reachable-via rx" not in rejected:
+    print(" ipv6 verify unicast source reachable-via rx")
+print("!")
+print("interface GigabitEthernet2")
+print(" description LAB-URPF-LOOSE-DUAL-STACK")
+print(" ip address 198.51.100.1 255.255.255.0")
+print(" ipv6 address 2001:DB8:2::1/64")
+if "ip verify unicast source reachable-via any" not in rejected:
+    print(" ip verify unicast source reachable-via any")
+if "ipv6 verify unicast source reachable-via any ROSETTA-URPF-V6-EXCEPTIONS" not in rejected:
+    print(" ipv6 verify unicast source reachable-via any ROSETTA-URPF-V6-EXCEPTIONS")
+print("end")
+print(state, end="", flush=True)
 sections = {
-    "show running-config | section ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS$": [
-        "ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS", " permit ipv6 2001:DB8:2::/64 any",
-    ],
     "show running-config | section interface GigabitEthernet1$": [
         "interface GigabitEthernet1", " description LAB-URPF-STRICT-DUAL-STACK",
         " ip address 192.0.2.1 255.255.255.0", " ipv6 address 2001:DB8:1::1/64",

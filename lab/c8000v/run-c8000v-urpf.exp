@@ -49,6 +49,107 @@ proc urpf_capture_section {command prompt expected selected_name} {
     }
 }
 
+proc urpf_capture_acl {prompt expected accepted} {
+    global urpf_selected
+    # Keep full serial output private. Only the fixed parent and child
+    # below may enter urpf_selected.
+    set frame 0
+    set ends 0
+    set hosts 0
+    set headers 0
+    set acl_active 0
+    set acl_body {}
+    set banner_marker ""
+    send -- "show running-config\r"
+    expect {
+        -nocase -re $::terms_prompt_pattern { puts stderr "C8000V uRPF stopped at a terms prompt"; exit 2 }
+        -re {^([^\r\n]*)[\r\n]+} {
+            set raw $expect_out(1,string)
+            regsub -all {\x1b\[[0-9;]*m} $raw "" raw
+            if {!$frame} {
+                set preamble [string trim $raw]
+                if {[regexp {^(\*?[A-Za-z]{3} +[0-9]+ [0-9:.]+( [A-Za-z]+)?: )?%SYS-5-CONFIG_I: } $preamble]} {
+                    exp_continue
+                }
+                if {$preamble eq "" || $preamble eq "show running-config" || $preamble eq "Building configuration..."} {
+                    exp_continue
+                }
+                if {[regexp {^Current configuration[ \t]*:[ \t]+[0-9]+ bytes[ \t]*$} $preamble]} {
+                    set frame 1
+                    exp_continue
+                }
+                puts stderr "C8000V uRPF rejected an unframed IPv6 ACL readback line"
+                exit 1
+            }
+            if {[regexp {[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]} $raw]} {
+                puts stderr "C8000V uRPF rejected control data in running-config frame"
+                exit 1
+            }
+            if {$banner_marker ne ""} {
+                if {$raw eq $banner_marker} { set banner_marker "" }
+                exp_continue
+            }
+            if {!$ends && [regexp {^banner[ \t]+[^ \t]+[ \t]+(\^.|[^\r\n\t ])$} $raw -> marker]} {
+                set banner_marker $marker
+                set acl_active 0
+                exp_continue
+            }
+            set indented [expr {[string index $raw 0] in {" " "\t"}}]
+            regsub -all {[ \t]+} [string trim $raw] { } line
+            if {$line eq ""} { exp_continue }
+            if {$ends} {
+                puts stderr "C8000V uRPF rejected trailing data after the running-config frame"
+                exit 1
+            }
+            if {!$indented} {
+                set acl_active 0
+                if {$line eq "Building configuration..." || [regexp {^Current configuration[ \t]*:} $line]} {
+                    puts stderr "C8000V uRPF rejected duplicate running-config frame header"
+                    exit 1
+                }
+                if {$line eq "end"} { incr ends; exp_continue }
+                if {$line eq "hostname ROSETTA-C8000V"} { incr hosts }
+                if {$line eq "ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS"} {
+                    incr headers
+                    if {$headers > 1} {
+                        puts stderr "C8000V uRPF found duplicate IPv6 ACL headers"
+                        exit 1
+                    }
+                    set acl_active 1
+                }
+                exp_continue
+            }
+            if {$acl_active} {
+                if {$line in $expected} {
+                    lappend acl_body $line
+                } else {
+                    puts stderr "C8000V uRPF found an unexpected line inside the selected IPv6 ACL"
+                    exit 1
+                }
+            }
+            exp_continue
+        }
+        -re $prompt { }
+        timeout { puts stderr "C8000V uRPF timed out during IPv6 ACL running-config readback"; exit 124 }
+        eof { qemu_failure "uRPF IPv6 ACL running-config readback" }
+    }
+    if {$frame != 1 || $ends != 1 || $hosts != 1 || $banner_marker ne ""} {
+        puts stderr "C8000V uRPF rejected incomplete IPv6 ACL running-config frame"
+        exit 1
+    }
+    if {$accepted eq "confirmed"} {
+        if {$headers != 1 || [llength $acl_body] != 1} {
+            puts stderr "C8000V uRPF did not find one canonical ACE under the selected IPv6 ACL"
+            exit 1
+        }
+        lappend urpf_selected "ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS"
+        lappend urpf_selected " [lindex $acl_body 0]"
+    } elseif {$headers != 0 || [llength $acl_body] != 0} {
+        puts stderr "C8000V uRPF found the rejected IPv6 ACL in running-config"
+        exit 1
+    }
+}
+
 proc urpf_readback {} {
     global capture urpf_results sent_commands urpf_selected
     set urpf_selected {}
@@ -71,7 +172,9 @@ proc urpf_readback {} {
         " ipv6 address 2001:DB8:2::1/64" \
         " ip verify unicast source reachable-via any" \
         " ipv6 verify unicast source reachable-via any ROSETTA-URPF-V6-EXCEPTIONS"]
-    urpf_capture_section "show running-config | section ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS$" {ROSETTA-C8000V# *$} $selected "IPv6 exception ACL"
+    urpf_capture_acl {ROSETTA-C8000V# *$} [list \
+        "permit ipv6 2001:DB8:2::/64 any" \
+        "sequence 10 permit ipv6 2001:DB8:2::/64 any"] $urpf_results(v6-acl-defined)
     urpf_capture_section "show running-config | section interface GigabitEthernet1$" {ROSETTA-C8000V# *$} $selected "GigabitEthernet1"
     urpf_capture_section "show running-config | section interface GigabitEthernet2$" {ROSETTA-C8000V# *$} $selected "GigabitEthernet2"
     set fd [open "$capture.part" w]

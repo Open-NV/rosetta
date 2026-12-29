@@ -1,0 +1,42 @@
+Probe v6-acl-defined confirmed
+Probe gi1-present confirmed
+Probe v4-strict confirmed
+Probe v6-strict confirmed
+Probe gi2-present confirmed
+Probe v4-loose confirmed
+Probe v6-loose-named-acl confirmed
+Candidate commands sent in fixed order:
+ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS
+permit ipv6 2001:DB8:2::/64 any
+exit
+interface GigabitEthernet1
+description LAB-URPF-STRICT-DUAL-STACK
+ip address 192.0.2.1 255.255.255.0
+ipv6 address 2001:DB8:1::1/64
+ip verify unicast source reachable-via rx
+ipv6 verify unicast source reachable-via rx
+exit
+interface GigabitEthernet2
+description LAB-URPF-LOOSE-DUAL-STACK
+ip address 198.51.100.1 255.255.255.0
+ipv6 address 2001:DB8:2::1/64
+ip verify unicast source reachable-via any
+ipv6 verify unicast source reachable-via any ROSETTA-URPF-V6-EXCEPTIONS
+exit
+end
+terminal length 0
+terminal width 512
+Allowlisted uRPF running-config lines matched:
+ sequence 10 permit ipv6 2001:DB8:2::/64 any
+interface GigabitEthernet1
+ description LAB-URPF-STRICT-DUAL-STACK
+ ip address 192.0.2.1 255.255.255.0
+ ip verify unicast source reachable-via rx
+ ipv6 address 2001:DB8:1::1/64
+ ipv6 verify unicast source reachable-via rx
+interface GigabitEthernet2
+ description LAB-URPF-LOOSE-DUAL-STACK
+ ip address 198.51.100.1 255.255.255.0
+ ip verify unicast source reachable-via any
+ ipv6 address 2001:DB8:2::1/64
+ ipv6 verify unicast source reachable-via any ROSETTA-URPF-V6-EXCEPTIONS
