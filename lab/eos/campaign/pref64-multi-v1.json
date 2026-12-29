@@ -1,0 +1,43 @@
+{
+  "case_set_id": "eos-pref64-multi-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "ipv6 nd ra pref64",
+    "interface Vlan880",
+    "interface Vlan881"
+  ],
+  "cases": [
+    {
+      "id": "well-known-then-network-specific",
+      "source": "https://www.arista.com/en/support/toi/tag/pref64",
+      "assumption": "Check whether two distinct PREF64 commands coexist on one fresh SVI, in WKP then NSP order. No translator or traffic is configured.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "interface Vlan880", "mode": "interface"},
+        {"command": "ipv6 nd ra pref64 64:ff9b::/96", "mode": "interface"},
+        {"command": "ipv6 nd ra pref64 2001:db8:880::/96", "mode": "interface"}
+      ],
+      "expected": [
+        "interface Vlan880",
+        "   ipv6 nd ra pref64 64:ff9b::/96",
+        "   ipv6 nd ra pref64 2001:db8:880::/96"
+      ]
+    },
+    {
+      "id": "network-specific-then-well-known",
+      "source": "https://www.arista.com/en/support/toi/tag/pref64",
+      "assumption": "Check whether two distinct PREF64 commands coexist on a second fresh SVI, in NSP then WKP order. No translator or traffic is configured.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "interface Vlan881", "mode": "interface"},
+        {"command": "ipv6 nd ra pref64 2001:db8:881::/96", "mode": "interface"},
+        {"command": "ipv6 nd ra pref64 64:ff9b::/96", "mode": "interface"}
+      ],
+      "expected": [
+        "interface Vlan881",
+        "   ipv6 nd ra pref64 2001:db8:881::/96",
+        "   ipv6 nd ra pref64 64:ff9b::/96"
+      ]
+    }
+  ]
+}
