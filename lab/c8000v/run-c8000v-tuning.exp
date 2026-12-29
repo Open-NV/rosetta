@@ -281,7 +281,11 @@ proc tuning_refresh_prompt {} {
     expect {
         -nocase -re $terms_prompt_pattern { return 0 }
         -nocase -re {username:|password:|--more--|press any key|% invalid input|% error} { return 0 }
-        -re {^([^\r\n]*)[\r\n]+} {
+        -re {^[\r\n]+} {
+            set boundary 1
+            exp_continue -continue_timer
+        }
+        -re {^([^\r\n]+)[\r\n]+} {
             if {[catch {full_clean_line $expect_out(1,string)} line]} { return 0 }
             if {$line ne "" && ![regexp {^([^#>\r\n]{0,72}: )?%[A-Z0-9_]+-[0-7]-[A-Z0-9_]+: } $line]} {
                 return 0

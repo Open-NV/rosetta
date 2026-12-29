@@ -231,7 +231,12 @@ def test_rejected_first_scan_prevents_a_second_query_and_cannot_be_counted_twice
     from lab.c8000v.limit_projection import project
     from opennv_rosetta import ConfigError
 
-    record, early, final = _scans(3, "e7f6ddc6d62b6b68bfe004edc467c2d1cb565d72", delay=0)
+    record, early, final = _scans(
+        3,
+        "e7f6ddc6d62b6b68bfe004edc467c2d1cb565d72",
+        "55983957ecb6965f58654e08a3067d811a25afcd11c69e62ed58b0fcec87ac17",
+        delay=0,
+    )
     assert record["initial_results"] == record["readback_results"] == ["unavailable"] * 12
     assert not record["readback_verified"]
     assert record["delayed_scan_attempted"] is False
