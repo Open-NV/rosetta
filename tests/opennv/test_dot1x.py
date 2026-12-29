@@ -109,7 +109,7 @@ def test_duplicate_global_and_interface_settings_fail_closed():
         ("iosxe", "authentication order mab webauth"),
         ("nxos", "dot1x authentication order eap"),
         ("nxos", "dot1x host-mode multi-domain extra"),
-        ("eos", "dot1x mac based authentication always"),
+        ("eos", "dot1x mac based authentication always extra"),
         ("eos", "dot1x host-mode multi-auth"),
     ],
 )

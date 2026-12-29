@@ -122,7 +122,7 @@ Review [tracked static routes on IOS and IOS XE](docs/tracked-static-routes.md),
 - [SONiC counter polling](docs/sonic-flex.md) covers polling intervals, enable and delay settings, bulk reads and 30 database comparisons.
 - [SONiC port access control](docs/sonic-pac.md) covers CLI replay, two CONFIG_DB encodings and MAC move guard.
 - [Ethernet MAC ACLs](docs/mac-acl.md) covers ordered rules and ingress bindings, including IOS XR Ethernet services.
-- [802.1X and MAB](docs/dot1x.md) covers global enablement, supported authenticator settings and Cisco 8000 IOS XR standalone MAB.
+- [802.1X and MAB](docs/dot1x.md) covers Catalyst wired AAA, method order and priority, host modes, timers, six cEOS configuration readbacks and Cisco 8000 IOS XR standalone MAB.
 - [IOS and XE pseudowires](docs/cisco-l2vpn.md), [Ethernet service instances](docs/ios-ethernet-services.md) and [NX-OS L2VPN](docs/nxos-l2vpn.md) cover profile-specific attachments and bridge membership.
 - [EOS pseudowires and BGP VPLS](docs/eos-ethernet-services.md) include [guest readbacks and QinQ frame tests](lab/eos/qinq/README.md).
 - [QinQ switchports](docs/qinq-switchports.md) and [VyOS stacked Ethernet](docs/vyos-qinq.md) describe tag selection and [a dual-stack forwarding test](lab/vyos/qinq/README.md).

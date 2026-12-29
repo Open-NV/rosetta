@@ -115,7 +115,7 @@ Example links open the first case in each group. Vector includes independent exp
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | P | [local-mismatch 528](#source-528) | — | [Strict 1](../../fixtures/research/eos.json#L157) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
-| 802.1X and MAB | P | [local-readback 527](#source-527) · [local-mismatch 528](#source-528) | — | [Vector 1](../../fixtures/typed/eos.json#L3901) · [Strict 2](../../fixtures/research/eos.json#L752) | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
+| 802.1X and MAB | P | [local-readback 527](#source-527) · [local-mismatch 528](#source-528) · [local-readback 956](#source-956) | — | [Vector 1](../../fixtures/typed/eos.json#L3901) · [Strict 10](../../fixtures/research/eos.json#L752) | Authenticator, MAC authentication, host mode, order, priority, reauthentication, timeouts, guest VLAN, CoA and fallback ACL |
 | DHCP snooping | P | [local-mismatch 392](#source-392) · [local-readback 395](#source-395) | — | [Strict 2](../../fixtures/research/eos.json#L759) | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | P | [local-rejection 393](#source-393) | — | [Strict 2](../../fixtures/research/eos.json#L1235) · [Inspect 1](../../fixtures/research/eos.json#L766) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | P | — | — | [Strict 1](../../fixtures/research/eos.json#L1109) | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
@@ -286,7 +286,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Redundancy and topology | - | — | — | — | Hub/spoke, regional, multitenant, service insertion, site failover and isolation |
 | Application optimization | - | — | — | — | AppQoE service nodes, TCP optimization, data redundancy elimination and clustering |
 | Service insertion | - | — | — | — | Service chains, service transport pairs, control-plane learning and health checks |
-| Endpoint tracking | - | — | — | — | Endpoint IP, DNS or API target, SLA parameters, Boolean lists and state changes |
+| Endpoint tracking | - | — | — | — | Named endpoint-tracker IP, DNS or API target, SLA parameters, Boolean lists and state changes. Autonomous object tracking is under Active probes |
 | Underlay transport limits | - | — | — | — | Per-tunnel controller limits, port hopping, low-bandwidth and last resort circuit behavior |
 | Device identity and location | - | — | — | — | Organization, site, system IP, overlay identity, geography and controller group assignment |
 
@@ -316,7 +316,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Voice and SIP | - | — | — | — | Dial peers, codec ordering, SIP registration, media binding and survivability |
 | Application hosting | P | — | — | [Vector 2](../../fixtures/typed/eos.json#L4346) · [Strict 1](../../fixtures/research/eos.json#L1186) | Resource allocation, virtual NICs, start policy and application attachment |
-| TLS inspection | - | — | — | — | Trustpoint references, profile selection, exceptions and verification of consent |
+| TLS inspection | - | — | — | — | Trustpoint references, profile selection, exceptions and verification of consent. Autonomous XE partial coverage requires Manager-enrolled SD-Routing |
 
 ## Image and platform evidence
 
@@ -1489,3 +1489,9 @@ All nine selected lines matched, including global MPLS enablement and the BGP VR
 **local-readback** · [cEOSarm-lab 4.35.8M Ethernet DHCP client trial 1](../../fixtures/captures/eos/dhcp-client/trial-1.json)
 
 All four selected lines on Ethernet1 matched exactly, including routed mode and the IPv4 DHCP request. There was no server or uplink. Neither a lease, a learned route nor forwarding was established.
+
+### Source 956
+
+**local-readback** · [cEOSarm-lab 4.35.8M wired authentication](../../fixtures/captures/eos/wired-auth/trial-1.json)
+
+Six separate port configurations retained all selected lines, including MAC authentication, host modes and local or server-directed reauthentication. No RADIUS peer, supplicant, session or admission test. The earlier explicit switchport mode mismatch remains open.

@@ -130,7 +130,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | TRILL and FabricPath | - | - | - | H | - | - | - | - | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | ? | - | H | ? | ? | ? | - | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | T | P | C | T | P | P | P | ? | Learned MAC limits, secure MAC, aging, violation actions and recovery |
-| 802.1X and MAB | P | P | C | P | H | P | P | P | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
+| 802.1X and MAB | P | P | C | P | H | P | P | P | Authenticator, MAC authentication, host mode, order, priority, reauthentication, timeouts, guest VLAN, CoA and fallback ACL |
 | DHCP snooping | T | P | ? | P | P | P | P | ? | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | V | P | ? | P | P | P | ? | ? | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | P | P | ? | P | ? | P | ? | P | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
@@ -301,7 +301,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Redundancy and topology | - | - | C | - | - | - | - | - | Hub/spoke, regional, multitenant, service insertion, site failover and isolation |
 | Application optimization | - | ? | C | - | - | - | - | - | AppQoE service nodes, TCP optimization, data redundancy elimination and clustering |
 | Service insertion | - | ? | C | - | - | - | - | - | Service chains, service transport pairs, control-plane learning and health checks |
-| Endpoint tracking | - | ? | C | - | - | - | - | - | Endpoint IP, DNS or API target, SLA parameters, Boolean lists and state changes |
+| Endpoint tracking | - | - | C | - | - | - | - | - | Named endpoint-tracker IP, DNS or API target, SLA parameters, Boolean lists and state changes. Autonomous object tracking is under Active probes |
 | Underlay transport limits | - | - | C | - | - | - | - | - | Per-tunnel controller limits, port hopping, low-bandwidth and last resort circuit behavior |
 | Device identity and location | - | - | C | - | - | - | - | - | Organization, site, system IP, overlay identity, geography and controller group assignment |
 
@@ -331,4 +331,4 @@ A one-guest run can prove that a particular build accepted and retained a comman
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | Voice and SIP | P | P | C | - | - | - | - | - | Dial peers, codec ordering, SIP registration, media binding and survivability |
 | Application hosting | ? | P | C | P | P | P | ? | P | Resource allocation, virtual NICs, start policy and application attachment |
-| TLS inspection | ? | ? | C | - | - | - | - | ? | Trustpoint references, profile selection, exceptions and verification of consent |
+| TLS inspection | ? | P | C | - | - | - | - | ? | Trustpoint references, profile selection, exceptions and verification of consent. Autonomous XE partial coverage requires Manager-enrolled SD-Routing |

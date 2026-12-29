@@ -2,14 +2,14 @@
 
 Use this profile to compare non-secret endpoint and server-group configuration. Rosetta preserves explicit settings and ordered group members. It rejects key material, including placeholders. Handle shared secrets outside the candidate. A successful round trip cannot establish authorization, reachability or a recovery path.
 
-The [method-list profile](aaa-method-lists.md) covers selected login and EXEC authorization policies. Command accounting, line bindings and complete authorization policy remain open. Review the [deployment checks](../inventory/qualification.md) before using any fragment.
+The [method-list profile](aaa-method-lists.md) covers selected login and EXEC authorization policies as well as Catalyst wired RADIUS lists. Command accounting, line bindings and complete authorization policy remain open. Review the [deployment checks](../inventory/qualification.md) before using any fragment.
 
 ## Supported profile coverage
 
 | Profile | Modeled settings | Review before use |
 | --- | --- | --- |
-| Classic IOS | Named IPv4 RADIUS hosts, authentication and accounting ports, ordered RADIUS or TACACS+ groups | An address in a TACACS+ group needs an external host definition. Explicit global host commands outside this profile are rejected. |
-| Autonomous IOS XE | Classic group subset plus named IPv4 and IPv6 TACACS+ hosts, TCP port, timeout, single connection and ordered named references | Persistent connection support depends on the platform, release and peer. |
+| Classic IOS | Named IPv4 RADIUS hosts, authentication and accounting ports, ordered RADIUS or TACACS+ groups, wired dot1x authentication, network authorization and start-stop accounting lists | Wired authentication and network authorization require the default `group radius` list. An address in a TACACS+ group needs an external host definition. Explicit global host commands outside this profile are rejected. |
+| Autonomous IOS XE | Classic group subset plus named IPv4 and IPv6 TACACS+ hosts, TCP port, timeout, single connection and ordered named references, wired dot1x authentication, network authorization and start-stop accounting lists | Wired CLI can represent named lists and named RADIUS groups, but the device check flags non-default bindings or non-`group radius` methods for release review. Persistent connection support depends on the platform, release and peer. |
 | Controller-managed IOS XE | Named IPv4 TACACS+ hosts, inline or submode syntax and ordered group-private IPv4 or IPv6 hosts with optional TCP port and timeout | Check Manager template ownership, preview and target release. A private member cannot supply a global method. |
 | NX-OS | Explicit TACACS+ activation, per-host port and timeout, RADIUS ports, ordered groups and group VRF | Review feature activation, management VRF and the target's implicit fallback behavior. |
 | IOS XR | Global RADIUS references, private members, group VRFs, timeout and retransmit overrides, and TACACS+ hosts and groups | Verify the product release, private setting inheritance and peer reachability. |
@@ -18,6 +18,17 @@ The [method-list profile](aaa-method-lists.md) covers selected login and EXEC au
 | VyOS | RADIUS IPv4 and IPv6 hosts, priority and timeout, TACACS+ IPv4 hosts and global timeout, server disable, ports, request sources, VRFs and security mode | Choose a single backend and supply a separate key for each configured endpoint, including disabled endpoints. |
 
 ## Endpoint identity and order
+
+Wired Catalyst lists may reference a configured RADIUS group, including a
+named group on IOS XE. The reference check confirms the default dot1x
+authentication list exists for the same IOS or IOS XE profile as each modeled
+802.1X interface. It does not establish a switchport binding, server
+reachability, credential validity or live authentication. Review the
+[method-list constraints](aaa-method-lists.md#wired-catalyst-aaa) and
+[802.1X interface profile](dot1x.md) with the target release. In particular,
+the Catalyst 9300 IOS XE 17.17 wired guide specifies default RADIUS use for
+authenticator operation even though the command reference includes named
+lists and groups.
 
 The [YANG model](../opennv_rosetta/yang/opennv-rosetta.yang) keeps the simple `server` and `group` lists and adds four profile-specific containers. The [device check](device-check.md) flags external credentials and management-access review. An overlay cannot silently replace existing servers or reorder a group.
 

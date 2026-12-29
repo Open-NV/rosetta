@@ -19,5 +19,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/system-management/system-management/m_cm-config-rollback-0.html",
     "assumption": "IOS XE configuration archive and rollback guide. Read-only inspection of configured archive history and available archived configurations. Result depends on archive configuration and retained files. This command does not initiate rollback or alter running configuration.",
     "native": "show archive"
+  },
+  {
+    "id": "iosxe-ops-sd-routing-tls-status",
+    "feature": "TLS inspection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/26-x/sd-routing-cisco-ssl-proxy-26-x.html",
+    "assumption": "Catalyst 8000V or 8300 in autonomous SD-Routing mode, IOS XE 17.14.1a with Cisco SD-WAN Manager. This status query checks an existing configuration only. Policy delivery and trust require separate approval and verification. No client traffic, certificates or keys are used.",
+    "native": "show sslproxy status"
   }
 ]

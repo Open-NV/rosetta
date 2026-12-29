@@ -262,3 +262,13 @@ These trials check configuration retention only. They do not establish
 LACP negotiation, LLDP exchange, an OSPF adjacency, BGP route exchange,
 DNS resolution or log delivery. Replay offline with
 `python -m pytest -q tests/opennv/test_eos_ethernet_policy.py`.
+
+## Wired authentication
+
+Use `bash lab/eos/run.sh campaign-wired-auth` with the verified local image and no other network guest running. The [plan](wired-auth-v1.json) uses isolated Ethernet2 through Ethernet7. The runner removes its guest on exit. Keep image files and raw transcripts outside the repository. Check the sanitized [selected lines](../../../fixtures/captures/eos/wired-auth/trial-1.json) against the plan and run the offline regression from the repository root.
+
+```sh
+python -m pytest -q tests/opennv/test_eos_wired_auth.py tests/opennv/test_eos_campaign_audit.py
+```
+
+The six cases check one host, multiple independently authenticated hosts, periodic reauthentication with a fixed or server-defined interval, and ordinary or concurrent MAC authentication. They deliberately exclude the earlier explicit access-mode assertion. The earlier discrepancy remains in the campaign ledger. The isolated guest has no external supplicant or RADIUS service. Check client admission, forwarding and timeout behavior in a separate authorized lab.

@@ -3004,3 +3004,36 @@ sonic-linked-slot-lookup-forward|VRF and route leaking
 sonic-linked-slot-lookup-reverse|VRF and route leaking
 sonic-linked-slot-both-forward|VRF and route leaking
 sonic-linked-slot-both-reverse|VRF and route leaking
+ios-wired-default-lists|AAA method lists
+ios-wired-missing-new-model|AAA method lists
+ios-wired-broadcast|AAA method lists
+ios-wired-accounting-order|AAA method lists
+ios-wired-two-collectors|AAA method lists
+ios-wired-multi-auth|802.1X and MAB
+ios-wired-single-host|802.1X and MAB
+ios-wired-voice-data|802.1X and MAB
+ios-wired-multi-host|802.1X and MAB
+ios-wired-timer-inactive|802.1X and MAB
+ios-wired-port-isolation|802.1X and MAB
+iosxe-wired-default-lists|AAA method lists
+iosxe-wired-missing-new-model|AAA method lists
+iosxe-wired-broadcast|AAA method lists
+iosxe-wired-accounting-order|AAA method lists
+iosxe-wired-two-collectors|AAA method lists
+iosxe-wired-multi-auth|802.1X and MAB
+iosxe-wired-single-host|802.1X and MAB
+iosxe-wired-voice-data|802.1X and MAB
+iosxe-wired-multi-host|802.1X and MAB
+iosxe-wired-timer-inactive|802.1X and MAB
+iosxe-wired-port-isolation|802.1X and MAB
+iosxe-wired-extended-interval|802.1X and MAB
+iosxe-wired-named-only|802.1X and MAB
+iosxe-wired-default-named-group|802.1X and MAB
+eos-wired-single-host|802.1X and MAB
+eos-wired-multi-authenticated|802.1X and MAB
+eos-wired-reauth-period|802.1X and MAB
+eos-wired-reauth-server|802.1X and MAB
+eos-wired-mac-based|802.1X and MAB
+eos-wired-mac-always|802.1X and MAB
+eos-wired-six-ports|802.1X and MAB
+eos-wired-idle-minimum|802.1X and MAB

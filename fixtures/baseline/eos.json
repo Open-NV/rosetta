@@ -10976,5 +10976,342 @@
         }
       }
     }
+  },
+  "eos-wired-idle-minimum": {
+    "native_sha256": "5bff37cee99f0923857884a791ccc6b76c33fb3ab4525e29ce863de7933c6ea6",
+    "statements": 6,
+    "syntax_sha256": "52c9560b86362e0a9b210f659be8228c68bca3d6d028e74feb0339f0e479d912",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1x": {
+                  "host-mode": "multi-host-authenticated",
+                  "idle-host": 10,
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "eos"
+                },
+                "name": "Ethernet8"
+              },
+              "name": "Ethernet8"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "eos",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-wired-mac-always": {
+    "native_sha256": "6639631e34fc1d4926aadb94dd5aee454f1b9e7f1cf3c1f3b2bbaddda2d94018",
+    "statements": 5,
+    "syntax_sha256": "2cfe94f0b9e2c65ec7ac9317b2e1d118bad8d63553de1f1609a4d3b5894833c6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1x": {
+                  "mab": true,
+                  "mab-always": true,
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "eos"
+                },
+                "name": "Ethernet7"
+              },
+              "name": "Ethernet7"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "eos",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-wired-mac-based": {
+    "native_sha256": "c002754886a28699557312fae6a74456836cc9d387293cde7ead9221a7bb3fef",
+    "statements": 5,
+    "syntax_sha256": "4450ce8fe02e4e85939f8fd2af1abc24141ff50f5441ad7d6fb1bcf270f5c8ea",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1x": {
+                  "mab": true,
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "eos"
+                },
+                "name": "Ethernet6"
+              },
+              "name": "Ethernet6"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "eos",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-wired-multi-authenticated": {
+    "native_sha256": "2e5c11ef3037427554675afdede592fbea6fbf061fb81e9c712d592062e6a69e",
+    "statements": 6,
+    "syntax_sha256": "847bf94d4e071b098704800814a4e55060609f09d5a04592fbec26a35b00f3cb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1x": {
+                  "host-mode": "multi-host-authenticated",
+                  "idle-host": 300,
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "eos"
+                },
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "eos",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-wired-reauth-period": {
+    "native_sha256": "aa33b4acbc995640968036f64587c66f05a01e6df763899f22e4d8b23a8a4d0d",
+    "statements": 6,
+    "syntax_sha256": "3c85b54849dcb0f8a64249b2021edd687f70a4c63805702692e54fc80b19cc81",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1x": {
+                  "authentication-periodic": true,
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "eos",
+                  "reauthenticate": 21600
+                },
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "eos",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-wired-reauth-server": {
+    "native_sha256": "09940482580afade1faf7644482a51eab5c4a2dab045de1e5a8ead39e6218906",
+    "statements": 6,
+    "syntax_sha256": "87c7a206d303679f25b994554d0ad1666c396670835d2c9d839416b8a2414b7f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1x": {
+                  "authentication-periodic": true,
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "eos",
+                  "reauthenticate": "server"
+                },
+                "name": "Ethernet5"
+              },
+              "name": "Ethernet5"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "eos",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-wired-single-host": {
+    "native_sha256": "c683c20ea4ad62c20b302c7f160492e0d83cc57f917eff36fa35014bceaee648",
+    "statements": 7,
+    "syntax_sha256": "ac3c4ede3fde6836e5c1f8805a8d8abf2d90227b798b31c4144dbf58b6c01cc6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1x": {
+                  "host-mode": "single-host",
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "eos",
+                  "quiet-period": 23,
+                  "tx-period": 11
+                },
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "eos",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-wired-six-ports": {
+    "native_sha256": "04ea348369a3be5bc9603619234bba84dc48d9cd4061c02ae1e2d82cd022de15",
+    "statements": 30,
+    "syntax_sha256": "12176f82a48c8716bf349e2d3f43b24795a9adab51b3b29b8a3071f80f2b3005",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1x": {
+                  "mab": true,
+                  "mab-always": true,
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "eos"
+                },
+                "name": "Ethernet7"
+              },
+              "name": "Ethernet7"
+            },
+            {
+              "config": {
+                "dot1x": {
+                  "mab": true,
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "eos"
+                },
+                "name": "Ethernet6"
+              },
+              "name": "Ethernet6"
+            },
+            {
+              "config": {
+                "dot1x": {
+                  "authentication-periodic": true,
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "eos",
+                  "reauthenticate": "server"
+                },
+                "name": "Ethernet5"
+              },
+              "name": "Ethernet5"
+            },
+            {
+              "config": {
+                "dot1x": {
+                  "authentication-periodic": true,
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "eos",
+                  "reauthenticate": 21600
+                },
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            },
+            {
+              "config": {
+                "dot1x": {
+                  "host-mode": "multi-host-authenticated",
+                  "idle-host": 300,
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "eos"
+                },
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "dot1x": {
+                  "host-mode": "single-host",
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "eos",
+                  "quiet-period": 23,
+                  "tx-period": 11
+                },
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "eos",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
   }
 }

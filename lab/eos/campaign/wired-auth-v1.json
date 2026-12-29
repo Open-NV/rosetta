@@ -1,0 +1,268 @@
+{
+  "case_set_id": "eos-wired-auth-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "dot1x system-auth-control",
+    "dot1x pae authenticator",
+    "dot1x port-control auto",
+    "dot1x mac based authentication",
+    "dot1x host-mode",
+    "dot1x timeout",
+    "dot1x reauthentication"
+  ],
+  "cases": [
+    {
+      "id": "wired-single-host",
+      "source": "https://www.arista.com/en/um-eos/eos-control-plane-security",
+      "assumption": "An authenticator restricted to one host with nondefault quiet and transmit periods. Ethernet2 is an internal veth in the network-none guest. Check configuration retention only. No RADIUS service, client, credentials or packet exchange.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "dot1x system-auth-control",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet2",
+          "mode": "interface"
+        },
+        {
+          "command": "dot1x pae authenticator",
+          "mode": "interface"
+        },
+        {
+          "command": "dot1x port-control auto",
+          "mode": "interface"
+        },
+        {
+          "command": "dot1x host-mode single-host",
+          "mode": "interface"
+        },
+        {
+          "command": "dot1x timeout quiet-period 23",
+          "mode": "interface"
+        },
+        {
+          "command": "dot1x timeout tx-period 11",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "dot1x system-auth-control",
+        "interface Ethernet2",
+        "   dot1x pae authenticator",
+        "   dot1x port-control auto",
+        "   dot1x host-mode single-host",
+        "   dot1x timeout quiet-period 23",
+        "   dot1x timeout tx-period 11"
+      ]
+    },
+    {
+      "id": "wired-multi-authenticated",
+      "source": "https://www.arista.com/en/um-eos/eos-control-plane-security",
+      "assumption": "Require independent authentication for multiple hosts with an idle timeout. Ethernet3 is an internal veth in the network-none guest. Check configuration retention only. No RADIUS service, client, credentials or packet exchange.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "dot1x system-auth-control",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet3",
+          "mode": "interface"
+        },
+        {
+          "command": "dot1x pae authenticator",
+          "mode": "interface"
+        },
+        {
+          "command": "dot1x port-control auto",
+          "mode": "interface"
+        },
+        {
+          "command": "dot1x host-mode multi-host authenticated",
+          "mode": "interface"
+        },
+        {
+          "command": "dot1x timeout idle-host 300 seconds",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "dot1x system-auth-control",
+        "interface Ethernet3",
+        "   dot1x pae authenticator",
+        "   dot1x port-control auto",
+        "   dot1x host-mode multi-host authenticated",
+        "   dot1x timeout idle-host 300 seconds"
+      ]
+    },
+    {
+      "id": "wired-reauth-period",
+      "source": "https://www.arista.com/en/um-eos/eos-control-plane-security",
+      "assumption": "Use an explicit six-hour periodic reauthentication timer. Ethernet4 is an internal veth in the network-none guest. Check configuration retention only. No RADIUS service, client, credentials or packet exchange.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "dot1x system-auth-control",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet4",
+          "mode": "interface"
+        },
+        {
+          "command": "dot1x pae authenticator",
+          "mode": "interface"
+        },
+        {
+          "command": "dot1x port-control auto",
+          "mode": "interface"
+        },
+        {
+          "command": "dot1x reauthentication",
+          "mode": "interface"
+        },
+        {
+          "command": "dot1x timeout reauth-period 21600",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "dot1x system-auth-control",
+        "interface Ethernet4",
+        "   dot1x pae authenticator",
+        "   dot1x port-control auto",
+        "   dot1x reauthentication",
+        "   dot1x timeout reauth-period 21600"
+      ]
+    },
+    {
+      "id": "wired-reauth-server",
+      "source": "https://www.arista.com/en/um-eos/eos-control-plane-security",
+      "assumption": "Request the reauthentication interval from the RADIUS server. Ethernet5 is an internal veth in the network-none guest. Check configuration retention only. No RADIUS service, client, credentials or packet exchange.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "dot1x system-auth-control",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet5",
+          "mode": "interface"
+        },
+        {
+          "command": "dot1x pae authenticator",
+          "mode": "interface"
+        },
+        {
+          "command": "dot1x port-control auto",
+          "mode": "interface"
+        },
+        {
+          "command": "dot1x reauthentication",
+          "mode": "interface"
+        },
+        {
+          "command": "dot1x timeout reauth-period server",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "dot1x system-auth-control",
+        "interface Ethernet5",
+        "   dot1x pae authenticator",
+        "   dot1x port-control auto",
+        "   dot1x reauthentication",
+        "   dot1x timeout reauth-period server"
+      ]
+    },
+    {
+      "id": "wired-mac-based",
+      "source": "https://www.arista.com/en/um-eos/eos-control-plane-security",
+      "assumption": "Enable MAC-based authentication on an authenticator port. Ethernet6 is an internal veth in the network-none guest. Check configuration retention only. No RADIUS service, client, credentials or packet exchange.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "dot1x system-auth-control",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet6",
+          "mode": "interface"
+        },
+        {
+          "command": "dot1x pae authenticator",
+          "mode": "interface"
+        },
+        {
+          "command": "dot1x port-control auto",
+          "mode": "interface"
+        },
+        {
+          "command": "dot1x mac based authentication",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "dot1x system-auth-control",
+        "interface Ethernet6",
+        "   dot1x pae authenticator",
+        "   dot1x port-control auto",
+        "   dot1x mac based authentication"
+      ]
+    },
+    {
+      "id": "wired-mac-always",
+      "source": "https://www.arista.com/en/um-eos/eos-control-plane-security",
+      "assumption": "Enable both authentication mechanisms concurrently. Ethernet7 is an internal veth in the network-none guest. Check configuration retention only. No RADIUS service, client, credentials or packet exchange.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "dot1x system-auth-control",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet7",
+          "mode": "interface"
+        },
+        {
+          "command": "dot1x pae authenticator",
+          "mode": "interface"
+        },
+        {
+          "command": "dot1x port-control auto",
+          "mode": "interface"
+        },
+        {
+          "command": "dot1x mac based authentication always",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "dot1x system-auth-control",
+        "interface Ethernet7",
+        "   dot1x pae authenticator",
+        "   dot1x port-control auto",
+        "   dot1x mac based authentication always"
+      ]
+    }
+  ]
+}

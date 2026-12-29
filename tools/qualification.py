@@ -159,6 +159,18 @@ PLANS = {
 }
 
 LAB_OBJECTIVES = {
+    ("iosxe", "Endpoint tracking"): (
+        "Named endpoint trackers belong to controller mode. For autonomous XE use the Active probes "
+        "plan for IP SLA and object tracking."
+    ),
+    ("iosxe_sdwan", "Endpoint tracking"): (
+        "Check the named tracker in Manager preview and enrolled cEdge readback. Confirm probe source, "
+        "threshold, Boolean group membership and dependent route withdrawal and restoration."
+    ),
+    ("iosxe", "TLS inspection"): (
+        "SD-Routing only. Verify Manager enrollment on C8000V or C8300, security policy "
+        "preview, resources, authorized trust and exclusions. Check status without inspecting traffic."
+    ),
     ("ios", "FlowSpec"): (
         "Confirm IOS 15S reflector capability. Use two iBGP clients and check family negotiation, "
         "route reflection and withdrawal separately from packet actions."

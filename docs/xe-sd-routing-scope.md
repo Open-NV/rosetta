@@ -1,6 +1,6 @@
 # C8000V TLS proxy applicability
 
-Cisco documents this workflow for a C8000V running IOS XE 17.14.1a in the SD-Routing role. The router uses the autonomous routing personality and Cisco SD-WAN Manager manages the policy. The source leaves standalone, unmanaged configuration unresolved. Rosetta therefore retains the autonomous IOS XE applicability question in the [feature inventory](../inventory/features.psv).
+Cisco documents this workflow for a C8000V running IOS XE 17.14.1a in the SD-Routing role. The router uses the autonomous routing personality and Cisco SD-WAN Manager manages the policy. The source leaves standalone, unmanaged configuration unresolved. The [feature inventory](../inventory/features.psv) marks partial virtual testability only for the enrolled SD-Routing role. The [status query](../fixtures/operations/iosxe.json) follows Cisco’s [TLS proxy verification procedure](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/26-x/sd-routing-cisco-ssl-proxy-26-x.html). No Manager policy or local inspection test is implied.
 
 ## Evidence and release scope
 
@@ -27,4 +27,4 @@ Cisco’s TLS proxy guide lists no IPv6 traffic support, no TLS session resumpti
 
 ## Evidence needed for a fixture
 
-The guide describes a Manager workflow. Before adding a machine-readable example, obtain a supported schema or sanitized export for the target Manager release. Record policy references, generated device commands and object dependencies. Omit certificates, traffic and credentials.
+The guide describes a Manager workflow. Before adding a machine-readable policy example, obtain a supported schema or sanitized export for the target Manager release. Record policy references, generated device commands and object dependencies. Omit certificates, traffic and credentials.

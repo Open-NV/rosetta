@@ -1,0 +1,482 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-wired-auth-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "wired-single-host",
+      "expected_readback": [
+        "dot1x system-auth-control",
+        "interface Ethernet2",
+        "   dot1x pae authenticator",
+        "   dot1x port-control auto",
+        "   dot1x host-mode single-host",
+        "   dot1x timeout quiet-period 23",
+        "   dot1x timeout tx-period 11"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "dot1x system-auth-control",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "interface Ethernet2",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "dot1x pae authenticator",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "dot1x port-control auto",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "dot1x host-mode single-host",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "dot1x timeout quiet-period 23",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "dot1x timeout tx-period 11",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 8,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet2",
+        "   dot1x pae authenticator",
+        "   dot1x port-control auto",
+        "   dot1x host-mode single-host",
+        "   dot1x timeout quiet-period 23",
+        "   dot1x timeout tx-period 11",
+        "dot1x system-auth-control"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "wired-multi-authenticated",
+      "expected_readback": [
+        "dot1x system-auth-control",
+        "interface Ethernet3",
+        "   dot1x pae authenticator",
+        "   dot1x port-control auto",
+        "   dot1x host-mode multi-host authenticated",
+        "   dot1x timeout idle-host 300 seconds"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "dot1x system-auth-control",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "interface Ethernet3",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "dot1x pae authenticator",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "dot1x port-control auto",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "dot1x host-mode multi-host authenticated",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "dot1x timeout idle-host 300 seconds",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet3",
+        "   dot1x pae authenticator",
+        "   dot1x port-control auto",
+        "   dot1x host-mode multi-host authenticated",
+        "   dot1x timeout idle-host 300 seconds",
+        "dot1x system-auth-control"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "wired-reauth-period",
+      "expected_readback": [
+        "dot1x system-auth-control",
+        "interface Ethernet4",
+        "   dot1x pae authenticator",
+        "   dot1x port-control auto",
+        "   dot1x reauthentication",
+        "   dot1x timeout reauth-period 21600"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "dot1x system-auth-control",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "interface Ethernet4",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "dot1x pae authenticator",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "dot1x port-control auto",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "dot1x reauthentication",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "dot1x timeout reauth-period 21600",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet4",
+        "   dot1x pae authenticator",
+        "   dot1x reauthentication",
+        "   dot1x port-control auto",
+        "   dot1x timeout reauth-period 21600",
+        "dot1x system-auth-control"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "wired-reauth-server",
+      "expected_readback": [
+        "dot1x system-auth-control",
+        "interface Ethernet5",
+        "   dot1x pae authenticator",
+        "   dot1x port-control auto",
+        "   dot1x reauthentication",
+        "   dot1x timeout reauth-period server"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "dot1x system-auth-control",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "interface Ethernet5",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "dot1x pae authenticator",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "dot1x port-control auto",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "dot1x reauthentication",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "dot1x timeout reauth-period server",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet5",
+        "   dot1x pae authenticator",
+        "   dot1x reauthentication",
+        "   dot1x port-control auto",
+        "   dot1x timeout reauth-period server",
+        "dot1x system-auth-control"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "wired-mac-based",
+      "expected_readback": [
+        "dot1x system-auth-control",
+        "interface Ethernet6",
+        "   dot1x pae authenticator",
+        "   dot1x port-control auto",
+        "   dot1x mac based authentication"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "dot1x system-auth-control",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "interface Ethernet6",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "dot1x pae authenticator",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "dot1x port-control auto",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "dot1x mac based authentication",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet6",
+        "   dot1x pae authenticator",
+        "   dot1x port-control auto",
+        "   dot1x mac based authentication",
+        "dot1x system-auth-control"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "wired-mac-always",
+      "expected_readback": [
+        "dot1x system-auth-control",
+        "interface Ethernet7",
+        "   dot1x pae authenticator",
+        "   dot1x port-control auto",
+        "   dot1x mac based authentication always"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "dot1x system-auth-control",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "interface Ethernet7",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "dot1x pae authenticator",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "dot1x port-control auto",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "dot1x mac based authentication always",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet7",
+        "   dot1x pae authenticator",
+        "   dot1x port-control auto",
+        "   dot1x mac based authentication always",
+        "dot1x system-auth-control"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "passed",
+  "captured_utc": "2026-12-29T09:45:53.711212+00:00"
+}

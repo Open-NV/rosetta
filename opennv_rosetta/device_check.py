@@ -1042,6 +1042,15 @@ def _check(profile, text, implicit_vrfs):
         issues.add("bridge-filter-attachment-and-traffic-review-required")
     if "dot1x" in system:
         issues.add("dot1x-aaa-and-access-policy-review-required")
+        for config in port_configs:
+            auth = config.get("dot1x", {})
+            interval = auth.get("reauthenticate")
+            if isinstance(interval, int) and interval > 65535:
+                issues.add("iosxe-reauthentication-release-review-required")
+            if interval is not None and not auth.get("authentication-periodic"):
+                issues.add("dot1x-reauthentication-activation-review-required")
+            if auth.get("mab-always") or auth.get("host-mode") == "multi-host":
+                issues.add("dot1x-host-admission-review-required")
     if "mac-acl" in device:
         issues.add("mac-acl-policy-and-hardware-review-required")
     if "flow-export" in device:
@@ -1227,6 +1236,14 @@ def _check(profile, text, implicit_vrfs):
     if aaa.get("enabled") or aaa.get("method-list"):
         # The profile cannot establish console recovery or live AAA policy.
         issues.add("aaa-access-review-required")
+        for row in aaa.get("method-list", []):
+            if row["kind"] in {"authentication-dot1x", "authorization-network", "accounting-dot1x"}:
+                if row["name"] != "default":
+                    issues.add("wired-aaa-method-list-binding-review-required")
+                if row["kind"] != "accounting-dot1x" and row["method"] != ["group radius"]:
+                    issues.add("iosxe-wired-radius-method-support-review-required")
+                if row.get("broadcast"):
+                    issues.add("wired-accounting-broadcast-review-required")
     access = device.get("local-access", {})
     if access.get("account-privilege") or access.get("operator-membership"):
         issues.add("incomplete-account-metadata")

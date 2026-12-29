@@ -1,7 +1,7 @@
 """Typed, non-secret RADIUS and TACACS+ server configuration subset.
 
 This module intentionally excludes local users, shared secrets, key-encryption
-controls, line bindings, accounting policy, and command authorization policy.
+controls, line bindings, general accounting and command authorization policy.
 """
 
 from __future__ import annotations
@@ -18,6 +18,11 @@ from .native import decode_json
 
 PROFILES = {"ios", "iosxe", "iosxe_sdwan", "iosxr", "nxos", "eos", "vyos", "sonic"}
 PROTOCOLS = {"radius", "tacacs+"}
+_WIRED_KINDS = {"authentication-dot1x", "authorization-network", "accounting-dot1x"}
+_METHOD_KINDS = _WIRED_KINDS | {"authentication-login", "authorization-exec"}
+_METHOD_COMMAND = re.compile(
+    r"aaa (authentication login|authorization exec|authentication dot1x|authorization network|accounting dot1x) (\S+) (.+)"
+)
 SECRET_WORDS = re.compile(
     r"(?:^|[-_ ])(?:key|secret|passkey|password|credential|token)(?:$|[-_ ])", re.I
 )
@@ -92,6 +97,8 @@ class MethodList:
     kind: str
     name: str
     methods: tuple[str, ...]
+    accounting_mode: str | None = None
+    broadcast: bool | None = None
 
 
 @dataclass(frozen=True)
@@ -142,6 +149,12 @@ class AAAConfig:
                             "kind": row.kind,
                             "name": row.name,
                             "method": list(row.methods),
+                            **(
+                                {"accounting-mode": row.accounting_mode}
+                                if row.accounting_mode is not None
+                                else {}
+                            ),
+                            **({"broadcast": row.broadcast} if row.broadcast is not None else {}),
                         }
                         for row in self.method_lists
                     ]
@@ -321,6 +334,7 @@ def validate(config):
     if len(group_names) != len(set(group_names)):
         _fail("Ambiguous AAA group name")
     groups_by_name = set(group_names)
+    radius_groups = {group.name for group in config.groups if group.protocol == "radius"}
     for row in config.method_lists:
         if not isinstance(row, MethodList):
             _fail("Invalid AAA method list")
@@ -334,10 +348,7 @@ def validate(config):
             "sonic",
         }:
             _fail("Unsupported AAA method-list profile")
-        if not isinstance(row.kind, str) or row.kind not in {
-            "authentication-login",
-            "authorization-exec",
-        }:
+        if not isinstance(row.kind, str) or row.kind not in _METHOD_KINDS:
             _fail("Unsupported AAA method-list kind")
         if row.kind == "authorization-exec" and row.profile == "nxos":
             _fail("NX-OS EXEC authorization is outside this subset")
@@ -356,6 +367,31 @@ def validate(config):
             _fail("Invalid AAA method order")
         if len(set(row.methods)) != len(row.methods):
             _fail("Duplicate AAA method")
+        if row.kind == "accounting-dot1x":
+            if row.accounting_mode != "start-stop" or (
+                row.broadcast is not None and row.broadcast is not True
+            ):
+                _fail("Expected dot1x start-stop accounting with optional broadcast")
+        elif row.accounting_mode is not None or row.broadcast is not None:
+            _fail("Accounting options require a dot1x accounting list")
+        if row.kind in _WIRED_KINDS:
+            if row.profile not in {"ios", "iosxe"}:
+                _fail("Wired AAA method lists require a Catalyst IOS or IOS XE profile")
+            if (
+                row.profile == "ios"
+                and row.kind != "accounting-dot1x"
+                and (row.name != "default" or row.methods != ("group radius",))
+            ):
+                _fail(
+                    "Classic Catalyst authentication and network authorization require the default RADIUS list"
+                )
+            for method in row.methods:
+                if method != "group radius" and (
+                    not method.startswith("group ")
+                    or method[6:] not in radius_groups
+                    or method[6:].lower() in {"tacacs+", "radius"}
+                ):
+                    _fail("Wired AAA methods require RADIUS server groups")
         if row.profile == "sonic":
             if row.kind != "authentication-login" or row.name != "authentication":
                 _fail("Unsupported SONiC AAA function")
@@ -458,14 +494,26 @@ def from_data(data):
     if not isinstance(data.get("method_lists", []), (list, tuple)):
         _fail("Invalid AAA method-list collection")
     for row in data.get("method_lists", []):
-        if not isinstance(row, dict) or set(row) != {"profile", "kind", "name", "methods"}:
+        if not isinstance(row, dict) or set(row) - {"accounting_mode", "broadcast"} != {
+            "profile",
+            "kind",
+            "name",
+            "methods",
+        }:
             _fail("Invalid AAA method-list fields")
         if not isinstance(row["methods"], (list, tuple)) or any(
             not isinstance(method, str) for method in row["methods"]
         ):
             _fail("Invalid AAA method order")
         method_lists.append(
-            MethodList(row["profile"], row["kind"], row["name"], tuple(row["methods"]))
+            MethodList(
+                row["profile"],
+                row["kind"],
+                row["name"],
+                tuple(row["methods"]),
+                row.get("accounting_mode"),
+                row.get("broadcast"),
+            )
         )
     enabled = data.get("enabled", False)
     if not isinstance(enabled, bool):
@@ -667,16 +715,21 @@ def parse(platform, text):
                     _fail("Duplicate or late AAA activation")
                 enabled = True
                 continue
-            match = re.fullmatch(r"aaa (authentication login|authorization exec) (\S+) (.+)", line)
+            match = _METHOD_COMMAND.fullmatch(line)
             if match:
-                kind = (
-                    "authentication-login"
-                    if match[1] == "authentication login"
-                    else "authorization-exec"
-                )
+                kind = match[1].replace(" ", "-")
                 if kind == "authorization-exec" and platform == "nxos":
                     _fail("NX-OS EXEC authorization is outside this subset")
                 words = match[3].split()
+                accounting_mode = None
+                broadcast = None
+                if kind == "accounting-dot1x":
+                    if not words or words.pop(0) != "start-stop":
+                        _fail("Expected dot1x start-stop accounting")
+                    accounting_mode = "start-stop"
+                    if words and words[0] == "broadcast":
+                        words.pop(0)
+                        broadcast = True
                 methods = []
                 index = 0
                 while index < len(words):
@@ -694,7 +747,9 @@ def parse(platform, text):
                 key = (kind, match[2])
                 if key in method_lists:
                     _fail("Duplicate AAA method list")
-                method_lists[key] = MethodList(platform, kind, match[2], tuple(methods))
+                method_lists[key] = MethodList(
+                    platform, kind, match[2], tuple(methods), accounting_mode, broadcast
+                )
                 context = None
                 continue
             if re.match(r"aaa\s+(?:authentication|authorization|accounting)\b", line, re.I):
@@ -810,6 +865,9 @@ def is_statement(platform, statement):
             "aaa group server ",
         )
     ):
+        return True
+    # XR owns its distinct dot1x authentication grammar in xr_mab.
+    if platform in {"ios", "iosxe"} and _METHOD_COMMAND.fullmatch(line):
         return True
     if re.match(r"aaa (?:authentication login|authorization exec) ", line):
         return True
@@ -953,7 +1011,10 @@ def from_candidate(config):
             _fail("Only explicit AAA activation is supported")
         raw_methods = config.get("method-list", [])
         if not isinstance(raw_methods, (list, tuple)) or any(
-            not isinstance(row, dict) or set(row) != {"profile", "kind", "name", "method"}
+            not isinstance(row, dict)
+            or set(row) - {"accounting-mode", "broadcast"} != {"profile", "kind", "name", "method"}
+            or ("broadcast" in row and row["broadcast"] is not True)
+            or ("accounting-mode" in row and row["accounting-mode"] != "start-stop")
             for row in raw_methods
         ):
             _fail("Invalid AAA method-list candidate")
@@ -994,6 +1055,8 @@ def from_candidate(config):
                     "kind": row.get("kind"),
                     "name": row.get("name"),
                     "methods": row.get("method", []),
+                    "accounting_mode": row.get("accounting-mode"),
+                    "broadcast": row.get("broadcast"),
                 }
                 for row in raw_methods
             ],
@@ -1185,10 +1248,10 @@ def render(platform, config):
                 _fail("Group VRF is unsupported on this profile")
             lines.append(f" use-vrf {g.vrf}")
     for row in cfg.method_lists:
-        command = (
-            "aaa authentication login "
-            if row.kind == "authentication-login"
-            else "aaa authorization exec "
-        )
-        lines.append(command + row.name + " " + " ".join(row.methods))
+        words = ["aaa", row.kind.replace("-", " "), row.name]
+        if row.accounting_mode is not None:
+            words.append(row.accounting_mode)
+            if row.broadcast:
+                words.append("broadcast")
+        lines.append(" ".join([*words, *row.methods]))
     return "".join(line + "\n" for line in lines)

@@ -3228,7 +3228,56 @@
     "native_sha256": "d59b42d3f2874696e49b0d8d1344a13065c0518bdd2aabf3e3d5a1a12269d8ed",
     "statements": 7,
     "syntax_sha256": "2b360391dd74340c9c386ad0f0ee31e2ef32b7438e16b0bb6eb5af6e59bd5c8f",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": []
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1x": {
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe"
+                },
+                "name": "GigabitEthernet1/0/17"
+              },
+              "name": "GigabitEthernet1/0/17"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
   },
   "iosxe-dtp-auto": {
     "native_sha256": "b00df145d3c55c71ab30365e686bfd2641f7cb1781406b7511a637befd76d484",
@@ -13380,6 +13429,1004 @@
               "name": "nve1"
             }
           ]
+        }
+      }
+    }
+  },
+  "iosxe-wired-accounting-order": {
+    "native_sha256": "ab55dcf57dadc3c0d770560e7cb48064f2f137e848e5889308dc96995393893a",
+    "statements": 10,
+    "syntax_sha256": "8524b3acd8fff1b64bfbd47c72a90fd4f9dcb1e5b6f579d601ebe03e543ee767",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [
+            {
+              "member": [
+                "RAD1"
+              ],
+              "name": "SITE-1",
+              "named-member": [
+                "RAD1"
+              ],
+              "protocol": "radius"
+            },
+            {
+              "member": [
+                "RAD2"
+              ],
+              "name": "SITE-2",
+              "named-member": [
+                "RAD2"
+              ],
+              "protocol": "radius"
+            }
+          ],
+          "method-list": [
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group SITE-2",
+                "group SITE-1"
+              ],
+              "name": "ACCESS",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "address": "192.0.2.61",
+              "name": "RAD1",
+              "protocol": "radius"
+            },
+            {
+              "address": "192.0.2.62",
+              "name": "RAD2",
+              "protocol": "radius"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-wired-broadcast": {
+    "native_sha256": "dd39037a48fe9ec75d02098a5720ae3d3a62d59a314ac89cf19d89663a222559",
+    "statements": 4,
+    "syntax_sha256": "50a03e75d5086fc2df9ff5e8b6cd1e9fde7b79fad1ef260806fbf48a683c1e45",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "accounting-mode": "start-stop",
+              "broadcast": true,
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-wired-default-lists": {
+    "native_sha256": "b0b1f1a6d517ba91813104b1cf38793e14365872d6aa2ce515588d53ad92adc8",
+    "statements": 4,
+    "syntax_sha256": "a33a0c84b632cc1073b4e6480c2831fec5fc0acd77d3e9581fa7543451de932a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": []
+        }
+      }
+    }
+  },
+  "iosxe-wired-default-named-group": {
+    "native_sha256": "c11d7d32216a11a8dae4d7bfd8af1c49525925d9fa09fc4ccd8466923aa3fba6",
+    "statements": 25,
+    "syntax_sha256": "6f20b65c31574f4d4b061b8edb5794f08bec8923f93ce760943bd733371ccbf2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [
+            {
+              "member": [
+                "RAD1"
+              ],
+              "name": "SITE-1",
+              "named-member": [
+                "RAD1"
+              ],
+              "protocol": "radius"
+            },
+            {
+              "member": [
+                "RAD2"
+              ],
+              "name": "SITE-2",
+              "named-member": [
+                "RAD2"
+              ],
+              "protocol": "radius"
+            }
+          ],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group SITE-2"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group SITE-1"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "address": "192.0.2.61",
+              "name": "RAD1",
+              "protocol": "radius"
+            },
+            {
+              "address": "192.0.2.62",
+              "name": "RAD2",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1x": {
+                  "authentication-periodic": true,
+                  "host-mode": "multi-auth",
+                  "mab": true,
+                  "max-reauth-req": 4,
+                  "method-order": [
+                    "mab",
+                    "dot1x"
+                  ],
+                  "method-priority": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe",
+                  "quiet-period": 30,
+                  "reauthenticate": "server",
+                  "tx-period": 15
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/8"
+              },
+              "name": "GigabitEthernet1/0/8"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-wired-extended-interval": {
+    "native_sha256": "a1fc38a7e4b2e15069b7aeb776ecab4ad611dc60b415f7c48f876b6f17f878a3",
+    "statements": 13,
+    "syntax_sha256": "b6042388249b2a63ab8a7edd2989b4952dc4b349f01a3395fdc513b70d376b0c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1x": {
+                  "authentication-periodic": true,
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe",
+                  "reauthenticate": 1073741823
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/13"
+              },
+              "name": "GigabitEthernet1/0/13"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-wired-missing-new-model": {
+    "native_sha256": "f9387e0bf95c791d21ab7fb565b5bbf86727403f6cfc74f4eda7544de5cb837a",
+    "statements": 3,
+    "syntax_sha256": "a4f0b42fa6dac2fe63ff801087448a1e398f28c7793f055c2979ae29addde49a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-wired-multi-auth": {
+    "native_sha256": "7e1ebfecff5dfd1e17ef5e1d4a2518bd5d166c31d69b1c99bd75c6377774f2f0",
+    "statements": 20,
+    "syntax_sha256": "1a98a3a2f85423ffcd77557cacb2b201cee623ed7e94ae18df791509847f439d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1x": {
+                  "authentication-periodic": true,
+                  "host-mode": "multi-auth",
+                  "mab": true,
+                  "max-reauth-req": 4,
+                  "method-order": [
+                    "mab",
+                    "dot1x"
+                  ],
+                  "method-priority": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe",
+                  "quiet-period": 30,
+                  "reauthenticate": "server",
+                  "tx-period": 15
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/8"
+              },
+              "name": "GigabitEthernet1/0/8"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-wired-multi-host": {
+    "native_sha256": "0a8e027f17069d728fab6c003542b174f33f330d4abc4746058905bd1c55e495",
+    "statements": 14,
+    "syntax_sha256": "c05e0bc3e756ebfe609e667f0d692acf9d123b0b1fd860b4183f9f40239eef58",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1x": {
+                  "host-mode": "multi-host",
+                  "mab": true,
+                  "method-priority": [
+                    "mab",
+                    "dot1x"
+                  ],
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/11"
+              },
+              "name": "GigabitEthernet1/0/11"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-wired-named-only": {
+    "native_sha256": "9e7fe8a3e37b1e1a85922fd85b7a8030961fff322e072c8c15f585a0f3c7f101",
+    "statements": 20,
+    "syntax_sha256": "002e6a02692ae9af2b8b1ead470b6321528691f528d8dbce14f49a1fbd23271c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [
+            {
+              "member": [
+                "RAD1"
+              ],
+              "name": "SITE-1",
+              "named-member": [
+                "RAD1"
+              ],
+              "protocol": "radius"
+            },
+            {
+              "member": [
+                "RAD2"
+              ],
+              "name": "SITE-2",
+              "named-member": [
+                "RAD2"
+              ],
+              "protocol": "radius"
+            }
+          ],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group SITE-1"
+              ],
+              "name": "ACCESS",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group SITE-2"
+              ],
+              "name": "EDGE",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "address": "192.0.2.61",
+              "name": "RAD1",
+              "protocol": "radius"
+            },
+            {
+              "address": "192.0.2.62",
+              "name": "RAD2",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1x": {
+                  "authentication-periodic": true,
+                  "host-mode": "single-host",
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe",
+                  "reauthenticate": 7200,
+                  "tx-period": 20
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/9"
+              },
+              "name": "GigabitEthernet1/0/9"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-wired-port-isolation": {
+    "native_sha256": "ad5bb88c373f148b73f542b0a5eb38a1fa5acbef2e44a0e0c91d8e4881aa2f6a",
+    "statements": 28,
+    "syntax_sha256": "b4b3fb6f00f4b5bc86c7544220afeed719914e3a67cbd092dad06f7997feb2c7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1x": {
+                  "authentication-periodic": true,
+                  "host-mode": "single-host",
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe",
+                  "reauthenticate": 7200,
+                  "tx-period": 20
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/9"
+              },
+              "name": "GigabitEthernet1/0/9"
+            },
+            {
+              "config": {
+                "dot1x": {
+                  "authentication-periodic": true,
+                  "host-mode": "multi-auth",
+                  "mab": true,
+                  "max-reauth-req": 4,
+                  "method-order": [
+                    "mab",
+                    "dot1x"
+                  ],
+                  "method-priority": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe",
+                  "quiet-period": 30,
+                  "reauthenticate": "server",
+                  "tx-period": 15
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/8"
+              },
+              "name": "GigabitEthernet1/0/8"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-wired-single-host": {
+    "native_sha256": "c76e461a4c72cf3606bf7a4b035de4a992f4324a1f17ff9cce5ce2c176b08934",
+    "statements": 15,
+    "syntax_sha256": "d1a41d674dd03141352cd9037c993237e919d6158a6e95781c78f346f5801be5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1x": {
+                  "authentication-periodic": true,
+                  "host-mode": "single-host",
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe",
+                  "reauthenticate": 7200,
+                  "tx-period": 20
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/9"
+              },
+              "name": "GigabitEthernet1/0/9"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-wired-timer-inactive": {
+    "native_sha256": "5137a26d2505bffeda2b576c4b272e4c587cd254fd4150189ed92ef02387632d",
+    "statements": 12,
+    "syntax_sha256": "2c83350b4d079c35b51e35c0082d254bb5d29fcfb2a0407c15abbae6d5df226f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1x": {
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe",
+                  "reauthenticate": 65535
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/12"
+              },
+              "name": "GigabitEthernet1/0/12"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-wired-two-collectors": {
+    "native_sha256": "91ffa246eba508fa0a768ef4abb2abb0f6b4f094715b8133f23483cc2d46b9bf",
+    "statements": 10,
+    "syntax_sha256": "d89931bcff602d6f60b46c2ce1251cb1ad751eac87071671048409129a5b9e8b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [
+            {
+              "member": [
+                "RAD1"
+              ],
+              "name": "SITE-1",
+              "named-member": [
+                "RAD1"
+              ],
+              "protocol": "radius"
+            },
+            {
+              "member": [
+                "RAD2"
+              ],
+              "name": "SITE-2",
+              "named-member": [
+                "RAD2"
+              ],
+              "protocol": "radius"
+            }
+          ],
+          "method-list": [
+            {
+              "accounting-mode": "start-stop",
+              "broadcast": true,
+              "kind": "accounting-dot1x",
+              "method": [
+                "group SITE-1",
+                "group SITE-2"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "address": "192.0.2.61",
+              "name": "RAD1",
+              "protocol": "radius"
+            },
+            {
+              "address": "192.0.2.62",
+              "name": "RAD2",
+              "protocol": "radius"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-wired-voice-data": {
+    "native_sha256": "a90b7c1217bbf2b0cc6a7d9d418d278ab57f1b7bb3ba7aef29f8d5e8b62c3471",
+    "statements": 15,
+    "syntax_sha256": "b6d9c6e87d0b380d954201afe3184c4d28c80f5d59ef6f74ace93cfede681fc8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-dot1x",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.61",
+              "auth-port": 1812,
+              "name": "RAD1",
+              "protocol": "radius"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1x": {
+                  "host-mode": "multi-domain",
+                  "mab": true,
+                  "method-order": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "method-priority": [
+                    "dot1x",
+                    "mab"
+                  ],
+                  "pae": "authenticator",
+                  "port-control": "auto",
+                  "profile": "iosxe"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "dot1x": {
+              "profile": "iosxe",
+              "system-auth-control": true
+            }
+          }
         }
       }
     }

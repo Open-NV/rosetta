@@ -921,6 +921,25 @@ def check_references(
         for server in endpoints
         if not server.get("disabled") and server.get("auth-port") != 0
     }
+    # Wired lists are separate from login/EXEC lists. A named definition alone
+    # is not a binding to a switchport. Match only the same profile's default.
+    for index, interface in enumerate(interfaces, 1):
+        auth = interface["config"].get("dot1x")
+        if not auth:
+            continue
+        if auth["profile"] in {"ios", "iosxe"}:
+            ref(
+                "dot1x-default-authentication",
+                index,
+                any(
+                    row["profile"] == auth["profile"]
+                    and row["name"] == "default"
+                    and row["kind"] == "authentication-dot1x"
+                    for row in aaa.get("method-list", [])
+                ),
+            )
+        elif auth["profile"] == "eos":
+            ref("dot1x-radius-server", index, "radius" in configured)
     xr_radius = aaa.get("xr-radius", {})
     if any(host.get("auth-port") != 0 for host in xr_radius.get("radius-host", [])):
         configured.add("radius")

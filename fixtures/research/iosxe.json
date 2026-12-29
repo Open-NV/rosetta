@@ -2875,5 +2875,103 @@
     "native": "interface GigabitEthernet1\n ip address dhcp\n ipv6 address dhcp rapid-commit\n",
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-xe-3se-3850-cr-book.pdf#page=49",
     "assumption": "Ethernet client request only. Verify platform support, trusted server, returned routes and lease renewal. Rapid Commit needs a compatible DHCPv6 server."
+  },
+  {
+    "id": "iosxe-wired-default-lists",
+    "feature": "aaa-method-lists",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/sec/b_1717_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html",
+    "assumption": "Keep authentication, network authorization and session accounting separate. A server and secrets would have to be provisioned independently before these lists could serve a wired port.",
+    "native": "aaa new-model\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\n"
+  },
+  {
+    "id": "iosxe-wired-missing-new-model",
+    "feature": "aaa-method-lists",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/command_reference/b_1717_9300_cr/security_commands.html",
+    "assumption": "Deliberately omit global AAA activation. Preserve the default group and report the unresolved dependency even with a RADIUS endpoint present.",
+    "native": "radius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\n"
+  },
+  {
+    "id": "iosxe-wired-broadcast",
+    "feature": "aaa-method-lists",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/command_reference/b_1717_9300_cr/security_commands.html",
+    "assumption": "Distinguish explicit broadcast from ordinary start-stop accounting. This single group example exercises the flag without asserting receipt by a collector.",
+    "native": "aaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa accounting dot1x default start-stop broadcast group radius\n"
+  },
+  {
+    "id": "iosxe-wired-accounting-order",
+    "feature": "aaa-method-lists",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/command_reference/b_1717_9300_cr/security_commands.html",
+    "assumption": "Retain the fallback sequence across named RADIUS groups. This assumes a release supporting named server objects and does not attach the named accounting list to a port.",
+    "native": "aaa new-model\nradius server RAD1\n address ipv4 192.0.2.61\n!\nradius server RAD2\n address ipv4 192.0.2.62\n!\naaa group server radius SITE-1\n server name RAD1\n!\naaa group server radius SITE-2\n server name RAD2\n!\naaa accounting dot1x ACCESS start-stop group SITE-2 group SITE-1\n"
+  },
+  {
+    "id": "iosxe-wired-two-collectors",
+    "feature": "aaa-method-lists",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/command_reference/b_1717_9300_cr/security_commands.html",
+    "assumption": "Request start and stop records at both groups using broadcast. Check shared infrastructure and accounting duplication on the target release before any deployment.",
+    "native": "aaa new-model\nradius server RAD1\n address ipv4 192.0.2.61\n!\nradius server RAD2\n address ipv4 192.0.2.62\n!\naaa group server radius SITE-1\n server name RAD1\n!\naaa group server radius SITE-2\n server name RAD2\n!\naaa accounting dot1x default start-stop broadcast group SITE-1 group SITE-2\n"
+  },
+  {
+    "id": "iosxe-wired-multi-auth",
+    "feature": "802-1x-and-mab",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/sec/b_1717_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html",
+    "assumption": "Try MAB first but prefer successful 802.1X. Session duration relies on a server response. Treat endpoint addresses as examples and confirm AAA reachability, retry policy and per-client authorization separately.",
+    "native": "aaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/8\n switchport mode access\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication host-mode multi-auth\n authentication order mab dot1x\n authentication priority dot1x mab\n authentication periodic\n authentication timer reauthenticate server\n dot1x timeout quiet-period 30\n dot1x timeout tx-period 15\n dot1x max-reauth-req 4\n"
+  },
+  {
+    "id": "iosxe-wired-single-host",
+    "feature": "802-1x-and-mab",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/sec/b_1717_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html",
+    "assumption": "Reauthenticate one supplicant every two hours with an independent transmit interval. This configuration carries no credentials or identity policy and makes no timing guarantee.",
+    "native": "aaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/9\n switchport mode access\n authentication port-control auto\n dot1x pae authenticator\n authentication host-mode single-host\n authentication periodic\n authentication timer reauthenticate 7200\n dot1x timeout tx-period 20\n"
+  },
+  {
+    "id": "iosxe-wired-voice-data",
+    "feature": "802-1x-and-mab",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/sec/b_1717_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html",
+    "assumption": "Use multi-domain admission for voice and data with 802.1X first. RADIUS attributes and the voice VLAN remain site-specific assumptions.",
+    "native": "aaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/10\n switchport mode access\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication host-mode multi-domain\n authentication order dot1x mab\n authentication priority dot1x mab\n"
+  },
+  {
+    "id": "iosxe-wired-multi-host",
+    "feature": "802-1x-and-mab",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/sec/b_1717_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html",
+    "assumption": "Allow multi-host admission and retain explicit priority with implicit order. Assess shared access after the first client authenticates before considering this mode.",
+    "native": "aaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/11\n switchport mode access\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication host-mode multi-host\n authentication priority mab dot1x\n"
+  },
+  {
+    "id": "iosxe-wired-timer-inactive",
+    "feature": "802-1x-and-mab",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-8/command_reference/b_178_9300_cr/security_commands.html",
+    "assumption": "Keep the configured interval with periodic authentication omitted. Review activation independently and do not infer that sessions actually reauthenticate.",
+    "native": "aaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/12\n switchport mode access\n authentication port-control auto\n dot1x pae authenticator\n authentication timer reauthenticate 65535\n"
+  },
+  {
+    "id": "iosxe-wired-port-isolation",
+    "feature": "802-1x-and-mab",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/sec/b_1717_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html",
+    "assumption": "Two ports share RADIUS defaults but have different host modes, methods and reauthentication triggers. Verify that the single-host port cannot inherit MAB from its neighbor.",
+    "native": "aaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/9\n switchport mode access\n authentication port-control auto\n dot1x pae authenticator\n authentication host-mode single-host\n authentication periodic\n authentication timer reauthenticate 7200\n dot1x timeout tx-period 20\n!\ninterface GigabitEthernet1/0/8\n switchport mode access\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication host-mode multi-auth\n authentication order mab dot1x\n authentication priority dot1x mab\n authentication periodic\n authentication timer reauthenticate server\n dot1x timeout quiet-period 30\n dot1x timeout tx-period 15\n dot1x max-reauth-req 4\n"
+  },
+  {
+    "id": "iosxe-wired-extended-interval",
+    "feature": "802-1x-and-mab",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-8/command_reference/b_178_9300_cr/security_commands.html",
+    "assumption": "The 17.8 command reference records the larger range from 17.5.1. Exercise the upper parser boundary only and review target support and operational suitability.",
+    "native": "aaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/13\n switchport mode access\n authentication port-control auto\n dot1x pae authenticator\n authentication periodic\n authentication timer reauthenticate 1073741823\n"
+  },
+  {
+    "id": "iosxe-wired-named-only",
+    "feature": "802-1x-and-mab",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/command_reference/b_1717_9300_cr/security_commands.html",
+    "assumption": "The command reference describes named groups and lists. The wired procedure calls for the default list. Deliberately keep a port without that binding and retain both review findings.",
+    "native": "aaa new-model\nradius server RAD1\n address ipv4 192.0.2.61\n!\nradius server RAD2\n address ipv4 192.0.2.62\n!\naaa group server radius SITE-1\n server name RAD1\n!\naaa group server radius SITE-2\n server name RAD2\n!\naaa authentication dot1x ACCESS group SITE-1\naaa authorization network EDGE group SITE-2\ndot1x system-auth-control\ninterface GigabitEthernet1/0/9\n switchport mode access\n authentication port-control auto\n dot1x pae authenticator\n authentication host-mode single-host\n authentication periodic\n authentication timer reauthenticate 7200\n dot1x timeout tx-period 20\n"
+  },
+  {
+    "id": "iosxe-wired-default-named-group",
+    "feature": "802-1x-and-mab",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/command_reference/b_1717_9300_cr/security_commands.html",
+    "assumption": "Exercise named server group selection in a default list. Verify this against the release and interface procedure, which explicitly shows group radius.",
+    "native": "aaa new-model\nradius server RAD1\n address ipv4 192.0.2.61\n!\nradius server RAD2\n address ipv4 192.0.2.62\n!\naaa group server radius SITE-1\n server name RAD1\n!\naaa group server radius SITE-2\n server name RAD2\n!\naaa authentication dot1x default group SITE-2\naaa authorization network default group SITE-1\ndot1x system-auth-control\ninterface GigabitEthernet1/0/8\n switchport mode access\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication host-mode multi-auth\n authentication order mab dot1x\n authentication priority dot1x mab\n authentication periodic\n authentication timer reauthenticate server\n dot1x timeout quiet-period 30\n dot1x timeout tx-period 15\n dot1x max-reauth-req 4\n"
   }
 ]

@@ -10,10 +10,10 @@ Of 208 feature families, **167** have primary examples, **152** have strict offl
 |---|---:|---|
 | T | 8 | Cisco reports a passing CML test for a subset. See the image-specific references below. |
 | V | 78 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 64 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| P | 65 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 17 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
-| ? | 11 | Unresolved applicability or lab path. Do not assume support. |
-| - | 30 | Outside this profile's intended role. No equivalent is asserted. |
+| ? | 9 | Unresolved applicability or lab path. Do not assume support. |
+| - | 31 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
 
@@ -34,7 +34,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Management VRF | V | — | — | [Strict 1](../../fixtures/research/iosxe.json#L997) | Out-of-band address, IPv6, gateway, source selection and leakage |
 | Console and VTY | V | — | [Path](../schema/search.md#match-iosxe-console-and-vty) | [Vector 3](../../fixtures/typed/iosxe.json#L4493) · [Strict 4](../../fixtures/research/iosxe.json#L934) | Line ranges, timeout, access-class, transport and terminal settings |
 | Local users and RBAC | V | — | [Path](../schema/search.md#match-iosxe-local-users-and-rbac) | [Strict 1](../../fixtures/research/iosxe.json#L1018) | Privilege, groups, command roles, password references and SSH keys |
-| AAA method lists | V | — | [Path](../schema/search.md#match-iosxe-aaa-method-lists) | [Strict 2](../../fixtures/research/iosxe.json#L1025) | Login, exec, commands, accounting, named/default and fallback |
+| AAA method lists | V | [documented 954](#source-954) | [Path](../schema/search.md#match-iosxe-aaa-method-lists) | [Strict 7](../../fixtures/research/iosxe.json#L1025) | Login, exec, commands, accounting, named/default and fallback |
 | RADIUS | V | [local-incomplete 784](#source-784) · [local-rejection 785](#source-785) · [local-readback 791](#source-791) | [Path](../schema/search.md#match-iosxe-radius) | [Strict 5](../../fixtures/research/iosxe.json#L2299) · [Inspect 1](../../fixtures/research/iosxe.json#L101) | Servers, groups, ports, retransmit, source, VRF and failover |
 | TACACS+ | V | [local-incomplete 784](#source-784) · [local-rejection 785](#source-785) · [local-readback 791](#source-791) | [Path](../schema/search.md#match-iosxe-tacacs) | [Strict 4](../../fixtures/research/iosxe.json#L1039) | Endpoints, VRFs, ordered groups, deadtime and command authorization |
 | SSH | V | — | [Path](../schema/search.md#match-iosxe-ssh) | [Vector 1](../../fixtures/typed/iosxe.json#L1940) · [Strict 1](../../fixtures/research/iosxe.json#L339) | Version, client source interface and VRF, source filtering, idle timeout, host key references and algorithms |
@@ -67,7 +67,7 @@ Example links open the first case in each group. Vector includes independent exp
 | sFlow | ? | — | — | — | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | P | — | [Path](../schema/search.md#match-iosxe-span-and-erspan) | [Strict 3](../../fixtures/research/iosxe.json#L479) | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | V | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L472) | Embedded capture, direction, circular buffer, ACL and export |
-| Active probes | V | [local-readback 927](#source-927) | [Path](../schema/search.md#match-iosxe-active-probes) | [Strict 7](../../fixtures/research/iosxe.json#L458) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
+| Active probes | V | [local-readback 927](#source-927) · [caveat 951](#source-951) | [Path](../schema/search.md#match-iosxe-active-probes) | [Strict 7](../../fixtures/research/iosxe.json#L458) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | — | — | [Strict 3](../../fixtures/research/iosxe.json#L465) | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | — | [Path](../schema/search.md#match-iosxe-environmental-alarms) | [Plan 2](../../fixtures/hardware/iosxe.json#L84) | Power budget, sensors, fan thresholds and failure notifications |
 
@@ -116,7 +116,7 @@ Example links open the first case in each group. Vector includes independent exp
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | P | — | [Path](../schema/search.md#match-iosxe-port-security) | [Strict 1](../../fixtures/research/iosxe.json#L570) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
-| 802.1X and MAB | P | — | [Path](../schema/search.md#match-iosxe-802-1x-and-mab) | [Vector 3](../../fixtures/typed/iosxe.json#L4107) · [Strict 3](../../fixtures/research/iosxe.json#L108) · [Inspect 3](../../fixtures/research/iosxe.json#L115) | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
+| 802.1X and MAB | P | [documented 954](#source-954) · [caveat 955](#source-955) | [Path](../schema/search.md#match-iosxe-802-1x-and-mab) | [Vector 3](../../fixtures/typed/iosxe.json#L4107) · [Strict 13](../../fixtures/research/iosxe.json#L108) · [Inspect 2](../../fixtures/research/iosxe.json#L115) | Authenticator, MAC authentication, host mode, order, priority, reauthentication, timeouts, guest VLAN, CoA and fallback ACL |
 | DHCP snooping | P | — | [Path](../schema/search.md#match-iosxe-dhcp-snooping) | [Strict 2](../../fixtures/research/iosxe.json#L1480) · [Inspect 2](../../fixtures/research/iosxe.json#L136) | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | P | — | [Path](../schema/search.md#match-iosxe-arp-inspection-and-ip-source-guard) | [Strict 3](../../fixtures/research/iosxe.json#L1487) · [Inspect 1](../../fixtures/research/iosxe.json#L591) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | P | — | — | [Strict 2](../../fixtures/research/iosxe.json#L598) | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
@@ -287,7 +287,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Redundancy and topology | - | — | — | — | Hub/spoke, regional, multitenant, service insertion, site failover and isolation |
 | Application optimization | ? | — | — | — | AppQoE service nodes, TCP optimization, data redundancy elimination and clustering |
 | Service insertion | ? | — | — | — | Service chains, service transport pairs, control-plane learning and health checks |
-| Endpoint tracking | ? | — | — | — | Endpoint IP, DNS or API target, SLA parameters, Boolean lists and state changes |
+| Endpoint tracking | - | [caveat 951](#source-951) | — | — | Named endpoint-tracker IP, DNS or API target, SLA parameters, Boolean lists and state changes. Autonomous object tracking is under Active probes |
 | Underlay transport limits | - | — | — | — | Per-tunnel controller limits, port hopping, low-bandwidth and last resort circuit behavior |
 | Device identity and location | - | — | — | — | Organization, site, system IP, overlay identity, geography and controller group assignment |
 
@@ -317,7 +317,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Voice and SIP | P | — | — | [Vector 3](../../fixtures/typed/iosxe.json#L621) · [Strict 1](../../fixtures/research/iosxe.json#L1256) | Dial peers, codec ordering, SIP registration, media binding and survivability |
 | Application hosting | P | [local-incomplete 898](#source-898) · [local-incomplete 902](#source-902) | — | [Vector 3](../../fixtures/typed/iosxe.json#L4732) · [Strict 2](../../fixtures/research/iosxe.json#L1263) | Resource allocation, virtual NICs, start policy and application attachment |
-| TLS inspection | ? | [caveat 914](#source-914) | — | — | Trustpoint references, profile selection, exceptions and verification of consent |
+| TLS inspection | P | [caveat 914](#source-914) · [documented 952](#source-952) | — | — | Trustpoint references, profile selection, exceptions and verification of consent. Autonomous XE partial coverage requires Manager-enrolled SD-Routing |
 
 ## Image and platform evidence
 
@@ -674,3 +674,27 @@ All 13 commands accepted and matched once. Two Ethernet descriptions and IPv4 ad
 **caveat** · [ASR 1000 OTV over Ethernet](https://www.cisco.com/c/en/us/support/docs/routers/asr-1000-series-aggregation-services-routers/117157-configure-otv-00.html)
 
 Cisco's example targets ASR 1000 running IOS XE 3.5S or later. Validate the join interface, site and extended VLANs, peer adjacency and path MTU separately from any IOSv or Catalyst 8000V parser result.
+
+### Source 951
+
+**caveat** · [IOS XE autonomous object tracking](https://www.cisco.com/c/en/us/support/docs/routers/sd-wan/222761-understand-catalyst-sd-wan-tracker-usabi.html)
+
+Cisco assigns named endpoint-tracker to controller-mode SD-WAN and object tracking to autonomous SD-Routing. IP SLA and object tracking remain in Active probes.
+
+### Source 952
+
+**documented** · [IOS XE 17.14.1a SD-Routing TLS proxy](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/26-x/sd-routing-cisco-ssl-proxy-26-x.html)
+
+Autonomous Catalyst 8000V or 8300 enrolled in Manager. Cisco requires eight vCPUs and at least 8 GB of DRAM, 16 GB on the 8300. No standalone router workflow or local traffic evidence.
+
+### Source 954
+
+**documented** · [Catalyst 9300 IOS XE 17.17](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/sec/b_1717_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html)
+
+The wired procedure specifies the default RADIUS selection. Confirm named list attachment and server group support separately before deployment.
+
+### Source 955
+
+**caveat** · [Catalyst 9300 IOS XE 17.8 command reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-8/command_reference/b_178_9300_cr/security_commands.html)
+
+Reauthentication supports up to 1073741823 seconds from 17.5.1. Check downgrade compatibility above the previous 65535 second limit.

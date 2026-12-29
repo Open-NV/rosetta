@@ -70,15 +70,30 @@ def _settings(profile, config):
     return settings
 
 
-def _order(value):
-    methods = value.split()
+def _check_methods(methods, field):
     if (
-        not methods
-        or any(method not in {"dot1x", "mab"} for method in methods)
+        not isinstance(methods, list)
+        or not methods
+        or any(not isinstance(method, str) or method not in {"dot1x", "mab"} for method in methods)
         or len(methods) != len(set(methods))
     ):
-        _fail("Only distinct dot1x and MAB authentication order entries are supported")
+        _fail(f"{field} requires distinct dot1x and MAB entries")
     return methods
+
+
+def _timer_value(value, field, *, minimum=1, maximum=65535):
+    if type(value) is not int or not minimum <= value <= maximum:
+        _fail(f"{field} must be an integer from {minimum} through {maximum}")
+    return value
+
+
+def _reauthenticate(profile, value):
+    if value == "server":
+        return value
+    # The larger Catalyst 9300 range was introduced in IOS XE 17.5.1.
+    return _timer_value(
+        value, "Reauthentication timer", maximum=1073741823 if profile == "iosxe" else 65535
+    )
 
 
 def consume(profile, name, command, config):
@@ -103,7 +118,33 @@ def consume(profile, name, command, config):
         elif command == "mab":
             key, value = "mab", True
         elif match := re.fullmatch(r"authentication order (.+)", command):
-            key, value = "method-order", _order(match[1])
+            key, value = "method-order", _check_methods(match[1].split(), "Authentication order")
+        elif match := re.fullmatch(
+            r"authentication host-mode (single-host|multi-host|multi-auth|multi-domain)", command
+        ):
+            key, value = "host-mode", match[1]
+        elif match := re.fullmatch(r"authentication priority (.+)", command):
+            key, value = (
+                "method-priority",
+                _check_methods(match[1].split(), "Authentication priority"),
+            )
+        elif command == "authentication periodic":
+            key, value = "authentication-periodic", True
+        elif match := re.fullmatch(
+            r"authentication timer reauthenticate (server|[1-9][0-9]{0,9})", command
+        ):
+            key, value = (
+                "reauthenticate",
+                _reauthenticate(profile, match[1] if match[1] == "server" else int(match[1])),
+            )
+        elif match := re.fullmatch(
+            r"dot1x timeout (tx-period|quiet-period) ([1-9][0-9]{0,4})", command
+        ):
+            key, value = match[1], _timer_value(int(match[2]), match[1])
+        elif match := re.fullmatch(r"dot1x max-reauth-req ([1-9][0-9]?)", command):
+            key, value = "max-reauth-req", int(match[1])
+            if not 1 <= value <= 10:
+                _fail("max-reauth-req must be an integer from 1 through 10")
         elif command.startswith(("authentication ", "dot1x ", "mab ")):
             _fail("Unsupported IOS/IOS XE 802.1X interface command")
         else:
@@ -130,8 +171,31 @@ def consume(profile, name, command, config):
             key, value = "port-control", "auto"
         elif command == "dot1x pae authenticator":
             key, value = "pae", "authenticator"
-        elif command == "dot1x mac based authentication":
-            key, value = "mab", True
+        elif command in {"dot1x mac based authentication", "dot1x mac based authentication always"}:
+            settings = _settings(profile, config)
+            _put(settings, "mab", True)
+            if command.endswith(" always"):
+                _put(settings, "mab-always", True)
+            return True
+        elif match := re.fullmatch(
+            r"dot1x host-mode (single-host|multi-host|multi-host authenticated)", command
+        ):
+            key, value = "host-mode", match[1].replace(" ", "-")
+        elif command == "dot1x reauthentication":
+            key, value = "authentication-periodic", True
+        elif match := re.fullmatch(
+            r"dot1x timeout reauth-period (server|[1-9][0-9]{0,4})", command
+        ):
+            key, value = (
+                "reauthenticate",
+                _reauthenticate(profile, match[1] if match[1] == "server" else int(match[1])),
+            )
+        elif match := re.fullmatch(
+            r"dot1x timeout (quiet-period|tx-period) ([1-9][0-9]{0,4})", command
+        ):
+            key, value = match[1], _timer_value(int(match[2]), match[1])
+        elif match := re.fullmatch(r"dot1x timeout idle-host ([1-9][0-9]{0,4}) seconds", command):
+            key, value = "idle-host", _timer_value(int(match[1]), "Idle host timeout", minimum=10)
         elif command.startswith(("dot1x ", "authentication ", "mab ")):
             _fail("Unsupported EOS 802.1X interface command")
         else:
@@ -194,7 +258,22 @@ def validate(system, interfaces):
         if folded in seen:
             _fail("Duplicate 802.1X interface configuration")
         seen.add(folded)
-        allowed = {"profile", "port-control", "pae", "host-mode", "mab", "method-order"}
+        allowed = {
+            "profile",
+            "port-control",
+            "pae",
+            "host-mode",
+            "mab",
+            "method-order",
+            "mab-always",
+            "idle-host",
+            "method-priority",
+            "authentication-periodic",
+            "reauthenticate",
+            "tx-period",
+            "quiet-period",
+            "max-reauth-req",
+        }
         if set(settings) - allowed:
             _fail("Unknown 802.1X interface fields")
         port_control = settings.get("port-control")
@@ -205,25 +284,42 @@ def validate(system, interfaces):
             _fail("Only explicitly controlled authenticator ports are supported")
         if pae is not None and pae != "authenticator":
             _fail("Only authenticator PAE mode is supported")
-        if not isinstance(mab, bool):
-            _fail("MAB state must be boolean")
+        if "mab" in settings and mab is not True:
+            _fail("Only explicit MAB enablement is supported")
         if iface_profile == "eos" and "method-order" in settings:
             _fail("EOS method ordering is outside this supported subset")
-        if iface_profile != "nxos" and "host-mode" in settings:
-            _fail("Host mode is supported only for NX-OS in this subset")
         if "host-mode" in settings:
-            if iface_profile != "nxos" or settings["host-mode"] not in {
-                "single-host",
-                "multi-host",
-                "multi-auth",
-                "multi-domain",
-            }:
+            modes = (
+                ("single-host", "multi-host", "multi-host-authenticated")
+                if iface_profile == "eos"
+                else ("single-host", "multi-host", "multi-auth", "multi-domain")
+            )
+            if settings["host-mode"] not in modes:
                 _fail("Unsupported host mode for source profile")
-        if order is not None:
-            if not isinstance(order, list) or order != _order(
-                " ".join(order) if all(isinstance(x, str) for x in order) else ""
-            ):
-                _fail("Invalid authentication method order")
+        if "mab-always" in settings and (
+            iface_profile != "eos"
+            or settings["mab-always"] is not True
+            or not mab
+            or pae != "authenticator"
+        ):
+            _fail("Concurrent EOS MAC authentication requires MAB and an authenticator")
+        if "idle-host" in settings:
+            if iface_profile != "eos":
+                _fail("Idle host timeout requires EOS")
+            _timer_value(settings["idle-host"], "Idle host timeout", minimum=10)
+        if iface_profile not in {"ios", "iosxe"} and (
+            "method-priority" in settings or "max-reauth-req" in settings
+        ):
+            _fail("Priority and retry controls require IOS or autonomous IOS XE")
+        if iface_profile == "nxos" and settings.keys() & {
+            "authentication-periodic",
+            "reauthenticate",
+            "tx-period",
+            "quiet-period",
+        }:
+            _fail("NX-OS authentication timers are outside this profile")
+        if "method-order" in settings:
+            _check_methods(order, "Authentication order")
             if "mab" in order and not mab:
                 _fail("MAB in the authentication order requires explicit MAB enablement")
             if iface_profile == "nxos" and order != ["mab"]:
@@ -232,6 +328,29 @@ def validate(system, interfaces):
                 _fail("The dot1x authentication method requires authenticator PAE")
             if mab and "mab" not in order:
                 _fail("Enabled MAB must appear in the explicit authentication order")
+        priority = settings.get("method-priority")
+        if "method-priority" in settings:
+            _check_methods(priority, "Authentication priority")
+            if order is not None and not set(priority).issubset(order):
+                _fail("Authentication priority methods must be present in the configured order")
+            if "dot1x" in priority and pae != "authenticator":
+                _fail("dot1x priority requires authenticator PAE")
+            if "mab" in priority and not mab:
+                _fail("MAB priority requires explicit MAB enablement")
+        if (
+            "authentication-periodic" in settings
+            and settings["authentication-periodic"] is not True
+        ):
+            _fail("Periodic reauthentication must be explicitly enabled")
+        if "reauthenticate" in settings:
+            _reauthenticate(iface_profile, settings["reauthenticate"])
+        for field in ("tx-period", "quiet-period"):
+            if field in settings:
+                _timer_value(settings[field], field)
+        if "max-reauth-req" in settings and (
+            type(settings["max-reauth-req"]) is not int or not 1 <= settings["max-reauth-req"] <= 10
+        ):
+            _fail("max-reauth-req must be an integer from 1 through 10")
         if pae is None and not mab:
             _fail("An interface must enable 802.1X or MAB")
         if pae == "authenticator" and port_control != "auto":
@@ -274,6 +393,8 @@ def lines(profile, name, config):
         _fail("802.1X interface rendering requires the source profile")
     output = []
     if profile in {"ios", "iosxe"}:
+        if settings.get("host-mode"):
+            output.append("authentication host-mode " + settings["host-mode"])
         if settings.get("port-control"):
             output.append("authentication port-control auto")
         if settings.get("pae"):
@@ -282,6 +403,17 @@ def lines(profile, name, config):
             output.append("mab")
         if settings.get("method-order"):
             output.append("authentication order " + " ".join(settings["method-order"]))
+        if settings.get("method-priority"):
+            output.append("authentication priority " + " ".join(settings["method-priority"]))
+        if settings.get("authentication-periodic"):
+            output.append("authentication periodic")
+        if "reauthenticate" in settings:
+            output.append("authentication timer reauthenticate " + str(settings["reauthenticate"]))
+        for field in ("tx-period", "quiet-period"):
+            if field in settings:
+                output.append(f"dot1x timeout {field} {settings[field]}")
+        if "max-reauth-req" in settings:
+            output.append("dot1x max-reauth-req " + str(settings["max-reauth-req"]))
     elif profile == "nxos":
         if settings.get("host-mode"):
             output.append("dot1x host-mode " + settings["host-mode"])
@@ -299,5 +431,22 @@ def lines(profile, name, config):
         if settings.get("port-control"):
             output.append("dot1x port-control auto")
         if settings.get("mab"):
-            output.append("dot1x mac based authentication")
+            output.append(
+                "dot1x mac based authentication" + (" always" if settings.get("mab-always") else "")
+            )
+        if "host-mode" in settings:
+            mode = settings["host-mode"]
+            output.append(
+                "dot1x host-mode "
+                + ("multi-host authenticated" if mode == "multi-host-authenticated" else mode)
+            )
+        if settings.get("authentication-periodic"):
+            output.append("dot1x reauthentication")
+        if "reauthenticate" in settings:
+            output.append("dot1x timeout reauth-period " + str(settings["reauthenticate"]))
+        for field in ("tx-period", "quiet-period"):
+            if field in settings:
+                output.append(f"dot1x timeout {field} {settings[field]}")
+        if "idle-host" in settings:
+            output.append(f"dot1x timeout idle-host {settings['idle-host']} seconds")
     return "".join(" " + line + "\n" for line in output)

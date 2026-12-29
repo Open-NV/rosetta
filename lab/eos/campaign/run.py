@@ -598,6 +598,8 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = ROUTING_CASE_SET_PATH
     elif case_set_id == "eos-routed-vrf-v1":
         manifest_path = ROUTED_VRF_CASE_SET_PATH
+    elif case_set_id == "eos-wired-auth-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("wired-auth-v1.json")
     elif case_set_id == "eos-dhcp-client-v1":
         manifest_path = DHCP_CLIENT_CASE_SET_PATH
     elif case_set_id in {"eos-rip-partner-a-v1", "eos-rip-partner-b-v1", "eos-rip-partner-d-v1"}:
@@ -1146,6 +1148,7 @@ def run_campaign(
             "eos-interconnect-dci-v1",
             "eos-routed-vrf-v1",
             "eos-dhcp-client-v1",
+            "eos-wired-auth-v1",
             "eos-interconnect-dci-v2",
             "eos-interconnect-dci-v3",
             "eos-link-v1",

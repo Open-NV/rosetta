@@ -6,12 +6,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [226](../fixtures/typed/ios.json) | [336](../fixtures/research/ios.json) | 322 | 0 | 146 |
-| iosxe | [255](../fixtures/typed/iosxe.json) | [411](../fixtures/research/iosxe.json) | 385 | 0 | 160 |
+| ios | [226](../fixtures/typed/ios.json) | [347](../fixtures/research/ios.json) | 333 | 0 | 147 |
+| iosxe | [255](../fixtures/typed/iosxe.json) | [425](../fixtures/research/iosxe.json) | 400 | 0 | 160 |
 | iosxe_sdwan | [252](../fixtures/typed/iosxe_sdwan.json) | [221](../fixtures/research/iosxe_sdwan.json) | 209 | 0 | 95 |
 | nxos | [224](../fixtures/typed/nxos.json) | [359](../fixtures/research/nxos.json) | 329 | 0 | 144 |
 | iosxr | [173](../fixtures/typed/iosxr.json) | [466](../fixtures/research/iosxr.json) | 388 | 52 | 139 |
-| eos | [201](../fixtures/typed/eos.json) | [321](../fixtures/research/eos.json) | 299 | 0 | 153 |
+| eos | [201](../fixtures/typed/eos.json) | [329](../fixtures/research/eos.json) | 307 | 0 | 153 |
 | sonic | [123](../fixtures/typed/sonic.json) | [464](../fixtures/research/sonic.json) | 461 | 0 | 178 |
 | vyos | [178](../fixtures/typed/vyos.json) | [427](../fixtures/research/vyos.json) | 416 | 0 | 166 |
 
@@ -355,6 +355,17 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-address-client-v6-rapid | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_05.html) |
 | ios-address-client-dual | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_05.html) |
 | ios-address-client-dual-rapid | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_05.html) |
+| ios-wired-default-lists | aaa-method-lists | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/configuration/guide/scg2960/sw8021x.html) |
+| ios-wired-missing-new-model | aaa-method-lists | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/command/reference/cr2960/cli1.html) |
+| ios-wired-broadcast | aaa-method-lists | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/command/reference/cr2960/cli1.html) |
+| ios-wired-accounting-order | aaa-method-lists | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/command/reference/cr2960/cli1.html) |
+| ios-wired-two-collectors | aaa-method-lists | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/command/reference/cr2960/cli1.html) |
+| ios-wired-multi-auth | 802-1x-and-mab | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/configuration/guide/scg2960/sw8021x.html) |
+| ios-wired-single-host | 802-1x-and-mab | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/configuration/guide/scg2960/sw8021x.html) |
+| ios-wired-voice-data | 802-1x-and-mab | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/configuration/guide/scg2960/sw8021x.html) |
+| ios-wired-multi-host | 802-1x-and-mab | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/configuration/guide/scg2960/sw8021x.html) |
+| ios-wired-timer-inactive | 802-1x-and-mab | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/security/a1/sec-a1-cr-book/sec-cr-a3.html) |
+| ios-wired-port-isolation | 802-1x-and-mab | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/configuration/guide/scg2960/sw8021x.html) |
 
 ## iosxe
 
@@ -442,7 +453,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-storm-control | storm-control | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/flowcontrol-stormcontrol/flow-control-and-storm-control-configuration-guide/m-storm-control.html) |
 | iosxe-spanning-tree-mst | stp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/lyr2/b_1717_lyr2_9500_cg/configuring_spanning_tree_protocol.html) |
 | iosxe-port-security-sticky | port-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg/port_security.html) |
-| iosxe-dot1x-radius | 802-1x-and-mab | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg/configuring_ieee_802_1x_port_based_authentication.html) |
+| iosxe-dot1x-radius | 802-1x-and-mab | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg/configuring_ieee_802_1x_port_based_authentication.html) |
 | iosxe-dhcp-snooping-alternate | dhcp-snooping | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg.html) |
 | iosxe-arp-inspection-source-guard | arp-inspection-and-ip-source-guard | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg/configuring_dynamic_arp_inspection.html) |
 | iosxe-ipv6-first-hop-security | ipv6-first-hop-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg/configuring_ipv6_first_hop_security.html) |
@@ -771,6 +782,20 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-address-client-v6-rapid | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-xe-3se-3850-cr-book.pdf#page=49) |
 | iosxe-address-client-dual | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-xe-3se-3850-cr-book.pdf#page=49) |
 | iosxe-address-client-dual-rapid | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-xe-3se-3850-cr-book.pdf#page=49) |
+| iosxe-wired-default-lists | aaa-method-lists | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/sec/b_1717_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html) |
+| iosxe-wired-missing-new-model | aaa-method-lists | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/command_reference/b_1717_9300_cr/security_commands.html) |
+| iosxe-wired-broadcast | aaa-method-lists | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/command_reference/b_1717_9300_cr/security_commands.html) |
+| iosxe-wired-accounting-order | aaa-method-lists | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/command_reference/b_1717_9300_cr/security_commands.html) |
+| iosxe-wired-two-collectors | aaa-method-lists | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/command_reference/b_1717_9300_cr/security_commands.html) |
+| iosxe-wired-multi-auth | 802-1x-and-mab | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/sec/b_1717_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html) |
+| iosxe-wired-single-host | 802-1x-and-mab | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/sec/b_1717_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html) |
+| iosxe-wired-voice-data | 802-1x-and-mab | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/sec/b_1717_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html) |
+| iosxe-wired-multi-host | 802-1x-and-mab | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/sec/b_1717_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html) |
+| iosxe-wired-timer-inactive | 802-1x-and-mab | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-8/command_reference/b_178_9300_cr/security_commands.html) |
+| iosxe-wired-port-isolation | 802-1x-and-mab | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/sec/b_1717_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html) |
+| iosxe-wired-extended-interval | 802-1x-and-mab | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-8/command_reference/b_178_9300_cr/security_commands.html) |
+| iosxe-wired-named-only | 802-1x-and-mab | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/command_reference/b_1717_9300_cr/security_commands.html) |
+| iosxe-wired-default-named-group | 802-1x-and-mab | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/command_reference/b_1717_9300_cr/security_commands.html) |
 
 ## iosxe_sdwan
 
@@ -2158,6 +2183,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-vpn-routed-customer-spoke | l3vpn | Typed | [Source](https://www.arista.com/en/um-eos/eos-bgpmpls-l3-vpn) |
 | eos-address-client-v4 | ipv4-addressing | Typed | [Source](https://www.arista.com/assets/data/pdf/microsoft-entra-internet-access-with-arista-cv-pathfinder.pdf#page=8) |
 | eos-address-client-v4-wan | ipv4-addressing | Typed | [Source](https://www.arista.com/assets/data/pdf/microsoft-entra-internet-access-with-arista-cv-pathfinder.pdf#page=8) |
+| eos-wired-single-host | 802-1x-and-mab | Typed | [Source](https://www.arista.com/en/um-eos/eos-control-plane-security) |
+| eos-wired-multi-authenticated | 802-1x-and-mab | Typed | [Source](https://www.arista.com/en/um-eos/eos-control-plane-security) |
+| eos-wired-reauth-period | 802-1x-and-mab | Typed | [Source](https://www.arista.com/en/um-eos/eos-control-plane-security) |
+| eos-wired-reauth-server | 802-1x-and-mab | Typed | [Source](https://www.arista.com/en/um-eos/eos-control-plane-security) |
+| eos-wired-mac-based | 802-1x-and-mab | Typed | [Source](https://www.arista.com/en/um-eos/eos-control-plane-security) |
+| eos-wired-mac-always | 802-1x-and-mab | Typed | [Source](https://www.arista.com/en/um-eos/eos-control-plane-security) |
+| eos-wired-six-ports | 802-1x-and-mab | Typed | [Source](https://www.arista.com/en/um-eos/eos-control-plane-security) |
+| eos-wired-idle-minimum | 802-1x-and-mab | Typed | [Source](https://www.arista.com/en/um-eos/eos-control-plane-security) |
 
 ## sonic
 

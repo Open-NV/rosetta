@@ -5084,7 +5084,7 @@ module opennv-rosetta {
     }
 
     container aaa-servers {
-      description "Non-secret AAA endpoints and ordered login/EXEC method lists; excludes users, secrets, and line bindings.";
+      description "AAA endpoints and ordered method lists for login, EXEC, wired authentication, network authorization and 802.1X accounting. Credentials and line bindings are excluded.";
       leaf enabled {
         type boolean;
         must ". = 'true'";
@@ -5203,7 +5203,27 @@ module opennv-rosetta {
         key "profile kind name";
         ordered-by user;
         leaf profile { type cli-profile; mandatory true; }
-        leaf kind { type enumeration { enum authentication-login; enum authorization-exec; } mandatory true; }
+        leaf kind {
+          type enumeration {
+            enum authentication-login;
+            enum authorization-exec;
+            enum authentication-dot1x;
+            enum authorization-network;
+            enum accounting-dot1x;
+          }
+          mandatory true;
+        }
+        leaf accounting-mode {
+          when "../kind = 'accounting-dot1x'";
+          type enumeration { enum start-stop; }
+          mandatory true;
+        }
+        leaf broadcast {
+          when "../kind = 'accounting-dot1x'";
+          type boolean;
+          must ". = 'true'";
+          description "Send records to each group instead of using sequential fallback.";
+        }
         leaf name { type identifier; mandatory true; }
         leaf-list method { type string { length "1..80"; } min-elements 1; ordered-by user; }
       }
@@ -6823,13 +6843,67 @@ module opennv-rosetta {
               type enumeration { enum authenticator; }
             }
             leaf host-mode {
-              when "../profile = 'nxos'";
-              type enumeration { enum single-host; enum multi-host; enum multi-auth; enum multi-domain; }
+              type enumeration {
+                enum single-host;
+                enum multi-host;
+                enum multi-auth;
+                enum multi-domain;
+                enum multi-host-authenticated;
+              }
+              must "(../profile = 'eos' and . != 'multi-auth' and . != 'multi-domain') or
+                    (../profile != 'eos' and . != 'multi-host-authenticated')";
             }
-            leaf mab { type boolean; }
+            leaf mab { type boolean; must ". = 'true'"; }
+            leaf mab-always {
+              when "../profile = 'eos'";
+              type boolean;
+              must ". = 'true' and ../mab = 'true' and ../pae = 'authenticator'";
+              description "Concurrent EOS MAC and 802.1X authentication.";
+            }
+            leaf idle-host {
+              when "../profile = 'eos'";
+              type uint16 { range "10..65535"; }
+              units seconds;
+            }
             leaf-list method-order {
               ordered-by user;
               type enumeration { enum dot1x; enum mab; }
+            }
+            leaf-list method-priority {
+              when "../profile = 'ios' or ../profile = 'iosxe'";
+              ordered-by user;
+              type enumeration { enum dot1x; enum mab; }
+              description "Authentication Manager priority list, independently ordered from method-order.";
+            }
+            leaf authentication-periodic {
+              when "../profile != 'nxos'";
+              type boolean;
+              must ". = 'true'";
+              description "Explicitly enable automatic interface reauthentication.";
+            }
+            leaf reauthenticate {
+              when "../profile != 'nxos'";
+              type union {
+                type enumeration { enum server; }
+                type uint32 { range "1..1073741823"; }
+              }
+              must "../profile = 'iosxe' or . = 'server' or . <= 65535";
+              description "Reauthentication interval in seconds or RADIUS Session-Timeout server value.";
+            }
+            leaf tx-period {
+              when "../profile != 'nxos'";
+              type uint16 { range "1..65535"; }
+              description "EAP Request/Identity retransmission interval in seconds.";
+            }
+            leaf quiet-period {
+              when "../profile != 'nxos'";
+              type uint16 { range "1..65535"; }
+              description "Quiet interval after failed authentication in seconds.";
+            }
+            leaf max-reauth-req {
+              when "../profile = 'ios' or ../profile = 'iosxe'";
+              type uint8 { range "1..10"; }
+              description "Maximum unanswered EAP Request/Identity retries.";
             }
           }
           list pbr-attachment {

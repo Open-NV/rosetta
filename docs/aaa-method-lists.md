@@ -25,6 +25,27 @@ The [IOS XE authentication guide](https://www.cisco.com/c/en/us/td/docs/switches
 distinguishes no response from authentication rejection. An ordered
 fallback list does not imply that a rejected login will fall through.
 
+## Wired Catalyst AAA
+
+The separate wired method-list subset supports `authentication dot1x`,
+`authorization network`, and `accounting dot1x start-stop` (optionally with
+`broadcast`) for classic IOS and IOS XE. It accepts RADIUS methods only;
+referenced named RADIUS groups must be defined in the same candidate. Classic
+Catalyst IOS authentication and network authorization are restricted to the
+`default` list with `group radius`. IOS XE parsing can retain named lists, but
+the device check flags non-default lists and methods other than `group radius`
+for release and binding review. A named list by itself does not bind it to a
+port. Interface 802.1X configuration and its required default authentication
+list are checked as separate inputs; a missing same-profile default list is
+reported as an unresolved reference. See the [wired 802.1X profile](dot1x.md).
+
+Cisco's Catalyst 2960 IOS 15.0(2)SE command reference documents the classic
+`default` RADIUS method-list form. The Catalyst 9300 IOS XE 17.17 command
+reference permits named method lists and server groups, while its wired 802.1X
+guide specifies the default RADIUS group for authenticator operation. These
+release documents establish the syntax. Successful authentication requires a
+separate client and server test.
+
 ## Two independent IOS XE fragments
 
 The first includes an explicit activation and a named login definition.
@@ -65,6 +86,9 @@ A default list can change access without an explicit line binding.
 - [Cisco NX-OS 10.7 AAA guide](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-aaa.html)
 - [Arista EOS 4.37 User Security](https://www.arista.com/en/um-eos/eos-user-security)
 - [Cisco IOS XE Catalyst SD-WAN AAA command reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html)
+- [Catalyst 2960 IOS 15.0(2)SE command reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/command/reference/cr2960/cli1.html)
+- [Catalyst 9300 IOS XE 17.17 security command reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/command_reference/b_1717_9300_cr/security_commands.html)
+- [Catalyst 9300 IOS XE 17.17 wired 802.1X guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/sec/b_1717_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html)
 
 ## Server-group dependencies
 

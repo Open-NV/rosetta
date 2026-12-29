@@ -2245,5 +2245,61 @@
     "native": "interface Ethernet1\n description ROSETTA-DHCP-WAN\n no switchport\n ip address dhcp\n",
     "source": "https://www.arista.com/assets/data/pdf/microsoft-entra-internet-access-with-arista-cv-pathfinder.pdf#page=8",
     "assumption": "Arista Ethernet WAN client, IPv4 only. The fixed cEOS case has no external server or uplink. Do not infer a lease, gateway or forwarding from readback."
+  },
+  {
+    "id": "eos-wired-single-host",
+    "feature": "802-1x-and-mab",
+    "source": "https://www.arista.com/en/um-eos/eos-control-plane-security",
+    "assumption": "An authenticator restricted to one host with nondefault quiet and transmit periods. Ethernet2 is an internal veth in the network-none guest. Check configuration retention only. No RADIUS service, client, credentials or packet exchange.",
+    "native": "dot1x system-auth-control\ninterface Ethernet2\n   dot1x pae authenticator\n   dot1x port-control auto\n   dot1x host-mode single-host\n   dot1x timeout quiet-period 23\n   dot1x timeout tx-period 11\n"
+  },
+  {
+    "id": "eos-wired-multi-authenticated",
+    "feature": "802-1x-and-mab",
+    "source": "https://www.arista.com/en/um-eos/eos-control-plane-security",
+    "assumption": "Require independent authentication for multiple hosts with an idle timeout. Ethernet3 is an internal veth in the network-none guest. Check configuration retention only. No RADIUS service, client, credentials or packet exchange.",
+    "native": "dot1x system-auth-control\ninterface Ethernet3\n   dot1x pae authenticator\n   dot1x port-control auto\n   dot1x host-mode multi-host authenticated\n   dot1x timeout idle-host 300 seconds\n"
+  },
+  {
+    "id": "eos-wired-reauth-period",
+    "feature": "802-1x-and-mab",
+    "source": "https://www.arista.com/en/um-eos/eos-control-plane-security",
+    "assumption": "Use an explicit six-hour periodic reauthentication timer. Ethernet4 is an internal veth in the network-none guest. Check configuration retention only. No RADIUS service, client, credentials or packet exchange.",
+    "native": "dot1x system-auth-control\ninterface Ethernet4\n   dot1x pae authenticator\n   dot1x port-control auto\n   dot1x reauthentication\n   dot1x timeout reauth-period 21600\n"
+  },
+  {
+    "id": "eos-wired-reauth-server",
+    "feature": "802-1x-and-mab",
+    "source": "https://www.arista.com/en/um-eos/eos-control-plane-security",
+    "assumption": "Request the reauthentication interval from the RADIUS server. Ethernet5 is an internal veth in the network-none guest. Check configuration retention only. No RADIUS service, client, credentials or packet exchange.",
+    "native": "dot1x system-auth-control\ninterface Ethernet5\n   dot1x pae authenticator\n   dot1x port-control auto\n   dot1x reauthentication\n   dot1x timeout reauth-period server\n"
+  },
+  {
+    "id": "eos-wired-mac-based",
+    "feature": "802-1x-and-mab",
+    "source": "https://www.arista.com/en/um-eos/eos-control-plane-security",
+    "assumption": "Enable MAC-based authentication on an authenticator port. Ethernet6 is an internal veth in the network-none guest. Check configuration retention only. No RADIUS service, client, credentials or packet exchange.",
+    "native": "dot1x system-auth-control\ninterface Ethernet6\n   dot1x pae authenticator\n   dot1x port-control auto\n   dot1x mac based authentication\n"
+  },
+  {
+    "id": "eos-wired-mac-always",
+    "feature": "802-1x-and-mab",
+    "source": "https://www.arista.com/en/um-eos/eos-control-plane-security",
+    "assumption": "Enable both authentication mechanisms concurrently. Ethernet7 is an internal veth in the network-none guest. Check configuration retention only. No RADIUS service, client, credentials or packet exchange.",
+    "native": "dot1x system-auth-control\ninterface Ethernet7\n   dot1x pae authenticator\n   dot1x port-control auto\n   dot1x mac based authentication always\n"
+  },
+  {
+    "id": "eos-wired-six-ports",
+    "feature": "802-1x-and-mab",
+    "source": "https://www.arista.com/en/um-eos/eos-control-plane-security",
+    "assumption": "Compose all six individually retained cEOSarm 4.35.8M port settings under one global control. This offline combination has no external RADIUS or supplicant and cannot establish authorization or traffic behavior.",
+    "native": "dot1x system-auth-control\ninterface Ethernet7\n   dot1x pae authenticator\n   dot1x port-control auto\n   dot1x mac based authentication always\n!\ninterface Ethernet6\n   dot1x pae authenticator\n   dot1x port-control auto\n   dot1x mac based authentication\n!\ninterface Ethernet5\n   dot1x pae authenticator\n   dot1x port-control auto\n   dot1x reauthentication\n   dot1x timeout reauth-period server\n!\ninterface Ethernet4\n   dot1x pae authenticator\n   dot1x port-control auto\n   dot1x reauthentication\n   dot1x timeout reauth-period 21600\n!\ninterface Ethernet3\n   dot1x pae authenticator\n   dot1x port-control auto\n   dot1x host-mode multi-host authenticated\n   dot1x timeout idle-host 300 seconds\n!\ninterface Ethernet2\n   dot1x pae authenticator\n   dot1x port-control auto\n   dot1x host-mode single-host\n   dot1x timeout quiet-period 23\n   dot1x timeout tx-period 11\n"
+  },
+  {
+    "id": "eos-wired-idle-minimum",
+    "feature": "802-1x-and-mab",
+    "source": "https://www.arista.com/en/um-eos/eos-control-plane-security",
+    "assumption": "Use the lower documented idle timeout for individually authenticated hosts. This offline boundary assumes a working RADIUS policy and does not measure expiry.",
+    "native": "dot1x system-auth-control\ninterface Ethernet8\n   dot1x pae authenticator\n   dot1x port-control auto\n   dot1x host-mode multi-host authenticated\n   dot1x timeout idle-host 10 seconds\n"
   }
 ]

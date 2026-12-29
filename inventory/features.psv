@@ -70,7 +70,7 @@ Switching|Fabric extenders|FEX IDs, pinning, parent fabric, host ports, dual hom
 Switching|TRILL and FabricPath|Switch IDs, IS-IS fabric, edge ports and multi-destination trees|-|-|-|H|-|-|-|-
 Switching|Storage Ethernet|FCoE, VSAN membership, vFC, FIP snooping and zoning|?|?|-|H|?|?|?|-
 Switching|Port security|Learned MAC limits, secure MAC, aging, violation actions and recovery|T|P|C|T|P|P|P|?
-Switching|802.1X and MAB|Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL|P|P|C|P|H|P|P|P
+Switching|802.1X and MAB|Authenticator, MAC authentication, host mode, order, priority, reauthentication, timeouts, guest VLAN, CoA and fallback ACL|P|P|C|P|H|P|P|P
 Switching|DHCP snooping|Trust, rate limits, Option 82, bindings and persistence|T|P|?|P|P|P|P|?
 Switching|ARP inspection and IP source guard|Trust, ARP ACL, validation modes, static/dynamic bindings and logging|V|P|?|P|P|P|?|?
 Switching|IPv6 first-hop security|RA guard, DHCPv6 guard, ND inspection, source guard and device tracking|P|P|?|P|?|P|?|P
@@ -200,10 +200,10 @@ Scale|Device resource behavior|TCAM, FIB, MAC and neighbor limits, policy scale,
 Scale|Failure and upgrade behavior|Boot order, concurrent management, failover, restart, rollback and route convergence|P|P|C|P|P|P|P|P
 Services|Voice and SIP|Dial peers, codec ordering, SIP registration, media binding and survivability|P|P|C|-|-|-|-|-
 Services|Application hosting|Resource allocation, virtual NICs, start policy and application attachment|?|P|C|P|P|P|?|P
-Services|TLS inspection|Trustpoint references, profile selection, exceptions and verification of consent|?|?|C|-|-|-|-|?
+Services|TLS inspection|Trustpoint references, profile selection, exceptions and verification of consent. Autonomous XE partial coverage requires Manager-enrolled SD-Routing|?|P|C|-|-|-|-|?
 SD-WAN|Application optimization|AppQoE service nodes, TCP optimization, data redundancy elimination and clustering|-|?|C|-|-|-|-|-
 SD-WAN|Service insertion|Service chains, service transport pairs, control-plane learning and health checks|-|?|C|-|-|-|-|-
-SD-WAN|Endpoint tracking|Endpoint IP, DNS or API target, SLA parameters, Boolean lists and state changes|-|?|C|-|-|-|-|-
+SD-WAN|Endpoint tracking|Named endpoint-tracker IP, DNS or API target, SLA parameters, Boolean lists and state changes. Autonomous object tracking is under Active probes|-|-|C|-|-|-|-|-
 SD-WAN|Underlay transport limits|Per-tunnel controller limits, port hopping, low-bandwidth and last resort circuit behavior|-|-|C|-|-|-|-|-
 SD-WAN|Device identity and location|Organization, site, system IP, overlay identity, geography and controller group assignment|-|-|C|-|-|-|-|-
 Platform|SONiC counter polling|Flex counter groups, enable state, startup delay, polling interval, bulk size and ASIC support|-|-|-|-|-|-|P|-

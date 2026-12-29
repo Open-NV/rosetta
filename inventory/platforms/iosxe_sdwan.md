@@ -115,7 +115,7 @@ Example links open the first case in each group. Vector includes independent exp
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | - | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | C | [documented 192](#source-192) | [Path](../schema/search.md#match-iosxe_sdwan-port-security) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L584) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
-| 802.1X and MAB | C | [documented 191](#source-191) | [Path](../schema/search.md#match-iosxe_sdwan-802-1x-and-mab) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L4001) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L577) | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
+| 802.1X and MAB | C | [documented 191](#source-191) | [Path](../schema/search.md#match-iosxe_sdwan-802-1x-and-mab) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L4001) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L577) | Authenticator, MAC authentication, host mode, order, priority, reauthentication, timeouts, guest VLAN, CoA and fallback ACL |
 | DHCP snooping | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-dhcp-snooping) | — | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-arp-inspection-and-ip-source-guard) | — | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | ? | — | — | — | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
@@ -286,7 +286,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Redundancy and topology | C | — | — | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L165) | Hub/spoke, regional, multitenant, service insertion, site failover and isolation |
 | Application optimization | C | [documented 107](#source-107) | — | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L4357) · [Plan 2](../../fixtures/hardware/iosxe_sdwan.json#L237) | AppQoE service nodes, TCP optimization, data redundancy elimination and clustering |
 | Service insertion | C | [documented 195](#source-195) | — | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L4414) · [Plan 19](../../fixtures/hardware/iosxe_sdwan.json#L219) | Service chains, service transport pairs, control-plane learning and health checks |
-| Endpoint tracking | C | [documented 202](#source-202) | — | [Vector 8](../../fixtures/typed/iosxe_sdwan.json#L929) · [Plan 2](../../fixtures/hardware/iosxe_sdwan.json#L201) | Endpoint IP, DNS or API target, SLA parameters, Boolean lists and state changes |
+| Endpoint tracking | C | [documented 202](#source-202) | — | [Vector 8](../../fixtures/typed/iosxe_sdwan.json#L929) · [Plan 2](../../fixtures/hardware/iosxe_sdwan.json#L201) | Named endpoint-tracker IP, DNS or API target, SLA parameters, Boolean lists and state changes. Autonomous object tracking is under Active probes |
 | Underlay transport limits | C | [documented 189](#source-189) | — | [Vector 17](../../fixtures/typed/iosxe_sdwan.json#L397) · [Plan 2](../../fixtures/hardware/iosxe_sdwan.json#L156) | Per-tunnel controller limits, port hopping, low-bandwidth and last resort circuit behavior |
 | Device identity and location | C | [documented 200](#source-200) | — | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L765) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L129) | Organization, site, system IP, overlay identity, geography and controller group assignment |
 
@@ -316,7 +316,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Voice and SIP | C | [documented 204](#source-204) | — | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L1904) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L752) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L318) | Dial peers, codec ordering, SIP registration, media binding and survivability |
 | Application hosting | C | [documented 108](#source-108) | — | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L4345) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L246) | Resource allocation, virtual NICs, start policy and application attachment |
-| TLS inspection | C | [documented 198](#source-198) | — | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L4385) · [Plan 9](../../fixtures/hardware/iosxe_sdwan.json#L228) | Trustpoint references, profile selection, exceptions and verification of consent |
+| TLS inspection | C | [documented 198](#source-198) | — | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L4385) · [Plan 9](../../fixtures/hardware/iosxe_sdwan.json#L228) | Trustpoint references, profile selection, exceptions and verification of consent. Autonomous XE partial coverage requires Manager-enrolled SD-Routing |
 
 ## Image and platform evidence
 
