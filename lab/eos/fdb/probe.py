@@ -47,41 +47,28 @@ SETUP = (
 )
 PHASES = {
     "baseline": SETUP,
-    "one": (
-        (UC + " interface Ethernet4",),
-        (MC + " interface Ethernet3",),
-        (LINK + " global",),
+    "ipv4-mapped": (
+        (IP + " interface ethernet 3,5",),
+        ("no " + LINK + " global",),
         (LINK_PORT, LINK),
     ),
-    "separated": (
-        (UC + " drop",),
-        (MC + " interface ethernet 3 ethernet 5",),
-        ("no " + LINK + " global",),
+    "ipv6-mapped": (
+        (IP6 + " interface Ethernet4",),
+        ("default " + LINK + " global",),
         (LINK_PORT, "no " + LINK),
     ),
-    "range": (
-        (MC + " interface ethernet 3-5",),
-        (IP + " interface ethernet 3,5",),
-        (IP6 + " interface Ethernet4",),
-    ),
-    "list": (("no " + MC,), (MC + " interface ethernet 3,5",), (UC + " interface Ethernet5",)),
-    "compact": (
-        ("no " + MC,),
-        (MC + " interface Ethernet5 Ethernet4",),
+    "ordinary": ((MC + " interface Ethernet3 Ethernet5",), (LINK_PORT, "default " + LINK)),
+    "extra": ((MC + " interface Ethernet4",), (UC + " interface Ethernet5",)),
+    "fresh": (("no " + MC,), (MC + " interface Et3,5",), (UC + " drop",)),
+    "fresh-ip": (
         ("no " + IP,),
-        (IP + " interface port-channel 21 port-channel 22",),
+        ("no " + IP6,),
+        (IP + " interface Ethernet5",),
+        (IP6 + " interface Ethernet3",),
     ),
-    "mixed": (
-        ("no " + IP,),
-        (IP + " interface ethernet 3 port-channel 21",),
-        (MC + " interface Ethernet3",),
-    ),
-    "single": (("no " + MC,), (MC + " interface Ethernet4",)),
-    "aggregate": (("no " + MC,), (MC + " interface port-channel 21 port-channel 22",)),
-    "combined": (("no " + MC,), (MC + " interface Ethernet3 Port-Channel21",)),
     "removed": (("no " + UC,), ("no " + MC,), ("no " + IP,), ("no " + IP6,)),
 }
-PARENTS = {**PORTS, **CHANNELS, LINK_PORT: (LINK, "no " + LINK)}
+PARENTS = {**PORTS, **CHANNELS, LINK_PORT: (LINK, "no " + LINK, "default " + LINK)}
 SUFFIX = re.compile(
     r"(?:drop|interface (?:Ethernet|ethernet|Et|Port-Channel|port-channel|Po) ?(?:[2-5]|2[12])"
     r"(?:(?:, ?|-| )(?:interface )?(?:(?:Ethernet|ethernet|Et|Port-Channel|port-channel|Po) ?)?(?:[2-5]|2[12])){0,6})"
@@ -114,7 +101,12 @@ def project(output):
         if not raw[0].isspace():
             parent = line if line in PARENTS else None
             entered = False
-            if line in (*VLANS, LINK + " global", "no " + LINK + " global"):
+            if line in (
+                *VLANS,
+                LINK + " global",
+                "no " + LINK + " global",
+                "default " + LINK + " global",
+            ):
                 selected.append(line)
             elif group := GROUP.match(line):
                 if SUFFIX.fullmatch(line[group.end() :]):
@@ -212,6 +204,37 @@ def measure(cid, worker):
     return validate_counts(json.loads(p.stdout))
 
 
+def group_table(output):
+    """Return only fixed lab addresses and recognized egress tokens."""
+    rows = {}
+    for prefix in (MC, IP, IP6):
+        mac = prefix.split()[3]
+        matches = [line for line in output.splitlines() if mac in line.casefold()]
+        ports = []
+        for line in matches:
+            ports.extend(re.findall(r"\b(?:Et(?:hernet)?[345]|Po(?:rt-Channel)?2[12])\b", line))
+        rows[mac] = {"matches": len(matches), "ports": ports}
+    return rows
+
+
+def compare(base, raw):
+    """Record counts of unprojected changes. Never retain unknown configuration."""
+
+    def residue(text):
+        known = {line.strip() for line in project(text)["lines"]}
+        return {line.strip() for line in text.splitlines() if line.strip() not in known}
+
+    extra = residue(raw) - residue(base)
+    return {
+        "extra": len(extra),
+        "mapped_lines": sum(
+            any(mac.split()[3] in line.casefold() for mac in (IP, IP6)) for line in extra
+        ),
+        "snooping_lines": sum("snooping" in line for line in extra),
+        "multicast_lines": sum("multicast" in line for line in extra),
+    }
+
+
 def run(cid, out):
     if not re.fullmatch("[0-9a-f]{64}", cid) or out.exists():
         raise ValueError("Expected immutable guest ID and fresh output")
@@ -242,7 +265,19 @@ def run(cid, out):
                 time.sleep(70)
             for read in ("first", "repeat"):
                 time.sleep(2)
-                phase[read] = project(cli.command("show running-config", "exec", retries=0))
+                raw = cli.command("show running-config", "exec", retries=0)
+                if name == "baseline" and read == "first":
+                    baseline = raw
+                phase[read] = project(raw)
+                phase[read + "_residue"] = compare(baseline, raw)
+                try:
+                    phase[read + "_table"] = group_table(
+                        cli.command("show mac address-table multicast", "exec", retries=0)
+                    )
+                except StepError as error:
+                    if error.category != "cli_rejected":
+                        raise
+                    phase[read + "_table"] = {"rejected": error.reason}
                 phase[read + "_frames"] = measure(cid, worker)
         report["complete"] = True
     finally:

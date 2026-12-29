@@ -11,6 +11,8 @@ TARGETS = {
     "unicast": "020000000314",
     "multicast": "030000000314",
     "control": "0300000009aa",
+    "ipv4-mapped": "01005e400301",
+    "ipv6-mapped": "3333ff000314",
 }
 ENDPOINTS = ("labsw2", "labsw3", "labsw4", "labsw5", "labsw6")
 COUNT = 4
