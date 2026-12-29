@@ -4296,7 +4296,7 @@
   },
   {
     "id": "largecomm-vyos-match-expanded",
-    "native": "set policy large-community-list LC rule 10 action permit\nset policy large-community-list LC rule 10 regex '^4200000001:.*$'\nset policy route-map LC rule 10 action permit\nset policy route-map LC rule 10 match large-community large-community-list LC\n",
+    "native": "set policy large-community-list LC rule 10 action permit\nset policy large-community-list LC rule 10 regex '^4200000001:[0-9]+:[0-9]+$'\nset policy route-map LC rule 10 action permit\nset policy route-map LC rule 10 match large-community large-community-list LC\n",
     "expected": {
       "opennv-rosetta:device": {
         "routing-policy": {
@@ -4311,7 +4311,7 @@
                   "position": 1,
                   "action": "permit",
                   "member": [
-                    "^4200000001:.*$"
+                    "^4200000001:[0-9]+:[0-9]+$"
                   ],
                   "sequence": 10
                 }
@@ -4397,7 +4397,7 @@
   },
   {
     "id": "largecomm-vyos-delete-list",
-    "native": "set policy large-community-list LC rule 10 action permit\nset policy large-community-list LC rule 10 regex '^4200000001:.*$'\nset policy route-map LC rule 10 action permit\nset policy route-map LC rule 10 set large-community delete LC\n",
+    "native": "set policy large-community-list LC rule 10 action permit\nset policy large-community-list LC rule 10 regex '^4200000001:[0-9]+:[0-9]+$'\nset policy route-map LC rule 10 action permit\nset policy route-map LC rule 10 set large-community delete LC\n",
     "expected": {
       "opennv-rosetta:device": {
         "routing-policy": {
@@ -4412,7 +4412,7 @@
                   "position": 1,
                   "action": "permit",
                   "member": [
-                    "^4200000001:.*$"
+                    "^4200000001:[0-9]+:[0-9]+$"
                   ],
                   "sequence": 10
                 }

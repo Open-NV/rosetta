@@ -318,8 +318,8 @@ def vectors(platform, case):
 
     if platform == "vyos":
         profile = "vyos"
-        declaration = "set policy large-community-list LC rule 10 action permit\nset policy large-community-list LC rule 10 regex '^4200000001:.*$'"
-        definition = group("LC", profile, "expanded", ["^4200000001:.*$"], sequence=10)
+        declaration = "set policy large-community-list LC rule 10 action permit\nset policy large-community-list LC rule 10 regex '^4200000001:[0-9]+:[0-9]+$'"
+        definition = group("LC", profile, "expanded", ["^4200000001:[0-9]+:[0-9]+$"], sequence=10)
         prefix = "set policy route-map LC rule 10 action permit\n"
         yield case(
             "largecomm-vyos-match-expanded",

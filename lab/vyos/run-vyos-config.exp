@@ -121,7 +121,7 @@ expect {
 set op_prompt {vyos@[^\r\n]+\$ *$}
 set cfg_prompt {vyos@[^\r\n]+# *$}
 issue "set terminal length 0" $op_prompt
-if {$phase eq "relaydual"} { issue "stty cols 180" $op_prompt }
+if {$phase in {relaydual largecomm}} { issue "stty cols 180" $op_prompt }
 log_file -a -noappend $raw_file
 if {$phase in {webproxy ipoe updates reststrict restauth containerlog containeridle containerbridge ntpptp offload transit v3links rings segment igp multicast discovery wan links bond evpnbond bridgevlans relayedge relaydual bgpedge aflimits largecomm access pbr metric fabric edge-services mgmt nat64 cgnat filter ipsec bgppolicy monitoring conntrack}} {
     send_log "\nROSETTA_[string toupper $phase]_INITIAL_START\n"
@@ -173,8 +173,13 @@ if {$phase eq "metric"} {
         exit 1
     }
 } else {
+    set statement_index 0
     while {[gets $source_file command] >= 0} {
         if {[string trim $command] eq ""} { continue }
+        if {$phase eq "largecomm"} {
+            incr statement_index
+            send_log "\nROSETTA_LARGECOMM_STATEMENT_$statement_index\n"
+        }
         issue $command $cfg_prompt
     }
 }

@@ -1,0 +1,26 @@
+{
+  "started_utc": "2026-12-29T16:50:08Z",
+  "finished_utc": "2026-12-29T16:54:11Z",
+  "phase": "largecomm",
+  "intended_image": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "runner_revision": "53369a1973562448af6ed4234347535842c9d7da",
+  "runner_sha256": {
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/vyos/run.sh": "c1eb6b92fc69251c6d0c770505046c4e4bc9690fb5f0508b184af4e553d7ee01",
+    "lab/vyos/run-container.sh": "3616c700b3f48bf1713b1ec7d04828d032a06ac0a8327bbf3d4e1844cb988c9d",
+    "lab/vyos/run-container.py": "ed46703ccc711a1960a19f86ecfca141f044c2b870e85e6d4f20cfb4ed668fdf",
+    "lab/vyos/run-vyos-config.exp": "afb151fd6b4a096e87254813463223ebaa9d6a5d7e29dae795ce3691a2782f24",
+    "lab/vyos/sanitize-config-capture.py": "ce436358834ddb8f0129abea69ff267e304472c818ecdd19c2283e238a3d1218",
+    "lab/vyos/validate-extra.py": "f0f3934714789756881e0792928563a9d733f22ebcce235ddda118211836ae48",
+    "lab/vyos/largecomm/candidate.set": "6eeb604211a5f10920270281c1167c7f4b055104621791e50445bf45645bc472"
+  },
+  "exit_code": 1,
+  "status": "value-validation-failed",
+  "candidate_statement_count": 16,
+  "failed_statement": 6,
+  "diagnostic": "malformed-large-community-list",
+  "commit_confirmed": false,
+  "readback_confirmed": false,
+  "candidate_sha256": "6eeb604211a5f10920270281c1167c7f4b055104621791e50445bf45645bc472"
+}

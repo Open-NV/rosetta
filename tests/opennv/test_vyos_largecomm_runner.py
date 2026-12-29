@@ -20,7 +20,7 @@ def test_largecomm_candidate_covers_independent_policy_operations():
     candidate = (FIXTURE / "candidate.set").read_text(encoding="ascii")
     assert len(require_valid(candidate).commands) == 16
     assert "rule 10 regex '4200000001:100:7'" in candidate
-    assert "rule 10 regex '4200000001:100:[0-9]{1,2}'" in candidate
+    assert "rule 10 regex '4200000001:100:[0-9]+'" in candidate
     assert "match large-community large-community-list LC-LAB-NUMERIC" in candidate
     assert "set large-community add '4200000001:100:7'" in candidate
     for value in ("4200000001:100:8", "4200000001:100:9"):

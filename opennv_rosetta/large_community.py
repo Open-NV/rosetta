@@ -102,6 +102,10 @@ def check_values(profile, style, members):
         # Keep the expression opaque. Never compile it or pass it to a shell.
         if len(members) != 1 or not re.fullmatch(r"[0-9_:.*^$+\[\](){}\-,]{1,128}", members[0]):
             raise ConfigError("Expected one supported large-community expression")
+        if profile == "vyos" and (members[0].count(":") < 2 or "," in members[0]):
+            raise ConfigError(
+                "VyOS large-community patterns require two separators and exclude commas"
+            )
         return
     normalized = {value_for(profile, value) for value in members}
     if len(normalized) != len(members):

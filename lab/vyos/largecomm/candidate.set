@@ -3,7 +3,7 @@ set policy large-community-list LC-LAB-NUMERIC rule 10 regex '4200000001:100:7'
 set policy large-community-list LC-LAB-NUMERIC rule 20 action deny
 set policy large-community-list LC-LAB-NUMERIC rule 20 regex '4200000001:100:8'
 set policy large-community-list LC-LAB-RANGE rule 10 action permit
-set policy large-community-list LC-LAB-RANGE rule 10 regex '4200000001:100:[0-9]{1,2}'
+set policy large-community-list LC-LAB-RANGE rule 10 regex '4200000001:100:[0-9]+'
 set policy route-map LC-LAB-ADD rule 10 action permit
 set policy route-map LC-LAB-ADD rule 10 match large-community large-community-list LC-LAB-NUMERIC
 set policy route-map LC-LAB-ADD rule 10 set large-community add '4200000001:100:7'
