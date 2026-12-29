@@ -161,7 +161,9 @@ MANAGEMENT = json.loads((ROOT / "lab/sonic/campaign-management-9.json").read_tex
 ECMP_RA = json.loads((ROOT / "lab/sonic/campaign-ecmp-ra-9.json").read_text())
 ROUTING = json.loads((ROOT / "lab/sonic/campaign-routing-18.json").read_text())
 POLICY_CONTROLS = json.loads((ROOT / "lab/sonic/campaign-policy-controls-18.json").read_text())
+PFCWD = json.loads((ROOT / "lab/sonic/campaign-pfcwd-9.json").read_text())
 CAMPAIGNS = [
+    (PFCWD, 9, 0),
     (ROUTING, 18, 0),
     (POLICY_CONTROLS, 18, 0),
     (ECMP_RA, 9, 0),
@@ -275,7 +277,7 @@ def test_sonic_campaign_pins_exact_observed_values(plan, key):
     "plan,key",
     [
         pytest.param(plan, key, id=key)
-        for plan in (GATEWAY, RESOURCES, RESTART_EVENTS, PASSWH, MUX)
+        for plan in (GATEWAY, RESOURCES, RESTART_EVENTS, PASSWH, MUX, PFCWD)
         for key in plan["source_fixture_ids"]
     ],
 )
@@ -302,8 +304,8 @@ def test_all_database_campaigns_are_accounted_for_without_double_counting():
         for manifest in CAPTURES.rglob("manifest.json")
         for case in json.loads(manifest.read_text())["cases"]
     ]
-    assert len(results) == len({row["case_id"] for row in results}) == 357
-    assert sum(row["status"] == "passed" for row in results) == 353
+    assert len(results) == len({row["case_id"] for row in results}) == 366
+    assert sum(row["status"] == "passed" for row in results) == 362
     assert {row["case_id"] for row in results if row["status"] == "failed"} == set(OBSERVED_TYPES)
 
 

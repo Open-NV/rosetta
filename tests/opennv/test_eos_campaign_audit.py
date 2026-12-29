@@ -23,7 +23,7 @@ def test_captured_reports_are_complete_and_replayable():
     assert {r["record"] for r in records if r["plan_check"] == "packet-extended"} == {PACKET}
     assert ledger(records) == (ROOT / "inventory/eos-campaigns.psv").read_text(encoding="utf-8")
     totals = summary(records)
-    assert totals["checks"] >= 455
+    assert totals["checks"] >= 478
     assert sum(totals["comparison"].values()) == totals["status"]["passed"]
     assert (
         totals["offline_pass"]
