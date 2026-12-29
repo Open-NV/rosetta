@@ -201,6 +201,7 @@ def _vyos_trial(folder, revision, files, *, archive=None):
         assert hashlib.sha256(path.read_bytes()).hexdigest() == archive
     else:
         original = {
+            "lab/vyos/macsec/run.exp": "d4a0687aa65d095dd3295af6f0e84d824e6a0745e3057876720677246460dcf4",
             "lab/vyos/run.sh": "9620e9b3016f4b58ac6366f156d1802d89c95344155b96b85e838decdb754b40",
             "lab/vyos/run-container.sh": "a11ccd8d9d5488e8bf5c8ddddbda76250c10a69945227202f29d1b719c3bb0c1",
             "lab/vyos/run-container.py": "4a91a276a2bf050b66f95adc8b23bd475d1c9afa74c910cfd856a8df89be2b56",

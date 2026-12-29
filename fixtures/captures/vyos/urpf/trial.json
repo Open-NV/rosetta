@@ -1,0 +1,321 @@
+{
+  "iso": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "minisign_verified": true,
+  "probe_sha256": "6bedb1c678c71d34b035f653f3d675519cc7f87230cea9ae43b8a077b9cdd98d",
+  "last_step": "udp-3-6",
+  "exit_code": 0,
+  "topology": "Two internal Ethernet hubs in one live ISO with two namespace endpoints",
+  "states": [
+    {
+      "mode": "strict",
+      "readback": "1-strict.set",
+      "readback_sha256": "ce1018e61c88b6c3be2344662017856c0647eaa9a0620485949513959d19c2ae",
+      "flows": [
+        {
+          "family": "ipv4",
+          "destination": "198.51.100.2",
+          "destination_port": 35120,
+          "tests": [
+            {
+              "case": "connected",
+              "source": "192.0.2.2",
+              "sent": 3,
+              "received": 3,
+              "expected": 3
+            },
+            {
+              "case": "asymmetric",
+              "source": "203.0.113.10",
+              "sent": 3,
+              "received": 0,
+              "expected": 0
+            },
+            {
+              "case": "unrouted",
+              "source": "203.0.113.11",
+              "sent": 3,
+              "received": 0,
+              "expected": 0
+            },
+            {
+              "case": "connected_after",
+              "source": "192.0.2.2",
+              "sent": 3,
+              "received": 3,
+              "expected": 3
+            }
+          ]
+        },
+        {
+          "family": "ipv6",
+          "destination": "2001:db8:2::2",
+          "destination_port": 35180,
+          "tests": [
+            {
+              "case": "connected",
+              "source": "2001:db8:1::2",
+              "sent": 3,
+              "received": 3,
+              "expected": 3
+            },
+            {
+              "case": "asymmetric",
+              "source": "2001:db8:3::10",
+              "sent": 3,
+              "received": 0,
+              "expected": 0
+            },
+            {
+              "case": "unrouted",
+              "source": "2001:db8:3::11",
+              "sent": 3,
+              "received": 0,
+              "expected": 0
+            },
+            {
+              "case": "connected_after",
+              "source": "2001:db8:1::2",
+              "sent": 3,
+              "received": 3,
+              "expected": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "loose",
+      "readback": "2-loose.set",
+      "readback_sha256": "8e51d65f778843a4f09ec7ceba99aa212c8170de1028418e8a72920d53682579",
+      "flows": [
+        {
+          "family": "ipv4",
+          "destination": "198.51.100.2",
+          "destination_port": 35220,
+          "tests": [
+            {
+              "case": "connected",
+              "source": "192.0.2.2",
+              "sent": 3,
+              "received": 3,
+              "expected": 3
+            },
+            {
+              "case": "asymmetric",
+              "source": "203.0.113.10",
+              "sent": 3,
+              "received": 3,
+              "expected": 3
+            },
+            {
+              "case": "unrouted",
+              "source": "203.0.113.11",
+              "sent": 3,
+              "received": 0,
+              "expected": 0
+            },
+            {
+              "case": "connected_after",
+              "source": "192.0.2.2",
+              "sent": 3,
+              "received": 3,
+              "expected": 3
+            }
+          ]
+        },
+        {
+          "family": "ipv6",
+          "destination": "2001:db8:2::2",
+          "destination_port": 35280,
+          "tests": [
+            {
+              "case": "connected",
+              "source": "2001:db8:1::2",
+              "sent": 3,
+              "received": 3,
+              "expected": 3
+            },
+            {
+              "case": "asymmetric",
+              "source": "2001:db8:3::10",
+              "sent": 3,
+              "received": 3,
+              "expected": 3
+            },
+            {
+              "case": "unrouted",
+              "source": "2001:db8:3::11",
+              "sent": 3,
+              "received": 0,
+              "expected": 0
+            },
+            {
+              "case": "connected_after",
+              "source": "2001:db8:1::2",
+              "sent": 3,
+              "received": 3,
+              "expected": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "disable",
+      "readback": "3-disable.set",
+      "readback_sha256": "09aa2f2d63f31746d2bd1b7b9df078816a54cbb5045fa8678a9473d7cfc32af4",
+      "flows": [
+        {
+          "family": "ipv4",
+          "destination": "198.51.100.2",
+          "destination_port": 35320,
+          "tests": [
+            {
+              "case": "connected",
+              "source": "192.0.2.2",
+              "sent": 3,
+              "received": 3,
+              "expected": 3
+            },
+            {
+              "case": "asymmetric",
+              "source": "203.0.113.10",
+              "sent": 3,
+              "received": 3,
+              "expected": 3
+            },
+            {
+              "case": "unrouted",
+              "source": "203.0.113.11",
+              "sent": 3,
+              "received": 3,
+              "expected": 3
+            },
+            {
+              "case": "connected_after",
+              "source": "192.0.2.2",
+              "sent": 3,
+              "received": 3,
+              "expected": 3
+            }
+          ]
+        },
+        {
+          "family": "ipv6",
+          "destination": "2001:db8:2::2",
+          "destination_port": 35380,
+          "tests": [
+            {
+              "case": "connected",
+              "source": "2001:db8:1::2",
+              "sent": 3,
+              "received": 3,
+              "expected": 3
+            },
+            {
+              "case": "asymmetric",
+              "source": "2001:db8:3::10",
+              "sent": 3,
+              "received": 3,
+              "expected": 3
+            },
+            {
+              "case": "unrouted",
+              "source": "2001:db8:3::11",
+              "sent": 3,
+              "received": 3,
+              "expected": 3
+            },
+            {
+              "case": "connected_after",
+              "source": "2001:db8:1::2",
+              "sent": 3,
+              "received": 3,
+              "expected": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "strict",
+      "readback": "4-strict.set",
+      "readback_sha256": "ce1018e61c88b6c3be2344662017856c0647eaa9a0620485949513959d19c2ae",
+      "flows": [
+        {
+          "family": "ipv4",
+          "destination": "198.51.100.2",
+          "destination_port": 35420,
+          "tests": [
+            {
+              "case": "connected",
+              "source": "192.0.2.2",
+              "sent": 3,
+              "received": 3,
+              "expected": 3
+            },
+            {
+              "case": "asymmetric",
+              "source": "203.0.113.10",
+              "sent": 3,
+              "received": 0,
+              "expected": 0
+            },
+            {
+              "case": "unrouted",
+              "source": "203.0.113.11",
+              "sent": 3,
+              "received": 0,
+              "expected": 0
+            },
+            {
+              "case": "connected_after",
+              "source": "192.0.2.2",
+              "sent": 3,
+              "received": 3,
+              "expected": 3
+            }
+          ]
+        },
+        {
+          "family": "ipv6",
+          "destination": "2001:db8:2::2",
+          "destination_port": 35480,
+          "tests": [
+            {
+              "case": "connected",
+              "source": "2001:db8:1::2",
+              "sent": 3,
+              "received": 3,
+              "expected": 3
+            },
+            {
+              "case": "asymmetric",
+              "source": "2001:db8:3::10",
+              "sent": 3,
+              "received": 0,
+              "expected": 0
+            },
+            {
+              "case": "unrouted",
+              "source": "2001:db8:3::11",
+              "sent": 3,
+              "received": 0,
+              "expected": 0
+            },
+            {
+              "case": "connected_after",
+              "source": "2001:db8:1::2",
+              "sent": 3,
+              "received": 3,
+              "expected": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "status": "matched",
+  "capture_time_utc": "2026-12-29T17:29:19.625869+00:00"
+}

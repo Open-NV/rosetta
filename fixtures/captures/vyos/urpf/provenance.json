@@ -1,0 +1,28 @@
+{
+  "started_utc": "2026-12-29T17:23:07Z",
+  "finished_utc": "2026-12-29T17:29:19Z",
+  "runner_revision": "38be440e8a91d9b03a9e5ed84417372d4d774515",
+  "runner_sha256": {
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/vyos/run.sh": "af4fe37a48d20ebc955cc0bc0ca81cc82d5b76b492a9ad8cde7836bc196fa273",
+    "lab/vyos/run-container.sh": "750769940883df31b785b58e4657cd0f358d8990d32d3ad0e2553d7a1c05d2b7",
+    "lab/vyos/run-container.py": "cf0a3d3b0c39d2b9bf5592b36e10e1c6f3183f35e03f9df3d12aa3fee5600745",
+    "lab/vyos/macsec/run.exp": "9de8aa5e4ee4920916ec2fe78032d87ee2a9ba1e71229343dc15b39bd1d17f44",
+    "lab/vyos/validate-extra.py": "f0f3934714789756881e0792928563a9d733f22ebcce235ddda118211836ae48",
+    "lab/vyos/forwarding/probe.py": "cd2e537abe58ef8adad406b5abdab78edf601f7f67a9cef4a80764e4f5df380a",
+    "lab/vyos/urpf/bundle.py": "fcbb5b0bd68f660d69bddcbc3cd4975266b7f2ff7029cb9357e044a929c84863",
+    "lab/vyos/urpf/probe.py": "563bc6bdf38fb254016280c98e0af643980e4bea567bc6819eaf3e2199a41682",
+    "lab/vyos/urpf/report.py": "56f2962ccd6f051eb5daab3cf9b30f0a72cf5e36268b9d5e436aa9450c048134",
+    "lab/vyos/urpf/strict.set": "3f386ba1ba069b3bf1253c4c4a4614760c1a136c06336972462d26c070eaa041",
+    "lab/vyos/urpf/loose.set": "762f9a17841f20dfbf53a9be6903338c724848fa0d9fc83212a5daddbea541ee",
+    "lab/vyos/urpf/disable.set": "3e6f55adfc5f2a81f0e3fc1ea1c77449e496e4b45b50b8078a08ffe3b9aea52c"
+  },
+  "artifact_sha256": {
+    "1-strict.set": "ce1018e61c88b6c3be2344662017856c0647eaa9a0620485949513959d19c2ae",
+    "2-loose.set": "8e51d65f778843a4f09ec7ceba99aa212c8170de1028418e8a72920d53682579",
+    "3-disable.set": "09aa2f2d63f31746d2bd1b7b9df078816a54cbb5045fa8678a9473d7cfc32af4",
+    "4-strict.set": "ce1018e61c88b6c3be2344662017856c0647eaa9a0620485949513959d19c2ae",
+    "trial.json": "f260023b71320e68976b4f90c1b3aba272734efb0db00272e8652fd448118251"
+  },
+  "scope": "One signed rolling live ISO, isolated Ethernet transit. Exact set tokens reconstructed in candidate order from observed quoting. UDP delivery at the receiver, without attributing missing packets to a specific internal processing step. No global defaults, ECMP, counter, offload or throughput claims."
+}

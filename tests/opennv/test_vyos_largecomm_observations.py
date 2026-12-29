@@ -75,8 +75,14 @@ def test_signed_iso_candidate_and_runner_identities():
         "validate-extra.py",
         "largecomm/candidate.set",
     )
+    archived = {
+        "lab/vyos/run.sh": "c1eb6b92fc69251c6d0c770505046c4e4bc9690fb5f0508b184af4e553d7ee01",
+        "lab/vyos/run-container.sh": "3616c700b3f48bf1713b1ec7d04828d032a06ac0a8327bbf3d4e1844cb988c9d",
+        "lab/vyos/run-container.py": "ed46703ccc711a1960a19f86ecfca141f044c2b870e85e6d4f20cfb4ed668fdf",
+    }
     assert r["runner_sha256"] == {
-        "lab/vyos/" + f: _digest(PROJECT / "lab/vyos" / f) for f in sources
+        "lab/vyos/" + f: archived.get("lab/vyos/" + f, _digest(PROJECT / "lab/vyos" / f))
+        for f in sources
     }
     artifacts = (
         "candidate.set",

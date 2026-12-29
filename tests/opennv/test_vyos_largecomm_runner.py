@@ -136,6 +136,9 @@ def test_rejected_candidate_is_preserved_and_now_fails_preflight():
     assert attempt["candidate_statement_count"] == len(original.splitlines()) == 16
     assert not (failed / "running-readback.set").exists()
     archived = {
+        "lab/vyos/run.sh": "c1eb6b92fc69251c6d0c770505046c4e4bc9690fb5f0508b184af4e553d7ee01",
+        "lab/vyos/run-container.sh": "3616c700b3f48bf1713b1ec7d04828d032a06ac0a8327bbf3d4e1844cb988c9d",
+        "lab/vyos/run-container.py": "ed46703ccc711a1960a19f86ecfca141f044c2b870e85e6d4f20cfb4ed668fdf",
         "lab/vyos/largecomm/candidate.set": attempt["candidate_sha256"],
         "lab/vyos/run-vyos-config.exp": "afb151fd6b4a096e87254813463223ebaa9d6a5d7e29dae795ce3691a2782f24",
     }

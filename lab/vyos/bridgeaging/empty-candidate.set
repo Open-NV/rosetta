@@ -1,0 +1,3 @@
+set interfaces bridge br50 aging 10
+set interfaces bridge br51 aging 300
+set interfaces bridge br52 aging 0
