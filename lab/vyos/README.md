@@ -245,3 +245,29 @@ positions, kernel clock values, FDB presence and elapsed time are retained.
 The two linked bridges have one member each. The third bridge is a timer
 control. Review a trial under `.lab-cache/vyos-bridgeaging/` against the
 [observed results](../../docs/vyos-mac-learning.md#linux-bridge-observations).
+
+## Dual-stack source-validation overrides
+
+Run `bash lab/vyos/run.sh rpfpolicy` against the pinned live ISO after all
+other network guests have stopped. The [policy matrix](rpfpolicy/probe.py)
+uses the same four-interface transit topology as the [interface-only
+test](urpf/). Compare the global and port settings in all four commits.
+Each family includes connected-source controls before and after an
+asymmetric and an unrouted source. The [decoder](rpfpolicy/report.py)
+checks the measured counts independently for IPv4 and IPv6. Review the
+private trial and the four set files under `.lab-cache/vyos-rpfpolicy/`.
+A mismatch is retained even when all commits succeed.
+
+## Bidirectional bridge policy
+
+Run `bash lab/vyos/run.sh bridgepolicy` on a fresh instance of the same
+ISO. The [input](bridgepolicy/candidate.set) configures br70 with two
+members. The endpoints stay in separate namespaces on guest-only
+Ethernet segments. The [probe](bridgepolicy/probe.py) checks both ARP
+paths and tests two port pairs per direction between positive controls.
+It requests the four bridge rule counters after each direction. A
+missing counter cannot be taken as a zero count. See the
+[report contract](bridgepolicy/report.py) and review the sanitized
+trial and matching set commands under `.lab-cache/vyos-bridgepolicy/`.
+This experiment cannot qualify a physical switch or dynamic source
+binding enforcement.

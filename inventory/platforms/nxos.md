@@ -45,7 +45,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Boot and upgrade | P | — | — | [Strict 5](../../fixtures/research/nxos.json#L1284) | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | V | — | — | [Inspect 2](../../fixtures/research/nxos.json#L1291) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | — | — | [Strict 4](../../fixtures/research/nxos.json#L752) | Applet, scheduler, event trigger, on-box script and restricted runtime |
-| Zero-touch provisioning | P | — | — | [Vector 2](../../fixtures/typed/nxos.json#L4865) · [Strict 1](../../fixtures/research/nxos.json#L1438) | DHCP options, identity, bootstrap, template assignment, image drift |
+| Zero-touch provisioning | P | — | — | [Vector 2](../../fixtures/typed/nxos.json#L5011) · [Strict 1](../../fixtures/research/nxos.json#L1438) | DHCP options, identity, bootstrap, template assignment, image drift |
 | Licensing | P | — | [Path](../schema/search.md#match-nxos-licensing) | [Vector 2](../../fixtures/typed/nxos.json#L4131) · [Strict 4](../../fixtures/research/nxos.json#L1417) | Entitlements, evaluation tags, feature gates and offline registration |
 
 ## API
@@ -144,7 +144,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NAT44 | P | — | — | [Strict 3](../../fixtures/research/nxos.json#L871) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | ? | [caveat 796](#source-796) · [caveat 797](#source-797) | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | — | — | Port blocks, deterministic mappings, HA, session logging and scale |
-| Reverse path validation | P | — | [Path](../schema/search.md#match-nxos-reverse-path-validation) | [Strict 1](../../fixtures/research/nxos.json#L1060) | Strict/loose, default exception, VRF and asymmetric path tests |
+| Reverse path validation | P | — | [Path](../schema/search.md#match-nxos-reverse-path-validation) | [Vector 6](../../fixtures/typed/nxos.json#L4865) · [Strict 1](../../fixtures/research/nxos.json#L1060) | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | V | — | — | [Vector 9](../../fixtures/typed/nxos.json#L3562) · [Strict 3](../../fixtures/research/nxos.json#L1368) | Redirects, unreachables, rate limits, fragmentation and PMTUD |
 
 ## Routing
@@ -227,7 +227,7 @@ Example links open the first case in each group. Vector includes independent exp
 | EVPN multihoming | P | — | [Path](../schema/search.md#match-nxos-evpn-multihoming) | [Strict 2](../../fixtures/research/nxos.json#L549) | ESI, DF election, aliasing, mass withdrawal and split horizon |
 | DC interconnect | P | — | — | [Vector 2](../../fixtures/typed/nxos.json#L4244) · [Strict 2](../../fixtures/research/nxos.json#L2334) · [Inspect 1](../../fixtures/research/nxos.json#L556) | Multisite, border gateway, split horizon, VNI translation and storm control |
 | LISP and fabric access | H | [documented 881](#source-881) | — | [Vector 4](../../fixtures/typed/nxos.json#L4059) · [Plan 3](../../fixtures/hardware/nxos.json#L489) | EID, RLOC, map resolver/server, instance IDs and policy groups |
-| OTV | P | — | — | [Vector 2](../../fixtures/typed/nxos.json#L4973) · [Strict 3](../../fixtures/research/nxos.json#L1354) | Join interface, internal VLAN, adjacency server and AED election |
+| OTV | P | — | — | [Vector 2](../../fixtures/typed/nxos.json#L5119) · [Strict 3](../../fixtures/research/nxos.json#L1354) | Join interface, internal VLAN, adjacency server and AED election |
 | GENEVE and GRETAP | ? | — | — | — | Encapsulation, bridge membership, UDP, learning, MTU and mappings |
 
 ## Security
@@ -319,7 +319,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Voice and SIP | - | — | — | — | Dial peers, codec ordering, SIP registration, media binding and survivability |
-| Application hosting | P | — | — | [Vector 3](../../fixtures/typed/nxos.json#L4889) · [Strict 1](../../fixtures/research/nxos.json#L1424) | Resource allocation, virtual NICs, start policy and application attachment |
+| Application hosting | P | — | — | [Vector 3](../../fixtures/typed/nxos.json#L5035) · [Strict 1](../../fixtures/research/nxos.json#L1424) | Resource allocation, virtual NICs, start policy and application attachment |
 | TLS inspection | - | — | — | — | Trustpoint references, profile selection, exceptions and verification of consent. Autonomous XE partial coverage requires Manager-enrolled SD-Routing |
 
 ## Image and platform evidence

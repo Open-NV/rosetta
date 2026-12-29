@@ -235,3 +235,16 @@ The [cEOS command comparisons](eos/README.md#ipv6-ospf-link-controls), [VyOS com
 ### Global BGP neighbor controls
 
 The [cEOSarm GTSM comparison](../fixtures/captures/eos/gtsm/trial-1.json) retained three explicit IPv4 maximum hop settings. [Catalyst 8000V 17.18.5](c8000v/README.md#observed-global-neighbor-settings) stopped during the first baseline query. A fresh second trial verified the exact BGP process and neighbor lines, including TTL security, default origination and inbound soft reconfiguration. These trials used isolated guests without an external BGP peer.
+
+## Ethernet source validation and bridging
+
+The [VyOS transit probes](vyos/README.md#dual-stack-source-validation-overrides)
+compare positive controls with asymmetric and unrouted UDP sources in
+each address family. The [MAC aging](vyos/README.md#linux-bridge-mac-aging)
+and [bridge policy](vyos/README.md#bidirectional-bridge-policy) runs
+cover learning and software filtering separately. The [Catalyst probe](c8000v/README.md#dual-stack-source-validation)
+checks console responses and running configuration on autonomous XE.
+The [SONiC ARP plan](sonic/README.md#proxy-and-gratuitous-arp) checks
+database fields only. Run one guest at a time and check for shutdown
+after failed attempts too. [Offline replay](../docs/recorded-readbacks.md#ethernet-controls-and-live-observations)
+requires no image or live device.

@@ -1,0 +1,55 @@
+module cisco-ethernet-capture {
+  yang-version 1.1;
+  namespace "urn:opennv:cisco-ethernet-capture";
+  prefix cec;
+  organization "OpenNV";
+  description
+    "Offline bounded Cisco Ethernet EPC procedure examples. Values are
+     documentation-only and do not authorize or execute a packet capture.";
+  revision 2026-12-29 {
+    description "Add distinct classic IOS and autonomous IOS XE EPC models.";
+    reference "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/command/epc-cr-book/epc-cr-m1.html https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/configuration/xe-17/epc-xe-17-book/nm-packet-capture-xe.html https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-embedded-packet-capture/116045-productconfig-epc-00.html";
+  }
+
+  typedef doc-ipv4-address {
+    type string {
+      pattern '(192[.]0[.]2[.]|198[.]51[.]100[.]|203[.]0[.]113[.])(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])';
+    }
+    description "RFC 5737 documentation-only IPv4 address.";
+  }
+  typedef sample-ethernet-interface {
+    type string { pattern 'GigabitEthernet0/0/[12]'; }
+    description "The two documented synthetic interface examples.";
+  }
+
+  container cisco-ethernet-capture {
+    choice syntax-profile {
+      mandatory true;
+      case classic-ios {
+        container classic-ios {
+          leaf profile { type enumeration { enum ios-classic-epc; } mandatory true; }
+          leaf interface { type sample-ethernet-interface; mandatory true; }
+          leaf source { type doc-ipv4-address; mandatory true; }
+          leaf destination { type doc-ipv4-address; mandatory true; }
+          leaf duration-seconds { type uint8 { range "1..60"; } mandatory true; }
+          leaf buffer-kib { type uint16 { range "246..2048"; } mandatory true; }
+          leaf packet-length { type uint16 { range "68..256"; } mandatory true; }
+          must "source != destination";
+        }
+      }
+      case autonomous-iosxe {
+        container autonomous-iosxe {
+          leaf profile { type enumeration { enum iosxe-17-epc; } mandatory true; }
+          leaf interface { type sample-ethernet-interface; mandatory true; }
+          leaf source { type doc-ipv4-address; mandatory true; }
+          leaf destination { type doc-ipv4-address; mandatory true; }
+          leaf duration-seconds { type uint8 { range "1..60"; } mandatory true; }
+          leaf packet-limit { type uint16 { range "1..500"; } mandatory true; }
+          leaf packet-length { type uint16 { range "64..256"; } mandatory true; }
+          leaf buffer-mb { type uint8 { range "1..10"; } mandatory true; }
+          must "source != destination";
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+[
+  {
+    "id": "sonic-vlan-stacking-alternative-a-cvid-list",
+    "status": "proposed-only",
+    "source": "https://github.com/sonic-net/SONiC/pull/915",
+    "source_commit": "656ce8e1d280ddf5754c3764488f7120059149e4",
+    "grammar": "service-vlan-cvid-list",
+    "native": {
+      "VLAN_STACKING": {
+        "Ethernet1|100": {
+          "c_vlanids": ["1..4095"],
+          "s_vlan_priority": "0"
+        }
+      }
+    },
+    "assumption": "Draft HLD conversation example only. Interface and S-VLAN key with C-VLAN list; range and priority behavior require release and hardware validation."
+  },
+  {
+    "id": "sonic-vlan-stacking-alternative-b-direction-actions",
+    "status": "proposed-only",
+    "source": "https://github.com/sonic-net/SONiC/pull/915",
+    "source_commit": "656ce8e1d280ddf5754c3764488f7120059149e4",
+    "grammar": "direction-action-per-cvid",
+    "native": {
+      "VLAN_STACKING": {
+        "Ethernet52|INGRESS|10": {"action": "PUSH", "s_vlanid": "30"},
+        "Ethernet52|INGRESS|20": {"action": "PUSH", "s_vlanid": "30"},
+        "Ethernet52|EGRESS|30": {"action": "POP"}
+      }
+    },
+    "assumption": "Earlier draft conversation example only. Direction/C-VLAN key and action fields are an alternative representation, not an alias for the C-VLAN-list form."
+  }
+]

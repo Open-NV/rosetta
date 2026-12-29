@@ -596,6 +596,55 @@ def access_vectors(platform, port, case):
                         }
                     },
                 )
+        # Explicit expectations for hook direction, transport ports and order.
+        for hook, direction in (
+            ("forward", "inbound"),
+            ("input", "inbound"),
+            ("prerouting", "inbound"),
+            ("forward", "outbound"),
+            ("output", "outbound"),
+        ):
+            for protocol in ("udp", "tcp", "tcp_udp"):
+                for action, default in (("drop", "accept"), ("accept", "drop")):
+                    prefix = f"set firewall bridge {hook} filter"
+                    field = f"{direction}-interface"
+                    rule = {
+                        "number": 20,
+                        "action": action,
+                        field: "eth0",
+                        "protocol": protocol,
+                        "source-port": 1068,
+                        "destination-port": 1067,
+                        "command-order": [
+                            "action",
+                            field,
+                            "protocol",
+                            "source-port",
+                            "destination-port",
+                        ],
+                    }
+                    native = f"{prefix} default-action {default}" + "".join(
+                        f"\n{prefix} rule 20 {child}"
+                        for child in (
+                            f"action {action}",
+                            f"{field} name eth0",
+                            f"protocol {protocol}",
+                            "source port 1068",
+                            "destination port 1067",
+                        )
+                    )
+                    yield case(
+                        f"bridgefilter-{hook}-{direction}-{protocol.replace('_', '-')}-{action}",
+                        native,
+                        **{
+                            "vyos-bridge-filter": {
+                                "profile": "vyos",
+                                "filter-set": [
+                                    {"hook": hook, "default-action": default, "bridge-rule": [rule]}
+                                ],
+                            }
+                        },
+                    )
     if platform == "sonic":
         for interval in (0, 30, 300):
             for direction in ("rx", "tx", "both"):
@@ -1283,6 +1332,134 @@ def sonic_address_vectors(platform, case):
             "dhcpserver-match-" + leaf,
             db,
             **{"sonic-dhcp": {"profile": "sonic", "match-binding": [expected]}},
+        )
+
+
+def sonic_arp_control_vectors(platform, case):
+    """Independent candidate expectations for SONiC ARP CONFIG_DB fields."""
+    if platform != "sonic":
+        return
+
+    def physical(state):
+        return {
+            "interfaces": {
+                "interface": [
+                    {
+                        "name": "Ethernet8",
+                        "config": {"name": "Ethernet8", "sonic-proxy-arp": state},
+                    }
+                ]
+            }
+        }
+
+    def svi(fields, *, address=False):
+        config = {"name": "Vlan214", **fields}
+        if address:
+            config["address"] = ["192.0.2.1/24"]
+        return {
+            "interfaces": {"interface": [{"name": "Vlan214", "config": config}]},
+            **(
+                {"vlans": {"vlan": [{"vlan-id": 214, "config": {"vlan-id": 214}}]}}
+                if address
+                else {}
+            ),
+        }
+
+    for state in ("enabled", "disabled"):
+        name = state
+        yield case(
+            f"arpcontrol-sonic-arp-physical-{name}",
+            {"INTERFACE": {"Ethernet8": {"proxy_arp": state}}},
+            **physical(state),
+        )
+        yield case(
+            f"arpcontrol-sonic-arp-svi-proxy-{name}",
+            {"VLAN_INTERFACE": {"Vlan214": {"proxy_arp": state}}},
+            **svi({"sonic-proxy-arp": state}),
+        )
+        yield case(
+            f"arpcontrol-sonic-arp-svi-grat-{name}",
+            {"VLAN_INTERFACE": {"Vlan214": {"grat_arp": state}}},
+            **svi({"sonic-grat-arp": state}),
+        )
+
+    for proxy, grat in (
+        ("enabled", "enabled"),
+        ("enabled", "disabled"),
+        ("disabled", "enabled"),
+        ("disabled", "disabled"),
+    ):
+        yield case(
+            f"arpcontrol-sonic-arp-svi-{proxy}-{grat}",
+            {
+                "VLAN": {"Vlan214": {"vlanid": "214"}},
+                "VLAN_INTERFACE": {
+                    "Vlan214": {"proxy_arp": proxy, "grat_arp": grat},
+                    "Vlan214|192.0.2.1/24": {},
+                },
+            },
+            **svi(
+                {"sonic-proxy-arp": proxy, "sonic-grat-arp": grat},
+                address=True,
+            ),
+        )
+
+    for suffix, physical_state, proxy_state, grat_state in (
+        ("enabled", "enabled", "disabled", "enabled"),
+        ("disabled", "disabled", "enabled", "disabled"),
+    ):
+        yield case(
+            f"arpcontrol-sonic-arp-scoped-{suffix}",
+            {
+                "PORT": {"Ethernet8": {"admin_status": "up", "description": "LAB-EXTRANET"}},
+                "VLAN": {"Vlan214": {"vlanid": "214"}},
+                "VRF": {"VrfTenant": {"vni": "50214"}},
+                "INTERFACE": {
+                    "Ethernet8": {"vrf_name": "VrfTenant", "proxy_arp": physical_state},
+                    "Ethernet8|198.51.100.1/24": {},
+                },
+                "VLAN_INTERFACE": {
+                    "Vlan214": {
+                        "vrf_name": "VrfTenant",
+                        "proxy_arp": proxy_state,
+                        "grat_arp": grat_state,
+                    },
+                    "Vlan214|192.0.2.1/24": {},
+                },
+            },
+            interfaces={
+                "interface": [
+                    {
+                        "name": "Ethernet8",
+                        "config": {
+                            "name": "Ethernet8",
+                            "enabled": True,
+                            "description": "LAB-EXTRANET",
+                            "vrf": "VrfTenant",
+                            "address": ["198.51.100.1/24"],
+                            "sonic-proxy-arp": physical_state,
+                        },
+                    },
+                    {
+                        "name": "Vlan214",
+                        "config": {
+                            "name": "Vlan214",
+                            "vrf": "VrfTenant",
+                            "address": ["192.0.2.1/24"],
+                            "sonic-proxy-arp": proxy_state,
+                            "sonic-grat-arp": grat_state,
+                        },
+                    },
+                ]
+            },
+            vlans={"vlan": [{"vlan-id": 214, "config": {"vlan-id": 214}}]},
+            **{
+                "network-instances": {
+                    "network-instance": [
+                        {"name": "VrfTenant", "config": {"name": "VrfTenant", "vni": 50214}}
+                    ]
+                }
+            },
         )
 
 
@@ -4868,6 +5045,7 @@ def vectors(platform):
     yield from fabric_vectors(platform, case)
     yield from redistribution_vectors(platform, case)
     yield from sonic_address_vectors(platform, case)
+    yield from sonic_arp_control_vectors(platform, case)
     yield from server_vectors(platform, case)
     yield from eos_pbr_vectors(platform, case)
     yield from vpn_vectors(platform, case)

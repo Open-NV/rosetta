@@ -76,6 +76,23 @@ def compare_records(root=ROOT):
             candidate.read_text(encoding="utf-8"),
             observed.read_text(encoding="utf-8"),
         )
+    # Each commit in the signed ISO trials has its own complete input.
+    for phase, modes in (
+        ("urpf", ("strict", "loose", "disable", "strict")),
+        ("rpfpolicy", ("global", "override", "swapped", "off")),
+    ):
+        transit = archive / "vyos" / phase
+        if transit.is_dir():
+            for index, mode in enumerate(modes, 1):
+                observed = transit / f"{index}-{mode}.set"
+                candidate = root / "lab/vyos" / phase / f"{mode}.set"
+                yield _compare(
+                    root,
+                    observed,
+                    "vyos",
+                    candidate.read_text("ascii"),
+                    observed.read_text("ascii"),
+                )
     for path in sorted((archive / "sonic").rglob("*.json")):
         record = json.loads(path.read_bytes())
         if (

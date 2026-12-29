@@ -1,0 +1,155 @@
+{
+  "profile": "iosxe",
+  "platforms": [
+    "sm-x-16g4m2x",
+    "sm-x-40g8m2x"
+  ],
+  "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/interfaces/sm/software/configuration/guide/SMX16G4M2X-book.html",
+  "assumption": "Autonomous IOS XE on ISR 4000. Isolate each session. Supply an eligible same-module interface or VLAN as source and a dedicated destination. An omitted direction or encapsulation remains implicit. Verify ingress and egress frames, tags and unrelated traffic on physical ports. No managed cEdge claim.",
+  "cases": [
+    {
+      "id": "iosxe-smx-interface-implicit-default",
+      "native": "monitor session 1 source interface GigabitEthernet1/0/1\nmonitor session 1 destination interface GigabitEthernet1/0/2\n",
+      "direction": null,
+      "encapsulation": null
+    },
+    {
+      "id": "iosxe-smx-interface-implicit-replicate",
+      "native": "monitor session 1 source interface GigabitEthernet1/0/1\nmonitor session 1 destination interface GigabitEthernet1/0/2 encapsulation replicate\n",
+      "direction": null,
+      "encapsulation": "replicate"
+    },
+    {
+      "id": "iosxe-smx-interface-implicit-dot1q",
+      "native": "monitor session 1 source interface GigabitEthernet1/0/1\nmonitor session 1 destination interface GigabitEthernet1/0/2 encapsulation dot1q\n",
+      "direction": null,
+      "encapsulation": "dot1q"
+    },
+    {
+      "id": "iosxe-smx-interface-rx-default",
+      "native": "monitor session 1 source interface GigabitEthernet1/0/1 rx\nmonitor session 1 destination interface GigabitEthernet1/0/2\n",
+      "direction": "rx",
+      "encapsulation": null
+    },
+    {
+      "id": "iosxe-smx-interface-rx-replicate",
+      "native": "monitor session 1 source interface GigabitEthernet1/0/1 rx\nmonitor session 1 destination interface GigabitEthernet1/0/2 encapsulation replicate\n",
+      "direction": "rx",
+      "encapsulation": "replicate"
+    },
+    {
+      "id": "iosxe-smx-interface-rx-dot1q",
+      "native": "monitor session 1 source interface GigabitEthernet1/0/1 rx\nmonitor session 1 destination interface GigabitEthernet1/0/2 encapsulation dot1q\n",
+      "direction": "rx",
+      "encapsulation": "dot1q"
+    },
+    {
+      "id": "iosxe-smx-interface-tx-default",
+      "native": "monitor session 1 source interface GigabitEthernet1/0/1 tx\nmonitor session 1 destination interface GigabitEthernet1/0/2\n",
+      "direction": "tx",
+      "encapsulation": null
+    },
+    {
+      "id": "iosxe-smx-interface-tx-replicate",
+      "native": "monitor session 1 source interface GigabitEthernet1/0/1 tx\nmonitor session 1 destination interface GigabitEthernet1/0/2 encapsulation replicate\n",
+      "direction": "tx",
+      "encapsulation": "replicate"
+    },
+    {
+      "id": "iosxe-smx-interface-tx-dot1q",
+      "native": "monitor session 1 source interface GigabitEthernet1/0/1 tx\nmonitor session 1 destination interface GigabitEthernet1/0/2 encapsulation dot1q\n",
+      "direction": "tx",
+      "encapsulation": "dot1q"
+    },
+    {
+      "id": "iosxe-smx-interface-both-default",
+      "native": "monitor session 1 source interface GigabitEthernet1/0/1 both\nmonitor session 1 destination interface GigabitEthernet1/0/2\n",
+      "direction": "both",
+      "encapsulation": null
+    },
+    {
+      "id": "iosxe-smx-interface-both-replicate",
+      "native": "monitor session 1 source interface GigabitEthernet1/0/1 both\nmonitor session 1 destination interface GigabitEthernet1/0/2 encapsulation replicate\n",
+      "direction": "both",
+      "encapsulation": "replicate"
+    },
+    {
+      "id": "iosxe-smx-interface-both-dot1q",
+      "native": "monitor session 1 source interface GigabitEthernet1/0/1 both\nmonitor session 1 destination interface GigabitEthernet1/0/2 encapsulation dot1q\n",
+      "direction": "both",
+      "encapsulation": "dot1q"
+    },
+    {
+      "id": "iosxe-smx-vlan-implicit-default",
+      "native": "monitor session 1 source vlan 214\nmonitor session 1 destination interface GigabitEthernet1/0/2\n",
+      "direction": null,
+      "encapsulation": null
+    },
+    {
+      "id": "iosxe-smx-vlan-implicit-replicate",
+      "native": "monitor session 1 source vlan 214\nmonitor session 1 destination interface GigabitEthernet1/0/2 encapsulation replicate\n",
+      "direction": null,
+      "encapsulation": "replicate"
+    },
+    {
+      "id": "iosxe-smx-vlan-implicit-dot1q",
+      "native": "monitor session 1 source vlan 214\nmonitor session 1 destination interface GigabitEthernet1/0/2 encapsulation dot1q\n",
+      "direction": null,
+      "encapsulation": "dot1q"
+    },
+    {
+      "id": "iosxe-smx-vlan-rx-default",
+      "native": "monitor session 1 source vlan 214 rx\nmonitor session 1 destination interface GigabitEthernet1/0/2\n",
+      "direction": "rx",
+      "encapsulation": null
+    },
+    {
+      "id": "iosxe-smx-vlan-rx-replicate",
+      "native": "monitor session 1 source vlan 214 rx\nmonitor session 1 destination interface GigabitEthernet1/0/2 encapsulation replicate\n",
+      "direction": "rx",
+      "encapsulation": "replicate"
+    },
+    {
+      "id": "iosxe-smx-vlan-rx-dot1q",
+      "native": "monitor session 1 source vlan 214 rx\nmonitor session 1 destination interface GigabitEthernet1/0/2 encapsulation dot1q\n",
+      "direction": "rx",
+      "encapsulation": "dot1q"
+    },
+    {
+      "id": "iosxe-smx-vlan-tx-default",
+      "native": "monitor session 1 source vlan 214 tx\nmonitor session 1 destination interface GigabitEthernet1/0/2\n",
+      "direction": "tx",
+      "encapsulation": null
+    },
+    {
+      "id": "iosxe-smx-vlan-tx-replicate",
+      "native": "monitor session 1 source vlan 214 tx\nmonitor session 1 destination interface GigabitEthernet1/0/2 encapsulation replicate\n",
+      "direction": "tx",
+      "encapsulation": "replicate"
+    },
+    {
+      "id": "iosxe-smx-vlan-tx-dot1q",
+      "native": "monitor session 1 source vlan 214 tx\nmonitor session 1 destination interface GigabitEthernet1/0/2 encapsulation dot1q\n",
+      "direction": "tx",
+      "encapsulation": "dot1q"
+    },
+    {
+      "id": "iosxe-smx-vlan-both-default",
+      "native": "monitor session 1 source vlan 214 both\nmonitor session 1 destination interface GigabitEthernet1/0/2\n",
+      "direction": "both",
+      "encapsulation": null
+    },
+    {
+      "id": "iosxe-smx-vlan-both-replicate",
+      "native": "monitor session 1 source vlan 214 both\nmonitor session 1 destination interface GigabitEthernet1/0/2 encapsulation replicate\n",
+      "direction": "both",
+      "encapsulation": "replicate"
+    },
+    {
+      "id": "iosxe-smx-vlan-both-dot1q",
+      "native": "monitor session 1 source vlan 214 both\nmonitor session 1 destination interface GigabitEthernet1/0/2 encapsulation dot1q\n",
+      "direction": "both",
+      "encapsulation": "dot1q"
+    }
+  ]
+}

@@ -38,11 +38,11 @@ Example links open the first case in each group. Vector includes independent exp
 | TACACS+ | V | [local-readback 776](#source-776) | [Path](../schema/search.md#match-eos-tacacs) | [Strict 4](../../fixtures/research/eos.json#L661) | Endpoints, VRFs, ordered groups, deadtime and command authorization |
 | SSH | V | [local-rejection 623](#source-623) · [local-readback 624](#source-624) | [Path](../schema/search.md#match-eos-ssh) | [Strict 2](../../fixtures/research/eos.json#L668) | Version, client source interface and VRF, source filtering, idle timeout, host key references and algorithms |
 | TLS and trust | P | [local-incomplete 593](#source-593) · [local-incomplete 601](#source-601) | — | [Strict 1](../../fixtures/research/eos.json#L1053) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
-| File services | V | — | — | [Vector 3](../../fixtures/typed/eos.json#L4989) · [Strict 1](../../fixtures/research/eos.json#L1179) | SCP, SFTP and TFTP source, VRF and permissions |
+| File services | V | — | — | [Vector 3](../../fixtures/typed/eos.json#L5135) · [Strict 1](../../fixtures/research/eos.json#L1179) | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | — | — | [Plan 8](../../fixtures/hardware/eos.json#L111) | Standby supervisor, SSO, NSF, BGP NSR, switchover, redundant power feeds and managed application HA |
 | Boot and upgrade | P | — | — | [Strict 5](../../fixtures/research/eos.json#L1193) | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L675) | Archive, checkpoint, rollback, commit confirmed and persistence |
-| Event automation | V | — | — | [Vector 3](../../fixtures/typed/eos.json#L5043) · [Strict 1](../../fixtures/research/eos.json#L1046) | Applet, scheduler, event trigger, on-box script and restricted runtime |
+| Event automation | V | — | — | [Vector 3](../../fixtures/typed/eos.json#L5189) · [Strict 1](../../fixtures/research/eos.json#L1046) | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | [documented 390](#source-390) | — | — | DHCP options, identity, bootstrap, template assignment, image drift |
 | Licensing | P | — | — | — | Entitlements, evaluation tags, feature gates and offline registration |
 
@@ -142,7 +142,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NAT44 | P | [local-incomplete 382](#source-382) · [local-rejection 388](#source-388) | — | [Strict 1](../../fixtures/research/eos.json#L794) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | ? | [caveat 798](#source-798) · [caveat 799](#source-799) | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | — | — | Port blocks, deterministic mappings, HA, session logging and scale |
-| Reverse path validation | P | [local-rejection 511](#source-511) · [local-rejection 520](#source-520) | — | [Strict 1](../../fixtures/research/eos.json#L801) | Strict/loose, default exception, VRF and asymmetric path tests |
+| Reverse path validation | P | [local-rejection 511](#source-511) · [local-rejection 520](#source-520) | — | [Vector 6](../../fixtures/typed/eos.json#L4989) · [Strict 1](../../fixtures/research/eos.json#L801) | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | V | [local-readback 532](#source-532) · [local-readback 535](#source-535) · [local-readback 537](#source-537) · [local-readback 539](#source-539) · [local-readback 540](#source-540) | — | [Vector 1](../../fixtures/typed/eos.json#L3791) · [Strict 1](../../fixtures/research/eos.json#L1116) | Redirects, unreachables, rate limits, fragmentation and PMTUD |
 
 ## Routing

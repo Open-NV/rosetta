@@ -3279,6 +3279,1026 @@
     }
   },
   {
+    "id": "bridgefilter-forward-inbound-udp-drop",
+    "native": "set firewall bridge forward filter default-action accept\nset firewall bridge forward filter rule 20 action drop\nset firewall bridge forward filter rule 20 inbound-interface name eth0\nset firewall bridge forward filter rule 20 protocol udp\nset firewall bridge forward filter rule 20 source port 1068\nset firewall bridge forward filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "forward",
+              "default-action": "accept",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "drop",
+                  "inbound-interface": "eth0",
+                  "protocol": "udp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "inbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-forward-inbound-udp-accept",
+    "native": "set firewall bridge forward filter default-action drop\nset firewall bridge forward filter rule 20 action accept\nset firewall bridge forward filter rule 20 inbound-interface name eth0\nset firewall bridge forward filter rule 20 protocol udp\nset firewall bridge forward filter rule 20 source port 1068\nset firewall bridge forward filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "forward",
+              "default-action": "drop",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "accept",
+                  "inbound-interface": "eth0",
+                  "protocol": "udp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "inbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-forward-inbound-tcp-drop",
+    "native": "set firewall bridge forward filter default-action accept\nset firewall bridge forward filter rule 20 action drop\nset firewall bridge forward filter rule 20 inbound-interface name eth0\nset firewall bridge forward filter rule 20 protocol tcp\nset firewall bridge forward filter rule 20 source port 1068\nset firewall bridge forward filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "forward",
+              "default-action": "accept",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "drop",
+                  "inbound-interface": "eth0",
+                  "protocol": "tcp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "inbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-forward-inbound-tcp-accept",
+    "native": "set firewall bridge forward filter default-action drop\nset firewall bridge forward filter rule 20 action accept\nset firewall bridge forward filter rule 20 inbound-interface name eth0\nset firewall bridge forward filter rule 20 protocol tcp\nset firewall bridge forward filter rule 20 source port 1068\nset firewall bridge forward filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "forward",
+              "default-action": "drop",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "accept",
+                  "inbound-interface": "eth0",
+                  "protocol": "tcp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "inbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-forward-inbound-tcp-udp-drop",
+    "native": "set firewall bridge forward filter default-action accept\nset firewall bridge forward filter rule 20 action drop\nset firewall bridge forward filter rule 20 inbound-interface name eth0\nset firewall bridge forward filter rule 20 protocol tcp_udp\nset firewall bridge forward filter rule 20 source port 1068\nset firewall bridge forward filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "forward",
+              "default-action": "accept",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "drop",
+                  "inbound-interface": "eth0",
+                  "protocol": "tcp_udp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "inbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-forward-inbound-tcp-udp-accept",
+    "native": "set firewall bridge forward filter default-action drop\nset firewall bridge forward filter rule 20 action accept\nset firewall bridge forward filter rule 20 inbound-interface name eth0\nset firewall bridge forward filter rule 20 protocol tcp_udp\nset firewall bridge forward filter rule 20 source port 1068\nset firewall bridge forward filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "forward",
+              "default-action": "drop",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "accept",
+                  "inbound-interface": "eth0",
+                  "protocol": "tcp_udp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "inbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-input-inbound-udp-drop",
+    "native": "set firewall bridge input filter default-action accept\nset firewall bridge input filter rule 20 action drop\nset firewall bridge input filter rule 20 inbound-interface name eth0\nset firewall bridge input filter rule 20 protocol udp\nset firewall bridge input filter rule 20 source port 1068\nset firewall bridge input filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "input",
+              "default-action": "accept",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "drop",
+                  "inbound-interface": "eth0",
+                  "protocol": "udp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "inbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-input-inbound-udp-accept",
+    "native": "set firewall bridge input filter default-action drop\nset firewall bridge input filter rule 20 action accept\nset firewall bridge input filter rule 20 inbound-interface name eth0\nset firewall bridge input filter rule 20 protocol udp\nset firewall bridge input filter rule 20 source port 1068\nset firewall bridge input filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "input",
+              "default-action": "drop",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "accept",
+                  "inbound-interface": "eth0",
+                  "protocol": "udp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "inbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-input-inbound-tcp-drop",
+    "native": "set firewall bridge input filter default-action accept\nset firewall bridge input filter rule 20 action drop\nset firewall bridge input filter rule 20 inbound-interface name eth0\nset firewall bridge input filter rule 20 protocol tcp\nset firewall bridge input filter rule 20 source port 1068\nset firewall bridge input filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "input",
+              "default-action": "accept",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "drop",
+                  "inbound-interface": "eth0",
+                  "protocol": "tcp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "inbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-input-inbound-tcp-accept",
+    "native": "set firewall bridge input filter default-action drop\nset firewall bridge input filter rule 20 action accept\nset firewall bridge input filter rule 20 inbound-interface name eth0\nset firewall bridge input filter rule 20 protocol tcp\nset firewall bridge input filter rule 20 source port 1068\nset firewall bridge input filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "input",
+              "default-action": "drop",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "accept",
+                  "inbound-interface": "eth0",
+                  "protocol": "tcp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "inbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-input-inbound-tcp-udp-drop",
+    "native": "set firewall bridge input filter default-action accept\nset firewall bridge input filter rule 20 action drop\nset firewall bridge input filter rule 20 inbound-interface name eth0\nset firewall bridge input filter rule 20 protocol tcp_udp\nset firewall bridge input filter rule 20 source port 1068\nset firewall bridge input filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "input",
+              "default-action": "accept",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "drop",
+                  "inbound-interface": "eth0",
+                  "protocol": "tcp_udp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "inbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-input-inbound-tcp-udp-accept",
+    "native": "set firewall bridge input filter default-action drop\nset firewall bridge input filter rule 20 action accept\nset firewall bridge input filter rule 20 inbound-interface name eth0\nset firewall bridge input filter rule 20 protocol tcp_udp\nset firewall bridge input filter rule 20 source port 1068\nset firewall bridge input filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "input",
+              "default-action": "drop",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "accept",
+                  "inbound-interface": "eth0",
+                  "protocol": "tcp_udp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "inbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-prerouting-inbound-udp-drop",
+    "native": "set firewall bridge prerouting filter default-action accept\nset firewall bridge prerouting filter rule 20 action drop\nset firewall bridge prerouting filter rule 20 inbound-interface name eth0\nset firewall bridge prerouting filter rule 20 protocol udp\nset firewall bridge prerouting filter rule 20 source port 1068\nset firewall bridge prerouting filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "prerouting",
+              "default-action": "accept",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "drop",
+                  "inbound-interface": "eth0",
+                  "protocol": "udp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "inbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-prerouting-inbound-udp-accept",
+    "native": "set firewall bridge prerouting filter default-action drop\nset firewall bridge prerouting filter rule 20 action accept\nset firewall bridge prerouting filter rule 20 inbound-interface name eth0\nset firewall bridge prerouting filter rule 20 protocol udp\nset firewall bridge prerouting filter rule 20 source port 1068\nset firewall bridge prerouting filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "prerouting",
+              "default-action": "drop",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "accept",
+                  "inbound-interface": "eth0",
+                  "protocol": "udp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "inbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-prerouting-inbound-tcp-drop",
+    "native": "set firewall bridge prerouting filter default-action accept\nset firewall bridge prerouting filter rule 20 action drop\nset firewall bridge prerouting filter rule 20 inbound-interface name eth0\nset firewall bridge prerouting filter rule 20 protocol tcp\nset firewall bridge prerouting filter rule 20 source port 1068\nset firewall bridge prerouting filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "prerouting",
+              "default-action": "accept",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "drop",
+                  "inbound-interface": "eth0",
+                  "protocol": "tcp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "inbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-prerouting-inbound-tcp-accept",
+    "native": "set firewall bridge prerouting filter default-action drop\nset firewall bridge prerouting filter rule 20 action accept\nset firewall bridge prerouting filter rule 20 inbound-interface name eth0\nset firewall bridge prerouting filter rule 20 protocol tcp\nset firewall bridge prerouting filter rule 20 source port 1068\nset firewall bridge prerouting filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "prerouting",
+              "default-action": "drop",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "accept",
+                  "inbound-interface": "eth0",
+                  "protocol": "tcp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "inbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-prerouting-inbound-tcp-udp-drop",
+    "native": "set firewall bridge prerouting filter default-action accept\nset firewall bridge prerouting filter rule 20 action drop\nset firewall bridge prerouting filter rule 20 inbound-interface name eth0\nset firewall bridge prerouting filter rule 20 protocol tcp_udp\nset firewall bridge prerouting filter rule 20 source port 1068\nset firewall bridge prerouting filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "prerouting",
+              "default-action": "accept",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "drop",
+                  "inbound-interface": "eth0",
+                  "protocol": "tcp_udp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "inbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-prerouting-inbound-tcp-udp-accept",
+    "native": "set firewall bridge prerouting filter default-action drop\nset firewall bridge prerouting filter rule 20 action accept\nset firewall bridge prerouting filter rule 20 inbound-interface name eth0\nset firewall bridge prerouting filter rule 20 protocol tcp_udp\nset firewall bridge prerouting filter rule 20 source port 1068\nset firewall bridge prerouting filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "prerouting",
+              "default-action": "drop",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "accept",
+                  "inbound-interface": "eth0",
+                  "protocol": "tcp_udp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "inbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-forward-outbound-udp-drop",
+    "native": "set firewall bridge forward filter default-action accept\nset firewall bridge forward filter rule 20 action drop\nset firewall bridge forward filter rule 20 outbound-interface name eth0\nset firewall bridge forward filter rule 20 protocol udp\nset firewall bridge forward filter rule 20 source port 1068\nset firewall bridge forward filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "forward",
+              "default-action": "accept",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "drop",
+                  "outbound-interface": "eth0",
+                  "protocol": "udp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "outbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-forward-outbound-udp-accept",
+    "native": "set firewall bridge forward filter default-action drop\nset firewall bridge forward filter rule 20 action accept\nset firewall bridge forward filter rule 20 outbound-interface name eth0\nset firewall bridge forward filter rule 20 protocol udp\nset firewall bridge forward filter rule 20 source port 1068\nset firewall bridge forward filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "forward",
+              "default-action": "drop",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "accept",
+                  "outbound-interface": "eth0",
+                  "protocol": "udp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "outbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-forward-outbound-tcp-drop",
+    "native": "set firewall bridge forward filter default-action accept\nset firewall bridge forward filter rule 20 action drop\nset firewall bridge forward filter rule 20 outbound-interface name eth0\nset firewall bridge forward filter rule 20 protocol tcp\nset firewall bridge forward filter rule 20 source port 1068\nset firewall bridge forward filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "forward",
+              "default-action": "accept",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "drop",
+                  "outbound-interface": "eth0",
+                  "protocol": "tcp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "outbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-forward-outbound-tcp-accept",
+    "native": "set firewall bridge forward filter default-action drop\nset firewall bridge forward filter rule 20 action accept\nset firewall bridge forward filter rule 20 outbound-interface name eth0\nset firewall bridge forward filter rule 20 protocol tcp\nset firewall bridge forward filter rule 20 source port 1068\nset firewall bridge forward filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "forward",
+              "default-action": "drop",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "accept",
+                  "outbound-interface": "eth0",
+                  "protocol": "tcp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "outbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-forward-outbound-tcp-udp-drop",
+    "native": "set firewall bridge forward filter default-action accept\nset firewall bridge forward filter rule 20 action drop\nset firewall bridge forward filter rule 20 outbound-interface name eth0\nset firewall bridge forward filter rule 20 protocol tcp_udp\nset firewall bridge forward filter rule 20 source port 1068\nset firewall bridge forward filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "forward",
+              "default-action": "accept",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "drop",
+                  "outbound-interface": "eth0",
+                  "protocol": "tcp_udp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "outbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-forward-outbound-tcp-udp-accept",
+    "native": "set firewall bridge forward filter default-action drop\nset firewall bridge forward filter rule 20 action accept\nset firewall bridge forward filter rule 20 outbound-interface name eth0\nset firewall bridge forward filter rule 20 protocol tcp_udp\nset firewall bridge forward filter rule 20 source port 1068\nset firewall bridge forward filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "forward",
+              "default-action": "drop",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "accept",
+                  "outbound-interface": "eth0",
+                  "protocol": "tcp_udp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "outbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-output-outbound-udp-drop",
+    "native": "set firewall bridge output filter default-action accept\nset firewall bridge output filter rule 20 action drop\nset firewall bridge output filter rule 20 outbound-interface name eth0\nset firewall bridge output filter rule 20 protocol udp\nset firewall bridge output filter rule 20 source port 1068\nset firewall bridge output filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "output",
+              "default-action": "accept",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "drop",
+                  "outbound-interface": "eth0",
+                  "protocol": "udp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "outbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-output-outbound-udp-accept",
+    "native": "set firewall bridge output filter default-action drop\nset firewall bridge output filter rule 20 action accept\nset firewall bridge output filter rule 20 outbound-interface name eth0\nset firewall bridge output filter rule 20 protocol udp\nset firewall bridge output filter rule 20 source port 1068\nset firewall bridge output filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "output",
+              "default-action": "drop",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "accept",
+                  "outbound-interface": "eth0",
+                  "protocol": "udp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "outbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-output-outbound-tcp-drop",
+    "native": "set firewall bridge output filter default-action accept\nset firewall bridge output filter rule 20 action drop\nset firewall bridge output filter rule 20 outbound-interface name eth0\nset firewall bridge output filter rule 20 protocol tcp\nset firewall bridge output filter rule 20 source port 1068\nset firewall bridge output filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "output",
+              "default-action": "accept",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "drop",
+                  "outbound-interface": "eth0",
+                  "protocol": "tcp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "outbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-output-outbound-tcp-accept",
+    "native": "set firewall bridge output filter default-action drop\nset firewall bridge output filter rule 20 action accept\nset firewall bridge output filter rule 20 outbound-interface name eth0\nset firewall bridge output filter rule 20 protocol tcp\nset firewall bridge output filter rule 20 source port 1068\nset firewall bridge output filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "output",
+              "default-action": "drop",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "accept",
+                  "outbound-interface": "eth0",
+                  "protocol": "tcp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "outbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-output-outbound-tcp-udp-drop",
+    "native": "set firewall bridge output filter default-action accept\nset firewall bridge output filter rule 20 action drop\nset firewall bridge output filter rule 20 outbound-interface name eth0\nset firewall bridge output filter rule 20 protocol tcp_udp\nset firewall bridge output filter rule 20 source port 1068\nset firewall bridge output filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "output",
+              "default-action": "accept",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "drop",
+                  "outbound-interface": "eth0",
+                  "protocol": "tcp_udp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "outbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgefilter-output-outbound-tcp-udp-accept",
+    "native": "set firewall bridge output filter default-action drop\nset firewall bridge output filter rule 20 action accept\nset firewall bridge output filter rule 20 outbound-interface name eth0\nset firewall bridge output filter rule 20 protocol tcp_udp\nset firewall bridge output filter rule 20 source port 1068\nset firewall bridge output filter rule 20 destination port 1067\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-bridge-filter": {
+          "profile": "vyos",
+          "filter-set": [
+            {
+              "hook": "output",
+              "default-action": "drop",
+              "bridge-rule": [
+                {
+                  "number": 20,
+                  "action": "accept",
+                  "outbound-interface": "eth0",
+                  "protocol": "tcp_udp",
+                  "source-port": 1068,
+                  "destination-port": 1067,
+                  "command-order": [
+                    "action",
+                    "outbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "rip-timers-ipv4",
     "native": "set protocols rip timers timeout 205\nset protocols rip timers garbage-collection 135\n",
     "expected": {

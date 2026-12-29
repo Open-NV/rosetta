@@ -1110,6 +1110,11 @@ def translate(platform, candidate):
         raise ConfigError("Diagnostics controls require the SONiC target")
     if "sonic-macsec-profile" in device and platform != "sonic":
         raise ConfigError("Redacted MACSEC_PROFILE templates require the SONiC renderer")
+    if platform != "sonic" and any(
+        {"sonic-proxy-arp", "sonic-grat-arp"} & row["config"].keys()
+        for row in device.get("interfaces", {}).get("interface", [])
+    ):
+        raise ConfigError("SONiC ARP controls require the SONiC renderer")
     if "sonic-mirroring" in device and platform != "sonic":
         raise ConfigError("Mirror sessions require the SONiC renderer")
     if "sd-wan" in device and platform != "iosxe_sdwan":
@@ -1302,6 +1307,9 @@ def translate(platform, candidate):
             vlan_rows=device.get("vlans", {}).get("vlan", []),
             interface_rows=device.get("interfaces", {}).get("interface", []),
         )
-    if normalized(parse(platform, result)) != normalized(candidate):
+    # Native monitor commands do not carry the module identity. Preserve the
+    # validated scope of the candidate for the independent read-after-render.
+    scope = device.get("mirroring", {}).get("platform")
+    if normalized(parse(platform, result, mirror_platform=scope)) != normalized(candidate):
         raise ConfigError("Target cannot represent this candidate without information loss")
     return result

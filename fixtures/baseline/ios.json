@@ -8949,6 +8949,752 @@
     "syntax_sha256": "6c309ca18dcba35920b8f8090b680f1fb8c5a1e81484dc682430ddab59729c83",
     "typed": null
   },
+  "ios-reverse-path-validation-ipv4-any-10": {
+    "native_sha256": "f4648c7601ac7aec36138966e44c52a51f106aaca826ff264ffd6a51116549a2",
+    "statements": 4,
+    "syntax_sha256": "7612d20ee07ce7fd9c9c7b168c12166e93ba156127f5ad329a4864863386a18d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "source": {
+                    "address": "192.0.2.128",
+                    "wildcard": "0.0.0.127"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "10",
+              "numbered": true,
+              "platform": "ios",
+              "type": "standard"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "GigabitEthernet1",
+                "urpf": {
+                  "ipv4": {
+                    "access-list": "10",
+                    "mode": "loose"
+                  },
+                  "profile": "ios"
+                }
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-reverse-path-validation-ipv4-any-101": {
+    "native_sha256": "6aa5ee4ce3d7111b70f328cb1f5c713dfbbdc02cebd5b680fb180ceb46b854a8",
+    "statements": 4,
+    "syntax_sha256": "be3883fbdbb6cfeb3cd5364b00356254506f351041ce62350e6f6818c888e1b2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "ip",
+                  "source": {
+                    "address": "192.0.2.128",
+                    "wildcard": "0.0.0.127"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "101",
+              "numbered": true,
+              "platform": "ios",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "GigabitEthernet1",
+                "urpf": {
+                  "ipv4": {
+                    "access-list": "101",
+                    "mode": "loose"
+                  },
+                  "profile": "ios"
+                }
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-reverse-path-validation-ipv4-any-1300": {
+    "native_sha256": "0f4809f3a355a43a391f3d8a2262fc4c4fb40d66e6ec43b99d735deac8704164",
+    "statements": 4,
+    "syntax_sha256": "693987c649a6a160d14a3649be86b9215b9367c45d34a6a4807f7d506a4a1482",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "source": {
+                    "address": "192.0.2.128",
+                    "wildcard": "0.0.0.127"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "1300",
+              "numbered": true,
+              "platform": "ios",
+              "type": "standard"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "GigabitEthernet1",
+                "urpf": {
+                  "ipv4": {
+                    "access-list": "1300",
+                    "mode": "loose"
+                  },
+                  "profile": "ios"
+                }
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-reverse-path-validation-ipv4-any-2010": {
+    "native_sha256": "1a696e8ce4826702b56d1d3c4b2f2257892bcbce1110aaf208b67d5bce00b41a",
+    "statements": 4,
+    "syntax_sha256": "23d2bd78228901f34ddbd36f7ce9a7b6793cf4743f84b0d54734fe31510eeab7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "ip",
+                  "source": {
+                    "address": "192.0.2.128",
+                    "wildcard": "0.0.0.127"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "2010",
+              "numbered": true,
+              "platform": "ios",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "GigabitEthernet1",
+                "urpf": {
+                  "ipv4": {
+                    "access-list": "2010",
+                    "mode": "loose"
+                  },
+                  "profile": "ios"
+                }
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-reverse-path-validation-ipv4-rx-10": {
+    "native_sha256": "c8ffa6f7f669709492171a9547f88dfc682afaa53638c8ae136dba68d3366d85",
+    "statements": 4,
+    "syntax_sha256": "44e1ea49ca2b8b3fc9a2aa4ee49e2f3a6e3cc512c65b0fd11a63551a111e278d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "source": {
+                    "address": "192.0.2.128",
+                    "wildcard": "0.0.0.127"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "10",
+              "numbered": true,
+              "platform": "ios",
+              "type": "standard"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "GigabitEthernet1",
+                "urpf": {
+                  "ipv4": {
+                    "access-list": "10",
+                    "mode": "strict"
+                  },
+                  "profile": "ios"
+                }
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-reverse-path-validation-ipv4-rx-101": {
+    "native_sha256": "fe09bbf3f26ba992226222475b1c1b59526a3aeceacbcbac6c6a6e916737bd0f",
+    "statements": 4,
+    "syntax_sha256": "d73ddfa8b76a9feb5ffb9eeaccc99697b85a676e496a535a92f4fba260a0a4c6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "ip",
+                  "source": {
+                    "address": "192.0.2.128",
+                    "wildcard": "0.0.0.127"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "101",
+              "numbered": true,
+              "platform": "ios",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "GigabitEthernet1",
+                "urpf": {
+                  "ipv4": {
+                    "access-list": "101",
+                    "mode": "strict"
+                  },
+                  "profile": "ios"
+                }
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-reverse-path-validation-ipv4-rx-1300": {
+    "native_sha256": "5eb9e6baa029dd3ed55a9dac4a7ca9752e0e46cf83125faa3595e08f8ba6e589",
+    "statements": 4,
+    "syntax_sha256": "467aa948f3b8842e7d37daa245867eac71e02764ce1752cbaeef8c7b1bad4384",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "source": {
+                    "address": "192.0.2.128",
+                    "wildcard": "0.0.0.127"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "1300",
+              "numbered": true,
+              "platform": "ios",
+              "type": "standard"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "GigabitEthernet1",
+                "urpf": {
+                  "ipv4": {
+                    "access-list": "1300",
+                    "mode": "strict"
+                  },
+                  "profile": "ios"
+                }
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-reverse-path-validation-ipv4-rx-2010": {
+    "native_sha256": "aefe9e08ba2fe5d7c854bd93a496a7d8d0a39304a885ebdabfa293ddcee3f07f",
+    "statements": 4,
+    "syntax_sha256": "894c6a702e7d40b59fc7830d224b9498fc57aa35b83d32c479ee8033d5a6142a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "ip",
+                  "source": {
+                    "address": "192.0.2.128",
+                    "wildcard": "0.0.0.127"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "2010",
+              "numbered": true,
+              "platform": "ios",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "GigabitEthernet1",
+                "urpf": {
+                  "ipv4": {
+                    "access-list": "2010",
+                    "mode": "strict"
+                  },
+                  "profile": "ios"
+                }
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-reverse-path-validation-ipv4-rx-combined": {
+    "native_sha256": "6bbdf1ea5af9bc20aa07ba7828a3b853d20d1da6768b92bf0b2ec86723918180",
+    "statements": 4,
+    "syntax_sha256": "382ce1a52293512bcfa4029a7ab0b021b48283ee12b6a459d7eb5f5484f94f1d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "source": {
+                    "host": "192.0.2.10"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "10",
+              "numbered": true,
+              "platform": "ios",
+              "type": "standard"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "GigabitEthernet1",
+                "urpf": {
+                  "ipv4": {
+                    "access-list": "10",
+                    "allow-default": true,
+                    "allow-self-ping": true,
+                    "l2-src": true,
+                    "mode": "strict"
+                  },
+                  "profile": "ios"
+                }
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-reverse-path-validation-ipv4-rx-default": {
+    "native_sha256": "d0ba8548904512b634dd73235175a41b640e8833ba95db8e9f264c33c3511abe",
+    "statements": 3,
+    "syntax_sha256": "6d3131091f4baab751f9663d4d1b24076829139a96d0588538e49244159ffe16",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "GigabitEthernet1",
+                "urpf": {
+                  "ipv4": {
+                    "allow-default": true,
+                    "mode": "strict"
+                  },
+                  "profile": "ios"
+                }
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-reverse-path-validation-ipv4-rx-self": {
+    "native_sha256": "c1f1a74ff041c27984465395ebe778d6643a0f212bc5ed6b510a7389abac708f",
+    "statements": 3,
+    "syntax_sha256": "71a7d71320d284cf1aa3eeebe411de4a2c5b1b584d8edc20dfedb5218772acb5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "GigabitEthernet1",
+                "urpf": {
+                  "ipv4": {
+                    "allow-self-ping": true,
+                    "mode": "strict"
+                  },
+                  "profile": "ios"
+                }
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-reverse-path-validation-ipv4-rx-source-mac": {
+    "native_sha256": "b50fb47b82049b6d7876af9f54eb375abe10d66445de2642ec3d48e7d7661104",
+    "statements": 3,
+    "syntax_sha256": "ae99ecdb6e8b6bae029a238c4d325ff34507d4b74f5351ea1a20b9b42e3bfff7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "GigabitEthernet1",
+                "urpf": {
+                  "ipv4": {
+                    "l2-src": true,
+                    "mode": "strict"
+                  },
+                  "profile": "ios"
+                }
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-reverse-path-validation-ipv6-any-default": {
+    "native_sha256": "bc3788be0206bd06ef728417e7ff010fbbfe32033a5657caba34b2b588690749",
+    "statements": 3,
+    "syntax_sha256": "8e157c27b432d0b031828a4f72afaad91d85b82ba3ed34e4d81a69afa193c8f9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "GigabitEthernet1",
+                "urpf": {
+                  "ipv6": {
+                    "allow-default": true,
+                    "mode": "loose"
+                  },
+                  "profile": "ios"
+                }
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-reverse-path-validation-ipv6-any-exception": {
+    "native_sha256": "469082c7fab20e59b7d4e304eee4bd99f0512d986a2c35e642c2070c8e9d87e6",
+    "statements": 5,
+    "syntax_sha256": "5acdee75204a1c71a82424514ab8625f6f99d036f7dc23063f2465a8c991a10e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "ipv6",
+                  "source": {
+                    "prefix": "2001:db8:3::/64"
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "PARTNER",
+              "platform": "ios",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "GigabitEthernet1",
+                "urpf": {
+                  "ipv6": {
+                    "access-list": "PARTNER",
+                    "mode": "loose"
+                  },
+                  "profile": "ios"
+                }
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-reverse-path-validation-ipv6-rx-default": {
+    "native_sha256": "3b0905e0255e3c23f1db15a5c14df6afa51e9340814b7a7a7bea6313a33b0a12",
+    "statements": 3,
+    "syntax_sha256": "df1470ca2bd8f9289cc1b8fba3e56c5837258761c119540dc1df2e3e0aea371a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "GigabitEthernet1",
+                "urpf": {
+                  "ipv6": {
+                    "allow-default": true,
+                    "mode": "strict"
+                  },
+                  "profile": "ios"
+                }
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-reverse-path-validation-ipv6-rx-exception": {
+    "native_sha256": "7be408a99c4e3c03dd60e9018ca154294e67b08541f5215f7918c91760c321c3",
+    "statements": 5,
+    "syntax_sha256": "0bf540b9633026c6e1799cc7541d01b988b28197d8af72355475ea4b6530edf3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "ipv6",
+                  "source": {
+                    "prefix": "2001:db8:3::/64"
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "PARTNER",
+              "platform": "ios",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "GigabitEthernet1",
+                "urpf": {
+                  "ipv6": {
+                    "access-list": "PARTNER",
+                    "mode": "strict"
+                  },
+                  "profile": "ios"
+                }
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-reverse-path-validation-ipv6-self-review": {
+    "native_sha256": "fee9d766002f9fe7d05294fc78c537cb5aa515c06c0b372e5644693abb0f0e4f",
+    "statements": 3,
+    "syntax_sha256": "55d31c6872327d732ab44652e6186073c0852065e0efbe19a1959885b19c45b9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "GigabitEthernet1",
+                "urpf": {
+                  "ipv6": {
+                    "allow-self-ping": true,
+                    "mode": "loose"
+                  },
+                  "profile": "ios"
+                }
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-rip-conditional-default": {
     "native_sha256": "4917ef83be988bc01354e36d49a265b6dfc37967360a4d807e68dbf4b26f29ee",
     "statements": 5,

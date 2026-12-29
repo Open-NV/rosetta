@@ -28,6 +28,15 @@ def test_all_archived_pairs_match_or_have_explicit_exceptions():
     for row in rows:
         if row.comparison in {"identical", "equivalent-model"}:
             assert row.candidate_round_trip and row.observed_round_trip, row.record
+    transit = [r for r in rows if "/vyos/urpf/" in r.record]
+    assert len(transit) == 4 and all(r.comparison == "equivalent-model" for r in transit)
+    assert transit[0].observed_sha256 == transit[-1].observed_sha256
+    assert len({r.input_sha256 for r in transit}) == 3
+    overrides = [r for r in rows if "/vyos/rpfpolicy/" in r.record]
+    assert len(overrides) == 4 and all(r.comparison == "equivalent-model" for r in overrides)
+    assert (
+        len({r.input_sha256 for r in overrides}) == len({r.observed_sha256 for r in overrides}) == 4
+    )
     # A lower bound catches lost directories or accidental changes to the discovery rules.
     totals = summary(rows)
     for name, n in {"sonic": 367, "vyos": 52, "iosxe": 3, "eos": 2}.items():

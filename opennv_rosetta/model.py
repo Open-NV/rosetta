@@ -274,6 +274,7 @@ def validate(candidate):
         sonic_frr,
         sonic_mirror,
         sonic_pfcwd,
+        sonic_proxy_arp,
         sonic_qos,
         sonic_routes,
         sonic_services,
@@ -546,6 +547,13 @@ def validate(candidate):
         urpf.validate(row["name"], cfg)
         if "sonic-ra" in cfg:
             sonic.validate_ra(row["name"], cfg["sonic-ra"])
+        arp_config = {}
+        if "sonic-proxy-arp" in cfg:
+            arp_config["proxy_arp"] = cfg["sonic-proxy-arp"]
+        if "sonic-grat-arp" in cfg:
+            arp_config["grat_arp"] = cfg["sonic-grat-arp"]
+        if arp_config:
+            sonic_proxy_arp.validate(row["name"], arp_config)
         port_security.validate(row["name"], cfg)
         storm_control.validate(row["name"], cfg)
         if cfg.get("ios-ospf-lfa") == {}:

@@ -1804,34 +1804,47 @@ class Projection:
                 not sep
                 and table == "VLAN_INTERFACE"
                 and fields
-                and set(fields) & {"nd_ra_interval", "nd_other_config_flag"}
-                and set(fields) <= {"nd_ra_interval", "nd_other_config_flag", "vrf_name"}
+                and set(fields)
+                & {"nd_ra_interval", "nd_other_config_flag", "proxy_arp", "grat_arp"}
+                and set(fields)
+                <= {"nd_ra_interval", "nd_other_config_flag", "proxy_arp", "grat_arp", "vrf_name"}
             ):
                 cfg = self.interface(name)
                 if "vrf_name" in fields:
                     assign(cfg, "vrf", sonic.vrf_name(fields["vrf_name"]))
-                ra = cfg.setdefault("sonic-ra", {"profile": "sonic"})
-                if "nd_ra_interval" in fields:
-                    raw = fields["nd_ra_interval"]
-                    if not isinstance(raw, str) or not re.fullmatch(r"0|[1-9][0-9]{0,3}", raw):
-                        raise ConfigError("Invalid SONiC RA interval")
-                    value = int(raw)
-                    if not 1 <= value <= 1800:
-                        raise ConfigError("Invalid SONiC RA interval")
-                    assign(ra, "interval-s", value)
-                if "nd_other_config_flag" in fields:
-                    value = fields["nd_other_config_flag"]
-                    if value not in {"true", "false"}:
-                        raise ConfigError("Invalid SONiC RA O flag")
-                    assign(ra, "other-configuration", value == "true")
-            elif not sep and table == "INTERFACE" and "mpls" in fields:
-                if set(fields) - {"mpls", "vrf_name"} or fields["mpls"] not in (
-                    "enable",
-                    "disable",
+                if {"nd_ra_interval", "nd_other_config_flag"} & fields.keys():
+                    ra = cfg.setdefault("sonic-ra", {"profile": "sonic"})
+                    if "nd_ra_interval" in fields:
+                        raw = fields["nd_ra_interval"]
+                        if not isinstance(raw, str) or not re.fullmatch(r"0|[1-9][0-9]{0,3}", raw):
+                            raise ConfigError("Invalid SONiC RA interval")
+                        value = int(raw)
+                        if not 1 <= value <= 1800:
+                            raise ConfigError("Invalid SONiC RA interval")
+                        assign(ra, "interval-s", value)
+                    if "nd_other_config_flag" in fields:
+                        value = fields["nd_other_config_flag"]
+                        if value not in {"true", "false"}:
+                            raise ConfigError("Invalid SONiC RA O flag")
+                        assign(ra, "other-configuration", value == "true")
+                if "proxy_arp" in fields:
+                    assign(cfg, "sonic-proxy-arp", fields["proxy_arp"])
+                if "grat_arp" in fields:
+                    assign(cfg, "sonic-grat-arp", fields["grat_arp"])
+            elif not sep and table == "INTERFACE" and set(fields) & {"mpls", "proxy_arp"}:
+                if (
+                    set(fields) - {"mpls", "vrf_name", "proxy_arp"}
+                    or ("mpls" in fields and fields["mpls"] not in {"enable", "disable"})
+                    or (
+                        "proxy_arp" in fields and fields["proxy_arp"] not in {"enabled", "disabled"}
+                    )
                 ):
                     return False
                 cfg = self.interface(name)
-                assign(cfg, "sonic-mpls-enabled", fields["mpls"] == "enable")
+                if "mpls" in fields:
+                    assign(cfg, "sonic-mpls-enabled", fields["mpls"] == "enable")
+                if "proxy_arp" in fields:
+                    assign(cfg, "sonic-proxy-arp", fields["proxy_arp"])
                 if "vrf_name" in fields:
                     assign(cfg, "vrf", sonic.vrf_name(fields["vrf_name"]))
             elif not sep and set(fields) == {"vrf_name"}:
@@ -1897,12 +1910,17 @@ class Projection:
         return True
 
 
-def parse(platform, text):
+def parse(platform, text, *, mirror_platform: str | None = None):
+    """Project native input. A local SPAN module must be supplied explicitly."""
     snapshot = inspect(platform, text)
     from .profiles import projections
 
     project = Projection(platform)
     extensions = projections(platform)
+    if mirror_platform is not None:
+        from .mirroring import Projection as MirrorProjection
+
+        extensions["mirroring"] = MirrorProjection(platform, platform=mirror_platform)
     project.aaa = aaa_servers.parse(
         platform, aaa_servers.selected_native(platform, text, snapshot.statements)
     )

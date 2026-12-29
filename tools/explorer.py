@@ -102,6 +102,10 @@ def payload():
                 if p == "sonic"
                 else [],
                 "frr_files": qualification["frr_file_examples"].split(),
+                "supplements": [
+                    {"path": path, "text": (BASE / path).read_text(encoding="utf-8")}
+                    for path in qualification["supplemental_files"].split()
+                ],
             }
         )
     if set(distribution) - set(variants):

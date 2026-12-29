@@ -1,6 +1,6 @@
 # SONiC distribution CLI examples
 
-The offline inventory separates vendor CLI examples from upstream CONFIG_DB. For VLAN IGMP snooping, see the [Supermicro profile](sonic-supermicro.md). The Dell examples below cover DHCP snooping and PTP.
+The offline inventory separates vendor CLI examples from upstream CONFIG_DB. For VLAN IGMP snooping, see the [Supermicro profile](sonic-supermicro.md). The Dell examples below cover DHCP snooping and PTP. The [AsterNOS profile](sonic-asternos-urpf.md) handles version-specific source validation. Two competing [VLAN stacking proposals](../fixtures/proposals/sonic/vlan-stacking/README.md) are retained as negative tests for community SONiC.
 
 ## Dell Enterprise SONiC
 

@@ -1,0 +1,45 @@
+{
+  "id": "vyos-static-ethernet-protection-boundaries",
+  "profile": "vyos",
+  "schema_revision": "879ddc3b32f6bc39e50c897b29afe77f919a80dd",
+  "native": "set interfaces bridge br10 aging 300\nset interfaces bridge br10 member interface eth0\nset interfaces bridge br10 member interface eth0 isolated\nset interfaces bridge br10 member interface eth1\nset interfaces bridge br10 member interface eth1 disable-learning\nset firewall bridge forward filter default-action drop\nset firewall bridge forward filter rule 10 action accept\nset firewall bridge forward filter rule 10 source mac-address 02:00:00:00:10:10\nset firewall bridge forward filter rule 10 inbound-interface name eth0\nset firewall bridge forward filter rule 20 action accept\nset firewall bridge forward filter rule 20 protocol udp\nset firewall bridge forward filter rule 20 source port 68\nset firewall bridge forward filter rule 20 destination port 67\nset firewall bridge forward filter rule 20 inbound-interface name eth0\nset firewall bridge forward filter rule 30 action accept\nset firewall bridge forward filter rule 30 protocol udp\nset firewall bridge forward filter rule 30 source port 67\nset firewall bridge forward filter rule 30 destination port 68\nset firewall bridge forward filter rule 30 inbound-interface name eth1\nset firewall bridge forward filter rule 40 action drop\nset firewall bridge forward filter rule 40 destination mac-address 02:00:00:00:10:20\nset vpp settings resource-allocation mac-limit 65536\n",
+  "evidence": [
+    {
+      "control": "bridge-member-isolated",
+      "scope": "one Linux bridge member port",
+      "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+      "limit": "Port isolation blocks direct layer-2 communication between isolated member ports. It does not authenticate a host or cap learned MAC addresses."
+    },
+    {
+      "control": "bridge-member-disable-learning",
+      "scope": "one Linux bridge member port",
+      "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+      "limit": "The bridge does not learn source MACs on this port, so unknown destinations are flooded. It is not a source-MAC deny rule or a secure-MAC limit."
+    },
+    {
+      "control": "bridge-firewall-static-mac-interface-dhcp-filter",
+      "scope": "bridge firewall hook and numbered rule",
+      "source": "https://docs.vyos.io/en/rolling/configuration/firewall/bridge.html",
+      "limit": "The projection types exact named ingress/egress interfaces where valid for the hook, plus TCP/UDP/TCP_UDP protocol and numeric source/destination ports. It preserves criteria order. Ports require an explicit transport protocol. Interface and DHCP filters remain static rules; they do not create DHCP bindings or DAI validation."
+    },
+    {
+      "control": "vpp-mac-limit",
+      "scope": "global VPP L2 FIB capacity",
+      "source": "https://docs.vyos.io/en/rolling/vpp/configuration/dataplane/l2learn.html",
+      "limit": "This caps the VPP L2 domain's learned-address table capacity. It is not per-port port security, a source-MAC whitelist, or storm control."
+    }
+  ],
+  "unsupported_native_features": [
+    "ethernet storm-control thresholds",
+    "ethernet port-security secure-MAC maximum and violation actions",
+    "dynamic DHCP snooping binding database",
+    "dynamic ARP inspection against DHCP bindings",
+    "per-bridge-member learned-MAC maximum"
+  ],
+  "documented_but_not_typed_by_this_projection": [
+    "bridge firewall named custom rule sets and jump actions",
+    "bridge firewall interface groups and port groups",
+    "named service ports and port ranges",
+    "non-transport protocol selectors and other packet criteria"
+  ]
+}

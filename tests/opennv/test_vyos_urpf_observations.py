@@ -41,12 +41,15 @@ def verify_trial(folder, window):
         )
         rows.extend([f"readback {i} {mask}", f"udp {i} 4 {received}", f"udp {i} 6 {received}"])
     rows.extend(["complete", "exit 0", ""])
-    decoded,restored=report.decode("\n".join(rows),0)
+    decoded, restored = report.decode("\n".join(rows), 0)
     # This replay uses the shared guest library after a later addition.
     # Independently pin the historic guest bundle and compare all observations.
-    assert trial.pop("probe_sha256")=="6bedb1c678c71d34b035f653f3d675519cc7f87230cea9ae43b8a077b9cdd98d"
-    assert decoded.pop("probe_sha256")==sha256(bundle.archive()).hexdigest()
-    assert (decoded,restored) == (trial,files)
+    assert (
+        trial.pop("probe_sha256")
+        == "6bedb1c678c71d34b035f653f3d675519cc7f87230cea9ae43b8a077b9cdd98d"
+    )
+    assert decoded.pop("probe_sha256") == sha256(bundle.archive()).hexdigest()
+    assert (decoded, restored) == (trial, files)
     assert trial["status"] == "matched"
     tests = [t for state in trial["states"] for flow in state["flows"] for t in flow["tests"]]
     assert sum(t["sent"] for t in tests) == 96

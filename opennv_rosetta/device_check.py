@@ -103,7 +103,7 @@ def _tracking_review(profile, device, issues):
             issues.add("tracked-route-and-interface-vrf-review-required")
 
 
-def _check(profile, text, implicit_vrfs):
+def _check(profile, text, implicit_vrfs, mirror_platform=None):
     count = 0
     issues = set()
     try:
@@ -126,12 +126,12 @@ def _check(profile, text, implicit_vrfs):
                     issues.add("eos-log-buffer-severity-first-rejected-on-ceos-4-35-8m")
                 if fields[:3] == ["logging", "level", "all"]:
                     issues.add("eos-log-facility-readback-review-required")
-        candidate = parse(profile, text)
+        candidate = parse(profile, text, mirror_platform=mirror_platform)
         if not count or not candidate[ROOT]:
             return InputCheck(count, False, ("empty-configuration",), ()), None
         rendered = translate(profile, candidate)
         intent = normalized(candidate)
-        if normalized(parse(profile, rendered)) != intent:
+        if normalized(parse(profile, rendered, mirror_platform=mirror_platform)) != intent:
             return InputCheck(count, False, ("projection-mismatch",), ()), None
         if profile == "sonic":
             # A CONFIG_DB object has no member ordering contract. Compare the
@@ -581,6 +581,8 @@ def _check(profile, text, implicit_vrfs):
         issues.add("sonic-fdb-sync-transport-review-required")
     if any("sonic-ra" in cfg for cfg in port_configs):
         issues.add("sonic-vlan-router-advertisement-review-required")
+    if any({"sonic-proxy-arp", "sonic-grat-arp"} & cfg.keys() for cfg in port_configs):
+        issues.add("sonic-arp-control-behavior-review-required")
     if "sonic-bgp" in device:
         from . import sonic_bgp
 
@@ -829,6 +831,8 @@ def _check(profile, text, implicit_vrfs):
             ):
                 issues.add("iosxr-mirror-tx-release-and-line-card-review-required")
     if mirrors := device.get("mirroring"):
+        if "platform" in mirrors:
+            issues.add("iosxe-smx-intra-module-and-tag-handling-review-required")
         issues.add("mirror-session-capability-and-data-exposure-review-required")
         if any(
             row["destination"]["kind"] in {"erspan", "gre"}
@@ -1450,7 +1454,12 @@ def _check(profile, text, implicit_vrfs):
 
 
 def check_device(
-    platform: str, text: str, *, readback: str | None = None, implicit_vrfs: tuple[str, ...] = ()
+    platform: str,
+    text: str,
+    *,
+    readback: str | None = None,
+    implicit_vrfs: tuple[str, ...] = (),
+    mirror_platform: str | None = None,
 ) -> DeviceCheck:
     """Check the supplied native configuration and optionally compare complete native readback.
 
@@ -1463,12 +1472,12 @@ def check_device(
         not isinstance(v, str) or not v for v in implicit_vrfs
     ):
         raise ConfigError("Invalid implicit VRF names")
-    desired, left = _check(platform, text, implicit_vrfs)
+    desired, left = _check(platform, text, implicit_vrfs, mirror_platform)
     observed = None
     comparison = "not-requested"
     passed = desired.passed
     if readback is not None:
-        observed, right = _check(platform, readback, implicit_vrfs)
+        observed, right = _check(platform, readback, implicit_vrfs, mirror_platform)
         if left is None or right is None:
             comparison = "unavailable"
         elif left != right:

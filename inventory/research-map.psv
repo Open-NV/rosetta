@@ -3268,3 +3268,70 @@ sonic-bgp-large-community-ipv4-standard|BGP large communities
 sonic-bgp-large-community-ipv6-large|BGP large communities
 sonic-bgp-large-community-ipv6-all|BGP large communities
 sonic-bgp-large-community-ipv6-standard|BGP large communities
+ios-reverse-path-validation-ipv4-rx-10|Reverse path validation
+ios-reverse-path-validation-ipv4-any-10|Reverse path validation
+ios-reverse-path-validation-ipv4-rx-1300|Reverse path validation
+ios-reverse-path-validation-ipv4-any-1300|Reverse path validation
+ios-reverse-path-validation-ipv4-rx-101|Reverse path validation
+ios-reverse-path-validation-ipv4-any-101|Reverse path validation
+ios-reverse-path-validation-ipv4-rx-2010|Reverse path validation
+ios-reverse-path-validation-ipv4-any-2010|Reverse path validation
+ios-reverse-path-validation-ipv4-rx-source-mac|Reverse path validation
+ios-reverse-path-validation-ipv4-rx-default|Reverse path validation
+ios-reverse-path-validation-ipv4-rx-self|Reverse path validation
+ios-reverse-path-validation-ipv4-rx-combined|Reverse path validation
+ios-reverse-path-validation-ipv6-rx-exception|Reverse path validation
+ios-reverse-path-validation-ipv6-rx-default|Reverse path validation
+ios-reverse-path-validation-ipv6-any-exception|Reverse path validation
+ios-reverse-path-validation-ipv6-any-default|Reverse path validation
+ios-reverse-path-validation-ipv6-self-review|Reverse path validation
+iosxe-reverse-path-validation-ipv6-rx-exception|Reverse path validation
+iosxe-reverse-path-validation-ipv6-rx-default|Reverse path validation
+iosxe-reverse-path-validation-ipv6-any-exception|Reverse path validation
+iosxe-reverse-path-validation-ipv6-any-default|Reverse path validation
+iosxe-reverse-path-validation-isolated-dual-stack|Reverse path validation
+vyos-reverse-path-validation-transit-strict|Reverse path validation
+vyos-reverse-path-validation-global-strict-ethernet-strict|Reverse path validation
+vyos-reverse-path-validation-global-strict-ethernet-loose|Reverse path validation
+vyos-reverse-path-validation-global-strict-ethernet-disable|Reverse path validation
+vyos-reverse-path-validation-transit-loose|Reverse path validation
+vyos-reverse-path-validation-global-loose-ethernet-strict|Reverse path validation
+vyos-reverse-path-validation-global-loose-ethernet-loose|Reverse path validation
+vyos-reverse-path-validation-global-loose-ethernet-disable|Reverse path validation
+vyos-reverse-path-validation-transit-disable|Reverse path validation
+vyos-reverse-path-validation-global-disable-ethernet-strict|Reverse path validation
+vyos-reverse-path-validation-global-disable-ethernet-loose|Reverse path validation
+vyos-reverse-path-validation-global-disable-ethernet-disable|Reverse path validation
+vyos-bridge-aging-linked|Bridging and FDB
+vyos-bridge-aging-empty|Bridging and FDB
+vyos-bridge-aging-11|Bridging and FDB
+vyos-bridge-aging-600|Bridging and FDB
+vyos-bridge-aging-1000000|Bridging and FDB
+vyos-vpp-mac-limit-1|VyOS VPP
+vyos-vpp-mac-limit-65536|VyOS VPP
+vyos-vpp-mac-limit-4194304|VyOS VPP
+vyos-vpp-mac-limit-4294967295|VyOS VPP
+vyos-urpf-combined-global|Reverse path validation
+vyos-urpf-combined-override|Reverse path validation
+vyos-urpf-combined-swapped|Reverse path validation
+vyos-urpf-combined-off|Reverse path validation
+vyos-bridge-firewall-dhcp-directions|Firewall
+vyos-bridge-firewall-udp-inbound|Firewall
+vyos-bridge-firewall-udp-outbound|Firewall
+vyos-bridge-firewall-tcp-inbound|Firewall
+vyos-bridge-firewall-tcp-outbound|Firewall
+vyos-bridge-firewall-tcp-udp-inbound|Firewall
+vyos-bridge-firewall-tcp-udp-outbound|Firewall
+sonic-arp-physical-enabled|Neighbor discovery
+sonic-arp-svi-proxy-enabled|Neighbor discovery
+sonic-arp-svi-grat-enabled|Neighbor discovery
+sonic-arp-physical-disabled|Neighbor discovery
+sonic-arp-svi-proxy-disabled|Neighbor discovery
+sonic-arp-svi-grat-disabled|Neighbor discovery
+sonic-arp-svi-enabled-enabled|Neighbor discovery
+sonic-arp-svi-enabled-disabled|Neighbor discovery
+sonic-arp-svi-disabled-enabled|Neighbor discovery
+sonic-arp-svi-disabled-disabled|Neighbor discovery
+sonic-arp-scoped-enabled|Neighbor discovery
+sonic-arp-scoped-disabled|Neighbor discovery
+vyos-bridge-firewall-ethernet-pair|Firewall

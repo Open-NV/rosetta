@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [226](../fixtures/typed/ios.json) | [365](../fixtures/research/ios.json) | 352 | 0 | 148 |
-| iosxe | [261](../fixtures/typed/iosxe.json) | [452](../fixtures/research/iosxe.json) | 427 | 0 | 162 |
+| ios | [243](../fixtures/typed/ios.json) | [382](../fixtures/research/ios.json) | 369 | 0 | 148 |
+| iosxe | [270](../fixtures/typed/iosxe.json) | [457](../fixtures/research/iosxe.json) | 432 | 0 | 162 |
 | iosxe_sdwan | [271](../fixtures/typed/iosxe_sdwan.json) | [227](../fixtures/research/iosxe_sdwan.json) | 216 | 0 | 95 |
-| nxos | [230](../fixtures/typed/nxos.json) | [389](../fixtures/research/nxos.json) | 360 | 0 | 146 |
-| iosxr | [179](../fixtures/typed/iosxr.json) | [486](../fixtures/research/iosxr.json) | 409 | 52 | 140 |
-| eos | [206](../fixtures/typed/eos.json) | [401](../fixtures/research/eos.json) | 380 | 0 | 156 |
-| sonic | [123](../fixtures/typed/sonic.json) | [489](../fixtures/research/sonic.json) | 486 | 0 | 180 |
-| vyos | [183](../fixtures/typed/vyos.json) | [460](../fixtures/research/vyos.json) | 449 | 0 | 168 |
+| nxos | [236](../fixtures/typed/nxos.json) | [389](../fixtures/research/nxos.json) | 360 | 0 | 146 |
+| iosxr | [185](../fixtures/typed/iosxr.json) | [486](../fixtures/research/iosxr.json) | 409 | 52 | 140 |
+| eos | [212](../fixtures/typed/eos.json) | [401](../fixtures/research/eos.json) | 380 | 0 | 156 |
+| sonic | [135](../fixtures/typed/sonic.json) | [501](../fixtures/research/sonic.json) | 498 | 0 | 180 |
+| vyos | [249](../fixtures/typed/vyos.json) | [493](../fixtures/research/vyos.json) | 482 | 0 | 172 |
 
 ## ios
 
@@ -384,6 +384,23 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-bgp-restart-without-threshold | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html) |
 | ios-bgp-explicit-default-threshold | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html) |
 | ios-bgp-ceiling-warning-boundary | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html) |
+| ios-reverse-path-validation-ipv4-rx-10 | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-i1.html) |
+| ios-reverse-path-validation-ipv4-any-10 | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-i1.html) |
+| ios-reverse-path-validation-ipv4-rx-1300 | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-i1.html) |
+| ios-reverse-path-validation-ipv4-any-1300 | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-i1.html) |
+| ios-reverse-path-validation-ipv4-rx-101 | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-i1.html) |
+| ios-reverse-path-validation-ipv4-any-101 | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-i1.html) |
+| ios-reverse-path-validation-ipv4-rx-2010 | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-i1.html) |
+| ios-reverse-path-validation-ipv4-any-2010 | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-i1.html) |
+| ios-reverse-path-validation-ipv4-rx-source-mac | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-i1.html) |
+| ios-reverse-path-validation-ipv4-rx-default | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-i1.html) |
+| ios-reverse-path-validation-ipv4-rx-self | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-i1.html) |
+| ios-reverse-path-validation-ipv4-rx-combined | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-i1.html) |
+| ios-reverse-path-validation-ipv6-rx-exception | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_09.html) |
+| ios-reverse-path-validation-ipv6-rx-default | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_09.html) |
+| ios-reverse-path-validation-ipv6-any-exception | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_09.html) |
+| ios-reverse-path-validation-ipv6-any-default | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_09.html) |
+| ios-reverse-path-validation-ipv6-self-review | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_09.html) |
 
 ## iosxe
 
@@ -841,6 +858,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-largecomm-autonomous-policy | bgp-large-communities | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-large-comm.html) |
 | iosxe-largecomm-same-number | bgp-large-communities | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-large-comm.html) |
 | iosxe-largecomm-outbound-guard | bgp-large-communities | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-large-comm.html) |
+| iosxe-reverse-path-validation-ipv6-rx-exception | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_urpf-acl-sup.html) |
+| iosxe-reverse-path-validation-ipv6-rx-default | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_ip6-urpf-xe.html) |
+| iosxe-reverse-path-validation-ipv6-any-exception | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_urpf-acl-sup.html) |
+| iosxe-reverse-path-validation-ipv6-any-default | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_ip6-urpf-xe.html) |
+| iosxe-reverse-path-validation-isolated-dual-stack | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_urpf-acl-sup.html) |
 
 ## iosxe_sdwan
 
@@ -2858,6 +2880,18 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-bgp-large-community-ipv6-large | bgp-large-community-send | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
 | sonic-bgp-large-community-ipv6-all | bgp-large-community-send | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
 | sonic-bgp-large-community-ipv6-standard | bgp-large-community-send | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
+| sonic-arp-physical-enabled | neighbor-discovery | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-interface.yang#L127-L134) |
+| sonic-arp-svi-proxy-enabled | neighbor-discovery | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang#L145-L159) |
+| sonic-arp-svi-grat-enabled | neighbor-discovery | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang#L145-L159) |
+| sonic-arp-physical-disabled | neighbor-discovery | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-interface.yang#L127-L134) |
+| sonic-arp-svi-proxy-disabled | neighbor-discovery | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang#L145-L159) |
+| sonic-arp-svi-grat-disabled | neighbor-discovery | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang#L145-L159) |
+| sonic-arp-svi-enabled-enabled | neighbor-discovery | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang#L145-L159) |
+| sonic-arp-svi-enabled-disabled | neighbor-discovery | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang#L145-L159) |
+| sonic-arp-svi-disabled-enabled | neighbor-discovery | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang#L145-L159) |
+| sonic-arp-svi-disabled-disabled | neighbor-discovery | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang#L145-L159) |
+| sonic-arp-scoped-enabled | neighbor-discovery | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang#L145-L159) |
+| sonic-arp-scoped-disabled | neighbor-discovery | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang#L145-L159) |
 
 ## vyos
 
@@ -3323,3 +3357,36 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-largecomm-policy | bgp-large-communities | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/policy/route-map.html) |
 | vyos-largecomm-interleaved | bgp-large-communities | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/policy/large-community-list.html) |
 | vyos-largecomm-field-bounds | bgp-large-communities | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/validators/bgp-large-community) |
+| vyos-reverse-path-validation-transit-strict | reverse-path-validation | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-reverse-path-validation-global-strict-ethernet-strict | reverse-path-validation | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/global-options.html) |
+| vyos-reverse-path-validation-global-strict-ethernet-loose | reverse-path-validation | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/global-options.html) |
+| vyos-reverse-path-validation-global-strict-ethernet-disable | reverse-path-validation | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/global-options.html) |
+| vyos-reverse-path-validation-transit-loose | reverse-path-validation | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-reverse-path-validation-global-loose-ethernet-strict | reverse-path-validation | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/global-options.html) |
+| vyos-reverse-path-validation-global-loose-ethernet-loose | reverse-path-validation | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/global-options.html) |
+| vyos-reverse-path-validation-global-loose-ethernet-disable | reverse-path-validation | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/global-options.html) |
+| vyos-reverse-path-validation-transit-disable | reverse-path-validation | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-reverse-path-validation-global-disable-ethernet-strict | reverse-path-validation | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/global-options.html) |
+| vyos-reverse-path-validation-global-disable-ethernet-loose | reverse-path-validation | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/global-options.html) |
+| vyos-reverse-path-validation-global-disable-ethernet-disable | reverse-path-validation | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/global-options.html) |
+| vyos-bridge-aging-linked | bridge-aging | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in#L21-L38) |
+| vyos-bridge-aging-empty | bridge-aging | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in#L21-L38) |
+| vyos-bridge-aging-11 | bridge-aging | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in#L21-L38) |
+| vyos-bridge-aging-600 | bridge-aging | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in#L21-L38) |
+| vyos-bridge-aging-1000000 | bridge-aging | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in#L21-L38) |
+| vyos-vpp-mac-limit-1 | vpp-mac-limit | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/vpp.xml.in#L283-L295) |
+| vyos-vpp-mac-limit-65536 | vpp-mac-limit | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/vpp.xml.in#L283-L295) |
+| vyos-vpp-mac-limit-4194304 | vpp-mac-limit | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/vpp.xml.in#L283-L295) |
+| vyos-vpp-mac-limit-4294967295 | vpp-mac-limit | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/vpp.xml.in#L283-L295) |
+| vyos-urpf-combined-global | urpf-combined | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/global-options.html) |
+| vyos-urpf-combined-override | urpf-combined | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/global-options.html) |
+| vyos-urpf-combined-swapped | urpf-combined | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/global-options.html) |
+| vyos-urpf-combined-off | urpf-combined | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/global-options.html) |
+| vyos-bridge-firewall-dhcp-directions | bridge-firewall | Typed | [Source](https://docs.vyos.io/en/rolling/configexamples/fwall-and-bridge.html) |
+| vyos-bridge-firewall-udp-inbound | bridge-firewall | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/bridge.html) |
+| vyos-bridge-firewall-udp-outbound | bridge-firewall | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/bridge.html) |
+| vyos-bridge-firewall-tcp-inbound | bridge-firewall | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/bridge.html) |
+| vyos-bridge-firewall-tcp-outbound | bridge-firewall | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/bridge.html) |
+| vyos-bridge-firewall-tcp-udp-inbound | bridge-firewall | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/bridge.html) |
+| vyos-bridge-firewall-tcp-udp-outbound | bridge-firewall | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/bridge.html) |
+| vyos-bridge-firewall-ethernet-pair | bridge-firewall | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/bridge.html) |

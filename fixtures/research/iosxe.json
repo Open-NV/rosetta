@@ -3162,5 +3162,40 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-large-comm.html",
     "assumption": "The IOS XE guide includes large communities in standard send mode. Confirm the attribute at an isolated peer before exporting this policy.",
     "native": "ip large-community-list standard SITE permit 4200000001:10:10\nroute-map SITE-EXPORT permit 10\n match large-community SITE\n set large-community 4200000001:20:30 additive\nrouter bgp 64512\n bgp router-id 192.0.2.11\n neighbor 192.0.2.12 remote-as 64513\n address-family ipv4\n  neighbor 192.0.2.12 activate\n  neighbor 192.0.2.12 send-community standard\n  neighbor 192.0.2.12 route-map SITE-EXPORT out\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-reverse-path-validation-ipv6-rx-exception",
+    "feature": "reverse-path-validation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_urpf-acl-sup.html",
+    "assumption": "Global IPv6 routing and reverse lookup prerequisites must exist. Exercise a permitted exception and an unmatched, unrouted source. Check exact address-family binding.",
+    "native": "ipv6 access-list PARTNER\n permit ipv6 2001:db8:3::/64 any\ninterface GigabitEthernet1\n ipv6 address 2001:db8:1::1/64\n ipv6 verify unicast source reachable-via rx PARTNER\n"
+  },
+  {
+    "id": "iosxe-reverse-path-validation-ipv6-rx-default",
+    "feature": "reverse-path-validation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_ip6-urpf-xe.html",
+    "assumption": "Global IPv6 routing and reverse lookup prerequisites must exist. Test default-only and more-specific routes separately, with symmetric and asymmetric return interfaces.",
+    "native": "interface GigabitEthernet1\n ipv6 address 2001:db8:1::1/64\n ipv6 verify unicast source reachable-via rx allow-default\n"
+  },
+  {
+    "id": "iosxe-reverse-path-validation-ipv6-any-exception",
+    "feature": "reverse-path-validation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_urpf-acl-sup.html",
+    "assumption": "Global IPv6 routing and reverse lookup prerequisites must exist. Exercise a permitted exception and an unmatched, unrouted source. Check exact address-family binding.",
+    "native": "ipv6 access-list PARTNER\n permit ipv6 2001:db8:3::/64 any\ninterface GigabitEthernet1\n ipv6 address 2001:db8:1::1/64\n ipv6 verify unicast source reachable-via any PARTNER\n"
+  },
+  {
+    "id": "iosxe-reverse-path-validation-ipv6-any-default",
+    "feature": "reverse-path-validation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_ip6-urpf-xe.html",
+    "assumption": "Global IPv6 routing and reverse lookup prerequisites must exist. Test default-only and more-specific routes separately, with symmetric and asymmetric return interfaces.",
+    "native": "interface GigabitEthernet1\n ipv6 address 2001:db8:1::1/64\n ipv6 verify unicast source reachable-via any allow-default\n"
+  },
+  {
+    "id": "iosxe-reverse-path-validation-isolated-dual-stack",
+    "feature": "reverse-path-validation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_urpf-acl-sup.html",
+    "assumption": "Exact autonomous Catalyst lab candidate. ACL definition and application have separate readback checks. Requires two Ethernet interfaces. No managed configuration or packet disposition follows from parser acceptance.",
+    "native": "ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS\n permit ipv6 2001:DB8:2::/64 any\n exit\ninterface GigabitEthernet1\n description LAB-URPF-STRICT-DUAL-STACK\n ip address 192.0.2.1 255.255.255.0\n ipv6 address 2001:DB8:1::1/64\n ip verify unicast source reachable-via rx\n ipv6 verify unicast source reachable-via rx\n exit\ninterface GigabitEthernet2\n description LAB-URPF-LOOSE-DUAL-STACK\n ip address 198.51.100.1 255.255.255.0\n ipv6 address 2001:DB8:2::1/64\n ip verify unicast source reachable-via any\n ipv6 verify unicast source reachable-via any ROSETTA-URPF-V6-EXCEPTIONS\n exit\n"
   }
 ]

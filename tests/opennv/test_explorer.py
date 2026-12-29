@@ -150,3 +150,37 @@ def test_distribution_vendor_native_text_is_inert_and_script_safe():
     html = render(hostile)
     assert "<script>bad()</script>" not in html
     assert "innerHTML" not in html
+
+
+def test_proposals_and_procedures_remain_discoverable_without_primary_or_live_credit():
+    from tools.lab_plan import build
+    from tools.qualification import SUPPLEMENT_FILES
+
+    checkout = Path(__file__).resolve().parents[2]
+    data = payload()
+    linked = {(row["p"], row["feature"]): row for row in data["rows"] if row["supplements"]}
+    assert set(linked) == set(SUPPLEMENT_FILES)
+    plan = build({f for _, f in linked})
+    plans = {(row["platform"], row["feature"]): row for row in plan["rows"]}
+    for key, row in linked.items():
+        files = plans[key]["supplemental"]["supplemental_files"]
+        assert tuple(files) == SUPPLEMENT_FILES[key]
+        assert row["supplements"] == [
+            {"path": path, "text": (checkout / path).read_text(encoding="utf-8")} for path in files
+        ]
+        for path in files:
+            assert (checkout / path).resolve().is_relative_to(checkout / "fixtures")
+    for key in [("sonic", "QinQ and EVC"), ("vyos", "DHCP snooping"), ("vyos", "Port security")]:
+        assert linked[key]["primary_case"] == "missing"
+        assert not linked[key]["examples"]
+    assert all(
+        "status" in c and c["status"] == "proposed-only"
+        for c in json.loads(linked[("sonic", "QinQ and EVC")]["supplements"][0]["text"])
+    )
+    html = render(data)
+    assert "Supplementary offline examples" in html
+    assert "r.supplements.flatMap(c=>[c.path,c.text])" in html
+    assert (
+        "iosxe-smx-interface-rx-replicate"
+        in linked[("iosxe", "SPAN and ERSPAN")]["supplements"][0]["text"]
+    )

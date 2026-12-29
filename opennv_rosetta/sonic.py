@@ -170,6 +170,15 @@ def write_interface(result, row):
         raise ConfigError("Unsupported SONiC VLAN subinterface attribute")
     if "sonic-ra" in cfg:
         validate_ra(name, cfg["sonic-ra"])
+    from . import sonic_proxy_arp
+
+    arp_config = {}
+    if "sonic-proxy-arp" in cfg:
+        arp_config["proxy_arp"] = cfg["sonic-proxy-arp"]
+    if "sonic-grat-arp" in cfg:
+        arp_config["grat_arp"] = cfg["sonic-grat-arp"]
+    if arp_config:
+        sonic_proxy_arp.validate(name, arp_config)
     is_lag = table == "PORTCHANNEL_INTERFACE"
     fields = {}
     aliases = LAG_FIELDS if is_lag else PORT_FIELDS
@@ -209,7 +218,13 @@ def write_interface(result, row):
         result.setdefault("PORTCHANNEL" if is_lag else "PORT", {})[name] = fields
     if "aggregate-id" in cfg:
         result.setdefault("PORTCHANNEL_MEMBER", {})[cfg["aggregate-id"] + "|" + name] = {}
-    if {"address", "vrf", "sonic-mpls-enabled"} & cfg.keys() or table not in {
+    if {
+        "address",
+        "vrf",
+        "sonic-mpls-enabled",
+        "sonic-proxy-arp",
+        "sonic-grat-arp",
+    } & cfg.keys() or table not in {
         "INTERFACE",
         "PORTCHANNEL_INTERFACE",
     }:
@@ -221,6 +236,10 @@ def write_interface(result, row):
         )
         if "sonic-mpls-enabled" in cfg:
             entries[name]["mpls"] = "enable" if cfg["sonic-mpls-enabled"] else "disable"
+        if "sonic-proxy-arp" in cfg:
+            entries[name]["proxy_arp"] = cfg["sonic-proxy-arp"]
+        if "sonic-grat-arp" in cfg:
+            entries[name]["grat_arp"] = cfg["sonic-grat-arp"]
         if ra := cfg.get("sonic-ra"):
             if "interval-s" in ra:
                 entries[name]["nd_ra_interval"] = str(ra["interval-s"])

@@ -97,6 +97,50 @@ def test_multiple_base_hooks_and_source_destination_masks() -> None:
     assert render("vyos", data) == source + "\n"
 
 
+def test_exact_interfaces_and_udp_dhcp_ports_round_trip_with_criterion_order() -> None:
+    source = "\n".join(
+        [
+            "set firewall bridge forward filter default-action drop",
+            "set firewall bridge forward filter rule 10 action accept",
+            "set firewall bridge forward filter rule 10 protocol udp",
+            "set firewall bridge forward filter rule 10 source port 68",
+            "set firewall bridge forward filter rule 10 destination port 67",
+            "set firewall bridge forward filter rule 10 inbound-interface name eth0",
+            "set firewall bridge forward filter rule 20 action accept",
+            "set firewall bridge forward filter rule 20 protocol udp",
+            "set firewall bridge forward filter rule 20 source port 67",
+            "set firewall bridge forward filter rule 20 destination port 68",
+            "set firewall bridge forward filter rule 20 inbound-interface name eth1",
+            "set firewall bridge output filter default-action accept",
+            "set firewall bridge output filter rule 30 action drop",
+            "set firewall bridge output filter rule 30 destination mac-address 02:00:00:00:56:78",
+            "set firewall bridge output filter rule 30 outbound-interface name eth2",
+        ]
+    )
+    data = _project(source).data()
+    assert data is not None
+    rules = data["filter-set"][0]["bridge-rule"]
+    assert rules[0] == {
+        "number": 10,
+        "action": "accept",
+        "protocol": "udp",
+        "source-port": 68,
+        "destination-port": 67,
+        "inbound-interface": "eth0",
+        "command-order": [
+            "action",
+            "protocol",
+            "source-port",
+            "destination-port",
+            "inbound-interface",
+        ],
+    }
+    assert rules[1]["inbound-interface"] == "eth1"
+    assert data["filter-set"][1]["bridge-rule"][0]["outbound-interface"] == "eth2"
+    assert render("vyos", data) == source + "\n"
+    assert parse("vyos", translate("vyos", parse("vyos", source))) == parse("vyos", source)
+
+
 @pytest.mark.parametrize(
     "line",
     [
@@ -104,6 +148,13 @@ def test_multiple_base_hooks_and_source_destination_masks() -> None:
         "set firewall bridge forward filter rule 10 protocol arp",
         "set firewall bridge forward filter rule 10 action reject",
         "set firewall bridge forward filter rule 10 action continue",
+        "set firewall bridge forward filter rule 10 inbound-interface group TRUSTED",
+        "set firewall bridge forward filter rule 10 outbound-interface group LAN",
+        "set firewall bridge forward filter rule 10 source port 67",
+        "set firewall bridge input filter rule 10 outbound-interface name eth1",
+        "set firewall bridge output filter rule 10 inbound-interface name eth1",
+        "set firewall bridge forward filter rule 10 inbound-interface name !eth1",
+        "set firewall bridge forward filter rule 10 protocol icmp",
         "set firewall bridge forward filter rule 10 source mac-address 02:00:00:00:12:34 extra",
         "set firewall bridge forward filter rule 0 action drop",
         "set firewall bridge forward filter rule 00010 action drop",
@@ -119,7 +170,7 @@ def test_unsupported_or_malformed_paths_reject(line: str) -> None:
             "set firewall bridge forward filter rule 10 action accept\n"
             "set firewall bridge forward filter rule 10 source mac-address 02:00:00:00:12:34\n"
             + line
-        )
+        ).data()
 
 
 @pytest.mark.parametrize(
@@ -203,3 +254,143 @@ def test_non_bridge_firewall_commands_are_not_consumed() -> None:
 def test_non_vyos_profile_rejects() -> None:
     with pytest.raises(ConfigError):
         Projection("ios")
+
+
+@pytest.mark.parametrize("protocol", ["udp", "tcp", "tcp_udp"])
+def test_ports_require_a_supported_explicit_transport_protocol(protocol: str) -> None:
+    source = (
+        "set firewall bridge forward filter default-action drop\n"
+        "set firewall bridge forward filter rule 10 action accept\n"
+        f"set firewall bridge forward filter rule 10 protocol {protocol}\n"
+        "set firewall bridge forward filter rule 10 source port 65535"
+    )
+    assert parse("vyos", translate("vyos", parse("vyos", source))) == parse("vyos", source)
+
+
+@pytest.mark.parametrize("port", ["0", "00", "00067", "65536", "67-68", "bootps"])
+def test_port_projection_rejects_zero_padded_out_of_range_or_named_ports(port: str) -> None:
+    with pytest.raises(ConfigError):
+        parse(
+            "vyos",
+            "set firewall bridge forward filter default-action drop\n"
+            "set firewall bridge forward filter rule 10 action accept\n"
+            "set firewall bridge forward filter rule 10 protocol udp\n"
+            f"set firewall bridge forward filter rule 10 destination port {port}",
+        )
+
+
+@pytest.mark.parametrize(
+    "candidate",
+    [
+        {"profile": "vyos", "filter-set": []},
+        {"profile": "vyos", "filter-set": [{}]},
+        {
+            "profile": "vyos",
+            "filter-set": [
+                {
+                    "hook": "forward",
+                    "default-action": "drop",
+                    "bridge-rule": [
+                        {
+                            "number": 10,
+                            "action": "accept",
+                            "protocol": [],
+                            "command-order": ["action", "protocol"],
+                        }
+                    ],
+                }
+            ],
+        },
+        {
+            "profile": "vyos",
+            "filter-set": [
+                {
+                    "hook": "forward",
+                    "default-action": "drop",
+                    "bridge-rule": [
+                        {
+                            "number": 10,
+                            "action": "accept",
+                            "protocol": "udp",
+                            "source-port": True,
+                            "command-order": ["action", "protocol", "source-port"],
+                        }
+                    ],
+                }
+            ],
+        },
+        {
+            "profile": "vyos",
+            "filter-set": [
+                {
+                    "hook": "input",
+                    "default-action": "drop",
+                    "bridge-rule": [
+                        {
+                            "number": 10,
+                            "action": "accept",
+                            "outbound-interface": "eth0",
+                            "command-order": ["action", "outbound-interface"],
+                        }
+                    ],
+                }
+            ],
+        },
+    ],
+)
+def test_validate_rejects_unexpected_types_hook_scope_and_missing_transport(candidate) -> None:
+    with pytest.raises(ConfigError):
+        validate(candidate)
+
+
+@pytest.mark.parametrize("name", ["eth0", "eth9.1", "eth2.4094", "bond10.4090", "bond0", "br20"])
+def test_bridge_filter_interface_references_and_tagged_boundary(name):
+    from opennv_rosetta import check_device
+
+    native = (
+        "set firewall bridge forward filter default-action accept\n"
+        "set firewall bridge forward filter rule 50 action drop\n"
+        f"set firewall bridge forward filter rule 50 inbound-interface name {name}\n"
+        "set firewall bridge forward filter rule 50 outbound-interface name eth1\n"
+    )
+    definitions = "set interfaces ethernet eth1 description RECEIVER\n"
+    report = check_device("vyos", native)
+    assert {r.code for r in report.candidate.unresolved} == {
+        "bridge-filter-inbound-interface",
+        "bridge-filter-outbound-interface",
+    }
+    assert {r.code for r in check_device("vyos", definitions + native).candidate.unresolved} == {
+        "bridge-filter-inbound-interface"
+    }
+    assert parse("vyos", translate("vyos", parse("vyos", native))) == parse("vyos", native)
+    assert (
+        check_device(
+            "vyos", native, readback=native.replace("name eth1\n", "name eth7\n")
+        ).comparison
+        == "different"
+    )
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "eth00",
+        "eth0.0",
+        "eth1.4095",
+        "eth2.099",
+        "bond3.99.1",
+        "br20.30",
+        ".",
+        "..",
+        "eth*",
+        "-",
+        "eth1:2",
+        "eth１２",
+    ],
+)
+def test_interface_requires_an_exact_supported_ethernet_name(name):
+    with pytest.raises(ConfigError):
+        parse(
+            "vyos",
+            f"set firewall bridge forward filter default-action accept\nset firewall bridge forward filter rule 10 action drop\nset firewall bridge forward filter rule 10 inbound-interface name {name}\n",
+        )

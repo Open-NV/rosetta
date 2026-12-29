@@ -42,6 +42,7 @@ SUPPLEMENTAL = (
     "frr_file_examples",
     "controller_files",
     "macsec_variant_ids",
+    "supplemental_files",
 )
 
 

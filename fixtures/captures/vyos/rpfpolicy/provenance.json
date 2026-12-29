@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-12-29T18:15:05Z",
+  "finished_utc": "2026-12-29T18:22:29Z",
+  "runner_revision": "1920331597a316ca6197d7b1ec62b85b09772c7b",
+  "runner_sha256": {
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/vyos/run.sh": "9bdf4da06e478c7cdc51c3689a3a8eaa5f13502d22a8026b426f5cd881902fa3",
+    "lab/vyos/run-container.sh": "be9ac682ce03553700f259d7f73d14db7e8c388977efc331681837d613368e0b",
+    "lab/vyos/run-container.py": "8d6796616f3d7136035f1a5d7292d9735955736ebf0b409bc91abed9effa90ce",
+    "lab/vyos/macsec/run.exp": "e2a4365f01b8bd536b87ae3fb11e362376e35bfceb0a4e3d9353ee1203a9de06",
+    "lab/vyos/validate-extra.py": "f0f3934714789756881e0792928563a9d733f22ebcce235ddda118211836ae48",
+    "lab/vyos/forwarding/probe.py": "cd2e537abe58ef8adad406b5abdab78edf601f7f67a9cef4a80764e4f5df380a",
+    "lab/vyos/urpf/probe.py": "2af42e2e6b6daf3d8f2d5ad5d83ec3c17274f1fecbde59daa4680f307388fe5b",
+    "lab/vyos/urpf/report.py": "f8552beb56cd3cd3584e8a17a16ea10c284cc88dc15662ba4905f184536abece",
+    "lab/vyos/urpf/bundle.py": "fcbb5b0bd68f660d69bddcbc3cd4975266b7f2ff7029cb9357e044a929c84863",
+    "lab/vyos/rpfpolicy/bundle.py": "06df983b8daf88fca7fe90624308314d69903cbd52cbbbde742a9781fddc66dc",
+    "lab/vyos/rpfpolicy/probe.py": "0802d874df04c477af1a24353d8c5d3ed9093b58405b88928f79cd2a7272d56a",
+    "lab/vyos/rpfpolicy/report.py": "0d4c31faa3e33f8e94452642933eedb17d90251854deafb4a0a24846660ff079",
+    "lab/vyos/rpfpolicy/global.set": "4d6bd8e440151bfc204f0d48d782860742970cfd4d06bcb5607fba0c7c6b6bf5",
+    "lab/vyos/rpfpolicy/override.set": "591d9070ddf61fdf6848a48545a72ff10fc18616aa3ad7c86909d21023a6ae0e",
+    "lab/vyos/rpfpolicy/swapped.set": "3476c5d196bd1a47c4cf0efb3099f47f9b5244133aef1d864134153430f2bbf2",
+    "lab/vyos/rpfpolicy/off.set": "eefa5367281d448a4eb5e4e1a140a1a7935fda16d2527f0a33d418f73200400e"
+  },
+  "artifact_sha256": {
+    "1-global.set": "d92619a4164d197b0ed5492abccab4998c5b46a70e83c0d7aec685127a742372",
+    "2-override.set": "5136c111d79aa3de84b45817783410d5d203aeeba3ef4e9e9f3baff3852f9c3d",
+    "3-swapped.set": "8186b9711f497c8f04831fc4e2cf5653fd20af9e9d8c8af940a668a5daf2e9a0",
+    "4-off.set": "482604cc40103d50deecbf68af103054d2a3673c4eb214a5444266bc5364b5e8",
+    "trial.json": "1e57d4e05d0bb8a8058f462f3625e95add621bc680b6f0b936c658864e962875"
+  },
+  "scope": "One isolated rolling ISO. Four explicit global and per-interface policies in both families. Set tokens in candidate order with observed quoting. End-to-end UDP delivery at the receiver. No omitted settings, ECMP, kernel drop attribution or hardware coverage."
+}

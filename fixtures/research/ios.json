@@ -2553,5 +2553,124 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html",
     "assumption": "The warning and the configured ceiling coincide. Verify the warning and the session separately on the target IOS maintenance release.",
     "native": "router bgp 64512\n neighbor 192.0.2.42 remote-as 64513\n neighbor 192.0.2.42 maximum-prefix 900 100 warning-only\n"
+  },
+  {
+    "id": "ios-reverse-path-validation-ipv4-rx-10",
+    "feature": "reverse-path-validation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-i1.html",
+    "assumption": "Classic IOS with CEF, numbered standard ACL. The permit example can bypass a failed check. Confirm counter deltas for the permitted and unmatched sources and verify expanded numbering support on the image.",
+    "native": "access-list 10 permit 192.0.2.128 0.0.0.127\ninterface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.0\n ip verify unicast source reachable-via rx 10\n"
+  },
+  {
+    "id": "ios-reverse-path-validation-ipv4-any-10",
+    "feature": "reverse-path-validation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-i1.html",
+    "assumption": "Classic IOS with CEF, numbered standard ACL. The permit example can bypass a failed check. Confirm counter deltas for the permitted and unmatched sources and verify expanded numbering support on the image.",
+    "native": "access-list 10 permit 192.0.2.128 0.0.0.127\ninterface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.0\n ip verify unicast source reachable-via any 10\n"
+  },
+  {
+    "id": "ios-reverse-path-validation-ipv4-rx-1300",
+    "feature": "reverse-path-validation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-i1.html",
+    "assumption": "Classic IOS with CEF, numbered standard ACL. The permit example can bypass a failed check. Confirm counter deltas for the permitted and unmatched sources and verify expanded numbering support on the image.",
+    "native": "access-list 1300 permit 192.0.2.128 0.0.0.127\ninterface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.0\n ip verify unicast source reachable-via rx 1300\n"
+  },
+  {
+    "id": "ios-reverse-path-validation-ipv4-any-1300",
+    "feature": "reverse-path-validation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-i1.html",
+    "assumption": "Classic IOS with CEF, numbered standard ACL. The permit example can bypass a failed check. Confirm counter deltas for the permitted and unmatched sources and verify expanded numbering support on the image.",
+    "native": "access-list 1300 permit 192.0.2.128 0.0.0.127\ninterface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.0\n ip verify unicast source reachable-via any 1300\n"
+  },
+  {
+    "id": "ios-reverse-path-validation-ipv4-rx-101",
+    "feature": "reverse-path-validation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-i1.html",
+    "assumption": "Classic IOS with CEF, numbered extended ACL. The permit example can bypass a failed check. Confirm counter deltas for the permitted and unmatched sources and verify expanded numbering support on the image.",
+    "native": "access-list 101 permit ip 192.0.2.128 0.0.0.127 any\ninterface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.0\n ip verify unicast source reachable-via rx 101\n"
+  },
+  {
+    "id": "ios-reverse-path-validation-ipv4-any-101",
+    "feature": "reverse-path-validation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-i1.html",
+    "assumption": "Classic IOS with CEF, numbered extended ACL. The permit example can bypass a failed check. Confirm counter deltas for the permitted and unmatched sources and verify expanded numbering support on the image.",
+    "native": "access-list 101 permit ip 192.0.2.128 0.0.0.127 any\ninterface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.0\n ip verify unicast source reachable-via any 101\n"
+  },
+  {
+    "id": "ios-reverse-path-validation-ipv4-rx-2010",
+    "feature": "reverse-path-validation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-i1.html",
+    "assumption": "Classic IOS with CEF, numbered extended ACL. The permit example can bypass a failed check. Confirm counter deltas for the permitted and unmatched sources and verify expanded numbering support on the image.",
+    "native": "access-list 2010 permit ip 192.0.2.128 0.0.0.127 any\ninterface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.0\n ip verify unicast source reachable-via rx 2010\n"
+  },
+  {
+    "id": "ios-reverse-path-validation-ipv4-any-2010",
+    "feature": "reverse-path-validation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-i1.html",
+    "assumption": "Classic IOS with CEF, numbered extended ACL. The permit example can bypass a failed check. Confirm counter deltas for the permitted and unmatched sources and verify expanded numbering support on the image.",
+    "native": "access-list 2010 permit ip 192.0.2.128 0.0.0.127 any\ninterface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.0\n ip verify unicast source reachable-via any 2010\n"
+  },
+  {
+    "id": "ios-reverse-path-validation-ipv4-rx-source-mac",
+    "feature": "reverse-path-validation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-i1.html",
+    "assumption": "Requires a platform that compares Ethernet source MAC and reverse adjacency. Exercise equal and unequal MACs on the same port.",
+    "native": "interface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.0\n ip verify unicast source reachable-via rx l2-src\n"
+  },
+  {
+    "id": "ios-reverse-path-validation-ipv4-rx-default",
+    "feature": "reverse-path-validation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-i1.html",
+    "assumption": "Validate the default exit interface and explicit-route precedence before trusting default-only sources.",
+    "native": "interface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.0\n ip verify unicast source reachable-via rx allow-default\n"
+  },
+  {
+    "id": "ios-reverse-path-validation-ipv4-rx-self",
+    "feature": "reverse-path-validation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-i1.html",
+    "assumption": "Restricted diagnostic example. This weakens source checks. Review exposure before any deployment.",
+    "native": "interface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.0\n ip verify unicast source reachable-via rx allow-self-ping\n"
+  },
+  {
+    "id": "ios-reverse-path-validation-ipv4-rx-combined",
+    "feature": "reverse-path-validation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-i1.html",
+    "assumption": "Synthetic interaction case. Validate the command combination on the target line card and reject unsafe exception scope in deployment review.",
+    "native": "access-list 10 permit 192.0.2.10\ninterface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.0\n ip verify unicast source reachable-via rx l2-src allow-default allow-self-ping 10\n"
+  },
+  {
+    "id": "ios-reverse-path-validation-ipv6-rx-exception",
+    "feature": "reverse-path-validation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_09.html",
+    "assumption": "Global IPv6 routing and reverse lookup prerequisites must exist. Exercise a permitted exception and an unmatched, unrouted source. Check exact address-family binding.",
+    "native": "ipv6 access-list PARTNER\n permit ipv6 2001:db8:3::/64 any\ninterface GigabitEthernet1\n ipv6 address 2001:db8:1::1/64\n ipv6 verify unicast source reachable-via rx PARTNER\n"
+  },
+  {
+    "id": "ios-reverse-path-validation-ipv6-rx-default",
+    "feature": "reverse-path-validation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_09.html",
+    "assumption": "Global IPv6 routing and reverse lookup prerequisites must exist. Test default-only and more-specific routes separately, with symmetric and asymmetric return interfaces.",
+    "native": "interface GigabitEthernet1\n ipv6 address 2001:db8:1::1/64\n ipv6 verify unicast source reachable-via rx allow-default\n"
+  },
+  {
+    "id": "ios-reverse-path-validation-ipv6-any-exception",
+    "feature": "reverse-path-validation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_09.html",
+    "assumption": "Global IPv6 routing and reverse lookup prerequisites must exist. Exercise a permitted exception and an unmatched, unrouted source. Check exact address-family binding.",
+    "native": "ipv6 access-list PARTNER\n permit ipv6 2001:db8:3::/64 any\ninterface GigabitEthernet1\n ipv6 address 2001:db8:1::1/64\n ipv6 verify unicast source reachable-via any PARTNER\n"
+  },
+  {
+    "id": "ios-reverse-path-validation-ipv6-any-default",
+    "feature": "reverse-path-validation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_09.html",
+    "assumption": "Global IPv6 routing and reverse lookup prerequisites must exist. Test default-only and more-specific routes separately, with symmetric and asymmetric return interfaces.",
+    "native": "interface GigabitEthernet1\n ipv6 address 2001:db8:1::1/64\n ipv6 verify unicast source reachable-via any allow-default\n"
+  },
+  {
+    "id": "ios-reverse-path-validation-ipv6-self-review",
+    "feature": "reverse-path-validation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_09.html",
+    "assumption": "Classic IOS diagnostic-only form. Verify the source-address exception is intended and review the additional trust before deployment.",
+    "native": "interface GigabitEthernet1\n ipv6 address 2001:db8:1::1/64\n ipv6 verify unicast source reachable-via any allow-self-ping\n"
   }
 ]

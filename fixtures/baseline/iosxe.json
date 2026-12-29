@@ -11906,6 +11906,245 @@
       }
     }
   },
+  "iosxe-reverse-path-validation-ipv6-any-default": {
+    "native_sha256": "bc3788be0206bd06ef728417e7ff010fbbfe32033a5657caba34b2b588690749",
+    "statements": 3,
+    "syntax_sha256": "8e157c27b432d0b031828a4f72afaad91d85b82ba3ed34e4d81a69afa193c8f9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "GigabitEthernet1",
+                "urpf": {
+                  "ipv6": {
+                    "allow-default": true,
+                    "mode": "loose"
+                  },
+                  "profile": "iosxe"
+                }
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-reverse-path-validation-ipv6-any-exception": {
+    "native_sha256": "469082c7fab20e59b7d4e304eee4bd99f0512d986a2c35e642c2070c8e9d87e6",
+    "statements": 5,
+    "syntax_sha256": "5acdee75204a1c71a82424514ab8625f6f99d036f7dc23063f2465a8c991a10e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "ipv6",
+                  "source": {
+                    "prefix": "2001:db8:3::/64"
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "PARTNER",
+              "platform": "iosxe",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "GigabitEthernet1",
+                "urpf": {
+                  "ipv6": {
+                    "access-list": "PARTNER",
+                    "mode": "loose"
+                  },
+                  "profile": "iosxe"
+                }
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-reverse-path-validation-ipv6-rx-default": {
+    "native_sha256": "3b0905e0255e3c23f1db15a5c14df6afa51e9340814b7a7a7bea6313a33b0a12",
+    "statements": 3,
+    "syntax_sha256": "df1470ca2bd8f9289cc1b8fba3e56c5837258761c119540dc1df2e3e0aea371a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "GigabitEthernet1",
+                "urpf": {
+                  "ipv6": {
+                    "allow-default": true,
+                    "mode": "strict"
+                  },
+                  "profile": "iosxe"
+                }
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-reverse-path-validation-ipv6-rx-exception": {
+    "native_sha256": "7be408a99c4e3c03dd60e9018ca154294e67b08541f5215f7918c91760c321c3",
+    "statements": 5,
+    "syntax_sha256": "0bf540b9633026c6e1799cc7541d01b988b28197d8af72355475ea4b6530edf3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "ipv6",
+                  "source": {
+                    "prefix": "2001:db8:3::/64"
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "PARTNER",
+              "platform": "iosxe",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "GigabitEthernet1",
+                "urpf": {
+                  "ipv6": {
+                    "access-list": "PARTNER",
+                    "mode": "strict"
+                  },
+                  "profile": "iosxe"
+                }
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-reverse-path-validation-isolated-dual-stack": {
+    "native_sha256": "a3af8681c4551a0f254b96292f83b04b126b3f8b43866caf009ee1a583e3ba12",
+    "statements": 14,
+    "syntax_sha256": "9a22c58e0799996093cd8875a1dae6b793c6b5322fa9b7f86b6b7fe51e13add1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "ipv6",
+                  "source": {
+                    "prefix": "2001:db8:2::/64"
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "ROSETTA-URPF-V6-EXCEPTIONS",
+              "platform": "iosxe",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24",
+                  "2001:db8:1::1/64"
+                ],
+                "description": "LAB-URPF-STRICT-DUAL-STACK",
+                "name": "GigabitEthernet1",
+                "urpf": {
+                  "ipv4": {
+                    "mode": "strict"
+                  },
+                  "ipv6": {
+                    "mode": "strict"
+                  },
+                  "profile": "iosxe"
+                }
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24",
+                  "2001:db8:2::1/64"
+                ],
+                "description": "LAB-URPF-LOOSE-DUAL-STACK",
+                "name": "GigabitEthernet2",
+                "urpf": {
+                  "ipv4": {
+                    "mode": "loose"
+                  },
+                  "ipv6": {
+                    "access-list": "ROSETTA-URPF-V6-EXCEPTIONS",
+                    "mode": "loose"
+                  },
+                  "profile": "iosxe"
+                }
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-rip-conditional-default": {
     "native_sha256": "4917ef83be988bc01354e36d49a265b6dfc37967360a4d807e68dbf4b26f29ee",
     "statements": 5,

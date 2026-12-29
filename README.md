@@ -157,7 +157,8 @@ Review [tracked static routes on IOS and IOS XE](docs/tracked-static-routes.md),
 - [IOS XR Ethernet services](docs/xr-ethernet-services.md) covers EFPs, symmetric tag removal, bridge domains, attachment security, spanning-tree regions and Ethernet pseudowires.
 - [VyOS bridges and anycast](docs/vyos-bridge.md) covers VLAN membership, port guards, spanning tree and pseudo-Ethernet gateways.
 - [VyOS bridge filters](docs/vyos-bridge-filter.md) and [SONiC MAC matches](docs/sonic-mac.md) cover platform-specific filtering.
-- [Port security](docs/port-security.md) covers limits, learning and violation actions.
+- [Port security](docs/port-security.md) covers limits, learning and violation actions. [VyOS interface controls](docs/vyos-ethernet-protection-limits.md) have different scopes.
+- [Cisco Embedded Packet Capture](docs/cisco-ethernet-capture.md) includes offline classic IOS and autonomous XE procedure models and cleanup checks.
 - [Policy-based routing](docs/pbr-policy.md) covers Cisco route maps, EOS and XR policies and VyOS table selection.
 - [Global routing commands](docs/global-routing.md) distinguish device-wide settings from routed Ethernet interfaces and Linux host controls.
 - [ICMP controls](docs/icmp.md) cover global rate limits and selected Ethernet interface settings for redirects and unreachable messages.
@@ -166,7 +167,9 @@ Review [tracked static routes on IOS and IOS XE](docs/tracked-static-routes.md),
 - [sFlow](docs/sflow.md) covers collectors, sampling and export settings on six profiles.
 - [Ethernet controls](docs/ethernet-controls.md) covers speed, duplex, negotiation, pause, FEC, optical monitoring and link detection.
 - [Storm control](docs/storm-control.md) covers interface rates and bridge attachments.
-- [Reverse-path validation](docs/urpf.md) describes strict and loose checks and their routing dependencies.
+- [Reverse-path validation](docs/urpf.md) covers exception ACLs, the [dual-stack VyOS receiver results](fixtures/captures/vyos/urpf/trial.json) and [AsterNOS distribution commands](docs/sonic-asternos-urpf.md).
+- [SONiC proxy and gratuitous ARP](docs/sonic-proxy-arp.md) covers routed port and SVI settings. The [SM-X local SPAN profiles](fixtures/supplements/iosxe-smx-span.json) preserve implicit and explicit source directions and destination encapsulation.
+- [VyOS MAC learning](docs/vyos-mac-learning.md) separates bridge timers from global VPP capacity. The [SONiC VLAN stacking examples](fixtures/proposals/sonic/vlan-stacking/README.md) are proposal-only rejection tests.
 - [Service VPN integration example](fixtures/devices/managed/README.md) combines [route targets](docs/iosxe-sdwan-l3vpn.md), [multicast](docs/sdwan-multicast.md) and [prefix translation](docs/managed-iosxe-nat.md) on a synthetic managed Ethernet edge.
 - [Service VPN BGP redistribution](docs/managed-bgp-service.md), [static route tracking](docs/managed-tracker-variants.md) and [DHCPv6 server pools](docs/dhcpv6.md) describe the managed IOS XE constraints and unresolved references.
 - [C8000V SD-Routing scope](docs/xe-sd-routing-scope.md) separates a Manager-dependent TLS policy from standalone autonomous CLI support.

@@ -120,7 +120,7 @@ function matches(r){
   const grade=byId("evidence").value;
   if(scope && r.p!==scope || plan && r.plan!==plan) return false;
   if(!matchesOffline(r.examples,byId("offline").value)) return false;
-  if(query && ![r.domain,r.feature,data.variants[r.feature],r.lab_objective,...r.operations,...r.distribution_cases,...r.distribution_examples.flatMap(c=>[c.vendor,c.id,c.source,c.scope,c.verification,c.assumption,c.native]),...r.examples.flatMap(c=>[c.id,...c.issues,...c.missing])].join(" ").toLowerCase().includes(query)) return false;
+  if(query && ![r.domain,r.feature,data.variants[r.feature],r.lab_objective,...r.operations,...r.supplements.flatMap(c=>[c.path,c.text]),...r.distribution_cases,...r.distribution_examples.flatMap(c=>[c.vendor,c.id,c.source,c.scope,c.verification,c.assumption,c.native]),...r.examples.flatMap(c=>[c.id,...c.issues,...c.missing])].join(" ").toLowerCase().includes(query)) return false;
   if(["typed","missing","native-only"].includes(grade)) return r.coverage===grade;
   if(grade==="no-readback") return !!r.coverage && !records(r).some(x=>x.evidence==="local-readback");
   if(grade==="research") return r.examples.some(c=>c.source);
@@ -206,6 +206,15 @@ function openRow(host,r){
         add(section,"strong","Expected distribution model");
         add(section,"pre",JSON.stringify(ex.expected,null,2));
       }
+    }
+  }
+  if(r.supplements.length){
+    add(body,"h3","Supplementary offline examples");
+    add(body,"p","These files include procedures, static controls and rejected proposals. Check their scope before using any statement. They do not count as device observations or native support.","secondary");
+    for(const sample of r.supplements){
+      const section=add(body,"details");
+      add(section,"summary",sample.path);
+      add(section,"pre",sample.text);
     }
   }
   references(body,"Operational examples",r.operations);

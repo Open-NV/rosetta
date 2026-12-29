@@ -1,0 +1,20 @@
+configure terminal
+ip access-list extended DOC-CAP-FILTER
+permit ip host 192.0.2.10 host 198.51.100.20
+permit ip host 198.51.100.20 host 192.0.2.10
+exit
+end
+monitor capture buffer DOCBUF size 1024 max-size 128 circular
+monitor capture buffer DOCBUF filter access-list DOC-CAP-FILTER
+monitor capture buffer DOCBUF limit duration 10
+monitor capture point ip cef DOCPOINT GigabitEthernet 0/0/1 both
+monitor capture point associate DOCPOINT DOCBUF
+monitor capture point start DOCPOINT
+monitor capture point stop DOCPOINT
+monitor capture buffer DOCBUF clear
+monitor capture point disassociate DOCPOINT
+no monitor capture point ip cef DOCPOINT GigabitEthernet 0/0/1 both
+no monitor capture buffer DOCBUF
+configure terminal
+no ip access-list extended DOC-CAP-FILTER
+end

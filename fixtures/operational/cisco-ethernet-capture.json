@@ -1,0 +1,10 @@
+{
+  "profile": "iosxe-17-epc",
+  "interface": "GigabitEthernet0/0/1",
+  "source": "192.0.2.10",
+  "destination": "198.51.100.20",
+  "duration_seconds": 10,
+  "packet_limit": 100,
+  "packet_length": 128,
+  "buffer_mb": 1
+}

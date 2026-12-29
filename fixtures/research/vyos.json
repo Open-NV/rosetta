@@ -3218,5 +3218,236 @@
     "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/validators/bgp-large-community",
     "assumption": "The upstream field validator allows 32-bit local data including zero. Confirm target release compatibility and reserved administrator policy.",
     "native": "set policy route-map LIMITS rule 30 action permit\nset policy route-map LIMITS rule 30 set large-community replace '4200000001:0:4294967295'\n"
+  },
+  {
+    "id": "vyos-reverse-path-validation-transit-strict",
+    "feature": "reverse-path-validation",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "Exact complete input for the isolated dual-stack trial. Two connected links and a host route per family distinguish opposite-port from missing return routes. No default route or global source validation was configured.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.1/24\nset interfaces ethernet eth0 address 2001:db8:1::1/64\nset interfaces ethernet eth1 address 198.51.100.1/24\nset interfaces ethernet eth1 address 2001:db8:2::1/64\nset protocols static route 203.0.113.10/32 next-hop 198.51.100.2\nset protocols static route6 2001:db8:3::10/128 next-hop 2001:db8:2::2\nset interfaces ethernet eth0 ip source-validation strict\nset interfaces ethernet eth0 ipv6 source-validation strict\n"
+  },
+  {
+    "id": "vyos-reverse-path-validation-global-strict-ethernet-strict",
+    "feature": "reverse-path-validation",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/global-options.html",
+    "assumption": "Global IPv4 and IPv6 with separate local choices. Verify actual precedence for explicit interface disable in particular. Per-port forwarding results with no global policy do not prove the combined behavior.",
+    "native": "set firewall global-options source-validation strict\nset firewall global-options ipv6-source-validation strict\nset interfaces ethernet eth0 ip source-validation strict\nset interfaces ethernet eth0 ipv6 source-validation strict\n"
+  },
+  {
+    "id": "vyos-reverse-path-validation-global-strict-ethernet-loose",
+    "feature": "reverse-path-validation",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/global-options.html",
+    "assumption": "Global IPv4 and IPv6 with separate local choices. Verify actual precedence for explicit interface disable in particular. Per-port forwarding results with no global policy do not prove the combined behavior.",
+    "native": "set firewall global-options source-validation strict\nset firewall global-options ipv6-source-validation strict\nset interfaces ethernet eth0 ip source-validation loose\nset interfaces ethernet eth0 ipv6 source-validation loose\n"
+  },
+  {
+    "id": "vyos-reverse-path-validation-global-strict-ethernet-disable",
+    "feature": "reverse-path-validation",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/global-options.html",
+    "assumption": "Global IPv4 and IPv6 with separate local choices. Verify actual precedence for explicit interface disable in particular. Per-port forwarding results with no global policy do not prove the combined behavior.",
+    "native": "set firewall global-options source-validation strict\nset firewall global-options ipv6-source-validation strict\nset interfaces ethernet eth0 ip source-validation disable\nset interfaces ethernet eth0 ipv6 source-validation disable\n"
+  },
+  {
+    "id": "vyos-reverse-path-validation-transit-loose",
+    "feature": "reverse-path-validation",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "Exact complete input for the isolated dual-stack trial. Two connected links and a host route per family distinguish opposite-port from missing return routes. No default route or global source validation was configured.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.1/24\nset interfaces ethernet eth0 address 2001:db8:1::1/64\nset interfaces ethernet eth1 address 198.51.100.1/24\nset interfaces ethernet eth1 address 2001:db8:2::1/64\nset protocols static route 203.0.113.10/32 next-hop 198.51.100.2\nset protocols static route6 2001:db8:3::10/128 next-hop 2001:db8:2::2\nset interfaces ethernet eth0 ip source-validation loose\nset interfaces ethernet eth0 ipv6 source-validation loose\n"
+  },
+  {
+    "id": "vyos-reverse-path-validation-global-loose-ethernet-strict",
+    "feature": "reverse-path-validation",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/global-options.html",
+    "assumption": "Global IPv4 and IPv6 with separate local choices. Verify actual precedence for explicit interface disable in particular. Per-port forwarding results with no global policy do not prove the combined behavior.",
+    "native": "set firewall global-options source-validation loose\nset firewall global-options ipv6-source-validation loose\nset interfaces ethernet eth0 ip source-validation strict\nset interfaces ethernet eth0 ipv6 source-validation strict\n"
+  },
+  {
+    "id": "vyos-reverse-path-validation-global-loose-ethernet-loose",
+    "feature": "reverse-path-validation",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/global-options.html",
+    "assumption": "Global IPv4 and IPv6 with separate local choices. Verify actual precedence for explicit interface disable in particular. Per-port forwarding results with no global policy do not prove the combined behavior.",
+    "native": "set firewall global-options source-validation loose\nset firewall global-options ipv6-source-validation loose\nset interfaces ethernet eth0 ip source-validation loose\nset interfaces ethernet eth0 ipv6 source-validation loose\n"
+  },
+  {
+    "id": "vyos-reverse-path-validation-global-loose-ethernet-disable",
+    "feature": "reverse-path-validation",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/global-options.html",
+    "assumption": "Global IPv4 and IPv6 with separate local choices. Verify actual precedence for explicit interface disable in particular. Per-port forwarding results with no global policy do not prove the combined behavior.",
+    "native": "set firewall global-options source-validation loose\nset firewall global-options ipv6-source-validation loose\nset interfaces ethernet eth0 ip source-validation disable\nset interfaces ethernet eth0 ipv6 source-validation disable\n"
+  },
+  {
+    "id": "vyos-reverse-path-validation-transit-disable",
+    "feature": "reverse-path-validation",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "Exact complete input for the isolated dual-stack trial. Two connected links and a host route per family distinguish opposite-port from missing return routes. No default route or global source validation was configured.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.1/24\nset interfaces ethernet eth0 address 2001:db8:1::1/64\nset interfaces ethernet eth1 address 198.51.100.1/24\nset interfaces ethernet eth1 address 2001:db8:2::1/64\nset protocols static route 203.0.113.10/32 next-hop 198.51.100.2\nset protocols static route6 2001:db8:3::10/128 next-hop 2001:db8:2::2\nset interfaces ethernet eth0 ip source-validation disable\nset interfaces ethernet eth0 ipv6 source-validation disable\n"
+  },
+  {
+    "id": "vyos-reverse-path-validation-global-disable-ethernet-strict",
+    "feature": "reverse-path-validation",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/global-options.html",
+    "assumption": "Global IPv4 and IPv6 with separate local choices. Verify actual precedence for explicit interface disable in particular. Per-port forwarding results with no global policy do not prove the combined behavior.",
+    "native": "set firewall global-options source-validation disable\nset firewall global-options ipv6-source-validation disable\nset interfaces ethernet eth0 ip source-validation strict\nset interfaces ethernet eth0 ipv6 source-validation strict\n"
+  },
+  {
+    "id": "vyos-reverse-path-validation-global-disable-ethernet-loose",
+    "feature": "reverse-path-validation",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/global-options.html",
+    "assumption": "Global IPv4 and IPv6 with separate local choices. Verify actual precedence for explicit interface disable in particular. Per-port forwarding results with no global policy do not prove the combined behavior.",
+    "native": "set firewall global-options source-validation disable\nset firewall global-options ipv6-source-validation disable\nset interfaces ethernet eth0 ip source-validation loose\nset interfaces ethernet eth0 ipv6 source-validation loose\n"
+  },
+  {
+    "id": "vyos-reverse-path-validation-global-disable-ethernet-disable",
+    "feature": "reverse-path-validation",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/global-options.html",
+    "assumption": "Global IPv4 and IPv6 with separate local choices. Verify actual precedence for explicit interface disable in particular. Per-port forwarding results with no global policy do not prove the combined behavior.",
+    "native": "set firewall global-options source-validation disable\nset firewall global-options ipv6-source-validation disable\nset interfaces ethernet eth0 ip source-validation disable\nset interfaces ethernet eth0 ipv6 source-validation disable\n"
+  },
+  {
+    "id": "vyos-bridge-aging-linked",
+    "feature": "bridge-aging",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in#L21-L38",
+    "assumption": "Synthetic bridge ages of 10, 300 and zero seconds. The linked case uses image-provided Ethernet interfaces eth0 and eth1, which remain external references in a fragment. Compare sysfs ageing_time, new dynamic entries and expiry separately per bridge.",
+    "native": "set interfaces bridge br50 address 192.0.2.1/24\nset interfaces bridge br50 aging 10\nset interfaces bridge br50 member interface eth0\nset interfaces bridge br51 aging 300\nset interfaces bridge br52 address 198.51.100.1/24\nset interfaces bridge br52 aging 0\nset interfaces bridge br52 member interface eth1\n"
+  },
+  {
+    "id": "vyos-bridge-aging-empty",
+    "feature": "bridge-aging",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in#L21-L38",
+    "assumption": "Synthetic bridge ages of 10, 300 and zero seconds. The linked case uses image-provided Ethernet interfaces eth0 and eth1, which remain external references in a fragment. Compare sysfs ageing_time, new dynamic entries and expiry separately per bridge.",
+    "native": "set interfaces bridge br50 aging 10\nset interfaces bridge br51 aging 300\nset interfaces bridge br52 aging 0\n"
+  },
+  {
+    "id": "vyos-bridge-aging-11",
+    "feature": "bridge-aging",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in#L21-L38",
+    "assumption": "Validator-range example on one Ethernet member. Default and extreme expiry behavior need a timed observation with a learned MAC.",
+    "native": "set interfaces ethernet eth1 description LAB-BRIDGE-PORT\nset interfaces bridge br80 member interface eth1\nset interfaces bridge br80 aging 11\n"
+  },
+  {
+    "id": "vyos-bridge-aging-600",
+    "feature": "bridge-aging",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in#L21-L38",
+    "assumption": "Validator-range example on one Ethernet member. Default and extreme expiry behavior need a timed observation with a learned MAC.",
+    "native": "set interfaces ethernet eth1 description LAB-BRIDGE-PORT\nset interfaces bridge br80 member interface eth1\nset interfaces bridge br80 aging 600\n"
+  },
+  {
+    "id": "vyos-bridge-aging-1000000",
+    "feature": "bridge-aging",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in#L21-L38",
+    "assumption": "Validator-range example on one Ethernet member. Default and extreme expiry behavior need a timed observation with a learned MAC.",
+    "native": "set interfaces ethernet eth1 description LAB-BRIDGE-PORT\nset interfaces bridge br80 member interface eth1\nset interfaces bridge br80 aging 1000000\n"
+  },
+  {
+    "id": "vyos-vpp-mac-limit-1",
+    "feature": "vpp-mac-limit",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/vpp.xml.in#L283-L295",
+    "assumption": "Offline schema boundary for the global learning cap. Do not allocate based on this value. VPP requires isolated CPUs, hugepages, memory planning and a prepared boot. Validate capacity separately.",
+    "native": "set vpp settings resource-allocation mac-limit 1\n"
+  },
+  {
+    "id": "vyos-vpp-mac-limit-65536",
+    "feature": "vpp-mac-limit",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/vpp.xml.in#L283-L295",
+    "assumption": "Offline schema boundary for the global learning cap. Do not allocate based on this value. VPP requires isolated CPUs, hugepages, memory planning and a prepared boot. Validate capacity separately.",
+    "native": "set vpp settings resource-allocation mac-limit 65536\n"
+  },
+  {
+    "id": "vyos-vpp-mac-limit-4194304",
+    "feature": "vpp-mac-limit",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/vpp.xml.in#L283-L295",
+    "assumption": "Offline schema boundary for the global learning cap. Do not allocate based on this value. VPP requires isolated CPUs, hugepages, memory planning and a prepared boot. Validate capacity separately.",
+    "native": "set vpp settings resource-allocation mac-limit 4194304\n"
+  },
+  {
+    "id": "vyos-vpp-mac-limit-4294967295",
+    "feature": "vpp-mac-limit",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/vpp.xml.in#L283-L295",
+    "assumption": "Offline schema boundary for the global learning cap. Do not allocate based on this value. VPP requires isolated CPUs, hugepages, memory planning and a prepared boot. Validate capacity separately.",
+    "native": "set vpp settings resource-allocation mac-limit 4294967295\n"
+  },
+  {
+    "id": "vyos-urpf-combined-global",
+    "feature": "urpf-combined",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/global-options.html",
+    "assumption": "Dual-stack isolated policy input. Compare the two families separately for the same ingress. Global strict with explicit local disable is a test hypothesis. Explicit per-interface strict and loose should override global policy. Verify receiver controls and actual routes.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.1/24\nset interfaces ethernet eth0 address 2001:db8:1::1/64\nset interfaces ethernet eth1 address 198.51.100.1/24\nset interfaces ethernet eth1 address 2001:db8:2::1/64\nset protocols static route 203.0.113.10/32 next-hop 198.51.100.2\nset protocols static route6 2001:db8:3::10/128 next-hop 2001:db8:2::2\nset firewall global-options source-validation strict\nset firewall global-options ipv6-source-validation strict\nset interfaces ethernet eth0 ip source-validation disable\nset interfaces ethernet eth0 ipv6 source-validation disable\n"
+  },
+  {
+    "id": "vyos-urpf-combined-override",
+    "feature": "urpf-combined",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/global-options.html",
+    "assumption": "Dual-stack isolated policy input. Compare the two families separately for the same ingress. Global strict with explicit local disable is a test hypothesis. Explicit per-interface strict and loose should override global policy. Verify receiver controls and actual routes.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.1/24\nset interfaces ethernet eth0 address 2001:db8:1::1/64\nset interfaces ethernet eth1 address 198.51.100.1/24\nset interfaces ethernet eth1 address 2001:db8:2::1/64\nset protocols static route 203.0.113.10/32 next-hop 198.51.100.2\nset protocols static route6 2001:db8:3::10/128 next-hop 2001:db8:2::2\nset firewall global-options source-validation strict\nset firewall global-options ipv6-source-validation loose\nset interfaces ethernet eth0 ip source-validation loose\nset interfaces ethernet eth0 ipv6 source-validation strict\n"
+  },
+  {
+    "id": "vyos-urpf-combined-swapped",
+    "feature": "urpf-combined",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/global-options.html",
+    "assumption": "Dual-stack isolated policy input. Compare the two families separately for the same ingress. Global strict with explicit local disable is a test hypothesis. Explicit per-interface strict and loose should override global policy. Verify receiver controls and actual routes.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.1/24\nset interfaces ethernet eth0 address 2001:db8:1::1/64\nset interfaces ethernet eth1 address 198.51.100.1/24\nset interfaces ethernet eth1 address 2001:db8:2::1/64\nset protocols static route 203.0.113.10/32 next-hop 198.51.100.2\nset protocols static route6 2001:db8:3::10/128 next-hop 2001:db8:2::2\nset firewall global-options source-validation loose\nset firewall global-options ipv6-source-validation strict\nset interfaces ethernet eth0 ip source-validation strict\nset interfaces ethernet eth0 ipv6 source-validation loose\n"
+  },
+  {
+    "id": "vyos-urpf-combined-off",
+    "feature": "urpf-combined",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/global-options.html",
+    "assumption": "Dual-stack isolated policy input. Compare the two families separately for the same ingress. Global strict with explicit local disable is a test hypothesis. Explicit per-interface strict and loose should override global policy. Verify receiver controls and actual routes.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.1/24\nset interfaces ethernet eth0 address 2001:db8:1::1/64\nset interfaces ethernet eth1 address 198.51.100.1/24\nset interfaces ethernet eth1 address 2001:db8:2::1/64\nset protocols static route 203.0.113.10/32 next-hop 198.51.100.2\nset protocols static route6 2001:db8:3::10/128 next-hop 2001:db8:2::2\nset firewall global-options source-validation disable\nset firewall global-options ipv6-source-validation disable\nset interfaces ethernet eth0 ip source-validation disable\nset interfaces ethernet eth0 ipv6 source-validation disable\n"
+  },
+  {
+    "id": "vyos-bridge-firewall-dhcp-directions",
+    "feature": "bridge-firewall",
+    "source": "https://docs.vyos.io/en/rolling/configexamples/fwall-and-bridge.html",
+    "assumption": "Documented static transport criteria on client and server ports. Standalone filter example with a default drop. Verify ARP and any additional service traffic separately. This cannot build a DHCP binding database.",
+    "native": "set interfaces ethernet eth0 description CLIENT\nset interfaces ethernet eth6 description SERVER\nset interfaces bridge br22 member interface eth0\nset interfaces bridge br22 member interface eth6\nset firewall bridge forward filter default-action drop\nset firewall bridge forward filter rule 10 action accept\nset firewall bridge forward filter rule 10 source mac-address 02:00:00:00:12:34\nset firewall bridge forward filter rule 10 inbound-interface name eth0\nset firewall bridge forward filter rule 20 action accept\nset firewall bridge forward filter rule 20 protocol udp\nset firewall bridge forward filter rule 20 source port 67\nset firewall bridge forward filter rule 20 destination port 68\nset firewall bridge forward filter rule 20 inbound-interface name eth6\n"
+  },
+  {
+    "id": "vyos-bridge-firewall-udp-inbound",
+    "feature": "bridge-firewall",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/bridge.html",
+    "assumption": "Synthetic one-rule exception to the accept default. Check the actual ingress and egress port, source MAC, transport and destination port together. No dynamic binding, session state or application detection.",
+    "native": "set interfaces ethernet eth0 description CLIENT\nset interfaces ethernet eth6 description SERVER\nset interfaces bridge br22 member interface eth0\nset interfaces bridge br22 member interface eth6\nset firewall bridge forward filter default-action accept\nset firewall bridge forward filter rule 10 action drop\nset firewall bridge forward filter rule 10 inbound-interface name eth0\nset firewall bridge forward filter rule 10 source mac-address 02:00:00:00:00:10\nset firewall bridge forward filter rule 10 protocol udp\nset firewall bridge forward filter rule 10 destination port 67\n"
+  },
+  {
+    "id": "vyos-bridge-firewall-udp-outbound",
+    "feature": "bridge-firewall",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/bridge.html",
+    "assumption": "Synthetic one-rule exception to the accept default. Check the actual ingress and egress port, source MAC, transport and destination port together. No dynamic binding, session state or application detection.",
+    "native": "set interfaces ethernet eth0 description CLIENT\nset interfaces ethernet eth6 description SERVER\nset interfaces bridge br22 member interface eth0\nset interfaces bridge br22 member interface eth6\nset firewall bridge forward filter default-action accept\nset firewall bridge forward filter rule 10 action drop\nset firewall bridge forward filter rule 10 outbound-interface name eth6\nset firewall bridge forward filter rule 10 source mac-address 02:00:00:00:00:10\nset firewall bridge forward filter rule 10 protocol udp\nset firewall bridge forward filter rule 10 destination port 67\n"
+  },
+  {
+    "id": "vyos-bridge-firewall-tcp-inbound",
+    "feature": "bridge-firewall",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/bridge.html",
+    "assumption": "Synthetic one-rule exception to the accept default. Check the actual ingress and egress port, source MAC, transport and destination port together. No dynamic binding, session state or application detection.",
+    "native": "set interfaces ethernet eth0 description CLIENT\nset interfaces ethernet eth6 description SERVER\nset interfaces bridge br22 member interface eth0\nset interfaces bridge br22 member interface eth6\nset firewall bridge forward filter default-action accept\nset firewall bridge forward filter rule 10 action drop\nset firewall bridge forward filter rule 10 inbound-interface name eth0\nset firewall bridge forward filter rule 10 source mac-address 02:00:00:00:00:10\nset firewall bridge forward filter rule 10 protocol tcp\nset firewall bridge forward filter rule 10 destination port 179\n"
+  },
+  {
+    "id": "vyos-bridge-firewall-tcp-outbound",
+    "feature": "bridge-firewall",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/bridge.html",
+    "assumption": "Synthetic one-rule exception to the accept default. Check the actual ingress and egress port, source MAC, transport and destination port together. No dynamic binding, session state or application detection.",
+    "native": "set interfaces ethernet eth0 description CLIENT\nset interfaces ethernet eth6 description SERVER\nset interfaces bridge br22 member interface eth0\nset interfaces bridge br22 member interface eth6\nset firewall bridge forward filter default-action accept\nset firewall bridge forward filter rule 10 action drop\nset firewall bridge forward filter rule 10 outbound-interface name eth6\nset firewall bridge forward filter rule 10 source mac-address 02:00:00:00:00:10\nset firewall bridge forward filter rule 10 protocol tcp\nset firewall bridge forward filter rule 10 destination port 179\n"
+  },
+  {
+    "id": "vyos-bridge-firewall-tcp-udp-inbound",
+    "feature": "bridge-firewall",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/bridge.html",
+    "assumption": "Synthetic one-rule exception to the accept default. Check the actual ingress and egress port, source MAC, transport and destination port together. No dynamic binding, session state or application detection.",
+    "native": "set interfaces ethernet eth0 description CLIENT\nset interfaces ethernet eth6 description SERVER\nset interfaces bridge br22 member interface eth0\nset interfaces bridge br22 member interface eth6\nset firewall bridge forward filter default-action accept\nset firewall bridge forward filter rule 10 action drop\nset firewall bridge forward filter rule 10 inbound-interface name eth0\nset firewall bridge forward filter rule 10 source mac-address 02:00:00:00:00:10\nset firewall bridge forward filter rule 10 protocol tcp_udp\nset firewall bridge forward filter rule 10 destination port 53\n"
+  },
+  {
+    "id": "vyos-bridge-firewall-tcp-udp-outbound",
+    "feature": "bridge-firewall",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/bridge.html",
+    "assumption": "Synthetic one-rule exception to the accept default. Check the actual ingress and egress port, source MAC, transport and destination port together. No dynamic binding, session state or application detection.",
+    "native": "set interfaces ethernet eth0 description CLIENT\nset interfaces ethernet eth6 description SERVER\nset interfaces bridge br22 member interface eth0\nset interfaces bridge br22 member interface eth6\nset firewall bridge forward filter default-action accept\nset firewall bridge forward filter rule 10 action drop\nset firewall bridge forward filter rule 10 outbound-interface name eth6\nset firewall bridge forward filter rule 10 source mac-address 02:00:00:00:00:10\nset firewall bridge forward filter rule 10 protocol tcp_udp\nset firewall bridge forward filter rule 10 destination port 53\n"
+  },
+  {
+    "id": "vyos-bridge-firewall-ethernet-pair",
+    "feature": "bridge-firewall",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/bridge.html",
+    "assumption": "Two image-provided Ethernet bridge members with fixed MACs, exact ingress and five-tuple port controls. The default accepts other traffic. Check counters separately from destination delivery.",
+    "native": "set interfaces bridge br70 member interface eth0\nset interfaces bridge br70 member interface eth1\nset firewall bridge forward filter default-action accept\nset firewall bridge forward filter rule 10 action accept\nset firewall bridge forward filter rule 10 source mac-address 02:00:00:70:02:02\nset firewall bridge forward filter rule 10 inbound-interface name eth0\nset firewall bridge forward filter rule 10 protocol udp\nset firewall bridge forward filter rule 10 source port 41000\nset firewall bridge forward filter rule 10 destination port 42000\nset firewall bridge forward filter rule 20 action drop\nset firewall bridge forward filter rule 20 source mac-address 02:00:00:70:02:02\nset firewall bridge forward filter rule 20 inbound-interface name eth0\nset firewall bridge forward filter rule 20 protocol udp\nset firewall bridge forward filter rule 20 source port 41001\nset firewall bridge forward filter rule 20 destination port 42001\nset firewall bridge forward filter rule 30 action accept\nset firewall bridge forward filter rule 30 source mac-address 02:00:00:70:03:03\nset firewall bridge forward filter rule 30 inbound-interface name eth1\nset firewall bridge forward filter rule 30 protocol udp\nset firewall bridge forward filter rule 30 source port 43000\nset firewall bridge forward filter rule 30 destination port 44000\nset firewall bridge forward filter rule 40 action drop\nset firewall bridge forward filter rule 40 source mac-address 02:00:00:70:03:03\nset firewall bridge forward filter rule 40 inbound-interface name eth1\nset firewall bridge forward filter rule 40 protocol udp\nset firewall bridge forward filter rule 40 source port 43001\nset firewall bridge forward filter rule 40 destination port 44001\n"
   }
 ]

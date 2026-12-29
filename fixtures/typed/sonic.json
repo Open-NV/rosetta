@@ -2236,6 +2236,368 @@
     }
   },
   {
+    "id": "arpcontrol-sonic-arp-physical-enabled",
+    "native": "{\n  \"INTERFACE\": {\n    \"Ethernet8\": {\n      \"proxy_arp\": \"enabled\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet8",
+              "config": {
+                "name": "Ethernet8",
+                "sonic-proxy-arp": "enabled"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "arpcontrol-sonic-arp-svi-proxy-enabled",
+    "native": "{\n  \"VLAN_INTERFACE\": {\n    \"Vlan214\": {\n      \"proxy_arp\": \"enabled\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Vlan214",
+              "config": {
+                "name": "Vlan214",
+                "sonic-proxy-arp": "enabled"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "arpcontrol-sonic-arp-svi-grat-enabled",
+    "native": "{\n  \"VLAN_INTERFACE\": {\n    \"Vlan214\": {\n      \"grat_arp\": \"enabled\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Vlan214",
+              "config": {
+                "name": "Vlan214",
+                "sonic-grat-arp": "enabled"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "arpcontrol-sonic-arp-physical-disabled",
+    "native": "{\n  \"INTERFACE\": {\n    \"Ethernet8\": {\n      \"proxy_arp\": \"disabled\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet8",
+              "config": {
+                "name": "Ethernet8",
+                "sonic-proxy-arp": "disabled"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "arpcontrol-sonic-arp-svi-proxy-disabled",
+    "native": "{\n  \"VLAN_INTERFACE\": {\n    \"Vlan214\": {\n      \"proxy_arp\": \"disabled\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Vlan214",
+              "config": {
+                "name": "Vlan214",
+                "sonic-proxy-arp": "disabled"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "arpcontrol-sonic-arp-svi-grat-disabled",
+    "native": "{\n  \"VLAN_INTERFACE\": {\n    \"Vlan214\": {\n      \"grat_arp\": \"disabled\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Vlan214",
+              "config": {
+                "name": "Vlan214",
+                "sonic-grat-arp": "disabled"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "arpcontrol-sonic-arp-svi-enabled-enabled",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan214\": {\n      \"vlanid\": \"214\"\n    }\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan214\": {\n      \"grat_arp\": \"enabled\",\n      \"proxy_arp\": \"enabled\"\n    },\n    \"Vlan214|192.0.2.1/24\": {}\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Vlan214",
+              "config": {
+                "name": "Vlan214",
+                "sonic-proxy-arp": "enabled",
+                "sonic-grat-arp": "enabled",
+                "address": [
+                  "192.0.2.1/24"
+                ]
+              }
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "vlan-id": 214,
+              "config": {
+                "vlan-id": 214
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "arpcontrol-sonic-arp-svi-enabled-disabled",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan214\": {\n      \"vlanid\": \"214\"\n    }\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan214\": {\n      \"grat_arp\": \"disabled\",\n      \"proxy_arp\": \"enabled\"\n    },\n    \"Vlan214|192.0.2.1/24\": {}\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Vlan214",
+              "config": {
+                "name": "Vlan214",
+                "sonic-proxy-arp": "enabled",
+                "sonic-grat-arp": "disabled",
+                "address": [
+                  "192.0.2.1/24"
+                ]
+              }
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "vlan-id": 214,
+              "config": {
+                "vlan-id": 214
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "arpcontrol-sonic-arp-svi-disabled-enabled",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan214\": {\n      \"vlanid\": \"214\"\n    }\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan214\": {\n      \"grat_arp\": \"enabled\",\n      \"proxy_arp\": \"disabled\"\n    },\n    \"Vlan214|192.0.2.1/24\": {}\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Vlan214",
+              "config": {
+                "name": "Vlan214",
+                "sonic-proxy-arp": "disabled",
+                "sonic-grat-arp": "enabled",
+                "address": [
+                  "192.0.2.1/24"
+                ]
+              }
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "vlan-id": 214,
+              "config": {
+                "vlan-id": 214
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "arpcontrol-sonic-arp-svi-disabled-disabled",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan214\": {\n      \"vlanid\": \"214\"\n    }\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan214\": {\n      \"grat_arp\": \"disabled\",\n      \"proxy_arp\": \"disabled\"\n    },\n    \"Vlan214|192.0.2.1/24\": {}\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Vlan214",
+              "config": {
+                "name": "Vlan214",
+                "sonic-proxy-arp": "disabled",
+                "sonic-grat-arp": "disabled",
+                "address": [
+                  "192.0.2.1/24"
+                ]
+              }
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "vlan-id": 214,
+              "config": {
+                "vlan-id": 214
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "arpcontrol-sonic-arp-scoped-enabled",
+    "native": "{\n  \"INTERFACE\": {\n    \"Ethernet8\": {\n      \"proxy_arp\": \"enabled\",\n      \"vrf_name\": \"VrfTenant\"\n    },\n    \"Ethernet8|198.51.100.1/24\": {}\n  },\n  \"PORT\": {\n    \"Ethernet8\": {\n      \"admin_status\": \"up\",\n      \"description\": \"LAB-EXTRANET\"\n    }\n  },\n  \"VLAN\": {\n    \"Vlan214\": {\n      \"vlanid\": \"214\"\n    }\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan214\": {\n      \"grat_arp\": \"enabled\",\n      \"proxy_arp\": \"disabled\",\n      \"vrf_name\": \"VrfTenant\"\n    },\n    \"Vlan214|192.0.2.1/24\": {}\n  },\n  \"VRF\": {\n    \"VrfTenant\": {\n      \"vni\": \"50214\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet8",
+              "config": {
+                "name": "Ethernet8",
+                "enabled": true,
+                "description": "LAB-EXTRANET",
+                "vrf": "VrfTenant",
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "sonic-proxy-arp": "enabled"
+              }
+            },
+            {
+              "name": "Vlan214",
+              "config": {
+                "name": "Vlan214",
+                "vrf": "VrfTenant",
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "sonic-proxy-arp": "disabled",
+                "sonic-grat-arp": "enabled"
+              }
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "vlan-id": 214,
+              "config": {
+                "vlan-id": 214
+              }
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "VrfTenant",
+              "config": {
+                "name": "VrfTenant",
+                "vni": 50214
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "arpcontrol-sonic-arp-scoped-disabled",
+    "native": "{\n  \"INTERFACE\": {\n    \"Ethernet8\": {\n      \"proxy_arp\": \"disabled\",\n      \"vrf_name\": \"VrfTenant\"\n    },\n    \"Ethernet8|198.51.100.1/24\": {}\n  },\n  \"PORT\": {\n    \"Ethernet8\": {\n      \"admin_status\": \"up\",\n      \"description\": \"LAB-EXTRANET\"\n    }\n  },\n  \"VLAN\": {\n    \"Vlan214\": {\n      \"vlanid\": \"214\"\n    }\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan214\": {\n      \"grat_arp\": \"disabled\",\n      \"proxy_arp\": \"enabled\",\n      \"vrf_name\": \"VrfTenant\"\n    },\n    \"Vlan214|192.0.2.1/24\": {}\n  },\n  \"VRF\": {\n    \"VrfTenant\": {\n      \"vni\": \"50214\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet8",
+              "config": {
+                "name": "Ethernet8",
+                "enabled": true,
+                "description": "LAB-EXTRANET",
+                "vrf": "VrfTenant",
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "sonic-proxy-arp": "disabled"
+              }
+            },
+            {
+              "name": "Vlan214",
+              "config": {
+                "name": "Vlan214",
+                "vrf": "VrfTenant",
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "sonic-proxy-arp": "enabled",
+                "sonic-grat-arp": "disabled"
+              }
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "vlan-id": 214,
+              "config": {
+                "vlan-id": 214
+              }
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "VrfTenant",
+              "config": {
+                "name": "VrfTenant",
+                "vni": 50214
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "pfcwd-port-forward",
     "native": "{\n  \"PFC_WD\": {\n    \"Ethernet12\": {\n      \"action\": \"forward\",\n      \"detection_time\": \"450\",\n      \"restoration_time\": \"1000\"\n    }\n  }\n}\n",
     "expected": {

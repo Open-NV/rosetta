@@ -1,0 +1,23 @@
+{
+  "started_utc": "2026-12-29T18:22:34Z",
+  "finished_utc": "2026-12-29T18:27:44Z",
+  "runner_revision": "1920331597a316ca6197d7b1ec62b85b09772c7b",
+  "runner_sha256": {
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/vyos/run.sh": "9bdf4da06e478c7cdc51c3689a3a8eaa5f13502d22a8026b426f5cd881902fa3",
+    "lab/vyos/run-container.sh": "be9ac682ce03553700f259d7f73d14db7e8c388977efc331681837d613368e0b",
+    "lab/vyos/run-container.py": "8d6796616f3d7136035f1a5d7292d9735955736ebf0b409bc91abed9effa90ce",
+    "lab/vyos/macsec/run.exp": "e2a4365f01b8bd536b87ae3fb11e362376e35bfceb0a4e3d9353ee1203a9de06",
+    "lab/vyos/validate-extra.py": "f0f3934714789756881e0792928563a9d733f22ebcce235ddda118211836ae48",
+    "lab/vyos/forwarding/probe.py": "cd2e537abe58ef8adad406b5abdab78edf601f7f67a9cef4a80764e4f5df380a",
+    "lab/vyos/bridgepolicy/bundle.py": "82f359ca0d56899105802e6cf89752e0afe472206e1034dfd422226bcd5ef4e8",
+    "lab/vyos/bridgepolicy/probe.py": "cb136ae956005ffe1996488a6d95a9c55c7818bd7c6b01e51b83d15fe5be71a8",
+    "lab/vyos/bridgepolicy/report.py": "a6181ae4e03733308ade3c9cbe165f525be8631680147aa121cd6d6f54ed01eb",
+    "lab/vyos/bridgepolicy/candidate.set": "9f3c474f5e70ec8642c9128ab51231f676efac62bb8c5b72f561ac5f44291118"
+  },
+  "artifact_sha256": {
+    "running-readback.set": "535701634d767d7b40b2b0cd6b2f8d432d57dcee3150a221be040a857d0f9b7e",
+    "trial.json": "a12bf4544fa7ccd2d9f365b518f33d44c1670a603086ce42b13d29c708775519"
+  },
+  "scope": "Two ports on an isolated software bridge, one fixed-MAC guest endpoint on each side. One UDP datagram per direction and selector, bracketed by controls. Quoting reconstructed in candidate order. No physical switch, sender authentication, DHCP snooping or dynamic ARP inspection claims."
+}

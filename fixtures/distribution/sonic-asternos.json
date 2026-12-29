@@ -1,0 +1,53 @@
+[
+  {
+    "id": "sonic-asternos-v6-urpf-strict-ethernet",
+    "feature": "Reverse path validation",
+    "profile": "asternos-enterprise-v6",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/ethernet-switching/urpf-configuration/",
+    "scope": "AsterNOS Enterprise v6 CLI; documented Ethernet interface context only. Exact software build and SKU applicability are unverified. This is separate from community SONiC CONFIG_DB.",
+    "release_context": "AsterNOS Enterprise v6 documentation track. The AsterNOS-VPP V6.1R0102P02 release note lists uRPF with an asterisk; exact SKU/build applicability is unverified.",
+    "native": "interface ethernet 1\n ip urpf strict",
+    "expected": {
+      "opennv-sonic-asternos-urpf:urpf": {
+        "profile": "asternos-enterprise-v6",
+        "interface": [{"name": "Ethernet1", "mode": "strict"}]
+      }
+    },
+    "assumption": "Synthetic Ethernet1 identifier based on the manual's command example. No target switch or image was exercised.",
+    "verification": "On the exact supported AsterNOS SKU/build, confirm command acceptance and `show interface urpf`; test ingress traffic with matching and nonmatching return routes, and account for the documented ECMP limitation."
+  },
+  {
+    "id": "sonic-asternos-v6-urpf-loose-ethernet",
+    "feature": "Reverse path validation",
+    "profile": "asternos-enterprise-v6",
+    "source": "https://docs.asternos.com/enterprise/v6/command-line-reference/ethernet-switching/urpf-configuration/",
+    "scope": "AsterNOS Enterprise v6 CLI; documented Ethernet interface context only. Exact software build and SKU applicability are unverified. This is separate from community SONiC CONFIG_DB.",
+    "release_context": "AsterNOS Enterprise v6 documentation track. The AsterNOS-VPP V6.1R0102P02 release note lists uRPF with an asterisk; exact SKU/build applicability is unverified.",
+    "native": "interface ethernet 1\n ip urpf loose",
+    "expected": {
+      "opennv-sonic-asternos-urpf:urpf": {
+        "profile": "asternos-enterprise-v6",
+        "interface": [{"name": "Ethernet1", "mode": "loose"}]
+      }
+    },
+    "assumption": "Synthetic Ethernet1 identifier based on the manual's command example. No target switch or image was exercised.",
+    "verification": "On the exact supported AsterNOS SKU/build, confirm command acceptance and `show interface urpf`; test that sources with a route are accepted and unrouted sources are rejected."
+  },
+  {
+    "id": "sonic-asternos-v5-urpf-remove-ethernet",
+    "feature": "Reverse path validation",
+    "profile": "asternos-enterprise-v5",
+    "source": "https://docs.asternos.com/enterprise/v5/command-line-reference/security-configuration/urpf-configuration/",
+    "scope": "AsterNOS Enterprise v5 CLI; documented Ethernet interface context only. Exact software release and SKU applicability are unverified. This is separate from community SONiC CONFIG_DB.",
+    "release_context": "AsterNOS Enterprise v5 documentation track. Exact software release, switch SKU, and runtime behavior are unverified.",
+    "native": "interface ethernet 1\n no ip urpf",
+    "expected": {
+      "opennv-sonic-asternos-urpf:urpf": {
+        "profile": "asternos-enterprise-v5",
+        "interface": [{"name": "Ethernet1", "mode": "disabled"}]
+      }
+    },
+    "assumption": "The `no ip urpf` form is documented by the v5 reference only and is not admitted for the v6 profile.",
+    "verification": "On an exact AsterNOS v5 target, check the interface context, command acceptance, and `show interface urpf` before and after removal."
+  }
+]

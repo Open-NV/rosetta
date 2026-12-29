@@ -488,6 +488,15 @@ def check_references(
             index,
             all(member["interface"] in interface_names for member in members),
         )
+    bridge_rules = (
+        rule
+        for chain in device.get("vyos-bridge-filter", {}).get("filter-set", [])
+        for rule in chain["bridge-rule"]
+    )
+    for index, rule in enumerate(bridge_rules, 1):
+        for key in ("inbound-interface", "outbound-interface"):
+            if key in rule:
+                ref("bridge-filter-" + key, index, rule[key] in interface_names)
     flows = device.get("flow-export", {})
     if flows.get("profile") == "nxos":
         ref("flow-netflow-feature", 1, flows.get("enabled") is True)

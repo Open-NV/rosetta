@@ -38,8 +38,8 @@ def _fixture(case_id):
     raise AssertionError(f"Fixture not found: {case_id}")
 
 
-def _project(profile, native):
-    projection = Projection(profile)
+def _project(profile, native, platform=None):
+    projection = Projection(profile, platform=platform)
     for statement in inspect(profile, native).statements:
         projection.consume(statement)
     return projection.data()
@@ -69,6 +69,164 @@ def test_iosxe_erspan_has_per_session_origin_and_destination():
         "address": "192.0.2.50",
         "origin": "192.0.2.51",
     }
+
+
+@pytest.mark.parametrize("platform", ["sm-x-16g4m2x", "sm-x-40g8m2x"])
+@pytest.mark.parametrize("encapsulation", ["replicate", "dot1q"])
+def test_iosxe_smx_local_destination_encapsulation_round_trips(platform, encapsulation):
+    native = (
+        "monitor session 1 source interface GigabitEthernet1/0/1 both\n"
+        f"monitor session 1 destination interface GigabitEthernet1/0/2 encapsulation {encapsulation}\n"
+    )
+    data = _project("iosxe", native, platform=platform)
+    assert data["platform"] == platform
+    assert data["mirror-session"][0]["destination"] == {
+        "kind": "interface",
+        "interface": "GigabitEthernet1/0/2",
+        "encapsulation": encapsulation,
+    }
+    assert _project("iosxe", render("iosxe", data), platform=platform) == data
+
+
+def test_iosxe_smx_omitted_destination_encapsulation_stays_omitted():
+    native = (
+        "monitor session 1 source interface GigabitEthernet1/0/1 rx\n"
+        "monitor session 1 destination interface GigabitEthernet1/0/2\n"
+    )
+    data = _project("iosxe", native, platform="sm-x-16g4m2x")
+    assert "encapsulation" not in data["mirror-session"][0]["destination"]
+    assert _project("iosxe", render("iosxe", data), platform="sm-x-16g4m2x") == data
+
+
+def test_iosxe_smx_source_session_limit_is_eight():
+    native = "".join(
+        f"monitor session {session} source interface GigabitEthernet1/0/{session} rx\n"
+        f"monitor session {session} destination interface GigabitEthernet1/0/24 encapsulation replicate\n"
+        for session in range(1, 10)
+    )
+    with pytest.raises(ConfigError):
+        _project("iosxe", native, platform="sm-x-16g4m2x")
+
+
+def test_iosxe_smx_eight_sessions_are_allowed_and_multiple_sources_share_one_session():
+    native = (
+        "monitor session 1 source interface GigabitEthernet1/0/1 rx\n"
+        "monitor session 1 source interface GigabitEthernet1/0/3 tx\n"
+        "monitor session 1 destination interface GigabitEthernet1/0/2 encapsulation replicate\n"
+        + "".join(
+            f"monitor session {session} source interface GigabitEthernet1/0/{session + 3} both\n"
+            f"monitor session {session} destination interface GigabitEthernet1/0/24 encapsulation replicate\n"
+            for session in range(2, 9)
+        )
+    )
+    data = _project("iosxe", native, platform="sm-x-40g8m2x")
+    assert len(data["mirror-session"]) == 8
+    assert [source["direction"] for source in data["mirror-session"][0]["mirror-source"]] == [
+        "rx",
+        "tx",
+    ]
+    assert _project("iosxe", render("iosxe", data), platform="sm-x-40g8m2x") == data
+
+
+@pytest.mark.parametrize(
+    "profile,platform,native",
+    [
+        (
+            "iosxe",
+            None,
+            "monitor session 1 source interface GigabitEthernet1/0/1 rx\n"
+            "monitor session 1 destination interface GigabitEthernet1/0/2 encapsulation replicate\n",
+        ),
+        (
+            "ios",
+            None,
+            "monitor session 1 source interface GigabitEthernet1/0/1 rx\n"
+            "monitor session 1 destination interface GigabitEthernet1/0/2 encapsulation replicate\n",
+        ),
+        (
+            "iosxe",
+            "sm-x-16g4m2x",
+            "monitor session 1 source interface GigabitEthernet1/0/1 rx\n"
+            "monitor session 1 destination interface GigabitEthernet1/0/2 encapsulation dot1q vlan 10\n",
+        ),
+        (
+            "iosxe",
+            "sm-x-16g4m2x",
+            "monitor session 1 source interface GigabitEthernet1/0/1 rx\n"
+            "monitor session 1 destination interface GigabitEthernet1/0/2 ingress dot1q vlan 10\n",
+        ),
+    ],
+)
+def test_smx_destination_encapsulation_is_profile_and_scope_limited(profile, platform, native):
+    with pytest.raises(ConfigError):
+        _project(profile, native, platform=platform)
+
+
+@pytest.mark.parametrize(
+    "platform",
+    ["sm-x-16g4m2x", "sm-x-40g8m2x"],
+)
+def test_smx_hardware_context_cannot_be_used_with_classic_ios(platform):
+    with pytest.raises(ConfigError):
+        Projection("ios", platform=platform)
+
+
+@pytest.mark.parametrize("platform", [[], {}, True])
+def test_smx_hardware_context_rejects_malformed_platform_type(platform):
+    with pytest.raises(ConfigError):
+        Projection("iosxe", platform=platform)
+
+
+@pytest.mark.parametrize("platform", ["sm-x-16g4m2x", "sm-x-40g8m2x"])
+def test_smx_platform_context_without_mirror_config_returns_no_projection(platform):
+    assert Projection("iosxe", platform=platform).data() is None
+
+
+@pytest.mark.parametrize("encapsulation", [[], {}, True, "replicate-extra"])
+def test_smx_typed_destination_rejects_malformed_encapsulation_values(encapsulation):
+    data = {
+        "profile": "iosxe",
+        "platform": "sm-x-16g4m2x",
+        "mirror-session": [
+            {
+                "id": 1,
+                "kind": "local",
+                "mirror-source": [
+                    {
+                        "sequence": 1,
+                        "kind": "interface",
+                        "interface": "GigabitEthernet1/0/1",
+                        "direction": "rx",
+                    }
+                ],
+                "destination": {
+                    "kind": "interface",
+                    "interface": "GigabitEthernet1/0/2",
+                    "encapsulation": encapsulation,
+                },
+            }
+        ],
+    }
+    with pytest.raises(ConfigError):
+        validate(data)
+
+
+def test_smx_native_projection_does_not_accept_managed_cedge_profile():
+    with pytest.raises(ConfigError):
+        Projection("iosxe_sdwan", platform="sm-x-16g4m2x")
+
+
+def test_smx_module_context_does_not_infer_erspan_support():
+    native = (
+        "monitor session 1 type erspan-source\n"
+        " source interface GigabitEthernet1/0/1 rx\n"
+        " destination\n"
+        "  erspan-id 1\n"
+        "  ip address 192.0.2.2\n"
+        "  origin ip address 192.0.2.1\n"
+    )
+    with pytest.raises(ConfigError):
+        _project("iosxe", native, platform="sm-x-16g4m2x")
 
 
 def test_nxos_erspan_keeps_global_origin_and_default_shutdown():
@@ -242,6 +400,27 @@ def test_incomplete_or_ambiguous_native_sessions_fail(profile, native):
                     "kind": "local",
                     "mirror-source": [{"kind": "vlan", "vlan": 10, "direction": "rx"}],
                     "destination": {"kind": "cpu"},
+                }
+            ],
+        },
+        {
+            "profile": "iosxe",
+            "mirror-session": [
+                {
+                    "id": 1,
+                    "kind": "local",
+                    "mirror-source": [
+                        {
+                            "kind": "interface",
+                            "interface": "GigabitEthernet1/0/1",
+                            "direction": "rx",
+                        }
+                    ],
+                    "destination": {
+                        "kind": "interface",
+                        "interface": "GigabitEthernet1/0/2",
+                        "encapsulation": "replicate",
+                    },
                 }
             ],
         },

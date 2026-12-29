@@ -159,7 +159,83 @@ PLANS = {
     "-": "Revisit only if the deployment uses this role",
 }
 
+# Separate procedures, proposal rejection cases and cross-feature examples.
+# Files in this index never provide primary configuration or image credit.
+SUPPLEMENT_FILES = {
+    ("iosxe", "SPAN and ERSPAN"): ("fixtures/supplements/iosxe-smx-span.json",),
+    ("ios", "Packet capture"): (
+        "fixtures/operational/cisco-ethernet-capture-ios.txt",
+        "fixtures/operational/cisco-ethernet-capture-ios.json",
+    ),
+    ("iosxe", "Packet capture"): (
+        "fixtures/operational/cisco-ethernet-capture.txt",
+        "fixtures/operational/cisco-ethernet-capture.json",
+    ),
+    ("sonic", "QinQ and EVC"): ("fixtures/proposals/sonic/vlan-stacking/cases.json",),
+    **{
+        ("vyos", feature): ("fixtures/supplements/vyos-ethernet-protection.json",)
+        for feature in (
+            "Bridging and FDB",
+            "Port security",
+            "Storm control",
+            "DHCP snooping",
+            "ARP inspection and IP source guard",
+            "VyOS VPP",
+            "MAC ACLs",
+            "Firewall",
+        )
+    },
+}
+
 LAB_OBJECTIVES = {
+    (
+        "ios",
+        "Reverse path validation",
+    ): "On the target IOS train, verify both return paths, default-only routes, source MAC verification on an Ethernet adjacency, numbered IPv4 exceptions and named IPv6 ACL counters. Review the self-ping risk.",
+    (
+        "iosxe",
+        "Reverse path validation",
+    ): "Verify strict and loose on both families on autonomous XE. Check the named IPv6 exception, default-only behavior and per-interface counters against connected, asymmetric and unmatched paths.",
+    (
+        "iosxe_sdwan",
+        "Reverse path validation",
+    ): "Require a qualified Manager workflow. Compare preview, attachment result, SD-WAN and running views, then retest filtering and rollback. Check the known missing-command scenario.",
+    (
+        "nxos",
+        "Reverse path validation",
+    ): "Confirm the SKU, line card and global reload prerequisites. Check IPv4 and IPv6 coupling, explicit and default-only returns, strict and loose drops, and interface counters.",
+    (
+        "iosxr",
+        "Reverse path validation",
+    ): "Confirm the hardware profile and Ethernet port type. Compare IPv4 and IPv6 strict and loose treatment for VRF-scoped returns, default-only routes and equal-cost paths with per-card counters.",
+    (
+        "eos",
+        "Reverse path validation",
+    ): "Both local cEOS trials rejected the tested form. Check the selected physical platform and release, then verify strict and loose modes, ECMP limits and default behavior on a routed port.",
+    (
+        "sonic",
+        "Reverse path validation",
+    ): "Establish a released upstream model independently of AsterNOS. For a matching AsterNOS build, verify ECMP limits, neighbor reachability and strict versus loose outcomes before testing removal.",
+    (
+        "vyos",
+        "Reverse path validation",
+    ): "Repeat the dual-stack strict, loose, disable and restore sequence with a global policy. Compare missing and default-only returns, explicit disable precedence, tagged ports, VRFs and per-rule counters.",
+    (
+        "vyos",
+        "Bridging and FDB",
+    ): "Read back 10, 300 and zero aging. Check live timers and timed MAC learning, expiry and port isolation. Verify unknown flooding and STP behavior separately.",
+    (
+        "vyos",
+        "VyOS VPP",
+    ): "Validate hugepages, CPU isolation, boot and VPP activation first. Vary the global L2 MAC cap with bounded memory, read back resource use and verify learning and recovery at a small limit.",
+    (
+        "ios",
+        "Packet capture",
+    ): "Check bounded Ethernet capture filters on an isolated IOS image. Verify the explicit capture buffer and point association, packet limit, timer, stop and cleanup using synthetic endpoints.",
+    (
+        "iosxe",
+        "Packet capture",
+    ): "On autonomous XE, test a bounded named Ethernet capture with synthetic endpoints. Verify direction, filters, limits, stop and deletion without archiving payloads.",
     ("ios", "BGP large communities"): (
         "Find explicit type 32 support for the classic IOS train. Check receive and export "
         "separately in IOSv. Ordinary and extended community commands alone are insufficient."
@@ -613,6 +689,7 @@ def build(csv_data, operations=None, hints=None):
         "frr_file_examples",
         "controller_files",
         "macsec_variant_ids",
+        "supplemental_files",
     ]
     table = io.StringIO()
     writer = csv.writer(table, lineterminator="\n")
@@ -666,6 +743,7 @@ def build(csv_data, operations=None, hints=None):
                 if platform == "iosxe_sdwan"
                 else "",
                 " ".join(macsec[platform]) if row["feature"] == "MACsec policy" else "",
+                " ".join(SUPPLEMENT_FILES.get((platform, row["feature"]), ())),
             )
         )
         bucket = stats[platform]
@@ -703,7 +781,7 @@ def build(csv_data, operations=None, hints=None):
             "",
             "Each unresolved row has a [proposed acceptance check](qualification-targets.psv) and a platform-specific prerequisite in the CSV and explorer. A single-image test checks configuration. A peer test may use a host, protocol implementation or external service alongside one guest. A physical test targets behavior a software image cannot establish. For managed XE, every path also requires a matching Controller and enrolled device. These proposals leave applicability unresolved.",
             "",
-            "The supplemental CSV columns point to [MACsec policy variants](../docs/macsec-variants.md), [standalone Controller policy files](../docs/controller-policy.md), [Manager preview examples](../fixtures/manager/), [Cyber Vision profiles and bindings](../docs/cybervision.md), vendor-specific SONiC CLI examples under [distribution fixtures](../fixtures/distribution/) and FRR files for [RIP](../docs/frr-rip.md), [OSPFv3, IS-IS and PBR](../docs/frr-split.md) or [experimental IS-IS SR-MPLS](../lab/sonic/segment/). Distribution examples remain separate from upstream SONiC CONFIG_DB evidence, readbacks and support claims. These files include negative cases. Their presence alone gives no readback credit. The [RIP partners](../lab/sonic/rip/partner/) and [OSPFv3 and IS-IS endpoints](../lab/sonic/split/interior/) used the packaged daemons directly. Their readbacks and route checks leave native SONiC integration open. The local-reachability filter records endpoint replies separately from transit forwarding. It adds no forwarding credit. Use the linked tests to check the expected outcome.",
+            "The supplemental_files column links [SM-X local SPAN examples](../fixtures/supplements/iosxe-smx-span.json), [Cisco EPC procedure models](../docs/cisco-ethernet-capture.md), [VyOS filter and port controls](../docs/vyos-ethernet-protection-limits.md) and [SONiC proposal rejection cases](../fixtures/proposals/sonic/vlan-stacking/README.md). These supplements receive no primary configuration credit. The remaining supplemental CSV columns point to [MACsec policy variants](../docs/macsec-variants.md), [standalone Controller policy files](../docs/controller-policy.md), [Manager preview examples](../fixtures/manager/), [Cyber Vision profiles and bindings](../docs/cybervision.md), vendor-specific SONiC CLI examples under [distribution fixtures](../fixtures/distribution/) and FRR files for [RIP](../docs/frr-rip.md), [OSPFv3, IS-IS and PBR](../docs/frr-split.md) or [experimental IS-IS SR-MPLS](../lab/sonic/segment/). Distribution examples remain separate from upstream SONiC CONFIG_DB evidence, readbacks and support claims. These files include negative cases. Their presence alone gives no readback credit. The [RIP partners](../lab/sonic/rip/partner/) and [OSPFv3 and IS-IS endpoints](../lab/sonic/split/interior/) used the packaged daemons directly. Their readbacks and route checks leave native SONiC integration open. The local-reachability filter records endpoint replies separately from transit forwarding. It adds no forwarding credit. Use the linked tests to check the expected outcome.",
             "",
             "Local columns overlap each other and the example counts. A local syntax check exercises the packaged CLI parser only and leaves native device support open. An incomplete lab attempt records a reached step or timeout and contributes no readback. A local commit alone leaves readback open. Software forwarding covers measured traffic on a virtual link and leaves hardware validation open. A configuration readback may be limited to a database row. A control-plane check may cover just one peer and family. Negative history retains mismatches and rejections even after later trials succeed. Evidence lines point to the original records. A readback from one example and a typed result from another cannot be combined into an end-to-end claim.",
             "",

@@ -1,10 +1,11 @@
-"""Strict VyOS bridge-filter subset for exact and masked MAC criteria."""
+"""Strict VyOS bridge-filter subset for MAC, interface, and transport matches."""
 
 from __future__ import annotations
 
 import re
 
 from .model import ConfigError
+from .vyos_bridge import NAME, PORT
 
 PROFILES = {"vyos"}
 _HOOKS = {"forward", "input", "output", "prerouting"}
@@ -15,8 +16,14 @@ _FIELDS = {
     "source-mac-address-mask",
     "destination-mac-address",
     "destination-mac-address-mask",
+    "inbound-interface",
+    "outbound-interface",
+    "protocol",
+    "source-port",
+    "destination-port",
 }
 _MAC = re.compile(r"(?:[0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}")
+_PROTOCOLS = {"tcp", "udp", "tcp_udp"}
 
 
 def _fail(message: str = "Unsupported VyOS bridge MAC-filter configuration") -> None:
@@ -35,6 +42,24 @@ def _number(value: object) -> int:
     result = int(value)
     if result > 999999:
         _fail("Bridge firewall rule number must be 1 through 999999")
+    return result
+
+
+def _interface(value: object, label: str) -> str:
+    if not isinstance(value, str):
+        _fail(f"Invalid {label} interface name")
+    member = PORT.fullmatch(value)
+    if not NAME.fullmatch(value) and not (member and (member[1] is None or int(member[1]) <= 4094)):
+        _fail(f"Invalid {label} interface name")
+    return value
+
+
+def _port(value: object, label: str) -> int:
+    if not isinstance(value, str) or not re.fullmatch(r"[1-9][0-9]{0,4}", value):
+        _fail(f"Invalid {label} port")
+    result = int(value)
+    if result > 65535:
+        _fail(f"Invalid {label} port")
     return result
 
 
@@ -64,7 +89,7 @@ def _set_field(row: dict, field: str, value: object) -> None:
 
 
 class Projection:
-    """Collect base bridge filter rules whose match criteria are MAC addresses."""
+    """Collect base bridge filters with a lossless, bounded criterion subset."""
 
     def __init__(self, profile: str):
         if not isinstance(profile, str) or profile not in PROFILES:
@@ -103,6 +128,25 @@ class Projection:
             if len(path) != 2 or path[1] not in _ACTIONS:
                 _fail("Only bridge firewall accept and drop actions are modeled")
             _set_field(rule, "action", path[1])
+            return True
+        if path[0] == "protocol":
+            if len(path) != 2 or path[1] not in _PROTOCOLS:
+                _fail("Only TCP and UDP bridge protocols are modeled")
+            _set_field(rule, "protocol", path[1])
+            return True
+        if path[0] in {"inbound-interface", "outbound-interface"}:
+            field = path[0]
+            if len(path) != 3 or path[1] != "name":
+                _fail("Only exact bridge firewall interface names are modeled")
+            if field == "inbound-interface" and hook not in {"forward", "input", "prerouting"}:
+                _fail("Inbound interface criteria are unsupported at this bridge hook")
+            if field == "outbound-interface" and hook not in {"forward", "output"}:
+                _fail("Outbound interface criteria are unsupported at this bridge hook")
+            _set_field(rule, field, _interface(path[2], field))
+            return True
+        if path[0] in {"source", "destination"} and len(path) == 3 and path[1] == "port":
+            field = path[0] + "-port"
+            _set_field(rule, field, _port(path[2], field))
             return True
         if len(path) != 3 or path[0] not in {"source", "destination"}:
             _fail("Unsupported criterion in a MAC-filter rule")
@@ -179,20 +223,50 @@ def validate(data: dict) -> dict:
                     if mask == "00:00:00:00:00:00":
                         _fail("An all-zero MAC mask matches every address")
                     criteria[mask_key] = mask
+            for field in ("inbound-interface", "outbound-interface"):
+                if field in row:
+                    allowed_hooks = (
+                        {"forward", "input", "prerouting"}
+                        if field == "inbound-interface"
+                        else {"forward", "output"}
+                    )
+                    if hook not in allowed_hooks:
+                        _fail(f"{field} is unsupported at the {hook} hook")
+                    criteria[field] = _interface(row[field], field)
+            protocol = row.get("protocol")
+            if protocol is not None:
+                if not isinstance(protocol, str) or protocol not in _PROTOCOLS:
+                    _fail("Only TCP and UDP bridge protocols are modeled")
+                criteria["protocol"] = protocol
+            has_ports = False
+            for field in ("source-port", "destination-port"):
+                if field in row:
+                    value = row[field]
+                    if type(value) is not int or not 1 <= value <= 65535:
+                        _fail(f"Invalid {field}")
+                    criteria[field] = value
+                    has_ports = True
+            if has_ports and protocol not in _PROTOCOLS:
+                _fail("Transport ports require an explicit TCP or UDP protocol")
             if not criteria:
-                _fail("Every modeled rule must match a source or destination MAC")
+                _fail("Every modeled rule must contain a supported match criterion")
 
             order = row["command-order"]
             expected = {"action", *criteria}
             if (
-                not isinstance(order, list)
+                set(row) - {"number", "command-order"} != expected
+                or not isinstance(order, list)
                 or any(not isinstance(item, str) for item in order)
                 or len(order) != len(set(order))
                 or set(order) != expected
             ):
                 _fail("Bridge rule command order does not match its settings")
             checked_rows.append(
-                {"number": number, **{field: row[field] for field in order}, "command-order": order}
+                {
+                    "number": number,
+                    **{field: row[field] for field in order},
+                    "command-order": list(order),
+                }
             )
         checked_chains.append(
             {
@@ -218,6 +292,13 @@ def render(profile: str, data: dict) -> str:
                 value = row[field]
                 if field == "action":
                     output.append(f"{base} action {value}\n")
+                elif field == "protocol":
+                    output.append(f"{base} protocol {value}\n")
+                elif field in {"inbound-interface", "outbound-interface"}:
+                    output.append(f"{base} {field} name {value}\n")
+                elif field in {"source-port", "destination-port"}:
+                    side = field.removesuffix("-port")
+                    output.append(f"{base} {side} port {value}\n")
                 else:
                     side, criterion = field.split("-", 1)
                     output.append(f"{base} {side} {criterion} {value}\n")

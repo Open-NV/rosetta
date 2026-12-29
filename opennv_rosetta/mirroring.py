@@ -102,11 +102,19 @@ def _set_once(row, key, value):
 class Projection:
     """Consume selected native port-mirroring forms without normalizing syntax."""
 
-    def __init__(self, profile: str):
-        if profile not in PROFILES:
+    def __init__(self, profile: str, platform: str | None = None):
+        if not isinstance(profile, str) or profile not in PROFILES:
+            _fail()
+        if platform is not None and (
+            profile != "iosxe"
+            or not isinstance(platform, str)
+            or platform not in {"sm-x-16g4m2x", "sm-x-40g8m2x"}
+        ):
             _fail()
         self.profile = profile
         self.config = {"profile": profile}
+        if platform is not None:
+            self.config["platform"] = platform
         self._nxos_shutdown_only = set()
 
     def _parse_source(self, row, kind, raw, direction=None, acl=None):
@@ -169,6 +177,24 @@ class Projection:
             row["kind"] = "local"
             interface = _cisco_interface(match[2])
             _set_once(row, "destination", {"kind": "interface", "interface": interface})
+            return True
+        match = re.fullmatch(
+            r"monitor session ([1-9][0-9]{0,4}) destination interface (\S+) encapsulation (replicate|dot1q)",
+            line,
+        )
+        if match:
+            if self.config.get("platform") not in {"sm-x-16g4m2x", "sm-x-40g8m2x"}:
+                _fail()
+            row = _session(self.config, self.profile, match[1])
+            if row.get("kind") not in {None, "local"}:
+                _fail()
+            row["kind"] = "local"
+            interface = _cisco_interface(match[2])
+            _set_once(
+                row,
+                "destination",
+                {"kind": "interface", "interface": interface, "encapsulation": match[3]},
+            )
             return True
         if line.startswith("monitor session "):
             _fail()
@@ -391,7 +417,9 @@ class Projection:
         return self._consume_eos(statement)
 
     def data(self):
-        if len(self.config) == 1:
+        if not any(
+            key in self.config for key in ("mirror-session", "erspan-origin", "port-mirror")
+        ):
             return None
         validate(self.config)
         return self.config
@@ -400,12 +428,20 @@ class Projection:
 def validate(data):
     if (
         not isinstance(data, dict)
+        or not isinstance(data.get("profile"), str)
         or data.get("profile") not in PROFILES
-        or set(data) - {"profile", "mirror-session", "erspan-origin", "port-mirror"}
+        or set(data) - {"profile", "platform", "mirror-session", "erspan-origin", "port-mirror"}
         or not any(key in data for key in ("mirror-session", "erspan-origin", "port-mirror"))
     ):
         _fail()
     profile = data["profile"]
+    platform = data.get("platform")
+    if "platform" in data and (
+        profile != "iosxe"
+        or not isinstance(platform, str)
+        or platform not in {"sm-x-16g4m2x", "sm-x-40g8m2x"}
+    ):
+        _fail()
     if profile == "vyos":
         if set(data) != {"profile", "port-mirror"}:
             _fail()
@@ -471,6 +507,8 @@ def validate(data):
         seen.add(identifier)
         if not isinstance(row.get("kind"), str) or row["kind"] not in {"local", "erspan-source"}:
             _fail()
+        if platform in {"sm-x-16g4m2x", "sm-x-40g8m2x"} and row["kind"] != "local":
+            _fail()
         if profile == "ios" and row["kind"] != "local":
             _fail()
         if "shutdown" in row and (profile != "nxos" or row["shutdown"] is not True):
@@ -524,7 +562,10 @@ def validate(data):
         if not isinstance(destination, dict) or not isinstance(destination.get("kind"), str):
             _fail()
         if destination["kind"] == "interface":
-            if set(destination) != {"kind", "interface"}:
+            if set(destination) not in (
+                {"kind", "interface"},
+                {"kind", "interface", "encapsulation"},
+            ):
                 _fail()
             interface = destination["interface"]
             _eos_interface(interface) if profile == "eos" else _cisco_interface(interface)
@@ -588,11 +629,32 @@ def validate(data):
                 _fail()
         elif "erspan-id" in row:
             _fail()
+        if "platform" in row:
+            _fail()
+        if destination.get("encapsulation") is not None:
+            if (
+                profile != "iosxe"
+                or platform not in {"sm-x-16g4m2x", "sm-x-40g8m2x"}
+                or destination.get("kind") != "interface"
+                or set(destination) != {"kind", "interface", "encapsulation"}
+                or not isinstance(destination["encapsulation"], str)
+                or destination["encapsulation"] not in {"replicate", "dot1q"}
+            ):
+                _fail()
+        elif destination.get("kind") == "interface" and set(destination) != {"kind", "interface"}:
+            _fail()
+    if platform in {"sm-x-16g4m2x", "sm-x-40g8m2x"} and len(sessions) > 8:
+        _fail()
     return data
 
 
 def render(profile, data):
-    if profile not in PROFILES or not isinstance(data, dict) or data.get("profile") != profile:
+    if (
+        not isinstance(profile, str)
+        or profile not in PROFILES
+        or not isinstance(data, dict)
+        or data.get("profile") != profile
+    ):
         _fail()
     validate(data)
     if profile == "vyos":
@@ -640,9 +702,10 @@ def render(profile, data):
                     line += f" {source['direction']}"
                 lines.append(line)
             destination = row["destination"]
-            lines.append(
-                f"monitor session {identifier} destination interface {destination['interface']}"
-            )
+            line = f"monitor session {identifier} destination interface {destination['interface']}"
+            if destination.get("encapsulation") in {"replicate", "dot1q"}:
+                line += f" encapsulation {destination['encapsulation']}"
+            lines.append(line)
             continue
         if profile == "iosxe":
             lines.append(f"monitor session {identifier} type erspan-source")

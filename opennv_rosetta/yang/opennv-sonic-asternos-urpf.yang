@@ -1,0 +1,65 @@
+module opennv-sonic-asternos-urpf {
+  yang-version 1.1;
+  namespace "urn:opennv:sonic-asternos-urpf";
+  prefix oau;
+
+  organization "OpenNV";
+  description
+    "Offline CLI representation for AsterNOS Enterprise uRPF examples.
+     This distribution-specific model does not describe community SONiC
+     CONFIG_DB, a standards-track model, or device support beyond the
+     vendor documentation cited below.";
+
+  revision 2026-12-29 {
+    description
+      "Model AsterNOS Enterprise v5/v6 Ethernet uRPF CLI examples.";
+    reference
+      "https://docs.asternos.com/enterprise/v5/command-line-reference/security-configuration/urpf-configuration/
+       https://docs.asternos.com/enterprise/v6/command-line-reference/ethernet-switching/urpf-configuration/";
+  }
+
+  container urpf {
+    leaf profile {
+      type enumeration {
+        enum asternos-enterprise-v5;
+        enum asternos-enterprise-v6;
+      }
+      mandatory true;
+      description
+        "Selects the AsterNOS documentation track. This profile does not
+         identify or qualify an exact software image or hardware SKU.";
+    }
+
+    list interface {
+      key "name";
+      ordered-by user;
+      min-elements 1;
+      description
+        "Ethernet interface command contexts from the cited AsterNOS CLI
+         references. The local representation intentionally does not infer
+         LAG or VLAN interface spellings.";
+
+      leaf name {
+        type string {
+          pattern 'Ethernet[1-9][0-9]{0,3}';
+        }
+      }
+
+      leaf mode {
+        type enumeration {
+          enum strict;
+          enum loose;
+          enum disabled;
+        }
+        mandatory true;
+        description
+          "The v5 reference documents `no ip urpf`; the v6 reference does not
+           document a removal form. `disabled` is therefore v5-only.";
+      }
+
+      must "mode != 'disabled' or ../profile = 'asternos-enterprise-v5'" {
+        error-message "AsterNOS v6 does not document the no ip urpf form";
+      }
+    }
+  }
+}

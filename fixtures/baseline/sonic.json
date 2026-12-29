@@ -412,6 +412,380 @@
       }
     }
   },
+  "sonic-arp-physical-disabled": {
+    "native_sha256": "09f92cd4ae2f009113ea67e379feb019e642bf234d5658f83d5e9018fe2eda72",
+    "statements": 1,
+    "syntax_sha256": "53d487c00ec956c01298f02f2d660227c57ddf8116eaa8e67eed602feb1972f1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet8",
+                "sonic-proxy-arp": "disabled"
+              },
+              "name": "Ethernet8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-arp-physical-enabled": {
+    "native_sha256": "b0059cdee580fbe5be18ec0fc32641dee02ed4a636fefd5b54a713cc9a63bc63",
+    "statements": 1,
+    "syntax_sha256": "dc5bf03a6cd45588cb744933c70f6764cb6b40150d1c370481d768f1d25991bc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet8",
+                "sonic-proxy-arp": "enabled"
+              },
+              "name": "Ethernet8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-arp-scoped-disabled": {
+    "native_sha256": "00680e91f0cf55d009212b104c9d0699b3b52f62b17852ebbf5455cbfc80287f",
+    "statements": 7,
+    "syntax_sha256": "9c26104152f6ba47783c2d7ea2993811827461160f164b43fa37a12724f709aa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "description": "LAB-EXTRANET",
+                "enabled": true,
+                "name": "Ethernet8",
+                "sonic-proxy-arp": "disabled",
+                "vrf": "VrfTenant"
+              },
+              "name": "Ethernet8"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "Vlan214",
+                "sonic-grat-arp": "disabled",
+                "sonic-proxy-arp": "enabled",
+                "vrf": "VrfTenant"
+              },
+              "name": "Vlan214"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "VrfTenant",
+                "vni": 50214
+              },
+              "name": "VrfTenant"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 214
+              },
+              "vlan-id": 214
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-arp-scoped-enabled": {
+    "native_sha256": "1f697e5efa0fc8ce68f1aeb7023897804025625320cd29ea82df783d02f376e6",
+    "statements": 7,
+    "syntax_sha256": "1a82e3cfbd41d6237911b73f65901600e51323984729cc1db1c00a3977a1f788",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "description": "LAB-EXTRANET",
+                "enabled": true,
+                "name": "Ethernet8",
+                "sonic-proxy-arp": "enabled",
+                "vrf": "VrfTenant"
+              },
+              "name": "Ethernet8"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "Vlan214",
+                "sonic-grat-arp": "enabled",
+                "sonic-proxy-arp": "disabled",
+                "vrf": "VrfTenant"
+              },
+              "name": "Vlan214"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "VrfTenant",
+                "vni": 50214
+              },
+              "name": "VrfTenant"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 214
+              },
+              "vlan-id": 214
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-arp-svi-disabled-disabled": {
+    "native_sha256": "73f6c6d2e843aeb6d362fe7a5b968a65aa820f0deb8e325d77b0963bbc7d036d",
+    "statements": 3,
+    "syntax_sha256": "869bd9b98c4507d1293bb4921f5d999c8f9fccca360f0d20afb5f52c5726521d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "Vlan214",
+                "sonic-grat-arp": "disabled",
+                "sonic-proxy-arp": "disabled"
+              },
+              "name": "Vlan214"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 214
+              },
+              "vlan-id": 214
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-arp-svi-disabled-enabled": {
+    "native_sha256": "f058f94b83369abd4d9e01c714d8b3453718d88bea8deeb488f2619aeccd0afe",
+    "statements": 3,
+    "syntax_sha256": "454647d9999f1893e404503bb7f0e21fb64e78ee04e13e93f98793e1bbc4fc74",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "Vlan214",
+                "sonic-grat-arp": "enabled",
+                "sonic-proxy-arp": "disabled"
+              },
+              "name": "Vlan214"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 214
+              },
+              "vlan-id": 214
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-arp-svi-enabled-disabled": {
+    "native_sha256": "d7b27905d7040eb890d1bb51d399cb24229d1c9b880999c2092503f9634f7e95",
+    "statements": 3,
+    "syntax_sha256": "bb8e8fd05249102cc25a93df80d7032fc32fc881bbf751919173e20814177da3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "Vlan214",
+                "sonic-grat-arp": "disabled",
+                "sonic-proxy-arp": "enabled"
+              },
+              "name": "Vlan214"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 214
+              },
+              "vlan-id": 214
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-arp-svi-enabled-enabled": {
+    "native_sha256": "82d37dbe10354507507b271f47062ea35b70c2dcf8e5d2b809ad02e766851c33",
+    "statements": 3,
+    "syntax_sha256": "818d5c0cbb54364843bf62cd8c9223ddba06168937aa7c7f54daef602f7de1c6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "Vlan214",
+                "sonic-grat-arp": "enabled",
+                "sonic-proxy-arp": "enabled"
+              },
+              "name": "Vlan214"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 214
+              },
+              "vlan-id": 214
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-arp-svi-grat-disabled": {
+    "native_sha256": "a708405bba8715390d945f3d182d90103ade2c3f016e33bd53e068dddf8761b5",
+    "statements": 1,
+    "syntax_sha256": "507c7029e03c75c766a17911869e1d1bada0acf704aebbc2f01ef7cf6007e143",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vlan214",
+                "sonic-grat-arp": "disabled"
+              },
+              "name": "Vlan214"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-arp-svi-grat-enabled": {
+    "native_sha256": "909d93918ac0d5dd52ee6ec567b1b6b718fd71bae858566ae7e7c2cb0a5bca0e",
+    "statements": 1,
+    "syntax_sha256": "f732623d70107d75a61ae43177816a5e262e10e4a102ae2d3473f6e5e628fd93",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vlan214",
+                "sonic-grat-arp": "enabled"
+              },
+              "name": "Vlan214"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-arp-svi-proxy-disabled": {
+    "native_sha256": "838dedaa2c3c9729f4708b00ad7ba8f7d6c427680f183425d45c13fbd460066d",
+    "statements": 1,
+    "syntax_sha256": "db9e8db625720d23b2edac3490ba278578f4d817b7cc3edba20e079619ed4ac4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vlan214",
+                "sonic-proxy-arp": "disabled"
+              },
+              "name": "Vlan214"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-arp-svi-proxy-enabled": {
+    "native_sha256": "636d1e66d061e3d96d89e7b807a6c4adb36bd95e69a8458657ec159236392af3",
+    "statements": 1,
+    "syntax_sha256": "d7cf2aeb77b0c487596e5b03a770a1244d107170ea4fa9899eca5c8ba61e4e89",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vlan214",
+                "sonic-proxy-arp": "enabled"
+              },
+              "name": "Vlan214"
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-bgp-af-max-prefix-restart-seconds": {
     "native_sha256": "3c4f44e69216e345f732514955a7b7c5c813d0943b4c5cf9128be311e4879cb8",
     "statements": 3,

@@ -1,0 +1,8 @@
+monitor capture DOC-CAP interface GigabitEthernet 0/0/1 both
+monitor capture DOC-CAP match ipv4 host 192.0.2.10 host 198.51.100.20
+monitor capture DOC-CAP limit duration 10 packet-length 128 packets 100
+monitor capture DOC-CAP buffer circular size 1
+monitor capture DOC-CAP start
+monitor capture DOC-CAP stop
+monitor capture DOC-CAP clear
+no monitor capture DOC-CAP

@@ -2063,6 +2063,25 @@ module opennv-rosetta {
             type enumeration { enum accept; enum drop; }
             mandatory true;
           }
+          leaf protocol {
+            type enumeration { enum tcp; enum udp; enum tcp_udp; }
+          }
+          leaf inbound-interface {
+            type string { pattern '(br(0|[1-9][0-9]{0,4})|(eth|bond)(0|[1-9][0-9]{0,4})([.]([1-9][0-9]{0,2}|[1-3][0-9]{3}|40[0-8][0-9]|409[0-4]))?)'; }
+            must "../../hook = 'forward' or ../../hook = 'input' or ../../hook = 'prerouting'";
+          }
+          leaf outbound-interface {
+            type string { pattern '(br(0|[1-9][0-9]{0,4})|(eth|bond)(0|[1-9][0-9]{0,4})([.]([1-9][0-9]{0,2}|[1-3][0-9]{3}|40[0-8][0-9]|409[0-4]))?)'; }
+            must "../../hook = 'forward' or ../../hook = 'output'";
+          }
+          leaf source-port {
+            type uint16 { range '1..65535'; }
+            must "../protocol = 'tcp' or ../protocol = 'udp' or ../protocol = 'tcp_udp'";
+          }
+          leaf destination-port {
+            type uint16 { range '1..65535'; }
+            must "../protocol = 'tcp' or ../protocol = 'udp' or ../protocol = 'tcp_udp'";
+          }
           leaf source-mac-address {
             type string { pattern '[0-9a-f]{2}(:[0-9a-f]{2}){5}'; }
           }
@@ -2086,11 +2105,16 @@ module opennv-rosetta {
               enum source-mac-address-mask;
               enum destination-mac-address;
               enum destination-mac-address-mask;
+              enum inbound-interface;
+              enum outbound-interface;
+              enum protocol;
+              enum source-port;
+              enum destination-port;
             }
             ordered-by user;
             min-elements 2;
           }
-          must "source-mac-address or destination-mac-address";
+          must "source-mac-address or destination-mac-address or inbound-interface or outbound-interface or protocol";
         }
       }
     }
@@ -3632,6 +3656,11 @@ module opennv-rosetta {
         type enumeration { enum ios; enum iosxe; enum nxos; enum eos; enum vyos; }
         mandatory true;
       }
+      leaf platform {
+        type enumeration { enum sm-x-16g4m2x; enum sm-x-40g8m2x; }
+        must "../profile = 'iosxe'";
+        description "Explicit autonomous IOS XE SM-X module context for module-specific local SPAN behavior.";
+      }
       list port-mirror {
         key "interface direction";
         when "../profile = 'vyos'";
@@ -3650,13 +3679,18 @@ module opennv-rosetta {
         key "id";
         min-elements 1;
         ordered-by user;
+          must "not(../platform) or count(../mirror-session) <= 8";
         leaf id {
           type union {
             type uint8 { range "1..66"; }
             type string { length "1..63"; pattern '[A-Za-z0-9][A-Za-z0-9_.-]*'; }
           }
         }
-        leaf kind { type enumeration { enum local; enum erspan-source; } mandatory true; }
+        leaf kind {
+          type enumeration { enum local; enum erspan-source; }
+          mandatory true;
+          must "not(../../platform) or . = 'local'";
+        }
         leaf shutdown {
           type boolean;
           description "Only explicit NX-OS shut is represented; omitted means unspecified/default.";
@@ -3682,12 +3716,16 @@ module opennv-rosetta {
           presence "One explicit mirror destination.";
           leaf kind { type enumeration { enum interface; enum cpu; enum erspan; enum gre; } mandatory true; }
           leaf interface { type string { length "1..64"; } }
+          leaf encapsulation {
+            type enumeration { enum replicate; enum dot1q; }
+            description "Optional SM-X local SPAN destination encapsulation; omitted preserves the platform default.";
+          }
           leaf address { type string { length "2..45"; pattern '[0-9a-fA-F:.]+'; } }
           leaf origin { type string { length "2..45"; pattern '[0-9a-fA-F:.]+'; } }
           leaf erspan-id { type uint16 { range "1..1023"; } }
           leaf source-address { type string { length "2..45"; pattern '[0-9a-fA-F:.]+'; } }
           leaf destination-address { type string { length "2..45"; pattern '[0-9a-fA-F:.]+'; } }
-          must "(kind = 'interface' and interface and not(address) and not(origin) and not(erspan-id) and not(source-address) and not(destination-address)) or (kind = 'cpu' and ((../../profile = 'eos' and not(interface)) or (../../profile = 'nxos' and interface = 'sup-eth0')) and not(address) and not(origin) and not(erspan-id) and not(source-address) and not(destination-address)) or (kind = 'erspan' and address and not(interface) and not(source-address) and not(destination-address) and ((../../profile = 'nxos' and ../erspan-id and not(origin) and not(erspan-id)) or (../../profile = 'iosxe' and origin and erspan-id and not(../erspan-id)))) or (kind = 'gre' and ../../profile = 'eos' and source-address and destination-address and not(interface) and not(address) and not(origin) and not(erspan-id))";
+          must "(kind = 'interface' and interface and not(address) and not(origin) and not(erspan-id) and not(source-address) and not(destination-address) and (not(encapsulation) or (../../profile = 'iosxe' and ../../platform))) or (kind = 'cpu' and not(encapsulation) and ((../../profile = 'eos' and not(interface)) or (../../profile = 'nxos' and interface = 'sup-eth0')) and not(address) and not(origin) and not(erspan-id) and not(source-address) and not(destination-address)) or (kind = 'erspan' and not(encapsulation) and address and not(interface) and not(source-address) and not(destination-address) and ((../../profile = 'nxos' and ../erspan-id and not(origin) and not(erspan-id)) or (../../profile = 'iosxe' and origin and erspan-id and not(../erspan-id)))) or (kind = 'gre' and not(encapsulation) and ../../profile = 'eos' and source-address and destination-address and not(interface) and not(address) and not(origin) and not(erspan-id))";
         }
       }
     }
@@ -7389,6 +7427,14 @@ module opennv-rosetta {
             }
           }
           leaf sonic-mpls-enabled { type boolean; }
+          leaf sonic-proxy-arp {
+            type enumeration { enum enabled; enum disabled; }
+            description "Explicit SONiC INTERFACE or VLAN_INTERFACE proxy_arp value.";
+          }
+          leaf sonic-grat-arp {
+            type enumeration { enum enabled; enum disabled; }
+            description "Explicit SONiC VLAN_INTERFACE grat_arp value.";
+          }
           leaf sonic-fast-linkup { type boolean; }
           leaf sonic-link-training { type boolean; }
           leaf sonic-autonegotiation { type boolean; }

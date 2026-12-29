@@ -1,0 +1,84 @@
+{
+  "iso": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "minisign_verified": true,
+  "probe_sha256": "51567db09ee9950fe07e89c70836dcee8ddf9c4af1455a6d50f8c2a756aa0202",
+  "last_step": "complete",
+  "exit_code": 0,
+  "topology": "One bridge with two isolated Ethernet links and fixed-MAC namespace peers",
+  "flows": [
+    {
+      "direction": "a",
+      "case": "control_before",
+      "received": 1,
+      "expected": 1
+    },
+    {
+      "direction": "a",
+      "case": "allow",
+      "received": 1,
+      "expected": 1
+    },
+    {
+      "direction": "a",
+      "case": "drop",
+      "received": 0,
+      "expected": 0
+    },
+    {
+      "direction": "a",
+      "case": "control_after",
+      "received": 1,
+      "expected": 1
+    },
+    {
+      "direction": "b",
+      "case": "control_before",
+      "received": 1,
+      "expected": 1
+    },
+    {
+      "direction": "b",
+      "case": "allow",
+      "received": 1,
+      "expected": 1
+    },
+    {
+      "direction": "b",
+      "case": "drop",
+      "received": 0,
+      "expected": 0
+    },
+    {
+      "direction": "b",
+      "case": "control_after",
+      "received": 1,
+      "expected": 1
+    }
+  ],
+  "counters": {
+    "a": {
+      "status": "observed",
+      "rule_packets": {
+        "10": 1,
+        "20": 1,
+        "30": 0,
+        "40": 0
+      }
+    },
+    "b": {
+      "status": "observed",
+      "rule_packets": {
+        "10": 1,
+        "20": 1,
+        "30": 1,
+        "40": 1
+      }
+    }
+  },
+  "readback": "running-readback.set",
+  "readback_sha256": "535701634d767d7b40b2b0cd6b2f8d432d57dcee3150a221be040a857d0f9b7e",
+  "mismatch": 0,
+  "status": "matched",
+  "capture_time_utc": "2026-12-29T18:27:44.419391+00:00"
+}

@@ -36,6 +36,10 @@ def main():
         "audit-controller",
         "parse-supermicro-igmp",
         "translate-supermicro-igmp",
+        "parse-asternos-urpf",
+        "translate-asternos-urpf",
+        "parse-cisco-epc",
+        "translate-cisco-epc",
         "validate",
         "merge",
         "check-sonic-ospf",
@@ -45,6 +49,12 @@ def main():
         if name in {"parse", "translate", "inspect", "audit", "check-device"}:
             cmd.add_argument("platform", choices=PLATFORMS)
         cmd.add_argument("input", type=Path)
+        if name in {"parse", "check-device"}:
+            cmd.add_argument(
+                "--mirror-platform",
+                choices=("sm-x-16g4m2x", "sm-x-40g8m2x"),
+                help="Autonomous IOS XE local SPAN module for all sessions in this input",
+            )
         if name == "check-device":
             cmd.add_argument(
                 "--readback", type=Path, help="Complete native configuration to compare"
@@ -52,6 +62,12 @@ def main():
             cmd.add_argument(
                 "--implicit-vrf", action="append", default=[], help="Known target VRF, repeatable"
             )
+        if name in {"parse-asternos-urpf", "translate-asternos-urpf"}:
+            cmd.add_argument(
+                "profile", choices=("asternos-enterprise-v5", "asternos-enterprise-v6")
+            )
+        if name in {"parse-cisco-epc", "translate-cisco-epc"}:
+            cmd.add_argument("profile", choices=("ios-classic-epc", "iosxe-17-epc"))
         if name == "merge":
             cmd.add_argument("running", type=Path)
     pair = commands.add_parser(
@@ -164,6 +180,55 @@ def main():
             else:
                 sys.stdout.write(sonic_snooping.render(decode_json(text)))
             return
+        if args.action in {"parse-cisco-epc", "translate-cisco-epc"}:
+            from . import cisco_ethernet_capture as epc
+
+            with args.input.open("rb") as stream:
+                payload = stream.read(8193)
+            if len(payload) > 8192:
+                raise ConfigError("Oversized Cisco EPC example")
+            text = payload.decode("ascii")
+            classic = args.profile == "ios-classic-epc"
+            if args.action == "parse-cisco-epc":
+                parse_program = (
+                    epc.parse_classic_ios_commands if classic else epc.parse_capture_commands
+                )
+                flat = {"profile": args.profile, **asdict(parse_program(text.removesuffix("\n")))}
+                print(json.dumps(epc.model_to_plan(flat), indent=2))
+            else:
+                value = decode_json(text)
+                flat = (
+                    epc.plan_to_model(value)
+                    if isinstance(value, dict) and epc.ROOT in value
+                    else value
+                )
+                if not isinstance(flat, dict) or flat.get("profile") != args.profile:
+                    raise ConfigError("Cisco EPC profile mismatch")
+                render_program = epc.render_classic_ios_plan if classic else epc.render_capture_plan
+                sys.stdout.write("\n".join(render_program(flat)) + "\n")
+            return
+        if args.action in {"parse-asternos-urpf", "translate-asternos-urpf"}:
+            from . import sonic_asternos_urpf
+
+            with args.input.open("rb") as stream:
+                payload = stream.read(65537)
+            if len(payload) > 65536:
+                raise ConfigError("Oversized AsterNOS uRPF input")
+            text = payload.decode("ascii")
+            if args.action == "parse-asternos-urpf":
+                print(
+                    json.dumps(
+                        sonic_asternos_urpf.parse(text, args.profile),
+                        indent=2,
+                    )
+                )
+            else:
+                candidate = decode_json(text)
+                checked = sonic_asternos_urpf.validate(candidate)
+                if checked[sonic_asternos_urpf.ROOT]["profile"] != args.profile:
+                    raise ConfigError("AsterNOS uRPF CLI profile does not match model")
+                sys.stdout.write(sonic_asternos_urpf.render(checked))
+            return
         text = args.input.read_bytes().decode()
         if args.action == "audit-controller":
             from .controller import audit as audit_controller
@@ -237,7 +302,11 @@ def main():
         if args.action == "check-device":
             observed = args.readback.read_bytes().decode() if args.readback is not None else None
             report = check_device(
-                args.platform, text, readback=observed, implicit_vrfs=tuple(args.implicit_vrf)
+                args.platform,
+                text,
+                readback=observed,
+                implicit_vrfs=tuple(args.implicit_vrf),
+                mirror_platform=args.mirror_platform,
             )
             print(json.dumps(asdict(report), indent=2))
             if not report.passed_offline_checks:
@@ -262,7 +331,7 @@ def main():
         if args.action == "inspect":
             result = [asdict(s) for s in inspect(args.platform, text).statements]
         elif args.action == "parse":
-            result = parse(args.platform, text)
+            result = parse(args.platform, text, mirror_platform=args.mirror_platform)
         elif args.action == "translate":
             sys.stdout.write(translate(args.platform, decode_json(text)))
             return
@@ -278,6 +347,10 @@ def main():
             cli.error("Cannot read or validate the offline declaration")
         if args.action in {"parse-supermicro-igmp", "translate-supermicro-igmp"}:
             cli.error("Cannot read or validate a Supermicro IGMP snooping input")
+        if args.action in {"parse-asternos-urpf", "translate-asternos-urpf"}:
+            cli.error("Cannot read or validate an AsterNOS uRPF input")
+        if args.action in {"parse-cisco-epc", "translate-cisco-epc"}:
+            cli.error("Cannot read or validate a bounded Cisco EPC example")
         if args.action == "audit-controller":
             cli.error("Cannot read or validate a Controller policy input")
         if args.action in {

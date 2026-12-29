@@ -2470,6 +2470,827 @@
       }
     }
   },
+  "vyos-bridge-aging-1000000": {
+    "native_sha256": "4586a174a38422f4f85c683b84e513a5cfe50e5f1bc66f68beefec1c8ebbc0bb",
+    "statements": 3,
+    "syntax_sha256": "814cdfef74410faf4ae0105c0398afe36def45092b71443082f122524c30279d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "LAB-BRIDGE-PORT",
+                "name": "eth1"
+              },
+              "name": "eth1"
+            },
+            {
+              "config": {
+                "name": "br80",
+                "vyos-bridge": {
+                  "aging": 1000000,
+                  "bridge-member": [
+                    {
+                      "explicit-member": true,
+                      "interface": "eth1"
+                    }
+                  ]
+                }
+              },
+              "name": "br80"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-bridge-aging-11": {
+    "native_sha256": "c1409a8115546a7b48cbd1bb44c94656c91c4b21447f0280e67c9afff92c2978",
+    "statements": 3,
+    "syntax_sha256": "335dee9129028410cedd6b240dcab548f3532371a7a61f107ff8c12a2cd5c6d8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "LAB-BRIDGE-PORT",
+                "name": "eth1"
+              },
+              "name": "eth1"
+            },
+            {
+              "config": {
+                "name": "br80",
+                "vyos-bridge": {
+                  "aging": 11,
+                  "bridge-member": [
+                    {
+                      "explicit-member": true,
+                      "interface": "eth1"
+                    }
+                  ]
+                }
+              },
+              "name": "br80"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-bridge-aging-600": {
+    "native_sha256": "4aab96834d77e44bda6b000cf8e3936bcba78ba04a578dae8db4a923c3eaa81f",
+    "statements": 3,
+    "syntax_sha256": "33f0b572158d9b616494e1291108f06f279775006a8dab89c184063e7b7df9d3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "LAB-BRIDGE-PORT",
+                "name": "eth1"
+              },
+              "name": "eth1"
+            },
+            {
+              "config": {
+                "name": "br80",
+                "vyos-bridge": {
+                  "aging": 600,
+                  "bridge-member": [
+                    {
+                      "explicit-member": true,
+                      "interface": "eth1"
+                    }
+                  ]
+                }
+              },
+              "name": "br80"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-bridge-aging-empty": {
+    "native_sha256": "4db1ab3f267c3f9f150ca522a87417e0b8f3b078392aef8b7ab7e87d6b63b6f4",
+    "statements": 3,
+    "syntax_sha256": "d99d01046eb419bc69e61ff5b55cda8d27af0b667ac2f236bfa5097c6481349c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br50",
+                "vyos-bridge": {
+                  "aging": 10
+                }
+              },
+              "name": "br50"
+            },
+            {
+              "config": {
+                "name": "br51",
+                "vyos-bridge": {
+                  "aging": 300
+                }
+              },
+              "name": "br51"
+            },
+            {
+              "config": {
+                "name": "br52",
+                "vyos-bridge": {
+                  "aging": 0
+                }
+              },
+              "name": "br52"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-bridge-aging-linked": {
+    "native_sha256": "14f20e54517891c67790d6332ec51b52c328d8c7e81cd7fb9d10c60bac4fdb80",
+    "statements": 7,
+    "syntax_sha256": "b49a832844bcb44e856c3048f02ccfca680c0dd48794a4563555d4ef923a26a0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "br50",
+                "vyos-bridge": {
+                  "aging": 10,
+                  "bridge-member": [
+                    {
+                      "explicit-member": true,
+                      "interface": "eth0"
+                    }
+                  ]
+                }
+              },
+              "name": "br50"
+            },
+            {
+              "config": {
+                "name": "br51",
+                "vyos-bridge": {
+                  "aging": 300
+                }
+              },
+              "name": "br51"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "name": "br52",
+                "vyos-bridge": {
+                  "aging": 0,
+                  "bridge-member": [
+                    {
+                      "explicit-member": true,
+                      "interface": "eth1"
+                    }
+                  ]
+                }
+              },
+              "name": "br52"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-bridge-firewall-dhcp-directions": {
+    "native_sha256": "2ec76cb689a0a351a54620fd9324f8c66162e05c71abd402e00d17e730fbe7ad",
+    "statements": 13,
+    "syntax_sha256": "8d369cbee78e18f66014525146aa04dfe7274df377b27616957c2321d6b3d563",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "CLIENT",
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "description": "SERVER",
+                "name": "eth6"
+              },
+              "name": "eth6"
+            },
+            {
+              "config": {
+                "name": "br22",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "explicit-member": true,
+                      "interface": "eth0"
+                    },
+                    {
+                      "explicit-member": true,
+                      "interface": "eth6"
+                    }
+                  ]
+                }
+              },
+              "name": "br22"
+            }
+          ]
+        },
+        "vyos-bridge-filter": {
+          "filter-set": [
+            {
+              "bridge-rule": [
+                {
+                  "action": "accept",
+                  "command-order": [
+                    "action",
+                    "source-mac-address",
+                    "inbound-interface"
+                  ],
+                  "inbound-interface": "eth0",
+                  "number": 10,
+                  "source-mac-address": "02:00:00:00:12:34"
+                },
+                {
+                  "action": "accept",
+                  "command-order": [
+                    "action",
+                    "protocol",
+                    "source-port",
+                    "destination-port",
+                    "inbound-interface"
+                  ],
+                  "destination-port": 68,
+                  "inbound-interface": "eth6",
+                  "number": 20,
+                  "protocol": "udp",
+                  "source-port": 67
+                }
+              ],
+              "default-action": "drop",
+              "hook": "forward"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-bridge-firewall-ethernet-pair": {
+    "native_sha256": "9f3c474f5e70ec8642c9128ab51231f676efac62bb8c5b72f561ac5f44291118",
+    "statements": 27,
+    "syntax_sha256": "fd5085a8ec4ef6a760eb290a05ae2a10ab84cea0b53702401545a26e03e3aa27",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br70",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "explicit-member": true,
+                      "interface": "eth0"
+                    },
+                    {
+                      "explicit-member": true,
+                      "interface": "eth1"
+                    }
+                  ]
+                }
+              },
+              "name": "br70"
+            }
+          ]
+        },
+        "vyos-bridge-filter": {
+          "filter-set": [
+            {
+              "bridge-rule": [
+                {
+                  "action": "accept",
+                  "command-order": [
+                    "action",
+                    "source-mac-address",
+                    "inbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ],
+                  "destination-port": 42000,
+                  "inbound-interface": "eth0",
+                  "number": 10,
+                  "protocol": "udp",
+                  "source-mac-address": "02:00:00:70:02:02",
+                  "source-port": 41000
+                },
+                {
+                  "action": "drop",
+                  "command-order": [
+                    "action",
+                    "source-mac-address",
+                    "inbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ],
+                  "destination-port": 42001,
+                  "inbound-interface": "eth0",
+                  "number": 20,
+                  "protocol": "udp",
+                  "source-mac-address": "02:00:00:70:02:02",
+                  "source-port": 41001
+                },
+                {
+                  "action": "accept",
+                  "command-order": [
+                    "action",
+                    "source-mac-address",
+                    "inbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ],
+                  "destination-port": 44000,
+                  "inbound-interface": "eth1",
+                  "number": 30,
+                  "protocol": "udp",
+                  "source-mac-address": "02:00:00:70:03:03",
+                  "source-port": 43000
+                },
+                {
+                  "action": "drop",
+                  "command-order": [
+                    "action",
+                    "source-mac-address",
+                    "inbound-interface",
+                    "protocol",
+                    "source-port",
+                    "destination-port"
+                  ],
+                  "destination-port": 44001,
+                  "inbound-interface": "eth1",
+                  "number": 40,
+                  "protocol": "udp",
+                  "source-mac-address": "02:00:00:70:03:03",
+                  "source-port": 43001
+                }
+              ],
+              "default-action": "accept",
+              "hook": "forward"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-bridge-firewall-tcp-inbound": {
+    "native_sha256": "3f065148cdfcc7100e7ef0b8e937bed11fc9cd19af824faaeca499d8585ab6cd",
+    "statements": 10,
+    "syntax_sha256": "21cb7fabb5285744ee3af4b512ba4d3e5909c61436b01d97c656fbc04dacf3dd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "CLIENT",
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "description": "SERVER",
+                "name": "eth6"
+              },
+              "name": "eth6"
+            },
+            {
+              "config": {
+                "name": "br22",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "explicit-member": true,
+                      "interface": "eth0"
+                    },
+                    {
+                      "explicit-member": true,
+                      "interface": "eth6"
+                    }
+                  ]
+                }
+              },
+              "name": "br22"
+            }
+          ]
+        },
+        "vyos-bridge-filter": {
+          "filter-set": [
+            {
+              "bridge-rule": [
+                {
+                  "action": "drop",
+                  "command-order": [
+                    "action",
+                    "inbound-interface",
+                    "source-mac-address",
+                    "protocol",
+                    "destination-port"
+                  ],
+                  "destination-port": 179,
+                  "inbound-interface": "eth0",
+                  "number": 10,
+                  "protocol": "tcp",
+                  "source-mac-address": "02:00:00:00:00:10"
+                }
+              ],
+              "default-action": "accept",
+              "hook": "forward"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-bridge-firewall-tcp-outbound": {
+    "native_sha256": "e43b2fc5ecd4b0e77780d93cb1e7dcb3a2da42cff49b93626510ff947abe94c4",
+    "statements": 10,
+    "syntax_sha256": "52afcb931d5f5709effb485aea785affc441cdb255cb2ea10d4b55b2cc1e13c4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "CLIENT",
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "description": "SERVER",
+                "name": "eth6"
+              },
+              "name": "eth6"
+            },
+            {
+              "config": {
+                "name": "br22",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "explicit-member": true,
+                      "interface": "eth0"
+                    },
+                    {
+                      "explicit-member": true,
+                      "interface": "eth6"
+                    }
+                  ]
+                }
+              },
+              "name": "br22"
+            }
+          ]
+        },
+        "vyos-bridge-filter": {
+          "filter-set": [
+            {
+              "bridge-rule": [
+                {
+                  "action": "drop",
+                  "command-order": [
+                    "action",
+                    "outbound-interface",
+                    "source-mac-address",
+                    "protocol",
+                    "destination-port"
+                  ],
+                  "destination-port": 179,
+                  "number": 10,
+                  "outbound-interface": "eth6",
+                  "protocol": "tcp",
+                  "source-mac-address": "02:00:00:00:00:10"
+                }
+              ],
+              "default-action": "accept",
+              "hook": "forward"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-bridge-firewall-tcp-udp-inbound": {
+    "native_sha256": "12040ec463793cbeb1d8e6c409b92798611b50037b72fec79b13fe49e96c02bf",
+    "statements": 10,
+    "syntax_sha256": "bf3c900ad0a7d01605334d282e0df598dc218133b21a973d6033a78cccdfa09f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "CLIENT",
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "description": "SERVER",
+                "name": "eth6"
+              },
+              "name": "eth6"
+            },
+            {
+              "config": {
+                "name": "br22",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "explicit-member": true,
+                      "interface": "eth0"
+                    },
+                    {
+                      "explicit-member": true,
+                      "interface": "eth6"
+                    }
+                  ]
+                }
+              },
+              "name": "br22"
+            }
+          ]
+        },
+        "vyos-bridge-filter": {
+          "filter-set": [
+            {
+              "bridge-rule": [
+                {
+                  "action": "drop",
+                  "command-order": [
+                    "action",
+                    "inbound-interface",
+                    "source-mac-address",
+                    "protocol",
+                    "destination-port"
+                  ],
+                  "destination-port": 53,
+                  "inbound-interface": "eth0",
+                  "number": 10,
+                  "protocol": "tcp_udp",
+                  "source-mac-address": "02:00:00:00:00:10"
+                }
+              ],
+              "default-action": "accept",
+              "hook": "forward"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-bridge-firewall-tcp-udp-outbound": {
+    "native_sha256": "558ed8f0aa07bc09b403401588fb6a667d342c95296818fbd72c55e32d824db3",
+    "statements": 10,
+    "syntax_sha256": "cc89fc39f6e5c0af51b0595a228836a5eb971c957e5d5f78a7230de914585be5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "CLIENT",
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "description": "SERVER",
+                "name": "eth6"
+              },
+              "name": "eth6"
+            },
+            {
+              "config": {
+                "name": "br22",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "explicit-member": true,
+                      "interface": "eth0"
+                    },
+                    {
+                      "explicit-member": true,
+                      "interface": "eth6"
+                    }
+                  ]
+                }
+              },
+              "name": "br22"
+            }
+          ]
+        },
+        "vyos-bridge-filter": {
+          "filter-set": [
+            {
+              "bridge-rule": [
+                {
+                  "action": "drop",
+                  "command-order": [
+                    "action",
+                    "outbound-interface",
+                    "source-mac-address",
+                    "protocol",
+                    "destination-port"
+                  ],
+                  "destination-port": 53,
+                  "number": 10,
+                  "outbound-interface": "eth6",
+                  "protocol": "tcp_udp",
+                  "source-mac-address": "02:00:00:00:00:10"
+                }
+              ],
+              "default-action": "accept",
+              "hook": "forward"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-bridge-firewall-udp-inbound": {
+    "native_sha256": "6dbe36097c83d46c5c0f75c60c769cf41dedf3e4a2f5fe2d74afb8b996721dcb",
+    "statements": 10,
+    "syntax_sha256": "fb4c1a0fd43aafa36b1c779991d981ba35a2067a61455df19af95407bb8418c0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "CLIENT",
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "description": "SERVER",
+                "name": "eth6"
+              },
+              "name": "eth6"
+            },
+            {
+              "config": {
+                "name": "br22",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "explicit-member": true,
+                      "interface": "eth0"
+                    },
+                    {
+                      "explicit-member": true,
+                      "interface": "eth6"
+                    }
+                  ]
+                }
+              },
+              "name": "br22"
+            }
+          ]
+        },
+        "vyos-bridge-filter": {
+          "filter-set": [
+            {
+              "bridge-rule": [
+                {
+                  "action": "drop",
+                  "command-order": [
+                    "action",
+                    "inbound-interface",
+                    "source-mac-address",
+                    "protocol",
+                    "destination-port"
+                  ],
+                  "destination-port": 67,
+                  "inbound-interface": "eth0",
+                  "number": 10,
+                  "protocol": "udp",
+                  "source-mac-address": "02:00:00:00:00:10"
+                }
+              ],
+              "default-action": "accept",
+              "hook": "forward"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-bridge-firewall-udp-outbound": {
+    "native_sha256": "cdc9f82b4c6d15ff6c3240a98b7787816f542712f210a2e7e2790a1679e0605b",
+    "statements": 10,
+    "syntax_sha256": "85b4415fbe8e82f7c247b97573e7d2c61394f355c4529bbe064f58d388098f27",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "CLIENT",
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "description": "SERVER",
+                "name": "eth6"
+              },
+              "name": "eth6"
+            },
+            {
+              "config": {
+                "name": "br22",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "explicit-member": true,
+                      "interface": "eth0"
+                    },
+                    {
+                      "explicit-member": true,
+                      "interface": "eth6"
+                    }
+                  ]
+                }
+              },
+              "name": "br22"
+            }
+          ]
+        },
+        "vyos-bridge-filter": {
+          "filter-set": [
+            {
+              "bridge-rule": [
+                {
+                  "action": "drop",
+                  "command-order": [
+                    "action",
+                    "outbound-interface",
+                    "source-mac-address",
+                    "protocol",
+                    "destination-port"
+                  ],
+                  "destination-port": 67,
+                  "number": 10,
+                  "outbound-interface": "eth6",
+                  "protocol": "udp",
+                  "source-mac-address": "02:00:00:00:00:10"
+                }
+              ],
+              "default-action": "accept",
+              "hook": "forward"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
   "vyos-bridge-igmp-snooping": {
     "native_sha256": "9d588237a54e4714da7a0c236a0c5cff86efb785bd0f110af483d68bcf91cb5c",
     "statements": 3,
@@ -12555,6 +13376,465 @@
       }
     }
   },
+  "vyos-reverse-path-validation-global-disable-ethernet-disable": {
+    "native_sha256": "38d1027b4245e850821cde889731602043891597c7e22a82468fb744c0cf4057",
+    "statements": 4,
+    "syntax_sha256": "87bcfa08e1167ad0db32d3898a155f241254c3d279f11e8432cd07a28e72a5fa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "eth0",
+                "urpf": {
+                  "ipv4": {
+                    "mode": "disabled"
+                  },
+                  "ipv6": {
+                    "mode": "disabled"
+                  },
+                  "profile": "vyos"
+                }
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "vyos-source-validation": {
+          "ipv4": "disabled",
+          "ipv6": "disabled",
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-reverse-path-validation-global-disable-ethernet-loose": {
+    "native_sha256": "c75551f56df2cbbc34500b95627b30f0192eaa44328caa5ebfa5c2b415bde33f",
+    "statements": 4,
+    "syntax_sha256": "f0930d76761e25f0971818ca33cb084cfb9f98d8c8d514da3d79ae46c6cb013f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "eth0",
+                "urpf": {
+                  "ipv4": {
+                    "mode": "loose"
+                  },
+                  "ipv6": {
+                    "mode": "loose"
+                  },
+                  "profile": "vyos"
+                }
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "vyos-source-validation": {
+          "ipv4": "disabled",
+          "ipv6": "disabled",
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-reverse-path-validation-global-disable-ethernet-strict": {
+    "native_sha256": "363dd6184d8503566344a69e6c8e047012f6adec65ce60fb3d891c9f52710f52",
+    "statements": 4,
+    "syntax_sha256": "389c378e5efd09d12b8e57dec56ee83587e62655f5cf1d8ac883621491ca62bf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "eth0",
+                "urpf": {
+                  "ipv4": {
+                    "mode": "strict"
+                  },
+                  "ipv6": {
+                    "mode": "strict"
+                  },
+                  "profile": "vyos"
+                }
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "vyos-source-validation": {
+          "ipv4": "disabled",
+          "ipv6": "disabled",
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-reverse-path-validation-global-loose-ethernet-disable": {
+    "native_sha256": "065ddeb8720f7538b828d7bd63617feccdc7b68eafeffcb829e791e2b41e31f6",
+    "statements": 4,
+    "syntax_sha256": "6a54ff575f1cd57599fc0b94eef354a97fbcc059b2102a0ee614671dae49499c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "eth0",
+                "urpf": {
+                  "ipv4": {
+                    "mode": "disabled"
+                  },
+                  "ipv6": {
+                    "mode": "disabled"
+                  },
+                  "profile": "vyos"
+                }
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "vyos-source-validation": {
+          "ipv4": "loose",
+          "ipv6": "loose",
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-reverse-path-validation-global-loose-ethernet-loose": {
+    "native_sha256": "d7c312d7ef0143899072d555fbae8c96094372184eea27334e578affb192f702",
+    "statements": 4,
+    "syntax_sha256": "a3d24a3c2c907c03eebaa8fa17499c4b3d48b517bd7d69b18ca0f94cb54a9fb6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "eth0",
+                "urpf": {
+                  "ipv4": {
+                    "mode": "loose"
+                  },
+                  "ipv6": {
+                    "mode": "loose"
+                  },
+                  "profile": "vyos"
+                }
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "vyos-source-validation": {
+          "ipv4": "loose",
+          "ipv6": "loose",
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-reverse-path-validation-global-loose-ethernet-strict": {
+    "native_sha256": "0c96d51b87d89b72b17cb94aea02e9a7c5c36a2fedfe13738526bf5f7c72d6bb",
+    "statements": 4,
+    "syntax_sha256": "e5e52c673748fa1bd0b94cdb867c4041caa24a8f3778c4c184e5ed54c1f319cf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "eth0",
+                "urpf": {
+                  "ipv4": {
+                    "mode": "strict"
+                  },
+                  "ipv6": {
+                    "mode": "strict"
+                  },
+                  "profile": "vyos"
+                }
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "vyos-source-validation": {
+          "ipv4": "loose",
+          "ipv6": "loose",
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-reverse-path-validation-global-strict-ethernet-disable": {
+    "native_sha256": "299ae792eadd65c4f844ae61a4a7a9d5503f5f1b2216c3cf274043860ab1e454",
+    "statements": 4,
+    "syntax_sha256": "ccdde7160bb426e4a6d508d0307702a709aa0577587454f3a8a98f6c665c1f25",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "eth0",
+                "urpf": {
+                  "ipv4": {
+                    "mode": "disabled"
+                  },
+                  "ipv6": {
+                    "mode": "disabled"
+                  },
+                  "profile": "vyos"
+                }
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "vyos-source-validation": {
+          "ipv4": "strict",
+          "ipv6": "strict",
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-reverse-path-validation-global-strict-ethernet-loose": {
+    "native_sha256": "df775fdfdfc00a4a9d142a80da384129037f331b8bf9a9ffbc7cfb8bc2a8a0e6",
+    "statements": 4,
+    "syntax_sha256": "f0a9e11d296f4c4b8df571b30f0d46b2d1f0f5e44080ddca33eb81d446f82561",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "eth0",
+                "urpf": {
+                  "ipv4": {
+                    "mode": "loose"
+                  },
+                  "ipv6": {
+                    "mode": "loose"
+                  },
+                  "profile": "vyos"
+                }
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "vyos-source-validation": {
+          "ipv4": "strict",
+          "ipv6": "strict",
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-reverse-path-validation-global-strict-ethernet-strict": {
+    "native_sha256": "5df111a6e2393eade82d4687af52812b583e2ebc0735db728fb401c146d0dcd9",
+    "statements": 4,
+    "syntax_sha256": "0e1ab6c14382cb9693548228dacea2ebaa0a60ee7293ef039aacf719fce13989",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "eth0",
+                "urpf": {
+                  "ipv4": {
+                    "mode": "strict"
+                  },
+                  "ipv6": {
+                    "mode": "strict"
+                  },
+                  "profile": "vyos"
+                }
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "vyos-source-validation": {
+          "ipv4": "strict",
+          "ipv6": "strict",
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-reverse-path-validation-transit-disable": {
+    "native_sha256": "3e6f55adfc5f2a81f0e3fc1ea1c77449e496e4b45b50b8078a08ffe3b9aea52c",
+    "statements": 8,
+    "syntax_sha256": "56b590370e2b9f6ab7e001535f30a925a3e9c33f00ff248cebf3b072be965f95",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24",
+                  "2001:db8:1::1/64"
+                ],
+                "name": "eth0",
+                "urpf": {
+                  "ipv4": {
+                    "mode": "disabled"
+                  },
+                  "ipv6": {
+                    "mode": "disabled"
+                  },
+                  "profile": "vyos"
+                }
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24",
+                  "2001:db8:2::1/64"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "198.51.100.2",
+              "prefix": "203.0.113.10/32"
+            },
+            {
+              "next-hop": "2001:db8:2::2",
+              "prefix": "2001:db8:3::10/128"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-reverse-path-validation-transit-loose": {
+    "native_sha256": "762f9a17841f20dfbf53a9be6903338c724848fa0d9fc83212a5daddbea541ee",
+    "statements": 8,
+    "syntax_sha256": "4ade4e1a40c674aebe5f9c1def6d0969b4b34d88c7a9e2f71d64ffddfa0efb03",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24",
+                  "2001:db8:1::1/64"
+                ],
+                "name": "eth0",
+                "urpf": {
+                  "ipv4": {
+                    "mode": "loose"
+                  },
+                  "ipv6": {
+                    "mode": "loose"
+                  },
+                  "profile": "vyos"
+                }
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24",
+                  "2001:db8:2::1/64"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "198.51.100.2",
+              "prefix": "203.0.113.10/32"
+            },
+            {
+              "next-hop": "2001:db8:2::2",
+              "prefix": "2001:db8:3::10/128"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-reverse-path-validation-transit-strict": {
+    "native_sha256": "3f386ba1ba069b3bf1253c4c4a4614760c1a136c06336972462d26c070eaa041",
+    "statements": 8,
+    "syntax_sha256": "1b34a8757fabcff62fd02461b203e4cfd31587e39da8197c4d2e6fe441c09ae0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24",
+                  "2001:db8:1::1/64"
+                ],
+                "name": "eth0",
+                "urpf": {
+                  "ipv4": {
+                    "mode": "strict"
+                  },
+                  "ipv6": {
+                    "mode": "strict"
+                  },
+                  "profile": "vyos"
+                }
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24",
+                  "2001:db8:2::1/64"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "198.51.100.2",
+              "prefix": "203.0.113.10/32"
+            },
+            {
+              "next-hop": "2001:db8:2::2",
+              "prefix": "2001:db8:3::10/128"
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-ring-asymmetric": {
     "native_sha256": "761ecef80e3f97ea5034a33c23a656c20ba2578bcd2c393127db173238fa115f",
     "statements": 2,
@@ -13702,6 +14982,242 @@
       }
     }
   },
+  "vyos-urpf-combined-global": {
+    "native_sha256": "4d6bd8e440151bfc204f0d48d782860742970cfd4d06bcb5607fba0c7c6b6bf5",
+    "statements": 10,
+    "syntax_sha256": "fc9eca567fe2cf51727f2277cc92103b90898808829c5a42c94581ff30ef5689",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24",
+                  "2001:db8:1::1/64"
+                ],
+                "name": "eth0",
+                "urpf": {
+                  "ipv4": {
+                    "mode": "disabled"
+                  },
+                  "ipv6": {
+                    "mode": "disabled"
+                  },
+                  "profile": "vyos"
+                }
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24",
+                  "2001:db8:2::1/64"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "198.51.100.2",
+              "prefix": "203.0.113.10/32"
+            },
+            {
+              "next-hop": "2001:db8:2::2",
+              "prefix": "2001:db8:3::10/128"
+            }
+          ]
+        },
+        "vyos-source-validation": {
+          "ipv4": "strict",
+          "ipv6": "strict",
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-urpf-combined-off": {
+    "native_sha256": "eefa5367281d448a4eb5e4e1a140a1a7935fda16d2527f0a33d418f73200400e",
+    "statements": 10,
+    "syntax_sha256": "899285199c234266403ec84c53bce2619f66ea36b3e576017ffe61fb1fc286b5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24",
+                  "2001:db8:1::1/64"
+                ],
+                "name": "eth0",
+                "urpf": {
+                  "ipv4": {
+                    "mode": "disabled"
+                  },
+                  "ipv6": {
+                    "mode": "disabled"
+                  },
+                  "profile": "vyos"
+                }
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24",
+                  "2001:db8:2::1/64"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "198.51.100.2",
+              "prefix": "203.0.113.10/32"
+            },
+            {
+              "next-hop": "2001:db8:2::2",
+              "prefix": "2001:db8:3::10/128"
+            }
+          ]
+        },
+        "vyos-source-validation": {
+          "ipv4": "disabled",
+          "ipv6": "disabled",
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-urpf-combined-override": {
+    "native_sha256": "591d9070ddf61fdf6848a48545a72ff10fc18616aa3ad7c86909d21023a6ae0e",
+    "statements": 10,
+    "syntax_sha256": "1065134e913ccf181f7d4b6f1e97ee4881aa597a94be1af5d0cc17dcb238685e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24",
+                  "2001:db8:1::1/64"
+                ],
+                "name": "eth0",
+                "urpf": {
+                  "ipv4": {
+                    "mode": "loose"
+                  },
+                  "ipv6": {
+                    "mode": "strict"
+                  },
+                  "profile": "vyos"
+                }
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24",
+                  "2001:db8:2::1/64"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "198.51.100.2",
+              "prefix": "203.0.113.10/32"
+            },
+            {
+              "next-hop": "2001:db8:2::2",
+              "prefix": "2001:db8:3::10/128"
+            }
+          ]
+        },
+        "vyos-source-validation": {
+          "ipv4": "strict",
+          "ipv6": "loose",
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-urpf-combined-swapped": {
+    "native_sha256": "3476c5d196bd1a47c4cf0efb3099f47f9b5244133aef1d864134153430f2bbf2",
+    "statements": 10,
+    "syntax_sha256": "0a91f694d0c40008e7c8746545ba13b79f1f7cddfb6610deb0358eb4668a5087",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24",
+                  "2001:db8:1::1/64"
+                ],
+                "name": "eth0",
+                "urpf": {
+                  "ipv4": {
+                    "mode": "strict"
+                  },
+                  "ipv6": {
+                    "mode": "loose"
+                  },
+                  "profile": "vyos"
+                }
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24",
+                  "2001:db8:2::1/64"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "198.51.100.2",
+              "prefix": "203.0.113.10/32"
+            },
+            {
+              "next-hop": "2001:db8:2::2",
+              "prefix": "2001:db8:3::10/128"
+            }
+          ]
+        },
+        "vyos-source-validation": {
+          "ipv4": "loose",
+          "ipv6": "strict",
+          "profile": "vyos"
+        }
+      }
+    }
+  },
   "vyos-v4-local-preference": {
     "native_sha256": "d92829a6d5d727960d6ead7770d718a8b40368b083c329690ee25c7c3da05a67",
     "statements": 3,
@@ -13772,6 +15288,58 @@
               "name": "eth1.120"
             }
           ]
+        }
+      }
+    }
+  },
+  "vyos-vpp-mac-limit-1": {
+    "native_sha256": "83dba354f6e5aeb543ab0d4c628fa2e31ca149a7a477569563d0aa94aebca54f",
+    "statements": 1,
+    "syntax_sha256": "58dc637e593bcf4bc37e57892e75b8d1aad3295236f1f75cd8f5f0b2b61323e8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-vpp": {
+          "mac-limit": 1,
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-vpp-mac-limit-4194304": {
+    "native_sha256": "2d8104dc61cfda470b3b5dfa49451c95ce60283a5cd47c2a6fab5d10051c0817",
+    "statements": 1,
+    "syntax_sha256": "2d397efc64134219ed7655d59a1ab4c312266d23064ac1c760a3b55faeb76ec8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-vpp": {
+          "mac-limit": 4194304,
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-vpp-mac-limit-4294967295": {
+    "native_sha256": "9ad73f70cf1952484f7876bec5fa7d2dbe7990a03c2fd30fa9fe824c6678294e",
+    "statements": 1,
+    "syntax_sha256": "47d41fc5277830bbabeaddcee55eb56009ac2b3b00a9b06a013af51729f24b64",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-vpp": {
+          "mac-limit": 4294967295,
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-vpp-mac-limit-65536": {
+    "native_sha256": "fbf49170416c1cbe3af26b5f74f0a9a5a23ae3da6cb2d460a735e8cf100f41db",
+    "statements": 1,
+    "syntax_sha256": "00773354d06530291d285e2f5f4cb766864f1e4c787ef0f17745d2ea7ec3e0e1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-vpp": {
+          "mac-limit": 65536,
+          "profile": "vyos"
         }
       }
     }
