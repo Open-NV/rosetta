@@ -3965,6 +3965,279 @@
     }
   },
   {
+    "id": "vyqueue-cake-complete-options",
+    "native": "set qos policy cake WAN bandwidth 70%\nset qos policy cake WAN flow-isolation dual-src-host\nset qos policy cake WAN flow-isolation-nat\nset qos policy cake WAN rtt 75\nset qos policy cake WAN ack-filter aggressive\nset qos interface eth0 egress WAN\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-qos": {
+          "profile": "vyos",
+          "policy": [
+            {
+              "name": "WAN",
+              "kind": "cake",
+              "bandwidth": "70%",
+              "flow-isolation": "dual-src-host",
+              "flow-isolation-nat": true,
+              "rtt-ms": 75,
+              "ack-filter": "aggressive"
+            }
+          ],
+          "vyos-qos-binding": [
+            {
+              "interface": "eth0",
+              "direction": "egress",
+              "policy": "WAN"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vyqueue-fair-queue-default-policy",
+    "native": "set qos policy fair-queue SFQ\nset qos interface eth2 egress SFQ\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-qos": {
+          "profile": "vyos",
+          "policy": [
+            {
+              "name": "SFQ",
+              "kind": "fair-queue"
+            }
+          ],
+          "vyos-qos-binding": [
+            {
+              "interface": "eth2",
+              "direction": "egress",
+              "policy": "SFQ"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vyqueue-priority-class-seven-dscp",
+    "native": "set qos policy priority-queue OUT default queue-type drop-tail\nset qos policy priority-queue OUT class 7 match VOICE ipv6 dscp EF\nset qos policy priority-queue OUT class 7 queue-type fair-queue\nset qos interface eth1 egress OUT\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-qos": {
+          "profile": "vyos",
+          "policy": [
+            {
+              "name": "OUT",
+              "kind": "priority-queue",
+              "default-queue-type": "drop-tail",
+              "vyos-qos-class": [
+                {
+                  "id": 7,
+                  "vyos-qos-match": [
+                    {
+                      "name": "VOICE",
+                      "family": "ipv6",
+                      "field": "dscp",
+                      "value": "EF"
+                    }
+                  ],
+                  "queue-type": "fair-queue"
+                }
+              ]
+            }
+          ],
+          "vyos-qos-binding": [
+            {
+              "interface": "eth1",
+              "direction": "egress",
+              "policy": "OUT"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vyos-evpn-mh-bond-numeric-esi",
+    "native": "set interfaces bonding bond0 mode 802.3ad\nset interfaces bonding bond0 member interface eth1\nset interfaces bonding bond0 evpn es-id 42\nset interfaces bonding bond0 evpn es-sys-mac 02:01:01:01:01:01\nset interfaces bonding bond0 evpn es-df-pref 10\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "bond0",
+              "config": {
+                "name": "bond0",
+                "vyos-bonding": {
+                  "mode": "802.3ad",
+                  "bond-member": [
+                    {
+                      "interface": "eth1"
+                    }
+                  ],
+                  "evpn-mh": {
+                    "es-id": 42,
+                    "es-sys-mac": "02:01:01:01:01:01",
+                    "es-df-pref": 10
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vyos-evpn-mh-bond-explicit-esi",
+    "native": "set interfaces bonding bond42 mode 802.3ad\nset interfaces bonding bond42 member interface eth1\nset interfaces bonding bond42 evpn es-id 00:11:22:33:44:55:66:77:88:99\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "bond42",
+              "config": {
+                "name": "bond42",
+                "vyos-bonding": {
+                  "mode": "802.3ad",
+                  "bond-member": [
+                    {
+                      "interface": "eth1"
+                    }
+                  ],
+                  "evpn-mh": {
+                    "es-id": "00:11:22:33:44:55:66:77:88:99"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vyos-evpn-mh-bond-uplink",
+    "native": "set interfaces bonding bond7 mode 802.3ad\nset interfaces bonding bond7 member interface eth1\nset interfaces bonding bond7 evpn uplink\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "bond7",
+              "config": {
+                "name": "bond7",
+                "vyos-bonding": {
+                  "mode": "802.3ad",
+                  "bond-member": [
+                    {
+                      "interface": "eth1"
+                    }
+                  ],
+                  "evpn-mh": {
+                    "uplink": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vyos-evpn-mh-bond-df-high",
+    "native": "set interfaces bonding bond42 mode 802.3ad\nset interfaces bonding bond42 member interface eth1\nset interfaces bonding bond42 evpn es-df-pref 65535\nset interfaces bonding bond42 evpn es-sys-mac 02:ab:00:00:00:01\nset interfaces bonding bond42 evpn es-id 1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "bond42",
+              "config": {
+                "name": "bond42",
+                "vyos-bonding": {
+                  "mode": "802.3ad",
+                  "bond-member": [
+                    {
+                      "interface": "eth1"
+                    }
+                  ],
+                  "evpn-mh": {
+                    "es-id": 1,
+                    "es-sys-mac": "02:ab:00:00:00:01",
+                    "es-df-pref": 65535
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vyos-evpn-mh-bond-df-low",
+    "native": "set interfaces bonding bond42 mode 802.3ad\nset interfaces bonding bond42 member interface eth1\nset interfaces bonding bond42 evpn es-id 65535\nset interfaces bonding bond42 evpn es-sys-mac 02:00:00:00:00:fe\nset interfaces bonding bond42 evpn es-df-pref 1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "bond42",
+              "config": {
+                "name": "bond42",
+                "vyos-bonding": {
+                  "mode": "802.3ad",
+                  "bond-member": [
+                    {
+                      "interface": "eth1"
+                    }
+                  ],
+                  "evpn-mh": {
+                    "es-id": 65535,
+                    "es-sys-mac": "02:00:00:00:00:fe",
+                    "es-df-pref": 1
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vyos-evpn-mh-bond-explicit-df",
+    "native": "set interfaces bonding bond3 mode 802.3ad\nset interfaces bonding bond3 member interface eth1\nset interfaces bonding bond3 evpn es-id 00:11:22:33:44:55:66:77:88:a9\nset interfaces bonding bond3 evpn es-df-pref 120\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "bond3",
+              "config": {
+                "name": "bond3",
+                "vyos-bonding": {
+                  "mode": "802.3ad",
+                  "bond-member": [
+                    {
+                      "interface": "eth1"
+                    }
+                  ],
+                  "evpn-mh": {
+                    "es-id": "00:11:22:33:44:55:66:77:88:a9",
+                    "es-df-pref": 120
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "bgp-process-stalepath-1",
     "native": "set protocols bgp system-as 64512\nset protocols bgp parameters graceful-restart stalepath-time 1\n",
     "expected": {

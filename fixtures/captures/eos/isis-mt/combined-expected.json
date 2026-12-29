@@ -1,0 +1,92 @@
+{
+  "opennv-rosetta:device": {
+    "system": {
+      "config": {
+        "ipv4-routing": true,
+        "ipv6-unicast-routing": true
+      }
+    },
+    "interfaces": {
+      "interface": [
+        {
+          "name": "Ethernet1",
+          "config": {
+            "name": "Ethernet1",
+            "routed": true,
+            "address": [
+              "192.0.2.101/30",
+              "2001:db8:71::1/64"
+            ]
+          }
+        },
+        {
+          "name": "Ethernet2",
+          "config": {
+            "name": "Ethernet2",
+            "routed": true,
+            "address": [
+              "192.0.2.105/30",
+              "2001:db8:72::1/64"
+            ]
+          }
+        },
+        {
+          "name": "Ethernet3",
+          "config": {
+            "name": "Ethernet3",
+            "routed": true,
+            "address": [
+              "192.0.2.109/30",
+              "2001:db8:73::1/64"
+            ]
+          }
+        }
+      ]
+    },
+    "routing": {
+      "isis-process": [
+        {
+          "id": "EOS-ISIS-LAB",
+          "profile": "eos",
+          "net": [
+            "49.0001.0000.0000.0101.00"
+          ],
+          "level": "level-2-only",
+          "address-family": [
+            "ipv4-unicast",
+            "ipv6-unicast"
+          ],
+          "eos-multi-topology": [
+            "ipv6-unicast"
+          ],
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "enabled": true,
+              "metric": 30,
+              "ipv6-metric": 70,
+              "multi-topology-family": [
+                "ipv4-unicast"
+              ]
+            },
+            {
+              "name": "Ethernet2",
+              "enabled": true,
+              "metric": 31,
+              "ipv6-metric": 71,
+              "multi-topology-family": [
+                "ipv6-unicast"
+              ]
+            },
+            {
+              "name": "Ethernet3",
+              "enabled": true,
+              "metric": 32,
+              "ipv6-metric": 72
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

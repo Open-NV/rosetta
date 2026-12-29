@@ -505,7 +505,20 @@
     "native_sha256": "2a01f67ed94f27f8b0ad474a6daa5f9c71f2587463555045ca38a45f218b4d61",
     "statements": 2,
     "syntax_sha256": "672f2a3a8f342452d03aad463093722261e30c992093a8fe375a58481e083bf8",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-app-hosting": {
+          "application": [
+            {
+              "id": "synthetic-observer"
+            }
+          ],
+          "feature-app-hosting": true,
+          "host-bridge": [],
+          "profile": "nxos"
+        }
+      }
+    }
   },
   "nxos-bfd-interface-profile": {
     "native_sha256": "4d7fd7a2e499f1b9888c9a1fdf712d13407b74933986c5bb245a28b749bb3cd2",
@@ -1593,6 +1606,12 @@
         }
       }
     }
+  },
+  "nxos-checkpoint-alphanumeric": {
+    "native_sha256": "e946c0c6459ecdac466dc70c2a47f6a5f770ef633b23e7c5c3c198a23f346f3a",
+    "statements": 1,
+    "syntax_sha256": "5d2c67054cb65d0cc5e416bad45064aea0b8eae031d2e6d5246d37b06c1bc9b7",
+    "typed": null
   },
   "nxos-checkpoint-create": {
     "native_sha256": "fa7de83081a20ea71cb029c7bdfa93b2c0385c760f2da7d2a9b12e1bb81ca78a",
@@ -6576,7 +6595,14 @@
     "native_sha256": "baaade1a7925b8ffd3ed098cf8b6bf5136996e6ab17c211e79c056c2d99c4eca",
     "statements": 1,
     "syntax_sha256": "fc8a7f28f36f5ed3e93faca6f53cbb2b32dcc13977d77437baea21782a099458",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-provisioning": {
+          "perpetual-poap": true,
+          "profile": "nxos"
+        }
+      }
+    }
   },
   "nxos-port-security": {
     "native_sha256": "5ccddacf6a2a96018221773d48d41590445af79efe91b8187a2b7ccc2dee1276",

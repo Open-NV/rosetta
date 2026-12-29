@@ -340,5 +340,50 @@
     "native": "sdm prefer distribution",
     "scope": "Catalyst 9500 with IOS XE 17.13.x, excluding C9500X",
     "verification": "Verify preferred and active profiles separately and check post-reload FIB and ACL allocations against the actual model and licensed features."
+  },
+  {
+    "id": "iosxe-cnim-8t-storm-broadcast",
+    "feature": "Storm control",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/cloud_edge/c8300/Interface_Module_SCG/c-nim-4x-8m-8t/b-c-nim-4x-8m-8t-scg-book/m-c-nim-4x-c-nim-8t-module-cg.html",
+    "assumption": "Synthetic percentages of the negotiated Ethernet port rate. The two levels request distinct suppression and recovery thresholds. The command synopsis uses storm-control action. Confirm its spelling and the effective values on this release.",
+    "native": "interface GigabitEthernet0/1/2\n storm-control broadcast level 45.00 25.00\n storm-control action trap\n",
+    "scope": "Autonomous Catalyst 8300 with C-NIM-8T on a physical LAN switch port. IOS XE 17.11.1 is the module introduction baseline. Verify the exact software train, slot and port mode. This is not a managed-device template.",
+    "verification": "Use an isolated port with console recovery. Confirm the installed module, port speed and Layer 2 mode, then compare readback and counters below and above both thresholds for broadcast. Check notification delivery and recovery without disrupting unrelated traffic."
+  },
+  {
+    "id": "iosxe-cnim-8t-storm-multicast",
+    "feature": "Storm control",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/cloud_edge/c8300/Interface_Module_SCG/c-nim-4x-8m-8t/b-c-nim-4x-8m-8t-scg-book/m-c-nim-4x-c-nim-8t-module-cg.html",
+    "assumption": "Synthetic percentages of the negotiated Ethernet port rate. The two levels request distinct suppression and recovery thresholds. The command synopsis uses storm-control action. Confirm its spelling and the effective values on this release.",
+    "native": "interface GigabitEthernet0/1/3\n storm-control multicast level 18.50 10.00\n storm-control action trap\n",
+    "scope": "Autonomous Catalyst 8300 with C-NIM-8T on a physical LAN switch port. IOS XE 17.11.1 is the module introduction baseline. Verify the exact software train, slot and port mode. This is not a managed-device template.",
+    "verification": "Use an isolated port with console recovery. Confirm the installed module, port speed and Layer 2 mode, then compare readback and counters below and above both thresholds for multicast. Check notification delivery and recovery without disrupting unrelated traffic."
+  },
+  {
+    "id": "iosxe-cnim-8t-storm-unicast",
+    "feature": "Storm control",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/cloud_edge/c8300/Interface_Module_SCG/c-nim-4x-8m-8t/b-c-nim-4x-8m-8t-scg-book/m-c-nim-4x-c-nim-8t-module-cg.html",
+    "assumption": "Synthetic percentages of the negotiated Ethernet port rate. The two levels request distinct suppression and recovery thresholds. The command synopsis uses storm-control action. Confirm its spelling and the effective values on this release.",
+    "native": "interface GigabitEthernet0/1/4\n storm-control unicast level 30.00 15.00\n storm-control action shutdown\n",
+    "scope": "Autonomous Catalyst 8300 with C-NIM-8T on a physical LAN switch port. IOS XE 17.11.1 is the module introduction baseline. Verify the exact software train, slot and port mode. This is not a managed-device template.",
+    "verification": "Use an isolated port with console recovery. Confirm the installed module, port speed and Layer 2 mode, then compare readback and counters below and above both thresholds for unicast. Check the shutdown indication and documented port recovery procedure with an out-of-band path. Do not exercise on a shared uplink."
+  },
+  {
+    "id": "iosxe-macsec-fallback-a",
+    "feature": "MACsec forwarding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/configuration_guide/sec/b_1718_sec_9500_cg/macsec_encryption.html",
+    "scope": "Catalyst 9500 IOS XE 17.18, point-to-point Ethernet with PSK on a MACsec-capable network port.",
+    "assumption": "Provide matching keys outside this fixture. Use a distinct fallback chain with one infinite-lifetime key and a CKN distinct from every primary CKN. Exclude EVC, point-to-multipoint and SAP.",
+    "native": "mka policy LAB-STRICT-A\n key-server priority 12\n macsec-cipher-suite gcm-aes-256\n!\ninterface TenGigabitEthernet1/0/11\n macsec access-control must-secure\n macsec network-link\n mka policy LAB-STRICT-A\n mka pre-shared-key key-chain PRIMARY-A fallback key-chain RESERVE-A\n macsec replay-protection window-size 64\n no shutdown\n",
+    "verification": "Compare with the opposite fallback case. Check protected frames both ways on primary, then verify fallback after controlled primary mismatch. Check for cleartext leakage with neither key valid. Restore primary and confirm recovery and counters on both devices."
+  },
+  {
+    "id": "iosxe-macsec-fallback-b",
+    "feature": "MACsec forwarding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/configuration_guide/sec/b_1718_sec_9500_cg/macsec_encryption.html",
+    "scope": "Catalyst 9500 IOS XE 17.18, point-to-point Ethernet with PSK on a MACsec-capable network port.",
+    "assumption": "Provide matching keys outside this fixture. Use a distinct fallback chain with one infinite-lifetime key and a CKN distinct from every primary CKN. Exclude EVC, point-to-multipoint and SAP.",
+    "native": "mka policy LAB-STRICT-B\n key-server priority 64\n macsec-cipher-suite gcm-aes-256\n!\ninterface TenGigabitEthernet1/0/12\n macsec access-control must-secure\n macsec network-link\n mka policy LAB-STRICT-B\n mka pre-shared-key key-chain PRIMARY-B fallback key-chain RESERVE-B\n macsec replay-protection window-size 64\n no shutdown\n",
+    "verification": "Compare with the opposite fallback case. Check protected frames both ways on primary, then verify fallback after controlled primary mismatch. Check for cleartext leakage with neither key valid. Restore primary and confirm recovery and counters on both devices."
   }
 ]

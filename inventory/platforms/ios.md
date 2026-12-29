@@ -4,7 +4,7 @@
 
 Lab target — [IOSv](https://developer.cisco.com/docs/modeling-labs/iosv/) and [IOSvL2](https://developer.cisco.com/docs/modeling-labs/iosvl2/) separately.
 
-Of 208 feature families, **151** have primary examples, **134** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **151** have primary examples, **135** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -45,7 +45,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Boot and upgrade | P | — | — | [Strict 2](../../fixtures/research/ios.json#L1130) | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | P | — | — | [Strict 5](../../fixtures/research/ios.json#L192) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | [documented 2](#source-2) | — | [Strict 4](../../fixtures/research/ios.json#L941) | Applet, scheduler, event trigger, on-box script and restricted runtime |
-| Zero-touch provisioning | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L1186) | DHCP options, identity, bootstrap, template assignment, image drift |
+| Zero-touch provisioning | P | — | — | [Vector 2](../../fixtures/typed/ios.json#L4597) · [Strict 1](../../fixtures/research/ios.json#L1186) | DHCP options, identity, bootstrap, template assignment, image drift |
 | Licensing | P | — | — | [Vector 1](../../fixtures/typed/ios.json#L4139) · [Plan 10](../../fixtures/hardware/ios.json#L210) | Entitlements, evaluation tags, feature gates and offline registration |
 
 ## API
@@ -241,7 +241,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Firewall | P | [caveat 6](#source-6) | — | [Strict 3](../../fixtures/research/ios.json#L1032) | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | X | [excluded 8](#source-8) | — | [Vector 2](../../fixtures/typed/ios.json#L4153) · [Plan 1](../../fixtures/hardware/ios.json#L201) | IDS/IPS, URL filtering, app classification, update feeds and inspection |
 | MACsec policy | P | — | — | [Strict 1](../../fixtures/research/ios.json#L892) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
-| MACsec forwarding | H | — | — | [Plan 2](../../fixtures/hardware/ios.json#L57) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
+| MACsec forwarding | H | — | — | [Plan 2](../../fixtures/hardware/ios.json#L57) | Endpoint key rollover, peer fallback, encrypted packet counters, replay drops, line rate and separate tagged frame transit |
 | IPsec and IKE | V | [documented 3](#source-3) | — | [Strict 2](../../fixtures/research/ios.json#L752) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
 | Remote access | P | — | — | [Vector 4](../../fixtures/typed/ios.json#L4191) · [Inspect 1](../../fixtures/research/ios.json#L1438) | IKEv2, TLS VPNs, user pools, split routing, accounting and policy |
 | WireGuard | - | — | — | — | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |

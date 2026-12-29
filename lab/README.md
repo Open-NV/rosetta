@@ -39,6 +39,8 @@ and [local Ethernet IPoE settings](vyos/ipoe/) in separate boots. The
 readbacks differed in spelling and parent-node expansion. Neither run sent
 application traffic or started a subscriber session.
 
+The [autonomous hosting trial](c8000v/README.md#management-interface-for-a-hosted-application) checks only the management vNIC declaration. The first attempt timed out. The retry returned to global configuration after the app ID without a recognized parser verdict. The management interface command was skipped. The runner could not verify the running configuration. Neither acceptance nor rejection was established. The runner sent no IOx enable, installation or start command.
+
 The [autonomous FlexVPN trial](c8000v/README.md#dual-stack-flexvpn-address-pools)
 matched both address pools and rejected the IKEv2 authorization policy on
 17.18.5. The two bindings could not be tested in their intended submode.
@@ -50,6 +52,8 @@ matched both address pools and rejected the IKEv2 authorization policy on
 [Arista cEOSarm](eos/) ran with a private cgroup namespace and container-local cgroup2 mount. The guest needed extra capabilities to initialize its services. The [successful command stream](../fixtures/captures/eos/candidate.txt) is also available as an [indented candidate](../fixtures/captures/eos/candidate.cfg). The [filtered running configuration](../fixtures/captures/eos/running-readback.cfg) confirmed the hostname, loopback, description, /32 and NTP server. Explicit `no shutdown` was omitted. The test keeps this difference and makes no operational state assertion. A separate [BGP attempt](../fixtures/captures/eos/bgp-unavailable.txt) returned an unavailable-command error before a process could be created. The [follow-up trial](../fixtures/captures/eos/routing/) reached the routing agents and confirmed 16 selected lines including BGP configuration after guest-local networking changes. A [third configuration trial](eos/peer/) added an isolated IPv4 BGP peer. Both sides exchanged prefixes. EOS selected the peer path, then removed it after withdrawal while retaining its own route. Forwarding, time sync and reboot remain untested.
 
 The [cEOS switching trials](../fixtures/captures/eos/switching-features/) verified selected DHCPv6 relay, snooping and static MAC readbacks. DAI and IP source guard returned unavailable. The earlier access-mode and static entry mismatches are retained.
+
+Run `bash lab/eos/run.sh campaign-isis-mt` for the [multi-topology IS-IS campaign](eos/campaign/isis-mt-v1.json). The [five captured checks](../fixtures/captures/eos/isis-mt/trial-1.json) cover global address families, dual-stack Ethernet, per-family metrics and interface topology selection. See the [combined readback and its limits](../docs/nexus-isis.md).
 
 The [cEOS routing trials](../fixtures/captures/eos/routing-features/) confirmed BFD timers and passive IS-IS twice. The second run identified an unavailable NAT profile command on cEOSarm 4.35.8M. The overload child was never sent.
 

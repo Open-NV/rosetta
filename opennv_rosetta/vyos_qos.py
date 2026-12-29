@@ -107,6 +107,10 @@ class Projection:
                 {"interface": iface, "direction": direction, "policy": name}
             )
             return True
+        if len(f) == 5 and f[2:4] == ("policy", "fair-queue"):
+            _name(f[4])
+            _policy(self.config, f[4], "fair-queue")
+            return True
         if len(f) < 6 or f[2] != "policy":
             _fail()
         kind, name = f[3:5]
@@ -224,6 +228,10 @@ class Projection:
         return self.config if self.config["policy"] or self.config["vyos-qos-binding"] else None
 
 
+def _option(value, allowed):
+    return isinstance(value, str) and value in allowed
+
+
 def validate(data):
     if (
         not isinstance(data, dict)
@@ -249,7 +257,7 @@ def validate(data):
             _fail()
         _name(row["name"])
         kind = row.get("kind")
-        if kind not in {"cake", "fair-queue", "priority-queue", "limiter"}:
+        if not _option(kind, {"cake", "fair-queue", "priority-queue", "limiter"}):
             _fail()
         common = {"name", "kind", "vyos-qos-class"}
         permitted = {
@@ -260,7 +268,7 @@ def validate(data):
             "limiter": common | {"default-bandwidth", "default-burst", "default-exceed"},
         }[kind]
         if (
-            not set(row) - {"name", "kind"}
+            (not set(row) - {"name", "kind"} and kind != "fair-queue")
             or set(row) - permitted
             or ("vyos-qos-class" in row and not row["vyos-qos-class"])
         ):
@@ -271,13 +279,13 @@ def validate(data):
             _fail()
         if "flow-isolation-nat" in row and row["flow-isolation-nat"] is not True:
             _fail()
-        if "flow-isolation" in row and row["flow-isolation"] not in CAKE_FLOW:
+        if "flow-isolation" in row and not _option(row["flow-isolation"], CAKE_FLOW):
             _fail()
         if "rtt-ms" in row and (
             type(row["rtt-ms"]) is not int or not 1 <= row["rtt-ms"] <= 1000000000
         ):
             _fail()
-        if "ack-filter" in row and row["ack-filter"] not in {"normal", "aggressive"}:
+        if "ack-filter" in row and not _option(row["ack-filter"], {"normal", "aggressive"}):
             _fail()
         for field, low, high in (("queue-limit", 1, 127), ("hash-interval", 0, 2147483647)):
             if field in row and (type(row[field]) is not int or not low <= row[field] <= high):
@@ -295,9 +303,9 @@ def validate(data):
             or not RATE.fullmatch(row["default-bandwidth"])
         ):
             _fail()
-        if "default-exceed" in row and row["default-exceed"] not in ACTIONS:
+        if "default-exceed" in row and not _option(row["default-exceed"], ACTIONS):
             _fail()
-        if kind == "priority-queue" and row.get("default-queue-type") not in QUEUES:
+        if kind == "priority-queue" and not _option(row.get("default-queue-type"), QUEUES):
             _fail()
         policies[row["name"]] = kind
         classes = row.get("vyos-qos-class", [])
@@ -332,19 +340,23 @@ def validate(data):
                 _fail()
             if set(cls) == {"id"} or ("vyos-qos-match" in cls and not cls["vyos-qos-match"]):
                 _fail()
-            if "exceed" in cls and cls["exceed"] not in ACTIONS:
+            if "exceed" in cls and not _option(cls["exceed"], ACTIONS):
                 _fail()
-            if "queue-type" in cls and cls["queue-type"] not in QUEUES:
+            if "queue-type" in cls and not _option(cls["queue-type"], QUEUES):
                 _fail()
             ids.add(cls["id"])
             match_names = set()
-            for match in cls.get("vyos-qos-match", []):
+            matches = cls.get("vyos-qos-match", [])
+            if not isinstance(matches, list):
+                _fail()
+            for match in matches:
                 if (
-                    set(match) != {"name", "family", "field", "value"}
-                    or match["family"] not in {"ip", "ipv6"}
+                    not isinstance(match, dict)
+                    or set(match) != {"name", "family", "field", "value"}
+                    or not _option(match["family"], {"ip", "ipv6"})
                     or match["field"] != "dscp"
                     or (
-                        match["value"] not in DSCP
+                        not _option(match["value"], DSCP)
                         and not (type(match["value"]) is int and 0 <= match["value"] <= 63)
                     )
                 ):
@@ -361,7 +373,9 @@ def validate(data):
             or not _port(row["interface"])
         ):
             _fail()
-        if row["direction"] not in {"ingress", "egress"} or row["policy"] not in policies:
+        if not _option(row["direction"], {"ingress", "egress"}) or not _option(
+            row["policy"], policies
+        ):
             _fail()
         key = (row["interface"], row["direction"])
         if key in bound:
@@ -375,6 +389,9 @@ def validate(data):
 def _render_policy(row):
     out = []
     base = f"set qos policy {row['kind']} {row['name']}"
+    if row["kind"] == "fair-queue" and set(row) == {"name", "kind"}:
+        # VyOS creates a usable SFQ policy from its documented defaults alone.
+        out.append(base)
     if "bandwidth" in row:
         out.append(f"{base} bandwidth {row['bandwidth']}")
     if "flow-isolation" in row:

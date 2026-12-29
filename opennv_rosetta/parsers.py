@@ -89,7 +89,13 @@ from .bgp import (
     vrf_family_header,
 )
 from .instances import declaration
-from .macsec import check_binding_interface, parse_binding, policy_header, policy_setting
+from .macsec import (
+    check_binding_interface,
+    check_xe_fallback,
+    parse_binding,
+    policy_header,
+    policy_setting,
+)
 from .model import ROOT, ConfigError, ip, validate
 from .native import inspect
 from .policy import Policy
@@ -978,12 +984,15 @@ class Projection:
                 assign(cfg, "linksec-policy", m[1])
             elif binding := parse_binding(os, line):
                 check_binding_interface(os, interface_name)
+                if os == "iosxe":
+                    check_xe_fallback(interface_name, binding)
+                target = cfg.setdefault("managed-macsec" if os == "iosxe_sdwan" else "macsec", {})
+                # The primary and optional fallback are a single declaration.
+                # A fieldwise merge could retain a stale fallback on repetition.
+                if "key-chain" in binding and "key-chain" in target:
+                    raise ConfigError("Repeated MACsec key-chain declaration")
                 for k, v in binding.items():
-                    assign(
-                        cfg.setdefault("managed-macsec" if os == "iosxe_sdwan" else "macsec", {}),
-                        k,
-                        v,
-                    )
+                    assign(target, k, v)
             elif line.startswith("description "):
                 assign(cfg, "description", line[12:])
             elif line in {"shutdown", "no shutdown"}:

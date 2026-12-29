@@ -1,0 +1,113 @@
+{
+  "eos-config-session-description": {
+    "profile": "eos",
+    "marker": "config-session-opener",
+    "session-name": "LAB-CHECK",
+    "description": "documentation-only"
+  },
+  "ios-epc-buffer-and-point": {
+    "profile": "ios",
+    "buffer": {
+      "name": "LABBUF",
+      "size-kib": 256,
+      "max-size-bytes": 192,
+      "mode": "circular"
+    },
+    "point": {
+      "name": "LABPOINT",
+      "family": "ipv4",
+      "switch-path": "cef",
+      "interface": "FastEthernet0/1",
+      "direction": "both"
+    },
+    "association": {
+      "point": "LABPOINT",
+      "buffer": "LABBUF"
+    }
+  },
+  "iosxe-packet-capture-epc": {
+    "profile": "iosxe",
+    "capture": {
+      "name": "LAB-CAP",
+      "interface": "GigabitEthernet0/0/0",
+      "direction": "both",
+      "match": {
+        "family": "ipv4",
+        "protocol": "icmp",
+        "source": {
+          "kind": "any"
+        },
+        "destination": {
+          "kind": "any"
+        }
+      },
+      "buffer": {
+        "mode": "circular",
+        "size-mb": 10
+      }
+    }
+  },
+  "iosxe-sdwan-capture-filter-v4-source-host": {
+    "profile": "iosxe_sdwan",
+    "capture": {
+      "name": "cedge_flow",
+      "match": {
+        "family": "ipv4",
+        "source": {
+          "kind": "prefix",
+          "prefix": "192.0.2.0/24"
+        },
+        "destination": {
+          "kind": "host",
+          "address": "198.51.100.10"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-capture-filter-v6-host-bidirectional": {
+    "profile": "iosxe_sdwan",
+    "capture": {
+      "name": "edge6",
+      "interface": "GigabitEthernet 3",
+      "direction": "both",
+      "match": {
+        "family": "ipv6",
+        "protocol": "tcp",
+        "source": {
+          "kind": "host",
+          "address": "2001:db8:34::10"
+        },
+        "destination": {
+          "kind": "host",
+          "address": "2001:db8:62::20"
+        },
+        "bidirectional": true
+      }
+    }
+  },
+  "iosxe-sdwan-capture-filter-v6-ingress": {
+    "profile": "iosxe_sdwan",
+    "capture": {
+      "name": "path6",
+      "interface": "GigabitEthernet 4",
+      "direction": "in",
+      "match": {
+        "family": "ipv6",
+        "source": {
+          "kind": "prefix",
+          "prefix": "2001:db8:34::/64"
+        },
+        "destination": {
+          "kind": "prefix",
+          "prefix": "2001:db8:62::/64"
+        }
+      }
+    }
+  },
+  "nxos-checkpoint-alphanumeric": {
+    "profile": "nxos",
+    "marker": "checkpoint-create",
+    "checkpoint-name": "rosettalab",
+    "description": "synthetic baseline"
+  }
+}

@@ -1291,8 +1291,15 @@
     "id": "nxos-checkpoint-create",
     "feature": "configuration-transactions",
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x/m-configuring-rollback-10x.html",
-    "assumption": "NX-OS 10.6 EXEC-mode checkpoint operation. This transcript is for offline inspection only. A successful checkpoint requires sufficient storage. It does not roll back or change any running settings.",
+    "assumption": "Negative control for NX-OS 10.6. The guide limits the name to alphanumeric characters and the description to alphanumeric characters and spaces. Both fields here contain hyphens. No checkpoint was executed.",
     "native": "checkpoint rosetta-lab description synthetic-baseline\n"
+  },
+  {
+    "id": "nxos-checkpoint-alphanumeric",
+    "feature": "configuration-transactions",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x/m-configuring-rollback-10x.html",
+    "assumption": "NX-OS 10.6 EXEC-mode checkpoint with an alphanumeric name and a space in the description. Review storage availability and name collisions before any lab attempt. Only the opener is represented.",
+    "native": "checkpoint rosettalab description synthetic baseline\n"
   },
   {
     "id": "nxos-rmon-interface-counter-alarm",

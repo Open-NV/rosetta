@@ -35,7 +35,7 @@ def translated(profile, native):
         (
             "eos",
             "router isis CORE\n net 49.0001.0000.0000.0003.00\n is-type level-1-2\n"
-            " address-family ipv4 unicast\n passive-interface Loopback0\n"
+            " address-family ipv4 unicast\n passive loopback 0\n"
             "interface Ethernet1\n isis enable CORE\n isis metric 25\n",
         ),
         (

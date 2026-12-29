@@ -738,6 +738,16 @@ def validate(candidate):
 
 
 KEYS = {
+    "event-handler": ("name",),
+    "eem-policy": ("basename",),
+    "host-bridge": ("id",),
+    "application": ("id",),
+    "pnp-profile": ("name",),
+    "https": ("role",),
+    "xr-prefix-sid": ("instance", "interface", "family", "algorithm"),
+    "adjacency-sid": ("instance", "interface", "family"),
+    "mapping-server": ("family", "prefix"),
+    "mapping-advertisement": ("instance", "family"),
     "connection": ("name",),
     "pool": ("name",),
     "inspection-profile": ("name",),

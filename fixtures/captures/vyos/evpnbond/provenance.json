@@ -1,0 +1,45 @@
+{
+  "phase": "evpnbond",
+  "guest_version": "VyOS 2026.12.24-0014-rolling",
+  "candidate_sha256": "bbe559882afbc89ae160ef7fd9d5ec87508e9120be8ac4b1a25e6177c7f5b48d",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "minisign_verified": true,
+  "capture_time_utc": "2026-12-29T05:01:56.869836+00:00",
+  "guest_type": "VyOS rolling live ISO under QEMU TCG",
+  "guest_resources": {
+    "vcpus": 1,
+    "memory_mib": 2048
+  },
+  "container_limits": {
+    "memory_gib": 3,
+    "cpus": 1,
+    "network": "none"
+  },
+  "qemu_network": "two isolated internal hubs; no host uplink",
+  "prerequisite": "Ethernet eth1 present in initial guest configuration",
+  "readback_scope": "exact bond0 802.3ad and EVPN multihoming declarations",
+  "readback_command": "show configuration commands",
+  "readback_statement_count": 5,
+  "candidate_statement_count": 5,
+  "commit_readback_confirmed": true,
+  "active_peer_or_election_asserted": false,
+  "forwarding_asserted": false,
+  "traffic_generated": false,
+  "configuration_installed": false,
+  "raw_transcript_removed_after_sanitization": true,
+  "started_utc": "2026-12-29T04:57:46Z",
+  "finished_utc": "2026-12-29T05:02:06Z",
+  "vector_id": "vyos-evpn-mh-bond-numeric-esi",
+  "readback_sha256": "2f2591f2f2549b1950907f59c3d8121773cef8174734a20844f753e092adb862",
+  "runner_sha256": {
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/vyos/run.sh": "d0f0bc67413718ae175c19845d8d7483db0240f12c728135c6cf405d0e65b784",
+    "lab/vyos/run-container.py": "f7a20b7233e7fd4eb59baaf9b9ab377983a6baa3598598d3ffe382416aaaeacd",
+    "lab/vyos/run-container.sh": "f509c304da9082a90d490f15612723e10609d2286d218fc1856860ca9af728c5",
+    "lab/vyos/run-vyos-config.exp": "c7ec29ca65d55e0673aefffd33534170d8fdc1570612ceccacf30a45b4f103bd",
+    "lab/vyos/evpnbond/preflight.py": "4c92aba801059985c32c9c21123002e1b0b8ba688a2ebd8ed8c32001cbb8050e",
+    "lab/vyos/evpnbond/sanitize.py": "376f5fc3b0b260e7797e8b4edcff8ad9f6067d6e85b0f678390e2210ce8d17a2",
+    "lab/vyos/evpnbond/candidate.set": "bbe559882afbc89ae160ef7fd9d5ec87508e9120be8ac4b1a25e6177c7f5b48d"
+  },
+  "source": "https://docs.vyos.io/en/1.5/configuration/interfaces/bonding.html"
+}

@@ -594,6 +594,8 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = ROUTING_CASE_SET_PATH
     elif case_set_id in {"eos-rip-partner-a-v1", "eos-rip-partner-b-v1", "eos-rip-partner-d-v1"}:
         manifest_path = SWITCH_CASE_SET_PATH.with_name(case_set_id.removeprefix("eos-") + ".json")
+    elif case_set_id == "eos-isis-mt-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("isis-mt-v1.json")
     elif case_set_id in {"eos-gateway-v1", "eos-gateway-v2", "eos-gateway-v3", "eos-isis-peer-v1"}:
         manifest_path = SWITCH_CASE_SET_PATH.with_name(case_set_id[4:] + ".json")
     elif case_set_id == "eos-rip-peer-v1":
@@ -1110,6 +1112,7 @@ def run_campaign(
             "eos-gateway-v2",
             "eos-gateway-v3",
             "eos-isis-peer-v1",
+            "eos-isis-mt-v1",
             "eos-rip-peer-v1",
             "eos-l2-services-v1",
             "eos-switch-targets-v1",

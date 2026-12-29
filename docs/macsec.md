@@ -4,7 +4,7 @@ Rosetta models explicit policy fields under `device/macsec/policy[name]/config` 
 
 | Platform and source | Typed scope | Outstanding checks |
 |---|---|---|
-| [Catalyst 9500 IOS XE 17.18](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/configuration_guide/sec/b_1718_sec_9500_cg/macsec_encryption.html) | MKA cipher, key-server priority, policy and key-chain references, network-link, interface replay window and explicit interface should-secure | Check port mode, device role, EAP versus PSK and replay window at the interface. |
+| [Catalyst 9500 IOS XE 17.18](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/configuration_guide/sec/b_1718_sec_9500_cg/macsec_encryption.html) | MKA cipher, key-server priority, policy and key-chain references, network-link, interface replay window and explicit interface access control (must-secure or should-secure) | Check port mode, device role, EAP versus PSK and replay window at the interface. |
 | [Nexus 9000 NX-OS 10.7](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html) | Feature enablement, key-chain and policy references, selected cipher or ordered enforce-peer ciphers, include-sci, priority, security policy, replay window 0 through 596000000 | Check ASIC-specific combinations, SCI restrictions, restart and port-channel behavior. |
 | [Cisco 8000 IOS XR](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/macsec/configuration-guide/macsec-config-guide-cisco8000.pdf#page=23) | Key-chain, fallback and policy references, cipher, priority, security policy and replay window 0 through 1024 | Resolve supported ciphers per line card, port and release. Verify fallback and transaction behavior on a lab target. |
 | [Arista EOS](https://www.arista.com/en/um-eos/eos-data-plane-security) | Profile attachment, XPN cipher selection and MKA key-server priority | Confirm platform support, key source, peer capability and replay behavior. |
@@ -24,6 +24,24 @@ rosetta check-macsec-pair iosxe port-a.cfg nxos port-b.cfg
 ```
 
 The JSON result reports issues and required reviews independently. Exit code 0 means the explicit metadata checks passed. Provisioning, implicit defaults, peer negotiation, physical encryption and failure behavior still require verification.
+
+## Autonomous XE fallback
+
+The [Catalyst 9500 IOS XE 17.18 guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/configuration_guide/sec/b_1718_sec_9500_cg/macsec_encryption.html) describes the network port commands in its MACsec PSK procedure. The [two fallback cases](../fixtures/hardware/iosxe.json) use different local reference names on each side of one point-to-point link. A lab operator must provision the actual matching keys privately. Rosetta retains the separate primary and fallback references. It rejects an identical local chain name or a missing primary.
+
+```text
+interface TenGigabitEthernet1/0/11
+ macsec access-control must-secure
+ macsec network-link
+ mka policy LAB-STRICT-A
+ mka pre-shared-key key-chain PRIMARY-A fallback key-chain RESERVE-A
+ macsec replay-protection window-size 64
+ no shutdown
+```
+
+The autonomous spelling uses two tokens in `fallback key-chain`. The managed and XR parsers have their own command forms. With `must-secure`, verify that unprotected payload traffic is dropped while MKA control can still run. With `should-secure`, check the intended permission for unencrypted traffic. An absent command leaves effective policy unresolved.
+
+Restrict this test to a supported physical Ethernet network link. Check for EVC, point-to-multipoint or SAP use before qualification. Those cases are outside this fallback procedure. Validate that the fallback chain has one infinite-lifetime key with a CKN distinct from every primary CKN. The offline device check requires human review of these facts. Verify primary operation, fallback, loss of both usable keys and recovery in isolation.
 
 ## Managed service-side Ethernet
 

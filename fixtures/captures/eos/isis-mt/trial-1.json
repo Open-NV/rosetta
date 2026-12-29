@@ -1,0 +1,429 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-isis-mt-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "isis-mt-process",
+      "expected_readback": [
+        "ip routing",
+        "router isis EOS-ISIS-LAB",
+        "   net 49.0001.0000.0000.0101.00",
+        "   is-type level-2",
+        "   address-family ipv4 unicast"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip routing",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "router isis EOS-ISIS-LAB",
+          "mode": "isis",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "net 49.0001.0000.0000.0101.00",
+          "mode": "isis",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "is-type level-2",
+          "mode": "isis",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "address-family ipv4 unicast",
+          "mode": "isis-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ip routing",
+        "router isis EOS-ISIS-LAB",
+        "   net 49.0001.0000.0000.0101.00",
+        "   is-type level-2",
+        "   address-family ipv4 unicast"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "isis-mt-ipv6",
+      "expected_readback": [
+        "ipv6 unicast-routing",
+        "router isis EOS-ISIS-LAB",
+        "   address-family ipv6 unicast",
+        "      multi-topology"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ipv6 unicast-routing",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "router isis EOS-ISIS-LAB",
+          "mode": "isis",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "address-family ipv6 unicast",
+          "mode": "isis-af6",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "multi-topology",
+          "mode": "isis-af6",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ipv6 unicast-routing",
+        "router isis EOS-ISIS-LAB",
+        "   address-family ipv6 unicast",
+        "      multi-topology"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "isis-mt-ethernet-1",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.101/30",
+        "   ipv6 address 2001:db8:71::1/64",
+        "   isis enable EOS-ISIS-LAB",
+        "   isis metric 30",
+        "   isis ipv6 metric 70",
+        "   isis multi-topology address-family ipv4 unicast"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "no switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "ip address 192.0.2.101/30",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "ipv6 address 2001:db8:71::1/64",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "isis enable EOS-ISIS-LAB",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "isis metric 30",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "isis ipv6 metric 70",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 8,
+          "command": "isis multi-topology address-family ipv4 unicast",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 9,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.101/30",
+        "   ipv6 address 2001:db8:71::1/64",
+        "   isis enable EOS-ISIS-LAB",
+        "   isis metric 30",
+        "   isis ipv6 metric 70",
+        "   isis multi-topology address-family ipv4 unicast"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "isis-mt-ethernet-2",
+      "expected_readback": [
+        "interface Ethernet2",
+        "   no switchport",
+        "   ip address 192.0.2.105/30",
+        "   ipv6 address 2001:db8:72::1/64",
+        "   isis enable EOS-ISIS-LAB",
+        "   isis metric 31",
+        "   isis ipv6 metric 71",
+        "   isis multi-topology address-family ipv6 unicast"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet2",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "no switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "ip address 192.0.2.105/30",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "ipv6 address 2001:db8:72::1/64",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "isis enable EOS-ISIS-LAB",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "isis metric 31",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "isis ipv6 metric 71",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 8,
+          "command": "isis multi-topology address-family ipv6 unicast",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 9,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet2",
+        "   no switchport",
+        "   ip address 192.0.2.105/30",
+        "   ipv6 address 2001:db8:72::1/64",
+        "   isis enable EOS-ISIS-LAB",
+        "   isis metric 31",
+        "   isis ipv6 metric 71",
+        "   isis multi-topology address-family ipv6 unicast"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "isis-mt-ethernet-3",
+      "expected_readback": [
+        "interface Ethernet3",
+        "   no switchport",
+        "   ip address 192.0.2.109/30",
+        "   ipv6 address 2001:db8:73::1/64",
+        "   isis enable EOS-ISIS-LAB",
+        "   isis metric 32",
+        "   isis ipv6 metric 72"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet3",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "no switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "ip address 192.0.2.109/30",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "ipv6 address 2001:db8:73::1/64",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "isis enable EOS-ISIS-LAB",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "isis metric 32",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "isis ipv6 metric 72",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 8,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet3",
+        "   no switchport",
+        "   ip address 192.0.2.109/30",
+        "   ipv6 address 2001:db8:73::1/64",
+        "   isis enable EOS-ISIS-LAB",
+        "   isis metric 32",
+        "   isis ipv6 metric 72"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "passed",
+  "captured_utc": "2026-12-29T03:50:40.094689+00:00"
+}

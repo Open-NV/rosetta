@@ -38,6 +38,11 @@ if {$phase eq "policy"} {
     set raw_file "$work/bond.raw.txt"
     set readback_start "ROSETTA_BOND_READBACK_START"
     set readback_end "ROSETTA_BOND_READBACK_END"
+} elseif {$phase eq "evpnbond"} {
+    set candidate_file "$work/evpnbond.set"
+    set raw_file "$work/evpnbond.raw.txt"
+    set readback_start "ROSETTA_EVPNBOND_READBACK_START"
+    set readback_end "ROSETTA_EVPNBOND_READBACK_END"
 } else {
     puts stderr "Unsupported VyOS configuration phase."
     exit 2
@@ -56,7 +61,7 @@ proc issue {command prompt} {
     }
 }
 
-if {$phase eq "bond"} {
+if {$phase in {bond evpnbond}} {
     spawn qemu-system-x86_64 -machine pc,accel=tcg -cpu qemu64 -smp 1 -m 2048 \
         -drive "file=$iso,media=cdrom,readonly=on" -boot order=d \
         -display none -serial stdio -monitor none -no-reboot \
@@ -101,7 +106,7 @@ set op_prompt {vyos@[^\r\n]+\$ *$}
 set cfg_prompt {vyos@[^\r\n]+# *$}
 issue "set terminal length 0" $op_prompt
 log_file -a -noappend $raw_file
-if {$phase in {webproxy ipoe updates reststrict restauth containerlog containeridle containerbridge ntpptp offload transit v3links rings segment igp multicast discovery wan links bond access pbr fabric edge-services mgmt nat64 cgnat filter ipsec bgppolicy monitoring conntrack}} {
+if {$phase in {webproxy ipoe updates reststrict restauth containerlog containeridle containerbridge ntpptp offload transit v3links rings segment igp multicast discovery wan links bond evpnbond access pbr fabric edge-services mgmt nat64 cgnat filter ipsec bgppolicy monitoring conntrack}} {
     send_log "\nROSETTA_[string toupper $phase]_INITIAL_START\n"
     issue "show configuration commands" $op_prompt
     send_log "\nROSETTA_[string toupper $phase]_INITIAL_END\n"

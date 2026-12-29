@@ -1,4 +1,4 @@
-"""Strict verifier for sanitized IOS XE BGP tuning and FlexVPN pool observations."""
+"""Strict verifier for sanitized IOS XE BGP tuning, FlexVPN pool and app-hosting observations."""
 
 from __future__ import annotations
 
@@ -29,6 +29,11 @@ FLEX_EXPECTED = [
     " ipv6 pool LAB-V6",
 ]
 FLEX_HEADER = "Synthetic IOS XE FlexVPN pools candidate:"
+HOSTING_EXPECTED = [
+    "app-hosting appid LAB-APP",
+    " app-vnic management guest-interface 0",
+]
+HOSTING_HEADER = "Synthetic IOS XE app-hosting management candidate:"
 COMMAND_STATES = {
     "accepted",
     "rejected-invalid-input",
@@ -36,6 +41,7 @@ COMMAND_STATES = {
     "rejected-ambiguous-command",
     "rejected-command-error",
 }
+HOSTING_STATES = COMMAND_STATES | {"unconfirmed-global", "unconfirmed-submode"}
 READBACK_STATES = {"matched", "not-present", "duplicate", "unavailable"}
 
 
@@ -60,6 +66,9 @@ def verify(capture: bytes, *, mode: str = "tuning") -> dict[str, list[str]]:
     if mode == "flex":
         header = FLEX_HEADER
         expected = _fixed_candidate(SOURCE.with_name("flex.cfg"), FLEX_EXPECTED)
+    elif mode == "hosting":
+        header = HOSTING_HEADER
+        expected = _fixed_candidate(SOURCE.with_name("hosting.cfg"), HOSTING_EXPECTED)
     elif mode == "tuning":
         header = HEADER
         expected = _fixed_candidate(SOURCE, EXPECTED)
@@ -87,7 +96,14 @@ def verify(capture: bytes, *, mode: str = "tuning") -> dict[str, list[str]]:
     commands = []
     for index, line in enumerate(lines[candidate_end + 1 : result_end], start=1):
         match = re.fullmatch(rf"command {index} ([a-z-]+)", line)
-        if not match or match[1] not in COMMAND_STATES:
+        allowed = HOSTING_STATES if mode == "hosting" else COMMAND_STATES
+        if mode == "hosting" and index == 2 and commands[0] != "accepted":
+            allowed = {
+                "skipped-parent-rejected"
+                if commands[0].startswith("rejected-")
+                else "skipped-parent-unconfirmed"
+            }
+        if not match or match[1] not in allowed:
             raise ConfigError("Invalid fixed candidate command result")
         commands.append(match[1])
     readbacks = []
@@ -104,7 +120,7 @@ if __name__ == "__main__":
     import sys
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode", choices=("tuning", "flex"), default="tuning")
+    parser.add_argument("--mode", choices=("tuning", "flex", "hosting"), default="tuning")
     parser.add_argument("capture", type=Path)
     parser.add_argument("--status", type=Path, required=True)
     args = parser.parse_args()

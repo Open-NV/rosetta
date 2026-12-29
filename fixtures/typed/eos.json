@@ -4528,6 +4528,255 @@
     }
   },
   {
+    "id": "l2fwd-ethernet",
+    "native": "l2-protocol\n   forwarding profile LAB-MACSEC-FWD\n      macsec tagged forward\ninterface Ethernet1/1\n   l2-protocol forwarding profile LAB-MACSEC-FWD\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1"
+              }
+            }
+          ]
+        },
+        "eos-l2-forwarding": {
+          "profile": "eos",
+          "forwarding-profile": {
+            "name": "LAB-MACSEC-FWD",
+            "macsec-frame": {
+              "tagging": "tagged",
+              "action": "forward"
+            }
+          },
+          "attachment": {
+            "interface": "Ethernet1/1",
+            "profile": "LAB-MACSEC-FWD"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "l2fwd-subinterface",
+    "native": "l2-protocol\n   forwarding profile LAB-MACSEC-FWD\n      macsec tagged forward\ninterface Ethernet2/1.100\n   l2-protocol forwarding profile LAB-MACSEC-FWD\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet2/1.100",
+              "config": {
+                "name": "Ethernet2/1.100"
+              }
+            }
+          ]
+        },
+        "eos-l2-forwarding": {
+          "profile": "eos",
+          "forwarding-profile": {
+            "name": "LAB-MACSEC-FWD",
+            "macsec-frame": {
+              "tagging": "tagged",
+              "action": "forward"
+            }
+          },
+          "attachment": {
+            "interface": "Ethernet2/1.100",
+            "profile": "LAB-MACSEC-FWD"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "isis-eos-dual-stack-multi-topology-ethernet",
+    "native": "router isis CORE\n net 49.0001.0000.0000.0003.00\n address-family ipv4 unicast\n address-family ipv6 unicast\n  multi-topology\ninterface Ethernet5\n no switchport\n ip address 192.0.2.5/31\n ipv6 address 2001:db8:5::1/64\n isis enable CORE\n isis metric 30\n isis multi-topology address-family ipv4 unicast\ninterface Ethernet6\n no switchport\n ip address 192.0.2.7/31\n ipv6 address 2001:db8:6::1/64\n isis enable CORE\n isis ipv6 metric 70\n isis multi-topology address-family ipv6 unicast\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet5",
+              "config": {
+                "name": "Ethernet5",
+                "routed": true,
+                "address": [
+                  "192.0.2.5/31",
+                  "2001:db8:5::1/64"
+                ]
+              }
+            },
+            {
+              "name": "Ethernet6",
+              "config": {
+                "name": "Ethernet6",
+                "routed": true,
+                "address": [
+                  "192.0.2.7/31",
+                  "2001:db8:6::1/64"
+                ]
+              }
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "id": "CORE",
+              "profile": "eos",
+              "net": [
+                "49.0001.0000.0000.0003.00"
+              ],
+              "address-family": [
+                "ipv4-unicast",
+                "ipv6-unicast"
+              ],
+              "eos-multi-topology": [
+                "ipv6-unicast"
+              ],
+              "interface": [
+                {
+                  "name": "Ethernet5",
+                  "enabled": true,
+                  "metric": 30,
+                  "multi-topology-family": [
+                    "ipv4-unicast"
+                  ]
+                },
+                {
+                  "name": "Ethernet6",
+                  "enabled": true,
+                  "ipv6-metric": 70,
+                  "multi-topology-family": [
+                    "ipv6-unicast"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "filesvc-crash",
+    "native": "management file-systems\n nfs crash:\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-file-systems": {
+          "profile": "eos",
+          "nfs": {
+            "crash": {
+              "directory-reference": "unresolved"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "filesvc-flash",
+    "native": "management file-systems nfs flash: /exports/flash\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-file-systems": {
+          "profile": "eos",
+          "nfs": {
+            "flash": {
+              "directory": "/exports/flash"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "filesvc-all",
+    "native": "management file-systems\n nfs crash: /exports/crash\n nfs file: /exports/files\n nfs flash: /exports/flash\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-file-systems": {
+          "profile": "eos",
+          "nfs": {
+            "crash": {
+              "directory": "/exports/crash"
+            },
+            "file": {
+              "directory": "/exports/files"
+            },
+            "flash": {
+              "directory": "/exports/flash"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "eventreg-boot",
+    "native": "event-handler LAB-EVENT\n action bash echo LAB_EVENT\n trigger onboot\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "event-registration": {
+          "profile": "eos",
+          "event-handler": [
+            {
+              "name": "LAB-EVENT",
+              "action": "echo",
+              "message": "LAB_EVENT",
+              "trigger": "onboot"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "eventreg-link",
+    "native": "event-handler LAB-EVENT\n action bash echo LAB_EVENT\n trigger on-intf ethernet 4 operstatus\n delay 60\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "event-registration": {
+          "profile": "eos",
+          "event-handler": [
+            {
+              "name": "LAB-EVENT",
+              "action": "echo",
+              "message": "LAB_EVENT",
+              "trigger": "interface-operstatus",
+              "interface": 4,
+              "delay": 60
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "eventreg-immediate",
+    "native": "event-handler LAB-EVENT\n action bash echo LAB_EVENT\n trigger on-intf ethernet 1 operstatus\n delay 0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "event-registration": {
+          "profile": "eos",
+          "event-handler": [
+            {
+              "name": "LAB-EVENT",
+              "action": "echo",
+              "message": "LAB_EVENT",
+              "trigger": "interface-operstatus",
+              "interface": 1,
+              "delay": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "bgp-process-timers-30-90",
     "native": "router bgp 64512\n timers bgp 30 90\n",
     "expected": {

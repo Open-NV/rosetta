@@ -1,0 +1,50 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "started_utc": "2026-12-29T04:06:07Z",
+  "finished_utc": "2026-12-29T04:31:31Z",
+  "candidate": "lab/c8000v/hosting.cfg",
+  "candidate_lines": 2,
+  "vector_id": "hostapp-management",
+  "status": "command-timeout",
+  "baseline": "No existing app-hosting appid or global iox command was observed before the candidate.",
+  "command_results": [
+    "unconfirmed",
+    "not-sent"
+  ],
+  "readback_results": [
+    "unavailable",
+    "unavailable"
+  ],
+  "readback_verified": false,
+  "guest_application_installed": false,
+  "guest_application_started": false,
+  "iox_enable_command_sent": false,
+  "peer_tested": false,
+  "forwarding_tested": false,
+  "persistence_tested": false,
+  "restart_tested": false,
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "a302c4fac4284e100b7b349e1a3c6a5be0f64c577454ba9cc5cd1f08c5220040",
+    "lab/c8000v/run.sh": "27e8f8a8d3839c5cfd17ce36d05ee3c4e60b2ec82fbd1bfdff8969acdeaf831e",
+    "lab/c8000v/run-container.sh": "29ace52c6961935a8545f7cafef1f9a2d5060f7dddb6068407f4ed2239a2b27a",
+    "lab/c8000v/replay_tuning.py": "45818c15ebc7dd228c9a23586a7e37f17510d8ca61a3b962cb3a6a02163b071a",
+    "lab/c8000v/run-c8000v.exp": "5a2d4b14f7f5dcbfab75fe9f1c17e034536d95357b70a41cd0565c5f17453d4d",
+    "lab/c8000v/run-c8000v-full-readback.exp": "888cad6570635f1a6e673f390fb298da81f7f6b2bb55e538a65307613ee3b54a",
+    "lab/c8000v/run-c8000v-tuning.exp": "eb1ba85b5fd04974a08767b32a8511ba969a5b16f4ac04896901a9b173619d9c",
+    "lab/c8000v/hosting.cfg": "c32314b0dbaadedaa3627f43b3ab1f5182fdbfb49545df152f44f7fc29f40b6e"
+  },
+  "status_sha256": "93c05404b1cf399e00beb834a5beca663aa0752fe1e376ca9468e078702e380c",
+  "evidence": "local-incomplete",
+  "scope": "Clean preflight. No recognized result prompt after the app ID. The child was not sent and no readback was obtained. This cannot establish rejection or acceptance."
+}

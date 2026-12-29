@@ -135,7 +135,7 @@ Transport|MPLS forwarding|Label range, MTU, TTL, explicit/implicit null and forw
 Transport|LDP|Router ID, discovery, sessions, targeted peers, sync, label policy and timers|V|V|?|P|V|V|?|V
 Transport|RSVP-TE|Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities|V|P|?|H|V|P|?|N
 Transport|L2VPN|xconnect, pseudowire class, control word, redundancy and VPWS|V|P|C|P|T|P|?|N
-Transport|VPLS|VFI, autodiscovery, split horizon, mesh and bridge-domain signaling|X|P|?|H|V|P|?|?
+Transport|VPLS|VFI, autodiscovery, split horizon, mesh and bridge-domain signaling|X|P|?|H|V|P|?|N
 Transport|L3VPN|VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export|V|V|C|P|T|V|P|P
 Transport|SR-MPLS|SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD|?|P|?|P|V|V|P|V
 Transport|SRv6|Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU|?|P|?|P|V|V|P|V
@@ -159,7 +159,7 @@ Security|Control-plane policing|Class maps, system policies, ACL match, exceptio
 Security|Firewall|Zones, pairs, state, inspect, default actions, groups, logs and session timeouts|P|V|C|?|?|?|?|V
 Security|Threat and content policy|IDS/IPS, URL filtering, app classification, update feeds and inspection|X|P|C|-|-|-|-|P
 Security|MACsec policy|MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay|P|P|C|P|P|P|P|V
-Security|MACsec forwarding|Key rollover, peer fallback, encrypted packet counters, replay drops and line rate|H|H|H|H|H|H|H|P
+Security|MACsec forwarding|Endpoint key rollover, peer fallback, encrypted packet counters, replay drops, line rate and separate tagged frame transit|H|H|H|H|H|H|H|P
 Security|IPsec and IKE|v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey|V|V|C|X|P|P|?|V
 Security|Remote access|IKEv2, TLS VPNs, user pools, split routing, accounting and policy|P|P|C|-|?|-|-|V
 Security|WireGuard|Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive|-|-|-|-|-|-|?|V

@@ -704,6 +704,46 @@ Use a standard distribution profile only on a supported base or High Performance
 
 **Verification required**  Verify preferred and active profiles separately and check post-reload FIB and ACL allocations against the actual model and licensed features.
 
+### iosxe-cnim-8t-storm-broadcast
+
+**Storm control** · Autonomous Catalyst 8300 with C-NIM-8T on a physical LAN switch port. IOS XE 17.11.1 is the module introduction baseline. Verify the exact software train, slot and port mode. This is not a managed-device template. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/cloud_edge/c8300/Interface_Module_SCG/c-nim-4x-8m-8t/b-c-nim-4x-8m-8t-scg-book/m-c-nim-4x-c-nim-8t-module-cg.html)
+
+Synthetic percentages of the negotiated Ethernet port rate. The two levels request distinct suppression and recovery thresholds. The command synopsis uses storm-control action. Confirm its spelling and the effective values on this release.
+
+**Verification required**  Use an isolated port with console recovery. Confirm the installed module, port speed and Layer 2 mode, then compare readback and counters below and above both thresholds for broadcast. Check notification delivery and recovery without disrupting unrelated traffic.
+
+### iosxe-cnim-8t-storm-multicast
+
+**Storm control** · Autonomous Catalyst 8300 with C-NIM-8T on a physical LAN switch port. IOS XE 17.11.1 is the module introduction baseline. Verify the exact software train, slot and port mode. This is not a managed-device template. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/cloud_edge/c8300/Interface_Module_SCG/c-nim-4x-8m-8t/b-c-nim-4x-8m-8t-scg-book/m-c-nim-4x-c-nim-8t-module-cg.html)
+
+Synthetic percentages of the negotiated Ethernet port rate. The two levels request distinct suppression and recovery thresholds. The command synopsis uses storm-control action. Confirm its spelling and the effective values on this release.
+
+**Verification required**  Use an isolated port with console recovery. Confirm the installed module, port speed and Layer 2 mode, then compare readback and counters below and above both thresholds for multicast. Check notification delivery and recovery without disrupting unrelated traffic.
+
+### iosxe-cnim-8t-storm-unicast
+
+**Storm control** · Autonomous Catalyst 8300 with C-NIM-8T on a physical LAN switch port. IOS XE 17.11.1 is the module introduction baseline. Verify the exact software train, slot and port mode. This is not a managed-device template. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/cloud_edge/c8300/Interface_Module_SCG/c-nim-4x-8m-8t/b-c-nim-4x-8m-8t-scg-book/m-c-nim-4x-c-nim-8t-module-cg.html)
+
+Synthetic percentages of the negotiated Ethernet port rate. The two levels request distinct suppression and recovery thresholds. The command synopsis uses storm-control action. Confirm its spelling and the effective values on this release.
+
+**Verification required**  Use an isolated port with console recovery. Confirm the installed module, port speed and Layer 2 mode, then compare readback and counters below and above both thresholds for unicast. Check the shutdown indication and documented port recovery procedure with an out-of-band path. Do not exercise on a shared uplink.
+
+### iosxe-macsec-fallback-a
+
+**MACsec forwarding** · Catalyst 9500 IOS XE 17.18, point-to-point Ethernet with PSK on a MACsec-capable network port. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/configuration_guide/sec/b_1718_sec_9500_cg/macsec_encryption.html)
+
+Provide matching keys outside this fixture. Use a distinct fallback chain with one infinite-lifetime key and a CKN distinct from every primary CKN. Exclude EVC, point-to-multipoint and SAP.
+
+**Verification required**  Compare with the opposite fallback case. Check protected frames both ways on primary, then verify fallback after controlled primary mismatch. Check for cleartext leakage with neither key valid. Restore primary and confirm recovery and counters on both devices.
+
+### iosxe-macsec-fallback-b
+
+**MACsec forwarding** · Catalyst 9500 IOS XE 17.18, point-to-point Ethernet with PSK on a MACsec-capable network port. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/configuration_guide/sec/b_1718_sec_9500_cg/macsec_encryption.html)
+
+Provide matching keys outside this fixture. Use a distinct fallback chain with one infinite-lifetime key and a CKN distinct from every primary CKN. Exclude EVC, point-to-multipoint and SAP.
+
+**Verification required**  Compare with the opposite fallback case. Check protected frames both ways on primary, then verify fallback after controlled primary mismatch. Check for cleartext leakage with neither key valid. Restore primary and confirm recovery and counters on both devices.
+
 ## [iosxe_sdwan](../fixtures/hardware/iosxe_sdwan.json)
 
 ### iosxe-sdwan-c8200-system-identity

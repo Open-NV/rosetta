@@ -1237,6 +1237,7 @@ nxos-nd-reachability-and-retries|Neighbor discovery
 nxos-tls-nxapi-sudi-policy|TLS and trust
 nxos-boot-secondary-supervisor-variable|Boot and upgrade
 nxos-checkpoint-create|Configuration transactions
+nxos-checkpoint-alphanumeric|Configuration transactions
 nxos-rmon-interface-counter-alarm|Counters and thresholds
 nxos-glbp-ipv4-gateway|FHRP GLBP
 nxos-evpn-anycast-gateway|Anycast gateway

@@ -5,6 +5,7 @@ from __future__ import annotations
 import ipaddress
 import re
 
+from . import xr_sid
 from .model import ConfigError
 from .native import Statement
 
@@ -21,6 +22,8 @@ def _fail(message="Invalid or unsupported IOS XR segment-routing configuration")
 
 
 def _address(value, version=None):
+    if not isinstance(value, str) or "%" in value:
+        _fail("Invalid IOS XR segment-routing address")
     try:
         address = ipaddress.ip_address(value)
     except (ValueError, TypeError) as exc:
@@ -34,15 +37,34 @@ def _address(value, version=None):
 
 def _validate(data):
     keys = {"profile", "isis", "srgb", "locator", "segment-list", "policy"}
-    if not isinstance(data, dict) or set(data) != keys or data["profile"] != "iosxr":
+    if (
+        not isinstance(data, dict)
+        or set(data) - {"sid", "srlb"} != keys
+        or data["profile"] != "iosxr"
+    ):
         _fail()
+    if any(not isinstance(data[key], list) for key in keys - {"profile"}):
+        _fail("Invalid IOS XR segment routing list")
+    if "srlb" in data:
+        local = data["srlb"]
+        if (
+            not isinstance(local, dict)
+            or set(local) != {"first", "last"}
+            or type(local["first"]) is not int
+            or type(local["last"]) is not int
+            or not 15000 <= local["first"] <= local["last"] <= 1048574
+            or local["last"] - local["first"] + 1 > 262143
+        ):
+            _fail("Invalid IOS XR local block")
     afs = set()
     for row in data["isis"]:
         if (
             not isinstance(row, dict)
-            or set(row) != {"instance", "family", "sr-mpls"}
+            or set(row) - {"sr-prefer"} != {"instance", "family", "sr-mpls"}
+            or ("sr-prefer" in row and row["sr-prefer"] is not True)
             or not isinstance(row["instance"], str)
             or not _ISIS.fullmatch("router isis " + row["instance"])
+            or not isinstance(row["family"], str)
             or row["family"] not in {"ipv4", "ipv6"}
             or row["sr-mpls"] is not True
         ):
@@ -51,6 +73,8 @@ def _validate(data):
         if key in afs:
             _fail("Duplicate IS-IS SR-MPLS address family")
         afs.add(key)
+    if "sid" in data:
+        xr_sid.validate(xr_sid.shared_data(data))
     if len(data["srgb"]) > 1:
         _fail("Multiple SRGBs are outside this typed profile")
     for row in data["srgb"]:
@@ -62,11 +86,14 @@ def _validate(data):
             or not 16000 <= row["first"] < row["last"] <= 1048575
         ):
             _fail("Invalid IOS XR SRGB range")
+        if "srlb" in data and local["first"] <= row["last"] and local["last"] >= row["first"]:
+            _fail("IOS XR local and global label blocks must be disjoint")
     locators = set()
     for row in data["locator"]:
         if (
             not isinstance(row, dict)
             or set(row) != {"name", "prefix"}
+            or not isinstance(row["name"], str)
             or not _NAME.fullmatch(row["name"])
         ):
             _fail("Invalid IOS XR SRv6 locator")
@@ -84,6 +111,7 @@ def _validate(data):
         if (
             not isinstance(row, dict)
             or set(row) != {"name", "segment"}
+            or not isinstance(row["name"], str)
             or not _NAME.fullmatch(row["name"])
         ):
             _fail("Invalid IOS XR explicit segment list")
@@ -128,7 +156,11 @@ def _validate(data):
         )
         if not isinstance(row, dict) or set(row) not in allowed:
             _fail("Invalid IOS XR SR policy")
-        if not _NAME.fullmatch(row["name"]) or row["name"] in policies:
+        if (
+            not isinstance(row["name"], str)
+            or not _NAME.fullmatch(row["name"])
+            or row["name"] in policies
+        ):
             _fail("Invalid or duplicate IOS XR SR policy")
         policies.add(row["name"])
         if type(row["color"]) is not int or not 0 <= row["color"] <= 4294967295:
@@ -146,15 +178,16 @@ def _validate(data):
                 _fail("Duplicate IOS XR MPLS binding SID")
             binding_sids.add(binding_sid)
         if (
-            row["path-kind"] not in {"explicit", "dynamic"}
+            not isinstance(row["path-kind"], str)
+            or row["path-kind"] not in {"explicit", "dynamic"}
             or type(row["preference"]) is not int
             or not 1 <= row["preference"] <= 65535
         ):
             _fail("Invalid IOS XR SR policy candidate path")
         if row["path-kind"] == "explicit":
-            if not isinstance(row["segment-list"], str) or row["segment-list"] not in lists:
+            if not isinstance(row.get("segment-list"), str) or row["segment-list"] not in lists:
                 _fail("Explicit SR policy references an undefined segment list")
-        elif row.get("segment-list") is not None:
+        elif "segment-list" in row:
             _fail("Dynamic SR policy cannot reference an explicit segment list")
         if ("pcep" in row and type(row["pcep"]) is not bool) or (
             row.get("pcep") and row["path-kind"] != "dynamic"
@@ -176,6 +209,9 @@ class Projection:
             "segment-list": [],
             "policy": [],
         }
+        self._sid = xr_sid.Projection(profile)
+        self._mapping_root = False
+        self._mapping_families = set()
         self._segment_list = None
         self._policy = None
         self._preference_seen = set()
@@ -188,28 +224,40 @@ class Projection:
 
     def consume(self, s: Statement) -> bool:
         command, parents = s.command, s.parents
-        if not parents and (match := _ISIS.fullmatch(command)):
-            self._isis_name = match[1]
-            return False
         if parents and parents[0].startswith("router isis "):
-            if (
-                len(parents) == 2
-                and parents[1] in {"address-family ipv4 unicast", "address-family ipv6 unicast"}
-                and command == "segment-routing mpls"
-            ):
-                family = "ipv4" if "ipv4" in parents[1] else "ipv6"
-                name = parents[0][12:]
-                if any(
-                    r["instance"] == name and r["family"] == family for r in self.config["isis"]
-                ):
-                    _fail("Duplicate IS-IS SR-MPLS address family")
-                self.config["isis"].append({"instance": name, "family": family, "sr-mpls": True})
+            return self._sid.consume(s)
+        if parents == ("segment-routing",) and command == "mapping-server":
+            if self._mapping_root:
+                _fail("Duplicate mapping-server scope")
+            self._mapping_root = True
+            return True
+        if parents[:2] == ("segment-routing", "mapping-server"):
+            if parents == ("segment-routing", "mapping-server") and command == "prefix-sid-map":
+                if getattr(self, "_map_header", False):
+                    _fail("Duplicate prefix-SID map")
+                self._map_header = True
                 return True
-            if command.startswith("segment-routing"):
-                _fail("Unsupported IS-IS segment-routing command or parent")
-            return False
+            if parents == ("segment-routing", "mapping-server", "prefix-sid-map") and command in {
+                "address-family ipv4",
+                "address-family ipv6",
+            }:
+                family = command.split()[-1]
+                if family in self._mapping_families:
+                    _fail("Duplicate mapping-server address family")
+                self._mapping_families.add(family)
+                return True
+            return self._sid.consume(s)
         if not parents and (
-            match := re.fullmatch(r"segment-routing global-block ([0-9]+) ([0-9]+)", command)
+            match := re.fullmatch(r"segment-routing local-block ([0-9]{1,7}) ([0-9]{1,7})", command)
+        ):
+            if "srlb" in self.config:
+                _fail("Duplicate IOS XR local block")
+            self.config["srlb"] = {"first": int(match[1]), "last": int(match[2])}
+            return True
+        if not parents and (
+            match := re.fullmatch(
+                r"segment-routing global-block ([0-9]{1,7}) ([0-9]{1,7})", command
+            )
         ):
             if self.config["srgb"]:
                 _fail("Duplicate IOS XR global SRGB")
@@ -356,8 +404,27 @@ class Projection:
         return False
 
     def data(self):
+        parsed = self._sid.data()
+        rows = (parsed or {}).get("mapping-server", [])
+        if self._mapping_root and (
+            not rows or {r["family"] for r in rows} != self._mapping_families
+        ):
+            _fail("Incomplete mapping-server declaration")
+        if parsed:
+            self.config["isis"] = [
+                {
+                    "instance": r["instance"],
+                    "family": r["family"],
+                    "sr-mpls": True,
+                    **({"sr-prefer": True} if r["sr-prefer"] else {}),
+                }
+                for r in parsed["enablement"]
+            ]
+            if any(parsed[key] for key in xr_sid.SID_LISTS):
+                self.config["sid"] = {key: parsed[key] for key in xr_sid.SID_LISTS}
         if not any(
-            self.config[key] for key in ("isis", "srgb", "locator", "segment-list", "policy")
+            self.config.get(key)
+            for key in ("isis", "srgb", "srlb", "locator", "segment-list", "policy", "sid")
         ):
             return None
         if any(
@@ -382,6 +449,8 @@ def validate(data):
 def validate_device(data, device):
     """Check SR-MPLS activation references the typed base IS-IS process/AF."""
     processes = device.get("routing", {}).get("isis-process", [])
+    if "sid" in data:
+        xr_sid.validate_bindings(data, processes)
     for row in data["isis"]:
         process = next(
             (
@@ -404,15 +473,14 @@ def render(profile, data, *, include_isis=True):
     _validate(data)
     out = []
     if include_isis:
-        by_instance = {}
-        for row in data["isis"]:
-            by_instance.setdefault(row["instance"], []).append(row["family"])
-        for instance, families in by_instance.items():
-            out.append(f"router isis {instance}")
-            for family in families:
-                out.extend([f" address-family {family} unicast", "  segment-routing mpls"])
+        if data["isis"] or data.get("sid"):
+            out.extend(xr_sid.render(profile, xr_sid.shared_data(data)).splitlines())
+    elif data.get("sid"):
+        out.extend(xr_sid.mapping_lines(data["sid"]["mapping-server"]))
     for row in data["srgb"]:
         out.append(f"segment-routing global-block {row['first']} {row['last']}")
+    if local := data.get("srlb"):
+        out.append(f"segment-routing local-block {local['first']} {local['last']}")
     if data["locator"]:
         out.extend(["segment-routing srv6", " locators"])
         for row in data["locator"]:

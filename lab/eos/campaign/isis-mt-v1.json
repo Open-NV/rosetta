@@ -1,0 +1,243 @@
+{
+  "case_set_id": "eos-isis-mt-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "router isis",
+    "EOS-ISIS-LAB",
+    "192.0.2.10",
+    "2001:db8:71:",
+    "2001:db8:72:",
+    "2001:db8:73:"
+  ],
+  "cases": [
+    {
+      "id": "isis-mt-process",
+      "source": "https://www.arista.com/en/um-eos/eos-is-is",
+      "assumption": "Fresh isolated guest with IPv4 routing, one Level 2 NET and explicit IPv4 unicast.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip routing",
+          "mode": "global",
+          "retries": 6,
+          "retry_delay": 15
+        },
+        {
+          "command": "router isis EOS-ISIS-LAB",
+          "mode": "isis"
+        },
+        {
+          "command": "net 49.0001.0000.0000.0101.00",
+          "mode": "isis"
+        },
+        {
+          "command": "is-type level-2",
+          "mode": "isis"
+        },
+        {
+          "command": "address-family ipv4 unicast",
+          "mode": "isis-af"
+        }
+      ],
+      "expected": [
+        "ip routing",
+        "router isis EOS-ISIS-LAB",
+        "   net 49.0001.0000.0000.0101.00",
+        "   is-type level-2",
+        "   address-family ipv4 unicast"
+      ]
+    },
+    {
+      "id": "isis-mt-ipv6",
+      "source": "https://www.arista.com/en/um-eos/eos-is-is",
+      "assumption": "Enable IPv6 multi-topology under its own address family with no external connection.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ipv6 unicast-routing",
+          "mode": "global",
+          "retries": 6,
+          "retry_delay": 15
+        },
+        {
+          "command": "router isis EOS-ISIS-LAB",
+          "mode": "isis"
+        },
+        {
+          "command": "address-family ipv6 unicast",
+          "mode": "isis-af6"
+        },
+        {
+          "command": "multi-topology",
+          "mode": "isis-af6"
+        }
+      ],
+      "expected": [
+        "ipv6 unicast-routing",
+        "router isis EOS-ISIS-LAB",
+        "   address-family ipv6 unicast",
+        "      multi-topology"
+      ]
+    },
+    {
+      "id": "isis-mt-ethernet-1",
+      "source": "https://www.arista.com/en/um-eos/eos-is-is",
+      "assumption": "Dual-stack Ethernet1 with independent costs and ipv4 topology selection. Observe configuration only. No IS-IS peer.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "no switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "ip address 192.0.2.101/30",
+          "mode": "interface"
+        },
+        {
+          "command": "ipv6 address 2001:db8:71::1/64",
+          "mode": "interface"
+        },
+        {
+          "command": "isis enable EOS-ISIS-LAB",
+          "mode": "interface"
+        },
+        {
+          "command": "isis metric 30",
+          "mode": "interface"
+        },
+        {
+          "command": "isis ipv6 metric 70",
+          "mode": "interface"
+        },
+        {
+          "command": "isis multi-topology address-family ipv4 unicast",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.101/30",
+        "   ipv6 address 2001:db8:71::1/64",
+        "   isis enable EOS-ISIS-LAB",
+        "   isis metric 30",
+        "   isis ipv6 metric 70",
+        "   isis multi-topology address-family ipv4 unicast"
+      ]
+    },
+    {
+      "id": "isis-mt-ethernet-2",
+      "source": "https://www.arista.com/en/um-eos/eos-is-is",
+      "assumption": "Dual-stack Ethernet2 with independent costs and ipv6 topology selection. Observe configuration only. No IS-IS peer.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet2",
+          "mode": "interface"
+        },
+        {
+          "command": "no switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "ip address 192.0.2.105/30",
+          "mode": "interface"
+        },
+        {
+          "command": "ipv6 address 2001:db8:72::1/64",
+          "mode": "interface"
+        },
+        {
+          "command": "isis enable EOS-ISIS-LAB",
+          "mode": "interface"
+        },
+        {
+          "command": "isis metric 31",
+          "mode": "interface"
+        },
+        {
+          "command": "isis ipv6 metric 71",
+          "mode": "interface"
+        },
+        {
+          "command": "isis multi-topology address-family ipv6 unicast",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet2",
+        "   no switchport",
+        "   ip address 192.0.2.105/30",
+        "   ipv6 address 2001:db8:72::1/64",
+        "   isis enable EOS-ISIS-LAB",
+        "   isis metric 31",
+        "   isis ipv6 metric 71",
+        "   isis multi-topology address-family ipv6 unicast"
+      ]
+    },
+    {
+      "id": "isis-mt-ethernet-3",
+      "source": "https://www.arista.com/en/um-eos/eos-is-is",
+      "assumption": "Dual-stack Ethernet3 with independent costs and both topology selection. Observe configuration only. No IS-IS peer.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet3",
+          "mode": "interface"
+        },
+        {
+          "command": "no switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "ip address 192.0.2.109/30",
+          "mode": "interface"
+        },
+        {
+          "command": "ipv6 address 2001:db8:73::1/64",
+          "mode": "interface"
+        },
+        {
+          "command": "isis enable EOS-ISIS-LAB",
+          "mode": "interface"
+        },
+        {
+          "command": "isis metric 32",
+          "mode": "interface"
+        },
+        {
+          "command": "isis ipv6 metric 72",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet3",
+        "   no switchport",
+        "   ip address 192.0.2.109/30",
+        "   ipv6 address 2001:db8:73::1/64",
+        "   isis enable EOS-ISIS-LAB",
+        "   isis metric 32",
+        "   isis ipv6 metric 72"
+      ]
+    }
+  ]
+}

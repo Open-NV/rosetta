@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from opennv_rosetta import ConfigError
+from opennv_rosetta import ROOT, ConfigError, check_device, parse, translate
 from opennv_rosetta.storm_control import consume, lines, validate
 
 
@@ -187,3 +187,38 @@ def test_threshold_order_is_preserved_on_render() -> None:
         "storm-control multicast level 2.00",
         "storm-control broadcast level 1.00",
     ]
+
+
+@pytest.mark.parametrize(
+    "index,kind,rising,falling,action",
+    [
+        (2, "broadcast", "45.00", "25.00", "trap"),
+        (3, "multicast", "18.50", "10.00", "trap"),
+        (4, "unicast", "30.00", "15.00", "shutdown"),
+    ],
+)
+def test_cnim_switched_lan_hardware_does_not_confer_managed_support(
+    index, kind, rising, falling, action
+):
+    fixtures = Path(__file__).parents[2] / "fixtures/hardware/iosxe.json"
+    native = next(
+        x["native"]
+        for x in json.loads(fixtures.read_bytes())
+        if x["id"] == "iosxe-cnim-8t-storm-" + kind
+    )
+    model = parse("iosxe", native)
+    [port] = model[ROOT]["interfaces"]["interface"]
+    assert port["name"] == f"GigabitEthernet0/1/{index}"
+    assert port["config"]["storm-control"] == {
+        "profile": "iosxe",
+        "threshold": [{"kind": kind, "unit": "percent", "rising": rising, "falling": falling}],
+        "action": action,
+    }
+    assert parse("iosxe", translate("iosxe", model)) == model
+    assert (
+        "storm-control-hardware-review-required" in check_device("iosxe", native).candidate.issues
+    )
+    with pytest.raises(ConfigError):
+        parse("iosxe_sdwan", native)
+    with pytest.raises(ConfigError):
+        translate("iosxe_sdwan", model)

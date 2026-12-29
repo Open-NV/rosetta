@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from .macsec import MANAGED_PORT
+from .macsec import MANAGED_PORT, XE_NETWORK_PORT
 from .model import ROOT, ConfigError
 from .parsers import parse
 from .render import translate
@@ -98,13 +98,14 @@ def _replay_window(endpoint: _Endpoint, policy: dict, binding: dict) -> int | No
 
 
 def _is_physical_attachment(profile: str, name: str) -> bool:
+    if profile == "iosxe":
+        return bool(XE_NETWORK_PORT.fullmatch(name))
     if profile == "iosxe_sdwan":
         return bool(MANAGED_PORT.fullmatch(name))
     patterns = {
         "sonic": r"Ethernet[0-9]+",
         "vyos": r"(?:eth|lan)(?:0|[1-9][0-9]*)",
         "eos": r"(?i)(?:Ethernet|Et)[1-9][0-9]*(?:/[0-9]+){0,2}",
-        "iosxe": r"(?i)(?:GigabitEthernet|TenGigabitEthernet|TwentyFiveGigE|FortyGigabitEthernet|HundredGigE)[0-9]+(?:/[0-9]+){0,3}",
         "nxos": r"(?i)(?:Ethernet|Eth)[0-9]+(?:/[0-9]+){1,2}",
         "iosxr": r"(?i)(?:GigabitEthernet|TenGigE|TwentyFiveGigE|FortyGigE|HundredGigE|FourHundredGigE)[0-9]+(?:/[0-9]+){0,3}",
     }
@@ -155,6 +156,13 @@ def check_macsec_pair(
         if binding["config"].get("enabled") is False:
             issues.add(f"{side}-attachment-shutdown")
             continue
+        if profile == "iosxe":
+            if binding["macsec"].get("network-link") is not True:
+                issues.add(f"{side}-network-link-not-explicit")
+            if not binding["macsec"].get("key-chain"):
+                issues.add(f"{side}-psk-chain-not-explicit")
+            if "fallback-key-chain" in binding["macsec"]:
+                reviews.add(f"{side}-fallback-eligibility-and-key-lifetime-review-required")
         if profile == "iosxe_sdwan":
             reviews.add(f"{side}-manager-preview-and-ethernet-transport-review-required")
             settings = binding["macsec"]

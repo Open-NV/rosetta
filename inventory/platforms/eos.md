@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 208 feature families, **152** have primary examples, **133** have strict offline cases and **85** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **152** have primary examples, **136** have strict offline cases and **85** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -38,11 +38,11 @@ Example links open the first case in each group. Vector includes independent exp
 | TACACS+ | V | [local-readback 776](#source-776) | [Path](../schema/search.md#match-eos-tacacs) | [Strict 4](../../fixtures/research/eos.json#L661) | Endpoints, VRFs, ordered groups, deadtime and command authorization |
 | SSH | V | [local-rejection 623](#source-623) · [local-readback 624](#source-624) | [Path](../schema/search.md#match-eos-ssh) | [Strict 2](../../fixtures/research/eos.json#L668) | Version, client source interface and VRF, source filtering, idle timeout, host key references and algorithms |
 | TLS and trust | P | [local-incomplete 593](#source-593) · [local-incomplete 601](#source-601) | — | [Strict 1](../../fixtures/research/eos.json#L1053) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
-| File services | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L1179) | SCP, SFTP and TFTP source, VRF and permissions |
+| File services | V | — | — | [Vector 3](../../fixtures/typed/eos.json#L4665) · [Strict 1](../../fixtures/research/eos.json#L1179) | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | — | — | [Plan 8](../../fixtures/hardware/eos.json#L111) | Standby supervisor, SSO, NSF, BGP NSR, switchover, redundant power feeds and managed application HA |
 | Boot and upgrade | P | — | — | [Strict 5](../../fixtures/research/eos.json#L1193) | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L675) | Archive, checkpoint, rollback, commit confirmed and persistence |
-| Event automation | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L1046) | Applet, scheduler, event trigger, on-box script and restricted runtime |
+| Event automation | V | — | — | [Vector 3](../../fixtures/typed/eos.json#L4719) · [Strict 1](../../fixtures/research/eos.json#L1046) | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | [documented 390](#source-390) | — | — | DHCP options, identity, bootstrap, template assignment, image drift |
 | Licensing | P | — | — | — | Entitlements, evaluation tags, feature gates and offline registration |
 
@@ -158,7 +158,7 @@ Example links open the first case in each group. Vector includes independent exp
 | OSPFv3 | V | [local-incomplete 757](#source-757) · [local-incomplete 758](#source-758) · [local-mismatch 759](#source-759) · [local-readback 760](#source-760) | — | [Vector 5](../../fixtures/typed/eos.json#L513) · [Strict 8](../../fixtures/research/eos.json#L836) | IPv4 and IPv6 families, instances, areas, link cost, network type, timers, priority, inheritance, passive, MTU, BFD and IPsec authentication |
 | OSPF areas | V | — | [Path](../schema/search.md#match-eos-ospf-areas) | [Strict 2](../../fixtures/research/eos.json#L843) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | V | — | — | [Strict 1](../../fixtures/research/eos.json#L136) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
-| IS-IS | V | [local-readback 381](#source-381) · [local-readback 387](#source-387) · [local-readback 595](#source-595) · [local-readback 698](#source-698) · [local-readback 740](#source-740) · [local-mismatch 741](#source-741) · [local-readback 742](#source-742) · [local-readback 877](#source-877) · [local-readback 878](#source-878) · [local-control-plane 879](#source-879) | [Path](../schema/search.md#match-eos-is-is) | [Vector 2](../../fixtures/typed/eos.json#L4609) · [Strict 5](../../fixtures/research/eos.json#L850) · [Inspect 3](../../fixtures/research/eos.json#L934) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
+| IS-IS | V | [local-readback 381](#source-381) · [local-readback 387](#source-387) · [local-readback 595](#source-595) · [local-readback 698](#source-698) · [local-readback 740](#source-740) · [local-mismatch 741](#source-741) · [local-readback 742](#source-742) · [local-readback 877](#source-877) · [local-readback 878](#source-878) · [local-control-plane 879](#source-879) · [local-readback 893](#source-893) | [Path](../schema/search.md#match-eos-is-is) | [Vector 3](../../fixtures/typed/eos.json#L4595) · [Strict 5](../../fixtures/research/eos.json#L850) · [Inspect 3](../../fixtures/research/eos.json#L934) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | P | [local-readback 698](#source-698) | — | [Strict 4](../../fixtures/research/eos.json#L1655) · [Inspect 1](../../fixtures/research/eos.json#L857) | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | [local-readback 595](#source-595) | [Path](../schema/search.md#match-eos-redistribution) | [Vector 2](../../fixtures/typed/eos.json#L2986) · [Strict 2](../../fixtures/research/eos.json#L864) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | [local-rejection 212](#source-212) · [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 352](#source-352) · [local-control-plane 353](#source-353) · [local-control-plane 640](#source-640) · [local-control-plane 641](#source-641) · [local-readback 767](#source-767) · [local-control-plane 869](#source-869) · [local-readback 884](#source-884) | [Path](../schema/search.md#match-eos-prefix-sets) | [Vector 7](../../fixtures/typed/eos.json#L907) · [Strict 4](../../fixtures/research/eos.json#L220) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
@@ -239,7 +239,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Firewall | ? | — | — | — | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | - | — | — | — | IDS/IPS, URL filtering, app classification, update feeds and inspection |
 | MACsec policy | P | — | [Path](../schema/search.md#match-eos-macsec-policy) | [Vector 6](../../fixtures/typed/eos.json#L397) · [Inspect 2](../../fixtures/research/eos.json#L87) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
-| MACsec forwarding | H | — | — | [Plan 3](../../fixtures/hardware/eos.json#L57) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
+| MACsec forwarding | H | — | — | [Vector 2](../../fixtures/typed/eos.json#L4531) · [Plan 3](../../fixtures/hardware/eos.json#L57) | Endpoint key rollover, peer fallback, encrypted packet counters, replay drops, line rate and separate tagged frame transit |
 | IPsec and IKE | P | — | — | [Strict 2](../../fixtures/research/eos.json#L906) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
 | Remote access | - | — | — | — | IKEv2, TLS VPNs, user pools, split routing, accounting and policy |
 | WireGuard | - | — | — | — | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
@@ -1387,3 +1387,9 @@ After enabling global routing the CLI accepted every command. The VRF, peer grou
 **local-mismatch** · [cEOSarm-lab 4.35.8M EVPN interconnect trial 3](../../fixtures/captures/eos/interconnect/trial-3.json)
 
 Distinct IPv4 local target. Again all commands were accepted and 13 of 18 paths matched. Only two VRF-level route-target lines were counted. Verify exact release and domain behavior externally.
+
+### Source 893
+
+**local-readback** · [cEOSarm-lab 4.35.8M IS-IS multi-topology trial 1](../../fixtures/captures/eos/isis-mt/trial-1.json)
+
+All five groups and 32 selected paths matched. Three dual-stack Ethernet ports retained distinct IPv4 and IPv6 costs with IPv4-only, IPv6-only and default topology selection. No neighbor or SPF test.

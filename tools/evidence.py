@@ -15,6 +15,12 @@ BASE = Path(__file__).resolve().parents[1]
 VECTOR_FEATURE = {
     "webproxy": "Threat and content policy",
     "x509vpn": "Remote access",
+    "provision": "Zero-touch provisioning",
+    "hostapp": "Application hosting",
+    "eventreg": "Event automation",
+    "filesvc": "File services",
+    "l2fwd": "MACsec forwarding",
+    "xrsid": "SR-MPLS",
     "xri": "IPsec and IKE",
     "nbar": "Threat and content policy",
     "eosmvpn": "VPN multicast",
@@ -35,6 +41,7 @@ VECTOR_FEATURE = {
     "policing": "Policing",
     "classify": "Classification",
     "shaping": "Shaping and scheduling",
+    "vyqueue": "Shaping and scheduling",
     "cgnmode": "Carrier-grade NAT",
     "usidlocators": "SRv6",
     "localpolicy": "Localized policy",
@@ -135,6 +142,8 @@ VECTOR_FEATURE = {
 
 def typed_feature(case):
     vector = case["id"]
+    if vector.startswith("vyos-evpn-mh-bond-"):
+        return "EVPN multihoming"
     if vector.startswith("bgp-process-"):
         return "Timers and restart"
     if vector.startswith("address-"):

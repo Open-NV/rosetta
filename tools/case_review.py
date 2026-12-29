@@ -10,8 +10,10 @@ import json
 from collections import Counter
 
 from opennv_rosetta import check_device, parse_xr_session, render_xr_session
-from opennv_rosetta.macsec_template import parse_template, render_template
+from opennv_rosetta.capture_plan import parse_capture_plan, render_capture_plan
+from opennv_rosetta.change_marker import parse_change_marker, render_change_marker
 from opennv_rosetta.render import normalized
+from opennv_rosetta.template_audit import audit_template
 from opennv_rosetta.xr_admin import parse_xr_admin, render_xr_admin
 
 if __package__:
@@ -26,7 +28,20 @@ GROUPS = {
     "inspect_only_research": ("research", "Inspection only"),
     "hardware_or_controller_cases": ("hardware", "Hardware or controller"),
 }
+CAPTURE_PLANS = {
+    ("ios", "ios-epc-buffer-and-point"),
+    ("iosxe", "iosxe-packet-capture-epc"),
+    ("iosxe_sdwan", "iosxe-sdwan-capture-filter-v4-source-host"),
+    ("iosxe_sdwan", "iosxe-sdwan-capture-filter-v6-host-bidirectional"),
+    ("iosxe_sdwan", "iosxe-sdwan-capture-filter-v6-ingress"),
+}
+CHANGE_MARKERS = {
+    ("eos", "eos-config-session-description"),
+    ("nxos", "nxos-checkpoint-alphanumeric"),
+}
 TEMPLATES = {
+    ("eos", "eos-macsec-mka-profile"),
+    ("eos", "eos-macsec-static-sak-xpn"),
     ("iosxe", "iosxe-macsec-policy"),
     ("nxos", "nxos-macsec-enable"),
     ("nxos", "nxos-macsec-keychain-rotation"),
@@ -75,10 +90,23 @@ def check_special(platform, field, case):
         ):
             raise ValueError("XR transaction changed")
         return "XR transaction"
+    if field == "inspect_only_research" and (platform, case["id"]) in CAPTURE_PLANS:
+        plan = parse_capture_plan(platform, native)
+        if render_capture_plan(platform, plan) != native.removesuffix("\n") + "\n":
+            raise ValueError("Capture selection changed")
+        return "Capture setup"
+    if field == "inspect_only_research" and (platform, case["id"]) in CHANGE_MARKERS:
+        marker = parse_change_marker(platform, native)
+        if render_change_marker(platform, marker) != native.removesuffix("\n") + "\n":
+            raise ValueError("Configuration session or checkpoint changed")
+        return "Change marker"
     if field == "inspect_only_research" and (platform, case["id"]) in TEMPLATES:
-        template = parse_template(case["id"], native)
-        output = render_template(template)
-        if not output.deployment_blocked or parse_template(case["id"], output.native) != template:
+        result = audit_template(case["id"], native)
+        if (
+            not result["deployment_blocked"]
+            or not result["round_trip"]
+            or result["platform"] != platform
+        ):
             raise ValueError("Unsafe or inconsistent MACsec template")
         return "MACsec placeholder template"
     return ""
@@ -177,7 +205,7 @@ def report(matrix, rows):
         "",
         "An offline pass requires a stable native → model → native → model round trip with no review flags or unresolved references. Each input is checked in isolation. A complete device may supply missing objects. The CSV records only issue and dependency types. Locate the original text by fixture path and ID, then compare its UTF-8 SHA-256 digest.",
         "",
-        "Separate artifacts have their own replay check. IOS XR transactions preserve an explicit commit boundary. IOS XR administration commands stay outside the router and transaction parsers. Cisco MACsec templates preserve approved placeholders and block deployment. All three fail ordinary device input checks by design. Other untyped inputs include partial examples, deliberate negative controls and unsupported syntax.",
+        "Separate artifacts have their own replay check. IOS XR transactions preserve an explicit commit boundary. IOS XR administration commands stay outside the router and transaction parsers. Cisco and Arista MACsec templates preserve approved placeholders and block deployment. EOS session openers, NX-OS checkpoint commands and Cisco packet capture setup are checked separately. Ordinary device input checks reject these artifacts by design. Other untyped inputs include partial examples, deliberate negative controls and unsupported syntax.",
         "",
         "Mixed round trips means some examples for a feature round-trip as ordinary device input and others do not. Missing examples include unresolved applicability. Neither column establishes device support. Use the feature matrix for lab planning and read each capture for the exact commands, image and limits. An image observation never transfers to all examples in a family.",
         "",

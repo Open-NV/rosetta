@@ -95,6 +95,11 @@ def _check(profile, text, implicit_vrfs):
         if profile == "iosxe_sdwan":
             issues.add("sdwan-bgp-manager-template-release-and-omp-review-required")
     for process in device.get("routing", {}).get("isis-process", []):
+        if process.get("eos-multi-topology") or any(
+            "multi-topology-family" in link or "ipv6-metric" in link
+            for link in process.get("interface", [])
+        ):
+            issues.add("eos-isis-topology-cost-and-peer-review-required")
         if "nxos-maximum-paths" in process:
             issues.add("nxos-isis-ecmp-hardware-limit-review-required")
         if process.keys() & {"nxos-overload-wait-for-bgp-as", "nxos-overload-suppress"}:
@@ -440,6 +445,10 @@ def _check(profile, text, implicit_vrfs):
             for row in device["sonic-fg-ecmp"].get("group", [])
         ):
             issues.add("sonic-fg-ecmp-pinned-yang-max-next-hops-required")
+    if profile == "iosxe" and any(
+        "fallback-key-chain" in cfg.get("macsec", {}) for cfg in port_configs
+    ):
+        issues.add("macsec-fallback-port-key-lifetime-and-peer-review-required")
     if profile == "iosxe_sdwan" and any("managed-macsec" in cfg for cfg in port_configs):
         issues.add("sdwan-macsec-manager-key-provisioning-and-physical-link-review-required")
         groups = {}
@@ -524,6 +533,31 @@ def _check(profile, text, implicit_vrfs):
         "iosxe-maximum-paths" in row for row in device.get("routing", {}).get("ospfv2-process", [])
     ):
         issues.add("iosxe-ospf-platform-path-limit-review-required")
+    if "eos-l2-forwarding" in device:
+        issues.add("eos-macsec-frame-forwarding-tcam-and-port-review-required")
+    if "eos-file-systems" in device:
+        issues.add("eos-nfs-export-permissions-and-storage-review-required")
+    if events := device.get("event-registration"):
+        if events["profile"] == "iosxr":
+            issues.add("iosxr-eem-file-authorization-and-runtime-review-required")
+        else:
+            issues.add("eos-event-handler-command-and-trigger-review-required")
+            if any(h["trigger"] == "onboot" for h in events["event-handler"]):
+                issues.add("eos-onboot-also-triggers-on-configuration-exit")
+    if hosting := device.get("cisco-app-hosting"):
+        issues.add("cisco-hosting-guest-network-capacity-and-platform-review-required")
+        if hosting["profile"] == "iosxr":
+            issues.add("iosxr-appmgr-dual-rp-address-and-resource-review-required")
+    if provision := device.get("cisco-provisioning"):
+        issues.add("cisco-provisioning-startup-and-external-service-review-required")
+        if "autoinstall" in provision:
+            issues.add("ios-autoinstall-tftp-integrity-review-required")
+        if "cns-initial" in provision:
+            issues.add("iosxe-cns-first-boot-only-review-required")
+        if "pnp-profile" in provision:
+            issues.add("iosxe-pnp-endpoint-and-certificate-review-required")
+        if provision.get("perpetual-poap"):
+            issues.add("nxos-poap-reload-with-saved-config-review-required")
     if "cisco-boot" in device:
         issues.add("cisco-boot-filesystem-and-recovery-review-required")
     if "eos-boot" in device:
@@ -620,6 +654,14 @@ def _check(profile, text, implicit_vrfs):
                 issues.add("iosxr-grpc-mutual-authentication-not-explicit")
     if "ipv6-first-hop-security" in device:
         issues.add("ipv6-first-hop-enforcement-review-required")
+    if sid := device.get("xr-segment", {}).get("sid"):
+        issues.add("iosxr-sid-domain-allocation-and-platform-review-required")
+        if sid["adjacency-sid"]:
+            issues.add("iosxr-adjacency-sid-local-block-and-link-review-required")
+        if sid["mapping-server"]:
+            issues.add("iosxr-srms-advertisement-and-prefix-range-review-required")
+    if "srlb" in device.get("xr-segment", {}):
+        issues.add("iosxr-srlb-active-pending-and-label-conflict-review-required")
     if "xr-segment" in device:
         issues.add("iosxr-segment-routing-label-and-forwarding-review-required")
     if mirrors := device.get("xr-mirroring"):
@@ -1089,6 +1131,8 @@ def _check(profile, text, implicit_vrfs):
             for row in device.get("interfaces", {}).get("interface", [])
         ):
             issues.add("vyos-bond-peer-and-hardware-review-required")
+        if any("evpn-mh" in cfg.get("vyos-bonding", {}) for cfg in port_configs):
+            issues.add("vyos-evpn-segment-and-df-election-review-required")
         if system.get("vyos-commit-confirm-action"):
             issues.add("vyos-confirmed-commit-fallback-review-required")
         if "vyos-watchdog" in system:

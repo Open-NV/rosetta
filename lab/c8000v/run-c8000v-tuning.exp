@@ -94,6 +94,24 @@ proc tuning_query {phase expected} {
                     if {$in_scope} { incr count($line) }
                     exp_continue -continue_timer
                 }
+            } elseif {$::mode eq "hosting"} {
+                if {[regexp {^app-hosting appid( |$)} $line]} {
+                    set existing 1
+                    set in_scope [expr {$phase eq "post" && $line eq [lindex $expected 0]}]
+                    if {$phase eq "post" && !$in_scope} { set response_error 1 }
+                    if {$in_scope} { incr count($line) }
+                    exp_continue -continue_timer
+                }
+                if {$phase eq "pre" && [regexp {^iox([ 	]|$)} $line]} {
+                    set existing 1
+                    exp_continue -continue_timer
+                }
+                if {$phase eq "post" && [regexp {^iox([ 	]|$)} $line]} {
+                    set response_error 1
+                }
+                if {$phase eq "post" && $in_scope && [string index $line 0] eq " " && ![info exists count($line)]} {
+                    set response_error 1
+                }
             } elseif {[regexp {^router bgp ([0-9]+)$} $line]} {
                 set existing 1
                 set in_scope [expr {$line eq [lindex $expected 0]}]
@@ -144,7 +162,7 @@ proc tuning_preflight {expected} {
     }
 }
 
-proc tuning_command {command index} {
+proc tuning_command {command index {accepted_prompt {ROSETTA-C8000V\(config[^)]*\)# *$}} {rejected_prompt {ROSETTA-C8000V\(config[^)]*\)# *$}}} {
     global command_timeout_seconds timeout terms_prompt_pattern
     set_stage_timeout "$::label command" $command_timeout_seconds "fixed command $index"
     send -- "$command\r"
@@ -152,33 +170,71 @@ proc tuning_command {command index} {
         -nocase -re $terms_prompt_pattern { exit 2 }
         -nocase -re {% invalid input} {
             expect {
-                -re {ROSETTA-C8000V\(config[^)]*\)# *$} { return "rejected-invalid-input" }
+                -re $rejected_prompt { return "rejected-invalid-input" }
                 timeout { tuning_status "command-timeout"; exit 124 }
                 eof { tuning_status "command-error"; exit 1 }
             }
         }
         -nocase -re {% incomplete command} {
             expect {
-                -re {ROSETTA-C8000V\(config[^)]*\)# *$} { return "rejected-incomplete-command" }
+                -re $rejected_prompt { return "rejected-incomplete-command" }
                 timeout { tuning_status "command-timeout"; exit 124 }
                 eof { tuning_status "command-error"; exit 1 }
             }
         }
         -nocase -re {% ambiguous command} {
             expect {
-                -re {ROSETTA-C8000V\(config[^)]*\)# *$} { return "rejected-ambiguous-command" }
+                -re $rejected_prompt { return "rejected-ambiguous-command" }
                 timeout { tuning_status "command-timeout"; exit 124 }
                 eof { tuning_status "command-error"; exit 1 }
             }
         }
         -nocase -re {% error|unknown command} {
             expect {
-                -re {ROSETTA-C8000V\(config[^)]*\)# *$} { return "rejected-command-error" }
+                -re $rejected_prompt { return "rejected-command-error" }
                 timeout { tuning_status "command-timeout"; exit 124 }
                 eof { tuning_status "command-error"; exit 1 }
             }
         }
-        -re {ROSETTA-C8000V\(config[^)]*\)# *$} { return "accepted" }
+        -re $accepted_prompt { return "accepted" }
+        timeout { tuning_status "command-timeout"; exit 124 }
+        eof { tuning_status "command-error"; exit 1 }
+    }
+}
+
+# A prompt can return to the original context without an IOS parser error.
+# Record only a classification. Never echo the received console line, guess a
+# submode from a partial prompt or send a child to an unconfirmed parent.
+proc hosting_command {command index target} {
+    global command_timeout_seconds timeout terms_prompt_pattern
+    set_stage_timeout "$::label command" $command_timeout_seconds "fixed command $index"
+    set result ""
+    send -- "$command\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { exit 2 }
+        -nocase -re {% invalid input} {
+            set result rejected-invalid-input
+            exp_continue -continue_timer
+        }
+        -nocase -re {% incomplete command} {
+            set result rejected-incomplete-command
+            exp_continue -continue_timer
+        }
+        -nocase -re {% ambiguous command} {
+            set result rejected-ambiguous-command
+            exp_continue -continue_timer
+        }
+        -nocase -re {% error|unknown command} {
+            set result rejected-command-error
+            exp_continue -continue_timer
+        }
+        -re {(^|[\r\n])(?:\x1b\[[0-9;]*m)*ROSETTA-C8000V\((config[-a-zA-Z0-9_]{0,48})\)#(?:[ \t]|\x1b\[[0-9;]*m)*$} {
+            set mode $expect_out(2,string)
+            if {$result ne ""} { return $result }
+            if {$mode eq $target} { return accepted }
+            if {$mode eq "config"} { return unconfirmed-global }
+            return unconfirmed-submode
+        }
         timeout { tuning_status "command-timeout"; exit 124 }
         eof { tuning_status "command-error"; exit 1 }
     }
@@ -225,6 +281,14 @@ proc tuning_readback_run {plan} {
             " neighbor 192.0.2.11 remote-as 64513"
             " neighbor 192.0.2.11 timers 15 45"
         }
+    } elseif {$plan eq "hosting"} {
+        set ::label "app-hosting management"
+        set ::preexisting preexisting-app-hosting
+        set file hosting.cfg
+        set expected {
+            "app-hosting appid LAB-APP"
+            " app-vnic management guest-interface 0"
+        }
     } else {
         exit 2
     }
@@ -238,14 +302,29 @@ proc tuning_readback_run {plan} {
     checked_command "end" {ROSETTA-C8000V# *$} "leave shared setup before tuning preflight"
     checked_command "terminal length 0" {ROSETTA-C8000V# *$} "disable pagination for tuning preflight"
     tuning_preflight $expected
-    checked_command "configure terminal" {ROSETTA-C8000V\(config\)# *$} "enter tuning configuration"
+    checked_command "configure terminal" {ROSETTA-C8000V\(config\)# *$} "enter $::label configuration"
     set acceptance {}
-    set index 0
-    foreach candidate $expected {
-        incr index
-        set status [tuning_command [string trim $candidate] $index]
-        lappend acceptance $status
-        puts stderr "C8000V stage: $::label command $index $status"
+    if {$plan eq "hosting"} {
+        set parent_status [hosting_command [lindex $expected 0] 1 config-app-hosting]
+        lappend acceptance $parent_status
+        puts stderr "C8000V stage: $::label command 1 $parent_status"
+        if {$parent_status eq "accepted"} {
+            set child_status [hosting_command [string trim [lindex $expected 1]] 2 config-app-hosting-mgmt-gateway]
+        } elseif {[string match "unconfirmed-*" $parent_status]} {
+            set child_status skipped-parent-unconfirmed
+        } else {
+            set child_status skipped-parent-rejected
+        }
+        lappend acceptance $child_status
+        puts stderr "C8000V stage: $::label command 2 $child_status"
+    } else {
+        set index 0
+        foreach candidate $expected {
+            incr index
+            set status [tuning_command [string trim $candidate] $index]
+            lappend acceptance $status
+            puts stderr "C8000V stage: $::label command $index $status"
+        }
     }
     checked_command "end" {ROSETTA-C8000V# *$} "finish $::label commands"
     checked_command "terminal length 0" {ROSETTA-C8000V# *$} "disable pagination for tuning readback"

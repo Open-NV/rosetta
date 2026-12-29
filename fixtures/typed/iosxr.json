@@ -3743,6 +3743,405 @@
     }
   },
   {
+    "id": "eventreg-health",
+    "native": "event manager policy health.tcl username lab.user type user\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "event-registration": {
+          "profile": "iosxr",
+          "eem-policy": [
+            {
+              "basename": "health.tcl",
+              "username": "lab.user",
+              "type": "user"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "eventreg-link-down",
+    "native": "event manager policy link-down.tcl username operator persist-time 900 type user\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "event-registration": {
+          "profile": "iosxr",
+          "eem-policy": [
+            {
+              "basename": "link-down.tcl",
+              "username": "operator",
+              "type": "user",
+              "persist-time": 900
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "eventreg-monitor",
+    "native": "event manager policy monitor.tcl username LAB-EEM persist-time infinite type user\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "event-registration": {
+          "profile": "iosxr",
+          "eem-policy": [
+            {
+              "basename": "monitor.tcl",
+              "username": "LAB-EEM",
+              "type": "user",
+              "persist-time": "infinite"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "hostapp-peer-pair",
+    "native": "appmgr\n peer active 192.0.2.5 255.255.255.252\n peer standby 192.0.2.6/30\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "cisco-app-hosting": {
+          "profile": "iosxr",
+          "peer": {
+            "active": "192.0.2.5/30",
+            "standby": "192.0.2.6/30"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "hostapp-peer-1",
+    "native": "appmgr\n peer active 192.0.2.5 255.255.255.252\n peer standby 192.0.2.6/30\nappmgr resources containers limit memory 1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "cisco-app-hosting": {
+          "profile": "iosxr",
+          "peer": {
+            "active": "192.0.2.5/30",
+            "standby": "192.0.2.6/30"
+          },
+          "memory-limit-percent": 1
+        }
+      }
+    }
+  },
+  {
+    "id": "hostapp-peer-25",
+    "native": "appmgr\n peer active 192.0.2.5 255.255.255.252\n peer standby 192.0.2.6/30\nappmgr resources containers limit memory 25\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "cisco-app-hosting": {
+          "profile": "iosxr",
+          "peer": {
+            "active": "192.0.2.5/30",
+            "standby": "192.0.2.6/30"
+          },
+          "memory-limit-percent": 25
+        }
+      }
+    }
+  },
+  {
+    "id": "xrsid-srlb-15000",
+    "native": "segment-routing local-block 15000 15999\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "xr-segment": {
+          "profile": "iosxr",
+          "srgb": [],
+          "isis": [],
+          "locator": [],
+          "segment-list": [],
+          "policy": [],
+          "srlb": {
+            "first": 15000,
+            "last": 15999
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "xrsid-srlb-30000",
+    "native": "segment-routing local-block 30000 32047\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "xr-segment": {
+          "profile": "iosxr",
+          "srgb": [],
+          "isis": [],
+          "locator": [],
+          "segment-list": [],
+          "policy": [],
+          "srlb": {
+            "first": 30000,
+            "last": 32047
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "xrsid-loopback",
+    "native": "segment-routing global-block 16000 23999\ninterface Loopback0\n ipv4 address 192.0.2.1 255.255.255.255\nrouter isis CORE\n net 49.0001.0000.0000.0101.00\n address-family ipv4 unicast\n  metric-style wide\n  segment-routing mpls sr-prefer\n interface Loopback0\n  address-family ipv4 unicast\n   prefix-sid index 101\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Loopback0",
+              "config": {
+                "name": "Loopback0",
+                "address": [
+                  "192.0.2.1/32"
+                ]
+              }
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "id": "CORE",
+              "profile": "iosxr",
+              "net": [
+                "49.0001.0000.0000.0101.00"
+              ],
+              "address-family": [
+                "ipv4-unicast"
+              ],
+              "metric-style": "wide",
+              "interface": [
+                {
+                  "name": "Loopback0",
+                  "enabled": true,
+                  "address-family": [
+                    "ipv4-unicast"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "xr-segment": {
+          "profile": "iosxr",
+          "isis": [
+            {
+              "instance": "CORE",
+              "family": "ipv4",
+              "sr-mpls": true,
+              "sr-prefer": true
+            }
+          ],
+          "srgb": [
+            {
+              "first": 16000,
+              "last": 23999
+            }
+          ],
+          "locator": [],
+          "segment-list": [],
+          "policy": [],
+          "sid": {
+            "xr-prefix-sid": [
+              {
+                "instance": "CORE",
+                "family": "ipv4",
+                "interface": "Loopback0",
+                "kind": "index",
+                "value": 101,
+                "algorithm": 0,
+                "algorithm-configured": false,
+                "n-flag-clear": false,
+                "explicit-null": false,
+                "php-disable": false
+              }
+            ],
+            "adjacency-sid": [],
+            "mapping-server": [],
+            "mapping-advertisement": []
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "xrsid-adjacency",
+    "native": "segment-routing local-block 15000 15999\nsegment-routing global-block 16000 23999\ninterface Loopback0\n ipv4 address 192.0.2.1 255.255.255.255\ninterface TenGigE0/0/0/1\n ipv4 address 198.51.100.1 255.255.255.252\nrouter isis CORE\n net 49.0001.0000.0000.0101.00\n address-family ipv4 unicast\n  metric-style wide\n  segment-routing mpls sr-prefer\n interface Loopback0\n  address-family ipv4 unicast\n   prefix-sid index 101\n interface TenGigE0/0/0/1\n  point-to-point\n  address-family ipv4 unicast\n   adjacency-sid index 32 protected\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Loopback0",
+              "config": {
+                "name": "Loopback0",
+                "address": [
+                  "192.0.2.1/32"
+                ]
+              }
+            },
+            {
+              "name": "TenGigE0/0/0/1",
+              "config": {
+                "name": "TenGigE0/0/0/1",
+                "address": [
+                  "198.51.100.1/30"
+                ]
+              }
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "id": "CORE",
+              "profile": "iosxr",
+              "net": [
+                "49.0001.0000.0000.0101.00"
+              ],
+              "address-family": [
+                "ipv4-unicast"
+              ],
+              "metric-style": "wide",
+              "interface": [
+                {
+                  "name": "Loopback0",
+                  "enabled": true,
+                  "address-family": [
+                    "ipv4-unicast"
+                  ]
+                },
+                {
+                  "name": "TenGigE0/0/0/1",
+                  "enabled": true,
+                  "network-type": "point-to-point",
+                  "address-family": [
+                    "ipv4-unicast"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "xr-segment": {
+          "profile": "iosxr",
+          "isis": [
+            {
+              "instance": "CORE",
+              "family": "ipv4",
+              "sr-mpls": true,
+              "sr-prefer": true
+            }
+          ],
+          "srgb": [
+            {
+              "first": 16000,
+              "last": 23999
+            }
+          ],
+          "srlb": {
+            "first": 15000,
+            "last": 15999
+          },
+          "locator": [],
+          "segment-list": [],
+          "policy": [],
+          "sid": {
+            "xr-prefix-sid": [
+              {
+                "instance": "CORE",
+                "family": "ipv4",
+                "interface": "Loopback0",
+                "kind": "index",
+                "value": 101,
+                "algorithm": 0,
+                "algorithm-configured": false,
+                "n-flag-clear": false,
+                "explicit-null": false,
+                "php-disable": false
+              }
+            ],
+            "adjacency-sid": [
+              {
+                "instance": "CORE",
+                "family": "ipv4",
+                "interface": "TenGigE0/0/0/1",
+                "kind": "index",
+                "value": 32,
+                "protected": true
+              }
+            ],
+            "mapping-server": [],
+            "mapping-advertisement": []
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "xrsid-mapping-ipv4",
+    "native": "segment-routing\n mapping-server\n  prefix-sid-map\n   address-family ipv4\n    198.51.100.0/32 4096 range 32\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "xr-segment": {
+          "profile": "iosxr",
+          "isis": [],
+          "locator": [],
+          "srgb": [],
+          "segment-list": [],
+          "policy": [],
+          "sid": {
+            "xr-prefix-sid": [],
+            "adjacency-sid": [],
+            "mapping-advertisement": [],
+            "mapping-server": [
+              {
+                "family": "ipv4",
+                "prefix": "198.51.100.0/32",
+                "first-sid": 4096,
+                "range": 32
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "xrsid-mapping-ipv6",
+    "native": "segment-routing\n mapping-server\n  prefix-sid-map\n   address-family ipv6\n    2001:db8:73::/128 4096 range 32\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "xr-segment": {
+          "profile": "iosxr",
+          "isis": [],
+          "locator": [],
+          "srgb": [],
+          "segment-list": [],
+          "policy": [],
+          "sid": {
+            "xr-prefix-sid": [],
+            "adjacency-sid": [],
+            "mapping-advertisement": [],
+            "mapping-server": [
+              {
+                "family": "ipv6",
+                "prefix": "2001:db8:73::/128",
+                "first-sid": 4096,
+                "range": 32
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "ipoe-accounting-1-1",
     "native": "dynamic-template\n type ipsubscriber LAB\n  accounting aaa list default type session periodic-interval 1 dual-stack-delay 1\n  ipv4 unnumbered Loopback1\n  ipv6 enable\n !\n!\n",
     "expected": {

@@ -13,6 +13,10 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 
 ## Coverage
 
+The [capture plans](docs/capture-plan.md) retain Ethernet filters and setup parameters without starting a capture. The [session and checkpoint examples](docs/change-marker.md) preserve change boundaries. [VyOS queue policies](docs/vyos-qos-variants.md) include CAKE, Fair Queue and Priority Queue variations.
+
+For startup and system settings, see [Cisco provisioning](docs/cisco-provisioning.md), [application hosting](docs/cisco-app-hosting.md), [IOS XR and EOS event registration](docs/event-registration.md) and [EOS NFS targets](docs/eos-file-systems.md). The [EOS IS-IS lab](docs/nexus-isis.md) covers separate IPv4 and IPv6 costs on Ethernet. [XR segment identifiers](docs/xr-sid.md) require release and allocation checks. [EOS MACsec templates](docs/eos-macsec-templates.md) are for offline review only. [Tagged MACsec frame transit](docs/eos-l2-forwarding.md) has separate TCAM and forwarding checks.
+
 For subscriber and security settings, see [FlexVPN pools](docs/flexvpn.md), [XR DHCP snooping](docs/xr-snoop.md), [NCS 540 IKEv2 policies](docs/xr-ike.md), [VyOS IPoE](docs/vyos-ipoe.md), [VyOS proxy and IKEv2](docs/vyos-edge-services.md), [IOS and IOS XE protocol discovery](docs/nbar.md) and [IOS XE threat inspection](docs/utd-policy.md). [Nexus 7000 traffic engineering](docs/nx-te.md), [EOS VPN multicast and EVPN interconnect](docs/eos-interconnect.md) and [EOS package repositories and guest declarations](docs/eos-packages.md) have separate platform requirements.
 
 Review [BGP timers and graceful restart](docs/bgp-process.md), [IS-IS paths and Ethernet adjacency](docs/nexus-isis.md) and [VRRP tracking behavior](docs/eos-tracking.md) for platform-specific examples and lab limits.
@@ -148,7 +152,8 @@ Review [BGP timers and graceful restart](docs/bgp-process.md), [IS-IS paths and 
 - [Cisco zone-based firewall](docs/cisco-zones.md) covers ordered inspection policies, directional pairs and Ethernet membership.
 - [Cisco stateful NAT64](docs/cisco-nat64.md) covers Ethernet attachments, pool mappings and IOS XR service bindings. [Managed IOS XE](docs/managed-iosxe-nat.md) has separate service VPN and NAT66 settings.
 - [NAT44 profiles](docs/nat44.md) preserve the native match and translation settings of static, pool, interface and selected service mappings.
-- [MACsec peer checks](docs/macsec-pair.md) compare explicit link settings on autonomous and managed XE, NX-OS, XR, EOS, VyOS and [redacted SONiC templates](docs/sonic-macsec.md).
+- [VyOS EVPN multihoming](docs/vyos-evpn-bond.md) covers Ethernet segment IDs, designated forwarder preference and uplink tracking on a bond.
+- [MACsec peer checks](docs/macsec-pair.md) and the [offline pair table](inventory/macsec-pairs.csv) compare explicit link settings on autonomous and managed XE, NX-OS, XR, EOS, VyOS and [redacted SONiC templates](docs/sonic-macsec.md).
 - [MACsec support](docs/macsec.md) separates named policies, port bindings and physical acceptance checks.
 - [SONiC warm restart](docs/sonic-warm.md) and [event-driven diagnostic settings](docs/sonic-techsupport.md) cover process timers, collection triggers and storage limits.
 - [Standalone FRR configuration](docs/frr-split.md) covers OSPFv3, IS-IS and policy-based routing files separately from CONFIG_DB. [Ethernet link failure and recovery](lab/sonic/split/interior/) checks OSPFv3 and dual-stack IS-IS routes and reachability.
@@ -189,9 +194,9 @@ make check
 make explorer
 ```
 
-The [offline regression workflow](.github/workflows/ci.yml) runs the suite and installed-wheel checks on Python 3.11, 3.12 and 3.13. It accepts pushes, pull requests and a manual **Run workflow** request from the Actions tab. It uses synthetic consoles and saved evidence, with no guest image downloads or device access.
+The [offline regression workflow](.github/workflows/ci.yml) defines suite and installed-wheel checks for Python 3.11, 3.12 and 3.13. Hosted Actions are suspended on the Open-NV fork. Use the local commands here to reproduce the checks. They use synthetic consoles and saved evidence, with no guest image downloads or device access.
 
-The [installed-wheel replay](tools/test_wheel.py) checks every primary example and compares all research and hardware inputs against the checked-in baselines. It reports primary cases separately. The remaining total is split between typed round trips, IOS XR sessions with explicit commit boundaries and native-only examples. Native-only means the source text and syntax fingerprint can be reproduced while translation is still open.
+The [installed-wheel replay](tools/test_wheel.py) checks every primary example and compares all research and hardware inputs against the checked-in baselines. It reports primary cases separately. It distinguishes typed round trips, separate checks for transactions, administrative commands, capture plans, change markers and placeholder templates, and native-only examples. Native-only means the source text and syntax fingerprint can be reproduced while translation is still open.
 
 To repeat the package check, install the built wheel in a fresh environment and run the script with that environment’s Python from the checkout. The script changes to an empty temporary directory and refuses an editable source import.
 
@@ -248,7 +253,7 @@ rosetta merge candidate.json examples/running.json
 - `parse(platform, text)` accepts a bounded native subset and returns RFC 7951-style JSON for the [OpenNV YANG module](opennv_rosetta/yang/opennv-rosetta.yang). Unknown commands and ambiguous values raise `ConfigError`. Input should be a configuration fragment without prompts, interactive commands or operational output.
 - `parse_xr_session(text)` reads a single IOS XR candidate followed by a plain final `commit`. It returns the candidate and exact transaction boundary separately. Multiple commits, rollback and commit options are rejected.
 - `translate(platform, model)` validates the candidate and reparses its output to detect loss. The result is an offline configuration fragment. It does not apply, commit, roll back, negotiate features, allocate addresses or rename ports.
-- `merge(candidate, running)` is an offline keyed overlay. Omitted keys remain, supplied leaf lists replace whole leaf lists and object lists merge by YANG keys. For user-ordered keyed lists, new keys append and the requested relative order must be preserved. Conflicting reorder requests fail. It rejects edits to an existing ordered access list or native packet filter. It returns a new model and does not compute destructive CLI deltas.
+- `merge(candidate, running)` is an offline keyed overlay. Omitted keys remain, supplied leaf lists replace whole leaf lists and object lists merge by YANG keys. For user-ordered keyed lists, new keys append and the requested relative order must be preserved. Conflicting reorder requests fail. It rejects edits to an existing ordered access list or native packet filter. Changes within a platform-specific feature subtree such as application hosting or event registration require review as a unit. It returns a new model and does not compute destructive CLI deltas.
 - Use `ntc_rosetta.get_driver("nxos", "opennv")()` for the same extension through NTC’s factory. Its merge method renders the complete overlay, with no destructive replace mode. The original `ntc_rosetta.get_driver` retains the NTC OpenConfig and NTC model interfaces for IOS and Junos. The new module is a separate, explicitly named extension. Existing legacy parsers may ignore unmodeled fields.
 
 The [DHCP relay profile](docs/dhcp-relay.md) preserves helper, VRF and source-selection behavior. [First-hop redundancy](docs/first-hop.md) covers selected HSRP, VRRP and GLBP syntax with distinct release and platform limits.

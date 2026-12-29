@@ -107,7 +107,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Bridging and FDB | C | [documented 133](#source-133) | [Path](../schema/search.md#match-iosxe_sdwan-bridging-and-fdb) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L426) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast |
 | STP | C | [documented 164](#source-164) | [Path](../schema/search.md#match-iosxe_sdwan-stp) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L354) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | C | [documented 165](#source-165) | [Path](../schema/search.md#match-iosxe_sdwan-stp-edge-protection) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L363) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
-| Storm control | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-storm-control) | — | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
+| Storm control | ? | [caveat 897](#source-897) | [Path](../schema/search.md#match-iosxe_sdwan-storm-control) | — | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | C | [documented 157](#source-157) | [Path](../schema/search.md#match-iosxe_sdwan-cdp) | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L710) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L435) | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | C | — | [Path](../schema/search.md#match-iosxe_sdwan-lldp) | [Vector 5](../../fixtures/typed/iosxe_sdwan.json#L2967) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L353) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | ? | — | — | — | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
@@ -136,7 +136,7 @@ Example links open the first case in each group. Vector includes independent exp
 | DNS proxy and forwarding | C | [documented 153](#source-153) | — | [Strict 4](../../fixtures/research/iosxe_sdwan.json#L1207) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L444) | Listen addresses, conditional forwarding, cache and static mappings |
 | FHRP HSRP | C | [caveat 98](#source-98) · [documented 102](#source-102) | [Path](../schema/search.md#match-iosxe_sdwan-fhrp-hsrp) | [Vector 4](../../fixtures/typed/iosxe_sdwan.json#L2669) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L381) | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
 | FHRP VRRP | C | [documented 99](#source-99) · [documented 148](#source-148) | [Path](../schema/search.md#match-iosxe_sdwan-fhrp-vrrp) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L2789) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L367) | v2/v3, VRID, owner, sync group, authentication and preemption |
-| FHRP GLBP | ? | [caveat 98](#source-98) | [Path](../schema/search.md#match-iosxe_sdwan-fhrp-glbp) | — | Weighting, forwarder preempt, load balancing, timers and tracking |
+| FHRP GLBP | ? | [caveat 98](#source-98) · [caveat 897](#source-897) | [Path](../schema/search.md#match-iosxe_sdwan-fhrp-glbp) | — | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | ? | — | — | — | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
 | NAT44 | C | — | [Path](../schema/search.md#match-iosxe_sdwan-nat44) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L122) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | C | [documented 652](#source-652) · [documented 657](#source-657) | [Path](../schema/search.md#match-iosxe_sdwan-nat64-and-nptv6) | [Strict 9](../../fixtures/research/iosxe_sdwan.json#L1067) | Stateful/stateless translation, prefix, DNS64 and route interactions |
@@ -192,7 +192,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | IGMP and MLD | C | [documented 160](#source-160) | [Path](../schema/search.md#match-iosxe_sdwan-igmp-and-mld) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L4301) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L549) | Version, source filters, joins, querier, timers, last member and groups |
-| Snooping | ? | [caveat 515](#source-515) · [caveat 560](#source-560) | [Path](../schema/search.md#match-iosxe_sdwan-snooping) | — | VLAN overrides, static router ports, fast leave, querier and flooding |
+| Snooping | ? | [caveat 515](#source-515) · [caveat 560](#source-560) · [caveat 897](#source-897) | [Path](../schema/search.md#match-iosxe_sdwan-snooping) | — | VLAN overrides, static router ports, fast leave, querier and flooding |
 | PIM | C | [documented 159](#source-159) | [Path](../schema/search.md#match-iosxe_sdwan-pim) | [Strict 8](../../fixtures/research/iosxe_sdwan.json#L1235) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L489) | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
 | MSDP and anycast RP | C | [documented 653](#source-653) | [Path](../schema/search.md#match-iosxe_sdwan-msdp-and-anycast-rp) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L1081) | Peers, mesh groups, SA filtering, RP fallback and source address |
 | VPN multicast | C | [documented 654](#source-654) | [Path](../schema/search.md#match-iosxe_sdwan-vpn-multicast) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L1088) | MDT, mVPN, ingress replication, P-tunnels and selective forwarding |
@@ -239,7 +239,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Firewall | C | [documented 207](#source-207) | [Path](../schema/search.md#match-iosxe_sdwan-firewall) | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L626) | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | C | [documented 203](#source-203) | — | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L4500) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L619) | IDS/IPS, URL filtering, app classification, update feeds and inspection |
 | MACsec policy | C | [caveat 53](#source-53) · [caveat 779](#source-779) | [Path](../schema/search.md#match-iosxe_sdwan-macsec-policy) | [Plan 7](../../fixtures/hardware/iosxe_sdwan.json#L57) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
-| MACsec forwarding | H | [caveat 53](#source-53) · [caveat 779](#source-779) | — | [Plan 5](../../fixtures/hardware/iosxe_sdwan.json#L66) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
+| MACsec forwarding | H | [caveat 53](#source-53) · [caveat 779](#source-779) | — | [Plan 5](../../fixtures/hardware/iosxe_sdwan.json#L66) | Endpoint key rollover, peer fallback, encrypted packet counters, replay drops, line rate and separate tagged frame transit |
 | IPsec and IKE | C | [documented 126](#source-126) | [Path](../schema/search.md#match-iosxe_sdwan-ipsec-and-ike) | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L507) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
 | Remote access | C | — | — | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L745) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L738) | IKEv2, TLS VPNs, user pools, split routing, accounting and policy |
 | WireGuard | - | — | — | — | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
@@ -1195,3 +1195,9 @@ An SVI or global IPv6 setting does not establish an IPv4 switch. Check the targe
 **documented** · [Catalyst SD-WAN 17.2.1v qualified BGP CLI templates](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html)
 
 The maximum-prefix command accepts a named group in address-family mode. Verify group definition, membership, inherited options and actual address family on the target.
+
+### Source 897
+
+**caveat** · [Catalyst 8000 LAN/WAN module family](https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8300-series-edge-platforms/catalyst-8000-series-gigabit-ethernet-lan-wan-modules-ds.html)
+
+The module data sheet lists per-port storm control, IGMP snooping and VLAN gateway features. Manager support for the module does not establish template availability or equivalent commands on a virtual cEdge.

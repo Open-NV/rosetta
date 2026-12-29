@@ -72,7 +72,17 @@ def test_pinned_guest_readback(trial):
     assert parse("vyos", text) == expected
     assert parse("vyos", translate("vyos", expected)) == expected
     result = check_device("vyos", text).candidate
-    assert result.round_trip and not result.unresolved
+    # The readback deliberately contains only QoS. The full device must
+    # also define the interfaces before any dependency can be cleared.
+    assert result.round_trip
+    count = 2 if trial == 2 else 4
+    assert [(r.code, r.item) for r in result.unresolved] == [
+        ("vyos-qos-interface", idx + 1) for idx in range(count)
+    ]
+    ports = "".join(f"set interfaces ethernet eth{i} description 'LAB-{i}'\n" for i in range(count))
+    together = check_device("vyos", ports + text).candidate
+    assert together.round_trip and not together.unresolved
+    assert together.issues == result.issues
     assert "vyos-qos-qdisc-capacity-and-traffic-review-required" in result.issues
 
 

@@ -4,7 +4,7 @@ import csv
 import io
 from collections import Counter
 
-from tools.case_review import INV, TEMPLATES, build, key
+from tools.case_review import CAPTURE_PLANS, CHANGE_MARKERS, INV, TEMPLATES, build, key
 
 
 def test_all_primary_example_results_are_current():
@@ -41,3 +41,8 @@ def test_all_primary_example_results_are_current():
         for r in rows
         if r["special_handling"] == "MACsec placeholder template"
     } == TEMPLATES
+    for group, expected in (("Capture setup", CAPTURE_PLANS), ("Change marker", CHANGE_MARKERS)):
+        assert {
+            (r["platform"], r["id"]) for r in rows if r["special_handling"] == group
+        } == expected
+    assert all(not r["special_handling"] for r in rows if r["id"] == "nxos-checkpoint-create")

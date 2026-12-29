@@ -16,6 +16,7 @@ from .macsec_pair import SUPPORTED_PROFILES as MACSEC_PROFILES
 from .macsec_pair import check_macsec_pair
 from .manager import audit_preview
 from .native import decode_json
+from .operation_audit import KINDS, MAX_INPUT, PROFILES, audit_operation
 from .peer_check import check_pair
 from .sdwan_pair import check_sdwan_pair
 from .sonic_frr import check_ospf_template
@@ -67,6 +68,17 @@ def main():
     exchange.add_argument("agreement", type=Path)
     exchange.add_argument("input", type=Path, metavar="left")
     exchange.add_argument("peer", type=Path, metavar="right")
+    operation = commands.add_parser(
+        "audit-operation", help="Check capture setup or a session/checkpoint command offline"
+    )
+    operation.add_argument("kind", choices=KINDS)
+    operation.add_argument("platform", choices=PROFILES)
+    operation.add_argument("input", type=Path)
+    template = commands.add_parser(
+        "audit-macsec-template", help="Check a marker-only MACsec example offline"
+    )
+    template.add_argument("template_id", help="Approved fixture ID")
+    template.add_argument("input", type=Path)
     macsec = commands.add_parser(
         "check-macsec-pair", help="Compare explicit MACsec settings on two Ethernet ports"
     )
@@ -118,6 +130,24 @@ def main():
             print(json.dumps(asdict(batch), indent=2))
             if not batch.passed_offline_checks:
                 raise SystemExit(1)
+            return
+        if args.action == "audit-operation":
+            with args.input.open("rb") as stream:
+                source = stream.read(MAX_INPUT + 1)
+            print(
+                json.dumps(
+                    audit_operation(args.kind, args.platform, source.decode("ascii")), indent=2
+                )
+            )
+            return
+        if args.action == "audit-macsec-template":
+            from .template_audit import audit_template
+
+            with args.input.open("rb") as stream:
+                native = stream.read(16385)
+            if len(native) > 16384:
+                raise ConfigError("Oversized MACsec template")
+            print(json.dumps(audit_template(args.template_id, native.decode("ascii")), indent=2))
             return
         text = args.input.read_bytes().decode()
         if args.action == "audit-controller":
@@ -227,6 +257,10 @@ def main():
             result = validate(decode_json(text))
         print(json.dumps(result, indent=2, ensure_ascii=False))
     except (ConfigError, OSError, UnicodeError) as exc:
+        if args.action == "audit-macsec-template":
+            cli.error("Cannot read or validate a placeholder-only MACsec template")
+        if args.action == "audit-operation":
+            cli.error("Cannot read or validate the offline declaration")
         if args.action == "audit-controller":
             cli.error("Cannot read or validate a Controller policy input")
         if args.action in {

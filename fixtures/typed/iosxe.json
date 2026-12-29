@@ -572,6 +572,52 @@
     }
   },
   {
+    "id": "macsec-must-secure",
+    "native": "interface GigabitEthernet1\n mka policy LAB-ONE\n macsec access-control must-secure\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "macsec": {
+                  "policy": "LAB-ONE",
+                  "access-control": "must-secure"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-fallback",
+    "native": "interface GigabitEthernet1\n mka policy LAB-ONE\n mka pre-shared-key key-chain LAB-MKA fallback key-chain LAB-NEXT\n macsec network-link\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "macsec": {
+                  "policy": "LAB-ONE",
+                  "key-chain": "LAB-MKA",
+                  "fallback-key-chain": "LAB-NEXT",
+                  "network-link": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "voice-peer-751",
     "native": "dial-peer voice 751 voip\n destination-pattern 0071\n session protocol sipv2\n session target ipv4:192.0.2.71\n",
     "expected": {
@@ -5221,6 +5267,160 @@
                   "access-type": "l2-connected",
                   "initiator": "dhcp"
                 }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "provision-pnp-host",
+    "native": "pnp profile EDGE\n transport https host enroll.example.net\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "cisco-provisioning": {
+          "profile": "iosxe",
+          "pnp-profile": [
+            {
+              "name": "EDGE",
+              "https": [
+                {
+                  "role": "primary",
+                  "family": "host",
+                  "server": "enroll.example.net"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "provision-pnp-backup",
+    "native": "pnp profile EDGE\n transport https host enroll.example.net\n backup transport https ipv6 2001:db8:47::3 port 443 source GigabitEthernet 1 localcert LAB-SELF remotecert LAB-CA\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "cisco-provisioning": {
+          "profile": "iosxe",
+          "pnp-profile": [
+            {
+              "name": "EDGE",
+              "https": [
+                {
+                  "role": "primary",
+                  "family": "host",
+                  "server": "enroll.example.net"
+                },
+                {
+                  "role": "backup",
+                  "family": "ipv6",
+                  "server": "2001:db8:47::3",
+                  "port": 443,
+                  "source-interface": "GigabitEthernet1",
+                  "local-trustpoint": "LAB-SELF",
+                  "remote-trustpoint": "LAB-CA"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "provision-pnp-literal",
+    "native": "pnp profile EDGE\n transport https ipv4 192.0.2.44 port 8443\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "cisco-provisioning": {
+          "profile": "iosxe",
+          "pnp-profile": [
+            {
+              "name": "EDGE",
+              "https": [
+                {
+                  "role": "primary",
+                  "family": "ipv4",
+                  "server": "192.0.2.44",
+                  "port": 8443
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "provision-cns-host",
+    "native": "cns config initial bootstrap.example.net encrypt 443 syntax-check no-persist\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "cisco-provisioning": {
+          "profile": "iosxe",
+          "cns-initial": {
+            "family": "host",
+            "server": "bootstrap.example.net",
+            "encrypt": true,
+            "port": 443,
+            "syntax-check": true,
+            "no-persist": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "provision-cns-ipv4",
+    "native": "cns config initial 192.0.2.20 syntax-check\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "cisco-provisioning": {
+          "profile": "iosxe",
+          "cns-initial": {
+            "family": "ipv4",
+            "server": "192.0.2.20",
+            "syntax-check": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "hostapp-management",
+    "native": "app-hosting appid LAB-APP\n app-vnic management guest-interface 0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "cisco-app-hosting": {
+          "profile": "iosxe",
+          "application": [
+            {
+              "id": "LAB-APP",
+              "management-vnic": {
+                "guest-interface": 0
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "hostapp-address",
+    "native": "app-hosting appid LAB-APP\n app-vnic management guest-interface 0\n  guest-ipaddress 192.0.2.10 netmask 255.255.255.0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "cisco-app-hosting": {
+          "profile": "iosxe",
+          "application": [
+            {
+              "id": "LAB-APP",
+              "management-vnic": {
+                "guest-interface": 0,
+                "ip-address": "192.0.2.10",
+                "netmask": "255.255.255.0"
               }
             }
           ]

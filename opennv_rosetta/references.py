@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from ipaddress import IPv4Address, IPv4Interface, ip_interface
 from typing import Any
 
-from . import vyos_offload
+from . import cisco_provisioning, vyos_offload, xr_sid
 from .model import ROOT, ConfigError
 from .model import validate as validate_model
 from .sdwan import is_service_vpn
@@ -135,6 +135,47 @@ def check_references(
     cli_interfaces = {name.casefold() for name in interface_names}
     for index, port in enumerate(device.get("vyos-ipoe", {}).get("interface", []), 1):
         ref("vyos-ipoe-interface", index, port["name"] in interface_names)
+    cisco_provisioning.references(device.get("cisco-provisioning", {}), cli_interfaces, ref)
+    xr_sid.references(device.get("xr-segment", {}), interfaces, ref)
+    for target, settings in device.get("eos-file-systems", {}).get("nfs", {}).items():
+        ref("eos-nfs-" + target + "-directory", 1, "directory" in settings)
+        ref("eos-nfs-" + target + "-external-export", 1, False)
+    for index, binding in enumerate(device.get("vyos-qos", {}).get("vyos-qos-binding", []), 1):
+        ref("vyos-qos-interface", index, binding["interface"] in interface_names)
+    if forwarding := device.get("eos-l2-forwarding"):
+        ref("eos-l2-protocol-external-tcam-profile", 1, False)
+        ref(
+            "eos-l2-protocol-interface", 1, forwarding["attachment"]["interface"] in interface_names
+        )
+    events = device.get("event-registration", {})
+    for index, _ in enumerate(events.get("eem-policy", []), 1):
+        ref("iosxr-eem-external-policy-file", index, False)
+        ref("iosxr-eem-external-user-authorization", index, False)
+    for index, handler in enumerate(events.get("event-handler", []), 1):
+        if "interface" in handler:
+            ref(
+                "eos-event-handler-ethernet",
+                index,
+                f"ethernet{handler['interface']}" in cli_interfaces,
+            )
+    if hosting := device.get("cisco-app-hosting"):
+        for index, bridge in enumerate(hosting.get("host-bridge", []), 1):
+            if "vrf" in bridge:
+                ref("nxos-hosting-bridge-vrf", index, bridge["vrf"] in vrfs)
+        if hosting["profile"] == "iosxe":
+            ref("iosxe-hosting-iox-service", 1, "iox" in device)
+        if hosting.get("peer"):
+            configured = [
+                ip_interface(address).network
+                for p in interfaces
+                for address in p["config"].get("address", [])
+            ]
+            active = ip_interface(hosting["peer"]["active"]).network
+            ref(
+                "iosxr-appmgr-peer-network-available",
+                1,
+                not any(net.overlaps(active) for net in configured if net.version == 4),
+            )
     if ike := device.get("xr-ike"):
         local4 = {
             addr.partition("/")[0]
@@ -210,6 +251,9 @@ def check_references(
         if "accounting" in template:
             ref("xr-ipoe-subscriber-accounting-list", index, False)
     for index, proc in enumerate(device.get("routing", {}).get("isis-process", []), 1):
+        if proc.get("profile") == "eos":
+            for port in proc.get("passive-interface", []):
+                ref("eos-isis-passive-logical-interface", index, port.casefold() in cli_interfaces)
         if "nxos-overload-wait-for-bgp-as" in proc:
             local_as = device.get("routing", {}).get("bgp", {}).get("config", {}).get("local-as")
             ref(
@@ -220,6 +264,17 @@ def check_references(
         if proc.get("profile") in {"nxos", "eos"}:
             for interface in proc.get("interface", []):
                 ref("isis-interface", index, interface["name"].casefold() in cli_interfaces)
+                if "multi-topology-family" in interface or "ipv6-metric" in interface:
+                    versions = {
+                        ip_interface(value).version
+                        for p in interfaces
+                        if p["name"].casefold() == interface["name"].casefold()
+                        for value in p["config"].get("address", [])
+                    }
+                    if "multi-topology-family" in interface:
+                        ref("eos-isis-dual-stack-port", index, versions == {4, 6})
+                    elif "ipv6-metric" in interface:
+                        ref("eos-isis-ipv6-cost-port", index, 6 in versions)
         if proc.get("profile") == "vyos" and (
             "vyos-segment" in device or proc.get("vyos-distribute-link-state")
         ):

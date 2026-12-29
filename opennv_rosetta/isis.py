@@ -15,6 +15,29 @@ NET_RE = re.compile(r"[0-9A-Fa-f.]{8,80}")
 ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}")
 
 
+EOS_PASSIVE_KINDS = {"loopback": "Loopback", "vlan": "Vlan", "port-channel": "Port-Channel"}
+
+
+def _eos_passive_name(kind, number):
+    if kind not in EOS_PASSIVE_KINDS or not re.fullmatch(r"0|[1-9][0-9]{0,4}", number):
+        raise ConfigError("Invalid EOS passive interface")
+    if (kind == "vlan" and not 1 <= int(number) <= 4094) or (
+        kind == "port-channel" and int(number) == 0
+    ):
+        raise ConfigError("Invalid EOS passive VLAN or port-channel")
+    return EOS_PASSIVE_KINDS[kind] + number
+
+
+def _eos_passive_command(name):
+    if isinstance(name, str) and (
+        match := re.fullmatch(r"(Loopback|Vlan|Port-Channel)([0-9]+)", name)
+    ):
+        kind = match[1].lower()
+        _eos_passive_name(kind, match[2])
+        return f"passive {kind} {match[2]}"
+    raise ConfigError("EOS passive Ethernet ports use the shared interface model")
+
+
 def _net(value: str) -> tuple[str, str]:
     if not isinstance(value, str) or not NET_RE.fullmatch(value):
         raise ConfigError("Invalid IS-IS NET")
@@ -149,8 +172,19 @@ class Projection:
             if command == "metric-style wide" and self.profile in {"ios", "iosxe"}:
                 _put(process, "metric-style", "wide")
                 return True
-            if command.startswith("passive-interface ") and self.profile in {"ios", "iosxe", "eos"}:
-                name = _name(command.removeprefix("passive-interface "))
+            passive_logical = self.profile == "eos" and re.fullmatch(
+                r"passive (loopback|port-channel|vlan) ?([0-9]{1,5})",
+                command,
+                re.ASCII | re.IGNORECASE,
+            )
+            if passive_logical or (
+                command.startswith("passive-interface ") and self.profile in {"ios", "iosxe"}
+            ):
+                name = (
+                    _eos_passive_name(passive_logical[1].lower(), passive_logical[2])
+                    if passive_logical
+                    else _name(command.removeprefix("passive-interface "))
+                )
                 rows = process.setdefault("passive-interface", [])
                 if name in rows:
                     raise ConfigError("Duplicate IS-IS passive interface")
@@ -287,6 +321,12 @@ class Projection:
             af = _af(full[1][15:])
             if af is None or af not in process.get("address-family", []):
                 raise ConfigError("IS-IS address family is not enabled")
+            if self.profile == "eos" and full[2] == "multi-topology":
+                families = process.setdefault("eos-multi-topology", [])
+                if af in families:
+                    raise ConfigError("Duplicate EOS IS-IS multi-topology family")
+                families.append(af)
+                return True
             if full[2] == "metric-style wide" and self.profile == "nxos":
                 return False
             return False
@@ -340,6 +380,33 @@ class Projection:
                 if row is not None:
                     key = "metric" if not match[2] else "metric-level-" + match[2][-1]
                     _put(row, key, value)
+                    return True
+        if self.profile == "eos" and (
+            match := re.fullmatch(r"isis ipv6 metric ([0-9]{1,8})", line)
+        ):
+            value = int(match[1])
+            if not 1 <= value <= 16777214:
+                raise ConfigError("EOS IPv6 IS-IS metric outside wide range")
+            for process in self.processes.values():
+                row = next(
+                    (x for x in process.get("interface", []) if x["name"] == interface), None
+                )
+                if row is not None:
+                    _put(row, "ipv6-metric", value)
+                    return True
+        if self.profile == "eos" and (
+            match := re.fullmatch(r"isis multi-topology address-family (ipv4|ipv6) unicast", line)
+        ):
+            family = match[1] + "-unicast"
+            for process in self.processes.values():
+                row = next(
+                    (x for x in process.get("interface", []) if x["name"] == interface), None
+                )
+                if row is not None:
+                    families = row.setdefault("multi-topology-family", [])
+                    if family in families:
+                        raise ConfigError("Duplicate EOS IS-IS interface multi-topology family")
+                    families.append(family)
                     return True
         if self.profile == "nxos" and (
             passive := re.fullmatch(r"isis passive (level-1|level-2|level-1-2)", line)
@@ -476,15 +543,20 @@ def settings(profile: str, processes: list[dict], *, xr_sr=()) -> list[str]:
             for af in process.get("address-family", []):
                 native_af = af.replace("-", " ")
                 out.append(f"{indent}address-family {native_af}")
-                if profile == "iosxr" and (name, af) in xr_sr:
-                    out.append("    segment-routing mpls")
+                if profile == "eos" and af in process.get("eos-multi-topology", []):
+                    out.append(f"{indent}  multi-topology")
+                if profile == "iosxr" and xr_sr:
+                    out.extend("    " + line for line in xr_sr.get((name, af), ()))
                 if profile == "eos":
                     out.extend(eos_segment.repair_lines(process, af))
                 if profile == "iosxr" and process.get("metric-style") == "wide":
                     out.append("    metric-style wide")
         if profile in {"ios", "iosxe", "eos"}:
             for interface in process.get("passive-interface", []):
-                out.append(f"{indent}passive-interface {interface}")
+                if profile == "eos":
+                    out.append(indent + _eos_passive_command(interface))
+                else:
+                    out.append(f"{indent}passive-interface {interface}")
         for row in process.get("interface", []):
             if profile == "iosxr":
                 out.append(f"{indent}interface {row['name']}")
@@ -494,6 +566,10 @@ def settings(profile: str, processes: list[dict], *, xr_sr=()) -> list[str]:
                     out.append("    point-to-point")
                 for af in row.get("address-family", []):
                     out.append(f"    address-family {af.replace('-', ' ')}")
+                    if xr_sr:
+                        out.extend(
+                            "      " + line for line in xr_sr.get((name, row["name"], af), ())
+                        )
                     if "metric" in row:
                         out.append(f"      metric {row['metric']}")
                     for level in (1, 2):
@@ -528,6 +604,9 @@ def attachments(profile, processes):
                 out.append(" medium p2p")
             if row.get("passive") and profile == "eos":
                 out.append(" isis passive")
+            if profile == "eos":
+                for family in row.get("multi-topology-family", []):
+                    out.append(f" isis multi-topology address-family {family.replace('-', ' ')}")
             if row.get("passive-level") and profile == "nxos":
                 passive_level = _native_level(row["passive-level"], profile)
                 out.append(f" isis passive {passive_level}")
@@ -538,6 +617,8 @@ def attachments(profile, processes):
             ):
                 if key in row:
                     out.append(f" isis metric {row[key]}{suffix}")
+            if profile == "eos" and "ipv6-metric" in row:
+                out.append(f" isis ipv6 metric {row['ipv6-metric']}")
     return result
 
 
@@ -622,6 +703,15 @@ def validate(processes: list[dict], *, nxos_feature: bool = False) -> None:
         afs = process.get("address-family", [])
         if len(afs) != len(set(afs)) or set(afs) - AFS:
             raise ConfigError("Invalid IS-IS address family")
+        eos_multi_topology = process.get("eos-multi-topology", [])
+        if (
+            profile != "eos"
+            and eos_multi_topology
+            or not isinstance(eos_multi_topology, list)
+            or len(eos_multi_topology) != len(set(eos_multi_topology))
+            or set(eos_multi_topology) - set(afs)
+        ):
+            raise ConfigError("Invalid EOS IS-IS multi-topology address family")
         if profile in {"eos", "nxos", "iosxr"} and "ipv4-unicast" not in afs:
             raise ConfigError("Native profile requires an explicit IPv4 IS-IS address family")
         if profile == "iosxr" and process.get("metric-style") == "wide" and len(afs) != 1:
@@ -637,6 +727,11 @@ def validate(processes: list[dict], *, nxos_feature: bool = False) -> None:
         passive = process.get("passive-interface", [])
         if len(passive) != len(set(passive)) or profile not in {"ios", "iosxe", "eos"} and passive:
             raise ConfigError("Unsupported or duplicate IS-IS passive interface")
+        if profile == "eos":
+            for name in passive:
+                _eos_passive_command(name)
+            if any(row["name"] in passive for row in process.get("interface", [])):
+                raise ConfigError("Overlapping EOS IS-IS passive and activated logical scopes")
         links = set()
         for row in process.get("interface", []):
             _name(row["name"])
@@ -650,6 +745,25 @@ def validate(processes: list[dict], *, nxos_feature: bool = False) -> None:
                 or set(row["activation-family"]) - {"ipv4", "ipv6"}
             ):
                 raise ConfigError("Unsupported IS-IS interface activation family")
+            multi_topology_families = row.get("multi-topology-family", [])
+            if (
+                profile != "eos"
+                and multi_topology_families
+                or not isinstance(multi_topology_families, list)
+                or len(multi_topology_families) != len(set(multi_topology_families))
+                or set(multi_topology_families) - set(afs)
+                or (multi_topology_families and not eos_multi_topology)
+            ):
+                raise ConfigError("Invalid EOS IS-IS interface multi-topology family")
+            if "ipv6-metric" in row and (
+                profile != "eos"
+                or isinstance(row["ipv6-metric"], bool)
+                or not isinstance(row["ipv6-metric"], int)
+                or not 1 <= row["ipv6-metric"] <= 16777214
+                or "ipv6-unicast" not in afs
+                or "ipv6-unicast" not in eos_multi_topology
+            ):
+                raise ConfigError("Invalid EOS IPv6 IS-IS interface metric")
             if (
                 row.get("activation-family")
                 and "ipv6" in row["activation-family"]

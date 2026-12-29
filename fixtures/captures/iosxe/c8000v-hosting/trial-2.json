@@ -1,0 +1,50 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "started_utc": "2026-12-29T04:34:18Z",
+  "finished_utc": "2026-12-29T04:57:37Z",
+  "candidate": "lab/c8000v/hosting.cfg",
+  "candidate_lines": 2,
+  "vector_id": "hostapp-management",
+  "status": "complete",
+  "baseline": "No existing app-hosting appid or global iox command was observed before the candidate.",
+  "command_results": [
+    "unconfirmed-global",
+    "skipped-parent-unconfirmed"
+  ],
+  "readback_results": [
+    "unavailable",
+    "unavailable"
+  ],
+  "readback_verified": false,
+  "guest_application_installed": false,
+  "guest_application_started": false,
+  "iox_enable_command_sent": false,
+  "peer_tested": false,
+  "forwarding_tested": false,
+  "persistence_tested": false,
+  "restart_tested": false,
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "a302c4fac4284e100b7b349e1a3c6a5be0f64c577454ba9cc5cd1f08c5220040",
+    "lab/c8000v/run.sh": "96ccf9c1f71bdb34c116c4b9e433519706062a8c408d9fe64300033d50372091",
+    "lab/c8000v/run-container.sh": "29ace52c6961935a8545f7cafef1f9a2d5060f7dddb6068407f4ed2239a2b27a",
+    "lab/c8000v/replay_tuning.py": "1687758aef4cc76f899730d5f1107c5e0f3361416aef5357672ecf87970d1806",
+    "lab/c8000v/run-c8000v.exp": "5a2d4b14f7f5dcbfab75fe9f1c17e034536d95357b70a41cd0565c5f17453d4d",
+    "lab/c8000v/run-c8000v-full-readback.exp": "888cad6570635f1a6e673f390fb298da81f7f6b2bb55e538a65307613ee3b54a",
+    "lab/c8000v/run-c8000v-tuning.exp": "6da0fb49aa020f9bfef2ade395601f3d0e81feb6823740b96e2f2e9be5694454",
+    "lab/c8000v/hosting.cfg": "c32314b0dbaadedaa3627f43b3ab1f5182fdbfb49545df152f44f7fc29f40b6e"
+  },
+  "readback_sha256": "0e2787d80d5ccd4b07f2d00aa6b0dacbcc063871bae18e7b229fce011fa7a5d3",
+  "evidence": "local-incomplete",
+  "scope": "The retry returned to global configuration after the app ID without a recognized parser verdict. The management interface command was skipped. The runner could not verify the running configuration. Neither acceptance nor rejection was established. The runner sent no IOx enable, installation or start command."
+}

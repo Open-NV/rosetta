@@ -42,6 +42,7 @@ def main() -> int:
         "wan",
         "links",
         "bond",
+        "evpnbond",
         "macsec",
         "macsec-recovery",
         "qos",
@@ -124,6 +125,7 @@ def main() -> int:
             "wan",
             "links",
             "bond",
+            "evpnbond",
             "access",
             "pbr",
             "fabric",
@@ -232,6 +234,8 @@ def main() -> int:
                 )
             elif config_phase == "bond":
                 candidate = Path(__file__).parent / "bond/candidate.set"
+            elif config_phase == "evpnbond":
+                candidate = Path(__file__).parent / "evpnbond/candidate.set"
             elif config_phase == "access":
                 candidate = Path(__file__).parent / "access/candidate.set"
             elif config_phase == "pbr":
@@ -289,6 +293,15 @@ def main() -> int:
                     [
                         sys.executable,
                         str(Path(__file__).parent / "segment/preflight.py"),
+                        str(candidate),
+                    ],
+                    check=True,
+                )
+            elif config_phase == "evpnbond":
+                subprocess.run(
+                    [
+                        sys.executable,
+                        str(Path(__file__).parent / "evpnbond/preflight.py"),
                         str(candidate),
                     ],
                     check=True,
@@ -439,6 +452,13 @@ def main() -> int:
                 sanitize_command = [
                     sys.executable,
                     str(Path(__file__).parent / "bond/sanitize.py"),
+                    str(scratch_dir),
+                    str(capture_dir),
+                ]
+            elif config_phase == "evpnbond":
+                sanitize_command = [
+                    sys.executable,
+                    str(Path(__file__).parent / "evpnbond/sanitize.py"),
                     str(scratch_dir),
                     str(capture_dir),
                 ]

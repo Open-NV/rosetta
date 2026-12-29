@@ -60,10 +60,18 @@ The [Dell Enterprise SONiC CLI fixtures](sonic-distribution.md) cover IPv4 snoop
 
 The IOS XR `ssh server v2` example counts toward SSH. The remote-access VPN row remains open. The [ASR 9000 BNG subscriber guide](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/25xx/bng/configuration/guide/b-bng-cg-asr9000-25xx/establishing-subscriber-sessions.html) describes subscriber tunneling outside this project’s Ethernet scope. Neither function proves that an XR device can terminate employee VPN clients and implement address pools and split routing. See the [Cisco IOS XR SSH server guide](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-security/configuration-guide/system-security-config-cisco8000/secure-shell-fundamentals-and-configuration/configure-an-ssh-server.html)
 
+## Switched LAN ports on a Catalyst edge router
+
+The [Cisco module guide](https://www.cisco.com/c/en/us/td/docs/routers/cloud_edge/c8300/Interface_Module_SCG/c-nim-4x-8m-8t/b-c-nim-4x-8m-8t-scg-book/m-c-nim-4x-c-nim-8t-module-cg.html) describes storm control on physical switch ports. The [module data sheet](https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8300-series-edge-platforms/catalyst-8000-series-gigabit-ethernet-lan-wan-modules-ds.html) lists C-NIM-8T with Catalyst 8200/8300 and C-NIM-4X with 8300 from IOS XE 17.11.1. It identifies Manager 20.11 for those modules and 20.12 for C-NIM-8M. Verify the exact hardware and port mode.
+
+The [autonomous XE hardware examples](../fixtures/hardware/iosxe.json) cover broadcast, multicast and unicast levels on three C-NIM-8T switched ports. Their thresholds are synthetic. Confirm the effective port rate and recovery action on an isolated module. A C8000V lacks that hardware. The managed profile continues to reject these autonomous inputs. For a managed router, first obtain the exact template or qualified command, check the rendered preview and verify the installed settings. Storm control, VLAN gateway behavior and IGMP snooping on that module remain open in the managed matrix.
+
 ## Scoped unsupported finding
 
 | Platform | Inventory feature | Scope | Source |
 | --- | --- | --- | --- |
+| VyOS | VPLS | VyOS 1.5.x excludes MPLS L2VPN services. MPLS VPLS belongs to this service family. Check EVPN and local bridging separately. | [VyOS MPLS limitations](https://docs.vyos.io/en/1.5/configuration/protocols/mpls.html) and [RFC 4664](https://www.rfc-editor.org/rfc/rfc4664.html#section-3.1.2) |
+| VyOS | PTP and SyncE | VyOS 1.5.x excludes standalone IEEE 1588. NTP over PTP carries NTP packets. The combined row stays unresolved pending evidence for SyncE. | [VyOS NTP](https://docs.vyos.io/en/1.5/configuration/service/ntp.html) |
 | IOS XR | RESTCONF | NCS 5500 on 25.1.x–25.4.x lists RESTCONF as a future capability. | [Cisco NCS 5500 security guide](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/security/25xx/configuration/guide/b-system-security-cg-ncs5500-25xx.pdf#page=72) |
 | IOS XR | RESTCONF | NCS 560 on 25.1.x–25.4.x lists RESTCONF as a future capability. | [Cisco NCS 560 security guide](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/system-security/25xx/b-system-security-cg-25xx-ncs560.pdf#page=85) |
 | IOS XR | RESTCONF | NCS 540 on 24.1.x–24.4.x lists RESTCONF as a future capability. | [Cisco NCS 540 security guide](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/system-security/24xx/b-system-security-cg-24xx-ncs540/configuring-aaa-services.html) |

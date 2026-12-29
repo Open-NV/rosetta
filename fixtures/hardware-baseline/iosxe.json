@@ -638,6 +638,99 @@
       }
     }
   },
+  "iosxe-cnim-8t-storm-broadcast": {
+    "native_sha256": "86240ca4e58df4f03696c5975a98f02dbbaa900870f7a2821256b3c3a9f88006",
+    "statements": 3,
+    "syntax_sha256": "f3454ae34397b4345e5a3d6c7435b611b36f63fc8a314662da2df3fc1b56353e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/1/2",
+                "storm-control": {
+                  "action": "trap",
+                  "profile": "iosxe",
+                  "threshold": [
+                    {
+                      "falling": "25.00",
+                      "kind": "broadcast",
+                      "rising": "45.00",
+                      "unit": "percent"
+                    }
+                  ]
+                }
+              },
+              "name": "GigabitEthernet0/1/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-cnim-8t-storm-multicast": {
+    "native_sha256": "cc38fdfe4e9aa658a955e1c399fac97b012b18c392a58eb2ccefc9df0840fe1d",
+    "statements": 3,
+    "syntax_sha256": "188ee843185a52b992e4b3c95d6c25f6eb40ee2e924160e1b109ca1d8fd14342",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/1/3",
+                "storm-control": {
+                  "action": "trap",
+                  "profile": "iosxe",
+                  "threshold": [
+                    {
+                      "falling": "10.00",
+                      "kind": "multicast",
+                      "rising": "18.50",
+                      "unit": "percent"
+                    }
+                  ]
+                }
+              },
+              "name": "GigabitEthernet0/1/3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-cnim-8t-storm-unicast": {
+    "native_sha256": "b50e4c7c9dceb416b1ad89b272ba5b2ad80a0b5ae54fe805649c130c202a2691",
+    "statements": 3,
+    "syntax_sha256": "a3d999b9c466c212632fd1a011a9149dea13ca31222ee2d73b8279936e3e6277",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/1/4",
+                "storm-control": {
+                  "action": "shutdown",
+                  "profile": "iosxe",
+                  "threshold": [
+                    {
+                      "falling": "15.00",
+                      "kind": "unicast",
+                      "rising": "30.00",
+                      "unit": "percent"
+                    }
+                  ]
+                }
+              },
+              "name": "GigabitEthernet0/1/4"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-lab-asr1000-ethernet-cfm-oam": {
     "native_sha256": "bdf7cf03f36e193ac74d6800c0188e8e894023ca1c0d52cb4126417d4e066aef",
     "statements": 5,
@@ -808,6 +901,86 @@
         "chassis-control": {
           "profile": "iosxe",
           "supervisor-mode": "sso"
+        }
+      }
+    }
+  },
+  "iosxe-macsec-fallback-a": {
+    "native_sha256": "4738057aac8a89e28d32741d7eeafa4382f3075ab51d167a8d6715c7ac6ba63c",
+    "statements": 10,
+    "syntax_sha256": "8b8cb9e788b2ccc3fec47ea24c30c32dae93d11959f9f7fb0cb36c02a4b176d3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "macsec": {
+                  "access-control": "must-secure",
+                  "fallback-key-chain": "RESERVE-A",
+                  "key-chain": "PRIMARY-A",
+                  "network-link": true,
+                  "policy": "LAB-STRICT-A",
+                  "replay-window": 64
+                },
+                "name": "TenGigabitEthernet1/0/11"
+              },
+              "name": "TenGigabitEthernet1/0/11"
+            }
+          ]
+        },
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "cipher-suite": "GCM-AES-256",
+                "key-server-priority": 12,
+                "name": "LAB-STRICT-A"
+              },
+              "name": "LAB-STRICT-A"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-macsec-fallback-b": {
+    "native_sha256": "6fd5c06112d3ff90b2037f9e1d66abd54034d669599d750659b00dd6014f7385",
+    "statements": 10,
+    "syntax_sha256": "8eab32ea92415b15ef61a0fdc93066ffb5f0dbd6e4c8983ec79abb1ea40edf2d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "macsec": {
+                  "access-control": "must-secure",
+                  "fallback-key-chain": "RESERVE-B",
+                  "key-chain": "PRIMARY-B",
+                  "network-link": true,
+                  "policy": "LAB-STRICT-B",
+                  "replay-window": 64
+                },
+                "name": "TenGigabitEthernet1/0/12"
+              },
+              "name": "TenGigabitEthernet1/0/12"
+            }
+          ]
+        },
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "cipher-suite": "GCM-AES-256",
+                "key-server-priority": 64,
+                "name": "LAB-STRICT-B"
+              },
+              "name": "LAB-STRICT-B"
+            }
+          ]
         }
       }
     }

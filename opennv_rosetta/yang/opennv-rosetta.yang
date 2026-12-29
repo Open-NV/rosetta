@@ -8,7 +8,12 @@ module opennv-rosetta {
      identify resources. Omitted configuration is unspecified.";
   revision 2026-12-29 {
     description
-      "Add Ethernet ICMP generation controls, explicit managed IPv6 routing
+      "Add EOS IS-IS multi-topology and per-family costs, IOS XR SR-MPLS
+       local blocks, prefix and adjacency SIDs and mapping policies, Cisco startup
+       provisioning and guest networking declarations. Add explicit IOS XR
+       and EOS event registrations, EOS NFS directory references and
+       tagged MACsec protocol forwarding.
+       Add Ethernet ICMP generation controls, explicit managed IPv6 routing
        state, managed IPv4 BGP prefix limits on externally defined groups,
        autonomous IOS XE SRv6 locators and explicit NAT operating modes.
        Constrain managed RIPng to the sdwan instance and represent its
@@ -3265,12 +3270,66 @@ module opennv-rosetta {
     container xr-segment {
       presence "Typed IOS XR segment-routing subset.";
       leaf profile { type enumeration { enum iosxr; } mandatory true; }
-      must "isis or srgb or locator or segment-list or policy";
+      must "isis or srgb or srlb or locator or segment-list or policy or sid";
+      container srlb {
+        presence "Explicit local label range for manually assigned adjacency SIDs.";
+        leaf first { type uint32 { range "15000..1048574"; } mandatory true; }
+        leaf last { type uint32 { range "15000..1048574"; } mandatory true; }
+        must "first <= last and last - first < 262143";
+        must "not(../srgb) or last < ../srgb/first or first > ../srgb/last";
+      }
+      container sid {
+        presence "Prefix, manual adjacency and mapping settings with shared process activation.";
+        must "xr-prefix-sid or adjacency-sid or mapping-server or mapping-advertisement";
+        list xr-prefix-sid {
+          key "instance interface family algorithm";
+          leaf instance { type string; }
+          leaf interface { type string; }
+          leaf family { type enumeration { enum ipv4; enum ipv6; } }
+          leaf kind { type enumeration { enum index; enum absolute; } mandatory true; }
+          leaf value { type uint32 { range "0..1048575"; } mandatory true; }
+          leaf algorithm { type uint8; mandatory true; }
+          leaf algorithm-configured { type boolean; mandatory true; }
+          leaf n-flag-clear { type boolean; mandatory true; }
+          leaf explicit-null { type boolean; mandatory true; }
+          leaf php-disable { type boolean; mandatory true; }
+          must "not(explicit-null = 'true' and php-disable = 'true')";
+          must "kind = 'index' or value >= 16";
+        }
+        list adjacency-sid {
+          key "instance interface family";
+          leaf instance { type string; }
+          leaf interface { type string; }
+          leaf family { type enumeration { enum ipv4; enum ipv6; } }
+          leaf kind { type enumeration { enum index; enum absolute; } mandatory true; }
+          leaf value { type uint32 { range "0..1048575"; } mandatory true; }
+          leaf protected { type boolean; mandatory true; }
+          must "kind = 'index' or value >= 16";
+        }
+        list mapping-server {
+          key "family prefix";
+          leaf family { type enumeration { enum ipv4; enum ipv6; } }
+          leaf prefix { type string; }
+          leaf first-sid { type uint32 { range "0..1048575"; } mandatory true; }
+          leaf range { type uint32 { range "1..1048576"; } mandatory true; }
+        }
+        list mapping-advertisement {
+          key "instance family";
+          leaf instance { type string; }
+          leaf family { type enumeration { enum ipv4; enum ipv6; } }
+          leaf advertise-local { type boolean; mandatory true; }
+          leaf domain-wide { type boolean; mandatory true; }
+          leaf receive { type boolean; mandatory true; }
+          leaf receive-configured { type boolean; mandatory true; }
+          must "not(domain-wide = 'true' and advertise-local = 'false')";
+        }
+      }
       list isis {
         key "instance family";
         leaf instance { type string { pattern '[A-Za-z0-9_.-]{1,32}'; } }
         leaf family { type enumeration { enum ipv4; enum ipv6; } }
         leaf sr-mpls { type boolean; mandatory true; must ". = 'true'"; }
+        leaf sr-prefer { type boolean; must ". = 'true'"; }
       }
       list srgb {
         key "first";
@@ -4707,6 +4766,176 @@ module opennv-rosetta {
         leaf log-driver {
           type enumeration { enum k8s-file; enum journald; enum none; }
           mandatory true;
+        }
+      }
+    }
+    grouping export-directory {
+      choice directory-state {
+        mandatory true;
+        leaf directory {
+          type string {
+            length "2..255";
+            pattern '/[A-Za-z0-9_.-]{1,64}(/[A-Za-z0-9_.-]{1,64})*';
+          }
+          must "not(contains(concat(., '/'), '/./')) and not(contains(concat(., '/'), '/../'))";
+        }
+        leaf directory-reference { type enumeration { enum unresolved; } }
+      }
+    }
+    container eos-l2-forwarding {
+      presence "One EOS L2 protocol forwarding rule and attachment.";
+      leaf profile { type enumeration { enum eos; } mandatory true; }
+      container forwarding-profile {
+        leaf name { type string { pattern '[A-Za-z][A-Za-z0-9_.-]{0,31}'; } mandatory true; }
+        container macsec-frame {
+          leaf tagging { type enumeration { enum tagged; } mandatory true; }
+          leaf action { type enumeration { enum forward; } mandatory true; }
+        }
+      }
+      container attachment {
+        leaf interface { type string { pattern 'Ethernet[0-9]+(/[0-9]+){0,2}(\.[0-9]+)?'; } mandatory true; }
+        leaf profile { type leafref { path "../../forwarding-profile/name"; } mandatory true; }
+      }
+    }
+    container eos-file-systems {
+      presence "EOS file-system directory declarations.";
+      leaf profile { type enumeration { enum eos; } mandatory true; }
+      container nfs {
+        must "crash or file or flash";
+        container crash { presence "Crash directory."; uses export-directory; }
+        container file { presence "File directory."; uses export-directory; }
+        container flash { presence "Flash directory."; uses export-directory; }
+      }
+    }
+    container event-registration {
+      presence "Declaration-only event registration subset.";
+      leaf profile { type enumeration { enum iosxr; enum eos; } mandatory true; }
+      list eem-policy {
+        when "../profile = 'iosxr'";
+        min-elements 1;
+        ordered-by user;
+        key "basename";
+        leaf basename {
+          type string { pattern '[A-Za-z][A-Za-z0-9_.-]{0,58}\.tcl'; }
+        }
+        leaf username { type string { pattern '[A-Za-z][A-Za-z0-9_.-]{0,31}'; } mandatory true; }
+        leaf type { type enumeration { enum user; } mandatory true; }
+        leaf persist-time {
+          type union {
+            type uint32 { range "1..999999999"; }
+            type enumeration { enum infinite; }
+          }
+        }
+      }
+      list event-handler {
+        when "../profile = 'eos'";
+        min-elements 1;
+        ordered-by user;
+        key "name";
+        leaf name { type string { pattern '[A-Za-z][A-Za-z0-9_-]{0,31}'; } }
+        leaf action { type enumeration { enum echo; } mandatory true; }
+        leaf message { type string { pattern '[A-Za-z][A-Za-z0-9_-]{0,31}'; } mandatory true; }
+        leaf trigger { type enumeration { enum onboot; enum interface-operstatus; } mandatory true; }
+        leaf interface { type uint16 { range "1..9999"; } }
+        leaf delay { type uint32 { range "0..86400"; } }
+        must "(trigger = 'onboot' and not(interface)) or (trigger = 'interface-operstatus' and interface)";
+      }
+    }
+    container cisco-app-hosting {
+      presence "Platform-bound guest networking declarations. Does not install or start software.";
+      leaf profile { type enumeration { enum iosxe; enum nxos; enum iosxr; } mandatory true; }
+      must "(profile = 'iosxr' and peer and not(application)) or (profile != 'iosxr' and application)";
+      must "profile != 'nxos' or feature-app-hosting = 'true'";
+      leaf feature-app-hosting { when "../profile = 'nxos'"; type boolean; }
+      list host-bridge {
+        when "../profile = 'nxos'";
+        key "id";
+        ordered-by user;
+        leaf id { type uint8 { range "1..8"; } }
+        leaf address { type prefix; mandatory true; }
+        leaf vrf { type string; }
+      }
+      list application {
+        key "id";
+        ordered-by user;
+        leaf id { type string { length "1..32"; pattern '[A-Za-z0-9][A-Za-z0-9_-]*'; } }
+        must "../profile != 'iosxe' or management-vnic";
+        container management-vnic {
+          when "../../profile = 'iosxe'";
+          presence "IOS XE management virtual NIC.";
+          leaf guest-interface { type uint8 { range "0"; } mandatory true; }
+          leaf ip-address { type string; }
+          leaf netmask { type string; }
+          must "boolean(ip-address) = boolean(netmask)";
+        }
+        container vnic {
+          when "../../profile = 'nxos'";
+          presence "NX-OS guest interface.";
+          leaf type { type enumeration { enum management; enum bridge; } mandatory true; }
+          leaf guest-interface { type uint8 { range "0"; } mandatory true; }
+          leaf gateway-keyword { type boolean; must ". = 'true' and ../type = 'bridge'"; }
+          leaf bridge { type uint8 { range "1..8"; } }
+          leaf guest-ip-address { type prefix; }
+          leaf default-gateway { type string; }
+          must "(type = 'management' and not(bridge or guest-ip-address or default-gateway)) or (type = 'bridge' and bridge and guest-ip-address and default-gateway)";
+        }
+      }
+      container peer {
+        when "../profile = 'iosxr'";
+        presence "Synchronization link between the active and standby route processors.";
+        leaf active { type prefix; mandatory true; }
+        leaf standby { type prefix; mandatory true; }
+        must "active != standby";
+      }
+      leaf memory-limit-percent {
+        when "../profile = 'iosxr'";
+        type uint8 { range "1..25"; }
+        units percent;
+      }
+    }
+    container cisco-provisioning {
+      presence "Explicit startup or provisioning settings. Never execute while parsing.";
+      leaf profile { type enumeration { enum ios; enum iosxe; enum nxos; } mandatory true; }
+      must "(profile = 'ios' and autoinstall) or (profile = 'nxos' and perpetual-poap) or (profile = 'iosxe' and (cns-initial or pnp-profile))";
+      container autoinstall {
+        when "../profile = 'ios'";
+        presence "Autoload one network file.";
+        leaf service-config { type boolean; mandatory true; must ". = 'true'"; }
+        leaf tftp-server { type string; mandatory true; }
+        leaf filename { type string { length "1..255"; } mandatory true; }
+      }
+      leaf perpetual-poap {
+        when "../profile = 'nxos'";
+        type boolean;
+        description "Explicit boot poap enable or its no form. Independent of the switch-wide disable flag.";
+      }
+      container cns-initial {
+        when "../profile = 'iosxe'";
+        presence "First boot only. Requires an external configuration engine.";
+        leaf family { type enumeration { enum host; enum ipv4; } mandatory true; }
+        leaf server { type string; mandatory true; }
+        leaf encrypt { type boolean; must ". = 'true'"; }
+        leaf port { type uint16 { range "1..65535"; } }
+        leaf syntax-check { type boolean; must ". = 'true'"; }
+        leaf no-persist { type boolean; must ". = 'true'"; }
+      }
+      list pnp-profile {
+        when "../profile = 'iosxe'";
+        key "name";
+        ordered-by user;
+        leaf name { type string { length "1..63"; } }
+        list https {
+          key "role";
+          min-elements 1;
+          max-elements 2;
+          ordered-by user;
+          leaf role { type enumeration { enum primary; enum backup; } }
+          leaf family { type enumeration { enum host; enum ipv4; enum ipv6; } mandatory true; }
+          leaf server { type string; mandatory true; }
+          leaf port { type uint16 { range "1..65535"; } }
+          leaf source-interface { type string; }
+          leaf local-trustpoint { type string { length "1..63"; } }
+          leaf remote-trustpoint { type string { length "1..63"; } }
         }
       }
     }
@@ -6917,6 +7146,23 @@ module opennv-rosetta {
               type enumeration { enum 802.3ad; enum active-backup; }
               mandatory true;
             }
+            container evpn-mh {
+              presence "VyOS EVPN multihoming bond settings.";
+              leaf es-id {
+                type union {
+                  type uint16 { range "1..65535"; }
+                  type string { pattern '([0-9a-fA-F]{2}:){9}[0-9a-fA-F]{2}'; }
+                }
+              }
+              leaf es-sys-mac {
+                type string { pattern '[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5}'; }
+              }
+              leaf es-df-pref { type uint16 { range "1..65535"; } }
+              leaf uplink { type boolean; must ". = 'true'"; }
+              must "es-id or uplink";
+              must "not(es-df-pref) or es-id";
+              must "../mode = '802.3ad'";
+            }
             list bond-member {
               key "interface";
               min-elements 1;
@@ -7035,7 +7281,7 @@ module opennv-rosetta {
             }
             leaf network-link { type boolean; }
             leaf replay-window { type uint32; }
-            leaf access-control { type enumeration { enum should-secure; } }
+            leaf access-control { type enumeration { enum must-secure; enum should-secure; } }
           }
           container managed-switching {
             presence "Explicit managed IOS XE SD-WAN LAN port commands.";
@@ -8226,6 +8472,12 @@ module opennv-rosetta {
         }
       }
       list isis-process {
+        leaf-list eos-multi-topology {
+          type enumeration { enum ipv4-unicast; enum ipv6-unicast; }
+          ordered-by user;
+          must "../profile = 'eos' and ../address-family = current()";
+          description "Topology separation explicitly enabled for an IS-IS address family.";
+        }
         container eos-segment-routing {
           presence "IS-IS segment routing configured.";
           leaf enabled { type boolean; }
@@ -8288,6 +8540,17 @@ module opennv-rosetta {
           key name;
           leaf name { type identifier; }
           leaf enabled { type boolean; mandatory true; }
+          leaf ipv6-metric {
+            type uint32 { range "1..16777214"; }
+            must "../../profile = 'eos' and ../../address-family = 'ipv6-unicast' and ../../eos-multi-topology = 'ipv6-unicast'";
+            description "IPv6 cost on this IS-IS attachment.";
+          }
+          leaf-list multi-topology-family {
+            type enumeration { enum ipv4-unicast; enum ipv6-unicast; }
+            ordered-by user;
+            must "../../profile = 'eos' and ../../address-family = current() and ../../eos-multi-topology";
+            description "Explicit address family selection on a dual-stack link.";
+          }
           leaf-list activation-family {
             type enumeration { enum ipv4; enum ipv6; }
             must "../../profile = 'nxos'";

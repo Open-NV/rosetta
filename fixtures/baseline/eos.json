@@ -3155,7 +3155,21 @@
     "native_sha256": "52ec18483b43585d097e6424eaec8d24d9343c122d3dabca066bc6dceae93bc4",
     "statements": 3,
     "syntax_sha256": "d292e62811b55d784aeb16185f4b67c73d4e56da695f79686e7eb59c11c04704",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "event-registration": {
+          "event-handler": [
+            {
+              "action": "echo",
+              "message": "LAB_EVENT",
+              "name": "LAB-ECHO",
+              "trigger": "onboot"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-evpn-address-family": {
     "native_sha256": "ed0f3ba8e3b730ab3b549c55393437a19a57361487a662ea0d5517e53dccfef5",
@@ -3446,7 +3460,18 @@
     "native_sha256": "61bc5819251dfb2e0c1a9bedeaa023227f9352d8ed6d2769ef7f5cc5ec0e64f5",
     "statements": 2,
     "syntax_sha256": "6d6429864edbe27cc7b7b6ded10817e29e1793f3965bf90caf6fd0b7bcc9cf6d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-file-systems": {
+          "nfs": {
+            "crash": {
+              "directory-reference": "unresolved"
+            }
+          },
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-flow-spec-counter-poll": {
     "native_sha256": "6fddc10e51669e1469369aa62008e707c295e2e9b2e15eeedd17002d5c3d0c28",

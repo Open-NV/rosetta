@@ -12,6 +12,17 @@ MANAGED_FLAGS = {
 }
 
 
+XE_NETWORK_PORT = re.compile(
+    r"(?i)(?:GigabitEthernet|TenGigabitEthernet|TwentyFiveGigE|FortyGigabitEthernet|HundredGigE)[0-9]+(?:/[0-9]+){0,3}",
+    re.ASCII,
+)
+
+
+def check_xe_fallback(name, binding):
+    if "fallback-key-chain" in binding and not XE_NETWORK_PORT.fullmatch(name):
+        raise ConfigError("IOS XE fallback requires a physical Ethernet network port")
+
+
 MANAGED_PORT = re.compile(
     r"(?:GigabitEthernet|TenGigabitEthernet|TwentyFiveGigE|FortyGigabitEthernet|HundredGigE)"
     r"(?:0|[1-9][0-9]*)(?:/(?:0|[1-9][0-9]*)){0,3}"
@@ -75,14 +86,14 @@ def parse_binding(platform, command):
     ):
         return {"replay-window": int(m[1])}
     if platform == "iosxe":
-        for literal, name in (
-            ("mka policy", "policy"),
-            ("mka pre-shared-key key-chain", "key-chain"),
+        if m := re.fullmatch(r"mka policy (\S+)", command):
+            return {"policy": m[1]}
+        if m := re.fullmatch(
+            r"mka pre-shared-key key-chain (\S+)(?: fallback key-chain (\S+))?", command
         ):
-            if match := re.fullmatch(literal + r" (\S+)", command):
-                return {name: match[1]}
-        if command == "macsec access-control should-secure":
-            return {"access-control": "should-secure"}
+            return {"key-chain": m[1], **({"fallback-key-chain": m[2]} if m[2] else {})}
+        if m := re.fullmatch(r"macsec access-control (must-secure|should-secure)", command):
+            return {"access-control": m[1]}
         if command == "macsec network-link":
             return {"network-link": True}
     if platform == "nxos" and (
@@ -136,7 +147,8 @@ def lines(platform, binding):
     if platform == "iosxe":
         result = [f" mka policy {policy}"]
         if primary:
-            result.append(f" mka pre-shared-key key-chain {primary}")
+            extra = f" fallback key-chain {fallback}" if fallback else ""
+            result.append(f" mka pre-shared-key key-chain {primary}{extra}")
         if "access-control" in binding:
             result.append(" macsec access-control " + binding["access-control"])
         if "replay-window" in binding:

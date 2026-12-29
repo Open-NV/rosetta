@@ -220,7 +220,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | LDP | V | V | ? | P | V | V | ? | V | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
 | RSVP-TE | V | P | ? | H | V | P | ? | N | Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities |
 | L2VPN | V | P | C | P | T | P | ? | N | xconnect, pseudowire class, control word, redundancy and VPWS |
-| VPLS | X | P | ? | H | V | P | ? | ? | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
+| VPLS | X | P | ? | H | V | P | ? | N | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
 | L3VPN | V | V | C | P | T | V | P | P | VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export |
 | SR-MPLS | ? | P | ? | P | V | V | P | V | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
 | SRv6 | ? | P | ? | P | V | V | P | V | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |
@@ -254,7 +254,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Firewall | P | V | C | ? | ? | ? | ? | V | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | X | P | C | - | - | - | - | P | IDS/IPS, URL filtering, app classification, update feeds and inspection |
 | MACsec policy | P | P | C | P | P | P | P | V | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
-| MACsec forwarding | H | H | H | H | H | H | H | P | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
+| MACsec forwarding | H | H | H | H | H | H | H | P | Endpoint key rollover, peer fallback, encrypted packet counters, replay drops, line rate and separate tagged frame transit |
 | IPsec and IKE | V | V | C | X | P | P | ? | V | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
 | Remote access | P | P | C | - | ? | - | - | V | IKEv2, TLS VPNs, user pools, split routing, accounting and policy |
 | WireGuard | - | - | - | - | - | - | ? | V | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |

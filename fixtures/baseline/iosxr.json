@@ -549,7 +549,17 @@
     "native_sha256": "7298442682844b7b1dd52a9b1854142537ad3a2300b203f8968626792268726d",
     "statements": 3,
     "syntax_sha256": "2d365db6406fa4b9b8d055712f7ae067a301dbfaba2e3981d32c21abdcc6c39f",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-app-hosting": {
+          "peer": {
+            "active": "192.0.2.1/30",
+            "standby": "192.0.2.2/30"
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-as-path-set-private-asn": {
     "native_sha256": "344912449e075e3b29236d0e7cfcb2c9f22256dc4fd77d13bdbe3e8fc20e8678",
@@ -3260,7 +3270,20 @@
     "native_sha256": "bd4421ad79d6b57576a47121124fff08467d9ccf50e3895dcf781fe0a862e293",
     "statements": 1,
     "syntax_sha256": "8c531e26afa66fbed8b744d755a3e74bdfb69c340df8046fce56f19ddeff2795",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "event-registration": {
+          "eem-policy": [
+            {
+              "basename": "lab-event.tcl",
+              "type": "user",
+              "username": "LAB-EEM"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-efp-zero-index": {
     "native_sha256": "88bf4c305ae89020509fee40fa21a2362822b7e06330259601d63a534b1f5476",
@@ -11208,7 +11231,31 @@
     "native_sha256": "92c781db99ab9a8308ec4bb92a202cff773aeeecd2e45078086700ef0c0fd924",
     "statements": 5,
     "syntax_sha256": "f56ff2c1e8bc1b0c5ab17c31d3d09a59126e7f34335d3dfb0dc289f42f64ae6a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-segment": {
+          "isis": [],
+          "locator": [],
+          "policy": [],
+          "profile": "iosxr",
+          "segment-list": [],
+          "sid": {
+            "adjacency-sid": [],
+            "mapping-advertisement": [],
+            "mapping-server": [
+              {
+                "family": "ipv4",
+                "first-sid": 16000,
+                "prefix": "192.0.2.0/24",
+                "range": 32
+              }
+            ],
+            "xr-prefix-sid": []
+          },
+          "srgb": []
+        }
+      }
+    }
   },
   "iosxr-sr-mpls-isis-adjacency-sid": {
     "native_sha256": "ab1378d4f0aed2f9dca1a6617c5782808b0a41de38d1531454e6c5263fabd7b0",

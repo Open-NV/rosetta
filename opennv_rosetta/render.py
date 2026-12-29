@@ -84,6 +84,7 @@ from . import (
     xr_bundle,
     xr_gateway,
     xr_services,
+    xr_sid,
 )
 from .bgp import (
     PEER_ACTIVATION,
@@ -95,7 +96,7 @@ from .bgp import (
     session_lines,
 )
 from .instances import instances, render_vrf_routes
-from .macsec import check_binding_interface, policy_lines
+from .macsec import check_binding_interface, check_xe_fallback, policy_lines
 from .macsec import lines as macsec_lines
 from .model import KEYS, PLATFORMS, ROOT, ConfigError, ordered_lists, validate
 from .parsers import parse
@@ -324,6 +325,8 @@ def _cli(
             if os == "iosxe_sdwan":
                 raise ConfigError("Managed MACsec needs an explicit controller binding")
             check_binding_interface(os, row["name"])
+            if os == "iosxe":
+                check_xe_fallback(row["name"], cfg["macsec"])
             lines.extend(macsec_lines(os, cfg["macsec"]))
         if "routed" in cfg:
             lines.append(" no switchport" if cfg["routed"] else " switchport")
@@ -1139,10 +1142,7 @@ def translate(platform, candidate):
             profiles.embedded(platform, device),
             managed_ip=device.get(managed_lan.KEY),
             flow_settings=device.get("flowspec"),
-            xr_sr={
-                (row["instance"], row["family"] + "-unicast")
-                for row in device.get("xr-segment", {}).get("isis", [])
-            },
+            xr_sr=xr_sid.scoped_commands(device.get("xr-segment")),
             xr_repairs={
                 (row["process"], row["area"], row["interface"])
                 for row in device.get("xr-te", {}).get("lfa", [])

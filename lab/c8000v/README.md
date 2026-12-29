@@ -485,3 +485,23 @@ python -m pytest -q tests/opennv/test_c8000v_flex.py
 The replay verifies the input vector, original runner digests and each
 command’s outcome. The public [evidence](../../fixtures/captures/iosxe/c8000v-flex/readback.txt)
 retains only the fixed list and per-line results.
+
+## Management interface for a hosted application
+
+The isolated `hosting` mode checks an app ID and the management guest interface in [hosting.cfg](hosting.cfg). The [17.18 programmability reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/command/1718/b_1718_programmability_cr.pdf#page=25) describes the management gateway submode. The runner first checks for existing application declarations and IOx. It skips the child command unless the router enters the documented parent mode. A different configuration prompt is inconclusive. An explicit CLI error is a rejection. Any extra child or missing line prevents an exact readback. It never enables IOx or installs or starts an application.
+
+Use a fresh cache directory outside the repository, the verified disk and an empty lab slot.
+
+```sh
+bash lab/c8000v/run.sh build && bash lab/c8000v/run.sh hosting
+```
+
+[Trial 1](../../fixtures/captures/iosxe/c8000v-hosting/trial-1.json) timed out after the app ID on autonomous IOS XE 17.18.5. The child was never sent. The first trial has no device verdict.
+
+[Trial 2](../../fixtures/captures/iosxe/c8000v-hosting/trial-2.json) checked for a return to global mode and unexpected submodes as well as explicit CLI errors. The retry returned to global configuration after the app ID without a recognized parser verdict. The management interface command was skipped. The runner could not verify the running configuration. Neither acceptance nor rejection was established. The runner sent no IOx enable, installation or start command.
+
+The [filtered record](../../fixtures/captures/iosxe/c8000v-hosting/readback.txt) contains only the fixed candidate and per-line status values. The replay tests compare the hashes and typed vector, then verify that the missing IOx dependency stays visible.
+
+```sh
+python -m pytest -q tests/opennv/test_c8000v_hosting.py tests/opennv/test_c8000v_hosting_evidence.py
+```

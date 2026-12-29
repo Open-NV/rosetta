@@ -1,5 +1,6 @@
 """Replay installed drivers and saved cases outside the checkout with Python -I."""
 
+import csv
 import json
 import os
 import runpy
@@ -77,6 +78,63 @@ def replay(platform, fingerprint):
     return counts
 
 
+def check_separate_artifacts():
+    """Replay every special case from the ledger against the installed package."""
+    from opennv_rosetta.capture_plan import parse_capture_plan
+    from opennv_rosetta.change_marker import parse_change_marker
+    from opennv_rosetta.operation_audit import audit_operation
+    from opennv_rosetta.template_audit import audit_template
+    from opennv_rosetta.xr_admin import parse_xr_admin, render_xr_admin
+
+    expected = json.loads((FIXTURES / "operation-models.json").read_bytes())
+    groups = {
+        "Capture setup": ("capture-setup", parse_capture_plan),
+        "Change marker": ("change-marker", parse_change_marker),
+    }
+    counts = Counter()
+    examples = {}
+    with (CHECKOUT / "inventory/case-review.csv").open(encoding="utf-8") as stream:
+        for row in csv.DictReader(stream):
+            group = row["special_handling"]
+            if not group:
+                continue
+            profile = row["platform"]
+            identifier = row["id"]
+            assert row["offline_pass"] == row["round_trip"] == "no", identifier
+            source = FIXTURES / row["collection"] / (profile + ".json")
+            if source not in examples:
+                examples[source] = {r["id"]: r["native"] for r in json.loads(source.read_bytes())}
+            native = examples[source][identifier]
+            if group in groups:
+                kind, parse = groups[group]
+                assert parse(profile, native) == expected.pop(identifier), identifier
+                result = audit_operation(kind, profile, native)
+                assert result["deployment_blocked"] and result["round_trip"], identifier
+            elif group == "MACsec placeholder template":
+                result = audit_template(identifier, native)
+                assert (
+                    result["platform"] == profile
+                    and result["deployment_blocked"]
+                    and result["round_trip"]
+                ), identifier
+            elif group == "XR administration":
+                assert profile == "iosxr"
+                assert (
+                    render_xr_admin(parse_xr_admin(native)) == native.removesuffix("\n") + "\n"
+                ), identifier
+            elif group == "XR transaction":
+                assert profile == "iosxr"
+                session = app.parse_xr_session(native)
+                replayed = app.parse_xr_session(app.render_xr_session(session))
+                assert replayed.boundary == session.boundary, identifier
+                assert normalized(replayed.candidate) == normalized(session.candidate), identifier
+            else:
+                raise ValueError("No wheel replay for the separate artifact")
+            counts[group] += 1
+    assert not expected
+    return counts
+
+
 def main():
     if not sys.flags.isolated or not __debug__:
         raise SystemExit("Run python -I tools/test_wheel.py without optimization")
@@ -88,6 +146,7 @@ def main():
         os.chdir(directory)
         try:
             smoke()
+            separate = check_separate_artifacts()
             from opennv_rosetta import controller
 
             for sample in ("aar", "omp", "sig", "tags"):
@@ -101,7 +160,7 @@ def main():
         finally:
             os.chdir(start)
     totals = sum(results.values(), Counter())
-    print(json.dumps({"profiles": results, "totals": totals}, sort_keys=True))
+    print(json.dumps({"profiles": results, "totals": totals, "separate": separate}, sort_keys=True))
 
 
 if __name__ == "__main__":

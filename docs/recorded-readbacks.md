@@ -53,14 +53,14 @@ The [per-trial ledger](../inventory/eos-campaigns.psv) pins each report digest, 
 
 | Recorded result | Checks | What to investigate |
 |---|---:|---|
-| Selected lines matched | 395 | Confirm dependencies and behavior before using any setting. |
+| Selected lines matched | 400 | Confirm dependencies and behavior before using any setting. |
 | CLI rejected a command | 53 | Check image, interface type, mode and release prerequisites. |
 | Unexpected prompt | 45 | Verify the runner recognized the right mode before interpreting acceptance. |
 | Expected lines missing after accepted commands | 34 | Inspect scope, defaults, syntax normalization and active state. |
 
-The second comparison covers 395 matches. Of those, 281 were identical, 87 had equivalent typed models and 27 lacked a complete standalone comparison. Of the matched cases, 196 passed all offline checks. The results cover 527 attempts in 89 reports, including repeat attempts.
+The second comparison covers 400 matches. Of those, 282 were identical, 87 had equivalent typed models and 31 lacked a complete standalone comparison. Of the matched cases, 197 passed all offline checks. The results cover 532 attempts in 90 reports, including repeat attempts.
 
-The 27 incomplete fragments come from VXLAN flooding, BMP and IS-IS, private VLANs and segment routing. Keep parent configuration and referenced objects together when reviewing those features. The [full private VLAN readback](../fixtures/captures/eos/pvlan/combined-readback.cfg) and [combined BMP and IS-IS example](nexus-isis.md) illustrate the difference between an individual setting and a larger configuration. Never fill a missing statement with an expectation from a different trial.
+The 31 incomplete fragments come from VXLAN flooding, BMP and IS-IS, private VLANs and segment routing. Keep parent configuration and referenced objects together when reviewing those features. The [full private VLAN readback](../fixtures/captures/eos/pvlan/combined-readback.cfg) and [combined multi-topology IS-IS trial](../fixtures/captures/eos/isis-mt/combined-scoped.cfg) illustrate the difference between an individual setting and a larger configuration. Never fill a missing statement with an expectation from a different trial.
 
 [EVPN interconnect](eos-interconnect.md) accounts for one unexpected
 prompt and two missing IPv4 route-target hierarchies. All three original

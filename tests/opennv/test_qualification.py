@@ -249,3 +249,24 @@ def test_unknown_path_candidates_match_schema_without_claiming_support():
     assert found == expected
     assert ("vyos", "BNG and service policies") not in found
     assert ("iosxe_sdwan", "IGP fast reroute") in found
+
+
+def test_vyos_release_limits_and_cnim_template_scope():
+    with (BASE / "inventory/gaps.csv").open() as stream:
+        rows = {(r["platform"], r["feature"]): r for r in csv.DictReader(stream)}
+    with (BASE / "inventory/virtual-evidence.psv").open() as stream:
+        evidence = dict(enumerate(csv.DictReader(stream, delimiter="|"), 2))
+    for profile, feature, plan, kind, match in [
+        ("vyos", "VPLS", "N", "platform-limit", "/1.5/configuration/protocols/mpls.html"),
+        ("vyos", "PTP and SyncE", "?", "platform-limit", "/1.5/configuration/service/ntp.html"),
+        ("iosxe_sdwan", "Storm control", "?", "caveat", "gigabit-ethernet-lan-wan-modules-ds.html"),
+    ]:
+        row = rows[profile, feature]
+        assert row["lab_plan"] == plan
+        records = [evidence[int(n)] for n in row["evidence_lines"].split()]
+        assert any(r["evidence"] == kind and match in r["source"] for r in records)
+        assert not row["local_observations"]
+    cnim = rows["iosxe", "Storm control"]["typed_hardware_or_controller_cases"].split()
+    assert {"iosxe-cnim-8t-storm-" + kind for kind in ("broadcast", "multicast", "unicast")} <= set(
+        cnim
+    )

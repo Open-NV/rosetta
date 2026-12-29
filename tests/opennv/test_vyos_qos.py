@@ -60,6 +60,47 @@ def test_priority_queue_requires_default_policy():
         )
 
 
+def test_default_fair_queue_policy_declaration_is_a_complete_documented_policy():
+    text = "set qos policy fair-queue SFQ\nset qos interface eth2 egress SFQ\n"
+    model = parse("vyos", text)
+    assert model["opennv-rosetta:device"]["vyos-qos"]["policy"] == [
+        {"name": "SFQ", "kind": "fair-queue"}
+    ]
+    assert parse("vyos", translate("vyos", model)) == model
+
+
+def test_documented_cake_and_priority_boundaries_round_trip():
+    text = (
+        "set qos policy cake WAN bandwidth 100%\n"
+        "set qos policy cake WAN flow-isolation blind\n"
+        "set qos policy cake WAN flow-isolation-nat\n"
+        "set qos policy cake WAN rtt 1000000000\n"
+        "set qos policy cake WAN ack-filter\n"
+        "set qos interface eth0 egress WAN\n"
+        "set qos policy priority-queue OUT default queue-type drop-tail\n"
+        "set qos policy priority-queue OUT class 7 match LAST ip dscp 63\n"
+        "set qos policy priority-queue OUT class 7 queue-type random-detect\n"
+        "set qos interface eth1 egress OUT\n"
+    )
+    model = parse("vyos", text)
+    assert parse("vyos", translate("vyos", model)) == model
+
+
+def test_fair_queue_hash_interval_pinned_u32_and_queue_limit_edges():
+    for value in ("0", "10", "2147483647"):
+        text = f"set qos policy fair-queue F hash-interval {value}\n"
+        rendered = translate("vyos", parse("vyos", text))
+        # A declaration is needed only when there are no explicit child settings.
+        assert rendered == text
+        assert parse("vyos", rendered) == parse("vyos", text)
+    for text in (
+        "set qos policy fair-queue F hash-interval 2147483648\n",
+        "set qos policy fair-queue F queue-limit 128\n",
+    ):
+        with pytest.raises(ConfigError):
+            parse("vyos", text)
+
+
 @pytest.mark.parametrize(
     "text",
     [
@@ -139,7 +180,8 @@ def test_reject_wrong_units_and_incomplete_policies(suffix):
 )
 def test_pinned_bounds(suffix):
     text = "set qos policy " + suffix + "\n"
-    assert translate("vyos", parse("vyos", text)) == text
+    model = parse("vyos", text)
+    assert parse("vyos", translate("vyos", model)) == model
 
 
 def test_limiter_preserves_suffix_and_class_actions():

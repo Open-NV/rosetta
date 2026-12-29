@@ -50,6 +50,25 @@ not accepted or compared. Hardware, license, authentication, key provisioning,
 peer negotiation, and forwarding remain separate deployment checks.
 
 
+## Replaying all selected endpoint combinations
+
+The [comparison table](../inventory/macsec-pairs.csv) pairs each of 18 fixed inputs with every other input. It includes ordinary and fallback autonomous XE links, managed XE, NX-OS, XR and EOS [hardware examples](../fixtures/hardware), [SONiC and VyOS examples](../fixtures/devices/macsec) and two classic IOS LinkSec controls. Every row identifies both files, case IDs, UTF-8 SHA-256 digests, and the exact issue and review codes. The report omits native text. Use the case ID to locate the input inside a hardware JSON file.
+
+| Offline result | Rows | Meaning for this selection |
+| --- | ---: | --- |
+| `metadata-aligned` | 52 | The explicit metadata passed. Every row still has review items. |
+| `conflict` | 68 | No common cipher or equal key-server priorities. This test requires distinct priorities. Actual election remains a lab check. |
+| `outside-pair-profile` | 33 | A classic IOS LinkSec access policy alone cannot supply this MKA peer comparison. Its native parsing remains covered separately. |
+
+The runner also distinguishes incomplete evidence such as an omitted priority. The [regression test](../tests/opennv/test_macsec_matrix.py) removes that setting and checks that the pair loses its passing result. The test runs both endpoint orders and requires identical results including the side attached to each code. Cross-platform results apply only to the chosen settings. Keep the [physical qualification checks](macsec.md#qualification-sequence) open.
+
+```sh
+python -m tools.macsec_matrix --check
+python -m pytest -q tests/opennv/test_macsec_matrix.py tests/opennv/test_xe_macsec_fallback.py
+```
+
+After a reviewed fixture change, regenerate with `python -m tools.macsec_matrix` and inspect the CSV diff. The autonomous XE pair comparison covers the PSK network-link case. It requires both `macsec network-link` and a primary chain reference. EAP-only fragments can still be analyzed as individual configurations.
+
 ## Managed IOS XE
 
 Use the `endpoint` helper above with the [source-linked cEdge pair](../fixtures/hardware/iosxe_sdwan.json).

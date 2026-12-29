@@ -4594,6 +4594,38 @@
     }
   },
   {
+    "id": "provision-network",
+    "native": "service config\nboot network tftp://192.0.2.201/network-confg\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "cisco-provisioning": {
+          "profile": "ios",
+          "autoinstall": {
+            "service-config": true,
+            "tftp-server": "192.0.2.201",
+            "filename": "network-confg"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "provision-subdirectory",
+    "native": "service config\nboot network tftp://192.0.2.201/branch/edge-01.cfg\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "cisco-provisioning": {
+          "profile": "ios",
+          "autoinstall": {
+            "service-config": true,
+            "tftp-server": "192.0.2.201",
+            "filename": "branch/edge-01.cfg"
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "bgp-process-min-hold-0",
     "native": "router bgp 64512\n timers bgp 30 90 0\n",
     "expected": {

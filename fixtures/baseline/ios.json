@@ -6619,7 +6619,18 @@
     "native_sha256": "8a9689d8dd9084e551839e2b0b530a6a42d0ccaca97eec743506bb835a11b979",
     "statements": 2,
     "syntax_sha256": "8bb9b4408c20f170f2660fa0b9f4248220750e121c5a395ea1b6cdb679fe63dd",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-provisioning": {
+          "autoinstall": {
+            "filename": "rosetta-network-confg",
+            "service-config": true,
+            "tftp-server": "192.0.2.200"
+          },
+          "profile": "ios"
+        }
+      }
+    }
   },
   "ios-persistent-config-archive": {
     "native_sha256": "53a21f00e27eaaf91e48f682db689b22beb15113109b81fba38dc4820a2f963b",

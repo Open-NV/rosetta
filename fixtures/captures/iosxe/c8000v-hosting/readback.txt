@@ -1,0 +1,9 @@
+Synthetic IOS XE app-hosting management candidate:
+app-hosting appid LAB-APP
+ app-vnic management guest-interface 0
+Individual command acceptance results:
+command 1 unconfirmed-global
+command 2 skipped-parent-unconfirmed
+Individual canonical readback results:
+readback 1 unavailable
+readback 2 unavailable

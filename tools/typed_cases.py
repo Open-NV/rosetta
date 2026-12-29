@@ -5,6 +5,19 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+if __package__:
+    from .eos_forwarding_vectors import vectors as forwarding_vectors
+    from .isis_vectors import vectors as isis_vectors
+    from .provisioning_vectors import vectors as provisioning_vectors
+    from .vyos_evpn_vectors import vectors as vyos_evpn_vectors
+    from .vyos_qos_vectors import vectors as vyos_qos_vectors
+else:
+    from eos_forwarding_vectors import vectors as forwarding_vectors
+    from isis_vectors import vectors as isis_vectors
+    from provisioning_vectors import vectors as provisioning_vectors
+    from vyos_evpn_vectors import vectors as vyos_evpn_vectors
+    from vyos_qos_vectors import vectors as vyos_qos_vectors
+
 ROOT = Path(__file__).resolve().parents[1]
 PORTS = {
     "ios": "GigabitEthernet0/1",
@@ -3325,6 +3338,25 @@ def vectors(platform):
                 {},
                 macsec={"policy": "LAB-ONE", "access-control": "should-secure"},
             )
+            yield iface(
+                "macsec-must-secure",
+                "mka policy LAB-ONE\n macsec access-control must-secure",
+                "",
+                {},
+                macsec={"policy": "LAB-ONE", "access-control": "must-secure"},
+            )
+            yield iface(
+                "macsec-fallback",
+                "mka policy LAB-ONE\n mka pre-shared-key key-chain LAB-MKA fallback key-chain LAB-NEXT\n macsec network-link",
+                "",
+                {},
+                macsec={
+                    "policy": "LAB-ONE",
+                    "key-chain": "LAB-MKA",
+                    "fallback-key-chain": "LAB-NEXT",
+                    "network-link": True,
+                },
+            )
     if platform == "sonic":
         for speed in [1000, 25000, 100000, 400000, 800000, 1600000]:
             yield iface(
@@ -4801,6 +4833,11 @@ def vectors(platform):
     yield from access_service_vectors(platform, case)
     yield from global_bgp_vectors(platform, case)
     yield from ethernet_access_vectors(platform, case)
+    yield from vyos_qos_vectors(platform, case)
+    yield from vyos_evpn_vectors(platform, case)
+    yield from forwarding_vectors(platform, case)
+    yield from isis_vectors(platform, case)
+    yield from provisioning_vectors(platform, case)
     if platform == "iosxr":
         for interval, delay in [(1, 1), (456, 20), (65535, 30)]:
             yield case(

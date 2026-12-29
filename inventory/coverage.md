@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [221](../fixtures/typed/ios.json) | [314](../fixtures/research/ios.json) | 299 | 0 | 144 |
-| iosxe | [246](../fixtures/typed/iosxe.json) | [389](../fixtures/research/iosxe.json) | 359 | 0 | 158 |
+| ios | [223](../fixtures/typed/ios.json) | [314](../fixtures/research/ios.json) | 300 | 0 | 144 |
+| iosxe | [255](../fixtures/typed/iosxe.json) | [389](../fixtures/research/iosxe.json) | 363 | 0 | 158 |
 | iosxe_sdwan | [237](../fixtures/typed/iosxe_sdwan.json) | [217](../fixtures/research/iosxe_sdwan.json) | 204 | 0 | 93 |
-| nxos | [212](../fixtures/typed/nxos.json) | [336](../fixtures/research/nxos.json) | 304 | 0 | 143 |
-| iosxr | [161](../fixtures/typed/iosxr.json) | [434](../fixtures/research/iosxr.json) | 350 | 51 | 138 |
-| eos | [184](../fixtures/typed/eos.json) | [313](../fixtures/research/eos.json) | 288 | 0 | 151 |
+| nxos | [224](../fixtures/typed/nxos.json) | [337](../fixtures/research/nxos.json) | 306 | 0 | 143 |
+| iosxr | [173](../fixtures/typed/iosxr.json) | [434](../fixtures/research/iosxr.json) | 353 | 51 | 138 |
+| eos | [193](../fixtures/typed/eos.json) | [313](../fixtures/research/eos.json) | 290 | 0 | 151 |
 | sonic | [123](../fixtures/typed/sonic.json) | [388](../fixtures/research/sonic.json) | 385 | 0 | 172 |
-| vyos | [167](../fixtures/typed/vyos.json) | [397](../fixtures/research/vyos.json) | 385 | 0 | 165 |
+| vyos | [176](../fixtures/typed/vyos.json) | [397](../fixtures/research/vyos.json) | 385 | 0 | 165 |
 
 ## ios
 
@@ -188,7 +188,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-sip-target-voip | voice-and-sip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/voice/cube_fund/configuration/15-mt/cube-fund-15-mt-book.pdf#page=79) |
 | ios-eigrp-passive-default | eigrp | Typed | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_eigrp/configuration/15-1s/config-eigrp.html) |
 | ios-eigrp-stub-receive | eigrp | Typed | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_eigrp/configuration/15-1s/config-eigrp.html) |
-| ios-persistent-autoinstall-network-config | zero-touch-provisioning | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/configuration/guide/TIPs_Conversion/cf_15_1s_book/cf_autoinstall.html) |
+| ios-persistent-autoinstall-network-config | zero-touch-provisioning | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/configuration/guide/TIPs_Conversion/cf_15_1s_book/cf_autoinstall.html) |
 | ios-persistent-config-archive | failure-and-upgrade-behavior | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/command/reference/cf_book/cf_c1.html) |
 | ios-persistent-vty-ssh-source-filter | console-and-vty | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html) |
 | ios-bgp-limit-ebgp-restart-threshold | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp3.html?bookSearch=true) |
@@ -518,18 +518,18 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-nd-dhcp-flags | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=719) |
 | iosxe-nd-reachability-and-retries | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=719) |
 | iosxe-sip-target-voip | voice-and-sip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/voice/cube/ios-xe/config/ios-xe-book.pdf#page=103) |
-| iosxe-host-app-management | application-hosting | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/command/179/b_179_programmability_cr.pdf#page=25) |
+| iosxe-host-app-management | application-hosting | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/command/179/b_179_programmability_cr.pdf#page=25) |
 | iosxe-ips-protection-security | threat-and-content-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_utd/configuration/xe-17/sec-data-utd-xe-17-book.pdf#page=51) |
 | iosxe-autoinstall-tftp-option | zero-touch-provisioning | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/configuration/xe-16-6/fundamentals-xe-16-6-book.pdf#page=59) |
 | iosxe-smart-license-offline-transport | licensing | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-17/217046-configure-smart-licensing-using-policy-o.pdf#page=15) |
 | iosxe-stackwise-virtual-domain | multichassis-aggregation | Typed | [Source](https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9000/nb-06-cat-9k-stack-wp-cte-en.html) |
 | iosxe-c8000v-bundle-boot-variable | boot-and-upgrade | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/config/c8000v-installation-configuration-guide/access-and-use-the-grub-mode/accessing-and-using-the-grub-mode.html) |
-| iosxe-pnp-https-profile | zero-touch-provisioning | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/pnp/configuration/xe-16-6/pnp-xe-16-6-book.html) |
-| iosxe-pnp-https-backup-ipv6 | zero-touch-provisioning | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/pnp/configuration/xe-16-6/pnp-xe-16-6-book.html) |
+| iosxe-pnp-https-profile | zero-touch-provisioning | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/pnp/configuration/xe-16-6/pnp-xe-16-6-book.html) |
+| iosxe-pnp-https-backup-ipv6 | zero-touch-provisioning | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/pnp/configuration/xe-16-6/pnp-xe-16-6-book.html) |
 | iosxe-eigrp-classic-passive | eigrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-enhanced-igrp.html) |
 | iosxe-eigrp-named-interface | eigrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-enhanced-igrp.html) |
 | iosxe-eigrp-named-topology | eigrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-enhanced-igrp.html) |
-| iosxe-persistent-cns-initial-no-persist | zero-touch-provisioning | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cns/configuration/xe-16-11/cns-xe-16-11-book.pdf#page=18) |
+| iosxe-persistent-cns-initial-no-persist | zero-touch-provisioning | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cns/configuration/xe-16-11/cns-xe-16-11-book.pdf#page=18) |
 | iosxe-persistent-vty-ssh-source-filter | console-and-vty | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html) |
 | iosxe-persistent-config-archive | failure-and-upgrade-behavior | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/config-mgmt/configuration/xe-17/config-mgmt-xe-17-book.pdf#page=76) |
 | iosxe-persistent-dual-supervisor-sso | redundancy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/17-18/configuration_guide/ha/b_1718_ha_9400_cg.pdf#page=19) |
@@ -1139,6 +1139,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-tls-nxapi-sudi-policy | tls-and-trust | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-106x/m-nx-api-cli.html) |
 | nxos-boot-secondary-supervisor-variable | boot-and-upgrade | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/high-availability/cisco-nexus-9000-series-nx-os-high-availability-and-redundancy-guide-106x/m-system-level-ha.html) |
 | nxos-checkpoint-create | configuration-transactions | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x/m-configuring-rollback-10x.html) |
+| nxos-checkpoint-alphanumeric | configuration-transactions | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x/m-configuring-rollback-10x.html) |
 | nxos-rmon-interface-counter-alarm | counters-and-thresholds | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x.pdf#page=326) |
 | nxos-glbp-ipv4-gateway | fhrp-glbp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/unicast/config/cisco_nexus7000_unicast_routing_config_guide_8x/configuring_glbp.html) |
 | nxos-evpn-anycast-gateway | anycast-gateway | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/vxlan/cisco-nexus-9000-series-nx-os-vxlan-configuration-guide-release-106x/m_configuring_vxlan_bgp_evpn.html) |
@@ -1156,9 +1157,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-glbp-host-dependent | fhrp-glbp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/unicast/config/cisco_nexus7000_unicast_routing_config_guide_8x/configuring_glbp.html) |
 | nxos-glbp-round-robin | fhrp-glbp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/unicast/config/cisco_nexus7000_unicast_routing_config_guide_8x/configuring_glbp.html) |
 | nxos-smart-license-offline-transport | licensing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/sw/nx-os/licensing/guide/cisco-nexus-nx-os-smart-licensing-using-policy-user-guide/m-configuring-slp.html) |
-| nxos-app-hosting-declaration | application-hosting | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/m-application-hosting.html) |
+| nxos-app-hosting-declaration | application-hosting | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/m-application-hosting.html) |
 | nxos-eigrp-ipv6-link | eigrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-eigrp-93x.html) |
-| nxos-poap-perpetual | zero-touch-provisioning | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/fundamentals/cisco-nexus-9000-series-nx-os-fundamentals-configuration-guide-release-105x/m-using-poap.html) |
+| nxos-poap-perpetual | zero-touch-provisioning | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/fundamentals/cisco-nexus-9000-series-nx-os-fundamentals-configuration-guide-release-105x/m-using-poap.html) |
 | nxos-dhcp-local-guest-relay | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-106x/m-configuring-dhcp.html) |
 | nxos-srte-dynamic-pcep | sr-policy-and-pcep | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/label-switching/b-cisco-nexus-9000-series-nx-os-label-switching-configuration-guide-93x.pdf#page=137) |
 | nxos-bgp-limit-ipv4-warning-only | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/102x/configuration/Unicast-routing/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-102x/m-n9k-configuring-advanced-bgp-102x.html) |
@@ -1376,7 +1377,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-sr-policy-explicit-segment-list | sr-policy-and-pcep | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/79x/b-segment-routing-cg-cisco8000-79x.pdf#page=127) |
 | iosxr-sr-policy-dynamic-pcep | sr-policy-and-pcep | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/79x/b-segment-routing-cg-cisco8000-79x.pdf#page=127) |
 | iosxr-sr-policy-binding-sid | sr-policy-and-pcep | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/79x/b-segment-routing-cg-cisco8000-79x.pdf#page=155) |
-| iosxr-sr-mapping-server-prefix-sid | sr-mpls | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/segment-routing/70x/b-segment-routing-cg-70x-ncs540.pdf#page=175) |
+| iosxr-sr-mapping-server-prefix-sid | sr-mpls | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/segment-routing/70x/b-segment-routing-cg-70x-ncs540.pdf#page=175) |
 | iosxr-srv6-global-locator | srv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/26xx/configuration/guide/b-segment-routing-cg-cisco8000-26xx/configuring-segment-routing-over-ipv6-srv6-full-length-sids.html) |
 | iosxr-srv6-isis-locator-advertisement | srv6 | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/26xx/configuration/guide/b-segment-routing-cg-cisco8000-26xx/configuring-segment-routing-over-ipv6-srv6-full-length-sids.html) |
 | iosxr-srv6-te-explicit-policy | sr-policy-and-pcep | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/26xx/configuration/guide/b-segment-routing-cg-cisco8000-26xx/configuring-segment-routing-over-ipv6-srv6-full-length-sids.html) |
@@ -1478,8 +1479,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-nat64-stateful-pools | nat64-and-nptv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/cgnat/configuration/guide/b-cgnat-cg-asr9k-711x/cgipv6-over-vsm.html) |
 | iosxr-vendor-api-grpc-mtls | vendor-apis | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/programmability/711x/configuration/guide/b-programmability-cg-ncs5500-711x/use-grpc-protocol-to-define-network-operations-with-data-models.html) |
 | iosxr-nsr-process-failure-switchover | failure-and-upgrade-behavior | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/ip-addresses/711x/configuration/guide/b-ip-addresses-cg-ncs5500-711x/configuring-transports.pdf#page=2) |
-| iosxr-appmgr-peer-addresses | application-hosting | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/app-hosting/b-application-hosting-configuration-guide-ncs5500.pdf#page=72) |
-| iosxr-eem-policy-registration | event-automation | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/system-monitoring/25xx/b-system-monitoring-cg-25xx-ncs560.pdf#page=68) |
+| iosxr-appmgr-peer-addresses | application-hosting | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/app-hosting/b-application-hosting-configuration-guide-ncs5500.pdf#page=72) |
+| iosxr-eem-policy-registration | event-automation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/system-monitoring/25xx/b-system-monitoring-cg-25xx-ncs560.pdf#page=68) |
 | iosxr-eigrp-vrf-passive | eigrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-eigrp.html) |
 | iosxr-eigrp-link-timers | eigrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-eigrp.html) |
 | iosxr-bgp-limit-ipv6-restart | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
@@ -1883,7 +1884,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-rpki-cache-reference | rpki | Typed | [Source](https://www.arista.com/en/support/advisories-notices/security-advisory/25044-security-advisory-0222) |
 | eos-sr-policy-static-candidate | sr-policy-and-pcep | Typed | [Source](https://www.arista.com/en/um-eos/eos-traffic-management) |
 | eos-dns-proxy-disable | dns-proxy-and-forwarding | Typed | [Source](https://www.arista.com/en/support/advisories-notices/security-advisory/12135-security-advisory-61) |
-| eos-event-handler-echo-onboot | event-automation | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-command-line-interface-cli) |
+| eos-event-handler-echo-onboot | event-automation | Typed | [Source](https://www.arista.com/en/um-eos/eos-command-line-interface-cli) |
 | eos-https-client-certificate-request | tls-and-trust | Typed | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
 | eos-nd-advertisement-window | neighbor-discovery | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv6) |
 | eos-nd-default-withdrawal | neighbor-discovery | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv6) |
@@ -1902,7 +1903,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-ipfix-hardware-tracker | netflow-and-ipfix | Typed | [Source](https://www.arista.com/en/um-eos/eos-sampled-flow-tracking) |
 | eos-mvpn-rsvp-p2mp | vpn-multicast | Typed | [Source](https://www.arista.com/en/um-eos/eos-configuring-rsvp-te-p2mp-tunnels) |
 | eos-dci-multidomain-vrf | dc-interconnect | Typed | [Source](https://www.arista.com/en/um-eos/eos-configuring-evpn) |
-| eos-file-systems-crash-nfs | file-services | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-file-systems-crash-nfs | file-services | Typed | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
 | eos-guest-kvm-definition | application-hosting | Typed | [Source](https://www.arista.com/en/um-eos/eos-command-line-interface-cli) |
 | eos-select-boot-image | boot-and-upgrade | Typed | [Source](https://www.arista.com/en/um-eos/eos-switch-booting-commands) |
 | eos-bgp-max-routes-absolute-warning | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |

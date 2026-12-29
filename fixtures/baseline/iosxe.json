@@ -4223,7 +4223,21 @@
     "native_sha256": "c32314b0dbaadedaa3627f43b3ab1f5182fdbfb49545df152f44f7fc29f40b6e",
     "statements": 2,
     "syntax_sha256": "dcbcf10dfd2fd0b79c50d91af3df90d702efbbac17a777a7655d1232f7e1c626",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-app-hosting": {
+          "application": [
+            {
+              "id": "LAB-APP",
+              "management-vnic": {
+                "guest-interface": 0
+              }
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-hsrp-track-routing": {
     "native_sha256": "7d8b22af41baafdbf2717022511b84cdee0d3fb4d1f64d4767d2ed6fed42b385",
@@ -8248,7 +8262,18 @@
     "native_sha256": "0af968de53f74cafda78ed2d4b1e092af3452f443d02e32edf9ee262dbf08ba8",
     "statements": 1,
     "syntax_sha256": "8bb33a766feed64c4674d90796ab6978db3a5df2055990b20ad0e7005b9c9225",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-provisioning": {
+          "cns-initial": {
+            "family": "ipv4",
+            "no-persist": true,
+            "server": "192.0.2.200"
+          },
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-persistent-config-archive": {
     "native_sha256": "6b2c8e74efad7e1cbab8bdbbf0d7707d92c39d2e8e43b51834f4729b6da8842d",
@@ -8380,13 +8405,57 @@
     "native_sha256": "1a38a0a88d66402ba3e9deb928067baa1b8bad7d1f0777d3ef35c8fa64631698",
     "statements": 2,
     "syntax_sha256": "fa51972f252b74fcef2923ac0b051ae66b7c33f273ea8d2905fba7ea65bdb6de",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-provisioning": {
+          "pnp-profile": [
+            {
+              "https": [
+                {
+                  "family": "ipv6",
+                  "local-trustpoint": "LAB-CLIENT-TP",
+                  "port": 443,
+                  "remote-trustpoint": "LAB-SERVER-TP",
+                  "role": "backup",
+                  "server": "2001:db8:100::200",
+                  "source-interface": "GigabitEthernet1"
+                }
+              ],
+              "name": "LAB-PNP"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-pnp-https-profile": {
     "native_sha256": "4867d58727512702663b6fee5836c17c1ce61de0bb71bd7be344b842945baf2e",
     "statements": 2,
     "syntax_sha256": "bbcfa12dd445400d097515cc549267104b06010dcf2004acc066eb565e277a78",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-provisioning": {
+          "pnp-profile": [
+            {
+              "https": [
+                {
+                  "family": "ipv4",
+                  "local-trustpoint": "LAB-CLIENT-TP",
+                  "port": 443,
+                  "remote-trustpoint": "LAB-SERVER-TP",
+                  "role": "primary",
+                  "server": "192.0.2.200",
+                  "source-interface": "GigabitEthernet1"
+                }
+              ],
+              "name": "LAB-PNP"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-policy-inheritance-sequence": {
     "native_sha256": "db8cc7c383d6cc5eb87f356cf9ff74530b090ae51689f085212dd680595d8096",

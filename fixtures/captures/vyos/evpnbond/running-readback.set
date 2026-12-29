@@ -1,0 +1,5 @@
+set interfaces bonding bond0 mode '802.3ad'
+set interfaces bonding bond0 member interface 'eth1'
+set interfaces bonding bond0 evpn es-id '42'
+set interfaces bonding bond0 evpn es-sys-mac '02:01:01:01:01:01'
+set interfaces bonding bond0 evpn es-df-pref '10'

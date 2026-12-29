@@ -163,10 +163,19 @@ def test_17185_flex_capture_and_independent_candidate():
             "replay_tuning.py",
         )
     }
+    # Original FlexVPN runner before the hosting probe. The captured verifier
+    # also predates the diagnostic wording corrections in 9c36294.
+    historical = {
+        "lab/c8000v/run.sh": "c399c3eb93065b10647f14be2396a42974466d2f8597ec620c4c17d7f011dab5",
+        "lab/c8000v/run-container.sh": "13108bf6607439bdcc44a8728d4887631bebe428f23ab84884d476a4fa66b686",
+        "lab/c8000v/Dockerfile": "901857b04c0ee18a2faed691cd818fecc6b17a63f5bba306642a61a90c424076",
+        "lab/c8000v/run-c8000v.exp": "ed544d8e9264679b096df446316caefd2bbb592beaf62e7465bb2185b3a7384b",
+        "lab/c8000v/run-c8000v-tuning.exp": "409b16fcb87694c3a3101570b9be8b049dc018d86ba6c641b4536932f39974da",
+        "lab/c8000v/replay_tuning.py": "9acba89dbbf5d9e995e7a1bbac48a35d62c736d68a2229988f929b6c4b18957a",
+    }
     for path, digest in trial["runner_sha256"].items():
-        if path == "lab/c8000v/replay_tuning.py":
-            # The capture predates two corrections to the verifier's error messages.
-            assert digest == "9acba89dbbf5d9e995e7a1bbac48a35d62c736d68a2229988f929b6c4b18957a"
+        if path in historical:
+            assert digest == historical[path]
         else:
             assert sha256((root / path).read_bytes()).hexdigest() == digest
     raw = (out / "readback.txt").read_bytes()

@@ -8,15 +8,15 @@ Each count is a platform and feature pair. The working set excludes only the N a
 
 | Profile | Working set | Unresolved | Missing example | Native only | Typed example | Local readback | Control plane | Software forwarding | Negative history |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [ios](platforms/ios.md) | 173 | 22 | 22 | 3 | 148 | 0 | 0 | 0 | 0 |
+| [ios](platforms/ios.md) | 173 | 22 | 22 | 2 | 149 | 0 | 0 | 0 | 0 |
 | [iosxe](platforms/iosxe.md) | 178 | 11 | 11 | 1 | 166 | 25 | 0 | 0 | 12 |
 | [iosxe_sdwan](platforms/iosxe_sdwan.md) | 194 | 42 | 49 | 6 | 139 | 0 | 0 | 0 | 0 |
-| [nxos](platforms/nxos.md) | 173 | 13 | 14 | 3 | 156 | 0 | 0 | 0 | 0 |
-| [iosxr](platforms/iosxr.md) | 171 | 16 | 18 | 4 | 149 | 0 | 0 | 0 | 0 |
-| [eos](platforms/eos.md) | 170 | 16 | 18 | 3 | 149 | 85 | 10 | 3 | 43 |
+| [nxos](platforms/nxos.md) | 173 | 13 | 14 | 1 | 158 | 0 | 0 | 0 | 0 |
+| [iosxr](platforms/iosxr.md) | 171 | 16 | 18 | 2 | 151 | 0 | 0 | 0 | 0 |
+| [eos](platforms/eos.md) | 170 | 16 | 18 | 1 | 151 | 85 | 10 | 3 | 43 |
 | [sonic](platforms/sonic.md) | 167 | 42 | 49 | 0 | 118 | 110 | 3 | 0 | 9 |
-| [vyos](platforms/vyos.md) | 160 | 16 | 18 | 0 | 142 | 92 | 8 | 14 | 9 |
-| Total | 1386 | 178 | 199 | 20 | 1167 | 312 | 21 | 17 | 73 |
+| [vyos](platforms/vyos.md) | 159 | 15 | 17 | 0 | 142 | 93 | 8 | 14 | 9 |
+| Total | 1385 | 177 | 198 | 13 | 1174 | 313 | 21 | 17 | 73 |
 
 Missing, native only and typed example partition the working set. The CSV indexes [SONiC PAC setup commands](../docs/sonic-pac.md), [SONiC host files](../docs/sonic-host.md), [IOS XR ZTP host files](../docs/iosxr-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.
 
