@@ -1,0 +1,6 @@
+set system login banner pre-login 'Authorized lab configuration only.'
+set system time-zone Etc/UTC
+set system flow-accounting netflow interface eth0
+set system flow-accounting netflow server 192.0.2.240 port 4739
+set system flow-accounting netflow version 9
+set system frr bmp

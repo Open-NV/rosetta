@@ -3,7 +3,7 @@
 log_user 0
 set timeout 720
 lassign $argv iso work disk size sha phase
-if {$phase ni {{} bridgepolicy bridgeaging urpf rpfpolicy ethernet-tunnels vrrp macsec macsec-recovery qos qinq forwarding nat44 gre failover lacp vxlan dhcp-lease dns-probe pref64 pref64-wire rip rip-guard relayprobe relayguard}} { exit 2 }
+if {$phase ni {{} bridgepolicy bridgeaging urpf observability rpfpolicy ethernet-tunnels vrrp macsec macsec-recovery qos qinq forwarding nat44 gre failover lacp vxlan dhcp-lease dns-probe pref64 pref64-wire rip rip-guard relayprobe relayguard}} { exit 2 }
 if {![regexp {^[1-9][0-9]{1,5}$} $size] || ![regexp {^[a-f0-9]{64}$} $sha]} {
     exit 2
 }
@@ -20,7 +20,7 @@ set qemu [list qemu-system-x86_64 -machine pc,accel=tcg -cpu qemu64 -smp 1 -m 20
 set count [expr {$phase in {vrrp qos qinq forwarding nat44 failover lacp rip} ? 4 : ($phase in {dhcp-lease dns-probe pref64} ? 1 : 2)}]
 if {$phase in {relayprobe relayguard}} { set count 4 }
 if {$phase eq "rip-guard"} { set count 6 }
-if {$phase in {bridgeaging urpf rpfpolicy bridgepolicy}} { set count 4 }
+if {$phase in {bridgeaging urpf observability rpfpolicy bridgepolicy}} { set count 4 }
 for {set index 0} {$index < $count} {incr index} {
     set hub [expr {$phase in {vrrp qos qinq forwarding nat44 failover lacp} ? $index % 2 : 0}]
     # Relay server on eth2 connects to eth0. The client on eth3 connects only to eth1.
@@ -28,7 +28,7 @@ for {set index 0} {$index < $count} {incr index} {
     # RIP pairs eth0 with the peer eth1. The two exported networks have private hubs.
     if {$phase eq "rip" && $index > 1} { set hub $index }
     # The guard trial pairs 0/1, 2/4 and 3/5 on three separate private hubs.
-    if {$phase in {bridgeaging urpf rpfpolicy bridgepolicy}} { set hub [expr {$index % 2}] }
+    if {$phase in {bridgeaging urpf observability rpfpolicy bridgepolicy}} { set hub [expr {$index % 2}] }
     if {$phase eq "rip-guard"} { set hub [lindex {0 0 1 2 1 2} $index] }
     set mac "52:54:00:12:34:[expr {56 + $index}]"
     set nic "virtio-net-pci,netdev=net$index,mac=$mac"
@@ -98,7 +98,7 @@ issue "echo \"$sha  /run/rosetta.py\" | sha256sum -c - >/dev/null && printf '\\n
 puts $out "verified"
 # Keep the root shell alive through the startup handshake. No output except
 # fixed markers is exported, including on script or interpreter failure.
-if {$phase in {relayprobe relayguard lacp pref64 pref64-wire urpf bridgeaging rpfpolicy bridgepolicy}} {
+if {$phase in {relayprobe relayguard lacp pref64 pref64-wire urpf bridgeaging observability rpfpolicy bridgepolicy}} {
     send -s -- {timeout 320 python3 -I /run/rosetta.py 2>/dev/null; printf '\nROSETTA_EXIT %s\n' "$?"}
 } else {
     send -s -- {timeout 320 python3 -I /run/rosetta.py 2>/dev/null; printf '\nROSETTA_EXIT\n'}
@@ -417,9 +417,13 @@ if {$phase eq "bridgeaging"} {
         eof { exit 1 }
     }
 }
-if {$phase in {urpf rpfpolicy bridgepolicy}} {
+if {$phase in {urpf observability rpfpolicy bridgepolicy}} {
     set completed 0
-    if {$phase eq "bridgepolicy"} {
+    if {$phase eq "observability"} {
+        set envelope {(^|\n)ROSETTA_OBSERVABILITY ([^\r\n]{1,86})\r*\n}
+        set valid {^(preflight|set-ok|committed|readback [0-9,]{1,60})$}
+        set failure {^fail (preflight|isolation|configure|commit|show|readback|internal)$}
+    } elseif {$phase eq "bridgepolicy"} {
         set envelope {(^|\n)ROSETTA_BRIDGE ([^\r\n]{1,202})\r*\n}
         set valid {^(preflight|set_ok|committed|readback [0-9,]{1,192}|topology|arp 1 1|flow [ab] (control_before|allow|drop|control_after) [01]|counters [ab] (unavailable|[0-9]{1,8} [0-9]{1,8} [0-9]{1,8} [0-9]{1,8})|cleanup)$}
         set failure {^fail (preflight|isolation|configure|commit|show|readback|topology|peer|arp|listen|sender|receiver|counters|cleanup|internal)$}

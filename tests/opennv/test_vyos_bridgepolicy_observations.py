@@ -53,7 +53,12 @@ def verify_trial(folder, window):
 ROOT = Path(__file__).resolve().parents[2]
 RECORDS = ROOT / "fixtures/captures/vyos/bridgepolicy"
 # Shared launchers evolve. Pin their exact bytes at the recorded revision.
-HISTORICAL = {}
+HISTORICAL = {
+    "lab/vyos/run.sh": "9bdf4da06e478c7cdc51c3689a3a8eaa5f13502d22a8026b426f5cd881902fa3",
+    "lab/vyos/run-container.sh": "be9ac682ce03553700f259d7f73d14db7e8c388977efc331681837d613368e0b",
+    "lab/vyos/run-container.py": "8d6796616f3d7136035f1a5d7292d9735955736ebf0b409bc91abed9effa90ce",
+    "lab/vyos/macsec/run.exp": "e2a4365f01b8bd536b87ae3fb11e362376e35bfceb0a4e3d9353ee1203a9de06",
+}
 
 
 def test_artifact_identity_and_observations():
