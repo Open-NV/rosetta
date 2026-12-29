@@ -27,6 +27,7 @@ Commands:
   servers  check DHCP server scope, then probe one BGP RPKI cache command
   ipsec    verify only the independently allowlisted non-secret IKEv2 proposal and policy
   ospfv3   verify isolated classic and process-scoped OSPFv3 interface configuration
+  bgp      verify direct global IPv4 BGP neighbor controls
   nat64-numbered  test the same plan with an explicitly numbered IPv6 permit entry
   nat64    probe two isolated Ethernet attachments, scoped NAT64 mappings and a pool variant
   aaa      probe isolated TACACS+/RADIUS named endpoints and ordered groups
@@ -176,6 +177,9 @@ start_container() {
   elif [[ "$readback_mode" == 'ospfv3' ]]; then
     rm -f "$CAPTURE_DIR/c8000v-ospfv3-status.txt"
     readback_env=(-e ROSETTA_C8000V_READBACK=ospfv3)
+  elif [[ "$readback_mode" == 'bgp' ]]; then
+    rm -f "$CAPTURE_DIR/c8000v-bgp-status.txt"
+    readback_env=(-e ROSETTA_C8000V_READBACK=bgp)
   elif [[ "$readback_mode" == 'aaa' || "$readback_mode" == 'aaa-enabled' ]]; then
     rm -f "$CAPTURE_DIR/c8000v-aaa-status.txt"
     readback_env=(-e ROSETTA_C8000V_READBACK=aaa)
@@ -287,6 +291,16 @@ PY
       return 1
     fi
   fi
+  if [[ "$readback_mode" == 'bgp' ]]; then
+    local bgp_status_path="$CAPTURE_DIR/c8000v-bgp-status.txt"
+    if docker cp "$OWNED_CID:/captures/c8000v-bgp-status.txt" "$bgp_status_path" >/dev/null 2>&1; then
+      chmod 600 "$bgp_status_path"
+      PYTHONPATH="$SCRIPT_DIR/../.." python3 "$SCRIPT_DIR/replay_bgp.py" --status "$bgp_status_path" || return 1
+    elif [[ "$start_status" == 0 ]]; then
+      echo 'Missing independent BGP result status.' >&2
+      return 1
+    fi
+  fi
   if [[ "$readback_mode" == 'aaa' || "$readback_mode" == 'aaa-enabled' ]]; then
     local aaa_status_path="$CAPTURE_DIR/c8000v-aaa-status.txt"
     if docker cp "$OWNED_CID:/captures/c8000v-aaa-status.txt" "$aaa_status_path" >/dev/null 2>&1; then
@@ -371,6 +385,10 @@ PY
     [[ "$(cat "$CAPTURE_DIR/c8000v-ospfv3-status.txt")" == complete ]] || return 1
     PYTHONPATH="$SCRIPT_DIR/../.." python3 "$SCRIPT_DIR/replay_ospfv3.py" "$capture_file" || return 1
   fi
+  if [[ "$readback_mode" == 'bgp' ]]; then
+    [[ "$(cat "$CAPTURE_DIR/c8000v-bgp-status.txt")" == complete ]] || return 1
+    PYTHONPATH="$SCRIPT_DIR/../.." python3 "$SCRIPT_DIR/replay_bgp.py" "$capture_file" || return 1
+  fi
   echo 'C8000V runner completed; verified synthetic readback is in the external cache.'
 }
 
@@ -387,6 +405,7 @@ case "$command_name" in
   servers) start_container servers ;;
   ipsec) start_container ipsec ;;
   ospfv3) start_container ospfv3 ;;
+  bgp) start_container bgp ;;
   nat64) start_container nat64 ;;
   nat64-numbered) start_container nat64-numbered ;;
   aaa) start_container aaa ;;

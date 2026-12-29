@@ -221,6 +221,12 @@ if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) 
     ospfv3_readback
     exit 0
 }
+if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "bgp"} {
+    source [file join [file dirname [info script]] run-c8000v-full-readback.exp]
+    source [file join [file dirname [info script]] run-c8000v-bgp.exp]
+    bgp_readback
+    exit 0
+}
 if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "nat64"} {
     source [file join [file dirname [info script]] run-c8000v-nat64.exp]
     exit 0

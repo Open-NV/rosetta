@@ -381,3 +381,47 @@ trial establishes whether the permit would appear with a sequence.
 For a future completed run, the verifier's `--numbered` mode requires
 the numbered plan digest and separate alternate-ACE field. A recognized
 alternative spelling cannot set the exact-match bit.
+
+## Global IPv4 BGP neighbor settings
+
+This isolated trial targets autonomous Catalyst 8000V 17.18.5. The
+[fixed candidate](bgp.cfg) sets a router ID and three external IPv4 neighbors.
+It requests TTL security with hop limits of 2, 1 and 254. The second peer
+also receives a default origination setting. The third retains inbound updates.
+Cisco describes these controls in its [neighbor security guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-neighbor-0.html)
+and [IOS XE BGP guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-bgp4.html).
+The [Rosetta model](../../docs/bgp-session-policy.md) treats each control as
+a separate review decision.
+
+Use the verified image and installed development environment described above.
+Run from the project root with no other network guest active.
+
+```sh
+bash lab/c8000v/run.sh build
+bash lab/c8000v/run.sh bgp
+bash lab/c8000v/run.sh status
+```
+
+The [console reader](run-c8000v-bgp.exp) requires a fresh image and an
+empty BGP section before configuration. It checks for the echoed query,
+expected configuration prompts and the exact global BGP section after
+configuration. It permits one automatically supplied
+`bgp log-neighbor-changes` line and excludes it from candidate intent.
+The captured children may differ in order. An unexpected parent, extra
+setting, duplicate, rejected command or missing line prevents a successful
+capture. The runner removes the guest on exit.
+
+When the status is `complete`, verify the filtered capture independently.
+
+```sh
+folder="${ROSETTA_CACHE_DIR:-$HOME/Library/Caches/opennv-rosetta/c8000v}/captures"
+python lab/c8000v/replay_bgp.py --status "$folder/c8000v-bgp-status.txt"
+python lab/c8000v/replay_bgp.py "$folder/c8000v-readback-verified.txt"
+```
+
+[Replay](replay_bgp.py) checks the exact command list, parent scope,
+each peer's settings and a typed round trip of the observed lines. The
+empty baseline is recorded as a result marker. Only the live runner checks
+the original baseline response. The guest has no BGP peers. Establishment,
+accepted packet TTLs, default-route advertisements, memory use, restart and
+rollback require separate tests.

@@ -1,0 +1,176 @@
+# Disposable autonomous IOS XE BGP neighbor-control validation.
+
+proc bgp_status {value} {
+    global capture
+    set path [file join [file dirname $capture] c8000v-bgp-status.txt]
+    set handle [open "$path.part" w]
+    puts $handle $value
+    close $handle
+    file rename -force -- "$path.part" $path
+}
+
+proc bgp_mismatch {reason} {
+    bgp_status "readback-mismatch $reason"
+    puts stderr "C8000V BGP readback mismatch: $reason"
+    exit 1
+}
+
+proc bgp_query {phase expected} {
+    global capture terms_prompt_pattern readback_timeout_seconds timeout
+    global bgp_lines bgp_block bgp_parent_count bgp_auto_log_count bgp_command_echo bgp_echo_count
+    set bgp_lines {}
+    set bgp_block 0
+    set bgp_parent_count 0
+    set bgp_auto_log_count 0
+    set bgp_echo_count 0
+    set bgp_command_echo "show running-config | section ^router bgp"
+    checked_command "terminal length 0" {ROSETTA-C8000V# *$} "disable pagination for BGP $phase readback"
+    set_stage_timeout "BGP $phase readback" $readback_timeout_seconds "target-only IOS XE BGP projection"
+    send -- "$bgp_command_echo\r"
+    expect {
+        -nocase -re $terms_prompt_pattern {
+            puts stderr "Stopped at an explicit license or terms response prompt without accepting it."
+            exit 2
+        }
+        -re {([^\r\n]*)[\r\n]+} {
+            set raw $expect_out(1,string)
+            if {[catch {full_clean_line $raw} line]} { bgp_mismatch "control-sequence" }
+            if {$line eq "" || $line eq "Building configuration..." || [regexp {^Current configuration *: [0-9]+ bytes$} $line]} {
+                exp_continue -continue_timer
+            }
+            if {$line eq $bgp_command_echo || [regexp {^ROSETTA-C8000V#[ \t]*show running-config \| section \^router bgp$} $line]} {
+                incr bgp_echo_count
+                if {$bgp_echo_count != 1} { bgp_mismatch "duplicate-query-echo" }
+                exp_continue -continue_timer
+            }
+            if {[regexp -nocase {(% invalid input|% incomplete command|% ambiguous command|% error|unknown command|--more--|press any key)} $line]} {
+                bgp_mismatch "cli-error"
+            }
+            if {$line eq "!" || $line eq "end"} {
+                set bgp_block 0
+                exp_continue -continue_timer
+            }
+            if {[regexp {^router bgp ([0-9]+)$} $line]} {
+                incr bgp_parent_count
+                if {$phase eq "pre"} { bgp_mismatch "preexisting-bgp" }
+                if {$bgp_parent_count != 1 || $line ne "router bgp 64512"} {
+                    bgp_mismatch "unexpected-process"
+                }
+                set bgp_block 1
+                lappend bgp_lines [list router $line]
+                exp_continue -continue_timer
+            }
+            if {[regexp {^router bgp([ \t]|$)} $line]} {
+                bgp_mismatch "malformed-or-unexpected-process"
+            }
+            if {[string index $line 0] eq " " || [string index $line 0] eq "\t"} {
+                if {!$bgp_block} { bgp_mismatch "unscoped-process-child" }
+                if {$line eq " bgp log-neighbor-changes" && $bgp_auto_log_count == 0} {
+                    # IOS XE may print this automatic default. Do not count it
+                    # as candidate intent or include it in the evidence rows.
+                    set bgp_auto_log_count 1
+                    exp_continue -continue_timer
+                }
+                if {$line ni $expected} { bgp_mismatch "unexpected-setting" }
+                foreach row $bgp_lines {
+                    if {[lindex $row 1] eq $line} { bgp_mismatch "duplicate-setting" }
+                }
+                lappend bgp_lines [list router $line]
+                exp_continue -continue_timer
+            }
+            bgp_mismatch "unexpected-running-config-line"
+        }
+        -re {^ROSETTA-C8000V#[ \t]*(\x1b\[[0-9;]*m)*$} { }
+        timeout { bgp_status "timeout readback-$phase"; puts stderr "C8000V stage: timed out during BGP $phase readback"; exit 124 }
+        eof { qemu_failure "BGP $phase readback" }
+    }
+    if {$bgp_echo_count != 1} { bgp_mismatch "missing-query-echo" }
+    if {$phase eq "pre"} {
+        if {$bgp_parent_count != 0 || [llength $bgp_lines] != 0} { bgp_mismatch "preexisting-bgp" }
+        return
+    }
+    if {$bgp_parent_count != 1} { bgp_mismatch "incomplete-bgp-block" }
+    set observed {}
+    foreach row $bgp_lines { lappend observed [lindex $row 1] }
+    if {[lsort $observed] ne [lsort $expected]} { bgp_mismatch "incomplete-bgp-block" }
+    return $bgp_lines
+}
+
+proc bgp_command {command prompt index} {
+    global terms_prompt_pattern command_timeout_seconds timeout bgp_commands
+    set_stage_timeout "BGP command" $command_timeout_seconds "fixed command $index"
+    send -- "$command\r"
+    expect {
+        -nocase -re $terms_prompt_pattern {
+            puts stderr "Stopped at an explicit license or terms response prompt without accepting it."
+            exit 2
+        }
+        -nocase -re {% invalid input} { bgp_status "rejected $index invalid-input"; exit 1 }
+        -nocase -re {% incomplete command} { bgp_status "rejected $index incomplete-command"; exit 1 }
+        -nocase -re {% ambiguous command} { bgp_status "rejected $index ambiguous-command"; exit 1 }
+        -nocase -re {% error|unknown command} { bgp_status "rejected $index command-error"; exit 1 }
+        -re $prompt { lappend bgp_commands $command }
+        timeout { bgp_status "timeout command-$index"; puts stderr "C8000V stage: timed out during BGP command $index"; exit 124 }
+        eof { qemu_failure "BGP command" }
+    }
+}
+
+proc bgp_readback {} {
+    global capture bgp_commands sent_commands
+    set directory [file dirname [info script]]
+    set status [file join [file dirname $capture] c8000v-bgp-status.txt]
+    file delete -force -- $status "$status.part" $capture "$capture.part"
+
+    set expected {
+        "router bgp 64512"
+        " bgp router-id 192.0.2.201"
+        " neighbor 192.0.2.11 remote-as 64513"
+        " neighbor 192.0.2.11 ttl-security hops 2"
+        " neighbor 192.0.2.12 remote-as 64513"
+        " neighbor 192.0.2.12 ttl-security hops 1"
+        " neighbor 192.0.2.12 default-originate"
+        " neighbor 192.0.2.13 remote-as 64513"
+        " neighbor 192.0.2.13 ttl-security hops 254"
+        " neighbor 192.0.2.13 soft-reconfiguration inbound"
+    }
+    set handle [open [file join $directory bgp.cfg] r]
+    set fixed [read $handle 4097]
+    close $handle
+    if {[string trimright $fixed "\n"] ne [join $expected "\n"]} {
+        bgp_mismatch "candidate-not-fixed"
+    }
+    set bgp_commands {}
+
+    checked_command "end" {ROSETTA-C8000V# *$} "leave shared setup before BGP baseline"
+    bgp_query pre $expected
+    checked_command "configure terminal" {ROSETTA-C8000V\(config\)# *$} "enter configuration after BGP baseline"
+
+    set bgp_commands [list [lindex $sent_commands end]]
+    set index 0
+    foreach command $expected {
+        incr index
+        if {$index == 1} {
+            bgp_command $command {ROSETTA-C8000V\(config-(rtr|router)\)# *$} $index
+        } else {
+            bgp_command [string trim $command] {ROSETTA-C8000V\(config-(rtr|router)\)# *$} $index
+        }
+    }
+    bgp_command "end" {ROSETTA-C8000V# *$} 11
+    set actual_commands $bgp_commands
+    set expected_commands [list configure\ terminal]
+    foreach command $expected { lappend expected_commands [string trim $command] }
+    lappend expected_commands end
+    if {$actual_commands ne $expected_commands} { bgp_mismatch "sent-command-sequence" }
+    set matched [bgp_query post $expected]
+
+    set output [open "$capture.part" w]
+    puts $output "Synthetic IOS XE BGP candidate:"
+    foreach command $actual_commands { puts $output $command }
+    puts $output "Pre-configuration readback: no BGP process exists"
+    puts $output "Allowlisted global BGP lines matched in final running-config:"
+    foreach row $matched { puts $output "[lindex $row 0]\t[lindex $row 1]" }
+    close $output
+    file rename -force -- "$capture.part" $capture
+    bgp_status complete
+    puts stderr "C8000V stage: isolated BGP global configuration matched running-config"
+}

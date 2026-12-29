@@ -14,6 +14,21 @@ ROOT = Path(__file__).parents[2]
 BASE = ROOT / "fixtures/captures/iosxe/c8000v-nat64"
 TRIAL = json.loads((BASE / "trial-1.json").read_text())
 
+# The shared launcher gained a BGP mode after the NAT64 trials.
+# Pin the versions that actually ran, archived at Open-NV/rosetta adcaa3cdf908.
+LAUNCHER_DIGESTS = {
+    "lab/c8000v/Dockerfile": "0d7e3951c741f1660eb01b22c62ccb589a0f00be583258d4fe2cbb4424c9a9f0",
+    "lab/c8000v/run.sh": "4d122a76bc8a674eae7c43d55e49f5ea2cb1aa04d249928ee19d42afbb63ab20",
+    "lab/c8000v/run-container.sh": "9ba249f0774a78e56e1852e7b6a013a7f98ced1238498a5c678a8c68395ad1f7",
+    "lab/c8000v/run-c8000v.exp": "e99f358dc43e464e0cbf84038edce22177eb1d8229edc1a77a291c7b19b3460a",
+}
+
+
+def input_digest(path):
+    if path in LAUNCHER_DIGESTS:
+        return LAUNCHER_DIGESTS[path]
+    return sha256((ROOT / path).read_bytes()).hexdigest()
+
 
 def test_guest_build_and_allowlisted_projection():
     assert datetime.fromisoformat(TRIAL["started_utc"]) < datetime.fromisoformat(
@@ -48,7 +63,7 @@ def test_guest_build_and_allowlisted_projection():
         "lab/c8000v/run-c8000v-nat64.exp": "b58b237056d1bbde6113041778da12331f347935778bb87e86713c9dde1578e6",
     }
     for name, digest in TRIAL["input_sha256"].items():
-        assert historic.get(name, sha256((ROOT / name).read_bytes()).hexdigest()) == digest
+        assert historic.get(name, input_digest(name)) == digest
     raw = (BASE / "readback.txt").read_bytes()
     assert sha256(raw).hexdigest() == TRIAL["readback_sha256"]
     result = replay_nat64.verify(raw)
@@ -105,7 +120,7 @@ def test_numbered_probe_stopped_on_acl_exit_without_readback():
             # Console dialogue at e3f80760fa3723ca72f6d376b08083fc96a2c172.
             assert dig == "ce23d7d34d2b96101b5c4dc981e5f5c3adb144897750590a73aed4cfc96be448"
         else:
-            assert sha256((ROOT / f).read_bytes()).hexdigest() == dig
+            assert input_digest(f) == dig
 
 
 def test_third_trial_stopped_before_acl_or_translation_declarations():
@@ -147,4 +162,4 @@ def test_third_trial_stopped_before_acl_or_translation_declarations():
         p for p, digest in trial["input_sha256"].items() if digest != previous["input_sha256"][p]
     } == {"lab/c8000v/run-c8000v-nat64.exp"}
     for path, digest in trial["input_sha256"].items():
-        assert sha256((ROOT / path).read_bytes()).hexdigest() == digest
+        assert input_digest(path) == digest

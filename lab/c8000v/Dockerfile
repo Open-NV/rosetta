@@ -14,6 +14,7 @@ COPY rip.cfg run-c8000v-rip.exp mpls.cfg run-c8000v-mpls.exp /lab/
 COPY run-c8000v.exp /lab/run-c8000v.exp
 COPY ipsec.cfg run-c8000v-ipsec.exp /lab/
 COPY ospfv3.cfg run-c8000v-ospfv3.exp replay_ospfv3.py /lab/
+COPY bgp.cfg run-c8000v-bgp.exp replay_bgp.py /lab/
 COPY nat64.cfg nat64-numbered.cfg nat64-pool-variant.cfg run-c8000v-nat64.exp /lab/
 COPY aaa.cfg aaa-new-model.cfg run-c8000v-aaa.exp replay_aaa.py /lab/
 COPY run-c8000v-full-readback.exp /lab/run-c8000v-full-readback.exp
@@ -21,6 +22,6 @@ COPY fabric.cfg fabric-nve-probe.cfg run-c8000v-fabric.exp /lab/
 COPY te.psv run-c8000v-te.exp /lab/
 COPY run-c8000v-servers.exp /lab/run-c8000v-servers.exp
 COPY servers/ /lab/servers/
-RUN chmod 0555 /lab/run-container.sh /lab/run-c8000v.exp /lab/run-c8000v-full-readback.exp /lab/run-c8000v-fabric.exp /lab/run-c8000v-servers.exp /lab/run-c8000v-ospfv3.exp /lab/replay_ospfv3.py /lab/run-c8000v-aaa.exp /lab/replay_aaa.py
+RUN chmod 0555 /lab/run-container.sh /lab/run-c8000v.exp /lab/run-c8000v-full-readback.exp /lab/run-c8000v-fabric.exp /lab/run-c8000v-servers.exp /lab/run-c8000v-ospfv3.exp /lab/replay_ospfv3.py /lab/run-c8000v-bgp.exp /lab/replay_bgp.py /lab/run-c8000v-aaa.exp /lab/replay_aaa.py
 
 ENTRYPOINT ["/lab/run-container.sh"]
