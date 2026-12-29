@@ -168,3 +168,51 @@ def test_generic_peer_controls_path_keeps_explicit_false_and_restart_units(warni
     result = extract_controls(session_family(reparsed))
     assert result["warning-only"] is warning_only
     assert result.get("restart-seconds") == restart
+
+
+# Counts and optional fields are defined independently of the generated readbacks.
+# None means the CONFIG_DB key must be absent.
+LIMIT_ROWS = {
+    "minimum": (1, None, None, None),
+    "uint32-maximum": (4294967295, None, None, None),
+    "threshold-1-warning-only": (1000, 1, True, None),
+    "threshold-100-enforced": (1000, 100, False, None),
+    "restart-1-second": (1000, None, False, 1),
+    "restart-65535-seconds": (1000, None, False, 65535),
+    "threshold-restart-enforced": (2500, 80, False, 30),
+    "threshold-warning-only": (1200, 80, True, None),
+    "explicit-false-no-restart": (900, None, False, None),
+}
+LIMIT_SPEC = json.loads((BASE / "lab/sonic/campaign-prefix-limits-9.json").read_text())
+LIMIT_INPUTS = {
+    item["id"]: json.loads(item["native"])
+    for item in json.loads((BASE / "fixtures/research/sonic.json").read_text())
+    if item["id"] in LIMIT_SPEC["source_fixture_ids"]
+}
+
+
+@pytest.mark.parametrize("slug,values", LIMIT_ROWS.items())
+def test_limit_boundary_values_and_omission(slug, values):
+    assert (
+        list(LIMIT_INPUTS)
+        == LIMIT_SPEC["source_fixture_ids"]
+        == [f"sonic-bgp-prefix-limit-{suffix}" for suffix in LIMIT_ROWS]
+    )
+    key = "sonic-bgp-prefix-limit-" + slug
+    db = LIMIT_INPUTS[key]
+    model = parse("sonic", json.dumps(db))
+    expected = {"profile": "sonic"}
+    fields = {"admin_status": "up"}
+    for short, native, value in zip(
+        ("maximum-prefix", "threshold-percent", "warning-only", "restart-seconds"),
+        ("limit", "warning_threshold", "warning_only", "restart_interval"),
+        values,
+        strict=True,
+    ):
+        if value is not None:
+            expected[short] = value
+            fields["max_prefix_" + native] = str(value).lower()
+    assert len(db["BGP_NEIGHBOR_AF"]) == 1
+    assert native_row(db) == fields
+    assert extract_controls(session_family(model)) == expected
+    assert json.loads(translate("sonic", model)) == db
