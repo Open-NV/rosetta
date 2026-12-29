@@ -326,7 +326,7 @@ iosxe,BGP,Address families,V,typed fragment,,,,readback / deployment qualificati
 iosxe,BGP,Session protection,V,typed fragment,,local-readback,867,deployment qualification,Run isolated image checks on the target release,,,,,,,,
 iosxe,BGP,Timers and restart,V,typed fragment,,local-readback,880,deployment qualification,Run isolated image checks on the target release,,,,,,,,
 iosxe,BGP,Policy attachment,V,typed fragment,,local-readback,867,deployment qualification,Run isolated image checks on the target release,,,,,,,,
-iosxe,BGP,Prefix limits,V,typed fragment,,local-incomplete local-readback local-mismatch,1005 1006 1026 1035 1036 1037,review negative evidence / deployment qualification,Run isolated image checks on the target release,,,,,,,,
+iosxe,BGP,Prefix limits,V,typed fragment,,local-incomplete local-readback local-mismatch,1005 1006 1026 1035 1036 1037 1038,review negative evidence / deployment qualification,Run isolated image checks on the target release,,,,,,,,
 iosxe,BGP,Origination,V,typed fragment,,local-readback,867,deployment qualification,Run isolated image checks on the target release,,,,,,,,
 iosxe,BGP,Path selection,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release,,,,,,,,
 iosxe,BGP,Route reflection,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release,,,,,,,,

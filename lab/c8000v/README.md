@@ -576,3 +576,10 @@ must retain its spelling. Duplicate or unavailable results in either scan,
 a changed command outcome or missing final lines prevent paired projection.
 The checker retains the distinction between the two scans even when only
 one can be projected.
+
+In [five-peer trial 3](../../fixtures/captures/iosxe/c8000v-limitdefaults/trial-3.json),
+the first post-configuration query failed the framing checks. The runner
+skipped the delayed query. Both saved files represent one unavailable
+observation. The new prompt check was exercised in the console simulations
+only. Recheck on a stable console before drawing a conclusion about
+repeatability or effective defaults.

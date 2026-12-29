@@ -101,3 +101,16 @@ retain both scans. Rosetta reports the three omitted thresholds as differences.
 An omitted value survives translation without inserting `75`. These running
 configuration observations do not establish effective defaults, warning
 behavior, enforcement, recovery or persistence after a restart.
+
+In the [final five-peer trial](../fixtures/captures/iosxe/c8000v-limitdefaults/trial-3.json),
+the first response failed the framing checks. No second query ran. The
+observations above come from one valid scan. Their repeatability remains open.
+
+## Replaying the guest sequence
+
+The [run ledger](../lab/bgp-guest-runs.json) links each run to the SHA-256
+of its saved record and its UTC start and cleanup timestamps. It includes
+interrupted runs. The [ledger test](../tests/opennv/test_bgp_guest_windows.py)
+checks for missing records, content changes and overlapping guest windows.
+The timestamps describe the recorded local runs. The shared Docker
+container name remains the launch guard.

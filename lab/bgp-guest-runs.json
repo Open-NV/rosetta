@@ -1,0 +1,132 @@
+{
+  "scope": "Prefix limits and EOS community selection",
+  "source": "Local UTC launch and cleanup timestamps with one-second precision. Includes interrupted trials.",
+  "runs": [
+    {
+      "platform": "iosxe",
+      "record": "fixtures/captures/iosxe/c8000v-limits/trial-1.json",
+      "record_sha256": "dd1f03843cd29beda2d9205db31f681005c33a502d864d985596f7a8a125787a",
+      "started_utc": "2026-12-29T12:57:29Z",
+      "finished_utc": "2026-12-29T13:20:40Z"
+    },
+    {
+      "platform": "eos",
+      "record": "fixtures/captures/eos/prefix-limits/hard-1/trial.json",
+      "record_sha256": "cf808e37757747564c0f329b4025f2481d322c238b6900776dad31f48a76df7c",
+      "started_utc": "2026-12-29T13:20:45Z",
+      "finished_utc": "2026-12-29T13:22:09Z"
+    },
+    {
+      "platform": "eos",
+      "record": "fixtures/captures/eos/prefix-limits/count-1/trial.json",
+      "record_sha256": "e444d15edf51e94161c2a788473d8657165e95d239d5b46df808122644e27a5b",
+      "started_utc": "2026-12-29T13:22:14Z",
+      "finished_utc": "2026-12-29T13:23:26Z"
+    },
+    {
+      "platform": "eos",
+      "record": "fixtures/captures/eos/prefix-limits/percent-1/trial.json",
+      "record_sha256": "e513f7ed653cc09193b16279e7af0c46c5e3f9065b0c7f83224df95b1e8cb696",
+      "started_utc": "2026-12-29T13:23:30Z",
+      "finished_utc": "2026-12-29T13:24:36Z"
+    },
+    {
+      "platform": "eos",
+      "record": "fixtures/captures/eos/prefix-limits/percent-2/trial.json",
+      "record_sha256": "18a68d20bbd46c16bc54ab68419dbae504bf808ccd19d940574d994c4572d1f2",
+      "started_utc": "2026-12-29T13:24:46Z",
+      "finished_utc": "2026-12-29T13:26:01Z"
+    },
+    {
+      "platform": "eos",
+      "record": "fixtures/captures/eos/prefix-limits/warning-1/trial.json",
+      "record_sha256": "ba8b70de15bc9951a24e67bd89cd610bd6c680b59a427cb28a289706d676343c",
+      "started_utc": "2026-12-29T13:26:04Z",
+      "finished_utc": "2026-12-29T13:27:36Z"
+    },
+    {
+      "platform": "eos",
+      "record": "fixtures/captures/eos/prefix-limits/unlimited-1/trial.json",
+      "record_sha256": "a88b9c36e6cecca9d422e02b26a7fd732a76856797da46e84a568c709c6295bc",
+      "started_utc": "2026-12-29T13:27:39Z",
+      "finished_utc": "2026-12-29T13:29:08Z"
+    },
+    {
+      "platform": "eos",
+      "record": "fixtures/captures/eos/prefix-boundaries/provenance.json",
+      "record_sha256": "969d4af1bf49882f02d69abd8b554bdf942e8eb79a6b34102b3c5f19b2134712",
+      "started_utc": "2026-12-29T13:29:12Z",
+      "finished_utc": "2026-12-29T13:30:24Z"
+    },
+    {
+      "platform": "sonic",
+      "record": "fixtures/captures/sonic/campaigns/sonic-prefix-limits-9/manifest.json",
+      "record_sha256": "d1e7ebc2f7b73afc38c55a2c550238c4492db5dd283e6076960e11a5de6a88a5",
+      "started_utc": "2026-12-29T13:30:28Z",
+      "finished_utc": "2026-12-29T13:31:36Z"
+    },
+    {
+      "platform": "vyos",
+      "record": "fixtures/captures/vyos/aflimits/provenance.json",
+      "record_sha256": "3a02354f5e512e299761aa3b7c24110292b6343eb2cfa2507dd17d89bca1a920",
+      "started_utc": "2026-12-29T13:31:39Z",
+      "finished_utc": "2026-12-29T13:35:55Z"
+    },
+    {
+      "platform": "eos",
+      "record": "fixtures/captures/eos/prefix-limits/combined-1/trial.json",
+      "record_sha256": "f207c63842d918a9dff33bf25d9a600799b2227fcdfb99fde29324a43114a121",
+      "started_utc": "2026-12-29T13:35:59Z",
+      "finished_utc": "2026-12-29T13:37:23Z"
+    },
+    {
+      "platform": "eos",
+      "record": "fixtures/captures/eos/prefix-boundaries/provenance-2.json",
+      "record_sha256": "53330303f2d13af149dd7b7a3e0b5f77a10cd97a8d6b6f6ade084456f5ceec4d",
+      "started_utc": "2026-12-29T13:37:37Z",
+      "finished_utc": "2026-12-29T13:38:44Z"
+    },
+    {
+      "platform": "iosxe",
+      "record": "fixtures/captures/iosxe/c8000v-limitdefaults/trial-1.json",
+      "record_sha256": "0023fe751477e1c2b1a5678e5819d03c959ac3939e14ec3bc8ac54367badf7f9",
+      "started_utc": "2026-12-29T13:38:56Z",
+      "finished_utc": "2026-12-29T14:03:05Z"
+    },
+    {
+      "platform": "eos",
+      "record": "fixtures/captures/eos/community-selection/provenance.json",
+      "record_sha256": "ee50522fbfbc77f1efd6c231ee46a58eb0aa75f65519491bdfdbe9166d3a6492",
+      "started_utc": "2026-12-29T14:03:10Z",
+      "finished_utc": "2026-12-29T14:04:28Z"
+    },
+    {
+      "platform": "eos",
+      "record": "fixtures/captures/eos/policy-standard/trial-1.json",
+      "record_sha256": "90b578357778e7a91384fc8d5c270c932db8c9591061617b506ff68c1dd73898",
+      "started_utc": "2026-12-29T14:04:32Z",
+      "finished_utc": "2026-12-29T14:05:44Z"
+    },
+    {
+      "platform": "eos",
+      "record": "fixtures/captures/eos/policy-extended/trial-1.json",
+      "record_sha256": "cb8655117af92667ef652db313fa4b0082e0c6db1247a44637b110246b075199",
+      "started_utc": "2026-12-29T14:05:47Z",
+      "finished_utc": "2026-12-29T14:06:58Z"
+    },
+    {
+      "platform": "iosxe",
+      "record": "fixtures/captures/iosxe/c8000v-limitdefaults/trial-2.json",
+      "record_sha256": "463c16fcdb5a33a424944e938863ef79357bddbe48acff22af11d2391148ee69",
+      "started_utc": "2026-12-29T14:07:09Z",
+      "finished_utc": "2026-12-29T14:28:11Z"
+    },
+    {
+      "platform": "iosxe",
+      "record": "fixtures/captures/iosxe/c8000v-limitdefaults/trial-3.json",
+      "record_sha256": "fb10e5b16361bb8fce0ef5071e421567a8367a48c617d58b6b7dbd12606dc8f2",
+      "started_utc": "2026-12-29T14:29:35Z",
+      "finished_utc": "2026-12-29T14:59:51Z"
+    }
+  ]
+}

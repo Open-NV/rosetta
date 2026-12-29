@@ -126,7 +126,7 @@ DEFAULT_SPELLINGS = [
 CONTROLS = CAPTURE.with_name("c8000v-limitdefaults")
 
 
-def _scans(index, revision, old_runner=None):
+def _scans(index, revision, old_runner=None, *, delay=30):
     first = json.loads((CAPTURE / "trial-1.json").read_text())
     before = json.loads((CONTROLS / f"trial-{index - 1}.json").read_text())
     trial = json.loads((CONTROLS / f"trial-{index}.json").read_text())
@@ -138,7 +138,7 @@ def _scans(index, revision, old_runner=None):
         < datetime.fromisoformat(trial["started_utc"])
         < datetime.fromisoformat(trial["finished_utc"])
     )
-    assert trial["delay_seconds"] == 30 and trial["status"] == "complete"
+    assert trial["delay_seconds"] == delay and trial["status"] == "complete"
     assert trial["runner_revision"] == revision
     assert trial["candidate"] == "lab/c8000v/bgp-limitdefaults.cfg"
     assert trial["candidate_lines"] == 12
@@ -223,3 +223,22 @@ def test_the_first_complete_threshold_scan_survives_an_unframed_second_query():
     with pytest.raises(ConfigError):
         project(final, initial=early)
     _compare_default_form(record, project(early), "initial-projection-2.cfg", "initial_")
+
+
+def test_rejected_first_scan_prevents_a_second_query_and_cannot_be_counted_twice():
+    import pytest
+
+    from lab.c8000v.limit_projection import project
+    from opennv_rosetta import ConfigError
+
+    record, early, final = _scans(3, "e7f6ddc6d62b6b68bfe004edc467c2d1cb565d72", delay=0)
+    assert record["initial_results"] == record["readback_results"] == ["unavailable"] * 12
+    assert not record["readback_verified"]
+    assert record["delayed_scan_attempted"] is False
+    assert record["reason"] == "initial-framing-rejected"
+    assert early == final
+    assert not any("projection" in name for name in record)
+    with pytest.raises(ConfigError):
+        project(final, initial=early)
+    with pytest.raises(ConfigError):
+        project(early)
