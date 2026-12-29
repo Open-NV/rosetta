@@ -4,15 +4,15 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 210 feature families, **169** have primary examples, **153** have strict offline cases and **32** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **170** have primary examples, **154** have strict offline cases and **32** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | T | 8 | Cisco reports a passing CML test for a subset. See the image-specific references below. |
 | V | 79 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 65 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| P | 66 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 18 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
-| ? | 9 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 8 | Unresolved applicability or lab path. Do not assume support. |
 | - | 31 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -224,7 +224,7 @@ Example links open the first case in each group. Vector includes independent exp
 | VXLAN | P | — | [Path](../schema/search.md#match-iosxe-vxlan) | [Strict 2](../../fixtures/research/iosxe.json#L878) | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
 | EVPN | P | [local-incomplete 566](#source-566) · [local-incomplete 592](#source-592) | [Path](../schema/search.md#match-iosxe-evpn) | [Vector 5](../../fixtures/typed/iosxe.json#L3362) · [Strict 2](../../fixtures/research/iosxe.json#L885) | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
 | EVPN multihoming | P | — | [Path](../schema/search.md#match-iosxe-evpn-multihoming) | [Strict 3](../../fixtures/research/iosxe.json#L1151) | ESI, DF election, aliasing, mass withdrawal and split horizon |
-| DC interconnect | ? | — | — | — | Multisite, border gateway, split horizon, VNI translation and storm control |
+| DC interconnect | P | [documented 1125](#source-1125) | — | [Strict 8](../../fixtures/research/iosxe.json#L3230) | Multisite, border gateway, split horizon, VNI translation and storm control |
 | LISP and fabric access | P | — | [Path](../schema/search.md#match-iosxe-lisp-and-fabric-access) | [Vector 2](../../fixtures/typed/iosxe.json#L4668) · [Strict 8](../../fixtures/research/iosxe.json#L1179) | EID, RLOC, map resolver/server, instance IDs and policy groups |
 | OTV | P | [documented 831](#source-831) · [caveat 832](#source-832) · [documented 836](#source-836) · [caveat 934](#source-934) | [Path](../schema/search.md#match-iosxe-otv) | [Strict 14](../../fixtures/research/iosxe.json#L1165) · [Inspect 1](../../fixtures/research/iosxe.json#L892) | Join interface, internal VLAN, adjacency server and AED election |
 | GENEVE and GRETAP | ? | — | — | — | Encapsulation, bridge membership, UDP, learning, MTU and mappings |
@@ -820,3 +820,9 @@ All seven fixed probes received expected prompts. The bounded preamble check rej
 **local-incomplete** · [Catalyst 8000V 17.18.5 dual-stack uRPF trial 4](../../fixtures/captures/iosxe/c8000v-urpf-trial-4/provenance.json)
 
 The first scoped ACL query stopped on unexpected content before its first confirmed ACL row. No comparison of the two selectors was possible. No inference about actual ACL storage or traffic effects.
+
+### Source 1125
+
+**documented** · [ASR1000 autonomous IOS XE 17.x](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m-evpn-vxlan-l3.html)
+
+Layer 3 VXLAN EVPN interconnect with separate stitching and ordinary route targets. Test the exact platform, overlay and VPN peers. No virtual forwarding claim.

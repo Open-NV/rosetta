@@ -3486,3 +3486,18 @@ eos-group-readback-aggregate|Bridging and FDB
 eos-group-readback-combined|Bridging and FDB
 eos-group-readback-separated|Bridging and FDB
 eos-group-readback-mixed|Bridging and FDB
+iosxe-asr1000-dci-both|DC interconnect
+iosxe-asr1000-dci-import|DC interconnect
+iosxe-asr1000-dci-export|DC interconnect
+iosxe-asr1000-dci-paired|DC interconnect
+iosxe-asr1000-dci-paired-reversed|DC interconnect
+iosxe-asr1000-dci-identical-value|DC interconnect
+iosxe-asr1000-dci-asymmetric|DC interconnect
+iosxe-asr1000-dci-multiple-imports|DC interconnect
+iosxr-linux-protection-tcp|Application hosting
+iosxr-linux-protection-udp|Application hosting
+iosxr-linux-protection-tcp-udp|Application hosting
+iosxr-linux-protection-first-port|Application hosting
+iosxr-linux-protection-last-port|Application hosting
+iosxr-linux-protection-multiple-interfaces|Application hosting
+iosxr-linux-protection-multiple-ports|Application hosting

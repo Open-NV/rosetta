@@ -40,6 +40,7 @@ from . import (
     flowspec,
     interface_logging,
     ios_cgn,
+    ios_instant_access,
     ios_nat64,
     ios_te,
     iosxe_srv6,
@@ -116,6 +117,7 @@ from . import (
     xr_iccp,
     xr_ike,
     xr_ipoe,
+    xr_linux_protection,
     xr_mab,
     xr_mirror,
     xr_mstp,
@@ -144,6 +146,7 @@ FEATURES = {
     "xr-nat64": xr_nat64,
     "xr-config-groups": xr_config_groups,
     "xr-bootz": xr_bootz,
+    "xr-linux-protection": xr_linux_protection,
     "cisco-app-hosting": cisco_app_hosting,
     "cisco-boot": cisco_boot,
     "cisco-provisioning": cisco_provisioning,
@@ -233,6 +236,7 @@ FEATURES = {
     "vyos-ipoe": vyos_ipoe,
     "vyos-ipsec": vyos_ipsec,
     "nxos-fex": nxos_fex,
+    "ios-instant-access": ios_instant_access,
     "nxos-otv": nxos_otv,
     "xe-otv": xe_otv,
     "vyos-eapol": vyos_eapol,
@@ -285,7 +289,7 @@ def validate(device):
             if key == "flowspec":
                 module.validate_device(device[key], device)
                 continue
-            if key == "nxos-fex":
+            if key in {"nxos-fex", "ios-instant-access"}:
                 module.validate_device(device[key], device)
                 continue
             if key == "xr-te":
@@ -358,6 +362,7 @@ EMBEDDED = (
     "eos-synce",
     "eos-l2-forwarding",
     "nxos-fex",
+    "ios-instant-access",
     "eos-segment",
     "interface-logging",
     "ipv6-first-hop-security",

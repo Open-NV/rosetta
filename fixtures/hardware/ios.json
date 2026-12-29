@@ -439,5 +439,140 @@
     "native": "license boot level ipservices switch 9",
     "scope": "Catalyst 3750-X or 3560-X, IOS 15.0(1)SE. Select a compatible stack member when specified.",
     "verification": "Compare current and next boot levels on the selected member. Validate separately on an isolated and entitled lab stack after a planned reload."
+  },
+  {
+    "id": "ios-catalyst-fourx-standalone",
+    "feature": "Breakout and lanes",
+    "source": "https://www.cisco.com/c/dam/en/us/td/docs/solutions/CVD/Apr2014/CVD-CampusWiredLANDesignGuide-APR14.pdf#page=90",
+    "assumption": "FourX adapter on a CFP bay. Confirm the actual switch number, slot, group, VSS state, port migration and interruption window.",
+    "native": "hw-module slot 1 operation-mode port-group 2 TenGigabitEthernet",
+    "scope": "Classic IOS Catalyst 6500 or 6800 with FourX, WS-X6904-40G",
+    "verification": "Compare operation mode to the saved port group, then exercise four independent 10G Ethernet paths on the specified adapter. Confirm neighbor identity and restore the prior map."
+  },
+  {
+    "id": "ios-catalyst-fourx-two-groups",
+    "feature": "Breakout and lanes",
+    "source": "https://www.cisco.com/c/dam/en/us/td/docs/solutions/CVD/Apr2014/CVD-CampusWiredLANDesignGuide-APR14.pdf#page=90",
+    "assumption": "FourX adapter on a CFP bay. Confirm the actual switch number, slot, group, VSS state, port migration and interruption window.",
+    "native": "hw-module slot 1 operation-mode port-group 1 TenGigabitEthernet\nhw-module slot 1 operation-mode port-group 2 TenGigabitEthernet",
+    "scope": "Classic IOS Catalyst 6500 or 6800 with FourX, WS-X6904-40G",
+    "verification": "Compare operation mode to the saved port group, then exercise four independent 10G Ethernet paths on the specified adapter. Confirm neighbor identity and restore the prior map."
+  },
+  {
+    "id": "ios-catalyst-fourx-vss-first",
+    "feature": "Breakout and lanes",
+    "source": "https://www.cisco.com/c/dam/en/us/td/docs/solutions/CVD/Apr2014/CVD-CampusWiredLANDesignGuide-APR14.pdf#page=90",
+    "assumption": "FourX adapter on a CFP bay. Confirm the actual switch number, slot, group, VSS state, port migration and interruption window.",
+    "native": "hw-module switch 1 slot 1 operation-mode port-group 2 TenGigabitEthernet",
+    "scope": "Classic IOS Catalyst 6500 or 6800 with FourX, WS-X6904-40G",
+    "verification": "Compare operation mode to the saved port group, then exercise four independent 10G Ethernet paths on the specified adapter. Confirm neighbor identity and restore the prior map."
+  },
+  {
+    "id": "ios-catalyst-fourx-vss-second",
+    "feature": "Breakout and lanes",
+    "source": "https://www.cisco.com/c/dam/en/us/td/docs/solutions/CVD/Apr2014/CVD-CampusWiredLANDesignGuide-APR14.pdf#page=90",
+    "assumption": "FourX adapter on a CFP bay. Confirm the actual switch number, slot, group, VSS state, port migration and interruption window.",
+    "native": "hw-module switch 2 slot 1 operation-mode port-group 1 tenGigabitEthernet",
+    "scope": "Classic IOS Catalyst 6500 or 6800 with FourX, WS-X6904-40G",
+    "verification": "Compare operation mode to the saved port group, then exercise four independent 10G Ethernet paths on the specified adapter. Confirm neighbor identity and restore the prior map."
+  },
+  {
+    "id": "ios-catalyst-reverse-eight",
+    "feature": "Breakout and lanes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup6T/15_4_sy_swcg_6T/configuring_interfaces.pdf#page=15",
+    "assumption": "CVR-4SFP10G-QSFP combines four SFP+ connections into one QSFP+ port. Check the line-card port mapping, power constraint and all affected links before migration.",
+    "native": "hw-module slot 1 operation-mode port-group 1 fortyGigabitEthernet",
+    "scope": "Catalyst Supervisor 6T, IOS 15.4SY with reverse adapter, C6800-8P10G",
+    "verification": "Check show hw-module slot 1 operation-mode, identify the mapped 40G port and verify neighbor identity and traffic. Confirm unaffected ports and rehearse rollback."
+  },
+  {
+    "id": "ios-catalyst-reverse-sixteen",
+    "feature": "Breakout and lanes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup6T/15_4_sy_swcg_6T/configuring_interfaces.pdf#page=15",
+    "assumption": "CVR-4SFP10G-QSFP combines four SFP+ connections into one QSFP+ port. Check the line-card port mapping, power constraint and all affected links before migration.",
+    "native": "hw-module slot 1 operation-mode port-group 2 fortyGigabitEthernet",
+    "scope": "Catalyst Supervisor 6T, IOS 15.4SY with reverse adapter, C6800-16P10G",
+    "verification": "Check show hw-module slot 1 operation-mode, identify the mapped 40G port and verify neighbor identity and traffic. Confirm unaffected ports and rehearse rollback."
+  },
+  {
+    "id": "ios-catalyst-reverse-thirty-two",
+    "feature": "Breakout and lanes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup6T/15_4_sy_swcg_6T/configuring_interfaces.pdf#page=15",
+    "assumption": "CVR-4SFP10G-QSFP combines four SFP+ connections into one QSFP+ port. Check the line-card port mapping, power constraint and all affected links before migration.",
+    "native": "hw-module slot 1 operation-mode port-group 3 fortyGigabitEthernet\nhw-module slot 1 operation-mode port-group 4 fortyGigabitEthernet",
+    "scope": "Catalyst Supervisor 6T, IOS 15.4SY with reverse adapter, C6800-32P10G",
+    "verification": "Check show hw-module slot 1 operation-mode, identify the mapped 40G port and verify neighbor identity and traffic. Confirm unaffected ports and rehearse rollback."
+  },
+  {
+    "id": "ios-instant-access-parent-only",
+    "feature": "Fabric extenders",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html",
+    "assumption": "Classic IOS VSS parent with eligible supervisor, supported 10G line card, matching Instant Access client and static links. Boundary values exercise syntax only. A parent without links is an incomplete fragment.",
+    "native": "interface Port-channel118\n switchport\n switchport mode fex-fabric\n fex associate 118\n",
+    "scope": "Catalyst 6500 Supervisor 2T, classic IOS 15.4SY. Verify card, VSS identity, client model, link count and software compatibility.",
+    "verification": "Confirm the association in show fex detail, inventory each fabric member and verify the host ports. Test a single link failure, VLAN isolation, recovery and restoration of the original parent configuration."
+  },
+  {
+    "id": "ios-instant-access-low-id",
+    "feature": "Fabric extenders",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html",
+    "assumption": "Classic IOS VSS parent with eligible supervisor, supported 10G line card, matching Instant Access client and static links. Boundary values exercise syntax only. A parent without links is an incomplete fragment.",
+    "native": "interface Port-channel1\n switchport\n switchport mode fex-fabric\n fex associate 101\n",
+    "scope": "Catalyst 6500 Supervisor 2T, classic IOS 15.4SY. Verify card, VSS identity, client model, link count and software compatibility.",
+    "verification": "Confirm the association in show fex detail, inventory each fabric member and verify the host ports. Test a single link failure, VLAN isolation, recovery and restoration of the original parent configuration."
+  },
+  {
+    "id": "ios-instant-access-high-id",
+    "feature": "Fabric extenders",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html",
+    "assumption": "Classic IOS VSS parent with eligible supervisor, supported 10G line card, matching Instant Access client and static links. Boundary values exercise syntax only. A parent without links is an incomplete fragment.",
+    "native": "interface Port-channel512\n switchport\n switchport mode fex-fabric\n fex associate 199\n",
+    "scope": "Catalyst 6500 Supervisor 2T, classic IOS 15.4SY. Verify card, VSS identity, client model, link count and software compatibility.",
+    "verification": "Confirm the association in show fex detail, inventory each fabric member and verify the host ports. Test a single link failure, VLAN isolation, recovery and restoration of the original parent configuration."
+  },
+  {
+    "id": "ios-instant-access-first-chassis",
+    "feature": "Fabric extenders",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html",
+    "assumption": "Classic IOS VSS parent with eligible supervisor, supported 10G line card, matching Instant Access client and static links. Boundary values exercise syntax only. A parent without links is an incomplete fragment.",
+    "native": "interface Port-channel118\n switchport\n switchport mode fex-fabric\n fex associate 118\ninterface TenGigabitEthernet1/2/5\n switchport\n switchport mode fex-fabric\n channel-group 118 mode on\n",
+    "scope": "Catalyst 6500 Supervisor 2T, classic IOS 15.4SY. Verify card, VSS identity, client model, link count and software compatibility.",
+    "verification": "Confirm the association in show fex detail, inventory each fabric member and verify the host ports. Test a single link failure, VLAN isolation, recovery and restoration of the original parent configuration."
+  },
+  {
+    "id": "ios-instant-access-second-chassis",
+    "feature": "Fabric extenders",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html",
+    "assumption": "Classic IOS VSS parent with eligible supervisor, supported 10G line card, matching Instant Access client and static links. Boundary values exercise syntax only. A parent without links is an incomplete fragment.",
+    "native": "interface Port-channel120\n switchport\n switchport mode fex-fabric\n fex associate 112\ninterface TenGigabitEthernet2/2/5\n switchport\n switchport mode fex-fabric\n channel-group 120 mode on\n",
+    "scope": "Catalyst 6500 Supervisor 2T, classic IOS 15.4SY. Verify card, VSS identity, client model, link count and software compatibility.",
+    "verification": "Confirm the association in show fex detail, inventory each fabric member and verify the host ports. Test a single link failure, VLAN isolation, recovery and restoration of the original parent configuration."
+  },
+  {
+    "id": "ios-instant-access-dual-chassis",
+    "feature": "Fabric extenders",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html",
+    "assumption": "Classic IOS VSS parent with eligible supervisor, supported 10G line card, matching Instant Access client and static links. Boundary values exercise syntax only. A parent without links is an incomplete fragment.",
+    "native": "interface Port-channel118\n switchport\n switchport mode fex-fabric\n fex associate 118\ninterface TenGigabitEthernet1/2/5\n switchport\n switchport mode fex-fabric\n channel-group 118 mode on\ninterface TenGigabitEthernet2/2/5\n switchport\n switchport mode fex-fabric\n channel-group 118 mode on\n",
+    "scope": "Catalyst 6500 Supervisor 2T, classic IOS 15.4SY. Verify card, VSS identity, client model, link count and software compatibility.",
+    "verification": "Confirm the association in show fex detail, inventory each fabric member and verify the host ports. Test a single link failure, VLAN isolation, recovery and restoration of the original parent configuration."
+  },
+  {
+    "id": "ios-instant-access-two-clients",
+    "feature": "Fabric extenders",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html",
+    "assumption": "Classic IOS VSS parent with eligible supervisor, supported 10G line card, matching Instant Access client and static links. Boundary values exercise syntax only. A parent without links is an incomplete fragment.",
+    "native": "interface Port-channel118\n switchport\n switchport mode fex-fabric\n fex associate 111\ninterface TenGigabitEthernet1/2/5\n switchport\n switchport mode fex-fabric\n channel-group 118 mode on\ninterface TenGigabitEthernet2/2/5\n switchport\n switchport mode fex-fabric\n channel-group 118 mode on\ninterface Port-channel119\n switchport\n switchport mode fex-fabric\n fex associate 112\ninterface TenGigabitEthernet1/2/6\n switchport\n switchport mode fex-fabric\n channel-group 119 mode on\ninterface TenGigabitEthernet2/2/6\n switchport\n switchport mode fex-fabric\n channel-group 119 mode on\n",
+    "scope": "Catalyst 6500 Supervisor 2T, classic IOS 15.4SY. Verify card, VSS identity, client model, link count and software compatibility.",
+    "verification": "Confirm the association in show fex detail, inventory each fabric member and verify the host ports. Test a single link failure, VLAN isolation, recovery and restoration of the original parent configuration."
+  },
+  {
+    "id": "ios-instant-access-distinct-association",
+    "feature": "Fabric extenders",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html",
+    "assumption": "Classic IOS VSS parent with eligible supervisor, supported 10G line card, matching Instant Access client and static links. Boundary values exercise syntax only. A parent without links is an incomplete fragment.",
+    "native": "interface Port-channel205\n switchport\n switchport mode fex-fabric\n fex associate 111\ninterface TenGigabitEthernet1/2/6\n switchport\n switchport mode fex-fabric\n channel-group 205 mode on\ninterface TenGigabitEthernet2/2/6\n switchport\n switchport mode fex-fabric\n channel-group 205 mode on\n",
+    "scope": "Catalyst 6500 Supervisor 2T, classic IOS 15.4SY. Verify card, VSS identity, client model, link count and software compatibility.",
+    "verification": "Confirm the association in show fex detail, inventory each fabric member and verify the host ports. Test a single link failure, VLAN isolation, recovery and restoration of the original parent configuration."
   }
 ]

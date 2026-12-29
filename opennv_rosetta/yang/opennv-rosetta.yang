@@ -140,13 +140,20 @@ module opennv-rosetta {
     container vpn-targets {
       presence "Literal route targets in the source configuration scope.";
       leaf profile { type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; enum iosxr; enum eos; } mandatory true; }
+      leaf iosxe-evpn-dci-stitching {
+        type boolean;
+        must ". = 'true' and ../profile = 'iosxe' and ../stitching-target-set and not(../target-set[family != 'ipv4'])" {
+          error-message "The DCI stitching marker is limited to autonomous IOS XE EVPN VRFs.";
+        }
+        description "Tags the documented IOS XE EVPN DCI stitching route-target form.";
+      }
       must "target-set or stitching-target-set";
       list stitching-target-set {
         key "family direction";
-        must "../profile = 'iosxr'";
-        description "Explicit IOS XR EVPN stitching targets in VRF address-family scope.";
+        must "(../profile = 'iosxr' and direction != 'both') or (../profile = 'iosxe' and ../iosxe-evpn-dci-stitching = 'true' and family = 'ipv4')";
+        description "Explicit IOS XR or autonomous IOS XE EVPN stitching targets in VRF address-family scope.";
         leaf family { type enumeration { enum ipv4; enum ipv6; } }
-        leaf direction { type enumeration { enum import; enum export; } }
+        leaf direction { type enumeration { enum import; enum export; enum both; } }
         leaf-list value { type string { length "3..32"; } min-elements 1; ordered-by user; }
       }
       list target-set {
@@ -2219,6 +2226,28 @@ module opennv-rosetta {
       }
     }
 
+    container ios-instant-access {
+      presence "Classic IOS Instant Access client port-channels and members";
+      description "Bounded IOS Instant Access parent port-channel and optional static members.";
+      leaf profile {
+        type enumeration { enum ios; }
+        mandatory true;
+      }
+      list client {
+        key port-channel;
+        min-elements 1;
+        max-elements 42;
+        unique "fex-id";
+        leaf port-channel { type uint16 { range '1..512'; } }
+        leaf fex-id { type uint16 { range '101..199'; } mandatory true; }
+        leaf-list member {
+          type string { pattern 'TenGigabitEthernet[12]/([1-9]|1[0-3])/[1-9][0-9]{0,2}'; }
+          ordered-by user;
+          description "Physical members in static mode on this client port-channel.";
+        }
+      }
+    }
+
     container xe-otv {
       presence "Bounded autonomous Cisco IOS XE Overlay Transport Virtualization configuration";
       must "overlay-interface or site-identifier or site-bridge-domain";
@@ -2592,8 +2621,27 @@ module opennv-rosetta {
     container ethernet-breakout {
       presence "Explicit Ethernet breakout or port group settings";
       leaf profile {
-        type enumeration { enum iosxe; enum eos; enum nxos; enum iosxr; enum iosxe_sdwan; }
+        type enumeration { enum ios; enum iosxe; enum eos; enum nxos; enum iosxr; enum iosxe_sdwan; }
         mandatory true;
+      }
+      list ios-port-group-operation {
+        when "../profile = 'ios'";
+        key "context slot port-group";
+        ordered-by user;
+        min-elements 1;
+        leaf context {
+          type enumeration { enum standalone; enum switch-1; enum switch-2; }
+        }
+        leaf slot { type uint8 { range "1..13"; } }
+        leaf port-group { type uint8 { range "1..4"; } }
+        leaf interface-type {
+          type enumeration { enum TenGigabitEthernet; enum fortyGigabitEthernet; }
+          mandatory true;
+        }
+        must "interface-type != 'TenGigabitEthernet' or port-group <= 2";
+        must "interface-type != 'fortyGigabitEthernet' or (port-group <= 4 and context = 'standalone')";
+        must "not(../ios-port-group-operation[slot = current()/slot and interface-type != current()/interface-type])";
+        must "not(../ios-port-group-operation[context = 'standalone'] and ../ios-port-group-operation[context != 'standalone'])";
       }
       list module-breakout {
         when "../profile = 'iosxe'";
@@ -8339,6 +8387,25 @@ module opennv-rosetta {
         description
           "Enable CTS tag propagation for all ASR 9000 Enhanced Ethernet line cards.";
       }
+    }
+    container xr-linux-protection {
+      presence "IOS XR application hosting Linux networking traffic protection subset";
+      leaf profile { type enumeration { enum iosxr; } mandatory true; }
+      list service {
+        key "protocol local-port";
+        min-elements 1;
+        ordered-by user;
+        leaf protocol { type enumeration { enum tcp; enum udp; } mandatory true; }
+        leaf local-port { type uint16 { range "1..65535"; } mandatory true; }
+        leaf default-action { type enumeration { enum deny; } mandatory true; }
+        leaf-list permit-interface {
+          type string { pattern 'HundredGigE(0|[1-9][0-9]*)(/(0|[1-9][0-9]*)){3}'; }
+          min-elements 1;
+          ordered-by user;
+        }
+      }
+      description
+        "A narrow application-hosting Linux traffic protection projection. This is not a general device firewall model.";
     }
     container eos-synce {
       presence "Bounded EOS synchronous Ethernet configuration";

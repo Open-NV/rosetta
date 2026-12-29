@@ -120,7 +120,7 @@ function matches(r){
   const grade=byId("evidence").value;
   if(scope && r.p!==scope || plan && r.plan!==plan) return false;
   if(!matchesOffline(r.examples,byId("offline").value)) return false;
-  if(query && ![r.domain,r.feature,data.variants[r.feature],r.lab_objective,...r.operations,...r.supplements.flatMap(c=>[c.path,c.text]),...r.distribution_cases,...r.distribution_examples.flatMap(c=>[c.vendor,c.id,c.source,c.scope,c.verification,c.assumption,c.native]),...r.examples.flatMap(c=>[c.id,...c.issues,...c.missing])].join(" ").toLowerCase().includes(query)) return false;
+  if(query && ![r.domain,r.feature,data.variants[r.feature],r.lab_objective,...(r.research_note?[r.research_note.finding,r.research_note.remaining,r.research_note.source]:[]),...r.operations,...r.supplements.flatMap(c=>[c.path,c.text]),...r.distribution_cases,...r.distribution_examples.flatMap(c=>[c.vendor,c.id,c.source,c.scope,c.verification,c.assumption,c.native]),...r.examples.flatMap(c=>[c.id,...c.issues,...c.missing])].join(" ").toLowerCase().includes(query)) return false;
   if(["typed","missing","native-only"].includes(grade)) return r.coverage===grade;
   if(grade==="no-readback") return !!r.coverage && !records(r).some(x=>x.evidence==="local-readback");
   if(grade==="research") return r.examples.some(c=>c.source);
@@ -162,6 +162,14 @@ function openRow(host,r){
   add(body,"p",data.legend[r.plan]);
   add(body,"h3","Primary configuration coverage");
   add(body,"p",r.primary_case);
+  if(r.research_note){
+    add(body,"h3","Supplemental scope note");
+    add(body,"p",r.research_note.finding);
+    add(body,"p","Remaining check · "+r.research_note.remaining);
+    const noteSource=add(body,"p");
+    if(r.research_note.source) source(noteSource,r.research_note.source);
+    add(body,"p","Context for an open feature gap. This note does not count as support evidence or qualification.","secondary");
+  }
   add(body,"h3","Lab objective");
   add(body,"p",r.lab_objective);
   add(body,"h3","Open checks");

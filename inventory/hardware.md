@@ -398,6 +398,126 @@ Boot-level selection only. The switch number is a member selector. Check the ima
 
 **Verification required**  Compare current and next boot levels on the selected member. Validate separately on an isolated and entitled lab stack after a planned reload.
 
+### ios-catalyst-fourx-standalone
+
+**Breakout and lanes** · Classic IOS Catalyst 6500 or 6800 with FourX, WS-X6904-40G · [Reference](https://www.cisco.com/c/dam/en/us/td/docs/solutions/CVD/Apr2014/CVD-CampusWiredLANDesignGuide-APR14.pdf#page=90)
+
+FourX adapter on a CFP bay. Confirm the actual switch number, slot, group, VSS state, port migration and interruption window.
+
+**Verification required**  Compare operation mode to the saved port group, then exercise four independent 10G Ethernet paths on the specified adapter. Confirm neighbor identity and restore the prior map.
+
+### ios-catalyst-fourx-two-groups
+
+**Breakout and lanes** · Classic IOS Catalyst 6500 or 6800 with FourX, WS-X6904-40G · [Reference](https://www.cisco.com/c/dam/en/us/td/docs/solutions/CVD/Apr2014/CVD-CampusWiredLANDesignGuide-APR14.pdf#page=90)
+
+FourX adapter on a CFP bay. Confirm the actual switch number, slot, group, VSS state, port migration and interruption window.
+
+**Verification required**  Compare operation mode to the saved port group, then exercise four independent 10G Ethernet paths on the specified adapter. Confirm neighbor identity and restore the prior map.
+
+### ios-catalyst-fourx-vss-first
+
+**Breakout and lanes** · Classic IOS Catalyst 6500 or 6800 with FourX, WS-X6904-40G · [Reference](https://www.cisco.com/c/dam/en/us/td/docs/solutions/CVD/Apr2014/CVD-CampusWiredLANDesignGuide-APR14.pdf#page=90)
+
+FourX adapter on a CFP bay. Confirm the actual switch number, slot, group, VSS state, port migration and interruption window.
+
+**Verification required**  Compare operation mode to the saved port group, then exercise four independent 10G Ethernet paths on the specified adapter. Confirm neighbor identity and restore the prior map.
+
+### ios-catalyst-fourx-vss-second
+
+**Breakout and lanes** · Classic IOS Catalyst 6500 or 6800 with FourX, WS-X6904-40G · [Reference](https://www.cisco.com/c/dam/en/us/td/docs/solutions/CVD/Apr2014/CVD-CampusWiredLANDesignGuide-APR14.pdf#page=90)
+
+FourX adapter on a CFP bay. Confirm the actual switch number, slot, group, VSS state, port migration and interruption window.
+
+**Verification required**  Compare operation mode to the saved port group, then exercise four independent 10G Ethernet paths on the specified adapter. Confirm neighbor identity and restore the prior map.
+
+### ios-catalyst-reverse-eight
+
+**Breakout and lanes** · Catalyst Supervisor 6T, IOS 15.4SY with reverse adapter, C6800-8P10G · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup6T/15_4_sy_swcg_6T/configuring_interfaces.pdf#page=15)
+
+CVR-4SFP10G-QSFP combines four SFP+ connections into one QSFP+ port. Check the line-card port mapping, power constraint and all affected links before migration.
+
+**Verification required**  Check show hw-module slot 1 operation-mode, identify the mapped 40G port and verify neighbor identity and traffic. Confirm unaffected ports and rehearse rollback.
+
+### ios-catalyst-reverse-sixteen
+
+**Breakout and lanes** · Catalyst Supervisor 6T, IOS 15.4SY with reverse adapter, C6800-16P10G · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup6T/15_4_sy_swcg_6T/configuring_interfaces.pdf#page=15)
+
+CVR-4SFP10G-QSFP combines four SFP+ connections into one QSFP+ port. Check the line-card port mapping, power constraint and all affected links before migration.
+
+**Verification required**  Check show hw-module slot 1 operation-mode, identify the mapped 40G port and verify neighbor identity and traffic. Confirm unaffected ports and rehearse rollback.
+
+### ios-catalyst-reverse-thirty-two
+
+**Breakout and lanes** · Catalyst Supervisor 6T, IOS 15.4SY with reverse adapter, C6800-32P10G · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup6T/15_4_sy_swcg_6T/configuring_interfaces.pdf#page=15)
+
+CVR-4SFP10G-QSFP combines four SFP+ connections into one QSFP+ port. Check the line-card port mapping, power constraint and all affected links before migration.
+
+**Verification required**  Check show hw-module slot 1 operation-mode, identify the mapped 40G port and verify neighbor identity and traffic. Confirm unaffected ports and rehearse rollback.
+
+### ios-instant-access-parent-only
+
+**Fabric extenders** · Catalyst 6500 Supervisor 2T, classic IOS 15.4SY. Verify card, VSS identity, client model, link count and software compatibility. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html)
+
+Classic IOS VSS parent with eligible supervisor, supported 10G line card, matching Instant Access client and static links. Boundary values exercise syntax only. A parent without links is an incomplete fragment.
+
+**Verification required**  Confirm the association in show fex detail, inventory each fabric member and verify the host ports. Test a single link failure, VLAN isolation, recovery and restoration of the original parent configuration.
+
+### ios-instant-access-low-id
+
+**Fabric extenders** · Catalyst 6500 Supervisor 2T, classic IOS 15.4SY. Verify card, VSS identity, client model, link count and software compatibility. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html)
+
+Classic IOS VSS parent with eligible supervisor, supported 10G line card, matching Instant Access client and static links. Boundary values exercise syntax only. A parent without links is an incomplete fragment.
+
+**Verification required**  Confirm the association in show fex detail, inventory each fabric member and verify the host ports. Test a single link failure, VLAN isolation, recovery and restoration of the original parent configuration.
+
+### ios-instant-access-high-id
+
+**Fabric extenders** · Catalyst 6500 Supervisor 2T, classic IOS 15.4SY. Verify card, VSS identity, client model, link count and software compatibility. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html)
+
+Classic IOS VSS parent with eligible supervisor, supported 10G line card, matching Instant Access client and static links. Boundary values exercise syntax only. A parent without links is an incomplete fragment.
+
+**Verification required**  Confirm the association in show fex detail, inventory each fabric member and verify the host ports. Test a single link failure, VLAN isolation, recovery and restoration of the original parent configuration.
+
+### ios-instant-access-first-chassis
+
+**Fabric extenders** · Catalyst 6500 Supervisor 2T, classic IOS 15.4SY. Verify card, VSS identity, client model, link count and software compatibility. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html)
+
+Classic IOS VSS parent with eligible supervisor, supported 10G line card, matching Instant Access client and static links. Boundary values exercise syntax only. A parent without links is an incomplete fragment.
+
+**Verification required**  Confirm the association in show fex detail, inventory each fabric member and verify the host ports. Test a single link failure, VLAN isolation, recovery and restoration of the original parent configuration.
+
+### ios-instant-access-second-chassis
+
+**Fabric extenders** · Catalyst 6500 Supervisor 2T, classic IOS 15.4SY. Verify card, VSS identity, client model, link count and software compatibility. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html)
+
+Classic IOS VSS parent with eligible supervisor, supported 10G line card, matching Instant Access client and static links. Boundary values exercise syntax only. A parent without links is an incomplete fragment.
+
+**Verification required**  Confirm the association in show fex detail, inventory each fabric member and verify the host ports. Test a single link failure, VLAN isolation, recovery and restoration of the original parent configuration.
+
+### ios-instant-access-dual-chassis
+
+**Fabric extenders** · Catalyst 6500 Supervisor 2T, classic IOS 15.4SY. Verify card, VSS identity, client model, link count and software compatibility. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html)
+
+Classic IOS VSS parent with eligible supervisor, supported 10G line card, matching Instant Access client and static links. Boundary values exercise syntax only. A parent without links is an incomplete fragment.
+
+**Verification required**  Confirm the association in show fex detail, inventory each fabric member and verify the host ports. Test a single link failure, VLAN isolation, recovery and restoration of the original parent configuration.
+
+### ios-instant-access-two-clients
+
+**Fabric extenders** · Catalyst 6500 Supervisor 2T, classic IOS 15.4SY. Verify card, VSS identity, client model, link count and software compatibility. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html)
+
+Classic IOS VSS parent with eligible supervisor, supported 10G line card, matching Instant Access client and static links. Boundary values exercise syntax only. A parent without links is an incomplete fragment.
+
+**Verification required**  Confirm the association in show fex detail, inventory each fabric member and verify the host ports. Test a single link failure, VLAN isolation, recovery and restoration of the original parent configuration.
+
+### ios-instant-access-distinct-association
+
+**Fabric extenders** · Catalyst 6500 Supervisor 2T, classic IOS 15.4SY. Verify card, VSS identity, client model, link count and software compatibility. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html)
+
+Classic IOS VSS parent with eligible supervisor, supported 10G line card, matching Instant Access client and static links. Boundary values exercise syntax only. A parent without links is an incomplete fragment.
+
+**Verification required**  Confirm the association in show fex detail, inventory each fabric member and verify the host ports. Test a single link failure, VLAN isolation, recovery and restoration of the original parent configuration.
+
 ## [iosxe](../fixtures/hardware/iosxe.json)
 
 ### iosxe-c9300-ptp-boundary

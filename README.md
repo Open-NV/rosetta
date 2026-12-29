@@ -10,7 +10,7 @@ The eight target profiles have different evidence and implementation coverage.
 ## Start here
 
 - [Compare features and lab requirements](inventory/README.md). Choose [IOS](inventory/platforms/ios.md), [autonomous IOS XE](inventory/platforms/iosxe.md), [managed IOS XE](inventory/platforms/iosxe_sdwan.md), [NX-OS](inventory/platforms/nxos.md), [IOS XR](inventory/platforms/iosxr.md), [EOS](inventory/platforms/eos.md), [SONiC](inventory/platforms/sonic.md) or [VyOS](inventory/platforms/vyos.md).
-- [Check the evidence](inventory/qualification.md) for the specific feature and release. Run `make explorer` and open `inventory/explorer.html` locally to filter the matrix. A virtual test plan alone makes no claim of device acceptance.
+- [Check the evidence](inventory/qualification.md) for the specific feature and release. Run `make explorer` and open `inventory/explorer.html` locally to filter the matrix. The [research notes](inventory/research-notes.psv) explain open questions and the evidence needed to answer them. A virtual test plan alone makes no claim of device acceptance.
 - [Install and run the offline tests](#try-it-offline). Try the [partner WAN configurations](fixtures/devices/wan-tracking/README.md) to see how the model separates identical prefixes in two VRFs.
 - [Replay the stored results](docs/recorded-readbacks.md) or [run one isolated guest](lab/README.md). The [VyOS BGP warning](docs/vyos-bgp-redistribution.md#what-the-rolling-iso-retained) illustrates why successful readback and deployment readiness are separate checks.
 
@@ -140,7 +140,10 @@ Review [tracked static routes on IOS and IOS XE](docs/tracked-static-routes.md),
 - [Cisco TrustSec](docs/trustsec-adapter.md) covers manual Ethernet security group tags and selected monitoring settings.
 - [Private VLANs](docs/private-vlan.md) cover selected Cisco and EOS domain and port configurations.
 - [Priority flow control](docs/pfc.md) and [SNMP notifications](docs/snmp-notifications.md) cover selected physical Ethernet and chassis settings.
-- [Ethernet breakout](docs/ethernet-breakout.md) maps selected Catalyst, Nexus, IOS XR, managed XE and Arista port settings.
+- [Ethernet breakout](docs/ethernet-breakout.md) maps selected Catalyst, Nexus, IOS XR, managed XE and Arista port settings, including both directions of classic Catalyst adapter conversion.
+- [Instant Access](docs/ios-instant-access.md) covers Catalyst VSS parent associations and static Ethernet members.
+- [Autonomous IOS XE interconnect](docs/iosxe-dci.md) separates ordinary VPN route targets from EVPN stitching targets on ASR1000.
+- [IOS XR Linux traffic protection](docs/xr-linux-protection.md) limits access to hosted applications.
 - [Ethernet port power](docs/poe.md) and [PTP and SyncE](docs/ethernet-timing.md) cover offline settings and the measurements that require physical ports.
 - [Hardware and controller qualification cases](inventory/hardware.md) give platform dependencies, documentation, candidate configurations and outstanding checks.
 - [Release-specific model index](inventory/schema/README.md) records source links, configuration branches, path counts and unresolved schema diagnostics. Classic IOS uses platform documentation.

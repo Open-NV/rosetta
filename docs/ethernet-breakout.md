@@ -4,6 +4,33 @@ This optional projection models a narrow set of global breakout statements. It d
 
 ## Supported forms
 
+### Classic IOS adapter direction
+
+The [IOS hardware examples](../fixtures/hardware/ios.json) describe two different changes to a port group. Identify the adapter and line card before evaluating either form.
+
+* On a WS-X6904-40G, a FourX adapter exposes four 10G Ethernet interfaces. The [Cisco campus guide](https://www.cisco.com/c/dam/en/us/td/docs/solutions/CVD/Apr2014/CVD-CampusWiredLANDesignGuide-APR14.pdf#page=90) shows the standalone command. The VSS version on page 53 identifies the owning switch. The model preserves the context and allows groups 1 and 2.
+* A CVR-4SFP10G-QSFP adapter combines a set of four 10G connections into a 40G interface. The [Supervisor 6T guide, table 10-3](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup6T/15_4_sy_swcg_6T/configuring_interfaces.pdf#page=15) lists the supported ports below. Power limits restrict each group to one 40G port. The projection covers the standalone IOS 15.4SY example.
+
+| Line card | Group 1 | Group 2 | Group 3 | Group 4 |
+|---|---|---|---|---|
+| C6800-8P10G | 9 | 10 | — | — |
+| C6800-16P10G | 17 | 19 | — | — |
+| C6800-32P10G | 33 | 34 | 37 | 38 |
+
+For example, these are two independent hardware scenarios.
+
+```text
+hw-module switch 1 slot 1 operation-mode port-group 2 TenGigabitEthernet
+```
+
+```text
+hw-module slot 1 operation-mode port-group 1 fortyGigabitEthernet
+```
+
+The command omits the chassis, card SKU and existing port assignments. A syntactically valid slot or group may be unusable. Check the full physical map and affected neighbors, preserve the previous operation mode and interface configuration, then verify child names, optics, link state, traffic and rollback on matching hardware. A virtual guest cannot qualify the adapter.
+
+### Catalyst IOS XE and EOS
+
 For the Catalyst 9300, IOS XE 17.14 uses module 1 and stack members 1 through 8. The command selects a port or a contiguous ascending range. The model represents positions 1 through 4 because the C9300X-NM-4C allows four. The C9300-NM-2Q uses only 1 and 2. On C9300X-48HXN with C9300X-NM-2C, only port 1 supports breakout. The two C9300X modules exclude breakout with 100G QSFPs. The command alone does not identify the module. The [stack and module examples](../fixtures/hardware/iosxe.json) record their assumptions.
 
 The [EOS examples](../fixtures/hardware/eos.json) target port group 1 on **DCS-7050Q-16**. Select `Et15/1-4` for the QSFP+ port or `Et17-20` for the SFP+ ports. Changing the selection can restart the forwarding agent and interrupt service. The EOS guide gives different port assignments for DCS-7050QX-32S in its layout table and command reference. That model remains unresolved. Group 2 also needs separate verification.

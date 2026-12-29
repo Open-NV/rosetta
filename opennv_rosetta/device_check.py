@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from . import (
     cisco_licensing,
     control_plane_rates,
+    ios_instant_access,
     iox,
     managed_policy,
     managed_services,
@@ -435,6 +436,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
                 issues.add("vyos-eapol-certificate-chain-incomplete")
     if "nxos-fex" in device:
         issues.update(nxos_fex.review(device["nxos-fex"]))
+    if "ios-instant-access" in device:
+        issues.update(ios_instant_access.review(device["ios-instant-access"]))
     if "xe-otv" in device:
         overlays = device["xe-otv"].get("overlay-interface", [])
         if any("control-group" in row for row in overlays):
@@ -552,11 +555,16 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         )
     ):
         issues.add("vpn-route-leak-and-reachability-review-required")
-    if any(
+    if profile == "iosxr" and any(
         "stitching-target-set" in item["config"].get("vpn-targets", {})
         for item in device.get("network-instances", {}).get("network-instance", [])
     ):
         issues.add("iosxr-evpn-stitching-route-import-and-export-review-required")
+    if profile == "iosxe" and any(
+        item["config"].get("vpn-targets", {}).get("iosxe-evpn-dci-stitching") is True
+        for item in device.get("network-instances", {}).get("network-instance", [])
+    ):
+        issues.add("iosxe-asr1000-evpn-dci-stitching-platform-and-route-exchange-review-required")
     if any(
         item["config"].get("iosxe-sdwan-vrf")
         for item in device.get("network-instances", {}).get("network-instance", [])
@@ -757,6 +765,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         issues.add("pfc-queue-and-peer-review-required")
     if "xr-trustsec" in device:
         issues.add("xr-trustsec-line-card-and-tag-propagation-review-required")
+    if "xr-linux-protection" in device:
+        issues.add("iosxr-app-hosting-linux-traffic-protection-review-required")
     if device.keys() & {"cisco-trustsec", "xr-trustsec"}:
         issues.add("trustsec-tag-and-enforcement-review-required")
     if "snmp-notifications" in device:

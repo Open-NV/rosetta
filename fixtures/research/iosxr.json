@@ -3456,5 +3456,54 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/mpls/command/reference/b-mpls-cr-asr9000/rsvp-infrastructure-commands.html",
     "assumption": "MAM total-only syntax. No default per-flow or class constraints are inferred.",
     "native": "rsvp\n interface TenGigE0/0/0/7\n  bandwidth mam 1200\n"
+  },
+  {
+    "id": "iosxr-linux-protection-tcp",
+    "feature": "application-hosting",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/app-hosting/b-application-hosting-configuration-guide-asr9000/access-the-networking-stack.html",
+    "assumption": "ASR 9000 hosted Linux applications, default IPv4 VRF. Synthetic variations of the running configuration hierarchy. Test only disposable listeners and compare traffic on listed and unlisted ports. Other services and transit forwarding are outside this check.",
+    "native": "linux networking\n vrf default\n  address-family ipv4\n   protection\n    protocol tcp local-port 999 default-action deny\n     permit interface HundredGigE0/0/0/25\n     !\n    !\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-linux-protection-udp",
+    "feature": "application-hosting",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/app-hosting/b-application-hosting-configuration-guide-asr9000/access-the-networking-stack.html",
+    "assumption": "ASR 9000 hosted Linux applications, default IPv4 VRF. Synthetic variations of the running configuration hierarchy. Test only disposable listeners and compare traffic on listed and unlisted ports. Other services and transit forwarding are outside this check.",
+    "native": "linux networking\n vrf default\n  address-family ipv4\n   protection\n    protocol udp local-port 999 default-action deny\n     permit interface HundredGigE0/0/0/26\n     !\n    !\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-linux-protection-tcp-udp",
+    "feature": "application-hosting",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/app-hosting/b-application-hosting-configuration-guide-asr9000/access-the-networking-stack.html",
+    "assumption": "ASR 9000 hosted Linux applications, default IPv4 VRF. Synthetic variations of the running configuration hierarchy. Test only disposable listeners and compare traffic on listed and unlisted ports. Other services and transit forwarding are outside this check.",
+    "native": "linux networking\n vrf default\n  address-family ipv4\n   protection\n    protocol tcp local-port 999 default-action deny\n     permit interface HundredGigE0/0/0/25\n     !\n    protocol udp local-port 999 default-action deny\n     permit interface HundredGigE0/0/0/26\n     !\n    !\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-linux-protection-first-port",
+    "feature": "application-hosting",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/app-hosting/b-application-hosting-configuration-guide-asr9000/access-the-networking-stack.html",
+    "assumption": "ASR 9000 hosted Linux applications, default IPv4 VRF. Synthetic variations of the running configuration hierarchy. Test only disposable listeners and compare traffic on listed and unlisted ports. Other services and transit forwarding are outside this check.",
+    "native": "linux networking\n vrf default\n  address-family ipv4\n   protection\n    protocol tcp local-port 1 default-action deny\n     permit interface HundredGigE0/0/0/25\n     !\n    !\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-linux-protection-last-port",
+    "feature": "application-hosting",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/app-hosting/b-application-hosting-configuration-guide-asr9000/access-the-networking-stack.html",
+    "assumption": "ASR 9000 hosted Linux applications, default IPv4 VRF. Synthetic variations of the running configuration hierarchy. Test only disposable listeners and compare traffic on listed and unlisted ports. Other services and transit forwarding are outside this check.",
+    "native": "linux networking\n vrf default\n  address-family ipv4\n   protection\n    protocol udp local-port 65535 default-action deny\n     permit interface HundredGigE0/0/0/25\n     !\n    !\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-linux-protection-multiple-interfaces",
+    "feature": "application-hosting",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/app-hosting/b-application-hosting-configuration-guide-asr9000/access-the-networking-stack.html",
+    "assumption": "ASR 9000 hosted Linux applications, default IPv4 VRF. Synthetic variations of the running configuration hierarchy. Test only disposable listeners and compare traffic on listed and unlisted ports. Other services and transit forwarding are outside this check.",
+    "native": "linux networking\n vrf default\n  address-family ipv4\n   protection\n    protocol tcp local-port 40001 default-action deny\n     permit interface HundredGigE0/0/0/25\n     permit interface HundredGigE0/0/0/26\n     !\n    !\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-linux-protection-multiple-ports",
+    "feature": "application-hosting",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/app-hosting/b-application-hosting-configuration-guide-asr9000/access-the-networking-stack.html",
+    "assumption": "ASR 9000 hosted Linux applications, default IPv4 VRF. Synthetic variations of the running configuration hierarchy. Test only disposable listeners and compare traffic on listed and unlisted ports. Other services and transit forwarding are outside this check.",
+    "native": "linux networking\n vrf default\n  address-family ipv4\n   protection\n    protocol tcp local-port 40001 default-action deny\n     permit interface HundredGigE0/0/0/25\n     permit interface HundredGigE0/0/0/26\n     !\n    protocol tcp local-port 40002 default-action deny\n     permit interface HundredGigE0/0/0/26\n     !\n    protocol udp local-port 40003 default-action deny\n     permit interface HundredGigE0/0/0/25\n     !\n    !\n   !\n  !\n !\n!\n"
   }
 ]

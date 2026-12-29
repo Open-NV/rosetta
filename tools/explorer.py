@@ -16,6 +16,7 @@ if __package__:
     from .operations import index as operation_index
     from .qualification import build as qualification_build
     from .qualification import distribution_cases
+    from .research_notes import load as load_research_notes
 else:
     from case_review import GROUPS, key
     from case_review import examples as read_examples
@@ -23,6 +24,7 @@ else:
     from operations import index as operation_index
     from qualification import build as qualification_build
     from qualification import distribution_cases
+    from research_notes import load as load_research_notes
 
     from inventory import BASE, HEADINGS, INV, LEGEND, PLATFORMS, read_features
 
@@ -37,6 +39,7 @@ def payload():
         for row in csv.DictReader(io.StringIO(qualification_csv))
     }
     variants = {r["feature"]: r["variations and evidence to collect"] for r in features}
+    research_notes = load_research_notes()
     with (INV / "virtual-evidence.psv").open() as stream:
         sources = dict(enumerate(csv.DictReader(stream, delimiter="|"), start=2))
     cases = read_examples()
@@ -76,6 +79,7 @@ def payload():
             {
                 "p": p,
                 "feature": row["feature"],
+                "research_note": research_notes.get((p, row["feature"])),
                 "domain": row["domain"],
                 "plan": row["lab_plan"],
                 "refs": [int(s) for s in row["virtual_evidence_lines"].split()],

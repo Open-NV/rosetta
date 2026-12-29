@@ -318,7 +318,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Voice and SIP | - | — | — | — | Dial peers, codec ordering, SIP registration, media binding and survivability |
-| Application hosting | P | — | — | [Vector 3](../../fixtures/typed/iosxr.json#L4092) · [Strict 1](../../fixtures/research/iosxr.json#L1284) | Resource allocation, virtual NICs, start policy and application attachment |
+| Application hosting | P | [documented 1122](#source-1122) | — | [Vector 3](../../fixtures/typed/iosxr.json#L4092) · [Strict 8](../../fixtures/research/iosxr.json#L1284) | Resource allocation, virtual NICs, start policy and application attachment |
 | TLS inspection | - | — | — | — | Trustpoint references, profile selection, exceptions and verification of consent. Autonomous XE partial coverage requires Manager-enrolled SD-Routing |
 
 ## Image and platform evidence
@@ -514,3 +514,9 @@ RPL large-community sets and inline expressions. Verify set contents, control fl
 **platform-limit** · [DevNet IOS XR Always On sandbox](https://developer.cisco.com/docs/sandbox/getting-started/)
 
 The sandbox guide says RESTCONF is unavailable. Its NETCONF and gNMI examples can test other protocols. Scope this limit to the documented lab.
+
+### Source 1122
+
+**documented** · [ASR 9000 application hosting](https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/app-hosting/b-application-hosting-configuration-guide-asr9000/access-the-networking-stack.html)
+
+Linux traffic protection restricts delivery to local applications by service and interface. Confirm both permitted and denied traffic on the selected image. This is separate from transit policy.

@@ -317,6 +317,158 @@
       }
     }
   },
+  "ios-catalyst-fourx-standalone": {
+    "native_sha256": "1da70659d3188993645c6c376f43e36682ee04e7eb4620e2c1a74bc14012ad8d",
+    "statements": 1,
+    "syntax_sha256": "f5d2856229f1f3c6ad6adf2d8df2fc824d35da62b40c5400d9ef4a2bea57c965",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-breakout": {
+          "ios-port-group-operation": [
+            {
+              "context": "standalone",
+              "interface-type": "TenGigabitEthernet",
+              "port-group": 2,
+              "slot": 1
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-catalyst-fourx-two-groups": {
+    "native_sha256": "eacc7bac865829e4930d83158fc21b2ccf61fb620e7d6ee6d975dcd079605d8c",
+    "statements": 2,
+    "syntax_sha256": "6846fa2ef75fa367cc95dd3c79e37a24a0102a256d5e159082e2392c495d68cc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-breakout": {
+          "ios-port-group-operation": [
+            {
+              "context": "standalone",
+              "interface-type": "TenGigabitEthernet",
+              "port-group": 1,
+              "slot": 1
+            },
+            {
+              "context": "standalone",
+              "interface-type": "TenGigabitEthernet",
+              "port-group": 2,
+              "slot": 1
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-catalyst-fourx-vss-first": {
+    "native_sha256": "f8c2d6244c2c589d8c262a7faeedd8b404108938548e04d4283a436a710b1391",
+    "statements": 1,
+    "syntax_sha256": "8bf894a9dcecedcceb8187893128cc3f9f24869e250b771d1c874cb0cff51fdd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-breakout": {
+          "ios-port-group-operation": [
+            {
+              "context": "switch-1",
+              "interface-type": "TenGigabitEthernet",
+              "port-group": 2,
+              "slot": 1
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-catalyst-fourx-vss-second": {
+    "native_sha256": "46a94abdf179a7391c1e9bcbf477ad52ac445ec1b63171c05e93d4fe11a2d592",
+    "statements": 1,
+    "syntax_sha256": "e879e9d79cc621bb660092de3d460488c9883706849791b0d22cc195300b3c62",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-breakout": {
+          "ios-port-group-operation": [
+            {
+              "context": "switch-2",
+              "interface-type": "TenGigabitEthernet",
+              "port-group": 1,
+              "slot": 1
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-catalyst-reverse-eight": {
+    "native_sha256": "1b98ddc6a9efa0f5c4757970e57806c482583d13a0dade56c363ad945f924966",
+    "statements": 1,
+    "syntax_sha256": "68cebb34cf45d1151eb7b37ee727754e720e138a704d2e10b23185096e08d60d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-breakout": {
+          "ios-port-group-operation": [
+            {
+              "context": "standalone",
+              "interface-type": "fortyGigabitEthernet",
+              "port-group": 1,
+              "slot": 1
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-catalyst-reverse-sixteen": {
+    "native_sha256": "28dcaadcbbbbeca102c343b3626cfd0e9575c1e3e7c1dc6627c8055494f1e389",
+    "statements": 1,
+    "syntax_sha256": "db30e7168a9b0704894331dfe390913447d166de1067679c697c73509d2ece20",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-breakout": {
+          "ios-port-group-operation": [
+            {
+              "context": "standalone",
+              "interface-type": "fortyGigabitEthernet",
+              "port-group": 2,
+              "slot": 1
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-catalyst-reverse-thirty-two": {
+    "native_sha256": "504e3e6644d9614d566b20007ab333e6526ece6cfe9b6d6e0bdc65e442b2ba9c",
+    "statements": 2,
+    "syntax_sha256": "3f4a570bd822e0883abe2dc5b6658a5069940567820c4987cee1a662348c62de",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-breakout": {
+          "ios-port-group-operation": [
+            {
+              "context": "standalone",
+              "interface-type": "fortyGigabitEthernet",
+              "port-group": 3,
+              "slot": 1
+            },
+            {
+              "context": "standalone",
+              "interface-type": "fortyGigabitEthernet",
+              "port-group": 4,
+              "slot": 1
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
   "ios-cgs2520-dom-polling": {
     "native_sha256": "590884b44bec5803789cc8efa95e6ea48b2161f6205f46275b9451c27c410707",
     "statements": 2,
@@ -404,6 +556,325 @@
         "cisco-ptp": {
           "delay-mechanism": "pdelay-req",
           "mode": "boundary",
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-instant-access-distinct-association": {
+    "native_sha256": "79463ada57e9de111c7929c2d1b0711e22fa253bfb6c31af80541f1530c3998e",
+    "statements": 12,
+    "syntax_sha256": "2b0fb36a9489932a1cd78daa99dd1dc814ce275e69093089f200bc86db321be9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Port-channel205"
+              },
+              "name": "Port-channel205"
+            },
+            {
+              "config": {
+                "name": "TenGigabitEthernet1/2/6"
+              },
+              "name": "TenGigabitEthernet1/2/6"
+            },
+            {
+              "config": {
+                "name": "TenGigabitEthernet2/2/6"
+              },
+              "name": "TenGigabitEthernet2/2/6"
+            }
+          ]
+        },
+        "ios-instant-access": {
+          "client": [
+            {
+              "fex-id": 111,
+              "member": [
+                "TenGigabitEthernet1/2/6",
+                "TenGigabitEthernet2/2/6"
+              ],
+              "port-channel": 205
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-instant-access-dual-chassis": {
+    "native_sha256": "37bc04cb99238989dacf1ebdd9663f6af4eb933ee38d270c36fc82b24c894399",
+    "statements": 12,
+    "syntax_sha256": "9540b565e95a521506e615f3a0f9e2a941b260d1bb2bc87514a0faa84844861c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Port-channel118"
+              },
+              "name": "Port-channel118"
+            },
+            {
+              "config": {
+                "name": "TenGigabitEthernet1/2/5"
+              },
+              "name": "TenGigabitEthernet1/2/5"
+            },
+            {
+              "config": {
+                "name": "TenGigabitEthernet2/2/5"
+              },
+              "name": "TenGigabitEthernet2/2/5"
+            }
+          ]
+        },
+        "ios-instant-access": {
+          "client": [
+            {
+              "fex-id": 118,
+              "member": [
+                "TenGigabitEthernet1/2/5",
+                "TenGigabitEthernet2/2/5"
+              ],
+              "port-channel": 118
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-instant-access-first-chassis": {
+    "native_sha256": "665d82e6b02b7ccfb5e506c0cf8c83a6aa50a0f9471d77f6b615a4d8c0452328",
+    "statements": 8,
+    "syntax_sha256": "f66d04e0eb2f69f289a2d42ca0e1ee4cb74e8f593f97b97957cd2df8a03c9221",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Port-channel118"
+              },
+              "name": "Port-channel118"
+            },
+            {
+              "config": {
+                "name": "TenGigabitEthernet1/2/5"
+              },
+              "name": "TenGigabitEthernet1/2/5"
+            }
+          ]
+        },
+        "ios-instant-access": {
+          "client": [
+            {
+              "fex-id": 118,
+              "member": [
+                "TenGigabitEthernet1/2/5"
+              ],
+              "port-channel": 118
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-instant-access-high-id": {
+    "native_sha256": "e9f767a92b78dd49d185c03533bfabacd7b185c2c4f948ddacc8d5f3279da9b8",
+    "statements": 4,
+    "syntax_sha256": "f5d612b12e682fed9788b2628eafec79fd3e586bf0520da02cbb92a509f9a57d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Port-channel512"
+              },
+              "name": "Port-channel512"
+            }
+          ]
+        },
+        "ios-instant-access": {
+          "client": [
+            {
+              "fex-id": 199,
+              "member": [],
+              "port-channel": 512
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-instant-access-low-id": {
+    "native_sha256": "61995b9e3cb25a7c9a75ef8014dc2d9acf4edd0dd03f6057c7cd8107c2ae041f",
+    "statements": 4,
+    "syntax_sha256": "3707051194611150dd5cf2c92ca14e94fe9d4a780af1cfaaf08f309d96455f4b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Port-channel1"
+              },
+              "name": "Port-channel1"
+            }
+          ]
+        },
+        "ios-instant-access": {
+          "client": [
+            {
+              "fex-id": 101,
+              "member": [],
+              "port-channel": 1
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-instant-access-parent-only": {
+    "native_sha256": "9fc2abcf666cce8f3355d15ffad7729d64dc7fccfb029c5f223e1b95e19aacc6",
+    "statements": 4,
+    "syntax_sha256": "12949c8a2e2800c8edae5982405bd12fed60102abbcc7b18776a36be7b1aad9c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Port-channel118"
+              },
+              "name": "Port-channel118"
+            }
+          ]
+        },
+        "ios-instant-access": {
+          "client": [
+            {
+              "fex-id": 118,
+              "member": [],
+              "port-channel": 118
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-instant-access-second-chassis": {
+    "native_sha256": "48ddefc8dab21f5c8b1c9f0391aaa9c5ad923839cafc107a64e233c975c99cfa",
+    "statements": 8,
+    "syntax_sha256": "7cc2e57b7c8eebd89ac005144ea58cd6db67ef03a1339cfde444c2c1865203b2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Port-channel120"
+              },
+              "name": "Port-channel120"
+            },
+            {
+              "config": {
+                "name": "TenGigabitEthernet2/2/5"
+              },
+              "name": "TenGigabitEthernet2/2/5"
+            }
+          ]
+        },
+        "ios-instant-access": {
+          "client": [
+            {
+              "fex-id": 112,
+              "member": [
+                "TenGigabitEthernet2/2/5"
+              ],
+              "port-channel": 120
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-instant-access-two-clients": {
+    "native_sha256": "3bc32f236e580e331f617c2594ec728f4fe8513a23c9e39439f1216e21220e2b",
+    "statements": 24,
+    "syntax_sha256": "d0dac8739eecd379a416cb95ffa1c4e929d562cdc7ed1e1b2841c4b915e69921",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Port-channel118"
+              },
+              "name": "Port-channel118"
+            },
+            {
+              "config": {
+                "name": "TenGigabitEthernet1/2/5"
+              },
+              "name": "TenGigabitEthernet1/2/5"
+            },
+            {
+              "config": {
+                "name": "TenGigabitEthernet2/2/5"
+              },
+              "name": "TenGigabitEthernet2/2/5"
+            },
+            {
+              "config": {
+                "name": "Port-channel119"
+              },
+              "name": "Port-channel119"
+            },
+            {
+              "config": {
+                "name": "TenGigabitEthernet1/2/6"
+              },
+              "name": "TenGigabitEthernet1/2/6"
+            },
+            {
+              "config": {
+                "name": "TenGigabitEthernet2/2/6"
+              },
+              "name": "TenGigabitEthernet2/2/6"
+            }
+          ]
+        },
+        "ios-instant-access": {
+          "client": [
+            {
+              "fex-id": 111,
+              "member": [
+                "TenGigabitEthernet1/2/5",
+                "TenGigabitEthernet2/2/5"
+              ],
+              "port-channel": 118
+            },
+            {
+              "fex-id": 112,
+              "member": [
+                "TenGigabitEthernet1/2/6",
+                "TenGigabitEthernet2/2/6"
+              ],
+              "port-channel": 119
+            }
+          ],
           "profile": "ios"
         }
       }

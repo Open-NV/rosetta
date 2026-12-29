@@ -9969,6 +9969,186 @@
       }
     }
   },
+  "iosxr-linux-protection-first-port": {
+    "native_sha256": "4384ffc4745ca2f5d72642f145b2a9a9153783fa337789455d2d9c4d0fff4fe6",
+    "statements": 6,
+    "syntax_sha256": "acc170030b334b5b296c8f47d2c78f53fbb8eace37af30a7a4144de0f658978c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-linux-protection": {
+          "profile": "iosxr",
+          "service": [
+            {
+              "default-action": "deny",
+              "local-port": 1,
+              "permit-interface": [
+                "HundredGigE0/0/0/25"
+              ],
+              "protocol": "tcp"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-linux-protection-last-port": {
+    "native_sha256": "19294936ea67f47e0b99471b09ca4f6a7263082b0d4f330bf9b65bab2bc13e40",
+    "statements": 6,
+    "syntax_sha256": "cc357cf354396db26328fa0f13b6d9b70ae57e1608ed22873132669eb39a5349",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-linux-protection": {
+          "profile": "iosxr",
+          "service": [
+            {
+              "default-action": "deny",
+              "local-port": 65535,
+              "permit-interface": [
+                "HundredGigE0/0/0/25"
+              ],
+              "protocol": "udp"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-linux-protection-multiple-interfaces": {
+    "native_sha256": "53ec758186298df31d7bd0cb0ebd7d765feba58c3f978f9377762033ea6c4cac",
+    "statements": 7,
+    "syntax_sha256": "7a7190d922ae995a825cff3bd524a43f13c36c6a32751486b5872568af34854c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-linux-protection": {
+          "profile": "iosxr",
+          "service": [
+            {
+              "default-action": "deny",
+              "local-port": 40001,
+              "permit-interface": [
+                "HundredGigE0/0/0/25",
+                "HundredGigE0/0/0/26"
+              ],
+              "protocol": "tcp"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-linux-protection-multiple-ports": {
+    "native_sha256": "76948211262f1876cb2d83fab7c001a7104816f9445580a8efde4e4b9226ab56",
+    "statements": 11,
+    "syntax_sha256": "61f54bfa247e7af1bbe349265a6247c6e3b6a156c6bdd2c5e020a8efc68fbe3c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-linux-protection": {
+          "profile": "iosxr",
+          "service": [
+            {
+              "default-action": "deny",
+              "local-port": 40001,
+              "permit-interface": [
+                "HundredGigE0/0/0/25",
+                "HundredGigE0/0/0/26"
+              ],
+              "protocol": "tcp"
+            },
+            {
+              "default-action": "deny",
+              "local-port": 40002,
+              "permit-interface": [
+                "HundredGigE0/0/0/26"
+              ],
+              "protocol": "tcp"
+            },
+            {
+              "default-action": "deny",
+              "local-port": 40003,
+              "permit-interface": [
+                "HundredGigE0/0/0/25"
+              ],
+              "protocol": "udp"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-linux-protection-tcp": {
+    "native_sha256": "ad5f7f1612b75de6cf14286506b741e44dc8691f5a874d3318b7f45c5524da41",
+    "statements": 6,
+    "syntax_sha256": "04c29c35dcb52facd927f79b627217e88b4a69090af7203d8dc59aaef0fce3df",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-linux-protection": {
+          "profile": "iosxr",
+          "service": [
+            {
+              "default-action": "deny",
+              "local-port": 999,
+              "permit-interface": [
+                "HundredGigE0/0/0/25"
+              ],
+              "protocol": "tcp"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-linux-protection-tcp-udp": {
+    "native_sha256": "8521b946d35dfde03d36f3ff389722ef68f281fae09ebdc2516a20abdeb78411",
+    "statements": 8,
+    "syntax_sha256": "a01da0f9e511ffbd98f997f05d7d1ddad5bbaded3e138efca60e645524ae906a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-linux-protection": {
+          "profile": "iosxr",
+          "service": [
+            {
+              "default-action": "deny",
+              "local-port": 999,
+              "permit-interface": [
+                "HundredGigE0/0/0/25"
+              ],
+              "protocol": "tcp"
+            },
+            {
+              "default-action": "deny",
+              "local-port": 999,
+              "permit-interface": [
+                "HundredGigE0/0/0/26"
+              ],
+              "protocol": "udp"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-linux-protection-udp": {
+    "native_sha256": "1d35e1736e0162958adcab9a893823828739311da91c6e17682e6947135b7789",
+    "statements": 6,
+    "syntax_sha256": "1f52474e6f6acfb400838e66a42e642d111c8ddfff2d3a07e775fed7ab89df20",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-linux-protection": {
+          "profile": "iosxr",
+          "service": [
+            {
+              "default-action": "deny",
+              "local-port": 999,
+              "permit-interface": [
+                "HundredGigE0/0/0/26"
+              ],
+              "protocol": "udp"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-local-user-taskgroup": {
     "native_sha256": "cd780a26b7f43e88884ff72d182408d9bff589ff570a09cc098e7cf47198d1d9",
     "statements": 3,

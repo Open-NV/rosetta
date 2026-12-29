@@ -42,7 +42,7 @@ Interfaces|Optics and PHY|Media type, DOM, laser controls, FEC, polarity and sig
 Interfaces|Ethernet pause|Transmit and receive control, advertisement, peer response and pause counters|H|H|?|H|H|H|N|H
 Interfaces|NIC offload|Checksum, segmentation, merging, switchdev, driver capability and packet captures|?|?|?|?|?|?|?|P
 Interfaces|Hardware flow offload|Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback|?|?|?|?|?|?|?|H
-Interfaces|Breakout and lanes|Profile selection, child interfaces, naming, reload and dependency order|?|H|H|H|H|H|H|?
+Interfaces|Breakout and lanes|Profile selection, child interfaces, naming, reload and dependency order|H|H|H|H|H|H|H|?
 Interfaces|PoE|Inline power, class, policing, negotiation and fault recovery|H|H|H|H|?|H|?|-
 Interfaces|Chassis and stacking|Stack member IDs, priorities, virtual chassis, SVL and dual-active detection, VDC, slot power and module provisioning|H|H|H|H|H|H|H|-
 Interfaces|Link detection|Carrier delay, debounce, dampening, UDLD, errdisable and recovery|P|P|?|P|P|P|P|P
@@ -66,7 +66,7 @@ Switching|Storm control|Broadcast/multicast thresholds, pps/bps, traps and shutd
 Switching|CDP|Version, timers, holdtime, global and per-interface overrides|T|T|C|T|V|?|?|P
 Switching|LLDP|Transmit/receive, timers, optional TLVs, management addresses and MED|V|V|C|V|V|V|V|V
 Switching|Multichassis aggregation|vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks|H|P|?|T|P|V|P|?
-Switching|Fabric extenders|FEX IDs, pinning, parent fabric, host ports, dual homing|-|?|-|H|?|?|-|-
+Switching|Fabric extenders|FEX IDs, pinning, parent fabric, host ports, dual homing|H|?|-|H|?|?|-|-
 Switching|TRILL and FabricPath|Switch IDs, IS-IS fabric, edge ports and multi-destination trees|-|-|-|H|-|-|-|-
 Switching|Storage Ethernet|FCoE, VSAN membership, vFC, FIP snooping and zoning|?|?|-|H|?|?|?|-
 Switching|Port security|Learned MAC limits, secure MAC, aging, violation actions and recovery|T|P|C|T|P|P|P|?
@@ -148,7 +148,7 @@ Overlay|DMVPN and NHRP|Hub/spoke, NHS, redirect, shortcut, multicast mapping and
 Overlay|VXLAN|VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists|?|P|?|V|P|V|V|V
 Overlay|EVPN|Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression|?|P|?|V|V|V|P|V
 Overlay|EVPN multihoming|ESI, DF election, aliasing, mass withdrawal and split horizon|?|P|?|P|V|P|P|P
-Overlay|DC interconnect|Multisite, border gateway, split horizon, VNI translation and storm control|?|?|?|P|P|P|?|?
+Overlay|DC interconnect|Multisite, border gateway, split horizon, VNI translation and storm control|?|P|?|P|P|P|?|?
 Overlay|LISP and fabric access|EID, RLOC, map resolver/server, instance IDs and policy groups|P|P|C|H|?|?|-|-
 Overlay|OTV|Join interface, internal VLAN, adjacency server and AED election|X|P|?|P|-|-|-|-
 Overlay|GENEVE and GRETAP|Encapsulation, bridge membership, UDP, learning, MTU and mappings|?|?|?|?|?|?|?|V

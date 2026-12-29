@@ -4,7 +4,7 @@
 
 The physical data-link scope is Ethernet, including WAN handoffs. Management consoles are a separate access path. The variation column is a set of cases to investigate across the row. A cell does not imply that every variation exists on that platform. Version, hardware, role, license, interface type and dependencies must be recorded before qualifying a feature.
 
-[Qualification gaps](qualification.md) · [Every configuration variation](case-review.md) · [Fragment dependencies](unresolved-references.csv) · [Operational examples](operations.md) · [Per-feature test cases](matrix.csv) · [Hardware and controller cases](hardware.md) · [Image evidence and limitations](virtual-evidence.psv) · [Source register](features.psv) · [Offline fixture coverage](coverage.md) · [Release-specific schema index](schema/README.md) · [Schema search by feature](schema/search.md) · [Lab status](../lab/README.md)
+[Qualification gaps](qualification.md) · [Research notes and next checks](research-notes.psv) · [Every configuration variation](case-review.md) · [Fragment dependencies](unresolved-references.csv) · [Operational examples](operations.md) · [Per-feature test cases](matrix.csv) · [Hardware and controller cases](hardware.md) · [Image evidence and limitations](virtual-evidence.psv) · [Source register](features.psv) · [Offline fixture coverage](coverage.md) · [Release-specific schema index](schema/README.md) · [Schema search by feature](schema/search.md) · [Lab status](../lab/README.md)
 
 | Code | Interpretation |
 |---|---|
@@ -97,7 +97,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Ethernet pause | H | H | ? | H | H | H | N | H | Transmit and receive control, advertisement, peer response and pause counters |
 | NIC offload | ? | ? | ? | ? | ? | ? | ? | P | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
 | Hardware flow offload | ? | ? | ? | ? | ? | ? | ? | H | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
-| Breakout and lanes | ? | H | H | H | H | H | H | ? | Profile selection, child interfaces, naming, reload and dependency order |
+| Breakout and lanes | H | H | H | H | H | H | H | ? | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | H | H | H | H | ? | H | ? | - | Inline power, class, policing, negotiation and fault recovery |
 | Chassis and stacking | H | H | H | H | H | H | H | - | Stack member IDs, priorities, virtual chassis, SVL and dual-active detection, VDC, slot power and module provisioning |
 | Link detection | P | P | ? | P | P | P | P | P | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
@@ -126,7 +126,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | CDP | T | T | C | T | V | ? | ? | P | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | V | C | V | V | V | V | V | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | H | P | ? | T | P | V | P | ? | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
-| Fabric extenders | - | ? | - | H | ? | ? | - | - | FEX IDs, pinning, parent fabric, host ports, dual homing |
+| Fabric extenders | H | ? | - | H | ? | ? | - | - | FEX IDs, pinning, parent fabric, host ports, dual homing |
 | TRILL and FabricPath | - | - | - | H | - | - | - | - | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | ? | - | H | ? | ? | ? | - | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | T | P | C | T | P | P | P | ? | Learned MAC limits, secure MAC, aging, violation actions and recovery |
@@ -238,7 +238,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | VXLAN | ? | P | ? | V | P | V | V | V | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
 | EVPN | ? | P | ? | V | V | V | P | V | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
 | EVPN multihoming | ? | P | ? | P | V | P | P | P | ESI, DF election, aliasing, mass withdrawal and split horizon |
-| DC interconnect | ? | ? | ? | P | P | P | ? | ? | Multisite, border gateway, split horizon, VNI translation and storm control |
+| DC interconnect | ? | P | ? | P | P | P | ? | ? | Multisite, border gateway, split horizon, VNI translation and storm control |
 | LISP and fabric access | P | P | C | H | ? | ? | - | - | EID, RLOC, map resolver/server, instance IDs and policy groups |
 | OTV | X | P | ? | P | - | - | - | - | Join interface, internal VLAN, adjacency server and AED election |
 | GENEVE and GRETAP | ? | ? | ? | ? | ? | ? | ? | V | Encapsulation, bridge membership, UDP, learning, MTU and mappings |

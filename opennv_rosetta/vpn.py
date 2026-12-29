@@ -94,6 +94,16 @@ def consume_vrf(platform, config, parents, line):
     if not af:
         return False
     require(af[1] in config.get("address-family", []))
+    if (
+        platform == "iosxe"
+        and len(parents) == 2
+        and (match := re.fullmatch(r"route-target (import|export|both) (\S+) stitching", line))
+    ):
+        require(af[1] == "ipv4")
+        targets = config.setdefault("vpn-targets", {"profile": platform, "target-set": []})
+        targets["iosxe-evpn-dci-stitching"] = True
+        add_stitching(config, af[1], match[1], match[2])
+        return True
     if platform == "iosxr":
         if len(parents) == 2 and (header := re.fullmatch(r"(import|export) route-target", line)):
             require(
@@ -164,8 +174,17 @@ def validate_targets(config, *, bgp=False):
     regular_rows = data.get("target-set", [])
     stitching_rows = data.get("stitching-target-set", [])
     require(regular_rows or stitching_rows)
+    dci_stitching = data.get("iosxe-evpn-dci-stitching", False)
+    require(type(dci_stitching) is bool)
+    require("iosxe-evpn-dci-stitching" not in data or dci_stitching)
+    if dci_stitching:
+        require(platform == "iosxe" and bool(stitching_rows))
+    else:
+        require(platform != "iosxe" or not stitching_rows)
     if stitching_rows:
-        require(platform == "iosxr" and not bgp)
+        require(
+            (platform == "iosxr" and not bgp) or (platform == "iosxe" and not bgp and dci_stitching)
+        )
     for row in regular_rows:
         family = row["family"]
         direction = row["direction"]
@@ -176,24 +195,32 @@ def validate_targets(config, *, bgp=False):
             validate_rd(value)
             # ASDOT shorthand and automatic derivation are outside this literal subset.
             for key in ("import", "export") if direction == "both" else (direction,):
-                item = (family, key, value)
+                item = (False, family, key, value)
                 require(item not in seen)
                 seen.add(item)
     for row in stitching_rows:
         family = row["family"]
         direction = row["direction"]
-        require(family in {"ipv4", "ipv6"} and direction in {"import", "export"})
+        if platform == "iosxe":
+            require(family == "ipv4" and direction in {"import", "export", "both"})
+        else:
+            require(family in {"ipv4", "ipv6"} and direction in {"import", "export"})
         require(family in config.get("address-family", []))
         families.add(family)
         for value in row["value"]:
             validate_rd(value)
-            item = (family, direction, value)
-            require(item not in seen)
-            seen.add(item)
+            for key in ("import", "export") if direction == "both" else (direction,):
+                # Only the XE DCI example establishes that an identical
+                # value can serve both roles in the same direction.
+                item = (dci_stitching, family, key, value)
+                require(item not in seen)
+                seen.add(item)
     if platform in {"iosxr", "nxos"}:
         require(families == set(config.get("address-family", [])))
     if platform == "iosxe":
         require(families <= set(config.get("address-family", [])))
+        if dci_stitching:
+            require(families <= {"ipv4"})
     if platform == "iosxe_sdwan":
         require(families <= {"ipv4"} and families <= set(config.get("address-family", [])))
     if platform == "ios":
@@ -261,6 +288,13 @@ def lines(profile, config, family):
         padding = " " if profile == "ios" else "  "
         selector = "vpn-" + row["family"] + " " if profile == "eos" else ""
         result.extend(f"{padding}route-target {direction} {selector}{v}" for v in row["value"])
+    if profile == "iosxe":
+        for row in stitching_rows:
+            if family and row["family"] != family:
+                continue
+            result.extend(
+                f"  route-target {row['direction']} {value} stitching" for value in row["value"]
+            )
     return result
 
 

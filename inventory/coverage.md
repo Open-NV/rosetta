@@ -7,10 +7,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
 | ios | [243](../fixtures/typed/ios.json) | [386](../fixtures/research/ios.json) | 374 | 0 | 148 |
-| iosxe | [270](../fixtures/typed/iosxe.json) | [461](../fixtures/research/iosxe.json) | 436 | 0 | 162 |
+| iosxe | [270](../fixtures/typed/iosxe.json) | [469](../fixtures/research/iosxe.json) | 444 | 0 | 163 |
 | iosxe_sdwan | [271](../fixtures/typed/iosxe_sdwan.json) | [227](../fixtures/research/iosxe_sdwan.json) | 216 | 0 | 95 |
 | nxos | [236](../fixtures/typed/nxos.json) | [401](../fixtures/research/nxos.json) | 374 | 0 | 146 |
-| iosxr | [185](../fixtures/typed/iosxr.json) | [494](../fixtures/research/iosxr.json) | 419 | 52 | 140 |
+| iosxr | [185](../fixtures/typed/iosxr.json) | [501](../fixtures/research/iosxr.json) | 426 | 52 | 140 |
 | eos | [212](../fixtures/typed/eos.json) | [461](../fixtures/research/eos.json) | 440 | 0 | 156 |
 | sonic | [135](../fixtures/typed/sonic.json) | [519](../fixtures/research/sonic.json) | 516 | 0 | 181 |
 | vyos | [249](../fixtures/typed/vyos.json) | [538](../fixtures/research/vyos.json) | 527 | 0 | 172 |
@@ -871,6 +871,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-interface-link-status-disabled | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/system_management_commands.html) |
 | iosxe-static-group-physical-pair | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sys_mgmt/b_1718_sys_mgmt_9300_cg/administering_the_device.html#id_1828) |
 | iosxe-static-group-mixed-ports | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sys_mgmt/b_1718_sys_mgmt_9300_cg/administering_the_device.html#id_1828) |
+| iosxe-asr1000-dci-both | dc-interconnect | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m-evpn-vxlan-l3.html) |
+| iosxe-asr1000-dci-import | dc-interconnect | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m-evpn-vxlan-l3.html) |
+| iosxe-asr1000-dci-export | dc-interconnect | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m-evpn-vxlan-l3.html) |
+| iosxe-asr1000-dci-paired | dc-interconnect | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m-evpn-vxlan-l3.html) |
+| iosxe-asr1000-dci-paired-reversed | dc-interconnect | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m-evpn-vxlan-l3.html) |
+| iosxe-asr1000-dci-identical-value | dc-interconnect | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m-evpn-vxlan-l3.html) |
+| iosxe-asr1000-dci-asymmetric | dc-interconnect | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m-evpn-vxlan-l3.html) |
+| iosxe-asr1000-dci-multiple-imports | dc-interconnect | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m-evpn-vxlan-l3.html) |
 
 ## iosxe_sdwan
 
@@ -2008,6 +2016,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-rsvp-mixed-ethernet-reservations | rsvp-te | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/mpls/command/reference/b-mpls-cr-asr9000/rsvp-infrastructure-commands.html) |
 | iosxr-rsvp-mam-numeric-bc | rsvp-te | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/mpls/command/reference/b-mpls-cr-asr9000/rsvp-infrastructure-commands.html) |
 | iosxr-rsvp-mam-only-total | rsvp-te | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/mpls/command/reference/b-mpls-cr-asr9000/rsvp-infrastructure-commands.html) |
+| iosxr-linux-protection-tcp | application-hosting | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/app-hosting/b-application-hosting-configuration-guide-asr9000/access-the-networking-stack.html) |
+| iosxr-linux-protection-udp | application-hosting | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/app-hosting/b-application-hosting-configuration-guide-asr9000/access-the-networking-stack.html) |
+| iosxr-linux-protection-tcp-udp | application-hosting | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/app-hosting/b-application-hosting-configuration-guide-asr9000/access-the-networking-stack.html) |
+| iosxr-linux-protection-first-port | application-hosting | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/app-hosting/b-application-hosting-configuration-guide-asr9000/access-the-networking-stack.html) |
+| iosxr-linux-protection-last-port | application-hosting | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/app-hosting/b-application-hosting-configuration-guide-asr9000/access-the-networking-stack.html) |
+| iosxr-linux-protection-multiple-interfaces | application-hosting | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/app-hosting/b-application-hosting-configuration-guide-asr9000/access-the-networking-stack.html) |
+| iosxr-linux-protection-multiple-ports | application-hosting | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/app-hosting/b-application-hosting-configuration-guide-asr9000/access-the-networking-stack.html) |
 
 ## eos
 

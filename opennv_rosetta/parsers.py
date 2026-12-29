@@ -1968,6 +1968,8 @@ def parse(platform, text, *, mirror_platform: str | None = None):
         if platform == "eos"
         else set()
     )
+    if "ios-instant-access" in extensions:
+        extensions["ios-instant-access"].prepare(statements)
     if "ios-te" in extensions:
         extensions["ios-te"].prepare(statements)
     if "flexvpn" in extensions:

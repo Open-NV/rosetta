@@ -1081,6 +1081,356 @@
     "syntax_sha256": "2621bda7d9df94bed09c50fcf58a96cf3f2cc32fc6e464cc3e7c3820d26b17f3",
     "typed": null
   },
+  "iosxe-asr1000-dci-asymmetric": {
+    "native_sha256": "09df954eb2b8325d80373a29d999d0ce2b89d368e140eae5d60f53ee30907c32",
+    "statements": 8,
+    "syntax_sha256": "1b6c2c09c93e88ea6f4070c1e32a7153da2b5d3f3a9b0f7254ed8585057bbf80",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "DC-BLUE",
+                "route-distinguisher": "64512:300",
+                "vpn-targets": {
+                  "iosxe-evpn-dci-stitching": true,
+                  "profile": "iosxe",
+                  "stitching-target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:340"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:341"
+                      ]
+                    }
+                  ],
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:330"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:331"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "DC-BLUE"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-asr1000-dci-both": {
+    "native_sha256": "b9acb276b64baf2f804dd23a19804500dd83fcbd249c2913dc07e04d202f5bbd",
+    "statements": 5,
+    "syntax_sha256": "b9fb7046ca5047dec160a8a735356495c3c28f016b961209b318914bda8cdebb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "DC-BLUE",
+                "route-distinguisher": "64512:300",
+                "vpn-targets": {
+                  "iosxe-evpn-dci-stitching": true,
+                  "profile": "iosxe",
+                  "stitching-target-set": [
+                    {
+                      "direction": "both",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:300"
+                      ]
+                    }
+                  ],
+                  "target-set": []
+                }
+              },
+              "name": "DC-BLUE"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-asr1000-dci-export": {
+    "native_sha256": "64f0d7febf36e0b452e040d4156ee498687d9b15d84ae10a7848ee5da0751bf8",
+    "statements": 5,
+    "syntax_sha256": "a6d1d1487cf570ad3509e824fd3a32dcd6216e67fef2049e39546c0e3305934a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "DC-BLUE",
+                "route-distinguisher": "64512:300",
+                "vpn-targets": {
+                  "iosxe-evpn-dci-stitching": true,
+                  "profile": "iosxe",
+                  "stitching-target-set": [
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:302"
+                      ]
+                    }
+                  ],
+                  "target-set": []
+                }
+              },
+              "name": "DC-BLUE"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-asr1000-dci-identical-value": {
+    "native_sha256": "bbd97ef4b97b1bee34be9fcf7ce39c10deacfd7f4231ed6fb3ea7b7c4874c5fd",
+    "statements": 6,
+    "syntax_sha256": "058f22077d187d97ce7d79385d931c13ed4b2f2fc232a3c70cd1f9aedd5058c8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "DC-BLUE",
+                "route-distinguisher": "64512:300",
+                "vpn-targets": {
+                  "iosxe-evpn-dci-stitching": true,
+                  "profile": "iosxe",
+                  "stitching-target-set": [
+                    {
+                      "direction": "both",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:321"
+                      ]
+                    }
+                  ],
+                  "target-set": [
+                    {
+                      "direction": "both",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:321"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "DC-BLUE"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-asr1000-dci-import": {
+    "native_sha256": "45b1df8fa148cd7f016e4ba8343340eba6f95af0408a977ff51f570150ecee7a",
+    "statements": 5,
+    "syntax_sha256": "ddd1fe93d2c8817f376da31bf947293993908091b14b59eda2aa6471f1b0a50a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "DC-BLUE",
+                "route-distinguisher": "64512:300",
+                "vpn-targets": {
+                  "iosxe-evpn-dci-stitching": true,
+                  "profile": "iosxe",
+                  "stitching-target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:301"
+                      ]
+                    }
+                  ],
+                  "target-set": []
+                }
+              },
+              "name": "DC-BLUE"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-asr1000-dci-multiple-imports": {
+    "native_sha256": "7cb7d5df788a27831662e278db9baeadd0181a03ad9fd642e63df6b16eaf0024",
+    "statements": 7,
+    "syntax_sha256": "190e9f2787f39fe6303804f53e3eb513b0626795fc338f438c88da9a98cbb794",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "DC-BLUE",
+                "route-distinguisher": "64512:300",
+                "vpn-targets": {
+                  "iosxe-evpn-dci-stitching": true,
+                  "profile": "iosxe",
+                  "stitching-target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:351",
+                        "64512:352"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:353"
+                      ]
+                    }
+                  ],
+                  "target-set": []
+                }
+              },
+              "name": "DC-BLUE"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-asr1000-dci-paired": {
+    "native_sha256": "738ccb1c1ee3e6e249c9e87b9c085e24139f6b495bbd01ba4b319766b0d11b18",
+    "statements": 6,
+    "syntax_sha256": "0ef96e04f779c731669a70e2f222f181880ae0b8cfc2d6ce68d74debf97a8fa6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "DC-BLUE",
+                "route-distinguisher": "64512:300",
+                "vpn-targets": {
+                  "iosxe-evpn-dci-stitching": true,
+                  "profile": "iosxe",
+                  "stitching-target-set": [
+                    {
+                      "direction": "both",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:320"
+                      ]
+                    }
+                  ],
+                  "target-set": [
+                    {
+                      "direction": "both",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:310"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "DC-BLUE"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-asr1000-dci-paired-reversed": {
+    "native_sha256": "50772c3d50d93b7ef25d0772279892c6737232501fb87a7b3d4763604a15f2b6",
+    "statements": 6,
+    "syntax_sha256": "b27c12b1fcc391b6d961126b8394a2790234aae0f1ad2080ddeeccc2051dce3a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "DC-BLUE",
+                "route-distinguisher": "64512:300",
+                "vpn-targets": {
+                  "iosxe-evpn-dci-stitching": true,
+                  "profile": "iosxe",
+                  "stitching-target-set": [
+                    {
+                      "direction": "both",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:320"
+                      ]
+                    }
+                  ],
+                  "target-set": [
+                    {
+                      "direction": "both",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:310"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "DC-BLUE"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-asr900-install-boot-local": {
     "native_sha256": "0350bab0486602af676f8801dbd517f457858de98191027061de0473f9e8c35f",
     "statements": 1,

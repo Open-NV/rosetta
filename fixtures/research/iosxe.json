@@ -3225,5 +3225,61 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sys_mgmt/b_1718_sys_mgmt_9300_cg/administering_the_device.html#id_1828",
     "assumption": "Catalyst 9300 multicast physical and port-channel destinations. Mixed spelling is a test assumption. Check the bundle and VLAN together.",
     "native": "vlan 314\ninterface GigabitEthernet1/0/7\n switchport\n switchport mode access\n switchport access vlan 314\n!\ninterface Port-channel21\n switchport\n switchport mode access\n switchport access vlan 314\n!\nmac address-table static 0300.0000.0314 vlan 314 interface gigabitethernet 1/0/7 port-channel 21\n"
+  },
+  {
+    "id": "iosxe-asr1000-dci-both",
+    "feature": "dc-interconnect",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m-evpn-vxlan-l3.html",
+    "assumption": "Autonomous ASR1000 IOS XE 17.x. Synthetic IPv4 VRF fragment. Verify both target domains and route direction against the border design. This omits the NVE, bridge domain, peers, labels and forwarding state.",
+    "native": "vrf definition DC-BLUE\n rd 64512:300\n address-family ipv4\n  route-target both 64512:300 stitching\n exit-address-family\n!\n"
+  },
+  {
+    "id": "iosxe-asr1000-dci-import",
+    "feature": "dc-interconnect",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m-evpn-vxlan-l3.html",
+    "assumption": "Autonomous ASR1000 IOS XE 17.x. Synthetic IPv4 VRF fragment. Verify both target domains and route direction against the border design. This omits the NVE, bridge domain, peers, labels and forwarding state.",
+    "native": "vrf definition DC-BLUE\n rd 64512:300\n address-family ipv4\n  route-target import 64512:301 stitching\n exit-address-family\n!\n"
+  },
+  {
+    "id": "iosxe-asr1000-dci-export",
+    "feature": "dc-interconnect",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m-evpn-vxlan-l3.html",
+    "assumption": "Autonomous ASR1000 IOS XE 17.x. Synthetic IPv4 VRF fragment. Verify both target domains and route direction against the border design. This omits the NVE, bridge domain, peers, labels and forwarding state.",
+    "native": "vrf definition DC-BLUE\n rd 64512:300\n address-family ipv4\n  route-target export 64512:302 stitching\n exit-address-family\n!\n"
+  },
+  {
+    "id": "iosxe-asr1000-dci-paired",
+    "feature": "dc-interconnect",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m-evpn-vxlan-l3.html",
+    "assumption": "Autonomous ASR1000 IOS XE 17.x. Synthetic IPv4 VRF fragment. Verify both target domains and route direction against the border design. This omits the NVE, bridge domain, peers, labels and forwarding state.",
+    "native": "vrf definition DC-BLUE\n rd 64512:300\n address-family ipv4\n  route-target both 64512:310\n  route-target both 64512:320 stitching\n exit-address-family\n!\n"
+  },
+  {
+    "id": "iosxe-asr1000-dci-paired-reversed",
+    "feature": "dc-interconnect",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m-evpn-vxlan-l3.html",
+    "assumption": "Autonomous ASR1000 IOS XE 17.x. Synthetic IPv4 VRF fragment. Verify both target domains and route direction against the border design. This omits the NVE, bridge domain, peers, labels and forwarding state.",
+    "native": "vrf definition DC-BLUE\n rd 64512:300\n address-family ipv4\n  route-target both 64512:320 stitching\n  route-target both 64512:310\n exit-address-family\n!\n"
+  },
+  {
+    "id": "iosxe-asr1000-dci-identical-value",
+    "feature": "dc-interconnect",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m-evpn-vxlan-l3.html",
+    "assumption": "Autonomous ASR1000 IOS XE 17.x. Synthetic IPv4 VRF fragment. Verify both target domains and route direction against the border design. This omits the NVE, bridge domain, peers, labels and forwarding state.",
+    "native": "vrf definition DC-BLUE\n rd 64512:300\n address-family ipv4\n  route-target both 64512:321\n  route-target both 64512:321 stitching\n exit-address-family\n!\n"
+  },
+  {
+    "id": "iosxe-asr1000-dci-asymmetric",
+    "feature": "dc-interconnect",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m-evpn-vxlan-l3.html",
+    "assumption": "Autonomous ASR1000 IOS XE 17.x. Synthetic IPv4 VRF fragment. Verify both target domains and route direction against the border design. This omits the NVE, bridge domain, peers, labels and forwarding state.",
+    "native": "vrf definition DC-BLUE\n rd 64512:300\n address-family ipv4\n  route-target import 64512:330\n  route-target export 64512:331\n  route-target import 64512:340 stitching\n  route-target export 64512:341 stitching\n exit-address-family\n!\n"
+  },
+  {
+    "id": "iosxe-asr1000-dci-multiple-imports",
+    "feature": "dc-interconnect",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m-evpn-vxlan-l3.html",
+    "assumption": "Autonomous ASR1000 IOS XE 17.x. Synthetic IPv4 VRF fragment. Verify both target domains and route direction against the border design. This omits the NVE, bridge domain, peers, labels and forwarding state.",
+    "native": "vrf definition DC-BLUE\n rd 64512:300\n address-family ipv4\n  route-target import 64512:351 stitching\n  route-target import 64512:352 stitching\n  route-target export 64512:353 stitching\n exit-address-family\n!\n"
   }
 ]

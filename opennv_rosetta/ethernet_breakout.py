@@ -6,7 +6,14 @@ import re
 
 from .model import ConfigError
 
-PROFILES = {"iosxe", "eos", "nxos", "iosxr", "iosxe_sdwan"}
+PROFILES = {"ios", "iosxe", "eos", "nxos", "iosxr", "iosxe_sdwan"}
+_IOS_FOURX = re.compile(
+    r"hw-module (?:switch ([12]) )?slot (1[0-3]|[1-9]) operation-mode port-group ([1-4]) ([A-Za-z]+)\Z"
+)
+_IOS_FOURX_TYPES = {
+    "tengigabitethernet": "TenGigabitEthernet",
+    "fortygigabitethernet": "fortyGigabitEthernet",
+}
 _CISCO = re.compile(r"hw-module breakout module (1) port ([1-4](?:-[1-4])?) switch ([1-8])\Z")
 _EOS = re.compile(r"hardware port-group (1) select (Et15/1-4|Et17-20)\Z")
 _NXOS = re.compile(
@@ -65,6 +72,24 @@ class Projection:
         command = statement.command
         if not isinstance(command, str) or any(ord(char) < 32 for char in command):
             _fail()
+        if self.profile == "ios" and command.startswith("hw-module "):
+            match = _IOS_FOURX.fullmatch(command)
+            if not match:
+                _fail()
+            token = match[4]
+            interface_type = _IOS_FOURX_TYPES.get(token.lower())
+            if interface_type is None:
+                _fail()
+            item = {
+                "context": "standalone" if match[1] is None else f"switch-{match[1]}",
+                "slot": int(match[2]),
+                "port-group": int(match[3]),
+                "interface-type": interface_type,
+            }
+            candidate = {"profile": self.profile, "ios-port-group-operation": [*self.entries, item]}
+            validate(candidate)
+            self.entries.append(item)
+            return True
         if self.profile == "iosxe" and command.startswith(_CISCO_HEAD):
             match = _CISCO.fullmatch(command)
             if not match:
@@ -125,6 +150,7 @@ class Projection:
         if not self.entries:
             return None
         key = {
+            "ios": "ios-port-group-operation",
             "iosxe": "module-breakout",
             "eos": "port-group",
             "nxos": "nxos-breakout",
@@ -144,6 +170,7 @@ def validate(data: dict) -> dict:
         _fail()
     profile = data["profile"]
     key = {
+        "ios": "ios-port-group-operation",
         "iosxe": "module-breakout",
         "eos": "port-group",
         "nxos": "nxos-breakout",
@@ -153,7 +180,39 @@ def validate(data: dict) -> dict:
     if set(data) != {"profile", key} or not isinstance(data[key], list) or not data[key]:
         _fail()
     entries = data[key]
-    if profile == "iosxe":
+    if profile == "ios":
+        contexts: set[str] = set()
+        slot_types: dict[int, str] = {}
+        occupied: set[tuple[str, int, int]] = set()
+        for item in entries:
+            if (
+                not isinstance(item, dict)
+                or set(item) != {"context", "slot", "port-group", "interface-type"}
+                or not isinstance(item["context"], str)
+                or item["context"] not in {"standalone", "switch-1", "switch-2"}
+                or type(item["slot"]) is not int
+                or not 1 <= item["slot"] <= 13
+                or type(item["port-group"]) is not int
+                or not isinstance(item["interface-type"], str)
+                or item["interface-type"] not in {"TenGigabitEthernet", "fortyGigabitEthernet"}
+            ):
+                _fail()
+            maximum = 2 if item["interface-type"] == "TenGigabitEthernet" else 4
+            if not 1 <= item["port-group"] <= maximum:
+                _fail()
+            if item["interface-type"] == "fortyGigabitEthernet" and item["context"] != "standalone":
+                _fail()
+            key_tuple = (item["context"], item["slot"], item["port-group"])
+            if key_tuple in occupied:
+                _fail()
+            occupied.add(key_tuple)
+            previous_type = slot_types.setdefault(item["slot"], item["interface-type"])
+            if previous_type != item["interface-type"]:
+                _fail()
+            contexts.add(item["context"])
+        if "standalone" in contexts and len(contexts) > 1:
+            _fail()
+    elif profile == "iosxe":
         occupied: dict[tuple[int, int], set[int]] = {}
         for item in entries:
             if (
@@ -256,7 +315,16 @@ def render(profile: str, data: dict) -> str:
     validate(data)
     if data["profile"] != profile:
         _fail()
-    if profile == "iosxe":
+    if profile == "ios":
+        lines = []
+        for item in data["ios-port-group-operation"]:
+            prefix = "hw-module "
+            if item["context"] != "standalone":
+                prefix += f"{item['context'].replace('-', ' ')} "
+            lines.append(
+                f"{prefix}slot {item['slot']} operation-mode port-group {item['port-group']} {item['interface-type']}"
+            )
+    elif profile == "iosxe":
         lines = [
             f"hw-module breakout module {item['module']} port {item['port-range']} switch {item['switch']}"
             for item in data["module-breakout"]
