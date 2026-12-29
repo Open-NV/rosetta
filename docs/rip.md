@@ -8,7 +8,7 @@ The typed RIP projection keeps each process' protocol family, native grammar, an
 | --- | --- | --- |
 | IOS | Classic IPv4 RIP and [RIPng interface and process forms](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_rip/configuration/15-sy/irr-15-sy-book/ip6-rip.pdf#page=9) | [IOS 15S RIP configuration](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_rip/configuration/15-s/irr-15-s-book/irr-cfg-info-prot.pdf#page=20) |
 | IOS XE | Classic IPv4 RIP and RIPng. IPv6 forwarding and interface addressing are prerequisites for RIPng | [IOS XE 17 RIPng guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_ip6-rip-xe.html) |
-| IOS XE Catalyst SD-WAN | Selected cEdge IPv4 RIP commands. Service VPNs are 1–511 and 513–65530 for scoped RIP. Verify release qualification and template ownership. | [Qualified RIP command reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-rip-commands.html) |
+| IOS XE Catalyst SD-WAN | Selected cEdge IPv4 RIP and RIPng commands. Managed RIPng uses the fixed instance name `sdwan` and supports explicitly scoped IPv6 service VPNs. IPv6 support is documented from 17.8.1a. Service VPN IDs are 1–511 and 513–65530. Verify release qualification and template ownership. | [Qualified RIP command reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-rip-commands.html) |
 | NX-OS | Named RIP instance, IPv4/IPv6 unicast AF and directional filters per family. RIP is disabled by default. RIPv1 is not supported. RIPng support starts on Nexus 9300/9500 in 10.2(3)F. | [NX-OS 10.7 RIP guide](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-rip-93x.html), [platform release table](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-103x/m-supported-platforms-unicast-routing.pdf#page=6) |
 | IOS XR | RIPv2 with per-interface send and receive versions, passive interfaces and directional route policies. XR candidate syntax does not include `commit`. | [IOS XR 8000 RIP guide](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/implementing-rip/configure-rip.html) |
 | EOS | Global and named VRF IPv4 RIP processes, prefix selection, shutdown state, timers and directional route maps. Check image/platform support. | [EOS RIP user manual](https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip) |
@@ -31,6 +31,40 @@ The [VyOS lab](../fixtures/captures/vyos/multicast/) confirmed IPv4 RIP network,
 EOS process state uses the optional `enabled` leaf, and the `update-interval`, `expiration-time`, and `deletion-time` leaves must be supplied together. Values outside the documented range and malformed or partial timer commands are rejected.
 
 RIPv1/RIPv2 version controls apply only to IPv4 RIP. RIPng is an IPv6 process and has no `version 2` knob. IOS/XE network statements use classful IPv4 network addresses. EOS/VyOS network prefixes must be canonical prefixes. NX-OS process configuration requires a named instance and AF. XR interface send/receive values stay nested under the RIP process interface.
+
+## Managed IOS XE RIPng
+
+The managed IOS XE Catalyst SD-WAN profile has a separate, bounded RIPng
+projection. Cisco's [qualified RIP reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-rip-commands.html)
+documents IPv6 address-family support from release 17.8.1a. The process name
+must be `sdwan` on both the router and interface commands. Autonomous XE
+and IOS can use a locally chosen name. The
+[synthetic previews](../fixtures/manager/README.md) preserve the earlier
+invalid `PARTNER` example on both sides of a managed configuration change.
+
+The model keeps the shared process under `id=sdwan`, `syntax=ripng` and
+`vrf=default`. Its optional `service-vpn` list records IPv6 address families
+for VPN IDs 1–511 and 513–65530. Rosetta requires explicit VRF mode
+enablement in the same input when those families are present. Otherwise the
+`ripng-vrf-mode` leaf distinguishes enablement, disablement and omission.
+Each VPN needs a separate definition. Interface membership is never inferred.
+
+The [two-VPN preview](../fixtures/manager/ripng-vpn-scope.json) illustrates
+how global and process commands depend on one another. A full candidate can
+round-trip while the standalone process fails its independent stanza audit.
+Rosetta blocks that preview comparison. Unmodeled children of the address
+family are rejected.
+
+An enabled Ethernet link can carry a `metric-offset` from 1 through 16
+and a `summary-address` with a network-aligned IPv6 prefix. The CLI reader
+normalizes valid expanded IPv6 spellings. The model uses canonical prefixes.
+The [expected inputs](../fixtures/typed/iosxe_sdwan.json) include boundary
+offsets, a summary and two disjoint service VPNs.
+
+Verify the actual Manager and edge releases, template ownership, preview,
+VPN membership, IPv6 addresses, forwarding and policy before activation.
+Check learned, advertised, summarized and withdrawn routes with the intended
+peer. No saved preview establishes successful delivery to an edge.
 
 ## Ethernet partner regression cases
 

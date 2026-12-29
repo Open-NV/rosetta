@@ -854,7 +854,12 @@ def _check(profile, text, implicit_vrfs):
                 issues.add("redistribution-route-export-review-required")
                 if not row.keys() & {"route-map", "route-policy"}:
                     issues.add("unfiltered-redistribution-review-required")
-    for process in device.get("rip", {}).get("rip-process", []):
+    rip = device.get("rip", {})
+    if rip.get("profile") == "iosxe_sdwan" and (
+        "ripng-vrf-mode" in rip or any(p["family"] == "ipv6" for p in rip.get("rip-process", []))
+    ):
+        issues.add("managed-ripng-release-vpn-and-policy-review-required")
+    for process in rip.get("rip-process", []):
         if process.keys() & {"redistribute-static-map", "redistribute-direct-map"}:
             issues.add("redistribution-route-export-review-required")
         if any(

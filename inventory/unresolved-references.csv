@@ -188,6 +188,10 @@ iosxe_sdwan,typed,dhcp-relay-profile,dhcp-relay-vrf,1
 iosxe_sdwan,typed,dhcp-relay-profile,interface-vrf,1
 iosxe_sdwan,typed,dhcpserver-service-vpn,dhcp-server-vrf,1
 iosxe_sdwan,typed,pbr-binding-ipv4,pbr-route-map,1
+iosxe_sdwan,typed,rip-ipv6-minimum,ripng-service-vpn,1
+iosxe_sdwan,typed,rip-ipv6-maximum,ripng-service-vpn,1
+iosxe_sdwan,typed,rip-ipv6-summary,ripng-service-vpn,1
+iosxe_sdwan,typed,rip-ipv6-partner-aggregate,ripng-service-vpn,1
 iosxe_sdwan,typed,rip-extranet-service-vpn,rip-vrf,2
 iosxe_sdwan,typed,rip-extranet-passive-interface,rip-interface,1
 iosxe_sdwan,typed,grouplimit-bare,bgp-external-peer-group,1

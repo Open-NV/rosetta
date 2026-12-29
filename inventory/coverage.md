@@ -8,7 +8,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 |---|---:|---:|---:|---:|---:|
 | ios | [198](../fixtures/typed/ios.json) | [310](../fixtures/research/ios.json) | 292 | 0 | 144 |
 | iosxe | [218](../fixtures/typed/iosxe.json) | [384](../fixtures/research/iosxe.json) | 350 | 0 | 157 |
-| iosxe_sdwan | [222](../fixtures/typed/iosxe_sdwan.json) | [215](../fixtures/research/iosxe_sdwan.json) | 201 | 0 | 92 |
+| iosxe_sdwan | [228](../fixtures/typed/iosxe_sdwan.json) | [215](../fixtures/research/iosxe_sdwan.json) | 201 | 0 | 92 |
 | nxos | [183](../fixtures/typed/nxos.json) | [327](../fixtures/research/nxos.json) | 291 | 0 | 143 |
 | iosxr | [151](../fixtures/typed/iosxr.json) | [430](../fixtures/research/iosxr.json) | 343 | 51 | 138 |
 | eos | [165](../fixtures/typed/eos.json) | [303](../fixtures/research/eos.json) | 270 | 0 | 151 |

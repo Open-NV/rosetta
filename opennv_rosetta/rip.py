@@ -6,7 +6,7 @@ import ipaddress
 import re
 from dataclasses import dataclass, field
 
-from .model import ConfigError, validate_data_interface_name
+from .model import ConfigError, ip, validate_data_interface_name
 from .xr_interfaces import normalize_name
 
 PROFILES = {"ios", "iosxe", "iosxe_sdwan", "nxos", "iosxr", "eos", "vyos"}
@@ -210,6 +210,8 @@ class Projection:
     platform: str
     processes: list[dict] = field(default_factory=list)
 
+    _ripng_vrf_mode: bool | None = field(default=None, init=False)
+    _ripng_af: str | None = field(default=None, init=False, repr=False, compare=False)
     _links: dict = field(default_factory=dict, init=False, repr=False, compare=False)
 
     # NX-OS filter commands name a family and port but omit the process tag.
@@ -228,6 +230,8 @@ class Projection:
             by_name[name] = {"name": name}
             links.append(by_name[name])
         for leaf, value in values.items():
+            if leaf in {"metric-offset", "summary-address"} and leaf in by_name[name]:
+                _fail("Duplicate managed RIPng interface control")
             if leaf in (*_EOS_FILTERS, *_XR_FILTERS) and leaf in by_name[name]:
                 _fail("Duplicate RIP interface filter")
             _put(by_name[name], leaf, value)
@@ -259,6 +263,19 @@ class Projection:
         if self.platform == "vyos":
             return self._vyos(stmt)
         head, *tail = (*stmt.parents, stmt.command)
+        previous_af, self._ripng_af = self._ripng_af, None
+        if head == previous_af and tail == ["exit-address-family"]:
+            return True
+
+        if (
+            self.platform == MANAGED
+            and not tail
+            and head in {"ipv6 rip vrf-mode enable", "no ipv6 rip vrf-mode enable"}
+        ):
+            if self._ripng_vrf_mode is not None:
+                _fail("Duplicate RIPng VRF mode")
+            self._ripng_vrf_mode = not head.startswith("no ")
+            return True
 
         # Protocol attachments beneath the main parser's interface header.
         if self.platform in CLASSIC | {MANAGED} and head.startswith("interface "):
@@ -277,6 +294,25 @@ class Projection:
                     "default", "ipv4", syntax="classic" if self.platform in CLASSIC else "managed"
                 )
                 self._attach(row, name, **{m[1] + "-version": m[2]})
+                return True
+            if (
+                self.platform == MANAGED
+                and len(tail) == 1
+                and (
+                    m := re.fullmatch(
+                        r"ipv6 rip sdwan (metric-offset|summary-address) (\S+)", tail[0]
+                    )
+                )
+            ):
+                key, value = m.groups()
+                if key == "metric-offset":
+                    if not re.fullmatch(r"[1-9][0-9]?", value):
+                        _fail("Invalid managed RIPng metric offset")
+                    value = int(value)
+                else:
+                    value = ip(value, "network", 6)
+                row = self._get("sdwan", "ipv6", syntax="ripng")
+                self._attach(row, name, **{key: value})
                 return True
             if len(tail) == 1 and (m := re.fullmatch(r"ipv6 rip (\S+) enable", tail[0])):
                 if self.platform not in {"ios", "iosxe", MANAGED}:
@@ -327,11 +363,19 @@ class Projection:
                     return True
                 row = self._get("default", "ipv4")
                 return self._classic_command(row, tail)
-            if (m := re.fullmatch(r"ipv6 router rip (\S+)", head)) and not tail:
-                if self.platform not in {"ios", "iosxe", MANAGED}:
-                    return False
-                row = self._get(_name(m[1]), "ipv6", syntax="ripng")
-                return True
+            if m := re.fullmatch(r"ipv6 router rip (\S+)", head):
+                if not tail:
+                    self._get(_name(m[1]), "ipv6", syntax="ripng")
+                    return True
+                if (
+                    self.platform == MANAGED
+                    and len(tail) == 1
+                    and (af := re.fullmatch(r"address-family ipv6 vrf ([1-9][0-9]{0,4})", tail[0]))
+                ):
+                    row = self._get(_name(m[1]), "ipv6", syntax="ripng")
+                    self._ripng_af = head
+                    row.setdefault("service-vpn", []).append(int(af[1]))
+                    return True
             return False
 
         if self.platform == "nxos":
@@ -577,27 +621,42 @@ class Projection:
                 if key not in attached:
                     _fail("NX-OS RIP settings require an attachment in the same family")
                 attached[key].update(options)
-        if not self.processes:
+        if not self.processes and self._ripng_vrf_mode is None:
             return None
-        result = {"profile": self.platform, "rip-process": self.processes}
+        result = {"profile": self.platform}
+        if self._ripng_vrf_mode is not None:
+            result["ripng-vrf-mode"] = self._ripng_vrf_mode
+        if self.processes:
+            result["rip-process"] = self.processes
         validate(result)
         return result
 
 
 def validate(data):
-    if not isinstance(data, dict) or set(data) != {"profile", "rip-process"}:
+    if (
+        not isinstance(data, dict)
+        or "profile" not in data
+        or not data.keys() & {"rip-process", "ripng-vrf-mode"}
+        or data.keys() - {"profile", "rip-process", "ripng-vrf-mode"}
+    ):
         _fail("Invalid RIP subtree")
     profile = data["profile"]
     if (
         not isinstance(profile, str)
         or profile not in PROFILES
-        or not isinstance(data["rip-process"], list)
-        or not data["rip-process"]
+        or (
+            "rip-process" in data
+            and (not isinstance(data["rip-process"], list) or not data["rip-process"])
+        )
+        or (
+            "ripng-vrf-mode" in data
+            and (profile != MANAGED or type(data["ripng-vrf-mode"]) is not bool)
+        )
     ):
         _fail("Invalid RIP profile or process list")
     keys = set()
     nx_attachments = set()
-    for row in data["rip-process"]:
+    for row in data.get("rip-process", []):
         if not isinstance(row, dict) or not {"id", "family", "vrf", "syntax"} <= row.keys():
             _fail("Incomplete RIP process")
         if set(row) - {
@@ -613,6 +672,7 @@ def validate(data):
             *_OFFSETS,
             "rip-network",
             "rip-passive-interface",
+            "service-vpn",
             "rip-interface",
             "distance",
             "maximum-paths",
@@ -643,6 +703,20 @@ def validate(data):
         _name(ident) if ident != "default" else None
         if syntax in {"classic", "managed", "xr", "eos", "set"} and ident != "default":
             _fail("This RIP syntax does not preserve a named process ID")
+        if profile == MANAGED and syntax == "ripng" and ident != "sdwan":
+            _fail("Managed RIPng requires the sdwan instance")
+        if "service-vpn" in row:
+            vpns = row["service-vpn"]
+            if (
+                profile != MANAGED
+                or syntax != "ripng"
+                or data.get("ripng-vrf-mode") is not True
+                or not isinstance(vpns, list)
+                or not vpns
+                or any(not _number(v, 1, 65530) or v == 512 for v in vpns)
+                or len(vpns) != len(set(vpns))
+            ):
+                _fail("Expected unique RIPng service VPNs with managed VRF mode enabled")
         if profile == "eos":
             _name(vrf)
         elif profile == MANAGED and syntax == "ripng" and vrf != "default":
@@ -804,6 +878,8 @@ def validate(data):
                     "send-version",
                     "receive-version",
                     "passive",
+                    "metric-offset",
+                    "summary-address",
                     *_OFFSETS,
                     *_AUTH,
                     "distribute-list-in",
@@ -813,6 +889,16 @@ def validate(data):
                     *_XR_FILTERS,
                 }:
                     _fail("Unsupported RIP interface field")
+                if link.keys() & {"metric-offset", "summary-address"}:
+                    if profile != MANAGED or syntax != "ripng" or family != "ipv6":
+                        _fail("Metric offset and summary require managed RIPng")
+                    if "metric-offset" in link and not _number(link["metric-offset"], 1, 16):
+                        _fail("Invalid managed RIPng metric offset")
+                    if (
+                        "summary-address" in link
+                        and ip(link["summary-address"], "network", 6) != link["summary-address"]
+                    ):
+                        _fail("Expected a canonical IPv6 summary prefix")
                 if "enabled" in link and (
                     not isinstance(link["enabled"], bool)
                     or not link["enabled"]
@@ -881,8 +967,10 @@ def render(platform, data):
     if platform != data["profile"]:
         _fail("RIP translation is restricted to its source profile")
     lines = []
+    if "ripng-vrf-mode" in data:
+        lines.append(("" if data["ripng-vrf-mode"] else "no ") + "ipv6 rip vrf-mode enable")
     managed_header = False
-    for row in data["rip-process"]:
+    for row in data.get("rip-process", []):
         syntax, family = row["syntax"], row["family"]
         if syntax == "set":
             proto = "rip" if family == "ipv4" else "ripng"
@@ -968,9 +1056,14 @@ def render(platform, data):
             continue
         if syntax == "ripng":
             lines.append(f"ipv6 router rip {row['id']}")
+            for vpn in row.get("service-vpn", []):
+                lines.extend((f" address-family ipv6 vrf {vpn}", " exit-address-family"))
             for link in row.get("rip-interface", []):
                 lines.append(f"interface {link['name']}")
                 lines.append(f" ipv6 rip {row['id']} enable")
+                for key in ("metric-offset", "summary-address"):
+                    if key in link:
+                        lines.append(f" ipv6 rip {row['id']} {key} {link[key]}")
             continue
         if syntax == "managed":
             if managed_header:

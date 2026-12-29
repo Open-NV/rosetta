@@ -44,6 +44,12 @@ MANAGER_EXAMPLES = {
     "RIP and RIPng": (
         "fixtures/manager/rip-service-network.json",
         "fixtures/manager/rip-passive.json",
+        "fixtures/manager/ripng-partner.json",
+        "fixtures/manager/ripng-vpn-scope.json",
+        "fixtures/manager/ripng-offset.json",
+        "fixtures/manager/ripng-invalid-instance.json",
+        "fixtures/manager/ripng-invalid-existing.json",
+        "fixtures/manager/ripng-missing-mode.json",
     ),
     "Global IPv6 unicast routing": (
         "fixtures/manager/ipv6-forwarding-disable.json",
@@ -197,7 +203,8 @@ LAB_OBJECTIVES = {
     ),
     ("iosxe_sdwan", "RIP and RIPng"): (
         "Confirm Manager preview and attachment for the intended service VPN. Verify IPv4 "
-        "partner prefixes in that VPN, isolation from other VPNs and rollback"
+        "partner prefixes in that VPN, isolation from other VPNs and rollback. For RIPng, "
+        "check the sdwan instance, VRF mode, IPv6 summaries, received metrics and withdrawals"
     ),
     ("iosxe_sdwan", "SPAN and ERSPAN"): (
         "On supported physical hardware, verify source and destination roles, filters, "

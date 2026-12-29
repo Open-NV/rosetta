@@ -4015,7 +4015,7 @@
   },
   {
     "id": "rip-ipv6-partner",
-    "native": "ipv6 router rip PARTNER\ninterface GigabitEthernet2\n ipv6 rip PARTNER enable\n",
+    "native": "ipv6 router rip sdwan\ninterface GigabitEthernet2\n ipv6 rip sdwan enable\n",
     "expected": {
       "opennv-rosetta:device": {
         "interfaces": {
@@ -4032,7 +4032,7 @@
           "profile": "iosxe_sdwan",
           "rip-process": [
             {
-              "id": "PARTNER",
+              "id": "sdwan",
               "family": "ipv6",
               "syntax": "ripng",
               "vrf": "default",
@@ -4041,6 +4041,193 @@
                   "name": "GigabitEthernet2",
                   "enabled": true
                 }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "rip-ipv6-mode-0",
+    "native": "no ipv6 rip vrf-mode enable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "rip": {
+          "profile": "iosxe_sdwan",
+          "ripng-vrf-mode": false
+        }
+      }
+    }
+  },
+  {
+    "id": "rip-ipv6-mode-1",
+    "native": "ipv6 rip vrf-mode enable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "rip": {
+          "profile": "iosxe_sdwan",
+          "ripng-vrf-mode": true
+        }
+      }
+    }
+  },
+  {
+    "id": "rip-ipv6-minimum",
+    "native": "ipv6 rip vrf-mode enable\nipv6 router rip sdwan\n address-family ipv6 vrf 1\n exit-address-family\ninterface GigabitEthernet2\n ipv6 rip sdwan enable\n ipv6 rip sdwan metric-offset 1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2"
+              }
+            }
+          ]
+        },
+        "rip": {
+          "profile": "iosxe_sdwan",
+          "ripng-vrf-mode": true,
+          "rip-process": [
+            {
+              "id": "sdwan",
+              "family": "ipv6",
+              "syntax": "ripng",
+              "vrf": "default",
+              "rip-interface": [
+                {
+                  "name": "GigabitEthernet2",
+                  "enabled": true,
+                  "metric-offset": 1
+                }
+              ],
+              "service-vpn": [
+                1
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "rip-ipv6-maximum",
+    "native": "ipv6 rip vrf-mode enable\nipv6 router rip sdwan\n address-family ipv6 vrf 65530\n exit-address-family\ninterface GigabitEthernet2\n ipv6 rip sdwan enable\n ipv6 rip sdwan metric-offset 16\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2"
+              }
+            }
+          ]
+        },
+        "rip": {
+          "profile": "iosxe_sdwan",
+          "ripng-vrf-mode": true,
+          "rip-process": [
+            {
+              "id": "sdwan",
+              "family": "ipv6",
+              "syntax": "ripng",
+              "vrf": "default",
+              "rip-interface": [
+                {
+                  "name": "GigabitEthernet2",
+                  "enabled": true,
+                  "metric-offset": 16
+                }
+              ],
+              "service-vpn": [
+                65530
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "rip-ipv6-summary",
+    "native": "ipv6 rip vrf-mode enable\nipv6 router rip sdwan\n address-family ipv6 vrf 511\n exit-address-family\n address-family ipv6 vrf 513\n exit-address-family\ninterface GigabitEthernet2\n ipv6 rip sdwan enable\n ipv6 rip sdwan summary-address 2001:db8:1200::/40\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2"
+              }
+            }
+          ]
+        },
+        "rip": {
+          "profile": "iosxe_sdwan",
+          "ripng-vrf-mode": true,
+          "rip-process": [
+            {
+              "id": "sdwan",
+              "family": "ipv6",
+              "syntax": "ripng",
+              "vrf": "default",
+              "rip-interface": [
+                {
+                  "name": "GigabitEthernet2",
+                  "enabled": true,
+                  "summary-address": "2001:db8:1200::/40"
+                }
+              ],
+              "service-vpn": [
+                511,
+                513
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "rip-ipv6-partner-aggregate",
+    "native": "ipv6 rip vrf-mode enable\nipv6 router rip sdwan\n address-family ipv6 vrf 10\n exit-address-family\n address-family ipv6 vrf 513\n exit-address-family\ninterface GigabitEthernet2\n ipv6 rip sdwan enable\n ipv6 rip sdwan metric-offset 10\n ipv6 rip sdwan summary-address 2001:db8:1200::/40\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2"
+              }
+            }
+          ]
+        },
+        "rip": {
+          "profile": "iosxe_sdwan",
+          "ripng-vrf-mode": true,
+          "rip-process": [
+            {
+              "id": "sdwan",
+              "family": "ipv6",
+              "syntax": "ripng",
+              "vrf": "default",
+              "rip-interface": [
+                {
+                  "name": "GigabitEthernet2",
+                  "enabled": true,
+                  "metric-offset": 10,
+                  "summary-address": "2001:db8:1200::/40"
+                }
+              ],
+              "service-vpn": [
+                10,
+                513
               ]
             }
           ]

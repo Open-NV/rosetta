@@ -42,8 +42,9 @@ def rip_vectors(platform, port, case):
                 rip={"profile": platform, "rip-process": [process]},
             )
     if platform in {"ios", "iosxe", "iosxe_sdwan"}:
+        instance = "sdwan" if platform == "iosxe_sdwan" else "PARTNER"
         process = {
-            "id": "PARTNER",
+            "id": instance,
             "family": "ipv6",
             "syntax": "ripng",
             "vrf": "default",
@@ -51,10 +52,45 @@ def rip_vectors(platform, port, case):
         }
         yield case(
             "rip-ipv6-partner",
-            f"ipv6 router rip PARTNER\ninterface {port}\n ipv6 rip PARTNER enable",
+            f"ipv6 router rip {instance}\ninterface {port}\n ipv6 rip {instance} enable",
             interfaces={"interface": [{"name": port, "config": {"name": port}}]},
             rip={"profile": platform, "rip-process": [process]},
         )
+    if platform == "iosxe_sdwan":
+        mode = "ipv6 rip vrf-mode enable"
+        for enabled in (False, True):
+            yield case(
+                "rip-ipv6-mode-" + str(int(enabled)),
+                ("" if enabled else "no ") + mode,
+                rip={"profile": platform, "ripng-vrf-mode": enabled},
+            )
+        for tag, vpns, metric, summary in (
+            ("minimum", [1], 1, None),
+            ("maximum", [65530], 16, None),
+            ("summary", [511, 513], None, "2001:db8:1200::/40"),
+            ("partner-aggregate", [10, 513], 10, "2001:db8:1200::/40"),
+        ):
+            lines = [mode, "ipv6 router rip sdwan"]
+            for vpn in vpns:
+                lines.extend((f" address-family ipv6 vrf {vpn}", " exit-address-family"))
+            lines.extend((f"interface {port}", " ipv6 rip sdwan enable"))
+            link = {"name": port, "enabled": True}
+            if metric is not None:
+                link["metric-offset"] = metric
+                lines.append(f" ipv6 rip sdwan metric-offset {metric}")
+            if summary:
+                link["summary-address"] = summary
+                lines.append(f" ipv6 rip sdwan summary-address {summary}")
+            yield case(
+                "rip-ipv6-" + tag,
+                "\n".join(lines),
+                interfaces={"interface": [{"name": port, "config": {"name": port}}]},
+                rip={
+                    "profile": platform,
+                    "ripng-vrf-mode": True,
+                    "rip-process": [{**process, "service-vpn": vpns, "rip-interface": [link]}],
+                },
+            )
     if platform == "eos":
         for vrf in ("default", "PARTNER", "PARTNER-B"):
             header = "router rip" if vrf == "default" else f"router rip vrf {vrf}"

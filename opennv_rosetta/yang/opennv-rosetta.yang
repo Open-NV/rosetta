@@ -11,6 +11,8 @@ module opennv-rosetta {
       "Add Ethernet ICMP generation controls, explicit managed IPv6 routing
        state, managed IPv4 BGP prefix limits on externally defined groups,
        autonomous IOS XE SRv6 locators and explicit NAT operating modes.
+       Constrain managed RIPng to the sdwan instance and represent its
+       explicit VRF mode, service VPNs, metric offsets and summaries.
        Keep centralized Controller policies in opennv-sdwan-controller.";
   }
   revision 2026-12-28 {
@@ -3537,8 +3539,20 @@ module opennv-rosetta {
     container rip {
       presence "Profile-scoped RIP and RIPng configuration";
       leaf profile { type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; enum iosxr; enum eos; enum vyos; } mandatory true; }
+      leaf ripng-vrf-mode {
+        type boolean;
+        must "../profile = 'iosxe_sdwan'";
+        description "Explicit global RIPng VRF mode. Omission is unspecified.";
+      }
       list rip-process {
         key "id family vrf";
+        must "../profile != 'iosxe_sdwan' or syntax != 'ripng' or (id = 'sdwan' and family = 'ipv6' and vrf = 'default')";
+        leaf-list service-vpn {
+          type uint16 { range "1..511 | 513..65530"; }
+          ordered-by user;
+          must "../../profile = 'iosxe_sdwan' and ../syntax = 'ripng' and ../../ripng-vrf-mode = 'true'";
+          description "Scoped IPv6 address families under the shared managed RIPng process.";
+        }
         leaf id { type identifier; }
         leaf family { type enumeration { enum ipv4; enum ipv6; } }
         leaf vrf { type string { length "1..32"; } }
@@ -3654,6 +3668,16 @@ module opennv-rosetta {
           key name;
           leaf name { type identifier; }
           leaf enabled { type boolean; }
+          leaf metric-offset {
+            type uint8 { range "1..16"; }
+            must "../../../profile = 'iosxe_sdwan' and ../../syntax = 'ripng' and ../enabled = 'true'";
+            description "Increment applied to a received RIPng metric.";
+          }
+          leaf summary-address {
+            type prefix;
+            must "../../../profile = 'iosxe_sdwan' and ../../syntax = 'ripng' and ../enabled = 'true'";
+            description "Canonical IPv6 network summarized on this link.";
+          }
           leaf send-version { type string { pattern '(1|2|1 2)'; } }
           leaf receive-version { type string { pattern '(1|2|1 2)'; } }
           leaf passive { type boolean; }

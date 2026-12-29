@@ -1,0 +1,4 @@
+{
+  "existingConfig": "system\n host-name lab-edge-01\n system-ip 10.255.0.11\n site-id 101\n organization-name LAB-OVERLAY\n vbond 192.0.2.11\n",
+  "newConfig": "system\n host-name lab-edge-01\n system-ip 10.255.0.11\n site-id 101\n organization-name LAB-OVERLAY\n vbond 192.0.2.11\n!\nipv6 rip vrf-mode enable\nipv6 router rip sdwan\n address-family ipv6 vrf 10\n exit-address-family\n address-family ipv6 vrf 513\n exit-address-family\ninterface GigabitEthernet2\n ipv6 rip sdwan enable\n ipv6 rip sdwan metric-offset 10\n ipv6 rip sdwan summary-address 2001:db8:1200::/40\n"
+}

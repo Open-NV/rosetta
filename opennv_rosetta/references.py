@@ -1226,6 +1226,8 @@ def check_references(
             ref("rip-nxos-feature", index, "rip" in nxos_features)
         if process["vrf"] != "default":
             ref("rip-vrf", index, process["vrf"] in vrfs)
+        for vpn in process.get("service-vpn", []):
+            ref("ripng-service-vpn", index, str(vpn) in vrfs)
         if "route-map" in process.get("default-originate", {}):
             ref(
                 "rip-default-route-map",
