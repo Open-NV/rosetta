@@ -2672,5 +2672,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_m_cmds.pdf#page=140",
     "assumption": "Nexus 9000 10.6(3) neighbor unicast AF. Test the upper warning threshold and the default overflow response independently. The local profile keeps a conservative 300000-prefix ceiling.",
     "native": "router bgp 64512\n neighbor 2001:db8:120::74\n  remote-as 64513\n  address-family ipv6 unicast\n   maximum-prefix 9000 100\n"
+  },
+  {
+    "id": "nxos-bgp-advertise-standard",
+    "feature": "routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_s_cmds.html",
+    "assumption": "Nexus 9000 neighbor unicast family. Preserve an explicitly requested standard community attribute separately from the bare spelling. Confirm effective export and any refresh on the exact release.",
+    "native": "feature bgp\nrouter bgp 64512\n neighbor 192.0.2.43\n  remote-as 64513\n  address-family ipv4 unicast\n   send-community standard\n"
+  },
+  {
+    "id": "nxos-bgp-advertise-extended",
+    "feature": "routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_s_cmds.html",
+    "assumption": "Nexus 9000 neighbor unicast family. Check extended attribute propagation and any outbound import policy at the receiver. Confirm effective export and any refresh on the exact release.",
+    "native": "feature bgp\nrouter bgp 64512\n neighbor 2001:db8:53::12\n  remote-as 64513\n  address-family ipv6 unicast\n   send-community extended\n"
+  },
+  {
+    "id": "nxos-bgp-advertise-both-discard",
+    "feature": "routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_s_cmds.html",
+    "assumption": "Nexus 9000 neighbor unicast family. Export both standard and extended communities. The discard ceiling limits received prefixes independently. Check the 10.6(3) discard syntax. Confirm effective export and any refresh on the exact release.",
+    "native": "feature bgp\nrouter bgp 64512\n neighbor 192.0.2.44\n  remote-as 64513\n  address-family ipv4 unicast\n   send-community both\n   maximum-prefix 2000 80 discard\n"
+  },
+  {
+    "id": "nxos-bgp-advertise-v6-bare-restart",
+    "feature": "routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_s_cmds.html",
+    "assumption": "Nexus 9000 neighbor unicast family. A bare outbound send-community setting shares this AF with an incoming prefix cap and a five-minute restart. Confirm effective export and any refresh on the exact release.",
+    "native": "feature bgp\nrouter bgp 64512\n neighbor 2001:db8:53::13\n  remote-as 64513\n  address-family ipv6 unicast\n   send-community\n   maximum-prefix 900 restart 5\n"
   }
 ]

@@ -3196,3 +3196,7 @@ sonic-bgp-prefix-limit-restart-65535-seconds|Prefix limits
 sonic-bgp-prefix-limit-threshold-restart-enforced|Prefix limits
 sonic-bgp-prefix-limit-threshold-warning-only|Prefix limits
 sonic-bgp-prefix-limit-explicit-false-no-restart|Prefix limits
+nxos-bgp-advertise-standard|Neighbors
+nxos-bgp-advertise-extended|Neighbors
+nxos-bgp-advertise-both-discard|Neighbors
+nxos-bgp-advertise-v6-bare-restart|Neighbors

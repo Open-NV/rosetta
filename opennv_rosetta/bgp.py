@@ -95,6 +95,10 @@ def render_peer_families(platform, peer):
         for direction in ("in", "out"):
             if name := cfg.get(route_key + direction):
                 lines.append(f"   {route_key[:-1]} {name} {direction}")
+        if value := cfg.get("send-community"):
+            if platform != "nxos" or row["name"] not in bgp_controls.FAMILIES:
+                raise ConfigError("Expected Nexus unicast community setting")
+            lines.append("   send-community" + ("" if value == "bare" else " " + value))
         lines.extend(bgp_controls.lines(platform, cfg, "   "))
         yield from lines
 
@@ -307,6 +311,10 @@ def validate_bgp(bgp):
                 raise ConfigError("Unsupported IOS XR provider VPN family option")
             if cfg.get("activate") is not True:
                 raise ConfigError("BGP neighbor address family must be activated")
+            if "send-community" in cfg and (
+                row["profile"] != "nxos" or row["name"] not in bgp_controls.FAMILIES
+            ):
+                raise ConfigError("Expected a Nexus unicast peer for send-community")
             if row["profile"] == "iosxr" and any(k.startswith("route-map-") for k in cfg):
                 raise ConfigError("IOS XR neighbor address family requires route-policy")
             if row["profile"] == "nxos" and any(k.startswith("route-policy-") for k in cfg):

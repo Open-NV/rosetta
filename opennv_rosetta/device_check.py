@@ -217,6 +217,12 @@ def _check(profile, text, implicit_vrfs):
         issues.add("vyos-bgp-outbound-prefix-limit-and-advertisement-review-required")
     if any(p.get("config", {}).get("peer-controls", {}).get("discard-excess") for p in scopes):
         issues.add("bgp-prefix-discard-release-and-route-recovery-review-required")
+    if any(
+        row["profile"] == "nxos" and "send-community" in row["config"]
+        for neighbor in peer_rows
+        for row in neighbor.get("neighbor-afi-safi", [])
+    ):
+        issues.add("nxos-bgp-community-export-and-peer-refresh-review-required")
     if any(af.get("peer-group-limit") for af in global_bgp.get("afi-safi", [])):
         issues.add("bgp-peer-group-membership-and-prefix-limit-review-required")
     for peer in global_bgp.get("neighbor", []):

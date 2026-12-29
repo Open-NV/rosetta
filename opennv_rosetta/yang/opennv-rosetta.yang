@@ -9352,6 +9352,13 @@ module opennv-rosetta {
             container config {
               uses bgp-peer-controls;
               leaf activate { type boolean; mandatory true; }
+              leaf send-community {
+                type enumeration { enum bare; enum standard; enum extended; enum both; }
+                must "../../profile='nxos' and (../../name='ipv4-unicast' or ../../name='ipv6-unicast')";
+                description
+                  "NX-OS unicast neighbor community advertisement command.
+                   The bare form preserves the absence of a keyword.";
+              }
               leaf route-policy-in { type identifier; }
               leaf route-policy-out { type identifier; }
               leaf route-map-in { type identifier; }

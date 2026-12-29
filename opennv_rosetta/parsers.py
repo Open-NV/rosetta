@@ -304,6 +304,13 @@ class Projection:
         )
         if line is None:
             return True
+        if profile == "nxos" and (
+            send := re.fullmatch(r"send-community(?: (standard|extended|both))?", line)
+        ):
+            if name not in bgp_controls.FAMILIES or "send-community" in row["config"]:
+                raise ConfigError("Expected a single Nexus unicast community setting")
+            row["config"]["send-community"] = send[1] or "bare"
+            return True
         if options := bgp_controls.parse_cli(profile, line):
             bgp_controls.attach(row["config"], profile, options)
             return True
