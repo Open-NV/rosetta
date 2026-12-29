@@ -1,0 +1,194 @@
+{
+  "case_set_id": "eos-pref64-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "ipv6 nd ra pref64",
+    "interface Vlan87"
+  ],
+  "cases": [
+    {
+      "id": "pref64-well-known",
+      "source": "https://www.arista.com/en/support/toi/tag/pref64",
+      "assumption": "Check the RFC 8781 advertisement spelling on a separate SVI for /96. No translator or traffic is configured.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Vlan870",
+          "mode": "interface"
+        },
+        {
+          "command": "ipv6 nd ra pref64 64:ff9b::/96",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Vlan870",
+        "   ipv6 nd ra pref64 64:ff9b::/96"
+      ]
+    },
+    {
+      "id": "pref64-prefix-96",
+      "source": "https://www.arista.com/en/support/toi/tag/pref64",
+      "assumption": "Check the RFC 8781 advertisement spelling on a separate SVI for /96. No translator or traffic is configured.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Vlan871",
+          "mode": "interface"
+        },
+        {
+          "command": "ipv6 nd ra pref64 2001:db8:96::/96",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Vlan871",
+        "   ipv6 nd ra pref64 2001:db8:96::/96"
+      ]
+    },
+    {
+      "id": "pref64-prefix-64",
+      "source": "https://www.arista.com/en/support/toi/tag/pref64",
+      "assumption": "Check the RFC 8781 advertisement spelling on a separate SVI for /64. No translator or traffic is configured.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Vlan872",
+          "mode": "interface"
+        },
+        {
+          "command": "ipv6 nd ra pref64 2001:db8:64::/64",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Vlan872",
+        "   ipv6 nd ra pref64 2001:db8:64::/64"
+      ]
+    },
+    {
+      "id": "pref64-prefix-56",
+      "source": "https://www.arista.com/en/support/toi/tag/pref64",
+      "assumption": "Check the RFC 8781 advertisement spelling on a separate SVI for /56. No translator or traffic is configured.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Vlan873",
+          "mode": "interface"
+        },
+        {
+          "command": "ipv6 nd ra pref64 2001:db8:56:700::/56",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Vlan873",
+        "   ipv6 nd ra pref64 2001:db8:56:700::/56"
+      ]
+    },
+    {
+      "id": "pref64-prefix-48",
+      "source": "https://www.arista.com/en/support/toi/tag/pref64",
+      "assumption": "Check the RFC 8781 advertisement spelling on a separate SVI for /48. No translator or traffic is configured.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Vlan874",
+          "mode": "interface"
+        },
+        {
+          "command": "ipv6 nd ra pref64 2001:db8:48::/48",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Vlan874",
+        "   ipv6 nd ra pref64 2001:db8:48::/48"
+      ]
+    },
+    {
+      "id": "pref64-prefix-40",
+      "source": "https://www.arista.com/en/support/toi/tag/pref64",
+      "assumption": "Check the RFC 8781 advertisement spelling on a separate SVI for /40. No translator or traffic is configured.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Vlan875",
+          "mode": "interface"
+        },
+        {
+          "command": "ipv6 nd ra pref64 2001:db8:2500::/40",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Vlan875",
+        "   ipv6 nd ra pref64 2001:db8:2500::/40"
+      ]
+    },
+    {
+      "id": "pref64-prefix-32",
+      "source": "https://www.arista.com/en/support/toi/tag/pref64",
+      "assumption": "Check the RFC 8781 advertisement spelling on a separate SVI for /32. No translator or traffic is configured.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Vlan876",
+          "mode": "interface"
+        },
+        {
+          "command": "ipv6 nd ra pref64 2001:db8::/32",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Vlan876",
+        "   ipv6 nd ra pref64 2001:db8::/32"
+      ]
+    },
+    {
+      "id": "pref64-unassigned-length-72",
+      "source": "https://www.arista.com/en/support/toi/tag/pref64",
+      "assumption": "Negative control. RFC 8781 assigns no prefix length code to /72. Record the CLI disposition independently.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Vlan877",
+          "mode": "interface"
+        },
+        {
+          "command": "ipv6 nd ra pref64 2001:db8:72::/72",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Vlan877",
+        "   ipv6 nd ra pref64 2001:db8:72::/72"
+      ]
+    }
+  ]
+}
