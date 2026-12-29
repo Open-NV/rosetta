@@ -18,11 +18,13 @@ ISO = "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7"
 
 def trial(number, probe, last, code):
     saved = json.loads((CAPTURE / f"trial-{number}.json").read_text())
-    assert saved["schema"] == "opennv-vyos-lacp-8023ad-single-guest/v1"
+    paired = number >= 3
+    assert saved["schema"] == f"opennv-vyos-lacp-8023ad-single-guest/v{2 if paired else 1}"
     expected = report.decode(
         f"start {probe}\nlogin\nshell\nverified\nstarted\nreadback 1,1,1,1,1,1,1,1\n" + last,
         probe,
         code,
+        paired=paired,
     )
     assert {k: saved[k] for k in expected} == expected
     assert saved["candidate_sha256"] == CANDIDATE
@@ -54,3 +56,19 @@ def test_first_two_member_sample_does_not_imply_failover():
     assert second["last_step"] == "both"
     assert second["metrics"] == {"both_local_to_peer": 3, "both_peer_to_local": 3}
     assert "both_endpoints_synchronized_collecting_distributing" not in second
+
+
+def test_incomplete_first_carrier_trial():
+    digest = "3b576559975bf7a6afa3f0d25be784a632e75215579ec13f3f7cdfa273e8370c"
+    events = "both 3 3\ncarrier loss0\ndiag 133 1 2 1 2\nfail negotiation\n"
+    saved = trial(3, digest, events, 1)
+    assert saved["confirmed_carrier_events"] == ["loss0"]
+    assert saved["last_step"] == "both"
+    assert saved["diagnostic"] == {
+        "projection_line": 133,
+        "local_count": 1,
+        "local_up_mask": 2,
+        "peer_count": 1,
+        "peer_up_mask": 2,
+    }
+    assert "loss0_local_to_peer" not in saved["metrics"]

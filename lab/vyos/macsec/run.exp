@@ -32,8 +32,13 @@ for {set index 0} {$index < $count} {incr index} {
     set nic "virtio-net-pci,netdev=net$index,mac=$mac"
     # Linux 802.3ad needs the duplex indication. This advertises capabilities
     # to the guest driver. It does not enforce or measure a traffic rate.
-    if {$phase eq "lacp"} { append nic ",speed=1000,duplex=full" }
+    if {$phase eq "lacp"} { append nic ",id=wire$index,speed=1000,duplex=full" }
     lappend qemu -netdev "hubport,id=net$index,hubid=$hub" -device $nic
+}
+if {$phase eq "lacp"} {
+    source [file join [file dirname [info script]] .. lacp carrier.tcl]
+    lappend qemu -qmp [lacp_open]
+    exit -onexit {lacp_close}
 }
 spawn -noecho {*}$qemu
 expect {
@@ -110,12 +115,23 @@ expect {
 set timeout 360
 if {$phase eq "lacp"} {
     set finished 0
+    set next_event 0
+    set events {loss0 restored0 loss1 restored1}
     expect {
         -re {(^|\n)ROSETTA_LACP ([^\r\n]{1,70})\r*\n} {
             set marker $expect_out(2,string)
             if {$finished} {
                 puts $out "fail internal"
                 exit 1
+            } elseif {[regexp {^carrier (loss0|restored0|loss1|restored1)$} $marker all event]} {
+                if {$event ne [lindex $events $next_event] || [catch {lacp_change $event}]} {
+                    puts $out "fail carrier"
+                    exit 1
+                }
+                incr next_event
+                puts $out $marker
+            } elseif {[regexp {^diag [0-9]{1,3} [0-9]{1,2} [0-9]{1,2} [0-9]{1,2} [0-9]{1,2}$} $marker]} {
+                puts $out $marker
             } elseif {$marker eq "readback 1,1,1,1,1,1,1,1" ||
                       [regexp {^(both|loss0|restored0|loss1|restored1) 3 3$} $marker]} {
                 puts $out $marker

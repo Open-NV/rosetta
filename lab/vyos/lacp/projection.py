@@ -96,7 +96,7 @@ def _parse(text: str) -> dict:
     return {"meta": meta, "ports": ports}
 
 
-def synchronized(local: str, peer: str, wanted: tuple[int, ...]) -> bool:
+def synchronized(local: str, peer: str, wanted: tuple[int, ...], *, paired=False) -> bool:
     """Return true only for the requested, reciprocal forwarding members.
 
     Raises ValueError when either proc snapshot is malformed or inconsistent.
@@ -126,6 +126,8 @@ def synchronized(local: str, peer: str, wanted: tuple[int, ...]) -> bool:
         active = i in wanted
         if not active:
             _need(x["status"]["MII Status"] == "down")
+            if paired:
+                _need(y["status"]["MII Status"] == "down")
             for item in (x, y):
                 if item["actor"] is not None:
                     _need(not (int(item["actor"]["port state"]) & 0x38))

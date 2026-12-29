@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Validate one isolated VyOS 802.3ad trial and emit bounded evidence."""
 
 from __future__ import annotations
@@ -8,7 +7,7 @@ import importlib.util
 import json
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 REFERENCE_DIR = Path(__file__).resolve().parent
@@ -35,6 +34,7 @@ FAILURES = frozenset(
         "cleanup",
         "counter_validation",
         "internal",
+        "carrier",
         "negotiation",
         "traffic",
         "peer_cleanup",
@@ -44,7 +44,7 @@ READBACK = "readback 1,1,1,1,1,1,1,1"
 PHASES = ("both", "loss0", "restored0", "loss1", "restored1")
 
 
-def decode(progress: str, probe_sha256: str, return_code: int) -> dict:
+def decode(progress: str, probe_sha256: str, return_code: int, *, paired=False) -> dict:
     if (
         not re.fullmatch(r"[0-9a-f]{64}", probe_sha256)
         or type(return_code) is not int
@@ -81,11 +81,20 @@ def decode(progress: str, probe_sha256: str, return_code: int) -> dict:
         result["readback_statement_count"] = 8
         result["last_step"] = "readback"
 
+    if paired:
+        result["confirmed_carrier_events"] = []
     phase_index = 0
     observations = []
     metrics = {}
     while result["configuration_readback_verified"] and phase_index < len(PHASES) and rows:
         phase = PHASES[phase_index]
+        if paired and phase_index:
+            if rows[0] != f"carrier {phase}":
+                break
+            rows.pop(0)
+            result["confirmed_carrier_events"].append(phase)
+            if not rows:
+                break
         match = re.fullmatch(rf"{phase} (3) (3)", rows[0])
         if not match:
             break
@@ -107,6 +116,21 @@ def decode(progress: str, probe_sha256: str, return_code: int) -> dict:
     result["observations"] = observations
     result["metrics"] = metrics
 
+    if paired and rows and rows[0].startswith("diag "):
+        diag = re.fullmatch(r"diag (\d{1,3}) ([0129]) ([0-3]) ([0129]) ([0-3])", rows.pop(0))
+        if (
+            not diag
+            or rows != ["fail negotiation"]
+            or not result["configuration_readback_verified"]
+        ):
+            raise ValueError("invalid state diagnostic")
+        result["diagnostic"] = dict(
+            zip(
+                ("projection_line", "local_count", "local_up_mask", "peer_count", "peer_up_mask"),
+                map(int, diag.groups()),
+                strict=True,
+            )
+        )
     if rows and len(rows) == 1 and rows[0] == "pass":
         if (
             return_code != 0
@@ -142,8 +166,12 @@ def build_report(scratch: Path, return_code: int) -> dict:
     candidate = (REFERENCE_DIR / "candidate.set").read_bytes()
     candidate.decode("ascii", errors="strict")
     return {
-        "schema": "opennv-vyos-lacp-8023ad-single-guest/v1",
-        **decode(progress, probe_sha256, return_code),
+        "schema": "opennv-vyos-lacp-8023ad-single-guest/v2",
+        **decode(progress, probe_sha256, return_code, paired=True),
+        "stimulus": "QEMU set_link on both endpoints of one private link at a time",
+        "carrier_script_sha256": hashlib.sha256(
+            (REFERENCE_DIR / "carrier.tcl").read_bytes()
+        ).hexdigest(),
         "candidate_sha256": hashlib.sha256(candidate).hexdigest(),
         "iso": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
         "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
@@ -158,7 +186,7 @@ def build_report(scratch: Path, return_code: int) -> dict:
         "topology": "one VyOS guest with two bonded members and two peer ports on private guest-only links",
         "physical_failover_asserted": False,
         "physical_interfaces_or_identifiers_exported": False,
-        "observed_utc": datetime.now(timezone.utc).isoformat(),
+        "observed_utc": datetime.now(UTC).isoformat(),
     }
 
 

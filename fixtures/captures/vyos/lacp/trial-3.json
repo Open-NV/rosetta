@@ -1,0 +1,58 @@
+{
+  "candidate_sha256": "55e8ce840e19b55d3f1f4c312e3163ab76ca5177acc048d21eecd431bc315347",
+  "carrier_script_sha256": "0d942feca5f6b96cf4f1d4bc2d64a94d39e3259ca93e5df69a4975408325c9e4",
+  "configuration_readback_verified": true,
+  "confirmed_carrier_events": [
+    "loss0"
+  ],
+  "container": {
+    "cpus": 1,
+    "memory_gib": 3,
+    "network": "none"
+  },
+  "diagnostic": {
+    "local_count": 1,
+    "local_up_mask": 2,
+    "peer_count": 1,
+    "peer_up_mask": 2,
+    "projection_line": 133
+  },
+  "guest": {
+    "emulation": "qemu-system-x86_64 TCG",
+    "memory_mib": 2048,
+    "vcpus": 1
+  },
+  "iso": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "last_step": "both",
+  "metrics": {
+    "both_local_to_peer": 3,
+    "both_peer_to_local": 3
+  },
+  "observations": [
+    {
+      "both_endpoints_synchronized_collecting_distributing": true,
+      "local_to_peer_replies": 3,
+      "peer_to_local_replies": 3,
+      "phase": "both",
+      "selected_local_members": [
+        0,
+        1
+      ]
+    }
+  ],
+  "observed_utc": "2026-12-29T11:07:19.809933+00:00",
+  "physical_failover_asserted": false,
+  "physical_interfaces_or_identifiers_exported": false,
+  "pings_per_direction": 3,
+  "probe_sha256": "3b576559975bf7a6afa3f0d25be784a632e75215579ec13f3f7cdfa273e8370c",
+  "readback_statement_count": 8,
+  "reason": "negotiation",
+  "schema": "opennv-vyos-lacp-8023ad-single-guest/v2",
+  "status": "fail",
+  "stimulus": "QEMU set_link on both endpoints of one private link at a time",
+  "topology": "one VyOS guest with two bonded members and two peer ports on private guest-only links",
+  "topology_script_sha256": "b3e50af910f795a6343c184d6cd67e431005b08e51707dcaf685016f3c98f91d",
+  "virtio_advertised_duplex": "full",
+  "virtio_advertised_mbps": 1000
+}

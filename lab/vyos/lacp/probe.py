@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shlex
 import sys
 import time
+import traceback
 import zipfile
 from pathlib import Path
 
@@ -36,11 +38,11 @@ PEER = base_probe.NAMESPACE
 run = base_probe.run
 Failed = base_probe.Failed
 PHASES = (
-    ("both", None, (0, 1)),
-    ("loss0", ("eth0", "down"), (1,)),
-    ("restored0", ("eth0", "up"), (0, 1)),
-    ("loss1", ("eth1", "down"), (0,)),
-    ("restored1", ("eth1", "up"), (0, 1)),
+    ("both", (0, 1)),
+    ("loss0", (1,)),
+    ("restored0", (0, 1)),
+    ("loss1", (0,)),
+    ("restored1", (0, 1)),
 )
 
 
@@ -140,13 +142,27 @@ def peer_setup():
     ip("address", "add", base_probe.PEER_IP + "/30", "dev", "bond0")
 
 
-def matched(wanted):
+def matched(wanted, *, final=False):
     status = "/proc/net/bonding/bond0"
     local = run(["cat", status], "bond_baseline")
     peer = run(["ip", "netns", "exec", PEER, "cat", status], "bond_baseline")
     try:
-        return synchronized(local, peer, wanted)
-    except ValueError:
+        return synchronized(local, peer, wanted, paired=True)
+    except ValueError as exc:
+        if final:
+            # Export only an assertion line, member counts and two-bit carrier masks.
+            lines = [
+                frame.lineno
+                for frame in traceback.extract_tb(exc.__traceback__)
+                if frame.filename.endswith("/projection.py") and frame.name != "_need"
+            ]
+            values = [lines[-1] if lines else 0]
+            for text in (local, peer):
+                count = re.search(r"Number of ports:\s*([012])\s", text)
+                values.append(int(count[1]) if count else 9)
+                states = re.findall(r"MII Status:\s*(up|down)", text)[1:]
+                values.append(sum(1 << i for i, state in enumerate(states[:2]) if state == "up"))
+            print("ROSETTA_LACP diag", *values, flush=True)
         # A partial LACP exchange can leave one side without an aggregator.
         return False
 
@@ -155,6 +171,8 @@ def sample(wanted):
     deadline = time.monotonic() + 45
     while not matched(wanted):
         if time.monotonic() >= deadline:
+            if matched(wanted, final=True):
+                break
             raise TrialError("negotiation")
         time.sleep(1)
     for prefix, address in (
@@ -168,13 +186,12 @@ def sample(wanted):
         )
         if base_probe.parse_ping(output) != (3, 3):
             raise TrialError("traffic")
-    if not matched(wanted):
+    if not matched(wanted, final=True):
         raise TrialError("negotiation")
 
 
 def probe():
     created = False
-    lowered = None
     try:
         preflight()
         mask = configure()
@@ -182,26 +199,14 @@ def probe():
         run(["ip", "netns", "add", PEER], "namespace")
         created = True
         peer_setup()
-        for stage, change, wanted in PHASES:
-            if change:
-                dev, state = change
-                if state == "down":
-                    lowered = dev
-                run(
-                    ["ip", "link", "set", dev, state],
-                    "member_down" if state == "down" else "member_restore",
-                )
-                if state == "up":
-                    lowered = None
+        for stage, wanted in PHASES:
+            if stage != "both":
+                print("ROSETTA_LACP carrier " + stage, flush=True)
             sample(wanted)
             print("ROSETTA_LACP " + stage + " 3 3", flush=True)
     finally:
-        try:
-            if lowered:
-                run(["ip", "link", "set", lowered, "up"], "member_restore")
-        finally:
-            if not base_probe._cleanup(created):
-                raise TrialError("peer_cleanup")
+        if not base_probe._cleanup(created):
+            raise TrialError("peer_cleanup")
 
 
 def main():
@@ -214,7 +219,7 @@ def main():
         reason = (
             str(error) if str(error) in {"negotiation", "traffic", "peer_cleanup"} else "internal"
         )
-    except Exception:
+    except Exception:  # noqa: BLE001 - never emit guest errors on the serial channel
         reason = "internal"
     else:
         print("ROSETTA_LACP pass", flush=True)

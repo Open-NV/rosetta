@@ -67,6 +67,18 @@ class ProjectionTests(unittest.TestCase):
         peer = bond("b", ()).replace("MII Status: down", "MII Status: up", 1)
         self.assertTrue(synchronized(bond("a", ()), peer, ()))
 
+    def test_carrier_trial_requires_both_ends_down_for_the_missing_member(self):
+        for i in (0, 1):
+            wanted = (1 - i,)
+            local, peer = bond("a", wanted), bond("b", wanted)
+            with self.assertRaises(ValueError):
+                synchronized(local, peer, wanted, paired=True)
+            offline = peer.replace(
+                f"Slave Interface: eth{i + 2}\nMII Status: up",
+                f"Slave Interface: eth{i + 2}\nMII Status: down",
+            )
+            self.assertTrue(synchronized(local, offline, wanted, paired=True))
+
     def test_rejects_nonreciprocal_system(self):
         peer = bond("b").replace(MAC_B, "02:00:00:00:00:cc", 1)
         with self.assertRaises(ValueError):

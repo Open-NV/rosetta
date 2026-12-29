@@ -16,6 +16,8 @@ OK = [
     "loss1 3 3",
     "restored1 3 3",
 ]
+for stage in ("loss0", "restored0", "loss1", "restored1"):
+    OK.insert(OK.index(stage + " 3 3"), "carrier " + stage)
 STEPS = "\n".join("ROSETTA_LACP " + x for x in OK)
 
 
@@ -37,7 +39,7 @@ def test_lacp_topology_and_safe_progress(tmp_path, terminal, expected):
     binary.write_text(
         f"#!{sys.executable}\n"
         + r"""
-import os,sys
+import json,os,sys
 args = sys.argv[1:]
 nics=[arg for arg in args if arg.startswith("virtio-net-pci,")]
 assert len(nics)==4 and all(arg.endswith(",speed=1000,duplex=full") for arg in nics)
@@ -57,7 +59,26 @@ assert "timeout 320 python3" in input("# ")
 print("ROSETTA_STARTED")
 print("PRIVATE")
 print("PRIVATE ROSETTA_LACP both 3 3")
-print(os.environ["STAGES"])
+pipe = args[args.index("-qmp")+1]
+assert pipe.startswith("pipe:/tmp/rosetta-qmp.")
+assert all(",id=wire%d," % i in arg for i, arg in enumerate(nics))
+with open(pipe[5:]+".in") as requests, open(pipe[5:]+".out", "w", buffering=1) as replies:
+    print('{"QMP":{"version":{}}}',file=replies)
+    for marker in os.environ["STAGES"].splitlines():
+        print(marker,flush=True)
+        if not marker.startswith("ROSETTA_LACP carrier "):
+            continue
+        cmd = marker.split()[-1]
+        if cmd == "loss0":
+            assert json.loads(requests.readline()) == {"execute":"qmp_capabilities"}
+            print('{"return": {}}',file=replies)
+        index = int(cmd[-1])
+        for number in (index,index+2):
+            req = json.loads(requests.readline())
+            assert req == {"execute":"set_link",
+                           "arguments":{"name":f"wire{number}","up":cmd.startswith("restored")}}
+            print('{"event":"LINK"}', file=replies)
+            print('{"return": {}}',file=replies)
 print(os.environ["FINAL"])
 
 """

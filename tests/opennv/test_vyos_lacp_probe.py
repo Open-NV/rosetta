@@ -50,7 +50,10 @@ def test_course_and_source_hashes(tmp_path):
     data = bundle.archive()
     (tmp_path / "probe.py").write_bytes(data)
     digest = hashlib.sha256(data).hexdigest()
-    (tmp_path / "progress").write_text(PREAMBLE.replace(SHA, digest) + SUCCESS, encoding="ascii")
+    events = SUCCESS
+    for event in ("loss0", "restored0", "loss1", "restored1"):
+        events = events.replace(f"{event} 3 3", f"carrier {event}\n{event} 3 3")
+    (tmp_path / "progress").write_text(PREAMBLE.replace(SHA, digest) + events, encoding="ascii")
     result = report.build_report(tmp_path, 0)
     assert result["probe_sha256"] == digest
     assert result["candidate_sha256"] == hashlib.sha256(CANDIDATE.encode("ascii")).hexdigest()
@@ -154,7 +157,7 @@ def test_exact_running_state_requires_all_commands_and_unchanged_ports(change):
         probe.exact_readback(before, after)
 
 
-def test_withdrawal_failure_restores_member_before_cleaning_namespace(monkeypatch):
+def test_carrier_failure_cleans_namespace_without_changing_member_admin_state(monkeypatch):
     seen = []
     monkeypatch.setattr(probe, "preflight", lambda: None)
     monkeypatch.setattr(probe, "configure", lambda: "1,1,1,1,1,1,1,1")
@@ -171,4 +174,66 @@ def test_withdrawal_failure_restores_member_before_cleaning_namespace(monkeypatc
     )
     with pytest.raises(probe.TrialError):
         probe.probe()
-    assert seen == ["namespace", "member_down", "member_restore", ("cleanup", True)]
+    assert seen == ["namespace", ("cleanup", True)]
+
+
+PAIRED = (
+    "readback 1,1,1,1,1,1,1,1\nboth 3 3\n"
+    "carrier loss0\nloss0 3 3\ncarrier restored0\nrestored0 3 3\n"
+    "carrier loss1\nloss1 3 3\ncarrier restored1\nrestored1 3 3\npass\n"
+)
+
+
+@pytest.mark.parametrize("phase", ("loss0", "restored0", "loss1", "restored1"))
+@pytest.mark.parametrize("replacement", ("", "carrier both\n", "carrier private\n", "duplicated"))
+def test_paired_events_are_required_in_exact_order(phase, replacement):
+    event = "carrier " + phase + "\n"
+    if replacement == "duplicated":
+        replacement = event * 2
+    with pytest.raises(ValueError):
+        report.decode(PREAMBLE + PAIRED.replace(event, replacement), SHA, 0, paired=True)
+
+
+def test_diagnostics_require_failed_negotiation_and_bounded_values():
+    prefix = PREAMBLE + PAIRED.split("loss0 3 3", 1)[0]
+    partial = report.decode(prefix + "diag 120 1 2 1 2\nfail negotiation\n", SHA, 1, paired=True)
+    assert partial["confirmed_carrier_events"] == ["loss0"]
+    assert partial["diagnostic"] == {
+        "projection_line": 120,
+        "local_count": 1,
+        "local_up_mask": 2,
+        "peer_count": 1,
+        "peer_up_mask": 2,
+    }
+    assert partial["last_step"] == "both" and len(partial["observations"]) == 1
+    for bad in ("diag 120 1 2 1 4", "diag 120 1 2 1 2 PRIVATE", "diag 120 7 2 1 3"):
+        with pytest.raises(ValueError):
+            report.decode(prefix + bad + "\nfail negotiation\n", SHA, 1, paired=True)
+    with pytest.raises(ValueError):
+        report.decode(prefix + "diag 120 1 2 1 2\npass\n", SHA, 0, paired=True)
+
+
+def test_unconfirmed_carrier_change_cannot_certify_a_single_member():
+    prefix = PREAMBLE + PAIRED.split("carrier loss0", 1)[0]
+    failed = report.decode(prefix + "fail carrier\n", SHA, 1, paired=True)
+    assert failed["last_step"] == "both" and not failed["confirmed_carrier_events"]
+    interrupted = report.decode(prefix + "carrier loss0\n", SHA, 124, paired=True)
+    assert interrupted["status"] == "incomplete"
+    assert interrupted["confirmed_carrier_events"] == ["loss0"]
+    assert interrupted["last_step"] == "both"
+    assert "loss0_local_to_peer" not in interrupted["metrics"]
+
+
+def test_final_mismatch_exports_only_the_projection_and_small_counts(monkeypatch, capsys):
+    sample = (
+        "PRIVATE\nNumber of ports: 2\nMII Status: up\nMII Status: up\n"
+        "MII Status: down\nsystem mac address: 02:00:00:00:00:11\n"
+    )
+    monkeypatch.setattr(probe, "run", lambda args, reason: sample)
+    assert not probe.matched((0,))
+    assert not capsys.readouterr().out
+    assert not probe.matched((0,), final=True)
+    output = capsys.readouterr().out.split()
+    assert output[:2] == ["ROSETTA_LACP", "diag"]
+    assert 0 < int(output[2]) < 1000
+    assert output[3:] == ["2", "1", "2", "1"]
