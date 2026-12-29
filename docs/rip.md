@@ -99,7 +99,15 @@ The [classic IOS cases](../fixtures/research/ios.json) and [standalone IOS XE ca
 
 The isolated [C8000V RIP runner](../lab/c8000v/rip.cfg) adds a second connected network to the basic autonomous XE fixture. It omits the optional authentication, metric, default and timer variations above. The [recorded readback](../fixtures/captures/iosxe/c8000v-trial-7/) matched all 19 selected lines. Verify route exchange separately.
 
-## Community SONiC
+## SONiC distributions
+
+The [D-Link DQS-5000-56ZS data sheet, page 3](https://www.dlink.com/en/-/media/product-pages/dqs/dqs-5000-56zs/dqs500056zsa1datasheetv102ww.pdf#page=3)
+lists RIPv1, RIPv2 and RIPng under the SONiC OS image. It also lists BFD for
+RIP and RIPng. Record the exact switch firmware, management interface and
+saved configuration before using a vendor example as a native test.
+The community VS checks below cover a separate build.
+
+### Community SONiC
 
 Native CONFIG_DB support for RIP remains unresolved for the selected distribution. No RIP process mapping appeared in the [reviewed FRR configuration handlers](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py) or [indexed SONiC YANG snapshot](../inventory/schema/sonic.json). Those are different source revisions. The index has unresolved imports. Verify actual daemon packaging, enablement, configuration ownership, persistence and route exchange on the selected build before adding a CONFIG_DB mapping.
 

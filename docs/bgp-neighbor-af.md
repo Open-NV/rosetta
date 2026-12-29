@@ -100,7 +100,6 @@ retention; verify negotiated capability, timers and recovery on the target.
 
 This models neighbor activation, one named in/out policy reference per
 direction, and the bounded maximum-prefix controls described in
-[BGP prefix limits](bgp-controls.md). It does not model neighbor inheritance,
-peer-groups, policy bodies, or device-specific release differences.
-Validate the rendered candidate on the target platform and release before
-deployment.
+[BGP prefix limits](bgp-prefix-limits.md). See [peer groups and templates](bgp-templates.md)
+for the separate inheritance checks. Validate policy bodies and effective
+address-family settings on the target platform and release before deployment.

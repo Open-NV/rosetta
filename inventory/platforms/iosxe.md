@@ -64,7 +64,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Syslog | V | — | [Path](../schema/search.md#match-iosxe-syslog) | [Vector 3](../../fixtures/typed/iosxe.json#L1953) · [Strict 2](../../fixtures/research/iosxe.json#L157) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
 | SNMP | V | — | [Path](../schema/search.md#match-iosxe-snmp) | [Vector 2](../../fixtures/typed/iosxe.json#L1799) · [Strict 2](../../fixtures/research/iosxe.json#L346) · [Inspect 1](../../fixtures/research/iosxe.json#L150) | v2c/v3, views, groups, contexts, trap targets, informs and source |
 | NetFlow and IPFIX | P | — | [Path](../schema/search.md#match-iosxe-netflow-and-ipfix) | [Strict 5](../../fixtures/research/iosxe.json#L73) | Records, exporters, caches, sampling, templates and direction |
-| sFlow | ? | — | — | — | Collectors, polling, agent ID, ingress/egress and sample rates |
+| sFlow | ? | [caveat 1033](#source-1033) | — | — | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | P | — | [Path](../schema/search.md#match-iosxe-span-and-erspan) | [Strict 3](../../fixtures/research/iosxe.json#L479) | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | V | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L472) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | V | [local-readback 927](#source-927) · [caveat 951](#source-951) | [Path](../schema/search.md#match-iosxe-active-probes) | [Strict 7](../../fixtures/research/iosxe.json#L458) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
@@ -740,3 +740,9 @@ The explicit 75 percent line for 192.0.2.19 was accepted but its literal spellin
 **local-mismatch** · [Catalyst 8000V 17.18.5 global default controls trial 1](../../fixtures/captures/iosxe/c8000v-limitdefaults/trial-1.json)
 
 All twelve commands were accepted. The post-check matched only the process and router ID. All five neighbor definitions and limits were absent from the scoped match. No alternative threshold spelling was confirmed.
+
+### Source 1033
+
+**caveat** · [IOS XE NBAR Protocol Pack 52.0](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_nbar/prot_lib/config_library/pp5200/nbar-prot-pack5200/s.html)
+
+NBAR identifies sFlow traffic on port 6343. Application recognition gives no evidence of an agent that samples local traffic and exports datagrams.

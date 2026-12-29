@@ -63,7 +63,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Syslog | C | [documented 167](#source-167) | [Path](../schema/search.md#match-iosxe_sdwan-syslog) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L3069) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L73) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
 | SNMP | C | [documented 197](#source-197) | [Path](../schema/search.md#match-iosxe_sdwan-snmp) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L2915) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L346) | v2c/v3, views, groups, contexts, trap targets, informs and source |
 | NetFlow and IPFIX | C | — | [Path](../schema/search.md#match-iosxe_sdwan-netflow-and-ipfix) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L696) | Records, exporters, caches, sampling, templates and direction |
-| sFlow | ? | — | — | — | Collectors, polling, agent ID, ingress/egress and sample rates |
+| sFlow | ? | [caveat 1034](#source-1034) | — | — | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | H | [caveat 541](#source-541) · [caveat 589](#source-589) | [Path](../schema/search.md#match-iosxe_sdwan-span-and-erspan) | — | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | C | — | — | [Inspect 3](../../fixtures/research/iosxe_sdwan.json#L1151) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | C | [documented 175](#source-175) | [Path](../schema/search.md#match-iosxe_sdwan-active-probes) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L570) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
@@ -1231,3 +1231,9 @@ This chapter qualifies specific spanning-tree commands. Its scope leaves these o
 **documented** · [Catalyst SD-WAN qualified route-map CLI](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html)
 
 Scalar set metric example. Managed delivery and the customer service VPN need a Controller and enrolled cEdge.
+
+### Source 1034
+
+**caveat** · [Catalyst SD-WAN Manager Monitor and Maintain](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book/m-network.html)
+
+Cisco documents a Cflowd template and a collector using IPFIX. Verify sFlow agent support and management ownership separately before targeting a cEdge.

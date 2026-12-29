@@ -27,4 +27,6 @@ Unsupported commands raise an error. Examples include authentication, route maps
 
 The [regression tests](../tests/opennv/test_frr_rip.py) compare all [14 cases](../lab/sonic/rip/cases.json) with the [SONiC VS syntax results](../fixtures/captures/sonic/rip/vtysh.json). The packaged FRR shell accepted five IPv4 and five IPv6 fragments and rejected two malformed tails and two zero update timers. Those checks used Ethernet0 and Ethernet4. The combined partner example is an offline variation.
 
+See [SONiC distributions](rip.md#sonic-distributions) for D-Link product support and the separate community image evidence.
+
 The image had both daemons disabled. The [VTY shell](https://docs.frrouting.org/en/latest/vtysh.html) syntax check did not start either daemon. The [two live partner trials](../lab/sonic/rip/partner/) started the packaged daemons directly. Each trial compared typed input with running configuration and checked RIPv2 and RIPng import, export and withdrawal. Native SONiC CONFIG_DB support, normal daemon activation, persistence and data traffic remain unverified.

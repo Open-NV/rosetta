@@ -16,3 +16,12 @@ This projection models a deliberately narrow, profile-specific subset of sFlow c
 Addresses, names, numeric ranges, required nested fields, duplicate keys, and profile ownership are checked in the typed model. The parser accepts only the documented forms listed above. Interface references, collector reachability, hardware sampling support, resource impact, and operational counters still require target-specific review. Rendered configuration should be reviewed before application. This module does not apply commands or make changes to a device.
 
 Full-device checks resolve configured interface names, NX-OS collector VRFs and IOS sampling IDs within the candidate. A missing local definition is reported as an unresolved reference. A complete local definition still requires packet capture at the collector to verify export.
+
+## IOS XE evidence
+
+The [NBAR protocol entry for sFlow](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_nbar/prot_lib/config_library/pp5200/nbar-prot-pack5200/s.html) identifies traffic on
+port 6343. The [SD-WAN Manager guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book/m-network.html) describes Cflowd
+export to an IPFIX collector. Neither establishes an sFlow exporter on the
+chosen IOS XE images. Both profiles remain open. To qualify one, capture
+the agent settings, interface sampling and collector configuration through
+the supported management path, then decode a sample at the collector.
