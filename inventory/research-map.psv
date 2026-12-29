@@ -2852,3 +2852,80 @@ iosxe-sla-vrf-ethernet-source|Active probes
 iosxe-sla-vrf-vrf-default-source|Active probes
 iosxe-sla-source-ip-first|Active probes
 iosxe-sla-source-ip-secondary|Active probes
+iosxr-l3vpn-ipv4-separate-target-scope|L3VPN
+iosxr-l3vpn-ipv4-asymmetric-label|L3VPN
+iosxr-l3vpn-ipv4-redistribute-connected|L3VPN
+iosxr-l3vpn-ipv4-redistribute-static|L3VPN
+iosxr-l3vpn-ipv4-ce-ethernet|L3VPN
+iosxr-l3vpn-ipv4-ce-import-only|L3VPN
+iosxr-l3vpn-vpnv4-provider-activation|Address families
+iosxr-l3vpn-ipv6-separate-target-scope|L3VPN
+iosxr-l3vpn-ipv6-asymmetric-label|L3VPN
+iosxr-l3vpn-ipv6-redistribute-connected|L3VPN
+iosxr-l3vpn-ipv6-redistribute-static|L3VPN
+iosxr-l3vpn-ipv6-ce-ethernet|L3VPN
+iosxr-l3vpn-ipv6-ce-import-only|L3VPN
+iosxr-l3vpn-vpnv6-provider-activation|Address families
+iosxr-l3vpn-vpnv4-vpnv6-provider|Address families
+iosxr-l3vpn-vpnv4-vpnv6-provider-policy|Policy attachment
+iosxr-l3vpn-dual-stack-vrf-labels|L3VPN
+iosxr-l3vpn-ipv4-overlap-two-ce|L3VPN
+iosxr-l3vpn-ipv6-overlap-two-ce|L3VPN
+iosxr-l3vpn-ipv4-ce-timers|L3VPN
+iosxr-l3vpn-ipv4-ce-disabled-timers|L3VPN
+iosxr-l3vpn-ipv4-ce-multihop|L3VPN
+iosxr-l3vpn-ipv4-ce-implicit-multihop|L3VPN
+iosxr-l3vpn-ipv6-ce-timers|L3VPN
+iosxr-l3vpn-ipv6-ce-disabled-timers|L3VPN
+iosxr-l3vpn-ipv6-ce-multihop|L3VPN
+iosxr-l3vpn-ipv6-ce-implicit-multihop|L3VPN
+eos-vrf-routed-dual-stack-retained|Routed Ethernet
+eos-vpn-ipv4-rd-retained|L3VPN
+eos-vpn-routed-customer|L3VPN
+eos-vpn-routed-customer-dual|L3VPN
+eos-vpn-routed-customer-hub|L3VPN
+eos-vpn-routed-customer-spoke|L3VPN
+vyos-relay-two-port-single-upstream|DHCP relay
+vyos-relay-ipv4-pair-hop|DHCP relay
+vyos-relaydual-explicit-listener|DHCPv6
+vyos-relay6-address-child|DHCPv6
+vyos-relay6-address-child-defaults|DHCPv6
+vyos-relay6-same-port-alternate-address|DHCPv6
+ios-address-client-v4|IPv4 addressing
+ios-address-client-v4-other-family|IPv4 addressing
+ios-address-client-v6|DHCPv6
+ios-address-client-v6-rapid|DHCPv6
+ios-address-client-dual|DHCPv6
+ios-address-client-dual-rapid|DHCPv6
+iosxe-address-client-v4|IPv4 addressing
+iosxe-address-client-v4-other-family|IPv4 addressing
+iosxe-address-client-v6|DHCPv6
+iosxe-address-client-v6-rapid|DHCPv6
+iosxe-address-client-dual|DHCPv6
+iosxe-address-client-dual-rapid|DHCPv6
+iosxe_sdwan-address-client-v4|IPv4 addressing
+iosxe_sdwan-address-client-v4-wan|IPv4 addressing
+nxos-address-client-v4-ethernet|IPv4 addressing
+nxos-address-client-v6-ethernet|DHCPv6
+nxos-address-client-dual-ethernet|DHCPv6
+nxos-address-client-v4-svi|IPv4 addressing
+nxos-address-client-v6-svi|DHCPv6
+nxos-address-client-dual-svi|DHCPv6
+nxos-address-client-v4-mgmt|IPv4 addressing
+nxos-address-client-v6-mgmt|DHCPv6
+nxos-address-client-dual-mgmt|DHCPv6
+iosxr-address-client-v4-management|IPv4 addressing
+iosxr-address-client-v6-management|DHCPv6
+iosxr-address-client-dual-management|DHCPv6
+iosxr-address-client-v4-bvi|IPv4 addressing
+iosxr-address-client-v6-bvi|DHCPv6
+eos-address-client-v4|IPv4 addressing
+eos-address-client-v4-wan|IPv4 addressing
+vyos-address-client-v4-ethernet|IPv4 addressing
+vyos-address-client-v6-ethernet|DHCPv6
+vyos-address-client-dual-ethernet|DHCPv6
+vyos-address-client-dual-static-ethernet|DHCPv6
+vyos-address-client-v4-dot1q|IPv4 addressing
+vyos-address-client-v6-dot1q|DHCPv6
+vyos-address-client-dual-dot1q|DHCPv6
+vyos-address-client-dual-static-dot1q|DHCPv6

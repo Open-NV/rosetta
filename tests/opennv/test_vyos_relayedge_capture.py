@@ -88,3 +88,22 @@ def test_relayedge_guest_and_offline_replay_are_distinct():
         report["replay_sanitizer_sha256"]
         != report["runner_sha256"]["lab/vyos/relayedge/sanitize.py"]
     )
+
+
+def test_relaydual_commit_and_reordered_device_output():
+    from lab.vyos.relaydual import preflight as dual
+
+    report = check_capture("relaydual", dual, 14)
+    assert report["original_launcher_exit"] == 0
+    assert report["runner_revision"] == "ebd27a9b920fbe967921eeac3f9f42308a00ee8e"
+    assert (
+        digest(EVIDENCE / "relaydual/provenance.json")
+        == "cc03ef02efb2f0bc25ec39bbcc7649927ec0aae0b0b88a8ddcd5ff571c18127e"
+    )
+    assert len(report["runner_sha256"]) == 11
+    for name, expected in report["runner_sha256"].items():
+        assert digest(ROOT / name) == expected
+    rows = (EVIDENCE / "relaydual/running-readback.set").read_text().splitlines()
+    assert [row for row in rows if "dhcpv6-relay listen-interface" in row] == [
+        "set service dhcpv6-relay listen-interface eth1 address '2001:db8:200::1'"
+    ]

@@ -128,13 +128,13 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Global IPv4 routing | V | [documented 56](#source-56) | — | [Vector 2](../../fixtures/typed/ios.json#L1085) | Enable, disable, omission, default VRF, route retention and hardware prerequisites |
 | Global IPv6 unicast routing | V | [documented 57](#source-57) | — | [Vector 2](../../fixtures/typed/ios.json#L1111) | Independent activation, route removal, resource template and router advertisements |
-| IPv4 addressing | V | — | — | [Vector 3](../../fixtures/typed/ios.json#L1998) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
+| IPv4 addressing | V | — | — | [Vector 3](../../fixtures/typed/ios.json#L1998) · [Strict 2](../../fixtures/research/ios.json#L2313) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | V | [documented 3](#source-3) | — | [Vector 2](../../fixtures/typed/ios.json#L2061) · [Strict 1](../../fixtures/research/ios.json#L101) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | — | — | [Strict 6](../../fixtures/research/ios.json#L1081) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
 | VRF and route leaking | V | [documented 4](#source-4) | — | [Vector 5](../../fixtures/typed/ios.json#L2103) · [Strict 1](../../fixtures/research/ios.json#L829) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | T | [vendor-pass 7](#source-7) | — | [Vector 1](../../fixtures/typed/ios.json#L3345) · [Strict 5](../../fixtures/research/ios.json#L66) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | — | — | [Vector 1](../../fixtures/typed/ios.json#L3013) · [Strict 1](../../fixtures/research/ios.json#L115) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
-| DHCPv6 | V | — | — | [Strict 9](../../fixtures/research/ios.json#L962) · [Inspect 1](../../fixtures/research/ios.json#L1060) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
+| DHCPv6 | V | — | — | [Strict 13](../../fixtures/research/ios.json#L962) · [Inspect 1](../../fixtures/research/ios.json#L1060) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
 | DNS proxy and forwarding | V | — | — | [Strict 1](../../fixtures/research/ios.json#L969) | Listen addresses, conditional forwarding, cache and static mappings |
 | FHRP HSRP | T | [vendor-pass 7](#source-7) | — | [Vector 4](../../fixtures/typed/ios.json#L1225) · [Strict 3](../../fixtures/research/ios.json#L381) | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
 | FHRP VRRP | P | [caveat 6](#source-6) | — | [Vector 2](../../fixtures/typed/ios.json#L1429) · [Strict 3](../../fixtures/research/ios.json#L395) | v2/v3, VRID, owner, sync group, authentication and preemption |

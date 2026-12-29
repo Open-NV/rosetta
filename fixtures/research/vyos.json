@@ -2833,5 +2833,103 @@
     "source": "https://docs.vyos.io/en/1.5/configuration/protocols/bgp.html",
     "assumption": "Both documentation neighbors have explicit IPv4 import policy. Confirm each inheriting neighbor has an active address family on the intended release. This sample does not establish a BGP session.",
     "native": "set protocols bgp system-as 64512\nset protocols bgp parameters router-id 192.0.2.1\nset protocols bgp peer-group DOC-EDGE remote-as 64513\nset protocols bgp neighbor 192.0.2.2 peer-group DOC-EDGE\nset protocols bgp neighbor 192.0.2.3 remote-as 64514\nset protocols bgp address-family ipv4-unicast maximum-paths ebgp 2\nset protocols bgp address-family ipv4-unicast network 198.51.100.0/24\nset protocols bgp address-family ipv4-unicast redistribute static route-map DOC-IN\nset protocols bgp neighbor 192.0.2.2 address-family ipv4-unicast route-map import DOC-IN\nset protocols bgp neighbor 192.0.2.3 address-family ipv4-unicast route-map import DOC-IN\nset policy prefix-list DOC-IN rule 10 action permit\nset policy prefix-list DOC-IN rule 10 prefix 203.0.113.0/24\nset policy route-map DOC-IN rule 10 action permit\nset policy route-map DOC-IN rule 10 match ip address prefix-list DOC-IN\nset policy route-map DOC-IN rule 10 set local-preference 200\n"
+  },
+  {
+    "id": "vyos-relay-two-port-single-upstream",
+    "feature": "dhcp-relay",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html",
+    "assumption": "Two isolated VyOS rolling Ethernet ports retained the DHCPv4 server and discard policy after commit. No DHCP messages were sent.",
+    "native": "set interfaces ethernet eth0 address 198.51.100.1/24\nset interfaces ethernet eth1 address 192.0.2.1/24\nset service dhcp-relay listen-interface eth1\nset service dhcp-relay upstream-interface eth0\nset service dhcp-relay server 198.51.100.2\nset service dhcp-relay relay-options relay-agents-packets discard\n"
+  },
+  {
+    "id": "vyos-relay-ipv4-pair-hop",
+    "feature": "dhcp-relay",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html",
+    "assumption": "Offline two-server variant with explicit IPv4 hop count. Verify both return paths and the relay-agent option policy.",
+    "native": "set interfaces ethernet eth0 address 198.51.100.1/24\nset interfaces ethernet eth1 address 192.0.2.1/24\nset service dhcp-relay listen-interface eth1\nset service dhcp-relay upstream-interface eth0\nset service dhcp-relay server 198.51.100.2\nset service dhcp-relay server 198.51.100.3\nset service dhcp-relay relay-options hop-count 5\nset service dhcp-relay relay-options relay-agents-packets discard\n"
+  },
+  {
+    "id": "vyos-relaydual-explicit-listener",
+    "feature": "dhcpv6",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html",
+    "assumption": "Fixed two-port dual-stack candidate with an explicit DHCPv6 listener address, two independent hop limits and two DHCPv4 servers. Verify the return path and interface ID at the server.",
+    "native": "set interfaces ethernet eth0 address 198.51.100.1/24\nset interfaces ethernet eth0 address 2001:db8:100::1/64\nset interfaces ethernet eth1 address 192.0.2.1/24\nset interfaces ethernet eth1 address 2001:db8:200::1/64\nset service dhcp-relay listen-interface eth1\nset service dhcp-relay upstream-interface eth0\nset service dhcp-relay server 198.51.100.2\nset service dhcp-relay server 198.51.100.3\nset service dhcp-relay relay-options hop-count 5\nset service dhcp-relay relay-options relay-agents-packets discard\nset service dhcpv6-relay listen-interface eth1 address 2001:db8:200::1\nset service dhcpv6-relay upstream-interface eth0 address 2001:db8:100::2\nset service dhcpv6-relay max-hop-count 5\nset service dhcpv6-relay use-interface-id-option\n"
+  },
+  {
+    "id": "vyos-relay6-address-child",
+    "feature": "dhcpv6",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html",
+    "assumption": "Explicit DHCPv6 listener address on the client-facing Ethernet port. The child identifies the listener even when the bare parent is absent.",
+    "native": "set interfaces ethernet eth0 address 2001:db8:100::1/64\nset interfaces ethernet eth1 address 2001:db8:200::1/64\nset service dhcpv6-relay listen-interface eth1 address 2001:db8:200::1\nset service dhcpv6-relay upstream-interface eth0 address 2001:db8:100::2\nset service dhcpv6-relay max-hop-count 5\nset service dhcpv6-relay use-interface-id-option\n"
+  },
+  {
+    "id": "vyos-relay6-address-child-defaults",
+    "feature": "dhcpv6",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html",
+    "assumption": "Offline explicit listener without a configured hop limit or interface ID. A parser must not infer the implementation defaults.",
+    "native": "set interfaces ethernet eth0 address 2001:db8:100::1/64\nset interfaces ethernet eth1 address 2001:db8:200::1/64\nset service dhcpv6-relay listen-interface eth1 address 2001:db8:200::1\nset service dhcpv6-relay upstream-interface eth0 address 2001:db8:100::2\n"
+  },
+  {
+    "id": "vyos-relay6-same-port-alternate-address",
+    "feature": "dhcpv6",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html",
+    "assumption": "Offline explicit selection of a second client-facing address on the same interface. Confirm the resulting link-address with a server trace.",
+    "native": "set interfaces ethernet eth0 address 2001:db8:100::1/64\nset interfaces ethernet eth1 address 2001:db8:200::1/64\nset interfaces ethernet eth1 address 2001:db8:200::5/64\nset service dhcpv6-relay listen-interface eth1 address 2001:db8:200::5\nset service dhcpv6-relay upstream-interface eth0 address 2001:db8:100::2\nset service dhcpv6-relay max-hop-count 5\nset service dhcpv6-relay use-interface-id-option\n"
+  },
+  {
+    "id": "vyos-address-client-v4-ethernet",
+    "feature": "ipv4-addressing",
+    "native": "set interfaces ethernet eth0 address dhcp\n",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "VyOS rolling Ethernet address requests. The guide permits multiple addresses. Verify which routes and source addresses take precedence on the interface and after renewal. No prefix delegation is requested."
+  },
+  {
+    "id": "vyos-address-client-v6-ethernet",
+    "feature": "dhcpv6",
+    "native": "set interfaces ethernet eth0 address dhcpv6\n",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "VyOS rolling Ethernet address requests. The guide permits multiple addresses. Verify which routes and source addresses take precedence on the interface and after renewal. No prefix delegation is requested."
+  },
+  {
+    "id": "vyos-address-client-dual-ethernet",
+    "feature": "dhcpv6",
+    "native": "set interfaces ethernet eth0 address dhcp\nset interfaces ethernet eth0 address dhcpv6\n",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "VyOS rolling Ethernet address requests. The guide permits multiple addresses. Verify which routes and source addresses take precedence on the interface and after renewal. No prefix delegation is requested."
+  },
+  {
+    "id": "vyos-address-client-dual-static-ethernet",
+    "feature": "dhcpv6",
+    "native": "set interfaces ethernet eth0 address 192.0.2.1/24\nset interfaces ethernet eth0 address dhcp\nset interfaces ethernet eth0 address 2001:db8:51::1/64\nset interfaces ethernet eth0 address dhcpv6\n",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "VyOS rolling Ethernet address requests. The guide permits multiple addresses. Verify which routes and source addresses take precedence on the interface and after renewal. No prefix delegation is requested."
+  },
+  {
+    "id": "vyos-address-client-v4-dot1q",
+    "feature": "ipv4-addressing",
+    "native": "set interfaces ethernet eth1 vif 221 address dhcp\n",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "VyOS rolling Ethernet address requests. The guide permits multiple addresses. Verify which routes and source addresses take precedence on the interface and after renewal. No prefix delegation is requested."
+  },
+  {
+    "id": "vyos-address-client-v6-dot1q",
+    "feature": "dhcpv6",
+    "native": "set interfaces ethernet eth1 vif 221 address dhcpv6\n",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "VyOS rolling Ethernet address requests. The guide permits multiple addresses. Verify which routes and source addresses take precedence on the interface and after renewal. No prefix delegation is requested."
+  },
+  {
+    "id": "vyos-address-client-dual-dot1q",
+    "feature": "dhcpv6",
+    "native": "set interfaces ethernet eth1 vif 221 address dhcp\nset interfaces ethernet eth1 vif 221 address dhcpv6\n",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "VyOS rolling Ethernet address requests. The guide permits multiple addresses. Verify which routes and source addresses take precedence on the interface and after renewal. No prefix delegation is requested."
+  },
+  {
+    "id": "vyos-address-client-dual-static-dot1q",
+    "feature": "dhcpv6",
+    "native": "set interfaces ethernet eth1 vif 221 address 192.0.2.1/24\nset interfaces ethernet eth1 vif 221 address dhcp\nset interfaces ethernet eth1 vif 221 address 2001:db8:51::1/64\nset interfaces ethernet eth1 vif 221 address dhcpv6\n",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "VyOS rolling Ethernet address requests. The guide permits multiple addresses. Verify which routes and source addresses take precedence on the interface and after renewal. No prefix delegation is requested."
   }
 ]

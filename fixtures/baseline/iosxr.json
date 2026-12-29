@@ -545,6 +545,122 @@
       }
     }
   },
+  "iosxr-address-client-dual-management": {
+    "native_sha256": "3b1c5410783d12928c9ad81a7c37de87d5a987af26f3a3efa161cf55d970c721",
+    "statements": 3,
+    "syntax_sha256": "16869e8a435e02b7afbcefce67f295f35c064db1927a105749dc8f36813ee8ab",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "ipv6": true,
+                  "profile": "iosxr"
+                },
+                "name": "MgmtEth0/RP0/CPU0/0"
+              },
+              "name": "MgmtEth0/RP0/CPU0/0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-address-client-v4-bvi": {
+    "native_sha256": "214b287a978c6cd1f622ed9486f75ff9428e8a3a65a4d9633201e2754d808769",
+    "statements": 2,
+    "syntax_sha256": "c77b5a8aed34bb800df8a3f7d4daccfdf32b695db8643ac9f4063c394bdd6889",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "profile": "iosxr"
+                },
+                "name": "BVI101"
+              },
+              "name": "BVI101"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-address-client-v4-management": {
+    "native_sha256": "abaaeb4d2ecc82fd1a76462ffbe4cef2b5811bd9457694d0361dca1109804dd2",
+    "statements": 2,
+    "syntax_sha256": "e4ff6d6f82d8cb468d32130dbcb9bbad6153f536cc1f371be75d7b761b5d50e3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "profile": "iosxr"
+                },
+                "name": "MgmtEth0/RP0/CPU0/0"
+              },
+              "name": "MgmtEth0/RP0/CPU0/0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-address-client-v6-bvi": {
+    "native_sha256": "1aacc7954d499c499c8cd7f708745bbdaf399484df715ed6d337c05bf0f95d43",
+    "statements": 2,
+    "syntax_sha256": "e68be397cb6570bc5653500ccccd623e8bfc8c8eca69bd1213a29262e0ab8f86",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv6": true,
+                  "profile": "iosxr"
+                },
+                "name": "BVI101"
+              },
+              "name": "BVI101"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-address-client-v6-management": {
+    "native_sha256": "12fb844ea75b9a5778b22bb3a6db6751a2e724c7355db5d79fcd4f21f2c7b463",
+    "statements": 2,
+    "syntax_sha256": "99519dde40601a61af87095d1311180dda90b2b6b5d871ed9c58f1e824a6f932",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv6": true,
+                  "profile": "iosxr"
+                },
+                "name": "MgmtEth0/RP0/CPU0/0"
+              },
+              "name": "MgmtEth0/RP0/CPU0/0"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-appmgr-peer-addresses": {
     "native_sha256": "7298442682844b7b1dd52a9b1854142537ad3a2300b203f8968626792268726d",
     "statements": 3,
@@ -1694,7 +1810,38 @@
     "native_sha256": "4077880874c6938cbd2470155e9c83054e665a5b061e36f145286a9f1796145d",
     "statements": 5,
     "syntax_sha256": "d3c886bb27dccc9e7aff2ceb4d6f0a2a09736f21b1eefaed67481ddac303bfd9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:ffff::10",
+                "config": {
+                  "remote-as": 64512,
+                  "update-source": {
+                    "interface": "Loopback0",
+                    "profile": "iosxr"
+                  }
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true
+                    },
+                    "name": "vpnv6-unicast",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxr-bmp-ipv6-server": {
     "native_sha256": "57fe98c2a761e63294f075856fbed38d1e2a99a7c4fa05aa043bf5d311a57296",
@@ -6138,13 +6285,2996 @@
     "native_sha256": "16e51077fb53c4d8f5f7fecdd4be25e4c10cec4dcf1233a00c1f8b63d1238d8a",
     "statements": 5,
     "syntax_sha256": "f7a86a7fca7a9e35c5327cf7abe6432f6f62adaaa436bd2bf7581d40f6fd0190",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.10",
+                "config": {
+                  "remote-as": 64512,
+                  "update-source": {
+                    "interface": "Loopback0",
+                    "profile": "iosxr"
+                  }
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true
+                    },
+                    "name": "vpnv4-unicast",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-l3vpn-dual-stack-vrf-labels": {
+    "native_sha256": "9af3da3e6e47425447a223249bc492cf9e64d44c5127ecc890ccc24e287a43cc",
+    "statements": 23,
+    "syntax_sha256": "538b1d2a53ef6fe153308678b35387f92edcfa910896a1618c2b75e74ccde1cb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4",
+                  "ipv6"
+                ],
+                "name": "EDGE120",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:120"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:120"
+                      ]
+                    },
+                    {
+                      "direction": "import",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:620"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:620"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "EDGE120"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "label-mode": "per-vrf",
+                    "name": "ipv4-unicast",
+                    "redistribute": [
+                      "static",
+                      "connected"
+                    ]
+                  },
+                  {
+                    "label-mode": "per-vrf",
+                    "name": "ipv6-unicast",
+                    "redistribute": [
+                      "connected",
+                      "static"
+                    ]
+                  }
+                ],
+                "profile": "iosxr",
+                "route-distinguisher": "64512:120",
+                "vrf": "EDGE120"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-l3vpn-ipv4-asymmetric-label": {
+    "native_sha256": "bb6b0b6863a8c8e549a3bdea34379904275041859d0fb781575a99da9922148b",
+    "statements": 12,
+    "syntax_sha256": "23ed4848e733f5bd36574acfcc5a914163e511a4c2fb412bc90c9ab057ccca95",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "LAB-CUSTOMER-A",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:900"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:101"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "LAB-CUSTOMER-A"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "label-mode": "per-vrf",
+                    "name": "ipv4-unicast"
+                  }
+                ],
+                "profile": "iosxr",
+                "route-distinguisher": "64512:101",
+                "vrf": "LAB-CUSTOMER-A"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-l3vpn-ipv4-ce-disabled-timers": {
+    "native_sha256": "e8f89238172cfb52a534fad0225ca0a9cf8b983930861f2f35cc8382ef84ff96",
+    "statements": 43,
+    "syntax_sha256": "d93d62778c9d03439b4ae675ffecc060a3b2974ad4c1be97205880d3b742e759",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "dot1q": {
+                  "outer-id": 101
+                },
+                "name": "TenGigE0/0/0/4.101",
+                "vrf": "EDGE101"
+              },
+              "name": "TenGigE0/0/0/4.101"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "EDGE101",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:101"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:101"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "EDGE101"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "label-mode": "per-vrf",
+                    "name": "ipv4-unicast"
+                  }
+                ],
+                "neighbor": [
+                  {
+                    "address": "198.51.100.2",
+                    "config": {
+                      "description": "PARTNER-101",
+                      "hold-time": 0,
+                      "keepalive": 0,
+                      "remote-as": 64613
+                    },
+                    "neighbor-afi-safi": [
+                      {
+                        "config": {
+                          "activate": true,
+                          "route-policy-in": "IN101",
+                          "route-policy-out": "OUT101"
+                        },
+                        "name": "ipv4-unicast",
+                        "profile": "iosxr"
+                      }
+                    ]
+                  }
+                ],
+                "profile": "iosxr",
+                "route-distinguisher": "192.0.2.1:101",
+                "vrf": "EDGE101"
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "IN101-NET",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "203.0.113.0/24"
+                }
+              ]
+            },
+            {
+              "name": "OUT101-NET",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "192.0.2.0/24"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "name": "IN101",
+              "prefix-set-ref": "IN101-NET"
+            },
+            {
+              "name": "OUT101",
+              "prefix-set-ref": "OUT101-NET"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l3vpn-ipv4-ce-ethernet": {
+    "native_sha256": "bf6204bc3bcb29185e9faca4adc68352765f72b8b66a9aeed6b33860629ab4dc",
+    "statements": 42,
+    "syntax_sha256": "1e1d0a870707328cb627fee2987905cefeb44d8dcd071896b10cfb95dcd4d06e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "dot1q": {
+                  "outer-id": 101
+                },
+                "name": "TenGigE0/0/0/4.101",
+                "vrf": "EDGE101"
+              },
+              "name": "TenGigE0/0/0/4.101"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "EDGE101",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:101"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:101"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "EDGE101"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "label-mode": "per-vrf",
+                    "name": "ipv4-unicast"
+                  }
+                ],
+                "neighbor": [
+                  {
+                    "address": "198.51.100.2",
+                    "config": {
+                      "description": "PARTNER-101",
+                      "remote-as": 64613
+                    },
+                    "neighbor-afi-safi": [
+                      {
+                        "config": {
+                          "activate": true,
+                          "route-policy-in": "IN101",
+                          "route-policy-out": "OUT101"
+                        },
+                        "name": "ipv4-unicast",
+                        "profile": "iosxr"
+                      }
+                    ]
+                  }
+                ],
+                "profile": "iosxr",
+                "route-distinguisher": "192.0.2.1:101",
+                "vrf": "EDGE101"
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "IN101-NET",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "203.0.113.0/24"
+                }
+              ]
+            },
+            {
+              "name": "OUT101-NET",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "192.0.2.0/24"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "name": "IN101",
+              "prefix-set-ref": "IN101-NET"
+            },
+            {
+              "name": "OUT101",
+              "prefix-set-ref": "OUT101-NET"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l3vpn-ipv4-ce-implicit-multihop": {
+    "native_sha256": "290a9fe83b1d25b9c8a5925b8e8ed1272d451eb2870aa84f29f5a9cc21b8aea8",
+    "statements": 47,
+    "syntax_sha256": "3024784ee73305cbfff7b006dd55761382188e4fb8cea7e905d8eddf5c0201d3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.9/32"
+                ],
+                "name": "Loopback101",
+                "vrf": "EDGE101"
+              },
+              "name": "Loopback101"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "dot1q": {
+                  "outer-id": 101
+                },
+                "name": "TenGigE0/0/0/4.101",
+                "vrf": "EDGE101"
+              },
+              "name": "TenGigE0/0/0/4.101"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "EDGE101",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:101"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:101"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "EDGE101"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "label-mode": "per-vrf",
+                    "name": "ipv4-unicast"
+                  }
+                ],
+                "neighbor": [
+                  {
+                    "address": "192.0.2.10",
+                    "config": {
+                      "description": "PARTNER-101",
+                      "ebgp-multihop-default": true,
+                      "remote-as": 64613,
+                      "update-source": "Loopback101"
+                    },
+                    "neighbor-afi-safi": [
+                      {
+                        "config": {
+                          "activate": true,
+                          "route-policy-in": "IN101",
+                          "route-policy-out": "OUT101"
+                        },
+                        "name": "ipv4-unicast",
+                        "profile": "iosxr"
+                      }
+                    ]
+                  }
+                ],
+                "profile": "iosxr",
+                "route-distinguisher": "192.0.2.1:101",
+                "vrf": "EDGE101"
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "IN101-NET",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "203.0.113.0/24"
+                }
+              ]
+            },
+            {
+              "name": "OUT101-NET",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "192.0.2.0/24"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "name": "IN101",
+              "prefix-set-ref": "IN101-NET"
+            },
+            {
+              "name": "OUT101",
+              "prefix-set-ref": "OUT101-NET"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l3vpn-ipv4-ce-import-only": {
+    "native_sha256": "868044e72ca6245e8ddf9f80e3ccdc5b0c6310217c115f977133fde1585e3413",
+    "statements": 16,
+    "syntax_sha256": "23b11db2380e54d5af55b4f31165f58f7c204dbea112068dd3ded443229c3eeb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "LAB-CUSTOMER-A",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:101"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:101"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "LAB-CUSTOMER-A"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "name": "ipv4-unicast"
+                  }
+                ],
+                "neighbor": [
+                  {
+                    "address": "198.51.100.2",
+                    "config": {
+                      "description": "PARTNER-101",
+                      "remote-as": 64613
+                    },
+                    "neighbor-afi-safi": [
+                      {
+                        "config": {
+                          "activate": true,
+                          "route-policy-in": "IN101"
+                        },
+                        "name": "ipv4-unicast",
+                        "profile": "iosxr"
+                      }
+                    ]
+                  }
+                ],
+                "profile": "iosxr",
+                "route-distinguisher": "64512:101",
+                "vrf": "LAB-CUSTOMER-A"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-l3vpn-ipv4-ce-multihop": {
+    "native_sha256": "df360fbf53909d2ecc363497dc6650f9250abe6f1d0a073460cad986db6bf565",
+    "statements": 47,
+    "syntax_sha256": "e62409dec14100c75e071e0b3da49531a6753ffadbb9ef17dcd9d0cdf494a039",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.9/32"
+                ],
+                "name": "Loopback101",
+                "vrf": "EDGE101"
+              },
+              "name": "Loopback101"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "dot1q": {
+                  "outer-id": 101
+                },
+                "name": "TenGigE0/0/0/4.101",
+                "vrf": "EDGE101"
+              },
+              "name": "TenGigE0/0/0/4.101"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "EDGE101",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:101"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:101"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "EDGE101"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "label-mode": "per-vrf",
+                    "name": "ipv4-unicast"
+                  }
+                ],
+                "neighbor": [
+                  {
+                    "address": "192.0.2.10",
+                    "config": {
+                      "description": "PARTNER-101",
+                      "ebgp-multihop": 3,
+                      "remote-as": 64613,
+                      "update-source": "Loopback101"
+                    },
+                    "neighbor-afi-safi": [
+                      {
+                        "config": {
+                          "activate": true,
+                          "route-policy-in": "IN101",
+                          "route-policy-out": "OUT101"
+                        },
+                        "name": "ipv4-unicast",
+                        "profile": "iosxr"
+                      }
+                    ]
+                  }
+                ],
+                "profile": "iosxr",
+                "route-distinguisher": "192.0.2.1:101",
+                "vrf": "EDGE101"
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "IN101-NET",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "203.0.113.0/24"
+                }
+              ]
+            },
+            {
+              "name": "OUT101-NET",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "192.0.2.0/24"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "name": "IN101",
+              "prefix-set-ref": "IN101-NET"
+            },
+            {
+              "name": "OUT101",
+              "prefix-set-ref": "OUT101-NET"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l3vpn-ipv4-ce-timers": {
+    "native_sha256": "754cbacf0dc3197aa77498a83ee05931655494b0ece15d6082e6c7026dd7327b",
+    "statements": 43,
+    "syntax_sha256": "4d60cef3df8e494dcb090fa4e32cddb2c5543b49fd01bed36f8664df7911c16c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "dot1q": {
+                  "outer-id": 101
+                },
+                "name": "TenGigE0/0/0/4.101",
+                "vrf": "EDGE101"
+              },
+              "name": "TenGigE0/0/0/4.101"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "EDGE101",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:101"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:101"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "EDGE101"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "label-mode": "per-vrf",
+                    "name": "ipv4-unicast"
+                  }
+                ],
+                "neighbor": [
+                  {
+                    "address": "198.51.100.2",
+                    "config": {
+                      "description": "PARTNER-101",
+                      "hold-time": 30,
+                      "keepalive": 10,
+                      "remote-as": 64613
+                    },
+                    "neighbor-afi-safi": [
+                      {
+                        "config": {
+                          "activate": true,
+                          "route-policy-in": "IN101",
+                          "route-policy-out": "OUT101"
+                        },
+                        "name": "ipv4-unicast",
+                        "profile": "iosxr"
+                      }
+                    ]
+                  }
+                ],
+                "profile": "iosxr",
+                "route-distinguisher": "192.0.2.1:101",
+                "vrf": "EDGE101"
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "IN101-NET",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "203.0.113.0/24"
+                }
+              ]
+            },
+            {
+              "name": "OUT101-NET",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "192.0.2.0/24"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "name": "IN101",
+              "prefix-set-ref": "IN101-NET"
+            },
+            {
+              "name": "OUT101",
+              "prefix-set-ref": "OUT101-NET"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l3vpn-ipv4-overlap-two-ce": {
+    "native_sha256": "28222f5cd6995b8da50b2ce4acd0d217ada2147e7856b86d0d7dba56d044741d",
+    "statements": 89,
+    "syntax_sha256": "f9c1201eb623ee3e81e742cffe40416e3d2ba6295d848112e7258a6572f92e52",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/32"
+                ],
+                "name": "Loopback0"
+              },
+              "name": "Loopback0"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "dot1q": {
+                  "outer-id": 101
+                },
+                "name": "TenGigE0/0/0/4.101",
+                "vrf": "EDGE101"
+              },
+              "name": "TenGigE0/0/0/4.101"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "dot1q": {
+                  "outer-id": 202
+                },
+                "name": "TenGigE0/0/0/4.202",
+                "vrf": "EDGE202"
+              },
+              "name": "TenGigE0/0/0/4.202"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "EDGE101",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:101"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:101"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "EDGE101"
+            },
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "EDGE202",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:202"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:202"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "EDGE202"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "vpnv4-unicast",
+                "profile": "iosxr"
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.10",
+                "config": {
+                  "remote-as": 64512,
+                  "update-source": {
+                    "interface": "Loopback0",
+                    "profile": "iosxr"
+                  }
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true
+                    },
+                    "name": "vpnv4-unicast",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ],
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "label-mode": "per-vrf",
+                    "name": "ipv4-unicast"
+                  }
+                ],
+                "neighbor": [
+                  {
+                    "address": "198.51.100.2",
+                    "config": {
+                      "description": "PARTNER-101",
+                      "remote-as": 64613
+                    },
+                    "neighbor-afi-safi": [
+                      {
+                        "config": {
+                          "activate": true,
+                          "route-policy-in": "IN101",
+                          "route-policy-out": "OUT101"
+                        },
+                        "name": "ipv4-unicast",
+                        "profile": "iosxr"
+                      }
+                    ]
+                  }
+                ],
+                "profile": "iosxr",
+                "route-distinguisher": "192.0.2.1:101",
+                "vrf": "EDGE101"
+              },
+              {
+                "afi-safi": [
+                  {
+                    "label-mode": "per-vrf",
+                    "name": "ipv4-unicast"
+                  }
+                ],
+                "neighbor": [
+                  {
+                    "address": "198.51.100.2",
+                    "config": {
+                      "description": "PARTNER-202",
+                      "remote-as": 64714
+                    },
+                    "neighbor-afi-safi": [
+                      {
+                        "config": {
+                          "activate": true,
+                          "route-policy-in": "IN202",
+                          "route-policy-out": "OUT202"
+                        },
+                        "name": "ipv4-unicast",
+                        "profile": "iosxr"
+                      }
+                    ]
+                  }
+                ],
+                "profile": "iosxr",
+                "route-distinguisher": "192.0.2.1:202",
+                "vrf": "EDGE202"
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "IN101-NET",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "203.0.113.0/24"
+                }
+              ]
+            },
+            {
+              "name": "OUT101-NET",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "192.0.2.0/24"
+                }
+              ]
+            },
+            {
+              "name": "IN202-NET",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "203.0.113.0/24"
+                }
+              ]
+            },
+            {
+              "name": "OUT202-NET",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "192.0.2.0/24"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "name": "IN101",
+              "prefix-set-ref": "IN101-NET"
+            },
+            {
+              "name": "OUT101",
+              "prefix-set-ref": "OUT101-NET"
+            },
+            {
+              "name": "IN202",
+              "prefix-set-ref": "IN202-NET"
+            },
+            {
+              "name": "OUT202",
+              "prefix-set-ref": "OUT202-NET"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l3vpn-ipv4-redistribute-connected": {
+    "native_sha256": "6c3f66934269e4577e9d97ac5dea60584087dc1d2c7097e124b8b76b73c14f6c",
+    "statements": 13,
+    "syntax_sha256": "0f34d0973001f243cf33732204e9defe02b166810d9b4889516d6c929770664a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "LAB-CUSTOMER-A",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:101"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:101"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "LAB-CUSTOMER-A"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "label-mode": "per-vrf",
+                    "name": "ipv4-unicast",
+                    "redistribute": [
+                      "connected"
+                    ]
+                  }
+                ],
+                "profile": "iosxr",
+                "route-distinguisher": "64512:101",
+                "vrf": "LAB-CUSTOMER-A"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-l3vpn-ipv4-redistribute-static": {
+    "native_sha256": "c1fe60a923895067d429816be0ec90e8045c6e9f74fa8176519ea0ee544e22ba",
+    "statements": 13,
+    "syntax_sha256": "83b016239cfe2cde1946244156ff4e1c06707b8e9a780395d902d89430e983cd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "LAB-CUSTOMER-A",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:101"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:101"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "LAB-CUSTOMER-A"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "label-mode": "per-vrf",
+                    "name": "ipv4-unicast",
+                    "redistribute": [
+                      "static"
+                    ]
+                  }
+                ],
+                "profile": "iosxr",
+                "route-distinguisher": "64512:101",
+                "vrf": "LAB-CUSTOMER-A"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-l3vpn-ipv4-separate-target-scope": {
+    "native_sha256": "c254cd636f07bb85a0ccaa8ce50f8acd13a6d7d4372fb4cc41ac51f35fb26808",
+    "statements": 11,
+    "syntax_sha256": "71ef27b230acd5db99faf0e72ccf6622763d12113f06e4ea6ce216fb832ccf18",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "LAB-CUSTOMER-A",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:101"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:101"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "LAB-CUSTOMER-A"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "name": "ipv4-unicast"
+                  }
+                ],
+                "profile": "iosxr",
+                "route-distinguisher": "192.0.2.1:101",
+                "vrf": "LAB-CUSTOMER-A"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-l3vpn-ipv6-asymmetric-label": {
+    "native_sha256": "a8e03cece247d91dc984b605b110d7b6681d5d9c5ea066bf933affa2514bd74c",
+    "statements": 12,
+    "syntax_sha256": "b154efeee7910313e9f33a693d0faa15e308733e8b0569fd20f3434b0d543328",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv6"
+                ],
+                "name": "LAB-CUSTOMER6",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:900"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:106"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "LAB-CUSTOMER6"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "label-mode": "per-vrf",
+                    "name": "ipv6-unicast"
+                  }
+                ],
+                "profile": "iosxr",
+                "route-distinguisher": "64512:106",
+                "vrf": "LAB-CUSTOMER6"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-l3vpn-ipv6-ce-disabled-timers": {
+    "native_sha256": "7e8c580b0f798bedbdf87c473e0c651ce5b252724096a3c2402b55c74555007a",
+    "statements": 43,
+    "syntax_sha256": "4c3dcbcfc28e616c1bea9ad1b687407d7905e44a12703dc944cd6baeb578c967",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:101::1/64"
+                ],
+                "dot1q": {
+                  "outer-id": 202
+                },
+                "name": "TenGigE0/0/0/4.202",
+                "vrf": "EDGE202"
+              },
+              "name": "TenGigE0/0/0/4.202"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv6"
+                ],
+                "name": "EDGE202",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:202"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:202"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "EDGE202"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "label-mode": "per-vrf",
+                    "name": "ipv6-unicast"
+                  }
+                ],
+                "neighbor": [
+                  {
+                    "address": "2001:db8:101::2",
+                    "config": {
+                      "description": "PARTNER-202",
+                      "hold-time": 0,
+                      "keepalive": 0,
+                      "remote-as": 64714
+                    },
+                    "neighbor-afi-safi": [
+                      {
+                        "config": {
+                          "activate": true,
+                          "route-policy-in": "IN202",
+                          "route-policy-out": "OUT202"
+                        },
+                        "name": "ipv6-unicast",
+                        "profile": "iosxr"
+                      }
+                    ]
+                  }
+                ],
+                "profile": "iosxr",
+                "route-distinguisher": "192.0.2.1:202",
+                "vrf": "EDGE202"
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "IN202-NET",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "2001:db8:201::/48"
+                }
+              ]
+            },
+            {
+              "name": "OUT202-NET",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "2001:db8:301::/48"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "name": "IN202",
+              "prefix-set-ref": "IN202-NET"
+            },
+            {
+              "name": "OUT202",
+              "prefix-set-ref": "OUT202-NET"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l3vpn-ipv6-ce-ethernet": {
+    "native_sha256": "52bb11faeca4357152bd3d95680adf29292431a6cdcef59bb83e94fbec5563fe",
+    "statements": 42,
+    "syntax_sha256": "3b1e8a1f6b7f5a15ad70e8be972d90a2f7c707996d86ffcb1e98a7a0fed8ddda",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:101::1/64"
+                ],
+                "dot1q": {
+                  "outer-id": 106
+                },
+                "name": "TenGigE0/0/0/4.106",
+                "vrf": "EDGE106"
+              },
+              "name": "TenGigE0/0/0/4.106"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv6"
+                ],
+                "name": "EDGE106",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:106"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:106"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "EDGE106"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "label-mode": "per-vrf",
+                    "name": "ipv6-unicast"
+                  }
+                ],
+                "neighbor": [
+                  {
+                    "address": "2001:db8:101::2",
+                    "config": {
+                      "description": "PARTNER-106",
+                      "remote-as": 64618
+                    },
+                    "neighbor-afi-safi": [
+                      {
+                        "config": {
+                          "activate": true,
+                          "route-policy-in": "IN106",
+                          "route-policy-out": "OUT106"
+                        },
+                        "name": "ipv6-unicast",
+                        "profile": "iosxr"
+                      }
+                    ]
+                  }
+                ],
+                "profile": "iosxr",
+                "route-distinguisher": "192.0.2.1:106",
+                "vrf": "EDGE106"
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "IN106-NET",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "2001:db8:201::/48"
+                }
+              ]
+            },
+            {
+              "name": "OUT106-NET",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "2001:db8:301::/48"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "name": "IN106",
+              "prefix-set-ref": "IN106-NET"
+            },
+            {
+              "name": "OUT106",
+              "prefix-set-ref": "OUT106-NET"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l3vpn-ipv6-ce-implicit-multihop": {
+    "native_sha256": "76215de29509765622a1782361f9e1095f326bcd7bb5dcbe27af1e767e60c5e2",
+    "statements": 47,
+    "syntax_sha256": "f6128742600bf75ec14777b6d933b9203b898565568ecd94f2dfb8ad5a39f783",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:99::1/128"
+                ],
+                "name": "Loopback202",
+                "vrf": "EDGE202"
+              },
+              "name": "Loopback202"
+            },
+            {
+              "config": {
+                "address": [
+                  "2001:db8:101::1/64"
+                ],
+                "dot1q": {
+                  "outer-id": 202
+                },
+                "name": "TenGigE0/0/0/4.202",
+                "vrf": "EDGE202"
+              },
+              "name": "TenGigE0/0/0/4.202"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv6"
+                ],
+                "name": "EDGE202",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:202"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:202"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "EDGE202"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "label-mode": "per-vrf",
+                    "name": "ipv6-unicast"
+                  }
+                ],
+                "neighbor": [
+                  {
+                    "address": "2001:db8:99::2",
+                    "config": {
+                      "description": "PARTNER-202",
+                      "ebgp-multihop-default": true,
+                      "remote-as": 64714,
+                      "update-source": "Loopback202"
+                    },
+                    "neighbor-afi-safi": [
+                      {
+                        "config": {
+                          "activate": true,
+                          "route-policy-in": "IN202",
+                          "route-policy-out": "OUT202"
+                        },
+                        "name": "ipv6-unicast",
+                        "profile": "iosxr"
+                      }
+                    ]
+                  }
+                ],
+                "profile": "iosxr",
+                "route-distinguisher": "192.0.2.1:202",
+                "vrf": "EDGE202"
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "IN202-NET",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "2001:db8:201::/48"
+                }
+              ]
+            },
+            {
+              "name": "OUT202-NET",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "2001:db8:301::/48"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "name": "IN202",
+              "prefix-set-ref": "IN202-NET"
+            },
+            {
+              "name": "OUT202",
+              "prefix-set-ref": "OUT202-NET"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l3vpn-ipv6-ce-import-only": {
+    "native_sha256": "809697eded4ca11455a397e923b54841608b28027721768678e7b899c2141efe",
+    "statements": 16,
+    "syntax_sha256": "076f9acffc248b74b4fef5c460d7de02c18764bfe77131c9335349facf2b2922",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv6"
+                ],
+                "name": "LAB-CUSTOMER6",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:106"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:106"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "LAB-CUSTOMER6"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "name": "ipv6-unicast"
+                  }
+                ],
+                "neighbor": [
+                  {
+                    "address": "2001:db8:101::2",
+                    "config": {
+                      "description": "PARTNER-106",
+                      "remote-as": 64618
+                    },
+                    "neighbor-afi-safi": [
+                      {
+                        "config": {
+                          "activate": true,
+                          "route-policy-in": "IN106"
+                        },
+                        "name": "ipv6-unicast",
+                        "profile": "iosxr"
+                      }
+                    ]
+                  }
+                ],
+                "profile": "iosxr",
+                "route-distinguisher": "64512:106",
+                "vrf": "LAB-CUSTOMER6"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-l3vpn-ipv6-ce-multihop": {
+    "native_sha256": "1810fb8544ad8ec31e76a01791750d41ca807ab03d276847989588497b206f43",
+    "statements": 47,
+    "syntax_sha256": "a5690a0009b85af51465965051d53068d7ccb3e735d9f4c451dbe9ae8fa3ec4e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:99::1/128"
+                ],
+                "name": "Loopback202",
+                "vrf": "EDGE202"
+              },
+              "name": "Loopback202"
+            },
+            {
+              "config": {
+                "address": [
+                  "2001:db8:101::1/64"
+                ],
+                "dot1q": {
+                  "outer-id": 202
+                },
+                "name": "TenGigE0/0/0/4.202",
+                "vrf": "EDGE202"
+              },
+              "name": "TenGigE0/0/0/4.202"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv6"
+                ],
+                "name": "EDGE202",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:202"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:202"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "EDGE202"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "label-mode": "per-vrf",
+                    "name": "ipv6-unicast"
+                  }
+                ],
+                "neighbor": [
+                  {
+                    "address": "2001:db8:99::2",
+                    "config": {
+                      "description": "PARTNER-202",
+                      "ebgp-multihop": 3,
+                      "remote-as": 64714,
+                      "update-source": "Loopback202"
+                    },
+                    "neighbor-afi-safi": [
+                      {
+                        "config": {
+                          "activate": true,
+                          "route-policy-in": "IN202",
+                          "route-policy-out": "OUT202"
+                        },
+                        "name": "ipv6-unicast",
+                        "profile": "iosxr"
+                      }
+                    ]
+                  }
+                ],
+                "profile": "iosxr",
+                "route-distinguisher": "192.0.2.1:202",
+                "vrf": "EDGE202"
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "IN202-NET",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "2001:db8:201::/48"
+                }
+              ]
+            },
+            {
+              "name": "OUT202-NET",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "2001:db8:301::/48"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "name": "IN202",
+              "prefix-set-ref": "IN202-NET"
+            },
+            {
+              "name": "OUT202",
+              "prefix-set-ref": "OUT202-NET"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l3vpn-ipv6-ce-timers": {
+    "native_sha256": "7b0833288fdc8e5224266538b326732e300bd6bd978595f52cd429f3d642bdfa",
+    "statements": 43,
+    "syntax_sha256": "63e941e6a5b4f83d212af08c95e15bbb182bf1c8d6e10396c08c013d6e378dc0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:101::1/64"
+                ],
+                "dot1q": {
+                  "outer-id": 202
+                },
+                "name": "TenGigE0/0/0/4.202",
+                "vrf": "EDGE202"
+              },
+              "name": "TenGigE0/0/0/4.202"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv6"
+                ],
+                "name": "EDGE202",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:202"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:202"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "EDGE202"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "label-mode": "per-vrf",
+                    "name": "ipv6-unicast"
+                  }
+                ],
+                "neighbor": [
+                  {
+                    "address": "2001:db8:101::2",
+                    "config": {
+                      "description": "PARTNER-202",
+                      "hold-time": 30,
+                      "keepalive": 10,
+                      "remote-as": 64714
+                    },
+                    "neighbor-afi-safi": [
+                      {
+                        "config": {
+                          "activate": true,
+                          "route-policy-in": "IN202",
+                          "route-policy-out": "OUT202"
+                        },
+                        "name": "ipv6-unicast",
+                        "profile": "iosxr"
+                      }
+                    ]
+                  }
+                ],
+                "profile": "iosxr",
+                "route-distinguisher": "192.0.2.1:202",
+                "vrf": "EDGE202"
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "IN202-NET",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "2001:db8:201::/48"
+                }
+              ]
+            },
+            {
+              "name": "OUT202-NET",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "2001:db8:301::/48"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "name": "IN202",
+              "prefix-set-ref": "IN202-NET"
+            },
+            {
+              "name": "OUT202",
+              "prefix-set-ref": "OUT202-NET"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l3vpn-ipv6-overlap-two-ce": {
+    "native_sha256": "4dbf37880476c95f0f50df8d0fd3dcf141db9b2d55a0d318c68e4fc59636202c",
+    "statements": 89,
+    "syntax_sha256": "c1635609a4828fa3c53dd227ac9beca48e1786ce348e8d7a386224183692dc25",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/32"
+                ],
+                "name": "Loopback0"
+              },
+              "name": "Loopback0"
+            },
+            {
+              "config": {
+                "address": [
+                  "2001:db8:101::1/64"
+                ],
+                "dot1q": {
+                  "outer-id": 101
+                },
+                "name": "TenGigE0/0/0/4.101",
+                "vrf": "EDGE101"
+              },
+              "name": "TenGigE0/0/0/4.101"
+            },
+            {
+              "config": {
+                "address": [
+                  "2001:db8:101::1/64"
+                ],
+                "dot1q": {
+                  "outer-id": 202
+                },
+                "name": "TenGigE0/0/0/4.202",
+                "vrf": "EDGE202"
+              },
+              "name": "TenGigE0/0/0/4.202"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv6"
+                ],
+                "name": "EDGE101",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:101"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:101"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "EDGE101"
+            },
+            {
+              "config": {
+                "address-family": [
+                  "ipv6"
+                ],
+                "name": "EDGE202",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:202"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:202"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "EDGE202"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "vpnv6-unicast",
+                "profile": "iosxr"
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.10",
+                "config": {
+                  "remote-as": 64512,
+                  "update-source": {
+                    "interface": "Loopback0",
+                    "profile": "iosxr"
+                  }
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true
+                    },
+                    "name": "vpnv6-unicast",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ],
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "label-mode": "per-vrf",
+                    "name": "ipv6-unicast"
+                  }
+                ],
+                "neighbor": [
+                  {
+                    "address": "2001:db8:101::2",
+                    "config": {
+                      "description": "PARTNER-101",
+                      "remote-as": 64613
+                    },
+                    "neighbor-afi-safi": [
+                      {
+                        "config": {
+                          "activate": true,
+                          "route-policy-in": "IN101",
+                          "route-policy-out": "OUT101"
+                        },
+                        "name": "ipv6-unicast",
+                        "profile": "iosxr"
+                      }
+                    ]
+                  }
+                ],
+                "profile": "iosxr",
+                "route-distinguisher": "192.0.2.1:101",
+                "vrf": "EDGE101"
+              },
+              {
+                "afi-safi": [
+                  {
+                    "label-mode": "per-vrf",
+                    "name": "ipv6-unicast"
+                  }
+                ],
+                "neighbor": [
+                  {
+                    "address": "2001:db8:101::2",
+                    "config": {
+                      "description": "PARTNER-202",
+                      "remote-as": 64714
+                    },
+                    "neighbor-afi-safi": [
+                      {
+                        "config": {
+                          "activate": true,
+                          "route-policy-in": "IN202",
+                          "route-policy-out": "OUT202"
+                        },
+                        "name": "ipv6-unicast",
+                        "profile": "iosxr"
+                      }
+                    ]
+                  }
+                ],
+                "profile": "iosxr",
+                "route-distinguisher": "192.0.2.1:202",
+                "vrf": "EDGE202"
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "IN101-NET",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "2001:db8:201::/48"
+                }
+              ]
+            },
+            {
+              "name": "OUT101-NET",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "2001:db8:301::/48"
+                }
+              ]
+            },
+            {
+              "name": "IN202-NET",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "2001:db8:201::/48"
+                }
+              ]
+            },
+            {
+              "name": "OUT202-NET",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "2001:db8:301::/48"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "name": "IN101",
+              "prefix-set-ref": "IN101-NET"
+            },
+            {
+              "name": "OUT101",
+              "prefix-set-ref": "OUT101-NET"
+            },
+            {
+              "name": "IN202",
+              "prefix-set-ref": "IN202-NET"
+            },
+            {
+              "name": "OUT202",
+              "prefix-set-ref": "OUT202-NET"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-l3vpn-ipv6-redistribute-connected": {
+    "native_sha256": "12835d9c941df051816d5716ebbbd3621677fdbd07bf71c2fbd2f868f42315f9",
+    "statements": 13,
+    "syntax_sha256": "4b3ee7bc9e7e88c6a9f78d64c245cad19c4873f76a49f9ded5deea4bd302f54b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv6"
+                ],
+                "name": "LAB-CUSTOMER6",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:106"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:106"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "LAB-CUSTOMER6"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "label-mode": "per-vrf",
+                    "name": "ipv6-unicast",
+                    "redistribute": [
+                      "connected"
+                    ]
+                  }
+                ],
+                "profile": "iosxr",
+                "route-distinguisher": "64512:106",
+                "vrf": "LAB-CUSTOMER6"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-l3vpn-ipv6-redistribute-static": {
+    "native_sha256": "d19263d1702b9bd8cd849a6ee2d683bcbdafd0594c132c25ff4aad78109ecac4",
+    "statements": 13,
+    "syntax_sha256": "4b7b67aecefebb112326e33533bedf179d74580c2cee138ab4ee4f14b516f1a8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv6"
+                ],
+                "name": "LAB-CUSTOMER6",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:106"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:106"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "LAB-CUSTOMER6"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "label-mode": "per-vrf",
+                    "name": "ipv6-unicast",
+                    "redistribute": [
+                      "static"
+                    ]
+                  }
+                ],
+                "profile": "iosxr",
+                "route-distinguisher": "64512:106",
+                "vrf": "LAB-CUSTOMER6"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-l3vpn-ipv6-separate-target-scope": {
+    "native_sha256": "64c59fa9c63d13fcfe6ada55c93d99b4fbe27e8f5eeabef767e51edbed6f0e36",
+    "statements": 11,
+    "syntax_sha256": "b3a5d36ee73a2878547b205fdaea5c9a5590b0bc5262045e2e5c57c3e0b062ae",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv6"
+                ],
+                "name": "LAB-CUSTOMER6",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:106"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:106"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "LAB-CUSTOMER6"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "name": "ipv6-unicast"
+                  }
+                ],
+                "profile": "iosxr",
+                "route-distinguisher": "192.0.2.1:106",
+                "vrf": "LAB-CUSTOMER6"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-l3vpn-vpnv4-provider-activation": {
+    "native_sha256": "d10546c60000610799f3c7f09d421e30a0c8354544368d3b2d5ef7534c5dd476",
+    "statements": 9,
+    "syntax_sha256": "043832c502affed43614e49914c2ee7c1526365d3b3f88ebd0c0bb332c4d743f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/32"
+                ],
+                "name": "Loopback0"
+              },
+              "name": "Loopback0"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "vpnv4-unicast",
+                "profile": "iosxr"
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.10",
+                "config": {
+                  "remote-as": 64512,
+                  "update-source": {
+                    "interface": "Loopback0",
+                    "profile": "iosxr"
+                  }
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true
+                    },
+                    "name": "vpnv4-unicast",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-l3vpn-vpnv4-vpnv6-provider": {
+    "native_sha256": "06118276a674fb9662f620253b7e11920d95773e274e46759dbd679a2ad6cca7",
+    "statements": 11,
+    "syntax_sha256": "2047722fe14b06e2f3ec01934b12ff8f265431679aaff51cb714ebed26dd5dc3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/32"
+                ],
+                "name": "Loopback0"
+              },
+              "name": "Loopback0"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "vpnv4-unicast",
+                "profile": "iosxr"
+              },
+              {
+                "name": "vpnv6-unicast",
+                "profile": "iosxr"
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.10",
+                "config": {
+                  "remote-as": 64512,
+                  "update-source": {
+                    "interface": "Loopback0",
+                    "profile": "iosxr"
+                  }
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true
+                    },
+                    "name": "vpnv4-unicast",
+                    "profile": "iosxr"
+                  },
+                  {
+                    "config": {
+                      "activate": true
+                    },
+                    "name": "vpnv6-unicast",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-l3vpn-vpnv4-vpnv6-provider-policy": {
+    "native_sha256": "a7a85fac7264ee99abf16cc320549c5b887acffe36454e3d8e42f4cdb13ed64a",
+    "statements": 15,
+    "syntax_sha256": "05e7f7d1994f288afb00ae6b92acdd21ff354b99dbd7774b3630821af68b5132",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/32"
+                ],
+                "name": "Loopback0"
+              },
+              "name": "Loopback0"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "vpnv4-unicast",
+                "profile": "iosxr"
+              },
+              {
+                "name": "vpnv6-unicast",
+                "profile": "iosxr"
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.10",
+                "config": {
+                  "remote-as": 64512,
+                  "update-source": {
+                    "interface": "Loopback0",
+                    "profile": "iosxr"
+                  }
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "route-policy-in": "CORE-IN",
+                      "route-policy-out": "CORE-OUT"
+                    },
+                    "name": "vpnv4-unicast",
+                    "profile": "iosxr"
+                  },
+                  {
+                    "config": {
+                      "activate": true,
+                      "route-policy-in": "CORE-IN",
+                      "route-policy-out": "CORE-OUT"
+                    },
+                    "name": "vpnv6-unicast",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-l3vpn-vpnv6-provider-activation": {
+    "native_sha256": "f6df423161fcbc15b8492041ace67c566f885ea6d753eb9a14cd2366adc38a56",
+    "statements": 9,
+    "syntax_sha256": "58330315b645c44e4b00a09fbb6917cc99a7fb5d628283cb3bcb5650cef8f561",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/32"
+                ],
+                "name": "Loopback0"
+              },
+              "name": "Loopback0"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "vpnv6-unicast",
+                "profile": "iosxr"
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.10",
+                "config": {
+                  "remote-as": 64512,
+                  "update-source": {
+                    "interface": "Loopback0",
+                    "profile": "iosxr"
+                  }
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true
+                    },
+                    "name": "vpnv6-unicast",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxr-l3vpn-vrf-interface-and-ce-bgp": {
     "native_sha256": "2f8475b4842ac0f572f03627c1926a48a28a8ba352336324c2d256c5f5a25ab2",
     "statements": 8,
     "syntax_sha256": "06dfebc015db757475148a4c2d523642296cfa71fc8c3411626146bd6bd22671",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "TenGigE0/0/0/4.101",
+                "vrf": "LAB-CUSTOMER-A"
+              },
+              "name": "TenGigE0/0/0/4.101"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "neighbor": [
+                  {
+                    "address": "198.51.100.2",
+                    "config": {
+                      "remote-as": 64513
+                    },
+                    "neighbor-afi-safi": [
+                      {
+                        "config": {
+                          "activate": true
+                        },
+                        "name": "ipv4-unicast",
+                        "profile": "iosxr"
+                      }
+                    ]
+                  }
+                ],
+                "profile": "iosxr",
+                "vrf": "LAB-CUSTOMER-A"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxr-l3vpn-vrf-ipv6-route-target": {
     "native_sha256": "3375fc621207c32c1a4c5b0ec8bc802e804090e53e5a5f77adc579d93c23295e",
@@ -13225,7 +16355,64 @@
     "native_sha256": "f29995232b3558a9a23445f793b479ae8ac5700a85b66f999ceb8c8b49c2f63b",
     "statements": 10,
     "syntax_sha256": "597921283d0f8f3461f9bc0771b2f0242884863ce8bd7fcd2dc9a4395ad7bfa4",
-    "typed": null
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "network-instances": {
+            "network-instance": [
+              {
+                "config": {
+                  "address-family": [
+                    "ipv4"
+                  ],
+                  "name": "LAB-RED",
+                  "vpn-targets": {
+                    "profile": "iosxr",
+                    "target-set": [
+                      {
+                        "direction": "import",
+                        "family": "ipv4",
+                        "value": [
+                          "64512:120"
+                        ]
+                      },
+                      {
+                        "direction": "export",
+                        "family": "ipv4",
+                        "value": [
+                          "64512:120"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "name": "LAB-RED"
+              }
+            ]
+          },
+          "routing": {
+            "bgp": {
+              "config": {
+                "local-as": 64512
+              },
+              "vpn-instance": [
+                {
+                  "afi-safi": [
+                    {
+                      "name": "ipv4-unicast"
+                    }
+                  ],
+                  "profile": "iosxr",
+                  "vrf": "LAB-RED"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
   },
   "iosxr-vrf-interface-bind": {
     "native_sha256": "6766c5828105686d9682cd9bc2687b681ecc85dda348de62abc8e02e4e4591de",

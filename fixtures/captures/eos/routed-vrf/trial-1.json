@@ -1,0 +1,230 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-routed-vrf-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "vrf-routed-ethernet-handoff",
+      "expected_readback": [
+        "ip routing",
+        "vrf instance ROSETTA-L3VPN-LAB",
+        "ip routing vrf ROSETTA-L3VPN-LAB",
+        "interface Ethernet1",
+        "   no switchport",
+        "   vrf ROSETTA-L3VPN-LAB",
+        "   ip address 192.0.2.33/31",
+        "   ipv6 address 2001:db8:33::1/127"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip routing",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "vrf instance ROSETTA-L3VPN-LAB",
+          "mode": "vrf",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "ip routing vrf ROSETTA-L3VPN-LAB",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "no switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "vrf ROSETTA-L3VPN-LAB",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 8,
+          "command": "ip address 192.0.2.33/31",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 9,
+          "command": "ipv6 address 2001:db8:33::1/127",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 10,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "vrf instance ROSETTA-L3VPN-LAB",
+        "interface Ethernet1",
+        "   no switchport",
+        "   vrf ROSETTA-L3VPN-LAB",
+        "   ip address 192.0.2.33/31",
+        "   ipv6 address 2001:db8:33::1/127",
+        "ip routing",
+        "ip routing vrf ROSETTA-L3VPN-LAB"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "bgp-mpls-vpn-ipv4-vrf-policy",
+      "expected_readback": [
+        "ip routing",
+        "mpls ip",
+        "vrf instance ROSETTA-L3VPN",
+        "ip routing vrf ROSETTA-L3VPN",
+        "router bgp 64512",
+        "   vrf ROSETTA-L3VPN",
+        "      rd 192.0.2.33:33",
+        "      route-target import vpn-ipv4 64512:33",
+        "      route-target export vpn-ipv4 64512:33"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip routing",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "mpls ip",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "vrf instance ROSETTA-L3VPN",
+          "mode": "vrf",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "ip routing vrf ROSETTA-L3VPN",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "vrf ROSETTA-L3VPN",
+          "mode": "l3vpn-vrf",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 8,
+          "command": "rd 192.0.2.33:33",
+          "mode": "l3vpn-vrf",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 9,
+          "command": "route-target import vpn-ipv4 64512:33",
+          "mode": "l3vpn-vrf",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 10,
+          "command": "route-target export vpn-ipv4 64512:33",
+          "mode": "l3vpn-vrf",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 11,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "vrf instance ROSETTA-L3VPN",
+        "ip routing",
+        "ip routing vrf ROSETTA-L3VPN",
+        "mpls ip",
+        "router bgp 64512",
+        "   vrf ROSETTA-L3VPN",
+        "      rd 192.0.2.33:33",
+        "      route-target import vpn-ipv4 64512:33",
+        "      route-target export vpn-ipv4 64512:33"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "passed",
+  "captured_utc": "2026-12-29T07:30:10.790956+00:00"
+}

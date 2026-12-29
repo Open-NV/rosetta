@@ -214,6 +214,9 @@ Review [tracked static routes on IOS and IOS XE](docs/tracked-static-routes.md),
 - [Managed IOS XE transport and probes](docs/sdwan-transport.md) covers tunnel limits, BFD, OMP, endpoint trackers and CLI add-on bodies.
 - [BGP neighbor address families](docs/bgp-neighbor-af.md) covers nested activation and import and export attachments on IOS XR and NX-OS.
 - [BGP monitoring](docs/bmp.md) covers BMP collectors, monitored peers and table settings.
+- [IOS XR provider and customer BGP](docs/iosxr-l3vpn.md) separates per-family VRF targets, provider VPN sessions and overlapping customer addresses. The [EOS routed VRF trial](docs/eos-routed-vrf.md) checks a dual-stack Ethernet handoff and a separate BGP VPNv4 instance.
+- [Ethernet DHCP clients](docs/address-clients.md) compares address requests across profiles. The [dual-stack relay](lab/vyos/relaydual/README.md) includes a two-server IPv4 configuration and an IPv6 listener with a selected address.
+- [VyOS DHCP relay](lab/vyos/relayedge/README.md) includes an isolated two-port commit, raw-input checks and the recorded verifier correction.
 - [BGP in VRFs](docs/bgp-vrf.md) covers scoped routing policies and managed service VPNs. The [cEOS peer trial](fixtures/captures/eos/peer/) covers default-VRF eBGP exchange and withdrawal.
 - [Image qualification](lab/README.md) records lab boundaries and actual evidence. [Contributing](CONTRIBUTING.md) describes the regression workflow.
 - [IOS and IOS XE LISP](docs/lisp-itr.md), [IOx](docs/iox.md), [IOS XR and EOS control-plane rates](docs/control-plane-rates.md) and [managed QoS](docs/qos.md) describe model boundaries and release-specific checks.

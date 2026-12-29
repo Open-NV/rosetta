@@ -794,6 +794,151 @@
       }
     }
   },
+  "iosxe-address-client-dual": {
+    "native_sha256": "3bf0806e693f2a5ece1e61cf8635ec455105203db08d7d97f2514e3e43f63916",
+    "statements": 3,
+    "syntax_sha256": "c58d092605b7a5c00594146a75f76b11ada82539f63c789938244f02ad34edb4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "ipv6": true,
+                  "profile": "iosxe"
+                },
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-address-client-dual-rapid": {
+    "native_sha256": "ca83ee9fb7533a3206b69e44d02813d16ef46bdc9d74ba659728e9989cf2ed24",
+    "statements": 3,
+    "syntax_sha256": "cdab10cfc4af06e63813ac4a6517fe4cbd46ab9d23becba0cf6c86214a915c37",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "ipv6": true,
+                  "profile": "iosxe",
+                  "rapid-commit": true
+                },
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-address-client-v4": {
+    "native_sha256": "1261f089eff7834ff8de4118b2d6ccf3848f0d85d026fa6880165b902321a83f",
+    "statements": 2,
+    "syntax_sha256": "2dac6b848bc28e1d84606344cda9fc691c509c06e8e8207ec3310c53d8649014",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "profile": "iosxe"
+                },
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-address-client-v4-other-family": {
+    "native_sha256": "8596c25704c6d06f11d00220b74f23e163b4a3c582ade859b3133ff6c39b1ae5",
+    "statements": 3,
+    "syntax_sha256": "b3e16d7aaae3e0d5c279528e55b62e7206d7c3f2b387ef37e265bff2919beeec",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:51::1/64"
+                ],
+                "address-client": {
+                  "ipv4": true,
+                  "profile": "iosxe"
+                },
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-address-client-v6": {
+    "native_sha256": "87d5b56448fe7f67a38d7df09561683a8d93774ec9af804bd8caca2ecfbf1906",
+    "statements": 2,
+    "syntax_sha256": "7554bac5d6f7c67fc9df9ccc3bf5dc4b4345441821b260e8196a7dc1ddbad904",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv6": true,
+                  "profile": "iosxe"
+                },
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-address-client-v6-rapid": {
+    "native_sha256": "16f3fcd41477189faebaa0b89defc7ec42692c3c9f734a583f408e1f241f625e",
+    "statements": 2,
+    "syntax_sha256": "c8146a447e2f0c6257f4fb35ca5ac72665e28907b848f94905c58be37d538277",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv6": true,
+                  "profile": "iosxe",
+                  "rapid-commit": true
+                },
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-aging-scope-discard": {
     "native_sha256": "4e9d63f27327bd65abbdda830d7ca44b780d9cc208ef320f2750b457ffaa752e",
     "statements": 6,

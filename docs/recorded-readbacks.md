@@ -30,6 +30,16 @@ actual scoped lines, image signature evidence and commit provenance.
 [Regression checks](../tests/opennv/test_access_boundaries.py) compare
 both typed models, including the implicit MAC parent with all three children.
 
+The [VyOS DHCP relay capture](../lab/vyos/relayedge/README.md#recorded-run)
+retains the original failed verification and the corrected offline comparison
+of the same commit. Six exact commands matched. The live guest elided the
+empty interface names once their address children were present.
+
+The [dual-stack VyOS relay](../lab/vyos/relaydual/README.md) matched 14 statements
+on a separate boot. Its IPv6 listener address implicitly declares the listener.
+The [EOS DHCP client](address-clients.md) matched all four scoped readback
+lines. Neither trial demonstrated a lease.
+
 ## Scope
 
 The audit discovers EOS, autonomous IOS XE and VyOS `running-readback` files paired with actual inputs. Some VyOS inputs live under the corresponding lab phase. A planned file without a confirmed input, such as [Catalyst trial 11](../fixtures/captures/iosxe/c8000v-trial-11/), cannot identify which lines the guest received. These cases stay outside this comparison. The audit also checks paired `expected_config` and `sanitized_readback_config` objects from SONiC. It compares only the recorded fields. Other packet, topology, controller, rejection and boot evidence is covered by the [lab ledger](../lab/README.md).
@@ -49,6 +59,10 @@ The [VyOS bridge lab](../lab/vyos/bridgevlans/README.md) preserves the device's 
 
 ## cEOS campaign reports
 
+The [routed Ethernet and VPNv4 trial](eos-routed-vrf.md) matched both
+fragments. Their typed models matched even though the device reordered
+commands. The two VRFs are distinct.
+
 The [campaign audit](../tools/eos_campaign_audit.py) reads a separate archive of scoped cEOS trials. It rechecks the selected output against the recorded expectation. The reports contain only the allowlisted statements. A matching selection cannot establish the content of the rest of a running configuration. Trials can repeat statements or exercise the same feature as the CLI file pairs above. Keep the two result sets separate.
 
 ```sh
@@ -62,12 +76,12 @@ The [per-trial ledger](../inventory/eos-campaigns.psv) pins each report digest, 
 
 | Recorded result | Checks | What to investigate |
 |---|---:|---|
-| Selected lines matched | 441 | Confirm dependencies and behavior before using any setting. |
+| Selected lines matched | 444 | Confirm dependencies and behavior before using any setting. |
 | CLI rejected a command | 54 | Check image, interface type, mode and release prerequisites. |
 | Unexpected prompt | 45 | Verify the runner recognized the right mode before interpreting acceptance. |
 | Expected lines missing after accepted commands | 39 | Inspect scope, defaults, syntax normalization and active state. |
 
-The second comparison covers 441 matches. Of those, 321 were identical, 89 had equivalent typed models and 31 lacked a complete standalone comparison. Of the matched cases, 236 passed all offline checks. The results cover 579 attempts in 96 reports, including repeat attempts.
+The second comparison covers 444 matches. Of those, 322 were identical, 91 had equivalent typed models and 31 lacked a complete standalone comparison. Of the matched cases, 237 passed all offline checks. The results cover 582 attempts in 98 reports, including repeat attempts.
 
 The 31 incomplete fragments come from VXLAN flooding, BMP and IS-IS, private VLANs and segment routing. Keep parent configuration and referenced objects together when reviewing those features. The [full private VLAN readback](../fixtures/captures/eos/pvlan/combined-readback.cfg) and [combined multi-topology IS-IS trial](../fixtures/captures/eos/isis-mt/combined-scoped.cfg) illustrate the difference between an individual setting and a larger configuration. Never fill a missing statement with an expectation from a different trial.
 

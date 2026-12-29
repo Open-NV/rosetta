@@ -10,6 +10,7 @@ from ipaddress import ip_interface
 from . import (
     aaa_servers,
     acl,
+    address_client,
     archive,
     bfd,
     bgp_controls,
@@ -81,6 +82,7 @@ from . import (
 )
 from .bgp import (
     PEER_ACTIVATION,
+    XR_VPN_FAMILIES,
     family_header,
     network_prefix,
     parse_process_setting,
@@ -202,7 +204,7 @@ class Projection:
 
     def bgp_af(self, name, line):
         af = self.family(name)
-        if name == "link-state":
+        if name == "link-state" or name in XR_VPN_FAMILIES:
             return False
         if name == "link-state-link-state":
             if not re.fullmatch(r"neighbor (\S+) activate", line):
@@ -289,6 +291,8 @@ class Projection:
     def peer_family(self, profile, address, name, line=None):
         address = ip(address)
         key = (profile, address, name)
+        if name in XR_VPN_FAMILIES and line is None and key in self.peer_families:
+            raise ConfigError("Duplicate IOS XR VPN peer activation")
         if name in {"link-state-link-state", "link-state"} and (
             key in self.peer_families or line is not None
         ):
@@ -310,6 +314,8 @@ class Projection:
             kind = "route-map-"
         if not match:
             return False
+        if name in XR_VPN_FAMILIES and kind + match[2] in row["config"]:
+            raise ConfigError("Duplicate IOS XR VPN policy direction")
         assign(row["config"], kind + match[2], match[1])
         return True
 
@@ -636,7 +642,12 @@ class Projection:
             if self.evpn_state:
                 bgp["evpn"] = evpn.data(self.platform, self.evpn_state)
             if self.vpn_instances:
-                bgp["vpn-instance"] = list(self.vpn_instances.values())
+                from .xr_l3vpn import materialize
+
+                bgp["vpn-instance"] = [
+                    materialize(row) if self.platform == "iosxr" else row
+                    for row in self.vpn_instances.values()
+                ]
             if self.templates.rows:
                 bgp["peer-templates"] = self.templates.data(self.platform)
             if self.families:
@@ -989,6 +1000,8 @@ class Projection:
                 return True
             if managed_lan.interface_command(os, line, cfg):
                 return True
+            if address_client.consume(os, line, cfg):
+                return True
             if icmp.consume(os, interface_name, line, cfg):
                 return True
             if storm_control.consume(os, interface_name, line, cfg):
@@ -1285,8 +1298,10 @@ class Projection:
                     if af in {"link-state", "link-state-link-state"} and af in self.families:
                         raise ConfigError("Duplicate global BGP Link-State family")
                     self.open_family = s.parents
+                    if af in XR_VPN_FAMILIES and af in self.families:
+                        raise ConfigError("Duplicate IOS XR provider VPN family")
                     row = self.family(af)
-                    if af in {"link-state", "link-state-link-state"}:
+                    if af in {"link-state", "link-state-link-state"} or af in XR_VPN_FAMILIES:
                         row["profile"] = os
                     return True
                 if bgp_paths.process_cli(self.bgp, os, line):
@@ -1563,6 +1578,8 @@ class Projection:
                     word and not any(c.isspace() for c in word) for word in tail
                 ):
                     command = " ".join(tail)
+                    if address_client.consume("vyos", command, self.interface(name)):
+                        return True
                     if ethernet.consume(
                         "vyos", name, command, self.interface(name)
                     ) or urpf.consume("vyos", name, command, self.interface(name)):

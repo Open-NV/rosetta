@@ -12,7 +12,8 @@ module opennv-rosetta {
        local blocks, prefix and adjacency SIDs and mapping policies, Cisco startup
        provisioning and guest networking declarations. Add explicit IOS XR
        and EOS event registrations, EOS NFS directory references and
-       tagged MACsec protocol forwarding.
+       tagged MACsec protocol forwarding. Preserve IOS XR provider VPN address
+       families, customer BGP neighbors, VRF label mode and redistribution.
        Add Ethernet ICMP generation controls, explicit managed IPv6 routing
        state, managed IPv4 BGP prefix limits on externally defined groups,
        autonomous IOS XE SRv6 locators and explicit NAT operating modes.
@@ -7116,6 +7117,18 @@ module opennv-rosetta {
             }
           }
           leaf-list address { type prefix; ordered-by user; }
+          container address-client {
+            presence "Request addresses from DHCP. Leases are operational data.";
+            leaf profile {
+              type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; enum iosxr; enum eos; enum vyos; }
+              mandatory true;
+            }
+            must "ipv4 = 'true' or ipv6 = 'true'";
+            leaf ipv4 { type boolean; }
+            leaf ipv6 { type boolean; }
+            leaf rapid-commit { type boolean; description "Request the DHCPv6 two-message exchange."; }
+            leaf link-local-only { type boolean; description "Explicit Nexus prerequisite for DHCPv6."; }
+          }
           leaf linksec-policy {
             type enumeration { enum must-secure; enum should-secure; enum must-not-secure; }
             description "Classic IOS authentication linksec policy.";
@@ -8899,7 +8912,8 @@ module opennv-rosetta {
             leaf receive { type boolean; }
             leaf selection-policy { type identifier; }
           }
-          leaf name { type enumeration { enum ipv4-unicast; enum ipv6-unicast; enum link-state-link-state; enum link-state; } }
+          leaf name { type enumeration { enum ipv4-unicast; enum ipv6-unicast; enum link-state-link-state; enum link-state; enum vpnv4-unicast; enum vpnv6-unicast; } }
+          must "not(name='vpnv4-unicast' or name='vpnv6-unicast') or profile='iosxr'";
           leaf profile { type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum iosxr; enum nxos; enum vyos; } }
           leaf-list network { type prefix; ordered-by user; }
           leaf redistribute-omp { type boolean; }
@@ -8947,8 +8961,44 @@ module opennv-rosetta {
           key "vrf";
           leaf vrf { type identifier; }
           leaf profile { type enumeration { enum eos; enum iosxr; } mandatory true; }
-          leaf route-distinguisher { type string { length "3..32"; } mandatory true; }
+          leaf route-distinguisher { type string { length "3..32"; } }
+          must "route-distinguisher or (profile='iosxr' and (afi-safi or neighbor))";
           uses explicit-vpn-targets;
+          list afi-safi {
+            key "name";
+            must "../profile='iosxr'";
+            description "The customer family in BGP VRF scope. Import and export targets live on the network instance.";
+            leaf name { type enumeration { enum ipv4-unicast; enum ipv6-unicast; } }
+            leaf label-mode { type enumeration { enum per-vrf; } }
+            leaf-list redistribute { type enumeration { enum connected; enum static; } ordered-by user; }
+          }
+          list neighbor {
+            key "address";
+            must "../profile='iosxr'";
+            leaf address { type ip-literal; }
+            container config {
+              leaf remote-as { type uint32 { range "1..4294967295"; } mandatory true; }
+              leaf description { type string { length "1..80"; } }
+              leaf update-source { type identifier; }
+              choice hop-limit {
+                leaf ebgp-multihop { type uint8 { range "1..255"; } }
+                leaf ebgp-multihop-default { type boolean; must ".='true'"; }
+              }
+              leaf keepalive { type uint16; units "seconds"; must "../hold-time"; }
+              leaf hold-time { type uint16 { range "0 | 3..65535"; } units "seconds"; must "../keepalive"; }
+            }
+            list neighbor-afi-safi {
+              key "profile name";
+              min-elements 1;
+              leaf profile { type enumeration { enum iosxr; } }
+              leaf name { type enumeration { enum ipv4-unicast; enum ipv6-unicast; } }
+              container config {
+                leaf activate { type boolean; mandatory true; must ".='true'"; }
+                leaf route-policy-in { type identifier; }
+                leaf route-policy-out { type identifier; }
+              }
+            }
+          }
         }
         list vrf-afi-safi {
           key "profile vrf name";
@@ -9010,7 +9060,8 @@ module opennv-rosetta {
               "Neighbor activation and optional import/export policy in a
                native IOS XR, NX-OS, SONiC or VyOS family. Topology export is profile-specific.";
             leaf profile { type enumeration { enum iosxr; enum nxos; enum sonic; enum vyos; } mandatory true; }
-            leaf name { type enumeration { enum ipv4-unicast; enum ipv6-unicast; enum link-state-link-state; enum link-state; } mandatory true; }
+            leaf name { type enumeration { enum ipv4-unicast; enum ipv6-unicast; enum link-state-link-state; enum link-state; enum vpnv4-unicast; enum vpnv6-unicast; } mandatory true; }
+            must "not(name='vpnv4-unicast' or name='vpnv6-unicast') or profile='iosxr'";
             container config {
               uses bgp-peer-controls;
               leaf activate { type boolean; mandatory true; }

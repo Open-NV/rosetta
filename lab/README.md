@@ -36,6 +36,16 @@ These facts describe one local campaign. They are not software support statement
 
 ## Confirmed local observations
 
+The [dual-stack relay candidate](vyos/relaydual/README.md) and the
+[cEOS DHCP client](../docs/address-clients.md) run in separate guests. Their
+readbacks establish request and relay configuration without a DHCP server.
+
+The [VyOS DHCP relay trial](vyos/relayedge/README.md) compares six statements
+after commit on two isolated Ethernet ports. The [EOS routed VRF trial](../docs/eos-routed-vrf.md)
+checks Ethernet and BGP/MPLS in separate VRFs using the
+[fixed campaign](eos/campaign/routed-vrf-v1.json). Select
+`campaign-routed-vrf` with the cEOS launcher. Neither trial sends customer traffic.
+
 VyOS 2026.12.24-0014 committed the [proxy listener and block list](vyos/webproxy/)
 and [local Ethernet IPoE settings](vyos/ipoe/) in separate boots. The
 readbacks differed in spelling and parent-node expansion. Neither run sent

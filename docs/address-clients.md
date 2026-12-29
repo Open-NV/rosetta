@@ -1,0 +1,38 @@
+# Ethernet DHCP address clients
+
+Rosetta records the **request** under `interfaces/interface/config/address-client`.
+The list of static prefixes remains separate. A saved command cannot establish
+a lease, a learned gateway, DNS availability or the route installed at renewal.
+Every request keeps an explicit operational review item. The source profile
+is required so a render cannot transfer a client to another dialect silently.
+
+| Profile and reference | Forms in the regression corpus | Scope to check |
+|---|---|---|
+| [IOS IPv4](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-mt/dhcp-15-mt-book/config-dhcp-client.html) and [IPv6](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_05.html) | `ip address dhcp`, `ipv6 address dhcp`, optional `rapid-commit` on IPv6 | Routed Ethernet. Test server compatibility and the return path. |
+| [Autonomous XE IPv4](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-addressing/ip-addressing/m_config-dhcp-client-xe.pdf#page=7) and [IPv6](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-xe-3se-3850-cr-book.pdf#page=49) | Independent IPv4 and IPv6 requests, including Rapid Commit | Confirm server support and route preference on the target train. |
+| [Managed XE](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html) | `ip address dhcp` on Ethernet in a CLI template | The candidate needs Manager preview and deployment. The vEdge VPN command tree and controller JSON have distinct syntax. |
+| [Nexus 9000 10.7(x)](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) | IPv4, IPv6 and dual stack on physical Ethernet, mgmt0 and SVI | The IPv6 form requires `ipv6 address use-link-local-only` before `ipv6 address dhcp`. No Layer 3 subinterfaces or DHCP relay on the same switch. Verify line card support. |
+| [IOS XR management](https://www.cisco.com/c/en/us/td/docs/optical/ncs1010/system-setup-install/system-setup-software-install-guide.pdf#page=128) and [NCS 540 25.x](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/25xx/b-ip-addresses-cg-25xx-ncs540/implementing-dhcp.html) | `ipv4 address dhcp` and `ipv6 address dhcp` | Restrict to management Ethernet and documented BVI cases. Determine the applicable interface and SKU before committing. |
+| [Arista Ethernet WAN example](https://www.arista.com/assets/data/pdf/microsoft-entra-internet-access-with-arista-cv-pathfinder.pdf#page=8) | `no switchport` and `ip address dhcp` on Ethernet1 | [cEOSarm-lab 4.35.8M](../fixtures/captures/eos/dhcp-client/trial-1.json) retained all four expected lines. There was no DHCP server or uplink. |
+| [Community SONiC](https://github.com/sonic-net/SONiC/blob/master/doc/ztp/ztp.md) | No general front-panel DHCP client mapping verified | A management lease or provisioning process cannot establish a portable CONFIG_DB address setting. |
+| [VyOS rolling](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) | `address dhcp` and `address dhcpv6` on Ethernet and 802.1Q VIFs | The model preserves combinations with static addresses. Verify source selection, prefix delegation and route ownership separately. |
+
+The [client tests](../tests/opennv/test_address_client.py) cover the native
+forms, conflicting port modes, duplicate requests, family prerequisites,
+cross-profile rejection and missing review conditions. Same-family static and
+dynamic combinations outside VyOS remain unqualified. An unmodeled option
+requires a new test before it can be rendered safely.
+
+## Replaying the cEOS case
+
+With the other guests off, run `bash lab/eos/run.sh campaign-dhcp-client`.
+The [fixed plan](../lab/eos/campaign/dhcp-client-v1.json) has one Ethernet
+port on a network-isolated guest. Compare the sanitized evidence with
+`python lab/eos/campaign/validate_report.py fixtures/captures/eos/dhcp-client/trial-1.json`.
+The trial validates request retention only. A separate server and packet
+capture would be needed to establish address acquisition, renewal and release.
+
+For forwarding DHCP requests on behalf of other clients, see the separate
+[IPv4](../lab/vyos/relayedge/README.md) and [dual-stack relay](../lab/vyos/relaydual/README.md)
+trials. A Nexus relay destination is an external server address. It supplies
+no evidence of a local server pool.

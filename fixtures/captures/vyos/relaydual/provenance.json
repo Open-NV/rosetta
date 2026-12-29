@@ -1,0 +1,47 @@
+{
+  "phase": "relaydual",
+  "guest_version": "VyOS 2026.12.24-0014-rolling",
+  "candidate_sha256": "b8771d197355eac0cf3425b67a8fab802308076df7dc896acd7a7e2b95a9d12c",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "capture_time_utc": "2026-12-29T07:38:51.462929+00:00",
+  "readback_scope": "Two dual-stack Ethernet ports, DHCPv4 server pair, DHCPv6 relay addresses, hop limits and interface ID",
+  "candidate_statement_count": 14,
+  "readback_statement_count": 14,
+  "commit_readback_confirmed": true,
+  "hardware_identity_exported": false,
+  "forwarding_asserted": false,
+  "traffic_generated": false,
+  "configuration_installed": false,
+  "raw_transcript_removed_after_sanitization": true,
+  "guest_type": "VyOS rolling live ISO under QEMU TCG",
+  "guest_resources": {
+    "vcpus": 1,
+    "memory_mib": 2048
+  },
+  "container_limits": {
+    "cpus": 1,
+    "network": "none",
+    "memory_gib": 3
+  },
+  "qemu_network": "two isolated internal hubs; no host uplink",
+  "minisign_verified": true,
+  "started_utc": "2026-12-29T07:34:25Z",
+  "finished_utc": "2026-12-29T07:39:00Z",
+  "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html",
+  "runner_revision": "ebd27a9b920fbe967921eeac3f9f42308a00ee8e",
+  "runner_sha256": {
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/vyos/run.sh": "f949d4020948417881184a4fefa065e0b1174026d705e56ad00f86cec1292d00",
+    "lab/vyos/run-container.py": "f5d502dacf9d02a4034b4f97029648f8892e3edb89e2b3eb69c15b610337f906",
+    "lab/vyos/run-container.sh": "62e421d9af9dd65b3375a5a61ffd434a37fc8d386e3da5b182a42b97a29f058f",
+    "lab/vyos/run-vyos-config.exp": "c89c6b8d57fa123c7256902e7d44dec51a63c2609274f821f31271989bb0b51e",
+    "lab/vyos/relaydual/candidate.set": "b8771d197355eac0cf3425b67a8fab802308076df7dc896acd7a7e2b95a9d12c",
+    "lab/vyos/relaydual/sanitize.py": "43dafa99056ea99d1b027c34d6f8d2fc74a19f3b5691c1a8bfa876708525d088",
+    "lab/vyos/relaydual/preflight.py": "35934106c0e901c8587a3e98670bb1eff3f1b85a6ebc8941b3bcf503d30c329f",
+    "lab/vyos/relaydual/expected.json": "d94eaaa016a9de46c93e61b8226e4cb5ffa9e262ef99ff0e5d13f32a4cbfd9e0",
+    "lab/vyos/relayedge/sanitize.py": "09e5b5e88372ce111fde008e36ee26150c2bf91833471b796be6073e479d8215",
+    "lab/vyos/relayedge/preflight.py": "b3794dd01ec93c17e4ef1e0261e240e652eff05e8573ecfe15853915b87c3e4c"
+  },
+  "readback_sha256": "50534a7f1027049211f33d6caf209e1d9ae90cc4e4d89d7acd486c3d006bf638",
+  "original_launcher_exit": 0
+}

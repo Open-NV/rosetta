@@ -562,6 +562,214 @@
       }
     }
   },
+  "vyos-address-client-dual-dot1q": {
+    "native_sha256": "27e99de591895298006c935f001d26ed0204ce36a5a4b434be568eeba3480c30",
+    "statements": 2,
+    "syntax_sha256": "3f1bb3fe3be2f6eabc783d34f830ced33c7c279c4cab8862354120310f1bc3ba",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "ipv6": true,
+                  "profile": "vyos"
+                },
+                "dot1q": {
+                  "outer-id": 221
+                },
+                "name": "eth1.221"
+              },
+              "name": "eth1.221"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-address-client-dual-ethernet": {
+    "native_sha256": "a14e328c1c41cc37216bd99239168cd3522d7ea5e7cccbb4233c46a2f497cbcd",
+    "statements": 2,
+    "syntax_sha256": "fc823cafd923b20b6b6910bcd6d6f72cf60752bb39b79b185129952c3a3d9fff",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "ipv6": true,
+                  "profile": "vyos"
+                },
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-address-client-dual-static-dot1q": {
+    "native_sha256": "206deb7ef60dd7a4be9c434a8aad523c23f4889acbecf01132606430a67d4d0d",
+    "statements": 4,
+    "syntax_sha256": "4299a9f48ee9542ec179e1613b024c75ca175af7c2249e06ca8343c98fd22920",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24",
+                  "2001:db8:51::1/64"
+                ],
+                "address-client": {
+                  "ipv4": true,
+                  "ipv6": true,
+                  "profile": "vyos"
+                },
+                "dot1q": {
+                  "outer-id": 221
+                },
+                "name": "eth1.221"
+              },
+              "name": "eth1.221"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-address-client-dual-static-ethernet": {
+    "native_sha256": "d50635c0d7b396b6fe3a02e6c5d863acbf421132436134f3fd9669181c9c91a5",
+    "statements": 4,
+    "syntax_sha256": "27812d37a6e21ed1dac615eff7e3410f9539a8eacfe746f0c52da23fb8cc47c0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24",
+                  "2001:db8:51::1/64"
+                ],
+                "address-client": {
+                  "ipv4": true,
+                  "ipv6": true,
+                  "profile": "vyos"
+                },
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-address-client-v4-dot1q": {
+    "native_sha256": "a31ea377f8b42bd09e31890a4ffa6c1ddced3204f2fcb62095e53323f9986b67",
+    "statements": 1,
+    "syntax_sha256": "16da1d38e0e77b9a175082f2ad629f180927b95509bd5f476e64c1bc2c887209",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "profile": "vyos"
+                },
+                "dot1q": {
+                  "outer-id": 221
+                },
+                "name": "eth1.221"
+              },
+              "name": "eth1.221"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-address-client-v4-ethernet": {
+    "native_sha256": "602c736ec87f3c0d4ce40b49091d5a164d02e838d4b958065181e3369862a2cc",
+    "statements": 1,
+    "syntax_sha256": "c8f132ed765b9dbaf7e943cf9c26bfa2e12b7542f3629c7ea380be5f7091ce75",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "profile": "vyos"
+                },
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-address-client-v6-dot1q": {
+    "native_sha256": "876b82631c2e0ce3aa2cef7dd7e65aae991851fbc1b8451ca64ea4525079c843",
+    "statements": 1,
+    "syntax_sha256": "ad72c035c2ec086c9e700cb92df47e37563653aea21abca301da325c4167e59f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv6": true,
+                  "profile": "vyos"
+                },
+                "dot1q": {
+                  "outer-id": 221
+                },
+                "name": "eth1.221"
+              },
+              "name": "eth1.221"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-address-client-v6-ethernet": {
+    "native_sha256": "9f949d2752cce3b3084dc66fca52434ef2f7c13f087eddad98aefab52a73c77c",
+    "statements": 1,
+    "syntax_sha256": "95aa60b232667b32fbc68a3df8a3a0fcaf045d8c6d24fb68ac9ab1db51d59ad3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv6": true,
+                  "profile": "vyos"
+                },
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-anycast-gateway-pseudo-ethernet": {
     "native_sha256": "cb9c0e3ec2cb883374ba754195a112eec94844a610a4b10f8851c550f15f7455",
     "statements": 5,
@@ -10090,6 +10298,226 @@
       }
     }
   },
+  "vyos-relay-ipv4-pair-hop": {
+    "native_sha256": "f1bf4d01bf47e6d5b045fee4b5a26563904508a4f03718defbcbfd98fcad991b",
+    "statements": 8,
+    "syntax_sha256": "95b0284a2d6bb1dc1565aefa9cbe36e4fa7aa74c7b99bb22a94c108de34583de",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "relay": [
+            {
+              "family": "ipv4",
+              "hop-count": 5,
+              "interface": "service",
+              "kind": "dhcp-relay-service",
+              "listen-interface": [
+                "eth1"
+              ],
+              "profile": "vyos",
+              "relay-agents-packets": "discard",
+              "servers": [
+                "198.51.100.2",
+                "198.51.100.3"
+              ],
+              "upstream-interface": [
+                "eth0"
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-relay-two-port-single-upstream": {
+    "native_sha256": "ce2021782e73188fc5ea62dafd19bf2d632b61121a5da5da05af6fc8772e8a70",
+    "statements": 6,
+    "syntax_sha256": "4b2b9b5441a583d26cb15a7149170ab94d38eca8bd541e70d9880ce723984be4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "relay": [
+            {
+              "family": "ipv4",
+              "interface": "service",
+              "kind": "dhcp-relay-service",
+              "listen-interface": [
+                "eth1"
+              ],
+              "profile": "vyos",
+              "relay-agents-packets": "discard",
+              "servers": [
+                "198.51.100.2"
+              ],
+              "upstream-interface": [
+                "eth0"
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-relay6-address-child": {
+    "native_sha256": "1a237c5a2f86be29a9983e74967c1fa535a11ecbe95ffd47ce03e60df121cd2a",
+    "statements": 6,
+    "syntax_sha256": "2e90d3c8610d6150ea1152ccd97ea039cf15a79aa7cfc6ca33236eab611baaf2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "relay": [
+            {
+              "interface": "service",
+              "interface-id-option": true,
+              "listen-address": [
+                {
+                  "address": "2001:db8:200::1",
+                  "interface": "eth1"
+                }
+              ],
+              "listen-interface": [
+                "eth1"
+              ],
+              "max-hop-count": 5,
+              "profile": "vyos",
+              "servers": [
+                "2001:db8:100::2"
+              ],
+              "upstream": [
+                {
+                  "address": "2001:db8:100::2",
+                  "interface": "eth0"
+                }
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:100::1/64"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "2001:db8:200::1/64"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-relay6-address-child-defaults": {
+    "native_sha256": "39fd19f9baadf7e5650a9d7461401b480406d9f6e5a69fac2a1c1d77c7d02caa",
+    "statements": 4,
+    "syntax_sha256": "44213eb76a1918a5652696ddeac9c0074ad9547875f5c6d4ab6dc11ac18fc63e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "relay": [
+            {
+              "interface": "service",
+              "listen-address": [
+                {
+                  "address": "2001:db8:200::1",
+                  "interface": "eth1"
+                }
+              ],
+              "listen-interface": [
+                "eth1"
+              ],
+              "profile": "vyos",
+              "servers": [
+                "2001:db8:100::2"
+              ],
+              "upstream": [
+                {
+                  "address": "2001:db8:100::2",
+                  "interface": "eth0"
+                }
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:100::1/64"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "2001:db8:200::1/64"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-relay6-hops": {
     "native_sha256": "e2799267adc055a05b5d314e097b6c53b53678ec5b49de97acfde55400568ce8",
     "statements": 5,
@@ -10184,6 +10612,149 @@
               "config": {
                 "address": [
                   "2001:db8:2::1/64"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-relay6-same-port-alternate-address": {
+    "native_sha256": "72c2702ef7b8eb1813dd41f4de555e4e7d152ebcf605830dab0dcf5ae374d89b",
+    "statements": 7,
+    "syntax_sha256": "f1da8188b85d76ceb77628469b8626e3922899f4f295901889dd7e64f7a90ee5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "relay": [
+            {
+              "interface": "service",
+              "interface-id-option": true,
+              "listen-address": [
+                {
+                  "address": "2001:db8:200::5",
+                  "interface": "eth1"
+                }
+              ],
+              "listen-interface": [
+                "eth1"
+              ],
+              "max-hop-count": 5,
+              "profile": "vyos",
+              "servers": [
+                "2001:db8:100::2"
+              ],
+              "upstream": [
+                {
+                  "address": "2001:db8:100::2",
+                  "interface": "eth0"
+                }
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:100::1/64"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "2001:db8:200::1/64",
+                  "2001:db8:200::5/64"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-relaydual-explicit-listener": {
+    "native_sha256": "b8771d197355eac0cf3425b67a8fab802308076df7dc896acd7a7e2b95a9d12c",
+    "statements": 14,
+    "syntax_sha256": "24b42ca5857df3334dcfddd3aa9fe8a32d27cfd768abf0f537d93d41de66f59b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "relay": [
+            {
+              "family": "ipv4",
+              "hop-count": 5,
+              "interface": "service",
+              "kind": "dhcp-relay-service",
+              "listen-interface": [
+                "eth1"
+              ],
+              "profile": "vyos",
+              "relay-agents-packets": "discard",
+              "servers": [
+                "198.51.100.2",
+                "198.51.100.3"
+              ],
+              "upstream-interface": [
+                "eth0"
+              ]
+            }
+          ]
+        },
+        "dhcpv6": {
+          "relay": [
+            {
+              "interface": "service",
+              "interface-id-option": true,
+              "listen-address": [
+                {
+                  "address": "2001:db8:200::1",
+                  "interface": "eth1"
+                }
+              ],
+              "listen-interface": [
+                "eth1"
+              ],
+              "max-hop-count": 5,
+              "profile": "vyos",
+              "servers": [
+                "2001:db8:100::2"
+              ],
+              "upstream": [
+                {
+                  "address": "2001:db8:100::2",
+                  "interface": "eth0"
+                }
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24",
+                  "2001:db8:100::1/64"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24",
+                  "2001:db8:200::1/64"
                 ],
                 "name": "eth1"
               },

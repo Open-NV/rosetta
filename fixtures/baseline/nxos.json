@@ -467,6 +467,225 @@
       }
     }
   },
+  "nxos-address-client-dual-ethernet": {
+    "native_sha256": "7fff94c9bb0e18b3a809f9fbccc6ebc951d2d3b8514f0a42e8161976f509ebae",
+    "statements": 5,
+    "syntax_sha256": "29a0fafbd151acbe9e74e20a622877c4474b180d34397f8632fd2fba6ba932b6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "ipv6": true,
+                  "link-local-only": true,
+                  "profile": "nxos"
+                },
+                "name": "Ethernet1/1",
+                "routed": true
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-address-client-dual-mgmt": {
+    "native_sha256": "e17f454c3080a93c933c6b9b2f9083f1823e277a18a8e45e22bb4d8c3fbc1473",
+    "statements": 4,
+    "syntax_sha256": "8ab116b7f5c148dc933e99f3814ded9f0c2e6aea39946486fdc973f67cdc9975",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "ipv6": true,
+                  "link-local-only": true,
+                  "profile": "nxos"
+                },
+                "name": "mgmt0"
+              },
+              "name": "mgmt0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-address-client-dual-svi": {
+    "native_sha256": "9dafe40ab295bed7d2112fe574f29bd0e4e3f885062eeb7ea412e071e9af9b88",
+    "statements": 4,
+    "syntax_sha256": "5a998f334ef30c793b42728d5e194523df57a22e52068c57dc3bc6afede344f3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "ipv6": true,
+                  "link-local-only": true,
+                  "profile": "nxos"
+                },
+                "name": "Vlan7"
+              },
+              "name": "Vlan7"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-address-client-v4-ethernet": {
+    "native_sha256": "abfebd207e3665a0e441214ee72a13e99720ed927304588634ba4874b052d609",
+    "statements": 3,
+    "syntax_sha256": "1b8c52f6bf7a7fc937161f2277f4ad24bdeb4772b454fd66792a5c3fac442ea1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "profile": "nxos"
+                },
+                "name": "Ethernet1/1",
+                "routed": true
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-address-client-v4-mgmt": {
+    "native_sha256": "ab6182ca1bc1c3b7b15b4c6340e63b3460cd05ae85ca352f5d480769a04c7f79",
+    "statements": 2,
+    "syntax_sha256": "e27f7a1daf4b5278cf5f7dbf79e334374a66ee82495f89f8d2b66a4f5b3e3f38",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "profile": "nxos"
+                },
+                "name": "mgmt0"
+              },
+              "name": "mgmt0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-address-client-v4-svi": {
+    "native_sha256": "a1b254892d3dae17e8756601530f7f23429644b474860551426f4ca3e295ac49",
+    "statements": 2,
+    "syntax_sha256": "0bf3c36fcec848cfec91c62b1460f12875f83388dd79a35f67476a54de0410d6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "profile": "nxos"
+                },
+                "name": "Vlan7"
+              },
+              "name": "Vlan7"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-address-client-v6-ethernet": {
+    "native_sha256": "cc935c124b03b1beec6562a5ad681f6eb8d4ca2a2989ec7e0f7e05b2a3628a58",
+    "statements": 4,
+    "syntax_sha256": "2ee8ab7ac5eac83f83237626142b458a2ddaddd8bb3242444362bd9e3220e08c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv6": true,
+                  "link-local-only": true,
+                  "profile": "nxos"
+                },
+                "name": "Ethernet1/1",
+                "routed": true
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-address-client-v6-mgmt": {
+    "native_sha256": "a6eb58da744ab2be02dcd4cbd9111f84dd00c445704ed924b4c5a45a03aae947",
+    "statements": 3,
+    "syntax_sha256": "063bd94a9d85c405bafc278f7612ab2967a54842f396553fbd3727a1e926fb60",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv6": true,
+                  "link-local-only": true,
+                  "profile": "nxos"
+                },
+                "name": "mgmt0"
+              },
+              "name": "mgmt0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-address-client-v6-svi": {
+    "native_sha256": "92844881f3aeff44dbc2cee38e5ee5c72e0ae84188929920bddf50fc2bbd972c",
+    "statements": 3,
+    "syntax_sha256": "b96081765fdc12202ec64d8cd8e91721d917194f944942abd8b075075b4a9952",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv6": true,
+                  "link-local-only": true,
+                  "profile": "nxos"
+                },
+                "name": "Vlan7"
+              },
+              "name": "Vlan7"
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-aging-scope-discard": {
     "native_sha256": "2626247dcb8376360076726246b69411faf80b362a71be6d3355514ee5e47446",
     "statements": 4,

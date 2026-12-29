@@ -9,6 +9,7 @@ from .model import ConfigError, ip, text_value
 IOS = {"ios", "iosxe", "iosxe_sdwan"}
 PEER_ACTIVATION = IOS | {"eos"}
 VRF_AFI_PROFILES = {"ios", "iosxe", "iosxe_sdwan"}
+XR_VPN_FAMILIES = {"vpnv4-unicast", "vpnv6-unicast"}
 
 
 def parse_process_setting(platform, command):
@@ -109,6 +110,10 @@ def validate_session(peer, local_as):
 
 
 def family_header(platform, command):
+    if platform == "iosxr" and (
+        match := re.fullmatch(r"address-family (vpnv[46]) unicast", command)
+    ):
+        return match[1] + "-unicast"
     if platform == "nxos" and command == "address-family link-state":
         return "link-state"
     if platform in {"iosxe", "iosxr"} and command == "address-family link-state link-state":
@@ -153,6 +158,11 @@ def render_families(platform, bgp):
         if af.get("profile") and af["profile"] != platform:
             raise ConfigError("BGP address family is bound to another native profile")
         name = af["name"]
+        if name in XR_VPN_FAMILIES:
+            if platform != "iosxr" or af.get("profile") != "iosxr":
+                raise ConfigError("Provider VPN families require IOS XR")
+            lines.extend([" address-family " + name.replace("-", " "), " !"])
+            continue
         if name == "link-state":
             if platform != "nxos" or af.get("profile") != "nxos":
                 raise ConfigError("Nexus global BGP-LS requires NX-OS")
@@ -290,6 +300,11 @@ def validate_bgp(bgp):
                 raise ConfigError("Duplicate BGP neighbor address family")
             families.add(key)
             cfg = row["config"]
+            if row["name"] in XR_VPN_FAMILIES and (
+                row["profile"] != "iosxr"
+                or set(cfg) - {"activate", "route-policy-in", "route-policy-out"}
+            ):
+                raise ConfigError("Unsupported IOS XR provider VPN family option")
             if cfg.get("activate") is not True:
                 raise ConfigError("BGP neighbor address family must be activated")
             if row["profile"] == "iosxr" and any(k.startswith("route-map-") for k in cfg):
@@ -316,6 +331,10 @@ def validate_bgp(bgp):
         if ip(prefix, "network", 4) != prefix:
             raise ConfigError("Implicit BGP networks must be canonical IPv4 prefixes")
     for family in bgp.get("afi-safi", []):
+        if family["name"] in XR_VPN_FAMILIES:
+            if family != {"name": family["name"], "profile": "iosxr"}:
+                raise ConfigError("IOS XR provider VPN family only supports activation")
+            continue
         if family["name"] == "link-state":
             if family != {"name": "link-state", "profile": "nxos"}:
                 raise ConfigError("Nexus topology family only supports activation")

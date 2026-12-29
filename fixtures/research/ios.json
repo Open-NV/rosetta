@@ -2308,5 +2308,47 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_sla_icmp_echo.html",
     "assumption": "Unscheduled IPv4 ICMP echo with an explicit local source. Validate on the matching release. Verify probe return traffic separately.",
     "native": "interface GigabitEthernet1\n ip address 198.51.100.1 255.255.255.252\n!\nip sla 700\n icmp-echo 198.51.100.2 source-ip 198.51.100.1\n frequency 20\n timeout 1000\n!\n"
+  },
+  {
+    "id": "ios-address-client-v4",
+    "feature": "ipv4-addressing",
+    "native": "interface GigabitEthernet0/1\n ip address dhcp\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-mt/dhcp-15-mt-book/config-dhcp-client.html",
+    "assumption": "Ethernet client request only. Verify platform support, trusted server, returned routes and lease renewal. Rapid Commit needs a compatible DHCPv6 server."
+  },
+  {
+    "id": "ios-address-client-v4-other-family",
+    "feature": "ipv4-addressing",
+    "native": "interface GigabitEthernet0/1\n ip address dhcp\n ipv6 address 2001:db8:51::1/64\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-mt/dhcp-15-mt-book/config-dhcp-client.html",
+    "assumption": "Ethernet client request only. Verify platform support, trusted server, returned routes and lease renewal. Rapid Commit needs a compatible DHCPv6 server."
+  },
+  {
+    "id": "ios-address-client-v6",
+    "feature": "dhcpv6",
+    "native": "interface GigabitEthernet0/1\n ipv6 address dhcp\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_05.html",
+    "assumption": "Ethernet client request only. Verify platform support, trusted server, returned routes and lease renewal. Rapid Commit needs a compatible DHCPv6 server."
+  },
+  {
+    "id": "ios-address-client-v6-rapid",
+    "feature": "dhcpv6",
+    "native": "interface GigabitEthernet0/1\n ipv6 address dhcp rapid-commit\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_05.html",
+    "assumption": "Ethernet client request only. Verify platform support, trusted server, returned routes and lease renewal. Rapid Commit needs a compatible DHCPv6 server."
+  },
+  {
+    "id": "ios-address-client-dual",
+    "feature": "dhcpv6",
+    "native": "interface GigabitEthernet0/1\n ip address dhcp\n ipv6 address dhcp\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_05.html",
+    "assumption": "Ethernet client request only. Verify platform support, trusted server, returned routes and lease renewal. Rapid Commit needs a compatible DHCPv6 server."
+  },
+  {
+    "id": "ios-address-client-dual-rapid",
+    "feature": "dhcpv6",
+    "native": "interface GigabitEthernet0/1\n ip address dhcp\n ipv6 address dhcp rapid-commit\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_05.html",
+    "assumption": "Ethernet client request only. Verify platform support, trusted server, returned routes and lease renewal. Rapid Commit needs a compatible DHCPv6 server."
   }
 ]

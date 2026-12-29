@@ -181,6 +181,7 @@ def validate(candidate):
         ).get("nxos-feature", []):
             raise ConfigError("NX-API HTTPS port requires the NX-API feature")
     from . import (
+        address_client,
         dot1x,
         eos_tracking,
         ethernet,
@@ -197,6 +198,7 @@ def validate(candidate):
 
     xr_bundle.validate_interfaces(device.get("interfaces", {}).get("interface", []))
     system = device.get("system", {}).get("config", {})
+    address_client.validate(device)
     icmp.validate(system, device.get("interfaces", {}).get("interface", []))
     eos_tracking.validate(system)
     from . import sonic_resolver
@@ -591,6 +593,7 @@ def validate(candidate):
             or "ios-nat64-interface" in cfg
             or "nbar-protocol-discovery" in cfg
             or "ipv4-icmp" in cfg
+            or "address-client" in cfg
             or "zone-member" in cfg
             or "ospfv3" in cfg
         ) and (
@@ -1320,6 +1323,8 @@ def merge(candidate, running):
             raise ConfigError("Review replacement of port policies separately")
         if member in {"vpn-targets", "vpn-instance", "vyos-vpn"} and old != new:
             raise ConfigError("Review replacement of VPN route targets separately")
+        if member == "address-client" and old != new:
+            raise ConfigError("Review DHCP client changes separately")
         if member in {"icmp", "ipv4-icmp"} and old != new:
             raise ConfigError("Review replacement of ICMP settings separately")
         if member == "prefix-list":

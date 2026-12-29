@@ -1,5 +1,9 @@
 # BGP address families in VRFs
 
+For IOS XR, see [provider sessions and customer VRFs](iosxr-l3vpn.md).
+For Arista, the [isolated cEOS cases](eos-routed-vrf.md) show where the
+RD and VPNv4 targets belong in the BGP VRF hierarchy.
+
 Rosetta keeps BGP address families in named routing contexts separate from the global BGP address families. Each `vrf-afi-safi` row is keyed by native profile, VRF name, and address-family name. Its networks, neighbors, and redistribution settings remain attached to that scope during parsing, validation, and rendering. A neighbor address can therefore appear globally and in a VRF with distinct remote autonomous-system values.
 
 The parser and renderer support IPv4 and IPv6 VRF address families for classic IOS and autonomous IOS XE. Cisco IOS XE Catalyst SD-WAN (cEdge) supports IPv4 and IPv6 service-VPN address families using the `unicast` spelling. cEdge VRF identifiers must be numeric service VPN IDs from 1 through 511 or 513 through 65530; transport VPN 0 and management VPN 512 are excluded.

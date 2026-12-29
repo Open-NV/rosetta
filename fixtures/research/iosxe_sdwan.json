@@ -1531,5 +1531,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
     "assumption": "Synthetic service VPN and numeric static route tracking. Confirm the object definition, interface names and binding in Manager preview and in both device readbacks. This is not a named endpoint tracker.",
     "native": "vrf definition 202\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet1\n vrf forwarding 202\n ip address 192.0.2.1 255.255.255.252\n!\ninterface GigabitEthernet2\n vrf forwarding 202\n ip address 198.51.100.1 255.255.255.252\n!\ntrack 500 interface GigabitEthernet1 ip routing\nip route vrf 202 203.0.113.0 255.255.255.0 192.0.2.2 track 500\n"
+  },
+  {
+    "id": "iosxe_sdwan-address-client-v4",
+    "feature": "ipv4-addressing",
+    "native": "interface GigabitEthernet1\n ip address dhcp\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "assumption": "Catalyst SD-WAN CLI template for the Ethernet transport interface, qualified IPv4 client form from 17.2.1v. Manager preview, attachment and lease negotiation are untested."
+  },
+  {
+    "id": "iosxe_sdwan-address-client-v4-wan",
+    "feature": "ipv4-addressing",
+    "native": "interface GigabitEthernet1\n description TRANSPORT-WAN\n ip address dhcp\n no shutdown\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "assumption": "Catalyst SD-WAN CLI template for the Ethernet transport interface, qualified IPv4 client form from 17.2.1v. Manager preview, attachment and lease negotiation are untested."
   }
 ]

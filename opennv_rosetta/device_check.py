@@ -465,6 +465,10 @@ def _check(profile, text, implicit_vrfs):
         ]:
             issues.add("ospfv2-dead-interval-not-greater-than-hello")
 
+    if profile == "iosxr":
+        from .xr_l3vpn import review as review_xr_vpn
+
+        review_xr_vpn(device, issues)
     if (
         "vyos-vpn" in device
         or device.get("routing", {}).get("bgp", {}).get("vpn-instance")
@@ -867,6 +871,10 @@ def _check(profile, text, implicit_vrfs):
             issues.add("dhcp-server-allocation-and-binding-review-required")
     if "ethernet-oam" in device:
         issues.add("ethernet-oam-peer-and-hardware-review-required")
+    if any("address-client" in cfg for cfg in port_configs):
+        issues.add("dhcp-client-address-and-default-route-review-required")
+        if profile == "iosxe_sdwan":
+            issues.add("sdwan-dhcp-client-manager-delivery-review-required")
     if "icmp" in system or any("ipv4-icmp" in cfg for cfg in port_configs):
         issues.add("icmp-control-plane-review-required")
     if profile == "iosxe_sdwan" and any("ipv4-icmp" in cfg for cfg in port_configs):

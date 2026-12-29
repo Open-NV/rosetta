@@ -543,6 +543,55 @@
       }
     }
   },
+  "eos-address-client-v4": {
+    "native_sha256": "029b2d5bf57233e740afb35221c775b4a66f566d88d96732b19f232ae74c5bf7",
+    "statements": 3,
+    "syntax_sha256": "73db27e72ad4e03578b4e20d050ef82b4c051926bfc4401978b0cf14c9e4e8a7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "profile": "eos"
+                },
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-address-client-v4-wan": {
+    "native_sha256": "f78ca789a74910d5c7ef94b9d98d301aa1d4994ef34b5c0371151f3b832c4adf",
+    "statements": 4,
+    "syntax_sha256": "3f859dc0769a61abca291eb43730a8144c9053e187fdbf1586904d26345e654f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "profile": "eos"
+                },
+                "description": "ROSETTA-DHCP-WAN",
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-aging-scope-discard": {
     "native_sha256": "83a7b0eac4ef11db2dbe43dc6c5de13c9b04ca85ec6e7f1e3684906a4e599ef7",
     "statements": 4,
@@ -9576,6 +9625,424 @@
       }
     }
   },
+  "eos-vpn-ipv4-rd-retained": {
+    "native_sha256": "d71c4967e0d43d39da4590def5a9cc37e27e7fe22346e3bb670f66fe2da80a9e",
+    "statements": 9,
+    "syntax_sha256": "1efcba6ad58669947848483c9eaffc680513554c49d29dc5c00f2448711d23d5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "mpls": {
+          "forwarding": true,
+          "profile": "eos"
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "ipv4-routing": true,
+                "name": "ROSETTA-L3VPN"
+              },
+              "name": "ROSETTA-L3VPN"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "profile": "eos",
+                "route-distinguisher": "192.0.2.33:33",
+                "vpn-targets": {
+                  "profile": "eos",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:33"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:33"
+                      ]
+                    }
+                  ]
+                },
+                "vrf": "ROSETTA-L3VPN"
+              }
+            ]
+          }
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  "eos-vpn-routed-customer": {
+    "native_sha256": "db3df5e0a079f2dde1f04dd39727c37461a0709ae9b5d38126b7fcb0dfa131ad",
+    "statements": 14,
+    "syntax_sha256": "1fea8313b085e9299e2d0339a8d4132841f9a09148918ed1ffa49513fbe2ca0a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.33/31",
+                  "2001:db8:33::1/127"
+                ],
+                "name": "Ethernet1",
+                "routed": true,
+                "vrf": "ROSETTA-L3VPN"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "mpls": {
+          "forwarding": true,
+          "profile": "eos"
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "ipv4-routing": true,
+                "name": "ROSETTA-L3VPN"
+              },
+              "name": "ROSETTA-L3VPN"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "profile": "eos",
+                "route-distinguisher": "192.0.2.33:33",
+                "vpn-targets": {
+                  "profile": "eos",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:33"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:33"
+                      ]
+                    }
+                  ]
+                },
+                "vrf": "ROSETTA-L3VPN"
+              }
+            ]
+          }
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  "eos-vpn-routed-customer-dual": {
+    "native_sha256": "7f3eac1c63c309ea5dd9ff85a6977e73b33a213d707659e2ce294d2011f3411b",
+    "statements": 16,
+    "syntax_sha256": "90dd237313bb4dad736581007bf791f390b1992784ff37b455bdb4c73cb00e2e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.33/31",
+                  "2001:db8:33::1/127"
+                ],
+                "name": "Ethernet1",
+                "routed": true,
+                "vrf": "ROSETTA-L3VPN"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "mpls": {
+          "forwarding": true,
+          "profile": "eos"
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "ipv4-routing": true,
+                "name": "ROSETTA-L3VPN"
+              },
+              "name": "ROSETTA-L3VPN"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "profile": "eos",
+                "route-distinguisher": "192.0.2.33:33",
+                "vpn-targets": {
+                  "profile": "eos",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:33"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:33"
+                      ]
+                    },
+                    {
+                      "direction": "import",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:633"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:633"
+                      ]
+                    }
+                  ]
+                },
+                "vrf": "ROSETTA-L3VPN"
+              }
+            ]
+          }
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  "eos-vpn-routed-customer-hub": {
+    "native_sha256": "16c53fc1d95463b561c6cc953271778a8972f90e1bc122002bde5a71eeb9e00b",
+    "statements": 18,
+    "syntax_sha256": "ebd65af05b2156964c10bc0e2514f1fb5850d95eef02fbbcf2a70870ce10a344",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.33/31",
+                  "2001:db8:33::1/127"
+                ],
+                "name": "Ethernet1",
+                "routed": true,
+                "vrf": "ROSETTA-L3VPN"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "mpls": {
+          "forwarding": true,
+          "profile": "eos"
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "ipv4-routing": true,
+                "name": "ROSETTA-L3VPN"
+              },
+              "name": "ROSETTA-L3VPN"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "profile": "eos",
+                "route-distinguisher": "192.0.2.33:33",
+                "vpn-targets": {
+                  "profile": "eos",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:301",
+                        "64512:302"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:33"
+                      ]
+                    },
+                    {
+                      "direction": "import",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:601",
+                        "64512:602"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:633"
+                      ]
+                    }
+                  ]
+                },
+                "vrf": "ROSETTA-L3VPN"
+              }
+            ]
+          }
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  "eos-vpn-routed-customer-spoke": {
+    "native_sha256": "229f6659342df9cbbc27684e40a5a068cf37b2f2d5da577d442768855090257d",
+    "statements": 16,
+    "syntax_sha256": "54f886d531faeee66624e411af11993ac66d272faccc42f90500f16d76d09f37",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.35/31",
+                  "2001:db8:34::1/127"
+                ],
+                "name": "Ethernet1",
+                "routed": true,
+                "vrf": "ROSETTA-L3VPN"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "mpls": {
+          "forwarding": true,
+          "profile": "eos"
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "ipv4-routing": true,
+                "name": "ROSETTA-L3VPN"
+              },
+              "name": "ROSETTA-L3VPN"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "profile": "eos",
+                "route-distinguisher": "192.0.2.34:34",
+                "vpn-targets": {
+                  "profile": "eos",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:33"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:301"
+                      ]
+                    },
+                    {
+                      "direction": "import",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:633"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:601"
+                      ]
+                    }
+                  ]
+                },
+                "vrf": "ROSETTA-L3VPN"
+              }
+            ]
+          }
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
   "eos-vpn-targets-ipv4-asymmetric": {
     "native_sha256": "214937a78528943b7cc25dafa64ccb1f23dd6366a06dae00b302c59477923b4f",
     "statements": 6,
@@ -9904,6 +10371,47 @@
               "name": "TENANT-A"
             }
           ]
+        }
+      }
+    }
+  },
+  "eos-vrf-routed-dual-stack-retained": {
+    "native_sha256": "dbc35bdefe01224545cc5df9c4b6991a6b946b60729567adf07e1906d9e8a429",
+    "statements": 8,
+    "syntax_sha256": "9d832be6a60bfeebedc0a459af18c182e412736514d099678ddd13d7fecf7caf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.33/31",
+                  "2001:db8:33::1/127"
+                ],
+                "name": "Ethernet1",
+                "routed": true,
+                "vrf": "ROSETTA-L3VPN-LAB"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "ipv4-routing": true,
+                "name": "ROSETTA-L3VPN-LAB"
+              },
+              "name": "ROSETTA-L3VPN-LAB"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
         }
       }
     }

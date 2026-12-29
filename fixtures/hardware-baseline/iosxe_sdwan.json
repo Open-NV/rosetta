@@ -201,7 +201,42 @@
     "native_sha256": "8fbba284e13cf1f85cee9f48de559f17ca12ada9c62dd0ada30dac3ee5d3fe3c",
     "statements": 13,
     "syntax_sha256": "f3e4422cecbf37de584bba6a122e44439104af91fbd544280fbbc8e7fa9acdcf",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "profile": "iosxe_sdwan"
+                },
+                "enabled": true,
+                "name": "GigabitEthernet0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0"
+            }
+          ]
+        },
+        "sd-wan": {
+          "config": {
+            "organization-name": "LAB-OVERLAY",
+            "site-id": 202,
+            "system-ip": "10.255.0.22",
+            "validator": "validator.lab.example"
+          },
+          "transport": [
+            {
+              "name": "GigabitEthernet0/0/0",
+              "tunnel": {
+                "color": "biz-internet",
+                "encapsulation": "ipsec"
+              }
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-c8200-cfm-down-mep-evc-vlan": {
     "native_sha256": "65e65b01218b7049886c26dfd71d387d6b9baa56de923d119546b4cdf5343141",

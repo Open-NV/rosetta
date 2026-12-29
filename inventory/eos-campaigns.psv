@@ -23,6 +23,7 @@ copp/trial-3.json|d11ad03958c5a4c82f6d5fb51d5f3db29f3f28812f8d04ff9300d63c73030e
 copp/trial-4.json|43a70fdc74cbd3a9836a75b6fae9b186776b0d10c0d1d187d7bdbdc8d7f51a3c|current-plan|0|0|3|0|0|0|0|0|0|
 copp/trial-5.json|d1b249e43a660b1af82f5698aa3dd7cfa2753f8a1f6d859d3b8a9056330645e2|current-plan|0|3|0|0|0|0|0|0|0|
 counters/trial-1.json|ae85645cf84b57e99f50c1ce3fb541a116cfd8cfa5875d26a690f980e4b8dc8c|current-plan|0|2|0|0|0|0|0|0|0|
+dhcp-client/trial-1.json|53b9374c49e3cfb82d6f5a20e1e9e4057f83c121ffc726067aa11d66090814af|current-plan|1|0|0|0|1|0|0|0|0|
 dhcpv6/trial-1.json|86a50208d35a77a3a2ddf44b964999938d61b5ca3a8562edd1b984582c6ed2d0|current-plan|0|0|2|0|0|0|0|0|0|
 dhcpv6/trial-2.json|ee14deb126d4a06d639a03f0c435247934e8a52ede5c2577529792809e34c182|current-plan|3|0|0|0|3|0|0|0|0|
 ethernet-policy/trial-1.json|07f887a10e81b33e514b7aa34a84668066b3f59cfe92b84cfa8c593f086f9822|current-plan|18|1|0|2|18|0|0|0|16|
@@ -83,6 +84,7 @@ rip-filters/trial-1.json|7f315848eba014d6c95dab4d7f47cf0216cf97fa6871932a689b19c
 rip-filters/trial-2.json|baff9cd2105a4856679d54629e41277d70cccc6eb305e2d193381fdf9138b769|current-plan|9|0|0|0|8|1|0|0|5|
 rip-filters/window-b-config.json|c596c640d098bcfca8a071be4bdf9960638023beb86103e9c4c1fa4083a00ea2|current-plan|8|0|0|0|6|2|0|0|7|
 rip-filters/window-c-config.json|fe5c5f872e3b9c4c94e83a17cc7decf7f390885459dfc05670b7d12865a97cd9|current-plan|6|0|0|0|4|2|0|0|5|
+routed-vrf/trial-1.json|6388a12d5097281d6f9a3dd150823532511e0db41e1b8c8142066327749e8a74|current-plan|2|0|0|0|0|2|0|0|1|
 routing-features/trial-1.json|d4ae41a312528a0a0f742a13ad50da9071cf9d0f688c92a3ffbaf634524a3738|current-plan|2|0|1|0|1|1|0|0|1|
 routing-features/trial-2.json|9f2bbf846c1fe27886dfeae6c55e14d28492be099604897d96bf28121ebe23fc|current-plan|2|1|0|0|1|1|0|0|1|
 segment/trial-1.json|2527a3793c12000e3ec61361549a2dc2a556b9870f089d265fd6eb43bcbf45e9|current-plan|10|0|2|0|7|0|0|3|1|isis-sr isis-prefix isis-repair

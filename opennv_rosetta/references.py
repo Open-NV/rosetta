@@ -833,6 +833,18 @@ def check_references(
             for field in ("route-map-in", "route-map-out"):
                 if field in peer.get("config", {}):
                     ref("bgp-route-map", index, peer["config"][field] in route_maps)
+    for index, instance in enumerate(bgp.get("vpn-instance", []), 1):
+        for peer in instance.get("neighbor", []):
+            if source := peer["config"].get("update-source"):
+                ref(
+                    "iosxr-vpn-customer-source-interface",
+                    index,
+                    source.casefold() in cli_interfaces,
+                )
+            for family in peer["neighbor-afi-safi"]:
+                for field in ("route-policy-in", "route-policy-out"):
+                    if name := family["config"].get(field):
+                        ref("iosxr-vpn-customer-route-policy", index, name in route_policies)
     for index, family in enumerate(bgp.get("vrf-afi-safi", []), start=1):
         ref("bgp-vrf", index, family["vrf"] in vrfs)
         for field in (

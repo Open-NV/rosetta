@@ -1,0 +1,70 @@
+{
+  "case_set_id": "eos-routed-vrf-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "ROSETTA-L3VPN",
+    "ROSETTA-L3VPN-LAB",
+    "192.0.2.33",
+    "198.51.100.33",
+    "64512:33",
+    "192.0.2.33:33"
+  ],
+  "cases": [
+    {
+      "id": "vrf-routed-ethernet-handoff",
+      "source": "https://www.arista.com/en/um-eos/eos-user-manual",
+      "assumption": "Create one synthetic dual-stack routed Ethernet handoff in a non-default VRF. Readback checks only configuration retention. Ethernet1 is an internal guest interface with no host uplink or traffic peer; this does not test reachability, forwarding, or VRF isolation.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "ip routing", "mode": "global", "retries": 6, "retry_delay": 15},
+        {"command": "vrf instance ROSETTA-L3VPN-LAB", "mode": "vrf"},
+        {"command": "exit", "mode": "global"},
+        {"command": "ip routing vrf ROSETTA-L3VPN-LAB", "mode": "global"},
+        {"command": "interface Ethernet1", "mode": "interface"},
+        {"command": "no switchport", "mode": "interface"},
+        {"command": "vrf ROSETTA-L3VPN-LAB", "mode": "interface"},
+        {"command": "ip address 192.0.2.33/31", "mode": "interface"},
+        {"command": "ipv6 address 2001:db8:33::1/127", "mode": "interface"}
+      ],
+      "expected": [
+        "ip routing",
+        "vrf instance ROSETTA-L3VPN-LAB",
+        "ip routing vrf ROSETTA-L3VPN-LAB",
+        "interface Ethernet1",
+        "   no switchport",
+        "   vrf ROSETTA-L3VPN-LAB",
+        "   ip address 192.0.2.33/31",
+        "   ipv6 address 2001:db8:33::1/127"
+      ]
+    },
+    {
+      "id": "bgp-mpls-vpn-ipv4-vrf-policy",
+      "source": "https://www.arista.com/en/um-eos/eos-bgpmpls-l3-vpn",
+      "assumption": "Define a synthetic BGP/MPLS VPN IPv4 VRF with one RD and matching import/export route targets. No neighbor, VPN route, MPLS interface, label, or customer route is configured. This checks CLI acceptance and scoped configuration retention only, not VPN route exchange or forwarding.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "ip routing", "mode": "global", "retries": 6, "retry_delay": 15},
+        {"command": "mpls ip", "mode": "global"},
+        {"command": "vrf instance ROSETTA-L3VPN", "mode": "vrf"},
+        {"command": "exit", "mode": "global"},
+        {"command": "ip routing vrf ROSETTA-L3VPN", "mode": "global"},
+        {"command": "router bgp 64512", "mode": "fabric-bgp"},
+        {"command": "vrf ROSETTA-L3VPN", "mode": "l3vpn-vrf"},
+        {"command": "rd 192.0.2.33:33", "mode": "l3vpn-vrf"},
+        {"command": "route-target import vpn-ipv4 64512:33", "mode": "l3vpn-vrf"},
+        {"command": "route-target export vpn-ipv4 64512:33", "mode": "l3vpn-vrf"}
+      ],
+      "expected": [
+        "ip routing",
+        "mpls ip",
+        "vrf instance ROSETTA-L3VPN",
+        "ip routing vrf ROSETTA-L3VPN",
+        "router bgp 64512",
+        "   vrf ROSETTA-L3VPN",
+        "      rd 192.0.2.33:33",
+        "      route-target import vpn-ipv4 64512:33",
+        "      route-target export vpn-ipv4 64512:33"
+      ]
+    }
+  ]
+}

@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [226](../fixtures/typed/ios.json) | [330](../fixtures/research/ios.json) | 316 | 0 | 145 |
-| iosxe | [255](../fixtures/typed/iosxe.json) | [405](../fixtures/research/iosxe.json) | 379 | 0 | 159 |
-| iosxe_sdwan | [252](../fixtures/typed/iosxe_sdwan.json) | [219](../fixtures/research/iosxe_sdwan.json) | 207 | 0 | 94 |
-| nxos | [224](../fixtures/typed/nxos.json) | [337](../fixtures/research/nxos.json) | 306 | 0 | 143 |
-| iosxr | [173](../fixtures/typed/iosxr.json) | [434](../fixtures/research/iosxr.json) | 353 | 51 | 138 |
-| eos | [201](../fixtures/typed/eos.json) | [313](../fixtures/research/eos.json) | 291 | 0 | 151 |
+| ios | [226](../fixtures/typed/ios.json) | [336](../fixtures/research/ios.json) | 322 | 0 | 146 |
+| iosxe | [255](../fixtures/typed/iosxe.json) | [411](../fixtures/research/iosxe.json) | 385 | 0 | 160 |
+| iosxe_sdwan | [252](../fixtures/typed/iosxe_sdwan.json) | [221](../fixtures/research/iosxe_sdwan.json) | 209 | 0 | 95 |
+| nxos | [224](../fixtures/typed/nxos.json) | [346](../fixtures/research/nxos.json) | 315 | 0 | 144 |
+| iosxr | [173](../fixtures/typed/iosxr.json) | [466](../fixtures/research/iosxr.json) | 388 | 52 | 139 |
+| eos | [201](../fixtures/typed/eos.json) | [321](../fixtures/research/eos.json) | 299 | 0 | 153 |
 | sonic | [123](../fixtures/typed/sonic.json) | [410](../fixtures/research/sonic.json) | 407 | 0 | 178 |
-| vyos | [178](../fixtures/typed/vyos.json) | [405](../fixtures/research/vyos.json) | 393 | 0 | 165 |
+| vyos | [178](../fixtures/typed/vyos.json) | [419](../fixtures/research/vyos.json) | 407 | 0 | 166 |
 
 ## ios
 
@@ -349,6 +349,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-sla-vrf-vrf-default-source | active-probes | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipsla/command/reference/sla_book/sla_05.html) |
 | ios-sla-source-ip-first | active-probes | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_sla_icmp_echo.html) |
 | ios-sla-source-ip-secondary | active-probes | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_sla_icmp_echo.html) |
+| ios-address-client-v4 | ipv4-addressing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-mt/dhcp-15-mt-book/config-dhcp-client.html) |
+| ios-address-client-v4-other-family | ipv4-addressing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-mt/dhcp-15-mt-book/config-dhcp-client.html) |
+| ios-address-client-v6 | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_05.html) |
+| ios-address-client-v6-rapid | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_05.html) |
+| ios-address-client-dual | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_05.html) |
+| ios-address-client-dual-rapid | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_05.html) |
 
 ## iosxe
 
@@ -759,6 +765,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sla-vrf-vrf-default-source | active-probes | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipsla/command/reference/sla_book/sla_05.html) |
 | iosxe-sla-source-ip-first | active-probes | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_sla_icmp_echo.html) |
 | iosxe-sla-source-ip-secondary | active-probes | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_sla_icmp_echo.html) |
+| iosxe-address-client-v4 | ipv4-addressing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-addressing/ip-addressing/m_config-dhcp-client-xe.pdf#page=7) |
+| iosxe-address-client-v4-other-family | ipv4-addressing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-addressing/ip-addressing/m_config-dhcp-client-xe.pdf#page=7) |
+| iosxe-address-client-v6 | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-xe-3se-3850-cr-book.pdf#page=49) |
+| iosxe-address-client-v6-rapid | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-xe-3se-3850-cr-book.pdf#page=49) |
+| iosxe-address-client-dual | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-xe-3se-3850-cr-book.pdf#page=49) |
+| iosxe-address-client-dual-rapid | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-xe-3se-3850-cr-book.pdf#page=49) |
 
 ## iosxe_sdwan
 
@@ -983,6 +995,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-template-bgp-hold-minimum | timers-and-restart | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
 | iosxe-sdwan-edge-vrf-101-track-number | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
 | iosxe-sdwan-edge-vrf-202-track-number | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
+| iosxe_sdwan-address-client-v4 | ipv4-addressing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html) |
+| iosxe_sdwan-address-client-v4-wan | ipv4-addressing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html) |
 
 ## nxos
 
@@ -1325,6 +1339,15 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-evpn-bgw-two-vnis | dc-interconnect | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_multisite_93x.html) |
 | nxos-otv-multicast-data-range | otv | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/otv/config/cisco_nexus7000_otv_config_guide_8x/configuring_basic_otv_features.html) |
 | nxos-otv-edit-then-prune | otv | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/otv/config/cisco_nexus7000_otv_config_guide_8x/configuring_basic_otv_features.html) |
+| nxos-address-client-v4-ethernet | ipv4-addressing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
+| nxos-address-client-v6-ethernet | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
+| nxos-address-client-dual-ethernet | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
+| nxos-address-client-v4-svi | ipv4-addressing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
+| nxos-address-client-v6-svi | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
+| nxos-address-client-dual-svi | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
+| nxos-address-client-v4-mgmt | ipv4-addressing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
+| nxos-address-client-v6-mgmt | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
+| nxos-address-client-dual-mgmt | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
 
 ## iosxr
 
@@ -1338,7 +1361,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-ospf-area-interface | routing-ospf | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-routing-cg-77x-ncs540/implementing-ospf.html) |
 | iosxr-acl-definition | security-acl | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/ip-addresses/710x/b-ip-addresses-cg-ncs5500-710x/implementing-access-lists-and-prefix-lists.html) |
 | iosxr-bundle-ether | interfaces-bundle | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=90) |
-| iosxr-vrf-bgp | routing-vrf | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-bgp-cg-77x-ncs540/bgp-overview.html) |
+| iosxr-vrf-bgp | routing-vrf | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-bgp-cg-77x-ncs540/bgp-overview.html) |
 | iosxr-replace-delimiters | configuration-commit | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/74x/b-routing-cg-ncs5500-74x.pdf#page=177) |
 | iosxr-telemetry-destination | flow-telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/710x/configuration/guide/b-telemetry-cg-ncs5500-710x/dial-out-telemetry-session-from-router-to-destination.html) |
 | iosxr-telemetry-sensor-cpu | flow-telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/710x/configuration/guide/b-telemetry-cg-ncs5500-710x/dial-out-telemetry-session-from-router-to-destination.html) |
@@ -1402,9 +1425,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-l2vpn-bridge-domain-access-vfi | vpls | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/26xx/configuration/guide/b-l2vpn-cg-ncs5500-26xx/implementing-multipoint-layer-2-services.html) |
 | iosxr-l2vpn-vfi-split-horizon | vpls | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/split-horizon-groups.html) |
 | iosxr-l3vpn-vrf-rd-route-targets | l3vpn | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=28) |
-| iosxr-l3vpn-vrf-interface-and-ce-bgp | l3vpn | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/l3vpn-config-cisco8000/mpls-l3vpn-fundamentals-and-core-deployment-w/mpls-layer-3-vpn-services.html) |
+| iosxr-l3vpn-vrf-interface-and-ce-bgp | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/l3vpn-config-cisco8000/mpls-l3vpn-fundamentals-and-core-deployment-w/mpls-layer-3-vpn-services.html) |
 | iosxr-l3vpn-vrf-ipv6-route-target | l3vpn | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=28) |
-| iosxr-l3vpn-bgp-vpnv4-neighbor-af | l3vpn | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html) |
+| iosxr-l3vpn-bgp-vpnv4-neighbor-af | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html) |
 | iosxr-sr-mpls-isis-enable | sr-mpls | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/25xx/configuration/guide/b-segment-routing-cg-cisco8000-25xx/configuring-segment-routing-for-is-is-protocol.html) |
 | iosxr-sr-mpls-isis-prefix-sid | sr-mpls | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/25xx/configuration/guide/b-segment-routing-cg-cisco8000-25xx/configuring-segment-routing-for-is-is-protocol.html) |
 | iosxr-sr-mpls-isis-adjacency-sid | sr-mpls | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/25xx/configuration/guide/b-segment-routing-cg-cisco8000-25xx/configuring-segment-routing-for-is-is-protocol.html) |
@@ -1435,7 +1458,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-vpn-multicast-pim-vrf | vpn-multicast | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/multicast/25xx/configuration/guide/b-mcast-cg-25xx-ncs540/implementing-multicast.html) |
 | iosxr-vpn-multicast-mdt-default | vpn-multicast | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/multicast/25xx/configuration/guide/b-mcast-cg-25xx-ncs540/implementing-multicast.html) |
 | iosxr-vpn-multicast-mdt-data | vpn-multicast | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/multicast/25xx/configuration/guide/b-mcast-cg-25xx-ncs540/implementing-multicast.html) |
-| iosxr-bgp-vpnv6-address-family | address-families | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html) |
+| iosxr-bgp-vpnv6-address-family | address-families | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html) |
 | iosxr-bgp-add-paths-ebgp | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html) |
 | iosxr-bgp-graceful-restart-neighbor | timers-and-restart | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html) |
 | iosxr-bgp-route-reflector-client | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html) |
@@ -1764,6 +1787,38 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-bng-ipoe-ipv6-template | bng-and-service-policies | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/bng/configuration/guide/b-bng-cg-asr9000-26xx/establishing-subscriber-sessions.html) |
 | iosxr-bng-ipoe-dual-accounting | bng-and-service-policies | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/bng/configuration/guide/b-bng-cg-asr9000-26xx/establishing-subscriber-sessions.html) |
 | iosxr-ncs540-ikev2-global-policy | ipsec-and-ike | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/system-security/26xx/b-system-security-cg-26xx-ncs540/m-ipsec-ncs540.html) |
+| iosxr-l3vpn-ipv4-separate-target-scope | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=54) |
+| iosxr-l3vpn-ipv4-asymmetric-label | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=54) |
+| iosxr-l3vpn-ipv4-redistribute-connected | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=54) |
+| iosxr-l3vpn-ipv4-redistribute-static | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=54) |
+| iosxr-l3vpn-ipv4-ce-ethernet | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=57) |
+| iosxr-l3vpn-ipv4-ce-import-only | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=57) |
+| iosxr-l3vpn-vpnv4-provider-activation | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=54) |
+| iosxr-l3vpn-ipv6-separate-target-scope | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=54) |
+| iosxr-l3vpn-ipv6-asymmetric-label | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=54) |
+| iosxr-l3vpn-ipv6-redistribute-connected | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=54) |
+| iosxr-l3vpn-ipv6-redistribute-static | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=54) |
+| iosxr-l3vpn-ipv6-ce-ethernet | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=57) |
+| iosxr-l3vpn-ipv6-ce-import-only | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=57) |
+| iosxr-l3vpn-vpnv6-provider-activation | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=54) |
+| iosxr-l3vpn-vpnv4-vpnv6-provider | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=54) |
+| iosxr-l3vpn-vpnv4-vpnv6-provider-policy | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=39) |
+| iosxr-l3vpn-dual-stack-vrf-labels | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=54) |
+| iosxr-l3vpn-ipv4-overlap-two-ce | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=54) |
+| iosxr-l3vpn-ipv6-overlap-two-ce | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=54) |
+| iosxr-l3vpn-ipv4-ce-timers | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
+| iosxr-l3vpn-ipv4-ce-disabled-timers | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
+| iosxr-l3vpn-ipv4-ce-multihop | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
+| iosxr-l3vpn-ipv4-ce-implicit-multihop | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
+| iosxr-l3vpn-ipv6-ce-timers | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
+| iosxr-l3vpn-ipv6-ce-disabled-timers | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
+| iosxr-l3vpn-ipv6-ce-multihop | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
+| iosxr-l3vpn-ipv6-ce-implicit-multihop | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
+| iosxr-address-client-v4-management | ipv4-addressing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/optical/ncs1010/system-setup-install/system-setup-software-install-guide.pdf#page=128) |
+| iosxr-address-client-v6-management | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/25xx/b-ip-addresses-cg-25xx-ncs540/implementing-dhcp.html) |
+| iosxr-address-client-dual-management | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/optical/ncs1010/system-setup-install/system-setup-software-install-guide.pdf#page=128) |
+| iosxr-address-client-v4-bvi | ipv4-addressing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/25xx/b-ip-addresses-cg-25xx-ncs540/implementing-dhcp.html) |
+| iosxr-address-client-v6-bvi | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/25xx/b-ip-addresses-cg-25xx-ncs540/implementing-dhcp.html) |
 
 ## eos
 
@@ -2082,6 +2137,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-vrrp-shared-secondary | fhrp-vrrp | Typed | [Source](https://www.arista.com/en/um-eos/eos-vrrp-and-varp) |
 | eos-vrrp-line-protocol-shutdown | fhrp-vrrp | Typed | [Source](https://www.arista.com/en/um-eos/eos-vrrp-and-varp) |
 | eos-vrrp-line-protocol-decrement | fhrp-vrrp | Typed | [Source](https://www.arista.com/en/um-eos/eos-vrrp-and-varp) |
+| eos-vrf-routed-dual-stack-retained | routed-ethernet | Typed | [Source](https://www.arista.com/en/um-eos/eos-bgpmpls-l3-vpn) |
+| eos-vpn-ipv4-rd-retained | l3vpn | Typed | [Source](https://www.arista.com/en/um-eos/eos-bgpmpls-l3-vpn) |
+| eos-vpn-routed-customer | l3vpn | Typed | [Source](https://www.arista.com/en/um-eos/eos-bgpmpls-l3-vpn) |
+| eos-vpn-routed-customer-dual | l3vpn | Typed | [Source](https://www.arista.com/en/um-eos/eos-bgpmpls-l3-vpn) |
+| eos-vpn-routed-customer-hub | l3vpn | Typed | [Source](https://www.arista.com/en/um-eos/eos-bgpmpls-l3-vpn) |
+| eos-vpn-routed-customer-spoke | l3vpn | Typed | [Source](https://www.arista.com/en/um-eos/eos-bgpmpls-l3-vpn) |
+| eos-address-client-v4 | ipv4-addressing | Typed | [Source](https://www.arista.com/assets/data/pdf/microsoft-entra-internet-access-with-arista-cv-pathfinder.pdf#page=8) |
+| eos-address-client-v4-wan | ipv4-addressing | Typed | [Source](https://www.arista.com/assets/data/pdf/microsoft-entra-internet-access-with-arista-cv-pathfinder.pdf#page=8) |
 
 ## sonic
 
@@ -2907,3 +2970,17 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-edge-redistribute-distinct-sources | redistribution | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/protocols/bgp.html) |
 | vyos-edge-stp-native-and-trunk | bridge-vlan | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/interfaces/bridge.html) |
 | vyos-edge-template-af-import | templates | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/protocols/bgp.html) |
+| vyos-relay-two-port-single-upstream | dhcp-relay | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |
+| vyos-relay-ipv4-pair-hop | dhcp-relay | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |
+| vyos-relaydual-explicit-listener | dhcpv6 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |
+| vyos-relay6-address-child | dhcpv6 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |
+| vyos-relay6-address-child-defaults | dhcpv6 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |
+| vyos-relay6-same-port-alternate-address | dhcpv6 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |
+| vyos-address-client-v4-ethernet | ipv4-addressing | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-address-client-v6-ethernet | dhcpv6 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-address-client-dual-ethernet | dhcpv6 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-address-client-dual-static-ethernet | dhcpv6 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-address-client-v4-dot1q | ipv4-addressing | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-address-client-v6-dot1q | dhcpv6 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-address-client-dual-dot1q | dhcpv6 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-address-client-dual-static-dot1q | dhcpv6 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |

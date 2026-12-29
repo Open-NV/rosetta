@@ -9,6 +9,7 @@ from ipaddress import ip_interface, ip_network
 from . import (
     aaa_servers,
     acl,
+    address_client,
     archive,
     bfd,
     bgp_controls,
@@ -88,6 +89,7 @@ from . import (
 )
 from .bgp import (
     PEER_ACTIVATION,
+    XR_VPN_FAMILIES,
     network_line,
     process_lines,
     render_families,
@@ -414,6 +416,7 @@ def _cli(
             lines.append(f" {vrf} {cfg['vrf']}")
         if "mtu" in cfg:
             lines.append(f" mtu {cfg['mtu']}")
+        lines.extend(" " + line for line in address_client.lines(os, cfg))
         seen = False
         for addr in cfg.get("address", []):
             iface = ip_interface(addr)
@@ -524,6 +527,9 @@ def _cli(
         nested = {r["address"]: r for r in fabric.get("evpn-peer", [])} if os in evpn.NESTED else {}
         if os in evpn.NESTED:
             lines.extend(evpn.global_lines(os, fabric))
+        provider = any(f["name"] in XR_VPN_FAMILIES for f in bgp.get("afi-safi", []))
+        if provider:
+            lines.extend(render_families(os, bgp))
         lines.extend(vpn.bgp_lines(os, bgp))
         lines.extend(bgp_templates.render(os, bgp))
         if xr:
@@ -560,7 +566,8 @@ def _cli(
                 "  neighbor " + address + " activate"
                 for address in bgp["eos-vpls"].get("active-peer", [])
             )
-        lines.extend(render_families(os, bgp))
+        if not provider:
+            lines.extend(render_families(os, bgp))
         lines.extend(render_vrf_families(os, bgp))
         if not xr:
             lines.extend(flow_process)
@@ -648,6 +655,7 @@ def _vyos(system, interfaces, vlans, routing):
                 lines.append(f"{base} {key} {cfg[key]}")
         for addr in cfg.get("address", []):
             lines.append(f"{base} address {addr}")
+        lines.extend(f"{base} {line}" for line in address_client.lines("vyos", cfg))
         if "ethernet" in cfg:
             lines.extend(base + " " + line for line in ethernet.lines(cfg["ethernet"]))
         if "urpf" in cfg:
@@ -937,6 +945,9 @@ def translate(platform, candidate):
     if platform not in PLATFORMS:
         raise ConfigError("Unknown platform")
     device = validate(candidate)[ROOT]
+    for port in device.get("interfaces", {}).get("interface", []):
+        if port.get("config", {}).get("address-client", {}).get("profile", platform) != platform:
+            raise ConfigError("DHCP client requires its source profile")
     nxos_fabric.require_profile(platform, device)
     nbar.validate_device(platform, device.get("interfaces", {}).get("interface", []))
     system_config = device.get("system", {}).get("config", {})
@@ -956,6 +967,16 @@ def translate(platform, candidate):
     ):
         raise ConfigError("VyOS QinQ interface hierarchy requires the VyOS profile")
     bgp = device.get("routing", {}).get("bgp", {})
+    if platform != "iosxr" and (
+        any(af["name"] in XR_VPN_FAMILIES for af in bgp.get("afi-safi", []))
+        or any(
+            af["name"] in XR_VPN_FAMILIES
+            for peer in bgp.get("neighbor", [])
+            for af in peer.get("neighbor-afi-safi", [])
+        )
+        or any(row["profile"] == "iosxr" for row in bgp.get("vpn-instance", []))
+    ):
+        raise ConfigError("IOS XR provider and customer VPN settings require IOS XR")
     if "eos-vpls" in bgp and platform != "eos":
         raise ConfigError("BGP VPLS address family requires an EOS target")
     if "iosxr-nsr-disabled" in bgp.get("config", {}) and platform != "iosxr":

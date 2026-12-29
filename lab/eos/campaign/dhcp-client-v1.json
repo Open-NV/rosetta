@@ -1,0 +1,27 @@
+{
+  "case_set_id": "eos-dhcp-client-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "ROSETTA-DHCP-WAN"
+  ],
+  "cases": [
+    {
+      "id": "dhcp-client-ethernet1-wan",
+      "source": "https://www.arista.com/assets/data/pdf/microsoft-entra-internet-access-with-arista-cv-pathfinder.pdf#page=8",
+      "assumption": "Check one isolated Ethernet1 WAN interface for routed mode, a synthetic description, and DHCP address acquisition configuration. Ethernet1 is an internal guest interface with no host uplink or peer. No other port is changed. Readback checks configuration retention only and does not establish address acquisition or connectivity.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "interface Ethernet1", "mode": "interface"},
+        {"command": "no switchport", "mode": "interface"},
+        {"command": "description ROSETTA-DHCP-WAN", "mode": "interface"},
+        {"command": "ip address dhcp", "mode": "interface"}
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   description ROSETTA-DHCP-WAN",
+        "   no switchport",
+        "   ip address dhcp"
+      ]
+    }
+  ]
+}

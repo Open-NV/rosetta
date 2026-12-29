@@ -2189,5 +2189,61 @@
     "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
     "assumption": "The E3 declaration and this action read back on cEOS 4.35.8M. Ethernet3 is a detached object target. The tracking transition and any peer takeover need separate tests.",
     "native": "track E3 interface Ethernet3 line-protocol\ninterface Ethernet3\n description TRACKED\nip routing\ninterface Ethernet1\n no switchport\n ip address 192.0.2.101/24\n vrrp 42 tracked-object E3 decrement 20\n vrrp 42 ipv4 192.0.2.100\n"
+  },
+  {
+    "id": "eos-vrf-routed-dual-stack-retained",
+    "feature": "routed-ethernet",
+    "source": "https://www.arista.com/en/um-eos/eos-bgpmpls-l3-vpn",
+    "assumption": "The cEOSarm-lab 4.35.8M routed VRF trial retained these selected lines. The VRF had no customer or provider peer. IPv6 forwarding and tenant isolation were not tested.",
+    "native": "ip routing\nvrf instance ROSETTA-L3VPN-LAB\nip routing vrf ROSETTA-L3VPN-LAB\ninterface Ethernet1\n   no switchport\n   vrf ROSETTA-L3VPN-LAB\n   ip address 192.0.2.33/31\n   ipv6 address 2001:db8:33::1/127\n"
+  },
+  {
+    "id": "eos-vpn-ipv4-rd-retained",
+    "feature": "l3vpn",
+    "source": "https://www.arista.com/en/um-eos/eos-bgpmpls-l3-vpn",
+    "assumption": "The cEOSarm-lab 4.35.8M routed VRF trial retained the RD, both targets and MPLS enablement. This VRF and the Ethernet handoff were separate test cases. No label programming was measured.",
+    "native": "ip routing\nmpls ip\nvrf instance ROSETTA-L3VPN\nip routing vrf ROSETTA-L3VPN\nrouter bgp 64512\n   vrf ROSETTA-L3VPN\n      rd 192.0.2.33:33\n      route-target import vpn-ipv4 64512:33\n      route-target export vpn-ipv4 64512:33\n"
+  },
+  {
+    "id": "eos-vpn-routed-customer",
+    "feature": "l3vpn",
+    "source": "https://www.arista.com/en/um-eos/eos-bgpmpls-l3-vpn",
+    "assumption": "Offline integration of the isolated Ethernet and VPNv4 fragments in one VRF. Verify address-family activation and transport on the target release.",
+    "native": "ip routing\nmpls ip\nvrf instance ROSETTA-L3VPN\nip routing vrf ROSETTA-L3VPN\ninterface Ethernet1\n   no switchport\n   vrf ROSETTA-L3VPN\n   ip address 192.0.2.33/31\n   ipv6 address 2001:db8:33::1/127\nrouter bgp 64512\n   vrf ROSETTA-L3VPN\n      rd 192.0.2.33:33\n      route-target import vpn-ipv4 64512:33\n      route-target export vpn-ipv4 64512:33\n"
+  },
+  {
+    "id": "eos-vpn-routed-customer-dual",
+    "feature": "l3vpn",
+    "source": "https://www.arista.com/en/um-eos/eos-bgpmpls-l3-vpn",
+    "assumption": "Offline handoff with separate symmetric VPNv4 and VPNv6 import and export targets. Confirm address families and interface routing on the target image.",
+    "native": "ip routing\nmpls ip\nvrf instance ROSETTA-L3VPN\nip routing vrf ROSETTA-L3VPN\ninterface Ethernet1\n   no switchport\n   vrf ROSETTA-L3VPN\n   ip address 192.0.2.33/31\n   ipv6 address 2001:db8:33::1/127\nrouter bgp 64512\n   vrf ROSETTA-L3VPN\n      rd 192.0.2.33:33\n      route-target import vpn-ipv4 64512:33\n      route-target export vpn-ipv4 64512:33\n      route-target import vpn-ipv6 64512:633\n      route-target export vpn-ipv6 64512:633\n"
+  },
+  {
+    "id": "eos-vpn-routed-customer-hub",
+    "feature": "l3vpn",
+    "source": "https://www.arista.com/en/um-eos/eos-bgpmpls-l3-vpn",
+    "assumption": "Offline dual-stack hub with distinct spoke import targets and one export per family. No provider peers, label exchange or route reachability are implied.",
+    "native": "ip routing\nmpls ip\nvrf instance ROSETTA-L3VPN\nip routing vrf ROSETTA-L3VPN\ninterface Ethernet1\n   no switchport\n   vrf ROSETTA-L3VPN\n   ip address 192.0.2.33/31\n   ipv6 address 2001:db8:33::1/127\nrouter bgp 64512\n   vrf ROSETTA-L3VPN\n      rd 192.0.2.33:33\n      route-target import vpn-ipv4 64512:301\n      route-target import vpn-ipv4 64512:302\n      route-target export vpn-ipv4 64512:33\n      route-target import vpn-ipv6 64512:601\n      route-target import vpn-ipv6 64512:602\n      route-target export vpn-ipv6 64512:633\n"
+  },
+  {
+    "id": "eos-vpn-routed-customer-spoke",
+    "feature": "l3vpn",
+    "source": "https://www.arista.com/en/um-eos/eos-bgpmpls-l3-vpn",
+    "assumption": "Offline spoke importing the hub targets. A complete deployment also needs reachability, labels, export policy and return-path checks.",
+    "native": "ip routing\nmpls ip\nvrf instance ROSETTA-L3VPN\nip routing vrf ROSETTA-L3VPN\ninterface Ethernet1\n   no switchport\n   vrf ROSETTA-L3VPN\n   ip address 192.0.2.35/31\n   ipv6 address 2001:db8:34::1/127\nrouter bgp 64512\n   vrf ROSETTA-L3VPN\n      rd 192.0.2.34:34\n      route-target import vpn-ipv4 64512:33\n      route-target export vpn-ipv4 64512:301\n      route-target import vpn-ipv6 64512:633\n      route-target export vpn-ipv6 64512:601\n"
+  },
+  {
+    "id": "eos-address-client-v4",
+    "feature": "ipv4-addressing",
+    "native": "interface Ethernet1\n no switchport\n ip address dhcp\n",
+    "source": "https://www.arista.com/assets/data/pdf/microsoft-entra-internet-access-with-arista-cv-pathfinder.pdf#page=8",
+    "assumption": "Arista Ethernet WAN client, IPv4 only. The fixed cEOS case has no external server or uplink. Do not infer a lease, gateway or forwarding from readback."
+  },
+  {
+    "id": "eos-address-client-v4-wan",
+    "feature": "ipv4-addressing",
+    "native": "interface Ethernet1\n description ROSETTA-DHCP-WAN\n no switchport\n ip address dhcp\n",
+    "source": "https://www.arista.com/assets/data/pdf/microsoft-entra-internet-access-with-arista-cv-pathfinder.pdf#page=8",
+    "assumption": "Arista Ethernet WAN client, IPv4 only. The fixed cEOS case has no external server or uplink. Do not infer a lease, gateway or forwarding from readback."
   }
 ]

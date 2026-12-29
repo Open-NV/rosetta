@@ -128,10 +128,17 @@ def consume_bgp(platform, rows, parents, line):
         require(vrf[1] not in rows)
         rows[vrf[1]] = {"profile": platform, "vrf": vrf[1]}
         return True
-    if len(parents) != 2 or not (vrf := re.fullmatch(r"vrf (\S+)", parents[1])):
+    if len(parents) < 2 or not (vrf := re.fullmatch(r"vrf (\S+)", parents[1])):
         return False
     require(vrf[1] in rows)
     row = rows[vrf[1]]
+    if platform == "iosxr":
+        from .xr_l3vpn import consume
+
+        if consume(row, parents[2:], line):
+            return True
+    if len(parents) != 2:
+        return False
     if rd := re.fullmatch(r"rd (\S+)", line):
         require("route-distinguisher" not in row)
         row["route-distinguisher"] = rd[1]
@@ -199,11 +206,16 @@ def validate_bgp(bgp):
     from .instances import validate_rd
 
     for row in bgp.get("vpn-instance", []):
-        validate_rd(row["route-distinguisher"])
+        if "route-distinguisher" in row:
+            validate_rd(row["route-distinguisher"])
         if row["profile"] == "iosxr":
+            from .xr_l3vpn import validate
+
             require("vpn-targets" not in row)
+            validate(row, bgp["config"]["local-as"])
         else:
-            require("vpn-targets" in row)
+            require("route-distinguisher" in row and "vpn-targets" in row)
+            require("afi-safi" not in row and "neighbor" not in row)
             validate_targets(row, bgp=True)
 
 
@@ -256,7 +268,13 @@ def bgp_lines(platform, bgp):
     result = []
     for row in bgp.get("vpn-instance", []):
         require(platform == row["profile"])
-        result.extend([" vrf " + row["vrf"], "  rd " + row["route-distinguisher"]])
+        result.append(" vrf " + row["vrf"])
+        if "route-distinguisher" in row:
+            result.append("  rd " + row["route-distinguisher"])
+        if platform == "iosxr":
+            from .xr_l3vpn import lines as customer_lines
+
+            result.extend(customer_lines(row))
         result.extend(lines(platform, row, None))
         result.append(" !")
     return result

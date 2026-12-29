@@ -540,6 +540,7 @@ iosxr,research,iosxr-bg-vlan-attachment,xr-l2vpn-attachment-interface,1
 iosxr,research,iosxr-bgp-add-paths-ebgp,bgp-add-path-policy,1
 iosxr,research,iosxr-bgp-ipv4-ibgp-reflector-client-policy,bgp-route-policy,1
 iosxr,research,iosxr-bgp-session-group-template,bgp-template-source-interface,1
+iosxr,research,iosxr-bgp-vpnv6-address-family,bgp-source-interface,1
 iosxr,research,iosxr-bng-ipoe-dual-accounting,xr-ipoe-loopback,1
 iosxr,research,iosxr-bng-ipoe-dual-accounting,xr-ipoe-subscriber-accounting-list,1
 iosxr,research,iosxr-bng-ipoe-dual-stack,xr-ipoe-loopback,1
@@ -599,6 +600,12 @@ iosxr,research,iosxr-l2vpn-bridge-domain-access-vfi,xr-l2vpn-attachment-interfac
 iosxr,research,iosxr-l2vpn-bridge-domain-access-vfi,xr-vpls-vfi-pw-class,1
 iosxr,research,iosxr-l2vpn-pseudowire-xconnect,xr-l2vpn-attachment-interface,1
 iosxr,research,iosxr-l2vpn-xconnect-backup-pseudowire,xr-l2vpn-attachment-interface,1
+iosxr,research,iosxr-l3vpn-bgp-vpnv4-neighbor-af,bgp-source-interface,1
+iosxr,research,iosxr-l3vpn-ipv4-ce-import-only,iosxr-vpn-customer-route-policy,1
+iosxr,research,iosxr-l3vpn-ipv6-ce-import-only,iosxr-vpn-customer-route-policy,1
+iosxr,research,iosxr-l3vpn-vpnv4-vpnv6-provider-policy,bgp-route-policy,1
+iosxr,research,iosxr-l3vpn-vrf-interface-and-ce-bgp,interface-vrf,1
+iosxr,research,iosxr-l3vpn-vrf-interface-and-ce-bgp,vpn-bgp-vrf,1
 iosxr,research,iosxr-mgmt-vrf-interface,interface-vrf,1
 iosxr,research,iosxr-mlacp-bundle-binding,xr-mlacp-iccp-group,1
 iosxr,research,iosxr-mlacp-system-mac,xr-iccp-member-neighbor,1

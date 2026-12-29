@@ -3036,5 +3036,229 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/system-security/26xx/b-system-security-cg-26xx-ncs540/m-ipsec-ncs540.html",
     "assumption": "Non-secret global IKEv2 proposal/policy and tunnel-mode ESP transform subset documented for NCS 540. Target IOS XR 26.3.1+ N540-ACC-SYS or listed N540 PID. Management-plane IPv4 and tunnel mode only. Keyring secret, IKEv2 profile, IPsec profile, peer, and attachment are external prerequisites.",
     "native": "ikev2 proposal LAB-IKE-PROP prf sha-256\nikev2 proposal LAB-IKE-PROP dh-group 20\nikev2 proposal LAB-IKE-PROP integrity sha-256\nikev2 proposal LAB-IKE-PROP encryption aes-cbc-256\nikev2 policy LAB-IKE-POLICY match address local 198.51.100.1\nikev2 policy LAB-IKE-POLICY match fvrf any\nikev2 policy LAB-IKE-POLICY proposal LAB-IKE-PROP\nipsec transform-set LAB-ESP mode tunnel\nipsec transform-set LAB-ESP transform esp-256-aes esp-hmac-sha-256\n"
+  },
+  {
+    "id": "iosxr-l3vpn-ipv4-separate-target-scope",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=54",
+    "assumption": "Cisco 8000 IOS XR 7.8.x. Corrected hierarchy for the retained negative input. Import and export under the global VRF. The RD and enabled family belong under the BGP VRF.",
+    "native": "vrf LAB-CUSTOMER-A\n address-family ipv4 unicast\n  import route-target\n   64512:101\n  !\n  export route-target\n   64512:101\n  !\n !\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n vrf LAB-CUSTOMER-A\n  rd 192.0.2.1:101\n  address-family ipv4 unicast\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-ipv4-asymmetric-label",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=54",
+    "assumption": "Cisco 8000 IOS XR 7.8.x. A per-VRF label with different import and export targets. Confirm remote target direction and label allocation.",
+    "native": "vrf LAB-CUSTOMER-A\n address-family ipv4 unicast\n  import route-target\n   64512:900\n  !\n  export route-target\n   64512:101\n  !\n !\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n vrf LAB-CUSTOMER-A\n  rd 64512:101\n  address-family ipv4 unicast\n   label mode per-vrf\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-ipv4-redistribute-connected",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=54",
+    "assumption": "Cisco 8000 IOS XR 7.8.x. Unfiltered connected redistribution in one VRF only. Confirm eligible prefixes and policy before applying.",
+    "native": "vrf LAB-CUSTOMER-A\n address-family ipv4 unicast\n  import route-target\n   64512:101\n  !\n  export route-target\n   64512:101\n  !\n !\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n vrf LAB-CUSTOMER-A\n  rd 64512:101\n  address-family ipv4 unicast\n   label mode per-vrf\n   redistribute connected\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-ipv4-redistribute-static",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=54",
+    "assumption": "Cisco 8000 IOS XR 7.8.x. Unfiltered static redistribution in one VRF only. Confirm eligible prefixes and policy before applying.",
+    "native": "vrf LAB-CUSTOMER-A\n address-family ipv4 unicast\n  import route-target\n   64512:101\n  !\n  export route-target\n   64512:101\n  !\n !\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n vrf LAB-CUSTOMER-A\n  rd 64512:101\n  address-family ipv4 unicast\n   label mode per-vrf\n   redistribute static\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-ipv4-ce-ethernet",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=57",
+    "assumption": "Cisco 8000 IOS XR 7.8.x. Tagged Ethernet handoff with a customer neighbor, explicit import and export prefix policies and a per-VRF label. Verify real route exchange separately.",
+    "native": "vrf EDGE101\n address-family ipv4 unicast\n  import route-target\n   64512:101\n  !\n  export route-target\n   64512:101\n  !\n !\n!\ninterface TenGigE0/0/0/4.101\n encapsulation dot1q 101\n vrf EDGE101\n ipv4 address 198.51.100.1 255.255.255.252\n!\nprefix-set IN101-NET\n 203.0.113.0/24\nend-set\n!\nroute-policy IN101\n if destination in IN101-NET then\n  pass\n else\n  drop\n endif\nend-policy\n!\nprefix-set OUT101-NET\n 192.0.2.0/24\nend-set\n!\nroute-policy OUT101\n if destination in OUT101-NET then\n  pass\n else\n  drop\n endif\nend-policy\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n vrf EDGE101\n  rd 192.0.2.1:101\n  address-family ipv4 unicast\n   label mode per-vrf\n  !\n  neighbor 198.51.100.2\n   remote-as 64613\n   description PARTNER-101\n   address-family ipv4 unicast\n    route-policy IN101 in\n    route-policy OUT101 out\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-ipv4-ce-import-only",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=57",
+    "assumption": "Cisco 8000 IOS XR 7.8.x. Incomplete customer peer. Resolve the named import policy and supply the missing outbound policy before planning a route exchange.",
+    "native": "vrf LAB-CUSTOMER-A\n address-family ipv4 unicast\n  import route-target\n   64512:101\n  !\n  export route-target\n   64512:101\n  !\n !\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n vrf LAB-CUSTOMER-A\n  rd 64512:101\n  address-family ipv4 unicast\n  !\n  neighbor 198.51.100.2\n   remote-as 64613\n   description PARTNER-101\n   address-family ipv4 unicast\n    route-policy IN101 in\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-vpnv4-provider-activation",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=54",
+    "assumption": "Cisco 8000 IOS XR 7.8.x. Provider family on an iBGP session sourced from Loopback0. The underlay and MPLS label transport remain outside this example.",
+    "native": "interface Loopback0\n ipv4 address 192.0.2.1 255.255.255.255\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n address-family vpnv4 unicast\n !\n neighbor 192.0.2.10\n  remote-as 64512\n  update-source Loopback0\n  address-family vpnv4 unicast\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-ipv6-separate-target-scope",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=54",
+    "assumption": "Cisco 8000 IOS XR 7.8.x. Corrected hierarchy for the retained negative input. Import and export under the global VRF. The RD and enabled family belong under the BGP VRF.",
+    "native": "vrf LAB-CUSTOMER6\n address-family ipv6 unicast\n  import route-target\n   64512:106\n  !\n  export route-target\n   64512:106\n  !\n !\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n vrf LAB-CUSTOMER6\n  rd 192.0.2.1:106\n  address-family ipv6 unicast\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-ipv6-asymmetric-label",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=54",
+    "assumption": "Cisco 8000 IOS XR 7.8.x. A per-VRF label with different import and export targets. Confirm remote target direction and label allocation.",
+    "native": "vrf LAB-CUSTOMER6\n address-family ipv6 unicast\n  import route-target\n   64512:900\n  !\n  export route-target\n   64512:106\n  !\n !\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n vrf LAB-CUSTOMER6\n  rd 64512:106\n  address-family ipv6 unicast\n   label mode per-vrf\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-ipv6-redistribute-connected",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=54",
+    "assumption": "Cisco 8000 IOS XR 7.8.x. Unfiltered connected redistribution in one VRF only. Confirm eligible prefixes and policy before applying.",
+    "native": "vrf LAB-CUSTOMER6\n address-family ipv6 unicast\n  import route-target\n   64512:106\n  !\n  export route-target\n   64512:106\n  !\n !\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n vrf LAB-CUSTOMER6\n  rd 64512:106\n  address-family ipv6 unicast\n   label mode per-vrf\n   redistribute connected\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-ipv6-redistribute-static",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=54",
+    "assumption": "Cisco 8000 IOS XR 7.8.x. Unfiltered static redistribution in one VRF only. Confirm eligible prefixes and policy before applying.",
+    "native": "vrf LAB-CUSTOMER6\n address-family ipv6 unicast\n  import route-target\n   64512:106\n  !\n  export route-target\n   64512:106\n  !\n !\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n vrf LAB-CUSTOMER6\n  rd 64512:106\n  address-family ipv6 unicast\n   label mode per-vrf\n   redistribute static\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-ipv6-ce-ethernet",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=57",
+    "assumption": "Cisco 8000 IOS XR 7.8.x. Tagged Ethernet handoff with a customer neighbor, explicit import and export prefix policies and a per-VRF label. Verify real route exchange separately.",
+    "native": "vrf EDGE106\n address-family ipv6 unicast\n  import route-target\n   64512:106\n  !\n  export route-target\n   64512:106\n  !\n !\n!\ninterface TenGigE0/0/0/4.106\n encapsulation dot1q 106\n vrf EDGE106\n ipv6 address 2001:db8:101::1/64\n!\nprefix-set IN106-NET\n 2001:db8:201::/48\nend-set\n!\nroute-policy IN106\n if destination in IN106-NET then\n  pass\n else\n  drop\n endif\nend-policy\n!\nprefix-set OUT106-NET\n 2001:db8:301::/48\nend-set\n!\nroute-policy OUT106\n if destination in OUT106-NET then\n  pass\n else\n  drop\n endif\nend-policy\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n vrf EDGE106\n  rd 192.0.2.1:106\n  address-family ipv6 unicast\n   label mode per-vrf\n  !\n  neighbor 2001:db8:101::2\n   remote-as 64618\n   description PARTNER-106\n   address-family ipv6 unicast\n    route-policy IN106 in\n    route-policy OUT106 out\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-ipv6-ce-import-only",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=57",
+    "assumption": "Cisco 8000 IOS XR 7.8.x. Incomplete customer peer. Resolve the named import policy and supply the missing outbound policy before planning a route exchange.",
+    "native": "vrf LAB-CUSTOMER6\n address-family ipv6 unicast\n  import route-target\n   64512:106\n  !\n  export route-target\n   64512:106\n  !\n !\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n vrf LAB-CUSTOMER6\n  rd 64512:106\n  address-family ipv6 unicast\n  !\n  neighbor 2001:db8:101::2\n   remote-as 64618\n   description PARTNER-106\n   address-family ipv6 unicast\n    route-policy IN106 in\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-vpnv6-provider-activation",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=54",
+    "assumption": "Cisco 8000 IOS XR 7.8.x. Provider family on an iBGP session sourced from Loopback0. The underlay and MPLS label transport remain outside this example.",
+    "native": "interface Loopback0\n ipv4 address 192.0.2.1 255.255.255.255\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n address-family vpnv6 unicast\n !\n neighbor 192.0.2.10\n  remote-as 64512\n  update-source Loopback0\n  address-family vpnv6 unicast\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-vpnv4-vpnv6-provider",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=54",
+    "assumption": "Cisco 8000 IOS XR 7.8.x. Dual VPN families over the same IPv4 transport peer. No implicit redistribution, VPN routes, labels or session state.",
+    "native": "interface Loopback0\n ipv4 address 192.0.2.1 255.255.255.255\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n address-family vpnv4 unicast\n !\n address-family vpnv6 unicast\n !\n neighbor 192.0.2.10\n  remote-as 64512\n  update-source Loopback0\n  address-family vpnv4 unicast\n  !\n  address-family vpnv6 unicast\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-vpnv4-vpnv6-provider-policy",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=39",
+    "assumption": "Cisco 8000 IOS XR 7.8.x. Two VPN families with explicit per-neighbor route policies. Resolve each external policy before deployment.",
+    "native": "interface Loopback0\n ipv4 address 192.0.2.1 255.255.255.255\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n address-family vpnv4 unicast\n !\n address-family vpnv6 unicast\n !\n neighbor 192.0.2.10\n  remote-as 64512\n  update-source Loopback0\n  address-family vpnv4 unicast\n   route-policy CORE-IN in\n   route-policy CORE-OUT out\n  !\n  address-family vpnv6 unicast\n   route-policy CORE-IN in\n   route-policy CORE-OUT out\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-dual-stack-vrf-labels",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=54",
+    "assumption": "Cisco 8000 IOS XR 7.8.x. Independent per-family targets, label modes and source ordering in a single VRF. Review unfiltered redistribution for unintended export.",
+    "native": "vrf EDGE120\n address-family ipv4 unicast\n  import route-target\n   64512:120\n  export route-target\n   64512:120\n address-family ipv6 unicast\n  import route-target\n   64512:620\n  export route-target\n   64512:620\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n vrf EDGE120\n  rd 64512:120\n  address-family ipv4 unicast\n   label mode per-vrf\n   redistribute static\n   redistribute connected\n  !\n  address-family ipv6 unicast\n   label mode per-vrf\n   redistribute connected\n   redistribute static\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-ipv4-overlap-two-ce",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=54",
+    "assumption": "Cisco 8000 IOS XR 7.8.x. Two partner VRFs deliberately reuse the same customer address and allowed prefixes. Each neighbor must keep its own AS number, policies, tag, RD and route targets. The provider peer has separate VPN activation.",
+    "native": "interface Loopback0\n ipv4 address 192.0.2.1 255.255.255.255\n!\nvrf EDGE101\n address-family ipv4 unicast\n  import route-target\n   64512:101\n  !\n  export route-target\n   64512:101\n  !\n !\n!\ninterface TenGigE0/0/0/4.101\n encapsulation dot1q 101\n vrf EDGE101\n ipv4 address 198.51.100.1 255.255.255.252\n!\nprefix-set IN101-NET\n 203.0.113.0/24\nend-set\n!\nroute-policy IN101\n if destination in IN101-NET then\n  pass\n else\n  drop\n endif\nend-policy\n!\nprefix-set OUT101-NET\n 192.0.2.0/24\nend-set\n!\nroute-policy OUT101\n if destination in OUT101-NET then\n  pass\n else\n  drop\n endif\nend-policy\n!\nvrf EDGE202\n address-family ipv4 unicast\n  import route-target\n   64512:202\n  !\n  export route-target\n   64512:202\n  !\n !\n!\ninterface TenGigE0/0/0/4.202\n encapsulation dot1q 202\n vrf EDGE202\n ipv4 address 198.51.100.1 255.255.255.252\n!\nprefix-set IN202-NET\n 203.0.113.0/24\nend-set\n!\nroute-policy IN202\n if destination in IN202-NET then\n  pass\n else\n  drop\n endif\nend-policy\n!\nprefix-set OUT202-NET\n 192.0.2.0/24\nend-set\n!\nroute-policy OUT202\n if destination in OUT202-NET then\n  pass\n else\n  drop\n endif\nend-policy\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n address-family vpnv4 unicast\n !\n neighbor 192.0.2.10\n  remote-as 64512\n  update-source Loopback0\n  address-family vpnv4 unicast\n  !\n !\n vrf EDGE101\n  rd 192.0.2.1:101\n  address-family ipv4 unicast\n   label mode per-vrf\n  !\n  neighbor 198.51.100.2\n   remote-as 64613\n   description PARTNER-101\n   address-family ipv4 unicast\n    route-policy IN101 in\n    route-policy OUT101 out\n   !\n  !\n !\n vrf EDGE202\n  rd 192.0.2.1:202\n  address-family ipv4 unicast\n   label mode per-vrf\n  !\n  neighbor 198.51.100.2\n   remote-as 64714\n   description PARTNER-202\n   address-family ipv4 unicast\n    route-policy IN202 in\n    route-policy OUT202 out\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-ipv6-overlap-two-ce",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=54",
+    "assumption": "Cisco 8000 IOS XR 7.8.x. Two partner VRFs deliberately reuse the same customer address and allowed prefixes. Each neighbor must keep its own AS number, policies, tag, RD and route targets. The provider peer has separate VPN activation.",
+    "native": "interface Loopback0\n ipv4 address 192.0.2.1 255.255.255.255\n!\nvrf EDGE101\n address-family ipv6 unicast\n  import route-target\n   64512:101\n  !\n  export route-target\n   64512:101\n  !\n !\n!\ninterface TenGigE0/0/0/4.101\n encapsulation dot1q 101\n vrf EDGE101\n ipv6 address 2001:db8:101::1/64\n!\nprefix-set IN101-NET\n 2001:db8:201::/48\nend-set\n!\nroute-policy IN101\n if destination in IN101-NET then\n  pass\n else\n  drop\n endif\nend-policy\n!\nprefix-set OUT101-NET\n 2001:db8:301::/48\nend-set\n!\nroute-policy OUT101\n if destination in OUT101-NET then\n  pass\n else\n  drop\n endif\nend-policy\n!\nvrf EDGE202\n address-family ipv6 unicast\n  import route-target\n   64512:202\n  !\n  export route-target\n   64512:202\n  !\n !\n!\ninterface TenGigE0/0/0/4.202\n encapsulation dot1q 202\n vrf EDGE202\n ipv6 address 2001:db8:101::1/64\n!\nprefix-set IN202-NET\n 2001:db8:201::/48\nend-set\n!\nroute-policy IN202\n if destination in IN202-NET then\n  pass\n else\n  drop\n endif\nend-policy\n!\nprefix-set OUT202-NET\n 2001:db8:301::/48\nend-set\n!\nroute-policy OUT202\n if destination in OUT202-NET then\n  pass\n else\n  drop\n endif\nend-policy\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n address-family vpnv6 unicast\n !\n neighbor 192.0.2.10\n  remote-as 64512\n  update-source Loopback0\n  address-family vpnv6 unicast\n  !\n !\n vrf EDGE101\n  rd 192.0.2.1:101\n  address-family ipv6 unicast\n   label mode per-vrf\n  !\n  neighbor 2001:db8:101::2\n   remote-as 64613\n   description PARTNER-101\n   address-family ipv6 unicast\n    route-policy IN101 in\n    route-policy OUT101 out\n   !\n  !\n !\n vrf EDGE202\n  rd 192.0.2.1:202\n  address-family ipv6 unicast\n   label mode per-vrf\n  !\n  neighbor 2001:db8:101::2\n   remote-as 64714\n   description PARTNER-202\n   address-family ipv6 unicast\n    route-policy IN202 in\n    route-policy OUT202 out\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-ipv4-ce-timers",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html",
+    "assumption": "IOS XR NCS 5500, 540 and 560 BGP command reference. Explicit neighbor timers. Zero hold time disables keepalives when negotiated. Confirm operational timers with the peer before use.",
+    "native": "vrf EDGE101\n address-family ipv4 unicast\n  import route-target\n   64512:101\n  !\n  export route-target\n   64512:101\n  !\n !\n!\ninterface TenGigE0/0/0/4.101\n encapsulation dot1q 101\n vrf EDGE101\n ipv4 address 198.51.100.1 255.255.255.252\n!\nprefix-set IN101-NET\n 203.0.113.0/24\nend-set\n!\nroute-policy IN101\n if destination in IN101-NET then\n  pass\n else\n  drop\n endif\nend-policy\n!\nprefix-set OUT101-NET\n 192.0.2.0/24\nend-set\n!\nroute-policy OUT101\n if destination in OUT101-NET then\n  pass\n else\n  drop\n endif\nend-policy\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n vrf EDGE101\n  rd 192.0.2.1:101\n  address-family ipv4 unicast\n   label mode per-vrf\n  !\n  neighbor 198.51.100.2\n   remote-as 64613\n   description PARTNER-101\n   timers 10 30\n   address-family ipv4 unicast\n    route-policy IN101 in\n    route-policy OUT101 out\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-ipv4-ce-disabled-timers",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html",
+    "assumption": "IOS XR NCS 5500, 540 and 560 BGP command reference. Explicit neighbor timers. Zero hold time disables keepalives when negotiated. Confirm operational timers with the peer before use.",
+    "native": "vrf EDGE101\n address-family ipv4 unicast\n  import route-target\n   64512:101\n  !\n  export route-target\n   64512:101\n  !\n !\n!\ninterface TenGigE0/0/0/4.101\n encapsulation dot1q 101\n vrf EDGE101\n ipv4 address 198.51.100.1 255.255.255.252\n!\nprefix-set IN101-NET\n 203.0.113.0/24\nend-set\n!\nroute-policy IN101\n if destination in IN101-NET then\n  pass\n else\n  drop\n endif\nend-policy\n!\nprefix-set OUT101-NET\n 192.0.2.0/24\nend-set\n!\nroute-policy OUT101\n if destination in OUT101-NET then\n  pass\n else\n  drop\n endif\nend-policy\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n vrf EDGE101\n  rd 192.0.2.1:101\n  address-family ipv4 unicast\n   label mode per-vrf\n  !\n  neighbor 198.51.100.2\n   remote-as 64613\n   description PARTNER-101\n   timers 0 0\n   address-family ipv4 unicast\n    route-policy IN101 in\n    route-policy OUT101 out\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-ipv4-ce-multihop",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html",
+    "assumption": "IOS XR NCS 5500, 540 and 560 BGP command reference. A loopback-sourced external peer is reached over a tagged handoff. Check routing in both directions and the negotiated session. The remote loopback route is external.",
+    "native": "interface Loopback101\n vrf EDGE101\n ipv4 address 192.0.2.9 255.255.255.255\n!\nvrf EDGE101\n address-family ipv4 unicast\n  import route-target\n   64512:101\n  !\n  export route-target\n   64512:101\n  !\n !\n!\ninterface TenGigE0/0/0/4.101\n encapsulation dot1q 101\n vrf EDGE101\n ipv4 address 198.51.100.1 255.255.255.252\n!\nprefix-set IN101-NET\n 203.0.113.0/24\nend-set\n!\nroute-policy IN101\n if destination in IN101-NET then\n  pass\n else\n  drop\n endif\nend-policy\n!\nprefix-set OUT101-NET\n 192.0.2.0/24\nend-set\n!\nroute-policy OUT101\n if destination in OUT101-NET then\n  pass\n else\n  drop\n endif\nend-policy\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n vrf EDGE101\n  rd 192.0.2.1:101\n  address-family ipv4 unicast\n   label mode per-vrf\n  !\n  neighbor 192.0.2.10\n   remote-as 64613\n   description PARTNER-101\n   ebgp-multihop 3\n   update-source Loopback101\n   address-family ipv4 unicast\n    route-policy IN101 in\n    route-policy OUT101 out\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-ipv4-ce-implicit-multihop",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html",
+    "assumption": "IOS XR NCS 5500, 540 and 560 BGP command reference. A loopback-sourced external peer is reached over a tagged handoff. Check routing in both directions and the negotiated session. The remote loopback route is external.",
+    "native": "interface Loopback101\n vrf EDGE101\n ipv4 address 192.0.2.9 255.255.255.255\n!\nvrf EDGE101\n address-family ipv4 unicast\n  import route-target\n   64512:101\n  !\n  export route-target\n   64512:101\n  !\n !\n!\ninterface TenGigE0/0/0/4.101\n encapsulation dot1q 101\n vrf EDGE101\n ipv4 address 198.51.100.1 255.255.255.252\n!\nprefix-set IN101-NET\n 203.0.113.0/24\nend-set\n!\nroute-policy IN101\n if destination in IN101-NET then\n  pass\n else\n  drop\n endif\nend-policy\n!\nprefix-set OUT101-NET\n 192.0.2.0/24\nend-set\n!\nroute-policy OUT101\n if destination in OUT101-NET then\n  pass\n else\n  drop\n endif\nend-policy\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n vrf EDGE101\n  rd 192.0.2.1:101\n  address-family ipv4 unicast\n   label mode per-vrf\n  !\n  neighbor 192.0.2.10\n   remote-as 64613\n   description PARTNER-101\n   ebgp-multihop\n   update-source Loopback101\n   address-family ipv4 unicast\n    route-policy IN101 in\n    route-policy OUT101 out\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-ipv6-ce-timers",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html",
+    "assumption": "IOS XR NCS 5500, 540 and 560 BGP command reference. Explicit neighbor timers. Zero hold time disables keepalives when negotiated. Confirm operational timers with the peer before use.",
+    "native": "vrf EDGE202\n address-family ipv6 unicast\n  import route-target\n   64512:202\n  !\n  export route-target\n   64512:202\n  !\n !\n!\ninterface TenGigE0/0/0/4.202\n encapsulation dot1q 202\n vrf EDGE202\n ipv6 address 2001:db8:101::1/64\n!\nprefix-set IN202-NET\n 2001:db8:201::/48\nend-set\n!\nroute-policy IN202\n if destination in IN202-NET then\n  pass\n else\n  drop\n endif\nend-policy\n!\nprefix-set OUT202-NET\n 2001:db8:301::/48\nend-set\n!\nroute-policy OUT202\n if destination in OUT202-NET then\n  pass\n else\n  drop\n endif\nend-policy\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n vrf EDGE202\n  rd 192.0.2.1:202\n  address-family ipv6 unicast\n   label mode per-vrf\n  !\n  neighbor 2001:db8:101::2\n   remote-as 64714\n   description PARTNER-202\n   timers 10 30\n   address-family ipv6 unicast\n    route-policy IN202 in\n    route-policy OUT202 out\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-ipv6-ce-disabled-timers",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html",
+    "assumption": "IOS XR NCS 5500, 540 and 560 BGP command reference. Explicit neighbor timers. Zero hold time disables keepalives when negotiated. Confirm operational timers with the peer before use.",
+    "native": "vrf EDGE202\n address-family ipv6 unicast\n  import route-target\n   64512:202\n  !\n  export route-target\n   64512:202\n  !\n !\n!\ninterface TenGigE0/0/0/4.202\n encapsulation dot1q 202\n vrf EDGE202\n ipv6 address 2001:db8:101::1/64\n!\nprefix-set IN202-NET\n 2001:db8:201::/48\nend-set\n!\nroute-policy IN202\n if destination in IN202-NET then\n  pass\n else\n  drop\n endif\nend-policy\n!\nprefix-set OUT202-NET\n 2001:db8:301::/48\nend-set\n!\nroute-policy OUT202\n if destination in OUT202-NET then\n  pass\n else\n  drop\n endif\nend-policy\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n vrf EDGE202\n  rd 192.0.2.1:202\n  address-family ipv6 unicast\n   label mode per-vrf\n  !\n  neighbor 2001:db8:101::2\n   remote-as 64714\n   description PARTNER-202\n   timers 0 0\n   address-family ipv6 unicast\n    route-policy IN202 in\n    route-policy OUT202 out\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-ipv6-ce-multihop",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html",
+    "assumption": "IOS XR NCS 5500, 540 and 560 BGP command reference. A loopback-sourced external peer is reached over a tagged handoff. Check routing in both directions and the negotiated session. The remote loopback route is external.",
+    "native": "interface Loopback202\n vrf EDGE202\n ipv6 address 2001:db8:99::1/128\n!\nvrf EDGE202\n address-family ipv6 unicast\n  import route-target\n   64512:202\n  !\n  export route-target\n   64512:202\n  !\n !\n!\ninterface TenGigE0/0/0/4.202\n encapsulation dot1q 202\n vrf EDGE202\n ipv6 address 2001:db8:101::1/64\n!\nprefix-set IN202-NET\n 2001:db8:201::/48\nend-set\n!\nroute-policy IN202\n if destination in IN202-NET then\n  pass\n else\n  drop\n endif\nend-policy\n!\nprefix-set OUT202-NET\n 2001:db8:301::/48\nend-set\n!\nroute-policy OUT202\n if destination in OUT202-NET then\n  pass\n else\n  drop\n endif\nend-policy\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n vrf EDGE202\n  rd 192.0.2.1:202\n  address-family ipv6 unicast\n   label mode per-vrf\n  !\n  neighbor 2001:db8:99::2\n   remote-as 64714\n   description PARTNER-202\n   ebgp-multihop 3\n   update-source Loopback202\n   address-family ipv6 unicast\n    route-policy IN202 in\n    route-policy OUT202 out\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-ipv6-ce-implicit-multihop",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html",
+    "assumption": "IOS XR NCS 5500, 540 and 560 BGP command reference. A loopback-sourced external peer is reached over a tagged handoff. Check routing in both directions and the negotiated session. The remote loopback route is external.",
+    "native": "interface Loopback202\n vrf EDGE202\n ipv6 address 2001:db8:99::1/128\n!\nvrf EDGE202\n address-family ipv6 unicast\n  import route-target\n   64512:202\n  !\n  export route-target\n   64512:202\n  !\n !\n!\ninterface TenGigE0/0/0/4.202\n encapsulation dot1q 202\n vrf EDGE202\n ipv6 address 2001:db8:101::1/64\n!\nprefix-set IN202-NET\n 2001:db8:201::/48\nend-set\n!\nroute-policy IN202\n if destination in IN202-NET then\n  pass\n else\n  drop\n endif\nend-policy\n!\nprefix-set OUT202-NET\n 2001:db8:301::/48\nend-set\n!\nroute-policy OUT202\n if destination in OUT202-NET then\n  pass\n else\n  drop\n endif\nend-policy\n!\nrouter bgp 64512\n bgp router-id 192.0.2.1\n vrf EDGE202\n  rd 192.0.2.1:202\n  address-family ipv6 unicast\n   label mode per-vrf\n  !\n  neighbor 2001:db8:99::2\n   remote-as 64714\n   description PARTNER-202\n   ebgp-multihop\n   update-source Loopback202\n   address-family ipv6 unicast\n    route-policy IN202 in\n    route-policy OUT202 out\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-address-client-v4-management",
+    "feature": "ipv4-addressing",
+    "native": "interface MgmtEth0/RP0/CPU0/0\n ipv4 address dhcp\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/optical/ncs1010/system-setup-install/system-setup-software-install-guide.pdf#page=128",
+    "assumption": "Management Ethernet only. Check the interface identifier, DHCP client support and route handling for the exact chassis. No ordinary XR WAN port is inferred."
+  },
+  {
+    "id": "iosxr-address-client-v6-management",
+    "feature": "dhcpv6",
+    "native": "interface MgmtEth0/RP0/CPU0/0\n ipv6 address dhcp\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/25xx/b-ip-addresses-cg-25xx-ncs540/implementing-dhcp.html",
+    "assumption": "Management Ethernet only. Check the interface identifier, DHCP client support and route handling for the exact chassis. No ordinary XR WAN port is inferred."
+  },
+  {
+    "id": "iosxr-address-client-dual-management",
+    "feature": "dhcpv6",
+    "native": "interface MgmtEth0/RP0/CPU0/0\n ipv4 address dhcp\n ipv6 address dhcp\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/optical/ncs1010/system-setup-install/system-setup-software-install-guide.pdf#page=128",
+    "assumption": "Management Ethernet only. Check the interface identifier, DHCP client support and route handling for the exact chassis. No ordinary XR WAN port is inferred."
+  },
+  {
+    "id": "iosxr-address-client-v4-bvi",
+    "feature": "ipv4-addressing",
+    "native": "interface BVI101\n ipv4 address dhcp\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/25xx/b-ip-addresses-cg-25xx-ncs540/implementing-dhcp.html",
+    "assumption": "NCS 540 IOS XR 25.x BVI scope. Verify the release, bridge domain membership, active ports and lease handling before use."
+  },
+  {
+    "id": "iosxr-address-client-v6-bvi",
+    "feature": "dhcpv6",
+    "native": "interface BVI101\n ipv6 address dhcp\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/25xx/b-ip-addresses-cg-25xx-ncs540/implementing-dhcp.html",
+    "assumption": "NCS 540 IOS XR 25.x BVI scope. Verify the release, bridge domain membership, active ports and lease handling before use."
   }
 ]

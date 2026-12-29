@@ -27,6 +27,8 @@ COMMAND_TIMEOUT_SECONDS = 30
 MAX_UNAVAILABLE_RETRIES = 2
 DEFAULT_CASE_SET_ID = "eos-campaign-default-v1"
 ROUTING_CASE_SET_PATH = Path(__file__).with_name("routing-cases-v1.json")
+ROUTED_VRF_CASE_SET_PATH = Path(__file__).with_name("routed-vrf-v1.json")
+DHCP_CLIENT_CASE_SET_PATH = Path(__file__).with_name("dhcp-client-v1.json")
 SWITCH_CASE_SET_PATH = Path(__file__).with_name("switch-cases-v1.json")
 DHCPV6_CASE_SET_PATH = Path(__file__).with_name("dhcpv6-v1.json")
 MAC_AGING_CASE_SET_PATH = Path(__file__).with_name("mac-aging-v1.json")
@@ -350,6 +352,7 @@ MODES = {
     "fabric-af": r"\(config-router-bgp-af\)#",
     "fabric-dci-vrf": r"\(config-router-bgp-vrf-LAB-DCI\)#",
     "fabric-dci-vrf-af": r"\(config-router-bgp-vrf-LAB-DCI-af\)#",
+    "l3vpn-vrf": r"\(config-router-bgp-vrf-ROSETTA-L3VPN\)#",
     "fabric-mac": r"\(config-macvrf-120\)#",
     "fabric-es": r"\(config-evpn-es\)#",
     "rip": r"\(config-router-rip\)#",
@@ -593,6 +596,10 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         return DEFAULT_CASE_SET_ID, CASES, ()
     if case_set_id == "eos-routing-native-v1":
         manifest_path = ROUTING_CASE_SET_PATH
+    elif case_set_id == "eos-routed-vrf-v1":
+        manifest_path = ROUTED_VRF_CASE_SET_PATH
+    elif case_set_id == "eos-dhcp-client-v1":
+        manifest_path = DHCP_CLIENT_CASE_SET_PATH
     elif case_set_id in {"eos-rip-partner-a-v1", "eos-rip-partner-b-v1", "eos-rip-partner-d-v1"}:
         manifest_path = SWITCH_CASE_SET_PATH.with_name(case_set_id.removeprefix("eos-") + ".json")
     elif case_set_id == "eos-ethernet-policy-v1":
@@ -1137,6 +1144,8 @@ def run_campaign(
             "eos-switch-targets-v1",
             "eos-mac-aging-v1",
             "eos-interconnect-dci-v1",
+            "eos-routed-vrf-v1",
+            "eos-dhcp-client-v1",
             "eos-interconnect-dci-v2",
             "eos-interconnect-dci-v3",
             "eos-link-v1",
