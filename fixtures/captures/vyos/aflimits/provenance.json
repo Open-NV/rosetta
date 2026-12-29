@@ -1,0 +1,51 @@
+{
+  "guest_version": "VyOS 2026.12.24-0014-rolling",
+  "phase": "aflimits",
+  "prerequisites": [],
+  "iso_filename": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_url": "https://github.com/vyos/vyos-nightly-build/releases/download/2026.12.24-0014-rolling/vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "minisign_verified": true,
+  "capture_time_utc": "2026-12-29T13:35:55.958845+00:00",
+  "guest_type": "VyOS rolling live ISO under qemu-system-x86_64 TCG",
+  "guest_resources": {
+    "vcpus": 1,
+    "memory_mib": 2048
+  },
+  "container_limits": {
+    "memory_gib": 3,
+    "cpus": 1,
+    "network": "none"
+  },
+  "qemu_network": "internal hub only; no host uplink",
+  "persistence": "Live ISO only; configuration was not installed or saved across reboot",
+  "commit_readback_confirmed": true,
+  "readback_command": "show configuration commands",
+  "readback_statement_count": 6,
+  "candidate_statement_count": 6,
+  "known_default_omissions": [],
+  "raw_transcript_removed_after_sanitization": true,
+  "started_utc": "2026-12-29T13:31:39Z",
+  "finished_utc": "2026-12-29T13:35:55Z",
+  "runner_revision": "77fd087dccd071f7cc6b98efde11bab6260326ad",
+  "runner_sha256": {
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/vyos/run.sh": "c956ae181f25e46d62e9f2fe04fbff58d6a01110672415941386994ccd329650",
+    "lab/vyos/run-container.py": "178366612ae74f1991057891dbeb9b28ccc7e2a3c73705ac3f1017ad9e39d30d",
+    "lab/vyos/run-container.sh": "98fa6bb7ba43e3fefb8a1280748a231699a2ca585133aec63e6e3aa99fffb80f",
+    "lab/vyos/run-vyos-config.exp": "88a6b9ab237584c8dbe11be5b7780d62208f50008bd2d743c35c0e017a2ff6b0",
+    "lab/vyos/sanitize-config-capture.py": "56b06bab1c338ae47be0221ebd39b89d51f6ba32a487b5546bd59debf65323fa",
+    "lab/vyos/validate-extra.py": "f0f3934714789756881e0792928563a9d733f22ebcce235ddda118211836ae48",
+    "lab/vyos/aflimits/candidate.set": "df0652e758cf4ff58aa178aa2ad2bd591036501e62f6bf14b0456a6204bf631b"
+  },
+  "artifacts": {
+    "candidate.set": "df0652e758cf4ff58aa178aa2ad2bd591036501e62f6bf14b0456a6204bf631b",
+    "running-readback.set": "ea2a7657ba355f2e14a073207f0d49796683dc8f1fb824aa162b858d49e57ae9",
+    "vyos-iso.sha256": "18411282db887495127c1820d27e61032d068cfdcafad7b6313c45addbd19cc3",
+    "vyos-iso-verification.txt": "19947ddfabeae7e09fa86113ac553e08e4c4980d7f46d344934133cd1a3910e1"
+  },
+  "peer_tested": false,
+  "forwarding_tested": false,
+  "persistence_tested": false,
+  "interval_precision_seconds": 1
+}

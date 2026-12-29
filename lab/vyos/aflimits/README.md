@@ -8,8 +8,9 @@ connect to either peer.
 
 The runner validates the candidate against the pinned command paths and typed
 parser, then starts the signed VyOS live ISO in an isolated QEMU guest. A
-successful run commits the candidate and requires an exact `show configuration
-commands` readback. Sanitized candidate, readback, ISO identity and provenance
+successful run commits the candidate and compares the six statements returned by `show
+configuration commands`. The [recorded run](../../../fixtures/captures/vyos/aflimits/)
+omits peer address quotes on readback. All tokens and typed values agree. Sanitized candidate, readback, ISO identity and provenance
 are written under `.lab-cache/vyos-aflimits/<run-id>/`. No adjacency,
 advertisement count, enforcement behavior or persistence across reboot is
 tested.

@@ -294,3 +294,13 @@ def test_eos_warning_only_can_follow_an_advance_warning(suffix, key, value):
     opts.update({"threshold-routes": 2, "threshold-percent": 50})
     with pytest.raises(ConfigError):
         translate("eos", data)
+
+
+def test_zero_warning_count_and_omission_are_distinct_requests():
+    bare = GLOBAL + "maximum-routes 1500\n"
+    zero = bare.rstrip() + " warning-limit 0\n"
+    check = check_device("eos", zero, readback=bare)
+    assert check.comparison == "different"
+    assert "eos-bgp-zero-warning-count-readback-review-required" in check.candidate.issues
+    assert "eos-bgp-zero-warning-count-readback-review-required" not in check.readback.issues
+    assert options(parse("eos", zero))["threshold-routes"] == 0

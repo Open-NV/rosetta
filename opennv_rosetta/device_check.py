@@ -217,6 +217,8 @@ def _check(profile, text, implicit_vrfs):
         issues.add("vyos-bgp-outbound-prefix-limit-and-advertisement-review-required")
     if any(p.get("config", {}).get("peer-controls", {}).get("discard-excess") for p in scopes):
         issues.add("bgp-prefix-discard-release-and-route-recovery-review-required")
+    if any(p["config"].get("peer-controls", {}).get("threshold-routes") == 0 for p in peer_rows):
+        issues.add("eos-bgp-zero-warning-count-readback-review-required")
     if any(
         row["profile"] == "nxos" and "send-community" in row["config"]
         for neighbor in peer_rows

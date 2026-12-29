@@ -71,6 +71,8 @@ pbr/trial-2.json|7135a93e5dcaf07a8ff7af1d258b2ce465df149152b3a7a03d2109b7c26aa15
 pbr/trial-3.json|2072b79cc83e09509c161a5c205926011c2c00cb3f6af7bbe72f8dee4efd7e88|current-plan|1|0|0|2|1|0|0|0|0|
 pbr/trial-4.json|ac47b410c4c85d728c2d64be1463c644779562b29ac95ca264f9ab34d3883c95|current-plan|3|0|0|0|1|2|0|0|0|
 pbr/trial-5.json|fbe29579585a012b24f46c5ed21c0d904ec0b032d863cb4e8a180509264249f3|current-plan|3|0|0|0|1|2|0|0|0|
+prefix-boundaries/trial-1.json|5b20d9c48d81550d244e777e83e8e24c035130717496dff0a79250c1b3236d31|current-plan|10|1|0|1|10|0|0|0|10|
+prefix-boundaries/trial-2.json|9a9671036caff9b812a19e25f8f9604cc5ca9c6782e748430c7d84448e467b75|current-plan|8|0|0|0|8|0|0|0|8|
 pvlan/trial-1.json|80e5305b9742548f2591c01bef3b8e6cbd687ebd2f97b2a9306629ba1fc1055f|current-plan|6|0|0|0|2|0|0|4|2|pvlan-isolated pvlan-community pvlan-secondary-trunk pvlan-promiscuous
 qinq/trial-1.json|22ca807827fe78f0e9923d47c0256bc4b5a2229274da450a01dedebbd6106cbf|packet-extended|3|0|0|0|1|2|0|0|2|
 queues/trial-1.json|4a1ab440e26282c32590cdab3b3fad947d93077c7ef2431b76476991d5eda624|current-plan|0|0|2|0|0|0|0|0|0|

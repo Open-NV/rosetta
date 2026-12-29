@@ -46,7 +46,7 @@ The [qualification report](../inventory/qualification.md) keeps readback, protoc
 
 ## What happened on cEOSarm 4.35.8M
 
-Five fresh, disconnected guests used the same [baseline](../fixtures/captures/eos/routing/candidate.txt), one at a time. A private namespace contained the synthetic peer. The [test](../lab/eos/limits/invoke.py) checked two successive IPv4 BGP table samples at each step. It required the switch's own control route and verified the next hop and AS of each learned route. With one exception during baseline setup, each trial reached the same first three routes and a duplicate of the third. The [first percentage attempt](../fixtures/captures/eos/prefix-limits/percent-1/trial.json) stopped before the limit was sent.
+Six successful trials and one interrupted setup each used a fresh, disconnected guest with the same [baseline](../fixtures/captures/eos/routing/candidate.txt), one at a time. A private namespace contained the synthetic peer. The [test](../lab/eos/limits/invoke.py) checked two successive IPv4 BGP table samples at each step. It required the switch's own control route and verified the next hop and AS of each learned route. With one exception during baseline setup, each trial reached the same first three routes and a duplicate of the third. The [first percentage attempt](../fixtures/captures/eos/prefix-limits/percent-1/trial.json) stopped before the limit was sent.
 
 | `maximum-routes` arguments | Fourth distinct prefix | Session evidence |
 |---|---|---|
@@ -54,8 +54,21 @@ Five fresh, disconnected guests used the same [baseline](../fixtures/captures/eo
 | [3 warning-limit 2](../fixtures/captures/eos/prefix-limits/count-1/exchange.json) | Zero peer paths remained | Early warning code and maximum-prefix Cease |
 | [3 warning-limit 50 percent](../fixtures/captures/eos/prefix-limits/percent-2/exchange.json) | Zero peer paths remained | Early warning code and maximum-prefix Cease |
 | [3 warning-only](../fixtures/captures/eos/prefix-limits/warning-1/exchange.json) | The original three stayed selected | Warning code. The original connection carried the subsequent changes. |
+| [3 warning-limit 2 warning-only](../fixtures/captures/eos/prefix-limits/combined-1/exchange.json) | The original three stayed selected | Early warning and overflow warning codes. The connection remained up. |
 | [0](../fixtures/captures/eos/prefix-limits/unlimited-1/exchange.json) | All four selected | The original connection carried the subsequent changes. |
 
-In both retained sessions the peer removed the second route, drained all routes, announced the fourth again and withdrew it. Each change had to appear in the correct order. The initial no-Cease window was six seconds. The [peer worker](../lab/eos/limits/worker.py) never opened a second connection. We retained event codes for the pinned neighbor from [buffered system logs](https://www.arista.com/en/um-eos/eos-system-event-logging). Sampling cannot establish the precise trigger time or rule out delayed messages.
+In all three retained sessions the peer removed the second route, drained all routes, announced the fourth again and withdrew it. Each change had to appear in the correct order. The initial no-Cease window was six seconds. The [peer worker](../lab/eos/limits/worker.py) never opened a second connection. We retained event codes for the pinned neighbor from [buffered system logs](https://www.arista.com/en/um-eos/eos-system-event-logging). Sampling cannot establish the precise trigger time or rule out delayed messages.
 
-[Offline replay](../tests/opennv/test_eos_bgp_limit_observations.py) checks the recorded digests, reconstructed configuration, event ordering, selected paths and guest intervals. To repeat on a licensed host, use `bash lab/eos/run.sh` with one of `limit-hard`, `limit-count`, `limit-percent`, `limit-warning` or `limit-unlimited` and a fresh private `ROSETTA_CACHE_DIR` per run. Confirm cleanup before the next guest.
+[Offline replay](../tests/opennv/test_eos_bgp_limit_observations.py) checks the recorded digests, reconstructed configuration, event ordering, selected paths and guest intervals. To repeat on a licensed host, use `bash lab/eos/run.sh` with one of `limit-hard`, `limit-count`, `limit-percent`, `limit-warning`, `limit-combined` or `limit-unlimited` and a fresh private `ROSETTA_CACHE_DIR` per run. Confirm cleanup before the next guest.
+
+### What the switch printed
+
+The [first configuration trial](../fixtures/captures/eos/prefix-boundaries/trial-1.json) compared twelve exact scoped spellings on independent peers. Ten matched, including a ceiling of 4,294,967,294 and a count with `warning-only`. The CLI rejected `warning-limit 0 percent`. It accepted `warning-limit 0`, but the full line was missing. The expectation filter kept only lines it could match, so that first trial could not identify the returned spelling.
+
+In a [fresh eight-case trial](../fixtures/captures/eos/prefix-boundaries/trial-2.json), the same zero-count input matched the bare ceiling. A second peer with `warning-limit 0 warning-only` matched the ceiling with just `warning-only`. Each had a control peer with the shorter input. A count of one, a percentage with `warning-only` and both combined forms on IPv6 peers all matched literally. No peers exchanged routes in either trial. Rosetta preserves the explicit zero in source intent and reports a different model if the device omits it. Check active state before reconciling.
+
+Use `bash lab/eos/run.sh campaign-prefix-limits` and `bash lab/eos/run.sh campaign-prefix-limits-2` in separate fresh private caches. Shut down each instance before continuing.
+
+## VyOS rolling 2026.12.24-0014
+
+The [signed live image](../fixtures/captures/vyos/aflimits/provenance.json) committed the [six candidate statements](../fixtures/captures/vyos/aflimits/candidate.set). The [readback](../fixtures/captures/vyos/aflimits/running-readback.set) omitted quotes around both peer addresses. The typed controls kept a receive limit of 2,500 and a send limit of 400 on the IPv4 neighbor. Only a send limit of 600 appeared for the IPv6 neighbor. [Regression tests](../tests/opennv/test_vyos_aflimits_observations.py) check token and model equality independently. The [runner](../lab/vyos/aflimits/) did not connect to a peer or save to startup configuration.

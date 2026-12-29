@@ -2495,7 +2495,7 @@
     "id": "eos-bgp-routes-threshold-disabled",
     "feature": "prefix-limits",
     "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
-    "assumption": "An explicit zero disables the advance warning. The finite cap is still present.",
+    "assumption": "An explicit zero requests no early warning with a finite ceiling. cEOSarm 4.35.8M accepted this form without returning the exact command. Confirm active warning state separately.",
     "native": "router bgp 64512\n neighbor 192.0.2.43 remote-as 64513\n neighbor 192.0.2.43 maximum-routes 1500 warning-limit 0\n"
   },
   {
@@ -2518,5 +2518,47 @@
     "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
     "assumption": "The alert count equals the prefix count. An absent percent keyword means an absolute count.",
     "native": "router bgp 64512\n neighbor 192.0.2.43 remote-as 64513\n neighbor 192.0.2.43 maximum-routes 100 warning-limit 100\n"
+  },
+  {
+    "id": "eos-bgp-routes-combined-warning",
+    "feature": "prefix-limits",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Scoped cEOSarm 4.35.8M readback matched in prefix boundary trial 1. Verify warnings with the intended peer, release and route family.",
+    "native": "router bgp 64512\n   neighbor 192.0.2.72 remote-as 64513\n   neighbor 192.0.2.72 maximum-routes 800 warning-limit 600 warning-only\n"
+  },
+  {
+    "id": "eos-bgp-caps-count-one",
+    "feature": "prefix-limits",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Scoped cEOSarm 4.35.8M readback matched in prefix boundary trial 2. Verify warnings with the intended peer, release and route family.",
+    "native": "router bgp 64512\n   neighbor 192.0.2.63 remote-as 64513\n   neighbor 192.0.2.63 maximum-routes 1500 warning-limit 1\n"
+  },
+  {
+    "id": "eos-bgp-caps-percentage-warning-only",
+    "feature": "prefix-limits",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Scoped cEOSarm 4.35.8M readback matched in prefix boundary trial 2. Verify warnings with the intended peer, release and route family.",
+    "native": "router bgp 64512\n   neighbor 192.0.2.64 remote-as 64513\n   neighbor 192.0.2.64 maximum-routes 600 warning-limit 75 percent warning-only\n"
+  },
+  {
+    "id": "eos-bgp-caps-zero-count-warning-only",
+    "feature": "prefix-limits",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "The switch retained warning-only and omitted the explicit zero count on cEOSarm 4.35.8M. Preserve both settings in the input and review the display difference.",
+    "native": "router bgp 64512\n   neighbor 192.0.2.65 remote-as 64513\n   neighbor 192.0.2.65 maximum-routes 1500 warning-limit 0 warning-only\n"
+  },
+  {
+    "id": "eos-bgp-caps-v6-count-warning-only",
+    "feature": "prefix-limits",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Scoped cEOSarm 4.35.8M readback matched in prefix boundary trial 2. Verify warnings with the intended peer, release and route family.",
+    "native": "router bgp 64512\n   neighbor 2001:db8:110::67 remote-as 64513\n   neighbor 2001:db8:110::67 maximum-routes 600 warning-limit 450 warning-only\n"
+  },
+  {
+    "id": "eos-bgp-caps-v6-percent-warning-only",
+    "feature": "prefix-limits",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Scoped cEOSarm 4.35.8M readback matched in prefix boundary trial 2. Verify warnings with the intended peer, release and route family.",
+    "native": "router bgp 64512\n   neighbor 2001:db8:110::68 remote-as 64513\n   neighbor 2001:db8:110::68 maximum-routes 600 warning-limit 75 percent warning-only\n"
   }
 ]

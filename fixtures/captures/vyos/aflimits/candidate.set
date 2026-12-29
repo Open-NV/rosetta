@@ -1,0 +1,6 @@
+set protocols bgp system-as '64512'
+set protocols bgp neighbor '192.0.2.31' remote-as '64513'
+set protocols bgp neighbor '192.0.2.31' address-family ipv4-unicast maximum-prefix '2500'
+set protocols bgp neighbor '192.0.2.31' address-family ipv4-unicast maximum-prefix-out '400'
+set protocols bgp neighbor '2001:db8:120::32' remote-as '64514'
+set protocols bgp neighbor '2001:db8:120::32' address-family ipv6-unicast maximum-prefix-out '600'

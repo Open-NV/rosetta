@@ -20,6 +20,11 @@ EXPECTED = {
     "count": ("3 warning-limit 2", {"maximum-prefix": 3, "threshold-routes": 2}, 0),
     "percent": ("3 warning-limit 50 percent", {"maximum-prefix": 3, "threshold-percent": 50}, 0),
     "warning": ("3 warning-only", {"maximum-prefix": 3, "warning-only": True}, 3),
+    "combined": (
+        "3 warning-limit 2 warning-only",
+        {"maximum-prefix": 3, "threshold-routes": 2, "warning-only": True},
+        3,
+    ),
     "unlimited": ("0", {"maximum-prefix": 0}, 4),
 }
 
@@ -36,7 +41,11 @@ def test_separate_guest_provenance_and_full_configuration_replay(experiment):
     assert trial["release"] == "4.35.8M"
     assert trial["image"] == "cEOSarm-lab-4.35.8M.tar.xz"
     assert trial["archive_sha512"] in (BASE / "lab/eos/run.sh").read_text()
-    assert trial["runner_revision"] == "5e2a2c9dc14ba8b2ebed9f49ba38af4996e4f715"
+    assert trial["runner_revision"] == (
+        "11526d940f151c4ff6f99a2d444505f742bc55f6"
+        if experiment == "combined"
+        else "5e2a2c9dc14ba8b2ebed9f49ba38af4996e4f715"
+    )
     assert set(trial["runner_sha256"]) == {
         "lab/eos/" + f
         for f in (
@@ -55,6 +64,8 @@ def test_separate_guest_provenance_and_full_configuration_replay(experiment):
         "lab/eos/run.sh": "850b150e8d8b68751a80983bf7aded314c7b12ea0a1ab25f2445fd40f4525efc",
         "lab/eos/limits/invoke.py": "382838fec74b0fd9143a2357e58b2762650b361c6df1f0a5323a4e6a0f099ecb",
     }
+    if experiment == "combined":
+        historical.clear()
     for name, sha in trial["runner_sha256"].items():
         assert historical.get(name, digest(BASE / name)) == sha
     assert trial["baseline_sha256"] == {
@@ -142,10 +153,11 @@ def test_peer_overflow_at_an_exact_prefix_boundary(experiment):
         "count": {early: 1, limit: 1},
         "percent": {early: 1, limit: 1},
         "warning": {warning: 1},
+        "combined": {early: 1, warning: 1},
         "unlimited": {},
     }
     assert samples["excess"] == expected_counts[experiment]
-    if experiment in {"count", "percent"}:
+    if experiment in {"count", "percent", "combined"}:
         assert samples["repeat"] == {early: 1}
 
 
@@ -156,7 +168,7 @@ def test_failed_baseline_stays_separate_and_runs_do_not_overlap():
         times.append(
             tuple(datetime.fromisoformat(trial[k]) for k in ("started_utc", "finished_utc"))
         )
-    assert len(times) == 6
+    assert len(times) == 7
     times.sort()
     for first, second in zip(times, times[1:]):
         assert first[0] < first[1] <= second[0] < second[1]
@@ -164,3 +176,91 @@ def test_failed_baseline_stays_separate_and_runs_do_not_overlap():
     assert failed["stage"] == "baseline" and failed["outcome"] == "incomplete"
     assert failed["limit_command_attempted"] is False and failed["peer_started"] is False
     assert "unexpected prompt" in failed["reason"]
+
+
+@pytest.mark.parametrize("number", (1, 2))
+def test_exact_campaign_targets_and_original_input_are_checked_separately(number):
+    from lab.eos.campaign.validate_report import validate_report
+
+    root = EOS / "prefix-boundaries"
+    path = root / f"trial-{number}.json"
+    source = root / ("provenance.json" if number == 1 else "provenance-2.json")
+    meta = json.loads(source.read_text())
+    doc = json.loads(path.read_text())
+    assert meta["artifact_sha256"] == digest(path)
+    assert meta["configuration_only"] and meta["release"] == "4.35.8M"
+    assert meta["archive_sha512"] in (BASE / "lab/eos/run.sh").read_text()
+    assert meta["runner_revision"] == (
+        "5e2a2c9dc14ba8b2ebed9f49ba38af4996e4f715"
+        if number == 1
+        else "11526d940f151c4ff6f99a2d444505f742bc55f6"
+    )
+    historical = (
+        {
+            "lab/eos/run.sh": "850b150e8d8b68751a80983bf7aded314c7b12ea0a1ab25f2445fd40f4525efc",
+            "lab/eos/campaign/run.py": "e5cb2136e633785ba4a9533def73784b1ba2e59b3b216cec30e056ed9d82c887",
+        }
+        if number == 1
+        else {}
+    )
+    assert set(meta["runner_sha256"]) == {
+        f"lab/eos/{name}"
+        for name in (
+            "run.sh",
+            "cli_session.py",
+            "campaign/run.py",
+            "campaign/validate_report.py",
+            f"campaign/prefix-limits-v{number}.json",
+        )
+    }
+    for name, value in meta["runner_sha256"].items():
+        assert historical.get(name, digest(BASE / name)) == value
+    assert (
+        datetime.fromisoformat(meta["started_utc"])
+        < datetime.fromisoformat(doc["captured_utc"])
+        <= datetime.fromisoformat(meta["finished_utc"])
+    )
+    assert doc["network_mode"] == "none" and not doc["raw_cli_output_retained"]
+    assert doc["case_set_id"] == f"eos-prefix-limits-v{number}"
+    assert len(validate_report(path)) == len(doc["cases"]) == (12 if number == 1 else 8)
+    normalized = set()
+    failures = {}
+    peers = set()
+    for case in doc["cases"]:
+        name = case["id"]
+        start, bgp, remote, limit, end = [s["command"] for s in case["commands"]]
+        assert (start, bgp, end) == ("configure", "router bgp 64512", "end")
+        peer = remote.split()[1]
+        assert peer not in peers
+        peers.add(peer)
+        assert limit.startswith("neighbor " + peer + " maximum-routes ")
+        native = "\n   ".join((bgp, remote, limit)) + "\n"
+        if case["status"] != "passed":
+            failures[name] = (case["cli_status"], case["status"])
+            assert case["missing"] == ["   " + limit]
+            assert case["readback"] == [bgp, "   " + remote]
+            continue
+        assert case["readback"] == case["expected_readback"]
+        observed = "\n".join(case["readback"]) + "\n"
+        data = parse("eos", observed)
+        assert parse("eos", translate("eos", data)) == data
+        audit = check_device("eos", native, readback=observed)
+        if native != observed:
+            normalized.add(name)
+            assert native.replace(" warning-limit 0", "") == observed
+            assert audit.comparison == "different"
+            assert "eos-bgp-zero-warning-count-readback-review-required" in audit.candidate.issues
+            assert parse("eos", native) != data
+        else:
+            assert audit.comparison == "identical"
+    assert normalized == (
+        set() if number == 1 else {"caps-zero-count-bare", "caps-zero-count-warning-only"}
+    )
+    assert failures == (
+        {
+            "routes-zero-count": ("accepted", "readback_mismatch"),
+            "routes-percentage-zero": ("cli_rejected", "cli_rejected"),
+        }
+        if number == 1
+        else {}
+    )
