@@ -107,3 +107,119 @@ def test_earlier_accepted_commands_without_neighbor_readback_remain_unresolved()
         )
     with pytest.raises(ConfigError):
         project(raw)
+
+
+DEFAULT_SPELLINGS = [
+    "matched",
+    "matched",
+    "matched",
+    "implicit-default",
+    "matched",
+    "implicit-default",
+    "matched",
+    "implicit-default",
+    "matched",
+    "alternate-threshold",
+    "matched",
+    "implicit-default",
+]
+CONTROLS = CAPTURE.with_name("c8000v-limitdefaults")
+
+
+def _scans(index, revision, old_runner=None):
+    first = json.loads((CAPTURE / "trial-1.json").read_text())
+    before = json.loads((CONTROLS / f"trial-{index - 1}.json").read_text())
+    trial = json.loads((CONTROLS / f"trial-{index}.json").read_text())
+    assert first["release"] == trial["release"] == "17.18.5"
+    assert first["image_sha512"] == trial["image_sha512"]
+    assert first["resources"] == trial["resources"]
+    assert (
+        datetime.fromisoformat(before["finished_utc"])
+        < datetime.fromisoformat(trial["started_utc"])
+        < datetime.fromisoformat(trial["finished_utc"])
+    )
+    assert trial["delay_seconds"] == 30 and trial["status"] == "complete"
+    assert trial["runner_revision"] == revision
+    assert trial["candidate"] == "lab/c8000v/bgp-limitdefaults.cfg"
+    assert trial["candidate_lines"] == 12
+    assert len(trial["runner_sha256"]) == 8
+    for name, digest in trial["runner_sha256"].items():
+        if old_runner and name == "lab/c8000v/run-c8000v-tuning.exp":
+            assert old_runner == digest
+        else:
+            assert hashlib.sha256((ROOT_DIR / name).read_bytes()).hexdigest() == digest
+    for field in ["peer_tested", "forwarding_tested", "persistence_tested", "restart_tested"]:
+        assert trial[field] is False
+    buffers = []
+    for phase in ("initial", "readback"):
+        raw = (CONTROLS / f"{phase}-{index}.txt").read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == trial[f"{phase}_sha256"]
+        result = replay.verify(raw, mode="limitdefaults")
+        assert result["commands"] == trial["command_results"] == ["accepted"] * 12
+        assert result["readbacks"] == trial[f"{phase}_results"]
+        buffers.append(raw)
+    return trial, *buffers
+
+
+def _compare_default_form(trial, observed, filename, field_prefix=""):
+    from opennv_rosetta import check_device
+
+    assert (CONTROLS / filename).read_bytes() == observed.encode("ascii")
+    assert (
+        hashlib.sha256(observed.encode()).hexdigest() == trial[field_prefix + "projection_sha256"]
+    )
+    candidate = (ROOT_DIR / trial["candidate"]).read_text()
+    assert candidate.splitlines() == replay.LIMITDEFAULTS_EXPECTED
+    assert trial[field_prefix + "exact_input_match"] is False
+    differences = [
+        i
+        for i, (a, b) in enumerate(
+            zip(candidate.splitlines(), observed.splitlines(), strict=True), 1
+        )
+        if a != b
+    ]
+    assert trial[field_prefix + "different_input_lines"] == differences == [4, 8, 12]
+    assert (
+        check_device("iosxe", candidate, readback=observed).comparison
+        == trial[field_prefix + "comparison"]
+        == "different"
+    )
+    model = parse("iosxe", observed)
+    assert parse("iosxe", translate("iosxe", model)) == model
+    peers = {
+        p["address"]: p["config"]["peer-controls"]
+        for p in model[ROOT]["routing"]["bgp"]["neighbor"]
+    }
+    assert peers["192.0.2.19"] == peers["192.0.2.20"] == {"profile": "iosxe", "maximum-prefix": 180}
+    assert peers["192.0.2.21"] == {"profile": "iosxe", "maximum-prefix": 190, "warning-only": True}
+    assert peers["192.0.2.22"] == {
+        "profile": "iosxe",
+        "maximum-prefix": 200,
+        "threshold-percent": 85,
+        "restart-minutes": 7,
+    }
+    assert peers["192.0.2.23"] == {
+        "profile": "iosxe",
+        "maximum-prefix": 210,
+        "discard-excess": True,
+    }
+
+
+def test_the_first_complete_threshold_scan_survives_an_unframed_second_query():
+    import pytest
+
+    from lab.c8000v.limit_projection import project
+    from opennv_rosetta import ConfigError
+
+    record, early, final = _scans(
+        2,
+        "ee3ab0008f73a9a38de974290387fbe718cde016",
+        "3d645e34c5fd423ad68f39b71a2c42f52279b529b159da42bf19481b30371158",
+    )
+    assert record["initial_results"] == DEFAULT_SPELLINGS
+    assert record["readback_results"] == ["unavailable"] * 12
+    assert not record["readback_verified"]
+    assert "projection_sha256" not in record
+    with pytest.raises(ConfigError):
+        project(final, initial=early)
+    _compare_default_form(record, project(early), "initial-projection-2.cfg", "initial_")

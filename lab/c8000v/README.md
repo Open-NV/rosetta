@@ -560,3 +560,19 @@ The [first run](../../fixtures/captures/iosxe/c8000v-limits/trial-1.json) on 17.
 [Projection code](limit_projection.py) reconstructs only uniquely identified lines in input order from the second probe. It fails on any rejected, unavailable, duplicate or missing observation. The [tests](../../tests/opennv/test_c8000v_limit_projection.py) cover all 16 combinations of the four default-sensitive lines. Neither mode connects a BGP peer, changes a physical interface, saves configuration or verifies effective enforcement.
 
 In the [first five-peer trial](../../fixtures/captures/iosxe/c8000v-limitdefaults/trial-1.json), all commands were accepted, but the first scan confirmed only the process and router ID. This cannot resolve the earlier threshold discrepancy. The revised runner keeps the immediate scan in `c8000v-limitdefaults-initial.txt`. It waits 30 seconds before a second full query in the container. If the first query has invalid framing, the runner stops probing and retains unavailable results. The two files must be reviewed separately. [Emulated console tests](../../tests/opennv/test_c8000v_tuning.py) include late appearance of neighbors and malformed responses.
+
+In [five-peer trial 2](../../fixtures/captures/iosxe/c8000v-limitdefaults/trial-2.json),
+the [immediate scan](../../fixtures/captures/iosxe/c8000v-limitdefaults/initial-2.txt)
+identified all 12 settings. Its [projection](../../fixtures/captures/iosxe/c8000v-limitdefaults/initial-projection-2.cfg)
+preserves the shortened forms. The [delayed scan](../../fixtures/captures/iosxe/c8000v-limitdefaults/readback-2.txt)
+lacked a recognized command echo. All 12 results in that scan are unavailable.
+An unavailable final scan cannot establish that the lines disappeared.
+
+The runner now requests a fresh privileged prompt after the wait. A login,
+unexpected output or an incorrect mode prevents a second query. Replay the
+two sanitized artifacts together with `project(final, initial=immediate)`.
+A missing initial line may become visible. An initially confirmed setting
+must retain its spelling. Duplicate or unavailable results in either scan,
+a changed command outcome or missing final lines prevent paired projection.
+The checker retains the distinction between the two scans even when only
+one can be projected.

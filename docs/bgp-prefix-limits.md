@@ -74,3 +74,30 @@ Use `bash lab/eos/run.sh campaign-prefix-limits` and `bash lab/eos/run.sh campai
 ## VyOS rolling 2026.12.24-0014
 
 The [signed live image](../fixtures/captures/vyos/aflimits/provenance.json) committed the [six candidate statements](../fixtures/captures/vyos/aflimits/candidate.set). The [readback](../fixtures/captures/vyos/aflimits/running-readback.set) omitted quotes around both peer addresses. The typed controls kept a receive limit of 2,500 and a send limit of 400 on the IPv4 neighbor. Only a send limit of 600 appeared for the IPv6 neighbor. [Regression tests](../tests/opennv/test_vyos_aflimits_observations.py) check token and model equality independently. The [runner](../lab/vyos/aflimits/) did not connect to a peer or save to startup configuration.
+
+## Catalyst 8000V 17.18.5 in autonomous mode
+
+The [nine-peer probe](../fixtures/captures/iosxe/c8000v-limits/trial-1.json)
+confirmed 19 of 20 exact lines. The missing line specified `180 75`.
+The next [five-peer trial](../fixtures/captures/iosxe/c8000v-limitdefaults/trial-1.json)
+confirmed only the process and router ID. All commands had been accepted.
+
+The next guest used the same [candidate](../lab/c8000v/bgp-limitdefaults.cfg).
+Its [immediate scan](../fixtures/captures/iosxe/c8000v-limitdefaults/initial-2.txt)
+identified the following [forms](../fixtures/captures/iosxe/c8000v-limitdefaults/initial-projection-2.cfg)
+in global BGP. The table shows arguments following `maximum-prefix`.
+
+| Peer | Sent | Observed |
+|---|---|---|
+| 192.0.2.19 | `180 75` | `180` |
+| 192.0.2.20 | `180` | `180` |
+| 192.0.2.21 | `190 75 warning-only` | `190 warning-only` |
+| 192.0.2.22 | `200 85 restart 7` | `200 85 restart 7` |
+| 192.0.2.23 | `210 75 discard-extra` | `210 discard-extra` |
+
+The [second scan](../fixtures/captures/iosxe/c8000v-limitdefaults/trial-2.json)
+failed the command echo check. The [replay tests](../tests/opennv/test_c8000v_limit_observations.py)
+retain both scans. Rosetta reports the three omitted thresholds as differences.
+An omitted value survives translation without inserting `75`. These running
+configuration observations do not establish effective defaults, warning
+behavior, enforcement, recovery or persistence after a restart.

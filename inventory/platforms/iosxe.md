@@ -179,7 +179,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Session protection | V | [local-readback 867](#source-867) | — | [Vector 5](../../fixtures/typed/iosxe.json#L3141) | TTL security, multihop, password reference, update source and allowed AS |
 | Timers and restart | V | [local-readback 880](#source-880) | [Path](../schema/search.md#match-iosxe-timers-and-restart) | [Vector 10](../../fixtures/typed/iosxe.json#L3115) · [Strict 3](../../fixtures/research/iosxe.json#L2705) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
 | Policy attachment | V | [local-readback 867](#source-867) | — | [Vector 4](../../fixtures/typed/iosxe.json#L3268) · [Strict 1](../../fixtures/research/iosxe.json#L1137) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
-| Prefix limits | V | [local-readback 1005](#source-1005) · [local-mismatch 1006](#source-1006) · [local-mismatch 1026](#source-1026) | [Path](../schema/search.md#match-iosxe-prefix-limits) | [Strict 11](../../fixtures/research/iosxe.json#L1368) · [Inspect 1](../../fixtures/research/iosxe.json#L738) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
+| Prefix limits | V | [local-readback 1005](#source-1005) · [local-mismatch 1006](#source-1006) · [local-mismatch 1026](#source-1026) · [local-readback 1035](#source-1035) · [local-mismatch 1036](#source-1036) · [local-incomplete 1037](#source-1037) | [Path](../schema/search.md#match-iosxe-prefix-limits) | [Strict 11](../../fixtures/research/iosxe.json#L1368) · [Inspect 1](../../fixtures/research/iosxe.json#L738) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | V | [local-readback 867](#source-867) | — | [Vector 6](../../fixtures/typed/iosxe.json#L3222) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | — | [Path](../schema/search.md#match-iosxe-path-selection) | [Strict 5](../../fixtures/research/iosxe.json#L1123) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
 | Route reflection | V | — | [Path](../schema/search.md#match-iosxe-route-reflection) | [Strict 3](../../fixtures/research/iosxe.json#L745) | Client, cluster ID, advertise additional paths, route server and next hop |
@@ -746,3 +746,21 @@ All twelve commands were accepted. The post-check matched only the process and r
 **caveat** · [IOS XE NBAR Protocol Pack 52.0](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_nbar/prot_lib/config_library/pp5200/nbar-prot-pack5200/s.html)
 
 NBAR identifies sFlow traffic on port 6343. Application recognition gives no evidence of an agent that samples local traffic and exports datagrams.
+
+### Source 1035
+
+**local-readback** · [Catalyst 8000V 17.18.5 global default controls trial 2 immediate](../../fixtures/captures/iosxe/c8000v-limitdefaults/trial-2.json)
+
+All twelve commands were accepted. The first scan identified all five peers. Both 180 controls used the short form, 190 retained warning-only, 200 retained 85 restart 7 and 210 retained discard-extra. No peer state was tested.
+
+### Source 1036
+
+**local-mismatch** · [Catalyst 8000V 17.18.5 global default controls trial 2 immediate](../../fixtures/captures/iosxe/c8000v-limitdefaults/initial-projection-2.cfg)
+
+Three explicit 75 values were absent from the immediate global running configuration. The projection differs on input lines 4, 8 and 12. Rosetta keeps absent and explicit thresholds distinct.
+
+### Source 1037
+
+**local-incomplete** · [Catalyst 8000V 17.18.5 global default controls trial 2 delayed](../../fixtures/captures/iosxe/c8000v-limitdefaults/trial-2.json)
+
+The second scan after 30 seconds failed the exact command echo check. Every line in that response is unavailable. The earlier scan is preserved separately.

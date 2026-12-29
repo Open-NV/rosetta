@@ -1,0 +1,39 @@
+Synthetic IOS XE BGP prefix default serialization candidate:
+router bgp 64512
+ bgp router-id 192.0.2.201
+ neighbor 192.0.2.19 remote-as 64513
+ neighbor 192.0.2.19 maximum-prefix 180 75
+ neighbor 192.0.2.20 remote-as 64513
+ neighbor 192.0.2.20 maximum-prefix 180
+ neighbor 192.0.2.21 remote-as 64513
+ neighbor 192.0.2.21 maximum-prefix 190 75 warning-only
+ neighbor 192.0.2.22 remote-as 64513
+ neighbor 192.0.2.22 maximum-prefix 200 85 restart 7
+ neighbor 192.0.2.23 remote-as 64513
+ neighbor 192.0.2.23 maximum-prefix 210 75 discard-extra
+Individual command acceptance results:
+command 1 accepted
+command 2 accepted
+command 3 accepted
+command 4 accepted
+command 5 accepted
+command 6 accepted
+command 7 accepted
+command 8 accepted
+command 9 accepted
+command 10 accepted
+command 11 accepted
+command 12 accepted
+Individual canonical readback results:
+readback 1 matched
+readback 2 matched
+readback 3 matched
+readback 4 implicit-default
+readback 5 matched
+readback 6 implicit-default
+readback 7 matched
+readback 8 implicit-default
+readback 9 matched
+readback 10 alternate-threshold
+readback 11 matched
+readback 12 implicit-default
