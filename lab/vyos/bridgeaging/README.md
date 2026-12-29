@@ -8,7 +8,7 @@ documented 300-second default with no port, and `br52` uses zero with `eth1`. Th
 and documents zero as disabling MAC learning, which means unknown destinations
 are always flooded. The [rolling bridge guide](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html)
 describes the aging timer and 300-second default. The [pinned bridge
-definition](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in#L708-L739)
+definition](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in#L21-L38)
 gives the complete allowed range.
 
 The retained empty candidate does not claim Ethernet membership, forwarding,
@@ -66,8 +66,8 @@ VM it requires `USER_HZ=100`, yielding 1000, 30000, and 0 for the three
 examples. This is a runtime assertion, not an assumption about the kernel tick
 frequency.
 
-Sources: [VyOS rolling bridge documentation](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html),
-[pinned VyOS bridge YANG definition](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in#L708-L739),
+See the [VyOS rolling bridge documentation](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html),
+[pinned VyOS bridge XML definition](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bridge.xml.in#L21-L38),
 [pinned VyOS Linux bridge implementation](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/python/vyos/ifconfig/bridge.py),
 [Linux bridge sysfs implementation](https://github.com/torvalds/linux/blob/master/net/bridge/br_sysfs_br.c),
 and [Linux bridge netlink documentation](https://docs.kernel.org/networking/bridge.html).
@@ -79,3 +79,14 @@ closed `ROSETTA_` marker sequence. Boot failure reasons are `sudo`, `copy`,
 reasons are `preflight`, `isolation`, `configure`, `commit`, `show`,
 `readback`, `topology`, `sysfs`, `peer`, `ping`, `fdb`, `timing`, `cleanup`,
 and `internal`.
+
+## FDB output compatibility
+
+[The first trial](../../../fixtures/captures/vyos/bridgeaging-trial-1/trial.json)
+read back all three timers and reached the ten-second bridge, then stopped
+at the FDB check. The initial reader required a `dev` key and rejected the
+empty state. [iproute2's bridge implementation](https://github.com/iproute2/iproute2/blob/main/bridge/fdb.c)
+uses `ifname` and prints an empty state for reachable dynamic entries.
+The revised reader accepts that representation and still rejects conflicting
+ports, duplicate rows and permanent entries. The first trial provides no
+learning or expiration result.

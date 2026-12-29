@@ -167,10 +167,17 @@ def endpoint(ns, dev, addr, created):
 
 def fdb(bridge, dev, mac):
     rows = json.loads(run(["bridge", "-j", "fdb", "show", "br", bridge], "fdb"))
+    if not isinstance(rows, list) or not all(
+        isinstance(row, dict) and "mac" in row for row in rows
+    ):
+        raise Failed("fdb")
     hits = []
     for row in rows:
         if str(row.get("mac", "")).lower() == mac:
-            if row.get("dev") != dev:
+            # iproute2's bridge/fdb.c emits ifname in JSON. Never guess
+            # which port owns a matching MAC if the keys disagree.
+            ports = {row[key] for key in ("ifname", "dev") if key in row}
+            if ports != {dev} or row.get("master", bridge) != bridge:
                 raise Failed("fdb")
             flags = row.get("flags", [])
             state = row.get("state")
@@ -180,8 +187,8 @@ def fdb(bridge, dev, mac):
                 x in flags for x in ("static", "permanent", "extern_learn", "sticky", "locked")
             ):
                 raise Failed("fdb")
-            # iproute2 can omit the state of a dynamic entry.
-            if state not in (None, "reachable", "stale"):
+            # NUD_REACHABLE is the empty string in bridge JSON.
+            if state not in ("", "reachable", "stale"):
                 raise Failed("fdb")
             hits.append(row)
     if len(hits) > 1:

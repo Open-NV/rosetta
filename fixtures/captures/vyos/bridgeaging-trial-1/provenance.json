@@ -1,0 +1,24 @@
+{
+  "started_utc": "2026-12-29T17:34:28Z",
+  "finished_utc": "2026-12-29T17:39:13Z",
+  "runner_revision": "db68ba2d5222a20e4c4eaf465ef099dea5c5a9c1",
+  "runner_sha256": {
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/vyos/run.sh": "a7a8c407119e1b6fb49e34d0d842416bbbbfdb0d31aa19992d4cec24d099a4de",
+    "lab/vyos/run-container.sh": "132d2fb9571c5a809e31f0d5e3aa84b5d5f696515f03e499413b72d79be9d361",
+    "lab/vyos/run-container.py": "d84a69b9d43102860e2a43c70ab2c849a9fb88715ab548c78c99f1e501f50023",
+    "lab/vyos/macsec/run.exp": "833fe5b34979645705068b0af877da8252a2f0eceda042c58c50a545f18665f0",
+    "lab/vyos/validate-extra.py": "f0f3934714789756881e0792928563a9d733f22ebcce235ddda118211836ae48",
+    "lab/vyos/forwarding/probe.py": "cd2e537abe58ef8adad406b5abdab78edf601f7f67a9cef4a80764e4f5df380a",
+    "lab/vyos/bridgeaging/bundle.py": "3f1c6614249b529ffb379cd08dbee3fc49f6b25b50392c9466580c89dd9e0820",
+    "lab/vyos/bridgeaging/probe.py": "39f86fe24800e08a78202c0f702ba176c237eb60868058d93667f7e6018d51c4",
+    "lab/vyos/bridgeaging/report.py": "43fc0559cf0b9236acc31d989af53d1c5ab9ef84ec3dcfdb05ec22be2fcbe11d",
+    "lab/vyos/bridgeaging/candidate.set": "14f20e54517891c67790d6332ec51b52c328d8c7e81cd7fb9d10c60bac4fdb80"
+  },
+  "artifact_sha256": {
+    "running-readback.set": "405ed530ca60633be84b58840fc3bf4ed1886bfda9e29bb8da2e32ae53faa23e",
+    "trial.json": "b9086f12d4385490d60bb760aee3e005643bd123d2938f3d42bcc95247c2e324",
+    "candidate.set": "14f20e54517891c67790d6332ec51b52c328d8c7e81cd7fb9d10c60bac4fdb80"
+  },
+  "scope": "The positive ping to the ten-second bridge passed, then the FDB check failed. The reader expected dev and omitted the empty state of reachable rows. No attribution of learning, expiry or zero behavior."
+}

@@ -120,3 +120,31 @@ def test_fixed_guest_failure_and_boot_failures_are_closed():
     assert report.decode(boot_failed, 1)[0]["reason"] == "digest"
     with pytest.raises(ValueError):
         report.decode(boot(["ROSETTA_FAIL shell"]), 1)
+
+
+@pytest.mark.parametrize("key,state", [("ifname", ""), ("dev", "reachable"), ("ifname", "stale")])
+def test_dynamic_fdb_rows(monkeypatch, key, state):
+    import json
+
+    peer = "02:00:00:00:50:02"
+    entry = {"mac": peer, key: "eth0", "master": "br50", "flags": ["master"], "state": state}
+
+    def lookup(rows):
+        monkeypatch.setattr(probe, "run", lambda *args: json.dumps(rows))
+        return probe.fdb("br50", "eth0", peer)
+
+    assert lookup([entry])
+    assert not lookup([{**entry, "mac": "02:00:00:00:50:03"}])
+    for malformed in (
+        [entry, entry],
+        [{**entry, "state": "permanent"}],
+        [{**entry, "flags": ["static"]}],
+        [{**entry, "master": "br52"}],
+        [{**entry, "dev": "eth1"}],
+        [{**entry, "ifname": "eth1"}],
+        [{"mac": peer}],
+        [{}],
+        {},
+    ):
+        with pytest.raises(probe.Failed):
+            lookup(malformed)

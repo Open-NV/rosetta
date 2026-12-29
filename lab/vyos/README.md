@@ -220,3 +220,18 @@ after commit. The [trial hashes](../../fixtures/captures/vyos/conntrack/trial-1.
 include the candidate and both sanitized outputs. No traffic was sent.
 The readback does not show actual kernel allocation, sustained connections,
 memory pressure or persistence. See [resource controls](../../docs/resource-controls.md).
+
+## Source validation on two isolated links
+
+Run `bash lab/vyos/run.sh urpf` from the repository root with the signed
+rolling image and the local virtual environment prepared. The launcher
+checks all three fixed [inputs](urpf/) before boot and prompts locally.
+There is no host uplink. A single guest applies strict, loose, disable
+and strict again on eth0, retaining eth1 as the receiver-facing port.
+The [measurement description](../../docs/urpf.md#dual-stack-transit-trial)
+includes the routing controls. Only reviewed set lines reconstructed
+from exact token and quote checks and the bounded counts leave the
+guest. A trial can match only after the final controls, cleanup and a
+successful guest exit. The sanitized files land in
+`.lab-cache/vyos-urpf/`. Review their run and artifact hashes before
+adding them to source control.

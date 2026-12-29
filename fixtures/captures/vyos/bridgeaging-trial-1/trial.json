@@ -1,0 +1,32 @@
+{
+  "iso": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "minisign_verified": true,
+  "probe_sha256": "c52d7bc1e2d69a53015a9e7bbe733d4a10d74e154ee96b3032bc62566eb235ff",
+  "last_step": "ping",
+  "exit_code": 1,
+  "topology": "Two isolated Ethernet bridge ports with namespace peers",
+  "evidence": {
+    "br50": {
+      "aging_seconds": 10,
+      "sysfs_clock_t": 1000,
+      "user_hz": 100
+    },
+    "br51": {
+      "aging_seconds": 300,
+      "sysfs_clock_t": 30000,
+      "user_hz": 100
+    },
+    "br52": {
+      "aging_seconds": 0,
+      "sysfs_clock_t": 0,
+      "user_hz": 100
+    }
+  },
+  "readback": "running-readback.set",
+  "readback_sha256": "405ed530ca60633be84b58840fc3bf4ed1886bfda9e29bb8da2e32ae53faa23e",
+  "user_hz": 100,
+  "status": "incomplete",
+  "reason": "fdb",
+  "capture_time_utc": "2026-12-29T17:39:13.689621+00:00"
+}
