@@ -78,6 +78,18 @@ assert prompt("ROSETTA-C8000V#") == "terminal width 512"
 print(state, end="", flush=True)
 
 assert prompt("ROSETTA-C8000V#") == "show running-config"
+if case == "repaint":
+    print("console ready")
+    print("\x1b[2Kshow running-config")
+if case == "before-parent":
+    print("ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS")
+if case == "before-entry":
+    print(" sequence 10 permit ipv6 2001:DB8:2::/64 any")
+if case == "before-error":
+    print("% Invalid input detected")
+if case == "preamble-limit":
+    for i in range(40):
+        print("console ready")
 if case == "config-notice":
     print("*Dec 29 11:00:00.800: %SYS-5-CONFIG_I: Configured from console by console")
 print("Building configuration...")
@@ -185,7 +197,15 @@ def run_console(tmp_path: Path, case: str):
 
 @pytest.mark.parametrize(
     "case",
-    ["sequence", "config-notice", "plain-ace", "ansi-whitespace", "banner-echo", "v6-acl-defined"],
+    [
+        "sequence",
+        "config-notice",
+        "repaint",
+        "plain-ace",
+        "ansi-whitespace",
+        "banner-echo",
+        "v6-acl-defined",
+    ],
 )
 def test_acl_reader_accepts_only_one_ace_in_the_exact_framed_parent(tmp_path, case):
     result, capture = run_console(tmp_path, case)
@@ -212,6 +232,10 @@ def test_acl_reader_accepts_only_one_ace_in_the_exact_framed_parent(tmp_path, ca
         "missing-end",
         "duplicate-frame",
         "premature-end",
+        "before-parent",
+        "before-entry",
+        "before-error",
+        "preamble-limit",
     ],
 )
 def test_acl_reader_rejects_wrong_or_ambiguous_framed_readback(tmp_path, case):

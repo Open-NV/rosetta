@@ -54,6 +54,7 @@ proc urpf_capture_acl {prompt expected accepted} {
     # Keep full serial output private. Only the fixed parent and child
     # below may enter urpf_selected.
     set frame 0
+    set preamble_lines 0
     set ends 0
     set hosts 0
     set headers 0
@@ -67,19 +68,20 @@ proc urpf_capture_acl {prompt expected accepted} {
             set raw $expect_out(1,string)
             regsub -all {\x1b\[[0-9;]*m} $raw "" raw
             if {!$frame} {
+                # Terminal repaint and asynchronous notices may precede the
+                # frame. Never interpret, echo or persist them. Reject data
+                # that could belong to the target or another config frame.
                 set preamble [string trim $raw]
-                if {[regexp {^(\*?[A-Za-z]{3} +[0-9]+ [0-9:.]+( [A-Za-z]+)?: )?%SYS-5-CONFIG_I: } $preamble]} {
-                    exp_continue
-                }
-                if {$preamble eq "" || $preamble eq "show running-config" || $preamble eq "Building configuration..."} {
-                    exp_continue
-                }
+                incr preamble_lines
                 if {[regexp {^Current configuration[ \t]*:[ \t]+[0-9]+ bytes[ \t]*$} $preamble]} {
                     set frame 1
-                    exp_continue
+                    puts stderr "C8000V stage: framed running configuration opened"
+                } elseif {$preamble_lines > 32 ||
+                          [regexp -nocase {ROSETTA-URPF|Current configuration|^(banner|hostname|interface|end|ipv6[ \t]+access-list|sequence|permit|deny)([ \t]|$)|% *(invalid input|incomplete command|ambiguous command|error)|--more--|press any key} $preamble]} {
+                    puts stderr "C8000V uRPF rejected data before the running-config frame"
+                    exit 1
                 }
-                puts stderr "C8000V uRPF rejected an unframed IPv6 ACL readback line"
-                exit 1
+                exp_continue -continue_timer
             }
             if {[regexp {[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]} $raw]} {
                 puts stderr "C8000V uRPF rejected control data in running-config frame"
@@ -144,6 +146,7 @@ proc urpf_capture_acl {prompt expected accepted} {
         }
         lappend urpf_selected "ipv6 access-list ROSETTA-URPF-V6-EXCEPTIONS"
         lappend urpf_selected " [lindex $acl_body 0]"
+        puts stderr "C8000V stage: confirmed scoped IPv6 ACL and permit entry"
     } elseif {$headers != 0 || [llength $acl_body] != 0} {
         puts stderr "C8000V uRPF found the rejected IPv6 ACL in running-config"
         exit 1
