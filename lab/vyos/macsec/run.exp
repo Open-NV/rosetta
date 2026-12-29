@@ -3,7 +3,7 @@
 log_user 0
 set timeout 720
 lassign $argv iso work disk size sha phase
-if {$phase ni {{} ethernet-tunnels vrrp macsec macsec-recovery qos qinq forwarding nat44 gre failover vxlan dhcp-lease dns-probe rip rip-guard relayprobe}} { exit 2 }
+if {$phase ni {{} ethernet-tunnels vrrp macsec macsec-recovery qos qinq forwarding nat44 gre failover vxlan dhcp-lease dns-probe rip rip-guard relayprobe relayguard}} { exit 2 }
 if {![regexp {^[1-9][0-9]{1,5}$} $size] || ![regexp {^[a-f0-9]{64}$} $sha]} {
     exit 2
 }
@@ -18,12 +18,12 @@ set qemu [list qemu-system-x86_64 -machine pc,accel=tcg -cpu qemu64 -smp 1 -m 20
 # MACsec, GRE and VXLAN endpoints use one isolated link. Forwarding, NAT and bond probes
 # pair 0 with 2 and 1 with 3 on separate guest-only hubs. No user networking, bridge, tap or host uplink.
 set count [expr {$phase in {vrrp qos qinq forwarding nat44 failover rip} ? 4 : ($phase in {dhcp-lease dns-probe} ? 1 : 2)}]
-if {$phase eq "relayprobe"} { set count 4 }
+if {$phase in {relayprobe relayguard}} { set count 4 }
 if {$phase eq "rip-guard"} { set count 6 }
 for {set index 0} {$index < $count} {incr index} {
     set hub [expr {$phase in {vrrp qos qinq forwarding nat44 failover} ? $index % 2 : 0}]
     # Relay server on eth2 connects to eth0. The client on eth3 connects only to eth1.
-    if {$phase eq "relayprobe"} { set hub [expr {$index % 2}] }
+    if {$phase in {relayprobe relayguard}} { set hub [expr {$index % 2}] }
     # RIP pairs eth0 with the peer eth1. The two exported networks have private hubs.
     if {$phase eq "rip" && $index > 1} { set hub $index }
     # The guard trial pairs 0/1, 2/4 and 3/5 on three separate private hubs.
@@ -87,7 +87,7 @@ issue "echo \"$sha  /run/rosetta.py\" | sha256sum -c - >/dev/null && printf '\\n
 puts $out "verified"
 # Keep the root shell alive through the startup handshake. No output except
 # fixed markers is exported, including on script or interpreter failure.
-if {$phase eq "relayprobe"} {
+if {$phase in {relayprobe relayguard}} {
     send -s -- {timeout 320 python3 -I /run/rosetta.py 2>/dev/null; printf '\nROSETTA_EXIT %s\n' "$?"}
 } else {
     send -s -- {timeout 320 python3 -I /run/rosetta.py 2>/dev/null; printf '\nROSETTA_EXIT\n'}
@@ -96,7 +96,7 @@ send -- "\r"
 expect {
     -re {(^|\n)ROSETTA_STARTED\r*\n} { puts $out "started" }
     -re {(^|\n)ROSETTA_EXIT [0-9]{1,3}\r*\n} {
-        if {$phase eq "relayprobe"} { puts $out "fail internal" }
+        if {$phase in {relayprobe relayguard}} { puts $out "fail internal" }
         exit 1
     }
     -re {(^|\n)ROSETTA_EXIT\r*\n} { exit 1 }
@@ -104,6 +104,31 @@ expect {
     eof { exit 1 }
 }
 set timeout 360
+if {$phase eq "relayguard"} {
+    # Preserve only recognized fields. The host also checks exact stage order,
+    # masks, counters and the final process status before granting credit.
+    expect {
+        -re {(^|\n)ROSETTA_GUARD ([^\r\n]{1,95})\r*\n} {
+            set marker $expect_out(2,string)
+            if {[regexp {^readback (forward|discard|restore) [0-9,]{1,35}$} $marker] ||
+                [regexp {^observed (forward|discard|restore) [0-2] [0-3]$} $marker] ||
+                $marker eq "cleanup"} {
+                puts $out $marker
+            } elseif {[regexp {^fail (preflight|configure|commit|readback|topology|server|client|observation|cleanup|internal)$} $marker]} {
+                puts $out $marker
+                exit 1
+            } else {
+                puts $out "fail internal"
+                exit 1
+            }
+            exp_continue -continue_timer
+        }
+        -re {(^|\n)ROSETTA_EXIT 0\r*\n} { puts $out "exit 0"; exit 0 }
+        -re {(^|\n)ROSETTA_EXIT [0-9]{1,3}\r*\n} { puts $out "fail internal"; exit 1 }
+        timeout { puts $out "fail internal"; exit 124 }
+        eof { puts $out "fail internal"; exit 1 }
+    }
+}
 if {$phase eq "relayprobe"} {
     # Never record arbitrary terminal lines. Require both the probe's marker
     # sequence and a clean process exit before exporting a success marker.

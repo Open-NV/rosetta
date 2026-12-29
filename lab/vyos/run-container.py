@@ -77,6 +77,7 @@ def main() -> int:
         "monitoring",
         "conntrack",
         "dhcp-rpki",
+        "relayguard",
         "relayprobe",
         "dhcp-lease",
         "dns-probe",
@@ -100,6 +101,7 @@ def main() -> int:
             "gre",
             "vxlan",
             "failover",
+            "relayguard",
             "relayprobe",
             "dhcp-lease",
             "rip",
@@ -215,6 +217,7 @@ def main() -> int:
             "qinq",
             "rip",
             "rip_tagged",
+            "relayguard",
             "rip_guard",
             "macsec_recovery",
         }:

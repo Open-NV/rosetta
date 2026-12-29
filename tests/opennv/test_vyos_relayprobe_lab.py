@@ -82,6 +82,14 @@ def test_closed_config_readback_and_worker_results_are_both_required(tmp_path):
     ],
 )
 def test_relay_two_hub_serial_contract(tmp_path, output, code, reason):
+    text = serial_run(tmp_path, "relayprobe", output, code)
+    decoded = report.decode_progress(text, SHA, code)
+    assert decoded["reason"] == reason
+    assert (decoded["status"] == "pass") == (code == 0)
+    assert bool(decoded["readback"]) == output.startswith(READBACK)
+
+
+def serial_run(tmp_path, phase, output, code):
     fake = tmp_path / "qemu-system-x86_64"
     fake.write_text(f"#!{sys.executable}\n" + FAKE)
     fake.chmod(0o700)
@@ -96,7 +104,7 @@ def test_relay_two_hub_serial_contract(tmp_path, output, code, reason):
             "disk",
             "500",
             SHA,
-            "relayprobe",
+            phase,
         ],
         env=dict(
             os.environ, PATH=str(tmp_path) + os.pathsep + os.environ["PATH"], FAKE_RESPONSE=output
@@ -110,10 +118,34 @@ def test_relay_two_hub_serial_contract(tmp_path, output, code, reason):
     text = (tmp_path / "progress").read_text()
     assert "DO_NOT_EXPORT" not in text
     assert text.startswith(PREAMBLE)
-    decoded = report.decode_progress(text, SHA, code)
-    assert decoded["reason"] == reason
-    assert (decoded["status"] == "pass") == (code == 0)
-    assert bool(decoded["readback"]) == output.startswith(READBACK)
+    return text
+
+
+@pytest.mark.skipif(not shutil.which("expect"), reason="requires Tcl Expect")
+@pytest.mark.parametrize("outcome", ["complete", "incorrect", "foreign"])
+def test_guard_serial_transcript_and_export(tmp_path, outcome):
+    from lab.vyos.relayguard import report as guard
+
+    packets = []
+    for phase, count in [("forward", 3), ("discard", 0), ("restore", 3)]:
+        packets.append(f"ROSETTA_GUARD readback {phase} {MASK}")
+        if outcome == "foreign" and phase == "discard":
+            packets.append("ROSETTA_GUARD fail DO_NOT_EXPORT")
+            break
+        if outcome == "incorrect" and phase == "discard":
+            packets.extend(["ROSETTA_GUARD observed discard 2 1", "ROSETTA_GUARD fail observation"])
+            break
+        packets.append(f"ROSETTA_GUARD observed {phase} 2 {count}")
+    else:
+        packets.extend(["ROSETTA_GUARD cleanup", "ROSETTA_EXIT 0"])
+    code = int(outcome != "complete")
+    text = serial_run(tmp_path, "relayguard", "\n".join(packets), code)
+    decoded = guard.decode_progress(text, SHA, code)
+    assert (decoded["status"] == "pass") == (outcome == "complete")
+    assert (
+        decoded["reason"]
+        == {"complete": None, "incorrect": "observation", "foreign": "internal"}[outcome]
+    )
 
 
 FAKE = r"""import os, sys

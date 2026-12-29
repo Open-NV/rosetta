@@ -99,7 +99,15 @@ def _set_lines(text):
 
 
 def verify_preflight():
-    if os.geteuid() != 0 or Path(__file__).resolve() != Path("/run/rosetta.py"):
+    if (
+        os.geteuid() != 0
+        or str(Path(__file__))
+        not in {
+            "/run/rosetta.py",
+            "/run/rosetta.py/base_probe.py",
+        }
+        or Path(sys.argv[0]).resolve() != Path("/run/rosetta.py")
+    ):
         raise Failed("preflight")
     if not Path("/opt/vyatta/etc/functions/script-template").is_file():
         raise Failed("preflight")
@@ -130,7 +138,11 @@ def verify_preflight():
     )
 
 
-def configure(initial):
+def configure(initial, policy="discard", *, change_only=False):
+    if policy not in ("discard", "forward"):
+        raise Failed("configure")
+    candidate = CANDIDATE.replace("packets discard", "packets " + policy)
+    expected = tuple(tuple(shlex.split(line)) for line in candidate.splitlines())
     baseline = _set_lines(initial)
     if not baseline or len(set(baseline)) != len(baseline):
         raise Failed("preflight")
@@ -147,7 +159,8 @@ def configure(initial):
         "source /opt/vyatta/etc/functions/script-template",
         "configure || exit 1",
     ]
-    shell += [line + " || exit 2" for line in CANDIDATE.splitlines()]
+    commands = candidate.splitlines()
+    shell += [line + " || exit 2" for line in (commands[-1:] if change_only else commands)]
     shell += [
         "printf '\\nROSETTA_CONFIGURED\\n'",
         "commit || exit 3",
@@ -178,7 +191,7 @@ def configure(initial):
         if words in remaining:
             remaining.remove(words)
             continue
-        if words not in EXPECTED or words in masks or len(line.split()) != len(words):
+        if words not in expected or words in masks or len(line.split()) != len(words):
             raise Failed("readback")
         mask = 0
         for i, (raw, word) in enumerate(zip(line.split(), words, strict=True)):
@@ -197,9 +210,9 @@ def configure(initial):
             ("set", "interfaces", "ethernet", "eth1"),
         )
     ]
-    if remaining or set(masks) != set(EXPECTED):
+    if remaining or set(masks) != set(expected):
         raise Failed("readback")
-    return ",".join(str(masks[row]) for row in EXPECTED)
+    return ",".join(str(masks[row]) for row in expected)
 
 
 def parse_options(packet):
