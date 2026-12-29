@@ -221,7 +221,9 @@ ETHERNET = json.loads((ROOT / "lab/sonic/campaign-ethernet-22.json").read_text()
 FABRIC_VARIANTS = json.loads((ROOT / "lab/sonic/campaign-fabric-30.json").read_text())
 LINKED = json.loads((ROOT / "lab/sonic/campaign-linked-24.json").read_text())
 LACP = json.loads((ROOT / "lab/sonic/campaign-lacp-4.json").read_text())
+ROUTE_MAP_ACTIONS = json.loads((ROOT / "lab/sonic/campaign-route-map-actions-6.json").read_text())
 CAMPAIGNS = [
+    (ROUTE_MAP_ACTIONS, 6, 0),
     (LACP, 4, 0),
     (LINKED, 24, 0),
     (FABRIC_VARIANTS, 30, 0),
@@ -351,6 +353,7 @@ def test_sonic_campaign_pins_exact_observed_values(plan, key):
             FABRIC_VARIANTS,
             LINKED,
             LACP,
+            ROUTE_MAP_ACTIONS,
         )
         for key in plan["source_fixture_ids"]
     ],
@@ -404,8 +407,8 @@ def test_all_database_campaigns_are_accounted_for_without_double_counting():
         for manifest in CAPTURES.rglob("manifest.json")
         for case in json.loads(manifest.read_text())["cases"]
     ]
-    assert len(results) == len({row["case_id"] for row in results}) == 446
-    assert sum(row["status"] == "passed" for row in results) == 442
+    assert len(results) == len({row["case_id"] for row in results}) == 452
+    assert sum(row["status"] == "passed" for row in results) == 448
     assert {row["case_id"] for row in results if row["status"] == "failed"} == set(OBSERVED_TYPES)
 
 

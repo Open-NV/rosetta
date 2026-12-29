@@ -118,9 +118,11 @@ def test_runner_uses_two_separate_private_guest_hubs_and_no_confirm_command():
     assert '"--cpus",' in container and '"1",' in container
     assert '"--memory",' in container and '"3g",' in container
     assert "bond|failover)" in SHELL_RUNNER.read_text(encoding="utf-8")
-    assert (
-        "|bond|access|pbr|fabric|edge-services|mgmt|nat64|cgnat|filter|ipsec|bgppolicy|monitoring|conntrack)"
-        in CONTAINER_SHELL.read_text(encoding="utf-8")
+    lines = CONTAINER_SHELL.read_text(encoding="utf-8").splitlines()
+    assert any(
+        "bond" in label.strip().removesuffix(")").split("|")
+        and 'run-vyos-config.exp "$iso" /scratch "$1"' in command
+        for label, command in zip(lines, lines[1:])
     )
 
 

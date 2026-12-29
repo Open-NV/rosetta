@@ -249,3 +249,80 @@ def test_sonic_vxlan_references_and_explicit_mapping_are_both_required(case_id):
     (link,) = vxlan["vlan-vni"]
     assert (link["tunnel"], link["vlan"], link["vni"]) == ("vtep1", 120, 10120)
     assert ("nvo" in vxlan) == (case_id == "sonic-vxlan-evpn-vlan")
+
+
+def test_ios_inbound_map_with_neighbor_and_named_policy():
+    raw = fragment("ios", "ios-bgp-route-map-in")
+    native = "route-map LAB-IN deny 10\n" + insert_after(
+        raw, "router bgp 64512", " neighbor 192.0.2.2 remote-as 64513\n"
+    )
+    (peer,) = complete("ios", native)["routing"]["bgp"]["neighbor"]
+    assert peer["address"] == "192.0.2.2"
+    assert peer["config"] == {
+        "remote-as": 64513,
+        "peer-controls": {"profile": "ios", "route-map-in": "LAB-IN"},
+    }
+
+
+NEXUS_ISIS = (
+    "feature isis\nrouter isis LAB\n net 49.0001.0000.0000.0101.00\n"
+    " is-type level-2\n address-family ipv4 unicast\n"
+)
+
+
+@pytest.mark.parametrize("attached", [True, False])
+def test_nexus_isis_level_and_interface_with_context(attached):
+    if attached:
+        native = NEXUS_ISIS + fragment("nxos", "nxos-isis-interface-attach")
+    else:
+        native = fragment("nxos", "nxos-isis-level-instance") + "\n address-family ipv4 unicast\n"
+    (proc,) = complete("nxos", native)["routing"]["isis-process"]
+    assert (proc["id"], proc["level"], proc["address-family"]) == (
+        "LAB",
+        "level-2-only",
+        ["ipv4-unicast"],
+    )
+    assert proc.get("interface", []) == (
+        [{"name": "Ethernet1/24", "enabled": True, "activation-family": ["ipv4"]}]
+        if attached
+        else []
+    )
+
+
+def test_nexus_bare_overload_stays_rejected_after_adding_family():
+    raw = fragment("nxos", "nxos-isis-overload-bit")
+    before, after = NEXUS_ISIS.split("router isis LAB\n")
+    native = before + insert_after(raw, "router isis LAB", after)
+    with pytest.raises(ConfigError, match="outside the typed profile"):
+        parse("nxos", native)
+    complete("nxos", native.replace("set-overload-bit", "set-overload-bit always"))
+
+
+@pytest.mark.parametrize("repair", [True, False])
+def test_eos_sr_and_repair_require_explicit_isis_context(repair):
+    key = "eos-isis-ti-lfa-link-protection" if repair else "eos-isis-sr-mpls"
+    raw = fragment("eos", key)
+    context = "   net 49.0001.0000.0000.0001.00\n"
+    if not repair:
+        context += "   address-family ipv4 unicast\n"
+    native = "ip routing\nmpls ip\n" + insert_after(raw, "router isis LAB", context)
+    if repair:
+        native += "   segment-routing mpls\n"
+    native += "      no shutdown\n"
+    (proc,) = complete("eos", native)["routing"]["isis-process"]
+    assert proc["eos-segment-routing"] == {"enabled": True}
+    assert proc.get("eos-af-repair", []) == (
+        [{"family": "ipv4-unicast", "scope": "both", "protection": "link-protection"}]
+        if repair
+        else []
+    )
+
+
+def test_managed_tunnel_source_interface_is_not_an_explicit_address():
+    raw = fragment("iosxe_sdwan", "iosxe-sdwan-interface-tunnel-cli")
+    native = (
+        "vrf definition 10\n rd 64512:10\n address-family ipv4\n exit-address-family\n"
+        "interface GigabitEthernet3\n vrf forwarding 10\n ip address 192.0.2.1 255.255.255.0\n"
+    ) + insert_after(raw, "interface Tunnel100", " vrf forwarding 10\n")
+    with pytest.raises(ConfigError, match="requires an explicit source address"):
+        parse("iosxe_sdwan", native)

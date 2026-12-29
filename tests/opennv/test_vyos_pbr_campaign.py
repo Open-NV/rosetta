@@ -227,14 +227,15 @@ def test_runner_mode_is_literal_and_uses_one_isolated_port():
     shell = (LAB / "run-container.sh").read_text(encoding="utf-8")
     expect = RUNNER.read_text(encoding="utf-8")
     assert '"pbr"' in container
-    assert (
-        "|access|pbr|fabric|edge-services|mgmt|nat64|cgnat|filter|ipsec|bgppolicy|monitoring|conntrack)"
-        in shell
+    lines = shell.splitlines()
+    assert any(
+        "pbr" in label.strip().removesuffix(")").split("|")
+        and 'run-vyos-config.exp "$iso" /scratch "$1"' in command
+        for label, command in zip(lines, lines[1:])
     )
     assert "    pbr)" in run and "lab/vyos/pbr/validate.py" in run
-    assert (
-        "igp multicast discovery wan links bridgevlans relayedge relaydual bgpedge access pbr fabric"
-        in expect
+    assert any(
+        line.startswith("if {$phase in {") and " pbr " in line for line in expect.splitlines()
     )
     assert 'set readback_start "ROSETTA_[string toupper $phase]_READBACK_START"' in expect
 

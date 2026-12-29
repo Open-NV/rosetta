@@ -63,3 +63,9 @@ A [separate trial](../fixtures/captures/eos/policy-med/trial-1.json) verified th
 The [signed rolling image trial](../fixtures/captures/vyos/metric/trial-1.json) used release `2026.12.24-0014`. All eight route maps committed together. The [candidate](../lab/vyos/metric/candidate.set) and the [device output](../fixtures/captures/vyos/metric/running-readback.set) have the same 16 statements after normalizing quotes and whitespace. The device changed their order. Rosetta reports `equivalent-model`.
 
 The test covers absolute 0, 75 and 4294967295, signed +10 and -10, and the three forms `rtt`, `+rtt` and `-rtt`. No map was attached to a peer. The experiment leaves route selection, arithmetic, advertisement and restart persistence open.
+
+## Checking a changed attachment across many peers
+
+Run `python3 -m tools.metric_neighbors` from the source root to expand [each example](../fixtures/devices/route-metrics/README.md) to 128 synthetic peers. Each peer receives its own policy name and MED. The [offline check](../tools/metric_neighbors.py) verifies every peer-to-policy and policy-to-value mapping. It then swaps two existing targets, points the last peer to an undeclared policy and changes a single metric in three separate runs. Only the undeclared policy should produce an unresolved reference. All three changes should be visible in the comparison.
+
+The output includes the digest of each generated configuration. The test suite runs a smaller version on every profile. No sessions are opened and no routes are sent.

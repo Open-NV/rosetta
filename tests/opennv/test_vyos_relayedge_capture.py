@@ -103,6 +103,8 @@ def test_relaydual_commit_and_reordered_device_output():
     assert len(report["runner_sha256"]) == 11
     # Verify immutable launcher digests from ebd27a9, before relay packet trials.
     historical = {
+        # The later metric phase also changed the shared Expect runner.
+        "lab/vyos/run-vyos-config.exp": "c89c6b8d57fa123c7256902e7d44dec51a63c2609274f821f31271989bb0b51e",
         "lab/vyos/run.sh": "f949d4020948417881184a4fefa065e0b1174026d705e56ad00f86cec1292d00",
         "lab/vyos/run-container.py": "f5d502dacf9d02a4034b4f97029648f8892e3edb89e2b3eb69c15b610337f906",
         "lab/vyos/run-container.sh": "62e421d9af9dd65b3375a5a61ffd434a37fc8d386e3da5b182a42b97a29f058f",

@@ -60,7 +60,8 @@ passed.
 | [Fabric variants](../fixtures/captures/sonic/campaigns/sonic-fabric-30/manifest.json) | 30 of 30 | [Priority maps, scheduling and VXLAN](sonic-fabric-variants.md) |
 | [Linked configurations](../fixtures/captures/sonic/campaigns/sonic-linked-24/manifest.json) | 24 of 24 | [Route dependencies, empty ECMP positions, relay and port QoS](sonic-routes.md) |
 | [PortChannel minimums](../fixtures/captures/sonic/campaigns/sonic-lacp-4/manifest.json) | 4 of 4 | [Member rows and a tagged route](sonic-routes.md#portchannel-member-readbacks) |
-| Total | 442 of 446 | Four distinct input cases with type changes |
+| [Declared route maps](../fixtures/captures/sonic/campaigns/sonic-route-map-actions-6/manifest.json) | 6 of 6 | [MED, local preference, inline communities and neighbor attachment](route-metrics.md#sonic-declared-policy-sets) |
+| Total | 448 of 452 | Four distinct input cases with type changes |
 
 All manifests record the same SONiC VS build, `master.1318746-cbd805516`, and the same local image digest. The totals count each case ID once. A retry with different input types has its own ID. The suite compares each supplied row against an isolated CONFIG_DB write and read. It checks the serialized input digest, each observed field and its JSON type. The public projection omits unrelated rows. A matching port-channel reference, for instance, does not prove the port exists or that the switch can apply that queue map. This test covers database representation only. No MACsec profile, production configuration or key material was used.
 

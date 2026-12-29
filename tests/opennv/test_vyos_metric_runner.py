@@ -310,3 +310,26 @@ def test_live_runner_commit_failure_is_not_a_successful_campaign(tmp_path):
     )
     assert sanitize.returncode != 0
     assert not (tmp_path / "capture" / "running-readback.set").exists()
+
+
+def test_config_phases_reach_the_fixed_expect_runner():
+    """Phase membership matters independently of the order of shell alternatives."""
+    required = set(
+        "policy ospfv3 bgpcontrols segment igp multicast discovery wan links bond access "
+        "pbr metric fabric edge-services mgmt nat64 cgnat filter ipsec bgppolicy monitoring conntrack".split()
+    )
+    shell = (LAB.parent / "run-container.sh").read_text().splitlines()
+    phases = [
+        phase
+        for label, cmd in zip(shell, shell[1:])
+        if 'run-vyos-config.exp "$iso" /scratch "$1"' in cmd
+        for phase in label.strip().removesuffix(")").split("|")
+    ]
+    assert len(phases) == len(set(phases))
+    assert required.issubset(phases)
+    expect = (LAB.parent / "run-vyos-config.exp").read_text()
+    group = "igp multicast discovery wan links bridgevlans relayedge relaydual bgpedge access pbr metric fabric".split()
+    assert any(
+        line.startswith("if {$phase in {") and all(f" {phase} " in line for phase in group)
+        for line in expect.splitlines()
+    )

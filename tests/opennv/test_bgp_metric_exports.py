@@ -151,3 +151,21 @@ def test_sonic_declaration_statement_and_protocol_match_remain_distinct():
     assert [issue.code for issue in check_references(parse("sonic", json.dumps(db)))] == [
         "sonic-bgp-route-map-out"
     ]
+
+
+@pytest.mark.parametrize("profile", CHECKS)
+def test_export_swaps_remain_visible_with_valid_references(profile):
+    from tools.metric_neighbors import verify
+
+    result = verify(profile, count=8)
+    assert result["neighbors"] == result["policies"] == 8
+    assert result["detected"] == 3
+    assert set(result["sha256"]) == {"base", "swap", "unresolved", "med"}
+
+
+@pytest.mark.parametrize("count", [1, 254, True, 8.0])
+def test_neighbor_sweep_needs_two_distinct_usable_peer_addresses(count):
+    from tools.metric_neighbors import input_for
+
+    with pytest.raises(ValueError, match="IPv4 neighbors"):
+        input_for("ios", count)
