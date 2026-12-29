@@ -1,0 +1,10 @@
+set interfaces bridge br100 enable-vlan
+set interfaces bridge br100 hello-time '2'
+set interfaces bridge br100 member interface eth0 allowed-vlan '10-20'
+set interfaces bridge br100 member interface eth1 native-vlan '10'
+set interfaces bridge br100 mtu '1500'
+set interfaces bridge br100 stp
+set interfaces bridge br100 vif 10 address '192.0.2.1/24'
+set interfaces bridge br100 vif 20 address '198.51.100.1/24'
+set interfaces bridge br101 disable
+set interfaces bridge br101 mtu '1400'

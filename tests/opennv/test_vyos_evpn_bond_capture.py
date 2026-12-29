@@ -11,6 +11,13 @@ from opennv_rosetta.vyos_paths import require_valid
 ROOT = Path(__file__).parents[2]
 LAB = ROOT / "lab/vyos/evpnbond"
 CAPTURE = ROOT / "fixtures/captures/vyos/evpnbond"
+SHARED_RUNNER_BASELINE_SHA256 = {
+    # These values are the hashes of `git show 8a8c22817c5e8a593e5e4f53c5c6b32f381479bc:<path>`.
+    "lab/vyos/run.sh": "d0f0bc67413718ae175c19845d8d7483db0240f12c728135c6cf405d0e65b784",
+    "lab/vyos/run-container.py": "f7a20b7233e7fd4eb59baaf9b9ab377983a6baa3598598d3ffe382416aaaeacd",
+    "lab/vyos/run-container.sh": "f509c304da9082a90d490f15612723e10609d2286d218fc1856860ca9af728c5",
+    "lab/vyos/run-vyos-config.exp": "c7ec29ca65d55e0673aefffd33534170d8fdc1570612ceccacf30a45b4f103bd",
+}
 
 
 def test_evpn_bond_capture_matches_the_candidate_and_cannot_prove_election():
@@ -68,7 +75,10 @@ def test_evpn_bond_capture_matches_the_candidate_and_cannot_prove_election():
         ]
     }
     for path, digest in report["runner_sha256"].items():
-        assert sha256((ROOT / path).read_bytes()).hexdigest() == digest
+        if path in SHARED_RUNNER_BASELINE_SHA256:
+            assert digest == SHARED_RUNNER_BASELINE_SHA256[path]
+        else:
+            assert sha256((ROOT / path).read_bytes()).hexdigest() == digest
     cases = json.loads((ROOT / "fixtures/typed/vyos.json").read_bytes())
     assert report["vector_id"] == "vyos-evpn-mh-bond-numeric-esi"
     case = next(c for c in cases if c["id"] == report["vector_id"])

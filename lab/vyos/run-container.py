@@ -43,6 +43,7 @@ def main() -> int:
         "links",
         "bond",
         "evpnbond",
+        "bridgevlans",
         "macsec",
         "macsec-recovery",
         "qos",
@@ -126,6 +127,7 @@ def main() -> int:
             "links",
             "bond",
             "evpnbond",
+            "bridgevlans",
             "access",
             "pbr",
             "fabric",
@@ -236,6 +238,8 @@ def main() -> int:
                 candidate = Path(__file__).parent / "bond/candidate.set"
             elif config_phase == "evpnbond":
                 candidate = Path(__file__).parent / "evpnbond/candidate.set"
+            elif config_phase == "bridgevlans":
+                candidate = Path(__file__).parent / "bridgevlans/candidate.set"
             elif config_phase == "access":
                 candidate = Path(__file__).parent / "access/candidate.set"
             elif config_phase == "pbr":
@@ -302,6 +306,15 @@ def main() -> int:
                     [
                         sys.executable,
                         str(Path(__file__).parent / "evpnbond/preflight.py"),
+                        str(candidate),
+                    ],
+                    check=True,
+                )
+            elif config_phase == "bridgevlans":
+                subprocess.run(
+                    [
+                        sys.executable,
+                        str(Path(__file__).parent / "bridgevlans/preflight.py"),
                         str(candidate),
                     ],
                     check=True,
@@ -459,6 +472,13 @@ def main() -> int:
                 sanitize_command = [
                     sys.executable,
                     str(Path(__file__).parent / "evpnbond/sanitize.py"),
+                    str(scratch_dir),
+                    str(capture_dir),
+                ]
+            elif config_phase == "bridgevlans":
+                sanitize_command = [
+                    sys.executable,
+                    str(Path(__file__).parent / "bridgevlans/sanitize.py"),
                     str(scratch_dir),
                     str(capture_dir),
                 ]

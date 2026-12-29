@@ -129,7 +129,7 @@ def test_phase_is_opt_in_and_has_no_peer_or_external_network_path():
     container = CONTAINER.read_text(encoding="utf-8")
     runner = RUNNER.read_text(encoding="utf-8")
     assert "evpnbond)" in wrapper and "evpnbond/preflight.py" in wrapper
-    assert "|evpnbond|policy|" in container_shell
+    assert "|evpnbond|bridgevlans|" in container_shell
     assert '"evpnbond"' in container and '"evpnbond/candidate.set"' in container
     assert '"--network",\n            "none"' in container
     assert "if {$phase in {bond evpnbond}}" in runner

@@ -84,6 +84,8 @@ TCG makes this noticeably slower than native virtualization. With the current Do
 
 ## Additional isolated trials
 
+[Bridge VLANs](bridgevlans/README.md) covers one native member and one tagged trunk, two routed VLAN interfaces, STP, MTU and an administratively disabled second bridge. This is a separate run from the EVPN bond trial.
+
 - [BGP peer controls](README-bgp.md) checks 15 commands against a committed dual-stack configuration.
 - [MACsec software traffic](macsec/) verifies the MKA channel and encrypted traffic counters with one namespace peer. This phase has no raw console capture.
 - [NAT44 forwarding](nat44/) checks masquerade, a neighboring address outside the source match and destination port translation across two private LANs.

@@ -1,0 +1,42 @@
+{
+  "phase": "bridgevlans",
+  "guest_version": "VyOS 2026.12.24-0014-rolling",
+  "candidate_sha256": "235d4eb5fdae339c8b6f0c10bcb0f527b732f693b7f10b370fd2242823a95f22",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "minisign_verified": true,
+  "capture_time_utc": "2026-12-29T06:12:06.910442+00:00",
+  "guest_type": "VyOS rolling live ISO under QEMU TCG",
+  "guest_resources": {
+    "vcpus": 1,
+    "memory_mib": 2048
+  },
+  "container_limits": {
+    "cpus": 1,
+    "network": "none",
+    "memory_gib": 3
+  },
+  "qemu_network": "two isolated internal hubs; no host uplink",
+  "readback_scope": "exact VLAN-aware bridge, STP, port VLAN membership, bridge VIFs, MTU and disabled bridge",
+  "candidate_statement_count": 10,
+  "readback_statement_count": 10,
+  "commit_readback_confirmed": true,
+  "hardware_identity_exported": false,
+  "forwarding_asserted": false,
+  "traffic_generated": false,
+  "configuration_installed": false,
+  "raw_transcript_removed_after_sanitization": true,
+  "started_utc": "2026-12-29T06:07:40Z",
+  "finished_utc": "2026-12-29T06:12:17Z",
+  "source": "https://docs.vyos.io/en/1.5/configuration/interfaces/bridge.html",
+  "runner_sha256": {
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/vyos/run.sh": "c15ac6d81b11391956d2ce6f844f14602d74c24ce129a97b01c1e697f48fb130",
+    "lab/vyos/run-container.py": "5dcd812e15eaecb09492ca9fda91ca104255e4411509e3248366074938bdf254",
+    "lab/vyos/run-container.sh": "2ecfb6d896b978b9815f413f3089d4172dc1dea6da40bb617811d2fe2c6015db",
+    "lab/vyos/run-vyos-config.exp": "69a0c758093c9e10ef7643fb8d11fdc9ab8b654fe7122f3faedb38e2df92edae",
+    "lab/vyos/bridgevlans/candidate.set": "235d4eb5fdae339c8b6f0c10bcb0f527b732f693b7f10b370fd2242823a95f22",
+    "lab/vyos/bridgevlans/sanitize.py": "c8c60aa01aa6550a35b328300b6d62fc3af10bd0faa67e11181252a88f373504",
+    "lab/vyos/bridgevlans/preflight.py": "aff5f0527ee381d441a68dcc3f97422d636aa810c9a628c3fc97709096bdfe04"
+  },
+  "readback_sha256": "28b78142fd437302a4dad3531576ee0e7fb96eb03a5e4e54d2bfe573905bc2b2"
+}
