@@ -3217,3 +3217,11 @@ eos-bgp-communities-all-explicit|Neighbors
 eos-bgp-communities-ipv6-internal|Neighbors
 eos-bgp-communities-group-ipv6|Templates
 eos-bgp-communities-group-internal|Templates
+iosxe-bgp-cap-trial-limits|Prefix limits
+iosxe-bgp-cap-trial-limitdefaults|Prefix limits
+eos-bgp-cap-trial-hard-1|Prefix limits
+eos-bgp-cap-trial-count-1|Prefix limits
+eos-bgp-cap-trial-percent-2|Prefix limits
+eos-bgp-cap-trial-warning-1|Prefix limits
+eos-bgp-cap-trial-combined-1|Prefix limits
+eos-bgp-cap-trial-unlimited-1|Prefix limits

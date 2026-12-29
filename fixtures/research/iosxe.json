@@ -3127,5 +3127,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html",
     "assumption": "Assume an IPv6-capable autonomous XE release after 17.13.1a. Check AF-specific command availability and recovery before using this placement.",
     "native": "router bgp 64512\n neighbor 2001:db8:100::20 remote-as 64513\n address-family ipv6 unicast\n  neighbor 2001:db8:100::20 activate\n  neighbor 2001:db8:100::20 maximum-prefix 900 70 discard-extra\n"
+  },
+  {
+    "id": "iosxe-bgp-cap-trial-limits",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html",
+    "assumption": "Nine global neighbors on autonomous 17.18.5 with distinct actions. Nineteen of twenty lines matched. The explicit threshold of 75 on the final peer was absent from the exact-line check.",
+    "native": "router bgp 64512\n bgp router-id 192.0.2.201\n neighbor 192.0.2.11 remote-as 64513\n neighbor 192.0.2.11 maximum-prefix 100\n neighbor 192.0.2.12 remote-as 64513\n neighbor 192.0.2.12 maximum-prefix 110 70\n neighbor 192.0.2.13 remote-as 64513\n neighbor 192.0.2.13 maximum-prefix 120 warning-only\n neighbor 192.0.2.14 remote-as 64513\n neighbor 192.0.2.14 maximum-prefix 130 85 warning-only\n neighbor 192.0.2.15 remote-as 64513\n neighbor 192.0.2.15 maximum-prefix 140 restart 8\n neighbor 192.0.2.16 remote-as 64513\n neighbor 192.0.2.16 maximum-prefix 150 65 restart 9\n neighbor 192.0.2.17 remote-as 64513\n neighbor 192.0.2.17 maximum-prefix 160 discard-extra\n neighbor 192.0.2.18 remote-as 64513\n neighbor 192.0.2.18 maximum-prefix 170 80 discard-extra\n neighbor 192.0.2.19 remote-as 64513\n neighbor 192.0.2.19 maximum-prefix 180 75\n"
+  },
+  {
+    "id": "iosxe-bgp-cap-trial-limitdefaults",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html",
+    "assumption": "Paired 75 percent and implicit thresholds with a non-default restart control. Compare the device spelling separately from the submitted command and inspect active state before reconciliation.",
+    "native": "router bgp 64512\n bgp router-id 192.0.2.201\n neighbor 192.0.2.19 remote-as 64513\n neighbor 192.0.2.19 maximum-prefix 180 75\n neighbor 192.0.2.20 remote-as 64513\n neighbor 192.0.2.20 maximum-prefix 180\n neighbor 192.0.2.21 remote-as 64513\n neighbor 192.0.2.21 maximum-prefix 190 75 warning-only\n neighbor 192.0.2.22 remote-as 64513\n neighbor 192.0.2.22 maximum-prefix 200 85 restart 7\n neighbor 192.0.2.23 remote-as 64513\n neighbor 192.0.2.23 maximum-prefix 210 75 discard-extra\n"
   }
 ]

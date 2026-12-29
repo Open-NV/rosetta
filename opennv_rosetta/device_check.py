@@ -236,6 +236,8 @@ def _check(profile, text, implicit_vrfs):
         issues.add("bgp-peer-group-membership-and-prefix-limit-review-required")
     for peer in global_bgp.get("neighbor", []):
         controls = peer["config"].get("peer-controls", {})
+        if controls.get("profile") == "eos" and controls.get("maximum-prefix") == 0:
+            issues.add("eos-bgp-unlimited-prefix-capacity-review-required")
         if "default-originate" in controls:
             issues.add("bgp-default-origination-policy-review-required")
         if "soft-reconfiguration-inbound" in controls:

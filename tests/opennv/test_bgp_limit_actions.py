@@ -1,5 +1,6 @@
 """Replay prefix cap actions with independently selected scopes, directions and units."""
 
+import json
 from pathlib import Path
 
 import pytest
@@ -304,3 +305,28 @@ def test_zero_warning_count_and_omission_are_distinct_requests():
     assert "eos-bgp-zero-warning-count-readback-review-required" in check.candidate.issues
     assert "eos-bgp-zero-warning-count-readback-review-required" not in check.readback.issues
     assert options(parse("eos", zero))["threshold-routes"] == 0
+
+
+def test_indexed_limit_trials_use_the_exact_archived_inputs():
+    root = Path(__file__).parents[2]
+    for profile, names in (
+        ("iosxe", ["limits", "limitdefaults"]),
+        ("eos", ["hard-1", "count-1", "percent-2", "warning-1", "combined-1", "unlimited-1"]),
+    ):
+        cases = json.loads((root / f"fixtures/research/{profile}.json").read_text())
+        selected = {
+            x["id"]: x["native"] for x in cases if x["id"].startswith(profile + "-bgp-cap-trial-")
+        }
+        assert len(selected) == len(names)
+        for name in names:
+            path = (
+                root / f"lab/c8000v/bgp-{name}.cfg"
+                if profile == "iosxe"
+                else root / f"fixtures/captures/eos/prefix-limits/{name}/observed.cfg"
+            )
+            text = selected[profile + "-bgp-cap-trial-" + name]
+            assert text == path.read_text()
+            audit = check_device(profile, text)
+            assert (
+                "eos-bgp-unlimited-prefix-capacity-review-required" in audit.candidate.issues
+            ) == (name == "unlimited-1")
