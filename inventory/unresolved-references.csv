@@ -134,6 +134,7 @@ iosxe,research,iosxe-17-nat64-vrf-aware-pat,ios-nat64-prefix-vrf,1
 iosxe,research,iosxe-aaa-exec-authorization-list,aaa-tacacs-servers,1
 iosxe,research,iosxe-active-probe-icmp,probe-source-interface,1
 iosxe,research,iosxe-auth-mab-dot1x-order,dot1x-default-authentication,1
+iosxe,research,iosxe-bgp-discard-extra-service-vrf,bgp-vrf,1
 iosxe,research,iosxe-bgp-flowspec,flowspec-neighbor,2
 iosxe,research,iosxe-bgp-ipv4-af-ibgp-reflection-policy,bgp-route-map,1
 iosxe,research,iosxe-bgp-limit-vrf-warning-only,bgp-vrf,1
@@ -275,6 +276,7 @@ iosxe_sdwan,research,cedge-v4-add-community,route-map-prefix-list,1
 iosxe_sdwan,research,cedge-v4-local-preference,route-map-prefix-list,1
 iosxe_sdwan,research,cedge-v6-deny-list,route-map-prefix-list,1
 iosxe_sdwan,research,iosxe-sdwan-aaa-radius-fallback-list,aaa-radius-servers,1
+iosxe_sdwan,research,iosxe-sdwan-bgp-group-threshold-and-restart,bgp-external-peer-group,1
 iosxe_sdwan,research,iosxe-sdwan-bgp-ipv6-service-vpn-limit,bgp-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-bgp-limit-vrf-ipv6-restart,bgp-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-bgp-limit-vrf-warning,bgp-vrf,1
@@ -282,6 +284,9 @@ iosxe_sdwan,research,iosxe-sdwan-bgp-omp-redistribution,bgp-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-bgp-service-vpn-limit-and-omp,bgp-route-map,1
 iosxe_sdwan,research,iosxe-sdwan-bgp-service-vpn-limit-and-omp,bgp-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-bgp-service-vrf-address-family,bgp-vrf,1
+iosxe_sdwan,research,iosxe-sdwan-bgp-vpn-explicit-default,bgp-vrf,1
+iosxe_sdwan,research,iosxe-sdwan-bgp-vpn-hard-cap,bgp-vrf,1
+iosxe_sdwan,research,iosxe-sdwan-bgp-vpn-restart-without-threshold,bgp-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-cedge-hsrp-group,interface-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-cedge-hsrp-v2-timers,interface-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-cedge-vrrp-ipv4,interface-vrf,1

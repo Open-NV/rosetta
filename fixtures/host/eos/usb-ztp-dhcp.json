@@ -1,0 +1,6 @@
+{
+  "file": "/ztp/ztpConfig.yaml",
+  "format": "eos-usb-ztp-yaml",
+  "platform_scope": "EOS 4.37.1F User Manual, empty mapping to exercise omission of all USB fields",
+  "contents": "{}\n"
+}

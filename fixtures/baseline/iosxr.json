@@ -1224,6 +1224,83 @@
       }
     }
   },
+  "iosxr-bgp-discard-ipv4": {
+    "native_sha256": "072de52e3569ea0f5c590ea719b6b7874898fb9023aea3ec101bb3fa6ebb7dcb",
+    "statements": 5,
+    "syntax_sha256": "0c9cec5dcde07121d1d56e5b6833179b275d77babb5b2e81dd28a6feeed8cd7c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.73",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "discard-excess": true,
+                        "maximum-prefix": 1250,
+                        "profile": "iosxr"
+                      }
+                    },
+                    "name": "ipv4-unicast",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-bgp-discard-ipv6-threshold": {
+    "native_sha256": "fa59f126a0aeb8b952abf70b65e677d41bfd6d026641a33637a134539cd00ea0",
+    "statements": 5,
+    "syntax_sha256": "cefba87fdb33babd02ad6543900e99c61832f96a004fe74c9b33e340c2325a20",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:120::73",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "discard-excess": true,
+                        "maximum-prefix": 3500,
+                        "profile": "iosxr",
+                        "threshold-percent": 90
+                      }
+                    },
+                    "name": "ipv6-unicast",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "iosxr-bgp-flowspec-af": {
     "native_sha256": "38c776464f7428b6d340ba0c8a2ad5af45f8ddf294aaaa5cfb148682d5fa21ea",
     "statements": 5,
@@ -1518,6 +1595,49 @@
     "syntax_sha256": "77577c5954139305fde032623414f4f5fb5cc577dfbe7212183f7536e087c801",
     "typed": null
   },
+  "iosxr-bgp-neighbor-and-family-restart": {
+    "native_sha256": "59941e862318674e4ecadfa7abea0334783c0e4c559358c389c9ef945c4715cd",
+    "statements": 6,
+    "syntax_sha256": "77b6be6eef3e8c10f0c9607cced685100190d10c6024d0cb47b7af319d938311",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:120::75",
+                "config": {
+                  "peer-controls": {
+                    "prefix-limit-restart-seconds": 91,
+                    "profile": "iosxr"
+                  },
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 900,
+                        "profile": "iosxr",
+                        "restart-minutes": 3,
+                        "threshold-percent": 80
+                      }
+                    },
+                    "name": "ipv6-unicast",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "iosxr-bgp-neighbor-policy": {
     "native_sha256": "64d838f2736e13a88d5cc26841cf1636e1548eb573a50a636cdfb643a31c9c23",
     "statements": 9,
@@ -1560,6 +1680,48 @@
                 }
               ]
             }
+          }
+        }
+      }
+    }
+  },
+  "iosxr-bgp-neighbor-restart-seconds": {
+    "native_sha256": "e746badfb8ff333028f1e8cf42c64ee8bc5f30456d2006094134377ca1991d73",
+    "statements": 6,
+    "syntax_sha256": "bbfd9384f783d1803c094811d5004a3229a8adcbe79e91c68fc33f2557b7d09b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.75",
+                "config": {
+                  "peer-controls": {
+                    "prefix-limit-restart-seconds": 4545,
+                    "profile": "iosxr"
+                  },
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 3500,
+                        "profile": "iosxr",
+                        "threshold-percent": 85
+                      }
+                    },
+                    "name": "ipv4-unicast",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
           }
         }
       }
@@ -1640,6 +1802,44 @@
             "route-policy": [
               {
                 "name": "LAB-IN"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-bgp-restart-implied-threshold": {
+    "native_sha256": "31cace26d5b3f8f6c85fe6731d3b54557ea05827fb1f27bf9d2556cc05851e13",
+    "statements": 5,
+    "syntax_sha256": "0441442d2c5a08269ce3ec4a481dcbe175a2e2b230cb06e6eaed7545ff2e5f6f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.74",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 200,
+                        "profile": "iosxr",
+                        "restart-minutes": 5
+                      }
+                    },
+                    "name": "ipv4-unicast",
+                    "profile": "iosxr"
+                  }
+                ]
               }
             ]
           }
@@ -1801,6 +2001,44 @@
               ],
               "profile": "iosxr"
             }
+          }
+        }
+      }
+    }
+  },
+  "iosxr-bgp-threshold-only": {
+    "native_sha256": "3a60cd549b1943710d4d63c6ea21b65f064fc4361a858b982cc10dac58c77daa",
+    "statements": 5,
+    "syntax_sha256": "fc29408c1ee6436a98478abcd0194b3f344f216985928ed27f2e70f536f31187",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:120::74",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 9000,
+                        "profile": "iosxr",
+                        "threshold-percent": 100
+                      }
+                    },
+                    "name": "ipv6-unicast",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
           }
         }
       }

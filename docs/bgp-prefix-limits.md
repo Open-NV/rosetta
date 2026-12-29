@@ -1,0 +1,45 @@
+# BGP prefix limits on Ethernet peers
+
+A prefix limit needs a neighbor, a direction, a routing instance and, on several platforms, an address family. The same numeric value can describe a route count, a percentage, seconds or minutes. Check the intended scope before using any of the [native examples](../fixtures/research/).
+
+## What Rosetta preserves
+
+| Profile | Native input | Interpretation and dependencies |
+|---|---|---|
+| [Classic IOS](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html) | `maximum-prefix 500 restart 3` | The omitted warning percentage stays absent. The restart interval is three minutes. Check the feature set and train for automatic restart. |
+| [Autonomous IOS XE](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-max-prefix.html) | `maximum-prefix 170 80 discard-extra` | 80 is a percentage. The discard action requires release support. The [command history](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html) dates it to XE 17.13.1a. Test loss and route refresh after the count falls. |
+| [Managed IOS XE](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) | `neighbor LAB-EDGE maximum-prefix 800 95 restart 3` | The qualified AF command allows the limit, percentage and restart in minutes. Check group ownership, real membership and Manager's effective policy. Rosetta rejects warning-only and discard in this profile. |
+| [Nexus 9000 NX-OS 10.6(3)](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_m_cmds.pdf#page=140) | `maximum-prefix 1250 discard` | Use the neighbor address family. Rosetta keeps its conservative 300,000-prefix ceiling. Check target software and actual capacity for each SKU. |
+| [NCS 5500 IOS XR](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) | `maximum-prefix 3500 90 discard-extra-paths` | Applied under the neighbor AF. Received paths with different path IDs can count separately with additional paths. Check per-path behavior before sizing this limit. |
+| [Arista EOS](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) | `maximum-routes 10000 warning-limit 80 percent` | Without `percent`, 80 denotes a route count. A zero ceiling means unlimited. A zero absolute warning count disables early notification. The [Arista collection example](https://docs.ansible.com/projects/ansible/15/collections/arista/eos/eos_bgp_global_module.html) illustrates the percentage suffix. |
+| [SONiC](sonic-prefix-limits.md) | `BGP_NEIGHBOR_AF` | The AF key includes the VRF and peer. Preserve warning-only false separately from omission. The pinned schema specifies restart seconds. Check the active configuration manager and generated FRR command. |
+| [VyOS rolling](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) | `maximum-prefix-out 400` | Limit advertisements for a unicast address family. The separate inbound limit protects the receive side. The guide describes outbound suppression with the session up and inbound overflow with teardown. Verify behavior with a peer. |
+
+[Managed BGP configuration](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/border-gateway-protocol/configure-bgp.html) also includes service VPN placement. Validate the release-specific workflow, controller preview, attachment and resulting device state. Successful parsing of a snippet cannot establish these steps.
+
+## Changing the policy
+
+The [YANG peer controls](../opennv_rosetta/yang/opennv-rosetta.yang) and [native implementation](../opennv_rosetta/bgp_controls.py) record the originating profile. A discard spelling belongs to its own operating system. The explicit `discard-excess` setting requests a review of release compatibility and recovery. The modeled subset accepts one overflow action and leaves combined or ambiguous actions for investigation.
+
+A new CLI maximum replaces the previous line including any omitted inline warning, restart or discard options. A separate neighbor command, a weight, a different AF or the opposite direction stays independent. SONiC stores these properties in separate database fields. A partial database change can therefore retain other fields. Check the merged model for conflicts.
+
+On IOS XR 7.10.1 and later `maximum-prefix-restart-time 91` under a neighbor stores **91 seconds**. In the AF, `maximum-prefix 900 80 restart 3` stores **three minutes**. The model preserves both settings and flags the neighbor timer for review. The combination is an offline hypothesis. Do not compute an effective timer from these values without target-specific precedence evidence.
+
+Run the [action tests](../tests/opennv/test_bgp_limit_actions.py) and [native examples](../tests/opennv/test_bgp_controls.py) without images.
+
+```sh
+python -m pytest -q tests/opennv/test_bgp_limit_actions.py tests/opennv/test_bgp_controls.py \
+  tests/opennv/test_eos_limits_probe.py tests/opennv/test_sonic_limit_relationships.py
+```
+
+## Release checks
+
+Use a disposable isolated network, one guest at a time. Define a route budget far below lab capacity. The large numeric fixtures exercise field widths only. Never generate a route table at those values.
+
+1. Identify the route family, VRF, address family activation, import policy, inherited settings and exact release. Read back the effective configuration.
+2. Announce distinct routes up to the configured limit and repeat the last update. Check a local control route, the accepted set and the peer's state throughout. Test an extra path for the same prefix separately when negotiated.
+3. Cross the limit and record the exact notification, which routes remain visible and when a warning appears. A generic Cease provides less evidence than [Cease subcode 1](https://www.rfc-editor.org/rfc/rfc4486.html#section-3).
+4. Withdraw routes and observe recovery. Distinguish a retained session from a reconnect. Measure the timer, test refresh and re-advertisement, and confirm withdrawn routes leave the forwarding table.
+5. Repeat with both address families, service VRFs, a filter that rejects some updates, full policy inheritance and the intended production release. Recheck state after restart and after any controller reconciliation.
+
+The [qualification report](../inventory/qualification.md) keeps readback, protocol behavior and forwarding evidence separate. A routing table check cannot establish packet delivery, production capacity or resilience during failover.

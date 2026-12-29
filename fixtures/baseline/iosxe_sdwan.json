@@ -856,6 +856,36 @@
       }
     }
   },
+  "iosxe-sdwan-bgp-group-threshold-and-restart": {
+    "native_sha256": "e44bceddd1e9d1651c00d9f91b3cf0d40382fbd517fe738f7e58a17a1ccf375c",
+    "statements": 4,
+    "syntax_sha256": "de197632b87c75255e0e4000813d575592e2d4c19c310f331c461a79ab48469d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "peer-group-limit": [
+                  {
+                    "maximum-prefix": 800,
+                    "name": "LAB-EDGE",
+                    "restart-minutes": 3,
+                    "threshold-percent": 95
+                  }
+                ],
+                "profile": "iosxe_sdwan"
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            }
+          }
+        }
+      }
+    }
+  },
   "iosxe-sdwan-bgp-ipv6-service-vpn-limit": {
     "native_sha256": "afac65006c0eac0613c51c35ea4973e63d0f78cd5ac3be16afe95ac8dda2fa58",
     "statements": 5,
@@ -1197,6 +1227,116 @@
                 ],
                 "profile": "iosxe_sdwan",
                 "vrf": "10"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-bgp-vpn-explicit-default": {
+    "native_sha256": "8a7cfdf023c9e4b1a729aff25c11a4688c9b418406812a60c5f449eef64f6e54",
+    "statements": 5,
+    "syntax_sha256": "e26a9d3b4cb3c66245db41df4fa5348ff6aa0b01d1c128188d6af0f5170e9662",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vrf-afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "neighbor": [
+                  {
+                    "address": "192.0.2.56",
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 600,
+                        "profile": "iosxe_sdwan",
+                        "threshold-percent": 75
+                      },
+                      "remote-as": 64513
+                    }
+                  }
+                ],
+                "profile": "iosxe_sdwan",
+                "vrf": "412"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-bgp-vpn-hard-cap": {
+    "native_sha256": "3d9cb70c36108173f87c685d9dc8311ae6c909be7598d4d255fba95f7049c5c9",
+    "statements": 5,
+    "syntax_sha256": "7af967e8705151176d8a93894302f53e8cdfc72c7541ab361cc945b992d32d38",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vrf-afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "neighbor": [
+                  {
+                    "address": "192.0.2.56",
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 300,
+                        "profile": "iosxe_sdwan"
+                      },
+                      "remote-as": 64513
+                    }
+                  }
+                ],
+                "profile": "iosxe_sdwan",
+                "vrf": "410"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-bgp-vpn-restart-without-threshold": {
+    "native_sha256": "a7afd58b7f8d016a34c6d5092c1dfe13e9dfa1078bca87f1fe47fbeb725dafda",
+    "statements": 5,
+    "syntax_sha256": "806aae61a9760bc9077240719c0f8682130a311d03144e3bce071e31f340e00e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vrf-afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "neighbor": [
+                  {
+                    "address": "192.0.2.56",
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 500,
+                        "profile": "iosxe_sdwan",
+                        "restart-minutes": 5
+                      },
+                      "remote-as": 64513
+                    }
+                  }
+                ],
+                "profile": "iosxe_sdwan",
+                "vrf": "411"
               }
             ]
           }

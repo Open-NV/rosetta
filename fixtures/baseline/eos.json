@@ -1476,6 +1476,150 @@
       }
     }
   },
+  "eos-bgp-routes-count-at-cap": {
+    "native_sha256": "9d949f7a4c0c45941d92a47599016b169da6cbfb53b8edfe884848c0377b4cb1",
+    "statements": 3,
+    "syntax_sha256": "3180219c59cdba4ca16714f5ee7ac9ea1a3b885014655804ba1b54267263292b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.43",
+                "config": {
+                  "peer-controls": {
+                    "maximum-prefix": 100,
+                    "profile": "eos",
+                    "threshold-routes": 100
+                  },
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "eos-bgp-routes-percent-boundary": {
+    "native_sha256": "84cff5a0cb816b4daa05e88bf827e731bbc239a363bf07a39f7ba47be1bc2248",
+    "statements": 3,
+    "syntax_sha256": "06bc77375b9024fe62edd287cb4a3fb30b62c0a295ba787b1571bd11ef5fa0a1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.43",
+                "config": {
+                  "peer-controls": {
+                    "maximum-prefix": 2000,
+                    "profile": "eos",
+                    "threshold-percent": 100
+                  },
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "eos-bgp-routes-percent-warning": {
+    "native_sha256": "d25983a5d0bc2e33843ecb9dbabffc7befae7fb1b60f52c7b67f56cd17945f43",
+    "statements": 3,
+    "syntax_sha256": "c761c81fe1b72aaa438106ef6fea5f997e59cf829e2085489b8233e268678b09",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.43",
+                "config": {
+                  "peer-controls": {
+                    "maximum-prefix": 10000,
+                    "profile": "eos",
+                    "threshold-percent": 80
+                  },
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "eos-bgp-routes-threshold-disabled": {
+    "native_sha256": "1bd5dd8370bb6aca5ec95abfc38118461e4a7770b7675bcaf0aead098dfd8af1",
+    "statements": 3,
+    "syntax_sha256": "cbdd59dbc79460288e470db5c8d41d3657b80d732afb5bf11d5e9f0179948be0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.43",
+                "config": {
+                  "peer-controls": {
+                    "maximum-prefix": 1500,
+                    "profile": "eos",
+                    "threshold-routes": 0
+                  },
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "eos-bgp-routes-unlimited": {
+    "native_sha256": "e96532b616417e6e53ff4966ebfe243c79a1119e249541b54313bf1188e01658",
+    "statements": 3,
+    "syntax_sha256": "6c2a64d892ebbef83adf555b3b5336e4bc4b4c87bc3e2fdd1bebaa9238abaa91",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.43",
+                "config": {
+                  "peer-controls": {
+                    "maximum-prefix": 0,
+                    "profile": "eos"
+                  },
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "eos-bgp-rr-ipv6-client": {
     "native_sha256": "857fa2aaa86a411f149a2781f3e95c8ad11a6bcc958bc6a65cd58ae3871aaf89",
     "statements": 3,

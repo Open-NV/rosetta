@@ -1255,6 +1255,36 @@
       }
     }
   },
+  "ios-bgp-ceiling-warning-boundary": {
+    "native_sha256": "44379a3ae5f6fccdf82e2d86e72eee898772d8f716586ca56ff92a306a4639cf",
+    "statements": 3,
+    "syntax_sha256": "98e44d160fd7867945b06ba0e47bfca34834d469caa51103835792bfa0383c54",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.42",
+                "config": {
+                  "peer-controls": {
+                    "maximum-prefix": 900,
+                    "profile": "ios",
+                    "threshold-percent": 100,
+                    "warning-only": true
+                  },
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "ios-bgp-community-list-match": {
     "native_sha256": "49bc29d9365dec40aa3f15565a27e6b154d6f360f02d3e71d13e469a7a61d8a3",
     "statements": 3,
@@ -1312,6 +1342,35 @@
                   "peer-controls": {
                     "default-originate": true,
                     "profile": "ios"
+                  },
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "ios-bgp-explicit-default-threshold": {
+    "native_sha256": "29faa51e8c192c182bb74a448c897d3a0b8f259d6dce145bd1da2b30bf7e0282",
+    "statements": 3,
+    "syntax_sha256": "7566040d729d0bc1a4e96e81c4ee47ae640faefb1e38e8b2e5151bac9f923bbf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.42",
+                "config": {
+                  "peer-controls": {
+                    "maximum-prefix": 2500,
+                    "profile": "ios",
+                    "threshold-percent": 75
                   },
                   "remote-as": 64513
                 }
@@ -1881,6 +1940,35 @@
                     "route-reflector-client": true
                   },
                   "remote-as": 64512
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "ios-bgp-restart-without-threshold": {
+    "native_sha256": "faf483408b9a0e8c91575900d706a50fb2b1c9a12104336fca9377bdf9e59681",
+    "statements": 3,
+    "syntax_sha256": "f7bc5a6ff6c308f0011d2a86099ba20d1554b64f7337842bae9035e8bf1cd485",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.42",
+                "config": {
+                  "peer-controls": {
+                    "maximum-prefix": 500,
+                    "profile": "ios",
+                    "restart-minutes": 3
+                  },
+                  "remote-as": 64513
                 }
               }
             ]

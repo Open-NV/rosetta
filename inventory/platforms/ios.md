@@ -180,7 +180,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Session protection | V | — | — | [Vector 5](../../fixtures/typed/ios.json#L2831) · [Strict 1](../../fixtures/research/ios.json#L619) | TTL security, multihop, password reference, update source and allowed AS |
 | Timers and restart | V | — | — | [Vector 10](../../fixtures/typed/ios.json#L2805) · [Strict 3](../../fixtures/research/ios.json#L626) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
 | Policy attachment | V | — | — | [Vector 4](../../fixtures/typed/ios.json#L2958) · [Strict 2](../../fixtures/research/ios.json#L633) · [Inspect 1](../../fixtures/research/ios.json#L87) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
-| Prefix limits | V | — | — | [Strict 4](../../fixtures/research/ios.json#L640) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
+| Prefix limits | V | — | — | [Strict 7](../../fixtures/research/ios.json#L640) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | V | — | — | [Vector 6](../../fixtures/typed/ios.json#L2912) · [Strict 2](../../fixtures/research/ios.json#L80) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | — | — | [Strict 3](../../fixtures/research/ios.json#L850) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
 | Route reflection | V | — | — | [Strict 3](../../fixtures/research/ios.json#L654) | Client, cluster ID, advertise additional paths, route server and next hop |

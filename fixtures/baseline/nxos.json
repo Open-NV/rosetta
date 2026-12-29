@@ -994,6 +994,83 @@
       }
     }
   },
+  "nxos-bgp-discard-ipv4": {
+    "native_sha256": "6b5c3cd6fde575e350f688c9035ca03782b89d15aa7018da337a8bb742384859",
+    "statements": 5,
+    "syntax_sha256": "3e4e8599f038e19fd85478139907a01294c29533feb9a998a677c2cc182b9d18",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.73",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "discard-excess": true,
+                        "maximum-prefix": 1250,
+                        "profile": "nxos"
+                      }
+                    },
+                    "name": "ipv4-unicast",
+                    "profile": "nxos"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-bgp-discard-ipv6-threshold": {
+    "native_sha256": "130db418be4318f0f17e751ea57cc42206141c01217dd2f244a3b0c97b4e0f97",
+    "statements": 5,
+    "syntax_sha256": "282df048c8ecaa166833dba9356234b3c34891e69ac48e07b2366bc345a1fd25",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:120::73",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "discard-excess": true,
+                        "maximum-prefix": 3500,
+                        "profile": "nxos",
+                        "threshold-percent": 90
+                      }
+                    },
+                    "name": "ipv6-unicast",
+                    "profile": "nxos"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "nxos-bgp-feature": {
     "native_sha256": "3b59cca23ea50a99e47b1efa50caae56d6cc06b2857f2f7eb036e657db395b53",
     "statements": 7,
@@ -1392,6 +1469,44 @@
       }
     }
   },
+  "nxos-bgp-restart-implied-threshold": {
+    "native_sha256": "31cace26d5b3f8f6c85fe6731d3b54557ea05827fb1f27bf9d2556cc05851e13",
+    "statements": 5,
+    "syntax_sha256": "0441442d2c5a08269ce3ec4a481dcbe175a2e2b230cb06e6eaed7545ff2e5f6f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.74",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 200,
+                        "profile": "nxos",
+                        "restart-minutes": 5
+                      }
+                    },
+                    "name": "ipv4-unicast",
+                    "profile": "nxos"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "nxos-bgp-route-reflection": {
     "native_sha256": "21b75bad5b8515841af4ca52028d1c21471f38942996b564da8a50d83bcf31c3",
     "statements": 5,
@@ -1507,6 +1622,44 @@
               ],
               "profile": "nxos"
             }
+          }
+        }
+      }
+    }
+  },
+  "nxos-bgp-threshold-only": {
+    "native_sha256": "3a60cd549b1943710d4d63c6ea21b65f064fc4361a858b982cc10dac58c77daa",
+    "statements": 5,
+    "syntax_sha256": "fc29408c1ee6436a98478abcd0194b3f344f216985928ed27f2e70f536f31187",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:120::74",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 9000,
+                        "profile": "nxos",
+                        "threshold-percent": 100
+                      }
+                    },
+                    "name": "ipv6-unicast",
+                    "profile": "nxos"
+                  }
+                ]
+              }
+            ]
           }
         }
       }

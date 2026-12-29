@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [226](../fixtures/typed/ios.json) | [362](../fixtures/research/ios.json) | 349 | 0 | 148 |
-| iosxe | [255](../fixtures/typed/iosxe.json) | [443](../fixtures/research/iosxe.json) | 418 | 0 | 161 |
-| iosxe_sdwan | [252](../fixtures/typed/iosxe_sdwan.json) | [223](../fixtures/research/iosxe_sdwan.json) | 212 | 0 | 95 |
-| nxos | [224](../fixtures/typed/nxos.json) | [378](../fixtures/research/nxos.json) | 348 | 0 | 145 |
-| iosxr | [173](../fixtures/typed/iosxr.json) | [475](../fixtures/research/iosxr.json) | 398 | 52 | 139 |
-| eos | [201](../fixtures/typed/eos.json) | [355](../fixtures/research/eos.json) | 333 | 0 | 153 |
-| sonic | [123](../fixtures/typed/sonic.json) | [474](../fixtures/research/sonic.json) | 471 | 0 | 179 |
-| vyos | [178](../fixtures/typed/vyos.json) | [446](../fixtures/research/vyos.json) | 435 | 0 | 166 |
+| ios | [226](../fixtures/typed/ios.json) | [365](../fixtures/research/ios.json) | 352 | 0 | 148 |
+| iosxe | [255](../fixtures/typed/iosxe.json) | [447](../fixtures/research/iosxe.json) | 422 | 0 | 161 |
+| iosxe_sdwan | [252](../fixtures/typed/iosxe_sdwan.json) | [227](../fixtures/research/iosxe_sdwan.json) | 216 | 0 | 95 |
+| nxos | [224](../fixtures/typed/nxos.json) | [382](../fixtures/research/nxos.json) | 352 | 0 | 145 |
+| iosxr | [173](../fixtures/typed/iosxr.json) | [481](../fixtures/research/iosxr.json) | 404 | 52 | 139 |
+| eos | [201](../fixtures/typed/eos.json) | [360](../fixtures/research/eos.json) | 338 | 0 | 153 |
+| sonic | [123](../fixtures/typed/sonic.json) | [483](../fixtures/research/sonic.json) | 480 | 0 | 179 |
+| vyos | [178](../fixtures/typed/vyos.json) | [452](../fixtures/research/vyos.json) | 441 | 0 | 166 |
 
 ## ios
 
@@ -381,6 +381,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-policy-metric-decrease | route-map | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/49111-route-map-bestp.html) |
 | ios-policy-metric-eigrp | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/command/ire-cr-book/ire-s1.html) |
 | ios-policy-metric-eigrp-jumbo | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/command/ire-cr-book/ire-s1.html) |
+| ios-bgp-restart-without-threshold | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html) |
+| ios-bgp-explicit-default-threshold | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html) |
+| ios-bgp-ceiling-warning-boundary | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html) |
 
 ## iosxe
 
@@ -829,6 +832,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-policy-metric-decrease | route-map | Typed | [Source](https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/17181/Cisco-IOS-XE-route-map.yang) |
 | iosxe-policy-metric-eigrp | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_eigrp-route-map.html) |
 | iosxe-policy-metric-eigrp-jumbo | route-map | Typed | [Source](https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/17181/Cisco-IOS-XE-route-map.yang) |
+| iosxe-bgp-discard-extra-global | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html) |
+| iosxe-bgp-discard-extra-threshold | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html) |
+| iosxe-bgp-discard-extra-service-vrf | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html) |
+| iosxe-bgp-discard-extra-ipv6 | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html) |
 
 ## iosxe_sdwan
 
@@ -1057,6 +1064,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-address-client-v4-wan | ipv4-addressing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html) |
 | iosxe-sdwan-policy-metric-absolute | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html) |
 | iosxe-sdwan-policy-metric-filtered | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html) |
+| iosxe-sdwan-bgp-vpn-hard-cap | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
+| iosxe-sdwan-bgp-vpn-restart-without-threshold | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
+| iosxe-sdwan-bgp-vpn-explicit-default | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
+| iosxe-sdwan-bgp-group-threshold-and-restart | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
 
 ## nxos
 
@@ -1440,6 +1451,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-policy-metric-eigrp | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/unicast/configuration/guide/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x_chapter_0100000.html) |
 | nxos-policy-metric-eigrp-jumbo | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/unicast/configuration/guide/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x_chapter_0100000.html) |
 | nxos-policy-metric-eigrp-redistribution | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/unicast/configuration/guide/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x_chapter_0100000.html) |
+| nxos-bgp-discard-ipv4 | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_m_cmds.pdf#page=140) |
+| nxos-bgp-discard-ipv6-threshold | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_m_cmds.pdf#page=140) |
+| nxos-bgp-restart-implied-threshold | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_m_cmds.pdf#page=140) |
+| nxos-bgp-threshold-only | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_m_cmds.pdf#page=140) |
 
 ## iosxr
 
@@ -1920,6 +1935,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-rpl-med-igp-cost | routing-policy-language | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/cumulative/command/reference/b-routing-cr-cisco8000/m-rpl-commands-1.html) |
 | iosxr-rpl-med-egress | routing-policy-language | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/cumulative/command/reference/b-routing-cr-cisco8000/m-rpl-commands-1.html) |
 | iosxr-rpl-med-destination | routing-policy-language | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/cumulative/command/reference/b-routing-cr-cisco8000/m-rpl-commands-1.html) |
+| iosxr-bgp-discard-ipv4 | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
+| iosxr-bgp-discard-ipv6-threshold | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
+| iosxr-bgp-restart-implied-threshold | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
+| iosxr-bgp-threshold-only | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
+| iosxr-bgp-neighbor-restart-seconds | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
+| iosxr-bgp-neighbor-and-family-restart | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
 
 ## eos
 
@@ -2280,6 +2301,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-policy-metric-increase | route-map | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 | eos-policy-metric-decrease | route-map | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 | eos-policy-metric-zero | route-map | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
+| eos-bgp-routes-percent-warning | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-routes-threshold-disabled | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-routes-unlimited | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-routes-percent-boundary | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-routes-count-at-cap | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 
 ## sonic
 
@@ -2759,6 +2785,15 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-declared-med-preference | route-map | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang) |
 | sonic-declared-med-community | route-map | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang) |
 | sonic-declared-med-ebgp | route-map | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang) |
+| sonic-bgp-prefix-limit-minimum | prefix-limits | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
+| sonic-bgp-prefix-limit-uint32-maximum | prefix-limits | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
+| sonic-bgp-prefix-limit-threshold-1-warning-only | prefix-limits | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
+| sonic-bgp-prefix-limit-threshold-100-enforced | prefix-limits | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
+| sonic-bgp-prefix-limit-restart-1-second | prefix-limits | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
+| sonic-bgp-prefix-limit-restart-65535-seconds | prefix-limits | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
+| sonic-bgp-prefix-limit-threshold-restart-enforced | prefix-limits | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
+| sonic-bgp-prefix-limit-threshold-warning-only | prefix-limits | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
+| sonic-bgp-prefix-limit-explicit-false-no-restart | prefix-limits | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
 
 ## vyos
 
@@ -3210,3 +3245,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-policy-metric-rtt | route-map | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/policy/route-map.html) |
 | vyos-policy-metric-increase-rtt | route-map | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/policy/route-map.html) |
 | vyos-policy-metric-decrease-rtt | route-map | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/policy/route-map.html) |
+| vyos-bgp-export-only | prefix-limits | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-export-ipv6-only | prefix-limits | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-two-directions | prefix-limits | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-two-directions-ipv6 | prefix-limits | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-export-first-route | prefix-limits | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-export-uint32 | prefix-limits | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |

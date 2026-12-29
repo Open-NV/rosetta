@@ -1,0 +1,6 @@
+{
+  "file": "/ztp/ztpConfig.yaml",
+  "format": "eos-usb-ztp-yaml",
+  "platform_scope": "EOS 4.37.1F User Manual, USB ZTP enrollment references",
+  "contents": "bootstrapUrl: \"https://ztp.example.invalid/bootstrap.py\"\nserverCaCertificate: \"ca.pem\"\nenrollmentToken: \"enrollment-token.txt\"\nversion: \"1.0\"\n"
+}

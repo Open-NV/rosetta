@@ -979,6 +979,154 @@
       }
     }
   },
+  "vyos-bgp-export-first-route": {
+    "native_sha256": "201f792f0b2d7eb885ab56b11dc3532ad8d2db71fd0ab0217a71a5b70dd8727a",
+    "statements": 3,
+    "syntax_sha256": "82ecdc1143e56746ab077b807054ff249814cfb8e9f338743ceacb5326988f85",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.36",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix-out": 1,
+                        "profile": "vyos"
+                      }
+                    },
+                    "name": "ipv4-unicast",
+                    "profile": "vyos"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-bgp-export-ipv6-only": {
+    "native_sha256": "ca7dfaa71b2f919aaa08bc43059a0f620f0ef1813688922cba6894ef023f5fe6",
+    "statements": 3,
+    "syntax_sha256": "8773850688f825857a6b7fa2ac3eb5e6f08294137f2de6823e7f72ede59d85e7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:120::32",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix-out": 600,
+                        "profile": "vyos"
+                      }
+                    },
+                    "name": "ipv6-unicast",
+                    "profile": "vyos"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-bgp-export-only": {
+    "native_sha256": "c111f6113f7f8c4b5933a6603b3acc33517e08123faf6142dafd15537de4c8d1",
+    "statements": 3,
+    "syntax_sha256": "354f0d65096b5eaa06bc2981b442a63a1a628a8e030cf6a7993583ac1a14a071",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.35",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix-out": 5000,
+                        "profile": "vyos"
+                      }
+                    },
+                    "name": "ipv4-unicast",
+                    "profile": "vyos"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-bgp-export-uint32": {
+    "native_sha256": "aa70e194df2701be99a67b36474ba88eff0a49c43735db970409e5557fa83dc6",
+    "statements": 3,
+    "syntax_sha256": "de62ac4e3a0791e3314c38d5bab9619933763ea7df3f16dea665c6e8207a1bf4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:120::36",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix-out": 4294967295,
+                        "profile": "vyos"
+                      }
+                    },
+                    "name": "ipv6-unicast",
+                    "profile": "vyos"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "vyos-bgp-graceful-restart-stale-path": {
     "native_sha256": "c02f5a2b6cf535f6a77a40ce4a4f1cc6bb25ea252f5326632b81a8a038a76458",
     "statements": 4,
@@ -2059,6 +2207,82 @@
                       "peer-controls": {
                         "profile": "vyos",
                         "route-reflector-client": true
+                      }
+                    },
+                    "name": "ipv6-unicast",
+                    "profile": "vyos"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-bgp-two-directions": {
+    "native_sha256": "cbd6b1dd13669d337964aba508b18a2666a3e53af2cca1b3e85a33ba610bfc16",
+    "statements": 4,
+    "syntax_sha256": "98360595015e3fd3abbe739528eebb277040c1348d7ac17c08202c570608b26a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.31",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 2500,
+                        "maximum-prefix-out": 400,
+                        "profile": "vyos"
+                      }
+                    },
+                    "name": "ipv4-unicast",
+                    "profile": "vyos"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-bgp-two-directions-ipv6": {
+    "native_sha256": "e4a3df51f9680765197874e4fd6a6546d52ccdbd737035e8e5ae97f1328a31ac",
+    "statements": 4,
+    "syntax_sha256": "cf269c94581e6fdc03517e0a60fe1a31ba9722a9b19a16ce93a0fbe25823d39a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:120::33",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 100,
+                        "maximum-prefix-out": 500,
+                        "profile": "vyos"
                       }
                     },
                     "name": "ipv6-unicast",

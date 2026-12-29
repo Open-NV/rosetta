@@ -161,7 +161,7 @@ Review [tracked static routes on IOS and IOS XE](docs/tracked-static-routes.md),
 - [IPv4 BGP neighbor policy](docs/bgp-session-policy.md) covers conditional defaults, inbound update retention and TTL security.
 - [BGP path selection](docs/bgp-paths.md) covers MED, weight, multipath limits and Add-Path controls.
 - [BGP templates](docs/bgp-templates.md) covers peer groups, inherited sessions and address-family policy references.
-- [BGP neighbor controls](docs/bgp-controls.md) documents prefix limits, restart units, route reflection and peer policy bindings.
+- [BGP neighbor controls](docs/bgp-controls.md) cover route reflection and policy bindings. [Prefix limits](docs/bgp-prefix-limits.md) compare overflow actions, warning units, restart timers and outbound limits across eight profiles.
 - [Multicast](docs/multicast.md) describes PIM, RP selection, membership, snooping, MSDP and selected multicast VPN configuration.
 - [RIP and RIPng](docs/rip.md) covers process state, timers, partner filters, external authentication references, metrics and default export.
 - [Recovery settings](docs/recovery.md) covers VyOS history, unconfirmed commits and watchdogs alongside switch hardware cases.
@@ -209,6 +209,7 @@ Review [tracked static routes on IOS and IOS XE](docs/tracked-static-routes.md),
 - [FRR RIP and RIPng files](docs/frr-rip.md) replay fourteen packaged-parser cases. [Two Ethernet partner policies](lab/sonic/rip/partner/) also verify dual-stack import, export and withdrawal with FRR started directly inside SONiC VS.
 - [SONiC OSPFv2, PIM and IGMP](docs/sonic-frr.md) covers the FRR management tables and separate template checks.
 - [VyOS cloud-init](docs/vyos-cloud.md) preserves ordered provisioning commands and validates their paths offline.
+- [EOS USB provisioning files](docs/eos-host.md) cover bootstrap selection and references to trust and enrollment files outside the switch configuration.
 - [SONiC host files](docs/sonic-host.md) cover RADIUS privilege mappings, in-band provisioning and Linux forwarding settings in separate formats.
 - [SONiC static routes](docs/sonic-routes.md) covers positional next hops, empty ECMP slots, VRF lookups, tags, distances, BFD and advertisement flags. The [24 saved readbacks](fixtures/captures/sonic/campaigns/sonic-linked-24/manifest.json) include routes with their interface and VRF definitions, DHCP relay and port QoS.
 - [Ethernet fabric qualification](docs/fabric.md) covers EVPN neighbor families, Ethernet segments, VXLAN mappings, anycast gateways and guest readbacks.
