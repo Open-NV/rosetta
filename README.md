@@ -10,7 +10,7 @@ The eight target profiles have different evidence and implementation coverage.
 ## Start here
 
 - [Compare features and lab requirements](inventory/README.md). Choose [IOS](inventory/platforms/ios.md), [autonomous IOS XE](inventory/platforms/iosxe.md), [managed IOS XE](inventory/platforms/iosxe_sdwan.md), [NX-OS](inventory/platforms/nxos.md), [IOS XR](inventory/platforms/iosxr.md), [EOS](inventory/platforms/eos.md), [SONiC](inventory/platforms/sonic.md) or [VyOS](inventory/platforms/vyos.md).
-- [Check the evidence](inventory/qualification.md) for the specific feature and release. Open the [interactive inventory](inventory/explorer.html) locally to filter the matrix. A virtual test plan alone makes no claim of device acceptance.
+- [Check the evidence](inventory/qualification.md) for the specific feature and release. Run `make explorer` and open `inventory/explorer.html` locally to filter the matrix. A virtual test plan alone makes no claim of device acceptance.
 - [Install and run the offline tests](#try-it-offline). Try the [partner WAN configurations](fixtures/devices/wan-tracking/README.md) to see how the model separates identical prefixes in two VRFs.
 - [Replay the stored results](docs/recorded-readbacks.md) or [run one isolated guest](lab/README.md). The [VyOS BGP warning](docs/vyos-bgp-redistribution.md#what-the-rolling-iso-retained) illustrates why successful readback and deployment readiness are separate checks.
 
