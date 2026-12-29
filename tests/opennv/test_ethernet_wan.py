@@ -161,3 +161,76 @@ def test_vyos_wan_capture_and_separate_rip_families():
         assert not check_device(
             "vyos", native, readback=observed.replace(old, new)
         ).passed_offline_checks
+
+
+def test_published_schema_indexes_and_vyos_trie_stay_in_scope():
+    paths = sorted((INVENTORY / "schema").glob("*.csv"))
+    assert len(paths) >= 7
+    for path in [*paths, BASE / "opennv_rosetta/yang/vyos-paths.json"]:
+        assert not OUT_OF_SCOPE.search(path.read_text()), path.name
+
+
+@pytest.mark.parametrize(
+    "source,path",
+    [
+        ("Cisco-IOS-XE-frame-relay.yang", "native/interface/group"),
+        ("Cisco-IOS-XE-atm.yang", "native/interface/other"),
+        ("Cisco-IOS-XR-um-pppoe-cfg.yang", "interfaces/interface-preconfigure/key"),
+        ("vendor.yang", "native/interface/Serial-subinterface/Serial"),
+        ("vendor.yang", "native/group/ATM-ACRsubinterface"),
+        ("vendor.yang", "native/link/pagp-flap"),
+        ("vendor.yang", "native/link/only-frame-relay"),
+        ("vendor.yang", "native/interface/Cellular/async/mode"),
+        ("sync.xml.in", "service/config-sync/section/interfaces/pppoe"),
+    ],
+)
+def test_filter_rejects_media_from_origin_or_path(source, path):
+    from tools.schema_index import in_ethernet_scope
+
+    assert not in_ethernet_scope(source, path)
+
+
+@pytest.mark.parametrize(
+    "source,path",
+    [
+        ("sonic-serial-console.yang", "sonic-serial-console/SERIAL_CONSOLE/POLICIES/sysrq"),
+        ("Cisco-IOS-XE-crypto.yang", "native/crypto/pki/certificate/chain/certificate/serial"),
+        ("Cisco-IOS-XE-rip.yang", "native/router/rip/passive-interface/GigabitEthernet"),
+        ("Cisco-IOS-XE-lacp.yang", "native/interface/Port-channel/lacp"),
+        ("protocols_rip.xml.in", "protocols/rip/interface/{key}/receive/version"),
+        ("vendor.yang", "timers/async/timeout"),
+    ],
+)
+def test_filter_retains_management_and_ethernet_paths(source, path):
+    from tools.schema_index import in_ethernet_scope
+
+    assert in_ethernet_scope(source, path)
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "set interfaces pppoe pppoe0 address 192.0.2.1/24",
+        "delete interfaces pppoe",
+        "delete service pppoe-server",
+        "set service config-sync section interfaces pppoe",
+        "set service snmp mib interface wwan",
+        "set protocols babel interface eth0 type wireless",
+    ],
+)
+def test_vyos_path_checker_excludes_non_ethernet_commands(command):
+    from opennv_rosetta.vyos_paths import validate
+
+    assert not validate(command).valid
+
+
+def test_vyos_path_checker_retains_ethernet_extranet_rip():
+    from opennv_rosetta.vyos_paths import require_valid
+
+    require_valid(
+        "set interfaces ethernet eth1 address 192.0.2.1/30\n"
+        "set protocols rip interface eth1 receive version 2\n"
+        "set protocols rip distribute-list interface eth1 prefix-list in PARTNER-IN\n"
+        "set protocols rip distribute-list interface eth1 prefix-list out PARTNER-OUT\n"
+        "set service snmp mib interface eth\n"
+    )

@@ -8,12 +8,14 @@ repeat the case option, for example
 | Profile | Generated data |
 |---|---|
 | Classic IOS | A standard BGP community list, a RIP passive-interface list and named firewall inspection classes |
-| Autonomous IOS XE | Separate documents for BGP neighbors, IPv4 host routes, ordered prefix lists, classic EIGRP network statements, extended IPv4 ACL entries, per-interface RIP prefix filters, named explicit paths and one-to-one NAT64 bindings |
+| Autonomous IOS XE | Separate documents for basic BGP neighbors, peers with TTL security, default origination and inbound update storage, IPv4 host routes, ordered prefix lists, classic EIGRP network statements, extended IPv4 ACL entries, per-interface RIP prefix filters, named explicit paths and one-to-one NAT64 bindings |
 | Controller-managed IOS XE | IPv4 host routes scoped to service VRF 25, TrustSec IPv4 host bindings and named local policer definitions |
 | NX-OS, IOS XR | Nested BGP neighbor address families with distinct export policy references and separate BGP-LS neighbor documents |
-| EOS | IPv6 prefix-list submode with ordered host matches and IPv4 RIP network selectors |
+| EOS | IPv6 prefix-list submode with ordered host matches, IPv4 RIP network selectors and eBGP neighbors with explicit zero-hop GTSM |
 | SONiC | CONFIG_DB static host routes, OSPFv2 networks with composite keys and fine-grained ECMP members |
 | VyOS | IPv6 host routes, IPv4 VRF routes, numbered input firewall rules, BGP-LS neighbors and distinct NAT64 translation pools |
+
+The neighbor workloads exercise large configuration documents. They cannot establish feasible peer capacity, route memory needs or support for the generated topology on an image.
 
 Each case checks the typed row count. It compares every rendered statement
 with the generated input in order, ignoring standalone CLI separators.

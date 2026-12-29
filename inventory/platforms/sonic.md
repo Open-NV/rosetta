@@ -125,8 +125,8 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Global IPv4 routing | ? | — | — | — | Enable, disable, omission, default VRF, route retention and hardware prerequisites |
-| Global IPv6 unicast routing | ? | — | — | — | Independent activation, route removal, resource template and router advertisements |
+| Global IPv4 routing | ? | [caveat 861](#source-861) | — | — | Enable, disable, omission, default VRF, route retention and hardware prerequisites |
+| Global IPv6 unicast routing | ? | [caveat 861](#source-861) | — | — | Independent activation, route removal, resource template and router advertisements |
 | IPv4 addressing | V | — | — | [Vector 3](../../fixtures/typed/sonic.json#L1395) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | V | [local-readback 36](#source-36) | — | [Vector 2](../../fixtures/typed/sonic.json#L1458) · [Strict 1](../../fixtures/research/sonic.json#L101) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | [local-readback 237](#source-237) · [local-readback 631](#source-631) | [Path](../schema/search.md#match-sonic-neighbor-discovery) | [Strict 6](../../fixtures/research/sonic.json#L458) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
@@ -143,7 +143,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NAT64 and NPTv6 | ? | [caveat 800](#source-800) · [caveat 801](#source-801) | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | — | — | Port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | ? | [caveat 704](#source-704) | — | — | Strict/loose, default exception, VRF and asymmetric path tests |
-| ICMP and path discovery | V | [local-reachability 753](#source-753) · [local-reachability 756](#source-756) | — | — | Redirects, unreachables, rate limits, fragmentation and PMTUD |
+| ICMP and path discovery | V | [local-reachability 753](#source-753) · [local-reachability 756](#source-756) · [caveat 861](#source-861) | — | — | Redirects, unreachables, rate limits, fragmentation and PMTUD |
 
 ## Routing
 
@@ -2138,3 +2138,9 @@ Per-port server and system-on-chip host routes require matching cable and endpoi
 **local-readback** · [SONiC VS master.1318746-cbd805516 link probes](../../fixtures/captures/sonic/campaigns/sonic-mux-10/manifest.json)
 
 All ten MUX cable and link probe examples matched CONFIG_DB values and types in isolation. No dual-ToR pair, probes, NIC, hardware driver or failure transition was exercised.
+
+### Source 861
+
+**caveat** · [SONiC Linux host forwarding](https://docs.kernel.org/networking/ip-sysctl.html)
+
+Separate kernel configuration examples. No CONFIG_DB mapping, platform persistence, packet or ASIC test.

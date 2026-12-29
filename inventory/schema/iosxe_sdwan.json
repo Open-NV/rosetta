@@ -1,9 +1,9 @@
 {
   "platform": "iosxe_sdwan",
   "source": "https://github.com/YangModels/yang/tree/2827d0dae8946b7e3248cd4fc1db63e672229215/vendor/cisco/xe/cedge/1721",
-  "branches": 362,
-  "paths": 104988,
-  "source_files_contributing": 118,
+  "branches": 349,
+  "paths": 96258,
+  "source_files_contributing": 111,
   "pyang_error_counts": {
     "BAD_STATUS_REFERENCE": 1,
     "LEAFREF_IDENTIFIER_NOT_FOUND": 699,

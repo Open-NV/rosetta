@@ -6,6 +6,13 @@ module opennv-rosetta {
   description
     "An offline, explicitly scoped candidate configuration. List keys
      identify resources. Omitted configuration is unspecified.";
+  revision 2026-12-29 {
+    description
+      "Add Ethernet ICMP generation controls, explicit managed IPv6 routing
+       state, managed IPv4 BGP prefix limits on externally defined groups,
+       autonomous IOS XE SRv6 locators and explicit NAT operating modes.
+       Keep centralized Controller policies in opennv-sdwan-controller.";
+  }
   revision 2026-12-28 {
     description
       "Preserve platform-specific AAA endpoint identities and group order.
@@ -6554,6 +6561,19 @@ module opennv-rosetta {
             leaf name { type identifier; mandatory true; }
           }
           leaf routed { type boolean; }
+          container ipv4-icmp {
+            presence "Explicit IPv4 ICMP generation settings on a physical routed Ethernet port.";
+            leaf profile {
+              type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; enum iosxr; }
+              mandatory true;
+            }
+            must "redirects-enabled or unreachables-enabled";
+            leaf redirects-enabled { type boolean; }
+            leaf unreachables-enabled {
+              type boolean;
+              description "True allows generation. IOS XR negates the native disable command.";
+            }
+          }
           leaf-list address { type prefix; ordered-by user; }
           leaf linksec-policy {
             type enumeration { enum must-secure; enum should-secure; enum must-not-secure; }
@@ -6898,7 +6918,10 @@ module opennv-rosetta {
     container iosxe-sdwan-lan-ip {
       presence "Qualified managed cEdge LAN IP services.";
       leaf profile { type enumeration { enum iosxe_sdwan; } mandatory true; }
-      leaf ipv6-routing { type boolean; must ". = 'true'"; }
+      leaf ipv6-routing {
+        type boolean;
+        description "Global IPv6 forwarding. An absent setting leaves the Manager choice unspecified.";
+      }
       leaf dns-server { type boolean; }
       leaf dns-proxy { type boolean; }
       leaf bfd-syslog { type boolean; }
@@ -7326,6 +7349,45 @@ module opennv-rosetta {
         must "port or vrf or stat-group";
       }
     }
+    container ios-cgn {
+      presence "Explicit global IOS XE NAT operating mode.";
+      leaf mode { type enumeration { enum cgn; enum default; } mandatory true; }
+      leaf profile {
+        type enumeration { enum iosxe; }
+        mandatory true;
+      }
+    }
+
+    container iosxe-srv6 {
+      presence "Autonomous IOS XE SRv6 global locator declarations.";
+      leaf profile { type enumeration { enum iosxe; } mandatory true; }
+      description
+        "Global IOS XE SRv6 locator projection. Supported syntax and device applicability require Cisco IOS XE 17.12.1a or later on a listed capable platform.";
+      list locator {
+        key "name";
+        min-elements 1;
+        max-elements 10;
+        leaf name {
+          type string {
+            length "1..63";
+            pattern '[A-Za-z][A-Za-z0-9_.-]*';
+          }
+        }
+        leaf format {
+          type enumeration {
+            enum usid-f3216;
+          }
+          mandatory true;
+        }
+        leaf prefix {
+          type string;
+          mandatory true;
+          description
+            "The current typed subset accepts canonical IPv6 /48 locator prefixes.";
+        }
+      }
+    }
+
     container ios-nat64 {
       presence "Classic IOS or autonomous IOS XE stateful NAT64 configuration.";
       leaf profile { type enumeration { enum ios; enum iosxe; } mandatory true; }
@@ -8166,6 +8228,16 @@ module opennv-rosetta {
           leaf-list network { type prefix; ordered-by user; }
           leaf redistribute-omp { type boolean; }
           leaf redistribute-omp-route-map { type identifier; }
+          list peer-group-limit {
+            key "name";
+            description
+              "Managed IPv4 unicast maximum-prefix attached to an external
+               peer group. Membership and inheritance require separate review.";
+            leaf name { type identifier; }
+            leaf maximum-prefix { type uint32 { range "1..4294967295"; } mandatory true; }
+            leaf threshold-percent { type uint8 { range "1..100"; } }
+            leaf restart-minutes { type uint16 { range "1..65535"; } }
+          }
           list peer {
             key "address";
             leaf address { type leafref { path "../../../neighbor/address"; } }

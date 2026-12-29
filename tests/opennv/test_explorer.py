@@ -21,6 +21,7 @@ def test_offline_explorer_keeps_all_examples_and_evidence_separate():
                 "host_files",
                 "setup_cli",
                 "manager_files",
+                "controller_files",
                 "distribution_cases",
                 "frr_files",
             )

@@ -7,3 +7,9 @@ The command forms follow Cisco's [IOS XE Catalyst SD-WAN qualified IP command re
 All cases are synthetic. Confirm target release and Manager CLI template preview, feature ownership and resulting device configuration. Check service VPN existence and reserved IDs, routed Ethernet interface/address, DNS resolver/client settings, and multicast RP/BSR/ACL/topology. IPv6 routing is only a prerequisite. ND flags do not create DHCPv6 service. RP candidate configuration does not create a BSR or multicast path. BFD syslog is a device log toggle. Manager alarm configuration is separate. Omitted PIM intervals and priorities stay absent through translation. The closed-world check flags missing interfaces and service VPNs.
 
 Find the [native cases](../fixtures/research/iosxe_sdwan.json) by their `iosxe-sdwan-lan-` IDs in the [research map](../inventory/research-map.psv).
+
+## Explicit global IPv6 forwarding
+
+The [Cisco qualified CLI reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-rip-commands.html) lists both forms under RIP commands beginning in 17.8.1a. They apply in global configuration mode independently of RIP. The model preserves enabled, explicitly disabled and omitted settings separately. The guide describes forwarding as disabled by default. A Manager preview or readback that omits a default still requires review. The device check flags forwarding changes, including removal, for Manager and service review. Confirm the Ethernet attachment, VPN, routes, failover and both directions of traffic in an isolated fabric.
+
+See [global routing scope](global-routing.md) for release and platform differences.

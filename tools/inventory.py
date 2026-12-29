@@ -218,6 +218,8 @@ def generate():
         )
     summary += [
         "",
+        "The published index filters named non-Ethernet access technologies and obsolete aggregation modes before computing branch digests and building the VyOS path checker. Shared modules remain available for Ethernet references, logical interfaces, management and routing, including RIP. Unconstrained values, dynamic names and generic paths can still refer to other media. The diagnostics describe the original schema load.",
+        "",
         "The counts measure schema surface. They do not count independent features, supported SKUs or native forms that Rosetta can translate. File and branch pairs group paths by origin. The digest covers sorted path and type pairs within each group. Identical paths can appear under different origins or releases.",
         "",
         "IOS XE 17.15.1, cEdge 17.2.1, IOS XR 24.2.1 and NX-OS 10.4(4) use selected Cisco native modules. The cEdge snapshot is historical and includes shared IOS XE modules. It cannot establish which commands Manager permits. The SONiC snapshot uses upstream static modules only. Generated templates, deviations, advertised capabilities, when conditions, licensing and dependencies still need per-image reconciliation. Unresolved references remain visible above. Never treat these indexes as validated schemas for a live device.",

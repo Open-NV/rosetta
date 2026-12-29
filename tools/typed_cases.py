@@ -87,6 +87,152 @@ def rip_vectors(platform, port, case):
                 rip={"profile": platform, "rip-process": [process]},
             )
 
+    if platform == "iosxe_sdwan":
+        # Service-VPN selection is scoped to the address family. The router
+        # version remains global in this qualified subset.
+        family = {"id": "default", "family": "ipv4", "syntax": "managed"}
+        global_process = {**family, "vrf": "default", "version": 2}
+        yield case(
+            "rip-extranet-service-vpn",
+            "router rip\n version 2\n address-family ipv4 vrf 100\n  network 198.51.100.0",
+            rip={
+                "profile": platform,
+                "rip-process": [
+                    global_process,
+                    {**family, "vrf": "100", "rip-network": [{"address": "198.51.100.0"}]},
+                ],
+            },
+        )
+        yield case(
+            "rip-extranet-passive-interface",
+            f"router rip\n version 2\n network 192.0.2.0\n passive-interface {port}",
+            rip={
+                "profile": platform,
+                "rip-process": [
+                    {
+                        **global_process,
+                        "rip-network": [{"address": "192.0.2.0"}],
+                        "rip-passive-interface": [{"name": port, "passive": True}],
+                    }
+                ],
+            },
+        )
+    if platform == "iosxr":
+        port = "TenGigE0/0/0/1"
+        yield case(
+            "rip-ethernet-global-policy-with-port-override",
+            "router rip\n"
+            " route-policy BLOCK in\n"
+            " route-policy BLOCK out\n"
+            f" interface {port}\n"
+            "  receive version 2\n"
+            "  send version 2\n"
+            "  route-policy RX in\n"
+            "  route-policy TX out",
+            rip={
+                "profile": "iosxr",
+                "rip-process": [
+                    {
+                        "id": "default",
+                        "family": "ipv4",
+                        "syntax": "xr",
+                        "vrf": "default",
+                        "route-policy-in": "BLOCK",
+                        "route-policy-out": "BLOCK",
+                        "rip-interface": [
+                            {
+                                "name": port,
+                                "enabled": True,
+                                "receive-version": "2",
+                                "send-version": "2",
+                                "route-policy-in": "RX",
+                                "route-policy-out": "TX",
+                            }
+                        ],
+                    }
+                ],
+            },
+        )
+        port = "TenGigE0/0/0/2"
+        yield case(
+            "rip-ethernet-passive-port-policy-guard",
+            "router rip\n"
+            f" interface {port}\n"
+            "  passive-interface\n"
+            "  route-policy BLOCK in\n"
+            "  route-policy BLOCK out",
+            rip={
+                "profile": "iosxr",
+                "rip-process": [
+                    {
+                        "id": "default",
+                        "family": "ipv4",
+                        "syntax": "xr",
+                        "vrf": "default",
+                        "rip-interface": [
+                            {
+                                "name": port,
+                                "enabled": True,
+                                "passive": True,
+                                "route-policy-in": "BLOCK",
+                                "route-policy-out": "BLOCK",
+                            }
+                        ],
+                    }
+                ],
+            },
+        )
+
+    if platform == "nxos":
+        partner = "Ethernet1/30"
+        local = "Ethernet1/31"
+        yield case(
+            "rip-ethernet-partner-exact-filters-and-passive-lan-guard",
+            "feature rip\n"
+            "router rip PARTNER\n"
+            " address-family ipv4 unicast\n"
+            f"interface {partner}\n"
+            " ip router rip PARTNER\n"
+            " ip rip route-filter prefix-list PARTNER-IN in\n"
+            " ip rip route-filter prefix-list PARTNER-OUT out\n"
+            f"interface {local}\n"
+            " ip router rip PARTNER\n"
+            " ip rip passive-interface\n"
+            " ip rip route-filter prefix-list LOCAL-BLOCK in",
+            interfaces={
+                "interface": [
+                    {"name": partner, "config": {"name": partner}},
+                    {"name": local, "config": {"name": local}},
+                ]
+            },
+            system={"config": {"nxos-feature": ["rip"]}},
+            rip={
+                "profile": "nxos",
+                "rip-process": [
+                    {
+                        "id": "PARTNER",
+                        "family": "ipv4",
+                        "syntax": "nxos",
+                        "vrf": "default",
+                        "rip-interface": [
+                            {
+                                "name": partner,
+                                "enabled": True,
+                                "route-filter-in": {"prefix-list": "PARTNER-IN"},
+                                "route-filter-out": {"prefix-list": "PARTNER-OUT"},
+                            },
+                            {
+                                "name": local,
+                                "enabled": True,
+                                "passive": True,
+                                "route-filter-in": {"prefix-list": "LOCAL-BLOCK"},
+                            },
+                        ],
+                    }
+                ],
+            },
+        )
+
 
 def extension_vectors(platform, port, case):
     """Hand-authored expected values, independent of the CLI projection and renderer."""
@@ -1522,6 +1668,237 @@ def platform_service_vectors(platform, case):
             },
             "punt-node-ospf",
             "lpts pifib hardware police location 0/2/CPU0\n flow ospf unicast default rate 3100",
+        )
+
+
+def interface_icmp_vectors(platform, port, case):
+    """Omitted, explicitly enabled and explicitly disabled are distinct."""
+    if platform not in {"ios", "iosxe", "iosxe_sdwan", "iosxr", "nxos"}:
+        return
+    xr = platform == "iosxr"
+    for redirects in (None, False, True):
+        unreachable_values = (None,) if platform == "iosxe_sdwan" else (None, False, True)
+        for unreachables in unreachable_values:
+            controls = {"profile": platform}
+            lines = [f"interface {port}"]
+            if redirects is not None:
+                controls["redirects-enabled"] = redirects
+                lines.append(
+                    " " + ("" if redirects else "no ") + ("ipv4" if xr else "ip") + " redirects"
+                )
+            if unreachables is not None:
+                controls["unreachables-enabled"] = unreachables
+                if xr:
+                    lines.append(
+                        " " + ("no " if unreachables else "") + "ipv4 unreachables disable"
+                    )
+                else:
+                    lines.append(" " + ("" if unreachables else "no ") + "ip unreachables")
+            if len(lines) == 1:
+                continue
+            states = {None: "omitted", False: "off", True: "on"}
+            key = (
+                f"icmp-interface-redirects-{states[redirects]}-unreachables-{states[unreachables]}"
+            )
+            config = {"name": port, "ipv4-icmp": controls}
+            yield case(
+                key, "\n".join(lines), interfaces={"interface": [{"name": port, "config": config}]}
+            )
+
+
+def routing_platform_vectors(platform, case):
+    if platform == "iosxe":
+        for mode in ("cgn", "default"):
+            yield case(
+                "cgnmode-" + mode,
+                "ip nat settings mode " + mode,
+                **{"ios-cgn": {"profile": platform, "mode": mode}},
+            )
+        for count in (1, 2, 10):
+            rows = [
+                {"name": f"NODE{i}", "format": "usid-f3216", "prefix": f"2001:db8:{i:x}::/48"}
+                for i in range(1, count + 1)
+            ]
+            lines = ["segment-routing srv6", " locators"]
+            for i in range(1, count + 1):
+                lines.extend(
+                    [f"  locator NODE{i}", "   format usid-f3216", f"   prefix 2001:db8:{i:x}::/48"]
+                )
+            yield case(
+                f"usidlocators-{count}",
+                "\n".join(lines),
+                **{"iosxe-srv6": {"profile": platform, "locator": rows}},
+            )
+    if platform == "iosxr":
+        yield case(
+            "classify-xr-dscp",
+            "class-map match-any LAB-SIGNAL\n"
+            " match dscp cs5\n"
+            "end-class-map\n"
+            "policy-map LAB-MARK\n"
+            " class LAB-SIGNAL\n"
+            "  set dscp cs4\n"
+            " end-class\n"
+            "end-policy-map",
+            **{
+                "qos": {
+                    "profile": "iosxr",
+                    "qos-class-map": [
+                        {
+                            "name": "LAB-SIGNAL",
+                            "map-type": "standard",
+                            "match-mode": "match-any",
+                            "qos-match": [{"kind": "dscp", "value": "cs5"}],
+                        }
+                    ],
+                    "qos-policy-map": [
+                        {
+                            "name": "LAB-MARK",
+                            "policy-type": "class-based",
+                            "qos-policy-class": [
+                                {
+                                    "name": "LAB-SIGNAL",
+                                    "qos-action": [{"kind": "set-dscp", "value": "cs4"}],
+                                }
+                            ],
+                        }
+                    ],
+                    "qos-service-policy-binding": [],
+                    "qos-interface-setting": [],
+                }
+            },
+        )
+        yield case(
+            "shaping-xr-percent",
+            "policy-map LAB-EGRESS\n"
+            " class class-default\n"
+            "  shape average percent 20\n"
+            " end-class\n"
+            "end-policy-map\n"
+            "interface TenGigE0/0/0/1\n"
+            " service-policy output LAB-EGRESS\n"
+            "!",
+            **{
+                "qos": {
+                    "profile": "iosxr",
+                    "qos-class-map": [],
+                    "qos-policy-map": [
+                        {
+                            "name": "LAB-EGRESS",
+                            "policy-type": "class-based",
+                            "qos-policy-class": [
+                                {
+                                    "name": "class-default",
+                                    "qos-action": [{"kind": "shape-percent", "value": "20"}],
+                                }
+                            ],
+                        }
+                    ],
+                    "qos-service-policy-binding": [
+                        {
+                            "target-kind": "interface",
+                            "target": "TenGigE0/0/0/1",
+                            "direction": "output",
+                            "policy-name": "LAB-EGRESS",
+                            "policy-type": "class-based",
+                        }
+                    ],
+                    "qos-interface-setting": [],
+                },
+                "interfaces": {
+                    "interface": [{"name": "TenGigE0/0/0/1", "config": {"name": "TenGigE0/0/0/1"}}]
+                },
+            },
+        )
+        yield case(
+            "policing-xr-ingress",
+            "class-map match-any LAB-BULK\n"
+            " match dscp af31\n"
+            "end-class-map\n"
+            "policy-map LAB-INGRESS\n"
+            " class LAB-BULK\n"
+            "  police rate 5 gbps\n"
+            "   conform-action transmit\n"
+            "   exceed-action drop\n"
+            "  !\n"
+            " end-class\n"
+            "end-policy-map\n"
+            "interface TenGigE0/0/0/1\n"
+            " service-policy input LAB-INGRESS\n"
+            "!",
+            **{
+                "qos": {
+                    "profile": "iosxr",
+                    "qos-class-map": [
+                        {
+                            "name": "LAB-BULK",
+                            "map-type": "standard",
+                            "match-mode": "match-any",
+                            "qos-match": [{"kind": "dscp", "value": "af31"}],
+                        }
+                    ],
+                    "qos-policy-map": [
+                        {
+                            "name": "LAB-INGRESS",
+                            "policy-type": "class-based",
+                            "qos-policy-class": [
+                                {
+                                    "name": "LAB-BULK",
+                                    "qos-action": [
+                                        {
+                                            "kind": "police",
+                                            "rate": "5",
+                                            "unit": "gbps",
+                                            "conform": "transmit",
+                                            "exceed": "drop",
+                                        }
+                                    ],
+                                }
+                            ],
+                        }
+                    ],
+                    "qos-service-policy-binding": [
+                        {
+                            "target-kind": "interface",
+                            "target": "TenGigE0/0/0/1",
+                            "direction": "input",
+                            "policy-name": "LAB-INGRESS",
+                            "policy-type": "class-based",
+                        }
+                    ],
+                    "qos-interface-setting": [],
+                },
+                "interfaces": {
+                    "interface": [{"name": "TenGigE0/0/0/1", "config": {"name": "TenGigE0/0/0/1"}}]
+                },
+            },
+        )
+
+
+def managed_group_vectors(case):
+    # The peer groups must already exist. Do not synthesize membership.
+    for label, suffix, modifiers in (
+        ("bare", "", {}),
+        ("threshold-low", " 1", {"threshold-percent": 1}),
+        ("threshold-high", " 100", {"threshold-percent": 100}),
+        ("restart-only", " restart 1", {"restart-minutes": 1}),
+        ("timed", " 80 restart 10", {"threshold-percent": 80, "restart-minutes": 10}),
+        ("restart-max", " 75 restart 65535", {"threshold-percent": 75, "restart-minutes": 65535}),
+    ):
+        family = {
+            "name": "ipv4-unicast",
+            "profile": "iosxe_sdwan",
+            "peer-group-limit": [
+                {"name": "PARTNER", "maximum-prefix": 250, **modifiers},
+                {"name": "PARTNER-B", "maximum-prefix": 1000},
+            ],
+        }
+        yield case(
+            "grouplimit-" + label,
+            "router bgp 64512\n address-family ipv4 unicast\n"
+            f"  neighbor PARTNER maximum-prefix 250{suffix}\n"
+            "  neighbor PARTNER-B maximum-prefix 1000\n exit-address-family",
+            routing={"bgp": {"config": {"local-as": 64512}, "afi-safi": [family]}},
         )
 
 
@@ -3231,9 +3608,19 @@ def vectors(platform):
     yield from bridge_vectors(platform, case)
     yield from access_vectors(platform, port, case)
     yield from rip_vectors(platform, port, case)
+    yield from routing_platform_vectors(platform, case)
     yield from extension_vectors(platform, port, case)
     yield from platform_service_vectors(platform, case)
     yield from global_bgp_vectors(platform, case)
+    yield from interface_icmp_vectors(platform, port, case)
+    if managed:
+        yield from managed_group_vectors(case)
+        for enabled in (True, False):
+            yield case(
+                f"routing6-managed-{int(enabled)}",
+                ("" if enabled else "no ") + "ipv6 unicast-routing",
+                **{"iosxe-sdwan-lan-ip": {"profile": platform, "ipv6-routing": enabled}},
+            )
 
 
 def write():

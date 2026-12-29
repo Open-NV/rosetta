@@ -4208,5 +4208,185 @@
         }
       }
     }
+  },
+  {
+    "id": "icmp-interface-redirects-omitted-unreachables-off",
+    "native": "interface GigabitEthernet0/1\n no ip unreachables\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "ipv4-icmp": {
+                  "profile": "ios",
+                  "unreachables-enabled": false
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-interface-redirects-omitted-unreachables-on",
+    "native": "interface GigabitEthernet0/1\n ip unreachables\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "ipv4-icmp": {
+                  "profile": "ios",
+                  "unreachables-enabled": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-interface-redirects-off-unreachables-omitted",
+    "native": "interface GigabitEthernet0/1\n no ip redirects\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "ipv4-icmp": {
+                  "profile": "ios",
+                  "redirects-enabled": false
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-interface-redirects-off-unreachables-off",
+    "native": "interface GigabitEthernet0/1\n no ip redirects\n no ip unreachables\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "ipv4-icmp": {
+                  "profile": "ios",
+                  "redirects-enabled": false,
+                  "unreachables-enabled": false
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-interface-redirects-off-unreachables-on",
+    "native": "interface GigabitEthernet0/1\n no ip redirects\n ip unreachables\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "ipv4-icmp": {
+                  "profile": "ios",
+                  "redirects-enabled": false,
+                  "unreachables-enabled": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-interface-redirects-on-unreachables-omitted",
+    "native": "interface GigabitEthernet0/1\n ip redirects\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "ipv4-icmp": {
+                  "profile": "ios",
+                  "redirects-enabled": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-interface-redirects-on-unreachables-off",
+    "native": "interface GigabitEthernet0/1\n ip redirects\n no ip unreachables\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "ipv4-icmp": {
+                  "profile": "ios",
+                  "redirects-enabled": true,
+                  "unreachables-enabled": false
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-interface-redirects-on-unreachables-on",
+    "native": "interface GigabitEthernet0/1\n ip redirects\n ip unreachables\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "ipv4-icmp": {
+                  "profile": "ios",
+                  "redirects-enabled": true,
+                  "unreachables-enabled": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
   }
 ]

@@ -26,7 +26,7 @@ subset. Referenced route maps must be reviewed separately.
 The [managed XE examples](../fixtures/research/iosxe_sdwan.json) include
 one rejected global group limit and one AF-scoped reference to an external
 group. Cisco's [qualified syntax](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html)
-permits a group token. The fragment has no local definition, so strict
-translation remains unavailable. SONiC CONFIG_DB group syntax is also
-outside this implementation. No template test proves policy behavior on a
+permits a group token. The [managed IPv4 group limit](managed-bgp-limits.md)
+round-trips as a reference. The group remains an unresolved dependency.
+SONiC CONFIG_DB group syntax is outside this implementation. No template test proves policy behavior on a
 running peer.

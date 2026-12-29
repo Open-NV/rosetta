@@ -27,7 +27,7 @@ def test_global_forms_validate_and_render_in_profile(profile, command, expected)
 def test_unrelated_global_or_interface_commands_are_not_claimed():
     system = {}
     assert not icmp.global_command("ios", "ip route 192.0.2.0 255.255.255.0 Null0", system)
-    assert not icmp.consume("ios", "GigabitEthernet0/0", "no ip redirects", {})
+    assert not icmp.consume("ios", "GigabitEthernet0/0", "no ip redirects extra", {})
     assert system == {}
 
 

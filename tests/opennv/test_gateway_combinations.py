@@ -45,7 +45,10 @@ GROUPS = {
         "switching-mstp": ["iosxe-mst-region-map", "iosxe-mst-instance-priority"],
     },
     "iosxe_sdwan": {
-        "lan-ipv6": ["iosxe-sdwan-lan-ipv6-unicast-routing"],
+        "lan-ipv6": [
+            "iosxe-sdwan-lan-ipv6-unicast-routing",
+            "iosxe-sdwan-lan-ipv6-unicast-routing-disable",
+        ],
         "dns-server": ["iosxe-sdwan-lan-dns-server", "iosxe-sdwan-lan-dns-server-disable"],
         "dns-proxy": ["iosxe-sdwan-lan-dns-proxy", "iosxe-sdwan-lan-dns-proxy-disable"],
         "lan-pim": [

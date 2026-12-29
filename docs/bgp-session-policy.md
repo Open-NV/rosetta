@@ -14,11 +14,13 @@ router bgp 64512
  neighbor 192.0.2.18 ttl-security hops 1
 ```
 
-`default-originate` without a route map is also modeled. The optional route map must exist in the target configuration. TTL security accepts hop counts from 1 through 254. Cisco documents this control for eBGP peers, including multihop eBGP. Cisco makes this setting mutually exclusive with `ebgp-multihop` on the same peer. Configure the check on both peers for protection in both directions.
+`default-originate` without a route map is also modeled. The optional route map must exist in the target configuration. When merging into a neighbor with conditional origination, an explicit bare command requires separate review. It could advertise a default even when the old condition is false. An unrelated neighbor edit preserves the condition. TTL security accepts hop counts from 1 through 254. Cisco documents this control for eBGP peers, including multihop eBGP. Cisco makes this setting mutually exclusive with `ebgp-multihop` on the same peer. Configure the check on both peers for protection in both directions.
 
 The [IOS neighbor command reference](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp3.html) and [IOS XE BGP guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-bgp4.html) explain how origination and route maps interact. Confirm which prefixes satisfy the condition and verify the default at the peer before and after withdrawing the trigger. Inbound soft reconfiguration retains updates and can consume significant memory. Check actual peer capabilities and route volume separately. A route-refresh exchange alone does not prove update retention.
 
 [Cisco IOS BGP command reference](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp4.html) · [Cisco IOS XE 17.x BGP neighbor session options](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-neighbor-0.html)
+
+[Autonomous Catalyst 8000V 17.18.5](../lab/c8000v/README.md#observed-global-neighbor-settings) returned the exact global BGP process and neighbor settings in [trial 2](../fixtures/captures/iosxe/c8000v-bgp/trial-2.json). The candidate requested unconditional default origination. The conditional route map shown above, remote acceptance, actual TTL checks, saved configuration and restart behavior remain unverified. [Trial 1](../fixtures/captures/iosxe/c8000v-bgp/trial-1.json) stopped before sending the candidate.
 
 ## Arista EOS
 

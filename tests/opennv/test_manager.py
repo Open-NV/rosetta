@@ -26,6 +26,16 @@ OUTCOMES = {
     "unmodeled-existing": "existing-unsupported",
     "unmodeled-proposal": "proposed-unsupported",
     "empty-proposal": "proposed-empty",
+    "rip-service-network": "different",
+    "rip-passive": "different",
+    "icmp-redirect-disable": "different",
+    "icmp-redirect-omitted": "different",
+    "ipv6-forwarding-disable": "different",
+    "ipv6-forwarding-omitted": "different",
+    "urpf-cli-addon": "proposed-unsupported",
+    "urpf-cli-omitted": "existing-unsupported",
+    "bgp-named-limit": "different",
+    "bgp-named-limit-outside-af": "proposed-unsupported",
 }
 
 

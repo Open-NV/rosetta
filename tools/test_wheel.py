@@ -88,6 +88,12 @@ def main():
         os.chdir(directory)
         try:
             smoke()
+            from opennv_rosetta import controller
+
+            for sample in ("aar", "omp", "sig", "tags"):
+                native = (FIXTURES / "controller" / f"{sample}.cfg").read_text()
+                review = controller.audit(native)
+                assert review["round_trip"] and bool(review["unresolved"]) == (sample == "tags")
             # Load only the comparison helper. Never put the checkout on sys.path
             # or execute the baseline writer in the helper's __main__ block.
             fingerprint = runpy.run_path(str(CHECKOUT / "tools/syntax_baseline.py"))["fingerprint"]

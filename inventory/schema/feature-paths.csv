@@ -7,7 +7,7 @@ iosxe,NTP,ntp,Cisco-IOS-XE-ntp.yang,native/ntp/orphan,uint8,9daa29934a24589a84e1
 iosxe,PTP and SyncE,ptp,Cisco-IOS-XE-ptp.yang,native/ptp/domain,uint8,4208977448995d013d7f3a2942cf16997e0a3e2b621897a4c3ac8b4751f5a71b
 iosxe,Console and VTY,line/vty,Cisco-IOS-XE-line.yang,native/line/vty/last,uint16,e76711b37ada20b87279ec6cad048a6fea69976e4147eb2a90b037718983d889
 iosxe,Local users and RBAC,native/username,Cisco-IOS-XE-native.yang,native/username/mac,empty,15b26ef966b65b33e4c845ccb634de25c5913ab2e7bb859dcc8c4ed46c239ea3
-iosxe,AAA method lists,aaa/authorization,Cisco-IOS-XE-aaa.yang,native/aaa/authorization/console,empty,93bd9227e26c6a8b79075a8e15ba7057879d228aa645574b43d471699db572e6
+iosxe,AAA method lists,aaa/authorization,Cisco-IOS-XE-aaa.yang,native/aaa/authorization/console,empty,d9cdf68da6f10fb92c14a0a28f18788ec80f93691fe3cb3cc9ac79320dbb3c7e
 iosxe,RADIUS,radius-server,Cisco-IOS-XE-aaa.yang,native/radius-server/timeout,uint16,1edff6da89d9fd5e5144c5209acdf8b3f7182eed8614d9b23861669585b5604f
 iosxe,TACACS+,tacacs-server,Cisco-IOS-XE-aaa.yang,native/tacacs-server/timeout,uint16,f893b4310e5755041d23e81499e2ece950ea8df265503591957ca5299610c9e6
 iosxe,SSH,ssh-server,Cisco-IOS-XE-yang-interfaces-cfg.yang,yang-interfaces-cfg-data/ssh-server/macs/hmac-sha1,boolean,6161ba0fe9e4be1a33b9123b7936b923e77c1e515ac3a6b3c8abb07ae3f5fa39
@@ -19,108 +19,108 @@ iosxe,Configuration transactions,archive/log,Cisco-IOS-XE-native.yang,native/arc
 iosxe,Licensing,license,Cisco-IOS-XE-license.yang,native/license/udi/sn,string,76a834521988f4915470c2e2b6f061b48b038329ac447cf4af0c3e6f47978e93
 iosxe,RESTCONF,restconf,Cisco-IOS-XE-yang-interfaces-cfg.yang,yang-interfaces-cfg-data/acl/restconf/ipv4-acl-name,string,54c3a92e24a0f4a7054bb0334b28c55109f1118fae0a9740c63c6066029f3ef1
 iosxe,Syslog,logging/trap,Cisco-IOS-XE-logging.yang,native/logging/trap/severity,union,e41db7f5f30045c053a4ad89520ec41342775243e8862f8a3bc80b1aad067b08
-iosxe,SNMP,snmp-server,Cisco-IOS-XE-snmp.yang,native/snmp-server/contact,string,ce82acd681868cd67f91328fd2c09c8bb97a402093b4bc585a6b3cfe4ac94e73
+iosxe,SNMP,snmp-server,Cisco-IOS-XE-snmp.yang,native/snmp-server/contact,string,576e5d2e276df51bccecb576adcbaa9fcdd4ea6cd8edad88f1c2dc5341881e93
 iosxe,NetFlow and IPFIX,flow/exporter,Cisco-IOS-XE-flow.yang,native/flow/exporter/mtu,uint16,98f7fdd1d4373c0a6f4fa783eae5b1f7bf4f0c4996c96c24e4cf0646763987fb
 iosxe,SPAN and ERSPAN,monitor/session,Cisco-IOS-XE-native.yang,native/monitor/session/id,uint8,d82d940a507d637ec455edfdcc227bd360f7aee1ae44756a15ad6231910fa2af
 iosxe,Active probes,sla,Cisco-IOS-XE-sla.yang,native/ip/sla/low-memory,uint32,07252e4a9cf441f566b0b89cc7366e73bf11334a1ea4e14f5ec1be154e55efa4
-iosxe,Environmental alarms,envmon,Cisco-IOS-XE-snmp.yang,native/snmp-server/enable/enable-choice/traps/envmon/fan,empty,ce82acd681868cd67f91328fd2c09c8bb97a402093b4bc585a6b3cfe4ac94e73
-iosxe,Ethernet identity,interface/gigabitethernet/description,Cisco-IOS-XE-interfaces.yang,native/interface/GigabitEthernet/description,string,c52ad978b496a4d9b6061a88e27f1aa1e4aa5273b00e48f0cca7e96390f685e3
-iosxe,Administrative state,interface/gigabitethernet/shutdown,Cisco-IOS-XE-interfaces.yang,native/interface/GigabitEthernet/shutdown,empty,c52ad978b496a4d9b6061a88e27f1aa1e4aa5273b00e48f0cca7e96390f685e3
-iosxe,Frame size,interface/ethernet/mtu,Cisco-IOS-XE-interfaces.yang,native/interface/Ethernet/mtu,uint16,c52ad978b496a4d9b6061a88e27f1aa1e4aa5273b00e48f0cca7e96390f685e3
+iosxe,Environmental alarms,envmon,Cisco-IOS-XE-snmp.yang,native/snmp-server/enable/enable-choice/traps/envmon/fan,empty,576e5d2e276df51bccecb576adcbaa9fcdd4ea6cd8edad88f1c2dc5341881e93
+iosxe,Ethernet identity,interface/gigabitethernet/description,Cisco-IOS-XE-interfaces.yang,native/interface/GigabitEthernet/description,string,daef5be894032f335efe242a2a300b9bc3f2be415e8290601f530fa1c13c24b0
+iosxe,Administrative state,interface/gigabitethernet/shutdown,Cisco-IOS-XE-interfaces.yang,native/interface/GigabitEthernet/shutdown,empty,daef5be894032f335efe242a2a300b9bc3f2be415e8290601f530fa1c13c24b0
+iosxe,Frame size,interface/ethernet/mtu,Cisco-IOS-XE-interfaces.yang,native/interface/Ethernet/mtu,uint16,daef5be894032f335efe242a2a300b9bc3f2be415e8290601f530fa1c13c24b0
 iosxe,Port speed and duplex,gigabitethernet/speed,Cisco-IOS-XE-ethernet.yang,native/interface/GigabitEthernet/speed/auto,empty,05b53725b0d7428b794ac9ed549d825ac46e45be8e6b755a2f24d79c91e01f5b
 iosxe,Optics and PHY,transceiver,Cisco-IOS-XE-native.yang,native/transceiver/type/all/monitoring/interval,uint16,b665388d68c79684179514f7857e4d58eb0b3ee7ad65616a2c65bc1991eb88c5
-iosxe,Ethernet pause,ethernet/flowcontrol,Cisco-IOS-XE-interfaces.yang,native/interface/Ethernet/flowcontrol/send,enumeration,c52ad978b496a4d9b6061a88e27f1aa1e4aa5273b00e48f0cca7e96390f685e3
+iosxe,Ethernet pause,ethernet/flowcontrol,Cisco-IOS-XE-interfaces.yang,native/interface/Ethernet/flowcontrol/send,enumeration,daef5be894032f335efe242a2a300b9bc3f2be415e8290601f530fa1c13c24b0
 iosxe,Breakout and lanes,breakout,Cisco-IOS-XE-native.yang,native/hw-module/breakout/port-number,uint8,93c0c7034402bea46464fdb5349cfa57f7eea4916a5f903ca85f0fe9cb761275
 iosxe,PoE,power/inline,Cisco-IOS-XE-power.yang,native/power/inline/logging/global,empty,6660ced6a53451f89002671329d75fd69f0b048ac73bcd9a75eed9e62c387fcf
-iosxe,Chassis and stacking,stackwise-virtual,Cisco-IOS-XE-stackwise-virtual.yang,native/stackwise-virtual/domain/domain,uint16,2c6533207dfbea1c6d9a7e1d0ddc4598df80ff15fa6b68471a32b2591bc29893
+iosxe,Chassis and stacking,stackwise-virtual,Cisco-IOS-XE-stackwise-virtual.yang,native/stackwise-virtual/domain/domain,uint16,cfcb2fa56198f07fc8aa1ff26b5b6ddb896a119b89d69ebed062eba9260bb9bf
 iosxe,Link detection,carrier-delay,Cisco-IOS-XE-track.yang,native/track/tracked-object/carrier-delay,empty,8e3cf9a76402894105b3be8bb1a3e9defeb0d2707e45207e06463a0bdd88a9b2
-iosxe,Loopback,interface/loopback,Cisco-IOS-XE-interfaces.yang,native/interface/Loopback/mtu,uint16,c52ad978b496a4d9b6061a88e27f1aa1e4aa5273b00e48f0cca7e96390f685e3
-iosxe,Ethernet WAN,gigabitethernet/ip/address,Cisco-IOS-XE-interfaces.yang,native/interface/GigabitEthernet/ip/address/negotiated,empty,c52ad978b496a4d9b6061a88e27f1aa1e4aa5273b00e48f0cca7e96390f685e3
-iosxe,802.1Q subinterfaces,encapsulation/dot1q,Cisco-IOS-XE-interfaces.yang,native/interface/SM/encapsulation/dot1Q/native,empty,c52ad978b496a4d9b6061a88e27f1aa1e4aa5273b00e48f0cca7e96390f685e3
+iosxe,Loopback,interface/loopback,Cisco-IOS-XE-interfaces.yang,native/interface/Loopback/mtu,uint16,daef5be894032f335efe242a2a300b9bc3f2be415e8290601f530fa1c13c24b0
+iosxe,Ethernet WAN,gigabitethernet/ip/address,Cisco-IOS-XE-interfaces.yang,native/interface/GigabitEthernet/ip/address/negotiated,empty,daef5be894032f335efe242a2a300b9bc3f2be415e8290601f530fa1c13c24b0
+iosxe,802.1Q subinterfaces,encapsulation/dot1q,Cisco-IOS-XE-interfaces.yang,native/interface/SM/encapsulation/dot1Q/native,empty,daef5be894032f335efe242a2a300b9bc3f2be415e8290601f530fa1c13c24b0
 iosxe,QinQ and EVC,dot1ad,Cisco-IOS-XE-ethernet-oam.yang,native/interface/BDI/ethernet/dot1ad/nni,empty,218cdb350cf5696d4aab68fbc7837824594157978740691b033ece44eb53dc9c
 iosxe,Port aggregation,port-channel,Cisco-IOS-XE-ethernet.yang,native/port-channel/auto,empty,ce4109329b227daca6069a963c19af77d264f212e9ebedd1b4ad8126f50b6d65
 iosxe,LACP,lacp,Cisco-IOS-XE-native.yang,native/lacp/system-priority,uint16,cd613a8b754ee662adfb2d3a6e06abd119b674c4e421baf394fa9478dc6c38ad
 iosxe,VLAN database,vlan/vlan-list,Cisco-IOS-XE-vlan.yang,native/vlan/vlan-list/id,uint16,9661d22ec8b4172d0ac53151c4c65f2c2bc2e93a4d954ac08a258afa7d3392a7
-iosxe,Access VLAN,switchport/access/vlan,Cisco-IOS-XE-switch.yang,native/interface/ucse/switchport/access/vlan/name,string,154704792d5d6584a377f9b85582ecd2aab776b6d0254cb55153b263d3021844
-iosxe,Trunk VLANs,switchport/trunk/native,Cisco-IOS-XE-switch.yang,native/interface/ucse/switchport/trunk/native/vlan,union,154704792d5d6584a377f9b85582ecd2aab776b6d0254cb55153b263d3021844
-iosxe,SVI and IRB,interface/vlan,Cisco-IOS-XE-interfaces.yang,native/interface/Vlan/mtu,uint16,c52ad978b496a4d9b6061a88e27f1aa1e4aa5273b00e48f0cca7e96390f685e3
+iosxe,Access VLAN,switchport/access/vlan,Cisco-IOS-XE-switch.yang,native/interface/ucse/switchport/access/vlan/name,string,8c460e3de0b6fda760fe16f798b2fa5f245015afc3f87f52d7ec6f22bcd64f73
+iosxe,Trunk VLANs,switchport/trunk/native,Cisco-IOS-XE-switch.yang,native/interface/ucse/switchport/trunk/native/vlan,union,8c460e3de0b6fda760fe16f798b2fa5f245015afc3f87f52d7ec6f22bcd64f73
+iosxe,SVI and IRB,interface/vlan,Cisco-IOS-XE-interfaces.yang,native/interface/Vlan/mtu,uint16,daef5be894032f335efe242a2a300b9bc3f2be415e8290601f530fa1c13c24b0
 iosxe,VTP and DTP,vtp,Cisco-IOS-XE-vtp.yang,native/vtp/file,string,15424c0a8a898237411821a345be77e69cd014ef7c77f36ff1d3a723d4951080
 iosxe,Private VLAN,private-vlan,Cisco-IOS-XE-vlan.yang,native/interface/Vlan/private-vlan/mapping,string,28421708f6e73054ca0cab86c97890f8df855111dbbc66ed94bc2a67fc6106d1
-iosxe,Bridging and FDB,bridge-domain,Cisco-IOS-XE-bridge-domain.yang,native/bridge-domain/brd-id/shutdown,empty,5b7e88c240c84b76589997d98ff9f4d2ce1baf0e800f9a6328b13f00648777f9
+iosxe,Bridging and FDB,bridge-domain,Cisco-IOS-XE-bridge-domain.yang,native/bridge-domain/brd-id/shutdown,empty,605c9f4912d06495268fc9fe25c6ac9d3fdb3ac50490a6ddde93d29f18240729
 iosxe,STP,spanning-tree,Cisco-IOS-XE-spanning-tree.yang,native/spanning-tree/mode,enumeration,a97a45a19d81e7c84cdf0c006cd2aad6ab16d1538d5c488f3aea45bfe08afbd5
 iosxe,STP edge protection,portfast,Cisco-IOS-XE-spanning-tree.yang,native/spanning-tree/portfast/default,empty,a97a45a19d81e7c84cdf0c006cd2aad6ab16d1538d5c488f3aea45bfe08afbd5
-iosxe,Storm control,storm-control,Cisco-IOS-XE-interfaces.yang,native/interface/SM/storm-control/action/trap,empty,c52ad978b496a4d9b6061a88e27f1aa1e4aa5273b00e48f0cca7e96390f685e3
+iosxe,Storm control,storm-control,Cisco-IOS-XE-interfaces.yang,native/interface/SM/storm-control/action/trap,empty,daef5be894032f335efe242a2a300b9bc3f2be415e8290601f530fa1c13c24b0
 iosxe,CDP,cdp,Cisco-IOS-XE-cdp.yang,native/cdp/run,empty,f83fb66f7f4b1811c6fbfe52fa0b49d75d9095263132b996df06c82d0be0bd48
 iosxe,LLDP,lldp,Cisco-IOS-XE-lldp.yang,native/lldp/run,empty,7f53a81029b97178752ec9e8cb6d548a771eedf266d7ebd3a93e29192ce2c22a
 iosxe,Multichassis aggregation,mc-lag,Cisco-IOS-XE-ethernet.yang,native/port-channel/mc-lag,empty,ce4109329b227daca6069a963c19af77d264f212e9ebedd1b4ad8126f50b6d65
-iosxe,Port security,port-security,Cisco-IOS-XE-switch.yang,native/interface/ucse/switchport/port-security/violation,enumeration,154704792d5d6584a377f9b85582ecd2aab776b6d0254cb55153b263d3021844
+iosxe,Port security,port-security,Cisco-IOS-XE-switch.yang,native/interface/ucse/switchport/port-security/violation,enumeration,8c460e3de0b6fda760fe16f798b2fa5f245015afc3f87f52d7ec6f22bcd64f73
 iosxe,802.1X and MAB,dot1x,Cisco-IOS-XE-dot1x.yang,native/dot1x/system-auth-control,empty,cd1957ffaa3f9bc0e825fa537eda88aeefbeeab5b590f32695881d6456c454c5
 iosxe,DHCP snooping,dhcp/snooping,Cisco-IOS-XE-dhcp.yang,native/ip/dhcp/snooping,empty,38c031b3d27daa3696ba169e7fc36c0072365f1ea6d1fb73cc245d59514873a4
 iosxe,ARP inspection and IP source guard,arp/inspection,Cisco-IOS-XE-ip.yang,native/ip/arp/inspection/vlan,string,9af2e2feab85540a5c5cb85c8db9427e7c92a7a95e6a7489566de953d37546d7
 iosxe,Global IPv4 routing,native/ip/routing,Cisco-IOS-XE-ip.yang,native/ip/routing/protocol/purge/interface,boolean,9af2e2feab85540a5c5cb85c8db9427e7c92a7a95e6a7489566de953d37546d7
 iosxe,Global IPv6 unicast routing,native/ipv6/unicast-routing,Cisco-IOS-XE-ipv6.yang,native/ipv6/unicast-routing,empty,57bd29b703a6c6f96b429cc9ab430061a5bd395a59c0ce820f49103c1120f7ec
-iosxe,IPv4 addressing,gigabitethernet/ip/address,Cisco-IOS-XE-interfaces.yang,native/interface/GigabitEthernet/ip/address/negotiated,empty,c52ad978b496a4d9b6061a88e27f1aa1e4aa5273b00e48f0cca7e96390f685e3
-iosxe,IPv6 addressing,gigabitethernet/ipv6/address,Cisco-IOS-XE-interfaces.yang,native/interface/GigabitEthernet/ipv6/address/prefix-name/name,string,c52ad978b496a4d9b6061a88e27f1aa1e4aa5273b00e48f0cca7e96390f685e3
+iosxe,IPv4 addressing,gigabitethernet/ip/address,Cisco-IOS-XE-interfaces.yang,native/interface/GigabitEthernet/ip/address/negotiated,empty,daef5be894032f335efe242a2a300b9bc3f2be415e8290601f530fa1c13c24b0
+iosxe,IPv6 addressing,gigabitethernet/ipv6/address,Cisco-IOS-XE-interfaces.yang,native/interface/GigabitEthernet/ipv6/address/prefix-name/name,string,daef5be894032f335efe242a2a300b9bc3f2be415e8290601f530fa1c13c24b0
 iosxe,Neighbor discovery,ipv6/nd,Cisco-IOS-XE-nd.yang,native/ipv6/nd/ns-interval,uint32,9d4a552bd9c9eb5ca3632711cf2755a6b85450830be9985218072454fb5bfa83
 iosxe,VRF and route leaking,vrf/definition,Cisco-IOS-XE-ip.yang,native/vrf/definition/rd,ios-types:asn-ip-type,c9c2d3bf620836692e9238bd089deb635330d6c4dad3fa05446faa4f366252a8
 iosxe,DHCP server,dhcp/pool,Cisco-IOS-XE-dhcp.yang,native/ip/dhcp/pool/id,string,38c031b3d27daa3696ba169e7fc36c0072365f1ea6d1fb73cc245d59514873a4
 iosxe,DHCP relay,dhcp/relay,Cisco-IOS-XE-dhcp.yang,native/ip/dhcp/relay/bootp/ignore,empty,38c031b3d27daa3696ba169e7fc36c0072365f1ea6d1fb73cc245d59514873a4
-iosxe,DHCPv6,ipv6/dhcp,Cisco-IOS-XE-dhcp.yang,native/ipv6/dhcp/iana-route-add,empty,636bd8dbff8f526bfb96840144f4064a6fc65a58a6edc019f0357e4965e2eefd
-iosxe,FHRP HSRP,standby/standby-list,Cisco-IOS-XE-hsrp.yang,native/interface/SM/standby/standby-list/ipv6,union,c0c5e2c6201641f31a62b71ce8b3828a8b756ba7ddf5c6b5c1c612d44d80f67b
+iosxe,DHCPv6,ipv6/dhcp,Cisco-IOS-XE-dhcp.yang,native/ipv6/dhcp/iana-route-add,empty,3eac298b56443d3d3769f94155472affc06e9541142dcd58120b864b7747f112
+iosxe,FHRP HSRP,standby/standby-list,Cisco-IOS-XE-hsrp.yang,native/interface/SM/standby/standby-list/ipv6,union,d47f7ec0c74d7dc48e3b233655abca92bf7c6efd38fa99eb51996e94145ee098
 iosxe,FHRP VRRP,vrrp,Cisco-IOS-XE-native.yang,native/fhrp/version/vrrp,enumeration,1a12450052c99676ce92ddaa7aec36e9c31e59e81db17481a93c7dc7bf7dd109
 iosxe,FHRP GLBP,glbp,Cisco-IOS-XE-vlan.yang,native/interface/Vlan/glbp/range/name,string,28421708f6e73054ca0cab86c97890f8df855111dbbc66ed94bc2a67fc6106d1
-iosxe,Anycast gateway,anycast-gateway,Cisco-IOS-XE-l2vpn.yang,native/l2vpn/evpn_cont/evpn/anycast-gateway/mac/auto,empty,672ebf85e39e11269fe0af1da90f0bd40fd657fa7db21944eb4f7501fd134533
-iosxe,NAT44,nat/outside,Cisco-IOS-XE-nat.yang,native/ip/nat/outside/list/id,union,08141de119bd4f12c8b632cb4d1f8b196f1636a517ca0ec1e8ad256f44507aa4
+iosxe,Anycast gateway,anycast-gateway,Cisco-IOS-XE-l2vpn.yang,native/l2vpn/evpn_cont/evpn/anycast-gateway/mac/auto,empty,026a0a4a3e0ffb5c7d30ccca73e405cef363dfefb976b9354f366cbaa9d656b4
+iosxe,NAT44,nat/outside,Cisco-IOS-XE-nat.yang,native/ip/nat/outside/list/id,union,1e2b9ddbd7a9a354c5a2e667db06a6ffeb2b858a4b5fe8f00fee936f5852540a
 iosxe,NAT64 and NPTv6,nat66,Cisco-IOS-XE-nat.yang,native/nat66/max-vpn,uint8,b4c9ae565228880f17e3cb90e99a3945c4d7a962d0c410e664d89d36bf359c2f
-iosxe,Carrier-grade NAT,cgn,Cisco-IOS-XE-nat.yang,native/ip/nat/settings/mode/cgn,empty,08141de119bd4f12c8b632cb4d1f8b196f1636a517ca0ec1e8ad256f44507aa4
-iosxe,Reverse path validation,urpf,Cisco-IOS-XE-platform.yang,native/platform/urpf/loose/counter/ipv4/supress/asymmetric_only,empty,7cb3435ec84d113d14d564d27f10f1422386d807a17e44d1317db2b6c29775be
+iosxe,Carrier-grade NAT,cgn,Cisco-IOS-XE-nat.yang,native/ip/nat/settings/mode/cgn,empty,1e2b9ddbd7a9a354c5a2e667db06a6ffeb2b858a4b5fe8f00fee936f5852540a
+iosxe,Reverse path validation,urpf,Cisco-IOS-XE-platform.yang,native/platform/urpf/loose/counter/ipv4/supress/asymmetric_only,empty,a8807073d6d7cb29538a1116eb7fadffd655735e0cb391eea1347fea9186a7e8
 iosxe,ICMP and path discovery,path-mtu-discovery,Cisco-IOS-XE-ip.yang,native/ip/tcp/path-mtu-discovery/age-timer,union,9af2e2feab85540a5c5cb85c8db9427e7c92a7a95e6a7489566de953d37546d7
 iosxe,Static routes,ip/route,Cisco-IOS-XE-ip.yang,native/ip/route/profile,empty,9af2e2feab85540a5c5cb85c8db9427e7c92a7a95e6a7489566de953d37546d7
-iosxe,Policy-based routing,ip/policy/route-map,Cisco-IOS-XE-interfaces.yang,native/interface/SM/ip/policy/route-map,string,c52ad978b496a4d9b6061a88e27f1aa1e4aa5273b00e48f0cca7e96390f685e3
+iosxe,Policy-based routing,ip/policy/route-map,Cisco-IOS-XE-interfaces.yang,native/interface/SM/ip/policy/route-map,string,daef5be894032f335efe242a2a300b9bc3f2be415e8290601f530fa1c13c24b0
 iosxe,BFD,bfd,Cisco-IOS-XE-bfd.yang,native/bfd/l2cos,uint8,7a95c2d347e36295543497e33d8ae736c32974939f4fd0ff3fb4a2291b2ceb76
 iosxe,RIP and RIPng,rip,Cisco-IOS-XE-rip.yang,native/ipv6/rip/vrf-mode,enumeration,6a3744fe7a9f4d93920cdbf59b323950ac398f01a3e137726e3d06138c8e3a4a
-iosxe,EIGRP,eigrp,Cisco-IOS-XE-eigrp-obsolete.yang,native/router/eigrp/id,union,393b94b89c865fa7b76faf098681366bf7651e23ff1362f164f0dccc135c5691
-iosxe,OSPFv2,ospf,Cisco-IOS-XE-ospf-obsolete.yang,native/router/ospf/id,uint16,26e5dc69f8df3c19a130e6e98a28894bf111cb0ce0adf1e9fb552b05d0226e4a
+iosxe,EIGRP,eigrp,Cisco-IOS-XE-eigrp-obsolete.yang,native/router/eigrp/id,union,b95ea3243308f4db9c47711b1062eb698e358d54e7b5d15778d25f65e2e9684b
+iosxe,OSPFv2,ospf,Cisco-IOS-XE-ospf-obsolete.yang,native/router/ospf/id,uint16,690c3ac25037bd5c4b1345eede4a4e7e5898bcab311926c1566807612181a0fd
 iosxe,OSPFv3,ospfv3,Cisco-IOS-XE-ospfv3.yang,native/router/ospfv3/id,uint16,537041193a0ae22a83964fa70052fc4740d96570a22049c8483e2668a529add9
-iosxe,OSPF areas,ospf/area,Cisco-IOS-XE-ospf-obsolete.yang,native/router/ospf/area/id,ios-types:ospf-area-type,26e5dc69f8df3c19a130e6e98a28894bf111cb0ce0adf1e9fb552b05d0226e4a
+iosxe,OSPF areas,ospf/area,Cisco-IOS-XE-ospf-obsolete.yang,native/router/ospf/area/id,ios-types:ospf-area-type,690c3ac25037bd5c4b1345eede4a4e7e5898bcab311926c1566807612181a0fd
 iosxe,IS-IS,isis,Cisco-IOS-XE-isis.yang,native/router/isis/vrf,string,1b4dbd5ed809dcf5701fd4ca8ba7892cb0f9161347dabb23e33be8cfe184f232
-iosxe,IGP fast reroute,fast-reroute,Cisco-IOS-XE-ospf-obsolete.yang,native/router/ospf/fast-reroute/keep-all-paths,empty,26e5dc69f8df3c19a130e6e98a28894bf111cb0ce0adf1e9fb552b05d0226e4a
+iosxe,IGP fast reroute,fast-reroute,Cisco-IOS-XE-ospf-obsolete.yang,native/router/ospf/fast-reroute/keep-all-paths,empty,690c3ac25037bd5c4b1345eede4a4e7e5898bcab311926c1566807612181a0fd
 iosxe,Redistribution,redistribute,Cisco-IOS-XE-multicast.yang,native/ip/msdp/redistribute/asn,uint16,74bed4607122cf97a706f8af0931bcb958fae5725c2f79c18e703d7c67a48fff
 iosxe,Prefix sets,prefix-list,Cisco-IOS-XE-ip.yang,native/ip/prefix-list/sequence-number,empty,9af2e2feab85540a5c5cb85c8db9427e7c92a7a95e6a7489566de953d37546d7
 iosxe,Community sets,community-list,Cisco-IOS-XE-bgp.yang,native/ip/community-list/expanded/name,string,badae1674c2f02bfc37d8240b8d7c19968aa43bdc844bcc516afa937c88eeaf1
 iosxe,AS path lists,as-path/access-list,Cisco-IOS-XE-bgp.yang,native/ip/as-path/access-list/name,uint16,badae1674c2f02bfc37d8240b8d7c19968aa43bdc844bcc516afa937c88eeaf1
 iosxe,Route maps,route-map,Cisco-IOS-XE-native.yang,native/route-map/name,string,33dcdbf1e628572fbb0ba7cb4d8d4bc92b581052db1868a7930f274bc91d24d0
-iosxe,Instance and AS,router/bgp,Cisco-IOS-XE-bgp.yang,native/router/bgp/id,ios-types:bgp-as-number-type,d8d65101e9cfea87f3cfc860cf058200cbb8161578b75378043c17515c9d5251
-iosxe,Neighbors,bgp/neighbor,Cisco-IOS-XE-bgp.yang,native/router/bgp/neighbor/id,union,d8d65101e9cfea87f3cfc860cf058200cbb8161578b75378043c17515c9d5251
-iosxe,Templates,peer-group,Cisco-IOS-XE-bgp.yang,native/router/bgp/peer-group/neighbor/id,string,d8d65101e9cfea87f3cfc860cf058200cbb8161578b75378043c17515c9d5251
-iosxe,Address families,bgp/address-family,Cisco-IOS-XE-bgp.yang,native/router/bgp/address-family/no-vrf/ipv4/af-name,ios-types:bgp_ipv4_af_type,d8d65101e9cfea87f3cfc860cf058200cbb8161578b75378043c17515c9d5251
-iosxe,Timers and restart,graceful-restart,Cisco-IOS-XE-bgp.yang,native/router/bgp/bgp/graceful-restart/all,empty,d8d65101e9cfea87f3cfc860cf058200cbb8161578b75378043c17515c9d5251
-iosxe,Prefix limits,maximum-prefix,Cisco-IOS-XE-bgp.yang,native/router/bgp/template/peer-policy/maximum-prefix/restart,uint16,d8d65101e9cfea87f3cfc860cf058200cbb8161578b75378043c17515c9d5251
-iosxe,Path selection,bestpath,Cisco-IOS-XE-bgp.yang,native/router/bgp/bgp/bestpath/aigp,enumeration,d8d65101e9cfea87f3cfc860cf058200cbb8161578b75378043c17515c9d5251
-iosxe,Route reflection,cluster-id,Cisco-IOS-XE-bgp.yang,native/router/bgp/bgp/cluster-id,union,d8d65101e9cfea87f3cfc860cf058200cbb8161578b75378043c17515c9d5251
-iosxe,RPKI,rpki,Cisco-IOS-XE-route-map.yang,native/route-map/route-map-seq/match/rpki/valid,empty,1914408a5d07938274c68c92657073b729bbdeac55ce54727a6aa3a06dd06d7e
-iosxe,BGP monitoring,bmp,Cisco-IOS-XE-bgp.yang,native/router/bgp/bmp/buffer-size,uint16,d8d65101e9cfea87f3cfc860cf058200cbb8161578b75378043c17515c9d5251
-iosxe,FlowSpec,flowspec,Cisco-IOS-XE-route-map.yang,native/route-map/route-map-seq/match/ip/flowspec/src-pfx/access-list,ios-types:exp-acl-type,1914408a5d07938274c68c92657073b729bbdeac55ce54727a6aa3a06dd06d7e
+iosxe,Instance and AS,router/bgp,Cisco-IOS-XE-bgp.yang,native/router/bgp/id,ios-types:bgp-as-number-type,9e02dec54cfb6f254a5962a2fa1e164a313d541e5363c9ce884e470c7a55007c
+iosxe,Neighbors,bgp/neighbor,Cisco-IOS-XE-bgp.yang,native/router/bgp/neighbor/id,union,9e02dec54cfb6f254a5962a2fa1e164a313d541e5363c9ce884e470c7a55007c
+iosxe,Templates,peer-group,Cisco-IOS-XE-bgp.yang,native/router/bgp/peer-group/neighbor/id,string,9e02dec54cfb6f254a5962a2fa1e164a313d541e5363c9ce884e470c7a55007c
+iosxe,Address families,bgp/address-family,Cisco-IOS-XE-bgp.yang,native/router/bgp/address-family/no-vrf/ipv4/af-name,ios-types:bgp_ipv4_af_type,9e02dec54cfb6f254a5962a2fa1e164a313d541e5363c9ce884e470c7a55007c
+iosxe,Timers and restart,graceful-restart,Cisco-IOS-XE-bgp.yang,native/router/bgp/bgp/graceful-restart/all,empty,9e02dec54cfb6f254a5962a2fa1e164a313d541e5363c9ce884e470c7a55007c
+iosxe,Prefix limits,maximum-prefix,Cisco-IOS-XE-bgp.yang,native/router/bgp/template/peer-policy/maximum-prefix/restart,uint16,9e02dec54cfb6f254a5962a2fa1e164a313d541e5363c9ce884e470c7a55007c
+iosxe,Path selection,bestpath,Cisco-IOS-XE-bgp.yang,native/router/bgp/bgp/bestpath/aigp,enumeration,9e02dec54cfb6f254a5962a2fa1e164a313d541e5363c9ce884e470c7a55007c
+iosxe,Route reflection,cluster-id,Cisco-IOS-XE-bgp.yang,native/router/bgp/bgp/cluster-id,union,9e02dec54cfb6f254a5962a2fa1e164a313d541e5363c9ce884e470c7a55007c
+iosxe,RPKI,rpki,Cisco-IOS-XE-route-map.yang,native/route-map/route-map-seq/match/rpki/valid,empty,858bad4b095fef0a880f410f21834559da468c5e6321684036b92a52c2da135b
+iosxe,BGP monitoring,bmp,Cisco-IOS-XE-bgp.yang,native/router/bgp/bmp/buffer-size,uint16,9e02dec54cfb6f254a5962a2fa1e164a313d541e5363c9ce884e470c7a55007c
+iosxe,FlowSpec,flowspec,Cisco-IOS-XE-route-map.yang,native/route-map/route-map-seq/match/ip/flowspec/src-pfx/access-list,ios-types:exp-acl-type,858bad4b095fef0a880f410f21834559da468c5e6321684036b92a52c2da135b
 iosxe,IGMP and MLD,igmp,Cisco-IOS-XE-igmp.yang,native/ip/igmp/limit,uint16,24b3aa818936701df9220a72074d5603b9754abe31b334be1c1ec6b2a56544f9
 iosxe,Snooping,igmp/snooping,Cisco-IOS-XE-igmp.yang,native/ip/igmp/snooping/l2-entry-limit,uint32,24b3aa818936701df9220a72074d5603b9754abe31b334be1c1ec6b2a56544f9
 iosxe,PIM,pim,Cisco-IOS-XE-multicast.yang,native/ip/pim/dm-fallback,boolean,74bed4607122cf97a706f8af0931bcb958fae5725c2f79c18e703d7c67a48fff
 iosxe,MSDP and anycast RP,msdp,Cisco-IOS-XE-multicast.yang,native/ip/msdp/rpf,enumeration,74bed4607122cf97a706f8af0931bcb958fae5725c2f79c18e703d7c67a48fff
-iosxe,VPN multicast,mvpn,Cisco-IOS-XE-bgp.yang,native/router/bgp/address-family/with-vrf/ipv4/vrf/ipv4-unicast/mvpn/single-forwarder-selection/highest-ip-address,empty,d8d65101e9cfea87f3cfc860cf058200cbb8161578b75378043c17515c9d5251
-iosxe,MPLS forwarding,mpls/label,Cisco-IOS-XE-mpls.yang,native/mpls/label/protocol,enumeration,aeafef7be5a6072d59ba1ac96cc8e694b4d0cbf920b9f65257ee3226eec51263
-iosxe,LDP,ldp,Cisco-IOS-XE-mpls.yang,native/mpls/ldp/enable2/nsr,empty,aeafef7be5a6072d59ba1ac96cc8e694b4d0cbf920b9f65257ee3226eec51263
+iosxe,VPN multicast,mvpn,Cisco-IOS-XE-bgp.yang,native/router/bgp/address-family/with-vrf/ipv4/vrf/ipv4-unicast/mvpn/single-forwarder-selection/highest-ip-address,empty,9e02dec54cfb6f254a5962a2fa1e164a313d541e5363c9ce884e470c7a55007c
+iosxe,MPLS forwarding,mpls/label,Cisco-IOS-XE-mpls.yang,native/mpls/label/protocol,enumeration,844ba61d3222caf768a1a638abfaaa2b18b64b9a4c5dac00f546312a7f1f07f7
+iosxe,LDP,ldp,Cisco-IOS-XE-mpls.yang,native/mpls/ldp/enable2/nsr,empty,844ba61d3222caf768a1a638abfaaa2b18b64b9a4c5dac00f546312a7f1f07f7
 iosxe,RSVP-TE,rsvp,Cisco-IOS-XE-rsvp.yang,native/ip/rsvp/authentication/type,enumeration,575bece36b60c22320c805111e44acc6656d9c1b75e1bd65948c427a2ae8682a
-iosxe,L2VPN,l2vpn,Cisco-IOS-XE-l2vpn.yang,native/l2vpn/pseudowire/routing,empty,672ebf85e39e11269fe0af1da90f0bd40fd657fa7db21944eb4f7501fd134533
+iosxe,L2VPN,l2vpn,Cisco-IOS-XE-l2vpn.yang,native/l2vpn/pseudowire/routing,empty,026a0a4a3e0ffb5c7d30ccca73e405cef363dfefb976b9354f366cbaa9d656b4
 iosxe,L3VPN,l3vpn,Cisco-IOS-XE-l3vpn.yang,native/l3vpn/encapsulation/ip/profile-name,string,3e9e935f1a367aba14660914c52972a4add7e0c42037f80f5300b5660efd1e0a
 iosxe,SR-MPLS,segment-routing/mpls,Cisco-IOS-XE-segment-routing.yang,native/segment-routing/mpls/shutdown,empty,f6e2371a9a494ab890e259750615d352d55e91654a904ec453ecea62a433fea8
 iosxe,SRv6,srv6,Cisco-IOS-XE-segment-routing.yang,native/segment-routing/srv6/sid/holdtime,uint32,f6e2371a9a494ab890e259750615d352d55e91654a904ec453ecea62a433fea8
 iosxe,SR policy and PCEP,segment-routing/traffic-eng,Cisco-IOS-XE-segment-routing.yang,native/segment-routing/traffic-eng/policy/name,string,f6e2371a9a494ab890e259750615d352d55e91654a904ec453ecea62a433fea8
 iosxe,Ethernet OAM,ethernet/cfm,Cisco-IOS-XE-ethernet-cfm-efp.yang,native/ethernet/cfm/ieee,empty,17cb9383067435e755af48c470f7a4708cf12f44750971d66d014fa3edd4a768
-iosxe,GRE and IP tunnels,tunnel/source,Cisco-IOS-XE-interfaces.yang,native/interface/Tunnel/source/template/template-name/merge,empty,c52ad978b496a4d9b6061a88e27f1aa1e4aa5273b00e48f0cca7e96390f685e3
+iosxe,GRE and IP tunnels,tunnel/source,Cisco-IOS-XE-interfaces.yang,native/interface/Tunnel/source/template/template-name/merge,empty,daef5be894032f335efe242a2a300b9bc3f2be415e8290601f530fa1c13c24b0
 iosxe,DMVPN and NHRP,nhrp,Cisco-IOS-XE-nhrp.yang,native/nhrp/G-Ach/type,uint32,2e1ce92b18f62e269529e46f3016ab0668e64d6e6e8755ef79117f9c4ac34cc5
 iosxe,VXLAN,vxlan,Cisco-IOS-XE-vxlan.yang,native/vxlan/gpe-tunnel-udp-port,uint16,5f7693ad5fab83881d49cb7891ea33f6556f8c45b7b607ed7ce510195911243d
-iosxe,EVPN,evpn,Cisco-IOS-XE-l2vpn.yang,native/l2vpn/evpn_cont/evpn/multicast/intra-es,empty,672ebf85e39e11269fe0af1da90f0bd40fd657fa7db21944eb4f7501fd134533
-iosxe,EVPN multihoming,ethernet-segment,Cisco-IOS-XE-l2vpn.yang,native/interface/HundredGigE/evpn/ethernet-segment/es-value,uint16,193f1477592889f622e10f82bb9549a1e6844113f1533db53fca644495d42748
-iosxe,LISP and fabric access,lisp,Cisco-IOS-XE-interfaces.yang,native/interface/LISP/mtu,uint16,c52ad978b496a4d9b6061a88e27f1aa1e4aa5273b00e48f0cca7e96390f685e3
+iosxe,EVPN,evpn,Cisco-IOS-XE-l2vpn.yang,native/l2vpn/evpn_cont/evpn/multicast/intra-es,empty,026a0a4a3e0ffb5c7d30ccca73e405cef363dfefb976b9354f366cbaa9d656b4
+iosxe,EVPN multihoming,ethernet-segment,Cisco-IOS-XE-l2vpn.yang,native/interface/HundredGigE/evpn/ethernet-segment/es-value,uint16,a4da35df2f5be5f83dd6430dad69d4e4db380f94255f46e8cf6ef54ed885bcfe
+iosxe,LISP and fabric access,lisp,Cisco-IOS-XE-interfaces.yang,native/interface/LISP/mtu,uint16,daef5be894032f335efe242a2a300b9bc3f2be415e8290601f530fa1c13c24b0
 iosxe,OTV,otv,Cisco-IOS-XE-otv.yang,native/otv/site-identifier,union,e4aa929f717dc9cd247331dd81452dc50471626cae6e4d109367215a38081290
 iosxe,Standard IPv4 ACLs,ip/access-list/standard,Cisco-IOS-XE-acl.yang,native/ip/access-list/standard/name,ios-types:std-acl-type,b71c7be13968a45c3ea2a53c0194958588eee7e97a3bbdf8d65cdf57fe0452ef
 iosxe,Extended IPv4 ACLs,ip/access-list/extended,Cisco-IOS-XE-acl.yang,native/ip/access-list/extended/name,ios-types:ext-acl-type,b71c7be13968a45c3ea2a53c0194958588eee7e97a3bbdf8d65cdf57fe0452ef
@@ -130,12 +130,12 @@ iosxe,ACL bindings,ip/access-group,Cisco-IOS-XE-template.yang,native/template/te
 iosxe,Control-plane policing,control-plane/service-policy,Cisco-IOS-XE-policy.yang,native/control-plane/service-policy/input,leafref,d1531167880ac634db0f6f41180e36e5824634c9b79e19fdb51fb02bc7f06eba
 iosxe,Firewall,zone-pair,Cisco-IOS-XE-zone.yang,native/zone-pair/security/id,string,ca3077af66976ff4ed5fdb91a126f3b50d6b063e74dfaf3050837c6e48bc2e32
 iosxe,MACsec policy,mka,Cisco-IOS-XE-mka.yang,native/mka/policy/name,string,6c47ddc387062f7884e5201e0f3f1a4115f81b9c32daa2af1cfea1799d070b1e
-iosxe,IPsec and IKE,ikev2,Cisco-IOS-XE-crypto.yang,native/crypto/ikev2/window,uint8,82ee61a9aeac15739adc7d7c1b4c8cc84f6c71bef5256f8ff949022dce3e4c5f
+iosxe,IPsec and IKE,ikev2,Cisco-IOS-XE-crypto.yang,native/crypto/ikev2/window,uint8,b8662f41b488dc65bac03a26dcb2e0f21b34b3fc2ffd613cb8419b11ec85563b
 iosxe,TrustSec,cts,Cisco-IOS-XE-cts.yang,native/cts/sgt,uint16,e5a14f3771acd1a7792116f0ad766fe1524a368d87b9c8c82c1bc58ab00082ef
-iosxe,Classification,class-map,Cisco-IOS-XE-policy.yang,native/policy/class-map/name,string,bc53b7a7e3054639fad2037ab64acab5a31ab2f854d1e539484a5114b2ba00d9
+iosxe,Classification,class-map,Cisco-IOS-XE-policy.yang,native/policy/class-map/name,string,e0d51216a6d0ac0e3584b257ac65b94f1f80c7f9f4061b7d64617002d5ca27a2
 iosxe,Policing,police,Cisco-IOS-XE-voice.yang,native/media/profile/police/id,uint16,e20255e3e29dce5f1546cfeb1da5397356937ead2c2366f73d7206e4e84a5710
 iosxe,Shaping and scheduling,scheduler,Cisco-IOS-XE-native.yang,native/scheduler/interval,uint32,ff308856945bda80f9d16bb265b488cecb77eaa52a1585602e2521f63238a5da
-iosxe,Buffers and WRED,random-detect,Cisco-IOS-XE-policy.yang,native/policy/policy-map/class/random-detect,empty,bc53b7a7e3054639fad2037ab64acab5a31ab2f854d1e539484a5114b2ba00d9
+iosxe,Buffers and WRED,random-detect,Cisco-IOS-XE-policy.yang,native/policy/policy-map/class/random-detect,empty,e0d51216a6d0ac0e3584b257ac65b94f1f80c7f9f4061b7d64617002d5ca27a2
 iosxe_sdwan,Hostname,native/hostname,Cisco-IOS-XE-native.yang,native/hostname,string,28d0262ec3ce6502f5047f925bf75aa8969744a780485ba6fb8f65efa80c7de2
 iosxe_sdwan,Domain and resolver,domain-lookup,Cisco-IOS-XE-ip.yang,native/ip/domain-lookup/nsap,empty,3c7b089a74a1083536ea62423c6715442d7aecaf70b453800bda9d1d7533d3dc
 iosxe_sdwan,Banners,banner,Cisco-IOS-XE-native.yang,native/banner/exec/banner,string,6e164e86ab96cf93d709cec7cf06fe67fe9e2e1a1067ba2e024782ce1c31e66c
@@ -144,11 +144,11 @@ iosxe_sdwan,NTP,ntp,Cisco-IOS-XE-ntp.yang,native/ntp/orphan,uint8,1c2e921fecc420
 iosxe_sdwan,PTP and SyncE,ptp,Cisco-IOS-XE-native.yang,native/tod-clock/input-source/ptp/domain,uint8,72d7310a4bf6bfe273c2915b74dfb737e7266222c1b5e52a27bc71d0095c8602
 iosxe_sdwan,Console and VTY,line/vty,Cisco-IOS-XE-line.yang,native/line/vty/last,uint16,853b174680ce4c2651198acfa3e81de504bcb098ce717f08c468ce73c6994ed1
 iosxe_sdwan,Local users and RBAC,native/username,Cisco-IOS-XE-native.yang,native/username/mac,empty,5390dc1323ada13b7b5b5866bc4399b91dcd6fd331a2ac2b1b03f0bc112f6902
-iosxe_sdwan,AAA method lists,aaa/authorization,Cisco-IOS-XE-aaa.yang,native/aaa/authorization/console,empty,da48fb427d6733567049d8dbaeb90f2e27e9a4226cd7e46f152d3c30e6e01261
+iosxe_sdwan,AAA method lists,aaa/authorization,Cisco-IOS-XE-aaa.yang,native/aaa/authorization/console,empty,ad6ce2c5365b96cdf659237000d833c3ec57ef4b381a11052cd8c459bed16177
 iosxe_sdwan,RADIUS,radius-server,Cisco-IOS-XE-aaa.yang,native/radius-server/timeout,uint16,9fbe0eee950da732afb80b14c740b2b166e7cd3eb7fb16562c2f589090946601
 iosxe_sdwan,TACACS+,tacacs-server,Cisco-IOS-XE-aaa.yang,native/tacacs-server/timeout,uint16,7368c0258de7e56639a7fa105e1e99a7349ce764da37589d29d3ca83c6035f5a
 iosxe_sdwan,SSH,ssh,Cisco-IOS-XE-ip.yang,native/ip/ssh/dscp,uint8,3c7b089a74a1083536ea62423c6715442d7aecaf70b453800bda9d1d7533d3dc
-iosxe_sdwan,TLS and trust,trustpoint,Cisco-IOS-XE-crypto.yang,native/crypto/pki/trustpoint/id,string,8a83b4fac46e284c5887535f91036cb16c5c388320763ed1e1855e4746ae9566
+iosxe_sdwan,TLS and trust,trustpoint,Cisco-IOS-XE-crypto.yang,native/crypto/pki/trustpoint/id,string,b70fe82ea9d49c00b53fb48c3fa2e697f8e107d11885a922e69584d8e5a461f0
 iosxe_sdwan,File services,tftp-server,Cisco-IOS-XE-native.yang,native/tftp-server/name,string,a610bce4dc963045bacb9250a77e588534e936d8f1e7866763c97f5e2d61b1f3
 iosxe_sdwan,Redundancy,redundancy/mode,Cisco-IOS-XE-native.yang,native/redundancy/mode,enumeration,2a38e4eaa1fdcb37b12444564118cfb6e95a84616f4f4736ef3ea13aff72e660
 iosxe_sdwan,Boot and upgrade,boot/system,Cisco-IOS-XE-native.yang,native/boot/system/tftp,string,4df8afa5c4f8152574bbdd7126d61f0481067aeb5943075fb69e11fb973b40a0
@@ -156,119 +156,119 @@ iosxe_sdwan,Configuration transactions,archive/log,Cisco-IOS-XE-native.yang,nati
 iosxe_sdwan,Licensing,license,Cisco-IOS-XE-license.yang,native/license/udi/sn,string,4a40d4136dcd5e49a6c8f8239f10f77e96f7e51c5ef6e0b7efc4ffc1c2f6acb7
 iosxe_sdwan,RESTCONF,restconf,Cisco-IOS-XE-yang-interfaces-cfg.yang,yang-interfaces-cfg-data/acl/restconf/ipv4-acl-name,string,54c3a92e24a0f4a7054bb0334b28c55109f1118fae0a9740c63c6066029f3ef1
 iosxe_sdwan,Syslog,logging/trap,Cisco-IOS-XE-logging.yang,native/logging/trap/severity,union,0dd3fb9caa6c3215a21b778ae6168d42be2ae5c2eed35cb2ec469481e8a15d8c
-iosxe_sdwan,SNMP,snmp-server,Cisco-IOS-XE-snmp.yang,native/snmp-server/contact,string,4f68f1c7e16a5a4a6dd6b5ebd29d226f674292f8685c1de92d0a091795e596d0
+iosxe_sdwan,SNMP,snmp-server,Cisco-IOS-XE-snmp.yang,native/snmp-server/contact,string,cf2f013b5600df6bde569b4586ed57b7352e655f7505098a07aad33e20be6cba
 iosxe_sdwan,NetFlow and IPFIX,flow/exporter,Cisco-IOS-XE-flow.yang,native/flow/exporter/mtu,uint16,902d571aac91f0915ae72d3fe5fd0ab9b72f834cfbfd0f5aabd2ca25c5219e20
 iosxe_sdwan,SPAN and ERSPAN,monitor/session,Cisco-IOS-XE-native.yang,native/monitor/session/id,uint8,7e8066341110d90caf4b64f44477a983da091be3eaa511a0159df5547f44f2bb
 iosxe_sdwan,Active probes,sla,Cisco-IOS-XE-sla.yang,native/ip/sla/low-memory,uint32,936f9a5a44367c85855100b5b902f23193715f0b890829a6238bcda6650737d5
-iosxe_sdwan,Environmental alarms,envmon,Cisco-IOS-XE-snmp.yang,native/snmp-server/enable/enable-choice/traps/envmon/fan,empty,4f68f1c7e16a5a4a6dd6b5ebd29d226f674292f8685c1de92d0a091795e596d0
-iosxe_sdwan,Ethernet identity,interface/gigabitethernet/description,Cisco-IOS-XE-interfaces.yang,native/interface/GigabitEthernet/description,string,c388cb78b2643dab80d23d70d8903d0980650c1e50dcbb49e8d5c7a646890f02
-iosxe_sdwan,Administrative state,interface/gigabitethernet/shutdown,Cisco-IOS-XE-interfaces.yang,native/interface/GigabitEthernet/shutdown,empty,c388cb78b2643dab80d23d70d8903d0980650c1e50dcbb49e8d5c7a646890f02
-iosxe_sdwan,Frame size,interface/ethernet/mtu,Cisco-IOS-XE-interfaces.yang,native/interface/Ethernet/mtu,uint16,c388cb78b2643dab80d23d70d8903d0980650c1e50dcbb49e8d5c7a646890f02
+iosxe_sdwan,Environmental alarms,envmon,Cisco-IOS-XE-snmp.yang,native/snmp-server/enable/enable-choice/traps/envmon/fan,empty,cf2f013b5600df6bde569b4586ed57b7352e655f7505098a07aad33e20be6cba
+iosxe_sdwan,Ethernet identity,interface/gigabitethernet/description,Cisco-IOS-XE-interfaces.yang,native/interface/GigabitEthernet/description,string,b5c203dfe505cf07f8acc7e07a79fcd37f2fa19a48c5540ab49d40490e8906b5
+iosxe_sdwan,Administrative state,interface/gigabitethernet/shutdown,Cisco-IOS-XE-interfaces.yang,native/interface/GigabitEthernet/shutdown,empty,b5c203dfe505cf07f8acc7e07a79fcd37f2fa19a48c5540ab49d40490e8906b5
+iosxe_sdwan,Frame size,interface/ethernet/mtu,Cisco-IOS-XE-interfaces.yang,native/interface/Ethernet/mtu,uint16,b5c203dfe505cf07f8acc7e07a79fcd37f2fa19a48c5540ab49d40490e8906b5
 iosxe_sdwan,Port speed and duplex,gigabitethernet/speed,Cisco-IOS-XE-ethernet.yang,native/interface/GigabitEthernet/speed/auto,empty,25b295a6aa1d1ced6781582be1bc527ca1c0265a765d3f25c7fe227467a27ae0
 iosxe_sdwan,Optics and PHY,transceiver,Cisco-IOS-XE-native.yang,native/transceiver/type/all/monitoring/interval,uint16,b665388d68c79684179514f7857e4d58eb0b3ee7ad65616a2c65bc1991eb88c5
-iosxe_sdwan,Ethernet pause,ethernet/flowcontrol,Cisco-IOS-XE-interfaces.yang,native/interface/Ethernet/flowcontrol/send,enumeration,c388cb78b2643dab80d23d70d8903d0980650c1e50dcbb49e8d5c7a646890f02
+iosxe_sdwan,Ethernet pause,ethernet/flowcontrol,Cisco-IOS-XE-interfaces.yang,native/interface/Ethernet/flowcontrol/send,enumeration,b5c203dfe505cf07f8acc7e07a79fcd37f2fa19a48c5540ab49d40490e8906b5
 iosxe_sdwan,Breakout and lanes,breakout,Cisco-IOS-XE-native.yang,native/hw-module/breakout/port-number,uint8,6f81e0be9c81a70d22af79b8f27486cb0cc6bff967fad4677c41cffe29c81b32
 iosxe_sdwan,PoE,power/inline,Cisco-IOS-XE-power.yang,native/power/inline/logging/global,empty,7c50bbe44bf462615fb60d1540d900f86500899a45c50cd9cab8438db32f565d
-iosxe_sdwan,Chassis and stacking,stackwise-virtual,Cisco-IOS-XE-interfaces.yang,native/interface/SM/stackwise-virtual/link,uint8,c388cb78b2643dab80d23d70d8903d0980650c1e50dcbb49e8d5c7a646890f02
+iosxe_sdwan,Chassis and stacking,stackwise-virtual,Cisco-IOS-XE-interfaces.yang,native/interface/SM/stackwise-virtual/link,uint8,b5c203dfe505cf07f8acc7e07a79fcd37f2fa19a48c5540ab49d40490e8906b5
 iosxe_sdwan,Link detection,carrier-delay,Cisco-IOS-XE-track.yang,native/track/tracked-object/carrier-delay,empty,f07d54cb74d88e484e06ef446ab030759c6dabdab650de058ffac378a8d9a1c7
-iosxe_sdwan,Loopback,interface/loopback,Cisco-IOS-XE-interfaces.yang,native/interface/Loopback/mtu,uint16,c388cb78b2643dab80d23d70d8903d0980650c1e50dcbb49e8d5c7a646890f02
-iosxe_sdwan,Ethernet WAN,gigabitethernet/ip/address,Cisco-IOS-XE-interfaces.yang,native/interface/GigabitEthernet/ip/address/negotiated,empty,c388cb78b2643dab80d23d70d8903d0980650c1e50dcbb49e8d5c7a646890f02
-iosxe_sdwan,802.1Q subinterfaces,encapsulation/dot1q,Cisco-IOS-XE-interfaces.yang,native/interface/SM/encapsulation/dot1Q/native,empty,c388cb78b2643dab80d23d70d8903d0980650c1e50dcbb49e8d5c7a646890f02
+iosxe_sdwan,Loopback,interface/loopback,Cisco-IOS-XE-interfaces.yang,native/interface/Loopback/mtu,uint16,b5c203dfe505cf07f8acc7e07a79fcd37f2fa19a48c5540ab49d40490e8906b5
+iosxe_sdwan,Ethernet WAN,gigabitethernet/ip/address,Cisco-IOS-XE-interfaces.yang,native/interface/GigabitEthernet/ip/address/negotiated,empty,b5c203dfe505cf07f8acc7e07a79fcd37f2fa19a48c5540ab49d40490e8906b5
+iosxe_sdwan,802.1Q subinterfaces,encapsulation/dot1q,Cisco-IOS-XE-interfaces.yang,native/interface/SM/encapsulation/dot1Q/native,empty,b5c203dfe505cf07f8acc7e07a79fcd37f2fa19a48c5540ab49d40490e8906b5
 iosxe_sdwan,QinQ and EVC,dot1ad,Cisco-IOS-XE-ethernet-oam.yang,native/interface/BDI/ethernet/dot1ad/nni,empty,4d82612568b1b498345c88665d4d1788161e84391fb20b3a40c0f71e86087f17
 iosxe_sdwan,Port aggregation,port-channel,Cisco-IOS-XE-ethernet.yang,native/port-channel/auto,empty,815fc19e453ea13319b58779524590c3244baf7d308d76850a4ee1fbcda559f5
 iosxe_sdwan,LACP,lacp,Cisco-IOS-XE-ethernet.yang,native/interface/FastEthernet/lacp/rate,enumeration,25b295a6aa1d1ced6781582be1bc527ca1c0265a765d3f25c7fe227467a27ae0
 iosxe_sdwan,VLAN database,vlan/vlan-list,Cisco-IOS-XE-vlan.yang,native/vlan/vlan-list/id,uint16,5b922d344f39dba9e6169916a78f42e111300e8377f393218d28624b82c45944
-iosxe_sdwan,Access VLAN,switchport/access/vlan,Cisco-IOS-XE-switch.yang,native/interface/ucse/switchport/access/vlan/name,string,619e92b0f5b5f37bc2def4d27a49055a00a99cec0aeeb6ed28451ca4669a2d85
-iosxe_sdwan,Trunk VLANs,switchport/trunk/native,Cisco-IOS-XE-switch.yang,native/interface/ucse/switchport/trunk/native/vlan,union,619e92b0f5b5f37bc2def4d27a49055a00a99cec0aeeb6ed28451ca4669a2d85
-iosxe_sdwan,SVI and IRB,interface/vlan,Cisco-IOS-XE-interfaces.yang,native/interface/Vlan/mtu,uint16,c388cb78b2643dab80d23d70d8903d0980650c1e50dcbb49e8d5c7a646890f02
+iosxe_sdwan,Access VLAN,switchport/access/vlan,Cisco-IOS-XE-switch.yang,native/interface/ucse/switchport/access/vlan/name,string,9ab520892d166d91a08bdd40d2d5759ec9d625ccbbbce074c9dfee6d4e705a34
+iosxe_sdwan,Trunk VLANs,switchport/trunk/native,Cisco-IOS-XE-switch.yang,native/interface/ucse/switchport/trunk/native/vlan,union,9ab520892d166d91a08bdd40d2d5759ec9d625ccbbbce074c9dfee6d4e705a34
+iosxe_sdwan,SVI and IRB,interface/vlan,Cisco-IOS-XE-interfaces.yang,native/interface/Vlan/mtu,uint16,b5c203dfe505cf07f8acc7e07a79fcd37f2fa19a48c5540ab49d40490e8906b5
 iosxe_sdwan,VTP and DTP,vtp,Cisco-IOS-XE-vtp.yang,native/vtp/file,string,4ca4d52ea7ae7a14cc4d6f325f9ebe82bc53070133cfc1239df7bf0e354d6a35
 iosxe_sdwan,Private VLAN,private-vlan,Cisco-IOS-XE-vlan.yang,native/interface/Vlan/private-vlan/mapping,string,28421708f6e73054ca0cab86c97890f8df855111dbbc66ed94bc2a67fc6106d1
-iosxe_sdwan,Bridging and FDB,bridge-domain,Cisco-IOS-XE-bridge-domain.yang,native/bridge-domain/brd-id/shutdown,empty,3f76189a48ac99a109ad507031dff9fc26cf8038ed6e4400ef359d0c07e1a6e0
+iosxe_sdwan,Bridging and FDB,bridge-domain,Cisco-IOS-XE-bridge-domain.yang,native/bridge-domain/brd-id/shutdown,empty,80d0bddd4936f0672c63051e24dc818cc1f04ad4d1a5154a10136395eabfdf11
 iosxe_sdwan,STP,spanning-tree,Cisco-IOS-XE-spanning-tree.yang,native/spanning-tree/mode,enumeration,1d7b9ba1911038f0254d375dba33fdb0a21e0de06249ab44660b35b776a585ee
 iosxe_sdwan,STP edge protection,portfast,Cisco-IOS-XE-spanning-tree.yang,native/spanning-tree/portfast/default,empty,1d7b9ba1911038f0254d375dba33fdb0a21e0de06249ab44660b35b776a585ee
-iosxe_sdwan,Storm control,storm-control,Cisco-IOS-XE-interfaces.yang,native/interface/SM/storm-control/action/trap,empty,c388cb78b2643dab80d23d70d8903d0980650c1e50dcbb49e8d5c7a646890f02
+iosxe_sdwan,Storm control,storm-control,Cisco-IOS-XE-interfaces.yang,native/interface/SM/storm-control/action/trap,empty,b5c203dfe505cf07f8acc7e07a79fcd37f2fa19a48c5540ab49d40490e8906b5
 iosxe_sdwan,CDP,cdp,Cisco-IOS-XE-cdp.yang,native/cdp/run,empty,f5013d7ba95379007c01d072e6ab5584a1ad3f2c4031851ca49338716f5a032c
 iosxe_sdwan,LLDP,lldp,Cisco-IOS-XE-lldp.yang,native/lldp/run,empty,408176b27d452b1104cb5261b1b7b4b7f8da750369c8dd0be980f65f8ae69e23
-iosxe_sdwan,Port security,port-security,Cisco-IOS-XE-switch.yang,native/interface/ucse/switchport/port-security/violation,enumeration,619e92b0f5b5f37bc2def4d27a49055a00a99cec0aeeb6ed28451ca4669a2d85
+iosxe_sdwan,Port security,port-security,Cisco-IOS-XE-switch.yang,native/interface/ucse/switchport/port-security/violation,enumeration,9ab520892d166d91a08bdd40d2d5759ec9d625ccbbbce074c9dfee6d4e705a34
 iosxe_sdwan,802.1X and MAB,dot1x,Cisco-IOS-XE-dot1x.yang,native/dot1x/system-auth-control,empty,cd1957ffaa3f9bc0e825fa537eda88aeefbeeab5b590f32695881d6456c454c5
 iosxe_sdwan,DHCP snooping,dhcp/snooping,Cisco-IOS-XE-dhcp.yang,native/ip/dhcp/snooping,empty,c8f95401daa6f7e9067bdb55a21670761fa739ba693771ecb85d91a7ad39e7d3
 iosxe_sdwan,ARP inspection and IP source guard,arp/inspection,Cisco-IOS-XE-ip.yang,native/ip/arp/inspection/vlan,string,3c7b089a74a1083536ea62423c6715442d7aecaf70b453800bda9d1d7533d3dc
 iosxe_sdwan,Global IPv4 routing,native/ip/routing,Cisco-IOS-XE-ip.yang,native/ip/routing/protocol/purge/interface,boolean,3c7b089a74a1083536ea62423c6715442d7aecaf70b453800bda9d1d7533d3dc
 iosxe_sdwan,Global IPv6 unicast routing,native/ipv6/unicast-routing,Cisco-IOS-XE-ipv6.yang,native/ipv6/unicast-routing,empty,9174e4150f0ca381c8ef5f4be67073ebd6c5baa5a25ee922b56d52dae99f3be8
-iosxe_sdwan,IPv4 addressing,gigabitethernet/ip/address,Cisco-IOS-XE-interfaces.yang,native/interface/GigabitEthernet/ip/address/negotiated,empty,c388cb78b2643dab80d23d70d8903d0980650c1e50dcbb49e8d5c7a646890f02
-iosxe_sdwan,IPv6 addressing,gigabitethernet/ipv6/address,Cisco-IOS-XE-interfaces.yang,native/interface/GigabitEthernet/ipv6/address/dhcp/rapid-commit,empty,c388cb78b2643dab80d23d70d8903d0980650c1e50dcbb49e8d5c7a646890f02
+iosxe_sdwan,IPv4 addressing,gigabitethernet/ip/address,Cisco-IOS-XE-interfaces.yang,native/interface/GigabitEthernet/ip/address/negotiated,empty,b5c203dfe505cf07f8acc7e07a79fcd37f2fa19a48c5540ab49d40490e8906b5
+iosxe_sdwan,IPv6 addressing,gigabitethernet/ipv6/address,Cisco-IOS-XE-interfaces.yang,native/interface/GigabitEthernet/ipv6/address/dhcp/rapid-commit,empty,b5c203dfe505cf07f8acc7e07a79fcd37f2fa19a48c5540ab49d40490e8906b5
 iosxe_sdwan,Neighbor discovery,ipv6/nd,Cisco-IOS-XE-nd.yang,native/ipv6/nd/default-route/limit,uint8,4fbf357c674b54886a3c96b5e4460290bccc31b2b3d316998c3d2aba79be825c
 iosxe_sdwan,VRF and route leaking,vrf/definition,Cisco-IOS-XE-ip.yang,native/vrf/definition/rd,ios-types:asn-ip-type,a74ea71eacf16ac1c9fc22e3777f62ea66665f4a2e308b18d3f0c059e431d324
 iosxe_sdwan,DHCP server,dhcp/pool,Cisco-IOS-XE-dhcp.yang,native/ip/dhcp/pool/id,string,c8f95401daa6f7e9067bdb55a21670761fa739ba693771ecb85d91a7ad39e7d3
 iosxe_sdwan,DHCP relay,dhcp/relay,Cisco-IOS-XE-dhcp.yang,native/ip/dhcp/relay/information/trust-all,empty,c8f95401daa6f7e9067bdb55a21670761fa739ba693771ecb85d91a7ad39e7d3
-iosxe_sdwan,DHCPv6,ipv6/dhcp,Cisco-IOS-XE-dhcp.yang,native/ipv6/dhcp/pool/vrf,string,cd81c19966a28b7fed4325d25f8a6aaba45bf7527722fdabc3740c500da0a328
-iosxe_sdwan,FHRP HSRP,standby/standby-list,Cisco-IOS-XE-interfaces.yang,native/interface/SM/standby/standby-list/ipv6,union,c388cb78b2643dab80d23d70d8903d0980650c1e50dcbb49e8d5c7a646890f02
+iosxe_sdwan,DHCPv6,ipv6/dhcp,Cisco-IOS-XE-dhcp.yang,native/ipv6/dhcp/pool/vrf,string,577d7ad3f4a4cab72a1b5b13b3a0a70392a8993ccb3b1babd9d88c20f3a16a30
+iosxe_sdwan,FHRP HSRP,standby/standby-list,Cisco-IOS-XE-interfaces.yang,native/interface/SM/standby/standby-list/ipv6,union,b5c203dfe505cf07f8acc7e07a79fcd37f2fa19a48c5540ab49d40490e8906b5
 iosxe_sdwan,FHRP VRRP,vrrp,Cisco-IOS-XE-native.yang,native/fhrp/version/vrrp,enumeration,aa0115898ce5437f6a3d89b5a4ecd0e9501e19ee44c36330f553952680a77e20
 iosxe_sdwan,FHRP GLBP,glbp,Cisco-IOS-XE-vlan.yang,native/interface/Vlan/glbp/range/name,string,28421708f6e73054ca0cab86c97890f8df855111dbbc66ed94bc2a67fc6106d1
-iosxe_sdwan,NAT44,nat/outside,Cisco-IOS-XE-nat.yang,native/ip/nat/outside/list/id,union,542ee57c33ffff8a4216deab051e4b21015c5d24377746684962f87bb2efa7b0
+iosxe_sdwan,NAT44,nat/outside,Cisco-IOS-XE-nat.yang,native/ip/nat/outside/list/id,union,d58087d8adeed936db2e3df1d09f7de9a2e1a4189ddc711072eb15e4730cbfe2
 iosxe_sdwan,NAT64 and NPTv6,nat64,Cisco-IOS-XE-nat.yang,native/nat64/route/vrf,string,6e85163c334d3a06020359a534427ff429fbfb4e2e857b580eee1ee4e03c3c27
-iosxe_sdwan,Carrier-grade NAT,cgn,Cisco-IOS-XE-nat.yang,native/ip/nat/settings/mode/cgn,empty,542ee57c33ffff8a4216deab051e4b21015c5d24377746684962f87bb2efa7b0
-iosxe_sdwan,Reverse path validation,urpf,Cisco-IOS-XE-platform.yang,native/platform/urpf/loose/counter/ipv4/supress/asymmetric_only,empty,ad7c48dbe6a80c9fecc1090e94fba5c1abb68280a714c683340e1a7337a6b8cd
+iosxe_sdwan,Carrier-grade NAT,cgn,Cisco-IOS-XE-nat.yang,native/ip/nat/settings/mode/cgn,empty,d58087d8adeed936db2e3df1d09f7de9a2e1a4189ddc711072eb15e4730cbfe2
+iosxe_sdwan,Reverse path validation,urpf,Cisco-IOS-XE-platform.yang,native/platform/urpf/loose/counter/ipv4/supress/asymmetric_only,empty,32acbab0056a61e824eca156e61a3c0c83c98c2b49225071d50e2f246bde448b
 iosxe_sdwan,ICMP and path discovery,path-mtu-discovery,Cisco-IOS-XE-ip.yang,native/ip/tcp/path-mtu-discovery/age-timer,union,3c7b089a74a1083536ea62423c6715442d7aecaf70b453800bda9d1d7533d3dc
 iosxe_sdwan,Static routes,ip/route,Cisco-IOS-XE-ip.yang,native/ip/route/profile,empty,3c7b089a74a1083536ea62423c6715442d7aecaf70b453800bda9d1d7533d3dc
-iosxe_sdwan,Policy-based routing,ip/policy/route-map,Cisco-IOS-XE-interfaces.yang,native/interface/SM/ip/policy/route-map,string,c388cb78b2643dab80d23d70d8903d0980650c1e50dcbb49e8d5c7a646890f02
+iosxe_sdwan,Policy-based routing,ip/policy/route-map,Cisco-IOS-XE-interfaces.yang,native/interface/SM/ip/policy/route-map,string,b5c203dfe505cf07f8acc7e07a79fcd37f2fa19a48c5540ab49d40490e8906b5
 iosxe_sdwan,BFD,bfd,Cisco-IOS-XE-bfd.yang,native/bfd/l2cos,uint8,7a95c2d347e36295543497e33d8ae736c32974939f4fd0ff3fb4a2291b2ceb76
 iosxe_sdwan,RIP and RIPng,rip,Cisco-IOS-XE-rip.yang,native/ipv6/rip/vrf-mode,enumeration,3ac4c1cdc4e19c9e020a9ea315f06b31d24cdaaab418a8eced50ba5742e35abb
-iosxe_sdwan,EIGRP,eigrp,Cisco-IOS-XE-eigrp-obsolete.yang,native/router/eigrp/id,union,393b94b89c865fa7b76faf098681366bf7651e23ff1362f164f0dccc135c5691
-iosxe_sdwan,OSPFv2,ospf,Cisco-IOS-XE-ospf-obsolete.yang,native/router/ospf/id,uint16,26e5dc69f8df3c19a130e6e98a28894bf111cb0ce0adf1e9fb552b05d0226e4a
+iosxe_sdwan,EIGRP,eigrp,Cisco-IOS-XE-eigrp-obsolete.yang,native/router/eigrp/id,union,b95ea3243308f4db9c47711b1062eb698e358d54e7b5d15778d25f65e2e9684b
+iosxe_sdwan,OSPFv2,ospf,Cisco-IOS-XE-ospf-obsolete.yang,native/router/ospf/id,uint16,690c3ac25037bd5c4b1345eede4a4e7e5898bcab311926c1566807612181a0fd
 iosxe_sdwan,OSPFv3,ospfv3,Cisco-IOS-XE-ospfv3.yang,native/router/ospfv3/id,uint16,56103063c6df407554d65e028f67f4aa2065aaec077752b2ad475c10106c8a5e
-iosxe_sdwan,OSPF areas,ospf/area,Cisco-IOS-XE-ospf-obsolete.yang,native/router/ospf/area/id,ios-types:ospf-area-type,26e5dc69f8df3c19a130e6e98a28894bf111cb0ce0adf1e9fb552b05d0226e4a
+iosxe_sdwan,OSPF areas,ospf/area,Cisco-IOS-XE-ospf-obsolete.yang,native/router/ospf/area/id,ios-types:ospf-area-type,690c3ac25037bd5c4b1345eede4a4e7e5898bcab311926c1566807612181a0fd
 iosxe_sdwan,IS-IS,isis,Cisco-IOS-XE-isis.yang,native/router/isis/vrf,string,35201c4b886a9bdc47b66caee6cdec10b347e8e6928178a01d04f4387c37b1be
-iosxe_sdwan,IGP fast reroute,fast-reroute,Cisco-IOS-XE-ospf-obsolete.yang,native/router/ospf/fast-reroute/keep-all-paths,empty,26e5dc69f8df3c19a130e6e98a28894bf111cb0ce0adf1e9fb552b05d0226e4a
+iosxe_sdwan,IGP fast reroute,fast-reroute,Cisco-IOS-XE-ospf-obsolete.yang,native/router/ospf/fast-reroute/keep-all-paths,empty,690c3ac25037bd5c4b1345eede4a4e7e5898bcab311926c1566807612181a0fd
 iosxe_sdwan,Redistribution,redistribute,Cisco-IOS-XE-multicast.yang,native/ip/msdp/redistribute/asn,uint16,3a298fa29216e9896b87071b0fbfd6925cf43baaadea65f390d097cc82f3e4cb
 iosxe_sdwan,Prefix sets,prefix-list,Cisco-IOS-XE-ip.yang,native/ip/prefix-list/sequence-number,empty,3c7b089a74a1083536ea62423c6715442d7aecaf70b453800bda9d1d7533d3dc
 iosxe_sdwan,Community sets,community-list,Cisco-IOS-XE-bgp.yang,native/ip/community-list/expanded/name,string,cec0de451beac8fd13dd5d7603e2609bb8b53c9c7f6c24d3d9afff7cf84a1123
 iosxe_sdwan,AS path lists,as-path/access-list,Cisco-IOS-XE-bgp.yang,native/ip/as-path/access-list/name,uint16,cec0de451beac8fd13dd5d7603e2609bb8b53c9c7f6c24d3d9afff7cf84a1123
 iosxe_sdwan,Route maps,route-map,Cisco-IOS-XE-native.yang,native/route-map/name,string,33dcdbf1e628572fbb0ba7cb4d8d4bc92b581052db1868a7930f274bc91d24d0
-iosxe_sdwan,Instance and AS,router/bgp,Cisco-IOS-XE-bgp.yang,native/router/bgp/id,ios-types:bgp-as-number-type,7e4989d7565af5c5d66db07e55806606e60cac62203775821f36dc8ea377b049
-iosxe_sdwan,Neighbors,bgp/neighbor,Cisco-IOS-XE-bgp.yang,native/router/bgp/neighbor/id,union,7e4989d7565af5c5d66db07e55806606e60cac62203775821f36dc8ea377b049
-iosxe_sdwan,Templates,peer-group,Cisco-IOS-XE-bgp.yang,native/router/bgp/peer-group/neighbor/id,string,7e4989d7565af5c5d66db07e55806606e60cac62203775821f36dc8ea377b049
-iosxe_sdwan,Address families,bgp/address-family,Cisco-IOS-XE-bgp.yang,native/router/bgp/address-family/no-vrf/ipv4/af-name,ios-types:bgp_ipv4_af_type,7e4989d7565af5c5d66db07e55806606e60cac62203775821f36dc8ea377b049
-iosxe_sdwan,Timers and restart,graceful-restart,Cisco-IOS-XE-bgp.yang,native/router/bgp/bgp/graceful-restart/all,empty,7e4989d7565af5c5d66db07e55806606e60cac62203775821f36dc8ea377b049
-iosxe_sdwan,Prefix limits,maximum-prefix,Cisco-IOS-XE-bgp.yang,native/router/bgp/template/peer-policy/maximum-prefix/restart,uint16,7e4989d7565af5c5d66db07e55806606e60cac62203775821f36dc8ea377b049
-iosxe_sdwan,Path selection,bestpath,Cisco-IOS-XE-bgp.yang,native/router/bgp/bgp/bestpath/aigp,enumeration,7e4989d7565af5c5d66db07e55806606e60cac62203775821f36dc8ea377b049
-iosxe_sdwan,Route reflection,cluster-id,Cisco-IOS-XE-bgp.yang,native/router/bgp/bgp/cluster-id,union,7e4989d7565af5c5d66db07e55806606e60cac62203775821f36dc8ea377b049
+iosxe_sdwan,Instance and AS,router/bgp,Cisco-IOS-XE-bgp.yang,native/router/bgp/id,ios-types:bgp-as-number-type,ec32caa808dd17c4629e4c2bf019868c923105d62c9efa02e1e0d5d0ad7c35fa
+iosxe_sdwan,Neighbors,bgp/neighbor,Cisco-IOS-XE-bgp.yang,native/router/bgp/neighbor/id,union,ec32caa808dd17c4629e4c2bf019868c923105d62c9efa02e1e0d5d0ad7c35fa
+iosxe_sdwan,Templates,peer-group,Cisco-IOS-XE-bgp.yang,native/router/bgp/peer-group/neighbor/id,string,ec32caa808dd17c4629e4c2bf019868c923105d62c9efa02e1e0d5d0ad7c35fa
+iosxe_sdwan,Address families,bgp/address-family,Cisco-IOS-XE-bgp.yang,native/router/bgp/address-family/no-vrf/ipv4/af-name,ios-types:bgp_ipv4_af_type,ec32caa808dd17c4629e4c2bf019868c923105d62c9efa02e1e0d5d0ad7c35fa
+iosxe_sdwan,Timers and restart,graceful-restart,Cisco-IOS-XE-bgp.yang,native/router/bgp/bgp/graceful-restart/all,empty,ec32caa808dd17c4629e4c2bf019868c923105d62c9efa02e1e0d5d0ad7c35fa
+iosxe_sdwan,Prefix limits,maximum-prefix,Cisco-IOS-XE-bgp.yang,native/router/bgp/template/peer-policy/maximum-prefix/restart,uint16,ec32caa808dd17c4629e4c2bf019868c923105d62c9efa02e1e0d5d0ad7c35fa
+iosxe_sdwan,Path selection,bestpath,Cisco-IOS-XE-bgp.yang,native/router/bgp/bgp/bestpath/aigp,enumeration,ec32caa808dd17c4629e4c2bf019868c923105d62c9efa02e1e0d5d0ad7c35fa
+iosxe_sdwan,Route reflection,cluster-id,Cisco-IOS-XE-bgp.yang,native/router/bgp/bgp/cluster-id,union,ec32caa808dd17c4629e4c2bf019868c923105d62c9efa02e1e0d5d0ad7c35fa
 iosxe_sdwan,RPKI,rpki,Cisco-IOS-XE-route-map.yang,native/route-map/route-map-seq/match/rpki/valid,empty,ee23423b93385c829d1ea764fce2dac1c9efd4053d62f194fc8daf6e834319e3
 iosxe_sdwan,FlowSpec,flowspec,Cisco-IOS-XE-route-map.yang,native/route-map/route-map-seq/match/ip/flowspec/src-pfx/access-list,ios-types:exp-acl-type,ee23423b93385c829d1ea764fce2dac1c9efd4053d62f194fc8daf6e834319e3
 iosxe_sdwan,IGMP and MLD,igmp,Cisco-IOS-XE-igmp.yang,native/ip/igmp/limit,uint16,afebbbe5ccef8e97ad76c04876153e6fa80c667017be998d3de4cca17b801449
 iosxe_sdwan,Snooping,igmp/snooping,Cisco-IOS-XE-igmp.yang,native/ip/igmp/snooping/l2-entry-limit,uint32,afebbbe5ccef8e97ad76c04876153e6fa80c667017be998d3de4cca17b801449
 iosxe_sdwan,PIM,pim,Cisco-IOS-XE-multicast.yang,native/ip/pim/dm-fallback,boolean,3a298fa29216e9896b87071b0fbfd6925cf43baaadea65f390d097cc82f3e4cb
 iosxe_sdwan,MSDP and anycast RP,msdp,Cisco-IOS-XE-multicast.yang,native/ip/msdp/rpf,enumeration,3a298fa29216e9896b87071b0fbfd6925cf43baaadea65f390d097cc82f3e4cb
-iosxe_sdwan,VPN multicast,mvpn,Cisco-IOS-XE-bgp.yang,native/router/bgp/address-family/with-vrf/ipv4/vrf/ipv4-unicast/mvpn/single-forwarder-selection/highest-ip-address,empty,7e4989d7565af5c5d66db07e55806606e60cac62203775821f36dc8ea377b049
-iosxe_sdwan,MPLS forwarding,mpls/label,Cisco-IOS-XE-mpls.yang,native/mpls/label/protocol,enumeration,609985db357b80a71f8b802b78d6a136e92519ef8cb746922e48516405d29d36
-iosxe_sdwan,LDP,ldp,Cisco-IOS-XE-mpls.yang,native/mpls/ldp/enable2/nsr,empty,609985db357b80a71f8b802b78d6a136e92519ef8cb746922e48516405d29d36
+iosxe_sdwan,VPN multicast,mvpn,Cisco-IOS-XE-bgp.yang,native/router/bgp/address-family/with-vrf/ipv4/vrf/ipv4-unicast/mvpn/single-forwarder-selection/highest-ip-address,empty,ec32caa808dd17c4629e4c2bf019868c923105d62c9efa02e1e0d5d0ad7c35fa
+iosxe_sdwan,MPLS forwarding,mpls/label,Cisco-IOS-XE-mpls.yang,native/mpls/label/protocol,enumeration,b5473d16f1dabc76fe5ddf772c3db9fffc465e68b85a8ef7322739ee8df0a78b
+iosxe_sdwan,LDP,ldp,Cisco-IOS-XE-mpls.yang,native/mpls/ldp/enable2/nsr,empty,b5473d16f1dabc76fe5ddf772c3db9fffc465e68b85a8ef7322739ee8df0a78b
 iosxe_sdwan,RSVP-TE,rsvp,Cisco-IOS-XE-rsvp.yang,native/ip/rsvp/authentication/type,enumeration,575bece36b60c22320c805111e44acc6656d9c1b75e1bd65948c427a2ae8682a
 iosxe_sdwan,L2VPN,l2vpn,Cisco-IOS-XE-l2vpn.yang,native/l2vpn/pseudowire/routing,empty,3e5c7d2fe0477c6398c42a3b61d23da4a1f6d5d9ea4f5fc0b0fd3863d987cac2
 iosxe_sdwan,L3VPN,l3vpn,Cisco-IOS-XE-l3vpn.yang,native/l3vpn/encapsulation/ip/profile-name,string,3e9e935f1a367aba14660914c52972a4add7e0c42037f80f5300b5660efd1e0a
 iosxe_sdwan,SR-MPLS,segment-routing/mpls,Cisco-IOS-XE-segment-routing.yang,native/segment-routing/mpls/shutdown,empty,d1b2622d918ebc6d8583f6fab758629dadf0fb115e1558f553e6534c6ed3fe7a
 iosxe_sdwan,SR policy and PCEP,segment-routing/traffic-eng,Cisco-IOS-XE-segment-routing.yang,native/segment-routing/traffic-eng/policy/name,string,d1b2622d918ebc6d8583f6fab758629dadf0fb115e1558f553e6534c6ed3fe7a
 iosxe_sdwan,Ethernet OAM,ethernet/cfm,Cisco-IOS-XE-ethernet-cfm-efp.yang,native/ethernet/cfm/ieee,empty,ec93a82993ca836d023cd84f2c15afe7534a3f7ceecc439e4dc3f5813e680125
-iosxe_sdwan,GRE and IP tunnels,tunnel/source,Cisco-IOS-XE-interfaces.yang,native/interface/Tunnel/source/template/template-name/merge,empty,c388cb78b2643dab80d23d70d8903d0980650c1e50dcbb49e8d5c7a646890f02
+iosxe_sdwan,GRE and IP tunnels,tunnel/source,Cisco-IOS-XE-interfaces.yang,native/interface/Tunnel/source/template/template-name/merge,empty,b5c203dfe505cf07f8acc7e07a79fcd37f2fa19a48c5540ab49d40490e8906b5
 iosxe_sdwan,DMVPN and NHRP,nhrp,Cisco-IOS-XE-nhrp.yang,native/nhrp/G-Ach/type,uint32,2e1ce92b18f62e269529e46f3016ab0668e64d6e6e8755ef79117f9c4ac34cc5
 iosxe_sdwan,VXLAN,vxlan,Cisco-IOS-XE-vxlan.yang,native/vxlan/gpe-tunnel-udp-port,uint16,b05be7391f69ef890201ee3e10760d169ea22facbd7d25545507db51b52eeaac
 iosxe_sdwan,EVPN,evpn,Cisco-IOS-XE-l2vpn.yang,native/l2vpn/evpn_cont/evpn/replication-type/p2mp,empty,3e5c7d2fe0477c6398c42a3b61d23da4a1f6d5d9ea4f5fc0b0fd3863d987cac2
-iosxe_sdwan,EVPN multihoming,ethernet-segment,Cisco-IOS-XE-l2vpn.yang,native/interface/HundredGigE/evpn/ethernet-segment/es-value,uint16,3e04010a07dd205321d48765ec704304ab5c28265c7baed22488e44f3d80df74
-iosxe_sdwan,LISP and fabric access,lisp,Cisco-IOS-XE-interfaces.yang,native/interface/LISP/mtu,uint16,c388cb78b2643dab80d23d70d8903d0980650c1e50dcbb49e8d5c7a646890f02
+iosxe_sdwan,EVPN multihoming,ethernet-segment,Cisco-IOS-XE-l2vpn.yang,native/interface/HundredGigE/evpn/ethernet-segment/es-value,uint16,66d84490e22d7225357f77a51abd259a40fd3dbb87e6afaa48171a5842986152
+iosxe_sdwan,LISP and fabric access,lisp,Cisco-IOS-XE-interfaces.yang,native/interface/LISP/mtu,uint16,b5c203dfe505cf07f8acc7e07a79fcd37f2fa19a48c5540ab49d40490e8906b5
 iosxe_sdwan,OTV,otv,Cisco-IOS-XE-otv.yang,native/otv/site-identifier,union,e4aa929f717dc9cd247331dd81452dc50471626cae6e4d109367215a38081290
 iosxe_sdwan,Standard IPv4 ACLs,ip/access-list/standard,Cisco-IOS-XE-acl.yang,native/ip/access-list/standard/name,ios-types:std-acl-type,d89c02c57dc4194cabbdd45b3ae22d6429c45373a3a0be98ff27da522746267f
 iosxe_sdwan,Extended IPv4 ACLs,ip/access-list/extended,Cisco-IOS-XE-acl.yang,native/ip/access-list/extended/name,ios-types:ext-acl-type,d89c02c57dc4194cabbdd45b3ae22d6429c45373a3a0be98ff27da522746267f
 iosxe_sdwan,IPv6 ACLs,ipv6/access-list,Cisco-IOS-XE-acl.yang,native/ipv6/access-list/match-local-traffic,empty,ec8b5dfa7fc2091cc4005674906eddc255bf175f1ee5c9477d1de297f8b763e2
 iosxe_sdwan,MAC ACLs,mac/access-list,Cisco-IOS-XE-acl.yang,native/mac/access-list/extended/id,string,7c3a62ac7beca87ee11319154ea47547f5a731f1995bc3951f34f399f592d1da
-iosxe_sdwan,ACL bindings,ip/access-group,Cisco-IOS-XE-interfaces.yang,native/interface/SM/ip/access-group/in/acl/in,empty,c388cb78b2643dab80d23d70d8903d0980650c1e50dcbb49e8d5c7a646890f02
+iosxe_sdwan,ACL bindings,ip/access-group,Cisco-IOS-XE-interfaces.yang,native/interface/SM/ip/access-group/in/acl/in,empty,b5c203dfe505cf07f8acc7e07a79fcd37f2fa19a48c5540ab49d40490e8906b5
 iosxe_sdwan,Control-plane policing,control-plane/service-policy,Cisco-IOS-XE-policy.yang,native/control-plane/service-policy/input,leafref,d1531167880ac634db0f6f41180e36e5824634c9b79e19fdb51fb02bc7f06eba
 iosxe_sdwan,Firewall,zone-pair,Cisco-IOS-XE-zone.yang,native/zone-pair/security/id,string,ca3077af66976ff4ed5fdb91a126f3b50d6b063e74dfaf3050837c6e48bc2e32
 iosxe_sdwan,MACsec policy,mka,Cisco-IOS-XE-mka.yang,native/mka/policy/name,string,2370366b13144f4ccca7ae63e50a4e4bee575858d676a3d2c0b0f770a225d14a
-iosxe_sdwan,IPsec and IKE,ikev2,Cisco-IOS-XE-crypto.yang,native/crypto/ikev2/window,uint8,8a83b4fac46e284c5887535f91036cb16c5c388320763ed1e1855e4746ae9566
+iosxe_sdwan,IPsec and IKE,ikev2,Cisco-IOS-XE-crypto.yang,native/crypto/ikev2/window,uint8,b70fe82ea9d49c00b53fb48c3fa2e697f8e107d11885a922e69584d8e5a461f0
 iosxe_sdwan,TrustSec,cts,Cisco-IOS-XE-cts.yang,native/cts/sgt,uint16,e68bdb77b9c9466599f3d86aff7fe1a5678055ac4a04a933362013049d67b882
-iosxe_sdwan,Classification,class-map,Cisco-IOS-XE-policy.yang,native/policy/class-map/name,string,b713517374ef8ae719502271a2d102d8174c48548459870638a3c7770197fb8c
-iosxe_sdwan,Policing,police,Cisco-IOS-XE-policy.yang,native/policy/policy-map/class/inspect-police/police/rate,uint32,b713517374ef8ae719502271a2d102d8174c48548459870638a3c7770197fb8c
+iosxe_sdwan,Classification,class-map,Cisco-IOS-XE-policy.yang,native/policy/class-map/name,string,a376533e248564bccd00d4376042b14389b12fde726b1f79130ce4b98e8cf3ae
+iosxe_sdwan,Policing,police,Cisco-IOS-XE-policy.yang,native/policy/policy-map/class/inspect-police/police/rate,uint32,a376533e248564bccd00d4376042b14389b12fde726b1f79130ce4b98e8cf3ae
 iosxe_sdwan,Shaping and scheduling,scheduler,Cisco-IOS-XE-native.yang,native/scheduler/runtime/netinput,uint16,b1a695284290da1504cdf4af8fbc99da7f9f929ddcdb190503f57f3af1b969b7
-iosxe_sdwan,Buffers and WRED,random-detect,Cisco-IOS-XE-policy.yang,native/policy/policy-map/class/random-detect,empty,b713517374ef8ae719502271a2d102d8174c48548459870638a3c7770197fb8c
+iosxe_sdwan,Buffers and WRED,random-detect,Cisco-IOS-XE-policy.yang,native/policy/policy-map/class/random-detect,empty,a376533e248564bccd00d4376042b14389b12fde726b1f79130ce4b98e8cf3ae
 iosxe_sdwan,Mode and onboarding,site-id,Cisco-IOS-XE-call-home.yang,native/call-home/site-id,string,2468b845654e5af594438ecbecc5df969caab5eadb0b1156ca9c52a48ba2b02b
 iosxe_sdwan,OMP,omp,Cisco-IOS-XE-isis.yang,native/router/isis/redistribute/omp/levels,isis-routes-level-type,35201c4b886a9bdc47b66caee6cdec10b347e8e6928178a01d04f4387c37b1be
 nxos,Hostname,system/name,Cisco-NX-OS-device.yang,System/name,string,47eb9e76fcab61d932c5e458c9e36b0c045d3161fb18ac945dd8fa6f97419b39
@@ -348,7 +348,7 @@ iosxr,NTP,ntp,Cisco-IOS-XR-ip-ntp-cfg.yang,ntp/master,uint32,16946dcc0a0fc178ff0
 iosxr,PTP and SyncE,ptp,Cisco-IOS-XR-ptp-cfg.yang,ptp/min-clock-class,uint32,9357b085c814877d803383816eea3490cf169bd4cb911009128e6ab87c10c1b1
 iosxr,Console and VTY,line/console,Cisco-IOS-XR-um-line-timestamp-cfg.yang,line/console/pager,enumeration,1e073d9514bd7036548feff8c0204345e03bff0c64571aa7a8558f3fb10b5c18
 iosxr,Local users and RBAC,aaa/usernames/username,Cisco-IOS-XR-aaa-locald-cfg.yang,aaa/usernames/username/name,string,ee1e1f2b2a24ae891715bbfa8becd0d6212d2f0b50680f17774a468f181fecf8
-iosxr,AAA method lists,aaa/accounting,Cisco-IOS-XR-um-aaa-cfg.yang,aaa/accounting/update/periodic,uint32,21199bf758cfbd2a2f4879d0dc2457661ecbc0531221dc3615ca55829d990a7f
+iosxr,AAA method lists,aaa/accounting,Cisco-IOS-XR-um-aaa-cfg.yang,aaa/accounting/update/periodic,uint32,65ecc666df2d3a8074fccb5031edf5c4af9a7e996c22afa67267e66ed2062791
 iosxr,RADIUS,radius,Cisco-IOS-XR-aaa-protocol-radius-cfg.yang,aaa/radius/timeout,Aaa-radius-timeout,20f59d60aa7b35f6c22be9533e79b42872b264d9f1440e184548d98e991c2852
 iosxr,TACACS+,tacacs,Cisco-IOS-XR-aaa-tacacs-cfg.yang,aaa/tacacs/timeout,Aaa-tacacs-timeout,60f22fbf34a0078d13ea04f63eaa18a69818d351c1ba377c83bfc27c078d2ac8
 iosxr,SSH,ssh,Cisco-IOS-XR-um-ssh-cfg.yang,ssh/timeout,uint32,4e6e72021c2e71f701b6adcb9fcdd89177c6bc2ae4d4faaae931a7505c15248c
@@ -392,7 +392,7 @@ iosxr,IPv6 addressing,interface/ipv6/addresses,Cisco-IOS-XR-um-if-ip-address-cfg
 iosxr,Neighbor discovery,ipv6/nd,Cisco-IOS-XR-um-ipv6-nd-cfg.yang,ipv6/nd/cos,uint32,7cc5573e7443406672f81d46a7681a609916f5cfed092c4f457dbd4ef7fc6474
 iosxr,VRF and route leaking,vrfs/vrf,Cisco-IOS-XR-infra-rsi-cfg.yang,vrfs/vrf/create,empty,5512ab9f5dcd3236dfba9b07fd1a29b5f2cedd64202c095c503ff1dce3d079c3
 iosxr,DHCP relay,helper-address,Cisco-IOS-XR-um-if-ipv4-cfg.yang,interfaces/interface/ipv4/helper-addresses/helper-address/vrf,xr:Cisco-ios-xr-string,2a094224f40b5181c8f0fbf5df5bd8d5537f34500dc07c04ebe7caf9c1cf3026
-iosxr,DHCPv6,dhcpv6,Cisco-IOS-XR-ipv6-new-dhcpv6d-cfg.yang,dhcpv6/enable,empty,0b9c42c3df0f93c2a99b780b64727a38ba71bc66f229e3c8c93e2d914a1be1ad
+iosxr,DHCPv6,dhcpv6,Cisco-IOS-XR-ipv6-new-dhcpv6d-cfg.yang,dhcpv6/enable,empty,f546e9c236ec6caca59ac6d10bc64f62c0b456259b09b4849d4bb0b07e3aa173
 iosxr,FHRP HSRP,hsrp,Cisco-IOS-XR-ipv4-hsrp-cfg.yang,hsrp/logging/state-change-disable,empty,f28b79a7c33172448ad15e9b11d74cfd5a215e75e42c5500002066c9da7214ae
 iosxr,FHRP VRRP,vrrp,Cisco-IOS-XR-ipv4-vrrp-cfg.yang,vrrp/enable,empty,c33a6b94d9b0bd18e74020a11b548632b87b81bb47b80482b034dc5693895f38
 iosxr,NAT64 and NPTv6,nat64,Cisco-IOS-XR-spirit-cgn-nat64-stless-cfg.yang,cgns/cgn/service-type/nat64/statelesses/stateless/ubit-reserved,empty,0c96dc935a3b63b79ebfbd6b8319f2b83c6640469d23b11c815e6d88b3a70b51
@@ -445,9 +445,9 @@ iosxr,LISP and fabric access,lisp,Cisco-IOS-XR-um-router-bgp-cfg.yang,router/bgp
 iosxr,IPv6 ACLs,ipv6/access-list,Cisco-IOS-XR-um-xml-agent-cfg.yang,xr-xml/agent/vrfs/vrf/ipv6/access-list,xr:Cisco-ios-xr-string,1171c36e903b6c0b815cdbe16f80b48e2714b0c14c093409d3a789e29cf34250
 iosxr,MACsec policy,macsec,Cisco-IOS-XR-crypto-macsec-mka-cfg.yang,macsec/shutdown,empty,3f854ae177b8a8157379d23b1bfda242ed4472dc6dc97d240b1553a7ba801e1a
 iosxr,IPsec and IKE,ikev2,Cisco-IOS-XR-ikev2-cfg.yang,ikev2/policy-names/policy-name/name,xr:Cisco-ios-xr-string,ad08e39ffbe904e5f7f496ecada7955b1b1b5889d46db20802e6b4945e28a60a
-iosxr,Classification,class-map,Cisco-IOS-XR-um-policymap-classmap-cfg.yang,class-map/type/qos/description,string,249598981436d2ce6c0177db126db853e540309f83ac9d2b0a2a6d4c1f103082
+iosxr,Classification,class-map,Cisco-IOS-XR-um-policymap-classmap-cfg.yang,class-map/type/qos/description,string,788bd20f1813574e9e8abe317fa41d30e48ad69bd74e9cffa121bff11402c95c
 iosxr,Policing,police,Cisco-IOS-XR-um-lpts-punt-cfg.yang,lpts/punt/police/bcast/rate,uint32,259faa7470491c1b69bb1ae6fdd4bc2670192c94da51e0acd4f0ce872c085566
-iosxr,Shaping and scheduling,shape,Cisco-IOS-XR-infra-policymgr-cfg.yang,policy-manager/policy-maps/policy-map/policy-map-rule/shape/rate/unit,Bandwidth-units,01565a2d3c1ecc993e245f21273504d56bb13b94fbec7d84b832a48bc42bc57b
+iosxr,Shaping and scheduling,shape,Cisco-IOS-XR-infra-policymgr-cfg.yang,policy-manager/policy-maps/policy-map/policy-map-rule/shape/rate/unit,Bandwidth-units,79cea63dc0829f5ecca184cc7eb01c5f581a206784505e13455dd1712e67d7fd
 iosxr,Buffers and WRED,random-detect,Cisco-IOS-XR-um-policymap-classmap-cfg.yang,policy-map/type/qos/class/random-detect/cos,uint8,e42ebbf9cd9ae6ec988b7cac6e3c0f49d64af9cae3f93736233dac2e5ccbbea4
 iosxr,Lossless Ethernet,priority-flow-control,Cisco-IOS-XR-um-if-ethernet-cfg.yang,priority-flow-control/watchdog/mode,enumeration,7cb7d7f955a11a273394592a618ff0718539a7c1a0ee72d98c3bbe310edf6e9c
 iosxr,TCAM and hardware profiles,tcam,Cisco-IOS-XR-um-asr9k-hw-module-prm-cfg.yang,tcam/all/partition,enumeration,97af72f2c6336f3e20a9cb8eb16a68612747226a94fdda0c88acdbfc8d88a1bc
@@ -669,8 +669,8 @@ vyos,MACsec policy,macsec,interfaces_macsec.xml.in,interfaces/macsec/{key}/mtu,v
 vyos,IPsec and IKE,ipsec,vpn_ipsec.xml.in,vpn/ipsec/interface,multi,903c13ae0d643277205e0c941c102c395079d1e1c01393e748b95b9107268308
 vyos,Remote access,openconnect,vpn_openconnect.xml.in,vpn/openconnect/listen-address,value,174fc24854ebe13a40d32bd65b87cc99855f7347e73fd6c29b7faceebb6879e5
 vyos,WireGuard,wireguard,interfaces_wireguard.xml.in,interfaces/wireguard/{key}/mtu,value,be4c487fb5d14cda7d7c0264b6ef765ad0c31c8d988b0eea12d29906435535c7
-vyos,OpenVPN and SSTP,sstp,vpn_sstp.xml.in,vpn/sstp/mtu,value,ea39dbcf4c179334e84805ca1990b7bd3adca0315e54b57573ffe15a20fc7416
+vyos,OpenVPN and SSTP,sstp,vpn_sstp.xml.in,vpn/sstp/mtu,value,06df64ae8268a8acde9bbd640cde06365d6d9842cf27b63914fabad9f269bfbd
 vyos,BNG and service policies,ipoe-server,service_ipoe-server.xml.in,service/ipoe-server/lua-file,value,270a539db5a8bf2e899cfda0724204834c807c89a4427894e5d354d1c921b15f
-vyos,Shaping and scheduling,shaper,vpn_sstp.xml.in,vpn/sstp/shaper/fwmark,value,ea39dbcf4c179334e84805ca1990b7bd3adca0315e54b57573ffe15a20fc7416
+vyos,Shaping and scheduling,shaper,vpn_sstp.xml.in,vpn/sstp/shaper/fwmark,value,06df64ae8268a8acde9bbd640cde06365d6d9842cf27b63914fabad9f269bfbd
 vyos,Buffers and WRED,random-detect,qos.xml.in,qos/policy/random-detect/{key}/bandwidth,value,544399fa416f6c442de7a7d2bf69ca2175fbe553fd2412621c14012b82eda95b
 vyos,VyOS VPP,vpp,vpp.xml.in,vpp/sflow/interface,multi,88787fb5e18b9b236c71b1b1977a24fb2b6f4a80b9b77dce3e39d29ebd240be1

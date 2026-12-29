@@ -1,8 +1,8 @@
 {
   "platform": "iosxe",
   "source": "https://github.com/YangModels/yang/tree/2827d0dae8946b7e3248cd4fc1db63e672229215/vendor/cisco/xe/17151",
-  "branches": 603,
-  "paths": 173769,
-  "source_files_contributing": 203,
+  "branches": 584,
+  "paths": 156882,
+  "source_files_contributing": 193,
   "pyang_error_counts": {}
 }

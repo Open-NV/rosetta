@@ -18,14 +18,32 @@ CASES = [
 
 @pytest.mark.parametrize("profile,case", CASES, ids=[c["id"] for _, c in CASES])
 def test_native_template_definitions(profile, case):
-    if profile == "iosxe_sdwan":
+    if case["id"] == "iosxe-sdwan-peer-group-limit":
         with pytest.raises(ConfigError):
             parse(profile, case["native"])
         return
     model = parse(profile, case["native"])
     bgp = model[ROOT]["routing"]["bgp"]
-    assert bgp["peer-templates"]["profile"] == profile
-    assert bgp["peer-templates"]["definition"]
+    if profile == "iosxe_sdwan":
+        assert case["id"] == "iosxe-sdwan-peer-group-limit-af"
+        assert "peer-templates" not in bgp
+        assert bgp["afi-safi"] == [
+            {
+                "profile": "iosxe_sdwan",
+                "name": "ipv4-unicast",
+                "peer-group-limit": [
+                    {
+                        "name": "LAB-TRANSIT",
+                        "maximum-prefix": 500,
+                        "threshold-percent": 80,
+                        "restart-minutes": 10,
+                    }
+                ],
+            }
+        ]
+    else:
+        assert bgp["peer-templates"]["profile"] == profile
+        assert bgp["peer-templates"]["definition"]
     assert model == merge(model, model)
     rendered = translate(profile, model)
     assert parse(profile, rendered) == model

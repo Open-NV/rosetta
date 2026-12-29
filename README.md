@@ -84,7 +84,8 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [VyOS bridge filters](docs/vyos-bridge-filter.md) and [SONiC MAC matches](docs/sonic-mac.md) cover platform-specific filtering.
 - [Port security](docs/port-security.md) covers limits, learning and violation actions.
 - [Policy-based routing](docs/pbr-policy.md) covers Cisco route maps, EOS and XR policies and VyOS table selection.
-- [ICMP controls](docs/icmp.md) distinguish the general and fragmentation-needed timers, logging and path discovery.
+- [Global routing commands](docs/global-routing.md) distinguish device-wide settings from routed Ethernet interfaces and Linux host controls.
+- [ICMP controls](docs/icmp.md) cover global rate limits and selected Ethernet interface settings for redirects and unreachable messages.
 - [Ethernet OAM](docs/ethernet-oam.md) covers link discovery, CFM and EOS link fault signaling.
 - [NetFlow and IPFIX](docs/flow-export.md) describes source-specific exporters and managed traffic visibility.
 - [sFlow](docs/sflow.md) covers collectors, sampling and export settings on six profiles.
@@ -100,6 +101,8 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [IPv6 eBGP on EOS](lab/eos/ipv6/README.md) checks permitted and denied prefixes in both directions and explicit withdrawals. [VyOS BGP policy](docs/vyos-bgp-policy.md) covers family-specific filters and session settings.
 - The [VyOS forwarding test](lab/vyos/forwarding/README.md) checks UDP filtering, established replies and DSCP rewriting over two isolated Ethernet segments.
 - [DHCP snooping and ARP inspection](docs/l2-protection.md) covers VLAN scope, trusted uplinks and IP source guard on client ports.
+- [IOS XE global SRv6 locators](docs/iosxe-srv6.md) and [NAT operating mode](docs/ios-cgn.md) identify settings that require platform and forwarding checks.
+- [Managed BGP group limits](docs/managed-bgp-limits.md) keeps limits on an existing group separate from peer membership and inheritance.
 - [IPv4 BGP neighbor policy](docs/bgp-session-policy.md) covers conditional defaults, inbound update retention and TTL security.
 - [BGP path selection](docs/bgp-paths.md) covers MED, weight, multipath limits and Add-Path controls.
 - [BGP templates](docs/bgp-templates.md) covers peer groups, inherited sessions and address-family policy references.
@@ -145,7 +148,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [FRR RIP and RIPng files](docs/frr-rip.md) replay fourteen packaged-parser cases. [Two Ethernet partner policies](lab/sonic/rip/partner/) also verify dual-stack import, export and withdrawal with FRR started directly inside SONiC VS.
 - [SONiC OSPFv2, PIM and IGMP](docs/sonic-frr.md) covers the FRR management tables and separate template checks.
 - [VyOS cloud-init](docs/vyos-cloud.md) preserves ordered provisioning commands and validates their paths offline.
-- [SONiC host files](docs/sonic-host.md) covers the RADIUS NSS privilege map and the in-band ZTP setting in their own file formats.
+- [SONiC host files](docs/sonic-host.md) cover RADIUS privilege mappings, in-band provisioning and Linux forwarding settings in separate formats.
 - [SONiC static routes](docs/sonic-routes.md) covers positional next hops, VRF lookups, tags, distances, BFD and advertisement flags.
 - [Ethernet fabric qualification](docs/fabric.md) covers EVPN neighbor families, Ethernet segments, VXLAN mappings, anycast gateways and guest readbacks.
 - [SONiC BGP](docs/sonic-bgp.md) covers scoped sessions, peer groups, policy declarations, origination, listen ranges and reference checks.
@@ -153,7 +156,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [Cisco and EOS IPsec policy](docs/ipsec-policy.md) and [VyOS VPNs](docs/vyos-ipsec.md) cover selected IKEv2 proposals, policy references, selectors and tunnel configuration without key material.
 - [SONiC VXLAN and EVPN](docs/sonic-vxlan.md) covers tunnel, VLAN, VNI, NVO and VRF mapping.
 - [SONiC path checker](docs/sonic-paths.md) compares CONFIG_DB table and field names with a pinned model extract.
-- [VyOS path checker](docs/vyos-paths.md) checks 9,489 paths and argument counts, including 618 paths with explicit literal choices. The [VyOS lab](lab/vyos/README-extra.md) records why this matters for ICMPv6 filters.
+- [VyOS path checker](docs/vyos-paths.md) checks 8,944 in-scope paths and argument counts, including 574 paths with explicit literal choices. The [VyOS lab](lab/vyos/README-extra.md) records why this matters for ICMPv6 filters.
 - [Chassis redundancy and power](docs/redundancy.md) covers supervisor and module controls, StackWise Virtual ports, IOS XR mLACP pairs and managed XE firewall HA pairs.
 - [First-hop redundancy](docs/first-hop.md) documents the HSRP, VRRP and GLBP profiles, timer units and outstanding failover checks.
 - [SONiC readback differences](docs/sonic-readbacks.md) separate exact CONFIG_DB comparisons from typed model equivalence.
@@ -229,6 +232,7 @@ rosetta merge candidate.json examples/running.json
 
 ### What the API guarantees
 
+- [Controller policy audit](docs/controller-policy.md) checks standalone application-aware routing, data policy and OMP control policy files in their own YANG schema.
 - [Manager previews](fixtures/manager/) compare saved cEdge responses offline and flag unsupported features and controller errors.
 - [Reference checks](docs/references.md) can flag missing local policies, ACLs, interfaces and VRFs once all configuration sources are combined.
 - [Whole-device checks](docs/device-check.md) combine strict parsing, local references, selected release checks and optional comparison with a saved native readback. A pass is limited to offline checks.

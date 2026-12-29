@@ -85,7 +85,14 @@ def _check(profile, text, implicit_vrfs):
         return InputCheck(count, False, ("invalid-or-unsupported-configuration",), ()), None
 
     device = candidate[ROOT]
-    for peer in device.get("routing", {}).get("bgp", {}).get("neighbor", []):
+    if "iosxe-srv6" in device:
+        issues.add("iosxe-srv6-locator-platform-and-forwarding-review-required")
+    if "ios-cgn" in device:
+        issues.add("iosxe-cgn-mode-transition-and-outside-mapping-review-required")
+    global_bgp = device.get("routing", {}).get("bgp", {})
+    if any(af.get("peer-group-limit") for af in global_bgp.get("afi-safi", [])):
+        issues.add("bgp-peer-group-membership-and-prefix-limit-review-required")
+    for peer in global_bgp.get("neighbor", []):
         controls = peer["config"].get("peer-controls", {})
         if "default-originate" in controls:
             issues.add("bgp-default-origination-policy-review-required")
@@ -651,8 +658,10 @@ def _check(profile, text, implicit_vrfs):
             issues.add("dhcp-server-allocation-and-binding-review-required")
     if "ethernet-oam" in device:
         issues.add("ethernet-oam-peer-and-hardware-review-required")
-    if "icmp" in system:
+    if "icmp" in system or any("ipv4-icmp" in cfg for cfg in port_configs):
         issues.add("icmp-control-plane-review-required")
+    if profile == "iosxe_sdwan" and any("ipv4-icmp" in cfg for cfg in port_configs):
+        issues.add("sdwan-lan-ip-manager-preview-and-service-review-required")
     if (
         "pbr-policy" in device
         or any("pbr-attachment" in cfg for cfg in port_configs)

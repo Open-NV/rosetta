@@ -561,6 +561,7 @@ def validate(candidate):
             or "ospfv2" in cfg
             or "ios-ospf-lfa" in cfg
             or "ios-nat64-interface" in cfg
+            or "ipv4-icmp" in cfg
             or "zone-member" in cfg
             or "ospfv3" in cfg
         ) and (
@@ -1012,6 +1013,7 @@ KEYS = {
     "static-map": ("protocol-address",),
     "nhs": ("protocol-address",),
     "afi-safi": ("name",),
+    "peer-group-limit": ("name",),
     "neighbor-afi-safi": ("profile", "name"),
     "vrf-afi-safi": ("profile", "vrf", "name"),
     "peer": ("address",),
@@ -1202,7 +1204,7 @@ def merge(candidate, running):
             raise ConfigError("Review replacement of port policies separately")
         if member in {"vpn-targets", "vpn-instance", "vyos-vpn"} and old != new:
             raise ConfigError("Review replacement of VPN route targets separately")
-        if member == "icmp" and old != new:
+        if member in {"icmp", "ipv4-icmp"} and old != new:
             raise ConfigError("Review replacement of ICMP settings separately")
         if member == "prefix-list":
             previous = {(group["family"], group["name"]): group for group in old}
@@ -1220,6 +1222,22 @@ def merge(candidate, running):
             raise ConfigError("Review replacement of AAA server configuration separately")
         if member == "voice" and old.get("profile") != new.get("profile"):
             raise ConfigError("Cannot merge different voice profiles")
+        if (
+            member == "peer-controls"
+            and new.get("default-originate")
+            and "default-originate-route-map" in old
+            and "default-originate-route-map" not in new
+        ):
+            raise ConfigError("Review removal of a BGP default-originate route map separately")
+        if member == "peer-controls" and "maximum-prefix" in new and new["profile"] != "sonic":
+            # On the CLI the limit, alert and restart options form one line.
+            # CONFIG_DB stores the settings as separate fields.
+            old = {
+                field: value
+                for field, value in old.items()
+                if field
+                not in {"threshold-percent", "threshold-routes", "warning-only", "restart-minutes"}
+            }
         if member in {"peer-templates", "inherit-session", "inherit-policy"} and old != new:
             raise ConfigError("Review BGP inheritance changes separately")
         if member in {"evpn", "eos-vpls", "update-source"} and old != new:
@@ -1261,7 +1279,9 @@ def merge(candidate, running):
             index = {key(row): row for row in old}
             for row in new:
                 k = key(row)
-                index[k] = overlay(index.get(k, {}), row)
+                # A named maximum-prefix line replaces the entire previous
+                # command, including optional threshold and restart settings.
+                index[k] = row if member == "peer-group-limit" else overlay(index.get(k, {}), row)
             if member in ordered_lists():
                 # Overlay keeps omitted rows in place, appending new keys. Refuse
                 # any requested ordering this operation cannot represent.

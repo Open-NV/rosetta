@@ -15,10 +15,10 @@ PORT = r"(?:GigabitEthernet|TenGigabitEthernet|TwentyFiveGigE|FortyGigabitEthern
 def global_command(profile, line, state):
     if profile != PROFILE:
         return False
-    if line == "ipv6 unicast-routing":
-        if state.get("ipv6-routing"):
+    if line in {"ipv6 unicast-routing", "no ipv6 unicast-routing"}:
+        if "ipv6-routing" in state:
             raise ConfigError("Repeated managed IPv6 routing")
-        state.update(profile=PROFILE, **{"ipv6-routing": True})
+        state.update(profile=PROFILE, **{"ipv6-routing": not line.startswith("no ")})
         return True
     if line in {"ip dns server", "no ip dns server", "ip domain proxy", "no ip domain proxy"}:
         key = "dns-server" if "dns server" in line else "dns-proxy"
@@ -94,7 +94,7 @@ def validate(state):
         "rp-candidate",
     }:
         raise ConfigError("Unsupported managed LAN IP field")
-    if state.get("ipv6-routing", True) is not True:
+    if "ipv6-routing" in state and type(state["ipv6-routing"]) is not bool:
         raise ConfigError("Invalid managed routing setting")
     for row in state.get("rp-candidate", []):
         if (
@@ -133,8 +133,8 @@ def validate_interfaces(rows):
 
 
 def global_lines(state):
-    if state.get("ipv6-routing"):
-        yield "ipv6 unicast-routing"
+    if "ipv6-routing" in state:
+        yield ("" if state["ipv6-routing"] else "no ") + "ipv6 unicast-routing"
     for k, cmd in (("dns-server", "ip dns server"), ("dns-proxy", "ip domain proxy")):
         if k in state:
             yield ("" if state[k] else "no ") + cmd

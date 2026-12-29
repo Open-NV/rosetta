@@ -654,6 +654,10 @@ def check_references(
                 if name := peer.get(f"{kind}-{direction}"):
                     ref("evpn-" + kind, index, name in definitions)
     for index, family in enumerate(bgp.get("afi-safi", []), start=1):
+        for position, _ in enumerate(family.get("peer-group-limit", []), start=1):
+            # This profile does not model creation of a peer group. Never
+            # resolve a name against a direct peer, policy or Manager object.
+            ref("bgp-external-peer-group", position, False)
         if selection := family.get("path-selection", {}).get("selection-policy"):
             ref("bgp-add-path-policy", index, selection in route_policies)
         if "redistribute-omp-route-map" in family:

@@ -22,7 +22,6 @@ interfaces_l2tpv3.xml.in,interfaces/l2tpv3,37,interfaces/l2tpv3/{key}/address,67
 interfaces_loopback.xml.in,interfaces/loopback,6,interfaces/loopback/{key}/address,433458414c997816cb8b45de9b02eb2da35a179a709ad27ec634d05bec27715b
 interfaces_macsec.xml.in,interfaces/macsec,58,interfaces/macsec/{key}/address,e653c1689d3cc91dba2e005f6704f25403736d207d0454f311f84fd7664dc30d
 interfaces_openvpn.xml.in,interfaces/openvpn,87,interfaces/openvpn/{key}/authentication/password,64bb2904abcd8949fd83749cbacc3f6591b326fb9d7687cf42505b3778cb8eb5
-interfaces_pppoe.xml.in,interfaces/pppoe,40,interfaces/pppoe/{key}/access-concentrator,191ad894b7c64a289981ecfaf62b603cd3008322c31da6d402eccf3783897f82
 interfaces_pseudo-ethernet.xml.in,interfaces/pseudo-ethernet,202,interfaces/pseudo-ethernet/{key}/address,8407f91a6053c32a6cbdf772f29df31bcc0e7c32e2b3f30c2a9123903a2e7738
 interfaces_sstpc.xml.in,interfaces/sstpc,12,interfaces/sstpc/{key}/authentication/password,db39dbd63b795f73e1737fd217a46f390e52bc9cdf40b55200fd049e0d3e38d7
 interfaces_tunnel.xml.in,interfaces/tunnel,49,interfaces/tunnel/{key}/6rd-prefix,b48246f2e267845411c57a59bdcf8af9f0e70b79cdf813172cb0e805697c85ac
@@ -30,8 +29,6 @@ interfaces_virtual-ethernet.xml.in,interfaces/virtual-ethernet,175,interfaces/vi
 interfaces_vti.xml.in,interfaces/vti,28,interfaces/vti/{key}/address,b5000bb77edae2dcdef5aa56359fe76dea1cfd86df61652ac95a16bd2c603d8a
 interfaces_vxlan.xml.in,interfaces/vxlan,48,interfaces/vxlan/{key}/address,07e1b154624de257e53c6554f58f43e79c2711020cfd0d5028cd3aa84b1311bd
 interfaces_wireguard.xml.in,interfaces/wireguard,42,interfaces/wireguard/{key}/address,be4c487fb5d14cda7d7c0264b6ef765ad0c31c8d988b0eea12d29906435535c7
-interfaces_wireless.xml.in,interfaces/wireless,268,interfaces/wireless/{key}/address,cf5a09195b85a3dd7a40950d34a34e5454f3943f0e7d4562a61dae2d136473e1
-interfaces_wwan.xml.in,interfaces/wwan,52,interfaces/wwan/{key}/address,722299063c1c87ff4ab670813f6bcc3f805d6ee98b8b862c6840b8607a1a6a11
 load-balancing_haproxy.xml.in,load-balancing/haproxy,63,load-balancing/haproxy/backend/{key}/balance,8179b7a8961fe191411541cd46377d8ac57f13445b95723fc0be858407eaf98e
 load-balancing_wan.xml.in,load-balancing/wan,37,load-balancing/wan/disable-source-nat,4047dd70238921afae3412410603761f379a6e2ac529736927694e3cd59f5356
 nat.xml.in,nat/destination,31,nat/destination/rule/{key}/description,5879e76cbd2a8bff1f72ca3ea93c919e17d3db384475ef73700411581ef07bfb
@@ -89,7 +86,7 @@ qos.xml.in,qos/policy,263,qos/policy/cake/{key}/ack-filter/aggressive,544399fa41
 qos.xml.in,qos/traffic-match-group,23,qos/traffic-match-group/{key}/description,ba849a1081e915c46fd1046260bc45ba9dd23314f1abd5aca8e3810851424638
 service_aws_glb.xml.in,service/aws,8,service/aws/glb/script/on-create,0caf3e8b012ebeee3b7fc23af1dcea4b65390f78e60510b3c38a45c53d7eddfd
 service_broadcast-relay.xml.in,service/broadcast-relay,6,service/broadcast-relay/disable,082cf3a3108394d7bc844a2f13965ccb9593695f8dee7b1650401ad15dcd1335
-service_config-sync.xml.in,service/config-sync,74,service/config-sync/exclude-path,e3265da8b2b0e63281ef2ca93ea5d9181f6365573be8d49ffe6d3a553c43f496
+service_config-sync.xml.in,service/config-sync,71,service/config-sync/exclude-path,70397e438d5fdbee239375fb8320612ac910e9220face2c28b52b2851c11e7df
 service_conntrack-sync.xml.in,service/conntrack-sync,14,service/conntrack-sync/accept-protocol,f918e02f1300cf6499aca6b6fe7a7d26fda1df755a9ef26d6d775e8bea0b3246
 service_console-server.xml.in,service/console-server,7,service/console-server/device/{key}/alias,25620d1bc92590cff1fbf48c465a491834c210437cf03eeae101331e51c56664
 service_dhcp-relay.xml.in,service/dhcp-relay,8,service/dhcp-relay/disable,2a79e4f32f0ae08a0c5681cfd164a75adf8310df8461910e77da26cbc1d86f4c
@@ -109,7 +106,6 @@ service_monitoring_telegraf.xml.in,service/monitoring,43,service/monitoring/tele
 service_monitoring_zabbix-agent.xml.in,service/monitoring,17,service/monitoring/zabbix-agent/authentication/mode,2b5feda9ebfbc36b2ab2b35989d2fd1f766fd8810dc202bcd85a379bfae84aa1
 service_ndp-proxy.xml.in,service/ndp-proxy,8,service/ndp-proxy/interface/{key}/disable,9f89833f4c1203d6c4f8e68b884907745faa70b929ca9bfbefd20b2f9a3a889f
 service_ntp.xml.in,service/ntp,20,service/ntp/allow-client/address,97e09fad5c031e87f2deff3105fc306a6a57065cc494b122ae47cd396b4063b7
-service_pppoe-server.xml.in,service/pppoe-server,81,service/pppoe-server/accept-any-service,c2fa52239ae753163ce369c274d1c894924480bfc37fc2f5d0ee9af25a457ddd
 service_router-advert.xml.in,service/router-advert,32,service/router-advert/interface/{key}/auto-ignore,ba1c0d33554a08d5609d3689623e73d010ab631a41368add7f1e0c61539fb338
 service_sla.xml.in,service/sla,2,service/sla/owamp-server/port,371b2eabcc44e4a8f8bf822a0cf36b12bcf8e05db64261f5aff54c64e6720f4c
 service_snmp.xml.in,service/snmp,41,service/snmp/community/{key}/authorization,c20d56b78a528a3f1c961dfb86ffe86e7333cd935215197540a45ad526ee1a72
@@ -120,7 +116,7 @@ service_tftp-server.xml.in,service/tftp-server,4,service/tftp-server/allow-uploa
 service_webproxy.xml.in,service/webproxy,71,service/webproxy/append-domain,9829fb8d666a4ff8c12e62c762a7d2d6d7a5c5c8f1737b9154f927078270edde
 system_acceleration.xml.in,system/acceleration,1,system/acceleration/qat,6c43201420b15333ca0e5006c0643f1f4fa2e1f22ac894353cf52ab8c6086a16
 system_config-management.xml.in,system/config-management,48,system/config-management/commit-archive/location/{key}/ftp/authentication/password,60f824cfe991bec6ffbed580227939cf1274afbc8e87d8e807f6228e18d97de0
-system_conntrack.xml.in,system/conntrack,126,system/conntrack/expect-table-size,9cb6e14503691c918e8ae0e8e778b9453c1f05ccb01ebe232b8336ca69089edc
+system_conntrack.xml.in,system/conntrack,125,system/conntrack/expect-table-size,0bc002597d45dda6c9f198bfd5b2aec780b289fea4bb50c30987888e94579512
 system_console.xml.in,system/console,3,system/console/device/{key}/kernel,4e3ffa3d87ab5d12a74477dc038e70ec0de52fb33a9b41157ddcb6587a1d4803
 system_domain-name.xml.in,system/domain-name,1,system/domain-name,4b77e56d4bfcb9df2f56e62acd56266a5758c15a0506faedf3e47c6d00172948
 system_domain-search.xml.in,system/domain-search,1,system/domain-search,fad2d393b3641fdc720650d2f4fd5e8fcfe5fc94fda7e2d63a2935c737589097
@@ -144,12 +140,10 @@ system_task-scheduler.xml.in,system/task-scheduler,4,system/task-scheduler/task/
 system_time-zone.xml.in,system/time-zone,1,system/time-zone,3866dc1e7441835f6f67e98325e30dbf5514acbf3b2a0151566ed3a8825562f6
 system_update-check.xml.in,system/update-check,2,system/update-check/auto-check,0073bf14a4fb8ffe522ca4f87bccb4a6d6224e90c5e6e8266b45d1c6749a367a
 system_watchdog.xml.in,system/watchdog,4,system/watchdog/module,c11edcc9acaf42002403ce00de296208ffb2a2585dab0899f5314b83216bd87a
-system_wireless.xml.in,system/wireless,1,system/wireless/country-code,88d83f7394d00e20a03a4f0094a6bfe9bb6c0d1c144ed7ae9bf4e49b7e51208f
 vpn_ipsec.xml.in,vpn/ipsec,135,vpn/ipsec/authentication/ppk/{key}/id,903c13ae0d643277205e0c941c102c395079d1e1c01393e748b95b9107268308
-vpn_l2tp.xml.in,vpn/l2tp,82,vpn/l2tp/remote-access/authentication/local-users/username/{key}/disable,a98f64896d21f8594d95b7551554aa7961c6a745c499b805fac486f563b2ab62
+vpn_l2tp.xml.in,vpn/l2tp,68,vpn/l2tp/remote-access/authentication/local-users/username/{key}/disable,588c29db98216d510f882b4212d9ed3ff33001d39c72e1a60f23ff86b889e1c7
 vpn_openconnect.xml.in,vpn/openconnect,41,vpn/openconnect/accounting/mode/radius,174fc24854ebe13a40d32bd65b87cc99855f7347e73fd6c29b7faceebb6879e5
-vpn_pptp.xml.in,vpn/pptp,71,vpn/pptp/remote-access/authentication/local-users/username/{key}/disable,f4742c3deda4f87a0c418ea5e98c10eb3beaad2656eac3445e102923eaf0a53b
-vpn_sstp.xml.in,vpn/sstp,74,vpn/sstp/authentication/local-users/username/{key}/disable,ea39dbcf4c179334e84805ca1990b7bd3adca0315e54b57573ffe15a20fc7416
+vpn_sstp.xml.in,vpn/sstp,60,vpn/sstp/authentication/local-users/username/{key}/disable,06df64ae8268a8acde9bbd640cde06365d6d9842cf27b63914fabad9f269bfbd
 vpp.xml.in,vpp/acl,19,vpp/acl/ip/interface/{key}/input/acl-tag/{key}/tag-name,7dbc6aaf77053cebc4ef02fc50cb12a87b24b796de113eb69af19d7f7d605532
 vpp.xml.in,vpp/ipfix,10,vpp/ipfix/active-timeout,f064d6cffc383e8fa9a67437bff5fdcd2c0bdf8be96890f2e655a716adbd84fc
 vpp.xml.in,vpp/nat,39,vpp/nat/cgnat/exclude/rule/{key}/description,ec7dca0742cc3a55e6c01796008599f26372afb066336717e91ed443ac14165e

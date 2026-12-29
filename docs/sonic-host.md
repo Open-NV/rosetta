@@ -50,3 +50,36 @@ The settings file is distinct from startup CONFIG_DB. ZTP workflows reside under
 
 - [SONiC RADIUS Management User Authentication HLD](https://github.com/sonic-net/SONiC/blob/master/doc/aaa/radius_authentication.md) covers NSS mapping file path, documented line fields, privilege-level mapping, and PAM/NSS relationship.
 - [SONiC ZTP design](https://github.com/sonic-net/SONiC/blob/master/doc/ztp/ztp.md) covers `/host/ztp/ztp_cfg.json`, `feat-inband`, and ZTP workflow persistence/behavior.
+
+## Forwarding sysctls
+
+`opennv_rosetta.sonic_forwarding` parses a deliberately small Linux sysctl fragment for offline inspection. It does not parse SONiC CONFIG_DB, inspect or change a host, or claim that a sysctl is persisted or managed by SONiC.
+
+| Typed key | Kernel setting | Values |
+| --- | --- | --- |
+| `net.ipv4.ip_forward` | Global IPv4 forwarding | `0` or `1` |
+| `net.ipv4.conf.all.forwarding` | Linux global IPv4 forwarding alias | `0` or `1` |
+| `net.ipv6.conf.all.forwarding` | Global IPv6 forwarding | `0` or `1` |
+| `net.ipv4.conf.all.send_redirects` | IPv4 redirect transmission on interfaces | `0` or `1` |
+
+The IPv4 global forwarding forms cannot appear together in one fragment. Settings retain input order because the kernel documents that changing `net.ipv4.ip_forward` resets other IPv4 configuration parameters to host/router defaults. Duplicate keys, comments, whitespace variants, inline annotations, other sysctls and values beyond `0`/`1` are rejected. IPv6 forwarding may affect Router Advertisement based stateless autoconfiguration; check the target host behavior before use.
+
+```python
+from opennv_rosetta.sonic_forwarding import (
+    parse_forwarding_sysctls,
+    render_forwarding_sysctls,
+)
+
+fragment = parse_forwarding_sysctls(
+    "net.ipv4.ip_forward=1\nnet.ipv4.conf.all.send_redirects=0\n"
+)
+print(render_forwarding_sysctls(fragment))
+```
+
+The [IPv4](../fixtures/host/sonic/forwarding.json), [IPv6](../fixtures/host/sonic/forwarding-v6.json) and [redirect](../fixtures/host/sonic/redirects.json) fixtures each isolate one setting. The upstream SONiC FAQ discusses IPv6 forwarding through `/etc/sysctl.conf`. CONFIG_DB representation and persistence on each image remain open. The generic kernel and FRR documentation describe Linux kernel forwarding requirements and behavior. Check SONiC integration separately. Confirm the exact release and startup persistence mechanism independently before applying these values.
+
+### Forwarding sources
+
+- [SONiC technical FAQ](https://github.com/sonic-net/SONiC/wiki/technical_faq) notes IPv6 forwarding support and references `/etc/sysctl.conf` and the effect on SLAAC.
+- [Linux kernel IP sysctl documentation](https://docs.kernel.org/networking/ip-sysctl.html) documents IPv4 `ip_forward`, IPv4/IPv6 global forwarding, redirect controls and their semantics.
+- [FRR installation documentation](https://docs.frrouting.org/en/latest/installation.html#linux-sysctl-settings-and-kernel-modules) identifies IPv4/IPv6 forwarding as Linux sysctl prerequisites when using Linux as a router.

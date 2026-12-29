@@ -164,3 +164,7 @@ the successful offline parse. No policy or peer negotiation was tested.
 ### OSPFv3 link controls
 
 The [cEOS command comparisons](eos/README.md#ipv6-ospf-link-controls), [VyOS commit and FRR probe](vyos/README.md#ospfv3-ethernet-and-loopback-controls) and [autonomous XE two-process trial](c8000v/README.md#ospfv3-link-controls) ran separately. See [the per-image findings](../docs/ospfv3.md#what-the-isolated-guests-returned) for differences between accepted input, scoped configuration matches and backend observations.
+
+### Global BGP neighbor controls
+
+The [cEOSarm GTSM comparison](../fixtures/captures/eos/gtsm/trial-1.json) retained three explicit IPv4 maximum hop settings. [Catalyst 8000V 17.18.5](c8000v/README.md#observed-global-neighbor-settings) stopped during the first baseline query. A fresh second trial verified the exact BGP process and neighbor lines, including TTL security, default origination and inbound soft reconfiguration. These trials used isolated guests without an external BGP peer.

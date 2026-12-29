@@ -1,0 +1,4 @@
+{
+  "existingConfig": "system\n host-name lab-edge-01\n system-ip 10.255.0.11\n site-id 101\n organization-name LAB-OVERLAY\n vbond 192.0.2.11\n",
+  "newConfig": "system\n host-name lab-edge-01\n system-ip 10.255.0.11\n site-id 101\n organization-name LAB-OVERLAY\n vbond 192.0.2.11\n!\nrouter rip\n version 2\n address-family ipv4 vrf 10\n  network 198.51.100.0\n"
+}

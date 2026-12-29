@@ -1,9 +1,10 @@
-"""Strict global ICMP error-rate and TCP path-MTU discovery settings."""
+"""Global ICMP controls and explicit IPv4 error generation on Ethernet ports."""
 
 from __future__ import annotations
 
 import re
 
+from . import ethernet
 from .model import ConfigError
 
 PROFILES = {"ios", "iosxe", "iosxe_sdwan", "iosxr", "nxos", "eos"}
@@ -99,9 +100,48 @@ def global_command(profile: str, line: str, system: dict) -> bool:
     return False
 
 
-def consume(profile: str, name: str, line: str, config: dict) -> bool:
-    """No interface-scoped forms are in this documented subset."""
+# Store explicit native states only. XR disables unreachable messages with
+# a positive "disable" command, so its two spellings have reversed polarity.
+_IP = {
+    "redirects-enabled": ("ip redirects", "no ip redirects"),
+    "unreachables-enabled": ("ip unreachables", "no ip unreachables"),
+}
+_PORT_COMMANDS = {
+    "ios": _IP,
+    "iosxe": _IP,
+    "nxos": _IP,
+    "iosxe_sdwan": {"redirects-enabled": _IP["redirects-enabled"]},
+    "iosxr": {
+        "redirects-enabled": ("ipv4 redirects", "no ipv4 redirects"),
+        "unreachables-enabled": ("no ipv4 unreachables disable", "ipv4 unreachables disable"),
+    },
+}
+
+
+def _validate_port(name, options):
+    if not isinstance(options, dict) or len(options) < 2:
+        _fail("Missing interface ICMP control")
+    profile = options.get("profile")
     _profile(profile)
+    if profile not in _PORT_COMMANDS or not re.fullmatch(
+        ethernet.PORTS.get(profile, ethernet.CATALYST), name, re.IGNORECASE
+    ):
+        _fail("ICMP generation requires a physical Ethernet port on this profile")
+    for key, value in options.items():
+        if key != "profile" and (key not in _PORT_COMMANDS[profile] or type(value) is not bool):
+            _fail("Invalid interface ICMP control")
+
+
+def consume(profile: str, name: str, line: str, config: dict) -> bool:
+    for key, forms in _PORT_COMMANDS.get(profile, {}).items():
+        if line in forms:
+            options = config.get("ipv4-icmp", {"profile": profile})
+            if key in options or options["profile"] != profile:
+                _fail("Repeated or conflicting interface ICMP control")
+            updated = {**options, key: line == forms[0]}
+            _validate_port(name, updated)
+            config["ipv4-icmp"] = updated
+            return True
     return False
 
 
@@ -109,6 +149,9 @@ def validate(system: dict, interfaces: list) -> None:
     """Validate the ICMP subtree without making interface-state claims."""
     if not isinstance(system, dict) or not isinstance(interfaces, list):
         _fail("Invalid ICMP validation input")
+    for port in interfaces:
+        if "ipv4-icmp" in port.get("config", {}):
+            _validate_port(port["name"], port["config"]["ipv4-icmp"])
     if "icmp" not in system:
         return
     row = system["icmp"]
@@ -198,6 +241,14 @@ def global_lines(profile: str, system: dict) -> list[str]:
 
 
 def lines(profile: str, name: str, config: dict) -> list[str]:
-    """There are no interface-scoped ICMP lines in the current subset."""
-    _profile(profile)
-    return []
+    if "ipv4-icmp" not in config:
+        return []
+    row = config["ipv4-icmp"]
+    _validate_port(name, row)
+    if row["profile"] != profile:
+        _fail("Interface ICMP settings require their original platform")
+    return [
+        forms[0] if row[key] else forms[1]
+        for key, forms in _PORT_COMMANDS[profile].items()
+        if key in row
+    ]

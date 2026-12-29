@@ -3276,6 +3276,58 @@
       }
     }
   },
+  "ios-ethernet-icmp-redirect-off": {
+    "native_sha256": "c79ddb6bd08bb3e7840399a9f02023268432a7683ac81df488ead2a837f5c29b",
+    "statements": 3,
+    "syntax_sha256": "05a97aecde0d91a2b72b511792f932698ed8a420e79fb554b96bb179fae2351a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.14/30"
+                ],
+                "ipv4-icmp": {
+                  "profile": "ios",
+                  "redirects-enabled": false
+                },
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-ethernet-icmp-unreachable-on": {
+    "native_sha256": "f99b277bee46e976c4d350febb92b7351296b2e0d9e31cc582bb5ae8b2ea1d3b",
+    "statements": 3,
+    "syntax_sha256": "fd9f4065d01c2106b8d628c15c1e7ced12b69fa5e0ed8116109088dfb07d6f54",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.14/30"
+                ],
+                "ipv4-icmp": {
+                  "profile": "ios",
+                  "unreachables-enabled": true
+                },
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-ethernet-wan-dot1q-routed-handoff": {
     "native_sha256": "17d9469d9d694121974e5a4b1f84fd8e2d6be9f9365d5a59b79c4df9314a15ce",
     "statements": 7,

@@ -1872,6 +1872,19 @@
       }
     }
   },
+  "iosxe-cgn-explicit-traditional": {
+    "native_sha256": "55e97250149c8534c8c0f9dede1c49be60c00c36d235065cf6a90fb224109219",
+    "statements": 1,
+    "syntax_sha256": "098a4c9c23a9662928b1f0f8e94d8b3adc1ef7b0ec2f8682e4bfbc3baedb9750",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-cgn": {
+          "mode": "default",
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
   "iosxe-config-archive-log": {
     "native_sha256": "65fc44ee308274bc280ecb140b48147bf7c39292738a29727f81d5e365a024dc",
     "statements": 5,
@@ -3316,6 +3329,59 @@
     "statements": 6,
     "syntax_sha256": "3bf43030147e03803506f6e1e60b6f98fa2d10b371a08b35853a3610d5193202",
     "typed": null
+  },
+  "iosxe-ethernet-icmp-redirect-off": {
+    "native_sha256": "85d3d46103afef1c7bc55cf4afc5b6ddca95e14a9dfeb721440b4807a4df39fb",
+    "statements": 3,
+    "syntax_sha256": "c52aca7a534b083f049da87b91dc307593ab839370582f1ff69c3ed4c93114f9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.14/30"
+                ],
+                "ipv4-icmp": {
+                  "profile": "iosxe",
+                  "redirects-enabled": false
+                },
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-ethernet-icmp-suppress-errors": {
+    "native_sha256": "dfa58aeb5fd0d39653282e3fb2d59ae22933730dc9794cbdeeed4ebc8552bb85",
+    "statements": 4,
+    "syntax_sha256": "354e48dd8b7b7dbe1d430096ce87c94d1cb75d65a68c914f298b182de7b1222d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.14/30"
+                ],
+                "ipv4-icmp": {
+                  "profile": "iosxe",
+                  "redirects-enabled": false,
+                  "unreachables-enabled": false
+                },
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-ethernet-wan-evc-qos": {
     "native_sha256": "18c1aade55250370b89782ede8289b678e61b11586089c1e19f9fbc8267ce7ec",
@@ -10343,6 +10409,25 @@
             "start": 32000
           },
           "sr-mpls-enabled": true
+        }
+      }
+    }
+  },
+  "iosxe-srv6-global-usid-locator": {
+    "native_sha256": "00cc94f648aeba8ec0f87c31bf6ade3b696586c565c9327c2e3ffd907d5c41cc",
+    "statements": 5,
+    "syntax_sha256": "d4a238c97eb18b9c4454e4c982b77efa2be5f79315006e563de565fed80fe867",
+    "typed": {
+      "opennv-rosetta:device": {
+        "iosxe-srv6": {
+          "locator": [
+            {
+              "format": "usid-f3216",
+              "name": "LAB-LOCATOR",
+              "prefix": "2001:db8:120::/48"
+            }
+          ],
+          "profile": "iosxe"
         }
       }
     }

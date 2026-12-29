@@ -1,0 +1,4 @@
+{
+  "format": "sonic-host-forwarding-sysctl-fragment",
+  "contents": "net.ipv4.ip_forward=1\n"
+}

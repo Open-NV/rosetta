@@ -184,7 +184,10 @@ def write_vyos_paths(groups, enums):
                 node = node.setdefault("children", {}).setdefault(token, {})
             node["arity"] = sorted(set(node.get("arity", [])) | {kind})
             if enums.get(path):
-                node["choices"] = sorted(enums[path])
+                options = enums[path] - {"wireless", "wlan", "wwan"}
+                if not options:
+                    raise ValueError(f"No in-scope literal choices for {path}")
+                node["choices"] = sorted(options)
     repo, revision, _, _ = SOURCES["vyos"]
     payload = {
         "provenance": {
@@ -206,6 +209,34 @@ def write_vyos_paths(groups, enums):
     )
 
 
+# Vendor modules may define an excluded medium even when a particular
+# descendant has a generic name. Filter both the origin and each path before
+# grouping, sampling, hashing or bundling the VyOS path checker.
+_EXCLUDED_MEDIA = re.compile(
+    r"(?:^|[-_./:])(?:pppoe|ppp|pagp|frame[-_]?relay|atm|hdlc|isdn|sonet|"
+    r"cellular|dialer|multilink|hssi|[asv]?dsl(?:line|[12](?:plus|line)?)?|"
+    r"shdsl|wwan|dot11radio|pptp)(?=$|[-_./:])",
+    re.IGNORECASE,
+)
+
+
+def in_ethernet_scope(source: str, path: str) -> bool:
+    if _EXCLUDED_MEDIA.search(source) or _EXCLUDED_MEDIA.search(path):
+        return False
+    # The IOS XE interface alternatives are case-sensitive. Preserve console
+    # control, certificate serial numbers and unrelated uses of "async".
+    if source in {"Cisco-IOS-XE-serial.yang", "Cisco-IOS-XR-ciscosonetmib-cfg.yang"}:
+        return False
+    if {"Serial", "Serial-subinterface", "Async", "BRI", "POS", "E1", "T1"}.intersection(
+        path.split("/")
+    ):
+        return False
+    return not (
+        path.startswith(("system/wireless/", "interfaces/wireless/"))
+        or path.endswith("/interfaces/wireless")
+    )
+
+
 def index(platform, full=False):
     base = checkout(platform)
     repo, sha, folder, _ = SOURCES[platform]
@@ -221,6 +252,8 @@ def index(platform, full=False):
     groups = defaultdict(set)
     OUT.mkdir(parents=True, exist_ok=True)
     for source, path, kind in rows:
+        if not in_ethernet_scope(source, path):
+            continue
         parts = path.split("/")
         depth = (
             3

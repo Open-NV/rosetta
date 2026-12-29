@@ -1199,8 +1199,8 @@
   {
     "id": "iosxe-sdwan-lan-ipv6-unicast-routing",
     "feature": "lan-ipv6",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
-    "assumption": "Synthetic Catalyst SD-WAN cEdge managed CLI example, qualified-command scope is IOS XE SD-WAN controller mode. Confirm target release and Manager CLI template preview before deployment; the line does not imply operational reachability. Enables global IPv6 forwarding only; it does not create a LAN prefix or route.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-rip-commands.html",
+    "assumption": "Catalyst SD-WAN 17.8.1a or later. Confirm device family and Manager preview. Explicit IPv6 forwarding does not assign an address, install a route or prove peer connectivity.",
     "native": "ipv6 unicast-routing\n"
   },
   {
@@ -1482,5 +1482,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html",
     "assumption": "Qualified global CLI template from Catalyst SD-WAN 17.2.1v. Processor threshold in kilobytes. Synthetic range check only. Do not derive production memory thresholds from this value.",
     "native": "memory free low-watermark processor 4294967295\n"
+  },
+  {
+    "id": "iosxe-sdwan-lan-ipv6-unicast-routing-disable",
+    "feature": "lan-ipv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-rip-commands.html",
+    "assumption": "Synthetic disruptive removal for offline review. Cisco qualifies the negative form from 17.8.1a. Manager may omit a line that matches the default. Check transit, existing routes and rollback on the intended release.",
+    "native": "no ipv6 unicast-routing\n"
+  },
+  {
+    "id": "iosxe-sdwan-ethernet-icmp-redirect-off",
+    "feature": "ethernet-icmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Synthetic numbered Ethernet handoff. The qualified cEdge interface form requires Manager preview. The provisioned interface address and VPN must agree with the template. Verify ICMP generation and actual response delivery independently.",
+    "native": "interface GigabitEthernet2\n ip address 192.0.2.14 255.255.255.252\n no ip redirects\n"
+  },
+  {
+    "id": "iosxe-sdwan-ethernet-icmp-redirect-on",
+    "feature": "ethernet-icmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Synthetic numbered Ethernet handoff. The qualified cEdge interface form requires Manager preview. The provisioned interface address and VPN must agree with the template. Verify ICMP generation and actual response delivery independently.",
+    "native": "interface GigabitEthernet2\n ip address 192.0.2.14 255.255.255.252\n ip redirects\n"
   }
 ]

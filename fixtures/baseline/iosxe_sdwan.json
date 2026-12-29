@@ -1954,6 +1954,58 @@
       }
     }
   },
+  "iosxe-sdwan-ethernet-icmp-redirect-off": {
+    "native_sha256": "a1e7aff4240828787b73998c7b28a3393c90e8c4d0ea27d0161534723dca19ea",
+    "statements": 3,
+    "syntax_sha256": "34db291697bde62b13b8e6cf537ecbba9670e772f5b187eab9f32e33b906be4a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.14/30"
+                ],
+                "ipv4-icmp": {
+                  "profile": "iosxe_sdwan",
+                  "redirects-enabled": false
+                },
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-ethernet-icmp-redirect-on": {
+    "native_sha256": "723c57fe73a2ae6a051a807926439a609222080d6e212c302e72eccc03739289",
+    "statements": 3,
+    "syntax_sha256": "1b106363b2504bb4e7671e000c8efdd0f00e4b710501a1b0a768bbe21a09d754",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.14/30"
+                ],
+                "ipv4-icmp": {
+                  "profile": "iosxe_sdwan",
+                  "redirects-enabled": true
+                },
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-ethernet-wan-cedge-transport": {
     "native_sha256": "35f34df813333c5dd6032bf3cb2f7ca9f6224786fffd2c5beb4f49adbb0fbe94",
     "statements": 5,
@@ -2433,6 +2485,19 @@
       "opennv-rosetta:device": {
         "iosxe-sdwan-lan-ip": {
           "ipv6-routing": true,
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-lan-ipv6-unicast-routing-disable": {
+    "native_sha256": "1e797a3f7170948daad9483534a6ef5d43e83cbebdc8d022bc86763451c94f70",
+    "statements": 1,
+    "syntax_sha256": "87c1a06823e1780f0be08b2305096c0e828d5448cfb539f4fa771d1e310bafc5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "iosxe-sdwan-lan-ip": {
+          "ipv6-routing": false,
           "profile": "iosxe_sdwan"
         }
       }
@@ -3818,7 +3883,31 @@
     "native_sha256": "f82d5b909115fe76df515227b684ae5b2a248ea9220a13c4ca440c41b7852df5",
     "statements": 4,
     "syntax_sha256": "2530f9ecf22c40114bad8825b4b0756679e83757d73f6c0609d4d29a30db896c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "peer-group-limit": [
+                  {
+                    "maximum-prefix": 500,
+                    "name": "LAB-TRANSIT",
+                    "restart-minutes": 10,
+                    "threshold-percent": 80
+                  }
+                ],
+                "profile": "iosxe_sdwan"
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            }
+          }
+        }
+      }
+    }
   },
   "iosxe-sdwan-pki-anchor": {
     "native_sha256": "1c3151a57e18a37da6c8af27a4bc148575125d5dedc78ac11bdfb91648a8428d",

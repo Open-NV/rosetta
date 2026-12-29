@@ -2154,5 +2154,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_lisp/command/ip-lisp-cr-book/lisp-rtr-ipv4-config-cmds.html",
     "assumption": "Classic router LISP syntax. Resolver address order is explicit. The EID family and resolver address family are independent. Check mixed-family support, RLOC reachability and mapping behavior on this image.",
     "native": "router lisp\n ipv4 itr\n ipv4 itr map-resolver 192.0.2.53\n ipv6 itr\n ipv6 itr map-resolver 2001:db8::53\n"
+  },
+  {
+    "id": "ios-ethernet-icmp-redirect-off",
+    "feature": "ethernet-icmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-i1.html",
+    "assumption": "Synthetic numbered Ethernet handoff. Check interface defaults on the actual IOS train. Verify ICMP generation and actual response delivery independently.",
+    "native": "interface GigabitEthernet0/1\n ip address 192.0.2.14 255.255.255.252\n no ip redirects\n"
+  },
+  {
+    "id": "ios-ethernet-icmp-unreachable-on",
+    "feature": "ethernet-icmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/iap-cr-book/iap-i2.html",
+    "assumption": "Synthetic numbered Ethernet handoff. Check interface defaults on the actual IOS train. Verify ICMP generation and actual response delivery independently.",
+    "native": "interface GigabitEthernet0/1\n ip address 192.0.2.14 255.255.255.252\n ip unreachables\n"
   }
 ]

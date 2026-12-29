@@ -2725,3 +2725,19 @@ iosxr-lpts-bgp|Control-plane policing
 iosxr-lpts-node|Control-plane policing
 iosxr-lpts-override|Control-plane policing
 iosxr-lpts-combined|Control-plane policing
+iosxe-sdwan-lan-ipv6-unicast-routing-disable|Global IPv6 unicast routing
+ios-ethernet-icmp-redirect-off|ICMP and path discovery
+ios-ethernet-icmp-unreachable-on|ICMP and path discovery
+iosxe-ethernet-icmp-redirect-off|ICMP and path discovery
+iosxe-ethernet-icmp-suppress-errors|ICMP and path discovery
+nxos-ethernet-icmp-redirect-off|ICMP and path discovery
+nxos-ethernet-icmp-unreachable-on|ICMP and path discovery
+iosxr-ethernet-icmp-redirect-on|ICMP and path discovery
+iosxr-ethernet-icmp-allow-errors|ICMP and path discovery
+iosxe-sdwan-ethernet-icmp-redirect-off|ICMP and path discovery
+iosxe-sdwan-ethernet-icmp-redirect-on|ICMP and path discovery
+iosxe-srv6-global-usid-locator|SRv6
+iosxe-cgn-explicit-traditional|Carrier-grade NAT
+iosxr-qos-dscp-marking|Classification
+iosxr-qos-egress-percent-shaping|Shaping and scheduling
+iosxr-qos-ingress-policing|Policing

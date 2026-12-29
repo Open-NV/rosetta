@@ -32,6 +32,7 @@ def main():
         "inspect",
         "audit",
         "audit-preview",
+        "audit-controller",
         "validate",
         "merge",
         "check-sonic-ospf",
@@ -119,6 +120,14 @@ def main():
                 raise SystemExit(1)
             return
         text = args.input.read_bytes().decode()
+        if args.action == "audit-controller":
+            from .controller import audit as audit_controller
+
+            result = audit_controller(text)
+            print(json.dumps(result, indent=2))
+            if result["unresolved"]:
+                raise SystemExit(1)
+            return
         if args.action == "check-cybervision":
             bindings = args.bindings.read_bytes().decode() if args.bindings else None
             report = check_cybervision(text, bindings)
@@ -218,6 +227,8 @@ def main():
             result = validate(decode_json(text))
         print(json.dumps(result, indent=2, ensure_ascii=False))
     except (ConfigError, OSError, UnicodeError) as exc:
+        if args.action == "audit-controller":
+            cli.error("Cannot read or validate a Controller policy input")
         if args.action in {
             "check-device",
             "check-pair",

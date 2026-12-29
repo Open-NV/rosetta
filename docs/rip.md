@@ -32,6 +32,12 @@ EOS process state uses the optional `enabled` leaf, and the `update-interval`, `
 
 RIPv1/RIPv2 version controls apply only to IPv4 RIP. RIPng is an IPv6 process and has no `version 2` knob. IOS/XE network statements use classful IPv4 network addresses. EOS/VyOS network prefixes must be canonical prefixes. NX-OS process configuration requires a named instance and AF. XR interface send/receive values stay nested under the RIP process interface.
 
+## Ethernet partner regression cases
+
+The [XR](../fixtures/typed/iosxr.json) cases keep process-level import and export policy references separate from interface overrides. A passive local interface also carries independent inbound and outbound policy references. The [Nexus](../fixtures/typed/nxos.json) case distinguishes per-direction prefix lists on the untagged partner port from a passive LAN port with an inbound filter. These fragments assume separate policy definitions. A name such as BLOCK does not establish the action of the referenced policy. Qualify the exact SKU and release, verify the lists and check permitted and denied routes in both directions.
+
+The [managed IOS XE](../fixtures/typed/iosxe_sdwan.json) cases isolate an IPv4 service VPN network and a global passive interface. Passive mode suppresses updates sent on a port. It does not establish an import filter. Check the Manager preview and the attached device before inferring interface ownership or effective policy. The platform guides above are the command references for these offline cases.
+
 ## IOS and standalone IOS XE RIPv2 interface prefix filters
 
 Classic IOS and standalone IOS XE RIPv2 can attach a named IPv4 prefix list to one interface's incoming or outgoing updates from `router rip` mode:

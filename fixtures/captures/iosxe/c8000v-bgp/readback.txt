@@ -1,0 +1,25 @@
+Synthetic IOS XE BGP candidate:
+configure terminal
+router bgp 64512
+bgp router-id 192.0.2.201
+neighbor 192.0.2.11 remote-as 64513
+neighbor 192.0.2.11 ttl-security hops 2
+neighbor 192.0.2.12 remote-as 64513
+neighbor 192.0.2.12 ttl-security hops 1
+neighbor 192.0.2.12 default-originate
+neighbor 192.0.2.13 remote-as 64513
+neighbor 192.0.2.13 ttl-security hops 254
+neighbor 192.0.2.13 soft-reconfiguration inbound
+end
+Pre-configuration readback: no BGP process exists
+Allowlisted global BGP lines matched in final running-config:
+router	router bgp 64512
+router	 bgp router-id 192.0.2.201
+router	 neighbor 192.0.2.11 remote-as 64513
+router	 neighbor 192.0.2.11 ttl-security hops 2
+router	 neighbor 192.0.2.12 remote-as 64513
+router	 neighbor 192.0.2.12 ttl-security hops 1
+router	 neighbor 192.0.2.12 default-originate
+router	 neighbor 192.0.2.13 remote-as 64513
+router	 neighbor 192.0.2.13 ttl-security hops 254
+router	 neighbor 192.0.2.13 soft-reconfiguration inbound

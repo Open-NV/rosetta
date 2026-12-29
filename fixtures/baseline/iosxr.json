@@ -3379,6 +3379,59 @@
       }
     }
   },
+  "iosxr-ethernet-icmp-allow-errors": {
+    "native_sha256": "f43bd43cdf0ee309c8eb5d8ae1ff856b287cc9ce74dbca8d7a108a0204185d92",
+    "statements": 4,
+    "syntax_sha256": "ac2d260646a2dfd9f7e7a70cf1d27dc82f2559a6429cfb3d3b7e2e8da36fde78",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.14/30"
+                ],
+                "ipv4-icmp": {
+                  "profile": "iosxr",
+                  "redirects-enabled": false,
+                  "unreachables-enabled": true
+                },
+                "name": "GigabitEthernet0/0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0/0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-ethernet-icmp-redirect-on": {
+    "native_sha256": "7c596ce0aad402096645f4fc9d00e522e028f8f528ad8f1b679a472f78bfc319",
+    "statements": 3,
+    "syntax_sha256": "12bb006f9f897a1207f0d7b3a12950dead72344afdbacc483ee284e1f657fceb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.14/30"
+                ],
+                "ipv4-icmp": {
+                  "profile": "iosxr",
+                  "redirects-enabled": true
+                },
+                "name": "GigabitEthernet0/0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0/0"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-ethernet-services-ingress": {
     "native_sha256": "424a9b33129cfec75e83c0d3878a3bcd818839657cd8ed522dcb2bc664ac91f1",
     "statements": 5,
@@ -9112,6 +9165,100 @@
       }
     }
   },
+  "iosxr-qos-dscp-marking": {
+    "native_sha256": "de87a3ac86f264dad261f6944ce30c750fe3e9d99e2b883bd976e53846c49ea0",
+    "statements": 8,
+    "syntax_sha256": "7fc60c67bf7d2859071f90093a0f3585bb3e7df59a82b6adb0cec119c7d5e342",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "iosxr",
+          "qos-class-map": [
+            {
+              "map-type": "standard",
+              "match-mode": "match-any",
+              "name": "LAB-SIGNAL",
+              "qos-match": [
+                {
+                  "kind": "dscp",
+                  "value": "cs5"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-MARK",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "LAB-SIGNAL",
+                  "qos-action": [
+                    {
+                      "kind": "set-dscp",
+                      "value": "cs4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxr-qos-egress-percent-shaping": {
+    "native_sha256": "8eccae699918bc7d2caad82a3a9e29867f0dd6980ae5cb22b2087cbed3e6c6ec",
+    "statements": 7,
+    "syntax_sha256": "8accdd21890b53808f85e1e100d4d06e4090f1bc367571e38f4e9a22442c43cb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigE0/0/0/1"
+              },
+              "name": "TenGigE0/0/0/1"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "iosxr",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-EGRESS",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "kind": "shape-percent",
+                      "value": "20"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": [
+            {
+              "direction": "output",
+              "policy-name": "LAB-EGRESS",
+              "policy-type": "class-based",
+              "target": "TenGigE0/0/0/1",
+              "target-kind": "interface"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-qos-egress-shape-policy-map": {
     "native_sha256": "fe91ceaed2fd88cccba1a6cb312af3e776a9402661e8dddaae73b8cc031cc31b",
     "statements": 5,
@@ -9155,6 +9302,71 @@
               "policy-name": "LAB-SHAPE-40P",
               "policy-type": "class-based",
               "target": "TenGigE0/0/0/7",
+              "target-kind": "interface"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-qos-ingress-policing": {
+    "native_sha256": "ac21976a920856bf3ad49ce976a62488408ae295277d52a1de25e81d04db12b7",
+    "statements": 12,
+    "syntax_sha256": "f8fb5fb4f88dea8c95d128feaff0328f3dfc1ab1046b876780a6dd79579aabbf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigE0/0/0/1"
+              },
+              "name": "TenGigE0/0/0/1"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "iosxr",
+          "qos-class-map": [
+            {
+              "map-type": "standard",
+              "match-mode": "match-any",
+              "name": "LAB-BULK",
+              "qos-match": [
+                {
+                  "kind": "dscp",
+                  "value": "af31"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-INGRESS",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "LAB-BULK",
+                  "qos-action": [
+                    {
+                      "conform": "transmit",
+                      "exceed": "drop",
+                      "kind": "police",
+                      "rate": "5",
+                      "unit": "gbps"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": [
+            {
+              "direction": "input",
+              "policy-name": "LAB-INGRESS",
+              "policy-type": "class-based",
+              "target": "TenGigE0/0/0/1",
               "target-kind": "interface"
             }
           ]

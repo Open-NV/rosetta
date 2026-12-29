@@ -17,7 +17,7 @@ def test_research_cases_map_exactly_and_roundtrip():
     mapping = dict(
         row.split("|") for row in (ROOTDIR / "inventory/research-map.psv").read_text().splitlines()
     )
-    assert len(IDS) == 18
+    assert len(IDS) == 19
     assert all(row["id"] in mapping for row in IDS)
     for row in IDS:
         assert set(row) == {"id", "feature", "source", "assumption", "native"}

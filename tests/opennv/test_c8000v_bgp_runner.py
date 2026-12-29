@@ -78,7 +78,11 @@ expected = [
 while True:
     command = input()
     if command.startswith("show running-config"):
+        assert command == "show running-config"
         show_count += 1
+        header = ["Building configuration...", "Current configuration : 7000 bytes",
+                  "!", "version 17.18", "hostname ROSETTA-C8000V", "!",
+                  "interface GigabitEthernet1", " description SYNTHETIC-PRIVATE-CANARY-DO-NOT-EXPORT", "!"]
         if scenario == "duplicate_echo" and show_count == 1:
             print(command)
         if scenario == "show_rejected" and show_count == 1:
@@ -87,10 +91,17 @@ while True:
             lines = []
             if scenario == "preexisting":
                 lines = ["router bgp 64500", " neighbor 198.51.100.9 remote-as 64501"]
-            print("\n".join(lines))
+            if scenario == "wrong_hostname":
+                header[4] = "hostname OTHER"
+            if scenario == "missing_header":
+                header.pop(1)
+            if scenario == "duplicate_header":
+                header.insert(1, header[1])
+            if scenario == "banner":
+                header += ["banner motd ^C", "router bgp 65000", "^C"]
+            print("\n".join(header + lines + (["end"] if scenario != "truncated_pre" else [])))
         else:
             lines = [
-                "Building configuration...",
                 *[line for line in [
                     "router bgp 64512",
                     " bgp log-neighbor-changes",
@@ -122,7 +133,13 @@ while True:
                 lines.insert(lines.index("router bgp 64512"), "router bgp 64500")
             elif scenario == "final_cli_error":
                 lines = ["% Invalid input detected"]
-            print("\n".join(lines))
+            if scenario == "truncated_post":
+                lines.remove("end")
+            elif scenario == "trailing_data":
+                lines.append("hostname OTHER")
+            elif scenario == "wrong_block":
+                lines.insert(lines.index(" neighbor 192.0.2.12 default-originate"), "interface GigabitEthernet2")
+            print("\n".join(header + lines))
         print(state, end="", flush=True)
         continue
 
@@ -190,6 +207,14 @@ def test_bgp_candidate_is_fixed_and_scoped_to_three_global_ipv4_peers():
     [
         ("success", b"complete\n"),
         ("preexisting", b"readback-mismatch preexisting-bgp\n"),
+        ("truncated_pre", b"readback-mismatch incomplete-framing\n"),
+        ("truncated_post", b"readback-mismatch incomplete-framing\n"),
+        ("trailing_data", b"readback-mismatch unexpected-framing\n"),
+        ("wrong_block", b"readback-mismatch unscoped-process-child\n"),
+        ("wrong_hostname", b"readback-mismatch unexpected-hostname\n"),
+        ("duplicate_header", b"readback-mismatch unexpected-framing\n"),
+        ("missing_header", b"readback-mismatch unexpected-framing\n"),
+        ("banner", b"readback-mismatch unexpected-framing\n"),
         ("duplicate_echo", b"readback-mismatch duplicate-query-echo\n"),
         ("closed_scope", b"readback-mismatch unscoped-process-child\n"),
         ("command_rejected", b"rejected 10 invalid-input\n"),

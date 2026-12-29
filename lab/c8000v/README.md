@@ -402,6 +402,10 @@ bash lab/c8000v/run.sh bgp
 bash lab/c8000v/run.sh status
 ```
 
+[Trial 1](../../fixtures/captures/iosxe/c8000v-bgp/trial-1.json) stopped during the initial section-filtered query. The console reader saw an unexpected line. No BGP configuration was sent. Only the result code was retained, so the exact line and cause cannot be recovered. The [original runner](https://github.com/Open-NV/rosetta/blob/4d6dc19422915fe304573caf92658c62bd6230c6/lab/c8000v/run-c8000v-bgp.exp) and the original verifier can be inspected at that revision.
+
+The retry streams a full running configuration before and after the fixed commands. It requires a single query echo and byte-count header, the lab hostname and an end marker on each pass. It discards unrelated stanzas as they arrive. Banners, truncation, pagination and ambiguous BGP scope fail the check. The parser stores no unfiltered console transcript.
+
 The [console reader](run-c8000v-bgp.exp) requires a fresh image and an
 empty BGP section before configuration. It checks for the echoed query,
 expected configuration prompts and the exact global BGP section after
@@ -425,3 +429,13 @@ empty baseline is recorded as a result marker. Only the live runner checks
 the original baseline response. The guest has no BGP peers. Establishment,
 accepted packet TTLs, default-route advertisements, memory use, restart and
 rollback require separate tests.
+
+### Observed global neighbor settings
+
+[Trial 2](../../fixtures/captures/iosxe/c8000v-bgp/trial-2.json) on autonomous 17.18.5 matched the ten expected lines after an empty baseline. Three IPv4 peers retained their respective TTL-security hop counts of 2, 1 and 254. Only the second requested a default route and only the third requested inbound soft reconfiguration. The [filtered readback](../../fixtures/captures/iosxe/c8000v-bgp/readback.txt) includes the sent commands and the separate running-config projection. The [replay test](../../tests/opennv/test_c8000v_bgp_observations.py) checks both trial histories, runner digests and the remaining review requirements.
+
+To check the stored evidence offline, run the following command from the checkout with the project installed.
+
+```sh
+python lab/c8000v/replay_bgp.py fixtures/captures/iosxe/c8000v-bgp/readback.txt
+```

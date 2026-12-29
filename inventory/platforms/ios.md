@@ -144,7 +144,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NAT64 and NPTv6 | P | [caveat 792](#source-792) | — | [Strict 11](../../fixtures/research/ios.json#L976) | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | — | — | Port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | V | — | — | [Strict 1](../../fixtures/research/ios.json#L766) | Strict/loose, default exception, VRF and asymmetric path tests |
-| ICMP and path discovery | V | [vendor-pass 7](#source-7) | — | [Vector 6](../../fixtures/typed/ios.json#L3393) · [Strict 1](../../fixtures/research/ios.json#L983) | Redirects, unreachables, rate limits, fragmentation and PMTUD |
+| ICMP and path discovery | V | [vendor-pass 7](#source-7) | — | [Vector 14](../../fixtures/typed/ios.json#L3393) · [Strict 3](../../fixtures/research/ios.json#L983) | Redirects, unreachables, rate limits, fragmentation and PMTUD |
 
 ## Routing
 

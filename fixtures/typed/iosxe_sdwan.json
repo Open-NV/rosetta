@@ -4049,6 +4049,68 @@
     }
   },
   {
+    "id": "rip-extranet-service-vpn",
+    "native": "router rip\n version 2\n address-family ipv4 vrf 100\n  network 198.51.100.0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "rip": {
+          "profile": "iosxe_sdwan",
+          "rip-process": [
+            {
+              "id": "default",
+              "family": "ipv4",
+              "syntax": "managed",
+              "vrf": "default",
+              "version": 2
+            },
+            {
+              "id": "default",
+              "family": "ipv4",
+              "syntax": "managed",
+              "vrf": "100",
+              "rip-network": [
+                {
+                  "address": "198.51.100.0"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "rip-extranet-passive-interface",
+    "native": "router rip\n version 2\n network 192.0.2.0\n passive-interface GigabitEthernet2\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "rip": {
+          "profile": "iosxe_sdwan",
+          "rip-process": [
+            {
+              "id": "default",
+              "family": "ipv4",
+              "syntax": "managed",
+              "vrf": "default",
+              "version": 2,
+              "rip-network": [
+                {
+                  "address": "192.0.2.0"
+                }
+              ],
+              "rip-passive-interface": [
+                {
+                  "name": "GigabitEthernet2",
+                  "passive": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "listener-ssm-dns",
     "native": "ip igmp ssm-map query dns\n",
     "expected": {
@@ -4243,6 +4305,267 @@
               }
             ]
           }
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-interface-redirects-off-unreachables-omitted",
+    "native": "interface GigabitEthernet2\n no ip redirects\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2",
+                "ipv4-icmp": {
+                  "profile": "iosxe_sdwan",
+                  "redirects-enabled": false
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-interface-redirects-on-unreachables-omitted",
+    "native": "interface GigabitEthernet2\n ip redirects\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2",
+                "ipv4-icmp": {
+                  "profile": "iosxe_sdwan",
+                  "redirects-enabled": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "grouplimit-bare",
+    "native": "router bgp 64512\n address-family ipv4 unicast\n  neighbor PARTNER maximum-prefix 250\n  neighbor PARTNER-B maximum-prefix 1000\n exit-address-family\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "profile": "iosxe_sdwan",
+                "peer-group-limit": [
+                  {
+                    "name": "PARTNER",
+                    "maximum-prefix": 250
+                  },
+                  {
+                    "name": "PARTNER-B",
+                    "maximum-prefix": 1000
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "grouplimit-threshold-low",
+    "native": "router bgp 64512\n address-family ipv4 unicast\n  neighbor PARTNER maximum-prefix 250 1\n  neighbor PARTNER-B maximum-prefix 1000\n exit-address-family\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "profile": "iosxe_sdwan",
+                "peer-group-limit": [
+                  {
+                    "name": "PARTNER",
+                    "maximum-prefix": 250,
+                    "threshold-percent": 1
+                  },
+                  {
+                    "name": "PARTNER-B",
+                    "maximum-prefix": 1000
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "grouplimit-threshold-high",
+    "native": "router bgp 64512\n address-family ipv4 unicast\n  neighbor PARTNER maximum-prefix 250 100\n  neighbor PARTNER-B maximum-prefix 1000\n exit-address-family\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "profile": "iosxe_sdwan",
+                "peer-group-limit": [
+                  {
+                    "name": "PARTNER",
+                    "maximum-prefix": 250,
+                    "threshold-percent": 100
+                  },
+                  {
+                    "name": "PARTNER-B",
+                    "maximum-prefix": 1000
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "grouplimit-restart-only",
+    "native": "router bgp 64512\n address-family ipv4 unicast\n  neighbor PARTNER maximum-prefix 250 restart 1\n  neighbor PARTNER-B maximum-prefix 1000\n exit-address-family\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "profile": "iosxe_sdwan",
+                "peer-group-limit": [
+                  {
+                    "name": "PARTNER",
+                    "maximum-prefix": 250,
+                    "restart-minutes": 1
+                  },
+                  {
+                    "name": "PARTNER-B",
+                    "maximum-prefix": 1000
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "grouplimit-timed",
+    "native": "router bgp 64512\n address-family ipv4 unicast\n  neighbor PARTNER maximum-prefix 250 80 restart 10\n  neighbor PARTNER-B maximum-prefix 1000\n exit-address-family\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "profile": "iosxe_sdwan",
+                "peer-group-limit": [
+                  {
+                    "name": "PARTNER",
+                    "maximum-prefix": 250,
+                    "threshold-percent": 80,
+                    "restart-minutes": 10
+                  },
+                  {
+                    "name": "PARTNER-B",
+                    "maximum-prefix": 1000
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "grouplimit-restart-max",
+    "native": "router bgp 64512\n address-family ipv4 unicast\n  neighbor PARTNER maximum-prefix 250 75 restart 65535\n  neighbor PARTNER-B maximum-prefix 1000\n exit-address-family\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "profile": "iosxe_sdwan",
+                "peer-group-limit": [
+                  {
+                    "name": "PARTNER",
+                    "maximum-prefix": 250,
+                    "threshold-percent": 75,
+                    "restart-minutes": 65535
+                  },
+                  {
+                    "name": "PARTNER-B",
+                    "maximum-prefix": 1000
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "routing6-managed-1",
+    "native": "ipv6 unicast-routing\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "iosxe-sdwan-lan-ip": {
+          "profile": "iosxe_sdwan",
+          "ipv6-routing": true
+        }
+      }
+    }
+  },
+  {
+    "id": "routing6-managed-0",
+    "native": "no ipv6 unicast-routing\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "iosxe-sdwan-lan-ip": {
+          "profile": "iosxe_sdwan",
+          "ipv6-routing": false
         }
       }
     }

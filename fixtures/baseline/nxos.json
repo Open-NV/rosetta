@@ -2388,6 +2388,60 @@
       }
     }
   },
+  "nxos-ethernet-icmp-redirect-off": {
+    "native_sha256": "a1c2238a900e0ec12e50af68206cfca0e513ae150895fbd3098b2245d847d9e1",
+    "statements": 4,
+    "syntax_sha256": "70f920b362151da5a0c9e8863b092d00f35e78bc397eb4bd041d6aa7f3e53d74",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.14/30"
+                ],
+                "ipv4-icmp": {
+                  "profile": "nxos",
+                  "redirects-enabled": false
+                },
+                "name": "Ethernet1/1",
+                "routed": true
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-ethernet-icmp-unreachable-on": {
+    "native_sha256": "e2d0351b361f729732fcd06fb168b5789991af4b486be3713e03eed076654b95",
+    "statements": 4,
+    "syntax_sha256": "e1a02e290eeeb44c22f38520752e9b17056c14a2b5438b4f0ef9a518fd9db330",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.14/30"
+                ],
+                "ipv4-icmp": {
+                  "profile": "nxos",
+                  "unreachables-enabled": true
+                },
+                "name": "Ethernet1/1",
+                "routed": true
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-evpn-anycast-gateway": {
     "native_sha256": "d269ce73e9cf2e9af160647bc07f65196732562aca63c74546489d8f11961119",
     "statements": 7,

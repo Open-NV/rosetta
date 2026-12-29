@@ -4157,6 +4157,134 @@
     }
   },
   {
+    "id": "cgnmode-cgn",
+    "native": "ip nat settings mode cgn\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "ios-cgn": {
+          "profile": "iosxe",
+          "mode": "cgn"
+        }
+      }
+    }
+  },
+  {
+    "id": "cgnmode-default",
+    "native": "ip nat settings mode default\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "ios-cgn": {
+          "profile": "iosxe",
+          "mode": "default"
+        }
+      }
+    }
+  },
+  {
+    "id": "usidlocators-1",
+    "native": "segment-routing srv6\n locators\n  locator NODE1\n   format usid-f3216\n   prefix 2001:db8:1::/48\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "iosxe-srv6": {
+          "profile": "iosxe",
+          "locator": [
+            {
+              "name": "NODE1",
+              "format": "usid-f3216",
+              "prefix": "2001:db8:1::/48"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "usidlocators-2",
+    "native": "segment-routing srv6\n locators\n  locator NODE1\n   format usid-f3216\n   prefix 2001:db8:1::/48\n  locator NODE2\n   format usid-f3216\n   prefix 2001:db8:2::/48\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "iosxe-srv6": {
+          "profile": "iosxe",
+          "locator": [
+            {
+              "name": "NODE1",
+              "format": "usid-f3216",
+              "prefix": "2001:db8:1::/48"
+            },
+            {
+              "name": "NODE2",
+              "format": "usid-f3216",
+              "prefix": "2001:db8:2::/48"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "usidlocators-10",
+    "native": "segment-routing srv6\n locators\n  locator NODE1\n   format usid-f3216\n   prefix 2001:db8:1::/48\n  locator NODE2\n   format usid-f3216\n   prefix 2001:db8:2::/48\n  locator NODE3\n   format usid-f3216\n   prefix 2001:db8:3::/48\n  locator NODE4\n   format usid-f3216\n   prefix 2001:db8:4::/48\n  locator NODE5\n   format usid-f3216\n   prefix 2001:db8:5::/48\n  locator NODE6\n   format usid-f3216\n   prefix 2001:db8:6::/48\n  locator NODE7\n   format usid-f3216\n   prefix 2001:db8:7::/48\n  locator NODE8\n   format usid-f3216\n   prefix 2001:db8:8::/48\n  locator NODE9\n   format usid-f3216\n   prefix 2001:db8:9::/48\n  locator NODE10\n   format usid-f3216\n   prefix 2001:db8:a::/48\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "iosxe-srv6": {
+          "profile": "iosxe",
+          "locator": [
+            {
+              "name": "NODE1",
+              "format": "usid-f3216",
+              "prefix": "2001:db8:1::/48"
+            },
+            {
+              "name": "NODE2",
+              "format": "usid-f3216",
+              "prefix": "2001:db8:2::/48"
+            },
+            {
+              "name": "NODE3",
+              "format": "usid-f3216",
+              "prefix": "2001:db8:3::/48"
+            },
+            {
+              "name": "NODE4",
+              "format": "usid-f3216",
+              "prefix": "2001:db8:4::/48"
+            },
+            {
+              "name": "NODE5",
+              "format": "usid-f3216",
+              "prefix": "2001:db8:5::/48"
+            },
+            {
+              "name": "NODE6",
+              "format": "usid-f3216",
+              "prefix": "2001:db8:6::/48"
+            },
+            {
+              "name": "NODE7",
+              "format": "usid-f3216",
+              "prefix": "2001:db8:7::/48"
+            },
+            {
+              "name": "NODE8",
+              "format": "usid-f3216",
+              "prefix": "2001:db8:8::/48"
+            },
+            {
+              "name": "NODE9",
+              "format": "usid-f3216",
+              "prefix": "2001:db8:9::/48"
+            },
+            {
+              "name": "NODE10",
+              "format": "usid-f3216",
+              "prefix": "2001:db8:a::/48"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "console-timeout-5",
     "native": "line console 0\n exec-timeout 5 30\n",
     "expected": {
@@ -4632,6 +4760,186 @@
               }
             ]
           }
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-interface-redirects-omitted-unreachables-off",
+    "native": "interface GigabitEthernet1\n no ip unreachables\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "ipv4-icmp": {
+                  "profile": "iosxe",
+                  "unreachables-enabled": false
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-interface-redirects-omitted-unreachables-on",
+    "native": "interface GigabitEthernet1\n ip unreachables\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "ipv4-icmp": {
+                  "profile": "iosxe",
+                  "unreachables-enabled": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-interface-redirects-off-unreachables-omitted",
+    "native": "interface GigabitEthernet1\n no ip redirects\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "ipv4-icmp": {
+                  "profile": "iosxe",
+                  "redirects-enabled": false
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-interface-redirects-off-unreachables-off",
+    "native": "interface GigabitEthernet1\n no ip redirects\n no ip unreachables\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "ipv4-icmp": {
+                  "profile": "iosxe",
+                  "redirects-enabled": false,
+                  "unreachables-enabled": false
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-interface-redirects-off-unreachables-on",
+    "native": "interface GigabitEthernet1\n no ip redirects\n ip unreachables\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "ipv4-icmp": {
+                  "profile": "iosxe",
+                  "redirects-enabled": false,
+                  "unreachables-enabled": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-interface-redirects-on-unreachables-omitted",
+    "native": "interface GigabitEthernet1\n ip redirects\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "ipv4-icmp": {
+                  "profile": "iosxe",
+                  "redirects-enabled": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-interface-redirects-on-unreachables-off",
+    "native": "interface GigabitEthernet1\n ip redirects\n no ip unreachables\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "ipv4-icmp": {
+                  "profile": "iosxe",
+                  "redirects-enabled": true,
+                  "unreachables-enabled": false
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-interface-redirects-on-unreachables-on",
+    "native": "interface GigabitEthernet1\n ip redirects\n ip unreachables\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "ipv4-icmp": {
+                  "profile": "iosxe",
+                  "redirects-enabled": true,
+                  "unreachables-enabled": true
+                }
+              }
+            }
+          ]
         }
       }
     }

@@ -3733,6 +3733,68 @@
     }
   },
   {
+    "id": "rip-ethernet-partner-exact-filters-and-passive-lan-guard",
+    "native": "feature rip\nrouter rip PARTNER\n address-family ipv4 unicast\ninterface Ethernet1/30\n ip router rip PARTNER\n ip rip route-filter prefix-list PARTNER-IN in\n ip rip route-filter prefix-list PARTNER-OUT out\ninterface Ethernet1/31\n ip router rip PARTNER\n ip rip passive-interface\n ip rip route-filter prefix-list LOCAL-BLOCK in\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/30",
+              "config": {
+                "name": "Ethernet1/30"
+              }
+            },
+            {
+              "name": "Ethernet1/31",
+              "config": {
+                "name": "Ethernet1/31"
+              }
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "rip"
+            ]
+          }
+        },
+        "rip": {
+          "profile": "nxos",
+          "rip-process": [
+            {
+              "id": "PARTNER",
+              "family": "ipv4",
+              "syntax": "nxos",
+              "vrf": "default",
+              "rip-interface": [
+                {
+                  "name": "Ethernet1/30",
+                  "enabled": true,
+                  "route-filter-in": {
+                    "prefix-list": "PARTNER-IN"
+                  },
+                  "route-filter-out": {
+                    "prefix-list": "PARTNER-OUT"
+                  }
+                },
+                {
+                  "name": "Ethernet1/31",
+                  "enabled": true,
+                  "passive": true,
+                  "route-filter-in": {
+                    "prefix-list": "LOCAL-BLOCK"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "console-timeout-5",
     "native": "line console\n exec-timeout 5\n",
     "expected": {
@@ -3892,6 +3954,186 @@
           "profile": "nxos",
           "control": "smart-transport",
           "transport": "off"
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-interface-redirects-omitted-unreachables-off",
+    "native": "interface Ethernet1/1\n no ip unreachables\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "ipv4-icmp": {
+                  "profile": "nxos",
+                  "unreachables-enabled": false
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-interface-redirects-omitted-unreachables-on",
+    "native": "interface Ethernet1/1\n ip unreachables\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "ipv4-icmp": {
+                  "profile": "nxos",
+                  "unreachables-enabled": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-interface-redirects-off-unreachables-omitted",
+    "native": "interface Ethernet1/1\n no ip redirects\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "ipv4-icmp": {
+                  "profile": "nxos",
+                  "redirects-enabled": false
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-interface-redirects-off-unreachables-off",
+    "native": "interface Ethernet1/1\n no ip redirects\n no ip unreachables\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "ipv4-icmp": {
+                  "profile": "nxos",
+                  "redirects-enabled": false,
+                  "unreachables-enabled": false
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-interface-redirects-off-unreachables-on",
+    "native": "interface Ethernet1/1\n no ip redirects\n ip unreachables\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "ipv4-icmp": {
+                  "profile": "nxos",
+                  "redirects-enabled": false,
+                  "unreachables-enabled": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-interface-redirects-on-unreachables-omitted",
+    "native": "interface Ethernet1/1\n ip redirects\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "ipv4-icmp": {
+                  "profile": "nxos",
+                  "redirects-enabled": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-interface-redirects-on-unreachables-off",
+    "native": "interface Ethernet1/1\n ip redirects\n no ip unreachables\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "ipv4-icmp": {
+                  "profile": "nxos",
+                  "redirects-enabled": true,
+                  "unreachables-enabled": false
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-interface-redirects-on-unreachables-on",
+    "native": "interface Ethernet1/1\n ip redirects\n ip unreachables\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "ipv4-icmp": {
+                  "profile": "nxos",
+                  "redirects-enabled": true,
+                  "unreachables-enabled": true
+                }
+              }
+            }
+          ]
         }
       }
     }

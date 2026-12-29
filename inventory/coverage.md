@@ -6,11 +6,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [190](../fixtures/typed/ios.json) | [308](../fixtures/research/ios.json) | 290 | 0 | 143 |
-| iosxe | [205](../fixtures/typed/iosxe.json) | [380](../fixtures/research/iosxe.json) | 346 | 0 | 155 |
-| iosxe_sdwan | [210](../fixtures/typed/iosxe_sdwan.json) | [212](../fixtures/research/iosxe_sdwan.json) | 197 | 0 | 91 |
-| nxos | [174](../fixtures/typed/nxos.json) | [325](../fixtures/research/nxos.json) | 289 | 0 | 142 |
-| iosxr | [138](../fixtures/typed/iosxr.json) | [425](../fixtures/research/iosxr.json) | 338 | 51 | 136 |
+| ios | [198](../fixtures/typed/ios.json) | [310](../fixtures/research/ios.json) | 292 | 0 | 144 |
+| iosxe | [218](../fixtures/typed/iosxe.json) | [384](../fixtures/research/iosxe.json) | 350 | 0 | 157 |
+| iosxe_sdwan | [222](../fixtures/typed/iosxe_sdwan.json) | [215](../fixtures/research/iosxe_sdwan.json) | 201 | 0 | 92 |
+| nxos | [183](../fixtures/typed/nxos.json) | [327](../fixtures/research/nxos.json) | 291 | 0 | 143 |
+| iosxr | [151](../fixtures/typed/iosxr.json) | [430](../fixtures/research/iosxr.json) | 343 | 51 | 138 |
 | eos | [165](../fixtures/typed/eos.json) | [303](../fixtures/research/eos.json) | 270 | 0 | 151 |
 | sonic | [119](../fixtures/typed/sonic.json) | [379](../fixtures/research/sonic.json) | 376 | 0 | 171 |
 | vyos | [153](../fixtures/typed/vyos.json) | [394](../fixtures/research/vyos.json) | 375 | 0 | 164 |
@@ -327,6 +327,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-lisp-itr-v6-over-v4 | lisp-and-fabric-access | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_lisp/command/ip-lisp-cr-book/lisp-rtr-ipv6-config-cmds.html) |
 | ios-lisp-itr-v4-over-v6 | lisp-and-fabric-access | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_lisp/command/ip-lisp-cr-book/lisp-rtr-ipv4-config-cmds.html) |
 | ios-lisp-itr-dual | lisp-and-fabric-access | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_lisp/command/ip-lisp-cr-book/lisp-rtr-ipv4-config-cmds.html) |
+| ios-ethernet-icmp-redirect-off | ethernet-icmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-i1.html) |
+| ios-ethernet-icmp-unreachable-on | ethernet-icmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/iap-cr-book/iap-i2.html) |
 
 ## iosxe
 
@@ -454,7 +456,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-l3vpn-vrf | l3vpn | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/xe-17/mp-l3-vpns-xe-17-book/mpls-virtual-private-networks.html) |
 | iosxe-sr-mpls-ospf | sr-mpls | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_intro-seg-routing.html) |
 | iosxe-sr-te-ospf | sr-policy-and-pcep | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_sr-te-ospf.html) |
-| iosxe-srv6-locator | srv6 | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.html) |
+| iosxe-srv6-locator | srv6 | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/seg_routing/configuration/xe-17/segrt-xe-17-book/m_srv6.html) |
 | iosxe-gre-tunnel | gre-and-ip-tunnels | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_config-nhrp-0.html) |
 | iosxe-dmvpn-nhrp | dmvpn-and-nhrp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_config-nhrp-0.html) |
 | iosxe-vxlan-nve | vxlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/evpn-vxlan-layer-2.html) |
@@ -712,6 +714,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-lisp-itr-v4-over-v6 | lisp-and-fabric-access | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irl-cfg-lisp.html) |
 | iosxe-lisp-itr-dual | lisp-and-fabric-access | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irl-cfg-lisp.html) |
 | iosxe-iox-service-enable | application-hosting | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/command/1713/b_1713_programmability_cr/programmability.html) |
+| iosxe-ethernet-icmp-redirect-off | ethernet-icmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-ipserv-xe.html) |
+| iosxe-ethernet-icmp-suppress-errors | ethernet-icmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-ipserv-xe.html) |
+| iosxe-srv6-global-usid-locator | srv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/seg_routing/configuration/xe-17/segrt-xe-17-book/m_srv6.html) |
+| iosxe-cgn-explicit-traditional | carrier-grade-nat | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/xe-16/nat-xe-16-book/iadnat-cgn.html) |
 
 ## iosxe_sdwan
 
@@ -840,7 +846,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-bgp-service-vpn-limit-and-omp | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
 | iosxe-sdwan-bgp-ipv6-service-vpn-limit | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
 | iosxe-sdwan-bgp-default-ipv4-af-limit-community | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
-| iosxe-sdwan-peer-group-limit-af | templates | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html#GUID-F61DDD66-91DE-4EA1-82A7-6C1F9DC86596__GUID-17C66C4E-F09E-4309-916A-CFD590D5477B) |
+| iosxe-sdwan-peer-group-limit-af | templates | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html#GUID-F61DDD66-91DE-4EA1-82A7-6C1F9DC86596__GUID-17C66C4E-F09E-4309-916A-CFD590D5477B) |
 | iosxe-sdwan-local-view-privilege | local-users-and-rbac | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html) |
 | iosxe-sdwan-bgp-med-comparison-pair | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
 | iosxe-sdwan-bgp-missing-med-worst | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
@@ -888,7 +894,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-qos-wred-default | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-qos-policy.pdf#page=13) |
 | iosxe-sdwan-qos-wred-class-default | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-qos-policy.pdf#page=13) |
 | iosxe-sdwan-qos-wred-precedence | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-qos-policy.pdf#page=13) |
-| iosxe-sdwan-lan-ipv6-unicast-routing | lan-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
+| iosxe-sdwan-lan-ipv6-unicast-routing | lan-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-rip-commands.html) |
 | iosxe-sdwan-lan-dns-server | lan-dns | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
 | iosxe-sdwan-lan-dns-server-disable | lan-dns | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
 | iosxe-sdwan-lan-dns-proxy | lan-dns | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
@@ -929,6 +935,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-low-watermark-0 | counters-and-thresholds | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html) |
 | iosxe-sdwan-low-watermark-70694 | counters-and-thresholds | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html) |
 | iosxe-sdwan-low-watermark-4294967295 | counters-and-thresholds | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html) |
+| iosxe-sdwan-lan-ipv6-unicast-routing-disable | lan-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-rip-commands.html) |
+| iosxe-sdwan-ethernet-icmp-redirect-off | ethernet-icmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
+| iosxe-sdwan-ethernet-icmp-redirect-on | ethernet-icmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
 
 ## nxos
 
@@ -1259,6 +1268,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-slp-transport-callhome | licensing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/sw/nx-os/licensing/guide/cisco-nexus-nx-os-smart-licensing-using-policy-user-guide/m-tasks-slp.html) |
 | nxos-slp-transport-cslu | licensing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/sw/nx-os/licensing/guide/cisco-nexus-nx-os-smart-licensing-using-policy-user-guide/m-tasks-slp.html) |
 | nxos-slp-transport-smart | licensing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/sw/nx-os/licensing/guide/cisco-nexus-nx-os-smart-licensing-using-policy-user-guide/m-tasks-slp.html) |
+| nxos-ethernet-icmp-redirect-off | ethernet-icmp | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/nx-os-software/213841-understanding-icmp-redirect-messages.html) |
+| nxos-ethernet-icmp-unreachable-on | ethernet-icmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x/m_i_cmds.html) |
 
 ## iosxr
 
@@ -1689,6 +1700,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-lpts-node | control-plane-policing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/local-packet-transport-services/lpts-policers.html) |
 | iosxr-lpts-override | control-plane-policing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/local-packet-transport-services/lpts-policers.html) |
 | iosxr-lpts-combined | control-plane-policing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/local-packet-transport-services/lpts-policers.html) |
+| iosxr-ethernet-icmp-redirect-on | ethernet-icmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/network-stack-commands.html) |
+| iosxr-ethernet-icmp-allow-errors | ethernet-icmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/network-stack-commands.html) |
+| iosxr-qos-dscp-marking | classification | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/qos/710x/configuration/guide/b-qos-cg-ncs5500-710x.pdf#page=69) |
+| iosxr-qos-egress-percent-shaping | shaping-and-scheduling | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/qos/710x/configuration/guide/b-qos-cg-ncs5500-710x.pdf#page=113) |
+| iosxr-qos-ingress-policing | policing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/qos/710x/configuration/guide/b-qos-cg-ncs5500-710x.pdf#page=176) |
 
 ## eos
 

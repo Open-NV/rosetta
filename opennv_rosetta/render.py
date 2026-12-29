@@ -422,6 +422,8 @@ def _cli(
         lines.extend(pbr.interface_lines(os, cfg))
         if row["name"] in label_ports:
             lines.append(" mpls bgp forwarding" if os == "iosxe_sdwan" else " mpls ip")
+        if "ipv4-icmp" in cfg:
+            lines.extend(" " + command for command in icmp.lines(os, row["name"], cfg))
         if "urpf" in cfg:
             lines.extend(" " + command for command in urpf.lines(os, row["name"], cfg))
         if "ospfv3" in cfg:
@@ -952,6 +954,10 @@ def translate(platform, candidate):
     )
     if "icmp" in args[0] and args[0]["icmp"]["profile"] != platform:
         raise ConfigError("ICMP controls require their original platform")
+    if any(
+        port["config"].get("ipv4-icmp", {}).get("profile", platform) != platform for port in args[1]
+    ):
+        raise ConfigError("Ethernet ICMP controls require their original platform")
     ethernet.require_profile(platform, args[0], args[1])
     managed_switching.require_profile(platform, args[0], args[1], args[2])
     managed_nat.require_profile(platform, device)

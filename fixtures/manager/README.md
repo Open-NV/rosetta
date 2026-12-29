@@ -33,3 +33,15 @@ A release qualification still requires preview on the actual target,
 inspection of variable expansion and ownership, independent review of
 changes, a reversible attachment in an isolated fabric, and comparison
 of the effective configuration and control/data-plane state after rollback.
+
+## Ethernet WAN changes
+
+Each pair uses the same synthetic device identity. These examples exercise the saved response reader and make no claim of a submitted template or device readback.
+
+| Files | Expected offline outcome |
+|---|---|
+| [RIPv2 service VPN](rip-service-network.json) and [passive interface](rip-passive.json) | Different. Check selected VPN, interface ownership and received routes independently. |
+| [Disable ICMP redirects](icmp-redirect-disable.json) and [omit the interface setting](icmp-redirect-omitted.json) | Different in each case. The address is unchanged. |
+| [Disable IPv6 routing](ipv6-forwarding-disable.json) and [omit the global command](ipv6-forwarding-omitted.json) | Different. Omission alone cannot establish the effective default. |
+| [Named BGP limit](bgp-named-limit.json) and [misplaced limit](bgp-named-limit-outside-af.json) | Different for the qualified address family, unsupported in global router mode. [Group membership](../../docs/managed-bgp-limits.md) remains unresolved. |
+| [Add a uRPF line](urpf-cli-addon.json) and [omit a pre-existing line](urpf-cli-omitted.json) | Unsupported proposal and unsupported baseline respectively. [Controller delivery](../../docs/urpf.md#managed-cedge-boundary) is unverified in both cases. |

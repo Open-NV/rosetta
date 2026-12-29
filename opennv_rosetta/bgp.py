@@ -174,7 +174,8 @@ def render_families(platform, bgp):
                 lines.append(f"set protocols bgp address-family {name} network {prefix}")
             continue
         family = name.split("-")[0]
-        suffix = " unicast" if platform in {"nxos", "iosxr"} else ""
+        explicit = platform in {"nxos", "iosxr"} or "peer-group-limit" in af
+        suffix = " unicast" if explicit else ""
         lines.append(f" address-family {family}{suffix}")
         lines.extend(bgp_paths.family_lines(af, platform))
         for prefix in af.get("network", []):
@@ -194,6 +195,8 @@ def render_families(platform, bgp):
             for direction in ("in", "out"):
                 if route_map := cfg.get("route-map-" + direction):
                     lines.append(f"{neighbor} route-map {route_map} {direction}")
+        for limit in af.get("peer-group-limit", []):
+            lines.append(bgp_controls.prefix_line(platform, limit, f"  neighbor {limit['name']} "))
         if af.get("redistribute-omp"):
             command = "  redistribute omp"
             if route_map := af.get("redistribute-omp-route-map"):

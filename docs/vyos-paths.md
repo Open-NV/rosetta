@@ -4,6 +4,8 @@
 
 The bundled compact trie is derived from interface definitions for `vyos/vyos-1x` revision `879ddc3b32f6bc39e50c897b29afe77f919a80dd`. The model records path token names, dynamic key positions, and the `value`, `multi`, or `flag` arity class. It does not bundle vendor source files or documentation text. Repeat a `set` command to add values to a multi-value leaf.
 
+Rosetta keeps 8,944 path entries after filtering out-of-scope media. The published index also omits explicit radio alternatives from the extracted Babel link type and SNMP interface choices. The upstream snapshot remains unchanged. Dynamic keys and free-text values are still checked only for shape. Use the typed model for Ethernet interface validation.
+
 ## Use
 
 ```python
@@ -29,6 +31,6 @@ Exit status is 0 for all accepted paths, 1 for one or more invalid paths, and 2 
 
 ## Scope
 
-A leaf with a single constraint containing only an alternation of literal tokens has a finite value set. The extractor records these choices on 618 distinct paths and never executes vendor expressions. Other constraints, dynamic validators, dependencies, hardware behavior and commit-time semantics remain unchecked. A value outside a known set produces `invalid_value`. The [captured firewall rejection](../lab/vyos/README-extra.md) covers an ICMPv4 type name supplied for ICMPv6. Unknown paths and argument-count errors remain separate results.
+A leaf with a single constraint containing only an alternation of literal tokens has a finite value set. The extractor records these choices on 574 distinct paths and never executes vendor expressions. Other constraints, dynamic validators, dependencies, hardware behavior and commit-time semantics remain unchecked. A value outside a known set produces `invalid_value`. The [captured firewall rejection](../lab/vyos/README-extra.md) covers an ICMPv4 type name supplied for ICMPv6. Unknown paths and argument-count errors remain separate results.
 
  The pin describes one [upstream revision](https://github.com/vyos/vyos-1x/tree/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions). Run `python tools/schema_index.py vyos --full` in a development install to reproduce the bundled JSON from that revision. Review the inventory and grammar diffs together when updating the source pin.

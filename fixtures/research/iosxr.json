@@ -2973,5 +2973,40 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/local-packet-transport-services/lpts-policers.html",
     "assumption": "Cisco 8000 LPTS fixed flows. Check global and per-node rate selection and system defaults on the exact release and line card. Inspect control traffic and hardware counters before adjusting limits.",
     "native": "lpts pifib hardware police\n flow ospf unicast default rate 3000\n flow bgp default rate 4000\n"
+  },
+  {
+    "id": "iosxr-ethernet-icmp-redirect-on",
+    "feature": "ethernet-icmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/network-stack-commands.html",
+    "assumption": "Synthetic numbered Ethernet handoff. Cisco 8000 command reference. Negating the native disable keyword allows generation. Check effective state after commit. Verify ICMP generation and actual response delivery independently.",
+    "native": "interface GigabitEthernet0/0/0/0\n ipv4 address 192.0.2.14 255.255.255.252\n ipv4 redirects\n"
+  },
+  {
+    "id": "iosxr-ethernet-icmp-allow-errors",
+    "feature": "ethernet-icmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/network-stack-commands.html",
+    "assumption": "Synthetic numbered Ethernet handoff. Cisco 8000 command reference. Negating the native disable keyword allows generation. Check effective state after commit. Verify ICMP generation and actual response delivery independently.",
+    "native": "interface GigabitEthernet0/0/0/0\n ipv4 address 192.0.2.14 255.255.255.252\n no ipv4 redirects\n no ipv4 unreachables disable\n"
+  },
+  {
+    "id": "iosxr-qos-dscp-marking",
+    "feature": "classification",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/qos/710x/configuration/guide/b-qos-cg-ncs5500-710x.pdf#page=69",
+    "assumption": "The NCS 5500 IOS XR 7.10.x guide demonstrates DSCP classification and set-dscp marking. This fragment checks syntax and the typed projection only; hardware support and packet treatment remain platform-specific.",
+    "native": "class-map match-any LAB-SIGNAL\n match dscp cs5\nend-class-map\npolicy-map LAB-MARK\n class LAB-SIGNAL\n  set dscp cs4\n end-class\nend-policy-map\n"
+  },
+  {
+    "id": "iosxr-qos-egress-percent-shaping",
+    "feature": "shaping-and-scheduling",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/qos/710x/configuration/guide/b-qos-cg-ncs5500-710x.pdf#page=113",
+    "assumption": "The NCS 5500 IOS XR 7.10.x guide documents shape average percent and an output service-policy on a physical HundredGigE interface. This does not assert the configured percentage is supported by any other target platform or line card.",
+    "native": "policy-map LAB-EGRESS\n class class-default\n  shape average percent 20\n end-class\nend-policy-map\ninterface TenGigE0/0/0/1\n service-policy output LAB-EGRESS\n!\n"
+  },
+  {
+    "id": "iosxr-qos-ingress-policing",
+    "feature": "policing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/qos/710x/configuration/guide/b-qos-cg-ncs5500-710x.pdf#page=176",
+    "assumption": "The NCS 5500 IOS XR 7.10.x guide documents ingress policy attachment and QoS policing; its hardware profile determines supported rate and action combinations. This fragment makes no hardware or traffic-behavior claim.",
+    "native": "class-map match-any LAB-BULK\n match dscp af31\nend-class-map\npolicy-map LAB-INGRESS\n class LAB-BULK\n  police rate 5 gbps\n   conform-action transmit\n   exceed-action drop\n  !\n end-class\nend-policy-map\ninterface TenGigE0/0/0/1\n service-policy input LAB-INGRESS\n!\n"
   }
 ]

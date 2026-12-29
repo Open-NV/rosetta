@@ -136,6 +136,9 @@ def verify_status(raw: bytes) -> str:
         "unexpected-setting",
         "unexpected-running-config-line",
         "incomplete-bgp-block",
+        "unexpected-framing",
+        "unexpected-hostname",
+        "incomplete-framing",
     }
     if (
         status.startswith("readback-mismatch ")

@@ -20,6 +20,8 @@ PROFILES = {
     "vyos-link-state": "vyos",
     "iosxe-explicit-paths": "iosxe",
     "eos-rip-networks": "eos",
+    "eos-gtsm": "eos",
+    "iosxe-peer-controls": "iosxe",
     "iosxe-rip-partners": "iosxe",
     "ios-rip-passive": "ios",
     "ios-firewall-classes": "ios",
@@ -151,6 +153,19 @@ CASES = {
         )
         for family, platform in NESTED.items()
     },
+    "iosxe-peer-controls": (
+        "router bgp 64501",
+        " neighbor {addr} remote-as 64512\n"
+        " neighbor {addr} ttl-security hops 1\n"
+        " neighbor {addr} default-originate\n"
+        " neighbor {addr} soft-reconfiguration inbound",
+        ("routing", "bgp", "neighbor"),
+    ),
+    "eos-gtsm": (
+        "router bgp 64501",
+        " neighbor {addr} remote-as 64512\n neighbor {addr} ttl maximum-hops 0",
+        ("routing", "bgp", "neighbor"),
+    ),
     "neighbors": (
         "router bgp 64501",
         " neighbor {addr} remote-as 64512",

@@ -856,8 +856,8 @@
   {
     "id": "iosxe-srv6-locator",
     "feature": "srv6",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.html",
-    "assumption": "SRv6 support is highly platform/release dependent. Locator syntax shown as documentation candidate. Validate command tree and data-plane support before use.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/seg_routing/configuration/xe-17/segrt-xe-17-book/m_srv6.html",
+    "assumption": "Historical negative case. The documented IOS XE hierarchy requires a locators parent. This fragment omits that parent and the explicit usid-f3216 format. Compare the separate positive locator example.",
     "native": "segment-routing srv6\n locator LAB-LOCATOR\n  prefix 2001:db8:120::/48"
   },
   {
@@ -2658,5 +2658,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/command/1713/b_1713_programmability_cr/programmability.html",
     "assumption": "Global IOx enablement only. Confirm platform resources and release support before use. No application package, resource assignment or operational start is included.",
     "native": "iox\n"
+  },
+  {
+    "id": "iosxe-ethernet-icmp-redirect-off",
+    "feature": "ethernet-icmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-ipserv-xe.html",
+    "assumption": "Synthetic numbered Ethernet handoff. Test IPv4 path MTU discovery before and after any suppression of unreachable messages. Verify ICMP generation and actual response delivery independently.",
+    "native": "interface GigabitEthernet1\n ip address 192.0.2.14 255.255.255.252\n no ip redirects\n"
+  },
+  {
+    "id": "iosxe-ethernet-icmp-suppress-errors",
+    "feature": "ethernet-icmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-ipserv-xe.html",
+    "assumption": "Synthetic numbered Ethernet handoff. Test IPv4 path MTU discovery before and after any suppression of unreachable messages. Verify ICMP generation and actual response delivery independently.",
+    "native": "interface GigabitEthernet1\n ip address 192.0.2.14 255.255.255.252\n no ip redirects\n no ip unreachables\n"
+  },
+  {
+    "id": "iosxe-srv6-global-usid-locator",
+    "feature": "srv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/seg_routing/configuration/xe-17/segrt-xe-17-book/m_srv6.html",
+    "assumption": "Cisco IOS XE 17.12.1a and later on a listed SRv6 platform. Specify the locators hierarchy and 32-bit block with 16-bit uSID format. Check locator installation, control-plane advertisements and data-plane programming independently.",
+    "native": "segment-routing srv6\n locators\n  locator LAB-LOCATOR\n   format usid-f3216\n   prefix 2001:db8:120::/48\n"
+  },
+  {
+    "id": "iosxe-cgn-explicit-traditional",
+    "feature": "carrier-grade-nat",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/xe-16/nat-xe-16-book/iadnat-cgn.html",
+    "assumption": "Explicit traditional NAT mode is separate from an omitted mode. This is an offline reversal example only. Active mode changes are disallowed. Review mappings, translations and platform-specific restrictions in an isolated lab.",
+    "native": "ip nat settings mode default\n"
   }
 ]

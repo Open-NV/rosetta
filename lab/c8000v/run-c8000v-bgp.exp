@@ -23,7 +23,10 @@ proc bgp_query {phase expected} {
     set bgp_parent_count 0
     set bgp_auto_log_count 0
     set bgp_echo_count 0
-    set bgp_command_echo "show running-config | section ^router bgp"
+    set bgp_command_echo "show running-config"
+    set opened 0
+    set ended 0
+    set hostname 0
     checked_command "terminal length 0" {ROSETTA-C8000V# *$} "disable pagination for BGP $phase readback"
     set_stage_timeout "BGP $phase readback" $readback_timeout_seconds "target-only IOS XE BGP projection"
     send -- "$bgp_command_echo\r"
@@ -35,18 +38,39 @@ proc bgp_query {phase expected} {
         -re {([^\r\n]*)[\r\n]+} {
             set raw $expect_out(1,string)
             if {[catch {full_clean_line $raw} line]} { bgp_mismatch "control-sequence" }
-            if {$line eq "" || $line eq "Building configuration..." || [regexp {^Current configuration *: [0-9]+ bytes$} $line]} {
-                exp_continue -continue_timer
-            }
-            if {$line eq $bgp_command_echo || [regexp {^ROSETTA-C8000V#[ \t]*show running-config \| section \^router bgp$} $line]} {
+            if {$line eq ""} { exp_continue -continue_timer }
+            if {$ended || [regexp -nocase {^banner[ \t]} $line]} { bgp_mismatch "unexpected-framing" }
+            if {$line eq $bgp_command_echo || [regexp {^ROSETTA-C8000V#[ \t]*show running-config$} $line]} {
                 incr bgp_echo_count
                 if {$bgp_echo_count != 1} { bgp_mismatch "duplicate-query-echo" }
+                if {$opened} { bgp_mismatch "unexpected-framing" }
                 exp_continue -continue_timer
             }
             if {[regexp -nocase {(% invalid input|% incomplete command|% ambiguous command|% error|unknown command|--more--|press any key)} $line]} {
                 bgp_mismatch "cli-error"
             }
+            if {[regexp {^Current configuration *: [0-9]+ bytes$} $line]} {
+                if {$opened} { bgp_mismatch "unexpected-framing" }
+                if {!$bgp_echo_count} { bgp_mismatch "missing-query-echo" }
+                set opened 1
+                exp_continue -continue_timer
+            }
+            if {!$opened} {
+                # Before the header, the console can emit setup notifications.
+                # No row before the header is eligible for the projection.
+                if {[regexp {^[ \t]*(router bgp|neighbor |bgp |hostname |end$)} $line]} {
+                    bgp_mismatch "unexpected-framing"
+                }
+                exp_continue -continue_timer
+            }
             if {$line eq "!" || $line eq "end"} {
+                if {$line eq "end"} { set ended 1 }
+                set bgp_block 0
+                exp_continue -continue_timer
+            }
+            if {[regexp {^hostname([ \t]|$)} $line]} {
+                if {$hostname || $line ne "hostname ROSETTA-C8000V"} { bgp_mismatch "unexpected-hostname" }
+                set hostname 1
                 set bgp_block 0
                 exp_continue -continue_timer
             }
@@ -64,7 +88,12 @@ proc bgp_query {phase expected} {
                 bgp_mismatch "malformed-or-unexpected-process"
             }
             if {[string index $line 0] eq " " || [string index $line 0] eq "\t"} {
-                if {!$bgp_block} { bgp_mismatch "unscoped-process-child" }
+                if {!$bgp_block} {
+                    if {[regexp {^[ \t]+(router bgp|neighbor |bgp )} $line]} {
+                        bgp_mismatch "unscoped-process-child"
+                    }
+                    exp_continue -continue_timer
+                }
                 if {$line eq " bgp log-neighbor-changes" && $bgp_auto_log_count == 0} {
                     # IOS XE may print this automatic default. Do not count it
                     # as candidate intent or include it in the evidence rows.
@@ -78,13 +107,20 @@ proc bgp_query {phase expected} {
                 lappend bgp_lines [list router $line]
                 exp_continue -continue_timer
             }
-            bgp_mismatch "unexpected-running-config-line"
+            if {[regexp -nocase {^(neighbor |bgp |router[ \t]+bgp([ \t]|$))} $line]} {
+                bgp_mismatch "unexpected-running-config-line"
+            }
+            # A different top-level stanza closes BGP. Do not retain any
+            # unrelated global or interface contents in the status or capture.
+            set bgp_block 0
+            exp_continue -continue_timer
         }
         -re {^ROSETTA-C8000V#[ \t]*(\x1b\[[0-9;]*m)*$} { }
         timeout { bgp_status "timeout readback-$phase"; puts stderr "C8000V stage: timed out during BGP $phase readback"; exit 124 }
         eof { qemu_failure "BGP $phase readback" }
     }
     if {$bgp_echo_count != 1} { bgp_mismatch "missing-query-echo" }
+    if {!$opened || !$ended || !$hostname} { bgp_mismatch "incomplete-framing" }
     if {$phase eq "pre"} {
         if {$bgp_parent_count != 0 || [llength $bgp_lines] != 0} { bgp_mismatch "preexisting-bgp" }
         return
@@ -143,6 +179,7 @@ proc bgp_readback {} {
 
     checked_command "end" {ROSETTA-C8000V# *$} "leave shared setup before BGP baseline"
     bgp_query pre $expected
+    puts stderr "C8000V stage: verified empty BGP baseline in full configuration"
     checked_command "configure terminal" {ROSETTA-C8000V\(config\)# *$} "enter configuration after BGP baseline"
 
     set bgp_commands [list [lindex $sent_commands end]]
@@ -161,6 +198,10 @@ proc bgp_readback {} {
     foreach command $expected { lappend expected_commands [string trim $command] }
     lappend expected_commands end
     if {$actual_commands ne $expected_commands} { bgp_mismatch "sent-command-sequence" }
+    puts stderr "C8000V stage: confirmed BGP command sequence"
+    if {[info exists env(ROSETTA_C8000V_SETTLE)] && $env(ROSETTA_C8000V_SETTLE) eq "1"} {
+        after 15000
+    }
     set matched [bgp_query post $expected]
 
     set output [open "$capture.part" w]

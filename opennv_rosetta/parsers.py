@@ -239,6 +239,17 @@ class Projection:
             return True
         if self.platform in bgp_controls.IOS and (m := re.fullmatch(r"neighbor (\S+) (.+)", line)):
             if options := bgp_controls.parse_cli(self.platform, m[2]):
+                if (
+                    self.platform == "iosxe_sdwan"
+                    and name == "ipv4-unicast"
+                    and "maximum-prefix" in options
+                    and bgp_controls.group_name(m[1])
+                ):
+                    if "warning-only" in options:
+                        raise ConfigError("Unsupported managed BGP prefix action")
+                    af["profile"] = self.platform
+                    af.setdefault("peer-group-limit", []).append({"name": m[1], **options})
+                    return True
                 addr = ip(m[1])
                 peer = af.setdefault("peer", {}).setdefault(addr, {"address": addr, "config": {}})
                 bgp_controls.attach(peer["config"], self.platform, options)
@@ -886,6 +897,8 @@ class Projection:
             if managed_nat.interface_command(os, line, cfg):
                 return True
             if managed_lan.interface_command(os, line, cfg):
+                return True
+            if icmp.consume(os, interface_name, line, cfg):
                 return True
             if storm_control.consume(os, interface_name, line, cfg):
                 return True

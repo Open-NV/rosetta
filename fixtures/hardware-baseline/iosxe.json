@@ -3,7 +3,14 @@
     "native_sha256": "1f3644a54a6fa2ec9a860fca23ed09402057c83d64bfd589b78d7e6282de34af",
     "statements": 1,
     "syntax_sha256": "73bf4c9514acf2b01ccb481ebd0303d144b65ee2dc3d012b174fc1da8d7c85a0",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-cgn": {
+          "mode": "cgn",
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-c9300-breakout-4x10": {
     "native_sha256": "f66edd4d0c58017364059469606d41da4a5eb3d5b3c0f0c5b2632fb28ce22651",

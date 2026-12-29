@@ -83,23 +83,35 @@ def parse_cli(profile, command):
     return None
 
 
+def group_name(value):
+    # Keep group references distinct from IP literals and wildcard syntax.
+    return (
+        value.casefold() != "all"
+        and re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_.-]{0,127}", value) is not None
+    )
+
+
+def prefix_line(profile, opts, lead):
+    keyword = "maximum-routes" if profile == "eos" else "maximum-prefix"
+    cmd = lead + keyword + " " + str(opts["maximum-prefix"])
+    if "threshold-percent" in opts:
+        cmd += " " + str(opts["threshold-percent"])
+    if "threshold-routes" in opts:
+        cmd += " warning-limit " + str(opts["threshold-routes"])
+    if opts.get("warning-only"):
+        cmd += " warning-only"
+    if "restart-minutes" in opts:
+        cmd += " restart " + str(opts["restart-minutes"])
+    return cmd
+
+
 def lines(profile, config, lead):
     if not (opts := config.get("peer-controls")):
         return
     if opts["profile"] != profile:
         raise ConfigError("BGP peer controls require the original native profile")
     if "maximum-prefix" in opts:
-        keyword = "maximum-routes" if profile == "eos" else "maximum-prefix"
-        cmd = lead + keyword + " " + str(opts["maximum-prefix"])
-        if "threshold-percent" in opts:
-            cmd += " " + str(opts["threshold-percent"])
-        if "threshold-routes" in opts:
-            cmd += " warning-limit " + str(opts["threshold-routes"])
-        if opts.get("warning-only"):
-            cmd += " warning-only"
-        if "restart-minutes" in opts:
-            cmd += " restart " + str(opts["restart-minutes"])
-        yield cmd
+        yield prefix_line(profile, opts, lead)
     if "ttl-security-hops" in opts:
         command = "ttl maximum-hops" if profile == "eos" else "ttl-security hops"
         yield lead + f"{command} {opts['ttl-security-hops']}"
@@ -267,6 +279,14 @@ def validate(bgp):
                 raise ConfigError("Invalid neighbor family data for this profile")
             _validate(cfg, {profile}, local_as, remote_as)
     for family in bgp.get("afi-safi", []):
+        if "peer-group-limit" in family:
+            if (
+                family.get("profile") != "iosxe_sdwan"
+                or family["name"] != "ipv4-unicast"
+                or not family["peer-group-limit"]
+                or not all(group_name(item["name"]) for item in family["peer-group-limit"])
+            ):
+                raise ConfigError("Expected managed IPv4 unicast BGP peer group limits")
         for peer in family.get("peer", []):
             _validate(peer.get("config", {}), IOS, local_as, neighbors.get(peer["address"]))
     for family in bgp.get("vrf-afi-safi", []):

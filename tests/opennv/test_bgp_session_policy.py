@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from opennv_rosetta import ROOT, ConfigError, check_device, parse, translate, validate
+from opennv_rosetta import ROOT, ConfigError, check_device, merge, parse, translate, validate
 from opennv_rosetta.references import check_references
 
 PEER = "192.0.2.2"
@@ -290,3 +290,29 @@ def test_recorded_eos_gtsm_readbacks_preserve_the_configured_boundaries():
         (peer,) = model[ROOT]["routing"]["bgp"]["neighbor"]
         seen[peer["address"]] = controls(model)["ttl-security-hops"]
     assert seen == {"192.0.2.11": 2, "192.0.2.12": 0, "192.0.2.13": 254}
+
+
+@pytest.mark.parametrize("profile", ["ios", "iosxe"])
+def test_merge_does_not_silently_keep_or_drop_a_default_origination_condition(profile):
+    def peer(command):
+        return parse(profile, BASE + f" neighbor {PEER} {command}\n")
+
+    bare = peer("default-originate")
+    conditional = peer("default-originate route-map FILTER")
+    with pytest.raises(ConfigError, match="default-originate route map"):
+        merge(bare, conditional)
+    assert merge(conditional, bare) == conditional
+    replacement = peer("default-originate route-map FILTER2")
+    assert merge(replacement, conditional) == replacement
+
+    combined = merge(peer("ttl-security hops 2"), conditional)
+    assert controls(combined) == {**controls(conditional), "ttl-security-hops": 2}
+    assert parse(profile, translate(profile, combined)) == combined
+    other = parse(
+        profile,
+        "router bgp 64512\n neighbor 192.0.2.3 remote-as 64514\n"
+        " neighbor 192.0.2.3 default-originate\n",
+    )
+    both = translate(profile, merge(other, conditional))
+    assert f" neighbor {PEER} default-originate route-map FILTER\n" in both
+    assert " neighbor 192.0.2.3 default-originate\n" in both
