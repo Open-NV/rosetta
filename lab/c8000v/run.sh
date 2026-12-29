@@ -31,6 +31,7 @@ Commands:
   flex     check autonomous IPv4 and IPv6 authorization pool bindings
   hosting  verify IOS XE app-hosting management guest-interface syntax only
   tuning   test autonomous BGP process timers and graceful-restart controls
+  policy   test isolated IPv4 and IPv6 routing filters and route maps
   track    read back unscheduled IP SLA, track object and static routes
   nat64-numbered  test the same plan with an explicitly numbered IPv6 permit entry
   nat64    probe two isolated Ethernet attachments, scoped NAT64 mappings and a pool variant
@@ -184,6 +185,9 @@ start_container() {
   elif [[ "$readback_mode" == 'bgp' ]]; then
     rm -f "$CAPTURE_DIR/c8000v-bgp-status.txt"
     readback_env=(-e ROSETTA_C8000V_READBACK=bgp)
+  elif [[ "$readback_mode" == 'policy' ]]; then
+    rm -f "$CAPTURE_DIR/c8000v-policy-status.txt"
+    readback_env=(-e ROSETTA_C8000V_READBACK=policy)
   elif [[ "$readback_mode" == 'track' ]]; then
     rm -f "$CAPTURE_DIR/c8000v-track-status.txt"
     readback_env=(-e ROSETTA_C8000V_READBACK=track)
@@ -310,6 +314,18 @@ PY
       echo 'Missing independent BGP result status.' >&2
       return 1
     fi
+  fi
+  if [[ "$readback_mode" == 'policy' ]]; then
+    [[ "$start_status" == 0 ]] || return "$start_status"
+    local policy_status="$CAPTURE_DIR/c8000v-policy-status.txt"
+    local policy_capture="$CAPTURE_DIR/c8000v-readback-verified.txt"
+    docker cp "$OWNED_CID:/captures/c8000v-policy-status.txt" "$policy_status" >/dev/null || return 1
+    chmod 600 "$policy_status"
+    [[ "$(cat "$policy_status")" == complete ]] || return 1
+    docker cp "$OWNED_CID:/captures/c8000v-readback-verified.txt" "$policy_capture" >/dev/null || return 1
+    chmod 600 "$policy_capture"
+    python3 "$SCRIPT_DIR/replay_policy.py" "$policy_capture"
+    return $?
   fi
   if [[ "$readback_mode" == 'track' ]]; then
     local track_capture="$CAPTURE_DIR/c8000v-readback-verified.txt"
@@ -443,6 +459,7 @@ case "$command_name" in
   ospfv3) start_container ospfv3 ;;
   bgp) start_container bgp ;;
   tuning) start_container tuning ;;
+  policy) start_container policy ;;
   track) start_container track ;;
   flex) start_container flex ;;
   hosting) start_container hosting ;;

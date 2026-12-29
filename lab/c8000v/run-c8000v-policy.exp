@@ -1,0 +1,183 @@
+# Fixed, unattached filters on a disposable autonomous router.
+# No CLI input or running text is copied to the evidence files.
+proc policy_scan {before expected} {
+    global timeout terms_prompt_pattern readback_timeout_seconds
+    set_stage_timeout "policy readback" $readback_timeout_seconds "running-config scan"
+    set echo 0
+    set header 0
+    set hostname 0
+    set ended 0
+    set banner ""
+    set parent ""
+    set touched 0
+    set outcome complete
+    set observed {}
+    set idx 0
+    foreach row $expected {
+        incr idx
+        if {[string index $row 0] ne " "} {
+            set parent ""
+            set names([list "" $row]) [list $idx exact]
+            if {[string match "ipv6 prefix-list *" $row]} {
+                set alt [string map {db8 DB8} $row]
+                set names([list "" $alt]) [list $idx uppercase]
+            }
+            if {[string match "route-map *" $row]} { set parent $row }
+        } else {
+            set names([list $parent $row]) [list $idx exact]
+        }
+    }
+    set parent ""
+    send -- "show running-config\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { exit 2 }
+        -nocase -re {% invalid input|% incomplete command|% ambiguous command|% error|unknown command|--more--|press any key} {
+            return [list incomplete {}]
+        }
+        -re {^([^\r\n]*)[\r\n]+} {
+            if {[catch {full_clean_line $expect_out(1,string)} line]} { return [list incomplete {}] }
+            if {$line eq ""} { exp_continue -continue_timer }
+            if {$banner ne ""} {
+                if {$line eq $banner} { set banner "" }
+                exp_continue -continue_timer
+            }
+            if {[regexp {^banner[ \t]+[^ \t]+[ \t]+([^ \t]+)[ \t]*$} $line -> delimiter]} {
+                set banner $delimiter
+                set parent ""
+                exp_continue -continue_timer
+            }
+            if {[regexp {^(ROSETTA-C8000V#[ \t]*)?show running-config$} $line]} {
+                if {$header || [incr echo] != 1} { return [list incomplete {}] }
+                exp_continue -continue_timer
+            }
+            if {[regexp {^Current configuration *: [0-9]+ bytes$} $line]} {
+                if {!$echo || [incr header] != 1} { return [list incomplete {}] }
+                exp_continue -continue_timer
+            }
+            if {!$header} { exp_continue -continue_timer }
+            if {$ended} { return [list incomplete {}] }
+            if {$line eq "end"} { set ended 1; exp_continue -continue_timer }
+            if {[regexp {^hostname([ \t]|$)} $line]} {
+                if {[incr hostname] != 1 || $line ne "hostname ROSETTA-C8000V"} { return [list incomplete {}] }
+            }
+            if {![regexp {^[ \t]} $line]} {
+                set parent ""
+                if {![regexp {^(ip prefix-list LAB-V4|ipv6 prefix-list LAB-V6|ip as-path access-list 20|ip community-list 20|route-map LAB-(IN|V6-IN))([ \t]|$)} $line]} {
+                    exp_continue -continue_timer
+                }
+            } elseif {$parent ne ""} {
+                set line " [string trimleft $line]"
+            } else {
+                exp_continue -continue_timer
+            }
+            set touched 1
+            set key [list $parent $line]
+            if {![info exists names($key)]} {
+                set outcome unexpected
+            } elseif {[llength $observed] < 2 * [llength $expected]} {
+                lappend observed $names($key)
+            } else {
+                set outcome unexpected
+            }
+            if {[string match "route-map *" $line]} { set parent $line }
+            exp_continue -continue_timer
+        }
+        -re {^ROSETTA-C8000V#[ \t]*(\x1b\[[0-9;]*m)*$} {}
+        timeout { return [list incomplete {}] }
+        eof { return [list incomplete {}] }
+    }
+    if {!$echo || !$header || !$ended || !$hostname || $banner ne ""} { return [list incomplete {}] }
+    if {$before && $touched} { return [list preexisting {}] }
+    return [list $outcome $observed]
+}
+
+proc policy_command {line index target} {
+    global command_timeout_seconds timeout terms_prompt_pattern
+    set_stage_timeout "policy command" $command_timeout_seconds "fixed command $index"
+    set outcome accepted
+    send -- "$line\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { exit 2 }
+        -nocase -re {% invalid input} { set outcome rejected-invalid-input; exp_continue -continue_timer }
+        -nocase -re {% incomplete command} { set outcome rejected-incomplete-command; exp_continue -continue_timer }
+        -nocase -re {% ambiguous command} { set outcome rejected-ambiguous-command; exp_continue -continue_timer }
+        -nocase -re {% error|unknown command|%[ \t]+[^\r\n]+} { set outcome rejected-command-error; exp_continue -continue_timer }
+        -re {(^|[\r\n])ROSETTA-C8000V\((config[^)\r\n]*)\)# *$} {
+            if {$outcome ne "accepted"} { return $outcome }
+            if {$expect_out(2,string) ne $target} { return unconfirmed-context }
+            return accepted
+        }
+        timeout { exit 124 }
+        eof { exit 1 }
+    }
+}
+
+proc policy_run {} {
+    global capture
+    set expected {
+        {ip prefix-list LAB-V4 seq 10 permit 198.51.100.0/24 ge 26 le 30}
+        {ip prefix-list LAB-V4 seq 20 deny 198.51.100.0/24 le 32}
+        {ipv6 prefix-list LAB-V6 seq 10 permit 2001:db8:1200::/48 ge 56 le 64}
+        {ipv6 prefix-list LAB-V6 seq 20 deny 2001:db8:1200::/48 le 128}
+        {ip as-path access-list 20 deny _64514_}
+        {ip as-path access-list 20 permit .*}
+        {ip community-list 20 permit 425984001}
+        {ip community-list 20 deny internet}
+        {route-map LAB-IN permit 10}
+        { match ip address prefix-list LAB-V4}
+        { match as-path 20}
+        { match community 20}
+        { set local-preference 180}
+        {route-map LAB-IN deny 100}
+        {route-map LAB-V6-IN permit 20}
+        { match ipv6 address prefix-list LAB-V6}
+        { set metric 75}
+        {route-map LAB-V6-IN deny 100}
+    }
+    set src [open [file join [file dirname [info script]] policy.cfg] rb]
+    set raw [read $src 2049]
+    close $src
+    if {$raw ne "[join $expected \n]\n"} { exit 1 }
+    set status [file join [file dirname $capture] c8000v-policy-status.txt]
+    file delete -force -- $status "$status.part" $capture "$capture.part"
+    checked_command "end" {ROSETTA-C8000V# *$} "leave setup before policy preflight"
+    checked_command "terminal length 0" {ROSETTA-C8000V# *$} "disable pagination before policy preflight"
+    lassign [policy_scan 1 $expected] initial ignored
+    if {$initial ne "complete"} { puts stderr "C8000V stage: policy preflight $initial"; exit 1 }
+    checked_command "configure terminal" {ROSETTA-C8000V\(config\)# *$} "enter policy configuration"
+    set index 0
+    set halted 0
+    set commands {}
+    set in_map 0
+    foreach row $expected {
+        incr index
+        if {$halted} { lappend commands skipped-after-failure; continue }
+        if {[string match "route-map *" $row]} {
+            if {$in_map} {
+                checked_command "end" {ROSETTA-C8000V# *$} "leave route map"
+                checked_command "configure terminal" {ROSETTA-C8000V\(config\)# *$} "resume global configuration"
+            }
+            set in_map 1
+        }
+        set target [expr {$in_map ? "config-route-map" : "config"}]
+        set result [policy_command [string trim $row] $index $target]
+        lappend commands $result
+        puts stderr "C8000V stage: policy command $index $result"
+        if {$result ne "accepted"} { set halted 1 }
+    }
+    checked_command "end" {ROSETTA-C8000V# *$} "finish policy configuration"
+    lassign [policy_scan 0 $expected] state observed
+    set stream [open "$capture.part" w]
+    puts $stream "policy-v1"
+    set index 0
+    foreach result $commands { puts $stream "command [incr index] $result" }
+    foreach seen $observed { puts $stream "observed [join $seen]" }
+    puts $stream "scope $state"
+    close $stream
+    file rename -force -- "$capture.part" $capture
+    set stream [open "$status.part" w]
+    puts $stream "complete"
+    close $stream
+    file rename -force -- "$status.part" $status
+    puts stderr "C8000V stage: policy results captured"
+}

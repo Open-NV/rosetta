@@ -57,7 +57,7 @@ if [ "${ROSETTA_C8000V_READBACK:-scoped}" = track ]; then
     exit 0
 fi
 
-if [ "${ROSETTA_C8000V_READBACK:-scoped}" = tuning ] || [ "${ROSETTA_C8000V_READBACK:-scoped}" = flex ] || [ "${ROSETTA_C8000V_READBACK:-scoped}" = hosting ]; then
+if [ "${ROSETTA_C8000V_READBACK:-scoped}" = policy ] || [ "${ROSETTA_C8000V_READBACK:-scoped}" = tuning ] || [ "${ROSETTA_C8000V_READBACK:-scoped}" = flex ] || [ "${ROSETTA_C8000V_READBACK:-scoped}" = hosting ]; then
     status="/captures/c8000v-$ROSETTA_C8000V_READBACK-status.txt"
     rm -f "$status" "$status.part"
     export ROSETTA_C8000V_SETTLE=1
