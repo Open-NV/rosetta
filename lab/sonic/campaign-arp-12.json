@@ -1,0 +1,33 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign/v1",
+  "campaign_id": "sonic-arp-12",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "source_fixture_ids": [
+    "sonic-arp-physical-enabled",
+    "sonic-arp-svi-proxy-enabled",
+    "sonic-arp-svi-grat-enabled",
+    "sonic-arp-physical-disabled",
+    "sonic-arp-svi-proxy-disabled",
+    "sonic-arp-svi-grat-disabled",
+    "sonic-arp-svi-enabled-enabled",
+    "sonic-arp-svi-enabled-disabled",
+    "sonic-arp-svi-disabled-enabled",
+    "sonic-arp-svi-disabled-disabled",
+    "sonic-arp-scoped-enabled",
+    "sonic-arp-scoped-disabled"
+  ],
+  "excluded": [
+    "MACsec fixtures"
+  ],
+  "limits": {
+    "container_name": "opennv-rosetta-lab",
+    "network": "none",
+    "cpus": 1,
+    "memory_bytes": 3221225472,
+    "host_mounts": false,
+    "privileged": false
+  }
+}

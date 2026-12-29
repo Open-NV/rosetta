@@ -3421,5 +3421,89 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
     "assumption": "Pinned SONiC BGP common YANG send_community enum value standard on an explicit ipv6_unicast neighbor AF. CONFIG_DB storage and scalar shape only; no BGP session, attribute advertisement or peer receipt is exercised.",
     "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64520\",\n      \"router_id\": \"192.0.2.210\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|2001:db8:feed:1::12\": {\n      \"asn\": \"64521\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|2001:db8:feed:1::12|ipv6_unicast\": {\n      \"admin_status\": \"up\",\n      \"send_community\": \"standard\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-arp-physical-enabled",
+    "feature": "neighbor-discovery",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-interface.yang#L127-L134",
+    "assumption": "Pinned community SONiC schema. Physical routed base row. A matching port and address are external. The VS database trial cannot prove ARP responses, neighbor updates, reachability or persistence.",
+    "native": "{\n  \"INTERFACE\": {\n    \"Ethernet8\": {\n      \"proxy_arp\": \"enabled\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-arp-svi-proxy-enabled",
+    "feature": "neighbor-discovery",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang#L145-L159",
+    "assumption": "Pinned community SONiC schema. VLAN 214 must already exist. Gratuitous ARP is omitted. The VS database trial cannot prove ARP responses, neighbor updates, reachability or persistence.",
+    "native": "{\n  \"VLAN_INTERFACE\": {\n    \"Vlan214\": {\n      \"proxy_arp\": \"enabled\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-arp-svi-grat-enabled",
+    "feature": "neighbor-discovery",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang#L145-L159",
+    "assumption": "Pinned community SONiC schema. VLAN 214 must already exist. Proxy ARP is omitted. The VS database trial cannot prove ARP responses, neighbor updates, reachability or persistence.",
+    "native": "{\n  \"VLAN_INTERFACE\": {\n    \"Vlan214\": {\n      \"grat_arp\": \"enabled\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-arp-physical-disabled",
+    "feature": "neighbor-discovery",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-interface.yang#L127-L134",
+    "assumption": "Pinned community SONiC schema. Physical routed base row. A matching port and address are external. The VS database trial cannot prove ARP responses, neighbor updates, reachability or persistence.",
+    "native": "{\n  \"INTERFACE\": {\n    \"Ethernet8\": {\n      \"proxy_arp\": \"disabled\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-arp-svi-proxy-disabled",
+    "feature": "neighbor-discovery",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang#L145-L159",
+    "assumption": "Pinned community SONiC schema. VLAN 214 must already exist. Gratuitous ARP is omitted. The VS database trial cannot prove ARP responses, neighbor updates, reachability or persistence.",
+    "native": "{\n  \"VLAN_INTERFACE\": {\n    \"Vlan214\": {\n      \"proxy_arp\": \"disabled\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-arp-svi-grat-disabled",
+    "feature": "neighbor-discovery",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang#L145-L159",
+    "assumption": "Pinned community SONiC schema. VLAN 214 must already exist. Proxy ARP is omitted. The VS database trial cannot prove ARP responses, neighbor updates, reachability or persistence.",
+    "native": "{\n  \"VLAN_INTERFACE\": {\n    \"Vlan214\": {\n      \"grat_arp\": \"disabled\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-arp-svi-enabled-enabled",
+    "feature": "neighbor-discovery",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang#L145-L159",
+    "assumption": "Pinned community SONiC schema. Check the explicitly configured proxy and gratuitous ARP controls independently on this SVI with a separate IPv4 prefix row. The VS database trial cannot prove ARP responses, neighbor updates, reachability or persistence.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan214\": {\n      \"vlanid\": \"214\"\n    }\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan214\": {\n      \"proxy_arp\": \"enabled\",\n      \"grat_arp\": \"enabled\"\n    },\n    \"Vlan214|192.0.2.1/24\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-arp-svi-enabled-disabled",
+    "feature": "neighbor-discovery",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang#L145-L159",
+    "assumption": "Pinned community SONiC schema. Check the explicitly configured proxy and gratuitous ARP controls independently on this SVI with a separate IPv4 prefix row. The VS database trial cannot prove ARP responses, neighbor updates, reachability or persistence.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan214\": {\n      \"vlanid\": \"214\"\n    }\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan214\": {\n      \"proxy_arp\": \"enabled\",\n      \"grat_arp\": \"disabled\"\n    },\n    \"Vlan214|192.0.2.1/24\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-arp-svi-disabled-enabled",
+    "feature": "neighbor-discovery",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang#L145-L159",
+    "assumption": "Pinned community SONiC schema. Check the explicitly configured proxy and gratuitous ARP controls independently on this SVI with a separate IPv4 prefix row. The VS database trial cannot prove ARP responses, neighbor updates, reachability or persistence.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan214\": {\n      \"vlanid\": \"214\"\n    }\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan214\": {\n      \"proxy_arp\": \"disabled\",\n      \"grat_arp\": \"enabled\"\n    },\n    \"Vlan214|192.0.2.1/24\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-arp-svi-disabled-disabled",
+    "feature": "neighbor-discovery",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang#L145-L159",
+    "assumption": "Pinned community SONiC schema. Check the explicitly configured proxy and gratuitous ARP controls independently on this SVI with a separate IPv4 prefix row. The VS database trial cannot prove ARP responses, neighbor updates, reachability or persistence.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan214\": {\n      \"vlanid\": \"214\"\n    }\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan214\": {\n      \"proxy_arp\": \"disabled\",\n      \"grat_arp\": \"disabled\"\n    },\n    \"Vlan214|192.0.2.1/24\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-arp-scoped-enabled",
+    "feature": "neighbor-discovery",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang#L145-L159",
+    "assumption": "Pinned community SONiC schema. Contrast a routed physical port and SVI in VrfTenant. The SVI uses a different proxy setting from the physical port. The VS database trial cannot prove ARP responses, neighbor updates, reachability or persistence.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet8\": {\n      \"admin_status\": \"up\",\n      \"description\": \"LAB-EXTRANET\"\n    }\n  },\n  \"VLAN\": {\n    \"Vlan214\": {\n      \"vlanid\": \"214\"\n    }\n  },\n  \"VRF\": {\n    \"VrfTenant\": {\n      \"vni\": \"50214\"\n    }\n  },\n  \"INTERFACE\": {\n    \"Ethernet8\": {\n      \"vrf_name\": \"VrfTenant\",\n      \"proxy_arp\": \"enabled\"\n    },\n    \"Ethernet8|198.51.100.1/24\": {}\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan214\": {\n      \"vrf_name\": \"VrfTenant\",\n      \"proxy_arp\": \"disabled\",\n      \"grat_arp\": \"enabled\"\n    },\n    \"Vlan214|192.0.2.1/24\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-arp-scoped-disabled",
+    "feature": "neighbor-discovery",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang#L145-L159",
+    "assumption": "Pinned community SONiC schema. Contrast a routed physical port and SVI in VrfTenant. The SVI uses a different proxy setting from the physical port. The VS database trial cannot prove ARP responses, neighbor updates, reachability or persistence.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet8\": {\n      \"admin_status\": \"up\",\n      \"description\": \"LAB-EXTRANET\"\n    }\n  },\n  \"VLAN\": {\n    \"Vlan214\": {\n      \"vlanid\": \"214\"\n    }\n  },\n  \"VRF\": {\n    \"VrfTenant\": {\n      \"vni\": \"50214\"\n    }\n  },\n  \"INTERFACE\": {\n    \"Ethernet8\": {\n      \"vrf_name\": \"VrfTenant\",\n      \"proxy_arp\": \"disabled\"\n    },\n    \"Ethernet8|198.51.100.1/24\": {}\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan214\": {\n      \"vrf_name\": \"VrfTenant\",\n      \"proxy_arp\": \"enabled\",\n      \"grat_arp\": \"disabled\"\n    },\n    \"Vlan214|192.0.2.1/24\": {}\n  }\n}\n"
   }
 ]

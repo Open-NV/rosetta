@@ -17,6 +17,15 @@ The [24-case linked configuration run](campaign-linked-24.json) covers static ro
 
 The [30-case fabric run](campaign-fabric-30.json) covers global and local port bindings, mask presence, scheduler rates, two tunnels, L3 VNIs and VLAN string encodings. See [replay commands and limits](../../docs/sonic-fabric-variants.md) and the [capture manifest](../../fixtures/captures/sonic/campaigns/sonic-fabric-30/manifest.json).
 
+## Proxy and gratuitous ARP
+
+The [12-case plan](campaign-arp-12.json) varies physical ports, VLAN interfaces and VRF assignments. Run the plan once against the matching isolated image after the setup below. The comparison command requires an archived campaign. These checks measure fields returned by Redis only. See [typed controls and limits](../../docs/sonic-proxy-arp.md).
+
+```sh
+bash lab/sonic/run.sh campaign lab/sonic/campaign-arp-12.json
+python3 lab/sonic/compare_campaign.py lab/sonic/campaign-arp-12.json
+```
+
 ## Ethernet and multihop eBGP
 
 The [fixed manifest](campaign-ethernet-22.json) selects 22 synthetic inputs by ID. Review the [field assertions and boundaries](../../docs/sonic-ethernet-variants.md) and [observed results](../../fixtures/captures/sonic/campaigns/sonic-ethernet-22/manifest.json). Reproduce locally from the repository root after following the image setup below. Export to a new directory to preserve historical evidence.
