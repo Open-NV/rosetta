@@ -235,3 +235,13 @@ guest. A trial can match only after the final controls, cleanup and a
 successful guest exit. The sanitized files land in
 `.lab-cache/vyos-urpf/`. Review their run and artifact hashes before
 adding them to source control.
+
+## Linux bridge MAC aging
+
+Run `bash lab/vyos/run.sh bridgeaging` with the same signed ISO. The
+[experiment](bridgeaging/README.md) requires four isolated Ethernet adapters
+and uses two namespace peers. Only fixed milestones, approved quote
+positions, kernel clock values, FDB presence and elapsed time are retained.
+The two linked bridges have one member each. The third bridge is a timer
+control. Review a trial under `.lab-cache/vyos-bridgeaging/` against the
+[observed results](../../docs/vyos-mac-learning.md#linux-bridge-observations).

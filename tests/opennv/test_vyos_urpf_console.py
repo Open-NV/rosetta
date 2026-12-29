@@ -58,7 +58,8 @@ assert "timeout 320 python3" in input("# ")
 print("ROSETTA_STARTED")
 for event in os.environ["EVENTS"].split("\n"):
     if event:
-        print(("ROSETTA_RPF " if os.environ["PHASE"]=="urpf" else "ROSETTA_") + event)
+        prefix={"urpf":"ROSETTA_RPF ","rpfpolicy":"ROSETTA_RPF ","bridgeaging":"ROSETTA_","bridgepolicy":"ROSETTA_BRIDGE "}[os.environ["PHASE"]]
+        print(prefix + event)
 print(os.environ["EXIT_MARKER"])
 print("vyos@vyos:~$ ")
 """
@@ -228,3 +229,95 @@ def test_bridge_console_two_isolated_links(tmp_path, observed):
         data["status"]
         == {"present": "mismatch", "absent": "matched", "failure": "incomplete"}[observed]
     )
+
+
+@pytest.mark.skipif(not shutil.which("expect"), reason="requires Expect")
+def test_rpf_policy_has_two_ethernet_pairs_and_two_family_results(tmp_path):
+    events = ["readback 0 32,32,32,32,0,0,16,16,64,64", "udp 0 4 3003", "udp 0 6 3303", "complete"]
+    result, progress, _ = run_fake_console(tmp_path, events, "ROSETTA_EXIT 0", "rpfpolicy")
+    assert result.returncode == 0
+    assert progress[5:] == [*events, "exit 0"]
+
+
+@pytest.mark.skipif(not shutil.which("expect"), reason="requires Expect")
+@pytest.mark.parametrize(
+    "last,code",
+    [
+        ("complete", 0),
+        ("fail counters", 1),
+        ("counters b 0 1 0 -4", 1),
+        ("flow a drop 2", 1),
+        ("secret-text", 1),
+    ],
+)
+def test_bridge_policy_only_forwards_closed_markers(tmp_path, last, code):
+    events = [
+        "preflight",
+        "set_ok",
+        "committed",
+        "readback " + ",".join(["256"] * 37),
+        "topology",
+        "arp 1 1",
+        "flow a control_before 1",
+        "flow a allow 1",
+        "flow a drop 0",
+        "flow a control_after 1",
+        "counters a 1 1 0 0",
+        "counters b unavailable",
+        "cleanup",
+    ]
+    result, progress, _ = run_fake_console(
+        tmp_path, [*events, last], "ROSETTA_EXIT 0", "bridgepolicy"
+    )
+    assert result.returncode == code
+    end = (
+        ["complete", "exit 0"]
+        if code == 0
+        else (["fail counters"] if last == "fail counters" else ["fail internal"])
+    )
+    assert progress[5:] == [*events, *end]
+    assert "secret-text" not in "\n".join(progress)
+
+
+@pytest.mark.skipif(not shutil.which("expect"), reason="requires Expect")
+@pytest.mark.parametrize("phase", ["rpfpolicy", "bridgepolicy"])
+def test_console_and_decoder_share_the_exact_guest_protocol(tmp_path, phase):
+    from hashlib import sha256
+
+    if phase == "bridgepolicy":
+        from lab.vyos.bridgepolicy import bundle, probe, report
+
+        events = [
+            "preflight",
+            "set_ok",
+            "committed",
+            "readback " + probe.encode_readback(probe.CANDIDATE.splitlines()),
+            "topology",
+            "arp 1 1",
+        ]
+        for direction, counts in (("a", "1 1 0 0"), ("b", "1 1 1 1")):
+            for label, value in zip(
+                ("control_before", "allow", "drop", "control_after"), "1101", strict=True
+            ):
+                events.append(f"flow {direction} {label} {value}")
+            events.append(f"counters {direction} {counts}")
+        events += ["cleanup", "complete"]
+    else:
+        from lab.vyos.rpfpolicy import bundle, probe, report
+
+        events = []
+        for i, mode in enumerate(probe.MODES):
+            mask = probe.encode_readback(probe.candidate(mode).splitlines(), mode)
+            events.extend(
+                [
+                    f"readback {i} {mask}",
+                    f"udp {i} 4 {probe.expected(mode, 4)}",
+                    f"udp {i} 6 {probe.expected(mode, 6)}",
+                ]
+            )
+        events.append("complete")
+    result, rows, _ = run_fake_console(tmp_path, events, "ROSETTA_EXIT 0", phase)
+    assert result.returncode == 0
+    rows[0] = "start " + sha256(bundle.archive()).hexdigest()
+    data, files = report.decode("\n".join(rows), 0)
+    assert data["status"] == "matched" and files

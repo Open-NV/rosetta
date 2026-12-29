@@ -41,7 +41,12 @@ def verify_trial(folder, window):
         )
         rows.extend([f"readback {i} {mask}", f"udp {i} 4 {received}", f"udp {i} 6 {received}"])
     rows.extend(["complete", "exit 0", ""])
-    assert report.decode("\n".join(rows), 0) == (trial, files)
+    decoded,restored=report.decode("\n".join(rows),0)
+    # This replay uses the shared guest library after a later addition.
+    # Independently pin the historic guest bundle and compare all observations.
+    assert trial.pop("probe_sha256")=="6bedb1c678c71d34b035f653f3d675519cc7f87230cea9ae43b8a077b9cdd98d"
+    assert decoded.pop("probe_sha256")==sha256(bundle.archive()).hexdigest()
+    assert (decoded,restored) == (trial,files)
     assert trial["status"] == "matched"
     tests = [t for state in trial["states"] for flow in state["flows"] for t in flow["tests"]]
     assert sum(t["sent"] for t in tests) == 96
@@ -57,6 +62,8 @@ HISTORICAL = {
     "lab/vyos/run-container.sh": "750769940883df31b785b58e4657cd0f358d8990d32d3ad0e2553d7a1c05d2b7",
     "lab/vyos/run-container.py": "cf0a3d3b0c39d2b9bf5592b36e10e1c6f3183f35e03f9df3d12aa3fee5600745",
     "lab/vyos/macsec/run.exp": "9de8aa5e4ee4920916ec2fe78032d87ee2a9ba1e71229343dc15b39bd1d17f44",
+    "lab/vyos/urpf/probe.py": "563bc6bdf38fb254016280c98e0af643980e4bea567bc6819eaf3e2199a41682",
+    "lab/vyos/urpf/report.py": "56f2962ccd6f051eb5daab3cf9b30f0a72cf5e36268b9d5e436aa9450c048134",
 }
 
 

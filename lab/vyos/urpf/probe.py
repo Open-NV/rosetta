@@ -78,9 +78,13 @@ def preflight():
     )
 
 
-def encode_readback(lines, mode):
+def expected(mode, family):
+    return RESULTS[mode]
+
+
+def encode_readback(lines, mode, *, inputs=candidate):
     """Require exact membership. Export only the positions of single quotes."""
-    expected = {tuple(line.split()): i for i, line in enumerate(candidate(mode).splitlines())}
+    expected = {tuple(line.split()): i for i, line in enumerate(inputs(mode).splitlines())}
     seen = {}
     for line in lines:
         if not line.startswith(
@@ -115,15 +119,21 @@ def encode_readback(lines, mode):
     return ",".join(str(seen[n]) for n in range(len(expected)))
 
 
-def configure(i):
-    mode = MODES[i]
-    commands = candidate(mode).splitlines()
+def configure(i, *, modes=MODES, inputs=candidate):
+    mode = modes[i]
+    commands = inputs(mode).splitlines()
+    previous = set(inputs(modes[i - 1]).splitlines()) if i else set()
+    # These plans change values on the same paths. No path is removed.
+    if previous and {line.rsplit(" ", 1)[0] for line in previous} != {
+        line.rsplit(" ", 1)[0] for line in commands
+    }:
+        raise Failed("configure")
     launch = ["sudo", "-n", "-u", "vyos", "-g", "vyattacfg", "/bin/vbash", "-s"]
     init = ["unset HISTFILE", "set +o history", "source /opt/vyatta/etc/functions/script-template"]
     script = [
         *init,
         "configure || exit 20",
-        *(line + " || exit 21" for line in (commands if i == 0 else commands[-2:])),
+        *(line + " || exit 21" for line in commands if line not in previous),
         "printf '\\nROSETTA_SET_OK\\n'",
         "commit || exit 22",
         "printf '\\nROSETTA_COMMITTED\\n'",
@@ -140,7 +150,7 @@ def configure(i):
         ("\n".join(init + ["run show configuration commands"]) + "\n").encode("ascii"),
         40,
     )
-    return encode_readback(raw.splitlines(), mode)
+    return encode_readback(raw.splitlines(), mode, inputs=inputs)
 
 
 def setup(created):
@@ -250,14 +260,14 @@ def exchange(i, af):
         p.stdin.close()
 
 
-def main():
+def main(*, modes=MODES, inputs=candidate):
     print("\nROSETTA_STARTED", flush=True)
     created = []
     failure = None
     try:
         preflight()
-        for i, mode in enumerate(MODES):
-            mask = configure(i)
+        for i in range(len(modes)):
+            mask = configure(i, modes=modes, inputs=inputs)
             print(f"\nROSETTA_RPF readback {i} {mask}", flush=True)
             if not i:
                 setup(created)

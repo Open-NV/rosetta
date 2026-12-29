@@ -20,8 +20,8 @@ DIGEST = "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7"
 BOOT = {"sudo", "copy", "digest", "sudo_timeout", "copy_timeout", "digest_timeout"}
 
 
-def decode_mask(mask, mode):
-    lines = probe.candidate(mode).splitlines()
+def decode_mask(mask, mode, *, plan=probe):
+    lines = plan.candidate(mode).splitlines()
     fields = mask.split(",")
     if len(fields) != len(lines):
         raise ValueError("Missing lines")
@@ -33,12 +33,12 @@ def decode_mask(mask, mode):
         result.append(
             " ".join(f"'{t}'" if int(bits) & (1 << i) else t for i, t in enumerate(tokens))
         )
-    if probe.encode_readback(result, mode) != mask:
+    if plan.encode_readback(result, mode) != mask:
         raise ValueError("Noncanonical quote mask")
     return "\n".join(result) + "\n"
 
 
-def decode(progress, code):
+def decode(progress, code, *, plan=probe, pack=bundle):
     if (
         not progress.isascii()
         or len(progress) > 4096
@@ -46,7 +46,7 @@ def decode(progress, code):
         or not 0 <= code <= 255
     ):
         raise ValueError("Invalid evidence envelope")
-    digest = hashlib.sha256(bundle.archive()).hexdigest()
+    digest = hashlib.sha256(pack.archive()).hexdigest()
     rows = progress.splitlines()
     steps = ["start " + digest, "login", "shell", "verified", "started"]
     stage = 0
@@ -67,13 +67,13 @@ def decode(progress, code):
     }
     files = {}
     if stage == len(steps):
-        for index, mode in enumerate(probe.MODES):
+        for index, mode in enumerate(plan.MODES):
             if not rows or not rows[0].startswith("readback "):
                 break
             parts = rows.pop(0).split(" ")
             if len(parts) != 3 or parts[:2] != ["readback", str(index)]:
                 raise ValueError("Unexpected state order")
-            text = decode_mask(parts[2], mode)
+            text = decode_mask(parts[2], mode, plan=plan)
             name = f"{index + 1}-{mode}.set"
             files[name] = text
             report["last_step"] = f"readback-{index}"
@@ -112,7 +112,7 @@ def decode(progress, code):
                                 probe.LABELS,
                                 probe.SOURCES[af],
                                 parts[3],
-                                probe.RESULTS[mode],
+                                plan.expected(mode, af),
                                 strict=True,
                             )
                         ],
@@ -144,9 +144,11 @@ def decode(progress, code):
     return report, files
 
 
-def main():
+def main(*, plan=probe, pack=bundle):
     scratch, output = map(Path, sys.argv[1:3])
-    report, files = decode((scratch / "progress").read_text("ascii"), int(sys.argv[3]))
+    report, files = decode(
+        (scratch / "progress").read_text("ascii"), int(sys.argv[3]), plan=plan, pack=pack
+    )
     report["capture_time_utc"] = datetime.now(timezone.utc).isoformat()
     for name, data in files.items():
         with (output / name).open("x", encoding="ascii") as stream:
