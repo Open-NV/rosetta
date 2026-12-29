@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from opennv_rosetta import ConfigError
+from opennv_rosetta import ConfigError, bmp, management, parse
 from opennv_rosetta.flow_export import (
     Projection,
     interface_lines,
@@ -212,8 +212,16 @@ def test_all_mapped_research_examples_are_consumed():
             statements = inspect(profile, row["native"]).statements
             projection = Projection(profile)
             projection.prepare(statements)
+            system = {}
+            monitoring = bmp.Projection()
             for statement in statements:
                 if projection.consume(statement):
+                    continue
+                # Combined VyOS captures also carry system and BMP settings.
+                # Require the owning parser to consume each non-flow statement.
+                if profile == "vyos" and (
+                    management.vyos(system, statement.fields) or monitoring.vyos(statement.fields)
+                ):
                     continue
                 if profile == "iosxe_sdwan" and statement.command == "policy":
                     continue
@@ -222,4 +230,9 @@ def test_all_mapped_research_examples_are_consumed():
                 raise AssertionError(
                     f"{row['id']} left flow syntax unconsumed: {statement.command}"
                 )
-            projection.data()
+            flow = projection.data()
+            if profile == "vyos":
+                device = parse(profile, row["native"])["opennv-rosetta:device"]
+                assert device["flow-export"] == flow
+                assert device.get("system", {}).get("config", {}) == system
+                assert device.get("routing", {}).get("bmp") == monitoring.data(profile)

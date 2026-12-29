@@ -170,7 +170,12 @@ def test_proposals_and_procedures_remain_discoverable_without_primary_or_live_cr
         ]
         for path in files:
             assert (checkout / path).resolve().is_relative_to(checkout / "fixtures")
-    for key in [("sonic", "QinQ and EVC"), ("vyos", "DHCP snooping"), ("vyos", "Port security")]:
+    for key in [
+        ("iosxe_sdwan", "Boot and upgrade"),
+        ("sonic", "QinQ and EVC"),
+        ("vyos", "DHCP snooping"),
+        ("vyos", "Port security"),
+    ]:
         assert linked[key]["primary_case"] == "missing"
         assert not linked[key]["examples"]
     assert all(

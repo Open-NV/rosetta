@@ -71,6 +71,5 @@ def test_cli_rejects_unsupported_release_and_veedge_payload(tmp_path, monkeypatc
 
 def test_qualification_registers_supplement_without_primary_credit():
     assert SUPPLEMENT_FILES[("iosxe_sdwan", "Boot and upgrade")] == (
-        "fixtures/supplements/iosxe-sdwan-upgrade.json",
-        "docs/managed-upgrade.md",
+        FIXTURE.relative_to(ROOT).as_posix(),
     )
