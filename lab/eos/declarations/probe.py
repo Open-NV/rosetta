@@ -33,6 +33,18 @@ PHASES = {
     "restored": ((HANDLER, "delay 60"),),
     "removed": (("no " + HANDLER,),),
 }
+# Keep the original plan reproducible. Each alternative in this follow-up
+# uses a separate name in a new guest, and none invokes an extension.
+ORIGIN = "https://repo.example.invalid/eos/extensions/"
+REPOSITORIES = {
+    "global": ((PACKAGE + " repository lab-ext type url " + ORIGIN,),),
+    "nested": ((PACKAGE, "repository lab-child type url " + ORIGIN),),
+    "full-in-mode": ((PACKAGE, PACKAGE + " repository lab-full type url " + ORIGIN),),
+    "url-only": ((PACKAGE, "repository lab-url url " + ORIGIN),),
+    "type-yum": ((PACKAGE, "repository lab-yum type yum url " + ORIGIN),),
+    "type-remote": ((PACKAGE, "repository lab-remote type remote url " + ORIGIN),),
+}
+REPO_LINES = {paths[0][-1].removeprefix(PACKAGE + " ") for paths in REPOSITORIES.values()}
 CHILDREN = {
     HANDLER: {
         ACTION,
@@ -44,9 +56,11 @@ CHILDREN = {
         "no shutdown",
         "shutdown",
     },
-    PACKAGE: {REPO, YUM},
+    PACKAGE: {REPO, YUM, *REPO_LINES},
 }
-TOP = {HANDLER, PACKAGE, PACKAGE + " " + REPO, PACKAGE + " " + YUM}
+TOP = {HANDLER, PACKAGE, PACKAGE + " " + REPO, PACKAGE + " " + YUM} | {
+    PACKAGE + " " + line for line in REPO_LINES
+}
 
 
 def project(output):
@@ -83,8 +97,22 @@ def project(output):
     return {"lines": selected, "unknown": unknown}
 
 
+def diagnostic(raw):
+    for line in raw.splitlines():
+        if line.lstrip().startswith("%"):
+            for stem in (
+                "Invalid input",
+                "Incomplete command",
+                "Ambiguous command",
+                "Unrecognized command",
+            ):
+                if line.lstrip().startswith("% " + stem):
+                    return stem
+    return "other"
+
+
 def apply(cli, path):
-    if not any(path in steps for steps in PHASES.values()):
+    if not any(path in steps for steps in (*PHASES.values(), *REPOSITORIES.values())):
         raise ValueError("Expected a fixed declaration")
     cli.command("configure", "global", retries=0)
     try:
@@ -94,6 +122,8 @@ def apply(cli, path):
             os.write(cli.pty.master, line.encode("ascii") + b"\n")
             prompt, response = cli.pty.wait_prompt(timeout=25)
             if any(t.lstrip().startswith("%") for t in response.splitlines()):
+                if any(path in steps for steps in REPOSITORIES.values()):
+                    return ["diagnostic", i, diagnostic(response)]
                 return ["diagnostic", i]
             if not re.fullmatch(
                 re.escape(cli.hostname) + r"\(config(?:-[A-Za-z0-9_.:-]+)*\)#", prompt
@@ -114,19 +144,20 @@ def apply(cli, path):
         cli.command("end", "exec", retries=0)
 
 
-def run(cid, out):
+def run(cid, out, *, repositories=False):
+    plan = REPOSITORIES if repositories else PHASES
     if not re.fullmatch(r"[0-9a-f]{64}", cid) or out.exists():
         raise ValueError("Expected immutable guest ID and new output")
     verify_owned_container(cid)
     cli = CampaignCli(cid, time.monotonic() + 360)
-    report = {"plan_sha256": signature(PHASES), "preflight": False, "phases": {}, "complete": False}
+    report = {"plan_sha256": signature(plan), "preflight": False, "phases": {}, "complete": False}
     try:
         cli.command("terminal length 0", "exec", retries=0)
         initial = cli.command("show running-config", "exec", retries=0)
         if any(marker in initial for marker in (HANDLER, "LAB-EXT", "LAB-PKG", PACKAGE)):
             raise CampaignError("Pre-existing declaration")
         report["preflight"] = True
-        for phase, steps in PHASES.items():
+        for phase, steps in plan.items():
             result = {"outcomes": []}
             report["phases"][phase] = result
             for path in steps:
@@ -143,6 +174,6 @@ def run(cid, out):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) != 3 and sys.argv[3:] not in (["declarations"], ["repositories"]):
         raise SystemExit(2)
-    run(sys.argv[1], Path(sys.argv[2]))
+    run(sys.argv[1], Path(sys.argv[2]), repositories=sys.argv[3:] == ["repositories"])
