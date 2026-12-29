@@ -1,0 +1,8 @@
+set interfaces ethernet eth0 address 2001:db8:100::1/64
+set service router-advert interface eth0 interval max 600
+set service router-advert interface eth0 nat64prefix 2001:db8::/32
+set service router-advert interface eth0 nat64prefix 2001:db8:4000::/40 valid-lifetime 1200
+set service router-advert interface eth0 nat64prefix 2001:db8:4800::/48
+set service router-advert interface eth0 nat64prefix 2001:db8:5600::/56 valid-lifetime 1800
+set service router-advert interface eth0 nat64prefix 2001:db8:6400::/64
+set service router-advert interface eth0 nat64prefix 64:ff9b::/96 valid-lifetime 3600

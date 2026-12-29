@@ -84,6 +84,7 @@ def main() -> int:
         "relayprobe",
         "dhcp-lease",
         "dns-probe",
+        "pref64",
         "rip",
         "rip-tagged",
         "rip-guard",
@@ -108,6 +109,7 @@ def main() -> int:
             "relayguard",
             "relayprobe",
             "dhcp-lease",
+            "pref64",
             "rip",
             "rip-tagged",
         }
@@ -238,6 +240,15 @@ def main() -> int:
             )
         elif guest_probe:
             probe = Path(__file__).parent / guest_probe / "probe.py"
+            if guest_probe == "pref64":
+                subprocess.run(
+                    [
+                        sys.executable,
+                        str(Path(__file__).parent / "pref64/validate.py"),
+                        str(Path(__file__).parent / "pref64/candidate.set"),
+                    ],
+                    check=True,
+                )
             shutil.copyfile(probe, scratch_dir / "probe.py")
         if config_phase:
             if config_phase in {"aaa", "aaa-radius"}:
