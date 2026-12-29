@@ -6,7 +6,7 @@ import ipaddress
 import re
 from dataclasses import dataclass, field
 
-from .model import ConfigError
+from .model import ConfigError, validate_data_interface_name
 from .xr_interfaces import normalize_name
 
 PROFILES = {"ios", "iosxe", "iosxe_sdwan", "nxos", "iosxr", "eos", "vyos"}
@@ -67,7 +67,7 @@ def _iface(value):
             break
     if not re.fullmatch(r"[A-Za-z][A-Za-z0-9./_-]{0,63}", value):
         _fail("Invalid RIP interface")
-    return value
+    return validate_data_interface_name(value)
 
 
 _NX_FILTERS = ("route-filter-in", "route-filter-out")

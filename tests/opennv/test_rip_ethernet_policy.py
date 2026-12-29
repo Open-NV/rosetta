@@ -8,6 +8,7 @@ import pytest
 
 from opennv_rosetta import ROOT, ConfigError, check_device, parse, translate, validate
 from opennv_rosetta.references import check_references
+from opennv_rosetta.rip import render as render_rip
 from opennv_rosetta.rip import validate as validate_rip
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
@@ -226,3 +227,54 @@ def test_rip_does_not_accept_a_network_from_the_other_family(source):
 def test_repeated_selectors_are_rejected_during_final_validation(profile, line):
     with pytest.raises(ConfigError):
         parse(profile, "router rip\n" + line + "\n" + line + "\n")
+
+
+@pytest.mark.parametrize(
+    "profile,native,field",
+    [
+        ("ios", BASE + " passive-interface GigabitEthernet1\n", "rip-passive-interface"),
+        ("iosxe", BASE + " offset-list 1 in 1 GigabitEthernet1\n", "rip-interface"),
+        ("iosxe_sdwan", BASE + " passive-interface GigabitEthernet1\n", "rip-passive-interface"),
+        ("iosxe", "ipv6 router rip LAB\n" + PORT + " ipv6 rip LAB enable\n", "rip-interface"),
+        (
+            "iosxr",
+            "router rip\n interface GigabitEthernet0/0/0/1\n  send version 2\n",
+            "rip-interface",
+        ),
+        (
+            "nxos",
+            "router rip PARTNER\n address-family ipv4 unicast\ninterface Ethernet1/1\n ip router rip PARTNER\n",
+            "rip-interface",
+        ),
+        (
+            "nxos",
+            "router rip PARTNER\n address-family ipv6 unicast\ninterface Ethernet1/1\n ipv6 router rip PARTNER\n",
+            "rip-interface",
+        ),
+        ("vyos", "set protocols rip interface 'eth0'\n", "rip-interface"),
+        ("vyos", "set protocols ripng interface 'eth0'\n", "rip-interface"),
+    ],
+)
+@pytest.mark.parametrize(
+    "name", ["Serial0/0", "s0/0", "Dialer1", "ATM0", "Frame-Relay0", "pppoe1", "PPP0"]
+)
+def test_rip_standalone_and_device_paths_enforce_the_same_media_scope(profile, native, field, name):
+    model = parse(profile, native)
+    data = model[ROOT]["rip"]
+    standalone = render_rip(profile, data)
+    assert parse(profile, standalone) == model
+    process(model)[field][0]["name"] = name
+    with pytest.raises(ConfigError, match="non-Ethernet"):
+        validate_rip(data)
+    with pytest.raises(ConfigError, match="non-Ethernet"):
+        render_rip(profile, data)
+    with pytest.raises(ConfigError):
+        translate(profile, model)
+
+
+@pytest.mark.parametrize("name", ["Serial 0/0", "ATM 0/1.9", "Frame-Relay 2/2", "Se 0/0"])
+def test_rip_checks_normalized_port_names_before_rendering(name):
+    model = parse("ios", BASE + " passive-interface GigabitEthernet1\n")
+    process(model)["rip-passive-interface"][0]["name"] = name
+    with pytest.raises(ConfigError, match="non-Ethernet"):
+        render_rip("ios", model[ROOT]["rip"])
