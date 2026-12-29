@@ -1,0 +1,18 @@
+{
+  "platform": "eos",
+  "release": "4.35.8M",
+  "image": "cEOSarm-lab-4.35.8M.tar.xz",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "started_utc": "2026-12-29T16:48:56Z",
+  "finished_utc": "2026-12-29T16:50:01Z",
+  "runner_revision": "53369a1973562448af6ed4234347535842c9d7da",
+  "runner_sha256": {
+    "lab/eos/run.sh": "9431ae495293cf38220314467d1c75f2a2bf7ee99d490d4123d95fe9885802e7",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "7e76cacbbf2b9d5e5d29c63b9fd6a4c842273be6cead91f93fd403c5a4bd76f5",
+    "lab/eos/campaign/largecomm-decimal-v1.json": "381e5bc68553c5907957599ad3637e8ef49b8c01198836d3e382c2c1c623079e",
+    "lab/eos/campaign/validate_report.py": "ed615afceee843de619c51e8d990aa70c40b1bc2ed29863f4c1eb633754b1553"
+  },
+  "artifact_sha256": "887c31e90e8044dbe8092751f9af84fd4355550d2a03609bb45a4b320e3f5160",
+  "configuration_only": true
+}

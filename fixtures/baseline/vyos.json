@@ -6438,9 +6438,9 @@
     }
   },
   "vyos-largecomm-policy": {
-    "native_sha256": "6eeb604211a5f10920270281c1167c7f4b055104621791e50445bf45645bc472",
+    "native_sha256": "9baf03afbbf655c6572aeb21994c3eda66ceb70a77c28775a642c09b28da7ee9",
     "statements": 16,
-    "syntax_sha256": "ba898ebe0a489c7c985be3fd7e8cfca8b416ec8b75e3f0340ebbf76673e4f3da",
+    "syntax_sha256": "96c090ca6241098bda657c35fb2eea3e24a63d41355e56963b64d0279ce2a24b",
     "typed": {
       "opennv-rosetta:device": {
         "routing-policy": {
@@ -6474,7 +6474,7 @@
                 {
                   "action": "permit",
                   "member": [
-                    "4200000001:100:[0-9]{1,2}"
+                    "4200000001:100:[0-9]+"
                   ],
                   "position": 1,
                   "sequence": 10

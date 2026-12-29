@@ -1,0 +1,34 @@
+{
+  "platform": "eos",
+  "release": "4.35.8M",
+  "image": "cEOSarm-lab-4.35.8M.tar.xz",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "started_utc": "2026-12-29T16:44:05Z",
+  "finished_utc": "2026-12-29T16:45:24Z",
+  "runner_revision": "bd971a0a8079b3e74337b3170b30095504e84ace",
+  "runner_sha256": {
+    "lab/eos/run.sh": "735d0b50cccded881f9a2ac015fafd507e18613686ffb368eedc162ba7eb332a",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/peer/prepare.py": "31b70d5cd78d872070d31af94ed338aec1f40b5fd20251117d10973d051b8962",
+    "lab/eos/peer/invoke.py": "d2d5db1df3683302cb44de09cef3c57d6d284b6306ac20088e18d96d6fb7d3d4",
+    "lab/eos/peer/peer_worker.py": "d24d261d970cd6b81bb7ad309e5aa25130b238271c449c4eb3dfac870ae50cc9",
+    "lab/eos/policy/session.py": "46d2c33c80680d1f1e84be3c78049992281d46eabeb5263138ccba499ab527d9",
+    "lab/eos/policy/invoke.py": "6610c07a327be54b09333e8e9af941dad87ca53fe003659f161517968f24117e",
+    "lab/eos/policy/peer_worker.py": "6b4fa677ea7bc180c0ef77f95445e2be64eb135b94ea081fabc6a3b4f6afaad1",
+    "lab/eos/policy/med_wire.py": "8e96a24b2ef852c7a7fdb21138e50b34fdcf35fc88f328a3da0c5ed1d2b7f273",
+    "lab/eos/policy/large_community_session.py": "54fd9cd8afc9d114e0c6fc4f0ef7dc80fda218b35bcf003d5c1b9bf4b5ed33ce",
+    "lab/eos/policy/large_community_invoke.py": "1ed07d469648c7033cd93542bb70ea38accb458062b365088bb3c0c0a12be2d7",
+    "lab/eos/policy/large_community_peer_worker.py": "e9449fd74614b06418c08ae2cc5da3d6f5c82790aa296b5def286bb2cf3472ee",
+    "lab/eos/policy/large_community_wire.py": "d9c21abe1ff249cc6f8073eb6bc160f4b98c2342190d2f8b138ed9cb6ad2491f"
+  },
+  "mode": "policy-large",
+  "peer_tested": true,
+  "forwarding_tested": false,
+  "persistence_tested": false,
+  "exit_code": 0,
+  "artifact_sha256": {
+    "candidate.txt": "a8e32d5ff80e0141abf8ffabd026a85afb92f26dcfff8f64525ee73fb434ced1",
+    "verified-lines.txt": "e04a06357791c4838ee4a3b28183659107e0bf947eb71f82e449dfa55800b0eb",
+    "wire.json": "e986b48fcc231fb42a641971cf1b3f735c0e1f384f766245fd8bb2c331c486e0"
+  }
+}

@@ -64,6 +64,13 @@ runner checks, including the VyOS detached signature.
 
 ## Confirmed local observations
 
+The [large-community experiments](../docs/bgp-large-communities.md) separate
+Catalyst policy readback, SONiC database and parser results, a VyOS value
+rejection followed by a successful commit, and cEOS configuration checks
+from three eBGP exchanges. The [EOS controls](../fixtures/captures/eos/largecomm/peer/)
+vary the policy operation and send selector independently. Each guest was
+stopped before the next boot.
+
 The [dual-stack relay candidate](vyos/relaydual/README.md) and the
 [cEOS DHCP client](../docs/address-clients.md) run in separate guests. Their
 readbacks establish request and relay configuration without a DHCP server.

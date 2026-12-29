@@ -31,3 +31,83 @@ Confirm the IOS XR command against the device family. The [NCS command reference
 2. Use a disposable image with the matching dialect. Check pre-existing objects, CLI outcomes, commit status, actual running configuration and order. A command can be accepted and then normalized or omitted in readback.
 3. Check a received UPDATE for exact 12-byte values, the permitted prefix, suppression under a different selector and withdrawal. Use an input route already carrying a third value to distinguish addition from replacement. Confirm re-advertisement after a policy refresh, peer restart and device reload.
 4. Check policy scale and churn on representative releases. Keep attribute size, CPU, memory, import/export direction, rollback and unintended disclosure in the acceptance criteria. The offline fleet benchmark measures Rosetta throughput only.
+
+## Observed exports on cEOSarm 4.35.8M
+
+Each trial started with a fresh guest and an isolated synthetic eBGP peer. Both
+local /25s were selected. The origin policy attached `64512:120:99` to
+`198.51.100.0/25`. The outbound policy permitted that prefix and excluded
+`198.51.100.128/25`. The receiver checked the attributes of the actual UPDATE.
+
+| Trial | Selector | Large communities received on the permitted prefix |
+|---|---|---|
+| [Replace](../fixtures/captures/eos/largecomm/peer/replace/wire.json) | `large` | `64512:120:1`, `4200000001:4294967295:4294967294` |
+| [Additive](../fixtures/captures/eos/largecomm/peer/additive/wire.json) | `large` | `64512:120:99`, `64512:120:1`, `4200000001:4294967295:4294967294` |
+| [Replace with a different selector](../fixtures/captures/eos/largecomm/peer/disabled/wire.json) | `standard` | None. The route still arrived. |
+
+In all three sessions, the peer saw exactly one exported prefix. Independently,
+EOS selected the permitted inbound prefix and removed it after the peer sent
+a withdrawal. No trial checked forwarding, reload persistence, route refresh
+or failover. The standard-only observation applies to this EOS build. Treat
+the IOS XE selector described above as a separate release-specific question.
+
+## Configuration and parser observations
+
+- [Autonomous Catalyst 8000V 17.18.5](../fixtures/captures/iosxe/c8000v-largecomm/trial-1.json)
+  returned all 18 tested statements. The device regrouped named and numbered
+  lists but preserved rule order within list 20. These maps were unattached.
+- [SONiC VS](../lab/sonic/largecomm/README.md) retained the three selectors on
+  IPv4 and IPv6 in six CONFIG_DB trials. Its packaged FRR syntax checker
+  accepted both a two-field literal and an overflowing literal without a
+  diagnostic. Rosetta rejects both. The checker also accepted the clear
+  fragment and rejected a selective-delete fragment. No live daemon applied
+  those policies. Use the [FRR parser](../opennv_rosetta/frr_large_community.py)
+  separately from the CONFIG_DB model.
+- [Nine EOS cases](../fixtures/captures/eos/largecomm/trial-1.json) produced
+  seven exact matches, an explicit rejection of `4294967296:1:1` and one
+  missing literal line after acceptance. [Six separate controls](../fixtures/captures/eos/largecomm-decimal/trial-1.json)
+  isolated two changes. The administrator `10.10` came back as
+  `655370` (10 × 65536 + 10). The three values entered with either dotted or
+  decimal administrators matched ascending decimal output in separate maps.
+  Both mixed-order expectations failed. The scoped recorder retains only
+  matching lines. The two misses alone cannot establish what EOS emitted.
+  Rosetta preserves the submitted spelling and order in the native model.
+- [VyOS trial 1](../fixtures/captures/vyos/largecomm/trial-1/attempt.json)
+  stopped at statement six before commit. The
+  [original candidate](../fixtures/captures/vyos/largecomm/trial-1/candidate.set)
+  used `[0-9]{1,2}`. The [VyOS list validator](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/validators/bgp-large-community-list)
+  requires at least two colons and excludes the comma. Rosetta now checks
+  both conditions. The revised example uses `[0-9]+`, which also permits
+  longer digit strings. Replacing a bounded repetition this way could change
+  policy scope. Rosetta never substitutes one expression for another.
+- [VyOS trial 2](../fixtures/captures/vyos/largecomm/provenance.json)
+  committed all 16 revised statements. The [readback](../fixtures/captures/vyos/largecomm/running-readback.set)
+  quoted additional values and retained their order. The two replacement
+  values survived as separate leaves. Deleting by list reference remained
+  distinct from clearing all values. The generated FRR configuration,
+  exported attributes and reboot persistence remain untested.
+
+## Reproduce the checks
+
+From a development checkout, review the source, assumptions and unresolved
+release questions for all eight profiles. The following commands use stored
+fixtures only.
+
+```sh
+python -I tools/lab_plan.py --feature "BGP large communities"
+python -m pytest -q tests/opennv -k 'largecomm or large_community'
+```
+
+For live work, begin with [image identity and isolation](../lab/README.md).
+Use the image versions and runner revisions in each record to reproduce the
+original experiment. Select **one** test at a time. Use a fresh private cache
+for each Catalyst or EOS mode, inspect its result and confirm shutdown
+before continuing. Keep raw output and image files outside the repository.
+
+| Target | Independent commands |
+|---|---|
+| [Catalyst](../lab/c8000v/README.md) | `bash lab/c8000v/run.sh largecomm` |
+| [SONiC](../lab/sonic/largecomm/README.md) | Run the packaged syntax probe and the CONFIG_DB campaign separately. |
+| [EOS](../lab/eos/README.md) | Use `bash lab/eos/run.sh MODE` with `campaign-largecomm` or `campaign-largecomm-decimal`. Each includes controls that deliberately miss. Inspect the report when the runner exits nonzero. |
+| [EOS peer](../lab/eos/policy/README.md) | Use `bash lab/eos/run.sh MODE` with `policy-large`, `policy-large-additive` or `policy-large-disabled`. |
+| [VyOS](../lab/vyos/README.md) | `bash lab/vyos/run.sh largecomm` |

@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 210 feature families, **154** have primary examples, **138** have strict offline cases and **105** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **154** have primary examples, **138** have strict offline cases and **106** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -163,10 +163,10 @@ Example links open the first case in each group. Vector includes independent exp
 | IGP fast reroute | P | [local-readback 698](#source-698) | — | [Strict 4](../../fixtures/research/eos.json#L1655) · [Inspect 1](../../fixtures/research/eos.json#L857) | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | [local-readback 595](#source-595) | [Path](../schema/search.md#match-eos-redistribution) | [Vector 2](../../fixtures/typed/eos.json#L2986) · [Strict 2](../../fixtures/research/eos.json#L864) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | [local-rejection 212](#source-212) · [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 352](#source-352) · [local-control-plane 353](#source-353) · [local-control-plane 640](#source-640) · [local-control-plane 641](#source-641) · [local-readback 767](#source-767) · [local-control-plane 869](#source-869) · [local-readback 884](#source-884) · [local-readback 1001](#source-1001) · [local-control-plane 1002](#source-1002) | [Path](../schema/search.md#match-eos-prefix-sets) | [Vector 7](../../fixtures/typed/eos.json#L907) · [Strict 4](../../fixtures/research/eos.json#L220) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
-| Community sets | V | [local-rejection 304](#source-304) · [local-readback 307](#source-307) · [local-readback 1028](#source-1028) · [local-control-plane 1029](#source-1029) · [local-readback 1030](#source-1030) · [local-control-plane 1031](#source-1031) | [Path](../schema/search.md#match-eos-community-sets) | [Strict 1](../../fixtures/research/eos.json#L871) | Standard, expanded, extended, regex, exact and additive |
-| BGP large communities | V | [documented 1052](#source-1052) | — | [Vector 5](../../fixtures/typed/eos.json#L4795) · [Strict 11](../../fixtures/research/eos.json#L2733) | RFC 8092 triples, lists, regex, exact matching, add, replace, selective delete, clear and peer export |
+| Community sets | V | [local-rejection 304](#source-304) · [local-readback 307](#source-307) · [local-readback 1028](#source-1028) · [local-control-plane 1029](#source-1029) · [local-readback 1030](#source-1030) · [local-control-plane 1031](#source-1031) · [local-readback 1062](#source-1062) | [Path](../schema/search.md#match-eos-community-sets) | [Strict 1](../../fixtures/research/eos.json#L871) | Standard, expanded, extended, regex, exact and additive |
+| BGP large communities | V | [documented 1052](#source-1052) · [local-readback 1062](#source-1062) · [local-mismatch 1063](#source-1063) · [local-rejection 1064](#source-1064) · [local-readback 1065](#source-1065) · [local-control-plane 1066](#source-1066) · [local-readback 1067](#source-1067) · [local-control-plane 1068](#source-1068) · [local-readback 1069](#source-1069) · [local-control-plane 1070](#source-1070) · [local-readback 1071](#source-1071) · [local-mismatch 1072](#source-1072) | — | [Vector 5](../../fixtures/typed/eos.json#L4795) · [Strict 11](../../fixtures/research/eos.json#L2733) | RFC 8092 triples, lists, regex, exact matching, add, replace, selective delete, clear and peer export |
 | AS path lists | V | [local-mismatch 305](#source-305) · [local-readback 307](#source-307) | [Path](../schema/search.md#match-eos-as-path-lists) | [Strict 1](../../fixtures/research/eos.json#L878) | Regex, AS sets, dotted notation, private AS and ordering |
-| Route maps | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 307](#source-307) · [local-readback 352](#source-352) · [local-control-plane 353](#source-353) · [local-control-plane 640](#source-640) · [local-control-plane 641](#source-641) · [local-control-plane 869](#source-869) · [documented 994](#source-994) · [local-rejection 998](#source-998) · [local-rejection 999](#source-999) · [local-readback 1000](#source-1000) · [local-readback 1001](#source-1001) · [local-control-plane 1002](#source-1002) · [local-readback 1028](#source-1028) · [local-control-plane 1029](#source-1029) · [local-readback 1030](#source-1030) · [local-control-plane 1031](#source-1031) | — | [Vector 9](../../fixtures/typed/eos.json#L693) · [Strict 11](../../fixtures/research/eos.json#L248) · [Inspect 1](../../fixtures/research/eos.json#L59) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
+| Route maps | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 307](#source-307) · [local-readback 352](#source-352) · [local-control-plane 353](#source-353) · [local-control-plane 640](#source-640) · [local-control-plane 641](#source-641) · [local-control-plane 869](#source-869) · [documented 994](#source-994) · [local-rejection 998](#source-998) · [local-rejection 999](#source-999) · [local-readback 1000](#source-1000) · [local-readback 1001](#source-1001) · [local-control-plane 1002](#source-1002) · [local-readback 1028](#source-1028) · [local-control-plane 1029](#source-1029) · [local-readback 1030](#source-1030) · [local-control-plane 1031](#source-1031) · [local-readback 1062](#source-1062) | — | [Vector 9](../../fixtures/typed/eos.json#L693) · [Strict 11](../../fixtures/research/eos.json#L248) · [Inspect 1](../../fixtures/research/eos.json#L59) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
 | Routing Policy Language | ? | [caveat 919](#source-919) | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
 
 ## BGP
@@ -174,12 +174,12 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Instance and AS | V | [local-rejection 52](#source-52) · [local-readback 88](#source-88) | [Path](../schema/search.md#match-eos-instance-and-as) | [Strict 1](../../fixtures/research/eos.json#L374) | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
-| Neighbors | V | [local-readback 88](#source-88) · [local-control-plane 211](#source-211) · [local-control-plane 353](#source-353) · [local-incomplete 639](#source-639) · [local-control-plane 640](#source-640) · [local-control-plane 641](#source-641) · [local-readback 665](#source-665) · [local-control-plane 869](#source-869) · [local-readback 1001](#source-1001) · [local-control-plane 1002](#source-1002) · [local-readback 1027](#source-1027) · [local-readback 1028](#source-1028) · [local-control-plane 1029](#source-1029) · [local-readback 1030](#source-1030) · [local-control-plane 1031](#source-1031) | [Path](../schema/search.md#match-eos-neighbors) | [Vector 3](../../fixtures/typed/eos.json#L2270) · [Strict 11](../../fixtures/research/eos.json#L45) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
+| Neighbors | V | [local-readback 88](#source-88) · [local-control-plane 211](#source-211) · [local-control-plane 353](#source-353) · [local-incomplete 639](#source-639) · [local-control-plane 640](#source-640) · [local-control-plane 641](#source-641) · [local-readback 665](#source-665) · [local-control-plane 869](#source-869) · [local-readback 1001](#source-1001) · [local-control-plane 1002](#source-1002) · [local-readback 1027](#source-1027) · [local-readback 1028](#source-1028) · [local-control-plane 1029](#source-1029) · [local-readback 1030](#source-1030) · [local-control-plane 1031](#source-1031) · [local-control-plane 1066](#source-1066) · [local-control-plane 1068](#source-1068) · [local-control-plane 1070](#source-1070) | [Path](../schema/search.md#match-eos-neighbors) | [Vector 3](../../fixtures/typed/eos.json#L2270) · [Strict 11](../../fixtures/research/eos.json#L45) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
 | Templates | V | [local-readback 905](#source-905) · [local-readback 1027](#source-1027) | [Path](../schema/search.md#match-eos-templates) | [Strict 4](../../fixtures/research/eos.json#L122) | Peer groups, session/policy templates, inheritance order and overrides |
 | Address families | V | [local-readback 88](#source-88) · [local-control-plane 211](#source-211) · [local-control-plane 353](#source-353) · [local-incomplete 639](#source-639) · [local-control-plane 640](#source-640) · [local-control-plane 641](#source-641) · [local-readback 665](#source-665) | — | [Strict 1](../../fixtures/research/eos.json#L388) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
 | Session protection | V | [local-readback 856](#source-856) | — | [Vector 7](../../fixtures/typed/eos.json#L2368) · [Strict 1](../../fixtures/research/eos.json#L395) | TTL security, multihop, password reference, update source and allowed AS |
 | Timers and restart | V | [local-readback 871](#source-871) · [local-readback 873](#source-873) | [Path](../schema/search.md#match-eos-timers-and-restart) | [Vector 5](../../fixtures/typed/eos.json#L2342) · [Strict 5](../../fixtures/research/eos.json#L402) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
-| Policy attachment | V | [local-readback 352](#source-352) · [local-control-plane 353](#source-353) · [local-incomplete 639](#source-639) · [local-control-plane 640](#source-640) · [local-control-plane 641](#source-641) · [local-control-plane 869](#source-869) · [local-readback 1001](#source-1001) · [local-control-plane 1002](#source-1002) · [local-readback 1028](#source-1028) · [local-control-plane 1029](#source-1029) · [local-readback 1030](#source-1030) · [local-control-plane 1031](#source-1031) | — | [Vector 1](../../fixtures/typed/eos.json#L2495) · [Strict 1](../../fixtures/research/eos.json#L409) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
+| Policy attachment | V | [local-readback 352](#source-352) · [local-control-plane 353](#source-353) · [local-incomplete 639](#source-639) · [local-control-plane 640](#source-640) · [local-control-plane 641](#source-641) · [local-control-plane 869](#source-869) · [local-readback 1001](#source-1001) · [local-control-plane 1002](#source-1002) · [local-readback 1028](#source-1028) · [local-control-plane 1029](#source-1029) · [local-readback 1030](#source-1030) · [local-control-plane 1031](#source-1031) · [local-readback 1065](#source-1065) · [local-control-plane 1066](#source-1066) · [local-readback 1067](#source-1067) · [local-control-plane 1068](#source-1068) · [local-readback 1069](#source-1069) · [local-control-plane 1070](#source-1070) | — | [Vector 1](../../fixtures/typed/eos.json#L2495) · [Strict 1](../../fixtures/research/eos.json#L409) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
 | Prefix limits | V | [local-readback 905](#source-905) · [local-incomplete 1007](#source-1007) · [local-readback 1008](#source-1008) · [local-readback 1009](#source-1009) · [local-readback 1010](#source-1010) · [local-readback 1011](#source-1011) · [local-readback 1012](#source-1012) · [local-control-plane 1013](#source-1013) · [local-control-plane 1014](#source-1014) · [local-control-plane 1015](#source-1015) · [local-control-plane 1016](#source-1016) · [local-control-plane 1017](#source-1017) · [local-readback 1019](#source-1019) · [local-rejection 1020](#source-1020) · [local-mismatch 1021](#source-1021) · [local-readback 1023](#source-1023) · [local-control-plane 1024](#source-1024) · [local-readback 1025](#source-1025) | [Path](../schema/search.md#match-eos-prefix-limits) | [Strict 20](../../fixtures/research/eos.json#L416) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | V | [local-readback 88](#source-88) · [local-control-plane 211](#source-211) · [local-control-plane 353](#source-353) · [local-control-plane 640](#source-640) · [local-control-plane 641](#source-641) · [local-control-plane 869](#source-869) · [local-control-plane 1002](#source-1002) | — | [Vector 3](../../fixtures/typed/eos.json#L2449) · [Strict 1](../../fixtures/research/eos.json#L423) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | [local-readback 905](#source-905) | — | [Strict 2](../../fixtures/research/eos.json#L430) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
@@ -1749,3 +1749,69 @@ Both commands were accepted. Only the last prefix remained on each of two fresh 
 **documented** · [EOS BGP command reference](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp)
 
 Large-community list, mutation and send selectors are distinct. Check release-specific match spelling and wire attributes.
+
+### Source 1062
+
+**local-readback** · [cEOSarm 4.35.8M large-community policy](../../fixtures/captures/eos/largecomm/trial-1.json)
+
+Seven exact selections covered additive values, list operations, matches and a neighbor send selector.
+
+### Source 1063
+
+**local-mismatch** · [cEOSarm 4.35.8M dotted administrators](../../fixtures/captures/eos/largecomm/trial-1.json)
+
+The CLI accepted three values. The literal line containing two dotted administrators did not appear in the scoped output.
+
+### Source 1064
+
+**local-rejection** · [cEOSarm 4.35.8M large-community overflow](../../fixtures/captures/eos/largecomm/trial-1.json)
+
+The CLI rejected 4294967296 in the first field as invalid input.
+
+### Source 1065
+
+**local-readback** · [cEOSarm 4.35.8M large-community replace](../../fixtures/captures/eos/largecomm/peer/replace/verified-lines.txt)
+
+Verified the fixed origin and outbound policy commands, selector and peer settings in the selected running lines.
+
+### Source 1066
+
+**local-control-plane** · [cEOSarm 4.35.8M large-community replace](../../fixtures/captures/eos/largecomm/peer/replace/wire.json)
+
+Replacement sent two new triples without the original. The isolated peer received just the permitted /25. Inbound withdrawal was also verified.
+
+### Source 1067
+
+**local-readback** · [cEOSarm 4.35.8M large-community additive](../../fixtures/captures/eos/largecomm/peer/additive/verified-lines.txt)
+
+Verified the fixed origin and outbound policy commands, selector and peer settings in the selected running lines.
+
+### Source 1068
+
+**local-control-plane** · [cEOSarm 4.35.8M large-community additive](../../fixtures/captures/eos/largecomm/peer/additive/wire.json)
+
+Addition retained the seed alongside both new triples. The isolated peer received just the permitted /25. Inbound withdrawal was also verified.
+
+### Source 1069
+
+**local-readback** · [cEOSarm 4.35.8M large-community disabled](../../fixtures/captures/eos/largecomm/peer/disabled/verified-lines.txt)
+
+Verified the fixed origin and outbound policy commands, selector and peer settings in the selected running lines.
+
+### Source 1070
+
+**local-control-plane** · [cEOSarm 4.35.8M large-community disabled](../../fixtures/captures/eos/largecomm/peer/disabled/wire.json)
+
+The standard selector suppressed large communities without suppressing the route. The isolated peer received just the permitted /25. Inbound withdrawal was also verified.
+
+### Source 1071
+
+**local-readback** · [cEOSarm 4.35.8M decimal control](../../fixtures/captures/eos/largecomm-decimal/trial-1.json)
+
+The dotted administrator 10.10 returned as 655370. The mixed values entered as decimals or dotted administrators matched ascending decimal output in separate maps. An ascending input also matched.
+
+### Source 1072
+
+**local-mismatch** · [cEOSarm 4.35.8M submission order controls](../../fixtures/captures/eos/largecomm-decimal/trial-1.json)
+
+Both mixed-order inputs were accepted. Neither matched the decimal values in submission order. The sorted alternatives were independent checks.

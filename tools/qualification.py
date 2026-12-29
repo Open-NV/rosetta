@@ -160,6 +160,34 @@ PLANS = {
 }
 
 LAB_OBJECTIVES = {
+    ("ios", "BGP large communities"): (
+        "Find explicit type 32 support for the classic IOS train. Check receive and export "
+        "separately in IOSv. Ordinary and extended community commands alone are insufficient."
+    ),
+    ("iosxe", "BGP large communities"): (
+        "Attach the named and numbered filters to isolated peers. Verify type 32 under "
+        "the standard and both selectors, exact versus partial matches and selective deletion."
+    ),
+    ("iosxe_sdwan", "BGP large communities"): (
+        "Require a qualified type 32 configuration, Manager preview and enrolled cEdge "
+        "readback. Verify the service VPN, attribute delivery to the peer and rollback."
+    ),
+    ("nxos", "BGP large communities"): (
+        "Verify sequenced standard and expanded lists at their field limits. Test outbound "
+        "replacement and addition on separate IPv4 and IPv6 peers and check type 32."
+    ),
+    ("iosxr", "BGP large communities"): (
+        "Check platform-specific export defaults, then compare RPL matches-any, "
+        "matches-every and complement deletion on routes with several type 32 values."
+    ),
+    ("eos", "BGP large communities"): (
+        "Repeat the seeded eBGP export checks with IPv6 and list operations. Verify type 32 "
+        "after route refresh, peer restart and reload, including suppression and withdrawal."
+    ),
+    ("vyos", "BGP large communities"): (
+        "Check regex acceptance, both replacement leaves, selective deletion and clear in "
+        "the committed policy, generated FRR policy and a received type 32 attribute."
+    ),
     ("iosxe", "PREF64 router advertisements"): (
         "Verify the Catalyst SKU and line card. On an eligible routed port or SVI, confirm "
         "option 38 in an RA received on Ethernet and check withdrawal with a second capture"

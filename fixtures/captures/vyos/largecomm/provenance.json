@@ -1,0 +1,51 @@
+{
+  "guest_version": "VyOS 2026.12.24-0014-rolling",
+  "phase": "largecomm",
+  "prerequisites": [],
+  "iso_filename": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_url": "https://github.com/vyos/vyos-nightly-build/releases/download/2026.12.24-0014-rolling/vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "minisign_verified": true,
+  "capture_time_utc": "2026-12-29T17:00:09.887245+00:00",
+  "guest_type": "VyOS rolling live ISO under qemu-system-x86_64 TCG",
+  "guest_resources": {
+    "vcpus": 1,
+    "memory_mib": 2048
+  },
+  "container_limits": {
+    "memory_gib": 3,
+    "cpus": 1,
+    "network": "none"
+  },
+  "qemu_network": "internal hub only; no host uplink",
+  "persistence": "Live ISO only; configuration was not installed or saved across reboot",
+  "commit_readback_confirmed": true,
+  "readback_command": "show configuration commands",
+  "readback_statement_count": 16,
+  "candidate_statement_count": 16,
+  "known_default_omissions": [],
+  "raw_transcript_removed_after_sanitization": true,
+  "started_utc": "2026-12-29T16:55:37Z",
+  "finished_utc": "2026-12-29T17:00:09Z",
+  "runner_revision": "5a4931e95b5ff121554d1e28749c9844181a66c0",
+  "runner_sha256": {
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/vyos/run.sh": "c1eb6b92fc69251c6d0c770505046c4e4bc9690fb5f0508b184af4e553d7ee01",
+    "lab/vyos/run-container.sh": "3616c700b3f48bf1713b1ec7d04828d032a06ac0a8327bbf3d4e1844cb988c9d",
+    "lab/vyos/run-container.py": "ed46703ccc711a1960a19f86ecfca141f044c2b870e85e6d4f20cfb4ed668fdf",
+    "lab/vyos/run-vyos-config.exp": "a05975cff71379343bc8e397a7c1a690bf3a30766125858f9e30b60e998a7662",
+    "lab/vyos/sanitize-config-capture.py": "ce436358834ddb8f0129abea69ff267e304472c818ecdd19c2283e238a3d1218",
+    "lab/vyos/validate-extra.py": "f0f3934714789756881e0792928563a9d733f22ebcce235ddda118211836ae48",
+    "lab/vyos/largecomm/candidate.set": "9baf03afbbf655c6572aeb21994c3eda66ceb70a77c28775a642c09b28da7ee9"
+  },
+  "peer_tested": false,
+  "forwarding_tested": false,
+  "persistence_tested": false,
+  "interval_precision_seconds": 1,
+  "artifacts": {
+    "candidate.set": "9baf03afbbf655c6572aeb21994c3eda66ceb70a77c28775a642c09b28da7ee9",
+    "running-readback.set": "a60e192f6f5e0964b9810e38a6d5bf0b24edd2aa5d129aa219ebac022580de6f",
+    "vyos-iso.sha256": "18411282db887495127c1820d27e61032d068cfdcafad7b6313c45addbd19cc3",
+    "vyos-iso-verification.txt": "19947ddfabeae7e09fa86113ac553e08e4c4980d7f46d344934133cd1a3910e1"
+  }
+}

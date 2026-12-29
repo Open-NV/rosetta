@@ -1,0 +1,277 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-largecomm-decimal-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "origin-asdot-single",
+      "expected_readback": [
+        "route-map EOS-LC-ASDOT-SINGLE permit 10",
+        "   set large-community 655370:20:30"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "route-map EOS-LC-ASDOT-SINGLE permit 10",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "set large-community 10.10:20:30",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "route-map EOS-LC-ASDOT-SINGLE permit 10",
+        "   set large-community 655370:20:30"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "origin-asdot-order",
+      "expected_readback": [
+        "route-map EOS-LC-ASDOT-ORDER permit 10",
+        "   set large-community 655370:20:30 2621480:50:60 1000:80:90"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "route-map EOS-LC-ASDOT-ORDER permit 10",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "set large-community 10.10:20:30 40.40:50:60 1000:80:90",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "route-map EOS-LC-ASDOT-ORDER permit 10"
+      ],
+      "missing": [
+        "   set large-community 655370:20:30 2621480:50:60 1000:80:90"
+      ],
+      "status": "readback_mismatch"
+    },
+    {
+      "id": "origin-asdot-sort",
+      "expected_readback": [
+        "route-map EOS-LC-ASDOT-SORT permit 10",
+        "   set large-community 1000:80:90 655370:20:30 2621480:50:60"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "route-map EOS-LC-ASDOT-SORT permit 10",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "set large-community 10.10:20:30 40.40:50:60 1000:80:90",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "route-map EOS-LC-ASDOT-SORT permit 10",
+        "   set large-community 1000:80:90 655370:20:30 2621480:50:60"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "origin-decimal-order",
+      "expected_readback": [
+        "route-map EOS-LC-DECIMAL-ORDER permit 10",
+        "   set large-community 655370:20:30 2621480:50:60 1000:80:90"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "route-map EOS-LC-DECIMAL-ORDER permit 10",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "set large-community 655370:20:30 2621480:50:60 1000:80:90",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "route-map EOS-LC-DECIMAL-ORDER permit 10"
+      ],
+      "missing": [
+        "   set large-community 655370:20:30 2621480:50:60 1000:80:90"
+      ],
+      "status": "readback_mismatch"
+    },
+    {
+      "id": "origin-decimal-sort",
+      "expected_readback": [
+        "route-map EOS-LC-DECIMAL-SORT permit 10",
+        "   set large-community 1000:80:90 655370:20:30 2621480:50:60"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "route-map EOS-LC-DECIMAL-SORT permit 10",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "set large-community 655370:20:30 2621480:50:60 1000:80:90",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "route-map EOS-LC-DECIMAL-SORT permit 10",
+        "   set large-community 1000:80:90 655370:20:30 2621480:50:60"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "origin-ascending",
+      "expected_readback": [
+        "route-map EOS-LC-ASCENDING permit 10",
+        "   set large-community 1000:80:90 655370:20:30 2621480:50:60"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "route-map EOS-LC-ASCENDING permit 10",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "set large-community 1000:80:90 655370:20:30 2621480:50:60",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "route-map EOS-LC-ASCENDING permit 10",
+        "   set large-community 1000:80:90 655370:20:30 2621480:50:60"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-29T16:49:59.966846+00:00"
+}

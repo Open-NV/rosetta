@@ -338,3 +338,10 @@ Run the static checks before booting a guest.
 ```sh
 .venv/bin/python -m pytest -q tests/opennv/test_sonic_metric_runner.py
 ```
+
+## Large-community send settings
+
+[Replay six neighbor settings and thirteen FRR syntax checks](largecomm/README.md).
+The image retained all three selectors on both IPv4 and IPv6 peers in
+CONFIG_DB. The separate parser accepted two invalid values and rejected the
+selective deletion example. Neither test started a BGP session.

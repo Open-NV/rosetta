@@ -2,16 +2,14 @@
 
 import json
 import struct
-import sys
 from pathlib import Path
 
 import pytest
 
-BASE = Path(__file__).parents[2]
-sys.path.insert(0, str(BASE))
-from lab.eos.policy import large_community_invoke as invoke  # noqa: E402
-from lab.eos.policy import large_community_session as session  # noqa: E402
+from lab.eos.policy import large_community_invoke as invoke
+from lab.eos.policy import large_community_session as session
 
+BASE = Path(__file__).parents[2]
 TRIPLES = ((64512, 120, 1), (4200000001, 4294967295, 4294967294))
 SEED = (64512, 120, 99)
 

@@ -1,0 +1,137 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "started_utc": "2026-12-29T16:15:26Z",
+  "finished_utc": "2026-12-29T16:41:24Z",
+  "candidate": "lab/c8000v/largecomm.cfg",
+  "candidate_lines": 18,
+  "status": "complete",
+  "exit_code": 0,
+  "baseline": "A bounded initial scan found no matching large-community list or LAB-LARGE route map.",
+  "command_results": [
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted"
+  ],
+  "readback_scope": "complete",
+  "observed": [
+    [
+      1,
+      "exact"
+    ],
+    [
+      2,
+      "exact"
+    ],
+    [
+      5,
+      "exact"
+    ],
+    [
+      3,
+      "exact"
+    ],
+    [
+      4,
+      "exact"
+    ],
+    [
+      6,
+      "exact"
+    ],
+    [
+      7,
+      "exact"
+    ],
+    [
+      8,
+      "exact"
+    ],
+    [
+      9,
+      "exact"
+    ],
+    [
+      10,
+      "exact"
+    ],
+    [
+      11,
+      "exact"
+    ],
+    [
+      12,
+      "exact"
+    ],
+    [
+      13,
+      "exact"
+    ],
+    [
+      14,
+      "exact"
+    ],
+    [
+      15,
+      "exact"
+    ],
+    [
+      16,
+      "exact"
+    ],
+    [
+      17,
+      "exact"
+    ],
+    [
+      18,
+      "exact"
+    ]
+  ],
+  "readback_verified": true,
+  "policy_attached": false,
+  "peer_tested": false,
+  "route_selection_tested": false,
+  "forwarding_tested": false,
+  "persistence_tested": false,
+  "restart_tested": false,
+  "runner_revision": "1925981977e2601989a810b81405b352c80ba07e",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "058fa3ad189056f8c8e8d3d70b9153532c81d7010eb971a577a2c7e8701041b8",
+    "lab/c8000v/run.sh": "2b98277096bea612b441b9242f8a825d515e692fdb267b166f5c796a3fed6ef8",
+    "lab/c8000v/run-container.sh": "1fabafc7f55554c8ee550e10282158cce73518b13cf69cda0ee8b38918e720c6",
+    "lab/c8000v/run-c8000v.exp": "e85541409dec8c4bc522ed0e7683519fec8b2769cd28e8bb7cabfea10ebce66d",
+    "lab/c8000v/run-c8000v-full-readback.exp": "888cad6570635f1a6e673f390fb298da81f7f6b2bb55e538a65307613ee3b54a",
+    "lab/c8000v/run-c8000v-policy.exp": "27b280fb8f3c2008c0883ad9c3c56819254d68640c8771c5ad35a80d9695babc",
+    "lab/c8000v/largecomm.cfg": "a18d695a9a0bb13bf1529566541450a4fefff2155556a3b532271b5ee60e9347",
+    "lab/c8000v/replay_policy.py": "ba74225ba844ac11223a9e66e7000716b6603ff490e37219626dbc661881b518"
+  },
+  "readback_sha256": "45a389defa4e11d3ca8615c01ee597e13b14fc49963a5dddf4315d06ae3fc3c4",
+  "scope": "Only the fixed large-community candidate was attempted on a fresh autonomous image. A command result is separate from a parent-scoped observation.",
+  "selected_sha256": "ebdc00f578d0fd87b3d447123ea740318ca3561f327ba9166a128bba930c96ac"
+}

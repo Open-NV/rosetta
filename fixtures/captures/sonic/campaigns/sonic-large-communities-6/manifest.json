@@ -1,0 +1,42 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-large-communities-6",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 6,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-bgp-large-community-ipv4-large",
+      "status": "passed",
+      "input_sha256": "fa187088be3a1d8771ebdaa76089cb17df58e1d38591bad39ff0aa267d009a99"
+    },
+    {
+      "case_id": "sonic-bgp-large-community-ipv4-all",
+      "status": "passed",
+      "input_sha256": "5716033cfbc479328419ca781ae5a6276766556bf271400a35368405e858aa33"
+    },
+    {
+      "case_id": "sonic-bgp-large-community-ipv4-standard",
+      "status": "passed",
+      "input_sha256": "fc588b1c328c135d72f49a129ac2d0faadcc011a292fcffb572f7ba679f263fa"
+    },
+    {
+      "case_id": "sonic-bgp-large-community-ipv6-large",
+      "status": "passed",
+      "input_sha256": "fbed3ec0997c9cd7eecff6a605c7b804df6b5290b2bfd219414b95505a29e90c"
+    },
+    {
+      "case_id": "sonic-bgp-large-community-ipv6-all",
+      "status": "passed",
+      "input_sha256": "26fee0a8c694432b29c856b0256c0ec5c0bc6a0d02e617b718d185fed44e3b2a"
+    },
+    {
+      "case_id": "sonic-bgp-large-community-ipv6-standard",
+      "status": "passed",
+      "input_sha256": "0660739019d9e41f4710e876e2eaa176e045984a0e9d4302aa2cd89d28bbfb3f"
+    }
+  ]
+}

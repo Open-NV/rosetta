@@ -107,5 +107,73 @@ def test_largecomm_mode_is_wired_to_isolated_config_runner():
     assert "aflimits|largecomm|webproxy" in container
     assert '"largecomm"' in runner
     assert '"largecomm/candidate.set"' in runner
-    assert "aflimits largecomm access" in guest
+    registrations = [
+        line.split(" in {", 1)[1].split("}", 1)[0].split()
+        for line in guest.splitlines()
+        if "$phase in {" in line
+    ]
+    assert (
+        sum({"bgpedge", "aflimits", "largecomm", "access"} <= set(row) for row in registrations)
+        == 2
+    )
     assert '"largecomm": {' in sanitizer
+
+
+def test_rejected_candidate_is_preserved_and_now_fails_preflight():
+    import hashlib
+
+    from opennv_rosetta import ConfigError, parse
+
+    failed = ROOT / "fixtures/captures/vyos/largecomm/trial-1"
+    attempt = json.loads((failed / "attempt.json").read_bytes())
+    original = (failed / "candidate.set").read_bytes()
+    assert hashlib.sha256(original).hexdigest() == attempt["candidate_sha256"]
+    assert attempt["runner_revision"] == "53369a1973562448af6ed4234347535842c9d7da"
+    assert attempt["status"] == "value-validation-failed"
+    assert attempt["diagnostic"] == "malformed-large-community-list"
+    assert attempt["exit_code"] == 1 and attempt["failed_statement"] == 6
+    assert attempt["commit_confirmed"] is attempt["readback_confirmed"] is False
+    assert attempt["candidate_statement_count"] == len(original.splitlines()) == 16
+    assert not (failed / "running-readback.set").exists()
+    archived = {
+        "lab/vyos/largecomm/candidate.set": attempt["candidate_sha256"],
+        "lab/vyos/run-vyos-config.exp": "afb151fd6b4a096e87254813463223ebaa9d6a5d7e29dae795ce3691a2782f24",
+    }
+    assert len(attempt["runner_sha256"]) == 8
+    for path, digest in attempt["runner_sha256"].items():
+        assert digest == archived.get(path, hashlib.sha256((ROOT / path).read_bytes()).hexdigest())
+    old = "4200000001:100:[0-9]{1,2}"
+    assert old in original.decode().splitlines()[5]
+    assert (
+        original.decode().replace(old, "4200000001:100:[0-9]+")
+        == (FIXTURE / "candidate.set").read_text()
+    )
+    for invalid in (old, "^4200000001:.*$"):
+        with pytest.raises(ConfigError, match="two separators"):
+            parse("vyos", original.decode().replace(old, invalid))
+
+
+@pytest.mark.parametrize("retry", [False, True])
+def test_largecomm_preflight_stops_failed_candidate_before_boot(retry):
+    import os
+
+    directory = FIXTURE if retry else ROOT / "fixtures/captures/vyos/largecomm/trial-1"
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "lab/vyos/validate-extra.py"),
+            str(directory / "candidate.set"),
+        ],
+        cwd=ROOT,
+        env={**os.environ, "PYTHONPATH": str(ROOT)},
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    assert result.returncode == (0 if retry else 1)
+    if retry:
+        assert "16 path checks and typed round-trip" in result.stdout
+    else:
+        assert "failed path/profile preflight" in result.stderr
+    assert "LC-LAB" not in result.stdout + result.stderr

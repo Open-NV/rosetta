@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 210 feature families, **169** have primary examples, **153** have strict offline cases and **31** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **169** have primary examples, **153** have strict offline cases and **32** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -165,7 +165,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Redistribution | V | [caveat 990](#source-990) | [Path](../schema/search.md#match-iosxe-redistribution) | [Vector 2](../../fixtures/typed/iosxe.json#L3544) · [Strict 2](../../fixtures/research/iosxe.json#L1753) · [Inspect 1](../../fixtures/research/iosxe.json#L731) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | [local-readback 504](#source-504) · [local-readback 997](#source-997) | [Path](../schema/search.md#match-iosxe-prefix-sets) | [Vector 7](../../fixtures/typed/iosxe.json#L1142) · [Strict 4](../../fixtures/research/iosxe.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
 | Community sets | V | [local-readback 997](#source-997) | [Path](../schema/search.md#match-iosxe-community-sets) | [Strict 2](../../fixtures/research/iosxe.json#L969) | Standard, expanded, extended, regex, exact and additive |
-| BGP large communities | V | [documented 1049](#source-1049) | [Path](../schema/search.md#match-iosxe-bgp-large-communities) | [Vector 6](../../fixtures/typed/iosxe.json#L5278) · [Strict 3](../../fixtures/research/iosxe.json#L3146) | RFC 8092 triples, lists, regex, exact matching, add, replace, selective delete, clear and peer export |
+| BGP large communities | V | [documented 1049](#source-1049) · [local-readback 1057](#source-1057) | [Path](../schema/search.md#match-iosxe-bgp-large-communities) | [Vector 6](../../fixtures/typed/iosxe.json#L5278) · [Strict 3](../../fixtures/research/iosxe.json#L3146) | RFC 8092 triples, lists, regex, exact matching, add, replace, selective delete, clear and peer export |
 | AS path lists | V | [local-readback 997](#source-997) | [Path](../schema/search.md#match-iosxe-as-path-lists) | [Strict 2](../../fixtures/research/iosxe.json#L983) | Regex, AS sets, dotted notation, private AS and ordering |
 | Route maps | V | [documented 989](#source-989) · [caveat 990](#source-990) · [local-readback 997](#source-997) | [Path](../schema/search.md#match-iosxe-route-maps) | [Vector 9](../../fixtures/typed/iosxe.json#L928) · [Strict 14](../../fixtures/research/iosxe.json#L192) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
 | Routing Policy Language | - | — | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
@@ -784,3 +784,9 @@ Release-specific command on an eligible switch. No claim about C8000V or control
 **documented** · [Autonomous IOS XE 17.x](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-large-comm.html)
 
 Introduced on specified platforms in 17.4.1a. Standard and expanded lists differ. Exact matching requires a standard list. Do not infer managed support.
+
+### Source 1057
+
+**local-readback** · [C8000V 17.18.5 autonomous](../../fixtures/captures/iosxe/c8000v-largecomm/trial-1.json)
+
+All 18 commands matched. Numbered and named lists were grouped differently on output. The two ordered rules on list 20 retained their order. No peer attachment.

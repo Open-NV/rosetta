@@ -61,7 +61,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 
 ## Coverage
 
-[Compare BGP large-community policies](docs/bgp-large-communities.md) across the eight profiles. The [five export examples](fixtures/devices/large-communities/README.md) use the same prefix, two 32-bit triples and a final deny. Each example marks where to verify the sender and the receiving peer.
+[Compare BGP large-community policies](docs/bgp-large-communities.md) across the eight profiles. The [five export examples](fixtures/devices/large-communities/README.md) use the same prefix, two large communities and a final deny. The [three cEOS peer tests](docs/bgp-large-communities.md#observed-exports-on-ceosarm-4358m) exercised replacement, addition and suppression on a separately originated route.
 
 [IPv6 PREF64 advertisements](docs/pref64.md) cover EOS, Catalyst hardware examples and VyOS. The [managed IOS XE BFD examples](docs/sdwan-bfd.md) distinguish transport liveness, ordinary and enhanced application measurements and SLA recovery.
 

@@ -1,0 +1,42 @@
+{
+  "runner_revision": "bd971a0a8079b3e74337b3170b30095504e84ace",
+  "syntax": {
+    "started_utc": "2026-12-29T16:41:27Z",
+    "finished_utc": "2026-12-29T16:41:30Z",
+    "runner_sha256": {
+      "lab/sonic/largecomm/probe.py": "d5ae1ce5a745301d37e1bf7cb3ef4e0a9276bd8f85348715fbacab2bf2b7aaae",
+      "lab/sonic/largecomm/cases.json": "affdeed87e10aabe99765d28be97c79b0dda060469360e35c2ba3bd8e2b99a74",
+      "lab/sonic/split/probe.py": "2d62dc06be791148b67b836ccd99116ba6bd0e83f5e14fbb625335ab6dbcc7c0",
+      "lab/sonic/campaign-wan-6.json": "a1e7f9366da9b287fa9988021702cf0f76dd1d29d83ac813253526fb7a1a1e86"
+    },
+    "exit_code": 1,
+    "unexpected": [
+      "largecomm-set-none-control",
+      "largecomm-selective-delete",
+      "largecomm-malformed-triple",
+      "largecomm-overflow"
+    ],
+    "artifact_sha256": "4cdf20e559d18a36ed977f7451f4a111e9d5600ec3b5290c87c6c0d221f80eeb"
+  },
+  "configdb": {
+    "started_utc": "2026-12-29T16:41:38Z",
+    "finished_utc": "2026-12-29T16:42:34Z",
+    "runner_sha256": {
+      "lab/sonic/campaign-large-communities-6.json": "9837975e22948938fa52aa0cdf15399b0e0707a0084aab0d3df188707a4791f5",
+      "lab/sonic/run.sh": "f9dd2cf3a7633246e6bd1780a5674c7becbae56cb462b608593c31185ae4f704",
+      "lab/sonic/export_campaign.py": "49273abc865e4e5607838215e5f67534d09ec8ddbed503a8f503f45262a83a34",
+      "lab/sonic/verify_readback.py": "977566e9fa8481db86716d306493f811a855b82e32c05502a51c3bd8a6ba6f5e",
+      "lab/sonic/compare_campaign.py": "542d08b3e3e33e7179d68546982586aa17b63355ebd5847a7856199477ab433d"
+    },
+    "exit_code": 0,
+    "artifact_sha256": {
+      "sonic-bgp-large-community-ipv6-large.json": "2dbf633c28b18c726d1c8ca8ad712aad09e7a4c6220be92ba752a3cacaa0b89e",
+      "sonic-bgp-large-community-ipv4-all.json": "908fb0158565672043215ec4ee362c483396fa25eb3f43231d65164b3587e8c4",
+      "sonic-bgp-large-community-ipv6-standard.json": "59f71cc1479c2f6da306f8c6412a7510e384ce0616075e01997bd6c735554134",
+      "sonic-bgp-large-community-ipv4-large.json": "bd623f4b8fbc0cb114406779dc41cc7274290075a143d25f52f43c7157a43872",
+      "manifest.json": "e069096eda1b824b263b02fd2905f7894012887cd33984b5625b5ca9d75843a6",
+      "sonic-bgp-large-community-ipv6-all.json": "662305d714fb818e904787dc3f065f0d08075d0d84878fd22021be559b42a286",
+      "sonic-bgp-large-community-ipv4-standard.json": "3c364f0d5232985d1a5078e617d2bab3c149c4bb77cd1083bbf27a940df14a1a"
+    }
+  }
+}

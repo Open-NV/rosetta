@@ -1,24 +1,79 @@
-# SONiC VS FRR BGP large-community syntax probe
+# SONiC large-community checks
 
-This is an offline, parser-only probe for the FRR package inside the pinned SONiC VS image. It runs fixed `vtysh -C -f` inputs in one isolated, owned container through the safeguards in [`lab/sonic/split/probe.py`](../split/probe.py). It has no network, mounts, daemon startup, SONiC CONFIG_DB application, or traffic generation. Its results prove syntax acceptance by this packaged FRR parser only; they do not prove route-map behavior, BGP advertisement, neighbor negotiation, or SONiC management support.
+There are two separate checks here. The six-case campaign stores and reads back
+the neighbor address-family `send_community` field in SONiC CONFIG_DB. The
+thirteen-case probe asks the packaged FRR `vtysh` parser to check command
+syntax. CONFIG_DB readback does not show that FRR consumed the field, and FRR
+syntax acceptance does not show that a route map changed an update or that a
+peer received an attribute.
 
-The thirteen hash-pinned cases cover standard and expanded large-community lists, route-map matching, additive and replacing set actions, a `none` negative control, selective deletion by a standard list, neighbor `send-community large`, and malformed commands. FRR documents the standard and expanded list forms, route-map match and set forms, and send-community option in its [BGP manual](https://docs.frrouting.org/en/stable-10.3/bgp.html). The `set large-comm-list delete` action is listed in the [FRR command index](https://docs.frrouting.org/en/latest/genindex.html) and defined in the [BGP manual source](https://github.com/FRRouting/frr/blob/master/doc/user/bgp.rst). The FRR docs describe `none` for ordinary communities (`set community none`), but do not document `set large-community none`; that input is intentionally a negative syntax control.
+## SONiC CONFIG_DB
 
-The source URLs document FRR grammar, not the exact version packaged in SONiC. The probe’s image digest and build are inherited from the pinned manifest in `lab/sonic/campaign-wan-6.json`; the parser run is what establishes whether these inputs are accepted by that image’s package.
+The [pinned SONiC BGP common YANG](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang)
+defines `send_community` on the common neighbor and peer-group address-family
+model. Its enum includes `standard`, `large`, and `all` (as well as `extended`,
+`both`, and `none`). This campaign tests six combinations across IPv4 and IPv6
+unicast neighbors, each with `large`, `all`, and `standard`. It uses synthetic
+documentation-prefix peer addresses and no credentials.
 
-## Run
+All six cases returned exact CONFIG_DB readbacks on the pinned
+`master.1318746-cbd805516` VS image (config ID
+`sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934`). See the
+[capture manifest](../../../fixtures/captures/sonic/campaigns/sonic-large-communities-6/manifest.json).
+The sanitized per-case records compare the submitted `BGP_GLOBALS`,
+`BGP_NEIGHBOR`, and `BGP_NEIGHBOR_AF` rows and string values. The isolated
+campaign used no network and one CPU. It only proves CONFIG_DB storage and
+readback. It does not establish daemon consumption, BGP negotiation, outbound
+attribute encoding, or peer receipt.
 
-From the `rosetta` repository root, with Docker and the pinned image already available locally:
+After following the main [SONiC lab image setup](../README.md), run a campaign
+from a fresh private cache in a disposable checkout. Export the sanitized
+observations to a new directory under the required campaigns root. The
+runner refuses to reuse a campaign cache or overwrite an export.
+
+```sh
+export ROSETTA_CACHE_DIR=/absolute/path/to/a/new/private/cache
+bash lab/sonic/run.sh fetch
+bash lab/sonic/run.sh load
+bash lab/sonic/run.sh campaign lab/sonic/campaign-large-communities-6.json
+bash lab/sonic/run.sh export-campaign lab/sonic/campaign-large-communities-6.json \
+  "fixtures/captures/sonic/campaigns/sonic-large-communities-6-replay-$(date -u +%Y%m%d%H%M%S)"
+```
+
+The recorded plan is [campaign-large-communities-6.json](../campaign-large-communities-6.json).
+The capture provenance pins the image and source revision. The common YANG URL
+above is the source for the tested enum and leaf.
+
+## Packaged FRR syntax probe
+
+The [thirteen fixed inputs](cases.json) are passed to `vtysh -C -f` inside the
+pinned SONiC VS image by the isolated [probe runner](probe.py). They cover
+standard and expanded large-community lists, match, add and replace actions,
+selective list deletion, neighbor `send-community large`, and negative
+controls. FRR documents the main grammar in its [BGP manual](https://docs.frrouting.org/en/stable-10.3/bgp.html).
+The delete form is also listed in the [FRR command index](https://docs.frrouting.org/en/latest/genindex.html)
+and [BGP manual source](https://github.com/FRRouting/frr/blob/master/doc/user/bgp.rst).
+Verify the installed FRR version before applying those references.
+
+The sanitized [syntax result](../../../fixtures/captures/sonic/largecomm/syntax.json)
+and [provenance](../../../fixtures/captures/sonic/largecomm/provenance.json)
+record a failed overall expectation match. Eight expected-positive cases had
+exit 0 with no unknown-command diagnostic. The selective-delete case was
+rejected by the packaged parser. Of four expected-rejection controls, the
+malformed `send-community enormous` was rejected, while `set large-community
+none`, a two-field community, and a 32-bit overflow value returned exit 0 with
+no diagnostic. Check these commands against the daemon before assuming selective deletion
+or `set large-community none` works in SONiC.
+
+The runner starts no routing daemon, applies no CONFIG_DB, generates no
+traffic, has no network, and mounts no host paths. Run it only with the pinned
+image already available and the lab idle.
 
 ```sh
 .venv/bin/python lab/sonic/largecomm/probe.py
 ```
 
-The probe uses `--pull never`, creates at most one container with network disabled and no mounts, executes only the fixed manifest, checks ownership and isolation, and removes its own container. It refuses to use the shared fixed container name if anything already occupies it. The result is a sanitized JSON capture in the OpenNV cache, and includes `mode: bgp-large-community-frr-syntax-only` plus explicit false values for CONFIG_DB, daemon startup, and traffic.
-
-## Offline checks
-
-These exercise the manifest, safety boundary and result handling with a mocked runner. They can run without Docker.
+Offline safety and manifest checks do not require Docker.
 
 ```sh
 .venv/bin/python -m pytest -q tests/opennv/test_sonic_largecomm_probe.py

@@ -98,5 +98,13 @@ def test_aflimits_mode_is_wired_without_reusing_bgpcontrols():
         {"bgpcontrols", "aflimits"} <= set(line.strip().rstrip(")").split("|"))
         for line in container.splitlines()
     )
-    assert "bgpedge aflimits access" in guest
+    registrations = [
+        line.split(" in {", 1)[1].split("}", 1)[0].split()
+        for line in guest.splitlines()
+        if "$phase in {" in line
+    ]
+    assert (
+        sum({"bgpedge", "aflimits", "largecomm", "access"} <= set(row) for row in registrations)
+        == 2
+    )
     assert '"ROSETTA_[string toupper $phase]_READBACK_START"' in guest

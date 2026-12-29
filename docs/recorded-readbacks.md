@@ -1,5 +1,7 @@
 # Replaying stored configuration evidence
 
+[BGP large-community coverage](bgp-large-communities.md) includes an isolated export test with three independent peer sessions. The [decimal controls](../fixtures/captures/eos/largecomm-decimal/trial-1.json) tested alternate expectations for the same values on separate route maps. Both input-order misses remain in the ledger.
+
 [Prefix limit experiments](bgp-prefix-limits.md) compare scoped readbacks with actual route overflow, warning and recovery observations. [SONiC cases](sonic-prefix-limits.md) use configuration database projections.
 
 [Route metric trials](route-metrics.md) include [18 independent Catalyst policy observations](../fixtures/captures/iosxe/c8000v-policy/trial-1.json), [both cEOS sign tests](../fixtures/captures/eos/route-metric/), [a separate BGP exchange](../fixtures/captures/eos/policy-med/exchange.json), [eight committed VyOS metric forms](../fixtures/captures/vyos/metric/trial-1.json) and [declared SONiC map sets](../fixtures/captures/sonic/campaigns/sonic-route-map-actions-6/manifest.json). Only records with complete candidate and readback files enter the paired audit. Replay the scoped observations with `python3 -m pytest -q tests/opennv/test_c8000v_policy_evidence.py tests/opennv/test_metric_lab_results.py`.
@@ -86,12 +88,12 @@ The [per-trial ledger](../inventory/eos-campaigns.psv) pins each report digest, 
 
 | Recorded result | Checks | What to investigate |
 |---|---:|---|
-| Selected lines matched | 508 | Confirm dependencies and behavior before using any setting. |
-| CLI rejected a command | 58 | Check image, interface type, mode and release prerequisites. |
+| Selected lines matched | 519 | Confirm dependencies and behavior before using any setting. |
+| CLI rejected a command | 59 | Check image, interface type, mode and release prerequisites. |
 | Unexpected prompt | 45 | Verify the runner recognized the right mode before interpreting acceptance. |
-| Expected lines missing after accepted commands | 42 | Inspect scope, defaults, syntax normalization and active state. |
+| Expected lines missing after accepted commands | 45 | Inspect scope, defaults, syntax normalization and active state. |
 
-The second comparison covers 508 matches. Of those, 368 were identical, 109 had equivalent typed models and 31 lacked a complete standalone comparison. Of the matched cases, 258 passed all offline checks. The results cover 653 attempts in 110 reports, including repeat attempts.
+The second comparison covers 519 matches. Of those, 379 were identical, 109 had equivalent typed models and 31 lacked a complete standalone comparison. Of the matched cases, 258 passed all offline checks. The results cover 668 attempts in 112 reports, including repeat attempts.
 
 All seven valid [PREF64 prefixes](../fixtures/captures/eos/pref64/trial-1.json) matched on separate SVIs. The switch rejected the /72 control. In both [same-SVI checks](../fixtures/captures/eos/pref64-multi/trial-1.json) only the last prefix remained. This checks the active configuration only. See the [packet and translation checks](pref64.md) for the remaining work.
 

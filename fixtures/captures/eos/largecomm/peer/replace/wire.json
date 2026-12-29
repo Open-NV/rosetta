@@ -1,0 +1,45 @@
+{
+  "captured_utc": "2026-12-29T16:45:23.415110+00:00",
+  "container_network_mode": "none",
+  "peer_namespace": "rosetta-peer",
+  "synthetic_policy": {
+    "accepted_inbound": "203.0.113.0/25",
+    "denied_inbound": "203.0.113.128/25",
+    "accepted_outbound": "198.51.100.0/25",
+    "denied_outbound": "198.51.100.128/25"
+  },
+  "checks": {
+    "large_community_selector": "large",
+    "large_community_mode": "replace",
+    "seed_large_community": [
+      64512,
+      120,
+      99
+    ],
+    "seed_community_exported": false,
+    "exported_large_communities": [
+      [
+        64512,
+        120,
+        1
+      ],
+      [
+        4200000001,
+        4294967295,
+        4294967294
+      ]
+    ],
+    "other_community_attributes": false,
+    "inbound_allowed_selected_via_peer": true,
+    "inbound_denied_absent": true,
+    "both_export_candidates_selected_locally": true,
+    "outbound_exact_set": [
+      "198.51.100.0/25"
+    ],
+    "accepted_inbound_absent_after_withdrawal": true,
+    "local_allowed_export_still_present": true,
+    "local_denied_export_still_present": true
+  },
+  "raw_cli_output_retained": false,
+  "raw_update_payload_retained": false
+}

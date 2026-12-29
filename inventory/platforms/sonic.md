@@ -165,7 +165,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Redistribution | V | [local-readback 310](#source-310) | — | [Vector 3](../../fixtures/typed/sonic.json#L2001) · [Strict 1](../../fixtures/research/sonic.json#L927) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | [local-readback 68](#source-68) · [local-readback 69](#source-69) · [local-readback 70](#source-70) · [local-readback 71](#source-71) · [local-readback 634](#source-634) | [Path](../schema/search.md#match-sonic-prefix-sets) | [Vector 7](../../fixtures/typed/sonic.json#L855) · [Strict 7](../../fixtures/research/sonic.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
 | Community sets | V | [local-readback 243](#source-243) | [Path](../schema/search.md#match-sonic-community-sets) | [Strict 1](../../fixtures/research/sonic.json#L500) | Standard, expanded, extended, regex, exact and additive |
-| BGP large communities | P | [documented 1054](#source-1054) · [caveat 1055](#source-1055) · [local-readback 1056](#source-1056) | — | [Strict 6](../../fixtures/research/sonic.json#L3384) | RFC 8092 triples, lists, regex, exact matching, add, replace, selective delete, clear and peer export |
+| BGP large communities | P | [documented 1054](#source-1054) · [caveat 1055](#source-1055) · [local-readback 1056](#source-1056) · [local-readback 1058](#source-1058) · [local-syntax 1059](#source-1059) · [local-mismatch 1060](#source-1060) · [local-rejection 1061](#source-1061) | — | [Strict 6](../../fixtures/research/sonic.json#L3384) | RFC 8092 triples, lists, regex, exact matching, add, replace, selective delete, clear and peer export |
 | AS path lists | V | [local-readback 244](#source-244) | [Path](../schema/search.md#match-sonic-as-path-lists) | [Strict 1](../../fixtures/research/sonic.json#L507) | Regex, AS sets, dotted notation, private AS and ordering |
 | Route maps | V | [local-readback 72](#source-72) · [local-readback 73](#source-73) · [local-readback 74](#source-74) · [local-readback 75](#source-75) · [documented 996](#source-996) · [local-readback 1003](#source-1003) | [Path](../schema/search.md#match-sonic-route-maps) | [Vector 3](../../fixtures/typed/sonic.json#L790) · [Strict 14](../../fixtures/research/sonic.json#L241) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
 | Routing Policy Language | ? | — | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
@@ -2266,3 +2266,27 @@ The referenced CONFIG_DB model has standard and extended community actions. No e
 **local-readback** · [SONiC VS master.1318746-cbd805516](../../fixtures/captures/sonic/campaigns/sonic-routing-18/sonic-bgp-family-reflect-self.json)
 
 The neighbor IPv4 unicast family retained send_community large in CONFIG_DB. No daemon, route policy or BGP UPDATE assertion.
+
+### Source 1058
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 peer export controls](../../fixtures/captures/sonic/campaigns/sonic-large-communities-6/manifest.json)
+
+Six independent CONFIG_DB submissions matched on IPv4 and IPv6 unicast peers with large, all and standard selectors. Routing daemon and UPDATE behavior require separate testing.
+
+### Source 1059
+
+**local-syntax** · [SONiC VS packaged FRR](../../fixtures/captures/sonic/largecomm/syntax.json)
+
+vtysh checked standard and expanded lists, matching, replacement, addition and a large send selector. The parser cannot establish bgpd behavior.
+
+### Source 1060
+
+**local-mismatch** · [SONiC VS packaged FRR controls](../../fixtures/captures/sonic/largecomm/syntax.json)
+
+The dry run accepted none, a two-field value and a 32-bit overflow without a diagnostic. Keep the stricter literal checks and qualify clear against the daemon.
+
+### Source 1061
+
+**local-rejection** · [SONiC VS packaged FRR deletion](../../fixtures/captures/sonic/largecomm/syntax.json)
+
+The selective deletion fragment and the invalid send selector each produced an unknown-command diagnostic. This checks whole fragments, without attributing a failure to a specific token.

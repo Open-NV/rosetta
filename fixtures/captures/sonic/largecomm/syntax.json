@@ -1,0 +1,92 @@
+{
+  "captured_utc": "2026-12-29T16:41:30.689439+00:00",
+  "results": {
+    "largecomm-standard-list": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "largecomm-expanded-list": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "largecomm-match-exact": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "largecomm-set-additive": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "largecomm-set-replace": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "largecomm-set-none-control": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "largecomm-selective-delete": {
+      "exit": 2,
+      "unknown_command": true,
+      "diagnostic": true
+    },
+    "largecomm-neighbor-send-large": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "largecomm-malformed-triple": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "largecomm-malformed-send-option": {
+      "exit": 2,
+      "unknown_command": true,
+      "diagnostic": true
+    },
+    "largecomm-named-match": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "largecomm-regexp-match": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "largecomm-overflow": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    }
+  },
+  "matched": false,
+  "build": "master.1318746-cbd805516",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "archive_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "cases_sha256": "affdeed87e10aabe99765d28be97c79b0dda060469360e35c2ba3bd8e2b99a74",
+  "network": "none",
+  "cpu_limit": 0.5,
+  "memory_mib": 512,
+  "read_only_root": true,
+  "image_user": "frr",
+  "entrypoint": "python3 isolated mode",
+  "command": "vtysh -C -f",
+  "mode": "bgp-large-community-frr-syntax-only",
+  "config_db_applied": false,
+  "routing_daemons_started": false,
+  "traffic_generated": false,
+  "daemons": {
+    "bgpd": {
+      "executable": true,
+      "packaged_setting": "no"
+    }
+  }
+}

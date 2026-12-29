@@ -1,0 +1,494 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-largecomm-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "literal-replace-multiple",
+      "expected_readback": [
+        "route-map EOS-LC-REPLACE permit 10",
+        "   set large-community 10.10:20:30 40.40:50:60 1000:80:90"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "route-map EOS-LC-REPLACE permit 10",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "set large-community 10.10:20:30 40.40:50:60 1000:80:90",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "route-map EOS-LC-REPLACE permit 10"
+      ],
+      "missing": [
+        "   set large-community 10.10:20:30 40.40:50:60 1000:80:90"
+      ],
+      "status": "readback_mismatch"
+    },
+    {
+      "id": "literal-additive-multiple",
+      "expected_readback": [
+        "route-map EOS-LC-ADDITIVE permit 10",
+        "   set large-community 64512:100:1 64512:100:2 additive"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "route-map EOS-LC-ADDITIVE permit 10",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "set large-community 64512:100:1 64512:100:2 additive",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "route-map EOS-LC-ADDITIVE permit 10",
+        "   set large-community 64512:100:1 64512:100:2 additive"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "list-replace-multiple-references",
+      "expected_readback": [
+        "ip large-community-list EOS-LC-LIST-REPLACE-A permit 64512:10:1 64512:10:2",
+        "ip large-community-list EOS-LC-LIST-REPLACE-B permit 64512:20:1",
+        "route-map EOS-LC-LIST-REPLACE permit 10",
+        "   set large-community large-community-list EOS-LC-LIST-REPLACE-A EOS-LC-LIST-REPLACE-B"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip large-community-list EOS-LC-LIST-REPLACE-A permit 64512:10:1 64512:10:2",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ip large-community-list EOS-LC-LIST-REPLACE-B permit 64512:20:1",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "route-map EOS-LC-LIST-REPLACE permit 10",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "set large-community large-community-list EOS-LC-LIST-REPLACE-A EOS-LC-LIST-REPLACE-B",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ip large-community-list EOS-LC-LIST-REPLACE-A permit 64512:10:1 64512:10:2",
+        "ip large-community-list EOS-LC-LIST-REPLACE-B permit 64512:20:1",
+        "route-map EOS-LC-LIST-REPLACE permit 10",
+        "   set large-community large-community-list EOS-LC-LIST-REPLACE-A EOS-LC-LIST-REPLACE-B"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "list-additive",
+      "expected_readback": [
+        "ip large-community-list EOS-LC-LIST-ADDITIVE permit 64512:30:1 64512:30:2",
+        "route-map EOS-LC-LIST-ADDITIVE permit 10",
+        "   set large-community large-community-list EOS-LC-LIST-ADDITIVE additive"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip large-community-list EOS-LC-LIST-ADDITIVE permit 64512:30:1 64512:30:2",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "route-map EOS-LC-LIST-ADDITIVE permit 10",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "set large-community large-community-list EOS-LC-LIST-ADDITIVE additive",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ip large-community-list EOS-LC-LIST-ADDITIVE permit 64512:30:1 64512:30:2",
+        "route-map EOS-LC-LIST-ADDITIVE permit 10",
+        "   set large-community large-community-list EOS-LC-LIST-ADDITIVE additive"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "list-delete",
+      "expected_readback": [
+        "ip large-community-list EOS-LC-LIST-DELETE permit 64512:40:1 64512:40:2",
+        "route-map EOS-LC-LIST-DELETE permit 10",
+        "   set large-community large-community-list EOS-LC-LIST-DELETE delete"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip large-community-list EOS-LC-LIST-DELETE permit 64512:40:1 64512:40:2",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "route-map EOS-LC-LIST-DELETE permit 10",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "set large-community large-community-list EOS-LC-LIST-DELETE delete",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ip large-community-list EOS-LC-LIST-DELETE permit 64512:40:1 64512:40:2",
+        "route-map EOS-LC-LIST-DELETE permit 10",
+        "   set large-community large-community-list EOS-LC-LIST-DELETE delete"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "list-match-exact-multiple",
+      "expected_readback": [
+        "ip large-community-list EOS-LC-LIST-MATCH-A permit 64512:50:1 64512:50:2",
+        "ip large-community-list EOS-LC-LIST-MATCH-B permit 64512:60:1",
+        "route-map EOS-LC-LIST-MATCH permit 10",
+        "   match large-community EOS-LC-LIST-MATCH-A EOS-LC-LIST-MATCH-B exact_match",
+        "   set local-preference 111"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip large-community-list EOS-LC-LIST-MATCH-A permit 64512:50:1 64512:50:2",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ip large-community-list EOS-LC-LIST-MATCH-B permit 64512:60:1",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "route-map EOS-LC-LIST-MATCH permit 10",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "match large-community EOS-LC-LIST-MATCH-A EOS-LC-LIST-MATCH-B exact_match",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "set local-preference 111",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ip large-community-list EOS-LC-LIST-MATCH-A permit 64512:50:1 64512:50:2",
+        "ip large-community-list EOS-LC-LIST-MATCH-B permit 64512:60:1",
+        "route-map EOS-LC-LIST-MATCH permit 10",
+        "   match large-community EOS-LC-LIST-MATCH-A EOS-LC-LIST-MATCH-B exact_match",
+        "   set local-preference 111"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "regexp-list-match",
+      "expected_readback": [
+        "ip large-community-list regexp EOS-LC-REGEX permit 10:[2-3][0-4]:_",
+        "route-map EOS-LC-REGEX permit 10",
+        "   match large-community EOS-LC-REGEX"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip large-community-list regexp EOS-LC-REGEX permit 10:[2-3][0-4]:_",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "route-map EOS-LC-REGEX permit 10",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "match large-community EOS-LC-REGEX",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ip large-community-list regexp EOS-LC-REGEX permit 10:[2-3][0-4]:_",
+        "route-map EOS-LC-REGEX permit 10",
+        "   match large-community EOS-LC-REGEX"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "neighbor-send-large",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.181 remote-as 64513",
+        "   neighbor 192.0.2.181 send-community large"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 192.0.2.181 remote-as 64513",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "neighbor 192.0.2.181 send-community large",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.181 remote-as 64513",
+        "   neighbor 192.0.2.181 send-community large"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "literal-uint32-overflow-control",
+      "expected_readback": [
+        "route-map EOS-LC-OVERFLOW permit 10",
+        "   set large-community 4294967296:1:1"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "route-map EOS-LC-OVERFLOW permit 10",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "set large-community 4294967296:1:1",
+          "mode": "route-map",
+          "status": "cli_rejected",
+          "attempts": 1,
+          "cli_reason": "invalid_input"
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [
+        "route-map EOS-LC-OVERFLOW permit 10"
+      ],
+      "missing": [
+        "   set large-community 4294967296:1:1"
+      ],
+      "failed_command_index": 2,
+      "failed_command": "set large-community 4294967296:1:1",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-29T16:44:01.579499+00:00"
+}

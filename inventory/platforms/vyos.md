@@ -4,7 +4,7 @@
 
 Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
 
-Of 210 feature families, **144** have primary examples, **142** have strict offline cases and **107** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **144** have primary examples, **142** have strict offline cases and **108** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -164,10 +164,10 @@ Example links open the first case in each group. Vector includes independent exp
 | IGP fast reroute | P | — | [Path](../schema/search.md#match-vyos-igp-fast-reroute) | [Strict 3](../../fixtures/research/vyos.json#L1907) · [Inspect 1](../../fixtures/research/vyos.json#L836) | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | [local-readback 924](#source-924) · [local-readback 926](#source-926) | [Path](../schema/search.md#match-vyos-redistribution) | [Vector 2](../../fixtures/typed/vyos.json#L1995) · [Strict 9](../../fixtures/research/vyos.json#L829) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | [local-readback 208](#source-208) · [local-readback 309](#source-309) · [local-readback 646](#source-646) · [local-readback 774](#source-774) | [Path](../schema/search.md#match-vyos-prefix-sets) | [Vector 7](../../fixtures/typed/vyos.json#L770) · [Strict 4](../../fixtures/research/vyos.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
-| Community sets | V | [local-readback 309](#source-309) | [Path](../schema/search.md#match-vyos-community-sets) | [Strict 1](../../fixtures/research/vyos.json#L843) | Standard, expanded, extended, regex, exact and additive |
-| BGP large communities | V | [documented 1053](#source-1053) | [Path](../schema/search.md#match-vyos-bgp-large-communities) | [Vector 5](../../fixtures/typed/vyos.json#L4298) · [Strict 3](../../fixtures/research/vyos.json#L3202) | RFC 8092 triples, lists, regex, exact matching, add, replace, selective delete, clear and peer export |
+| Community sets | V | [local-readback 309](#source-309) · [local-commit 1074](#source-1074) · [local-readback 1075](#source-1075) | [Path](../schema/search.md#match-vyos-community-sets) | [Strict 1](../../fixtures/research/vyos.json#L843) | Standard, expanded, extended, regex, exact and additive |
+| BGP large communities | V | [documented 1053](#source-1053) · [local-rejection 1073](#source-1073) · [local-commit 1074](#source-1074) · [local-readback 1075](#source-1075) | [Path](../schema/search.md#match-vyos-bgp-large-communities) | [Vector 5](../../fixtures/typed/vyos.json#L4298) · [Strict 3](../../fixtures/research/vyos.json#L3202) | RFC 8092 triples, lists, regex, exact matching, add, replace, selective delete, clear and peer export |
 | AS path lists | V | [local-readback 309](#source-309) | [Path](../schema/search.md#match-vyos-as-path-lists) | [Strict 1](../../fixtures/research/vyos.json#L850) | Regex, AS sets, dotted notation, private AS and ordering |
-| Route maps | V | [local-readback 208](#source-208) · [local-readback 309](#source-309) · [local-readback 646](#source-646) · [documented 995](#source-995) · [local-readback 1004](#source-1004) | [Path](../schema/search.md#match-vyos-route-maps) | [Vector 9](../../fixtures/typed/vyos.json#L556) · [Strict 14](../../fixtures/research/vyos.json#L59) · [Inspect 1](../../fixtures/research/vyos.json#L262) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
+| Route maps | V | [local-readback 208](#source-208) · [local-readback 309](#source-309) · [local-readback 646](#source-646) · [documented 995](#source-995) · [local-readback 1004](#source-1004) · [local-commit 1074](#source-1074) · [local-readback 1075](#source-1075) | [Path](../schema/search.md#match-vyos-route-maps) | [Vector 9](../../fixtures/typed/vyos.json#L556) · [Strict 14](../../fixtures/research/vyos.json#L59) · [Inspect 1](../../fixtures/research/vyos.json#L262) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
 | Routing Policy Language | - | — | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
 
 ## BGP
@@ -1306,3 +1306,21 @@ The second Ethernet port received all six option 38 values in one checksum-valid
 **documented** · [VyOS rolling policy](https://docs.vyos.io/en/rolling/configuration/policy/route-map.html)
 
 Large-community route map matches and add, replace, delete and clear actions. Verify rule scope and FRR behavior separately.
+
+### Source 1073
+
+**local-rejection** · [VyOS rolling 2026.12.24-0014 regex trial 1](../../fixtures/captures/vyos/largecomm/trial-1/attempt.json)
+
+The sixth statement failed value validation. The list regex included a comma in a bounded repeat. The guest exited before commit or readback.
+
+### Source 1074
+
+**local-commit** · [VyOS rolling 2026.12.24-0014 regex trial 2](../../fixtures/captures/vyos/largecomm/provenance.json)
+
+Committed 16 statements for two lists and four route maps. This trial used a digit class and plus in place of the rejected bounded repeat. No peer or persistence check.
+
+### Source 1075
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 policy trial 2](../../fixtures/captures/vyos/largecomm/running-readback.set)
+
+The CLI quoted several values. The returned commands preserved both replacement leaves, match, add, named deletion and clear. Typed models agreed.

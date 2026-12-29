@@ -1,0 +1,30 @@
+address-family ipv4
+description LAB-ROSETTA-BGP-POLICY-PEER-LINK
+description LAB-ROSETTA-BGP-POLICY-ROUTER-ID
+hostname ROSETTA-EOS-BGP-POLICY
+interface Ethernet1
+interface Loopback101
+ip address 192.0.2.10/32
+ip address 192.0.2.101/30
+ip prefix-list LAB-EOS-OUT seq 10 permit 198.51.100.0/25
+ip prefix-list LAB-PEER-IN seq 10 permit 203.0.113.0/25
+ip route 198.51.100.0/25 Null0
+ip route 198.51.100.128/25 Null0
+ip routing
+match ip address prefix-list LAB-EOS-OUT
+match ip address prefix-list LAB-PEER-IN
+neighbor 192.0.2.102 activate
+neighbor 192.0.2.102 remote-as 64513
+neighbor 192.0.2.102 route-map LAB-EOS-OUT out
+neighbor 192.0.2.102 route-map LAB-PEER-IN in
+neighbor 192.0.2.102 send-community standard
+network 198.51.100.0/25 route-map LAB-EOS-SEED
+network 198.51.100.128/25
+no switchport
+route-map LAB-EOS-OUT permit 10
+route-map LAB-EOS-SEED permit 10
+route-map LAB-PEER-IN permit 10
+router bgp 64512
+router-id 192.0.2.101
+set large-community 64512:120:1 4200000001:4294967295:4294967294
+set large-community 64512:120:99

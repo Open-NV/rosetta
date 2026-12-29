@@ -53,6 +53,8 @@ lacp/minimum-1.json|78b34f5e5b0d168889f6dad2e9855cfa0523523f3206d789c93e658888ab
 lacp/trial-1.json|a8c465c4beef46b1367e653639ee0cea191885af24acfe19ca8d9b5e71fd15fb|current-plan|4|0|0|0|1|3|0|0|1|
 lacp/trial-2.json|f4d905c766fd3eee41f4bc96bc7867d388d724b6ee732eb8a946b385ff45a76e|current-plan|4|0|0|0|1|3|0|0|1|
 lacp/trial-3.json|6023051aadd543819738b993f3a22bbbd5eac9b97cc2249825aa0217a8278db4|current-plan|4|0|0|0|1|3|0|0|1|
+largecomm/trial-1.json|39466c667fde0c357bfb7af315197587dc9cc7a2c589f171ab1886e8d631811c|current-plan|7|1|0|1|7|0|0|0|0|
+largecomm-decimal/trial-1.json|887c31e90e8044dbe8092751f9af84fd4355550d2a03609bb45a4b320e3f5160|current-plan|4|0|0|2|4|0|0|0|0|
 link/trial-1.json|a7536b3376d7b38d618f399f52edc63b8b38bbe2f58a131c35371f7dee3201cf|current-plan|3|3|0|0|2|1|0|0|0|
 link/trial-2.json|6dbdf5bc2a331b254444bee7e0a437bbfe20f3d2a67e8a90338c813cef0ebc55|current-plan|2|1|0|1|1|1|0|0|0|
 link/trial-3.json|68be3e875616a4a7d75f75cfcf3032ef61f6558cbe59a136e3ac26093d341408|current-plan|1|2|0|0|1|0|0|0|0|
