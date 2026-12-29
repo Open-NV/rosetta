@@ -43,7 +43,13 @@ def native(profile):
 def peer_config(model, profile):
     bgp = model[ROOT]["routing"]["bgp"]
     if profile == "iosxe":
-        peer = next(row for af in bgp["afi-safi"] for row in af["peer"] if row["address"] == PEER)
+        peer = next(
+            row
+            for af in bgp["afi-safi"]
+            if af["name"] == "ipv4-unicast"
+            for row in af["peer"]
+            if row["address"] == PEER
+        )
         return peer["config"], peer["config"]["peer-controls"]
     if profile == "iosxe_sdwan":
         vrf = next(row for row in bgp["vrf-afi-safi"] if row["vrf"] == "10")
@@ -54,6 +60,7 @@ def peer_config(model, profile):
         config = peer["config"]
         return config, config["peer-controls"]
     af = next(row for row in peer["neighbor-afi-safi"] if row["name"] == "ipv4-unicast")
+    assert af["profile"] == profile
     config = af["config"]
     return config, config["peer-controls"]
 
@@ -68,10 +75,6 @@ def limit_record(model, profile):
         return session, session
     config, control = peer_config(model, profile)
     return config, control
-
-
-def cap_field(profile):
-    return "maximum-prefix" if profile != "sonic" else "maximum-prefix"
 
 
 def change_cap(profile, text, value):
@@ -104,6 +107,7 @@ def test_fixture_round_trip_binds_typed_limit_and_export(profile):
     text = native(profile)
     model = parse(profile, text)
     assert not check_references(model)
+    assert model[ROOT]["routing"]["bgp"]["config"]["local-as"] == 64512
     rendered = translate(profile, model)
     assert parse(profile, rendered) == model
 
@@ -205,7 +209,7 @@ def test_inbound_cap_edits_are_typed_and_single_field_drift(profile, cap):
     text = change_cap(profile, native(profile), cap)
     model = parse(profile, text)
     _, record = limit_record(model, profile)
-    assert record[cap_field(profile)] == cap
+    assert record["maximum-prefix"] == cap
     assert not check_references(model)
 
     readback = change_cap(profile, text, cap + 1)
@@ -215,7 +219,7 @@ def test_inbound_cap_edits_are_typed_and_single_field_drift(profile, cap):
     readback_model = parse(profile, readback)
     expected = copy.deepcopy(candidate_model)
     _, expected_record = limit_record(expected, profile)
-    expected_record[cap_field(profile)] = cap + 1
+    expected_record["maximum-prefix"] = cap + 1
     assert readback_model == expected
     assert not check_references(readback_model)
 

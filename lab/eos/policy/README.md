@@ -48,3 +48,16 @@ Run `bash lab/eos/run.sh policy-med` with all other lab guests stopped. This mod
 The [synthetic peer](peer_worker.py) uses a [MED decoder](med_wire.py) on every IPv4 announcement. Its verification event requires the allowed export to have appeared with a single four-byte MED of 75. Missing, duplicate, malformed or different values stop the run. End-of-RIB and plain withdrawals carry no announcements. The original inbound selection, export set, stability and withdrawal checks still apply.
 
 The private capture holds a filtered `med.cfg`, submitted commands and fixed outcome fields. The peer checks IPv4 eBGP within a private guest namespace. See the [metric guide](../../../docs/route-metrics.md) for other profiles and command forms.
+
+## Standard community export
+
+Use a fresh private cache and a fresh cEOS instance for each selector. Run one command at a time and verify that the first container stopped before starting the second.
+
+```sh
+ROSETTA_CACHE_DIR="$HOME/Library/Caches/opennv-rosetta/eos/export-standard" bash lab/eos/run.sh policy-standard
+ROSETTA_CACHE_DIR="$HOME/Library/Caches/opennv-rosetta/eos/export-extended" bash lab/eos/run.sh policy-extended
+```
+
+Both variants add `set community 64512:120 additive` to the final permit of the existing MED policy. The same isolated eBGP peer must see only 198.51.100.0/25 with MED 75. The `standard` selector must carry precisely the synthetic standard community. The `extended` selector must suppress that standard attribute. Neither variant originates extended or large communities. The negative control cannot establish that an actual extended community would traverse the session.
+
+The worker checks each IPv4 announcement through the final withdrawal check. [Assembly tests](../../../tests/opennv/test_eos_community_peer.py) execute the same worker with synthetic UPDATE payloads. [Decoder tests](../../../tests/opennv/test_eos_community_wire.py) check lengths, flags, duplicates, incorrect values and end-of-RIB handling. Keep the sanitized candidate, scoped `communities.cfg` and exchange evidence. Keep the raw CLI logs private.

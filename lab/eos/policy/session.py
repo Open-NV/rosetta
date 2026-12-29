@@ -81,9 +81,11 @@ def main() -> int:
         ["policy"],
         ["policy-continue"],
         ["policy-med"],
+        ["policy-standard"],
+        ["policy-extended"],
     ):
         print(
-            "Usage: session.py CONTAINER_ID CAPTURE_DIR [policy|policy-continue|policy-med]",
+            "Usage: session.py CONTAINER_ID CAPTURE_DIR [policy|policy-continue|policy-med|policy-standard|policy-extended]",
             file=sys.stderr,
         )
         return 2
@@ -91,13 +93,14 @@ def main() -> int:
     from cli_session import CliPty
 
     cid, capture_dir = sys.argv[1:3]
-    med = sys.argv[3:] == ["policy-med"]
+    import continue_policy
+
+    selector = continue_policy.MODES.get(sys.argv[3]) if len(sys.argv) == 4 else None
+    med = sys.argv[3:] == ["policy-med"] or selector is not None
     continuation = med or sys.argv[3:] == ["policy-continue"]
     plan = STEPS
     if continuation:
-        import continue_policy
-
-        plan = continue_policy.steps(STEPS, med=med)
+        plan = continue_policy.steps(STEPS, med=med, selector=selector)
     del cid  # CliPty owns the exact guest identity checks used by the lab.
     root = Path(capture_dir)
     root.mkdir(parents=True, exist_ok=True)
@@ -153,8 +156,10 @@ def main() -> int:
         if expected != readback:
             raise RuntimeError("allowlisted policy readback did not match exactly")
         if continuation:
-            scoped = continue_policy.selected_config(running, med=med)
-            verified = root / ("med.cfg" if med else "continuation.cfg")
+            scoped = continue_policy.selected_config(running, med=med, selector=selector)
+            verified = root / (
+                "communities.cfg" if selector else "med.cfg" if med else "continuation.cfg"
+            )
             verified.write_text(scoped, encoding="ascii")
             verified.chmod(0o600)
         (root / "policy-candidate.txt").write_text("\n".join(candidate) + "\n")

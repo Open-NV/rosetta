@@ -7,14 +7,35 @@ def require_export_med(payload: bytes, expected: int) -> None:
     ``payload`` is the UPDATE body, without the nineteen-byte BGP header. A
     withdrawal-only UPDATE or IPv4 end-of-rib marker has no export MED to check.
     """
-    if not isinstance(payload, bytes):
-        raise ValueError("BGP UPDATE payload must be bytes")
     if (
         not isinstance(expected, int)
         or isinstance(expected, bool)
         or not 0 <= expected <= 0xFFFFFFFF
     ):
         raise ValueError("expected MED must be an unsigned 32-bit integer")
+    announced, attributes = ipv4_update_attributes(payload)
+    med_values = []
+    for flags, attribute_type, value in attributes:
+        length = len(value)
+        if attribute_type == 4:
+            if flags not in (0x80, 0x90):
+                raise ValueError("MED has invalid optional, transitive, partial, or reserved flags")
+            if length != 4:
+                raise ValueError("MED attribute must contain exactly four octets")
+            med_values.append(int.from_bytes(value, "big"))
+
+    if not announced:
+        return
+    if len(med_values) != 1:
+        raise ValueError("IPv4 announcement must contain exactly one MED attribute")
+    if med_values[0] != expected:
+        raise ValueError(f"exported MED {med_values[0]} does not match expected MED {expected}")
+
+
+def ipv4_update_attributes(payload: bytes):
+    """Decode the shared framing once per check, rejecting malformed NLRI and lengths."""
+    if not isinstance(payload, bytes):
+        raise ValueError("BGP UPDATE payload must be bytes")
     if len(payload) < 4:
         raise ValueError("truncated BGP UPDATE body")
 
@@ -36,7 +57,7 @@ def require_export_med(payload: bytes, expected: int) -> None:
     announced = payload[nlri_offset:]
     _validate_ipv4_nlri(announced)
 
-    med_values = []
+    decoded = []
     offset = 0
     while offset < len(attributes):
         if len(attributes) - offset < 3:
@@ -56,19 +77,8 @@ def require_export_med(payload: bytes, expected: int) -> None:
             raise ValueError("truncated path-attribute value")
         value = attributes[offset : offset + length]
         offset += length
-        if attribute_type == 4:
-            if flags not in (0x80, 0x90):
-                raise ValueError("MED has invalid optional, transitive, partial, or reserved flags")
-            if length != 4:
-                raise ValueError("MED attribute must contain exactly four octets")
-            med_values.append(int.from_bytes(value, "big"))
-
-    if not announced:
-        return
-    if len(med_values) != 1:
-        raise ValueError("IPv4 announcement must contain exactly one MED attribute")
-    if med_values[0] != expected:
-        raise ValueError(f"exported MED {med_values[0]} does not match expected MED {expected}")
+        decoded.append((flags, attribute_type, value))
+    return announced, decoded
 
 
 def _validate_ipv4_nlri(data: bytes) -> None:

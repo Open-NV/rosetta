@@ -28,7 +28,28 @@ ATTACHMENTS = (
 )
 
 
-def maps(med=False):
+MODES = {"policy-standard": "standard", "policy-extended": "extended"}
+
+
+def selector_line(selector):
+    if selector not in MODES.values():
+        raise ValueError("Invalid community transmission experiment")
+    return "neighbor 192.0.2.102 send-community " + selector
+
+
+def maps(med=False, selector=None):
+    if selector is not None:
+        selector_line(selector)
+        if not med:
+            raise ValueError("Community trials must include the control MED")
+        return {
+            **MAPS,
+            "route-map LAB-EOS-OUT permit 30": (
+                OUT_BOTH,
+                "set metric 75",
+                "set community 64512:120 additive",
+            ),
+        }
     if not med:
         return MAPS
     # The original export filter continues from 10 to 20. Only the
@@ -36,26 +57,33 @@ def maps(med=False):
     return {**MAPS, "route-map LAB-EOS-OUT permit 30": (OUT_BOTH, "set metric 75")}
 
 
-def steps(base, med=False):
+def steps(base, med=False, selector=None):
     start = next(i for i, (cmd, _) in enumerate(base) if cmd.startswith("ip prefix-list "))
     end = base.index(("router bgp 64512", "bgp"))
     policy = [(cmd, "global") for cmd in PREFIXES]
-    for header, children in maps(med).items():
+    for header, children in maps(med, selector).items():
         policy.append((header, "route-map"))
         policy.extend((child, "route-map") for child in children)
         policy.append(("exit", "global"))
-    return base[:start] + policy + base[end:]
+    result = base[:start] + policy + base[end:]
+    if selector is not None:
+        result.insert(
+            result.index(("address-family ipv4", "bgp-af")), (selector_line(selector), "bgp")
+        )
+    return result
 
 
-def selected_config(running, med=False):
+def selected_config(running, med=False, selector=None):
     """Only return exact, scoped, unique policy lines for this disposable guest."""
     wanted = [(None, line) for line in PREFIXES]
-    for header, children in maps(med).items():
+    for header, children in maps(med, selector).items():
         wanted.append((None, header))
         wanted.extend((header, child) for child in children)
     bgp = "router bgp 64512"
     wanted.append((None, bgp))
     wanted.extend((bgp, child) for child in ATTACHMENTS)
+    if selector is not None:
+        wanted.append((bgp, selector_line(selector)))
     seen = []
     parent = None
     for raw in running.splitlines():
@@ -75,7 +103,9 @@ def selected_config(running, med=False):
                 depth = len(raw) - len(raw.lstrip())
                 raise RuntimeError(f"unexpected continuation policy depth {depth} at index {index}")
             seen.append((parent, cmd))
-        elif cmd in ATTACHMENTS or (cmd.startswith("neighbor ") and " route-map " in cmd):
+        elif cmd in ATTACHMENTS or (
+            cmd.startswith("neighbor ") and (" route-map " in cmd or " send-community" in cmd)
+        ):
             if raw != "   " + cmd:
                 raise RuntimeError("unexpected continuation attachment depth")
             seen.append((parent, cmd))

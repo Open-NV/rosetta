@@ -13,6 +13,11 @@ def policy_update(payload):
             require_export_med(payload, 75)
         except ValueError as exc:
             raise BgpError("outbound BGP MED did not match the pinned policy") from exc
+    if announced and "EXPECT_STANDARD" in globals():
+        try:
+            require_export_community(payload, EXPECT_STANDARD)
+        except ValueError as exc:
+            raise BgpError("outbound BGP communities did not match the pinned selector") from exc
     return withdrawn, announced
 
 
@@ -130,6 +135,8 @@ def run_policy_peer():
             raise BgpError("outbound BGP update violated the exact allowlist")
         if globals().get("CHECK_EXPORT_MED"):
             event("export_med_75_verified")
+        if "EXPECT_STANDARD" in globals():
+            event("export_standard_present" if EXPECT_STANDARD else "export_standard_absent")
         event("completed")
         return 0
 
