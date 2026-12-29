@@ -662,6 +662,12 @@ def _check(profile, text, implicit_vrfs):
         issues.add("icmp-control-plane-review-required")
     if profile == "iosxe_sdwan" and any("ipv4-icmp" in cfg for cfg in port_configs):
         issues.add("sdwan-lan-ip-manager-preview-and-service-review-required")
+    if any(
+        "on-match" in row
+        for group in device.get("routing-policy", {}).get("route-map", [])
+        for row in group["statement"]
+    ):
+        issues.add("route-map-continuation-and-set-order-review-required")
     if (
         "pbr-policy" in device
         or any("pbr-attachment" in cfg for cfg in port_configs)
@@ -684,6 +690,12 @@ def _check(profile, text, implicit_vrfs):
         )
     ):
         issues.add("ethernet-port-and-peer-review-required")
+        if profile == "iosxe_sdwan" and any(
+            port["name"].lower().startswith("tengigabitethernet")
+            and "autonegotiation" in port["config"].get("ethernet", {})
+            for port in device.get("interfaces", {}).get("interface", [])
+        ):
+            issues.add("managed-sfp-module-release-and-template-review-required")
     if any(
         cfg.get("ethernet", {}).get("carrier-up-ms", 10) < 10
         or cfg.get("ethernet", {}).get("carrier-down-ms", 10) < 10
@@ -909,9 +921,19 @@ def _check(profile, text, implicit_vrfs):
             cfg = link["config"]
             if "eos-portfast" in cfg or "eos-bpdu-guard" in cfg:
                 issues.add("eos-spanning-tree-port-review-required")
+    if timers := device.get("mac-aging"):
+        issues.add("mac-aging-platform-and-learning-review-required")
+        if 0 in (timers.get("global-seconds"), timers.get("routed-seconds")) or any(
+            item["seconds"] == 0 for item in timers.get("vlan-timer", [])
+        ):
+            issues.add("mac-aging-disabled")
+    if any(entry.get("drop") for entry in device.get("static-fdb", {}).get("entry", [])):
+        issues.add("static-mac-drop-traffic-impact-review-required")
     if profile == "eos" and "static-fdb" in device:
-        ports = {entry["interface"] for entry in device["static-fdb"]["entry"]}
-        for row in device["interfaces"]["interface"]:
+        ports = {
+            entry["interface"] for entry in device["static-fdb"]["entry"] if "interface" in entry
+        }
+        for row in device.get("interfaces", {}).get("interface", []):
             cfg = row["config"]
             if row["name"] in ports and (cfg.get("routed") is not False or "mode" not in cfg):
                 issues.add("eos-fdb-port-state-unverified")
@@ -994,6 +1016,12 @@ def _check(profile, text, implicit_vrfs):
                 issues.add("sonic-mac-move-enforcement-unverified")
             if "pac-port" in access or "system-auth-control" in access:
                 issues.add("sonic-pac-release-and-dialect-unverified")
+        if watchdog := device.get("sonic-pfc-watchdog"):
+            issues.add("sonic-pfc-watchdog-buffer-and-asic-review-required")
+            if any(row.get("big-red-switch") == "enable" for row in watchdog["row"]):
+                issues.add("sonic-pfc-watchdog-forced-storm-all-ports")
+            if any(row.get("action") == "drop" for row in watchdog["row"]):
+                issues.add("sonic-pfc-watchdog-drop-traffic-impact-review-required")
         if profiles := device.get("sonic-macsec-profile"):
             from . import sonic_macsec
 

@@ -2287,5 +2287,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x/m_i_cmds.html",
     "assumption": "Synthetic numbered Ethernet handoff. Nexus 9000 command scope. Confirm the interface is in Layer 3 mode and check ASIC behavior. Verify ICMP generation and actual response delivery independently.",
     "native": "interface Ethernet1/1\n no switchport\n ip address 192.0.2.14/30\n ip unreachables\n"
+  },
+  {
+    "id": "nxos-aging-scope-discard",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/configuration/layer-2-switching/cisco-nexus-9000-nx-os-layer-2-switching-configuration-guide-103x/m-configuring-layer-2-switching.html",
+    "assumption": "Nexus 9000 10.3. Use the global maximum and check bridged frames separately from routed traffic. Coordinate both vPC peers.",
+    "native": "vlan 240\n name EXTRANET\nmac address-table aging-time 918000\nmac address-table static 0200.0000.0240 vlan 240 drop\n"
   }
 ]

@@ -5,13 +5,28 @@ from dataclasses import replace
 
 from .model import ConfigError
 
-# Range notation is input syntax. Each explicit port retains its own native type.
-_NAME = r"(?:GigabitEthernet|TenGigabitEthernet|TwentyFiveGigE|FortyGigabitEthernet|HundredGigE)"
+# Cisco IOS XE documents these short forms for physical Ethernet interfaces.
+# Expand them to the canonical names used by the shared interface model.
+_CANONICAL = {
+    "gigabitethernet": "GigabitEthernet",
+    "gi": "GigabitEthernet",
+    "tengigabitethernet": "TenGigabitEthernet",
+    "te": "TenGigabitEthernet",
+    "twentyfivegige": "TwentyFiveGigE",
+    "twe": "TwentyFiveGigE",
+    "fortygigabitethernet": "FortyGigabitEthernet",
+    "fo": "FortyGigabitEthernet",
+    "hundredgige": "HundredGigE",
+    "hu": "HundredGigE",
+}
+_NAME = r"(?:GigabitEthernet|TenGigabitEthernet|TwentyFiveGigE|FortyGigabitEthernet|HundredGigE|Gi|Te|Twe|Fo|Hu)"
 _INDEX = r"(?:0|[1-9][0-9]{0,3})"
 _PORT = re.compile(
-    rf"({_NAME}) *((?:{_INDEX}/){{1,3}})([1-9][0-9]{{0,3}})(?: +-[ ]*([1-9][0-9]{{0,3}}))?"
+    rf"({_NAME}) *((?:{_INDEX}/){{1,3}})([1-9][0-9]{{0,3}})(?: +-[ ]*([1-9][0-9]{{0,3}}))?",
+    re.I | re.ASCII,
 )
-_HEADER = "interface range "
+_RANGE_HEADER = re.compile(r"(?ai)^interface range ")
+_INTERFACE = re.compile(rf"(?ai)^interface +({_NAME}) *((?:[0-9]+/){{1,3}}[0-9]+)$")
 # Restrict commands that can be duplicated. Never copy a routed address, an
 # authentication stanza, a nested service instance or a session operation.
 _CHILD = re.compile(
@@ -24,7 +39,10 @@ _MAX_EXPANDED = 65536
 
 
 def ports(header):
-    parts = re.split(" +, +", header[len(_HEADER) :])
+    match = _RANGE_HEADER.match(header)
+    if not match:
+        raise ConfigError("Unsupported Ethernet range syntax")
+    parts = re.split(" +, +", header[match.end() :])
     if len(parts) > 5:
         raise ConfigError("Too many interface ranges")
     selected = {}
@@ -36,11 +54,20 @@ def ports(header):
         if (m[4] and last <= first) or last - first + 1 > _MAX_SELECTION - len(selected):
             raise ConfigError("Invalid or excessive Ethernet range")
         for port in range(first, last + 1):
-            target = f"interface {m[1]}{m[2]}{port}"
+            target = f"interface {_CANONICAL[m[1].casefold()]}{m[2]}{port}"
             if target in selected:
                 raise ConfigError("Overlapping Ethernet ranges")
             selected[target] = None
     return tuple(selected)
+
+
+def _interface_key(command):
+    """Return an alias-independent key for a canonical or abbreviated port."""
+    match = _INTERFACE.fullmatch(command)
+    if not match:
+        return command.casefold()
+    numbers = "/".join((part.lstrip("0") or "0") for part in match[2].split("/"))
+    return f"interface {_CANONICAL[match[1].casefold()]}{numbers}".casefold()
 
 
 _EOS_RANGE = re.compile(r"interface ethernet ?([1-9][0-9]{0,3})-([1-9][0-9]{0,3})", re.I)
@@ -61,14 +88,14 @@ def expand(statements, *, eos=False):
     def selected(command):
         if eos:
             return _EOS_SELECTION.match(command) is not None
-        return command.startswith(_HEADER)
+        return _RANGE_HEADER.match(command) is not None
 
     if not any(selected(s.command) for s in statements):
         return statements
     named = {
-        s.command.casefold()
+        _interface_key(s.command)
         for s in statements
-        if not s.parents and s.command.startswith("interface ")
+        if not s.parents and re.match(r"(?i)^interface +", s.command)
     }
     if eos:
         # Guard overlaps across both the spaced spelling and common aliases.
@@ -100,9 +127,9 @@ def expand(statements, *, eos=False):
         if not children or expanded > _MAX_EXPANDED:
             raise ConfigError("Empty or excessive interface range expansion")
         for target in targets:
-            if target.casefold() in named:
+            if _interface_key(target) in named:
                 raise ConfigError("Ethernet range overlaps another interface block")
-            named.add(target.casefold())
+            named.add(_interface_key(target))
             result.append(replace(header, command=target))
             result.extend(replace(child, parents=(target,)) for child in children)
     return tuple(result)

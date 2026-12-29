@@ -846,6 +846,64 @@
     }
   },
   {
+    "id": "routemap-continue-next-eos",
+    "native": "route-map FLOW permit 65536\n continue\n!\nroute-map FLOW permit 65546\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "FLOW",
+              "statement": [
+                {
+                  "sequence": 65536,
+                  "action": "permit",
+                  "on-match": {
+                    "profile": "eos",
+                    "next": true
+                  }
+                },
+                {
+                  "sequence": 65546,
+                  "action": "permit"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "routemap-continue-goto-bounds-eos",
+    "native": "route-map FLOW permit 65536\n continue 16777215\n!\nroute-map FLOW permit 16777215\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "FLOW",
+              "statement": [
+                {
+                  "sequence": 65536,
+                  "action": "permit",
+                  "on-match": {
+                    "profile": "eos",
+                    "goto": 16777215
+                  }
+                },
+                {
+                  "sequence": 16777215,
+                  "action": "permit"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "prefix-0",
     "native": "ip prefix-list LAB-OUT seq 10 deny 0.0.0.0/0\n",
     "expected": {
@@ -3741,6 +3799,100 @@
               "redirects-enabled": false
             }
           }
+        }
+      }
+    }
+  },
+  {
+    "id": "bridge-mac-aging-global",
+    "native": "mac address-table aging-time 1000000\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "mac-aging": {
+          "profile": "eos",
+          "global-seconds": 1000000
+        }
+      }
+    }
+  },
+  {
+    "id": "bridge-static-fdb-drop",
+    "native": "vlan 101\nmac address-table static 0200.0000.0001 vlan 101 drop\ninterface Ethernet1\n switchport\n switchport mode access\n switchport access vlan 101\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "vlan": [
+            {
+              "vlan-id": 101,
+              "config": {
+                "vlan-id": 101
+              }
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1",
+                "routed": false,
+                "mode": "access",
+                "access-vlan": 101
+              }
+            }
+          ]
+        },
+        "static-fdb": {
+          "profile": "eos",
+          "entry": [
+            {
+              "vlan": 101,
+              "mac-address": "0200.0000.0001",
+              "drop": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridge-static-fdb-forward",
+    "native": "vlan 101\nmac address-table static 0200.0000.0002 vlan 101 interface Ethernet1\ninterface Ethernet1\n switchport\n switchport mode access\n switchport access vlan 101\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "vlan": [
+            {
+              "vlan-id": 101,
+              "config": {
+                "vlan-id": 101
+              }
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1",
+                "routed": false,
+                "mode": "access",
+                "access-vlan": 101
+              }
+            }
+          ]
+        },
+        "static-fdb": {
+          "profile": "eos",
+          "entry": [
+            {
+              "vlan": 101,
+              "mac-address": "0200.0000.0002",
+              "interface": "Ethernet1"
+            }
+          ]
         }
       }
     }

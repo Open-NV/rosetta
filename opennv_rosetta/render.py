@@ -58,6 +58,7 @@ from . import (
     sonic_frr,
     sonic_macsec,
     sonic_mirror,
+    sonic_pfcwd,
     sonic_qos,
     sonic_routes,
     sonic_services,
@@ -710,6 +711,7 @@ def _sonic(
     filters,
     overlays,
     qos,
+    pfcwd,
     buffers,
     services,
     techsupport,
@@ -717,6 +719,8 @@ def _sonic(
     mirroring,
 ):
     result = sonic_qos.render(qos)
+    if pfcwd:
+        result["PFC_WD"] = sonic_pfcwd.render(pfcwd)
     if macsec_profiles:
         result["MACSEC_PROFILE"] = sonic_macsec.render(macsec_profiles)
     result.update(sonic_buffers.render(buffers) if buffers else {})
@@ -1030,6 +1034,8 @@ def translate(platform, candidate):
         raise ConfigError("NX-OS EIGRP interface binding requires NX-OS")
     if "sonic-frr" in args[3] and platform != "sonic":
         raise ConfigError("FRR management rows require the SONiC renderer")
+    if "sonic-pfc-watchdog" in device and platform != "sonic":
+        raise ConfigError("PFC_WD requires the SONiC renderer")
     if "sonic-qos" in device and platform != "sonic":
         raise ConfigError("QoS maps require the SONiC renderer")
     if "sonic-buffers" in device and platform != "sonic":
@@ -1086,6 +1092,7 @@ def translate(platform, candidate):
             filters,
             device.get("overlays", {}),
             device.get("sonic-qos", {}),
+            device.get("sonic-pfc-watchdog", {}),
             device.get("sonic-buffers", {}),
             device.get("sonic-services", {}),
             device.get("sonic-techsupport", {}),

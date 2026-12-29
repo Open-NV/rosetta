@@ -53,6 +53,7 @@ from . import (
     sonic_frr,
     sonic_macsec,
     sonic_mirror,
+    sonic_pfcwd,
     sonic_qos,
     sonic_routes,
     sonic_services,
@@ -155,6 +156,7 @@ class Projection:
     sonic_buffer_rows: list = field(default_factory=list)
     frr: dict = field(default_factory=dict)
     qos: dict = field(default_factory=dict)
+    pfcwd: dict = field(default_factory=dict)
     nvgre: dict = field(default_factory=dict)
     sonic_vxlan_db: dict = field(default_factory=dict)
     sonic_services_db: dict = field(default_factory=dict)
@@ -503,6 +505,8 @@ class Projection:
             device.setdefault("routing", {})["sonic-vrrp"] = self.sonic_vrrp_rows
         if self.frr:
             device.setdefault("routing", {})["sonic-frr"] = self.frr
+        if self.pfcwd:
+            device["sonic-pfc-watchdog"] = sonic_pfcwd.parse(self.pfcwd)
         if self.qos:
             device["sonic-qos"] = self.qos
         if self.sonic_macsec_rows:
@@ -1503,6 +1507,11 @@ class Projection:
             self.sonic_vrrp_rows.append(sonic_vrrp.parse_row(table, key, fields))
             return True
         if sonic_frr.consume(self.frr, table, key, fields):
+            return True
+        if table == "PFC_WD":
+            if key in self.pfcwd:
+                raise ConfigError("Duplicate SONiC PFC watchdog row")
+            self.pfcwd[key] = dict(fields)
             return True
         if sonic_qos.consume(self.qos, table, key, fields):
             return True

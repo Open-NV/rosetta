@@ -543,6 +543,40 @@
       }
     }
   },
+  "eos-aging-scope-discard": {
+    "native_sha256": "83a7b0eac4ef11db2dbe43dc6c5de13c9b04ca85ec6e7f1e3684906a4e599ef7",
+    "statements": 4,
+    "syntax_sha256": "c42770f0c8359faac6223b6a4213c75a461722f144cd4e5719f49482ce392025",
+    "typed": {
+      "opennv-rosetta:device": {
+        "mac-aging": {
+          "global-seconds": 0,
+          "profile": "eos"
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "drop": true,
+              "mac-address": "0200.0000.0240",
+              "vlan": 240
+            }
+          ],
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "EXTRANET",
+                "vlan-id": 240
+              },
+              "vlan-id": 240
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-bfd-profile-intervals": {
     "native_sha256": "7b3aa0adc58790489a7a013d0df173fd8ebc0d5ef81f61e24e644f9e11371302",
     "statements": 2,
@@ -1598,7 +1632,35 @@
     "native_sha256": "99f34f883e1bd230781edcd4f2bf305859ff720bbcd4b39c189f49902733841c",
     "statements": 7,
     "syntax_sha256": "bf1bb056b7b037142b2fa9ea41ea07ecb9ed34c2876aed3df4fbbfa326fef20e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-CONTINUE",
+              "statement": [
+                {
+                  "action": "permit",
+                  "add-community": "64512:10",
+                  "match-ipv4-prefix-list": "LAB-V4",
+                  "on-match": {
+                    "goto": 30,
+                    "profile": "eos"
+                  },
+                  "sequence": 10
+                },
+                {
+                  "action": "permit",
+                  "local-preference": 210,
+                  "match-ipv4-prefix-list": "LAB-PREFERRED",
+                  "sequence": 30
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-copp-class-arp": {
     "native_sha256": "988eb8bbe7b27cacda26fd6d8efa56a6b1dde66cace9368ffa1c061a5739c45d",
@@ -4276,6 +4338,148 @@
     "syntax_sha256": "97e5a83510dde07c56c5a41db3b37d880d535b76f7a0009b66bf6acf9b8b9720",
     "typed": null
   },
+  "eos-jump-in-and-next-out": {
+    "native_sha256": "a85b07867f69312d1233e5216c770c7e2d1b6ac5b9d459d4b32b034ed79ec789",
+    "statements": 26,
+    "syntax_sha256": "e8bdb188554ab3d5f2978d193fb5be0f0d48969752e80e777362ae1f79041ba2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.102",
+                "config": {
+                  "peer-controls": {
+                    "profile": "eos",
+                    "route-map-in": "LAB-PEER-IN",
+                    "route-map-out": "LAB-EOS-OUT"
+                  },
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-DENY-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.128/25",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "LAB-DENY-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.128/25",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "LAB-EOS-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/25",
+                  "sequence": 10
+                },
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.128/25",
+                  "sequence": 20
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "LAB-PEER-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/25",
+                  "sequence": 10
+                },
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.128/25",
+                  "sequence": 20
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB-EOS-OUT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "LAB-EOS-OUT",
+                  "on-match": {
+                    "next": true,
+                    "profile": "eos"
+                  },
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "match-ipv4-prefix-list": "LAB-DENY-OUT",
+                  "sequence": 20
+                },
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "LAB-EOS-OUT",
+                  "sequence": 30
+                }
+              ]
+            },
+            {
+              "name": "LAB-PEER-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "LAB-PEER-IN",
+                  "on-match": {
+                    "goto": 30,
+                    "profile": "eos"
+                  },
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "match-ipv4-prefix-list": "LAB-PEER-IN",
+                  "sequence": 20
+                },
+                {
+                  "action": "deny",
+                  "match-ipv4-prefix-list": "LAB-DENY-IN",
+                  "sequence": 30
+                },
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "LAB-PEER-IN",
+                  "sequence": 40
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-l2-dai-boundary": {
     "native_sha256": "c47e3db9455a2f262dd5f598b600f97807d82a9d6b7fe449f96d6dafec19758a",
     "statements": 14,
@@ -4732,7 +4936,14 @@
     "native_sha256": "ee058f6638aa9f52c263fffb8d4dae67b294ce6c2c9d858d8e6764cbc85ef543",
     "statements": 1,
     "syntax_sha256": "18f76834d3d0ab9fb03f562bb5e4438b783804c3eb67751710e2ec54d01f4ba9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "mac-aging": {
+          "global-seconds": 300,
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-macsec-mka-profile": {
     "native_sha256": "3c9525a23faca423e24964d5e08ac84c79eaa9ee37f0e92f283f0446979938c4",

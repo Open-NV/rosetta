@@ -272,3 +272,17 @@ python lab/sonic/compare_campaign.py "$plan"
 
 Replay the captured results offline with
 `python -m pytest -q tests/opennv/test_sonic_mux.py tests/opennv/test_sonic_capture.py`.
+
+## PFC watchdog configuration
+
+The [nine configurations](campaign-pfcwd-9.json) cover timer limits, three actions, port overrides, statistics history and two priority masks. The [readbacks](../../fixtures/captures/sonic/campaigns/sonic-pfcwd-9/manifest.json) compare only the selected CONFIG_DB fields. [Hardware validation](../../docs/sonic-pfc-watchdog.md) remains open.
+
+Use a fresh prepared cache and verify that no other network guest is running. Wait for cleanup between campaigns.
+
+```sh
+plan=lab/sonic/campaign-pfcwd-9.json
+bash lab/sonic/run.sh campaign "$plan"
+python lab/sonic/compare_campaign.py "$plan"
+```
+
+Offline replay uses `python -m pytest -q tests/opennv/test_sonic_pfcwd.py tests/opennv/test_sonic_capture.py`.

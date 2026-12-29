@@ -6,7 +6,7 @@ Rosetta records explicit port settings in `interfaces/interface/config/ethernet`
 |---|---|---|
 | [IOS](../fixtures/hardware/ios.json) | Numeric or automatic speed, duplex, receive pause, UDLD port state, transceiver polling | Copper and optical modes vary by port. The [CGS 2520 polling case](https://www.cisco.com/c/en/us/td/docs/switches/connectedgrid/cgs2520/software/release/15-2-3-ea/tempwrdom.html) uses 30–599 seconds. |
 | [Autonomous XE](../fixtures/hardware/iosxe.json) | Separate controls or a combined `port-settings` command, receive pause, UDLD interval and port state, optics polling | The [Catalyst 9300 combined form](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/int_hw/b_1718_int_and_hw_9300_cg/configuring_interface_characteristics.html) orders speed, duplex and negotiation. Its [17.13 polling example](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-13/command_reference/b_1713_9300_cr/interface_and_hardware_commands.pdf#page=68) uses 300–3600 seconds. |
-| [Managed XE](../fixtures/hardware/iosxe_sdwan.json) | Explicit `negotiation auto` and selected 26.2.1 RJ45 `port-settings` combinations | Confirm [qualified syntax](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html), controller ownership, preview, attachment and deployed configuration for the exact model. |
+| [Managed XE](../fixtures/hardware/iosxe_sdwan.json) | Explicit negotiation controls on 10G SFP+ ports and selected 26.2.1 RJ45 `port-settings` combinations | Confirm [qualified syntax](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html), controller ownership, preview, attachment and deployed configuration for the exact model. |
 | [NX-OS](../fixtures/hardware/nxos.json) | 25G negotiation, RS-IEEE FEC, receive pause, UDLD feature and aggressive mode | [Copper 25G](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-105x/m_configuring_basic_interface_parameters_93x.html) requires a matching negotiated link. The disabled variant is a negative test. |
 | [IOS XR](../fixtures/hardware/iosxr.json) | Speed, ingress flow control, standard FEC and explicit carrier timers | The [Cisco 8000 carrier-delay reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/ethernet-interface-commands.html) gives an effective floor of 10 ms. Smaller configured values trigger review. Separate timer commands can overwrite each other, so the parser requires a single statement. |
 | [EOS](../fixtures/hardware/eos.json) | Numeric speed and duplex with optional forced or auto mode, independent pause directions, open error correction and upstream/downstream tracking roles | Consult the [Ethernet ports guide](https://www.arista.com/en/um-eos/eos-ethernet-ports) for media and breakout constraints. Confirm sibling lanes are unused before any isolated breakout test. |
@@ -41,3 +41,42 @@ Cisco introduced [combined port settings](https://www.cisco.com/c/en/us/td/docs/
 This subset assumes a physical GigabitEthernet RJ45 port with a three-part port number. Interface names alone cannot identify a transceiver. Exclude SFP and SFP+ ports and confirm actual speed and duplex options on the installed module. The model limits fixed rates here to 10, 100 and 1000 Mbps, rejects half duplex at 1000 Mbps and rejects automatic duplex with explicitly disabled negotiation. The examples leave advertisement lists and partial reset requests outside the supported subset.
 
 Review the Manager preview and the deployed `show running-config yang` output. Ordinary running configuration can display separate commands for the same settings. A spelling difference alone cannot establish drift or verify the negotiated result. Compare the working port, the far end and error counters on the intended hardware.
+# Ethernet interface names and ranges
+
+IOS and IOS XE range expansion accepts these spaced and compact Ethernet
+interface spellings, case-insensitively. It expands ranges to the canonical
+long interface names used by the shared interface model.
+
+| Canonical name | Accepted alias |
+| --- | --- |
+| `GigabitEthernet` | `Gi` |
+| `TenGigabitEthernet` | `Te` |
+| `TwentyFiveGigE` | `Twe` |
+| `FortyGigabitEthernet` | `Fo` |
+| `HundredGigE` | `Hu` |
+
+For example, `interface range Gi 1/0/1 - 2` expands to
+`interface GigabitEthernet1/0/1` and `interface GigabitEthernet1/0/2`.
+The matching logic treats spaced and compact aliases as the same port when
+checking for overlapping declarations. Cisco documents spaced and compact
+forms, including `gi 1/0/1` and `gi1/0/1`, on Catalyst 3850 IOS XE 3SE. The
+Catalyst 9600 IOS XE 26.x interface guide lists the aliases `gi`, `twe`, `fo`,
+and `hu` for their corresponding Ethernet interface types. Availability of a
+particular interface type still depends on the device and installed hardware.
+
+## Vendor references
+
+- [Catalyst 9600 IOS XE 26.x Configuring Interface Characteristics](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/26-x/configuration_guide/int_hw/b_26x_int_and_hw_9600_cg/configuring_interface_characteristics.html)
+- [Catalyst 3850 IOS XE 3SE Configuring Interface Characteristics](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3850/software/release/3se/int_hw_components/configuration_guide/b_int_3se_3850_cg/b_int_3se_3850_cg_chapter_010.html)
+
+## SD-WAN Manager and 10G optical ports
+
+The [Cisco upgrade and template guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/install-upgrade-17-2-later.html) distinguishes a 10G interface fitted with a 1GE SFP from one fitted with a 10GE SFP+. A port name alone cannot establish the module type. The [three device-side examples](../fixtures/hardware/iosxe_sdwan.json) preserve explicit negotiation choices.
+
+| Router, image and module | Device-side setting | Verification |
+|---|---|---|
+| C8500-12X, 17.6.3a, 10GE SFP+ | `no negotiation auto` | Check the OFF choice in the feature template before upgrading. |
+| C8500-12X, 17.6.4, supported 1GE SFP | `negotiation auto` | Check the detected speed and partner on the 10G interface. |
+| C8300, 17.15.1 or later, 10GE SFP+ | `negotiation auto` | Check Manager delivery, effective link type and traffic at both ends. |
+
+The guide also identifies the C8500L-8S4X at the 17.15.1 boundary. On some combinations the reported link type stays forced regardless of the configured value. The [C8500 bay guide](https://www.cisco.com/c/en/us/td/docs/routers/cloud_edge/c8500/software-configuration-guide/c8500-software-config-guide/overview-of-c8500/bay-configuration-c8500-12x4qc.html) explains why a 1G module can retain a TenGigabitEthernet interface name. Confirm the exact PID, slot and software release in the [transceiver matrix](https://tmgmatrix.cisco.com/). The parser constrains the standalone negative form in the managed profile to a three-component TenGigabitEthernet port. It cannot determine the installed optic. These are documentation-based examples awaiting a managed edge and physical peer.

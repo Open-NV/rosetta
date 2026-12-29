@@ -76,13 +76,21 @@ EXPECTED = {
 
 
 def main() -> int:
-    if len(sys.argv) != 3:
-        print("Usage: session.py CONTAINER_ID CAPTURE_DIR", file=sys.stderr)
+    if len(sys.argv) not in (3, 4) or sys.argv[3:] not in ([], ["policy"], ["policy-continue"]):
+        print(
+            "Usage: session.py CONTAINER_ID CAPTURE_DIR [policy|policy-continue]", file=sys.stderr
+        )
         return 2
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from cli_session import CliPty
 
-    cid, capture_dir = sys.argv[1:]
+    cid, capture_dir = sys.argv[1:3]
+    continuation = sys.argv[3:] == ["policy-continue"]
+    plan = STEPS
+    if continuation:
+        import continue_policy
+
+        plan = continue_policy.steps(STEPS)
     del cid  # CliPty owns the exact guest identity checks used by the lab.
     root = Path(capture_dir)
     root.mkdir(parents=True, exist_ok=True)
@@ -104,7 +112,7 @@ def main() -> int:
         port_line = "interface Ethernet" + ports[0]
         steps = [
             (port_line if command == "interface Ethernet1" else command, mode)
-            for command, mode in STEPS
+            for command, mode in plan
         ]
         expected = {
             line.replace("interface Ethernet1", port_line, 1)
@@ -137,6 +145,11 @@ def main() -> int:
         }
         if expected != readback:
             raise RuntimeError("allowlisted policy readback did not match exactly")
+        if continuation:
+            scoped = continue_policy.selected_config(running)
+            verified = root / "continuation.cfg"
+            verified.write_text(scoped, encoding="ascii")
+            verified.chmod(0o600)
         (root / "policy-candidate.txt").write_text("\n".join(candidate) + "\n")
         (root / "policy-config-verified.txt").write_text("\n".join(sorted(readback)) + "\n")
         for path in (root / "policy-candidate.txt", root / "policy-config-verified.txt"):

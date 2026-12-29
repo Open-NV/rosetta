@@ -2686,5 +2686,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/xe-16/nat-xe-16-book/iadnat-cgn.html",
     "assumption": "Explicit traditional NAT mode is separate from an omitted mode. This is an offline reversal example only. Active mode changes are disallowed. Review mappings, translations and platform-specific restrictions in an isolated lab.",
     "native": "ip nat settings mode default\n"
+  },
+  {
+    "id": "iosxe-continue-next-deny",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-route-map-continue.html",
+    "assumption": "A matched prefix continues to the next sequence. Verify direction and final disposition on an isolated BGP neighbor.",
+    "native": "ip prefix-list LAB-LINK seq 10 permit 203.0.113.0/24\nroute-map LAB-IN permit 10\n match ip address prefix-list LAB-LINK\n continue\nroute-map LAB-IN deny 20\n match ip address prefix-list LAB-LINK\nroute-map LAB-IN permit 30\n"
+  },
+  {
+    "id": "iosxe-aging-scope-discard",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/cdp-lldp-mac-udld/cdp-lldp-mac-udld-configuration-guide/c-configure-mac.html",
+    "assumption": "Catalyst 9000. Confirm the routed timer on the target SKU and verify that the dynamic entry expiry does not affect the explicit drop.",
+    "native": "vlan 240\n name EXTRANET\nmac address-table aging-time 120\nmac address-table aging-time 600 vlan 240\nmac address-table aging-time 0 routed-mac\nmac address-table static 0200.0000.0240 vlan 240 drop\n"
   }
 ]

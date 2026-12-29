@@ -62,15 +62,12 @@ def post_withdrawal_ok(output: str) -> bool:
 
 
 def save_evidence(fields: dict[str, object]) -> Path:
-    root = (
-        Path(
-            os.environ.get(
-                "ROSETTA_CACHE_DIR",
-                str(Path.home() / "Library" / "Caches" / "opennv-rosetta" / "eos"),
-            )
+    root = Path(
+        os.environ.get(
+            "ROSETTA_CACHE_DIR",
+            str(Path.home() / "Library" / "Caches" / "opennv-rosetta" / "eos"),
         )
-        / "policy"
-    )
+    ) / ("policy-continue" if fields.get("inbound_rechecked_after_export") else "policy")
     root.mkdir(parents=True, exist_ok=True)
     root.chmod(0o700)
     now = dt.datetime.now(dt.timezone.utc)
@@ -105,7 +102,7 @@ def worker_source() -> str:
     return codec + "\n" + policy
 
 
-def run(cid: str) -> int:
+def run(cid: str, continuation: bool = False) -> int:
     peer_invoke.verify_container(cid)
     proc: subprocess.Popen[bytes] | None = None
     try:
@@ -135,6 +132,12 @@ def run(cid: str) -> int:
         peer_invoke.control(proc, "CHECK_INBOUND")
         peer_invoke.next_event(events, "export_policy_verified", 15)
 
+        if continuation:
+            stable = query(cid, ALLOWED_IN)
+            selected, denied = accepted_and_denied(stable)
+            if not selected or denied or not local_exports_selected(stable):
+                raise PolicyError("policy changed before the peer withdrawal")
+
         peer_invoke.control(proc, "WITHDRAW")
         peer_invoke.next_event(events, "withdraw_sent", 5)
         withdrawn = False
@@ -153,6 +156,7 @@ def run(cid: str) -> int:
             raise PolicyError("peer worker did not exit cleanly")
         saved = save_evidence(
             {
+                **({"inbound_rechecked_after_export": True} if continuation else {}),
                 "inbound_allowed_selected_via_peer": True,
                 "inbound_denied_absent": True,
                 "both_export_candidates_selected_locally": True,
@@ -185,11 +189,11 @@ def run(cid: str) -> int:
 
 
 def main() -> int:
-    if len(sys.argv) != 2:
-        print("Usage: invoke.py OWNED_CONTAINER_ID", file=sys.stderr)
+    if len(sys.argv) not in (2, 3) or sys.argv[2:] not in ([], ["policy"], ["policy-continue"]):
+        print("Usage: invoke.py OWNED_CONTAINER_ID [policy|policy-continue]", file=sys.stderr)
         return 2
     try:
-        return run(sys.argv[1])
+        return run(sys.argv[1], sys.argv[2:] == ["policy-continue"])
     except (PolicyError, peer_invoke.CheckError, OSError, subprocess.SubprocessError) as exc:
         detail = (
             str(exc)

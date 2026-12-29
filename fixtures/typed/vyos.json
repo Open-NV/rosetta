@@ -709,6 +709,64 @@
     }
   },
   {
+    "id": "routemap-continue-next-vyos",
+    "native": "set policy route-map FLOW rule 10 action permit\nset policy route-map FLOW rule 10 on-match next\nset policy route-map FLOW rule 20 action permit\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "FLOW",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "on-match": {
+                    "profile": "vyos",
+                    "next": true
+                  }
+                },
+                {
+                  "sequence": 20,
+                  "action": "permit"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "routemap-continue-goto-bounds-vyos",
+    "native": "set policy route-map FLOW rule 10 action permit\nset policy route-map FLOW rule 10 on-match goto 65535\nset policy route-map FLOW rule 65535 action permit\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "FLOW",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "on-match": {
+                    "profile": "vyos",
+                    "goto": 65535
+                  }
+                },
+                {
+                  "sequence": 65535,
+                  "action": "permit"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "prefix-0",
     "native": "set policy prefix-list LAB-OUT rule 10 action deny\nset policy prefix-list LAB-OUT rule 10 prefix 0.0.0.0/0\n",
     "expected": {

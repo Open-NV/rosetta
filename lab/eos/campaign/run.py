@@ -29,6 +29,7 @@ DEFAULT_CASE_SET_ID = "eos-campaign-default-v1"
 ROUTING_CASE_SET_PATH = Path(__file__).with_name("routing-cases-v1.json")
 SWITCH_CASE_SET_PATH = Path(__file__).with_name("switch-cases-v1.json")
 DHCPV6_CASE_SET_PATH = Path(__file__).with_name("dhcpv6-v1.json")
+MAC_AGING_CASE_SET_PATH = Path(__file__).with_name("mac-aging-v1.json")
 
 
 def _steps(*items: tuple[str, str]) -> list[dict[str, str]]:
@@ -655,6 +656,8 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = SWITCH_CASE_SET_PATH.with_name("access-v1.json")
     elif case_set_id == "eos-mirror-security-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("mirror-security-v1.json")
+    elif case_set_id == "eos-mac-aging-v1":
+        manifest_path = MAC_AGING_CASE_SET_PATH
     else:
         raise ValueError("unknown fixed EOS campaign case set")
     try:
@@ -738,6 +741,7 @@ def _global_statement(line: str) -> bool:
             "ip dhcp snooping vlan ",
             "ip arp inspection vlan ",
             "mac address-table static ",
+            "mac address-table aging-time ",
         )
     )
 
@@ -774,6 +778,12 @@ def _scoped_lines(lines):
 
 
 def filter_readback(config: str, expected: list[str]) -> tuple[list[str], list[str]]:
+    if any(line.startswith("mac address-table aging-time ") for line in expected):
+        timers = [
+            line for line in config.splitlines() if line.startswith("mac address-table aging-time ")
+        ]
+        if len(timers) > 1:
+            raise CampaignError("Ambiguous global MAC aging time")
     if any(line.startswith(" ") for line in expected):
         scoped = dict(_scoped_lines(expected))
         if len(scoped) != len(expected):
@@ -1065,6 +1075,7 @@ def run_campaign(
             "eos-rip-peer-v1",
             "eos-l2-services-v1",
             "eos-switch-targets-v1",
+            "eos-mac-aging-v1",
             "eos-link-v1",
             "eos-link-retry-v1",
             "eos-link-storm-v1",

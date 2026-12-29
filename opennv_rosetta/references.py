@@ -97,6 +97,9 @@ def check_references(
             ref("eos-ipsec-external-authentication-material", index, False)
     interfaces = device.get("interfaces", {}).get("interface", [])
     interface_names = {row["name"] for row in interfaces}
+    for index, row in enumerate(device.get("sonic-pfc-watchdog", {}).get("row", []), 1):
+        if row["interface"] != "GLOBAL":
+            ref("sonic-pfc-watchdog-port", index, row["interface"] in interface_names)
     for index, row in enumerate(device.get("vyos-eapol", {}).get("ethernet-eapol", []), 1):
         ref("vyos-eapol-ethernet-interface", index, row["interface"] in interface_names)
         # Key material and PKI trust stores are intentionally external.
@@ -276,6 +279,8 @@ def check_references(
             "sonic-fg-ecmp-link", index, not member.get("link") or member["link"] in interface_names
         )
     vlan_ids = {row["vlan-id"] for row in device.get("vlans", {}).get("vlan", [])}
+    for index, timer in enumerate(device.get("mac-aging", {}).get("vlan-timer", []), 1):
+        ref("mac-aging-vlan", index, timer["vlan"] in vlan_ids)
     if controls := device.get("eos-vlan-controls"):
         groups = controls.get("vlan-trunk-groups", [])
         names = {r["name"] for r in groups}

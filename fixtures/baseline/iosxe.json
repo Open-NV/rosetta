@@ -794,6 +794,47 @@
       }
     }
   },
+  "iosxe-aging-scope-discard": {
+    "native_sha256": "4e9d63f27327bd65abbdda830d7ca44b780d9cc208ef320f2750b457ffaa752e",
+    "statements": 6,
+    "syntax_sha256": "04c29de6d3efd1c32ef4a9a1ec27e6e47735ff0804efdecad97ac3d7f95f84e3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "mac-aging": {
+          "global-seconds": 120,
+          "profile": "iosxe",
+          "routed-seconds": 0,
+          "vlan-timer": [
+            {
+              "seconds": 600,
+              "vlan": 240
+            }
+          ]
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "drop": true,
+              "mac-address": "0200.0000.0240",
+              "vlan": 240
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "EXTRANET",
+                "vlan-id": 240
+              },
+              "vlan-id": 240
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-api-netconf": {
     "native_sha256": "b564d10d57cdd920499bd0b53643054029ad95b1b80f1bf9e43ff3fbf99b831c",
     "statements": 1,
@@ -1925,7 +1966,84 @@
     "native_sha256": "d12abdb4e89a0a9f797a265bef1a082afed71df45f9f2d390cdbd60c200ec607",
     "statements": 7,
     "syntax_sha256": "2f108bdd4cde8e925389e5f33fb09968ea9aa18f8f61d5ca05ad36fa34fb5bba",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-CONTINUE",
+              "statement": [
+                {
+                  "action": "permit",
+                  "add-community": "64512:10",
+                  "match-ipv4-prefix-list": "LAB-V4",
+                  "on-match": {
+                    "goto": 30,
+                    "profile": "iosxe"
+                  },
+                  "sequence": 10
+                },
+                {
+                  "action": "permit",
+                  "local-preference": 210,
+                  "match-ipv4-prefix-list": "LAB-PREFERRED",
+                  "sequence": 30
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-continue-next-deny": {
+    "native_sha256": "ab48c075dd865436ae08aa3bdee06404bc08f219e948517b25d021d79a287c7d",
+    "statements": 7,
+    "syntax_sha256": "cda3ec3642d1f4f17c362e94cb69496c294e6e7014a1762a815e4f794bd6a295",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-LINK",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "LAB-LINK",
+                  "on-match": {
+                    "next": true,
+                    "profile": "iosxe"
+                  },
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "match-ipv4-prefix-list": "LAB-LINK",
+                  "sequence": 20
+                },
+                {
+                  "action": "permit",
+                  "sequence": 30
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-copp-class-police": {
     "native_sha256": "7a38b92495b17d137f04cd88c6886f4d600e92075e17643ed853ebec5ea5a88f",

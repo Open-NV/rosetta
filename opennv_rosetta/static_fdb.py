@@ -33,7 +33,8 @@ def normalize_mac(value):
 class Entry:
     vlan: int
     mac_address: str
-    interface: str
+    interface: str | None
+    drop: bool = False
 
 
 def validate(profile, entries, *, vlan_rows=(), interface_rows=()):
@@ -70,12 +71,19 @@ def validate(profile, entries, *, vlan_rows=(), interface_rows=()):
             _fail("Use canonical lowercase static MAC addresses")
         if row.vlan not in vlans:
             _fail("Static FDB VLAN must be explicitly defined")
-        if not isinstance(row.interface, str) or not row.interface.strip():
-            _fail("Static FDB interface is required")
         key = (row.vlan, mac)
         if key in seen:
             _fail("Duplicate static MAC in VLAN")
         seen.add(key)
+        if type(row.drop) is not bool:
+            _fail("Invalid static FDB action")
+        if row.drop:
+            if row.interface is not None:
+                _fail("Static MAC drop cannot have a forwarding interface")
+            normalized.append(row)
+            continue
+        if not isinstance(row.interface, str) or not row.interface.strip():
+            _fail("Static FDB interface is required")
         target = interfaces.get(_interface_key(row.interface))
         if target is None:
             _fail("Static FDB interface must be explicitly modeled")
@@ -129,11 +137,14 @@ def from_candidate(data):
         _fail("Invalid static FDB entries")
     entries = []
     for row in rows:
-        if not isinstance(row, dict) or set(row) != {"vlan", "mac-address", "interface"}:
+        if not isinstance(row, dict):
             _fail("Invalid static FDB entry")
-        if not isinstance(row["interface"], str):
-            _fail("Invalid static FDB interface")
-        entries.append(Entry(row["vlan"], row["mac-address"], row["interface"]))
+        if set(row) == {"vlan", "mac-address", "interface"} and isinstance(row["interface"], str):
+            entries.append(Entry(row["vlan"], row["mac-address"], row["interface"]))
+        elif set(row) == {"vlan", "mac-address", "drop"} and row["drop"] is True:
+            entries.append(Entry(row["vlan"], row["mac-address"], None, drop=True))
+        else:
+            _fail("Expected a single static FDB destination or explicit drop")
     return data["profile"], entries
 
 
@@ -144,6 +155,9 @@ def render(data, *, profile, vlan_rows=(), interface_rows=()):
     normalized = validate(profile, entries, vlan_rows=vlan_rows, interface_rows=interface_rows)
     lines = []
     for row in normalized:
+        if row.drop:
+            lines.append(f"mac address-table static {row.mac_address} vlan {row.vlan} drop\n")
+            continue
         destination = "interface " + row.interface
         if profile == "nxos":
             if row.interface.casefold().startswith("port-channel"):
@@ -164,14 +178,17 @@ class Projection:
         return cls(profile, [])
 
     def cli(self, statement):
-        if statement.parents:
+        if statement.parents or self.profile not in PROFILES:
             return False
+        if drop := re.fullmatch(
+            r"mac address-table static (\S+) vlan ([1-9][0-9]{0,3}) drop", statement.command
+        ):
+            self.entries.append(Entry(int(drop[2]), normalize_mac(drop[1]), None, drop=True))
+            return True
         match = re.fullmatch(
             r"mac address-table static (\S+) vlan ([1-9][0-9]{0,3}) interface ([a-zA-Z-]+ ?[0-9]+(?:/[0-9]+){0,3})",
             statement.command,
         )
-        if self.profile not in PROFILES:
-            return False
         if match:
             target = match[3]
             if self.profile == "nxos" and target.casefold().startswith("po"):
@@ -203,7 +220,15 @@ class Projection:
                 {
                     "vlan": row.vlan,
                     "mac-address": row.mac_address,
-                    "interface": interface_names.get(_interface_key(row.interface), row.interface),
+                    **(
+                        {"drop": True}
+                        if row.drop
+                        else {
+                            "interface": interface_names.get(
+                                _interface_key(row.interface), row.interface
+                            )
+                        }
+                    ),
                 }
                 for row in self.entries
             ],

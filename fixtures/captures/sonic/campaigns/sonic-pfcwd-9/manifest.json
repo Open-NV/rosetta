@@ -1,0 +1,57 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-pfcwd-9",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 9,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-pfcwd-min-drop",
+      "status": "passed",
+      "input_sha256": "289b9b8c742cc8d6d07538fc7ce10d33c56f3f11b4b409d51291935996fec523"
+    },
+    {
+      "case_id": "sonic-pfcwd-max-forward",
+      "status": "passed",
+      "input_sha256": "1f33ce2d827f40439ade99c360c2ca68e9e9ad16b90b6feeb06de7bdbbccbd23"
+    },
+    {
+      "case_id": "sonic-pfcwd-alert-history",
+      "status": "passed",
+      "input_sha256": "b2b1611d3b24e1d27820ab8266fc560d5a115319763fcaf1d19b76b058057d87"
+    },
+    {
+      "case_id": "sonic-pfcwd-history-off",
+      "status": "passed",
+      "input_sha256": "d86a07c938ada7bf6e813c8df676d7c9d34e0b206ae8953f1f28e3f2968ba4f5"
+    },
+    {
+      "case_id": "sonic-pfcwd-poll-min",
+      "status": "passed",
+      "input_sha256": "73c9ad17bcbc93507c0864a48d3bb87ab6b669962326e7acd5c691b353b61864"
+    },
+    {
+      "case_id": "sonic-pfcwd-poll-max",
+      "status": "passed",
+      "input_sha256": "4fc6df4bc02b320d975a6a03cd1d2f5675131432eaf982dc231c22dce2540de6"
+    },
+    {
+      "case_id": "sonic-pfcwd-mixed",
+      "status": "passed",
+      "input_sha256": "2088f9081931eef7e6f9c4864d41c896dbac95f7f1b3209bc1119e60c059911f"
+    },
+    {
+      "case_id": "sonic-pfcwd-port",
+      "status": "passed",
+      "input_sha256": "84db2016154875ad22f7c0852e913bc53c0b9408cc13123a8d02fb0149d3a497"
+    },
+    {
+      "case_id": "sonic-pfcwd-priorities",
+      "status": "passed",
+      "input_sha256": "7273632e52742381d0c2407986377b2b5fceec0ca1ed1948cdd2251a942de8af"
+    }
+  ]
+}

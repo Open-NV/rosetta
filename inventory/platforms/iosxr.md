@@ -105,7 +105,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SVI and IRB | P | — | [Path](../schema/search.md#match-iosxr-svi-and-irb) | [Strict 4](../../fixtures/research/iosxr.json#L913) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | ? | — | [Path](../schema/search.md#match-iosxr-vtp-and-dtp) | — | Version, domain, pruning, server/client/transparent and negotiation |
 | Private VLAN | ? | — | — | — | Isolated, community, promiscuous, associations and trunk mapping |
-| Bridging and FDB | V | — | [Path](../schema/search.md#match-iosxr-bridging-and-fdb) | [Strict 5](../../fixtures/research/iosxr.json#L1830) · [Inspect 1](../../fixtures/research/iosxr.json#L920) | Bridge groups, STP domains, aging, static MAC and unknown unicast |
+| Bridging and FDB | V | — | [Path](../schema/search.md#match-iosxr-bridging-and-fdb) | [Strict 5](../../fixtures/research/iosxr.json#L1830) · [Inspect 1](../../fixtures/research/iosxr.json#L920) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast |
 | STP | P | [documented 578](#source-578) | [Path](../schema/search.md#match-iosxr-stp) | [Strict 1](../../fixtures/research/iosxr.json#L927) · [Plan 1](../../fixtures/hardware/iosxr.json#L273) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | P | — | [Path](../schema/search.md#match-iosxr-stp-edge-protection) | [Plan 2](../../fixtures/hardware/iosxr.json#L192) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | P | — | [Path](../schema/search.md#match-iosxr-storm-control) | [Strict 1](../../fixtures/research/iosxr.json#L934) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
@@ -165,7 +165,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Prefix sets | V | — | [Path](../schema/search.md#match-iosxr-prefix-sets) | [Vector 7](../../fixtures/typed/iosxr.json#L1000) · [Strict 5](../../fixtures/research/iosxr.json#L17) · [Candidate 1](../../fixtures/research/iosxr.json#L164) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
 | Community sets | V | — | [Path](../schema/search.md#match-iosxr-community-sets) | [Strict 1](../../fixtures/research/iosxr.json#L1060) | Standard, expanded, extended, large, regex, exact and additive |
 | AS path lists | V | — | [Path](../schema/search.md#match-iosxr-as-path-lists) | [Strict 1](../../fixtures/research/iosxr.json#L1067) | Regex, AS sets, dotted notation, private AS and ordering |
-| Route maps | - | — | — | — | Sequence, match groups, set actions, continue, call, permit and deny |
+| Route maps | - | — | — | — | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
 | Routing Policy Language | V | — | [Path](../schema/search.md#match-iosxr-routing-policy-language) | [Vector 6](../../fixtures/typed/iosxr.json#L903) · [Strict 4](../../fixtures/research/iosxr.json#L24) · [Candidate 2](../../fixtures/research/iosxr.json#L157) · [Inspect 1](../../fixtures/research/iosxr.json#L262) | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
 
 ## BGP
@@ -262,7 +262,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Policing | P | [documented 865](#source-865) | [Path](../schema/search.md#match-iosxr-policing) | [Vector 1](../../fixtures/typed/iosxr.json#L3147) · [Strict 2](../../fixtures/research/iosxr.json#L1158) | Single/two rate, burst, units, color actions, counters and service hierarchy |
 | Shaping and scheduling | P | [documented 865](#source-865) | [Path](../schema/search.md#match-iosxr-shaping-and-scheduling) | [Vector 1](../../fixtures/typed/iosxr.json#L3098) · [Strict 2](../../fixtures/research/iosxr.json#L766) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
 | Buffers and WRED | H | — | [Path](../schema/search.md#match-iosxr-buffers-and-wred) | [Strict 12](../../fixtures/research/iosxr.json#L2089) · [Plan 1](../../fixtures/hardware/iosxr.json#L93) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
-| Lossless Ethernet | H | — | [Path](../schema/search.md#match-iosxr-lossless-ethernet) | [Plan 2](../../fixtures/hardware/iosxr.json#L30) | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
+| Lossless Ethernet | H | — | [Path](../schema/search.md#match-iosxr-lossless-ethernet) | [Plan 2](../../fixtures/hardware/iosxr.json#L30) | PFC, watchdog actions and timers, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
 | TCAM and hardware profiles | H | [caveat 812](#source-812) | [Path](../schema/search.md#match-iosxr-tcam-and-hardware-profiles) | [Plan 2](../../fixtures/hardware/iosxr.json#L102) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 
 ## SD-WAN

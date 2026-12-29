@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [198](../fixtures/typed/ios.json) | [310](../fixtures/research/ios.json) | 292 | 0 | 144 |
-| iosxe | [218](../fixtures/typed/iosxe.json) | [384](../fixtures/research/iosxe.json) | 350 | 0 | 157 |
+| ios | [204](../fixtures/typed/ios.json) | [312](../fixtures/research/ios.json) | 295 | 0 | 144 |
+| iosxe | [223](../fixtures/typed/iosxe.json) | [386](../fixtures/research/iosxe.json) | 353 | 0 | 157 |
 | iosxe_sdwan | [228](../fixtures/typed/iosxe_sdwan.json) | [215](../fixtures/research/iosxe_sdwan.json) | 201 | 0 | 92 |
-| nxos | [183](../fixtures/typed/nxos.json) | [327](../fixtures/research/nxos.json) | 291 | 0 | 143 |
+| nxos | [187](../fixtures/typed/nxos.json) | [328](../fixtures/research/nxos.json) | 293 | 0 | 143 |
 | iosxr | [151](../fixtures/typed/iosxr.json) | [430](../fixtures/research/iosxr.json) | 343 | 51 | 138 |
-| eos | [165](../fixtures/typed/eos.json) | [303](../fixtures/research/eos.json) | 270 | 0 | 151 |
-| sonic | [119](../fixtures/typed/sonic.json) | [379](../fixtures/research/sonic.json) | 376 | 0 | 171 |
-| vyos | [153](../fixtures/typed/vyos.json) | [394](../fixtures/research/vyos.json) | 375 | 0 | 164 |
+| eos | [170](../fixtures/typed/eos.json) | [305](../fixtures/research/eos.json) | 274 | 0 | 151 |
+| sonic | [123](../fixtures/typed/sonic.json) | [388](../fixtures/research/sonic.json) | 385 | 0 | 172 |
+| vyos | [155](../fixtures/typed/vyos.json) | [396](../fixtures/research/vyos.json) | 377 | 0 | 164 |
 
 ## ios
 
@@ -58,7 +58,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-v4-local-preference | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-c1.html) |
 | ios-v6-add-community | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-c1.html) |
 | ios-explicit-deny-sequence | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-c1.html) |
-| ios-continue-clause | route-map | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-c1.html) |
+| ios-continue-clause | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-c1.html) |
 | ios-acl-standard-sequenced-wildcard | acl-standard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/information_about_network_security_with_acls.html) |
 | ios-acl-standard-numbered-negative | acl-standard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/information_about_network_security_with_acls.html) |
 | ios-acl-extended-tcp-https | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/information_about_network_security_with_acls.html) |
@@ -329,6 +329,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-lisp-itr-dual | lisp-and-fabric-access | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_lisp/command/ip-lisp-cr-book/lisp-rtr-ipv4-config-cmds.html) |
 | ios-ethernet-icmp-redirect-off | ethernet-icmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-i1.html) |
 | ios-ethernet-icmp-unreachable-on | ethernet-icmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/iap-cr-book/iap-i2.html) |
+| ios-continue-next-deny | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-c1.html) |
+| ios-aging-scope-discard | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/configuration/guide/scg2960/swadmin.html) |
 
 ## iosxe
 
@@ -371,7 +373,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-v4-local-preference | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-route-map-continue.html) |
 | iosxe-v6-add-community | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-route-map-continue.html) |
 | iosxe-explicit-deny-sequence | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-route-map-continue.html) |
-| iosxe-continue-clause | route-map | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-route-map-continue.html) |
+| iosxe-continue-clause | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-route-map-continue.html) |
 | iosxe-acl-standard-sequenced-wildcard | acl-standard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/security_commands.html) |
 | iosxe-acl-standard-numbered-negative | acl-standard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/security_commands.html) |
 | iosxe-acl-extended-tcp-https | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/security_commands.html) |
@@ -718,6 +720,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-ethernet-icmp-suppress-errors | ethernet-icmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-ipserv-xe.html) |
 | iosxe-srv6-global-usid-locator | srv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/seg_routing/configuration/xe-17/segrt-xe-17-book/m_srv6.html) |
 | iosxe-cgn-explicit-traditional | carrier-grade-nat | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/xe-16/nat-xe-16-book/iadnat-cgn.html) |
+| iosxe-continue-next-deny | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-route-map-continue.html) |
+| iosxe-aging-scope-discard | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/cdp-lldp-mac-udld/cdp-lldp-mac-udld-configuration-guide/c-configure-mac.html) |
 
 ## iosxe_sdwan
 
@@ -980,7 +984,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-v4-local-preference | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_route_policy_manager.html) |
 | nxos-v6-add-community | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_route_policy_manager.html) |
 | nxos-explicit-deny-sequence | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_route_policy_manager.html) |
-| nxos-continue-clause | route-map | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_route_policy_manager.html) |
+| nxos-continue-clause | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_route_policy_manager.html) |
 | nxos-acl-source-only-filter | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html) |
 | nxos-acl-wildcard-source | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html) |
 | nxos-acl-tcp-https | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html) |
@@ -1270,6 +1274,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-slp-transport-smart | licensing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/sw/nx-os/licensing/guide/cisco-nexus-nx-os-smart-licensing-using-policy-user-guide/m-tasks-slp.html) |
 | nxos-ethernet-icmp-redirect-off | ethernet-icmp | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/nx-os-software/213841-understanding-icmp-redirect-messages.html) |
 | nxos-ethernet-icmp-unreachable-on | ethernet-icmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x/m_i_cmds.html) |
+| nxos-aging-scope-discard | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/configuration/layer-2-switching/cisco-nexus-9000-nx-os-layer-2-switching-configuration-guide-103x/m-configuring-layer-2-switching.html) |
 
 ## iosxr
 
@@ -1748,7 +1753,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-v4-local-preference | route-map | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 | eos-v6-add-community | route-map | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 | eos-explicit-deny-sequence | route-map | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
-| eos-continue-clause | route-map | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
+| eos-continue-clause | route-map | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 | eos-acl-standard-subnet-host | acl-standard | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 | eos-acl-standard-resequence-remark | acl-standard | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 | eos-acl-extended-tcp-range | acl-extended | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
@@ -1840,7 +1845,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-bgp-link-state-af | link-state | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-srv6-default-vrf-local-address | srv6 | Typed | [Source](https://www.arista.com/en/um-eos/eos-segment-routing-over-ipv6-srv6) |
 | eos-ipsec-key-length-check | ipsec-and-ike | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
-| eos-mac-address-learning-aging | bridging-and-fdb | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-virtual-lans-vlans) |
+| eos-mac-address-learning-aging | bridging-and-fdb | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
 | eos-neighbor-discovery-ra-60 | neighbor-discovery | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv6) |
 | eos-ospfv3-passive-interface | ospfv3 | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3) |
 | eos-isis-passive-interface | is-is | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-is-is) |
@@ -2013,6 +2018,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-copp-min-only | control-plane-policing | Typed | [Source](https://www.arista.com/en/um-eos/eos-traffic-management) |
 | eos-copp-max-only | control-plane-policing | Typed | [Source](https://www.arista.com/en/um-eos/eos-traffic-management) |
 | eos-copp-dual | control-plane-policing | Typed | [Source](https://www.arista.com/en/um-eos/eos-traffic-management) |
+| eos-jump-in-and-next-out | route-map | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
+| eos-aging-scope-discard | bridging-and-fdb | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
 
 ## sonic
 
@@ -2397,6 +2404,15 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-route-map-actions-metric-max | route-map | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang) |
 | sonic-route-map-actions-inline | route-map | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang) |
 | sonic-route-map-actions-combined | route-map | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang) |
+| sonic-pfcwd-min-drop | lossless-ethernet | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-pfcwd.yang) |
+| sonic-pfcwd-max-forward | lossless-ethernet | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-pfcwd.yang) |
+| sonic-pfcwd-alert-history | lossless-ethernet | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-pfcwd.yang) |
+| sonic-pfcwd-history-off | lossless-ethernet | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-pfcwd.yang) |
+| sonic-pfcwd-poll-min | lossless-ethernet | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-pfcwd.yang) |
+| sonic-pfcwd-poll-max | lossless-ethernet | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-pfcwd.yang) |
+| sonic-pfcwd-mixed | lossless-ethernet | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-pfcwd.yang) |
+| sonic-pfcwd-port | lossless-ethernet | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-pfcwd.yang) |
+| sonic-pfcwd-priorities | lossless-ethernet | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-pfcwd.yang) |
 
 ## vyos
 
@@ -2796,3 +2812,5 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-container-log-journal | application-hosting | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/container/index.html) |
 | vyos-container-log-file | application-hosting | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/container/index.html) |
 | vyos-container-log-mixed | application-hosting | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/container/index.html) |
+| vyos-policy-step-next | route-map | Typed | [Source](https://docs.vyos.io/en/1.6/configuration/policy/route-map.html) |
+| vyos-policy-step-goto | route-map | Typed | [Source](https://docs.vyos.io/en/1.6/configuration/policy/route-map.html) |

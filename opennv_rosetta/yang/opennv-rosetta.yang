@@ -13,6 +13,9 @@ module opennv-rosetta {
        autonomous IOS XE SRv6 locators and explicit NAT operating modes.
        Constrain managed RIPng to the sdwan instance and represent its
        explicit VRF mode, service VPNs, metric offsets and summaries.
+       Add explicit MAC aging scopes and VLAN-scoped unicast discard entries.
+       Represent native next-statement and explicit sequence control in
+       route maps, including the extended EOS sequence range.
        Keep centralized Controller policies in opennv-sdwan-controller.";
   }
   revision 2026-12-28 {
@@ -4227,9 +4230,31 @@ module opennv-rosetta {
         leaf bulk-size { type uint32 { range "1..4294967295"; } }
       }
     }
+    container mac-aging {
+      presence "Explicit dynamic MAC address-table aging timers.";
+      must "global-seconds or routed-seconds or vlan-timer";
+      leaf profile { type enumeration { enum ios; enum iosxe; enum nxos; enum eos; } mandatory true; }
+      leaf global-seconds {
+        type uint32 { range "0 | 10..1000000"; }
+        units seconds;
+        must "../profile != 'nxos' or . = 0 or (. >= 120 and . <= 918000)";
+        description "Zero explicitly disables aging. Absence leaves it unspecified.";
+      }
+      leaf routed-seconds {
+        type uint32 { range "0 | 10..1000000"; }
+        units seconds;
+        must "../profile = 'iosxe'";
+      }
+      list vlan-timer {
+        key "vlan";
+        must "../profile = 'ios' or ../profile = 'iosxe'";
+        leaf vlan { type uint16 { range "1..4094"; } }
+        leaf seconds { type uint32 { range "0 | 10..1000000"; } units seconds; mandatory true; }
+      }
+    }
     container static-fdb {
       presence "Explicit static unicast forwarding database entries.";
-      description "Static VLAN-scoped MAC forwarding entries mapped to explicit Layer 2 interfaces.";
+      description "VLAN-scoped unicast MACs mapped to a Layer 2 target or a drop action.";
       leaf profile { type cli-profile; mandatory true; }
       list entry {
         key "vlan mac-address";
@@ -4237,7 +4262,11 @@ module opennv-rosetta {
         leaf mac-address {
           type string { pattern '[0-9a-f]{4}([.][0-9a-f]{4}){2}'; }
         }
-        leaf interface { type identifier; mandatory true; }
+        choice destination {
+          mandatory true;
+          leaf interface { type identifier; }
+          leaf drop { type boolean; must ". = 'true'"; }
+        }
       }
     }
     container l2-protection {
@@ -5407,8 +5436,24 @@ module opennv-rosetta {
         list statement {
           key "sequence";
           min-elements 1;
-          leaf sequence { type uint16 { range "1..65535"; } }
+          leaf sequence {
+            type uint32 { range "1..16777215"; }
+            description "Sequence numbers above 65535 require EOS syntax.";
+          }
           leaf action { type enumeration { enum permit; enum deny; } mandatory true; }
+          container on-match {
+            presence "Continue evaluation after a successful permit match.";
+            must "../action = 'permit'";
+            leaf profile { type enumeration { enum ios; enum iosxe; enum nxos; enum eos; enum vyos; } mandatory true; }
+            choice target {
+              mandatory true;
+              leaf next { type boolean; must ". = 'true' and ../profile != 'nxos'"; }
+              leaf goto { type uint32 { range "1..16777215"; } }
+            }
+            description
+              "Preserve an implicit successor separately from an explicit
+               target. Both must resolve forward in this route map.";
+          }
           container pbr {
             presence "Cisco ACL-based forwarding policy clause.";
             leaf profile { type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; } mandatory true; }
@@ -5961,6 +6006,43 @@ module opennv-rosetta {
         leaf dscp { type uint8 { range "0..63"; } }
         leaf ttl { type uint8; }
         must "type = 'span' and destination-port and not(source-address or destination-address or gre-type or dscp or ttl) or type = 'erspan' and source-address and destination-address and gre-type and dscp and ttl and not(destination-port)";
+      }
+    }
+    container sonic-pfc-watchdog {
+      presence "Explicit CONFIG_DB PFC_WD controls.";
+      list row {
+        key "interface";
+        min-elements 1;
+        must "action or detection-time or restoration-time or pfc-stat-history or poll-interval or big-red-switch";
+        leaf interface { type string { pattern 'GLOBAL|Ethernet(0|[1-9][0-9]*)'; } }
+        leaf action {
+          must "../interface != 'GLOBAL'";
+          type enumeration { enum drop; enum forward; enum alert; }
+        }
+        leaf detection-time {
+          must "../interface != 'GLOBAL'";
+          type uint32 { range "100..5000"; }
+          units "milliseconds";
+        }
+        leaf restoration-time {
+          must "../interface != 'GLOBAL'";
+          type uint32 { range "100..60000"; }
+          units "milliseconds";
+        }
+        leaf pfc-stat-history {
+          must "../interface != 'GLOBAL'";
+          type enumeration { enum enable; enum disable; }
+        }
+        leaf poll-interval {
+          must "../interface = 'GLOBAL'";
+          type uint32 { range "100..1000"; }
+          units "milliseconds";
+        }
+        leaf big-red-switch {
+          must "../interface = 'GLOBAL'";
+          type enumeration { enum enable; enum disable; }
+          description "Enabling this toggle forces all ports into watchdog storm state.";
+        }
       }
     }
     container sonic-qos {

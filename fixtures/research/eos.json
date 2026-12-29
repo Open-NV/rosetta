@@ -269,7 +269,7 @@
     "id": "eos-continue-clause",
     "feature": "route-map",
     "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
-    "assumption": "Arista EOS supports route-map continue evaluation. This action is outside the parser subset. Sequence 10 continues to sequence 30 for matching routes.",
+    "assumption": "EOS numbered continuation preserves the jump and additive community. Validate set execution order independently from a prefix-only route exchange.",
     "native": "route-map LAB-CONTINUE permit 10\n   match ip address prefix-list LAB-V4\n   set community 64512:10 additive\n   continue 30\n!\nroute-map LAB-CONTINUE permit 30\n   match ip address prefix-list LAB-PREFERRED\n   set local-preference 210\n"
   },
   {
@@ -912,8 +912,8 @@
   {
     "id": "eos-mac-address-learning-aging",
     "feature": "bridging-and-fdb",
-    "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
-    "assumption": "EOS bridge-table aging applies globally and affects learned MAC retention. The short lab interval is for an isolated test only. The same feature already has a separate static-FDB candidate.",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Explicit 300-second global aging time. A target may suppress an explicit default on readback.",
     "native": "mac address-table aging-time 300\n"
   },
   {
@@ -2119,5 +2119,19 @@
     "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
     "assumption": "Static class availability and hardware quantization vary. Only explicitly configured limits are represented. Check the effective system policy and counter changes separately.",
     "native": "policy-map type copp copp-system-policy\n class copp-system-arp\n  shape pps 4100\n  bandwidth pps 1800\n class copp-system-lldp\n  shape pps 2400\n"
+  },
+  {
+    "id": "eos-jump-in-and-next-out",
+    "feature": "route-map",
+    "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+    "assumption": "Scoped cEOSarm 4.35.8M policy readback. The inbound jump skips a deny-all-matched clause. Outbound continuation reaches the second prefix test. The separate lab supplies interfaces and origins.",
+    "native": "ip prefix-list LAB-DENY-IN seq 10 permit 203.0.113.128/25\nip prefix-list LAB-DENY-OUT seq 10 permit 198.51.100.128/25\nip prefix-list LAB-EOS-OUT seq 10 permit 198.51.100.0/25\nip prefix-list LAB-EOS-OUT seq 20 permit 198.51.100.128/25\nip prefix-list LAB-PEER-IN seq 10 permit 203.0.113.0/25\nip prefix-list LAB-PEER-IN seq 20 permit 203.0.113.128/25\nroute-map LAB-EOS-OUT permit 10\n   match ip address prefix-list LAB-EOS-OUT\n   continue\nroute-map LAB-EOS-OUT deny 20\n   match ip address prefix-list LAB-DENY-OUT\nroute-map LAB-EOS-OUT permit 30\n   match ip address prefix-list LAB-EOS-OUT\nroute-map LAB-PEER-IN permit 10\n   match ip address prefix-list LAB-PEER-IN\n   continue 30\nroute-map LAB-PEER-IN deny 20\n   match ip address prefix-list LAB-PEER-IN\nroute-map LAB-PEER-IN deny 30\n   match ip address prefix-list LAB-DENY-IN\nroute-map LAB-PEER-IN permit 40\n   match ip address prefix-list LAB-PEER-IN\nrouter bgp 64512\n   neighbor 192.0.2.102 remote-as 64513\n   neighbor 192.0.2.102 route-map LAB-PEER-IN in\n   neighbor 192.0.2.102 route-map LAB-EOS-OUT out\n"
+  },
+  {
+    "id": "eos-aging-scope-discard",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Disable aging and explicitly discard one test unicast address. Verify expiry and loss on a disposable VLAN.",
+    "native": "vlan 240\n name EXTRANET\nmac address-table aging-time 0\nmac address-table static 0200.0000.0240 vlan 240 drop\n"
   }
 ]

@@ -119,7 +119,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | SVI and IRB | T | P | C | T | P | V | V | V | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | V | P | ? | P | ? | - | - | - | Version, domain, pruning, server/client/transparent and negotiation |
 | Private VLAN | X | P | ? | P | ? | P | ? | P | Isolated, community, promiscuous, associations and trunk mapping |
-| Bridging and FDB | P | P | C | V | V | V | V | V | Bridge groups, STP domains, aging, static MAC and unknown unicast |
+| Bridging and FDB | P | P | C | V | V | V | V | V | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast |
 | STP | T | P | C | T | P | V | P | V | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | V | P | C | V | P | V | P | P | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | P | P | ? | P | P | P | P | ? | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
@@ -179,7 +179,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Prefix sets | V | V | C | V | V | V | V | V | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
 | Community sets | V | V | C | V | V | V | V | V | Standard, expanded, extended, large, regex, exact and additive |
 | AS path lists | V | V | C | V | V | V | V | V | Regex, AS sets, dotted notation, private AS and ordering |
-| Route maps | V | V | C | V | - | V | V | V | Sequence, match groups, set actions, continue, call, permit and deny |
+| Route maps | V | V | C | V | - | V | V | V | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
 | Routing Policy Language | - | - | - | - | V | ? | ? | - | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
 
 ## BGP
@@ -276,7 +276,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Policing | P | P | C | P | P | P | P | V | Single/two rate, burst, units, color actions, counters and service hierarchy |
 | Shaping and scheduling | P | P | C | P | P | P | P | V | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
 | Buffers and WRED | H | H | H | H | H | H | H | P | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
-| Lossless Ethernet | ? | H | ? | H | H | H | H | ? | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
+| Lossless Ethernet | ? | H | ? | H | H | H | P | ? | PFC, watchdog actions and timers, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
 | TCAM and hardware profiles | H | H | ? | H | H | H | H | - | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 
 ## SD-WAN

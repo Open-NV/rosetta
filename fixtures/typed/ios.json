@@ -857,6 +857,64 @@
     }
   },
   {
+    "id": "routemap-continue-next-ios",
+    "native": "route-map FLOW permit 10\n continue\n!\nroute-map FLOW permit 20\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "FLOW",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "on-match": {
+                    "profile": "ios",
+                    "next": true
+                  }
+                },
+                {
+                  "sequence": 20,
+                  "action": "permit"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "routemap-continue-goto-bounds-ios",
+    "native": "route-map FLOW permit 10\n continue 65535\n!\nroute-map FLOW permit 65535\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "FLOW",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "on-match": {
+                    "profile": "ios",
+                    "goto": 65535
+                  }
+                },
+                {
+                  "sequence": 65535,
+                  "action": "permit"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "prefix-0",
     "native": "ip prefix-list LAB-OUT seq 10 deny 0.0.0.0/0\n",
     "expected": {
@@ -3543,6 +3601,117 @@
                   }
                 }
               ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridge-mac-aging-global",
+    "native": "mac address-table aging-time 300\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "mac-aging": {
+          "profile": "ios",
+          "global-seconds": 300
+        }
+      }
+    }
+  },
+  {
+    "id": "bridge-mac-aging-vlan",
+    "native": "mac address-table aging-time 600 vlan 101\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "mac-aging": {
+          "profile": "ios",
+          "vlan-timer": [
+            {
+              "vlan": 101,
+              "seconds": 600
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridge-static-fdb-drop",
+    "native": "vlan 101\nmac address-table static 0200.0000.0001 vlan 101 drop\ninterface GigabitEthernet0/1\n switchport\n switchport mode access\n switchport access vlan 101\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "vlan": [
+            {
+              "vlan-id": 101,
+              "config": {
+                "vlan-id": 101
+              }
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "routed": false,
+                "mode": "access",
+                "access-vlan": 101
+              }
+            }
+          ]
+        },
+        "static-fdb": {
+          "profile": "ios",
+          "entry": [
+            {
+              "vlan": 101,
+              "mac-address": "0200.0000.0001",
+              "drop": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridge-static-fdb-forward",
+    "native": "vlan 101\nmac address-table static 0200.0000.0002 vlan 101 interface GigabitEthernet0/1\ninterface GigabitEthernet0/1\n switchport\n switchport mode access\n switchport access vlan 101\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "vlan": [
+            {
+              "vlan-id": 101,
+              "config": {
+                "vlan-id": 101
+              }
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "routed": false,
+                "mode": "access",
+                "access-vlan": 101
+              }
+            }
+          ]
+        },
+        "static-fdb": {
+          "profile": "ios",
+          "entry": [
+            {
+              "vlan": 101,
+              "mac-address": "0200.0000.0002",
+              "interface": "GigabitEthernet0/1"
             }
           ]
         }

@@ -73,12 +73,12 @@ def test_missing_or_conflicting_dependencies_rejected():
             parse("iosxe", text)
 
 
-def test_multicast_broadcast_duplicate_and_unmodeled_drop_rejected():
+def test_multicast_broadcast_duplicate_and_mixed_destinations_rejected():
     for command in (
         "mac address-table static 0100.5e00.0001 vlan 100 interface GigabitEthernet1/0/1",
         "mac address-table static ffff.ffff.ffff vlan 100 interface GigabitEthernet1/0/1",
         "mac address-table static 0000.0000.0000 vlan 100 interface GigabitEthernet1/0/1",
-        "mac address-table static 0200.0000.0010 vlan 100 drop",
+        "mac address-table static 0200.0000.0010 vlan 100 drop interface GigabitEthernet1/0/1",
     ):
         text = (
             native("iosxe", "GigabitEthernet1/0/1").split("mac address-table static", 1)[0]

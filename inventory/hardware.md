@@ -2066,6 +2066,30 @@ Use the worked example spelling. The reference synopsis also shows a service-pol
 
 **Verification required**  Preview both directions and validate referenced policies, routing adjacencies and control-plane counters on the target.
 
+### iosxe-sdwan-c8300-sfpplus
+
+**Optics and PHY** · C8300-1N1S-4T2X with 10GE SFP+ on a 10G port, Catalyst SD-WAN 17.15.1 or later · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/install-upgrade-17-2-later.html)
+
+The C8300 release gate is specific to a 10GE SFP+ module. Never infer operational negotiation from the configuration alone.
+
+**Verification required**  Check the transceiver PID and release against Cisco compatibility data. Compare the Manager preview and push result with show running-config interface TenGigabitEthernet0/0/4, then check link type, speed, errors and successful two-way traffic with the intended peer.
+
+### iosxe-sdwan-c8500-sfpplus-off
+
+**Optics and PHY** · C8500-12X fitted with a 10GE SFP+, IOS XE SD-WAN 17.6.3a · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/install-upgrade-17-2-later.html)
+
+An OFF value in the interface feature template is required for this optic on the specified release. The CLI fragment represents the device side of the setting.
+
+**Verification required**  Check the transceiver PID and release against Cisco compatibility data. Compare the Manager preview and push result with show running-config interface TenGigabitEthernet0/0/0, then check link type, speed, errors and successful two-way traffic with the intended peer.
+
+### iosxe-sdwan-c8500-sfp-fiber
+
+**Optics and PHY** · C8500-12X running IOS XE SD-WAN 17.6.4 with a 1GE optical SFP in the 10G port · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/install-upgrade-17-2-later.html)
+
+The port keeps the TenGigabitEthernet name even when fitted with a supported 1GE SFP. Verify module PID and partner capability before provisioning.
+
+**Verification required**  Check the transceiver PID and release against Cisco compatibility data. Compare the Manager preview and push result with show running-config interface TenGigabitEthernet0/0/1, then check link type, speed, errors and successful two-way traffic with the intended peer.
+
 ## [nxos](../fixtures/hardware/nxos.json)
 
 ### nxos-n9k-pfc-on

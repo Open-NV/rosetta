@@ -438,7 +438,20 @@
     "native_sha256": "372c3437a1f27537a26f1e04b562d5cff6514adcd346a6b3fb119c9f11100e6e",
     "statements": 1,
     "syntax_sha256": "e21bc36326b933a83e48cb8de1669f0e1f5c38057e28eb2b828715befd71251d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-pfc-watchdog": {
+          "row": [
+            {
+              "action": "drop",
+              "detection-time": 300,
+              "interface": "Ethernet4",
+              "restoration-time": 300
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-hw-port-speed": {
     "native_sha256": "b917424c0b08446ce67d4863e645bbf42dec6d0cf69a0e8699e740573912a167",

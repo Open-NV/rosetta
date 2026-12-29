@@ -2168,5 +2168,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/iap-cr-book/iap-i2.html",
     "assumption": "Synthetic numbered Ethernet handoff. Check interface defaults on the actual IOS train. Verify ICMP generation and actual response delivery independently.",
     "native": "interface GigabitEthernet0/1\n ip address 192.0.2.14 255.255.255.252\n ip unreachables\n"
+  },
+  {
+    "id": "ios-continue-next-deny",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-c1.html",
+    "assumption": "A matched prefix continues to the next sequence. Verify direction and final disposition on an isolated BGP neighbor.",
+    "native": "ip prefix-list LAB-LINK seq 10 permit 203.0.113.0/24\nroute-map LAB-IN permit 10\n match ip address prefix-list LAB-LINK\n continue\nroute-map LAB-IN deny 20\n match ip address prefix-list LAB-LINK\nroute-map LAB-IN permit 30\n"
+  },
+  {
+    "id": "ios-aging-scope-discard",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/configuration/guide/scg2960/swadmin.html",
+    "assumption": "Catalyst 2960. Verify the scope of disabled aging and source and destination filtering on this VLAN.",
+    "native": "vlan 240\n name EXTRANET\nmac address-table aging-time 600\nmac address-table aging-time 0 vlan 240\nmac address-table static 0200.0000.0240 vlan 240 drop\n"
   }
 ]

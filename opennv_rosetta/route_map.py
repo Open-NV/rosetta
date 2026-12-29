@@ -66,6 +66,52 @@ def validate_origin_use(device):
     visit(device, ())
 
 
+CONTINUE_CLI = {"ios", "iosxe", "nxos", "eos"}
+CONTINUE_PROFILES = CONTINUE_CLI | {"vyos"}
+
+
+def _limit(platform):
+    return 16777215 if platform == "eos" else 65535
+
+
+def _validate_flow(statements, target=None):
+    """A jump stays inside one source dialect and one route map."""
+    indices = {row["sequence"] for row in statements}
+    if len(indices) != len(statements) or not indices:
+        raise ConfigError("Duplicate or empty route-map sequence list")
+    highest = max(indices)
+    source = target
+    for row in statements:
+        if "on-match" not in row:
+            continue
+        flow = row["on-match"]
+        if (
+            not isinstance(flow, dict)
+            or not isinstance(flow.get("profile"), str)
+            or flow["profile"] not in CONTINUE_PROFILES
+            or row.get("action") != "permit"
+            or (source is not None and source != flow["profile"])
+        ):
+            raise ConfigError("Incompatible route-map continuation syntax")
+        source = flow["profile"]
+        if set(flow) == {"profile", "next"}:
+            if flow["next"] is not True or row["sequence"] == highest or source == "nxos":
+                raise ConfigError("Expected a supported route-map successor")
+        elif set(flow) == {"profile", "goto"}:
+            jump = flow["goto"]
+            if type(jump) is not int or jump <= row["sequence"] or jump not in indices:
+                raise ConfigError("Route-map target must be a later sequence in the same map")
+        else:
+            raise ConfigError("Expected exactly one route-map continuation target")
+    if source is not None and highest > _limit(source):
+        raise ConfigError("Route-map sequence exceeds the profile range")
+    if any("on-match" in row for row in statements):
+        if any("pbr" in row or "sonic-actions" in row for row in statements):
+            raise ConfigError("Route-map continuation requires a routing policy")
+        if source != "nxos" and any("nxos-match-rpki" in row for row in statements):
+            raise ConfigError("NX-OS RPKI clauses cannot mix with another route-map profile")
+
+
 def validate_maps(policy):
     bgp_filters.validate(policy)
     definitions = {
@@ -75,6 +121,7 @@ def validate_maps(policy):
     }
     for item in policy.get("route-map", []):
         pbr.validate_map(item)
+        _validate_flow(item["statement"])
         for row in item["statement"]:
             for kind in ("community", "as-path"):
                 name = row.get("match-" + kind)
@@ -127,8 +174,8 @@ class RouteMaps:
     active: str | None = None
     phase: str = ""
 
-    def statement(self, name, number):
-        index = decimal(number, 65535)
+    def statement(self, name, number, platform=None):
+        index = decimal(number, _limit(platform))
         if not index:
             raise ConfigError("Route-map sequence must be positive")
         return self.maps.setdefault(name, {}).setdefault(index, {"sequence": index})
@@ -173,10 +220,18 @@ class RouteMaps:
         if platform not in LIST_PLATFORMS:
             return False
         if not s.parents and (m := re.fullmatch(CLAUSE, s.command)):
-            store(self.statement(m[1], m[3]), "action", m[2])
+            store(self.statement(m[1], m[3], platform), "action", m[2])
             return True
         if len(s.parents) == 1 and (header := re.fullmatch(CLAUSE, s.parents[0])):
-            row = self.statement(header[1], header[3])
+            row = self.statement(header[1], header[3], platform)
+            if platform in CONTINUE_CLI and (
+                m := re.fullmatch(r"continue(?: ([0-9]+))?", s.command)
+            ):
+                target = (
+                    {"next": True} if m[1] is None else {"goto": decimal(m[1], _limit(platform))}
+                )
+                store(row, "on-match", {"profile": platform, **target})
+                return True
             if m := re.fullmatch(r"match (ip|ipv6) address prefix-list (\S+)", s.command):
                 store(row, MATCH[m[1]], m[2])
                 return True
@@ -198,6 +253,10 @@ class RouteMaps:
             case ("set", "policy", "route-map", name, "rule", number, *rest):
                 row = self.statement(name, number)
                 match rest:
+                    case ("on-match", "next"):
+                        store(row, "on-match", {"profile": "vyos", "next": True})
+                    case ("on-match", "goto", value):
+                        store(row, "on-match", {"profile": "vyos", "goto": decimal(value, 65535)})
                     case ("action", disposition):
                         store(row, "action", disposition)
                     case ("match", ("ip" | "ipv6") as af, "address", "prefix-list", value):
@@ -286,6 +345,7 @@ def render(platform, policy, db=None):
             lines.extend([" else", "  drop", " endif"])
         lines.append("end-policy")
     for item in policy.get("route-map", []):
+        _validate_flow(item["statement"], platform)
         for row in sorted(item["statement"], key=lambda x: x["sequence"]):
             name, index = item["name"], row["sequence"]
             if platform == "sonic":
@@ -336,6 +396,12 @@ def render(platform, policy, db=None):
                     else f"set community {comm} additive"
                 )
                 lines.append(body + cmd)
+            if flow := row.get("on-match"):
+                if platform == "vyos":
+                    suffix = "next" if "next" in flow else f"goto {flow['goto']}"
+                    lines.append(body + "on-match " + suffix)
+                else:
+                    lines.append(body + "continue" + (f" {flow['goto']}" if "goto" in flow else ""))
             if platform != "vyos":
                 lines.append("!")
     return lines

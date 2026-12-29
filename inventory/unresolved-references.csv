@@ -19,6 +19,7 @@ ios,typed,redistribute-igp-connected,ospfv2-process-route-map,1
 ios,typed,redistribute-igp-static,ospfv2-process-route-map,1
 ios,typed,pbr-binding-ipv4,pbr-route-map,1
 ios,typed,pbr-ipv4-direct,pbr-acl,1
+ios,typed,bridge-mac-aging-vlan,mac-aging-vlan,1
 ios,typed,rip-extranet-in,rip-interface,1
 ios,typed,rip-extranet-in,rip-prefix-list,1
 ios,typed,rip-extranet-out,rip-interface,1
@@ -35,6 +36,8 @@ ios,research,ios-c1000-sflow-interface-sampling,sflow-counter-sampling-collector
 ios,research,ios-c1000-sflow-interface-sampling,sflow-input-collector,1
 ios,research,ios-c1000-sflow-interface-sampling,sflow-output-collector,1
 ios,research,ios-console-vty-session-limits,console-access-class,2
+ios,research,ios-continue-clause,route-map-prefix-list,1
+ios,research,ios-continue-clause,route-map-prefix-list,2
 ios,research,ios-dai,snooping-vlan,1
 ios,research,ios-dhcp-snooping,snooping-vlan,1
 ios,research,ios-dhcp-vrf-pool-reference,dhcp-server-vrf,1
@@ -91,6 +94,7 @@ iosxe,typed,pbr-binding-ipv4,pbr-route-map,1
 iosxe,typed,pbr-ipv4-direct,pbr-acl,1
 iosxe,typed,pbr-ipv4-tracked,pbr-acl,1
 iosxe,typed,pbr-ipv4-tracked,pbr-track,1
+iosxe,typed,bridge-mac-aging-all-scopes,mac-aging-vlan,1
 iosxe,typed,rip-extranet-in,rip-interface,1
 iosxe,typed,rip-extranet-in,rip-prefix-list,1
 iosxe,typed,rip-extranet-out,rip-interface,1
@@ -115,6 +119,8 @@ iosxe,research,iosxe-bgp-limit-vrf-warning-only,bgp-vrf,1
 iosxe,research,iosxe-bgp-peer-policy-template,bgp-template-route-map,1
 iosxe,research,iosxe-bgp-vrf,bgp-vrf,1
 iosxe,research,iosxe-bgp-vrf-prefix-limit-restart,bgp-vrf,1
+iosxe,research,iosxe-continue-clause,route-map-prefix-list,1
+iosxe,research,iosxe-continue-clause,route-map-prefix-list,2
 iosxe,research,iosxe-dhcp-vrf-pool-exclusion,dhcp-server-vrf,1
 iosxe,research,iosxe-erspan-source,mirror-source-interface,1
 iosxe,research,iosxe-evpn-distributed-anycast-gateway,interface-vrf,1
@@ -349,6 +355,8 @@ nxos,typed,rip-ethernet-partner-exact-filters-and-passive-lan-guard,rip-route-fi
 nxos,research,nxos-bgp-policy-attachment,bgp-route-map,1
 nxos,research,nxos-bgp-template,bgp-template-source-interface,1
 nxos,research,nxos-capture-cpu-physical-rx,mirror-source-interface,1
+nxos,research,nxos-continue-clause,route-map-prefix-list,1
+nxos,research,nxos-continue-clause,route-map-prefix-list,2
 nxos,research,nxos-dhcp-snooping-alternate,snooping-vlan,1
 nxos,research,nxos-erspan-source-session,mirror-source-interface,1
 nxos,research,nxos-evpn-anycast-gateway-feature-complete,interface-vrf,1
@@ -575,6 +583,8 @@ eos,research,eos-bgp-mpls-vrf,vpn-bgp-vrf,1
 eos,research,eos-bgp-peer-template,bgp-template-source-interface,1
 eos,research,eos-bgp-policy-attachment,bgp-neighbor-route-map,1
 eos,research,eos-bmp-active-vrf,bmp-station-vrf,1
+eos,research,eos-continue-clause,route-map-prefix-list,1
+eos,research,eos-continue-clause,route-map-prefix-list,2
 eos,research,eos-core-absolute-sid,eos-isis-sr-activation,1
 eos,research,eos-core-dual-family-sid,eos-isis-sr-activation,1
 eos,research,eos-core-interface-opt-out,eos-isis-sr-activation,1
@@ -623,6 +633,10 @@ sonic,typed,dhcpserver-match-ips,dhcp-binding-server,1
 sonic,typed,dhcpserver-match-ranges,dhcp-binding-condition,1
 sonic,typed,dhcpserver-match-ranges,dhcp-binding-range,1
 sonic,typed,dhcpserver-match-ranges,dhcp-binding-server,1
+sonic,typed,pfcwd-port-forward,sonic-pfc-watchdog-port,1
+sonic,typed,pfcwd-port-drop,sonic-pfc-watchdog-port,1
+sonic,typed,pfcwd-port-alert,sonic-pfc-watchdog-port,1
+sonic,typed,pfcwd-global-poll-and-history,sonic-pfc-watchdog-port,1
 sonic,research,sonic-aaa-auth-order,aaa-radius-servers,1
 sonic,research,sonic-bgp-family-apply-map,sonic-bgp-route-map-in,2
 sonic,research,sonic-bgp-family-apply-map,sonic-bgp-route-map-out,2
@@ -666,6 +680,15 @@ sonic,research,sonic-pac-db-example,sonic-pac-port,1
 sonic,research,sonic-pac-db-example-strings,sonic-pac-port,1
 sonic,research,sonic-pac-db-fields,sonic-pac-port,1
 sonic,research,sonic-pac-db-fields-strings,sonic-pac-port,1
+sonic,research,sonic-pfcwd-alert-history,sonic-pfc-watchdog-port,1
+sonic,research,sonic-pfcwd-history-off,sonic-pfc-watchdog-port,1
+sonic,research,sonic-pfcwd-max-forward,sonic-pfc-watchdog-port,1
+sonic,research,sonic-pfcwd-min-drop,sonic-pfc-watchdog-port,1
+sonic,research,sonic-pfcwd-mixed,sonic-pfc-watchdog-port,1
+sonic,research,sonic-pfcwd-mixed,sonic-pfc-watchdog-port,2
+sonic,research,sonic-pfcwd-mixed,sonic-pfc-watchdog-port,3
+sonic,research,sonic-pfcwd-poll-max,sonic-pfc-watchdog-port,1
+sonic,research,sonic-pfcwd-priorities,sonic-pfc-watchdog-port,1
 sonic,research,sonic-sflow-port,sflow-session-port,1
 sonic,research,sonic-static-explicit-default,static-route-vrf,1
 sonic,research,sonic-static-vrf-ecmp,static-route-vrf,1
@@ -677,6 +700,7 @@ sonic,research,sonic-storm-unknown,sonic-storm-port,1
 sonic,research,sonic-storm-unknown,sonic-storm-port,2
 sonic,research,sonic-stp-global,sonic-stp-port,1
 sonic,research,sonic-stp-host-guard,sonic-stp-port,1
+sonic,hardware,sonic-hw-pfc-watchdog,sonic-pfc-watchdog-port,1
 vyos,typed,macsec-logical-128-0,macsec-source-interface,1
 vyos,typed,macsec-logical-128-64,macsec-source-interface,1
 vyos,typed,macsec-logical-128-4294967295,macsec-source-interface,1
@@ -838,6 +862,8 @@ vyos,research,vyos-policy-route-ipv4-main,pbr-interface,1
 vyos,research,vyos-policy-route-ipv6-1,pbr-interface,1
 vyos,research,vyos-policy-route-ipv6-200,pbr-interface,1
 vyos,research,vyos-policy-route-ipv6-main,pbr-interface,1
+vyos,research,vyos-policy-step-goto,route-map-prefix-list,1
+vyos,research,vyos-policy-step-next,route-map-prefix-list,1
 vyos,research,vyos-rip-network-auth-and-timers,rip-interface,1
 vyos,research,vyos-sflow-dual-stack-export,sflow-agent-interface,1
 vyos,research,vyos-sflow-dual-stack-export,sflow-interface,1

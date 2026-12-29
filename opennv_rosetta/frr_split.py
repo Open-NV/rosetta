@@ -67,6 +67,21 @@ class IsisRouter:
     lsp_gen_interval: int | None = None
     lsp_refresh_interval: int | None = None
     max_lsp_lifetime: int | None = None
+    segment_routing: bool = False
+    srgb_start: int | None = None
+    srgb_end: int | None = None
+    srlb_start: int | None = None
+    srlb_end: int | None = None
+    node_msd: int | None = None
+    prefix_sids: tuple[IsisPrefixSid, ...] = ()
+
+
+@dataclass(frozen=True)
+class IsisPrefixSid:
+    prefix: str
+    kind: str
+    value: int
+    flag: str | None = None
 
 
 @dataclass(frozen=True)
@@ -283,8 +298,75 @@ def validate_frr_split(config: FrrSplitConfig) -> FrrSplitConfig:
                 and router.max_lsp_lifetime is not None
                 and router.lsp_refresh_interval >= router.max_lsp_lifetime
             )
+            or type(router.segment_routing) is not bool
+            or not isinstance(router.prefix_sids, tuple)
         ):
             raise _bad()
+        srgb_values = (router.srgb_start, router.srgb_end)
+        srlb_values = (router.srlb_start, router.srlb_end)
+        if (router.srgb_start is None) != (router.srgb_end is None):
+            raise _bad()
+        if (router.srlb_start is None) != (router.srlb_end is None):
+            raise _bad()
+        if router.segment_routing:
+            # FRR's standard default SRGB is 16000-23999 when no global block
+            # is configured. Keep it implicit in the rendered configuration.
+            if router.srlb_start is not None and router.srgb_start is None:
+                raise _bad()
+            effective_srgb_start = 16000 if router.srgb_start is None else router.srgb_start
+            effective_srgb_end = 23999 if router.srgb_end is None else router.srgb_end
+        elif (
+            any(value is not None for value in (*srgb_values, *srlb_values, router.node_msd))
+            or router.prefix_sids
+        ):
+            raise _bad()
+        for start, end in (srgb_values, srlb_values):
+            if start is None:
+                continue
+            if (
+                type(start) is not int
+                or type(end) is not int
+                or not 16 <= start < end <= 1048575
+                or end - start + 1 > 65535
+            ):
+                raise _bad()
+        if router.segment_routing:
+            # frr-isisd.yang supplies the local block even when it is omitted.
+            local_low = 15000 if router.srlb_start is None else router.srlb_start
+            local_high = 15999 if router.srlb_end is None else router.srlb_end
+            if not (effective_srgb_end < local_low or local_high < effective_srgb_start):
+                raise _bad()
+        if router.node_msd is not None and (
+            type(router.node_msd) is not int or not 1 <= router.node_msd <= 16
+        ):
+            raise _bad()
+        seen_prefixes: set[str] = set()
+        seen_sids: set[int] = set()
+        for sid in router.prefix_sids:
+            if (
+                not isinstance(sid, IsisPrefixSid)
+                or not _valid_prefix(sid.prefix)
+                or sid.prefix in seen_prefixes
+                or not isinstance(sid.kind, str)
+                or sid.kind not in {"index", "absolute"}
+                or type(sid.value) is not int
+                or (sid.flag is not None and not isinstance(sid.flag, str))
+                or sid.flag not in {None, "no-php-flag", "explicit-null"}
+            ):
+                raise _bad()
+            if sid.kind == "index":
+                if (
+                    not 0 <= sid.value <= 65535
+                    or sid.value > effective_srgb_end - effective_srgb_start
+                ):
+                    raise _bad()
+            elif not effective_srgb_start <= sid.value <= effective_srgb_end:
+                raise _bad()
+            key = sid.value if sid.kind == "absolute" else effective_srgb_start + sid.value
+            if key in seen_sids:
+                raise _bad()
+            seen_prefixes.add(sid.prefix)
+            seen_sids.add(key)
     if bool(config.isis_interfaces) != (config.isis_router is not None):
         raise _bad()
     isis_names: set[str] = set()
@@ -540,6 +622,54 @@ def parse_frr_split(text: str) -> FrrSplitConfig:
                     and "metric_style" not in current
                 ):
                     current["metric_style"] = parts[1]
+                elif parts == ["segment-routing", "on"] and "segment_routing" not in current:
+                    current["segment_routing"] = True
+                elif parts[:2] == ["segment-routing", "global-block"]:
+                    if "srgb_start" in current or len(parts) not in {4, 7}:
+                        raise _bad()
+                    nums = parts[2:4]
+                    if not all(_UINT.fullmatch(value) for value in nums):
+                        raise _bad()
+                    start, end = map(int, nums)
+                    if not 16 <= start < end <= 1048575 or end - start + 1 > 65535:
+                        raise _bad()
+                    current.update(srgb_start=start, srgb_end=end)
+                    if len(parts) == 7:
+                        if parts[4] != "local-block" or not all(
+                            _UINT.fullmatch(v) for v in parts[5:7]
+                        ):
+                            raise _bad()
+                        local_start, local_end = map(int, parts[5:7])
+                        if (
+                            not 16 <= local_start < local_end <= 1048575
+                            or local_end - local_start + 1 > 65535
+                            or not (end < local_start or local_end < start)
+                        ):
+                            raise _bad()
+                        current.update(srlb_start=local_start, srlb_end=local_end)
+                elif (
+                    len(parts) == 3
+                    and parts[:2] == ["segment-routing", "node-msd"]
+                    and "node_msd" not in current
+                    and _UINT.fullmatch(parts[2])
+                    and 1 <= int(parts[2]) <= 16
+                ):
+                    current["node_msd"] = int(parts[2])
+                elif parts[:2] == ["segment-routing", "prefix"]:
+                    if len(parts) not in {5, 6} or not _valid_prefix(parts[2]):
+                        raise _bad()
+                    if parts[3] == "index" and _UINT.fullmatch(parts[4]):
+                        kind, value = "index", int(parts[4])
+                    elif parts[3] == "absolute" and _UINT.fullmatch(parts[4]):
+                        kind, value = "absolute", int(parts[4])
+                    else:
+                        raise _bad()
+                    flag = parts[5] if len(parts) == 6 else None
+                    if flag not in {None, "no-php-flag", "explicit-null"}:
+                        raise _bad()
+                    sids = current.setdefault("prefix_sids", [])
+                    assert isinstance(sids, list)
+                    sids.append(IsisPrefixSid(parts[2], kind, value, flag))
                 elif parts == ["topology", "ipv6-unicast"] and "ipv6_unicast" not in current:
                     current["ipv6_unicast"] = True
                 elif (
@@ -684,6 +814,13 @@ def parse_frr_split(text: str) -> FrrSplitConfig:
             isis_router.get("lsp_gen_interval"),
             isis_router.get("lsp_refresh_interval"),
             isis_router.get("max_lsp_lifetime"),
+            isis_router.get("segment_routing") is True,
+            isis_router.get("srgb_start"),
+            isis_router.get("srgb_end"),
+            isis_router.get("srlb_start"),
+            isis_router.get("srlb_end"),
+            isis_router.get("node_msd"),
+            tuple(isis_router.get("prefix_sids", [])),
         )
     isis_items = tuple(
         IsisInterface(
@@ -770,6 +907,26 @@ def render_frr_split(config: FrrSplitConfig) -> str:
             lines.append(f" metric-style {router.metric_style}")
         if router.ipv6_unicast:
             lines.append(" topology ipv6-unicast")
+        if router.segment_routing:
+            lines.append(" segment-routing on")
+            if router.srgb_start is not None:
+                lines.append(
+                    f" segment-routing global-block {router.srgb_start} {router.srgb_end}"
+                    + (
+                        f" local-block {router.srlb_start} {router.srlb_end}"
+                        if router.srlb_start is not None
+                        else ""
+                    )
+                )
+            if router.node_msd is not None:
+                lines.append(f" segment-routing node-msd {router.node_msd}")
+            for sid in sorted(
+                router.prefix_sids, key=lambda value: (value.prefix, value.kind, value.value)
+            ):
+                command = f" segment-routing prefix {sid.prefix} {sid.kind} {sid.value}"
+                if sid.flag is not None:
+                    command += f" {sid.flag}"
+                lines.append(command)
         if router.lsp_gen_interval is not None:
             if router.lsp_refresh_interval is None and router.max_lsp_lifetime is None:
                 lines.append(f" lsp-gen-interval {router.lsp_gen_interval}")

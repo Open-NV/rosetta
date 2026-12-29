@@ -2236,6 +2236,82 @@
     }
   },
   {
+    "id": "pfcwd-port-forward",
+    "native": "{\n  \"PFC_WD\": {\n    \"Ethernet12\": {\n      \"action\": \"forward\",\n      \"detection_time\": \"450\",\n      \"restoration_time\": \"1000\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sonic-pfc-watchdog": {
+          "row": [
+            {
+              "interface": "Ethernet12",
+              "action": "forward",
+              "detection-time": 450,
+              "restoration-time": 1000
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pfcwd-port-drop",
+    "native": "{\n  \"PFC_WD\": {\n    \"Ethernet12\": {\n      \"action\": \"drop\",\n      \"detection_time\": \"450\",\n      \"restoration_time\": \"1000\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sonic-pfc-watchdog": {
+          "row": [
+            {
+              "interface": "Ethernet12",
+              "action": "drop",
+              "detection-time": 450,
+              "restoration-time": 1000
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pfcwd-port-alert",
+    "native": "{\n  \"PFC_WD\": {\n    \"Ethernet12\": {\n      \"action\": \"alert\",\n      \"detection_time\": \"450\",\n      \"restoration_time\": \"1000\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sonic-pfc-watchdog": {
+          "row": [
+            {
+              "interface": "Ethernet12",
+              "action": "alert",
+              "detection-time": 450,
+              "restoration-time": 1000
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pfcwd-global-poll-and-history",
+    "native": "{\n  \"PFC_WD\": {\n    \"Ethernet0\": {\n      \"detection_time\": \"500\",\n      \"pfc_stat_history\": \"enable\"\n    },\n    \"GLOBAL\": {\n      \"BIG_RED_SWITCH\": \"disable\",\n      \"POLL_INTERVAL\": \"500\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sonic-pfc-watchdog": {
+          "row": [
+            {
+              "interface": "Ethernet0",
+              "pfc-stat-history": "enable",
+              "detection-time": 500
+            },
+            {
+              "interface": "GLOBAL",
+              "poll-interval": 500,
+              "big-red-switch": "disable"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "sflow-rx-0",
     "native": "{\n  \"SFLOW\": {\n    \"global\": {\n      \"admin_state\": \"up\",\n      \"polling_interval\": \"0\",\n      \"sample_direction\": \"rx\"\n    }\n  }\n}\n",
     "expected": {

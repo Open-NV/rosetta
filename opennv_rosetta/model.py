@@ -262,6 +262,7 @@ def validate(candidate):
         sonic,
         sonic_frr,
         sonic_mirror,
+        sonic_pfcwd,
         sonic_qos,
         sonic_routes,
         sonic_services,
@@ -352,6 +353,8 @@ def validate(candidate):
     sonic_vrrp.validate(device.get("routing", {}).get("sonic-vrrp", []))
     sonic_frr.validate(device.get("routing", {}).get("sonic-frr", {}))
     sonic_qos.validate(device.get("sonic-qos", {}))
+    if "sonic-pfc-watchdog" in device:
+        sonic_pfcwd.validate(device["sonic-pfc-watchdog"])
     if "sonic-macsec-profile" in device:
         from . import sonic_macsec
 
@@ -1172,6 +1175,12 @@ def merge(candidate, running):
                 raise ConfigError("Review replacement of mirror sessions separately")
         if member in {"eos-spanning-tree", "eos-portfast", "eos-bpdu-guard"} and old != new:
             raise ConfigError("Review changes to EOS spanning tree separately")
+        if member == "sonic-pfc-watchdog" and old != new:
+            raise ConfigError(
+                "Supply a complete SONiC PFC watchdog table instead of merging partial controls"
+            )
+        if member == "mac-aging" and old != new:
+            raise ConfigError("Review replacement of MAC aging timers separately")
         if member == "static-fdb" and old != new:
             raise ConfigError("Review static forwarding changes as a unit")
         if member == "l2-protection" and old != new:
@@ -1186,6 +1195,12 @@ def merge(candidate, running):
             previous = {group["name"]: group for group in old}
             for group in new:
                 prior = previous.get(group["name"])
+                if (
+                    prior
+                    and prior != group
+                    and any("on-match" in row for row in prior["statement"] + group["statement"])
+                ):
+                    raise ConfigError("Review changes to route-map control flow as a unit")
                 if (
                     prior
                     and prior != group

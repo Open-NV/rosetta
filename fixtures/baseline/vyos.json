@@ -8362,6 +8362,78 @@
       }
     }
   },
+  "vyos-policy-step-goto": {
+    "native_sha256": "6b7ff036f66780f06af7e0d68dfa3543b85ee4b1e6ce84a3bf1ab1b1553415be",
+    "statements": 6,
+    "syntax_sha256": "84f684075b8c053e14ed8d60816871fdeefeedfb06f30931f10d0989a84e970e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-STEP",
+              "statement": [
+                {
+                  "action": "permit",
+                  "local-preference": 190,
+                  "match-ipv4-prefix-list": "LAB-V4",
+                  "on-match": {
+                    "goto": 30,
+                    "profile": "vyos"
+                  },
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "sequence": 20
+                },
+                {
+                  "action": "permit",
+                  "sequence": 30
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-policy-step-next": {
+    "native_sha256": "dc9cb23bf320e72b4445da413c688b32dbfb7a039eb79b66e53e3d82b571d6c1",
+    "statements": 6,
+    "syntax_sha256": "16c654ef60eed99eeaf83cbadd35d933ebe7bfb2898d08ce12798c1f3966cc38",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-STEP",
+              "statement": [
+                {
+                  "action": "permit",
+                  "local-preference": 190,
+                  "match-ipv4-prefix-list": "LAB-V4",
+                  "on-match": {
+                    "next": true,
+                    "profile": "vyos"
+                  },
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "sequence": 20
+                },
+                {
+                  "action": "permit",
+                  "sequence": 30
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-prefix-v4-exact": {
     "native_sha256": "766af35898c2a147d5c75ee8d4424b4e715f68bd39434269748f9a9587b36947",
     "statements": 4,

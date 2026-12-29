@@ -32,3 +32,11 @@ Run the offline checks with `python -m pytest tests/opennv/test_eos_peer_policy.
 The [submitted commands](../../../fixtures/captures/eos/policy/candidate.txt) include configuration mode transitions. The [verified lines](../../../fixtures/captures/eos/policy/verified-lines.txt) are a sorted set of exact matches from the guest's running configuration. Sorting discards CLI context. Do not apply that file as configuration.
 
 The [BGP exchange](../../../fixtures/captures/eos/policy/readback.json) passed on an isolated guest. The peer advertised both incoming prefixes in the same UPDATE. The default BGP table showed the permitted route through the peer and no entry for the other prefix. Both locally originated routes were selected. The peer received only the permitted export during the observation window. The learned prefix disappeared after withdrawal while both local routes remained selected. This verifies one set of IPv4 policies and peer behavior. It does not establish packet forwarding, timing guarantees or support for other releases.
+
+## Continuation trial
+
+Run `bash lab/eos/run.sh policy-continue` with the image and ownership checks from the [EOS lab](../README.md). Start with all network guests stopped. The [fixed plan](continue_policy.py) replaces only the prefix and map definitions of the standard peer exchange. A scoped allowlist checks the running map children and BGP attachments. The runner normalizes trailing spaces and retains indentation. An unexpected child, duplicate, or changed parent fails the trial.
+
+The first attempt stopped before the peer exchange because the depth check compared the entire CLI line including trailing whitespace. A fresh cEOSarm 4.35.8M guest passed the revised comparison, peer exchange, second inbound check after export, and withdrawal. The [stored readback](../../../fixtures/captures/eos/policy-continue/continuation.cfg) contains only the policy and neighbor subset. The [peer result](../../../fixtures/captures/eos/policy-continue/readback.json) contains the exact prefix decisions. No assertions cover convergence time, path attributes, persistence, or packet forwarding.
+
+Replay the retained configuration and status locally with `python -m pytest -q tests/opennv/test_eos_policy_continue.py`.

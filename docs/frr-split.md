@@ -8,6 +8,7 @@ have different ownership and persistence requirements.
 | --- | --- |
 | [OSPFv3](https://github.com/FRRouting/frr/blob/master/doc/user/ospf6d.rst) | Router ID, interface area, cost, passive setting, hello and dead intervals and three network types |
 | [IS-IS](https://github.com/FRRouting/frr/blob/master/doc/user/isisd.rst) | One process, NET ending in 00, levels, topology, dual-stack bindings, passive mode, per-level metrics, hello timers and LSP timers |
+| Experimental IS-IS SR-MPLS | `segment-routing on`, one bounded SRGB, accepted local-block syntax, node MSD, IPv4/IPv6 prefix-SID index or absolute label |
 | [Policy-based routing](https://github.com/sonic-net/sonic-frr/blob/master/doc/user/pbr.rst) | Sequence 1–700, source or destination prefix, next hop or named group and an interface policy binding |
 
 ```python
@@ -25,6 +26,20 @@ assert parse_frr_split(render_frr_split(config)) == config
 commands, misplaced statements and missing references. This subset
 requires explicit, matching address families for policy prefixes and
 next hops. Other combinations need separate qualification.
+
+The four positive and two negative fragments in
+[`lab/sonic/segment/cases.json`](../lab/sonic/segment/cases.json) also have
+a narrow typed parser profile. Prefix-SID indexes must fit the configured
+SRGB. Absolute labels must lie inside the effective range. The
+[FRR IS-IS model](https://github.com/FRRouting/frr/blob/master/yang/frr-isisd.yang)
+defines default global and local blocks of 16000–23999 and 15000–15999
+respectively. Rosetta checks these defaults without emitting implicit values.
+It rejects duplicate effective labels, equal endpoints and overlapping blocks.
+This covers syntax only. [FRR](https://docs.frrouting.org/en/stable-10.3/isisd.html#segment-routing)
+documents IS-IS SR-MPLS as experimental, lists SRLB as unsupported despite
+accepting its syntax, and calls out dataplane limitations. The packaged
+SONiC probe only observed parser acceptance. It does not establish enabled
+daemons, SONiC CONFIG_DB ownership, label programming, or forwarding.
 
 The [SONiC VS syntax probe](../lab/sonic/split/README.md) observed
 six accepted inputs and three rejections. The startup file disabled

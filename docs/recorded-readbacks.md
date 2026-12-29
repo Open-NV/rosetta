@@ -40,11 +40,11 @@ The [per-trial ledger](../inventory/eos-campaigns.psv) pins each report digest, 
 
 | Recorded result | Checks | What to investigate |
 |---|---:|---|
-| Selected lines matched | 353 | Confirm dependencies and behavior before using any setting. |
-| CLI rejected a command | 38 | Check image, interface type, mode and release prerequisites. |
-| Unexpected prompt | 32 | Verify the runner recognized the right mode before interpreting acceptance. |
+| Selected lines matched | 361 | Confirm dependencies and behavior before using any setting. |
+| CLI rejected a command | 41 | Check image, interface type, mode and release prerequisites. |
+| Unexpected prompt | 44 | Verify the runner recognized the right mode before interpreting acceptance. |
 | Expected lines missing after accepted commands | 32 | Inspect scope, defaults, syntax normalization and active state. |
 
-Only the 353 matches enter the second comparison. Of those, 250 were identical, 78 had equivalent typed models and 25 lacked a complete standalone comparison. Just 185 passed all offline checks. The results cover 455 attempts in 73 reports, including repeat attempts.
+The second comparison covers 361 matches. Of those, 257 were identical, 79 had equivalent typed models and 25 lacked a complete standalone comparison. Of the matched cases, 185 passed all offline checks. The results cover 478 attempts in 80 reports, including repeat attempts.
 
 The 25 incomplete fragments come from VXLAN flooding, BMP and IS-IS, private VLANs and segment routing. Keep parent configuration and referenced objects together when reviewing those features. The [full private VLAN readback](../fixtures/captures/eos/pvlan/combined-readback.cfg) and [combined BMP and IS-IS example](nexus-isis.md) illustrate the difference between an individual setting and a larger configuration. Never fill a missing statement with an expectation from a different trial.

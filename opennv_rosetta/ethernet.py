@@ -131,9 +131,7 @@ def _decode(profile, cmd):
         if m[3]:
             options["autonegotiation"] = m[3] == "enable"
         return options
-    if (profile == "iosxe" and cmd in {"negotiation auto", "no negotiation auto"}) or (
-        profile == "iosxe_sdwan" and cmd == "negotiation auto"
-    ):
+    if profile in {"iosxe", "iosxe_sdwan"} and cmd in {"negotiation auto", "no negotiation auto"}:
         return {"autonegotiation": cmd == "negotiation auto"}
     if profile == "eos":
         if m := re.fullmatch(
@@ -339,6 +337,13 @@ def validate(system, interfaces):
                 PORTS.get(profile, CATALYST), name, re.IGNORECASE if profile != "vyos" else 0
             )
         )
+        if (
+            profile == "iosxe_sdwan"
+            and not settings.get("port-settings")
+            and settings.get("autonegotiation") is False
+        ):
+            # SD-WAN Manager can send an explicit OFF on 10G SFP+ ports.
+            _require(re.fullmatch(r"TenGigabitEthernet[0-9]+/[0-9]+/[0-9]+", name, re.IGNORECASE))
         if settings.get("port-settings") and profile == "iosxe_sdwan":
             _require(re.fullmatch(r"GigabitEthernet[0-9]+/[0-9]+/[0-9]+", name, re.IGNORECASE))
             _require(

@@ -2651,5 +2651,68 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang",
     "assumption": "Synthetic permit action. Compare advertised attributes on a test peer and review attachment and downstream policies. The inline list retains its input order.",
     "native": "{\n  \"ROUTE_MAP\": {\n    \"EXTRANET|10\": {\n      \"route_operation\": \"permit\",\n      \"set_local_pref\": \"125\",\n      \"set_med\": \"10\",\n      \"set_community_inline\": [\n        \"64512:1\",\n        \"64512:2\"\n      ]\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-pfcwd-min-drop",
+    "feature": "lossless-ethernet",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-pfcwd.yang",
+    "assumption": "Minimum timers with explicit drop mitigation. Confirm that dropping paused traffic is the intended behavior.",
+    "native": "{\"PFC_WD\":{\"Ethernet0\":{\"action\":\"drop\",\"detection_time\":\"100\",\"restoration_time\":\"100\"}}}"
+  },
+  {
+    "id": "sonic-pfcwd-max-forward",
+    "feature": "lossless-ethernet",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-pfcwd.yang",
+    "assumption": "Maximum timers and forward action. Validate the hardware behavior under persistent pause frames.",
+    "native": "{\"PFC_WD\":{\"Ethernet4\":{\"action\":\"forward\",\"detection_time\":\"5000\",\"restoration_time\":\"60000\"}}}"
+  },
+  {
+    "id": "sonic-pfcwd-alert-history",
+    "feature": "lossless-ethernet",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-pfcwd.yang",
+    "assumption": "Record historical PFC statistics with alert action. The database alone cannot verify counter collection.",
+    "native": "{\"PFC_WD\":{\"Ethernet8\":{\"action\":\"alert\",\"detection_time\":\"350\",\"restoration_time\":\"850\",\"pfc_stat_history\":\"enable\"}}}"
+  },
+  {
+    "id": "sonic-pfcwd-history-off",
+    "feature": "lossless-ethernet",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-pfcwd.yang",
+    "assumption": "Explicitly disable statistics history without removing watchdog configuration.",
+    "native": "{\"PFC_WD\":{\"Ethernet12\":{\"action\":\"drop\",\"detection_time\":\"300\",\"restoration_time\":\"700\",\"pfc_stat_history\":\"disable\"}}}"
+  },
+  {
+    "id": "sonic-pfcwd-poll-min",
+    "feature": "lossless-ethernet",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-pfcwd.yang",
+    "assumption": "Configure only the minimum polling interval. No port or queue mask is implied.",
+    "native": "{\"PFC_WD\":{\"GLOBAL\":{\"POLL_INTERVAL\":\"100\"}}}"
+  },
+  {
+    "id": "sonic-pfcwd-poll-max",
+    "feature": "lossless-ethernet",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-pfcwd.yang",
+    "assumption": "Both timers equal the largest polling interval. The global forced storm switch stays disabled.",
+    "native": "{\"PFC_WD\":{\"GLOBAL\":{\"POLL_INTERVAL\":\"1000\",\"BIG_RED_SWITCH\":\"disable\"},\"Ethernet4\":{\"action\":\"alert\",\"detection_time\":\"1000\",\"restoration_time\":\"1000\"}}}"
+  },
+  {
+    "id": "sonic-pfcwd-mixed",
+    "feature": "lossless-ethernet",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-pfcwd.yang",
+    "assumption": "Three port-specific mitigations share a global interval. Verify active PFC masks and buffer headroom separately.",
+    "native": "{\"PFC_WD\":{\"GLOBAL\":{\"POLL_INTERVAL\":\"250\"},\"Ethernet0\":{\"action\":\"alert\",\"detection_time\":\"500\",\"restoration_time\":\"1500\",\"pfc_stat_history\":\"enable\"},\"Ethernet4\":{\"action\":\"forward\",\"detection_time\":\"250\",\"restoration_time\":\"750\"},\"Ethernet8\":{\"action\":\"drop\",\"detection_time\":\"500\",\"restoration_time\":\"500\",\"pfc_stat_history\":\"disable\"}}}"
+  },
+  {
+    "id": "sonic-pfcwd-port",
+    "feature": "lossless-ethernet",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-pfcwd.yang",
+    "assumption": "Inventory includes Ethernet4. Confirm the SKU and priority mapping before testing watchdog state transitions.",
+    "native": "{\"PFC_WD\":{\"Ethernet4\":{\"action\":\"drop\",\"detection_time\":\"300\",\"restoration_time\":\"300\"}},\"PORT\":{\"Ethernet4\":{\"admin_status\":\"up\",\"description\":\"LAB-PFC-WATCHDOG\"}}}"
+  },
+  {
+    "id": "sonic-pfcwd-priorities",
+    "feature": "lossless-ethernet",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-pfcwd.yang",
+    "assumption": "PFC enablement and watchdog priorities use independent PORT_QOS_MAP masks. Check actual priority-to-queue mapping.",
+    "native": "{\"PFC_WD\":{\"Ethernet0\":{\"action\":\"alert\",\"detection_time\":\"400\",\"restoration_time\":\"800\"}},\"PORT_QOS_MAP\":{\"Ethernet0\":{\"pfc_enable\":\"3,4\",\"pfcwd_sw_enable\":\"3\"}}}"
   }
 ]

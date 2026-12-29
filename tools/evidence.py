@@ -40,6 +40,7 @@ VECTOR_FEATURE = {
     "sflow": "sFlow",
     "efp": "QinQ and EVC",
     "bridge": "Bridging and FDB",
+    "pfcwd": "Lossless Ethernet",
     "brstp": "STP",
     "brguard": "STP edge protection",
     "brvif": "SVI and IRB",

@@ -68,6 +68,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [Operational command examples](inventory/operations.md) separate diagnostics and capture commands from configuration input.
 - [Combined device configurations](fixtures/devices/) test interactions across system, interface, routing and policy settings on all eight profiles.
 - [Access lists and packet filters](docs/access-lists.md) describes same-platform policy parsing and interface bindings.
+- [SONiC PFC watchdog](docs/sonic-pfc-watchdog.md) covers mitigation actions, polling, timer boundaries and nine virtual switch readbacks.
 - [SONiC buffer pools and WRED](docs/sonic-buffers.md) checks profile, queue and priority group references and ranges.
 - [SONiC counter polling](docs/sonic-flex.md) covers polling intervals, enable and delay settings, bulk reads and 30 database comparisons.
 - [SONiC port access control](docs/sonic-pac.md) covers CLI replay, two CONFIG_DB encodings and MAC move guard.
@@ -96,7 +97,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [Managed IOS XE applicability](docs/managed-applicability.md) identifies seven release-specific controller and hardware test plans.
 - [MPLS and LDP](docs/mpls.md) covers forwarding commands, discovery, targeted neighbors and label distribution settings.
 - [Active probes](docs/active-probes.md) and [EOS tracking](docs/eos-tracking.md) distinguish a declaration from an operating probe or client.
-- [Static MAC forwarding](docs/static-fdb.md) checks VLAN membership and port type for unicast entries.
+- [Static MAC entries](docs/static-fdb.md) cover forwarding and discard. [MAC aging](docs/mac-aging.md) covers explicit global, VLAN and routed timers.
 - [DHCPv6 relay and server pools](docs/dhcpv6.md) covers all eight relay profiles, selected Cisco server bindings, and [EOS global and subnet DNS readbacks](lab/eos/campaign-dhcpv6.md).
 - [IPv6 eBGP on EOS](lab/eos/ipv6/README.md) checks permitted and denied prefixes in both directions and explicit withdrawals. [VyOS BGP policy](docs/vyos-bgp-policy.md) covers family-specific filters and session settings.
 - The [VyOS forwarding test](lab/vyos/forwarding/README.md) checks UDP filtering, established replies and DSCP rewriting over two isolated Ethernet segments.
@@ -125,7 +126,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [OSPFv3 for IPv6](docs/ospfv3.md) covers process and interface syntax on seven profiles, including timer overrides, DR priority and IOS XR inheritance.
 - [IPv6 neighbor discovery](docs/neighbor-discovery.md) covers router lifetimes, advertisement intervals, flags and timer units.
 - [GRE and NVGRE](docs/gre-tunnels.md) cover native encapsulation, outer endpoints, identifiers and VLAN mappings.
-- [Routing policy](docs/routing-policy.md) describes prefix lists, route maps, XR prefix sets and managed policy objects.
+- [Routing policy](docs/routing-policy.md) describes prefix lists, [route-map continuation](docs/routing-policy.md#route-map-continuation), XR prefix sets and managed policy objects.
 - [Voice and SIP](docs/voice.md) covers dial peers, ranked codec classes and profile-specific SIP targets.
 - [Classic IOS NETCONF and OSPF repair](docs/classic-ios.md) covers legacy SSHv2 access, area overrides, remote LFA and independent interface roles.
 - [Management services](docs/management.md) covers DNS, time, banners, SNMP metadata, syslog and LLDP.

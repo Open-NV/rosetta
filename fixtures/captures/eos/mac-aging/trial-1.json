@@ -1,0 +1,213 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-mac-aging-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "aging-120-seconds",
+      "expected_readback": [
+        "mac address-table aging-time 120"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "mac address-table aging-time 120",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "mac address-table aging-time 120"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "aging-disabled-zero",
+      "expected_readback": [
+        "mac address-table aging-time 0"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "mac address-table aging-time 0",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "mac address-table aging-time 0"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "aging-minimum-10-seconds",
+      "expected_readback": [
+        "mac address-table aging-time 10"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "mac address-table aging-time 10",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "mac address-table aging-time 10"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "aging-maximum-1000000-seconds",
+      "expected_readback": [
+        "mac address-table aging-time 1000000"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "mac address-table aging-time 1000000",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "mac address-table aging-time 1000000"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "static-unicast-drop",
+      "expected_readback": [
+        "mac address-table aging-time 1000000",
+        "vlan 240",
+        "name LAB_MAC_AGING_240",
+        "mac address-table static 0200.0000.0240 vlan 240 drop"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "vlan 240",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "name LAB_MAC_AGING_240",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "mac address-table static 0200.0000.0240 vlan 240 drop",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "vlan 240",
+        "name LAB_MAC_AGING_240",
+        "mac address-table aging-time 1000000",
+        "mac address-table static 0200.0000.0240 vlan 240 drop"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "passed",
+  "captured_utc": "2026-12-29T01:03:50.914100+00:00"
+}

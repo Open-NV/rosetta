@@ -59,7 +59,7 @@ Switching|Trunk VLANs|Native, allowed all/none, add/remove/except, disjoint rang
 Switching|SVI and IRB|Autostate, bridge virtual interface, VLAN interface, anycast and VRF|T|P|C|T|P|V|V|V
 Switching|VTP and DTP|Version, domain, pruning, server/client/transparent and negotiation|V|P|?|P|?|-|-|-
 Switching|Private VLAN|Isolated, community, promiscuous, associations and trunk mapping|X|P|?|P|?|P|?|P
-Switching|Bridging and FDB|Bridge groups, STP domains, aging, static MAC and unknown unicast|P|P|C|V|V|V|V|V
+Switching|Bridging and FDB|Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast|P|P|C|V|V|V|V|V
 Switching|STP|Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST|T|P|C|T|P|V|P|V
 Switching|STP edge protection|PortFast/edge, BPDU guard/filter, root/loop guard and recovery|V|P|C|V|P|V|P|P
 Switching|Storm control|Broadcast/multicast thresholds, pps/bps, traps and shutdown action|P|P|?|P|P|P|P|?
@@ -109,7 +109,7 @@ Routing|Redistribution|Connected/static/IGP/BGP, tags, default metric, filters a
 Routing|Prefix sets|Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny|V|V|C|V|V|V|V|V
 Routing|Community sets|Standard, expanded, extended, large, regex, exact and additive|V|V|C|V|V|V|V|V
 Routing|AS path lists|Regex, AS sets, dotted notation, private AS and ordering|V|V|C|V|V|V|V|V
-Routing|Route maps|Sequence, match groups, set actions, continue, call, permit and deny|V|V|C|V|-|V|V|V
+Routing|Route maps|Sequence, match groups, set actions, next and numbered continuation, call, permit and deny|V|V|C|V|-|V|V|V
 Routing|Routing Policy Language|Parameter sets, nested apply, pass/drop/done, elseif and end-policy|-|-|-|-|V|?|?|-
 BGP|Instance and AS|16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults|V|V|C|V|V|V|V|V
 BGP|Neighbors|iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family|V|V|C|V|V|V|V|V
@@ -171,7 +171,7 @@ QoS|Marking and trust|DSCP rewrite, CoS, MPLS EXP, maps, trust boundary and tunn
 QoS|Policing|Single/two rate, burst, units, color actions, counters and service hierarchy|P|P|C|P|P|P|P|V
 QoS|Shaping and scheduling|Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness|P|P|C|P|P|P|P|V
 QoS|Buffers and WRED|Pool allocation, headroom, thresholds, ECN, color profiles and microbursts|H|H|H|H|H|H|H|P
-QoS|Lossless Ethernet|PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss|?|H|?|H|H|H|H|?
+QoS|Lossless Ethernet|PFC, watchdog actions and timers, pause, DCBX, ETS, RoCEv2 congestion and packet loss|?|H|?|H|H|H|P|?
 QoS|TCAM and hardware profiles|Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion|H|H|?|H|H|H|H|-
 SD-WAN|Mode and onboarding|Controller mode, bootstrap, identity, system IP, site, organization and certificates|-|-|C|-|-|-|-|-
 SD-WAN|Controller connections|Manager, Controller, Validator, preferences, affinity and control connection state|-|-|C|-|-|-|-|-

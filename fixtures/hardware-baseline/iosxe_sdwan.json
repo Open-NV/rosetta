@@ -361,6 +361,75 @@
       }
     }
   },
+  "iosxe-sdwan-c8300-sfpplus": {
+    "native_sha256": "f8efa96b02e71c1cfea78d822f532380f7aef3acd58fb0f912a4cbf1bd117f7e",
+    "statements": 2,
+    "syntax_sha256": "1368d052f7466627cc37743b7831e0d746570a7f2a216be646c47ba39e9ad70e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "autonegotiation": true,
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "TenGigabitEthernet0/0/4"
+              },
+              "name": "TenGigabitEthernet0/0/4"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-c8500-sfp-fiber": {
+    "native_sha256": "461760657bbe77cbf64f25a208162aa6b1aac490ecafa5e3ffb5c6b1b086eebe",
+    "statements": 2,
+    "syntax_sha256": "f7f2b84c132f4cf89a0c41d3ccd979fdb9c22cf21922e8c36586fba487e04d06",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "autonegotiation": true,
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "TenGigabitEthernet0/0/1"
+              },
+              "name": "TenGigabitEthernet0/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-c8500-sfpplus-off": {
+    "native_sha256": "aa35453a65b043dae255b3616238e82ccd868e2e772471599c0fc8585675a8c4",
+    "statements": 2,
+    "syntax_sha256": "31eccd2958f95de87f0bc310d15e78c467cf865e5e12451a89bb1785707b104a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "autonegotiation": false,
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "TenGigabitEthernet0/0/0"
+              },
+              "name": "TenGigabitEthernet0/0/0"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-class-wred": {
     "native_sha256": "11a5ba67fd46cda9ba3afc93df09d1852eb17a5158f43dc0ab7f3bef53871714",
     "statements": 4,

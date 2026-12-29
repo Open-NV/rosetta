@@ -262,7 +262,7 @@
     "id": "vyos-on-match-next-extension",
     "feature": "route-map",
     "source": "https://docs.vyos.io/en/1.6/configuration/policy/route-map.html",
-    "assumption": "VyOS 1.5.x circinus route-map on-match next is a valid policy-control extension outside this parser subset. The rule continues at the next rule after match.",
+    "assumption": "The example omits the next rule. Preserve it as an incomplete fragment to test rejection of a missing successor.",
     "native": "set policy route-map LAB-NEXT rule 10 action permit\nset policy route-map LAB-NEXT rule 10 match ip address prefix-list LAB-V4\nset policy route-map LAB-NEXT rule 10 set local-preference 190\nset policy route-map LAB-NEXT rule 10 on-match next\n"
   },
   {
@@ -2756,5 +2756,19 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/container/index.html",
     "assumption": "A log-driver setting requires a separately managed image. The isolated guest rejected a standalone log driver. Confirm image trust and runtime policy before deployment.",
     "native": "set container name lab-2 log-driver none\nset container name lab-1 log-driver journald"
+  },
+  {
+    "id": "vyos-policy-step-next",
+    "feature": "route-map",
+    "source": "https://docs.vyos.io/en/1.6/configuration/policy/route-map.html",
+    "assumption": "VyOS route-map transition with an explicit successor. Resolve LAB-V4 and check the selected routes on the target FRR version.",
+    "native": "set policy route-map LAB-STEP rule 10 action permit\nset policy route-map LAB-STEP rule 10 match ip address prefix-list LAB-V4\nset policy route-map LAB-STEP rule 10 set local-preference 190\nset policy route-map LAB-STEP rule 10 on-match next\nset policy route-map LAB-STEP rule 20 action deny\nset policy route-map LAB-STEP rule 30 action permit\n"
+  },
+  {
+    "id": "vyos-policy-step-goto",
+    "feature": "route-map",
+    "source": "https://docs.vyos.io/en/1.6/configuration/policy/route-map.html",
+    "assumption": "VyOS route-map transition with an explicit successor. Resolve LAB-V4 and check the selected routes on the target FRR version.",
+    "native": "set policy route-map LAB-STEP rule 10 action permit\nset policy route-map LAB-STEP rule 10 match ip address prefix-list LAB-V4\nset policy route-map LAB-STEP rule 10 set local-preference 190\nset policy route-map LAB-STEP rule 10 on-match goto 30\nset policy route-map LAB-STEP rule 20 action deny\nset policy route-map LAB-STEP rule 30 action permit\n"
   }
 ]

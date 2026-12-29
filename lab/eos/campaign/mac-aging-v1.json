@@ -1,0 +1,70 @@
+{
+  "case_set_id": "eos-mac-aging-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "mac address-table aging-time ",
+    "LAB_MAC_AGING_240",
+    "0200.0000.0240",
+    "vlan 240"
+  ],
+  "cases": [
+    {
+      "id": "aging-120-seconds",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Check the 120-second global dynamic MAC aging setting by exact running-config readback. No dynamic entry or aging expiry is exercised.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "mac address-table aging-time 120", "mode": "global"}
+      ],
+      "expected": ["mac address-table aging-time 120"]
+    },
+    {
+      "id": "aging-disabled-zero",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Check the documented zero value, which disables aging-based deletion, by exact running-config readback. No dynamic entry or expiry is exercised.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "mac address-table aging-time 0", "mode": "global"}
+      ],
+      "expected": ["mac address-table aging-time 0"]
+    },
+    {
+      "id": "aging-minimum-10-seconds",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Check the documented minimum nonzero aging period by exact running-config readback. No dynamic entry or aging expiry is exercised.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "mac address-table aging-time 10", "mode": "global"}
+      ],
+      "expected": ["mac address-table aging-time 10"]
+    },
+    {
+      "id": "aging-maximum-1000000-seconds",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Check the documented maximum aging period by exact running-config readback. No dynamic entry or aging expiry is exercised.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "mac address-table aging-time 1000000", "mode": "global"}
+      ],
+      "expected": ["mac address-table aging-time 1000000"]
+    },
+    {
+      "id": "static-unicast-drop",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Check a synthetic static unicast drop entry by exact running-config readback. This does not test packet dropping or dataplane programming.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "vlan 240", "mode": "vlan"},
+        {"command": "name LAB_MAC_AGING_240", "mode": "vlan"},
+        {"command": "exit", "mode": "global"},
+        {"command": "mac address-table static 0200.0000.0240 vlan 240 drop", "mode": "global"}
+      ],
+      "expected": [
+        "mac address-table aging-time 1000000",
+        "vlan 240",
+        "name LAB_MAC_AGING_240",
+        "mac address-table static 0200.0000.0240 vlan 240 drop"
+      ]
+    }
+  ]
+}

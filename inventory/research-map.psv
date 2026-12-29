@@ -2741,3 +2741,21 @@ iosxe-cgn-explicit-traditional|Carrier-grade NAT
 iosxr-qos-dscp-marking|Classification
 iosxr-qos-egress-percent-shaping|Shaping and scheduling
 iosxr-qos-ingress-policing|Policing
+sonic-pfcwd-min-drop|Lossless Ethernet
+sonic-pfcwd-max-forward|Lossless Ethernet
+sonic-pfcwd-alert-history|Lossless Ethernet
+sonic-pfcwd-history-off|Lossless Ethernet
+sonic-pfcwd-poll-min|Lossless Ethernet
+sonic-pfcwd-poll-max|Lossless Ethernet
+sonic-pfcwd-mixed|Lossless Ethernet
+sonic-pfcwd-port|Lossless Ethernet
+sonic-pfcwd-priorities|Lossless Ethernet
+ios-continue-next-deny|Route maps
+ios-aging-scope-discard|Bridging and FDB
+iosxe-continue-next-deny|Route maps
+iosxe-aging-scope-discard|Bridging and FDB
+nxos-aging-scope-discard|Bridging and FDB
+eos-jump-in-and-next-out|Route maps
+eos-aging-scope-discard|Bridging and FDB
+vyos-policy-step-next|Route maps
+vyos-policy-step-goto|Route maps

@@ -467,6 +467,40 @@
       }
     }
   },
+  "nxos-aging-scope-discard": {
+    "native_sha256": "2626247dcb8376360076726246b69411faf80b362a71be6d3355514ee5e47446",
+    "statements": 4,
+    "syntax_sha256": "a07b6d99724e3b57b9719765841eadf5ab910f042c26cf42578145baf51cf4df",
+    "typed": {
+      "opennv-rosetta:device": {
+        "mac-aging": {
+          "global-seconds": 918000,
+          "profile": "nxos"
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "drop": true,
+              "mac-address": "0200.0000.0240",
+              "vlan": 240
+            }
+          ],
+          "profile": "nxos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "EXTRANET",
+                "vlan-id": 240
+              },
+              "vlan-id": 240
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-app-hosting-declaration": {
     "native_sha256": "2a01f67ed94f27f8b0ad474a6daa5f9c71f2587463555045ca38a45f218b4d61",
     "statements": 2,
@@ -1532,7 +1566,35 @@
     "native_sha256": "d12abdb4e89a0a9f797a265bef1a082afed71df45f9f2d390cdbd60c200ec607",
     "statements": 7,
     "syntax_sha256": "2f108bdd4cde8e925389e5f33fb09968ea9aa18f8f61d5ca05ad36fa34fb5bba",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-CONTINUE",
+              "statement": [
+                {
+                  "action": "permit",
+                  "add-community": "64512:10",
+                  "match-ipv4-prefix-list": "LAB-V4",
+                  "on-match": {
+                    "goto": 30,
+                    "profile": "nxos"
+                  },
+                  "sequence": 10
+                },
+                {
+                  "action": "permit",
+                  "local-preference": 210,
+                  "match-ipv4-prefix-list": "LAB-PREFERRED",
+                  "sequence": 30
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-copp-class": {
     "native_sha256": "67be1ac1e09ace16aea034cf8b5467e3b45b0b54a63f527f97bdca438438fbe5",

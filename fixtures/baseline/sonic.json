@@ -7423,6 +7423,230 @@
       }
     }
   },
+  "sonic-pfcwd-alert-history": {
+    "native_sha256": "4861f132f9f2120c646fe371398edbf45a3e990b6d39ed0f7f12446ec08d48a9",
+    "statements": 1,
+    "syntax_sha256": "f7f0589e571a7ec9818f8e735d8c1202e09124bd8a56e0e83ea971c0a01f3204",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-pfc-watchdog": {
+          "row": [
+            {
+              "action": "alert",
+              "detection-time": 350,
+              "interface": "Ethernet8",
+              "pfc-stat-history": "enable",
+              "restoration-time": 850
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-pfcwd-history-off": {
+    "native_sha256": "cc3e530183e4e58e3f50f137fbc7e5029901e82e6aac55cb63c620afd798f353",
+    "statements": 1,
+    "syntax_sha256": "cde6b57781205bc3210d79c25e825fd3f42d7ad5431efd21394d4fcfaf59d8bd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-pfc-watchdog": {
+          "row": [
+            {
+              "action": "drop",
+              "detection-time": 300,
+              "interface": "Ethernet12",
+              "pfc-stat-history": "disable",
+              "restoration-time": 700
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-pfcwd-max-forward": {
+    "native_sha256": "66d9a452607609333492a8d0ce71471ee35f7f281ab323ab55f8637546860930",
+    "statements": 1,
+    "syntax_sha256": "93b442080d6cec5b216b873f045b26fb803954d6ca50a875ca0ab9320ceda11a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-pfc-watchdog": {
+          "row": [
+            {
+              "action": "forward",
+              "detection-time": 5000,
+              "interface": "Ethernet4",
+              "restoration-time": 60000
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-pfcwd-min-drop": {
+    "native_sha256": "c0814e75da87c5b82f80ff6b326992211134fe9ccb04830497e159956a7a0a0d",
+    "statements": 1,
+    "syntax_sha256": "5d34eb6bd2a9d7cd2c710a06745a3f9253ded76f14585e8329880ed323848103",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-pfc-watchdog": {
+          "row": [
+            {
+              "action": "drop",
+              "detection-time": 100,
+              "interface": "Ethernet0",
+              "restoration-time": 100
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-pfcwd-mixed": {
+    "native_sha256": "42228c84cc2d1bbca8d70f43a836bbbade3ef4ae90da56e0c35a4e0549201868",
+    "statements": 4,
+    "syntax_sha256": "5a1ceaf7ede49cc256df690572e7c7c2e08b568900feae3681ba83118ea037fa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-pfc-watchdog": {
+          "row": [
+            {
+              "action": "alert",
+              "detection-time": 500,
+              "interface": "Ethernet0",
+              "pfc-stat-history": "enable",
+              "restoration-time": 1500
+            },
+            {
+              "action": "forward",
+              "detection-time": 250,
+              "interface": "Ethernet4",
+              "restoration-time": 750
+            },
+            {
+              "action": "drop",
+              "detection-time": 500,
+              "interface": "Ethernet8",
+              "pfc-stat-history": "disable",
+              "restoration-time": 500
+            },
+            {
+              "interface": "GLOBAL",
+              "poll-interval": 250
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-pfcwd-poll-max": {
+    "native_sha256": "754db20a13e0f226e8e62b3950d1f0a9a8703ac1d76ff30f8f8290976ff4d58c",
+    "statements": 2,
+    "syntax_sha256": "c1a6c886ca8c22fa01a4f1421c3593fae615917f1478c3e1e21ad8c95029f2d0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-pfc-watchdog": {
+          "row": [
+            {
+              "action": "alert",
+              "detection-time": 1000,
+              "interface": "Ethernet4",
+              "restoration-time": 1000
+            },
+            {
+              "big-red-switch": "disable",
+              "interface": "GLOBAL",
+              "poll-interval": 1000
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-pfcwd-poll-min": {
+    "native_sha256": "5f4df9425a1b3aa1970e6ff34103798b1f6507e1c64b0181f5e2ecb2d2f8bd91",
+    "statements": 1,
+    "syntax_sha256": "4d8d7c166c5db1531438860041aa104bffb1597e976cb7e7e6cee2bcbdeef686",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-pfc-watchdog": {
+          "row": [
+            {
+              "interface": "GLOBAL",
+              "poll-interval": 100
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-pfcwd-port": {
+    "native_sha256": "962fb6317200148b3d7f9406ab8e4a1c5d77ba8391ab615825dcba3383ddb2ad",
+    "statements": 2,
+    "syntax_sha256": "5b9ada0ac37c1ca432a062f11f14c7614c96c99e4fd5ddaa52ac07f0699f1286",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "LAB-PFC-WATCHDOG",
+                "enabled": true,
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        },
+        "sonic-pfc-watchdog": {
+          "row": [
+            {
+              "action": "drop",
+              "detection-time": 300,
+              "interface": "Ethernet4",
+              "restoration-time": 300
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-pfcwd-priorities": {
+    "native_sha256": "dd7efd8f280cea1db4a22cc30a28cab95a2966695d99934cd4ac6b69fc4ff3cd",
+    "statements": 2,
+    "syntax_sha256": "adc2b31918e8b31e5314305b123d50b48e0de691082561abeef648bb26c377ca",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-pfc-watchdog": {
+          "row": [
+            {
+              "action": "alert",
+              "detection-time": 400,
+              "interface": "Ethernet0",
+              "restoration-time": 800
+            }
+          ]
+        },
+        "sonic-qos": {
+          "qos-binding": [
+            {
+              "pfc-priority": {
+                "priority": [
+                  3,
+                  4
+                ]
+              },
+              "port": "Ethernet0",
+              "watchdog-priority": {
+                "priority": [
+                  3
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-policer-bytes-sr-tcm-profile": {
     "native_sha256": "c5ad5417f71a7f417d7bb7275204b691133e48f96b93b0a371c358aa341e5d39",
     "statements": 1,

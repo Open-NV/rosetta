@@ -125,3 +125,36 @@ def test_managed_partial_requests_do_not_expand_autonomous_syntax():
     ):
         with pytest.raises(ConfigError):
             parse("iosxe", text)
+
+
+@pytest.mark.parametrize(
+    "command, enabled", [("no negotiation auto", False), ("negotiation auto", True)]
+)
+def test_managed_sfp_template_retains_explicit_off_and_on(command, enabled):
+    from opennv_rosetta import check_device
+
+    value = native(command, port="TenGigabitEthernet0/0/4")
+    model = parse("iosxe_sdwan", value)
+    assert settings(model) == {"profile": "iosxe_sdwan", "autonegotiation": enabled}
+    assert parse("iosxe_sdwan", translate("iosxe_sdwan", model)) == model
+    report = check_device("iosxe_sdwan", value)
+    assert "managed-sfp-module-release-and-template-review-required" in report.candidate.issues
+    with pytest.raises(ConfigError):
+        translate("iosxe", model)
+
+
+@pytest.mark.parametrize(
+    "port", ["GigabitEthernet0/0/4", "TenGigabitEthernet0/1", "TenGigabitEthernet0/0/4.10"]
+)
+def test_managed_sfp_explicit_off_does_not_extend_to_other_ports(port):
+    with pytest.raises(ConfigError):
+        parse("iosxe_sdwan", native("no negotiation auto", port=port))
+
+
+def test_managed_sfp_cannot_mix_actions_or_rj45_mode():
+    for command in ("negotiation auto", "no negotiation auto", "port-settings autoneg disable"):
+        with pytest.raises(ConfigError):
+            parse(
+                "iosxe_sdwan",
+                native("no negotiation auto", command, port="TenGigabitEthernet0/0/0"),
+            )

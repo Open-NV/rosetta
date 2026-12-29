@@ -572,6 +572,83 @@ def bridge_vectors(platform, case):
         )
 
 
+def switching_typed_vectors(platform, case):
+    if platform not in {"ios", "iosxe", "nxos", "eos"}:
+        return
+    # These expected projections are authored from the documented model and
+    # inventory, independently of the production renderer.
+    aging = {
+        "ios": [
+            ("global", "mac address-table aging-time 300", {"global-seconds": 300}),
+            (
+                "vlan",
+                "mac address-table aging-time 600 vlan 101",
+                {"vlan-timer": [{"vlan": 101, "seconds": 600}]},
+            ),
+        ],
+        "iosxe": [
+            (
+                "all-scopes",
+                "mac address-table aging-time 300\nmac address-table aging-time 900 routed-mac\nmac address-table aging-time 600 vlan 101",
+                {
+                    "global-seconds": 300,
+                    "routed-seconds": 900,
+                    "vlan-timer": [{"vlan": 101, "seconds": 600}],
+                },
+            )
+        ],
+        "nxos": [("global", "mac address-table aging-time 918000", {"global-seconds": 918000})],
+        "eos": [("global", "mac address-table aging-time 1000000", {"global-seconds": 1000000})],
+    }
+    for tag, native, settings in aging[platform]:
+        yield case(
+            "bridge-mac-aging-" + tag, native, **{"mac-aging": {"profile": platform, **settings}}
+        )
+
+    target = {
+        "ios": "GigabitEthernet0/1",
+        "iosxe": "GigabitEthernet1",
+        "nxos": "Ethernet1/1",
+        "eos": "Ethernet1",
+    }[platform]
+    inventory = {
+        "vlans": {"vlan": [{"vlan-id": 101, "config": {"vlan-id": 101}}]},
+        "interfaces": {
+            "interface": [
+                {
+                    "name": target,
+                    "config": {
+                        "name": target,
+                        "routed": False,
+                        "mode": "access",
+                        "access-vlan": 101,
+                    },
+                }
+            ]
+        },
+    }
+    for tag, native, entry in (
+        (
+            "drop",
+            "mac address-table static 0200.0000.0001 vlan 101 drop",
+            {"vlan": 101, "mac-address": "0200.0000.0001", "drop": True},
+        ),
+        (
+            "forward",
+            f"mac address-table static 0200.0000.0002 vlan 101 interface {target}",
+            {"vlan": 101, "mac-address": "0200.0000.0002", "interface": target},
+        ),
+    ):
+        yield case(
+            "bridge-static-fdb-" + tag,
+            "vlan 101\n"
+            + native
+            + f"\ninterface {target}\n switchport\n switchport mode access\n switchport access vlan 101\n!",
+            **inventory,
+            **{"static-fdb": {"profile": platform, "entry": [entry]}},
+        )
+
+
 def policy_probe_vectors(platform, port, case):
     base = "ip icmp rate-limit unreachable"
     forms = []
@@ -2777,6 +2854,58 @@ def vectors(platform):
                 native,
                 **{"routing-policy": {"route-map": [{"name": "LAB", "statement": [row]}]}},
             )
+    if platform in {"ios", "iosxe", "nxos", "eos", "vyos"}:
+        high = 16777215 if platform == "eos" else 65535
+        low = 65536 if platform == "eos" else 10
+
+        def flow_case(tag, rows):
+            lines = []
+            for row in rows:
+                seq = row["sequence"]
+                if platform == "vyos":
+                    head = f"set policy route-map FLOW rule {seq} "
+                    lines.append(head + "action " + row["action"])
+                    if "on-match" in row:
+                        flow = row["on-match"]
+                        suffix = "next" if "next" in flow else f"goto {flow['goto']}"
+                        lines.append(head + "on-match " + suffix)
+                else:
+                    lines.append(f"route-map FLOW {row['action']} {seq}")
+                    if "on-match" in row:
+                        flow = row["on-match"]
+                        lines.append(" continue" + (f" {flow['goto']}" if "goto" in flow else ""))
+                        lines.append("!")
+            return case(
+                "routemap-" + tag,
+                "\n".join(lines),
+                **{"routing-policy": {"route-map": [{"name": "FLOW", "statement": rows}]}},
+            )
+
+        if platform != "nxos":
+            yield flow_case(
+                "continue-next-" + platform,
+                [
+                    {
+                        "sequence": low,
+                        "action": "permit",
+                        "on-match": {"profile": platform, "next": True},
+                    },
+                    {"sequence": low + 10, "action": "permit"},
+                ],
+            )
+        source = low
+        yield flow_case(
+            "continue-goto-bounds-" + platform,
+            [
+                {
+                    "sequence": source,
+                    "action": "permit",
+                    "on-match": {"profile": platform, "goto": high},
+                },
+                {"sequence": high, "action": "permit"},
+            ],
+        )
+
     for index, (cidr, action, match) in enumerate(
         [
             ("0.0.0.0/0", "deny", {}),
@@ -3641,7 +3770,55 @@ def vectors(platform):
     yield from eos_pbr_vectors(platform, case)
     yield from vpn_vectors(platform, case)
     yield from policy_probe_vectors(platform, port, case)
+    if platform == "sonic":
+        for action in ("forward", "drop", "alert"):
+            yield case(
+                f"pfcwd-port-{action}",
+                {
+                    "PFC_WD": {
+                        "Ethernet12": {
+                            "action": action,
+                            "detection_time": "450",
+                            "restoration_time": "1000",
+                        }
+                    }
+                },
+                **{
+                    "sonic-pfc-watchdog": {
+                        "row": [
+                            {
+                                "interface": "Ethernet12",
+                                "action": action,
+                                "detection-time": 450,
+                                "restoration-time": 1000,
+                            }
+                        ]
+                    }
+                },
+            )
+        yield case(
+            "pfcwd-global-poll-and-history",
+            {
+                "PFC_WD": {
+                    "GLOBAL": {"POLL_INTERVAL": "500", "BIG_RED_SWITCH": "disable"},
+                    "Ethernet0": {"pfc_stat_history": "enable", "detection_time": "500"},
+                }
+            },
+            **{
+                "sonic-pfc-watchdog": {
+                    "row": [
+                        {
+                            "interface": "Ethernet0",
+                            "pfc-stat-history": "enable",
+                            "detection-time": 500,
+                        },
+                        {"interface": "GLOBAL", "poll-interval": 500, "big-red-switch": "disable"},
+                    ]
+                }
+            },
+        )
     yield from bridge_vectors(platform, case)
+    yield from switching_typed_vectors(platform, case)
     yield from access_vectors(platform, port, case)
     yield from rip_vectors(platform, port, case)
     yield from routing_platform_vectors(platform, case)
