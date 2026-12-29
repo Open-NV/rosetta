@@ -13,7 +13,10 @@ from opennv_rosetta.model import ROOT as ROOT_KEY
 ROOT = Path(__file__).resolve().parents[2]
 RECORDS = ROOT / "fixtures/captures/vyos/ipfix"
 # Shared launchers evolve. Pin their exact bytes at the recorded revision.
-HISTORICAL = {}
+HISTORICAL = {
+    "lab/vyos/run.sh": "2258a8018e275d940bb12831e012c2911c9cc8eb836b0e4bc826ece331f4b86e",
+    "lab/vyos/run-container.py": "783a4bcefd280f214b7c50e18ab6069343ddf92eb4e079c9b7e5c56497f72b73",
+}
 
 
 def test_artifact_identity_and_observations():

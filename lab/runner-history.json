@@ -1,0 +1,71 @@
+{
+  "eos/banners/observations.json": {
+    "capture_sha256": "35dc55ff4371add827ab325db89da31f5c3c0ab53c9f8cc69831cfd9454cc140",
+    "runner_revision": "02cf4ec875bbf4594e5cc00e3295fda1940c354c",
+    "runner_sha256": {
+      "lab/eos/banners/probe.py": "596e7480dd090e20e3578b3fe892ea40cb8d512eb8b43284b074876e064de015",
+      "lab/eos/campaign/run.py": "7e76cacbbf2b9d5e5d29c63b9fd6a4c842273be6cead91f93fd403c5a4bd76f5",
+      "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+      "lab/eos/run.sh": "3bb6424f8fd674efb75f636018bfd66a4df57f1368ba5bfbb31efca6c2e1ce49"
+    }
+  },
+  "eos/declarations/observations.json": {
+    "capture_sha256": "be85b3869ca760b0184c00ef3ba00bc0855db0681551679f6a0f825d92a47f58",
+    "runner_revision": "1aea079e50fd15a45714e10203aac45abba5d9ca",
+    "runner_sha256": {
+      "lab/eos/apis/probe.py": "feaabd9d8d4095427d90a760f20123ced240d8c4244ff62b48019fbc74b2e675",
+      "lab/eos/campaign/run.py": "7e76cacbbf2b9d5e5d29c63b9fd6a4c842273be6cead91f93fd403c5a4bd76f5",
+      "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+      "lab/eos/declarations/probe.py": "79425e57e0f4da0859fc9e2dfd5e175c6f96330c7c98e96b8c71d14442eaf18a",
+      "lab/eos/run.sh": "ca1d5633e3fc9b346dcd824539bcb5396a14afbfa1a4eb090f2112a689d60c07"
+    }
+  },
+  "eos/declarations/repositories.json": {
+    "capture_sha256": "33facb30599b3ff10101e0dd82ea9d59310284acd6c231665bf6d16bc668ac69",
+    "runner_revision": "43291ef7dd6523220c5644a52aec8afaf685bec7",
+    "runner_sha256": {
+      "lab/eos/apis/probe.py": "feaabd9d8d4095427d90a760f20123ced240d8c4244ff62b48019fbc74b2e675",
+      "lab/eos/campaign/run.py": "7e76cacbbf2b9d5e5d29c63b9fd6a4c842273be6cead91f93fd403c5a4bd76f5",
+      "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+      "lab/eos/declarations/probe.py": "4f88b8ab33beb00a93dc48897a0b5046adbf68cad2f6d795c4d75d6b39ecc2b7",
+      "lab/eos/run.sh": "971e06d28754be3c70ccf1600d39506a992a0dbba088a0906bc778082d8c5b81"
+    }
+  },
+  "sonic/campaigns/sonic-igmp-12/manifest.json": {
+    "capture_sha256": "b296044410fb8846ea395a36fd89b3d684a17d333d8d83110260691ce3dc0e89",
+    "runner_revision": "ab5d11f5703f1d1cf5c7d9446a4689f60bb80efc",
+    "runner_sha256": {
+      "lab/sonic/campaign-igmp-12.json": "60900a267430642567916840f12cf68ea8417003b002e13c7564a60baeffa472",
+      "lab/sonic/compare_campaign.py": "542d08b3e3e33e7179d68546982586aa17b63355ebd5847a7856199477ab433d",
+      "lab/sonic/export_campaign.py": "49273abc865e4e5607838215e5f67534d09ec8ddbed503a8f503f45262a83a34",
+      "lab/sonic/run.sh": "f9dd2cf3a7633246e6bd1780a5674c7becbae56cb462b608593c31185ae4f704",
+      "lab/sonic/verify_readback.py": "977566e9fa8481db86716d306493f811a855b82e32c05502a51c3bd8a6ba6f5e"
+    }
+  },
+  "sonic/igmp/direct-frr.json": {
+    "capture_sha256": "52320898ba3d67bab5dc3844660fb217bb4c6ccf72b2201148903bb69df5b14d",
+    "runner_revision": "9f5d226930aed261845509ea6dec7fb7ed69c9ed",
+    "runner_sha256": {
+      "lab/sonic/campaign-wan-6.json": "a1e7f9366da9b287fa9988021702cf0f76dd1d29d83ac813253526fb7a1a1e86",
+      "lab/sonic/frr_lab.py": "a9d4ed41369d6419e8d34a2660a0323d2741ab807e454ed08692463f8d2b79c3",
+      "lab/sonic/igmp/guest.py": "4af1dc4caffa47b3f7986021f90e574b9f2666ef8a2ef7eca6c4e9b7c9c0deb5",
+      "lab/sonic/igmp/run.py": "466992d2f5d2d38c31ca48891ab6707ffab833add222da0794f70e9e55c53335",
+      "lab/sonic/rip/probe.py": "bf4cf83b6d06492b7ae1f6e59301332eba643f8acf4cc97c0208bfde9469592e"
+    }
+  },
+  "vyos/qos/trial-4/trial.json": {
+    "capture_sha256": "297fd0ddc9dbb7cafac6a9582e9b272c9b28959de94d1b03e30d6ea683e9e9c4",
+    "runner_revision": "734d2494763895fe48b50cd564e6a9bc16ed62b1",
+    "runner_sha256": {
+      "lab/vyos/macsec/run.exp": "ffe20d6c770b0733ae188bb5eaa20dc98d04c7b246eb6692d13bcfe74125c6a6",
+      "lab/vyos/qos/bundle.py": "72633484b930bdf153da9805a8afdcc518e08f94aebf5ef9c982f9e075957a98",
+      "lab/vyos/qos/ethernet.py": "1393b348b85b85afc5a7eaec13434dbc4f315231bd0d19bf8fd2c90a62d49935",
+      "lab/vyos/qos/ethernet.set": "fed86702452cad3cc2898fb1a6009574753e1b3cbd24ceb38d528395ecdc13fb",
+      "lab/vyos/qos/probe.py": "fe2b1251c358b7a46059b6606558ebd0cf926ed4279f7adc1359608e0d3e4e4e",
+      "lab/vyos/qos/report.py": "cbfce2917596e917b0501ae8696b736eeb3b01f0b41740ab43eee492c127bb51",
+      "lab/vyos/run-container.py": "fd2b9b11286185496c58310ab801e094d3597b95f75edf8d9f8656aefcb3987f",
+      "lab/vyos/run-container.sh": "420b6242db5eb15bd20e9dcb53f0c407dece3ba7e884d9386626f0634353da27",
+      "lab/vyos/run.sh": "f1ce9ae206807e327fcafc958b977386e4b227910d9e7fab9c9e69f473f4e432"
+    }
+  }
+}

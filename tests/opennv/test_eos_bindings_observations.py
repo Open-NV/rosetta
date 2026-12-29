@@ -11,7 +11,7 @@ from lab.eos.apis import probe
 ROOT = Path(__file__).resolve().parents[2]
 RECORDS = ROOT / "fixtures/captures/eos/bindings"
 # Shared launchers evolve. Pin their exact bytes at the recorded revision.
-HISTORICAL = {}
+HISTORICAL = {"lab/eos/run.sh": "f1a872dfb950cd686513ebb90bf1fc5eacff825a14c0e45a01d42b2e81c948a4"}
 
 
 def test_artifact_identity_and_observations():

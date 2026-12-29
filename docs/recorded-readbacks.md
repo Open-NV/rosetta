@@ -117,3 +117,22 @@ The 31 incomplete fragments come from VXLAN flooding, BMP and IS-IS, private VLA
 prompt and two missing IPv4 route-target hierarchies. All three original
 reports remain in the ledger. CLI acceptance alone cannot establish that
 the requested route policy was retained.
+
+## Checking historical lab scripts
+
+Run `python3 -I tools/runner_history.py` from a full Git clone. The
+[audit](../tools/runner_history.py) reads the Git blob for each recorded
+revision and compares its SHA-256 digest with the recorded file digest.
+It checks top-level and phase-specific `runner_sha256` groups in provenance
+records with a `runner_revision`. The [additional index](../lab/runner-history.json)
+links six capture files to their fixed plans and launchers. It also
+pins the capture files themselves. A shared launcher can gain new modes
+after an earlier observation. Keep the original digest and revision
+when that happens.
+
+The audit needs those objects in the local clone. A Git archive or
+shallow checkout may lack them. Ordinary offline tests can still verify
+capture integrity and replay the expected results in a source archive.
+Script identity covers only the listed paths. It cannot authenticate a
+guest, prove the entire worktree was clean at execution time or establish
+that a reported operation succeeded.
