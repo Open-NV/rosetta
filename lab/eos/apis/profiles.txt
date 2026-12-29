@@ -1,0 +1,10 @@
+configure
+management api restconf
+transport https LABHTTPS
+ssl profile LAB-TLS
+end
+configure
+management api gnmi
+transport grpc LABRPC
+ssl profile LAB-TLS
+end

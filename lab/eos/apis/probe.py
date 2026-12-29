@@ -50,21 +50,45 @@ ADDITIONAL = (
     (GNMI, "no shutdown"),
 )
 PHASES = {"named": BASE + NAMED, "changed": CHANGED, "restored": RESTORED, "additional": ADDITIONAL}
-PLAN = tuple(
-    dict.fromkeys(
-        path[:i] for paths in PHASES.values() for path in paths for i in range(1, len(path) + 1)
+BINDINGS = {
+    "access": BASE + NAMED + ((HTTPS, "transport https LABHTTPS", "ip access-group LAB-OPS"),),
+    "parallel": (
+        (SSH, "transport ssh LABSSH2", "port 10832"),
+        (HTTPS, "transport https LABHTTPS2", "port 16022"),
+        (GNMI, "transport grpc LABRPC", "shutdown"),
+    ),
+    "resumed": ((GNMI, "transport grpc LABRPC", "no shutdown"),),
+    "profiles": (
+        (HTTPS, "transport https LABHTTPS", "ssl profile LAB-TLS"),
+        (GNMI, "transport grpc LABRPC", "ssl profile LAB-TLS"),
+    ),
+}
+
+
+def plan_for(phases):
+    return tuple(
+        dict.fromkeys(
+            path[:i] for paths in phases.values() for path in paths for i in range(1, len(path) + 1)
+        )
     )
-)
+
+
+def signature(phases):
+    return hashlib.sha256(json.dumps(phases, separators=(",", ":")).encode("ascii")).hexdigest()
+
+
+PLAN = plan_for(PHASES)
+BINDING_PLAN = plan_for(BINDINGS)
 HEADERS = {path[0] for path in PLAN}
-MARKERS = ("LAB-API", "LAB-OPS", "LABRPC", "LABSSH", "LABHTTPS", *SERVICES)
-SIGNATURE = hashlib.sha256(json.dumps(PHASES, separators=(",", ":")).encode("ascii")).hexdigest()
+MARKERS = ("LAB-API", "LAB-OPS", "LABRPC", "LABSSH", "LABHTTPS", "LAB-TLS", *SERVICES)
+SIGNATURE = signature(PHASES)
 
 
 def commands(paths):
     return "".join("configure\n" + "\n".join(path) + "\nend\n" for path in paths)
 
 
-def project(config: str):
+def project(config: str, plan=PLAN):
     """Scope lines by actual indentation. Unknown lines are counted, never exported."""
     stack = []
     hits = []
@@ -92,10 +116,10 @@ def project(config: str):
         path = tuple(part for _, part in stack)
         if path[0] not in HEADERS:
             continue
-        if path not in PLAN:
+        if path not in plan:
             unexpected += 1
             continue
-        slot = PLAN.index(path)
+        slot = plan.index(path)
         if slot in hits:
             repeated += 1
         else:
@@ -105,16 +129,16 @@ def project(config: str):
     return {"indices": hits, "unexpected": unexpected, "duplicates": repeated}
 
 
-def selected(snapshot):
+def selected(snapshot, plan=PLAN):
     indices = snapshot["indices"]
-    if any(type(i) is not int or not 0 <= i < len(PLAN) for i in indices) or len(
+    if any(type(i) is not int or not 0 <= i < len(plan) for i in indices) or len(
         set(indices)
     ) != len(indices):
         raise ValueError("Invalid observation index")
     chain = []
     lines = []
     for index in indices:
-        path = PLAN[index]
+        path = plan[index]
         if path[:-1] != tuple(chain[: len(path) - 1]):
             raise ValueError("Missing observed parent")
         chain = list(path)
@@ -132,7 +156,7 @@ def status(output):
     values = [
         (int(port), vrf)
         for port, vrf in servers
-        if int(port) in {16030, 16031, 10830, 10831, 16020, 16021, 16032}
+        if int(port) in {16030, 16031, 10830, 10831, 16020, 16021, 16032, 10832, 16022}
     ]
     return {
         "enabled": enabled[0].lower() if len(enabled) == 1 else "unknown",
@@ -140,8 +164,10 @@ def status(output):
     }
 
 
-def apply(cli, path):
-    if not any(path in paths for paths in PHASES.values()):
+def apply(cli, path, phases=PHASES):
+    if phases is not PHASES and phases is not BINDINGS:
+        raise ValueError("Unknown experiment")
+    if not any(path in paths for paths in phases.values()):
         raise ValueError("Not a fixed management API path")
     cli.command("configure", "global", retries=0)
     current = cli.hostname + "(config)#"
@@ -165,8 +191,8 @@ def apply(cli, path):
         cli.command("end", "exec", retries=0)
 
 
-def read(cli):
-    result = project(cli.command("show running-config", "exec", retries=0))
+def read(cli, plan):
+    result = project(cli.command("show running-config", "exec", retries=0), plan)
     result["status"] = {}
     for header in SERVICES:
         try:
@@ -176,13 +202,15 @@ def read(cli):
     return result
 
 
-def run(cid, out):
+def run(cid, out, mode="apis"):
+    phases = {"apis": PHASES, "bindings": BINDINGS}[mode]
+    plan = plan_for(phases)
     verify_owned_container(cid)
     if not re.fullmatch(r"[a-f0-9]{64}", cid):
         raise ValueError("Expected immutable container ID")
     if out.exists():
         raise ValueError("Use a new output file")
-    result = {"plan_sha256": SIGNATURE, "phases": {}, "preflight": False, "complete": False}
+    result = {"plan_sha256": signature(phases), "phases": {}, "preflight": False, "complete": False}
     cli = CampaignCli(cid, time.monotonic() + 540)
     try:
         cli.command("terminal length 0", "exec", retries=0)
@@ -190,15 +218,15 @@ def run(cid, out):
         if any(m.lower() in initial.lower() for m in MARKERS):
             raise CampaignError("Existing target in initial configuration")
         result["preflight"] = True
-        for phase, paths in PHASES.items():
+        for phase, paths in phases.items():
             record = {"results": []}
             result["phases"][phase] = record
             for path in paths:
-                record["results"].append(apply(cli, path))
+                record["results"].append(apply(cli, path, phases))
             time.sleep(4)
-            record["immediate"] = read(cli)
+            record["immediate"] = read(cli, plan)
             time.sleep(6)
-            record["repeat"] = read(cli)
+            record["repeat"] = read(cli, plan)
         result["complete"] = True
     finally:
         cli.close()
@@ -208,6 +236,6 @@ def run(cid, out):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) != 4:
         raise SystemExit(2)
-    run(sys.argv[1], Path(sys.argv[2]))
+    run(sys.argv[1], Path(sys.argv[2]), sys.argv[3])

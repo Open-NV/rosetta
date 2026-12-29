@@ -74,3 +74,26 @@ def test_probe_runs_under_owned_isolated_guest():
         "trap cleanup_on_exit EXIT",
     ):
         assert token in text
+
+
+def test_binding_trial_is_a_distinct_fixed_plan():
+    assert (
+        probe.signature(probe.BINDINGS)
+        == "a0cb0e652962c876a6265331debb141e959d9fa6135ca50c02e4ccc932ecdad2"
+    )
+    assert {p[0] for p in probe.BINDING_PLAN} == probe.HEADERS
+    for phase, paths in probe.BINDINGS.items():
+        assert (probe.ROOT / (phase + ".txt")).read_text() == probe.commands(paths)
+    with pytest.raises(ValueError):
+        probe.apply(None, probe.BINDINGS["resumed"][0])
+    with pytest.raises(ValueError):
+        probe.apply(None, probe.NAMED[0], dict(probe.PHASES))
+    for path in probe.BINDING_PLAN:
+        cfg = "".join("   " * i + line + "\n" for i, line in enumerate(path))
+        result = probe.project(cfg, probe.BINDING_PLAN)
+        assert not result["unexpected"]
+        assert probe.selected(result, probe.BINDING_PLAN) == cfg
+    assert (
+        "bindings) start_container bindings ;;"
+        in (Path(__file__).parents[2] / "lab/eos/run.sh").read_text()
+    )

@@ -1,0 +1,5 @@
+configure
+management api gnmi
+transport grpc LABRPC
+no shutdown
+end

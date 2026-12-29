@@ -1,0 +1,56 @@
+configure
+vrf instance LAB-API
+end
+configure
+ip access-list standard LAB-OPS
+10 permit 192.0.2.0/24
+end
+configure
+ip access-list standard LAB-OPS
+20 deny any
+end
+configure
+management api gnmi
+transport grpc LABRPC
+vrf LAB-API
+end
+configure
+management api gnmi
+transport grpc LABRPC
+port 16030
+end
+configure
+management api gnmi
+transport grpc LABRPC
+ip access-group LAB-OPS
+end
+configure
+management api gnmi
+transport grpc LABRPC
+authorization requests
+end
+configure
+management api netconf
+transport ssh LABSSH
+vrf LAB-API
+end
+configure
+management api netconf
+transport ssh LABSSH
+port 10830
+end
+configure
+management api restconf
+transport https LABHTTPS
+vrf LAB-API
+end
+configure
+management api restconf
+transport https LABHTTPS
+port 16020
+end
+configure
+management api restconf
+transport https LABHTTPS
+ip access-group LAB-OPS
+end

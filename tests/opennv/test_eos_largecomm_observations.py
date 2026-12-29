@@ -31,7 +31,13 @@ def _load(name):
     ("folder", "revision", "archived"),
     [
         ("largecomm", "bd971a0a8079b3e74337b3170b30095504e84ace", HISTORICAL),
-        ("largecomm-decimal", "53369a1973562448af6ed4234347535842c9d7da", {}),
+        (
+            "largecomm-decimal",
+            "53369a1973562448af6ed4234347535842c9d7da",
+            {
+                "lab/eos/run.sh": "9431ae495293cf38220314467d1c75f2a2bf7ee99d490d4123d95fe9885802e7",
+            },
+        ),
     ],
 )
 def test_revalidate_selected_outputs_and_archives(folder, revision, archived):
