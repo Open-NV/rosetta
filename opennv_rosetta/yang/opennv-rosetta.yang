@@ -36,6 +36,8 @@ module opennv-rosetta {
        VyOS round-trip time and five-component EIGRP metrics. Represent
        IOS XR MED literals, offsets and symbolic values separately.
        Preserve SONiC actions on statements in declared policy sets.
+       Separate standard and enhanced application polling, SLA dampening
+       and transport color failure detection for managed IOS XE.
        Keep centralized Controller policies in opennv-sdwan-controller.";
   }
   revision 2026-12-28 {
@@ -4319,6 +4321,13 @@ module opennv-rosetta {
           leaf default-lifetime { type uint16 { range "0 | 4..9000"; } units seconds; }
           leaf interval-max { type uint16 { range "4..1800"; } units seconds; }
           leaf interval-min { type uint16 { range "3..1350"; } units seconds; }
+          list pref64-prefix {
+            key "prefix";
+            description "NAT64 prefixes advertised in the PREF64 option. A missing lifetime is implicit.";
+            reference "RFC 8781 section 4";
+            leaf prefix { type prefix; }
+            leaf valid-lifetime { type uint16 { range "4..65528"; } units seconds; }
+          }
           list advertised-prefix {
             key "prefix";
             leaf prefix { type prefix; }
@@ -7141,6 +7150,11 @@ module opennv-rosetta {
           container neighbor-discovery {
             description "Explicit interface options. No assumed timer defaults.";
             reference "RFC 4861 section 6.2.1";
+            leaf pref64 {
+              type prefix;
+              description "A single explicit PREF64 advertisement on an eligible interface.";
+              reference "RFC 8781 section 4";
+            }
             leaf max-interval-s { type uint16 { range "4..1800"; } units "seconds"; }
             leaf min-interval-s { type uint16 { range "3..1350"; } units "seconds"; }
             leaf router-lifetime-s { type uint16 { range "0..9000"; } units "seconds"; }
@@ -9881,10 +9895,39 @@ module opennv-rosetta {
           uses prefix-match;
         }
       }
+      container bfd-app-route {
+        presence "Explicit per-device application-aware routing measurements.";
+        must "poll-interval or multiplier";
+        leaf poll-interval { type uint32 { range "1..4294967295"; } units "milliseconds"; }
+        leaf multiplier { type uint8 { range "1..6"; } }
+      }
+      container bfd-enhanced-app-route {
+        presence "Explicit enhanced application-aware routing controls.";
+        must "enable or pfr-poll-interval or pfr-multiplier or ignore-local-loss";
+        must "not(enable = 'false') or not(pfr-poll-interval or pfr-multiplier or ignore-local-loss)";
+        description
+          "The minimum sampling interval follows the 17.x policy guide.
+           Unsigned storage limits are model bounds. Check other values
+           against the managed release and the remote peer.";
+        leaf enable { type boolean; }
+        leaf pfr-poll-interval { type uint32 { range "10000..4294967295"; } units "milliseconds"; }
+        leaf pfr-multiplier { type uint32 { range "1..4294967295"; } }
+        leaf ignore-local-loss { type boolean; must ". = 'true'"; }
+      }
+      container bfd-sla-dampening {
+        presence "Explicit SLA recovery dampening settings.";
+        must "enable or multiplier";
+        leaf enable { type boolean; must ". = 'true'"; }
+        leaf multiplier {
+          type uint32 { range "1..4294967295"; }
+          description "Model bound only. Review allowed values on the target.";
+        }
+      }
       list bfd-color {
         key "color";
         leaf color { type transport-color; }
         leaf hello-interval { type uint32 { range "100..310000"; } units "milliseconds"; }
+        leaf multiplier { type uint8 { range "1..60"; } }
         leaf pmtu-discovery { type boolean; }
       }
       list multicast-vpn {

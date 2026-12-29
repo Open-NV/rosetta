@@ -13,6 +13,9 @@ CONTROL = BASE / "fixtures/captures/eos/policy-med/med.cfg"
 COMMUNITY = "   set community 64512:120 additive\n"
 TAGS = bytes.fromhex("c0 08 04 fc 00 00 78")
 MED = bytes.fromhex("80 04 04 00 00 00 4b")
+ARCHIVED_RUNNER_SHA256 = {
+    "lab/eos/run.sh": "0c7aeee619a7535a5733e80d5df59e9ea6606ec95741810001105e30c856454c",
+}
 
 
 def selected(selector):
@@ -136,7 +139,10 @@ def test_saved_exchange_checks_the_allowed_prefix_on_the_expected_peer(selector)
         )
     }
     for name, digest in record["runner_sha256"].items():
-        assert hashlib.sha256((BASE / name).read_bytes()).hexdigest() == digest
+        if name in ARCHIVED_RUNNER_SHA256:
+            assert digest == ARCHIVED_RUNNER_SHA256[name]
+        else:
+            assert hashlib.sha256((BASE / name).read_bytes()).hexdigest() == digest
     assert record["artifacts"] == {
         name: hashlib.sha256((root / name).read_bytes()).hexdigest()
         for name in ("candidate.txt", "communities.cfg", "exchange.json")

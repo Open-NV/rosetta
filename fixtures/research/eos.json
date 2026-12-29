@@ -2679,5 +2679,54 @@
     "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
     "assumption": "Isolated cEOSarm 4.35.8M IPv4 exchange. All four routes remained selected. Zero removes the ceiling. This is no evidence of physical capacity. This excerpt omits the base interface and local route.",
     "native": "router bgp 64512\n   router-id 192.0.2.101\n   neighbor 192.0.2.102 remote-as 64513\n   neighbor 192.0.2.102 maximum-routes 0\n   address-family ipv4\n      neighbor 192.0.2.102 activate\n      network 198.51.100.0/24\n"
+  },
+  {
+    "id": "eos-pref64-well-known",
+    "feature": "pref64",
+    "source": "https://www.arista.com/en/support/toi/tag/pref64",
+    "assumption": "cEOSarm 4.35.8M retained this option on an isolated SVI. Verify advertisement, client support and a reachable translator separately.",
+    "native": "interface Vlan870\n   ipv6 nd ra pref64 64:ff9b::/96\n"
+  },
+  {
+    "id": "eos-pref64-prefix-96",
+    "feature": "pref64",
+    "source": "https://www.arista.com/en/support/toi/tag/pref64",
+    "assumption": "cEOSarm 4.35.8M retained this option on an isolated SVI. Verify advertisement, client support and a reachable translator separately.",
+    "native": "interface Vlan871\n   ipv6 nd ra pref64 2001:db8:96::/96\n"
+  },
+  {
+    "id": "eos-pref64-prefix-64",
+    "feature": "pref64",
+    "source": "https://www.arista.com/en/support/toi/tag/pref64",
+    "assumption": "cEOSarm 4.35.8M retained this option on an isolated SVI. Verify advertisement, client support and a reachable translator separately.",
+    "native": "interface Vlan872\n   ipv6 nd ra pref64 2001:db8:64::/64\n"
+  },
+  {
+    "id": "eos-pref64-prefix-56",
+    "feature": "pref64",
+    "source": "https://www.arista.com/en/support/toi/tag/pref64",
+    "assumption": "cEOSarm 4.35.8M retained this option on an isolated SVI. Verify advertisement, client support and a reachable translator separately.",
+    "native": "interface Vlan873\n   ipv6 nd ra pref64 2001:db8:56:700::/56\n"
+  },
+  {
+    "id": "eos-pref64-prefix-48",
+    "feature": "pref64",
+    "source": "https://www.arista.com/en/support/toi/tag/pref64",
+    "assumption": "cEOSarm 4.35.8M retained this option on an isolated SVI. Verify advertisement, client support and a reachable translator separately.",
+    "native": "interface Vlan874\n   ipv6 nd ra pref64 2001:db8:48::/48\n"
+  },
+  {
+    "id": "eos-pref64-prefix-40",
+    "feature": "pref64",
+    "source": "https://www.arista.com/en/support/toi/tag/pref64",
+    "assumption": "cEOSarm 4.35.8M retained this option on an isolated SVI. Verify advertisement, client support and a reachable translator separately.",
+    "native": "interface Vlan875\n   ipv6 nd ra pref64 2001:db8:2500::/40\n"
+  },
+  {
+    "id": "eos-pref64-prefix-32",
+    "feature": "pref64",
+    "source": "https://www.arista.com/en/support/toi/tag/pref64",
+    "assumption": "cEOSarm 4.35.8M retained this option on an isolated SVI. Verify advertisement, client support and a reachable translator separately.",
+    "native": "interface Vlan876\n   ipv6 nd ra pref64 2001:db8::/32\n"
   }
 ]

@@ -1,0 +1,119 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-pref64-multi-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "well-known-then-network-specific",
+      "expected_readback": [
+        "interface Vlan880",
+        "   ipv6 nd ra pref64 64:ff9b::/96",
+        "   ipv6 nd ra pref64 2001:db8:880::/96"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Vlan880",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ipv6 nd ra pref64 64:ff9b::/96",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "ipv6 nd ra pref64 2001:db8:880::/96",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Vlan880",
+        "   ipv6 nd ra pref64 2001:db8:880::/96"
+      ],
+      "missing": [
+        "   ipv6 nd ra pref64 64:ff9b::/96"
+      ],
+      "status": "readback_mismatch"
+    },
+    {
+      "id": "network-specific-then-well-known",
+      "expected_readback": [
+        "interface Vlan881",
+        "   ipv6 nd ra pref64 2001:db8:881::/96",
+        "   ipv6 nd ra pref64 64:ff9b::/96"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Vlan881",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ipv6 nd ra pref64 2001:db8:881::/96",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "ipv6 nd ra pref64 64:ff9b::/96",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Vlan881",
+        "   ipv6 nd ra pref64 64:ff9b::/96"
+      ],
+      "missing": [
+        "   ipv6 nd ra pref64 2001:db8:881::/96"
+      ],
+      "status": "readback_mismatch"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-29T15:51:41.214677+00:00"
+}

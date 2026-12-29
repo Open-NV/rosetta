@@ -616,6 +616,7 @@ vyos,STP edge protection,bpdu-guard,interfaces_bridge.xml.in,interfaces/bridge/{
 vyos,CDP,cdp,service_lldp.xml.in,service/lldp/legacy-protocols/cdp,flag,03c9f4ec349145e5d555caf031cb5e6befa8b8736f8c321e225fdb4bc7a206e9
 vyos,LLDP,lldp,service_lldp.xml.in,service/lldp/management-address,multi,03c9f4ec349145e5d555caf031cb5e6befa8b8736f8c321e225fdb4bc7a206e9
 vyos,Neighbor discovery,ndp-proxy,service_ndp-proxy.xml.in,service/ndp-proxy/route-refresh,value,9f89833f4c1203d6c4f8e68b884907745faa70b929ca9bfbefd20b2f9a3a889f
+vyos,PREF64 router advertisements,nat64prefix,service_router-advert.xml.in,service/router-advert/interface/{key}/nat64prefix/{key}/valid-lifetime,value,ba1c0d33554a08d5609d3689623e73d010ab631a41368add7f1e0c61539fb338
 vyos,VRF and route leaking,vrf/name,vrf.xml.in,vrf/name/{key}/vni,value,db93661659a5820542b2ca1c4413358001118ce578597dc298f99a2921e2be86
 vyos,DHCP server,dhcp-server,service_dhcp-server.xml.in,service/dhcp-server/disable,flag,5ae94f3322ad0897573cb2e24aa84d2a4812db416590bbb111f5ff3372652177
 vyos,DHCP relay,dhcp-relay,service_dhcp-relay.xml.in,service/dhcp-relay/server,multi,2a79e4f32f0ae08a0c5681cfd164a75adf8310df8461910e77da26cbc1d86f4c

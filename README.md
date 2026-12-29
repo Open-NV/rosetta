@@ -39,11 +39,29 @@ readback separate from testing encrypted frames. A successfully generated
 plan can contain unresolved features and failed tests. It grants no deployment
 approval.
 
+### Prepare a field test register
+
+Export a blank CSV for hardware and controller tests from the same checkout.
+
+```sh
+python3 -m tools.field_checks field-checks.csv
+python3 -m tools.field_checks macsec-ports.csv --platform iosxe --feature 'MACsec forwarding'
+```
+
+The [exporter](tools/field_checks.py) checks fixture identities and input
+hashes before creating a new file. Each row includes the source, assumptions,
+verification steps and offline review status. Use the fixture path and ID
+to find the exact configuration. Record the tested release, SKU, result,
+sanitized evidence reference, rollback check and date only after testing.
+Keep completed registers and private lab details outside the public checkout.
+
 ## Ethernet scope
 
 Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including routed ports, tags, bundles and services carried over Ethernet. A virtual port can exercise configuration and selected software behavior. Confirm physical media, MTU, link failure and forwarding on the intended platform. Management console settings are separate from network connectivity. Imported standards and raw vendor schema extracts keep their original definitions for reference.
 
 ## Coverage
+
+[IPv6 PREF64 advertisements](docs/pref64.md) cover EOS, Catalyst hardware examples and VyOS. The [managed IOS XE BFD examples](docs/sdwan-bfd.md) distinguish transport liveness, ordinary and enhanced application measurements and SLA recovery.
 
 [Compare BGP export metrics on all eight profiles](docs/route-metrics.md). The [device examples](fixtures/devices/route-metrics/README.md) include route filters, direction, named dependencies and drift checks. The SONiC example is an unfiltered CONFIG_DB test for an isolated lab. A [cEOS peer received MED 75](docs/route-metrics.md#eos-syntax-and-peer-observation) after outbound continuation. Both ambiguous signed inputs remain visible beside the five matching forms.
 

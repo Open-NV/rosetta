@@ -1,0 +1,39 @@
+{
+  "candidate_sha256": "0cc4db39a1e67c585bc7bcc94139b71142c9d7ac458db29a084bb1769b49f776",
+  "case_id": "vyos-router-advert-pref64-six-prefix-lengths",
+  "client_behavior_asserted": false,
+  "container": {
+    "cpus": 1,
+    "memory_gib": 3,
+    "network": "none"
+  },
+  "explicit_lifetimes_seconds": {
+    "2001:db8:4000::/40": 1200,
+    "2001:db8:5600::/56": 1800,
+    "64:ff9b::/96": 3600
+  },
+  "guest": {
+    "emulation": "qemu-system-x86_64 TCG",
+    "memory_mib": 2048,
+    "vcpus": 1
+  },
+  "implicit_lifetimes_used": 3,
+  "iso": {
+    "name": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+    "sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+    "signature_verified": true
+  },
+  "last_step": "started",
+  "nat64_translation_or_dns64_asserted": false,
+  "observed_utc": "2026-12-29T15:41:05.203997+00:00",
+  "physical_network_behavior_asserted": false,
+  "pref64_commands_committed_and_read_back": false,
+  "prefix_lengths": [],
+  "probe_sha256": "b9fbe45b7b84c3f3ec6d74881afd107cadbe1927aa9edd0725fb4b8b5961fbf7",
+  "ra_packet_observed": false,
+  "readback": null,
+  "reason": "readback",
+  "schema": "opennv-vyos-pref64-config-probe/v1",
+  "status": "fail",
+  "topology": "one VyOS guest with one isolated guest-only Ethernet interface and no peer"
+}

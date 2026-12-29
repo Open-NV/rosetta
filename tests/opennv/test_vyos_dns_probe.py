@@ -70,7 +70,7 @@ def test_runner_dispatch_has_one_isolated_guest_nic_and_fixed_marker_allowlist()
     assert "dns-probe" in accepted
     assert "|dns-probe|" in shell
     assert "dns-probe" in container and "dns_probe" in container
-    assert "($phase in {dhcp-lease dns-probe} ? 1 : 2)" in expect
+    assert "($phase in {dhcp-lease dns-probe pref64} ? 1 : 2)" in expect
     assert (
         "ROSETTA_DNS status=PASS accepted=2 answer=2 upstream_seen=2 denied=1 denied_upstream=0 cleanup=1"
         in expect

@@ -1,0 +1,26 @@
+{
+  "started_utc": "2026-12-29T15:45:01Z",
+  "finished_utc": "2026-12-29T15:49:24Z",
+  "runner_revision": "c559f9af474ffa1d1caf605d7b1ab4e3fdfcc06d",
+  "runner_sha256": {
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/vyos/run.sh": "9620e9b3016f4b58ac6366f156d1802d89c95344155b96b85e838decdb754b40",
+    "lab/vyos/run-container.sh": "a11ccd8d9d5488e8bf5c8ddddbda76250c10a69945227202f29d1b719c3bb0c1",
+    "lab/vyos/run-container.py": "4a91a276a2bf050b66f95adc8b23bd475d1c9afa74c910cfd856a8df89be2b56",
+    "lab/vyos/macsec/run.exp": "d4a0687aa65d095dd3295af6f0e84d824e6a0745e3057876720677246460dcf4",
+    "lab/vyos/pref64/probe.py": "dd1738dbc2c85a3443d792d8ecce93671086c7640ede24e465cf19c6be7bf3c9",
+    "lab/vyos/pref64/validate.py": "cc81fdec5641f61b6d21c52ddbd406876784b1b17a8cca130a7ed7ca6555dede",
+    "lab/vyos/pref64/report.py": "bb408dc46c3396853e595e038c7134c2b8e90478d8011430912bd1bd6784dedb",
+    "lab/vyos/pref64/candidate.set": "0cc4db39a1e67c585bc7bcc94139b71142c9d7ac458db29a084bb1769b49f776",
+    "lab/vyos/pref64/advertisement.py": "db2093076c329d8bc91b42d8c05a03ed2d3de7b0acc07e9877cef510f98dfff5",
+    "lab/vyos/pref64_wire/probe.py": "982b5995e74e3a9896f40ac44509d8d94a6dad64796ad2f655a5085d1b145086",
+    "lab/vyos/pref64_wire/bundle.py": "8a5c5f7dd39633efa96378167afe528a23ba629a9208b251a86dbf11e87d2713",
+    "lab/vyos/pref64_wire/report.py": "cbd6be92d4ed651df3a770d95fd2a5821b0bdbc833bbb41b69b47436a1b5eabe"
+  },
+  "exit_code": 0,
+  "artifact_sha256": {
+    "trial.json": "66aa8ebef48a4c8158e3516018c7f710e037fd23545ac3d0f712833084e05096",
+    "candidate.set": "0cc4db39a1e67c585bc7bcc94139b71142c9d7ac458db29a084bb1769b49f776",
+    "running-readback.set": "5e4c23f06e8536f9ce38a9eb5d8419ed950f350699bc558244de9249618a6ac2"
+  }
+}

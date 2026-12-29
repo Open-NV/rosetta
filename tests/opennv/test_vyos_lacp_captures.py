@@ -83,9 +83,10 @@ def test_simulated_carrier_observations():
         "carrier loss1\nloss1 3 3 15 15 15 15\ncarrier restored1\nrestored1 3 3\npass\n"
     )
     saved = trial(4, digest, events, 0)
+    # lab/vyos/macsec/run.exp at e91c92c, before the PREF64 phase was added.
     assert (
         saved["topology_script_sha256"]
-        == sha256((LAB.parent / "macsec/run.exp").read_bytes()).hexdigest()
+        == "306e521e19fc4b2d465a942a60742669d02a3f0b00c11a5b9da560b4100b6b48"
     )
     assert saved["carrier_script_sha256"] == sha256((LAB / "carrier.tcl").read_bytes()).hexdigest()
     assert saved["virtio_advertised_mbps"] == 1000 and saved["virtio_advertised_duplex"] == "full"

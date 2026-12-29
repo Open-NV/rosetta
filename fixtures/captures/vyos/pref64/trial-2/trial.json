@@ -1,0 +1,36 @@
+{
+  "schema": "opennv-vyos-pref64-wire-observation/v1",
+  "case_id": "vyos-router-advert-pref64-wire-lifetimes",
+  "status": "pass",
+  "reason": null,
+  "last_step": "complete",
+  "observed_utc": "2026-12-29T15:49:24.782057+00:00",
+  "candidate_sha256": "0cc4db39a1e67c585bc7bcc94139b71142c9d7ac458db29a084bb1769b49f776",
+  "probe_sha256": "eadace567ef5a92e3e860ea3bfa2396c7e73633db012f95f93f8d25afe421b07",
+  "iso": {
+    "name": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+    "sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+    "signature_verified": true
+  },
+  "container": {
+    "network": "none",
+    "cpus": 1,
+    "memory_gib": 3
+  },
+  "guest": {
+    "vcpus": 1,
+    "memory_mib": 2048,
+    "emulation": "qemu-system-x86_64 TCG"
+  },
+  "topology": "one VyOS guest with two isolated Ethernet interfaces on one guest-only hub",
+  "lifetimes_seconds": {
+    "2001:db8::/32": 65528,
+    "2001:db8:4000::/40": 1200,
+    "2001:db8:4800::/48": 65528,
+    "2001:db8:5600::/56": 1800,
+    "2001:db8:6400::/64": 65528,
+    "64:ff9b::/96": 3600
+  },
+  "ra_packet_observed": true,
+  "pref64_commands_committed_and_read_back": true
+}

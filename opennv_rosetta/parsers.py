@@ -53,6 +53,7 @@ from . import (
     pbr,
     port_security,
     sdwan,
+    sdwan_bfd,
     sonic,
     sonic_buffers,
     sonic_frr,
@@ -824,8 +825,10 @@ class Projection:
             return True
         if os == "iosxe_sdwan" and (
             (s.parents or (line,))[0]
-            in {"sdwan", "policy", "port-channel load-balance-hash-algo sdwan"}
-            or (s.parents or (line,))[0].startswith(("bfd color ", "endpoint-tracker "))
+            in {"sdwan", "policy", "bfd", "port-channel load-balance-hash-algo sdwan"}
+            or (s.parents or (line,))[0].startswith(
+                ("bfd ", "no bfd enhanced-app-route ", "endpoint-tracker ")
+            )
         ):
             return sdwan.parse_statement(self.overlay, s)
         if os == "eos" and not s.parents and line == "mac security":
@@ -1872,6 +1875,8 @@ def parse(platform, text):
     )
     process = {"sonic": project.sonic, "vyos": project.vyos}.get(platform, project.cli)
     statements = snapshot.statements
+    if platform == "iosxe_sdwan":
+        sdwan_bfd.check_headers(statements)
     if platform in {"ios", "iosxe", "eos"}:
         from .ethernet_ranges import expand as expand_ranges
 

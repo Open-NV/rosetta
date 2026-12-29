@@ -4,14 +4,14 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 208 feature families, **167** have primary examples, **152** have strict offline cases and **31** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 209 feature families, **168** have primary examples, **152** have strict offline cases and **31** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | T | 8 | Cisco reports a passing CML test for a subset. See the image-specific references below. |
 | V | 78 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
 | P | 65 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
-| H | 17 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
+| H | 18 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | ? | 9 | Unresolved applicability or lab path. Do not assume support. |
 | - | 31 | Outside this profile's intended role. No equivalent is asserted. |
 
@@ -130,6 +130,7 @@ Example links open the first case in each group. Vector includes independent exp
 | IPv4 addressing | V | [local-incomplete 221](#source-221) · [local-incomplete 306](#source-306) · [local-incomplete 370](#source-370) · [local-readback 383](#source-383) · [local-readback 504](#source-504) · [local-readback 530](#source-530) · [local-readback 591](#source-591) · [local-readback 602](#source-602) · [local-readback 612](#source-612) · [local-readback 619](#source-619) · [local-readback 709](#source-709) · [local-readback 927](#source-927) | [Path](../schema/search.md#match-iosxe-ipv4-addressing) | [Vector 3](../../fixtures/typed/iosxe.json#L2244) · [Strict 2](../../fixtures/research/iosxe.json#L2838) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | V | [local-readback 764](#source-764) | [Path](../schema/search.md#match-iosxe-ipv6-addressing) | [Vector 2](../../fixtures/typed/iosxe.json#L2307) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | — | [Path](../schema/search.md#match-iosxe-neighbor-discovery) | [Strict 6](../../fixtures/research/iosxe.json#L1200) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
+| PREF64 router advertisements | H | [documented 1041](#source-1041) | — | [Plan 7](../../fixtures/hardware/iosxe.json#L390) | RFC 8781 lengths, lifetime, same-link replacement or coexistence and client reception |
 | VRF and route leaking | V | [local-incomplete 221](#source-221) · [local-incomplete 306](#source-306) · [local-incomplete 370](#source-370) · [local-readback 383](#source-383) | [Path](../schema/search.md#match-iosxe-vrf-and-route-leaking) | [Vector 8](../../fixtures/typed/iosxe.json#L2349) · [Strict 2](../../fixtures/research/iosxe.json#L3) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | T | [vendor-pass 12](#source-12) · [local-readback 602](#source-602) · [local-incomplete 603](#source-603) · [local-readback 612](#source-612) · [local-incomplete 613](#source-613) · [local-readback 619](#source-619) | [Path](../schema/search.md#match-iosxe-dhcp-server) | [Vector 1](../../fixtures/typed/iosxe.json#L3620) · [Strict 4](../../fixtures/research/iosxe.json#L619) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | — | [Path](../schema/search.md#match-iosxe-dhcp-relay) | [Vector 1](../../fixtures/typed/iosxe.json#L3323) · [Strict 2](../../fixtures/research/iosxe.json#L129) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
@@ -770,3 +771,9 @@ The second scan after 30 seconds failed the exact command echo check. Every line
 **local-incomplete** · [Catalyst 8000V 17.18.5 global default controls trial 3](../../fixtures/captures/iosxe/c8000v-limitdefaults/trial-3.json)
 
 The first query after twelve accepted commands failed the console framing checks. The runner stopped without requesting a delayed scan. Two identical sanitized files represent one unavailable observation.
+
+### Source 1041
+
+**documented** · [Catalyst 9600 IOS XE 17.11.1](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-11/release_notes/ol-17-11-9600/whats_new_in_cisco_ios_dublin_1711x.html)
+
+Release-specific command on an eligible switch. No claim about C8000V or controller-managed equipment.

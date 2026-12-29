@@ -638,6 +638,160 @@
       }
     }
   },
+  "iosxe-c9600-pref64-prefix-32": {
+    "native_sha256": "9d5d95daab29592cf0e04515eec101460c5fd13e7d3c5a8bf0f4e9830af36b9e",
+    "statements": 2,
+    "syntax_sha256": "240b7d3d587cfbbb78e26d90fb835886af1e1ff1130d51ff55b198f32d1a437c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vlan876",
+                "neighbor-discovery": {
+                  "pref64": "2001:db8::/32"
+                }
+              },
+              "name": "Vlan876"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-c9600-pref64-prefix-40": {
+    "native_sha256": "05afba8970cdfc6957c09dc73d87006ff0086140a5f198ce7ac6d1ab0e731746",
+    "statements": 2,
+    "syntax_sha256": "2bc9f6dab7513d9d5fe79916a5e1faade7fe13caa54a61d9763c98b2c9965c6d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "FortyGigabitEthernet1/0/6",
+                "neighbor-discovery": {
+                  "pref64": "2001:db8:2500::/40"
+                }
+              },
+              "name": "FortyGigabitEthernet1/0/6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-c9600-pref64-prefix-48": {
+    "native_sha256": "b67fd99a62eb1957b54494e3df7e17db4e28d6f98b29ec95fd4078d8f36e15ba",
+    "statements": 2,
+    "syntax_sha256": "737d7d70f779e87eb2fd92216943e1fc93fe8e6cd32d7a70725e4504ccbd7dff",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vlan874",
+                "neighbor-discovery": {
+                  "pref64": "2001:db8:48::/48"
+                }
+              },
+              "name": "Vlan874"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-c9600-pref64-prefix-56": {
+    "native_sha256": "1610bb7742b5223f2f72d2ecb33ec9ad84cc71653f9f96664c3a62795e10a325",
+    "statements": 2,
+    "syntax_sha256": "2d0949633b16be11d48e52368657a0f1821ba7e663ad688501ba3dcea2b19d74",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "FortyGigabitEthernet1/0/4",
+                "neighbor-discovery": {
+                  "pref64": "2001:db8:56:700::/56"
+                }
+              },
+              "name": "FortyGigabitEthernet1/0/4"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-c9600-pref64-prefix-64": {
+    "native_sha256": "8cf6ee1702a3d71f7e49a9fe162de1838b764fb6e31b62c4b5e7d74edf622acb",
+    "statements": 2,
+    "syntax_sha256": "f06d2ccfb1e760d26afc835fba487301323f2345b9b2980b509d0dcb9096c1d8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vlan872",
+                "neighbor-discovery": {
+                  "pref64": "2001:db8:64::/64"
+                }
+              },
+              "name": "Vlan872"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-c9600-pref64-prefix-96": {
+    "native_sha256": "409f3d5fee940c22cf284d6093f08aa3e8c0a07c9e0bb977cf7b383ab8d848e3",
+    "statements": 2,
+    "syntax_sha256": "7fb8c5c7da81d31fd4ebe4108750215baf62f98d5d841b105a2cf479d631df59",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "FortyGigabitEthernet1/0/2",
+                "neighbor-discovery": {
+                  "pref64": "2001:db8:96::/96"
+                }
+              },
+              "name": "FortyGigabitEthernet1/0/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-c9600-pref64-well-known": {
+    "native_sha256": "559949bfe6f86601438f5ec7d2afa8d696911f9208bc20a84000cdf7fd44c587",
+    "statements": 2,
+    "syntax_sha256": "de3442eb3dbdb14c406a2ed7c0152ac6b336d36cd83cee2a1f760470b821c870",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vlan870",
+                "neighbor-discovery": {
+                  "pref64": "64:ff9b::/96"
+                }
+              },
+              "name": "Vlan870"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-cnim-8t-storm-broadcast": {
     "native_sha256": "86240ca4e58df4f03696c5975a98f02dbbaa900870f7a2821256b3c3a9f88006",
     "statements": 3,

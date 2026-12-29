@@ -480,6 +480,10 @@ def _check(profile, text, implicit_vrfs):
         "managed-switching" in system or any("managed-switching" in cfg for cfg in port_configs)
     ):
         issues.add("sdwan-lan-switching-manager-preview-and-topology-review-required")
+    if any("pref64" in cfg.get("neighbor-discovery", {}) for cfg in port_configs):
+        issues.add("pref64-release-router-advertisement-and-translation-review-required")
+        if profile == "iosxe":
+            issues.add("pref64-catalyst-sku-review-required")
     if profile == "iosxe_sdwan" and (
         "iosxe-sdwan-lan-ip" in device
         or any("iosxe-sdwan-lan-ip-interface" in cfg for cfg in port_configs)
@@ -857,7 +861,16 @@ def _check(profile, text, implicit_vrfs):
         if local := device.get("sd-wan", {}).get("managed-policy"):
             issues.update(managed_policy.review(local))
             issues.add("managed-release-template-ownership-and-rollback-review-required")
-        managed_vpns = device.get("sd-wan", {}).get("multicast-vpn", [])
+        wan = device.get("sd-wan", {})
+        if wan.keys() & {"bfd-app-route", "bfd-enhanced-app-route", "bfd-sla-dampening"}:
+            issues.add("sdwan-app-route-release-and-peer-review-required")
+            issues.add("managed-release-template-ownership-and-rollback-review-required")
+        for color in wan.get("bfd-color", []):
+            if "multiplier" in color:
+                issues.add("sdwan-bfd-color-multiplier-review-required")
+            if color.get("hello-interval", 0) > 300000:
+                issues.add("sdwan-bfd-manager-hello-interval-limit-review-required")
+        managed_vpns = wan.get("multicast-vpn", [])
         multicast_instances = device.get("multicast", {}).get("multicast-instance", [])
         if managed_vpns or any(
             row.get("routing") or row.get("multicast-link") for row in multicast_instances

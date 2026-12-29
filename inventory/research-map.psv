@@ -3225,3 +3225,15 @@ eos-bgp-cap-trial-percent-2|Prefix limits
 eos-bgp-cap-trial-warning-1|Prefix limits
 eos-bgp-cap-trial-combined-1|Prefix limits
 eos-bgp-cap-trial-unlimited-1|Prefix limits
+eos-pref64-well-known|PREF64 router advertisements
+eos-pref64-prefix-96|PREF64 router advertisements
+eos-pref64-prefix-64|PREF64 router advertisements
+eos-pref64-prefix-56|PREF64 router advertisements
+eos-pref64-prefix-48|PREF64 router advertisements
+eos-pref64-prefix-40|PREF64 router advertisements
+eos-pref64-prefix-32|PREF64 router advertisements
+vyos-pref64-six-lengths|PREF64 router advertisements
+vyos-pref64-well-known|PREF64 router advertisements
+vyos-pref64-maximum|PREF64 router advertisements
+vyos-pref64-wire-rounding|PREF64 router advertisements
+vyos-pref64-ordinary-prefix|PREF64 router advertisements

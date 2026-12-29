@@ -1,0 +1,368 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-pref64-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "pref64-well-known",
+      "expected_readback": [
+        "interface Vlan870",
+        "   ipv6 nd ra pref64 64:ff9b::/96"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Vlan870",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ipv6 nd ra pref64 64:ff9b::/96",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Vlan870",
+        "   ipv6 nd ra pref64 64:ff9b::/96"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "pref64-prefix-96",
+      "expected_readback": [
+        "interface Vlan871",
+        "   ipv6 nd ra pref64 2001:db8:96::/96"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Vlan871",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ipv6 nd ra pref64 2001:db8:96::/96",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Vlan871",
+        "   ipv6 nd ra pref64 2001:db8:96::/96"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "pref64-prefix-64",
+      "expected_readback": [
+        "interface Vlan872",
+        "   ipv6 nd ra pref64 2001:db8:64::/64"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Vlan872",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ipv6 nd ra pref64 2001:db8:64::/64",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Vlan872",
+        "   ipv6 nd ra pref64 2001:db8:64::/64"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "pref64-prefix-56",
+      "expected_readback": [
+        "interface Vlan873",
+        "   ipv6 nd ra pref64 2001:db8:56:700::/56"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Vlan873",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ipv6 nd ra pref64 2001:db8:56:700::/56",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Vlan873",
+        "   ipv6 nd ra pref64 2001:db8:56:700::/56"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "pref64-prefix-48",
+      "expected_readback": [
+        "interface Vlan874",
+        "   ipv6 nd ra pref64 2001:db8:48::/48"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Vlan874",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ipv6 nd ra pref64 2001:db8:48::/48",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Vlan874",
+        "   ipv6 nd ra pref64 2001:db8:48::/48"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "pref64-prefix-40",
+      "expected_readback": [
+        "interface Vlan875",
+        "   ipv6 nd ra pref64 2001:db8:2500::/40"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Vlan875",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ipv6 nd ra pref64 2001:db8:2500::/40",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Vlan875",
+        "   ipv6 nd ra pref64 2001:db8:2500::/40"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "pref64-prefix-32",
+      "expected_readback": [
+        "interface Vlan876",
+        "   ipv6 nd ra pref64 2001:db8::/32"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Vlan876",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ipv6 nd ra pref64 2001:db8::/32",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Vlan876",
+        "   ipv6 nd ra pref64 2001:db8::/32"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "pref64-unassigned-length-72",
+      "expected_readback": [
+        "interface Vlan877",
+        "   ipv6 nd ra pref64 2001:db8:72::/72"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Vlan877",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ipv6 nd ra pref64 2001:db8:72::/72",
+          "mode": "interface",
+          "status": "cli_rejected",
+          "attempts": 1,
+          "cli_reason": "invalid_input"
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [
+        "interface Vlan877"
+      ],
+      "missing": [
+        "   ipv6 nd ra pref64 2001:db8:72::/72"
+      ],
+      "failed_command_index": 2,
+      "failed_command": "ipv6 nd ra pref64 2001:db8:72::/72",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-29T15:30:47.576308+00:00"
+}

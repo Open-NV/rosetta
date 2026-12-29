@@ -394,6 +394,321 @@
     }
   },
   {
+    "id": "appmeasure-floor",
+    "native": "bfd app-route poll-interval 1\nbfd app-route multiplier 1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "bfd-app-route": {
+            "poll-interval": 1,
+            "multiplier": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "appmeasure-six-buckets",
+    "native": "bfd app-route poll-interval 600000\nbfd app-route multiplier 6\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "bfd-app-route": {
+            "poll-interval": 600000,
+            "multiplier": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "appmeasure-ceiling",
+    "native": "bfd app-route poll-interval 4294967295\nbfd app-route multiplier 6\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "bfd-app-route": {
+            "poll-interval": 4294967295,
+            "multiplier": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "appmeasure-shorter",
+    "native": "bfd app-route poll-interval 60000\nbfd app-route multiplier 3\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "bfd-app-route": {
+            "poll-interval": 60000,
+            "multiplier": 3
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "appmeasure-asymmetric",
+    "native": "bfd app-route poll-interval 120000\nbfd app-route multiplier 4\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "bfd-app-route": {
+            "poll-interval": 120000,
+            "multiplier": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "appmeasure-only-poll-interval",
+    "native": "bfd app-route poll-interval 30000\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "bfd-app-route": {
+            "poll-interval": 30000
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "appmeasure-only-multiplier",
+    "native": "bfd app-route multiplier 2\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "bfd-app-route": {
+            "multiplier": 2
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "appmeasure-disabled",
+    "native": "no bfd enhanced-app-route enable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "bfd-enhanced-app-route": {
+            "enable": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "appmeasure-enabled",
+    "native": "bfd enhanced-app-route enable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "bfd-enhanced-app-route": {
+            "enable": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "appmeasure-aggressive-default-loss",
+    "native": "bfd enhanced-app-route enable\nbfd enhanced-app-route pfr-poll-interval 10000\nbfd enhanced-app-route pfr-multiplier 6\nbfd sla-dampening enable\nbfd sla-dampening multiplier 120\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "bfd-enhanced-app-route": {
+            "enable": true,
+            "pfr-poll-interval": 10000,
+            "pfr-multiplier": 6
+          },
+          "bfd-sla-dampening": {
+            "enable": true,
+            "multiplier": 120
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "appmeasure-aggressive-wan-loss",
+    "native": "bfd enhanced-app-route enable\nbfd enhanced-app-route pfr-poll-interval 10000\nbfd enhanced-app-route pfr-multiplier 6\nbfd enhanced-app-route ignore-local-loss\nbfd sla-dampening enable\nbfd sla-dampening multiplier 120\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "bfd-enhanced-app-route": {
+            "enable": true,
+            "pfr-poll-interval": 10000,
+            "pfr-multiplier": 6,
+            "ignore-local-loss": true
+          },
+          "bfd-sla-dampening": {
+            "enable": true,
+            "multiplier": 120
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "appmeasure-moderate-default-loss",
+    "native": "bfd enhanced-app-route enable\nbfd enhanced-app-route pfr-poll-interval 60000\nbfd enhanced-app-route pfr-multiplier 5\nbfd sla-dampening enable\nbfd sla-dampening multiplier 40\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "bfd-enhanced-app-route": {
+            "enable": true,
+            "pfr-poll-interval": 60000,
+            "pfr-multiplier": 5
+          },
+          "bfd-sla-dampening": {
+            "enable": true,
+            "multiplier": 40
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "appmeasure-moderate-wan-loss",
+    "native": "bfd enhanced-app-route enable\nbfd enhanced-app-route pfr-poll-interval 60000\nbfd enhanced-app-route pfr-multiplier 5\nbfd enhanced-app-route ignore-local-loss\nbfd sla-dampening enable\nbfd sla-dampening multiplier 40\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "bfd-enhanced-app-route": {
+            "enable": true,
+            "pfr-poll-interval": 60000,
+            "pfr-multiplier": 5,
+            "ignore-local-loss": true
+          },
+          "bfd-sla-dampening": {
+            "enable": true,
+            "multiplier": 40
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "appmeasure-conservative-default-loss",
+    "native": "bfd enhanced-app-route enable\nbfd enhanced-app-route pfr-poll-interval 300000\nbfd enhanced-app-route pfr-multiplier 6\nbfd sla-dampening enable\nbfd sla-dampening multiplier 12\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "bfd-enhanced-app-route": {
+            "enable": true,
+            "pfr-poll-interval": 300000,
+            "pfr-multiplier": 6
+          },
+          "bfd-sla-dampening": {
+            "enable": true,
+            "multiplier": 12
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "appmeasure-conservative-wan-loss",
+    "native": "bfd enhanced-app-route enable\nbfd enhanced-app-route pfr-poll-interval 300000\nbfd enhanced-app-route pfr-multiplier 6\nbfd enhanced-app-route ignore-local-loss\nbfd sla-dampening enable\nbfd sla-dampening multiplier 12\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "bfd-enhanced-app-route": {
+            "enable": true,
+            "pfr-poll-interval": 300000,
+            "pfr-multiplier": 6,
+            "ignore-local-loss": true
+          },
+          "bfd-sla-dampening": {
+            "enable": true,
+            "multiplier": 12
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "appmeasure-nested-colors",
+    "native": "bfd\n app-route\n  multiplier 5\n  poll-interval 60000\n color mpls\n  hello-interval 3000\n  multiplier 60\n  no pmtu-discovery\n color biz-internet\n  hello-interval 1000\n  multiplier 7\n  pmtu-discovery\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "bfd-app-route": {
+            "multiplier": 5,
+            "poll-interval": 60000
+          },
+          "bfd-color": [
+            {
+              "color": "mpls",
+              "hello-interval": 3000,
+              "multiplier": 60,
+              "pmtu-discovery": false
+            },
+            {
+              "color": "biz-internet",
+              "hello-interval": 1000,
+              "multiplier": 7,
+              "pmtu-discovery": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "colorbfd-failure-multiplier-1",
+    "native": "bfd color mpls multiplier 1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "bfd-color": [
+            {
+              "color": "mpls",
+              "multiplier": 1
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "colorbfd-failure-multiplier-7",
+    "native": "bfd color mpls multiplier 7\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "bfd-color": [
+            {
+              "color": "mpls",
+              "multiplier": 7
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "colorbfd-failure-multiplier-60",
+    "native": "bfd color mpls multiplier 60\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "bfd-color": [
+            {
+              "color": "mpls",
+              "multiplier": 60
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "underlay-hello-interval-100",
     "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   hello-interval 100\n",
     "expected": {

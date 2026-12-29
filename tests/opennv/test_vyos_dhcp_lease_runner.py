@@ -112,12 +112,12 @@ def test_runner_wires_only_isolated_one_cpu_dhcp_lease_phase():
     launcher = (ROOT / "lab/vyos/run-container.py").read_text(encoding="utf-8")
     run = (ROOT / "lab/vyos/run.sh").read_text(encoding="utf-8")
     expect = RUNNER.read_text(encoding="utf-8")
-    assert "dhcp-lease)" in wrapper
+    assert "|dhcp-lease|pref64)" in wrapper
     assert '"dhcp-lease"' in launcher
     assert "dhcp-lease)" in run
     assert '"--network",\n            "none"' in launcher
     assert '"--cpus",\n            "1"' in launcher
     assert '"--memory-swap",\n            "3g"' in launcher
-    assert "phase in {dhcp-lease dns-probe} ? 1 : 2" in expect
+    assert "phase in {dhcp-lease dns-probe pref64} ? 1 : 2" in expect
     assert "ROSETTA_DHCP status=PASS" in expect
     assert "-netdev user" not in expect and "hostfwd" not in expect

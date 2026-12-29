@@ -2,6 +2,7 @@
 
 import re
 
+from . import pref64
 from .model import ConfigError, ip
 
 PROFILES = {"vyos"}
@@ -41,7 +42,14 @@ def _advertisement(row):
     _check(
         isinstance(row, dict)
         and row
-        and set(row) <= {"interval-min", "interval-max", "default-lifetime", "advertised-prefix"}
+        and set(row)
+        <= {
+            "interval-min",
+            "interval-max",
+            "default-lifetime",
+            "advertised-prefix",
+            "pref64-prefix",
+        }
     )
     maximum = row.get("interval-max", 600)
     _bounded(maximum, 4, 1800)
@@ -53,6 +61,21 @@ def _advertisement(row):
         lifetime = row["default-lifetime"]
         _bounded(lifetime, 0, 9000)
         _check(not lifetime or lifetime >= maximum)
+    if "pref64-prefix" in row:
+        prefixes = row["pref64-prefix"]
+        _check(isinstance(prefixes, list) and prefixes)
+        seen = set()
+        for item in prefixes:
+            _check(
+                isinstance(item, dict)
+                and "prefix" in item
+                and set(item) <= {"prefix", "valid-lifetime"}
+            )
+            network = pref64.prefix(item["prefix"])
+            _check(network == item["prefix"] and network not in seen)
+            seen.add(network)
+            if "valid-lifetime" in item:
+                _bounded(item["valid-lifetime"], maximum, 65528)
     if "advertised-prefix" in row:
         prefixes = row["advertised-prefix"]
         _check(isinstance(prefixes, list) and prefixes)
@@ -148,6 +171,11 @@ def issues(data, device):
             checks.add("vyos-ssh-listener-ownership-unverified")
     if "ipv6-port" in data:
         checks.add("vyos-ipv6-discovery-and-link-review-required")
+        for port in data["ipv6-port"]:
+            for item in port.get("router-advert", {}).get("pref64-prefix", []):
+                checks.add("pref64-release-router-advertisement-and-translation-review-required")
+                if item.get("valid-lifetime", 0) % 8:
+                    checks.add("pref64-eight-second-lifetime-encoding-review-required")
     return checks
 
 
@@ -183,25 +211,32 @@ class Projection:
                         _put(row, "default-lifetime", _number(value))
                     case ["interval", ("max" | "min") as key, value]:
                         _put(row, "interval-" + key, _number(value))
-                    case ["prefix", prefix, *rest]:
+                    case [("prefix" | "nat64prefix") as kind, prefix, *rest]:
                         _check("/" in prefix)
-                        network = ip(prefix, "network", 6)
-                        identity = (name, network)
+                        nat64 = kind == "nat64prefix"
+                        network = pref64.prefix(prefix) if nat64 else ip(prefix, "network", 6)
+                        key = "pref64-prefix" if nat64 else "advertised-prefix"
+                        identity = (name, key, network)
                         if identity not in self.prefixes:
                             entry = self.prefixes[identity] = {"prefix": network}
-                            row.setdefault("advertised-prefix", []).append(entry)
+                            row.setdefault(key, []).append(entry)
                         if not rest:
                             _check(identity not in self.declared)
                             self.declared.add(identity)
                         else:
                             _check(
                                 len(rest) == 2
-                                and rest[0] in {"preferred-lifetime", "valid-lifetime"}
+                                and (
+                                    rest[0] == "valid-lifetime"
+                                    or (not nat64 and rest[0] == "preferred-lifetime")
+                                )
                             )
                             _put(
                                 self.prefixes[identity],
                                 rest[0],
-                                rest[1] if rest[1] == "infinity" else _number(rest[1]),
+                                rest[1]
+                                if not nat64 and rest[1] == "infinity"
+                                else _number(rest[1]),
                             )
                     case _:
                         raise ConfigError("Unmodeled VyOS router advertisement command")
@@ -213,9 +248,8 @@ class Projection:
         if self.ports:
             self.config["ipv6-port"] = [self.ports[k] for k in sorted(self.ports)]
             for port in self.config["ipv6-port"]:
-                port.get("router-advert", {}).get("advertised-prefix", []).sort(
-                    key=lambda row: row["prefix"]
-                )
+                for key in ("advertised-prefix", "pref64-prefix"):
+                    port.get("router-advert", {}).get(key, []).sort(key=lambda row: row["prefix"])
         if len(self.config) == 1:
             return None
         validate(self.config)
@@ -252,11 +286,15 @@ def render(profile, data):
             ):
                 if field in ra:
                     lines.append(f"{service} {keyword} {ra[field]}")
-            for item in ra.get("advertised-prefix", []):
-                base = f"{service} prefix {item['prefix']}"
-                if len(item) == 1:
-                    lines.append(base)
-                for key in ("valid-lifetime", "preferred-lifetime"):
-                    if key in item:
-                        lines.append(f"{base} {key} {item[key]}")
+            for field, keyword in (
+                ("advertised-prefix", "prefix"),
+                ("pref64-prefix", "nat64prefix"),
+            ):
+                for item in ra.get(field, []):
+                    base = f"{service} {keyword} {item['prefix']}"
+                    if len(item) == 1:
+                        lines.append(base)
+                    for key in ("valid-lifetime", "preferred-lifetime"):
+                        if key in item:
+                            lines.append(f"{base} {key} {item[key]}")
     return "\n".join(lines) + "\n"

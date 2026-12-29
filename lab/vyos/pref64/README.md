@@ -32,5 +32,10 @@ offline result. The run uses the existing isolated one-CPU, one-NIC VyOS live
 ISO harness. It should be run with no other guest active.
 
 Native syntax and prefix/lifetime limits follow the [VyOS Router Advertisements guide](https://docs.vyos.io/en/rolling/configuration/service/router-advert.html).
-The probe remains a candidate until a guest run confirms acceptance and
-readback.
+The [first run](../../../fixtures/captures/vyos/pref64/trial-1/trial.json)
+stopped at the readback check. The guest exported no matched command set.
+The original comparison required a bare boot-time Ethernet parent to survive
+the addition of an address. The revised check permits just that empty line
+to disappear. The original failure code cannot identify which row differed.
+The [paired Ethernet probe](../pref64_wire/README.md) uses the same candidate
+and checks received option fields after the readback gate.

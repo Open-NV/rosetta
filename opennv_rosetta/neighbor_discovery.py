@@ -2,6 +2,7 @@
 
 import re
 
+from . import pref64
 from .model import ConfigError
 from .policy import decimal, store
 
@@ -22,6 +23,14 @@ def check_platform(platform, nd):
 def parse(platform, line):
     if platform not in PROFILES:
         return None
+    pref64_command = {
+        "eos": "ipv6 nd ra pref64",
+        "iosxe": "ipv6 nd ra nat64-prefix",
+    }.get(platform)
+    if pref64_command and (line == pref64_command or line.startswith(pref64_command + " ")):
+        if line == pref64_command:
+            raise ConfigError("PREF64 requires a prefix")
+        return {"pref64": pref64.prefix(line[len(pref64_command) + 1 :])}
     if m := re.fullmatch(r"(no )?ipv6 nd (managed-config-flag|other-config-flag)", line):
         return {FLAGS[m[2]]: not m[1]}
     if not line.startswith("ipv6 nd "):
@@ -54,6 +63,9 @@ def validate(config):
     nd = config["neighbor-discovery"]
     if not nd:
         raise ConfigError("Empty neighbor discovery configuration")
+    if "pref64" in nd:
+        if pref64.prefix(nd["pref64"]) != nd["pref64"]:
+            raise ConfigError("PREF64 prefix must use canonical IPv6 network notation")
     maximum = nd.get("max-interval-s")
     if "min-interval-s" in nd and (not maximum or 4 * nd["min-interval-s"] > 3 * maximum):
         raise ConfigError("Advertisement minimum requires a compatible maximum")
@@ -67,6 +79,11 @@ def render(platform, nd):
         return
     if platform not in PROFILES:
         raise ConfigError("No equivalent neighbor discovery settings for this profile")
+    if "pref64" in nd:
+        if platform not in {"eos", "iosxe"}:
+            raise ConfigError("PREF64 advertisement is unsupported for this profile")
+        command = "pref64" if platform == "eos" else "nat64-prefix"
+        yield f" ipv6 nd ra {command} {pref64.prefix(nd['pref64'])}"
     if "max-interval-s" in nd:
         line = f" ipv6 nd {ra(platform)}interval {nd['max-interval-s']}"
         if "min-interval-s" in nd:

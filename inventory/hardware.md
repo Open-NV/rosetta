@@ -744,6 +744,62 @@ Provide matching keys outside this fixture. Use a distinct fallback chain with o
 
 **Verification required**  Compare with the opposite fallback case. Check protected frames both ways on primary, then verify fallback after controlled primary mismatch. Check for cleartext leakage with neither key valid. Restore primary and confirm recovery and counters on both devices.
 
+### iosxe-c9600-pref64-well-known
+
+**PREF64 router advertisements** · Catalyst 9600, IOS XE 17.11.1, eligible routed Ethernet port or SVI · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-11/release_notes/ol-17-11-9600/whats_new_in_cisco_ios_dublin_1711x.html)
+
+Release notes document the command. This interface choice and RFC 8781 prefix are offline test inputs. Confirm support, IPv6 routing, RA activation and translator availability.
+
+**Verification required**  Check that the running interface retains 64:ff9b::/96. Capture an ICMPv6 RA on an isolated client and verify option 38, prefix length, value and scaled lifetime. Verify translation separately.
+
+### iosxe-c9600-pref64-prefix-96
+
+**PREF64 router advertisements** · Catalyst 9600, IOS XE 17.11.1, eligible routed Ethernet port or SVI · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-11/release_notes/ol-17-11-9600/whats_new_in_cisco_ios_dublin_1711x.html)
+
+Release notes document the command. This interface choice and RFC 8781 prefix are offline test inputs. Confirm support, IPv6 routing, RA activation and translator availability.
+
+**Verification required**  Check that the running interface retains 2001:db8:96::/96. Capture an ICMPv6 RA on an isolated client and verify option 38, prefix length, value and scaled lifetime. Verify translation separately.
+
+### iosxe-c9600-pref64-prefix-64
+
+**PREF64 router advertisements** · Catalyst 9600, IOS XE 17.11.1, eligible routed Ethernet port or SVI · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-11/release_notes/ol-17-11-9600/whats_new_in_cisco_ios_dublin_1711x.html)
+
+Release notes document the command. This interface choice and RFC 8781 prefix are offline test inputs. Confirm support, IPv6 routing, RA activation and translator availability.
+
+**Verification required**  Check that the running interface retains 2001:db8:64::/64. Capture an ICMPv6 RA on an isolated client and verify option 38, prefix length, value and scaled lifetime. Verify translation separately.
+
+### iosxe-c9600-pref64-prefix-56
+
+**PREF64 router advertisements** · Catalyst 9600, IOS XE 17.11.1, eligible routed Ethernet port or SVI · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-11/release_notes/ol-17-11-9600/whats_new_in_cisco_ios_dublin_1711x.html)
+
+Release notes document the command. This interface choice and RFC 8781 prefix are offline test inputs. Confirm support, IPv6 routing, RA activation and translator availability.
+
+**Verification required**  Check that the running interface retains 2001:db8:56:700::/56. Capture an ICMPv6 RA on an isolated client and verify option 38, prefix length, value and scaled lifetime. Verify translation separately.
+
+### iosxe-c9600-pref64-prefix-48
+
+**PREF64 router advertisements** · Catalyst 9600, IOS XE 17.11.1, eligible routed Ethernet port or SVI · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-11/release_notes/ol-17-11-9600/whats_new_in_cisco_ios_dublin_1711x.html)
+
+Release notes document the command. This interface choice and RFC 8781 prefix are offline test inputs. Confirm support, IPv6 routing, RA activation and translator availability.
+
+**Verification required**  Check that the running interface retains 2001:db8:48::/48. Capture an ICMPv6 RA on an isolated client and verify option 38, prefix length, value and scaled lifetime. Verify translation separately.
+
+### iosxe-c9600-pref64-prefix-40
+
+**PREF64 router advertisements** · Catalyst 9600, IOS XE 17.11.1, eligible routed Ethernet port or SVI · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-11/release_notes/ol-17-11-9600/whats_new_in_cisco_ios_dublin_1711x.html)
+
+Release notes document the command. This interface choice and RFC 8781 prefix are offline test inputs. Confirm support, IPv6 routing, RA activation and translator availability.
+
+**Verification required**  Check that the running interface retains 2001:db8:2500::/40. Capture an ICMPv6 RA on an isolated client and verify option 38, prefix length, value and scaled lifetime. Verify translation separately.
+
+### iosxe-c9600-pref64-prefix-32
+
+**PREF64 router advertisements** · Catalyst 9600, IOS XE 17.11.1, eligible routed Ethernet port or SVI · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-11/release_notes/ol-17-11-9600/whats_new_in_cisco_ios_dublin_1711x.html)
+
+Release notes document the command. This interface choice and RFC 8781 prefix are offline test inputs. Confirm support, IPv6 routing, RA activation and translator availability.
+
+**Verification required**  Check that the running interface retains 2001:db8::/32. Capture an ICMPv6 RA on an isolated client and verify option 38, prefix length, value and scaled lifetime. Verify translation separately.
+
 ## [iosxe_sdwan](../fixtures/hardware/iosxe_sdwan.json)
 
 ### iosxe-sdwan-c8200-system-identity

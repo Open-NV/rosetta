@@ -78,3 +78,4 @@ WireGuard|peer|Check native interface ownership, peer references and allowed pre
 PTP and SyncE|hardware|Identify hardware timestamping and clock-source support. Verify PTP offset and SyncE lock, holdover and restoration separately.
 Environmental alarms|hardware|Verify physical sensor identities and thresholds. Use the vendor test method for alarm generation and clearing without stressing components.
 Port security|peer|Confirm enforcement on an access port. Verify address learning, the configured maximum, violation response and recovery.
+PREF64 router advertisements|peer|Confirm native support for RFC 8781. Capture option 38 at an isolated client, verify prefix lengths and lifetime scaling, then test withdrawal separately from DNS64 and translation.

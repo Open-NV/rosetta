@@ -10343,6 +10343,167 @@
       }
     }
   },
+  "vyos-pref64-maximum": {
+    "native_sha256": "a9640482c592b4d03566d4e30f88bb3bc78977c9f6420ac5a0b34ffc5c1962df",
+    "statements": 1,
+    "syntax_sha256": "99f7e432c52b0778508f882f849e4deb1d3e13c3971c5bdceae3213a66635e56",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-management": {
+          "ipv6-port": [
+            {
+              "interface": "eth0",
+              "router-advert": {
+                "pref64-prefix": [
+                  {
+                    "prefix": "2001:db8:8000::/40",
+                    "valid-lifetime": 65528
+                  }
+                ]
+              }
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-pref64-ordinary-prefix": {
+    "native_sha256": "3ae845783c7fd899c6fca7cacc4dfc0e237a3ae4b255548f9bd2092a9157ceaf",
+    "statements": 2,
+    "syntax_sha256": "01b9e45b532986e3e961392296ead0c859901cce69623c31d0304f95a55b2b08",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-management": {
+          "ipv6-port": [
+            {
+              "interface": "eth0",
+              "router-advert": {
+                "advertised-prefix": [
+                  {
+                    "prefix": "2001:db8:aa::/64",
+                    "valid-lifetime": 3600
+                  }
+                ],
+                "pref64-prefix": [
+                  {
+                    "prefix": "64:ff9b::/96",
+                    "valid-lifetime": 1200
+                  }
+                ]
+              }
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-pref64-six-lengths": {
+    "native_sha256": "0cc4db39a1e67c585bc7bcc94139b71142c9d7ac458db29a084bb1769b49f776",
+    "statements": 8,
+    "syntax_sha256": "aac1e58bc6133f02b350a3822e80d37f1660a824585673f8de2244cb32185f15",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:100::1/64"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "vyos-management": {
+          "ipv6-port": [
+            {
+              "interface": "eth0",
+              "router-advert": {
+                "interval-max": 600,
+                "pref64-prefix": [
+                  {
+                    "prefix": "2001:db8:4000::/40",
+                    "valid-lifetime": 1200
+                  },
+                  {
+                    "prefix": "2001:db8:4800::/48"
+                  },
+                  {
+                    "prefix": "2001:db8:5600::/56",
+                    "valid-lifetime": 1800
+                  },
+                  {
+                    "prefix": "2001:db8:6400::/64"
+                  },
+                  {
+                    "prefix": "2001:db8::/32"
+                  },
+                  {
+                    "prefix": "64:ff9b::/96",
+                    "valid-lifetime": 3600
+                  }
+                ]
+              }
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-pref64-well-known": {
+    "native_sha256": "942a1c07b192a2c9e82b93ac30fb470125d245cfd23c1c5f9fa2d4b2fa6430f5",
+    "statements": 1,
+    "syntax_sha256": "20a3fe16b30d34cdc68092f9bf8ea38fd9df316485deb0f87bc745ca38e80697",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-management": {
+          "ipv6-port": [
+            {
+              "interface": "eth0",
+              "router-advert": {
+                "pref64-prefix": [
+                  {
+                    "prefix": "64:ff9b::/96"
+                  }
+                ]
+              }
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-pref64-wire-rounding": {
+    "native_sha256": "f89e0ebd1542fc07fa8b3e7fefd3ac37788842bef048b0c68098f68e6a0f928a",
+    "statements": 1,
+    "syntax_sha256": "f13fe3f2821df5f7a4c077ca7ecabfeb1876d2cdfae1384c82fcfd24f15cb7fc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-management": {
+          "ipv6-port": [
+            {
+              "interface": "eth0",
+              "router-advert": {
+                "pref64-prefix": [
+                  {
+                    "prefix": "2001:db8:64::/64",
+                    "valid-lifetime": 601
+                  }
+                ]
+              }
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
   "vyos-prefix-v4-exact": {
     "native_sha256": "766af35898c2a147d5c75ee8d4424b4e715f68bd39434269748f9a9587b36947",
     "statements": 4,

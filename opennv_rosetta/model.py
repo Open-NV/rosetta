@@ -925,6 +925,7 @@ KEYS = {
     "vti-interface": ("name",),
     "site-to-site-peer": ("name",),
     "advertised-prefix": ("prefix",),
+    "pref64-prefix": ("prefix",),
     "sdwan-bridge": ("domain-id",),
     "sdwan-l2vpn-instance": ("id",),
     "mirror-session": ("id",),

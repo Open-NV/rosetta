@@ -1,6 +1,6 @@
 # Rosetta feature and lab inventory
 
-208 feature families across 8 operating profiles. Each cell is a **test plan**. Only T and X report an external virtual test result or explicit limitation. N records an explicit platform limitation. Local captures and offline translation results have separate evidence.
+209 feature families across 8 operating profiles. Each cell is a **test plan**. Only T and X report an external virtual test result or explicit limitation. N records an explicit platform limitation. Local captures and offline translation results have separate evidence.
 
 The physical data-link scope is Ethernet, including WAN handoffs. Management consoles are a separate access path. The variation column is a set of cases to investigate across the row. A cell does not imply that every variation exists on that platform. Version, hardware, role, license, interface type and dependencies must be recorded before qualifying a feature.
 
@@ -144,6 +144,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | IPv4 addressing | V | V | C | V | V | V | V | V | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | V | V | C | V | V | V | V | V | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | V | C | V | V | V | V | V | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
+| PREF64 router advertisements | ? | H | ? | ? | ? | V | ? | V | RFC 8781 lengths, lifetime, same-link replacement or coexistence and client reception |
 | VRF and route leaking | V | V | C | V | V | V | V | V | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | T | T | C | X | P | P | P | V | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | V | C | V | V | V | V | V | Multiple helpers, VRF select, giaddr, Option 82 and source address |

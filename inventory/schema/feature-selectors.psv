@@ -71,6 +71,7 @@ IPv6 first-hop security|ra-guard dhcp-guard nd-inspection
 Global IPv4 routing|native/ip/routing
 Global IPv6 unicast routing|native/ipv6/unicast-routing ipv6-unicast-routing
 Neighbor discovery|static-arp ipv6/nd neighbor-discovery router-advert ndp-proxy proxy-arp
+PREF64 router advertisements|nat64prefix pref64 pref-64 nd/ra/nat64-prefix
 VRF and route leaking|vrf-definition vrfs/vrf vrf/definition route-target vrf/vrf-list vrf/name system/inst/inst-list/name
 DHCP server|dhcp-server dhcp/pool dhcp-server-ipv4
 DHCP relay|dhcp-relay dhcpv4-relay relay-agent/dhcp dhcp/relay helper-address sonic-dhcpv4-relay/dhcpv4-relay

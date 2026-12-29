@@ -2,7 +2,7 @@
 
 import re
 
-from . import managed_policy
+from . import managed_policy, sdwan_bfd
 from .model import ConfigError, ip
 from .policy import clause, qualifiers, validate_rule
 
@@ -178,14 +178,8 @@ def parse_statement(state, stmt):
     """Project only the cEdge SD-WAN subtree, excluding centralized policy."""
     parents, line = stmt.parents, stmt.command
     top = (parents or (line,))[0]
-    if m := re.fullmatch(r"bfd color (\S+)", top):
-        rows = state.setdefault("bfd-color", {})
-        if not parents:
-            set_once(rows, m[1], {"color": m[1]})
-            return True
-        return len(parents) == 1 and parse_option(
-            rows[m[1]], line, ("hello-interval",), ("pmtu-discovery",)
-        )
+    if sdwan_bfd.parse_statement(state, stmt):
+        return True
     if m := re.fullmatch(r"endpoint-tracker (\S+)", top):
         rows = state.setdefault("endpoint-tracker", {})
         if not parents:
@@ -294,6 +288,7 @@ def parse_statement(state, stmt):
 
 
 def data(state, *, flow_visibility=False):
+    sdwan_bfd.validate(state)
     for name in state.get("tracked", {}):
         if name not in state.get("endpoint-tracker", {}):
             raise ConfigError("Track object requires a matching endpoint tracker")
@@ -301,6 +296,9 @@ def data(state, *, flow_visibility=False):
     wan = {
         key: list(state[key].values()) for key in ("bfd-color", "endpoint-tracker") if key in state
     }
+    for key in ("bfd-app-route", "bfd-enhanced-app-route", "bfd-sla-dampening"):
+        if key in state:
+            wan[key] = state[key]
     for key in ("port-channel-hash", "ipv4-algorithm", "ipv6-algorithm"):
         if key in state:
             wan[key] = state[key]
@@ -337,6 +335,7 @@ def data(state, *, flow_visibility=False):
 
 
 def validate_wan(wan):
+    sdwan_bfd.validate(wan)
     if "managed-policy" in wan:
         managed_policy.validate(wan["managed-policy"])
     if "multicast-vpn" in wan and not wan["multicast-vpn"]:
@@ -380,6 +379,8 @@ def validate_wan(wan):
     for group in wan.get("bfd-color", []):
         if len(group) < 2:
             raise ConfigError("Expected BFD color settings")
+        if "multiplier" in group and not 1 <= group["multiplier"] <= 60:
+            raise ConfigError("BFD color multiplier outside supported range")
     for group in wan.get("prefix-object", []):
         family = 6 if "ipv6" in group["kind"] else 4
         for i, entry in enumerate(group["prefix-entry"], start=1):
@@ -446,9 +447,13 @@ def lines(wan, *, flow_commands=()):
                     result.append(f"  {name} enable")
     if result:
         result.append("!")
+    result.extend(sdwan_bfd.lines(wan))
     for row in wan.get("bfd-color", []):
         result.append("bfd color " + row["color"])
-        result.extend(" " + s for s in option_lines(row, ("hello-interval",), ("pmtu-discovery",)))
+        result.extend(
+            " " + s
+            for s in option_lines(row, ("hello-interval", "multiplier"), ("pmtu-discovery",))
+        )
         result.append("!")
     for row in wan.get("endpoint-tracker", []):
         result.extend(["endpoint-tracker " + row["name"], " tracker-type static-route"])

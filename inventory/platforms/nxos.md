@@ -4,7 +4,7 @@
 
 Lab target — [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset.
 
-Of 208 feature families, **159** have primary examples, **143** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 209 feature families, **159** have primary examples, **143** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -13,7 +13,7 @@ Of 208 feature families, **159** have primary examples, **143** have strict offl
 | P | 55 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 22 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | X | 2 | Documented limitation of the selected virtual image. This says nothing about all physical SKUs. |
-| ? | 13 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 14 | Unresolved applicability or lab path. Do not assume support. |
 | - | 35 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -131,6 +131,7 @@ Example links open the first case in each group. Vector includes independent exp
 | IPv4 addressing | V | — | — | [Vector 3](../../fixtures/typed/nxos.json#L1838) · [Strict 3](../../fixtures/research/nxos.json#L2362) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | V | — | — | [Vector 2](../../fixtures/typed/nxos.json#L1901) · [Strict 1](../../fixtures/research/nxos.json#L857) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | — | — | [Strict 4](../../fixtures/research/nxos.json#L1249) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
+| PREF64 router advertisements | ? | — | — | — | RFC 8781 lengths, lifetime, same-link replacement or coexistence and client reception |
 | VRF and route leaking | V | — | [Path](../schema/search.md#match-nxos-vrf-and-route-leaking) | [Vector 5](../../fixtures/typed/nxos.json#L1943) · [Strict 1](../../fixtures/research/nxos.json#L199) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | X | [excluded 15](#source-15) · [caveat 491](#source-491) · [caveat 636](#source-636) · [caveat 843](#source-843) | — | — | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | — | — | [Vector 1](../../fixtures/typed/nxos.json#L2942) · [Strict 5](../../fixtures/research/nxos.json#L80) | Multiple helpers, VRF select, giaddr, Option 82 and source address |

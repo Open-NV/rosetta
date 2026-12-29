@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-12-29T15:36:31Z",
+  "finished_utc": "2026-12-29T15:41:05Z",
+  "runner_revision": "a60eaf7bc88ce2a2ad35850f5c1a23f99539e048",
+  "runner_sha256": {
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/vyos/run.sh": "f69d8732145f2d112222ca006b9ce9c045ba65da7a56e6d6279cb77980ec7bf5",
+    "lab/vyos/run-container.sh": "8d7e5921597e93831ef9bd0f9cc4bb9092d0bf6878af1dbefdf56a427eb89e4b",
+    "lab/vyos/run-container.py": "f93a46927867a384ab641c670f49eaa7a00c1ae787d29fe758a9e5506cc3c600",
+    "lab/vyos/macsec/run.exp": "94df4bdc0180031589024b4825e6945f47b6dd1d4669f1f2e47ecc13b90b2f99",
+    "lab/vyos/pref64/probe.py": "b9fbe45b7b84c3f3ec6d74881afd107cadbe1927aa9edd0725fb4b8b5961fbf7",
+    "lab/vyos/pref64/validate.py": "cc81fdec5641f61b6d21c52ddbd406876784b1b17a8cca130a7ed7ca6555dede",
+    "lab/vyos/pref64/report.py": "bb408dc46c3396853e595e038c7134c2b8e90478d8011430912bd1bd6784dedb",
+    "lab/vyos/pref64/candidate.set": "0cc4db39a1e67c585bc7bcc94139b71142c9d7ac458db29a084bb1769b49f776"
+  },
+  "artifact_sha256": {
+    "candidate.set": "0cc4db39a1e67c585bc7bcc94139b71142c9d7ac458db29a084bb1769b49f776",
+    "trial.json": "2154fe1b635bddb9eaaf37df133229873b3ae9a1eba19ee2914bcaa56bf2ae9a"
+  },
+  "exit_code": 1
+}

@@ -8,12 +8,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 |---|---:|---:|---:|---:|---:|
 | ios | [226](../fixtures/typed/ios.json) | [365](../fixtures/research/ios.json) | 352 | 0 | 148 |
 | iosxe | [255](../fixtures/typed/iosxe.json) | [449](../fixtures/research/iosxe.json) | 424 | 0 | 161 |
-| iosxe_sdwan | [252](../fixtures/typed/iosxe_sdwan.json) | [227](../fixtures/research/iosxe_sdwan.json) | 216 | 0 | 95 |
+| iosxe_sdwan | [271](../fixtures/typed/iosxe_sdwan.json) | [227](../fixtures/research/iosxe_sdwan.json) | 216 | 0 | 95 |
 | nxos | [224](../fixtures/typed/nxos.json) | [386](../fixtures/research/nxos.json) | 357 | 0 | 145 |
 | iosxr | [173](../fixtures/typed/iosxr.json) | [481](../fixtures/research/iosxr.json) | 404 | 52 | 139 |
-| eos | [201](../fixtures/typed/eos.json) | [383](../fixtures/research/eos.json) | 362 | 0 | 154 |
+| eos | [201](../fixtures/typed/eos.json) | [390](../fixtures/research/eos.json) | 369 | 0 | 155 |
 | sonic | [123](../fixtures/typed/sonic.json) | [483](../fixtures/research/sonic.json) | 480 | 0 | 179 |
-| vyos | [178](../fixtures/typed/vyos.json) | [452](../fixtures/research/vyos.json) | 441 | 0 | 166 |
+| vyos | [178](../fixtures/typed/vyos.json) | [457](../fixtures/research/vyos.json) | 446 | 0 | 167 |
 
 ## ios
 
@@ -2335,6 +2335,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-bgp-cap-trial-warning-1 | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bgp-cap-trial-combined-1 | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bgp-cap-trial-unlimited-1 | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-pref64-well-known | pref64 | Typed | [Source](https://www.arista.com/en/support/toi/tag/pref64) |
+| eos-pref64-prefix-96 | pref64 | Typed | [Source](https://www.arista.com/en/support/toi/tag/pref64) |
+| eos-pref64-prefix-64 | pref64 | Typed | [Source](https://www.arista.com/en/support/toi/tag/pref64) |
+| eos-pref64-prefix-56 | pref64 | Typed | [Source](https://www.arista.com/en/support/toi/tag/pref64) |
+| eos-pref64-prefix-48 | pref64 | Typed | [Source](https://www.arista.com/en/support/toi/tag/pref64) |
+| eos-pref64-prefix-40 | pref64 | Typed | [Source](https://www.arista.com/en/support/toi/tag/pref64) |
+| eos-pref64-prefix-32 | pref64 | Typed | [Source](https://www.arista.com/en/support/toi/tag/pref64) |
 
 ## sonic
 
@@ -3280,3 +3287,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-bgp-two-directions-ipv6 | prefix-limits | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-bgp-export-first-route | prefix-limits | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-bgp-export-uint32 | prefix-limits | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-pref64-six-lengths | pref64 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/router-advert.html) |
+| vyos-pref64-well-known | pref64 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/router-advert.html) |
+| vyos-pref64-maximum | pref64 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/router-advert.html) |
+| vyos-pref64-wire-rounding | pref64 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/router-advert.html) |
+| vyos-pref64-ordinary-prefix | pref64 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/router-advert.html) |

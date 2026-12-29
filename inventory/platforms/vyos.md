@@ -4,11 +4,11 @@
 
 Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
 
-Of 208 feature families, **142** have primary examples, **140** have strict offline cases and **106** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 209 feature families, **143** have primary examples, **141** have strict offline cases and **107** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
-| V | 99 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
+| V | 100 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
 | P | 41 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 4 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | N | 4 | The cited platform source expressly limits support. Check the exact vendor distribution and release. |
@@ -130,6 +130,7 @@ Example links open the first case in each group. Vector includes independent exp
 | IPv4 addressing | V | [local-readback 22](#source-22) · [local-readback 208](#source-208) · [local-readback 375](#source-375) · [local-readback 379](#source-379) · [local-readback 385](#source-385) · [local-readback 484](#source-484) · [local-readback 501](#source-501) · [local-readback 506](#source-506) · [local-readback 534](#source-534) · [local-readback 604](#source-604) · [local-readback 615](#source-615) · [local-readback 625](#source-625) · [local-readback 644](#source-644) · [local-readback 668](#source-668) · [local-software-forwarding 669](#source-669) · [local-readback 928](#source-928) · [local-readback 931](#source-931) · [local-readback 938](#source-938) · [local-readback 970](#source-970) · [local-readback 972](#source-972) · [local-readback 978](#source-978) · [local-readback 982](#source-982) | — | [Vector 3](../../fixtures/typed/vyos.json#L1357) · [Strict 3](../../fixtures/research/vyos.json#L3) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | V | [local-readback 22](#source-22) · [local-readback 208](#source-208) · [local-readback 314](#source-314) · [local-readback 379](#source-379) · [local-readback 484](#source-484) · [local-readback 534](#source-534) · [local-readback 625](#source-625) · [local-readback 644](#source-644) · [local-readback 668](#source-668) · [local-software-forwarding 669](#source-669) · [local-readback 761](#source-761) · [local-readback 931](#source-931) | — | [Vector 2](../../fixtures/typed/vyos.json#L1420) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | [local-readback 625](#source-625) · [local-readback 626](#source-626) | [Path](../schema/search.md#match-vyos-neighbor-discovery) | [Strict 1](../../fixtures/research/vyos.json#L920) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
+| PREF64 router advertisements | V | [documented 1042](#source-1042) · [local-incomplete 1045](#source-1045) · [local-readback 1046](#source-1046) · [local-control-plane 1047](#source-1047) | [Path](../schema/search.md#match-vyos-pref64-router-advertisements) | [Strict 5](../../fixtures/research/vyos.json#L3167) | RFC 8781 lengths, lifetime, same-link replacement or coexistence and client reception |
 | VRF and route leaking | V | [documented 220](#source-220) · [local-readback 625](#source-625) | [Path](../schema/search.md#match-vyos-vrf-and-route-leaking) | [Vector 2](../../fixtures/typed/vyos.json#L1462) · [Strict 1](../../fixtures/research/vyos.json#L31) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | V | [local-readback 574](#source-574) · [local-readback 582](#source-582) · [local-control-plane 583](#source-583) | [Path](../schema/search.md#match-vyos-dhcp-server) | [Vector 1](../../fixtures/typed/vyos.json#L2063) · [Strict 6](../../fixtures/research/vyos.json#L80) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | [local-readback 928](#source-928) · [local-readback 931](#source-931) · [local-incomplete 937](#source-937) · [local-readback 938](#source-938) · [local-control-plane 939](#source-939) · [local-readback 940](#source-940) · [local-control-plane 941](#source-941) | [Path](../schema/search.md#match-vyos-dhcp-relay) | [Vector 1](../../fixtures/typed/vyos.json#L1853) · [Strict 11](../../fixtures/research/vyos.json#L143) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
@@ -1274,3 +1275,27 @@ Eight clauses committed. All 16 canonical statements returned in device order wi
 **local-readback** · [VyOS rolling 2026.12.24-0014 dual-stack limits](../../fixtures/captures/vyos/aflimits/provenance.json)
 
 Six statements committed. The IPv4 peer showed separate inbound and outbound caps and the IPv6 peer showed only the outbound cap. Address quoting changed. No peers or persistence exercise.
+
+### Source 1042
+
+**documented** · [VyOS rolling router-advert service](https://docs.vyos.io/en/rolling/configuration/service/router-advert.html)
+
+Multiple prefixes and lifetime in seconds. Packet encoding and translator reachability require separate checks.
+
+### Source 1045
+
+**local-incomplete** · [VyOS rolling 2026.12.24-0014 verification trial 1](../../fixtures/captures/vyos/pref64/trial-1/trial.json)
+
+The probe stopped at the readback gate. No matching command set was exported. The failure reason cannot identify the differing command.
+
+### Source 1046
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 Ethernet trial 2](../../fixtures/captures/vyos/pref64/trial-2/running-readback.set)
+
+Eight commands matched, including all six lengths, three explicit lifetimes and three implicit lifetimes. Quote styles preserved in candidate order.
+
+### Source 1047
+
+**local-control-plane** · [VyOS rolling 2026.12.24-0014 RA receipt](../../fixtures/captures/vyos/pref64/trial-2/trial.json)
+
+The second Ethernet port received all six option 38 values in one checksum-valid RA. Implicit lifetimes were 65528 seconds. No client synthesis, withdrawal or forwarded traffic tested.

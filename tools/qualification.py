@@ -160,6 +160,18 @@ PLANS = {
 }
 
 LAB_OBJECTIVES = {
+    ("iosxe", "PREF64 router advertisements"): (
+        "Verify the Catalyst SKU and line card. On an eligible routed port or SVI, confirm "
+        "option 38 in an RA received on Ethernet and check withdrawal with a second capture"
+    ),
+    ("eos", "PREF64 router advertisements"): (
+        "Check the six RFC 8781 lengths and a rejected /72 on separate SVIs. Verify option "
+        "38 in a client capture and compare advertised lifetime and withdrawal"
+    ),
+    ("vyos", "PREF64 router advertisements"): (
+        "Commit multiple prefixes on one Ethernet interface. Compare explicit and implicit "
+        "lifetimes with the options received by a client, including scaling and withdrawal"
+    ),
     ("iosxe", "Endpoint tracking"): (
         "Named endpoint trackers belong to controller mode. For autonomous XE use the Active probes "
         "plan for IP SLA and object tracking."

@@ -122,6 +122,7 @@ VECTOR_FEATURE = {
     "identity": "Device identity and location",
     "underlay": "Underlay transport limits",
     "colorbfd": "Overlay BFD",
+    "appmeasure": "Application-aware routing",
     "connection": "Controller connections",
     "transport": "Transport VPN",
     "omp": "OMP",

@@ -41,6 +41,87 @@ PORTS = {
 }
 
 
+def app_route_vectors(case):
+    """Independent expected controls for standard, enhanced and recovery intervals."""
+
+    def app(name, text, **settings):
+        return case("appmeasure-" + name, text, **{"sd-wan": settings})
+
+    for name, interval, multiplier in (
+        ("floor", 1, 1),
+        ("six-buckets", 600000, 6),
+        ("ceiling", 4294967295, 6),
+        ("shorter", 60000, 3),
+        ("asymmetric", 120000, 4),
+    ):
+        yield app(
+            name,
+            f"bfd app-route poll-interval {interval}\nbfd app-route multiplier {multiplier}",
+            **{"bfd-app-route": {"poll-interval": interval, "multiplier": multiplier}},
+        )
+    for key, value in (("poll-interval", 30000), ("multiplier", 2)):
+        yield app("only-" + key, f"bfd app-route {key} {value}", **{"bfd-app-route": {key: value}})
+    yield app(
+        "disabled",
+        "no bfd enhanced-app-route enable",
+        **{"bfd-enhanced-app-route": {"enable": False}},
+    )
+    yield app(
+        "enabled", "bfd enhanced-app-route enable", **{"bfd-enhanced-app-route": {"enable": True}}
+    )
+    for mode, interval, mult, recovery in (
+        ("aggressive", 10000, 6, 120),
+        ("moderate", 60000, 5, 40),
+        ("conservative", 300000, 6, 12),
+    ):
+        for ignored in (False, True):
+            lines = [
+                "bfd enhanced-app-route enable",
+                f"bfd enhanced-app-route pfr-poll-interval {interval}",
+                f"bfd enhanced-app-route pfr-multiplier {mult}",
+            ]
+            eaar = {"enable": True, "pfr-poll-interval": interval, "pfr-multiplier": mult}
+            if ignored:
+                lines.append("bfd enhanced-app-route ignore-local-loss")
+                eaar["ignore-local-loss"] = True
+            lines.extend(["bfd sla-dampening enable", f"bfd sla-dampening multiplier {recovery}"])
+            yield app(
+                mode + ("-wan-loss" if ignored else "-default-loss"),
+                "\n".join(lines),
+                **{
+                    "bfd-enhanced-app-route": eaar,
+                    "bfd-sla-dampening": {"enable": True, "multiplier": recovery},
+                },
+            )
+    yield app(
+        "nested-colors",
+        "bfd\n app-route\n  multiplier 5\n  poll-interval 60000\n color mpls\n  hello-interval 3000\n  multiplier 60\n  no pmtu-discovery\n color biz-internet\n  hello-interval 1000\n  multiplier 7\n  pmtu-discovery",
+        **{
+            "bfd-app-route": {"multiplier": 5, "poll-interval": 60000},
+            "bfd-color": [
+                {
+                    "color": "mpls",
+                    "hello-interval": 3000,
+                    "multiplier": 60,
+                    "pmtu-discovery": False,
+                },
+                {
+                    "color": "biz-internet",
+                    "hello-interval": 1000,
+                    "multiplier": 7,
+                    "pmtu-discovery": True,
+                },
+            ],
+        },
+    )
+    for n in (1, 7, 60):
+        yield case(
+            f"colorbfd-failure-multiplier-{n}",
+            f"bfd color mpls multiplier {n}",
+            **{"sd-wan": {"bfd-color": [{"color": "mpls", "multiplier": n}]}},
+        )
+
+
 def rip_vectors(platform, port, case):
     # Pin expected policy directions independently of the vendor CLI renderer.
     if platform in {"ios", "iosxe"}:
@@ -3458,6 +3539,7 @@ def vectors(platform):
             },
         )
     if managed:
+        yield from app_route_vectors(case)
 
         def transport(label, body, tunnel, port="GigabitEthernet1"):
             native = f"sdwan\n interface {port}\n  tunnel-interface\n   " + "\n   ".join(body)

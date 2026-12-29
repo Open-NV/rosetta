@@ -1,6 +1,6 @@
 # Feature search in vendor schemas
 
-The [lookup table](feature-paths.csv) gives one possible reference for each of 675 platform and feature combinations. These are **search results only**. A field can be a reference to another feature, appear in a shared model, require a capability, or be unavailable on an actual release. No result certifies support, controller authorization, operational behavior or translation. No match does not establish absence.
+The [lookup table](feature-paths.csv) gives one possible reference for each of 676 platform and feature combinations. These are **search results only**. A field can be a reference to another feature, appear in a shared model, require a capability, or be unavailable on an actual release. No result certifies support, controller authorization, operational behavior or translation. No match does not establish absence.
 
 The [search terms](feature-selectors.psv) match whole path segments. Matching ignores case, replaces underscores with hyphens and strips the NX-OS suffix `-items`. Paths retain the original spelling. Selection favors earlier segments, more specific terms and shallower paths. Rows marked outside the profile or explicitly limited are excluded. Classic IOS uses platform documentation. Review [snapshot revisions and diagnostics](README.md), especially the historical cEdge model.
 
@@ -657,6 +657,7 @@ To refresh, run `python tools/schema_index.py --full`, then `python tools/featur
 | <a id="match-vyos-cdp"></a>CDP | [service_lldp.xml.in](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_lldp.xml.in) | `service/lldp/legacy-protocols/cdp` |
 | <a id="match-vyos-lldp"></a>LLDP | [service_lldp.xml.in](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_lldp.xml.in) | `service/lldp/management-address` |
 | <a id="match-vyos-neighbor-discovery"></a>Neighbor discovery | [service_ndp-proxy.xml.in](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ndp-proxy.xml.in) | `service/ndp-proxy/route-refresh` |
+| <a id="match-vyos-pref64-router-advertisements"></a>PREF64 router advertisements | [service_router-advert.xml.in](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_router-advert.xml.in) | `service/router-advert/interface/{key}/nat64prefix/{key}/valid-lifetime` |
 | <a id="match-vyos-vrf-and-route-leaking"></a>VRF and route leaking | [vrf.xml.in](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/vrf.xml.in) | `vrf/name/{key}/vni` |
 | <a id="match-vyos-dhcp-server"></a>DHCP server | [service_dhcp-server.xml.in](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_dhcp-server.xml.in) | `service/dhcp-server/disable` |
 | <a id="match-vyos-dhcp-relay"></a>DHCP relay | [service_dhcp-relay.xml.in](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_dhcp-relay.xml.in) | `service/dhcp-relay/server` |

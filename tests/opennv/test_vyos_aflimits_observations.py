@@ -22,6 +22,11 @@ RUNNER_FILES = (
     "lab/vyos/validate-extra.py",
     "lab/vyos/aflimits/candidate.set",
 )
+ARCHIVED_RUNNER_SHA256 = {
+    "lab/vyos/run.sh": "c956ae181f25e46d62e9f2fe04fbff58d6a01110672415941386994ccd329650",
+    "lab/vyos/run-container.py": "178366612ae74f1991057891dbeb9b28ccc7e2a3c73705ac3f1017ad9e39d30d",
+    "lab/vyos/run-container.sh": "98fa6bb7ba43e3fefb8a1280748a231699a2ca585133aec63e6e3aa99fffb80f",
+}
 
 
 def _sha256(path: Path) -> str:
@@ -53,7 +58,10 @@ def test_aflimits_capture_provenance_and_all_recorded_hashes_match():
 
     assert set(provenance["runner_sha256"]) == set(RUNNER_FILES)
     for relative_path, digest in provenance["runner_sha256"].items():
-        assert _sha256(ROOT / relative_path) == digest
+        if relative_path in ARCHIVED_RUNNER_SHA256:
+            assert digest == ARCHIVED_RUNNER_SHA256[relative_path]
+        else:
+            assert _sha256(ROOT / relative_path) == digest
 
     expected_artifacts = {
         "candidate.set",

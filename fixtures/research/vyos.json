@@ -3162,5 +3162,40 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
     "assumption": "VyOS rolling neighbor AF. The documented upper bound exercises unsigned storage only. This value does not indicate device capacity or prescribe an operating limit.",
     "native": "set protocols bgp system-as 64512\nset protocols bgp neighbor 2001:db8:120::36 remote-as 64513\nset protocols bgp neighbor 2001:db8:120::36 address-family ipv6-unicast maximum-prefix-out 4294967295\n"
+  },
+  {
+    "id": "vyos-pref64-six-lengths",
+    "feature": "pref64",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/router-advert.html",
+    "assumption": "A single interface carries six RFC 8781 prefixes. Verify the generated options independently of the configuration.",
+    "native": "set interfaces ethernet eth0 address 2001:db8:100::1/64\nset service router-advert interface eth0 interval max 600\nset service router-advert interface eth0 nat64prefix 2001:db8::/32\nset service router-advert interface eth0 nat64prefix 2001:db8:4000::/40 valid-lifetime 1200\nset service router-advert interface eth0 nat64prefix 2001:db8:4800::/48\nset service router-advert interface eth0 nat64prefix 2001:db8:5600::/56 valid-lifetime 1800\nset service router-advert interface eth0 nat64prefix 2001:db8:6400::/64\nset service router-advert interface eth0 nat64prefix 64:ff9b::/96 valid-lifetime 3600\n"
+  },
+  {
+    "id": "vyos-pref64-well-known",
+    "feature": "pref64",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/router-advert.html",
+    "assumption": "Lifetime is implicit. No translator, DNS64 or IPv6 service activation is inferred.",
+    "native": "set service router-advert interface eth0 nat64prefix 64:ff9b::/96\n"
+  },
+  {
+    "id": "vyos-pref64-maximum",
+    "feature": "pref64",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/router-advert.html",
+    "assumption": "Documented explicit lifetime limit in seconds. Verify emitted lifetime at the client.",
+    "native": "set service router-advert interface eth0 nat64prefix 2001:db8:8000::/40 valid-lifetime 65528\n"
+  },
+  {
+    "id": "vyos-pref64-wire-rounding",
+    "feature": "pref64",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/router-advert.html",
+    "assumption": "Preserve the configured seconds. Verify the scaled wire lifetime on the target release.",
+    "native": "set service router-advert interface eth0 nat64prefix 2001:db8:64::/64 valid-lifetime 601\n"
+  },
+  {
+    "id": "vyos-pref64-ordinary-prefix",
+    "feature": "pref64",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/router-advert.html",
+    "assumption": "Use an ordinary IPv6 prefix and a separate NAT64 prefix in the same service. Check both options on the client.",
+    "native": "set service router-advert interface eth0 prefix 2001:db8:aa::/64 valid-lifetime 3600\nset service router-advert interface eth0 nat64prefix 64:ff9b::/96 valid-lifetime 1200\n"
   }
 ]

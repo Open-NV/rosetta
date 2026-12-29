@@ -4,11 +4,11 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 208 feature families, **152** have primary examples, **136** have strict offline cases and **104** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 209 feature families, **153** have primary examples, **137** have strict offline cases and **105** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
-| V | 91 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
+| V | 92 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
 | P | 48 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 15 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | ? | 16 | Unresolved applicability or lab path. Do not assume support. |
@@ -129,6 +129,7 @@ Example links open the first case in each group. Vector includes independent exp
 | IPv4 addressing | V | [local-readback 51](#source-51) · [local-readback 88](#source-88) · [local-mismatch 213](#source-213) · [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 311](#source-311) · [local-readback 381](#source-381) · [local-readback 387](#source-387) · [local-readback 477](#source-477) · [local-readback 498](#source-498) · [local-readback 929](#source-929) · [local-readback 932](#source-932) | [Path](../schema/search.md#match-eos-ipv4-addressing) | [Vector 3](../../fixtures/typed/eos.json#L1662) · [Strict 2](../../fixtures/research/eos.json#L2236) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 311](#source-311) · [local-readback 477](#source-477) · [local-readback 760](#source-760) · [local-readback 929](#source-929) | [Path](../schema/search.md#match-eos-ipv6-addressing) | [Vector 2](../../fixtures/typed/eos.json#L1725) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | [local-readback 922](#source-922) | — | [Strict 6](../../fixtures/research/eos.json#L773) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
+| PREF64 router advertisements | V | [local-readback 1039](#source-1039) · [local-rejection 1040](#source-1040) · [local-mismatch 1048](#source-1048) | — | [Strict 7](../../fixtures/research/eos.json#L2684) | RFC 8781 lengths, lifetime, same-link replacement or coexistence and client reception |
 | VRF and route leaking | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 477](#source-477) · [local-readback 929](#source-929) · [local-readback 930](#source-930) | [Path](../schema/search.md#match-eos-vrf-and-route-leaking) | [Vector 2](../../fixtures/typed/eos.json#L1767) · [Strict 1](../../fixtures/research/eos.json#L73) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | P | [local-readback 573](#source-573) | — | [Vector 1](../../fixtures/typed/eos.json#L3072) · [Strict 6](../../fixtures/research/eos.json#L780) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) | [Path](../schema/search.md#match-eos-dhcp-relay) | [Vector 1](../../fixtures/typed/eos.json#L2550) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
@@ -1723,3 +1724,21 @@ The same additive standard tag and MED matched at the final outbound permit. Onl
 **local-control-plane** · [cEOSarm 4.35.8M extended selector control](../../fixtures/captures/eos/policy-extended/exchange.json)
 
 Only 198.51.100.0/25 with MED 75 arrived. Standard community 64512:120 was absent. No extended or large community was originated, so their successful transmission remains untested.
+
+### Source 1039
+
+**local-readback** · [cEOSarm 4.35.8M isolated SVI](../../fixtures/captures/eos/pref64/trial-1.json)
+
+Seven settings matched including the well-known prefix and all six RFC 8781 lengths. No packet or translation test.
+
+### Source 1040
+
+**local-rejection** · [cEOSarm 4.35.8M unassigned length](../../fixtures/captures/eos/pref64/trial-1.json)
+
+The /72 input returned invalid input. Only the interface remained in the selected readback.
+
+### Source 1048
+
+**local-mismatch** · [cEOSarm 4.35.8M same-interface order reversal](../../fixtures/captures/eos/pref64-multi/trial-1.json)
+
+Both commands were accepted. Only the last prefix remained on each of two fresh SVIs when the well-known and network-specific prefixes were applied in opposite orders.

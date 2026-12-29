@@ -79,6 +79,7 @@ IP|Global IPv6 unicast routing|Independent activation, route removal, resource t
 IP|IPv4 addressing|Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission|V|V|C|V|V|V|V|V
 IP|IPv6 addressing|Link-local, global, /127, /128, EUI-64, SLAAC and DAD|V|V|C|V|V|V|V|V
 IP|Neighbor discovery|Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes|V|V|C|V|V|V|V|V
+IP|PREF64 router advertisements|RFC 8781 lengths, lifetime, same-link replacement or coexistence and client reception|?|H|?|?|?|V|?|V
 IP|VRF and route leaking|RD, import/export RTs, address families, shared services, default VRF|V|V|C|V|V|V|V|V
 IP|DHCP server|Pools, exclusions, leases, relay classes, reservations, options and conflicts|T|T|C|X|P|P|P|V
 IP|DHCP relay|Multiple helpers, VRF select, giaddr, Option 82 and source address|V|V|C|V|V|V|V|V

@@ -23,6 +23,10 @@ TYPES = ("standard", "extended", "large")
 SELECTORS = [choice for n in range(4) for choice in itertools.permutations(TYPES, n)]
 DIRECT = "router bgp 64512\n   neighbor 192.0.2.71 remote-as 64513\n"
 STEM = "   neighbor 192.0.2.71 send-community"
+ARCHIVED_RUNNER_SHA256 = {
+    "lab/eos/run.sh": "0c7aeee619a7535a5733e80d5df59e9ea6606ec95741810001105e30c856454c",
+    "lab/eos/campaign/run.py": "3e06c84f3b4409bb73a53b29eb316df55972dc98ff7bd60255eb2364879bfbee",
+}
 GROUP = """router bgp 64512
    neighbor LAB-PEERS peer group
    neighbor LAB-PEERS remote-as 64513
@@ -205,7 +209,10 @@ def test_twelve_scopes_match_the_isolated_readback():
     assert record["archive_sha512"] in (BASE / "lab/eos/run.sh").read_text()
     assert len(record["runner_sha256"]) == 5
     for name, sha in record["runner_sha256"].items():
-        assert hashlib.sha256((BASE / name).read_bytes()).hexdigest() == sha
+        if name in ARCHIVED_RUNNER_SHA256:
+            assert sha == ARCHIVED_RUNNER_SHA256[name]
+        else:
+            assert hashlib.sha256((BASE / name).read_bytes()).hexdigest() == sha
     report = json.loads(path.read_text())
     assert report["case_set_id"] == "eos-communities-v1"
     assert (

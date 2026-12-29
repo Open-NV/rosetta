@@ -8,15 +8,15 @@ Each count is a platform and feature pair. The working set excludes only the N a
 
 | Profile | Working set | Unresolved | Missing example | Native only | Typed example | Local readback | Control plane | Software forwarding | Negative history |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [ios](platforms/ios.md) | 173 | 21 | 21 | 2 | 150 | 0 | 0 | 0 | 0 |
-| [iosxe](platforms/iosxe.md) | 177 | 9 | 10 | 1 | 166 | 31 | 0 | 0 | 13 |
-| [iosxe_sdwan](platforms/iosxe_sdwan.md) | 194 | 42 | 49 | 6 | 139 | 0 | 0 | 0 | 0 |
-| [nxos](platforms/nxos.md) | 173 | 13 | 14 | 1 | 158 | 0 | 0 | 0 | 0 |
-| [iosxr](platforms/iosxr.md) | 171 | 16 | 18 | 2 | 151 | 0 | 0 | 0 | 0 |
-| [eos](platforms/eos.md) | 170 | 16 | 18 | 1 | 151 | 104 | 14 | 6 | 47 |
-| [sonic](platforms/sonic.md) | 167 | 42 | 49 | 0 | 118 | 116 | 3 | 0 | 9 |
-| [vyos](platforms/vyos.md) | 159 | 15 | 17 | 0 | 142 | 106 | 11 | 15 | 9 |
-| Total | 1384 | 174 | 196 | 13 | 1175 | 357 | 28 | 21 | 78 |
+| [ios](platforms/ios.md) | 174 | 22 | 22 | 2 | 150 | 0 | 0 | 0 | 0 |
+| [iosxe](platforms/iosxe.md) | 178 | 9 | 10 | 1 | 167 | 31 | 0 | 0 | 13 |
+| [iosxe_sdwan](platforms/iosxe_sdwan.md) | 195 | 43 | 50 | 5 | 140 | 0 | 0 | 0 | 0 |
+| [nxos](platforms/nxos.md) | 174 | 14 | 15 | 1 | 158 | 0 | 0 | 0 | 0 |
+| [iosxr](platforms/iosxr.md) | 172 | 17 | 19 | 2 | 151 | 0 | 0 | 0 | 0 |
+| [eos](platforms/eos.md) | 171 | 16 | 18 | 1 | 152 | 105 | 14 | 6 | 48 |
+| [sonic](platforms/sonic.md) | 168 | 43 | 50 | 0 | 118 | 116 | 3 | 0 | 9 |
+| [vyos](platforms/vyos.md) | 160 | 15 | 17 | 0 | 143 | 107 | 12 | 15 | 9 |
+| Total | 1392 | 179 | 201 | 12 | 1179 | 359 | 29 | 21 | 79 |
 
 Missing, native only and typed example partition the working set. The CSV indexes [SONiC PAC setup commands](../docs/sonic-pac.md), [SONiC host files](../docs/sonic-host.md), [IOS XR ZTP host files](../docs/iosxr-host.md), [EOS USB ZTP inputs](../docs/eos-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.
 
