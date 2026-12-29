@@ -95,6 +95,10 @@ if {$phase eq "relayprobe"} {
 send -- "\r"
 expect {
     -re {(^|\n)ROSETTA_STARTED\r*\n} { puts $out "started" }
+    -re {(^|\n)ROSETTA_EXIT [0-9]{1,3}\r*\n} {
+        if {$phase eq "relayprobe"} { puts $out "fail internal" }
+        exit 1
+    }
     -re {(^|\n)ROSETTA_EXIT\r*\n} { exit 1 }
     timeout { exit 124 }
     eof { exit 1 }

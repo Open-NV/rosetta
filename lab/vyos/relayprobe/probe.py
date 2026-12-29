@@ -264,7 +264,9 @@ def client_discover():
         discover = packet(1)
         s.sendto(discover, ("255.255.255.255", 67))
         try:
-            offer, _ = s.recvfrom(1500)
+            offer, source = s.recvfrom(1500)
+            if source[1] != 67:
+                raise Failed("offer_invalid")
         except socket.timeout:
             raise Failed("discover_timeout") from None
         _validate_client_response(offer, 2)
@@ -280,7 +282,9 @@ def client_discover():
         s.sendto(req, ("255.255.255.255", 67))
         s.settimeout(5)
         try:
-            ack, _ = s.recvfrom(1500)
+            ack, source = s.recvfrom(1500)
+            if source[1] != 67:
+                raise Failed("ack_invalid")
         except socket.timeout:
             raise Failed("request_timeout") from None
         _validate_client_response(ack, 5)
@@ -303,7 +307,7 @@ def _validate_client_response(raw, wanted):
             or opts.get(51) != struct.pack("!I", 3600)
         ):
             raise ValueError
-        if raw[16:20] != ipaddress.IPv4Address(CLIENT_IP).packed:
+        if raw[16:20] != ipaddress.IPv4Address(CLIENT_IP).packed or raw[24:28] != RELAY_GIADDR:
             raise ValueError
     except (ValueError, struct.error):
         raise Failed("offer_invalid" if wanted == 2 else "ack_invalid") from None
@@ -329,7 +333,7 @@ def server():
                     or opts.get(53) != bytes((expected,))
                 ):
                     raise ValueError
-                if raw[3] == 0 or peer[1] != 67:
+                if raw[3] != 1 or peer[1] != 67 or raw[10:12] != b"\x80\x00":
                     raise ValueError
                 giaddr = raw[24:28]
                 if giaddr != RELAY_GIADDR:
@@ -401,13 +405,14 @@ def worker(mode):
     try:
         print(json.dumps(server() if mode == "server" else client_discover(), sort_keys=True))
         return 0
-    except Failed as e:
-        print(json.dumps({"failure": e.reason}, sort_keys=True))
+    except (OSError, Failed) as e:
+        reason = e.reason if isinstance(e, Failed) else "topology"
+        print(json.dumps({"failure": reason}, sort_keys=True))
         return 0
 
 
 def main():
-    print("ROSETTA_STARTED", flush=True)
+    print("\nROSETTA_STARTED", flush=True)
     created, failure = [], None
     try:
         initial = verify_preflight()
@@ -429,7 +434,7 @@ def main():
             "topology",
         )
         endpoint(CLIENT_NS, CLIENT_IF, created)
-        time.sleep(1.0)
+        time.sleep(3.0)
         server_cmd = [
             "ip",
             "netns",
@@ -463,12 +468,16 @@ def main():
             ]
             output = run(client_cmd, "discover_timeout", timeout=16)
             client = json.loads(output)
-            if isinstance(client, dict) and client.get("failure") in FAILURES:
-                raise Failed(client["failure"])
             server_output = child.communicate(timeout=10)[0].decode("ascii", errors="strict")
             server_result = json.loads(server_output)
-            if child.returncode:
-                raise Failed(server_result.get("failure", "server"))
+            if child.returncode or not isinstance(server_result, dict):
+                raise Failed("server")
+            if server_result.get("failure") in FAILURES - {"server"}:
+                raise Failed(server_result["failure"])
+            if isinstance(client, dict) and client.get("failure") in FAILURES:
+                raise Failed(client["failure"])
+            if "failure" in server_result:
+                raise Failed("server")
             if client != {
                 "ack": 1,
                 "chaddr": 1,
