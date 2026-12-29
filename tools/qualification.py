@@ -112,6 +112,10 @@ PLANS = {
 }
 
 LAB_OBJECTIVES = {
+    ("ios", "FlowSpec"): (
+        "Confirm IOS 15S reflector capability. Use two iBGP clients and check family negotiation, "
+        "route reflection and withdrawal separately from packet actions."
+    ),
     ("eos", "Ethernet WAN"): (
         "Check both ends of the Ethernet handoff for matching VLANs, VRF isolation, IPv4 and "
         "IPv6 reachability, path MTU and recovery after a link interruption"
@@ -338,9 +342,46 @@ LAB_OBJECTIVES = {
 }
 
 
+# These are prerequisites for an investigation, never claims of support.
+PLATFORM_CHECK = {
+    "ios": "Check the exact classic IOS train and chassis independently of XE.",
+    "iosxe": "Verify the autonomous release, platform and management mode.",
+    "iosxe_sdwan": "Require a qualified Manager path and an onboarded edge on matching releases.",
+    "nxos": "Check the Nexus SKU, forwarding ASIC, release and virtual-image limits.",
+    "iosxr": "Verify the XR package, chassis and line card independently of XRd.",
+    "eos": "Check the EOS build and switch family independently of cEOS.",
+    "sonic": "Verify upstream package, configuration ownership and persistence on the pinned image.",
+    "vyos": "Verify the pinned VyOS command tree and commit behavior independently of Linux utilities.",
+}
+VENUES = {
+    "hardware": "Physical test",
+    "peer": "Isolated peer or service test",
+    "image": "Single image test",
+}
+
+
+def investigation_targets():
+    """Use one explicit check per unresolved family and reject duplicate targets."""
+    result = {}
+    with (BASE / "inventory/qualification-targets.psv").open(encoding="utf-8") as stream:
+        for row in csv.DictReader(stream, delimiter="|"):
+            feature, venue, check = row["feature"], row["test environment"], row["acceptance check"]
+            if not feature or feature in result or venue not in VENUES or not check or None in row:
+                raise ValueError("Invalid qualification target")
+            result[feature] = (venue, check)
+    return result
+
+
+TARGETS = investigation_targets()
+
+
 def lab_objective(platform, feature, code):
-    """Return a feature-specific qualification objective or the existing plan."""
-    return LAB_OBJECTIVES.get((platform, feature), PLANS[code])
+    """Keep product applicability separate from the proposed acceptance check."""
+    objective = LAB_OBJECTIVES.get((platform, feature))
+    if code == "?":
+        venue, check = TARGETS[feature]
+        return f"{PLATFORM_CHECK[platform]} {VENUES[venue]} if supported. {objective or check}"
+    return objective or PLANS[code]
 
 
 def classify(row, hardware):
@@ -555,6 +596,8 @@ def build(csv_data, operations=None, hints=None):
         [
             "",
             "Missing, native only and typed example partition the working set. The CSV indexes [SONiC PAC setup commands](../docs/sonic-pac.md), [SONiC host files](../docs/sonic-host.md), [IOS XR ZTP host files](../docs/iosxr-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.",
+            "",
+            "Each unresolved row has a [proposed acceptance check](qualification-targets.psv) and a platform-specific prerequisite in the CSV and explorer. A single-image test checks configuration. A peer test may use a host, protocol implementation or external service alongside one guest. A physical test targets behavior a software image cannot establish. For managed XE, every path also requires a matching Controller and enrolled device. These proposals leave applicability unresolved.",
             "",
             "The supplemental CSV columns point to [MACsec policy variants](../docs/macsec-variants.md), [standalone Controller policy files](../docs/controller-policy.md), [Manager preview examples](../fixtures/manager/), [Cyber Vision profiles and bindings](../docs/cybervision.md), [Dell Enterprise SONiC case IDs](../fixtures/distribution/sonic-dell.json) and FRR files for [RIP](../docs/frr-rip.md), [OSPFv3, IS-IS and PBR](../docs/frr-split.md) or [experimental IS-IS SR-MPLS](../lab/sonic/segment/). These files include negative cases. Their presence alone gives no readback credit. The [RIP partners](../lab/sonic/rip/partner/) and [OSPFv3 and IS-IS endpoints](../lab/sonic/split/interior/) used the packaged daemons directly. Their readbacks and route checks leave native SONiC integration open. The local-reachability filter records endpoint replies separately from transit forwarding. It adds no forwarding credit. Use the linked tests to check the expected outcome.",
             "",

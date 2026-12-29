@@ -502,7 +502,12 @@ def _check(profile, text, implicit_vrfs):
         disabled = {cfg["name"] for cfg in port_configs if cfg.get("enabled") is False}
         for cfg in port_configs:
             if settings := cfg.get("vyos-macsec"):
-                if settings.keys() & {"mka-cak-template", "static-tx-template"}:
+                if settings.keys() & {
+                    "mka-cak-template",
+                    "mka-cak-256-template",
+                    "static-tx-template",
+                    "static-tx-256-template",
+                }:
                     issues.add("vyos-macsec-placeholder-provisioning-required")
                 if cfg["name"] in disabled or settings["source-interface"] in disabled:
                     issues.add("macsec-disabled-interface")

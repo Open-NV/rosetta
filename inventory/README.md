@@ -199,7 +199,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Route reflection | V | V | ? | V | V | V | V | V | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | P | P | ? | P | V | V | ? | V | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | P | V | ? | P | V | V | V | V | BMP targets, pre/post policy, initial dump, VRF and timestamps |
-| FlowSpec | ? | P | ? | ? | P | P | ? | P | Match components, address families, validation, actions and TCAM distribution |
+| FlowSpec | P | P | ? | ? | P | P | ? | P | Match components, address families, validation, actions and TCAM distribution |
 | Link state | ? | V | ? | P | V | V | ? | P | BGP-LS, topology export, traffic engineering attributes and policy |
 
 ## Multicast

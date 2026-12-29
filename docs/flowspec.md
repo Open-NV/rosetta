@@ -5,6 +5,7 @@ FlowSpec activation retains one row per family and peer. A global row records an
 | Profile | Modeled configuration | Evidence |
 |---|---|---|
 | Arista EOS | IPv4 and IPv6 FlowSpec families, neighbor activation and simultaneous IPv4/IPv6 activation on routed Ethernet | cEOS 4.35.8M scoped readbacks |
+| Classic IOS 15S | IPv4 and IPv6 activation for explicitly configured same-AS reflector clients | [Cisco role limits and offline tests](ios-flowspec-rr.md) |
 | Autonomous IOS XE | FlowSpec family and neighbor activation alongside unicast, with explicit family exits | [IPv4 example](../fixtures/research/iosxe.json) and offline tests |
 | IOS XR | Process and nested neighbor families sharing the existing peer, including a two-peer IPv4 case | [XR examples](../fixtures/research/iosxr.json) and offline tests |
 | VyOS | IPv4 and IPv6 FlowSpec under separate neighbors | [Signed rolling guest](../fixtures/captures/vyos/transit/provenance.json) and [17-line readback](../fixtures/captures/vyos/transit/running-readback.set) including a multipoint GRE hub |

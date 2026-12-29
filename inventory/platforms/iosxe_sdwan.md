@@ -158,7 +158,7 @@ Example links open the first case in each group. Vector includes independent exp
 | OSPFv3 | C | — | [Path](../schema/search.md#match-iosxe_sdwan-ospfv3) | [Vector 5](../../fixtures/typed/iosxe_sdwan.json#L1967) · [Strict 4](../../fixtures/research/iosxe_sdwan.json#L689) | IPv4 and IPv6 families, instances, areas, link cost, network type, timers, priority, inheritance, passive, MTU, BFD and IPsec authentication |
 | OSPF areas | C | [documented 171](#source-171) | [Path](../schema/search.md#match-iosxe_sdwan-ospf-areas) | [Strict 4](../../fixtures/research/iosxe_sdwan.json#L423) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | C | [documented 172](#source-172) | — | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L430) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
-| IS-IS | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-is-is) | — | NET, levels, topology, circuit type, wide metrics, authentication and overload |
+| IS-IS | ? | [caveat 915](#source-915) | [Path](../schema/search.md#match-iosxe_sdwan-is-is) | — | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-igp-fast-reroute) | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | C | [documented 120](#source-120) | [Path](../schema/search.md#match-iosxe_sdwan-redistribution) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L4541) · [Strict 3](../../fixtures/research/iosxe_sdwan.json#L171) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | C | [documented 186](#source-186) | [Path](../schema/search.md#match-iosxe_sdwan-prefix-sets) | [Vector 7](../../fixtures/typed/iosxe_sdwan.json#L2436) · [Strict 6](../../fixtures/research/iosxe_sdwan.json#L52) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
@@ -202,12 +202,12 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | MPLS forwarding | C | [documented 655](#source-655) | [Path](../schema/search.md#match-iosxe_sdwan-mpls-forwarding) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L1095) | Label range, MTU, TTL, explicit/implicit null and forwarding state |
-| LDP | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-ldp) | — | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
-| RSVP-TE | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-rsvp-te) | — | Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities |
+| LDP | ? | [caveat 916](#source-916) | [Path](../schema/search.md#match-iosxe_sdwan-ldp) | — | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
+| RSVP-TE | ? | [caveat 916](#source-916) | [Path](../schema/search.md#match-iosxe_sdwan-rsvp-te) | — | Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities |
 | L2VPN | C | [documented 163](#source-163) · [documented 616](#source-616) | [Path](../schema/search.md#match-iosxe_sdwan-l2vpn) | [Plan 7](../../fixtures/hardware/iosxe_sdwan.json#L255) | xconnect, pseudowire class, control word, redundancy and VPWS |
-| VPLS | ? | — | — | — | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
+| VPLS | ? | [caveat 916](#source-916) | — | — | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
 | L3VPN | C | [documented 656](#source-656) | [Path](../schema/search.md#match-iosxe_sdwan-l3vpn) | [Strict 3](../../fixtures/research/iosxe_sdwan.json#L1102) | VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export |
-| SR-MPLS | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-sr-mpls) | — | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
+| SR-MPLS | ? | [caveat 916](#source-916) | [Path](../schema/search.md#match-iosxe_sdwan-sr-mpls) | — | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
 | SRv6 | ? | — | — | — | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |
 | SR policy and PCEP | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-sr-policy-and-pcep) | — | Color, binding SID, preference, segment lists, dynamic path and failover |
 | Ethernet OAM | H | [documented 121](#source-121) · [documented 617](#source-617) | [Path](../schema/search.md#match-iosxe_sdwan-ethernet-oam) | [Plan 3](../../fixtures/hardware/iosxe_sdwan.json#L102) | CFM maintenance levels, MEP, CCM, Y.1731 delay, loss and faults |
@@ -1201,3 +1201,15 @@ The maximum-prefix command accepts a named group in address-family mode. Verify 
 **caveat** · [Catalyst 8000 LAN/WAN module family](https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8300-series-edge-platforms/catalyst-8000-series-gigabit-ethernet-lan-wan-modules-ds.html)
 
 The module data sheet lists per-port storm control, IGMP snooping and VLAN gateway features. Manager support for the module does not establish template availability or equivalent commands on a virtual cEdge.
+
+### Source 915
+
+**caveat** · [Catalyst SD-WAN 26.x OMP guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide.pdf#page=30)
+
+An OMP advertisement option exists for IS-IS routes. Qualify local process configuration, Ethernet circuits and adjacency separately on the enrolled edge.
+
+### Source 916
+
+**caveat** · [Catalyst SD-WAN underlay and overlay](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/solution/cisco-catalyst-sd-wan-solution-overview/solution.html)
+
+MPLS transport service on a WAN handoff does not demonstrate operation of a provider label distribution or signaling protocol on the edge. Check native role and release before testing.

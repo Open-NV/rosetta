@@ -106,6 +106,7 @@ Review [BGP timers and graceful restart](docs/bgp-process.md), [IS-IS paths and 
 - [Reverse-path validation](docs/urpf.md) describes strict and loose checks and their routing dependencies.
 - [Service VPN integration example](fixtures/devices/managed/README.md) combines [route targets](docs/iosxe-sdwan-l3vpn.md), [multicast](docs/sdwan-multicast.md) and [prefix translation](docs/managed-iosxe-nat.md) on a synthetic managed Ethernet edge.
 - [Service VPN BGP redistribution](docs/managed-bgp-service.md), [static route tracking](docs/managed-tracker-variants.md) and [DHCPv6 server pools](docs/dhcpv6.md) describe the managed IOS XE constraints and unresolved references.
+- [C8000V SD-Routing scope](docs/xe-sd-routing-scope.md) separates a Manager-dependent TLS policy from standalone autonomous CLI support.
 - [Managed IOS XE applicability](docs/managed-applicability.md) identifies seven release-specific controller and hardware test plans.
 - [MPLS and LDP](docs/mpls.md) covers forwarding commands, discovery, targeted neighbors and label distribution settings.
 - [Active probes](docs/active-probes.md) and [EOS tracking](docs/eos-tracking.md) distinguish a declaration from an operating probe or client.
@@ -157,6 +158,7 @@ Review [BGP timers and graceful restart](docs/bgp-process.md), [IS-IS paths and 
 - [VyOS EVPN multihoming](docs/vyos-evpn-bond.md) covers Ethernet segment IDs, designated forwarder preference and uplink tracking on a bond.
 - [MACsec peer checks](docs/macsec-pair.md) and the [offline pair table](inventory/macsec-pairs.csv) compare explicit link settings on autonomous and managed XE, NX-OS, XR, EOS, VyOS and [redacted SONiC templates](docs/sonic-macsec.md).
 - [MACsec variants](docs/macsec-variants.md) include two offline examples for each of the eight profiles. The [configuration corpus](fixtures/macsec-variants/variants.json) keeps platform limits and sources with the inputs.
+- [Classic IOS FlowSpec](docs/ios-flowspec-rr.md) covers the IOS 15S route-reflector role. Each client activation remains scoped to one address family.
 - [MACsec support](docs/macsec.md) separates named policies, port bindings and physical acceptance checks.
 - [SONiC warm restart](docs/sonic-warm.md) and [event-driven diagnostic settings](docs/sonic-techsupport.md) cover process timers, collection triggers and storage limits.
 - [Standalone FRR configuration](docs/frr-split.md) covers OSPFv3, IS-IS and policy-based routing files separately from CONFIG_DB. [Ethernet link failure and recovery](lab/sonic/split/interior/) checks OSPFv3 and dual-stack IS-IS routes and reachability.

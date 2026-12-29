@@ -1807,7 +1807,7 @@ def parse(platform, text):
     remaining = [ext for ext in extensions.values() if ext is not flow]
     for index, stmt in enumerate(statements):
         if flow and flow.consume(stmt):
-            if platform == "iosxe" and stmt.command.startswith("address-family "):
+            if platform in {"ios", "iosxe"} and stmt.command.startswith("address-family "):
                 project.open_family = stmt.parents
             continue
         if platform == "vyos" and vyos_l2_tunnel.consume(

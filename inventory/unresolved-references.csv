@@ -880,6 +880,8 @@ vyos,typed,x509vpn-ipv6,vyos-remote-access-ikev2-group,1
 vyos,typed,x509vpn-ipv6,vyos-remote-access-local-address,1
 vyos,typed,macsec-template-mka,macsec-source-interface,1
 vyos,typed,macsec-template-static,macsec-source-interface,1
+vyos,typed,vymka-mka-256,macsec-source-interface,1
+vyos,typed,vymka-static-256,macsec-source-interface,1
 vyos,typed,vyqueue-cake-complete-options,vyos-qos-interface,1
 vyos,typed,vyqueue-fair-queue-default-policy,vyos-qos-interface,1
 vyos,typed,vyqueue-priority-class-seven-dscp,vyos-qos-interface,1

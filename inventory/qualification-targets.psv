@@ -1,0 +1,81 @@
+feature|test environment|acceptance check
+RESTCONF|image|Verify the RESTCONF root and advertised modules. Read a disposable Ethernet description, update it and restore the original value.
+gNMI and OpenConfig|peer|Check advertised origins and versions, then compare a single Ethernet leaf over Get and Subscribe with the local running configuration.
+Telemetry|peer|Record one interface counter subscription, change traffic and confirm sample timing, interface identity and reconnect behavior at the collector.
+NIC offload|hardware|Identify the driver and physical adapter. Compare supported offload flags, packet checksums and interface counters with the feature on and off.
+Hardware flow offload|hardware|Verify the forwarding path against ASIC counters. Compare the first and subsequent packets and confirm that a policy change invalidates the flow.
+Breakout and lanes|hardware|Check the supported transceiver, parent speed, child lane order and port names after reload. Verify rollback to the original parent interface.
+Storage Ethernet|hardware|Check the target FCoE role, FIP discovery, VLAN to VSAN mapping and zoning with an isolated initiator and target.
+Anycast gateway|peer|Compare the virtual IP and MAC on both gateways. Check ARP, IPv6 ND and traffic after a host move and a single gateway loss.
+Carrier-grade NAT|hardware|Check subscriber identity, per-user port allocations, exhaustion and reuse. Verify scale against the licensed forwarding platform.
+FlowSpec|peer|Confirm the negotiated SAFI and rule validation. Observe reflected updates and withdrawals separately from any hardware enforcement.
+Link state|peer|Identify the BGP-LS address family. Compare node, link and prefix advertisements to the IGP database before and after a metric change.
+SR-MPLS|peer|Verify SRGB, prefix and adjacency SIDs, then inspect the label stack for a test path before and after reconvergence.
+SRv6|peer|Check locator, local SID behavior and route distribution. Verify the segment list and egress VRF of a test packet.
+SR policy and PCEP|peer|Check PCC capability and candidate preference. Observe policy installation and fallback when the test controller withdraws the preferred path.
+VXLAN|peer|Confirm the VTEP role, VNI to VLAN mapping and split horizon. Check inner and outer headers both ways across an Ethernet underlay.
+EVPN|peer|Verify route type, RD and RT import per VNI. Confirm MAC mobility and withdrawal without leakage between tenants.
+EVPN multihoming|peer|Check ESI consistency, type 1 and 4 routes, DF election and split horizon. Observe aliasing and withdrawal after one access link fails.
+DC interconnect|peer|Verify the border role and site IDs. Check VNI and RT translation, split horizon and duplicate traffic during a site change.
+GENEVE and GRETAP|peer|Identify an actual tunnel endpoint for each encapsulation. Check tenant separation, decapsulation and MTU with an isolated Ethernet peer.
+Lossless Ethernet|hardware|Confirm priority mapping, PFC, ETS and queue headroom. Check pause counters, drop behavior and recovery with controlled load.
+Application hosting|image|Verify the supported application manager, sandbox resource limits and virtual interface. Check declaration, lifecycle and cleanup using an inert lab package.
+TLS inspection|peer|Check documented management mode, trustpoint references and consent exclusions using a synthetic policy preview. Keep traffic and private keys out of fixtures.
+sFlow|peer|Check agent address, sample direction and polling interval. Confirm collector receipt and interface indices under a known packet count.
+Fabric extenders|hardware|Confirm parent switch, extender model and supported host ports. Check pinning, port identity and uplink loss with a real extender.
+Application optimization|peer|Identify the optimization role and service node. Verify the policy match and service bypass on loss of the test node.
+Service insertion|peer|Check the service-chain policy, service reachability and return path. Verify both failure behavior and tenant isolation.
+Endpoint tracking|peer|Distinguish named endpoint tracking from an IP SLA object. Confirm probe source, threshold and dependent route withdrawal and restoration.
+Ethernet pause|hardware|Check receive and transmit pause independently. Compare negotiated state and counters on both Ethernet ports under load.
+Link detection|hardware|Verify link-debounce timers, carrier loss and one-way fault policy on real ports. Record recovery timing and alarm clearance.
+VTP and DTP|peer|Confirm each protocol independently on a closed test segment. Check VLAN learning and trunk negotiation separately from a static trunk.
+Private VLAN|peer|Verify isolated, community and promiscuous mappings. Test both permitted and prohibited paths across two switching ports.
+Storm control|hardware|Check units and thresholds by traffic type. Exercise one threshold at a time and confirm counters, suppression and recovery.
+Multichassis aggregation|peer|Verify peer identity, keepalive and LACP state on both chassis. Check split-brain protection, orphan ports and peer-link restoration.
+DHCP snooping|peer|Check VLAN and trust boundaries, lease binding creation, Option 82 and rejection of a reply from an untrusted test port.
+ARP inspection and IP source guard|peer|Verify both filters against static and learned bindings. Check valid and mismatched sources and confirm counters after lease expiry.
+IPv6 first-hop security|peer|Validate trusted router and DHCPv6 roles on access ports. Confirm allowed and disallowed advertisements, ND bindings and counters.
+Global IPv4 routing|image|Establish whether IPv4 forwarding has an explicit global switch. Compare startup defaults, running state and forwarding between two routed Ethernet ports.
+FHRP GLBP|peer|Require a documented GLBP implementation. Verify active gateway and forwarder assignments, virtual MAC distribution and takeover.
+IS-IS|peer|Verify a local IS-IS process, NET and Ethernet circuit. Observe an adjacency and SPF route independently of OMP route advertisement.
+IGP fast reroute|peer|Verify a preinstalled backup next hop for the selected IGP and topology. Compare repair and post-convergence forwarding on a single link failure.
+Route reflection|peer|Verify BGP cluster ID, client roles, originator ID and cluster list on reflected updates. Check non-client propagation and withdrawal.
+RPKI|peer|Use a local test cache with synthetic records. Check valid, invalid and unknown route origins, cache timeout and policy effects.
+BGP monitoring|peer|Confirm BMP support, collector connection and pre- or post-policy feed. Compare an announcement and withdrawal against the local RIB.
+Snooping|peer|Check IGMP and MLD snooping separately. Compare receiver, router and nonmember ports before a join, after leave and with no receiver.
+LDP|peer|Check neighbor transport, FEC labels and label withdrawal after a route change. Distinguish label switching from an IP handoff to a provider.
+RSVP-TE|peer|Verify path constraints and admission control. Compare reserved bandwidth, signaled labels and path teardown with an isolated headend.
+VPLS|peer|Identify the signaling method, pseudowire mesh and bridge membership. Check MAC learning, split horizon and withdrawal.
+DMVPN and NHRP|peer|Require documented multipoint GRE and NHRP support. Verify hub registration, spoke resolution and fallback on the Ethernet underlay.
+OTV|peer|Check join interface and overlay site identity. Verify VLAN extension, authoritative edge election and suppression of duplicate forwarding.
+MAC ACLs|hardware|Check the layer-2 ACL attachment point and direction. Verify permit and deny counters with two EtherTypes and confirm rule order.
+BNG and service policies|peer|Require an Ethernet IP subscriber role. Verify IPoE session establishment, subscriber policy attachment, accounting and cleanup on lease expiry.
+TCAM and hardware profiles|hardware|Identify the ASIC profile and reload requirements. Record region sizes and programmed entries before and after a reversible lab-only change.
+Global IPv6 unicast routing|image|Check for a device-wide IPv6 forwarding selector. Compare initial and explicit state with transit traffic between two routed ports.
+DNS proxy and forwarding|peer|Distinguish router lookup from a forwarding service. Query from a client and confirm the upstream VRF, response and cache behavior.
+NAT64 and NPTv6|peer|Check stateful IPv6 to IPv4 translation and stateless IPv6 prefix translation separately. Verify both directions beyond prefix advertisement.
+Firewall|peer|Require a stateful inspection service. Compare initial, return and unsolicited traffic and observe state expiry separately from ACL or NAT behavior.
+PoE|hardware|Check power class, budget and allocation on a supported powered device. Verify priority and recovery during a controlled budget change.
+LISP and fabric access|peer|Verify node role and EID registration. Check map resolution, encapsulation and mobility independently of basic IP reachability.
+Remote access|peer|Confirm the remote-user role. Verify an isolated client profile, assigned address, split routing, accounting and disconnect cleanup.
+CDP|peer|Check a local discovery agent, advertised identity, timers and neighbor expiry. Passing a discovery frame through a bridge is insufficient.
+FHRP HSRP|peer|Check supported version, active and standby roles, group MAC and preemption after a tracked Ethernet failure.
+EIGRP|peer|Verify a native process, adjacency and topology table. Test unequal metrics and withdrawal independently of redistributed EIGRP routes.
+Routing Policy Language|image|Verify a native route-policy language with named sets, explicit disposition and call semantics. Check unresolved references separately.
+TrustSec|hardware|Check security group tag assignment, propagation across the link and enforcement counters for allowed and denied group pairs.
+File services|peer|Identify a supported file-transfer service and its management VRF. Transfer an inert lab file and compare integrity without recording credentials.
+Licensing|image|Identify the distribution and entitlement mechanism. Inspect status and feature mapping without changing activation or consuming a license.
+NETCONF|peer|Verify advertised capabilities, model revisions and datastores. Read one Ethernet leaf and test validation and discard on a disposable candidate.
+NetFlow and IPFIX|peer|Verify the native exporter, template refresh and observation domain at a collector. Compare flow direction and counters with a known test stream.
+QinQ and EVC|peer|Confirm service instance and outer and inner VLAN mapping. Check ingress classification, symmetric tag rewrite and frame size.
+Reverse path validation|peer|Check strict and loose modes in separate VRFs. Compare symmetric and asymmetric test paths and read drop counters.
+RIP and RIPng|peer|Verify native configuration persistence, one permitted partner adjacency and exact import and export filters for IPv4 and IPv6.
+MSDP and anycast RP|peer|Verify the RP addressing and source discovery mechanism. Observe source-active state and receiver behavior during loss of one RP.
+VPN multicast|peer|Check per-VRF multicast routes, provider tunnel selection and receiver delivery without leaking traffic into a second VRF.
+L2VPN|peer|Confirm signaling, attachment circuit and pseudowire labels. Verify VLAN and MTU handling with bidirectional Ethernet frames.
+Ethernet OAM|peer|Check maintenance levels and endpoint identity. Verify continuity loss, remote fault reporting and clearance after link restoration.
+IPsec and IKE|peer|Check supported tunnel roles, selectors and routing isolation. Confirm negotiation, rekey and recovery using ephemeral lab credentials.
+WireGuard|peer|Check native interface ownership, peer references and allowed prefixes. Verify bidirectional routing and removal without retaining private keys.
+PTP and SyncE|hardware|Identify hardware timestamping and clock-source support. Verify PTP offset and SyncE lock, holdover and restoration separately.
+Environmental alarms|hardware|Verify physical sensor identities and thresholds. Use the vendor test method for alarm generation and clearing without stressing components.
+Port security|peer|Confirm enforcement on an access port. Verify address learning, the configured maximum, violation response and recovery.

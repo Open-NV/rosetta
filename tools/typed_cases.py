@@ -7,21 +7,25 @@ from pathlib import Path
 
 if __package__:
     from .eos_forwarding_vectors import vectors as forwarding_vectors
+    from .ios_reflector_vectors import vectors as ios_reflector_vectors
     from .isis_vectors import vectors as isis_vectors
     from .managed_bgp_vectors import vectors as managed_bgp_vectors
     from .managed_dhcp_vectors import vectors as managed_dhcp_vectors
     from .provisioning_vectors import vectors as provisioning_vectors
     from .tracker_vectors import vectors as tracker_vectors
     from .vyos_evpn_vectors import vectors as vyos_evpn_vectors
+    from .vyos_mka_vectors import vectors as vyos_mka_vectors
     from .vyos_qos_vectors import vectors as vyos_qos_vectors
 else:
     from eos_forwarding_vectors import vectors as forwarding_vectors
+    from ios_reflector_vectors import vectors as ios_reflector_vectors
     from isis_vectors import vectors as isis_vectors
     from managed_bgp_vectors import vectors as managed_bgp_vectors
     from managed_dhcp_vectors import vectors as managed_dhcp_vectors
     from provisioning_vectors import vectors as provisioning_vectors
     from tracker_vectors import vectors as tracker_vectors
     from vyos_evpn_vectors import vectors as vyos_evpn_vectors
+    from vyos_mka_vectors import vectors as vyos_mka_vectors
     from vyos_qos_vectors import vectors as vyos_qos_vectors
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -4839,7 +4843,9 @@ def vectors(platform):
     yield from access_service_vectors(platform, case)
     yield from global_bgp_vectors(platform, case)
     yield from ethernet_access_vectors(platform, case)
+    yield from vyos_mka_vectors(platform, case)
     yield from vyos_qos_vectors(platform, case)
+    yield from ios_reflector_vectors(platform, case)
     yield from managed_bgp_vectors(platform, case)
     yield from managed_dhcp_vectors(platform, case)
     yield from tracker_vectors(platform, case)

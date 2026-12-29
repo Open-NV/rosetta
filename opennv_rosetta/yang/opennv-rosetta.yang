@@ -74,7 +74,7 @@ module opennv-rosetta {
     container flowspec {
       presence "Explicit FlowSpec AF activation in a native profile.";
       leaf profile {
-        type enumeration { enum eos; enum iosxe; enum iosxr; enum vyos; }
+        type enumeration { enum eos; enum ios; enum iosxe; enum iosxr; enum vyos; }
         mandatory true;
       }
       list address-family {
@@ -84,7 +84,14 @@ module opennv-rosetta {
           type union { type enumeration { enum global; } type ip-literal; }
           description "Peer address, or global for a locally enabled AF.";
         }
+        leaf route-reflector-client {
+          type boolean;
+          must ". = 'true' and ../../profile = 'ios' and ../neighbor != 'global'";
+          description "Explicit classic IOS FlowSpec iBGP RR-client role.";
+        }
         must "../profile != 'vyos' or neighbor != 'global'";
+        must "../profile != 'ios' or neighbor = 'global' or route-reflector-client = 'true'";
+        must "../profile = 'ios' or not(route-reflector-client)";
       }
       list interface {
         key name;
@@ -7234,24 +7241,39 @@ module opennv-rosetta {
             leaf mka-priority { type uint8; }
             leaf mka-cak-template {
               type boolean;
-              must ". = 'true' and ../mka-ckn-template and ../cipher = 'gcm-aes-128' and not(../static-peer)";
+              must ". = 'true' and ../mka-ckn-template and ../cipher = 'gcm-aes-128' and not(../mka-cak-256-template or ../static-peer)";
               description "Emit the fixed public lab CAK marker only.";
+            }
+            leaf mka-cak-256-template {
+              type boolean;
+              must ". = 'true' and ../mka-ckn-template and ../cipher = 'gcm-aes-256' and not(../mka-cak-template or ../static-peer)";
+              description "Emit the fixed public 256-bit lab CAK marker only.";
             }
             leaf mka-ckn-template {
               type boolean;
-              must ". = 'true' and ../mka-cak-template";
+              must ". = 'true' and (../mka-cak-template or ../mka-cak-256-template)";
               description "Emit the fixed public lab CKN marker only.";
             }
             leaf static-tx-template {
               type boolean;
-              must ". = 'true' and ../cipher = 'gcm-aes-128' and count(../static-peer) = 1 and ../static-peer/static-rx-template";
+              must ". = 'true' and ../cipher = 'gcm-aes-128' and not(../static-tx-256-template) and count(../static-peer) = 1 and ../static-peer/static-rx-template";
               description "Reproduce the historical public static transmit placeholder.";
+            }
+            leaf static-tx-256-template {
+              type boolean;
+              must ". = 'true' and ../cipher = 'gcm-aes-256' and not(../static-tx-template) and count(../static-peer) = 1 and ../static-peer/static-rx-256-template";
+              description "Emit the fixed public 256-bit static transmit SAK marker only.";
             }
             list static-peer {
               leaf static-rx-template {
                 type boolean;
-                must ". = 'true' and ../../static-tx-template";
+                must ". = 'true' and ../../static-tx-template and ../../cipher = 'gcm-aes-128' and not(../static-rx-256-template)";
                 description "Use only the public static peer receive marker.";
+              }
+              leaf static-rx-256-template {
+                type boolean;
+                must ". = 'true' and ../../static-tx-256-template and ../../cipher = 'gcm-aes-256' and not(../static-rx-template)";
+                description "Use only the fixed public 256-bit static peer receive SAK marker.";
               }
               key "name";
               leaf name { type identifier; must "string-length(.) <= 100"; }

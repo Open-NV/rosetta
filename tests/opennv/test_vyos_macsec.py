@@ -4,7 +4,17 @@ from copy import deepcopy
 
 import pytest
 
-from opennv_rosetta import PLATFORMS, ROOT, ConfigError, merge, parse, translate, validate
+from opennv_rosetta import (
+    PLATFORMS,
+    ROOT,
+    ConfigError,
+    check_device,
+    merge,
+    parse,
+    translate,
+    validate,
+)
+from opennv_rosetta.macsec_pair import check_macsec_pair
 from opennv_rosetta.vyos_paths import require_valid
 
 PREFIX = "set interfaces macsec macsec8 "
@@ -129,3 +139,91 @@ def test_cannot_silently_drop_encryption_or_change_mode():
     static = parse("vyos", native("security static peer LAB mac 02:00:00:00:00:01"))
     with pytest.raises(ConfigError):
         merge(static, encrypted)
+
+
+@pytest.mark.parametrize(
+    ("options", "expected"),
+    [
+        (
+            [
+                "security cipher gcm-aes-256",
+                "security mka cak '${LAB_CAK_256_HEX}'",
+                "security mka ckn '${LAB_CKN_64_HEX}'",
+                "security encrypt",
+            ],
+            {
+                "source-interface": "eth8",
+                "cipher": "gcm-aes-256",
+                "encrypt": True,
+                "mka-cak-256-template": True,
+                "mka-ckn-template": True,
+            },
+        ),
+        (
+            [
+                "security cipher gcm-aes-256",
+                "security static key '${LAB_SAK_256_HEX}'",
+                "security static peer WEST mac 02:00:00:00:00:05",
+                "security static peer WEST key '${LAB_PEER_SAK_256_HEX}'",
+            ],
+            {
+                "source-interface": "eth8",
+                "cipher": "gcm-aes-256",
+                "static-tx-256-template": True,
+                "static-peer": [
+                    {"name": "WEST", "mac": "02:00:00:00:00:05", "static-rx-256-template": True}
+                ],
+            },
+        ),
+    ],
+)
+def test_fixed_256_bit_markers_round_trip_without_key_values(options, expected, monkeypatch):
+    monkeypatch.setenv("LAB_CAK_256_HEX", "PRIVATE-CANARY")
+    source = native(*options)
+    model = parse("vyos", source)
+    assert settings(model) == expected
+    output = translate("vyos", model)
+    assert parse("vyos", output) == model
+    assert require_valid(output).valid
+    assert "PRIVATE-CANARY" not in output
+    assert any(marker in output for marker in ("${LAB_CAK_256_HEX}", "${LAB_SAK_256_HEX}"))
+    report = validate(model)
+    assert report == model
+    device_report = check_device("vyos", source, readback=output)
+    assert "vyos-macsec-placeholder-provisioning-required" in device_report.candidate.issues
+    assert not device_report.passed_offline_checks
+    pair_report = check_macsec_pair("vyos", source, "vyos", source)
+    assert "left-macsec-template-only" in pair_report.issues
+    assert "right-macsec-template-only" in pair_report.issues
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        [
+            "security cipher gcm-aes-128",
+            "security mka cak '${LAB_CAK_256_HEX}'",
+            "security mka ckn '${LAB_CKN_64_HEX}'",
+        ],
+        [
+            "security cipher gcm-aes-256",
+            "security mka cak '${LAB_CAK_128_HEX}'",
+            "security mka ckn '${LAB_CKN_64_HEX}'",
+        ],
+        [
+            "security cipher gcm-aes-256",
+            "security static key '${LAB_SAK_256_HEX}'",
+            "security static peer WEST mac 02:00:00:00:00:05",
+            "security static peer WEST key '${LAB_PEER_CAK_128_HEX}'",
+        ],
+        ["security cipher gcm-aes-256", "security mka cak '${LAB_CAK_256_HEX}'"],
+        [
+            "security cipher gcm-aes-256",
+            "security mka cak '${LAB_CAK_256_HEX}0'",
+            "security mka ckn '${LAB_CKN_64_HEX}'",
+        ],
+    ],
+)
+def test_256_bit_markers_require_exact_width_matching_and_complete_pairs(options):
+    with pytest.raises(ConfigError):
+        parse("vyos", native(*options))

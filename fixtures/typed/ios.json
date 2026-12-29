@@ -4594,6 +4594,142 @@
     }
   },
   {
+    "id": "iosrr-ipv4-ibgp-client",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64512\n address-family ipv4 flowspec\n  neighbor 192.0.2.2 activate\n  neighbor 192.0.2.2 route-reflector-client\n\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ]
+          }
+        },
+        "flowspec": {
+          "profile": "ios",
+          "address-family": [
+            {
+              "family": "ipv4",
+              "neighbor": "global"
+            },
+            {
+              "family": "ipv4",
+              "neighbor": "192.0.2.2",
+              "route-reflector-client": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "iosrr-ipv6-ibgp-client",
+    "native": "router bgp 64512\n neighbor 2001:db8::2 remote-as 64512\n address-family ipv6 flowspec\n  neighbor 2001:db8::2 activate\n  neighbor 2001:db8::2 route-reflector-client\n\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8::2",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ]
+          }
+        },
+        "flowspec": {
+          "profile": "ios",
+          "address-family": [
+            {
+              "family": "ipv6",
+              "neighbor": "global"
+            },
+            {
+              "family": "ipv6",
+              "neighbor": "2001:db8::2",
+              "route-reflector-client": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "iosrr-dual-stack-two-clients",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64512\n neighbor 192.0.2.3 remote-as 64512\n address-family ipv4 flowspec\n  neighbor 192.0.2.2 activate\n  neighbor 192.0.2.2 route-reflector-client\n  neighbor 192.0.2.3 activate\n  neighbor 192.0.2.3 route-reflector-client\n exit-address-family\n address-family ipv6 flowspec\n  neighbor 192.0.2.2 activate\n  neighbor 192.0.2.2 route-reflector-client\n  neighbor 192.0.2.3 activate\n  neighbor 192.0.2.3 route-reflector-client\n exit-address-family\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64512
+                }
+              },
+              {
+                "address": "192.0.2.3",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ]
+          }
+        },
+        "flowspec": {
+          "profile": "ios",
+          "address-family": [
+            {
+              "family": "ipv4",
+              "neighbor": "global"
+            },
+            {
+              "family": "ipv4",
+              "neighbor": "192.0.2.2",
+              "route-reflector-client": true
+            },
+            {
+              "family": "ipv4",
+              "neighbor": "192.0.2.3",
+              "route-reflector-client": true
+            },
+            {
+              "family": "ipv6",
+              "neighbor": "global"
+            },
+            {
+              "family": "ipv6",
+              "neighbor": "192.0.2.2",
+              "route-reflector-client": true
+            },
+            {
+              "family": "ipv6",
+              "neighbor": "192.0.2.3",
+              "route-reflector-client": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "provision-network",
     "native": "service config\nboot network tftp://192.0.2.201/network-confg\n",
     "expected": {

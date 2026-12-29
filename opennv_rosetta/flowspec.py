@@ -9,7 +9,7 @@ from .model import ConfigError
 from .native import Statement
 from .ospfv3 import interface_name
 
-PROFILES = {"eos", "iosxe", "iosxr", "vyos"}
+PROFILES = {"eos", "ios", "iosxe", "iosxr", "vyos"}
 FAMILIES = ("ipv4", "ipv6")
 AF = re.compile(r"address-family (ipv[46]) flowspec")
 EOS_AF = re.compile(r"address-family flow-spec (ipv[46])")
@@ -92,6 +92,16 @@ class Projection:
                 _fail()
             if peer := re.fullmatch(r"neighbor (\S+) activate", line):
                 return self.add(family[1], _neighbor(peer[1]))
+            if self.profile == "ios" and (
+                peer := re.fullmatch(r"neighbor (\S+) route-reflector-client", line)
+            ):
+                address = _neighbor(peer[1])
+                key = (family[1], address)
+                row = self.families.get(key)
+                if row is None or row.get("route-reflector-client"):
+                    _fail()
+                row["route-reflector-client"] = True
+                return True
             _fail()
         return False
 
@@ -127,11 +137,16 @@ def validate(data):
     for row in families:
         if (
             not isinstance(row, dict)
-            or set(row) != {"family", "neighbor"}
+            or set(row)
+            not in ({"family", "neighbor"}, {"family", "neighbor", "route-reflector-client"})
             or row["family"] not in FAMILIES
         ):
             _fail()
         family, peer = row["family"], row["neighbor"]
+        if "route-reflector-client" in row and (
+            profile != "ios" or peer == "global" or row["route-reflector-client"] is not True
+        ):
+            _fail()
         if peer == "global":
             if profile == "vyos":
                 _fail()
@@ -140,8 +155,22 @@ def validate(data):
         if (family, peer) in seen:
             _fail()
         seen.add((family, peer))
-    if profile in {"eos", "iosxe"} and any((family, "global") not in seen for family, _ in seen):
+    if profile in {"eos", "ios", "iosxe"} and any(
+        (family, "global") not in seen for family, _ in seen
+    ):
         _fail()
+    if profile == "ios":
+        globals_ = {family for family, peer in seen if peer == "global"}
+        clients = {family for family, peer in seen if peer != "global"}
+        if (
+            not clients
+            or globals_ != clients
+            or any(
+                row["neighbor"] != "global" and row.get("route-reflector-client") is not True
+                for row in families
+            )
+        ):
+            _fail()
     names = set()
     for row in interfaces:
         if (
@@ -187,6 +216,18 @@ def validate_device(data, device):
             for row in data["address-family"]
         ):
             _fail()
+    if data["profile"] == "ios":
+        bgp_cfg = bgp.get("config", {})
+        local_as = bgp_cfg.get("local-as")
+        neighbors = {peer["address"]: peer["config"] for peer in bgp.get("neighbor", [])}
+        if not local_as:
+            _fail()
+        for row in data["address-family"]:
+            if row["neighbor"] == "global":
+                continue
+            peer = neighbors.get(row["neighbor"])
+            if peer is None or peer.get("remote-as") != local_as:
+                _fail()
 
 
 def cli_groups(profile, data):
@@ -207,6 +248,8 @@ def cli_groups(profile, data):
             group = groups.setdefault(family, [])
             if peer != "global":
                 group.append(f"  neighbor {peer} activate")
+                if profile == "ios":
+                    group.append(f"  neighbor {peer} route-reflector-client")
     for family, activations in groups.items():
         process.append(
             f" address-family flow-spec {family}"
@@ -214,7 +257,7 @@ def cli_groups(profile, data):
             else f" address-family {family} flowspec"
         )
         process.extend(activations)
-        if profile == "iosxe":
+        if profile in {"ios", "iosxe"}:
             process.append(" exit-address-family")
     return process, peers
 

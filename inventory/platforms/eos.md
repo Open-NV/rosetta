@@ -134,9 +134,9 @@ Example links open the first case in each group. Vector includes independent exp
 | DHCP relay | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) | [Path](../schema/search.md#match-eos-dhcp-relay) | [Vector 1](../../fixtures/typed/eos.json#L2550) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | P | [local-readback 391](#source-391) · [local-mismatch 642](#source-642) · [local-readback 643](#source-643) | [Path](../schema/search.md#match-eos-dhcpv6) | [Strict 7](../../fixtures/research/eos.json#L787) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
 | DNS proxy and forwarding | P | [documented 579](#source-579) | — | [Strict 1](../../fixtures/research/eos.json#L1039) | Listen addresses, conditional forwarding, cache and static mappings |
-| FHRP HSRP | ? | — | — | — | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
+| FHRP HSRP | ? | [caveat 918](#source-918) | — | — | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
 | FHRP VRRP | V | [documented 101](#source-101) · [local-mismatch 213](#source-213) · [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-mismatch 719](#source-719) · [local-mismatch 720](#source-720) · [local-readback 721](#source-721) · [local-control-plane 722](#source-722) · [local-software-forwarding 723](#source-723) · [local-readback 871](#source-871) · [local-rejection 872](#source-872) · [local-readback 873](#source-873) · [local-rejection 874](#source-874) · [local-readback 875](#source-875) · [local-rejection 876](#source-876) | [Path](../schema/search.md#match-eos-fhrp-vrrp) | [Vector 4](../../fixtures/typed/eos.json#L1192) · [Strict 8](../../fixtures/research/eos.json#L115) | v2/v3, VRID, owner, sync group, authentication and preemption |
-| FHRP GLBP | ? | — | — | — | Weighting, forwarder preempt, load balancing, timers and tracking |
+| FHRP GLBP | ? | [caveat 918](#source-918) | — | — | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | V | [local-mismatch 549](#source-549) · [local-readback 551](#source-551) | [Path](../schema/search.md#match-eos-anycast-gateway) | [Vector 2](../../fixtures/typed/eos.json#L2930) · [Strict 1](../../fixtures/research/eos.json#L1088) | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
 | NAT44 | P | [local-incomplete 382](#source-382) · [local-rejection 388](#source-388) | — | [Strict 1](../../fixtures/research/eos.json#L794) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | ? | [caveat 798](#source-798) · [caveat 799](#source-799) | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
@@ -165,7 +165,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Community sets | V | [local-rejection 304](#source-304) · [local-readback 307](#source-307) | [Path](../schema/search.md#match-eos-community-sets) | [Strict 1](../../fixtures/research/eos.json#L871) | Standard, expanded, extended, large, regex, exact and additive |
 | AS path lists | V | [local-mismatch 305](#source-305) · [local-readback 307](#source-307) | [Path](../schema/search.md#match-eos-as-path-lists) | [Strict 1](../../fixtures/research/eos.json#L878) | Regex, AS sets, dotted notation, private AS and ordering |
 | Route maps | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 307](#source-307) · [local-readback 352](#source-352) · [local-control-plane 353](#source-353) · [local-control-plane 640](#source-640) · [local-control-plane 641](#source-641) · [local-control-plane 869](#source-869) | — | [Vector 9](../../fixtures/typed/eos.json#L693) · [Strict 5](../../fixtures/research/eos.json#L248) · [Inspect 1](../../fixtures/research/eos.json#L59) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
-| Routing Policy Language | ? | — | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
+| Routing Policy Language | ? | [caveat 919](#source-919) | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
 
 ## BGP
 
@@ -1447,3 +1447,15 @@ All-facility informational logging was accepted. Its exact line was absent from 
 **local-readback** · [cEOSarm-lab 4.35.8M Ethernet policy trial 4](../../fixtures/captures/eos/ethernet-policy/trial-4.json)
 
 All seven checks matched on a fresh guest. Dotted stub and summary area IDs, collector address, size alone, explicit severity and replacement. No delivery or routing-protocol neighbor test.
+
+### Source 918
+
+**caveat** · [EOS VRRP and VARP](https://www.arista.com/en/um-eos/eos-vrrp-and-varp)
+
+VRRP and virtual ARP exercise different protocols. Verify native HSRP or GLBP participation separately from interoperability or forwarding their frames.
+
+### Source 919
+
+**caveat** · [EOS ACLs and route maps](https://www.arista.com/en/um-eos/eos-acls-and-route-maps)
+
+An EOS route map can express policy conditions and actions. Route-map support alone leaves named RPL policies, set types and call semantics unresolved.

@@ -1,7 +1,15 @@
 import csv
 from pathlib import Path
 
-from tools.qualification import LAB_OBJECTIVES, PLANS, classify, lab_objective
+from tools.qualification import (
+    LAB_OBJECTIVES,
+    PLANS,
+    PLATFORM_CHECK,
+    TARGETS,
+    VENUES,
+    classify,
+    lab_objective,
+)
 
 BASE = Path(__file__).resolve().parents[2]
 
@@ -270,3 +278,20 @@ def test_vyos_release_limits_and_cnim_template_scope():
     assert {"iosxe-cnim-8t-storm-" + kind for kind in ("broadcast", "multicast", "unicast")} <= set(
         cnim
     )
+
+
+def test_unresolved_cells_have_a_specific_qualification_path():
+    with (BASE / "inventory/gaps.csv").open() as stream:
+        rows = [r for r in csv.DictReader(stream) if r["lab_plan"] == "?"]
+    assert set(TARGETS) == {row["feature"] for row in rows}
+    assert set(PLATFORM_CHECK) == {row["platform"] for row in rows}
+    assert {v for v, _ in TARGETS.values()} == set(VENUES)
+    for row in rows:
+        name, platform = row["feature"], row["platform"]
+        venue, check = TARGETS[name]
+        text = row["lab_objective"]
+        assert text.startswith(PLATFORM_CHECK[platform])
+        assert VENUES[venue] + " if supported." in text
+        assert text.endswith(LAB_OBJECTIVES.get((platform, name), check))
+        assert len(check) >= 60
+        assert PLANS["?"] not in text

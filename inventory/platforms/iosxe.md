@@ -317,7 +317,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Voice and SIP | P | — | — | [Vector 3](../../fixtures/typed/iosxe.json#L621) · [Strict 1](../../fixtures/research/iosxe.json#L1256) | Dial peers, codec ordering, SIP registration, media binding and survivability |
 | Application hosting | P | [local-incomplete 898](#source-898) · [local-incomplete 902](#source-902) | — | [Vector 3](../../fixtures/typed/iosxe.json#L4732) · [Strict 2](../../fixtures/research/iosxe.json#L1263) | Resource allocation, virtual NICs, start policy and application attachment |
-| TLS inspection | ? | — | — | — | Trustpoint references, profile selection, exceptions and verification of consent |
+| TLS inspection | ? | [caveat 914](#source-914) | — | — | Trustpoint references, profile selection, exceptions and verification of consent |
 
 ## Image and platform evidence
 
@@ -656,3 +656,9 @@ Clean preflight. No recognized result prompt after the app ID. The child was not
 **local-incomplete** · [Catalyst 8000V 17.18.5 application hosting trial 2](../../fixtures/captures/iosxe/c8000v-hosting/trial-2.json)
 
 The retry returned to global configuration after the app ID without a recognized parser verdict. The management interface command was skipped. The runner could not verify the running configuration. Neither acceptance nor rejection was established. The runner sent no IOx enable, installation or start command.
+
+### Source 914
+
+**caveat** · [C8000V 17.14.1a under SD-Routing](https://www.cisco.com/c/en/us/td/docs/routers/sd-routing/b-security-configuration-sd-routing/sd-routing-cisco-ssl-proxy-1714x.html)
+
+Cisco documents a Manager policy for SD-Routing devices in autonomous routing mode. Confirm onboarding and supported role. A standalone autonomous router without Manager has no verified equivalent here.

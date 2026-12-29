@@ -4,16 +4,16 @@
 
 Lab target — [IOSv](https://developer.cisco.com/docs/modeling-labs/iosv/) and [IOSvL2](https://developer.cisco.com/docs/modeling-labs/iosvl2/) separately.
 
-Of 208 feature families, **151** have primary examples, **135** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **152** have primary examples, **136** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | T | 12 | Cisco reports a passing CML test for a subset. See the image-specific references below. |
 | V | 76 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 41 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| P | 42 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 16 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | X | 6 | Documented limitation of the selected virtual image. This says nothing about all physical SKUs. |
-| ? | 22 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 21 | Unresolved applicability or lab path. Do not assume support. |
 | - | 35 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -45,7 +45,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Boot and upgrade | P | — | — | [Strict 2](../../fixtures/research/ios.json#L1130) | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | P | — | — | [Strict 5](../../fixtures/research/ios.json#L192) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | [documented 2](#source-2) | — | [Strict 4](../../fixtures/research/ios.json#L941) | Applet, scheduler, event trigger, on-box script and restricted runtime |
-| Zero-touch provisioning | P | — | — | [Vector 2](../../fixtures/typed/ios.json#L4597) · [Strict 1](../../fixtures/research/ios.json#L1186) | DHCP options, identity, bootstrap, template assignment, image drift |
+| Zero-touch provisioning | P | — | — | [Vector 2](../../fixtures/typed/ios.json#L4733) · [Strict 1](../../fixtures/research/ios.json#L1186) | DHCP options, identity, bootstrap, template assignment, image drift |
 | Licensing | P | — | — | [Vector 1](../../fixtures/typed/ios.json#L4139) · [Plan 10](../../fixtures/hardware/ios.json#L210) | Entitlements, evaluation tags, feature gates and offline registration |
 
 ## API
@@ -186,7 +186,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Route reflection | V | — | — | [Strict 3](../../fixtures/research/ios.json#L654) | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | P | [caveat 787](#source-787) | — | [Strict 3](../../fixtures/research/ios.json#L1977) | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | P | [caveat 788](#source-788) | — | [Strict 3](../../fixtures/research/ios.json#L1998) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
-| FlowSpec | ? | — | — | — | Match components, address families, validation, actions and TCAM distribution |
+| FlowSpec | P | [documented 913](#source-913) | — | [Vector 3](../../fixtures/typed/ios.json#L4597) | Match components, address families, validation, actions and TCAM distribution |
 | Link state | ? | — | — | — | BGP-LS, topology export, traffic engineering attributes and policy |
 
 ## Multicast
@@ -459,3 +459,9 @@ The guide covers IPv6 to IPv4 stateful mapping. Do not share the same interface 
 **caveat** · [Catalyst 3750-X IOS 15.0(2)SE](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swsdm.html)
 
 Select one SDM preference. LAN Base excludes routing templates. Confirm stack, activation and allocation after reload.
+
+### Source 913
+
+**documented** · [IOS 15.5(S) FlowSpec reflector](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book/flowspec-route-reflection.pdf)
+
+Classic IOS 15S documentation limits this feature to route reflection. Qualify an eligible image with two isolated iBGP clients. Check AF negotiation, reflection and withdrawal. No packet actions or IOSv availability inferred.

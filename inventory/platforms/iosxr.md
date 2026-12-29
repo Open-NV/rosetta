@@ -104,7 +104,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Trunk VLANs | P | — | — | [Strict 1](../../fixtures/research/iosxr.json#L906) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
 | SVI and IRB | P | — | [Path](../schema/search.md#match-iosxr-svi-and-irb) | [Strict 4](../../fixtures/research/iosxr.json#L913) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | ? | — | [Path](../schema/search.md#match-iosxr-vtp-and-dtp) | — | Version, domain, pruning, server/client/transparent and negotiation |
-| Private VLAN | ? | — | — | — | Isolated, community, promiscuous, associations and trunk mapping |
+| Private VLAN | ? | [caveat 917](#source-917) | — | — | Isolated, community, promiscuous, associations and trunk mapping |
 | Bridging and FDB | V | — | [Path](../schema/search.md#match-iosxr-bridging-and-fdb) | [Strict 5](../../fixtures/research/iosxr.json#L1830) · [Inspect 1](../../fixtures/research/iosxr.json#L920) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast |
 | STP | P | [documented 578](#source-578) | [Path](../schema/search.md#match-iosxr-stp) | [Strict 1](../../fixtures/research/iosxr.json#L927) · [Plan 1](../../fixtures/hardware/iosxr.json#L273) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | P | — | [Path](../schema/search.md#match-iosxr-stp-edge-protection) | [Plan 2](../../fixtures/hardware/iosxr.json#L192) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
@@ -488,3 +488,9 @@ Check the ingress or egress direction, class match and supported hardware before
 **documented** · [NCS 540 IOS XR 26.3.1 selected models](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/system-security/26xx/b-system-security-cg-26xx-ncs540/m-ipsec-ncs540.html)
 
 IPv4 tunnel mode for locally sourced management traffic. Confirm hardware PID, mirrored policy, interface support and secure provisioning separately. No XRv platform inference.
+
+### Source 917
+
+**caveat** · [ASR 9000 IOS XR 7.9.x Ethernet features](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/lxvpn/configuration/guide/b-l2vpn-cg-asr9000-79x/ethernet-features.html)
+
+Bridge domain membership and attachment circuit split horizon leave primary, isolated and community VLAN configuration unverified.

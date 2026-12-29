@@ -3965,6 +3965,63 @@
     }
   },
   {
+    "id": "vymka-mka-256",
+    "native": "set interfaces macsec macsec9 source-interface eth9\nset interfaces macsec macsec9 security cipher gcm-aes-256\nset interfaces macsec macsec9 security encrypt\nset interfaces macsec macsec9 security mka cak '${LAB_CAK_256_HEX}'\nset interfaces macsec macsec9 security mka ckn '${LAB_CKN_64_HEX}'\nset interfaces macsec macsec9 security mka priority 32\nset interfaces macsec macsec9 security replay-window 64\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "macsec9",
+              "config": {
+                "name": "macsec9",
+                "vyos-macsec": {
+                  "source-interface": "eth9",
+                  "cipher": "gcm-aes-256",
+                  "encrypt": true,
+                  "mka-cak-256-template": true,
+                  "mka-ckn-template": true,
+                  "mka-priority": 32,
+                  "replay-window": 64
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vymka-static-256",
+    "native": "set interfaces macsec macsec9 source-interface eth9\nset interfaces macsec macsec9 security cipher gcm-aes-256\nset interfaces macsec macsec9 security static key '${LAB_SAK_256_HEX}'\nset interfaces macsec macsec9 security static peer PEER mac 02:00:00:00:00:09\nset interfaces macsec macsec9 security static peer PEER key '${LAB_PEER_SAK_256_HEX}'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "macsec9",
+              "config": {
+                "name": "macsec9",
+                "vyos-macsec": {
+                  "source-interface": "eth9",
+                  "cipher": "gcm-aes-256",
+                  "static-tx-256-template": true,
+                  "static-peer": [
+                    {
+                      "name": "PEER",
+                      "mac": "02:00:00:00:00:09",
+                      "static-rx-256-template": true
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "vyqueue-cake-complete-options",
     "native": "set qos policy cake WAN bandwidth 70%\nset qos policy cake WAN flow-isolation dual-src-host\nset qos policy cake WAN flow-isolation-nat\nset qos policy cake WAN rtt 75\nset qos policy cake WAN ack-filter aggressive\nset qos interface eth0 egress WAN\n",
     "expected": {

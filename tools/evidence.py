@@ -13,6 +13,8 @@ from opennv_rosetta import PLATFORMS
 BASE = Path(__file__).resolve().parents[1]
 
 VECTOR_FEATURE = {
+    "vymka": "MACsec policy",
+    "iosrr": "FlowSpec",
     "eoslog": "Syslog",
     "medhcp6": "DHCPv6",
     "medhcp4": "DHCP relay",

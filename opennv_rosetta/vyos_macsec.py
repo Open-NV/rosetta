@@ -20,12 +20,23 @@ MARKERS = {
     "static-tx": "${LAB_CAK_128_HEX}",
     "static-rx": "${LAB_PEER_CAK_128_HEX}",
 }
+MARKERS_256 = {
+    "mka-cak": "${LAB_CAK_256_HEX}",
+    "static-tx": "${LAB_SAK_256_HEX}",
+    "static-rx": "${LAB_PEER_SAK_256_HEX}",
+}
 
 
 def _template(target, slot, value):
-    if value != MARKERS[slot] or slot + "-template" in target:
+    if value == MARKERS.get(slot):
+        field = slot + "-template"
+    elif value == MARKERS_256.get(slot):
+        field = slot + "-256-template"
+    else:
         raise ConfigError("Expected a single fixed public MACsec marker")
-    target[slot + "-template"] = True
+    if field in target or slot + "-template" in target or slot + "-256-template" in target:
+        raise ConfigError("Expected a single fixed public MACsec marker")
+    target[field] = True
 
 
 def security_option(settings, parts):
@@ -79,16 +90,30 @@ def validate_interface(cfg):
         raise ConfigError("Unsupported attributes on a VyOS MACsec interface")
     settings = cfg["vyos-macsec"]
     peers = settings.get("static-peer", [])
-    mka = {"mka-cak-template", "mka-ckn-template"} & settings.keys()
-    tx = "static-tx-template" in settings
-    rx = sum("static-rx-template" in peer for peer in peers)
+    mka_cak = {"mka-cak-template", "mka-cak-256-template"} & settings.keys()
+    mka = mka_cak | ({"mka-ckn-template"} & settings.keys())
+    tx_slots = {"static-tx-template", "static-tx-256-template"} & settings.keys()
+    tx = bool(tx_slots)
+    rx_slots = {"static-rx-template", "static-rx-256-template"}
+    rx = sum(bool(rx_slots & peer.keys()) for peer in peers)
     if mka or tx or rx:
-        if settings.get("cipher") != "gcm-aes-128":
-            raise ConfigError("Fixed VyOS lab markers require an explicit 128-bit cipher")
-        if mka and (len(mka) != 2 or tx or peers):
+        expected_cipher = (
+            "gcm-aes-256"
+            if "mka-cak-256-template" in mka_cak
+            or "static-tx-256-template" in tx_slots
+            or any("static-rx-256-template" in p for p in peers)
+            else "gcm-aes-128"
+        )
+        if settings.get("cipher") != expected_cipher:
+            raise ConfigError("Fixed VyOS lab markers require the matching explicit cipher")
+        if mka and (len(mka) != 2 or len(mka_cak) != 1 or tx or peers):
             raise ConfigError("Expected both MKA markers without static settings")
-        if (tx or rx) and not (tx and rx == len(peers) == 1):
+        if (tx or rx) and not (tx and len(tx_slots) == 1 and rx == len(peers) == 1):
             raise ConfigError("Static lab markers require one transmit and one receive slot")
+        if tx and any(
+            ("static-rx-256-template" in p) != ("static-tx-256-template" in tx_slots) for p in peers
+        ):
+            raise ConfigError("Static VyOS lab markers must use one cipher width")
     if "mka-priority" in settings and "static-peer" in settings:
         raise ConfigError("Cannot combine MKA and static MACsec peers")
     macs = set()
@@ -115,6 +140,8 @@ def render(base, settings):
     ):
         if settings.get(key + "-template"):
             yield sec + command + " '" + MARKERS[key] + "'"
+        if settings.get(key + "-256-template"):
+            yield sec + command + " '" + MARKERS_256[key] + "'"
     if "mka-priority" in settings:
         yield sec + f"mka priority {settings['mka-priority']}"
     for peer in settings.get("static-peer", []):
@@ -122,5 +149,7 @@ def render(base, settings):
         yield prefix + " mac " + peer["mac"]
         if peer.get("static-rx-template"):
             yield prefix + " key '" + MARKERS["static-rx"] + "'"
+        if peer.get("static-rx-256-template"):
+            yield prefix + " key '" + MARKERS_256["static-rx"] + "'"
         if peer.get("disabled"):
             yield prefix + " disable"
