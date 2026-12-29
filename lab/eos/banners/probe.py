@@ -75,6 +75,47 @@ def project(text):
     return {kind: result.get(kind, "absent") for kind in KINDS}
 
 
+def expected_states():
+    """Return the expected sanitized state after each fixed phase."""
+    state = {kind: "absent" for kind in KINDS}
+    expected = {}
+    for name, steps in PHASES.items():
+        for key in steps:
+            kind = key.partition("-")[0]
+            state[kind] = key if key in LINES else "absent"
+        expected[name] = dict(state)
+    return expected
+
+
+def verified(report):
+    """Verify the complete fixed plan and both reads per phase, without raw text."""
+    if not isinstance(report, dict) or set(report) - {"verified"} != {
+        "plan_sha256",
+        "preflight",
+        "phases",
+        "complete",
+    }:
+        return False
+    if report.get("plan_sha256") != signature():
+        return False
+    if report.get("preflight") is not True or report.get("complete") is not True:
+        return False
+    phases = report.get("phases")
+    if not isinstance(phases, dict) or list(phases) != list(PHASES):
+        return False
+    expected_by_phase = expected_states()
+    for name, steps in PHASES.items():
+        phase = phases[name]
+        if not isinstance(phase, dict) or set(phase) != {"entered", "immediate", "repeat"}:
+            return False
+        if phase["entered"] != list(steps):
+            return False
+        expected = expected_by_phase[name]
+        if phase["immediate"] != expected or phase["repeat"] != expected:
+            return False
+    return True
+
+
 def wait_editor(master):
     deadline = time.monotonic() + 15
     data = bytearray()
@@ -113,7 +154,13 @@ def run(cid, out):
     if not re.fullmatch(r"[0-9a-f]{64}", cid) or out.exists():
         raise ValueError("Expected immutable guest ID and new output file")
     verify_owned_container(cid)
-    result = {"plan_sha256": signature(), "preflight": False, "phases": {}, "complete": False}
+    result = {
+        "plan_sha256": signature(),
+        "preflight": False,
+        "phases": {},
+        "complete": False,
+        "verified": False,
+    }
     cli = CampaignCli(cid, time.monotonic() + 360)
     try:
         cli.command("terminal length 0", "exec", retries=0)
@@ -136,9 +183,12 @@ def run(cid, out):
         result["complete"] = True
     finally:
         cli.close()
+        result["verified"] = verified(result)
         with out.open("x", encoding="ascii") as stream:
             json.dump(result, stream, indent=2)
             stream.write("\n")
+    if not result["verified"]:
+        raise CampaignError("EOS banner probe completed with mismatched sanitized readback")
 
 
 if __name__ == "__main__":

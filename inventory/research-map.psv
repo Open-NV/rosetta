@@ -3416,3 +3416,31 @@ vyos-banner-postlogin-single-line|Banners
 vyos-banner-distinct-stages|Banners
 vyos-observability-clock-timezone|Clock
 vyos-observability-bmp-ipv4-ipv6-views|BGP monitoring
+eos-banner-editor-initial|Banners
+eos-banner-editor-replace-login|Banners
+eos-banner-editor-replace-motd|Banners
+eos-banner-editor-clear-login|Banners
+eos-banner-editor-punctuation|Banners
+eos-banner-editor-repeated-blank|Banners
+eos-banner-editor-utf8|Banners
+eos-banner-editor-fixed-width|Banners
+eos-banner-editor-padded-single|Banners
+eos-banner-editor-literal-structure|Banners
+sonic-igmp-query-interval-max|IGMP and MLD
+sonic-igmp-query-response-max|IGMP and MLD
+sonic-igmp-last-member-interval-max|IGMP and MLD
+sonic-igmp-timer-min|IGMP and MLD
+sonic-igmp-response-below-interval|IGMP and MLD
+sonic-igmp-response-default-query|IGMP and MLD
+sonic-igmp-interval-default-response|IGMP and MLD
+sonic-igmp-join-ethernet|IGMP and MLD
+sonic-igmp-join-portchannel|IGMP and MLD
+sonic-igmp-join-vlan|IGMP and MLD
+sonic-igmp-join-two-sources|IGMP and MLD
+sonic-igmp-join-and-query|IGMP and MLD
+vyos-qos-priority-ethernet-and-dscp-match|Classification
+vyos-qos-cake-integer-rtt-and-options|Shaping and scheduling
+vyos-qos-fair-queue-pinned-boundaries|Shaping and scheduling
+eos-event-handler-link-delay|Event automation
+eos-event-handler-link-replace|Event automation
+eos-banner-editor-hostname|Banners

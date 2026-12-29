@@ -1123,6 +1123,7 @@ KEYS = {
     "sonic-pim-global": ("vrf", "family"),
     "sonic-pim-link": ("vrf", "family", "interface"),
     "sonic-igmp-query": ("interface",),
+    "sonic-igmp-join": ("interface", "group", "source"),
     "qos-map": ("kind", "name"),
     "map-entry": ("input",),
     "qos-binding": ("port",),

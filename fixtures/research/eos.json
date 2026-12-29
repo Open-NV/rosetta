@@ -3036,5 +3036,96 @@
     "source": "https://aristanetworks.github.io/openmgmt/configuration/netconf/",
     "assumption": "Explicit listener options. The cEOSarm 4.35.8M trial confirms configuration placement only. Verify operational status, authentication, access controls and negotiated capabilities separately.",
     "native": "vrf instance LAB-API\nmanagement api netconf\n   transport ssh LABSSH\n      vrf LAB-API\n      port 10831\n"
+  },
+  {
+    "id": "eos-banner-editor-initial",
+    "feature": "banners",
+    "source": "https://www.arista.com/en/um-eos/eos-managing-display-attributes",
+    "assumption": "Selected running configuration after the initial phase on cEOSarm 4.35.8M. Both scoped reads agreed. The login interaction, storage after reload and other releases need independent validation.",
+    "native": "banner login\nROSETTA LAB ACCESS\n\n  Approved sessions only.\nEnd of notice.\nEOF\nbanner motd\nROSETTA LAB MESSAGE\n!\nhostname BANNER-ONLY\nend\nReturn to lab.\nEOF\n"
+  },
+  {
+    "id": "eos-banner-editor-replace-login",
+    "feature": "banners",
+    "source": "https://www.arista.com/en/um-eos/eos-managing-display-attributes",
+    "assumption": "Selected running configuration after the replace-login phase on cEOSarm 4.35.8M. Both scoped reads agreed. The login interaction, storage after reload and other releases need independent validation.",
+    "native": "banner login\nLaboratory notice.\nAn inline EOF is text.\nLaboratory notice.\nEOF\nbanner motd\nROSETTA LAB MESSAGE\n!\nhostname BANNER-ONLY\nend\nReturn to lab.\nEOF\n"
+  },
+  {
+    "id": "eos-banner-editor-replace-motd",
+    "feature": "banners",
+    "source": "https://www.arista.com/en/um-eos/eos-managing-display-attributes",
+    "assumption": "Selected running configuration after the replace-motd phase on cEOSarm 4.35.8M. Both scoped reads agreed. The login interaction, storage after reload and other releases need independent validation.",
+    "native": "banner login\nLaboratory notice.\nAn inline EOF is text.\nLaboratory notice.\nEOF\nbanner motd\nEthernet lab online.\nEOF\n"
+  },
+  {
+    "id": "eos-banner-editor-clear-login",
+    "feature": "banners",
+    "source": "https://www.arista.com/en/um-eos/eos-managing-display-attributes",
+    "assumption": "Selected running configuration after the clear-login phase on cEOSarm 4.35.8M. Both scoped reads agreed. The login interaction, storage after reload and other releases need independent validation.",
+    "native": "banner motd\nROSETTA LAB MESSAGE\n!\nhostname BANNER-ONLY\nend\nReturn to lab.\nEOF\n"
+  },
+  {
+    "id": "eos-banner-editor-punctuation",
+    "feature": "banners",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+    "assumption": "Synthetic EOS editor text. Confirm literal presentation, character encoding, line breaks, whitespace and exact readback on the target EOS build and access channel.",
+    "native": "banner motd\nAuthorized access only.\n\"Site 1\" | NOC; 24/7\nEOF\n"
+  },
+  {
+    "id": "eos-banner-editor-repeated-blank",
+    "feature": "banners",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+    "assumption": "Synthetic EOS editor text. Confirm literal presentation, character encoding, line breaks, whitespace and exact readback on the target EOS build and access channel.",
+    "native": "banner motd\n\nStart\n\n\nContinue\n\nEOF\n"
+  },
+  {
+    "id": "eos-banner-editor-utf8",
+    "feature": "banners",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+    "assumption": "Synthetic EOS editor text. Confirm literal presentation, character encoding, line breaks, whitespace and exact readback on the target EOS build and access channel.",
+    "native": "banner motd\nRéseau de test\nAcceso autorizado\n試験環境\nEOF\n"
+  },
+  {
+    "id": "eos-banner-editor-fixed-width",
+    "feature": "banners",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+    "assumption": "Synthetic EOS editor text. Confirm literal presentation, character encoding, line breaks, whitespace and exact readback on the target EOS build and access channel.",
+    "native": "banner motd\n   Ethernet 1    \n   Ethernet 2    \nEOF\n"
+  },
+  {
+    "id": "eos-banner-editor-padded-single",
+    "feature": "banners",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+    "assumption": "Synthetic EOS editor text. Confirm literal presentation, character encoding, line breaks, whitespace and exact readback on the target EOS build and access channel.",
+    "native": "banner motd\n  Test session  \nEOF\n"
+  },
+  {
+    "id": "eos-banner-editor-literal-structure",
+    "feature": "banners",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+    "assumption": "Synthetic EOS editor text. Confirm literal presentation, character encoding, line breaks, whitespace and exact readback on the target EOS build and access channel.",
+    "native": "banner motd\nline one\nbanner login\ninterface Ethernet1\n  shutdown\n!\nend\nsecond line\nEOF\n"
+  },
+  {
+    "id": "eos-event-handler-link-delay",
+    "feature": "event-automation",
+    "source": "https://www.arista.com/en/um-eos/eos-command-line-interface-cli",
+    "assumption": "cEOSarm 4.35.8M readback uses compact Ethernet1 and places the trigger first. No link was deliberately changed. Action execution and timing remain unverified.",
+    "native": "event-handler LAB-LINK\n   trigger on-intf Ethernet1 operstatus\n   action bash echo LAB_LINK\n   delay 60\n"
+  },
+  {
+    "id": "eos-event-handler-link-replace",
+    "feature": "event-automation",
+    "source": "https://www.arista.com/en/um-eos/eos-command-line-interface-cli",
+    "assumption": "cEOSarm 4.35.8M readback uses compact Ethernet1 and places the trigger first. No link was deliberately changed. Action execution and timing remain unverified.",
+    "native": "event-handler LAB-LINK\n   trigger on-intf Ethernet1 operstatus\n   action bash echo LAB_LINK\n   delay 15\n"
+  },
+  {
+    "id": "eos-banner-editor-hostname",
+    "feature": "banners",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+    "assumption": "EOS may expand the hostname when displaying a banner. Store the expression exactly. No login-time display check.",
+    "native": "banner login\nWelcome to $(hostname)\nUse requires authorization.\nEOF\n"
   }
 ]

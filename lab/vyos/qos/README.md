@@ -37,3 +37,16 @@ Run `bash lab/vyos/run.sh qos` from the repository root with the verified
 image and the lab idle. The guest returns only the expected token quoting
 and the discipline names or a failure stage. Replay reconstructs those
 statements from the tracked candidate and checks the worker digest.
+
+## Ethernet matches and queue settings
+
+Run `bash lab/vyos/run.sh qos-ethernet` separately with the lab idle.
+The original `qos` worker remains available for historical replay.
+The [16 commands](ethernet.set) in [trial 4](../../../fixtures/captures/vyos/qos/trial-4/trial.json)
+matched the committed configuration on the signed rolling 2026.12.24-0014
+image. The guest showed `prio` on eth0 with separate source MAC,
+destination MAC, IPv4 EF and IPv6 CS6 selectors. It showed `cake` on
+eth1 with flow isolation, NAT awareness, RTT and ACK filtering. The fair
+queue on eth2 reported `sfq` with a configured queue limit of 127.
+These observations cover configuration and discipline selection. They leave
+classification under load, fairness, packet drops and rate accuracy open.

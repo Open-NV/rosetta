@@ -259,10 +259,10 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Classification | V | [local-mismatch 670](#source-670) · [local-mismatch 672](#source-672) · [local-readback 673](#source-673) | — | [Strict 2](../../fixtures/research/vyos.json#L1753) · [Inspect 1](../../fixtures/research/vyos.json#L899) | Class maps, match-any/all, ACL, DSCP, CoS, precedence, traffic class and metadata |
+| Classification | V | [local-mismatch 670](#source-670) · [local-mismatch 672](#source-672) · [local-readback 673](#source-673) · [local-readback 1107](#source-1107) | — | [Strict 3](../../fixtures/research/vyos.json#L1753) · [Inspect 1](../../fixtures/research/vyos.json#L899) | Class maps, match-any/all, ACL, DSCP, CoS, precedence, traffic class and metadata |
 | Marking and trust | V | [local-readback 630](#source-630) · [local-readback 644](#source-644) · [local-software-forwarding 645](#source-645) | — | [Strict 7](../../fixtures/research/vyos.json#L906) | DSCP rewrite, CoS, MPLS EXP, maps, trust boundary and tunnel propagation |
 | Policing | V | [local-mismatch 670](#source-670) · [local-mismatch 672](#source-672) · [local-readback 673](#source-673) | — | [Strict 3](../../fixtures/research/vyos.json#L913) | Single/two rate, burst, units, color actions, counters and service hierarchy |
-| Shaping and scheduling | V | [local-mismatch 670](#source-670) · [local-readback 671](#source-671) · [local-readback 673](#source-673) | [Path](../schema/search.md#match-vyos-shaping-and-scheduling) | [Vector 3](../../fixtures/typed/vyos.json#L5045) · [Strict 5](../../fixtures/research/vyos.json#L1760) · [Inspect 2](../../fixtures/research/vyos.json#L633) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
+| Shaping and scheduling | V | [local-mismatch 670](#source-670) · [local-readback 671](#source-671) · [local-readback 673](#source-673) · [local-readback 1107](#source-1107) | [Path](../schema/search.md#match-vyos-shaping-and-scheduling) | [Vector 3](../../fixtures/typed/vyos.json#L5045) · [Strict 7](../../fixtures/research/vyos.json#L1760) · [Inspect 2](../../fixtures/research/vyos.json#L633) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
 | Buffers and WRED | P | [local-readback 717](#source-717) · [local-readback 718](#source-718) | [Path](../schema/search.md#match-vyos-buffers-and-wred) | [Strict 5](../../fixtures/research/vyos.json#L1963) · [Plan 1](../../fixtures/hardware/vyos.json#L12) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
 | Lossless Ethernet | ? | — | — | — | PFC, watchdog actions and timers, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
 | TCAM and hardware profiles | - | — | — | — | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
@@ -1402,3 +1402,9 @@ All six committed lines matched. A pre-login banner, Etc/UTC, NetFlow v9 on eth0
 **local-readback** · [VyOS rolling 2026.12.24-0014 dual-stack IPFIX](../../fixtures/captures/vyos/ipfix/provenance.json)
 
 All eleven committed lines matched. Separate login stages, UTC, two monitored ports, IPv4 and IPv6 collectors with different UDP ports, version 10, active and inactive timeouts and sampling survived readback. No flow delivery, login or timekeeping checks.
+
+### Source 1107
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 Ethernet QoS trial 4](../../fixtures/captures/vyos/qos/trial-4/trial.json)
+
+All 16 lines matched. The guest reported prio on eth0 with Ethernet and dual-stack DSCP selectors, cake on eth1 and sfq on eth2. No packet classification, scheduling or performance test.

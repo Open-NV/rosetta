@@ -34,3 +34,18 @@ Arista documents that an onboot handler can also run when leaving event-handler 
 - [Arista EOS 4.37.1F CLI manual: Running Bash Shell Commands Automatically with Event Handlers](https://www.arista.com/en/um-eos/eos-command-line-interface-cli) — action/trigger/delay semantics, boot and interface status examples, and the event-handler mode exit behavior.
 
 Rosetta checks a named Ethernet port against the device model and reports XR user authorization and policy files as external dependencies. Typed values describe declarations only. They do not establish file/user/interface dependencies, event-manager authorization, policy safety, shell-command safety beyond the parser’s literal grammar, or runtime outcomes.
+
+## cEOSarm 4.35.8M readback
+
+The [link handler trial](../fixtures/captures/eos/declarations/observations.json)
+entered `trigger on-intf ethernet 1 operstatus`. The switch stored
+`trigger on-intf Ethernet1 operstatus` before the action. Rosetta accepts
+both spellings and renders the spaced one. Two reads per stage agreed on
+the 60-second delay, the change to 15, the return to 60 and the empty
+result after removal. No link was deliberately changed. These observations
+leave trigger timing and action execution unverified.
+
+Run `bash lab/eos/run.sh declarations` with the isolated lab idle. The same
+trial includes [repository diagnostics](eos-packages.md). The command
+path index in a diagnostic starts at zero. Offline replay uses
+`pytest tests/opennv/test_eos_declarations.py`.

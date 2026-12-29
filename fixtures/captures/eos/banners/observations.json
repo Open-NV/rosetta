@@ -1,0 +1,87 @@
+{
+  "plan_sha256": "f0a33f2e3876af1c2442ff5bb97e6cd9bf58cdd849ca0a972fbe58185e355260",
+  "preflight": true,
+  "phases": {
+    "initial": {
+      "entered": [
+        "login-a",
+        "motd-a"
+      ],
+      "immediate": {
+        "login": "login-a",
+        "motd": "motd-a"
+      },
+      "repeat": {
+        "login": "login-a",
+        "motd": "motd-a"
+      }
+    },
+    "replace-login": {
+      "entered": [
+        "login-b"
+      ],
+      "immediate": {
+        "login": "login-b",
+        "motd": "motd-a"
+      },
+      "repeat": {
+        "login": "login-b",
+        "motd": "motd-a"
+      }
+    },
+    "replace-motd": {
+      "entered": [
+        "motd-b"
+      ],
+      "immediate": {
+        "login": "login-b",
+        "motd": "motd-b"
+      },
+      "repeat": {
+        "login": "login-b",
+        "motd": "motd-b"
+      }
+    },
+    "restore": {
+      "entered": [
+        "login-a",
+        "motd-a"
+      ],
+      "immediate": {
+        "login": "login-a",
+        "motd": "motd-a"
+      },
+      "repeat": {
+        "login": "login-a",
+        "motd": "motd-a"
+      }
+    },
+    "clear-login": {
+      "entered": [
+        "login-off"
+      ],
+      "immediate": {
+        "login": "absent",
+        "motd": "motd-a"
+      },
+      "repeat": {
+        "login": "absent",
+        "motd": "motd-a"
+      }
+    },
+    "clear-motd": {
+      "entered": [
+        "motd-off"
+      ],
+      "immediate": {
+        "login": "absent",
+        "motd": "absent"
+      },
+      "repeat": {
+        "login": "absent",
+        "motd": "absent"
+      }
+    }
+  },
+  "complete": true
+}

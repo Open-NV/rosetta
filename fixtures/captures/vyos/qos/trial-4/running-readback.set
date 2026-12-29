@@ -1,0 +1,16 @@
+set qos policy priority-queue LAB-PRIO default queue-type 'drop-tail'
+set qos policy priority-queue LAB-PRIO class 1 match LAB-MAC-SRC ether source '02:00:00:00:70:01'
+set qos policy priority-queue LAB-PRIO class 1 match LAB-MAC-DST ether destination '02:00:00:00:70:02'
+set qos policy priority-queue LAB-PRIO class 1 match LAB-IPV4 ip dscp 'EF'
+set qos policy priority-queue LAB-PRIO class 1 match LAB-IPV6 ipv6 dscp 'CS6'
+set qos policy priority-queue LAB-PRIO class 1 queue-type 'fair-queue'
+set qos interface eth0 egress 'LAB-PRIO'
+set qos policy cake LAB-CAKE bandwidth '20mbit'
+set qos policy cake LAB-CAKE flow-isolation 'triple-isolate'
+set qos policy cake LAB-CAKE flow-isolation-nat
+set qos policy cake LAB-CAKE rtt '100'
+set qos policy cake LAB-CAKE ack-filter aggressive
+set qos interface eth1 egress 'LAB-CAKE'
+set qos policy fair-queue LAB-FAIR queue-limit '127'
+set qos policy fair-queue LAB-FAIR hash-interval '10'
+set qos interface eth2 egress 'LAB-FAIR'

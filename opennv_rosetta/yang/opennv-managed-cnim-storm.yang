@@ -1,0 +1,55 @@
+module opennv-managed-cnim-storm {
+  yang-version 1.1;
+  namespace "urn:opennv:managed-cnim-storm";
+  prefix mcs;
+
+  organization "OpenNV Rosetta";
+  description
+    "Offline typed candidate for the documented C8300 C-NIM-8T storm-control
+     interface commands. The template status is fixed to unqualified because
+     Cisco's SD-WAN qualified LAN-switching command chapter does not list
+     storm-control. This model is not a deployment authorization.";
+
+  revision 2026-12-29 {
+    description "Initial source-bounded, unqualified C-NIM candidate.";
+  }
+
+  container candidate {
+    presence "Offline candidate requiring managed-template qualification.";
+    leaf platform { type enumeration { enum C8300; } mandatory true; }
+    leaf module { type enumeration { enum C-NIM-8T; } mandatory true; }
+    leaf iosxe-minimum { type enumeration { enum "17.11.1"; } mandatory true; }
+    leaf manager-minimum { type enumeration { enum "20.11"; } mandatory true; }
+    leaf template-status {
+      type enumeration { enum unqualified; }
+      mandatory true;
+      description "No managed-template support claim is made.";
+    }
+    leaf port {
+      type string { pattern 'GigabitEthernet0/1/[0-7]'; }
+      mandatory true;
+      description "One of the eight C-NIM-8T physical LAN port offsets, 0 through 7.";
+    }
+    list threshold {
+      key kind;
+      min-elements 1;
+      leaf kind { type enumeration { enum broadcast; enum multicast; enum unicast; } }
+      leaf high {
+        type string {
+          pattern '(0|[1-9][0-9]?|100)(\.[0-9]{1,2})?';
+        }
+        must "number(.) <= 100";
+        mandatory true;
+      }
+      leaf low {
+        type string {
+          pattern '(0|[1-9][0-9]?|100)(\.[0-9]{1,2})?';
+        }
+        must "number(.) <= 100";
+        mandatory true;
+        must ". <= ../high";
+      }
+    }
+    leaf action { type enumeration { enum trap; enum shutdown; } }
+  }
+}

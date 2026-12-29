@@ -11,9 +11,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe_sdwan | [271](../fixtures/typed/iosxe_sdwan.json) | [227](../fixtures/research/iosxe_sdwan.json) | 216 | 0 | 95 |
 | nxos | [236](../fixtures/typed/nxos.json) | [389](../fixtures/research/nxos.json) | 360 | 0 | 146 |
 | iosxr | [185](../fixtures/typed/iosxr.json) | [486](../fixtures/research/iosxr.json) | 409 | 52 | 140 |
-| eos | [212](../fixtures/typed/eos.json) | [434](../fixtures/research/eos.json) | 413 | 0 | 156 |
-| sonic | [135](../fixtures/typed/sonic.json) | [507](../fixtures/research/sonic.json) | 504 | 0 | 181 |
-| vyos | [249](../fixtures/typed/vyos.json) | [535](../fixtures/research/vyos.json) | 524 | 0 | 172 |
+| eos | [212](../fixtures/typed/eos.json) | [447](../fixtures/research/eos.json) | 426 | 0 | 156 |
+| sonic | [135](../fixtures/typed/sonic.json) | [519](../fixtures/research/sonic.json) | 516 | 0 | 181 |
+| vyos | [249](../fixtures/typed/vyos.json) | [538](../fixtures/research/vyos.json) | 527 | 0 | 172 |
 
 ## ios
 
@@ -2419,6 +2419,19 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-netconf-isolated-scope | netconf | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/netconf/) |
 | eos-netconf-scoped-port | netconf | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/netconf/) |
 | eos-netconf-changed-port | netconf | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/netconf/) |
+| eos-banner-editor-initial | banners | Typed | [Source](https://www.arista.com/en/um-eos/eos-managing-display-attributes) |
+| eos-banner-editor-replace-login | banners | Typed | [Source](https://www.arista.com/en/um-eos/eos-managing-display-attributes) |
+| eos-banner-editor-replace-motd | banners | Typed | [Source](https://www.arista.com/en/um-eos/eos-managing-display-attributes) |
+| eos-banner-editor-clear-login | banners | Typed | [Source](https://www.arista.com/en/um-eos/eos-managing-display-attributes) |
+| eos-banner-editor-punctuation | banners | Typed | [Source](https://www.arista.com/en/um-eos/eos-switch-administration-commands) |
+| eos-banner-editor-repeated-blank | banners | Typed | [Source](https://www.arista.com/en/um-eos/eos-switch-administration-commands) |
+| eos-banner-editor-utf8 | banners | Typed | [Source](https://www.arista.com/en/um-eos/eos-switch-administration-commands) |
+| eos-banner-editor-fixed-width | banners | Typed | [Source](https://www.arista.com/en/um-eos/eos-switch-administration-commands) |
+| eos-banner-editor-padded-single | banners | Typed | [Source](https://www.arista.com/en/um-eos/eos-switch-administration-commands) |
+| eos-banner-editor-literal-structure | banners | Typed | [Source](https://www.arista.com/en/um-eos/eos-switch-administration-commands) |
+| eos-event-handler-link-delay | event-automation | Typed | [Source](https://www.arista.com/en/um-eos/eos-command-line-interface-cli) |
+| eos-event-handler-link-replace | event-automation | Typed | [Source](https://www.arista.com/en/um-eos/eos-command-line-interface-cli) |
+| eos-banner-editor-hostname | banners | Typed | [Source](https://www.arista.com/en/um-eos/eos-switch-administration-commands) |
 
 ## sonic
 
@@ -2931,6 +2944,18 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-ra-mtu-subinterface-max | ipv6-ra-mtu | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ipv6-nd-common.yang#L114-L121) |
 | sonic-ra-mtu-vlan-interval-omitted | ipv6-ra-mtu | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ipv6-nd-common.yang#L114-L121) |
 | sonic-ra-mtu-interface-distinct-from-port-mtu | ipv6-ra-mtu | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ipv6-nd-common.yang#L114-L121) |
+| sonic-igmp-query-interval-max | igmp-and-mld | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py) |
+| sonic-igmp-query-response-max | igmp-and-mld | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py) |
+| sonic-igmp-last-member-interval-max | igmp-and-mld | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py) |
+| sonic-igmp-timer-min | igmp-and-mld | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py) |
+| sonic-igmp-response-below-interval | igmp-and-mld | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py) |
+| sonic-igmp-response-default-query | igmp-and-mld | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py) |
+| sonic-igmp-interval-default-response | igmp-and-mld | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py) |
+| sonic-igmp-join-ethernet | igmp-and-mld | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py) |
+| sonic-igmp-join-portchannel | igmp-and-mld | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py) |
+| sonic-igmp-join-vlan | igmp-and-mld | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py) |
+| sonic-igmp-join-two-sources | igmp-and-mld | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py) |
+| sonic-igmp-join-and-query | igmp-and-mld | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py) |
 
 ## vyos
 
@@ -3471,3 +3496,6 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-banner-distinct-stages | banners | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/login.html) |
 | vyos-observability-clock-timezone | clock | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/time-zone.html) |
 | vyos-observability-bmp-ipv4-ipv6-views | bgp-monitoring | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-qos-priority-ethernet-and-dscp-match | classification | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/include/qos/class-match.xml.i) |
+| vyos-qos-cake-integer-rtt-and-options | shaping-and-scheduling | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/qos.xml.in) |
+| vyos-qos-fair-queue-pinned-boundaries | shaping-and-scheduling | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/qos.xml.in) |

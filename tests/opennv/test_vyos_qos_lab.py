@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from lab.vyos.qos import bundle, isolated, probe, report
+from lab.vyos.qos import bundle, ethernet, isolated, probe, report
 from opennv_rosetta import ConfigError, check_device, parse, translate
 from opennv_rosetta.vyos_paths import require_valid
 
@@ -29,15 +29,18 @@ def progress(record, native):
     return result + record["status"] + "\n"
 
 
-@pytest.mark.parametrize("trial", [1, 2, 3])
+@pytest.mark.parametrize("trial", [1, 2, 3, 4])
 def test_pinned_guest_readback(trial):
     d = CAPTURES / f"trial-{trial}"
     record = json.loads((d / "trial.json").read_text())
     text = (d / "running-readback.set").read_text() if trial >= 2 else ""
     original = trial == 1
-    inputs = bundle.ROOT / {1: "original.set", 2: "second.set", 3: "candidate.set"}[trial]
+    inputs = (
+        bundle.ROOT
+        / {1: "original.set", 2: "second.set", 3: "candidate.set", 4: "ethernet.set"}[trial]
+    )
     assert (d / "candidate.set").read_bytes() == inputs.read_bytes()
-    assert record.pop("capture_time_utc").startswith("2026-12-28T")
+    assert record.pop("capture_time_utc").startswith("2026-12-29T" if trial == 4 else "2026-12-28T")
     assert record["probe_sha256"] == hashlib.sha256(bundle.archive(trial=trial)).hexdigest()
     assert record["iso_sha256"] == report.DIGEST and record["minisign_verified"]
     replay, readback = report.decode(
@@ -67,6 +70,15 @@ def test_pinned_guest_readback(trial):
         assert [case["qdisc"] for case in record["cases"]] == ["cake", "sfq", "prio", "ingress"]
         assert len(text.splitlines()) == 15
         assert parse("vyos", inputs.read_text()) == parse("vyos", text)
+    if trial == 4:
+        assert record["status"] == "pass"
+        assert [(c["interface"], c["qdisc"], c["matched_statements"]) for c in record["cases"]] == [
+            ("eth0", "prio", 7),
+            ("eth1", "cake", 6),
+            ("eth2", "sfq", 3),
+        ]
+        assert len(text.splitlines()) == 16
+        assert parse("vyos", inputs.read_text()) == parse("vyos", text)
     expected = json.loads((d / "expected.json").read_text())
     require_valid(text)
     assert parse("vyos", text) == expected
@@ -75,7 +87,7 @@ def test_pinned_guest_readback(trial):
     # The readback deliberately contains only QoS. The full device must
     # also define the interfaces before any dependency can be cleared.
     assert result.round_trip
-    count = 2 if trial == 2 else 4
+    count = {2: 2, 3: 4, 4: 3}[trial]
     assert [(r.code, r.item) for r in result.unresolved] == [
         ("vyos-qos-interface", idx + 1) for idx in range(count)
     ]
@@ -169,3 +181,18 @@ def test_historical_inputs_are_not_silently_rewritten():
     for invalid in (first, second):
         with pytest.raises(ConfigError):
             parse("vyos", invalid)
+
+
+def test_ethernet_trial_keeps_later_results_independent_of_failed_commits(monkeypatch):
+    commands = ethernet.candidate()
+    for mask in range(1, 8):
+        expected = []
+        for i, (_, _, _, lo, hi) in enumerate(ethernet.CASES):
+            if mask & (1 << i):
+                expected += commands[lo:hi]
+                assert ethernet.group_for(expected) == commands[lo:hi]
+    with pytest.raises(probe.Failed):
+        ethernet.group_for(["unexpected"])
+    monkeypatch.setattr(ethernet, "RAW", ethernet.RAW.replace(b"eth0", b"eth9"))
+    with pytest.raises(probe.Failed):
+        ethernet.candidate()

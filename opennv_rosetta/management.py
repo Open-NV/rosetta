@@ -72,6 +72,23 @@ def _ssh_source(name):
         raise ConfigError("Invalid NX-OS SSH source loopback")
 
 
+EOS_BANNERS = {"eos-login-text", "eos-motd-text"}
+
+
+def eos_banner_leaf(kind, value):
+    """Keep ordinary single-line banners portable. Scope editor text to EOS."""
+    if not isinstance(value, str) or not value.strip() or len(value) > 2048:
+        raise ConfigError("Expected a nonempty EOS banner of at most 2048 characters")
+    for line in value.split("\n"):
+        if line.strip().upper() == "EOF" or (line and not line.isprintable()):
+            raise ConfigError("Invalid EOS banner line or editor terminator")
+    try:
+        text_value(value)
+    except ConfigError:
+        return f"eos-{kind}-text"
+    return f"{kind}-banner"
+
+
 def validate(cfg):
     if "eos-log-buffer" in cfg:
         buf = cfg["eos-log-buffer"]
@@ -127,6 +144,10 @@ def validate(cfg):
     ):
         if key in cfg:
             text_value(cfg[key])
+    for kind in ("login", "motd"):
+        key = f"eos-{kind}-text"
+        if key in cfg and (kind + "-banner" in cfg or eos_banner_leaf(kind, cfg[key]) != key):
+            raise ConfigError("Ambiguous EOS banner representation")
     for row in cfg.get("log-server", []):
         if ip(row["address"]) != row["address"]:
             raise ConfigError("Noncanonical log target")
@@ -501,11 +522,15 @@ def lines(platform, cfg):
         if value := cfg.get("post-login-banner"):
             out.append("set system login banner post-login " + shlex.quote(value))
     for kind in ("motd", "login"):
-        if value := cfg.get(kind + "-banner"):
+        if value := cfg.get(f"eos-{kind}-text"):
+            if platform != "eos":
+                raise ConfigError("EOS editor text requires an EOS target")
+            out.extend([f"banner {kind}", *value.split("\n"), "EOF"])
+        elif value := cfg.get(kind + "-banner"):
             if platform == "iosxe_sdwan":
                 out.append(f"banner {kind} {value}")
             elif platform == "eos":
-                if value == "EOF":
+                if value.upper() == "EOF":
                     raise ConfigError("EOS terminator in banner")
                 out.extend([f"banner {kind}", value, "EOF"])
             elif platform in {"ios", "iosxe", "iosxr", "nxos"}:

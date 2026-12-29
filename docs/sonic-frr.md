@@ -1,6 +1,6 @@
 # SONiC OSPFv2, PIM and IGMP management rows
 
-The `routing/sonic-frr` extension models nine CONFIG_DB tables, including their composite keys. It accepts JSON through the ordinary `sonic` driver. Do not send FRR CLI text or mix these rows with an independently managed daemon configuration.
+The `routing/sonic-frr` extension models ten CONFIG_DB tables, including their composite keys. It accepts JSON through the ordinary `sonic` driver. Do not send FRR CLI text or mix these rows with an independently managed daemon configuration.
 
 The [field handlers](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py) and [OSPF templates](https://github.com/sonic-net/sonic-buildimage/tree/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd) are pinned to the source revision in the VS build label. The [startup logic](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/dockers/docker-fpm-frr/docker_init.sh) selects different configuration paths. Verify the actual routing mode, management framework, running daemons and generated configuration on each target. These tables are absent from Rosetta's pinned SONiC YANG extract. The path checker continues to report them as unverified.
 
@@ -15,6 +15,7 @@ The [field handlers](https://github.com/sonic-net/sonic-buildimage/blob/cbd80551
 | PIM_GLOBALS | VRF, family | Join/prune and keepalive intervals, SSM prefix list, ECMP and rebalance |
 | PIM_INTERFACE | VRF, family, interface | Sparse mode, DR priority, BFD |
 | IGMP_INTERFACE_QUERY | Interface | Enable, version 2 or 3 and query parameters |
+| IGMP_INTERFACE | Interface, multicast group, source | Source-specific join with an explicit enable flag |
 
 Use the literal `default` or a named `Vrf...` instance. Key components use the native vertical bar separator. `0.0.0.0` as an interface address means interface-wide in the OSPF handler. The initial profile uses dotted-quad areas. The PIM family spelling `ipv4` is an assumption. These examples do not cover MLD, PIMv6 or OSPFv3.
 
@@ -53,3 +54,46 @@ The [interface template](https://github.com/sonic-net/sonic-buildimage/blob/cbd8
 After verifying the image as described in the [lab instructions](../lab/sonic/README.md), use a fresh campaign directory and run `bash lab/sonic/run.sh campaign lab/sonic/campaign-ospf-scope-8.json`. The runner checks the exact reviewed command shapes and treats missing, unfamiliar or indistinguishable results as failures. The two indistinguishable pairs currently cause exit 1. Only the order of independent router blocks is immaterial.
 
 The template checker and whole-input audit flag address-specific BFD, interface rows without a corresponding router and interface scope involving a named or multiple VRFs. A merge that changes OSPF rows checks the combined scope, including children inherited from the previous configuration. Unchanged rows remain representable for analysis. Always check the final file. No static check verifies effective behavior or resolves external filter contents.
+
+## IPv4 IGMP tests
+
+The [pinned SONiC handler](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py)
+maps query settings separately from the interface, group and source key.
+Rosetta accepts the explicit string `"true"` for a join. Its interpretation
+as an add request remains an assumption until a native delivery test.
+Check the routed interface and confirm IGMPv3. A positive join conflicts
+with explicit IGMPv2 or a disabled query row for the same interface.
+An omitted version stays omitted. Deletion through the table, wildcard
+membership, L2 snooping and MLD are outside this projection.
+
+The [FRR 10.7.1 model](https://github.com/FRRouting/frr/blob/frr-10.7.1/yang/frr-gmp.yang)
+and [command implementation](https://github.com/FRRouting/frr/blob/frr-10.7.1/pimd/pim_cmd.c)
+inform the timer checks. Query interval in seconds, maximum response time
+in deciseconds and last-member interval in deciseconds accept 1–65535.
+Last-member count accepts 1–255. The query interval multiplied by ten
+must exceed the maximum response time. For this comparison only, use
+125 seconds and 100 deciseconds for omitted values.
+
+1. The [12 CONFIG_DB comparisons](../fixtures/captures/sonic/campaigns/sonic-igmp-12/manifest.json)
+   matched including the two sources for one group. These comparisons
+   establish stored keys and types. Reproduce with
+   `bash lab/sonic/run.sh campaign lab/sonic/campaign-igmp-12.json`.
+2. After the first container is gone, `python3 -m lab.sonic.igmp.run`
+   starts the packaged zebra, mgmtd and pimd directly in a fresh private
+   network. The image had `pimd=no`. This test bypasses normal startup and
+   CONFIG_DB. The [saved observations](../fixtures/captures/sonic/igmp/direct-frr.json)
+   matched twice. FRR identified the local querier, version 3, an 8000 ms
+   response time and a 7500 ms last-member timeout. The 125-second
+   interval and version 3 were omitted from running configuration as
+   defaults. The live interval changed to 150 seconds and back. The
+   source-specific join appeared as `join-group`, remained present
+   throughout both changes and disappeared on explicit removal.
+
+The CLI returned a no-changes note on the join, both interval edits and
+removal. Replay requires the exact note and verifies the independent
+running configuration, interface timers and membership after every step.
+Other diagnostics fail the trial. An early setup run stopped before
+starting the daemons because the empty temporary filesystem lacked the
+socket parent directory. Separate diagnostic runs established the default
+omissions and command note before the fixed replay. No result proves
+native table delivery, multicast routing across a fabric or ASIC behavior.

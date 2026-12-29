@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 210 feature families, **154** have primary examples, **138** have strict offline cases and **109** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **154** have primary examples, **138** have strict offline cases and **111** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -26,7 +26,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Hostname | V | [local-readback 51](#source-51) · [local-readback 88](#source-88) | [Path](../schema/search.md#match-eos-hostname) | [Vector 3](../../fixtures/typed/eos.json#L1246) | Short name, FQDN, case, escaped labels, replace and default |
 | Domain and resolver | V | [local-readback 905](#source-905) | [Path](../schema/search.md#match-eos-domain-and-resolver) | [Vector 2](../../fixtures/typed/eos.json#L1285) · [Strict 1](../../fixtures/research/eos.json#L318) | Domain suffix, search order, VRF, v4/v6, source interface |
-| Banners | V | — | [Path](../schema/search.md#match-eos-banners) | [Vector 2](../../fixtures/typed/eos.json#L1342) · [Strict 1](../../fixtures/research/eos.json#L339) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
+| Banners | V | [local-readback 1106](#source-1106) | [Path](../schema/search.md#match-eos-banners) | [Vector 2](../../fixtures/typed/eos.json#L1342) · [Strict 12](../../fixtures/research/eos.json#L339) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
 | Clock | V | [local-readback 905](#source-905) | — | [Strict 1](../../fixtures/research/eos.json#L325) | Time zone, DST recurrence, UTC offset and local logging |
 | NTP | V | [local-readback 51](#source-51) | [Path](../schema/search.md#match-eos-ntp) | [Vector 3](../../fixtures/typed/eos.json#L1457) · [Strict 1](../../fixtures/research/eos.json#L178) | Server, peer, prefer, polling, version, source VRF and authentication |
 | PTP and SyncE | H | [caveat 822](#source-822) | — | [Plan 8](../../fixtures/hardware/eos.json#L3) | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
@@ -42,7 +42,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Redundancy | H | — | — | [Plan 8](../../fixtures/hardware/eos.json#L111) | Standby supervisor, SSO, NSF, BGP NSR, switchover, redundant power feeds and managed application HA |
 | Boot and upgrade | P | — | — | [Strict 5](../../fixtures/research/eos.json#L1193) | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L675) | Archive, checkpoint, rollback, commit confirmed and persistence |
-| Event automation | V | — | — | [Vector 3](../../fixtures/typed/eos.json#L5189) · [Strict 1](../../fixtures/research/eos.json#L1046) | Applet, scheduler, event trigger, on-box script and restricted runtime |
+| Event automation | V | [local-readback 1108](#source-1108) | — | [Vector 3](../../fixtures/typed/eos.json#L5189) · [Strict 3](../../fixtures/research/eos.json#L1046) | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | [documented 390](#source-390) | — | — | DHCP options, identity, bootstrap, template assignment, image drift |
 | Licensing | P | — | — | — | Entitlements, evaluation tags, feature gates and offline registration |
 
@@ -298,7 +298,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | NX-OS feature activation | - | — | — | — | Feature dependencies, licensing, feature-set, VDC scope and removal ordering |
 | IOS XR hierarchy | - | — | — | — | Admin versus XR, interface preconfigure, bundles, groups, inherit and commit model |
-| EOS extensions | V | — | — | [Vector 2](../../fixtures/typed/eos.json#L4384) · [Strict 2](../../fixtures/research/eos.json#L1333) | Daemon config, aliases, extensions, management API transport and config sessions |
+| EOS extensions | V | [local-rejection 1109](#source-1109) · [local-rejection 1110](#source-1110) | — | [Vector 2](../../fixtures/typed/eos.json#L4384) · [Strict 2](../../fixtures/research/eos.json#L1333) | Daemon config, aliases, extensions, management API transport and config sessions |
 | SONiC persistence | - | — | — | — | CONFIG_DB saved versus running, incremental patch, defaults, FRR split versus unified |
 | SONiC ASIC namespaces | - | — | — | — | Front-end/back-end ASIC, VOQ, fabric, per-namespace config and synchronization |
 | VyOS configuration tree | - | — | — | — | Set/delete, show commands, config.boot, groups, commit-confirm and rollback |
@@ -1839,3 +1839,27 @@ Both transports retained the standard ACL and later an undefined SSL profile ref
 **local-rejection** · [cEOSarm 4.35.8M second SSH and HTTPS transports](../../fixtures/captures/eos/bindings/provenance.json)
 
 Secondary transport names returned diagnostics before their port commands. Neither appeared under its service during two reads. This does not establish a limit for every release or topology.
+
+### Source 1106
+
+**local-readback** · [cEOSarm 4.35.8M banner editor](../../fixtures/captures/eos/banners/observations.json)
+
+Two reads per phase matched through initial entry, independent replacements, restoration and staged deletion. Empty lines, indentation and command-like text remained data. No login or persistence check.
+
+### Source 1108
+
+**local-readback** · [cEOSarm 4.35.8M interface event handler](../../fixtures/captures/eos/declarations/observations.json)
+
+A link status handler was stored with trigger Ethernet1. Both reads matched the delay change from 60 to 15 seconds, restoration and removal. No intentional link change or action execution check.
+
+### Source 1109
+
+**local-rejection** · [cEOSarm 4.35.8M package repository spellings](../../fixtures/captures/eos/declarations/repositories.json)
+
+The global primary example and five nested spellings each returned Invalid input. No matching declaration on either read after any attempt. No package actions.
+
+### Source 1110
+
+**local-rejection** · [cEOSarm 4.35.8M package declaration](../../fixtures/captures/eos/declarations/observations.json)
+
+One global and two nested spellings returned diagnostics. No package declaration appeared on either read. This observation is limited to these inputs and this build.

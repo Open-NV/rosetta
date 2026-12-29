@@ -16,7 +16,9 @@ _XR_POLICY = re.compile(
 )
 _HANDLER = re.compile(r"event-handler ([A-Za-z][A-Za-z0-9_-]{0,31})")
 _ACTION = re.compile(r"action bash echo ([A-Za-z][A-Za-z0-9_-]{0,31})")
-_INTERFACE_TRIGGER = re.compile(r"trigger on-intf ethernet ([1-9][0-9]{0,3}) operstatus")
+_INTERFACE_TRIGGER = re.compile(
+    r"trigger on-intf (?:ethernet ([1-9][0-9]{0,3})|Ethernet([1-9][0-9]{0,3})) operstatus"
+)
 
 
 def _fail(message="Invalid or unsupported event registration configuration"):
@@ -162,7 +164,12 @@ class Projection:
             if trigger := _INTERFACE_TRIGGER.fullmatch(command):
                 if "trigger" in row:
                     _fail("Duplicate EOS event trigger")
-                row.update({"trigger": "interface-operstatus", "interface": int(trigger[1])})
+                row.update(
+                    {
+                        "trigger": "interface-operstatus",
+                        "interface": int(trigger[1] or trigger[2]),
+                    }
+                )
                 return True
             if delay := re.fullmatch(r"delay (0|[1-9][0-9]{0,4})", command):
                 if "delay" in row:

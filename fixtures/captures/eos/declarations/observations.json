@@ -1,0 +1,121 @@
+{
+  "plan_sha256": "f64e539695a534d5ccbf7a7f1e6f3a1e1a02e20fa2b5592e91e6778dd85340d9",
+  "preflight": true,
+  "phases": {
+    "initial": {
+      "outcomes": [
+        [
+          "prompt",
+          2
+        ],
+        [
+          "prompt",
+          2
+        ],
+        [
+          "prompt",
+          2
+        ],
+        [
+          "diagnostic",
+          0
+        ]
+      ],
+      "immediate": {
+        "lines": [
+          "event-handler LAB-LINK",
+          "   trigger on-intf Ethernet1 operstatus",
+          "   action bash echo LAB_LINK",
+          "   delay 60"
+        ],
+        "unknown": 0
+      },
+      "repeat": {
+        "lines": [
+          "event-handler LAB-LINK",
+          "   trigger on-intf Ethernet1 operstatus",
+          "   action bash echo LAB_LINK",
+          "   delay 60"
+        ],
+        "unknown": 0
+      }
+    },
+    "changed": {
+      "outcomes": [
+        [
+          "prompt",
+          2
+        ],
+        [
+          "diagnostic",
+          1
+        ],
+        [
+          "diagnostic",
+          1
+        ]
+      ],
+      "immediate": {
+        "lines": [
+          "event-handler LAB-LINK",
+          "   trigger on-intf Ethernet1 operstatus",
+          "   action bash echo LAB_LINK",
+          "   delay 15"
+        ],
+        "unknown": 0
+      },
+      "repeat": {
+        "lines": [
+          "event-handler LAB-LINK",
+          "   trigger on-intf Ethernet1 operstatus",
+          "   action bash echo LAB_LINK",
+          "   delay 15"
+        ],
+        "unknown": 0
+      }
+    },
+    "restored": {
+      "outcomes": [
+        [
+          "prompt",
+          2
+        ]
+      ],
+      "immediate": {
+        "lines": [
+          "event-handler LAB-LINK",
+          "   trigger on-intf Ethernet1 operstatus",
+          "   action bash echo LAB_LINK",
+          "   delay 60"
+        ],
+        "unknown": 0
+      },
+      "repeat": {
+        "lines": [
+          "event-handler LAB-LINK",
+          "   trigger on-intf Ethernet1 operstatus",
+          "   action bash echo LAB_LINK",
+          "   delay 60"
+        ],
+        "unknown": 0
+      }
+    },
+    "removed": {
+      "outcomes": [
+        [
+          "prompt",
+          1
+        ]
+      ],
+      "immediate": {
+        "lines": [],
+        "unknown": 0
+      },
+      "repeat": {
+        "lines": [],
+        "unknown": 0
+      }
+    }
+  },
+  "complete": true
+}

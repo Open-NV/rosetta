@@ -811,14 +811,12 @@ class Projection:
         if self.routing_policy.cli(os, s) or self.maps.cli(os, s):
             self.open_family = None
             return True
-        if (
-            not s.parents
-            and os == "eos"
-            and line in {"banner login", "banner motd"}
-            and s.fields
-            and len(s.fields) == 1
-        ):
-            assign(self.system, line.split()[1] + "-banner", s.fields[0])
+        if not s.parents and os == "eos" and line in {"banner login", "banner motd"} and s.fields:
+            kind = line.split()[1]
+            if {f"{kind}-banner", f"eos-{kind}-text"} & self.system.keys():
+                raise ConfigError("Repeated EOS banner stage")
+            text = "\n".join(s.fields)
+            assign(self.system, management.eos_banner_leaf(kind, text), text)
             return True
         if not s.parents and os == "eos" and eos_tracking.consume(line, self.system):
             return True

@@ -40,6 +40,8 @@ def main():
         "translate-asternos-urpf",
         "parse-cisco-epc",
         "translate-cisco-epc",
+        "parse-cnim-storm",
+        "translate-cnim-storm",
         "check-sdwan-upgrade",
         "validate",
         "merge",
@@ -208,6 +210,28 @@ def main():
                 render_program = epc.render_classic_ios_plan if classic else epc.render_capture_plan
                 sys.stdout.write("\n".join(render_program(flat)) + "\n")
             return
+        if args.action in {"parse-cnim-storm", "translate-cnim-storm"}:
+            from . import managed_cnim_storm
+
+            with args.input.open("rb") as stream:
+                payload = stream.read(2049)
+            if len(payload) > 2048:
+                raise ConfigError("Oversized C-NIM storm-control candidate")
+            text = payload.decode("ascii")
+            try:
+                if args.action == "parse-cnim-storm":
+                    candidate = managed_cnim_storm.parse(text)
+                    print(json.dumps({managed_cnim_storm.ROOT: candidate}, indent=2))
+                else:
+                    value = decode_json(text)
+                    if not isinstance(value, dict) or set(value) != {managed_cnim_storm.ROOT}:
+                        raise managed_cnim_storm.CandidateError("invalid wrapper")
+                    sys.stdout.write(
+                        managed_cnim_storm.render_candidate(value[managed_cnim_storm.ROOT])
+                    )
+            except managed_cnim_storm.CandidateError:
+                raise ConfigError("Invalid C-NIM storm-control candidate") from None
+            return
         if args.action == "check-sdwan-upgrade":
             from . import sdwan_upgrade
 
@@ -367,6 +391,8 @@ def main():
             cli.error("Cannot read or validate an AsterNOS uRPF input")
         if args.action in {"parse-cisco-epc", "translate-cisco-epc"}:
             cli.error("Cannot read or validate a bounded Cisco EPC example")
+        if args.action in {"parse-cnim-storm", "translate-cnim-storm"}:
+            cli.error("Cannot read or validate a bounded C-NIM storm-control candidate")
         if args.action == "check-sdwan-upgrade":
             cli.error("Cannot read or validate an offline SD-WAN upgrade plan")
         if args.action == "audit-controller":

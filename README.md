@@ -182,8 +182,11 @@ Review [tracked static routes on IOS and IOS XE](docs/tracked-static-routes.md),
 - [Service VPN integration example](fixtures/devices/managed/README.md) combines [route targets](docs/iosxe-sdwan-l3vpn.md), [multicast](docs/sdwan-multicast.md) and [prefix translation](docs/managed-iosxe-nat.md) on a synthetic managed Ethernet edge.
 - [Service VPN BGP redistribution](docs/managed-bgp-service.md), [static route tracking](docs/managed-tracker-variants.md) and [DHCPv6 server pools](docs/dhcpv6.md) describe the managed IOS XE constraints and unresolved references.
 - [C8000V SD-Routing scope](docs/xe-sd-routing-scope.md) separates a Manager-dependent TLS policy from standalone autonomous CLI support.
+- [Managed C-NIM storm control](docs/managed-cnim-storm-control.md) has a separate candidate parser, YANG module and offline rejection cases. Manager eligibility and physical thresholds remain open.
 - [Managed IOS XE applicability](docs/managed-applicability.md) identifies seven release-specific controller and hardware test plans.
 - [MPLS and LDP](docs/mpls.md) covers forwarding commands, discovery, targeted neighbors and label distribution settings.
+- [EOS banner editing](docs/eos-banners.md), [link triggers](docs/event-registration.md) and [package repository syntax](docs/eos-packages.md) include isolated readbacks and diagnostics.
+- [VyOS Ethernet QoS](lab/vyos/qos/README.md) covers MAC and DSCP matches, CAKE and fair queues with guest readbacks.
 - [Active probes](docs/active-probes.md) and [EOS tracking](docs/eos-tracking.md) distinguish a declaration from an operating probe or client.
 - [Static MAC entries](docs/static-fdb.md) cover forwarding and discard. [MAC aging](docs/mac-aging.md) covers explicit global, VLAN and routed timers.
 - [DHCPv6 relay and server pools](docs/dhcpv6.md) covers all eight relay profiles, selected Cisco server bindings, and [EOS global and subnet DNS readbacks](lab/eos/campaign-dhcpv6.md).
@@ -241,7 +244,7 @@ Review [tracked static routes on IOS and IOS XE](docs/tracked-static-routes.md),
 - [SONiC warm restart](docs/sonic-warm.md) and [event-driven diagnostic settings](docs/sonic-techsupport.md) cover process timers, collection triggers and storage limits.
 - [Standalone FRR configuration](docs/frr-split.md) covers OSPFv3, IS-IS and policy-based routing files separately from CONFIG_DB. [Ethernet link failure and recovery](lab/sonic/split/interior/) checks OSPFv3 and dual-stack IS-IS routes and reachability.
 - [FRR RIP and RIPng files](docs/frr-rip.md) replay fourteen packaged-parser cases. [Two Ethernet partner policies](lab/sonic/rip/partner/) also verify dual-stack import, export and withdrawal with FRR started directly inside SONiC VS.
-- [SONiC OSPFv2, PIM and IGMP](docs/sonic-frr.md) covers the FRR management tables and separate template checks.
+- [SONiC OSPFv2, PIM and IGMP](docs/sonic-frr.md) separates database storage, template checks and direct IGMP daemon state.
 - [VyOS cloud-init](docs/vyos-cloud.md) preserves ordered provisioning commands and validates their paths offline.
 - [EOS USB provisioning files](docs/eos-host.md) cover bootstrap selection and references to trust and enrollment files outside the switch configuration.
 - [SONiC host files](docs/sonic-host.md) cover RADIUS privilege mappings, in-band provisioning and Linux forwarding settings in separate formats.

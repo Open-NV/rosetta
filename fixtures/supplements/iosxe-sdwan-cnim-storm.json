@@ -1,0 +1,102 @@
+{
+  "profile": "iosxe_sdwan",
+  "qualification_status": "unknown",
+  "hardware_scope": "Catalyst 8300 with physical C-NIM-8T, Layer 2 port role",
+  "version_context": {
+    "iosxe_minimum": "17.11.1",
+    "manager_minimum": "20.11",
+    "pairing_claim": false
+  },
+  "sources": [
+    "https://www.cisco.com/c/en/us/td/docs/routers/cloud_edge/c8300/Interface_Module_SCG/c-nim-4x-8m-8t/b-c-nim-4x-8m-8t-scg-book/m-c-nim-4x-c-nim-8t-module-cg.html",
+    "https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8300-series-edge-platforms/catalyst-8000-series-gigabit-ethernet-lan-wan-modules-ds.html",
+    "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-lan-switching.html"
+  ],
+  "assumption": "The C-NIM guide documents percentage thresholds and optional trap/shutdown actions on physical switch ports. The data sheet separately states IOS XE 17.11.1 and SD-WAN Manager 20.11 module-support floors. The managed qualified LAN-switching chapter does not list storm-control. Accepted cases are documented-syntax candidates; rejected cases are outside this bounded parser grammar and do not claim a device rejection. No Manager template or device readback is evidenced.",
+  "cases": [
+    {
+      "id": "cnim8t-broadcast-trap",
+      "expected": "accept",
+      "native": "interface GigabitEthernet0/1/2\n storm-control broadcast level 70.00 50.00\n storm-control action trap\n",
+      "reason": "The module guide shows broadcast high/low percentages and documents trap action."
+    },
+    {
+      "id": "cnim8t-multicast-shutdown",
+      "expected": "accept",
+      "native": "interface GigabitEthernet0/1/3\n storm-control multicast level 65.00 45.00\n storm-control action shutdown\n",
+      "reason": "The module guide documents multicast threshold and shutdown action."
+    },
+    {
+      "id": "cnim8t-unicast-no-action",
+      "expected": "accept",
+      "native": "interface GigabitEthernet0/1/7\n storm-control unicast level 70.00 50.00\n",
+      "reason": "The module guide documents unicast threshold configuration; action is optional in the procedure."
+    },
+    {
+      "id": "cnim8t-all-types-trap",
+      "expected": "accept",
+      "native": "interface GigabitEthernet0/1/2\n storm-control broadcast level 70.00 50.00\n storm-control multicast level 70.00 50.00\n storm-control unicast level 70.00 50.00\n storm-control action trap\n",
+      "reason": "Combines the three documented traffic classes on one physical port."
+    },
+    {
+      "id": "cnim8t-percent-short-form",
+      "expected": "accept",
+      "native": "interface GigabitEthernet0/1/4\n storm-control broadcast level 70 50\n",
+      "reason": "The guide describes percentage levels and shows two thresholds. The integer spelling is a bounded CLI-parser assumption, not a spelling explicitly shown in the guide."
+    },
+    {
+      "id": "cnim8t-first-port-offset-zero",
+      "expected": "accept",
+      "native": "interface GigabitEthernet0/1/0\n storm-control broadcast level 100.00 0.00\n",
+      "reason": "The module guide numbers C-NIM-8T ports from offset 0 through 7. This boundary example stays in the documented percentage range."
+    },
+    {
+      "id": "cnim8t-out-of-range-high",
+      "expected": "reject",
+      "native": "interface GigabitEthernet0/1/2\n storm-control broadcast level 101.00 50.00\n",
+      "reason": "Outside percentage threshold bounds used by this typed candidate. No device rejection is inferred."
+    },
+    {
+      "id": "cnim8t-low-above-high",
+      "expected": "reject",
+      "native": "interface GigabitEthernet0/1/2\n storm-control broadcast level 40.00 50.00\n",
+      "reason": "The low threshold must not exceed the high threshold in this typed candidate. No device rejection is inferred."
+    },
+    {
+      "id": "cnim8t-bps-unit-outside-evidence",
+      "expected": "reject",
+      "native": "interface GigabitEthernet0/1/2\n storm-control broadcast level bps 1000000 500000\n",
+      "reason": "The C-NIM module guide documents percentage thresholds, not bps. This case is outside the supplement grammar, not a device rejection claim."
+    },
+    {
+      "id": "cnim8t-pps-unit-outside-evidence",
+      "expected": "reject",
+      "native": "interface GigabitEthernet0/1/2\n storm-control multicast level pps 1000 500\n",
+      "reason": "The C-NIM module guide documents percentage thresholds, not pps. This case is outside the supplement grammar, not a device rejection claim."
+    },
+    {
+      "id": "cnim8t-unknown-unicast-outside-evidence",
+      "expected": "reject",
+      "native": "interface GigabitEthernet0/1/2\n storm-control unknown-unicast level 70.00 50.00\n",
+      "reason": "The module guide lists unicast, broadcast, and multicast only. This case is outside the source-bounded grammar; no device rejection is inferred."
+    },
+    {
+      "id": "cnim8t-port-outside-module",
+      "expected": "reject",
+      "native": "interface GigabitEthernet0/1/8\n storm-control broadcast level 70.00 50.00\n",
+      "reason": "The C-NIM-8T guide numbers ports 0 through 7; offset 8 is outside this module-specific candidate."
+    },
+    {
+      "id": "cnim8t-unrelated-interface-command",
+      "expected": "reject",
+      "native": "interface GigabitEthernet0/1/2\n storm-control broadcast level 70.00 50.00\n shutdown\n",
+      "reason": "Only the documented storm-control children are modeled by this standalone candidate."
+    },
+    {
+      "id": "cnim8t-action-without-threshold",
+      "expected": "reject",
+      "native": "interface GigabitEthernet0/1/2\n storm-control action trap\n",
+      "reason": "The bounded candidate requires at least one traffic threshold."
+    }
+  ]
+}

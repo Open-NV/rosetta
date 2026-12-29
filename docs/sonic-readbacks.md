@@ -64,8 +64,9 @@ passed.
 | [Prefix limits](../fixtures/captures/sonic/campaigns/sonic-prefix-limits-9/manifest.json) | 9 of 9 | [Limit, threshold, explicit booleans and restart bounds](sonic-prefix-limits.md) |
 | [Large-community selectors](../fixtures/captures/sonic/campaigns/sonic-large-communities-6/manifest.json) | 6 of 6 | [IPv4 and IPv6 neighbor families](bgp-large-communities.md) |
 | [Proxy and gratuitous ARP](../fixtures/captures/sonic/campaigns/sonic-arp-12/manifest.json) | 12 of 12 | [Routed ports, SVIs and VRF assignments](sonic-proxy-arp.md) |
+| [IGMP query and join rows](../fixtures/captures/sonic/campaigns/sonic-igmp-12/manifest.json) | 12 of 12 | [Timer bounds and source-specific keys](sonic-frr.md) on Ethernet, aggregate and VLAN interfaces |
 | [IPv6 RA MTU](../fixtures/captures/sonic/campaigns/sonic-ra-mtu-6/manifest.json) | 6 of 6 | [Advertised values and omission](sonic-icmp.md) on four routed interface tables |
-| Total | 481 of 485 | Four distinct input cases with type changes |
+| Total | 493 of 497 | Four distinct input cases with type changes |
 
 All manifests record the same SONiC VS build, `master.1318746-cbd805516`, and the same local image digest. The totals count each case ID once. A retry with different input types has its own ID. The suite compares each supplied row against an isolated CONFIG_DB write and read. It checks the serialized input digest, each observed field and its JSON type. The public projection omits unrelated rows. A matching port-channel reference, for instance, does not prove the port exists or that the switch can apply that queue map. This test covers database representation only. No MACsec profile, production configuration or key material was used.
 

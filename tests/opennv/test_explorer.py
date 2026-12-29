@@ -172,6 +172,7 @@ def test_proposals_and_procedures_remain_discoverable_without_primary_or_live_cr
             assert (checkout / path).resolve().is_relative_to(checkout / "fixtures")
     for key in [
         ("iosxe_sdwan", "Boot and upgrade"),
+        ("iosxe_sdwan", "Storm control"),
         ("sonic", "QinQ and EVC"),
         ("vyos", "DHCP snooping"),
         ("vyos", "Port security"),

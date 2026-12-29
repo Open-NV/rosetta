@@ -774,6 +774,8 @@ eos,research,eos-dci-multidomain-vrf,eos-dci-external-bgp-neighbor-or-group,1
 eos,research,eos-dci-multidomain-vrf,eos-dci-external-bgp-neighbor-or-group,2
 eos,research,eos-dci-multidomain-vrf,eos-dci-vrf,1
 eos,research,eos-dot1x-authenticator-edge,dot1x-radius-server,1
+eos,research,eos-event-handler-link-delay,eos-event-handler-ethernet,1
+eos,research,eos-event-handler-link-replace,eos-event-handler-ethernet,1
 eos,research,eos-explicit-deny-sequence,route-map-prefix-list,1
 eos,research,eos-file-systems-crash-nfs,eos-nfs-crash-directory,1
 eos,research,eos-file-systems-crash-nfs,eos-nfs-crash-external-export,1
@@ -1226,9 +1228,11 @@ vyos,research,vyos-policy-route-ipv6-200,pbr-interface,1
 vyos,research,vyos-policy-route-ipv6-main,pbr-interface,1
 vyos,research,vyos-policy-step-goto,route-map-prefix-list,1
 vyos,research,vyos-policy-step-next,route-map-prefix-list,1
+vyos,research,vyos-qos-cake-integer-rtt-and-options,vyos-qos-interface,1
 vyos,research,vyos-qos-cake-percentage,vyos-qos-interface,1
 vyos,research,vyos-qos-cake-single-attachment,vyos-qos-interface,1
 vyos,research,vyos-qos-fair-limits,vyos-qos-interface,1
+vyos,research,vyos-qos-fair-queue-pinned-boundaries,vyos-qos-interface,1
 vyos,research,vyos-qos-fair-single-attachment,vyos-qos-interface,1
 vyos,research,vyos-qos-four-policy-interfaces,vyos-qos-interface,1
 vyos,research,vyos-qos-four-policy-interfaces,vyos-qos-interface,2
@@ -1236,6 +1240,7 @@ vyos,research,vyos-qos-four-policy-interfaces,vyos-qos-interface,3
 vyos,research,vyos-qos-four-policy-interfaces,vyos-qos-interface,4
 vyos,research,vyos-qos-limiter-dscp,vyos-qos-interface,1
 vyos,research,vyos-qos-limiter-single-attachment,vyos-qos-interface,1
+vyos,research,vyos-qos-priority-ethernet-and-dscp-match,vyos-qos-interface,1
 vyos,research,vyos-qos-priority-queue-dscp-ef,vyos-qos-interface,1
 vyos,research,vyos-qos-priority-single-attachment,vyos-qos-interface,1
 vyos,research,vyos-remote-access-ikev2-x509-ethernet,vyos-remote-access-esp-group,1

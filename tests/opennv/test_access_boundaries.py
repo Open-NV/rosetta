@@ -144,6 +144,7 @@ def test_eos_declares_resources_without_activation():
     assert check.candidate.round_trip
     assert set(check.candidate.issues) == {
         "eos-extension-repository-source-trust-review-required",
+        "eos-extension-repository-ceos-4-35-8m-syntax-review-required",
         "eos-kvm-platform-image-and-capacity-review-required",
     }
     model = parse("eos", text)

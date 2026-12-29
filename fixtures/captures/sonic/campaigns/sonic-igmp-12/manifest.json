@@ -1,0 +1,72 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-igmp-12",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 12,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-igmp-query-interval-max",
+      "status": "passed",
+      "input_sha256": "0898076f312e3cee3c058577408796221e3f82e1bb10c04e487f9a6cdab2bf2c"
+    },
+    {
+      "case_id": "sonic-igmp-query-response-max",
+      "status": "passed",
+      "input_sha256": "f4251845130c6873467bb89fed81f67d264b74640ff2f5ec45647c18b4cffb3e"
+    },
+    {
+      "case_id": "sonic-igmp-last-member-interval-max",
+      "status": "passed",
+      "input_sha256": "e4fe89111f0c2a412dacf8254eae978a2c66834a320cb93404d7b3c407208dad"
+    },
+    {
+      "case_id": "sonic-igmp-timer-min",
+      "status": "passed",
+      "input_sha256": "705e11868027b21af50c0c42bb11281f575cd56a136ec86a8b4c2a5fb035ee0e"
+    },
+    {
+      "case_id": "sonic-igmp-response-below-interval",
+      "status": "passed",
+      "input_sha256": "79629b5bd6db14896767e9a288414100447a0ce9fd779e931a9670069a5ba331"
+    },
+    {
+      "case_id": "sonic-igmp-response-default-query",
+      "status": "passed",
+      "input_sha256": "e172792e92df77ffc4bb4d0e1ecf7493fd2b39cbb45e975f61b257448e6e8c59"
+    },
+    {
+      "case_id": "sonic-igmp-interval-default-response",
+      "status": "passed",
+      "input_sha256": "074b6d35863b9206da4aff20eb2805b065d35057d41f5ce0fa593facd0b73113"
+    },
+    {
+      "case_id": "sonic-igmp-join-ethernet",
+      "status": "passed",
+      "input_sha256": "458c807106d2d7be07ca90f3cf623ecdcfd23f6b139a880f9fcbbafe5ee214fa"
+    },
+    {
+      "case_id": "sonic-igmp-join-portchannel",
+      "status": "passed",
+      "input_sha256": "19c5ebc98ecfa90f0cf2cff931ea6332093f54b006ce31afc224ace836c6b5a4"
+    },
+    {
+      "case_id": "sonic-igmp-join-vlan",
+      "status": "passed",
+      "input_sha256": "f450c5eabbd7ce258f89fefad173974ab8d19e4313567172c2408076e4547945"
+    },
+    {
+      "case_id": "sonic-igmp-join-two-sources",
+      "status": "passed",
+      "input_sha256": "38d5e2e09e812dbb192e10d769f55d60a95ceab39cef6018d40eba01188fdb16"
+    },
+    {
+      "case_id": "sonic-igmp-join-and-query",
+      "status": "passed",
+      "input_sha256": "71ffafa6d136ed3f512121c7aa1c44d9431bbc6e2ba3f411aab95cd83e697817"
+    }
+  ]
+}

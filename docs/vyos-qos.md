@@ -1,7 +1,7 @@
 # VyOS Ethernet traffic policies
 
 The `vyos-qos` container holds policies keyed by name, classes keyed by ID,
-DSCP selectors keyed by match name and bindings keyed by interface and
+named DSCP or Ethernet MAC selectors and bindings keyed by interface and
 direction. An interface must select a declared policy. Every accepted
 configuration retains the policy and direction on rendering. A successful
 model comparison still requires queue, traffic and link capacity review.
@@ -10,14 +10,15 @@ model comparison still requires queue, traffic and link capacity review.
 | --- | --- | --- |
 | CAKE | Egress | Rate, flow isolation, optional NAT lookup, numeric RTT in milliseconds, normal or aggressive ACK filtering |
 | Fair Queue | Egress | Packet limit 1–127, hash interval 0–2147483647 seconds |
-| Priority Queue | Egress | Class 1–7, IPv4 and IPv6 DSCP selectors, queue type and required default queue |
+| Priority Queue | Egress | Class 1–7, IPv4 and IPv6 DSCP selectors, Ethernet source or destination MAC selectors, queue type and required default queue |
 | Limiter | Ingress | Class 1–4090, DSCP selection, bandwidth, burst, exceed action and default settings |
 
 The parser preserves explicit burst suffixes so it never has to guess
 whether a target expands a unit in powers of two or ten. The bandwidth
 subset includes positive integers, bit-rate suffixes and 1–100 percent.
 Link speed must be checked separately for percentage rates. The typed
-controls do not cover every matching rule, shaper tree or RED threshold.
+controls do not cover every matching rule, shaper tree or RED threshold. Each
+named Priority Queue match currently carries one criterion.
 
 The [rolling guide](https://docs.vyos.io/en/rolling/configuration/trafficpolicy/index.html)
 explains policy selection. The pinned [CLI definitions](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/qos.xml.in),

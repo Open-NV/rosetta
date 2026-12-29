@@ -1,0 +1,74 @@
+{
+  "opennv-rosetta:device": {
+    "vyos-qos": {
+      "profile": "vyos",
+      "policy": [
+        {
+          "name": "LAB-PRIO",
+          "kind": "priority-queue",
+          "default-queue-type": "drop-tail",
+          "vyos-qos-class": [
+            {
+              "id": 1,
+              "vyos-qos-match": [
+                {
+                  "name": "LAB-MAC-SRC",
+                  "ether-source": "02:00:00:00:70:01"
+                },
+                {
+                  "name": "LAB-MAC-DST",
+                  "ether-destination": "02:00:00:00:70:02"
+                },
+                {
+                  "name": "LAB-IPV4",
+                  "family": "ip",
+                  "field": "dscp",
+                  "value": "EF"
+                },
+                {
+                  "name": "LAB-IPV6",
+                  "family": "ipv6",
+                  "field": "dscp",
+                  "value": "CS6"
+                }
+              ],
+              "queue-type": "fair-queue"
+            }
+          ]
+        },
+        {
+          "name": "LAB-CAKE",
+          "kind": "cake",
+          "bandwidth": "20mbit",
+          "flow-isolation": "triple-isolate",
+          "flow-isolation-nat": true,
+          "rtt-ms": 100,
+          "ack-filter": "aggressive"
+        },
+        {
+          "name": "LAB-FAIR",
+          "kind": "fair-queue",
+          "queue-limit": 127,
+          "hash-interval": 10
+        }
+      ],
+      "vyos-qos-binding": [
+        {
+          "interface": "eth0",
+          "direction": "egress",
+          "policy": "LAB-PRIO"
+        },
+        {
+          "interface": "eth1",
+          "direction": "egress",
+          "policy": "LAB-CAKE"
+        },
+        {
+          "interface": "eth2",
+          "direction": "egress",
+          "policy": "LAB-FAIR"
+        }
+      ]
+    }
+  }
+}

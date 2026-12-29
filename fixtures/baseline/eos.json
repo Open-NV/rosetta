@@ -626,6 +626,163 @@
       }
     }
   },
+  "eos-banner-editor-clear-login": {
+    "native_sha256": "e271a88110207abdbfdbc71f18b34f693d10e14be6061053861e16bc617a99d7",
+    "statements": 1,
+    "syntax_sha256": "3acc5d369e1a946a91ed3f854f660daadb21c1a4bfa8b3da42ca04b2830e7863",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "eos-motd-text": "ROSETTA LAB MESSAGE\n!\nhostname BANNER-ONLY\nend\nReturn to lab."
+          }
+        }
+      }
+    }
+  },
+  "eos-banner-editor-fixed-width": {
+    "native_sha256": "3100821d3bb3597bbd39902251293b836a4a78df8c6f95f164a36adc08dc3540",
+    "statements": 1,
+    "syntax_sha256": "908194aa77e6fb0915a661057b70eff523d80c75d0b78421a8fa945a33bbafd6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "eos-motd-text": "   Ethernet 1    \n   Ethernet 2    "
+          }
+        }
+      }
+    }
+  },
+  "eos-banner-editor-hostname": {
+    "native_sha256": "3d0397fb6b37fce8fe44d91d067f5b5192439acb594d6453ba0a1f49c05fb71e",
+    "statements": 1,
+    "syntax_sha256": "2c6d762fd49e3f3643b9cfcceed96afe5dcdda0b7031bd0af1c8b62e6866d268",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "eos-login-text": "Welcome to $(hostname)\nUse requires authorization."
+          }
+        }
+      }
+    }
+  },
+  "eos-banner-editor-initial": {
+    "native_sha256": "ad92e1dc469437dae96cceae649463a2b423414156b1c5fd526dea2c7e1dccef",
+    "statements": 2,
+    "syntax_sha256": "8aaaacdb02092703de796fc8f76fc257a5aa9a20e4bfb9b0566a9b82ee1e2a49",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "eos-login-text": "ROSETTA LAB ACCESS\n\n  Approved sessions only.\nEnd of notice.",
+            "eos-motd-text": "ROSETTA LAB MESSAGE\n!\nhostname BANNER-ONLY\nend\nReturn to lab."
+          }
+        }
+      }
+    }
+  },
+  "eos-banner-editor-literal-structure": {
+    "native_sha256": "88f37a7955d5e2856bd7eb2c0bab76b27142c5a92443c0f04f81392218f94aa5",
+    "statements": 1,
+    "syntax_sha256": "32d27054cd9df8768f3066a7b3f3a1b13eb7af2735752d2eede4ef4c7a43385e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "eos-motd-text": "line one\nbanner login\ninterface Ethernet1\n  shutdown\n!\nend\nsecond line"
+          }
+        }
+      }
+    }
+  },
+  "eos-banner-editor-padded-single": {
+    "native_sha256": "8340677b266b4019aff6caf4514d2b76364c4a68f2b9a466cfd4971e43b1d034",
+    "statements": 1,
+    "syntax_sha256": "e723105476ee420c45bb5fb27cc448cec2d6d81038f14d53ea0a8a7c7bc2e14f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "eos-motd-text": "  Test session  "
+          }
+        }
+      }
+    }
+  },
+  "eos-banner-editor-punctuation": {
+    "native_sha256": "0743547ea9f7d73a8fc7a42c9404279656af6a194fc8c2c0866dbc204d451faa",
+    "statements": 1,
+    "syntax_sha256": "684b189ab69b0c1e38939696eb155a20b6e1847c442c5346e779af5c3fa4c120",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "eos-motd-text": "Authorized access only.\n\"Site 1\" | NOC; 24/7"
+          }
+        }
+      }
+    }
+  },
+  "eos-banner-editor-repeated-blank": {
+    "native_sha256": "b3c74031fb06434a498f7e572b20d637a0fd24aa008f80dc6fe6a15cb7685979",
+    "statements": 1,
+    "syntax_sha256": "f66516575c4afc066f96b4a5877d758e6d2758e8f80825b1ccd901a8c561fd8f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "eos-motd-text": "\nStart\n\n\nContinue\n"
+          }
+        }
+      }
+    }
+  },
+  "eos-banner-editor-replace-login": {
+    "native_sha256": "e300dc9c32d20554a2f982507f9915bc7976183cfc0a1dbfa4fe9dc1e9bf8a4a",
+    "statements": 2,
+    "syntax_sha256": "ad0284dac0d8281f338936f1a19a22a01a4f65195aaa07fdc27a58dadb968432",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "eos-login-text": "Laboratory notice.\nAn inline EOF is text.\nLaboratory notice.",
+            "eos-motd-text": "ROSETTA LAB MESSAGE\n!\nhostname BANNER-ONLY\nend\nReturn to lab."
+          }
+        }
+      }
+    }
+  },
+  "eos-banner-editor-replace-motd": {
+    "native_sha256": "306a75cfc9b5620fc5181c50edc03807bf6f3f6b4a374af88a17480cbe0cab43",
+    "statements": 2,
+    "syntax_sha256": "5a3a160f9f4a8e0f8382e7ca82f9c7bbb2e6f20ecdae440ca5245c2524f2c6fe",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "eos-login-text": "Laboratory notice.\nAn inline EOF is text.\nLaboratory notice.",
+            "motd-banner": "Ethernet lab online."
+          }
+        }
+      }
+    }
+  },
+  "eos-banner-editor-utf8": {
+    "native_sha256": "f02b9a07aae7359dc7b76fe3335d2b5afccb752a8ae202a334c8cdd67bad94d2",
+    "statements": 1,
+    "syntax_sha256": "9323ded919cf342c238f9160eb753a8809cd6d9cdf739efa24a40c0c5ec57849",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "eos-motd-text": "R\u00e9seau de test\nAcceso autorizado\n\u8a66\u9a13\u74b0\u5883"
+          }
+        }
+      }
+    }
+  },
   "eos-bfd-profile-intervals": {
     "native_sha256": "7b3aa0adc58790489a7a013d0df173fd8ebc0d5ef81f61e24e644f9e11371302",
     "statements": 2,
@@ -4223,6 +4380,50 @@
               "message": "LAB_EVENT",
               "name": "LAB-ECHO",
               "trigger": "onboot"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-event-handler-link-delay": {
+    "native_sha256": "96746524053fe107a66e1f0f8a3cf245742ba006c3a6cf6fdd3b3da1a5e7abf0",
+    "statements": 4,
+    "syntax_sha256": "7803c997ce4131c4c9b4312ec474ca7d8ca49eb96ef74bc42a41428519ce2509",
+    "typed": {
+      "opennv-rosetta:device": {
+        "event-registration": {
+          "event-handler": [
+            {
+              "action": "echo",
+              "delay": 60,
+              "interface": 1,
+              "message": "LAB_LINK",
+              "name": "LAB-LINK",
+              "trigger": "interface-operstatus"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-event-handler-link-replace": {
+    "native_sha256": "4af4f1a911f29e3c66edc4449853dd60629b6cf6a4eeea975439549de0f1931b",
+    "statements": 4,
+    "syntax_sha256": "29c565ebf2bce58668ab9b92f887b570cefaa523c73663e1db20246032dafea6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "event-registration": {
+          "event-handler": [
+            {
+              "action": "echo",
+              "delay": 15,
+              "interface": 1,
+              "message": "LAB_LINK",
+              "name": "LAB-LINK",
+              "trigger": "interface-operstatus"
             }
           ],
           "profile": "eos"

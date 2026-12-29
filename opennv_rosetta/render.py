@@ -961,6 +961,8 @@ def translate(platform, candidate):
     nxos_fabric.require_profile(platform, device)
     nbar.validate_device(platform, device.get("interfaces", {}).get("interface", []))
     system_config = device.get("system", {}).get("config", {})
+    if platform != "eos" and management.EOS_BANNERS & system_config.keys():
+        raise ConfigError("EOS editor text requires an EOS target")
     _check_ntp_target(platform, system_config)
     if (
         platform != "sonic"

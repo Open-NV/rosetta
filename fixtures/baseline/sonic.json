@@ -8769,6 +8769,306 @@
       }
     }
   },
+  "sonic-igmp-interval-default-response": {
+    "native_sha256": "074b6d35863b9206da4aff20eb2805b065d35057d41f5ce0fa593facd0b73113",
+    "statements": 1,
+    "syntax_sha256": "c527449240e3b0ead119d99c2aed19eb45d18cdde01b51e3454b4fd7fc0debfb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "sonic-frr": {
+            "sonic-igmp-query": [
+              {
+                "config": {
+                  "enabled": true,
+                  "query-interval": 11,
+                  "version": 3
+                },
+                "interface": "Ethernet8.20"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-igmp-join-and-query": {
+    "native_sha256": "71ffafa6d136ed3f512121c7aa1c44d9431bbc6e2ba3f411aab95cd83e697817",
+    "statements": 2,
+    "syntax_sha256": "2ea597d33b9e5327ea939bb49ef103067e524728be8111dd898e19f957c2c252",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "sonic-frr": {
+            "sonic-igmp-join": [
+              {
+                "config": {
+                  "enable": true
+                },
+                "group": "232.64.0.1",
+                "interface": "Ethernet8",
+                "source": "192.0.2.100"
+              }
+            ],
+            "sonic-igmp-query": [
+              {
+                "config": {
+                  "enabled": true,
+                  "last-member-query-count": 3,
+                  "last-member-query-interval": 25,
+                  "query-interval": 125,
+                  "query-max-response-time": 80,
+                  "version": 3
+                },
+                "interface": "Ethernet8"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-igmp-join-ethernet": {
+    "native_sha256": "458c807106d2d7be07ca90f3cf623ecdcfd23f6b139a880f9fcbbafe5ee214fa",
+    "statements": 1,
+    "syntax_sha256": "aafbf947ca55cb67a1bbae144ca50d0cf50bd49cff3156133153a8739854e5fb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "sonic-frr": {
+            "sonic-igmp-join": [
+              {
+                "config": {
+                  "enable": true
+                },
+                "group": "232.64.0.1",
+                "interface": "Ethernet8",
+                "source": "192.0.2.100"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-igmp-join-portchannel": {
+    "native_sha256": "19c5ebc98ecfa90f0cf2cff931ea6332093f54b006ce31afc224ace836c6b5a4",
+    "statements": 1,
+    "syntax_sha256": "0224eebcdd73843c91b5c7ce03f62a01387bc5521cab17e782522638c544061d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "sonic-frr": {
+            "sonic-igmp-join": [
+              {
+                "config": {
+                  "enable": true
+                },
+                "group": "232.64.0.2",
+                "interface": "PortChannel10",
+                "source": "198.51.100.1"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-igmp-join-two-sources": {
+    "native_sha256": "38d5e2e09e812dbb192e10d769f55d60a95ceab39cef6018d40eba01188fdb16",
+    "statements": 2,
+    "syntax_sha256": "3fd5cca72b8f92ee82cd859a7560c8a0b925fce438c044ed74f6d1eefd92a7b0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "sonic-frr": {
+            "sonic-igmp-join": [
+              {
+                "config": {
+                  "enable": true
+                },
+                "group": "232.64.0.1",
+                "interface": "Ethernet8",
+                "source": "192.0.2.100"
+              },
+              {
+                "config": {
+                  "enable": true
+                },
+                "group": "232.64.0.1",
+                "interface": "Ethernet8",
+                "source": "192.0.2.101"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-igmp-join-vlan": {
+    "native_sha256": "f450c5eabbd7ce258f89fefad173974ab8d19e4313567172c2408076e4547945",
+    "statements": 1,
+    "syntax_sha256": "98006dda8468567af4e9f2809aac72f8e4578da3e0e1b73ffe1b0e716911df82",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "sonic-frr": {
+            "sonic-igmp-join": [
+              {
+                "config": {
+                  "enable": true
+                },
+                "group": "239.1.2.3",
+                "interface": "Vlan20",
+                "source": "203.0.113.9"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-igmp-last-member-interval-max": {
+    "native_sha256": "083b73c00f941c5954fc544ced0c7c13c7a75c956aaa650f47af1d79e1078d51",
+    "statements": 1,
+    "syntax_sha256": "365a476c15b8d358464f9f87fef4cec17245ac5b7177bd8b3343afa573085a8a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "sonic-frr": {
+            "sonic-igmp-query": [
+              {
+                "config": {
+                  "enabled": true,
+                  "last-member-query-count": 255,
+                  "last-member-query-interval": 65535
+                },
+                "interface": "Ethernet8"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-igmp-query-interval-max": {
+    "native_sha256": "731e9be7b3349219a66794580c48748d5b115cd2e10a86150a0f91652f30ad2b",
+    "statements": 1,
+    "syntax_sha256": "d021cf1f2ebad63550f287e15a09a556e0cb4043f0d065eacd2faaf56a25196e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "sonic-frr": {
+            "sonic-igmp-query": [
+              {
+                "config": {
+                  "enabled": true,
+                  "query-interval": 65535,
+                  "version": 2
+                },
+                "interface": "Ethernet8"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-igmp-query-response-max": {
+    "native_sha256": "86e5d655a7a8b344be9a462b28659163dcb8aabd2628e59ca03ad53b00ab460c",
+    "statements": 1,
+    "syntax_sha256": "1b70da59ce7151ca376b7c0bb6f241c6ef8653a3a07e4ca457f26856f6172684",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "sonic-frr": {
+            "sonic-igmp-query": [
+              {
+                "config": {
+                  "enabled": true,
+                  "query-interval": 6554,
+                  "query-max-response-time": 65535,
+                  "version": 3
+                },
+                "interface": "Ethernet8"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-igmp-response-below-interval": {
+    "native_sha256": "79629b5bd6db14896767e9a288414100447a0ce9fd779e931a9670069a5ba331",
+    "statements": 1,
+    "syntax_sha256": "8f5eb2d7c32ac0426b8f0e3754f97055514b8bbafca60374d58c898281b4266a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "sonic-frr": {
+            "sonic-igmp-query": [
+              {
+                "config": {
+                  "enabled": true,
+                  "query-interval": 10,
+                  "query-max-response-time": 99,
+                  "version": 3
+                },
+                "interface": "PortChannel10"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-igmp-response-default-query": {
+    "native_sha256": "e172792e92df77ffc4bb4d0e1ecf7493fd2b39cbb45e975f61b257448e6e8c59",
+    "statements": 1,
+    "syntax_sha256": "db209ffe64fd58776a3a0060c1caf87114f784098ab91f0e74c0452ef0ad286f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "sonic-frr": {
+            "sonic-igmp-query": [
+              {
+                "config": {
+                  "enabled": true,
+                  "query-max-response-time": 1249,
+                  "version": 3
+                },
+                "interface": "Vlan20"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-igmp-timer-min": {
+    "native_sha256": "705e11868027b21af50c0c42bb11281f575cd56a136ec86a8b4c2a5fb035ee0e",
+    "statements": 1,
+    "syntax_sha256": "378a16ac2e6b87d29c952e71db72c4222df9cd34c8e158ecc70bb3aa0c932317",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "sonic-frr": {
+            "sonic-igmp-query": [
+              {
+                "config": {
+                  "enabled": true,
+                  "query-interval": 1,
+                  "query-max-response-time": 1,
+                  "version": 3
+                },
+                "interface": "Ethernet8"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "sonic-interface-ipv6": {
     "native_sha256": "113871c6e26c89d6f3f029bcc213fb30a13f3f56132ccf7dd203758cf0b5ea0b",
     "statements": 1,

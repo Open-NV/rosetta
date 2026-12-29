@@ -371,6 +371,7 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
     if packages := device.get("eos-packages"):
         if packages.get("repository"):
             issues.add("eos-extension-repository-source-trust-review-required")
+            issues.add("eos-extension-repository-ceos-4-35-8m-syntax-review-required")
         if packages.get("virtual-machine"):
             issues.add("eos-kvm-platform-image-and-capacity-review-required")
     if "flexvpn" in device:
@@ -1390,6 +1391,9 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             for row in device.get("routing", {}).get(kind, [])
         ):
             issues.add("sonic-static-route-empty-path-slot-review-required")
+        frr = device.get("routing", {}).get("sonic-frr", {})
+        if frr.get("sonic-igmp-join") or frr.get("sonic-igmp-query"):
+            issues.add("sonic-igmp-routed-interface-pimd-and-membership-review-required")
         if "sonic-mac" in device:
             issues.add("sonic-mac-acl-distribution-and-hardware-review-required")
         if access := device.get("sonic-access"):

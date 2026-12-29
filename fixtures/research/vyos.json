@@ -3743,5 +3743,26 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
     "assumption": "BMP config contains two named views with TEST-NET collector address. Official docs require committing system frr bmp and then rebooting or restarting FRR before adding BMP targets. Do not include this target in the single-commit candidate or perform collector operations.",
     "native": "set system frr bmp\nset protocols bgp bmp target LAB address 192.0.2.240\nset protocols bgp bmp target LAB port 5000\nset protocols bgp bmp target LAB monitor ipv4-unicast post-policy\nset protocols bgp bmp target LAB monitor ipv6-unicast local-rib\n"
+  },
+  {
+    "id": "vyos-qos-priority-ethernet-and-dscp-match",
+    "feature": "classification",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/include/qos/class-match.xml.i",
+    "assumption": "Pinned VyOS QoS match grammar includes named Ethernet source and destination MAC leaves and IPv4 or IPv6 DSCP criteria. The candidate keeps each named matcher to one criterion and uses documentation-only MAC values.",
+    "native": "set qos policy priority-queue LAB-PRIO default queue-type drop-tail\nset qos policy priority-queue LAB-PRIO class 1 match LAB-MAC-SRC ether source 02:00:00:00:70:01\nset qos policy priority-queue LAB-PRIO class 1 match LAB-MAC-DST ether destination 02:00:00:00:70:02\nset qos policy priority-queue LAB-PRIO class 1 match LAB-IPV4 ip dscp EF\nset qos policy priority-queue LAB-PRIO class 1 match LAB-IPV6 ipv6 dscp CS6\nset qos policy priority-queue LAB-PRIO class 1 queue-type fair-queue\nset qos interface eth0 egress LAB-PRIO\n"
+  },
+  {
+    "id": "vyos-qos-cake-integer-rtt-and-options",
+    "feature": "shaping-and-scheduling",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/qos.xml.in",
+    "assumption": "Pinned CAKE syntax accepts integer RTT milliseconds, one flow-isolation mode, the valueless NAT option, and aggressive ACK filtering. The target is synthetic and the input only establishes configuration syntax.",
+    "native": "set qos policy cake LAB-CAKE bandwidth 20mbit\nset qos policy cake LAB-CAKE flow-isolation triple-isolate\nset qos policy cake LAB-CAKE flow-isolation-nat\nset qos policy cake LAB-CAKE rtt 100\nset qos policy cake LAB-CAKE ack-filter aggressive\nset qos interface eth1 egress LAB-CAKE\n"
+  },
+  {
+    "id": "vyos-qos-fair-queue-pinned-boundaries",
+    "feature": "shaping-and-scheduling",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/qos.xml.in",
+    "assumption": "Pinned Fair Queue allows queue-limit 1 through 127 and hash-interval 0 through 2147483647. This example uses the upper queue limit and an ordinary perturbation interval; it remains separate from CAKE because both bind egress on eth1.",
+    "native": "set qos policy fair-queue LAB-FAIR queue-limit 127\nset qos policy fair-queue LAB-FAIR hash-interval 10\nset qos interface eth1 egress LAB-FAIR\n"
   }
 ]

@@ -13049,6 +13049,36 @@
     "syntax_sha256": "e6a82f09a0dcd5fe7e9ab82fbbc3b642467279ec9e2d5fb9992e532b43d5962e",
     "typed": null
   },
+  "vyos-qos-cake-integer-rtt-and-options": {
+    "native_sha256": "42ce637e327746a3ff74c9a28af4226aba9457729591b0d89de454834f04ea7f",
+    "statements": 6,
+    "syntax_sha256": "d69fbffdcc4942ad6094aaa2362f74d2b50a93cc8e79dc4bed567285fe42804e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-qos": {
+          "policy": [
+            {
+              "ack-filter": "aggressive",
+              "bandwidth": "20mbit",
+              "flow-isolation": "triple-isolate",
+              "flow-isolation-nat": true,
+              "kind": "cake",
+              "name": "LAB-CAKE",
+              "rtt-ms": 100
+            }
+          ],
+          "profile": "vyos",
+          "vyos-qos-binding": [
+            {
+              "direction": "egress",
+              "interface": "eth1",
+              "policy": "LAB-CAKE"
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-qos-cake-percentage": {
     "native_sha256": "dac36bfe8b66fcb736e3e22e9450ae6523ab4a7dbc8845a7f5f9b3968efd4b9b",
     "statements": 5,
@@ -13128,6 +13158,33 @@
               "direction": "egress",
               "interface": "eth3",
               "policy": "SFQ"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-qos-fair-queue-pinned-boundaries": {
+    "native_sha256": "4e5dc44d57f485ecd3df249f10bf96634fc7c15be6f778c194ace6ede3d4f4f7",
+    "statements": 3,
+    "syntax_sha256": "00088ca79f4f8405d9805cd3b154e37e6e826dd68f7ae3b88bc21380361c1aa3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-qos": {
+          "policy": [
+            {
+              "hash-interval": 10,
+              "kind": "fair-queue",
+              "name": "LAB-FAIR",
+              "queue-limit": 127
+            }
+          ],
+          "profile": "vyos",
+          "vyos-qos-binding": [
+            {
+              "direction": "egress",
+              "interface": "eth1",
+              "policy": "LAB-FAIR"
             }
           ]
         }
@@ -13305,6 +13362,60 @@
               "direction": "ingress",
               "interface": "eth3",
               "policy": "LAB-LIMIT"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-qos-priority-ethernet-and-dscp-match": {
+    "native_sha256": "ecbf06dac46cd51c0d687cbc7f89a5811383b81cf61edf852958d65673bdba20",
+    "statements": 7,
+    "syntax_sha256": "6d818b3d2a7e13d1b9325a0c5b007a54fb76a4cf600ca01a36bfe879f16ab700",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-qos": {
+          "policy": [
+            {
+              "default-queue-type": "drop-tail",
+              "kind": "priority-queue",
+              "name": "LAB-PRIO",
+              "vyos-qos-class": [
+                {
+                  "id": 1,
+                  "queue-type": "fair-queue",
+                  "vyos-qos-match": [
+                    {
+                      "ether-source": "02:00:00:00:70:01",
+                      "name": "LAB-MAC-SRC"
+                    },
+                    {
+                      "ether-destination": "02:00:00:00:70:02",
+                      "name": "LAB-MAC-DST"
+                    },
+                    {
+                      "family": "ip",
+                      "field": "dscp",
+                      "name": "LAB-IPV4",
+                      "value": "EF"
+                    },
+                    {
+                      "family": "ipv6",
+                      "field": "dscp",
+                      "name": "LAB-IPV6",
+                      "value": "CS6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "profile": "vyos",
+          "vyos-qos-binding": [
+            {
+              "direction": "egress",
+              "interface": "eth0",
+              "policy": "LAB-PRIO"
             }
           ]
         }

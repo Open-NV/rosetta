@@ -1,0 +1,109 @@
+{
+  "plan_sha256": "ea3bf036ae73dfc932c7e40d828228dddd4c271416188b8f83f688d325fb8a27",
+  "preflight": true,
+  "phases": {
+    "global": {
+      "outcomes": [
+        [
+          "diagnostic",
+          0,
+          "Invalid input"
+        ]
+      ],
+      "immediate": {
+        "lines": [],
+        "unknown": 0
+      },
+      "repeat": {
+        "lines": [],
+        "unknown": 0
+      }
+    },
+    "nested": {
+      "outcomes": [
+        [
+          "diagnostic",
+          1,
+          "Invalid input"
+        ]
+      ],
+      "immediate": {
+        "lines": [],
+        "unknown": 0
+      },
+      "repeat": {
+        "lines": [],
+        "unknown": 0
+      }
+    },
+    "full-in-mode": {
+      "outcomes": [
+        [
+          "diagnostic",
+          1,
+          "Invalid input"
+        ]
+      ],
+      "immediate": {
+        "lines": [],
+        "unknown": 0
+      },
+      "repeat": {
+        "lines": [],
+        "unknown": 0
+      }
+    },
+    "url-only": {
+      "outcomes": [
+        [
+          "diagnostic",
+          1,
+          "Invalid input"
+        ]
+      ],
+      "immediate": {
+        "lines": [],
+        "unknown": 0
+      },
+      "repeat": {
+        "lines": [],
+        "unknown": 0
+      }
+    },
+    "type-yum": {
+      "outcomes": [
+        [
+          "diagnostic",
+          1,
+          "Invalid input"
+        ]
+      ],
+      "immediate": {
+        "lines": [],
+        "unknown": 0
+      },
+      "repeat": {
+        "lines": [],
+        "unknown": 0
+      }
+    },
+    "type-remote": {
+      "outcomes": [
+        [
+          "diagnostic",
+          1,
+          "Invalid input"
+        ]
+      ],
+      "immediate": {
+        "lines": [],
+        "unknown": 0
+      },
+      "repeat": {
+        "lines": [],
+        "unknown": 0
+      }
+    }
+  },
+  "complete": true
+}

@@ -1,0 +1,119 @@
+{
+  "build_label": "master.1318746-cbd805516",
+  "config_db_applied": false,
+  "daemons": [
+    "zebra",
+    "mgmtd",
+    "pimd"
+  ],
+  "execution": "direct-packaged-frr",
+  "frr": "10.7.1",
+  "guest_sha256": "4af1dc4caffa47b3f7986021f90e574b9f2666ef8a2ef7eca6c4e9b7c9c0deb5",
+  "hardware_tested": false,
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "matched": true,
+  "normal_startup": false,
+  "observations": {
+    "changed": {
+      "config": [
+        "ip igmp",
+        "ip igmp join-group 232.64.0.1 192.0.2.100",
+        "ip igmp last-member-query-count 3",
+        "ip igmp last-member-query-interval 25",
+        "ip igmp query-interval 150",
+        "ip igmp query-max-response-time 80"
+      ],
+      "interface": {
+        "last_member_count": 3,
+        "last_member_timeout_msec": 7500,
+        "local_querier": true,
+        "query_interval": 150,
+        "query_response_msec": 8000,
+        "version": 3
+      },
+      "joined": true,
+      "response": "no-changes-note"
+    },
+    "daemons": [
+      "zebra",
+      "mgmtd",
+      "pimd"
+    ],
+    "final": {
+      "config": [
+        "ip igmp",
+        "ip igmp last-member-query-count 3",
+        "ip igmp last-member-query-interval 25",
+        "ip igmp query-max-response-time 80"
+      ],
+      "interface": {
+        "last_member_count": 3,
+        "last_member_timeout_msec": 7500,
+        "local_querier": true,
+        "query_interval": 125,
+        "query_response_msec": 8000,
+        "version": 3
+      },
+      "joined": false,
+      "response": "no-changes-note"
+    },
+    "initial": {
+      "config": [
+        "ip igmp",
+        "ip igmp last-member-query-count 3",
+        "ip igmp last-member-query-interval 25",
+        "ip igmp query-max-response-time 80"
+      ],
+      "interface": {
+        "last_member_count": 3,
+        "last_member_timeout_msec": 7500,
+        "local_querier": true,
+        "query_interval": 125,
+        "query_response_msec": 8000,
+        "version": 3
+      },
+      "joined": false,
+      "response": "quiet"
+    },
+    "interface": "private-veth-ready",
+    "join": {
+      "config": [
+        "ip igmp",
+        "ip igmp join-group 232.64.0.1 192.0.2.100",
+        "ip igmp last-member-query-count 3",
+        "ip igmp last-member-query-interval 25",
+        "ip igmp query-max-response-time 80"
+      ],
+      "interface": {
+        "last_member_count": 3,
+        "last_member_timeout_msec": 7500,
+        "local_querier": true,
+        "query_interval": 125,
+        "query_response_msec": 8000,
+        "version": 3
+      },
+      "joined": true,
+      "response": "no-changes-note"
+    },
+    "join_command_exit": 0,
+    "restored": {
+      "config": [
+        "ip igmp",
+        "ip igmp join-group 232.64.0.1 192.0.2.100",
+        "ip igmp last-member-query-count 3",
+        "ip igmp last-member-query-interval 25",
+        "ip igmp query-max-response-time 80"
+      ],
+      "interface": {
+        "last_member_count": 3,
+        "last_member_timeout_msec": 7500,
+        "local_querier": true,
+        "query_interval": 125,
+        "query_response_msec": 8000,
+        "version": 3
+      },
+      "joined": true,
+      "response": "no-changes-note"
+    }
+  }
+}

@@ -69,7 +69,7 @@ def test_vyos_post_login_banner_defers_multiline_and_rejects_line_injection(valu
         ("iosxr", "lldp run"),
         ("ios", "banner login #leading#trailing#"),
         ("eos", "banner login\nnever terminated"),
-        ("eos", "banner motd\nline one\nhostname OTHER\nEOF"),
+        ("eos", "banner motd\nline one\n EOF \nEOF"),
         ("vyos", "set service ssh port 0"),
         ("sonic", '{"LLDP":{"GLOBAL":{"enabled":true,"unknown":2}}}'),
         ("sonic", '{"DNS_OPTIONS":{"global":{"search":["example.invalid"]}}}'),
@@ -96,8 +96,11 @@ def test_eos_multiline_banner_stays_opaque():
         (1, "banner motd"),
         (5, "hostname REAL"),
     ]
-    with pytest.raises(ConfigError):
-        parse("eos", native)
+    doc = parse("eos", native)
+    config = doc[ROOT]["system"]["config"]
+    assert config["eos-motd-text"] == "line one\nhostname OTHER"
+    assert config["hostname"] == "REAL"
+    assert parse("eos", translate("eos", doc)) == doc
 
 
 def test_managed_ntp_order_and_options():

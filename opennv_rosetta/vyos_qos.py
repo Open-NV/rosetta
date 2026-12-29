@@ -25,6 +25,7 @@ QUEUES = {"drop-tail", "fq-codel", "fair-queue", "priority", "random-detect"}
 DSCP = set(
     "default reliability throughput lowdelay priority immediate flash flash-override critical internet network AF11 AF12 AF13 AF21 AF22 AF23 AF31 AF32 AF33 AF41 AF42 AF43 CS1 CS2 CS3 CS4 CS5 CS6 CS7 EF".split()
 )
+MAC = re.compile(r"(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}")
 
 
 def _dscp(value):
@@ -181,6 +182,21 @@ class Projection:
                         "field": "dscp",
                         "value": _dscp(tail[4]),
                     }
+                    matches = cls.setdefault("vyos-qos-match", [])
+                    if any(m["name"] == match["name"] for m in matches):
+                        _fail()
+                    matches.append(match)
+                elif (
+                    len(tail) == 5
+                    and tail[0] == "match"
+                    and kind in {"priority-queue", "limiter"}
+                    and tail[2] == "ether"
+                    and tail[3] in {"source", "destination"}
+                    and isinstance(tail[1], str)
+                    and NAME.fullmatch(tail[1])
+                    and MAC.fullmatch(tail[4])
+                ):
+                    match = {"name": tail[1], f"ether-{tail[3]}": tail[4]}
                     matches = cls.setdefault("vyos-qos-match", [])
                     if any(m["name"] == match["name"] for m in matches):
                         _fail()
@@ -350,19 +366,26 @@ def validate(data):
             if not isinstance(matches, list):
                 _fail()
             for match in matches:
-                if (
-                    not isinstance(match, dict)
-                    or set(match) != {"name", "family", "field", "value"}
-                    or not _option(match["family"], {"ip", "ipv6"})
-                    or match["field"] != "dscp"
-                    or (
-                        not _option(match["value"], DSCP)
-                        and not (type(match["value"]) is int and 0 <= match["value"] <= 63)
-                    )
-                ):
+                if not isinstance(match, dict) or not isinstance(match.get("name"), str):
                     _fail()
                 _name(match["name"])
                 if match["name"] in match_names:
+                    _fail()
+                if set(match) == {"name", "family", "field", "value"}:
+                    if (
+                        not _option(match["family"], {"ip", "ipv6"})
+                        or match["field"] != "dscp"
+                        or (
+                            not _option(match["value"], DSCP)
+                            and not (type(match["value"]) is int and 0 <= match["value"] <= 63)
+                        )
+                    ):
+                        _fail()
+                elif set(match) in ({"name", "ether-source"}, {"name", "ether-destination"}):
+                    mac = match.get("ether-source", match.get("ether-destination"))
+                    if not isinstance(mac, str) or not MAC.fullmatch(mac):
+                        _fail()
+                else:
                     _fail()
                 match_names.add(match["name"])
     bound = set()
@@ -426,7 +449,16 @@ def _render_policy(row):
         if "exceed" in cls:
             out.append(f"{prefix} exceed {cls['exceed']}")
         for match in cls.get("vyos-qos-match", []):
-            out.append(f"{prefix} match {match['name']} {match['family']} dscp {match['value']}")
+            if "family" in match:
+                out.append(
+                    f"{prefix} match {match['name']} {match['family']} dscp {match['value']}"
+                )
+            elif "ether-source" in match:
+                out.append(f"{prefix} match {match['name']} ether source {match['ether-source']}")
+            else:
+                out.append(
+                    f"{prefix} match {match['name']} ether destination {match['ether-destination']}"
+                )
         if "queue-type" in cls:
             out.append(f"{prefix} queue-type {cls['queue-type']}")
     return out

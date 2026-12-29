@@ -14,16 +14,19 @@ from opennv_rosetta.sonic_paths import validate as paths
 
 BASE = Path(__file__).parents[2]
 PLAN = json.loads((BASE / "lab/sonic/campaign-frr-26.json").read_text())
+IGMP_PLAN = json.loads((BASE / "lab/sonic/campaign-igmp-12.json").read_text())
 CASES = {
     r["id"]: r
     for r in json.loads((BASE / "fixtures/research/sonic.json").read_text())
-    if r["id"].startswith("sonic-frr-")
+    if r["id"].startswith("sonic-frr-") or r["id"] in IGMP_PLAN["source_fixture_ids"]
 }
 
 
 def test_campaign_covers_pinned_tables_and_only_reviewed_templates():
-    assert len(CASES) == 26
-    assert list(CASES) == PLAN["source_fixture_ids"]
+    assert len(PLAN["source_fixture_ids"]) == 26
+    assert len(IGMP_PLAN["source_fixture_ids"]) == 12
+    assert IGMP_PLAN["source_revision"] == PLAN["source_revision"]
+    assert list(CASES) == PLAN["source_fixture_ids"] + IGMP_PLAN["source_fixture_ids"]
     assert PLAN["source_revision"] == SPEC["revision"]
     assert len(SPEC["cases"]) == 20
     assert {k for case in CASES.values() for k in safe_fixture(case)} == TABLES.keys()

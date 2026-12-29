@@ -194,7 +194,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| IGMP and MLD | P | [local-readback 338](#source-338) · [local-readback 339](#source-339) · [local-readback 340](#source-340) | — | [Strict 3](../../fixtures/research/sonic.json#L1172) | Version, source filters, joins, querier, timers, last member and groups |
+| IGMP and MLD | P | [local-readback 338](#source-338) · [local-readback 339](#source-339) · [local-readback 340](#source-340) · [local-readback 1111](#source-1111) · [local-control-plane 1112](#source-1112) | — | [Strict 15](../../fixtures/research/sonic.json#L1172) | Version, source filters, joins, querier, timers, last member and groups |
 | Snooping | ? | [caveat 705](#source-705) · [caveat 947](#source-947) | — | — | VLAN overrides, static router ports, fast leave, querier and flooding |
 | PIM | P | [local-readback 335](#source-335) · [local-readback 336](#source-336) · [local-readback 337](#source-337) | — | [Strict 3](../../fixtures/research/sonic.json#L1151) | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
 | MSDP and anycast RP | ? | — | — | — | Peers, mesh groups, SA filtering, RP fallback and source address |
@@ -2320,3 +2320,15 @@ All 12 isolated database writes retained their requested fields and types on phy
 **local-readback** · [SONiC VS master.1318746-cbd805516 advertised MTU](../../fixtures/captures/sonic/campaigns/sonic-ra-mtu-6/manifest.json)
 
 All six isolated CONFIG_DB comparisons matched, including VRF scope, VLAN RA options, an omitted MTU and a separate port MTU. Only supplied fields were compared. No RA packets, PMTU behavior, host acceptance or hardware checks.
+
+### Source 1111
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-igmp-12/manifest.json)
+
+All 12 query and source-specific join cases matched in the database. Includes Ethernet, VLAN and port channel keys. No native daemon delivery, MLD or forwarding checked.
+
+### Source 1112
+
+**local-control-plane** · [SONiC VS master.1318746-cbd805516 direct FRR 10.7.1](../../fixtures/captures/sonic/igmp/direct-frr.json)
+
+The manually started IPv4 daemon reported local querier state, timers and source join through a timer change, restoration and withdrawal. Packaged pimd was disabled by default. No CONFIG_DB delivery, MLD or forwarding checked.

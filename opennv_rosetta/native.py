@@ -57,6 +57,10 @@ def inspect(platform, text):
         raise ConfigError("Unknown platform")
     if not isinstance(text, str) or "\x00" in text:
         raise ConfigError("Expected text without NULs")
+    # splitlines() treats several controls as line boundaries. Only LF and
+    # CRLF delimit EOS commands and literal banner lines in this projection.
+    if platform == "eos" and re.search(r"[\v\f\x1c-\x1e\x85\u2028\u2029]|\r(?!\n)", text):
+        raise ConfigError("Unexpected EOS line separator")
     if platform == "sonic":
         data = decode_json(text)
         if not isinstance(data, dict):
