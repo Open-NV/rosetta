@@ -1,0 +1,9 @@
+configure
+management api gnmi
+transport grpc default
+port 16032
+end
+configure
+management api gnmi
+no shutdown
+end

@@ -1,0 +1,15 @@
+configure
+management api gnmi
+transport grpc LABRPC
+port 16031
+end
+configure
+management api netconf
+transport ssh LABSSH
+port 10831
+end
+configure
+management api restconf
+transport https LABHTTPS
+port 16021
+end
