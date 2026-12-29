@@ -85,6 +85,7 @@ def main() -> int:
         "dhcp-lease",
         "dns-probe",
         "pref64",
+        "pref64-wire",
         "rip",
         "rip-tagged",
         "rip-guard",
@@ -115,6 +116,8 @@ def main() -> int:
         }
         else None
     )
+    if phase == "pref64-wire":
+        guest_probe = "pref64_wire"
     extra = phase == "extra"
     config_phase = (
         phase
@@ -218,9 +221,19 @@ def main() -> int:
             scratch_file = scratch_dir / f"{phase}.set"
             shutil.copyfile(candidate, scratch_file)
             scratch_file.chmod(0o600)
+        if guest_probe in {"pref64", "pref64_wire"}:
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(Path(__file__).parent / "pref64/validate.py"),
+                    str(Path(__file__).parent / "pref64/candidate.set"),
+                ],
+                check=True,
+            )
         if guest_probe in {
             "ethernet_tunnels",
             "lacp",
+            "pref64_wire",
             "vrrp",
             "qos",
             "qinq",
@@ -240,15 +253,6 @@ def main() -> int:
             )
         elif guest_probe:
             probe = Path(__file__).parent / guest_probe / "probe.py"
-            if guest_probe == "pref64":
-                subprocess.run(
-                    [
-                        sys.executable,
-                        str(Path(__file__).parent / "pref64/validate.py"),
-                        str(Path(__file__).parent / "pref64/candidate.set"),
-                    ],
-                    check=True,
-                )
             shutil.copyfile(probe, scratch_dir / "probe.py")
         if config_phase:
             if config_phase in {"aaa", "aaa-radius"}:

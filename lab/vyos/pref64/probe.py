@@ -21,7 +21,18 @@ set service router-advert interface eth0 nat64prefix 64:ff9b::/96 valid-lifetime
 """
 EXPECTED = tuple(tuple(shlex.split(line)) for line in CANDIDATE.splitlines() if line)
 FAILURES = frozenset(
-    {"preflight", "interfaces", "routes", "configure", "commit", "readback", "internal"}
+    {
+        "preflight",
+        "interfaces",
+        "routes",
+        "configure",
+        "commit",
+        "readback",
+        "internal",
+        "baseline",
+        "missing",
+        "unexpected",
+    }
 )
 
 
@@ -70,18 +81,22 @@ def read_config() -> list[tuple[str, ...]]:
     return rows(source)
 
 
-def verify_preflight() -> list[tuple[str, ...]]:
-    if os.geteuid() != 0 or Path(__file__).resolve() != Path("/run/rosetta.py"):
+def verify_preflight(*, paired: bool = False) -> list[tuple[str, ...]]:
+    script = Path("/run/rosetta.py")
+    if os.geteuid() != 0 or Path(__file__).resolve() != (script / "fixed.py" if paired else script):
         raise Failed("preflight")
     if not Path("/opt/vyatta/etc/functions/script-template").is_file():
         raise Failed("preflight")
     links = json.loads(run(["ip", "-j", "link", "show"], "interfaces"))
     by_name = {row.get("ifname"): row for row in links if isinstance(row, dict)}
-    if set(name for name in by_name if isinstance(name, str) and name.startswith("eth")) != {
-        "eth0"
-    }:
-        raise Failed("interfaces")
-    if by_name["eth0"].get("address", "").lower() != "52:54:00:12:34:56":
+    expected = {"eth0": "52:54:00:12:34:56"}
+    if paired:
+        expected["eth1"] = "52:54:00:12:34:57"
+    if {
+        name: row.get("address", "").lower()
+        for name, row in by_name.items()
+        if isinstance(name, str) and name.startswith("eth")
+    } != expected:
         raise Failed("interfaces")
     routes = json.loads(run(["ip", "-j", "route", "show", "default"], "routes"))
     if not isinstance(routes, list) or routes:
@@ -120,9 +135,13 @@ def encode_readback(source: str, initial: list[tuple[str, ...]]) -> str:
                     raise Failed("readback")
             rendered[words] = mask
         else:
-            raise Failed("readback")
-    if baseline or set(observed) != set(EXPECTED) or len(observed) != len(EXPECTED):
-        raise Failed("readback")
+            raise Failed("unexpected")
+    # A bare boot-time parent disappears when the address creates a child.
+    # No populated interface or other baseline setting may disappear.
+    if baseline and baseline != [("set", "interfaces", "ethernet", "eth0")]:
+        raise Failed("baseline")
+    if set(observed) != set(EXPECTED) or len(observed) != len(EXPECTED):
+        raise Failed("missing")
     return ",".join(str(rendered[row]) for row in EXPECTED)
 
 
@@ -166,7 +185,10 @@ def main() -> int:
         )
         return 0
     except Failed as error:
-        print(f"ROSETTA_PREF64 status=FAIL reason={error.reason}")
+        reason = (
+            "readback" if error.reason in {"baseline", "missing", "unexpected"} else error.reason
+        )
+        print(f"ROSETTA_PREF64 status=FAIL reason={reason}")
         return 1
     except Exception:
         print("ROSETTA_PREF64 status=FAIL reason=internal")

@@ -34,7 +34,8 @@ def test_candidate_is_exact_and_covers_all_native_prefix_lengths():
     )
     source = PROBE_PATH.read_text(encoding="utf-8")
     assert 'print("\\nROSETTA_STARTED", flush=True)' in source
-    assert 'Path(__file__).resolve() != Path("/run/rosetta.py")' in source
+    assert 'script = Path("/run/rosetta.py")' in source
+    assert 'Path(__file__).resolve() != (script / "fixed.py" if paired else script)' in source
     assert '"52:54:00:12:34:56"' in source
 
 
@@ -249,3 +250,17 @@ def test_runner_registers_pref64_without_network_attachment():
     assert "ROSETTA_EXIT 0" in expect
     assert "{1,59}" in expect
     assert "-netdev user" not in expect and "hostfwd" not in expect
+
+
+def test_only_the_empty_eth0_parent_may_disappear_when_its_address_is_added():
+    empty = ("set", "interfaces", "ethernet", "eth0")
+    text = PROBE.CANDIDATE
+    assert PROBE.encode_readback(text, [empty]) == PROBE.encode_readback(text, [])
+    assert PROBE.encode_readback(" ".join(empty) + "\n" + text, [empty]) == PROBE.encode_readback(
+        text, []
+    )
+    for initial in ([empty[:-1] + ("eth1",)], [empty + ("description", "example")], [empty, empty]):
+        with pytest.raises(PROBE.Failed):
+            PROBE.encode_readback(text, initial)
+    with pytest.raises(PROBE.Failed):
+        PROBE.encode_readback("\n".join(text.splitlines()[1:]), [empty])
