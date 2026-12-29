@@ -128,4 +128,3 @@ proc te_run {} {
 }
 
 set te_allow(|hostname\ ROSETTA-C8000V) 1
-te_run

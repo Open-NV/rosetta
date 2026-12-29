@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 
 from lab.c8000v import replay_urpf as replay
+from lab.c8000v.history import URPF_SHARED_RUNNERS
 from opennv_rosetta import ConfigError, check_device
 
 
@@ -47,6 +48,7 @@ ROOT = Path(__file__).resolve().parents[2]
 RECORDS = ROOT / "fixtures/captures/iosxe/c8000v-urpf-trial-1"
 # Shared launchers evolve. Pin their exact bytes at the recorded revision.
 HISTORICAL = {
+    **URPF_SHARED_RUNNERS,
     "lab/c8000v/run-c8000v-urpf.exp": "937d955cfa56bb9ff3e6b531e0eca3848315ea78e2fd5d2f22e1bf297f36e5d3",
 }
 

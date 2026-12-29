@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 
 import ntc_rosetta
 import opennv_rosetta as app
-from opennv_rosetta import sonic_dell_ptp, sonic_dhcp_snooping, sonic_snooping
+from opennv_rosetta import iosxe_eogre, sonic_dell_ptp, sonic_dhcp_snooping, sonic_snooping
 from opennv_rosetta.render import normalized
 from opennv_rosetta.sonic_paths import validate as sonic_paths
 from opennv_rosetta.vyos_paths import require_valid
@@ -30,6 +30,10 @@ def smoke():
         assert driver.parse({"dev_conf": driver.translate(doc)}).raw_value() == doc
     assert sonic_paths('{"PORT":{"Ethernet0":{"mtu":"1500"}}}').known_fields == 1
     assert require_valid("set system host-name edge-01").valid
+    for case in load("supplements", "iosxe-eogre")["cases"]:
+        model = iosxe_eogre.parse(case["native"])
+        assert model == case["expected"]
+        assert iosxe_eogre.render(model) == case["native"]
     for vendor in ("micas", "dell"):
         for case in load("distribution", f"sonic-{vendor}"):
             if case["feature"] == "PTP and SyncE":

@@ -1,5 +1,7 @@
 # Ethernet tunnels on VyOS
 
+[IOS XE Ethernet over GRE](iosxe-eogre.md) has its own service-provider tunnel examples. The VyOS bridge tests below do not establish interoperability with those tunnels.
+
 The [VyOS Geneve guide](https://docs.vyos.io/en/rolling/configuration/interfaces/geneve.html) and [tunnel guide](https://docs.vyos.io/en/rolling/configuration/interfaces/tunnel.html) describe these Ethernet overlays. The outer links in this lab are Ethernet. Routed GRE and [multipoint GRE with NHRP](nhrp.md) have their own models.
 
 ## Capture and replay

@@ -1,0 +1,37 @@
+module opennv-iosxe-eogre {
+  yang-version 1.1;
+  namespace "urn:opennv:iosxe-eogre";
+  prefix oie;
+  organization "OpenNV";
+  description
+    "Offline typed model for one autonomous Cisco IOS XE Ethernet over GRE
+     tunnel service-provider fragment. This is not a device deployment plan.";
+  revision 2026-12-29 {
+    description "Model a single offline IOS XE EoGRE tunnel.";
+    reference
+      "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ir-eogre.html
+       https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iwag/configuration/xe-16/IWAG_Config_Guide_BookMap/spwifi-eogre.html";
+  }
+
+  container eogre {
+    leaf profile { type enumeration { enum iosxe; } mandatory true; }
+    leaf tunnel-id { type uint16 { range "1..65535"; } mandatory true; }
+    leaf virtual-mac {
+      type string { pattern '[0-9a-fA-F]{4}(\.[0-9a-fA-F]{4}){2}'; }
+    }
+    container address {
+      choice assignment {
+        mandatory true;
+        case dhcp { leaf dhcp { type boolean; mandatory true; must ". = 'true'"; } }
+        case static-ipv4 {
+          leaf ipv4 { type string; mandatory true; }
+          leaf mask { type string; mandatory true; }
+        }
+      }
+    }
+    leaf source { type string { length "1..64"; pattern "[A-Za-z0-9:.]+"; } mandatory true; }
+    leaf transport { type enumeration { enum ipv4; enum ipv6; } mandatory true; }
+    leaf tunnel-key { type uint32 { range "1..4294967295"; } mandatory true; }
+    leaf vlan-id { type uint16 { range "1..4094"; } mandatory true; }
+  }
+}

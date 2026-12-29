@@ -24,6 +24,7 @@ Commands:
   urpf     check fixed isolated dual-stack strict/loose uRPF command forms
   mpls     check isolated Ethernet /31 uRPF and MPLS/LDP configuration
   fabric   verify BGP EVPN first, then probe IOS XE NVE/VNI syntax
+  eogre    check six fixed Ethernet over GRE fragments and two independent reads
   te       probe Ethernet RSVP, OSPF repairs and segment routing in one disposable boot
   servers  check DHCP server scope, then probe one BGP RPKI cache command
   ipsec    verify only the independently allowlisted non-secret IKEv2 proposal and policy
@@ -173,6 +174,9 @@ start_container() {
     readback_env=(-e ROSETTA_C8000V_READBACK=mpls)
   elif [[ "$readback_mode" == 'fabric' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=fabric)
+  elif [[ "$readback_mode" == 'eogre' ]]; then
+    readback_env=(-e ROSETTA_C8000V_READBACK=eogre)
+    test ! -e "$CAPTURE_DIR/c8000v-eogre.psv" || { echo 'Use a fresh cache for EoGRE.' >&2; exit 1; }
   elif [[ "$readback_mode" == 'te' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=te)
     test ! -e "$CAPTURE_DIR/c8000v-te.psv" || { echo 'Use a fresh cache for TE.' >&2; exit 1; }
@@ -257,6 +261,14 @@ PY
     start_status=0
   else
     start_status=$?
+  fi
+  if [[ "$readback_mode" == 'eogre' ]]; then
+    [[ "$start_status" == 0 ]] || return "$start_status"
+    local selected="$CAPTURE_DIR/c8000v-eogre.psv"
+    docker cp "$OWNED_CID:/captures/c8000v-eogre.psv" "$selected" >/dev/null || return 1
+    chmod 600 "$selected"
+    python3 "$SCRIPT_DIR/replay_eogre.py" "$selected"
+    return $?
   fi
   if [[ "$readback_mode" == 'te' ]]; then
     [[ "$start_status" == 0 ]] || return "$start_status"
@@ -476,6 +488,7 @@ case "$command_name" in
   ethernet) start_container ethernet ;;
   urpf) start_container urpf ;;
   fabric) start_container fabric ;;
+  eogre) start_container eogre ;;
   te) start_container te ;;
   servers) start_container servers ;;
   ipsec) start_container ipsec ;;

@@ -1,0 +1,37 @@
+underlay4|interface Loopback2|ip address 198.51.100.2 255.255.255.255
+underlay6|interface Loopback2|ipv6 address 2001:DB8:2::2/128
+literal4|interface Loopback10|ip address 198.51.100.10 255.255.255.255
+literal6|interface Loopback18|ipv6 address 2001:DB8:1::18/128
+t120-ip|interface Tunnel120|ip address 192.0.2.9 255.255.255.252
+t120-source|interface Tunnel120|tunnel source 198.51.100.10
+t120-mode|interface Tunnel120|tunnel mode ethernet gre ipv4
+t120-key|interface Tunnel120|tunnel key 17
+t120-vlan|interface Tunnel120|tunnel vlan 120
+t125-mac-address|interface Tunnel125|mac-address 0200.0000.0125
+t125-ip|interface Tunnel125|ip address 192.0.2.29 255.255.255.252
+t125-source|interface Tunnel125|tunnel source Loopback2
+t125-mode|interface Tunnel125|tunnel mode ethernet gre ipv4
+t125-key|interface Tunnel125|tunnel key 22
+t125-vlan|interface Tunnel125|tunnel vlan 125
+t128-ip|interface Tunnel128|ip address 192.0.2.41 255.255.255.252
+t128-source|interface Tunnel128|tunnel source 2001:db8:1::18
+t128-mode|interface Tunnel128|tunnel mode ethernet gre ipv6
+t128-key|interface Tunnel128|tunnel key 25
+t128-vlan|interface Tunnel128|tunnel vlan 128
+t133-mac-address|interface Tunnel133|mac-address 0200.0000.0133
+t133-ip|interface Tunnel133|ip address 192.0.2.61 255.255.255.252
+t133-source|interface Tunnel133|tunnel source Loopback2
+t133-mode|interface Tunnel133|tunnel mode ethernet gre ipv6
+t133-key|interface Tunnel133|tunnel key 30
+t133-vlan|interface Tunnel133|tunnel vlan 133
+t126-ip|interface Tunnel126|ip address dhcp
+t126-source|interface Tunnel126|tunnel source Loopback2
+t126-mode|interface Tunnel126|tunnel mode ethernet gre ipv4
+t126-key|interface Tunnel126|tunnel key 23
+t126-vlan|interface Tunnel126|tunnel vlan 126
+t135-mac-address|interface Tunnel135|mac-address 0200.0000.0135
+t135-ip|interface Tunnel135|ip address dhcp
+t135-source|interface Tunnel135|tunnel source Loopback2
+t135-mode|interface Tunnel135|tunnel mode ethernet gre ipv6
+t135-key|interface Tunnel135|tunnel key 32
+t135-vlan|interface Tunnel135|tunnel vlan 135

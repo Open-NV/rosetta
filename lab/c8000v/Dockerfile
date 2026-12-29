@@ -24,6 +24,7 @@ COPY aaa.cfg aaa-new-model.cfg run-c8000v-aaa.exp replay_aaa.py /lab/
 COPY run-c8000v-full-readback.exp /lab/run-c8000v-full-readback.exp
 COPY fabric.cfg fabric-nve-probe.cfg run-c8000v-fabric.exp /lab/
 COPY te.psv run-c8000v-te.exp /lab/
+COPY eogre.psv run-c8000v-eogre.exp /lab/
 COPY run-c8000v-servers.exp /lab/run-c8000v-servers.exp
 COPY servers/ /lab/servers/
 RUN chmod 0555 /lab/run-container.sh /lab/run-c8000v.exp /lab/run-c8000v-full-readback.exp /lab/run-c8000v-fabric.exp /lab/run-c8000v-servers.exp /lab/run-c8000v-ospfv3.exp /lab/replay_ospfv3.py /lab/run-c8000v-bgp.exp /lab/replay_bgp.py /lab/run-c8000v-tuning.exp /lab/replay_tuning.py /lab/run-c8000v-track.exp /lab/replay_track.py /lab/run-c8000v-aaa.exp /lab/replay_aaa.py /lab/run-c8000v-urpf.exp /lab/replay_urpf.py

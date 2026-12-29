@@ -353,7 +353,7 @@ iosxe,Transport,SR-MPLS,P,typed fragment,,local-incomplete local-rejection,708 7
 iosxe,Transport,SRv6,P,typed fragment,,,864,readback / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,
 iosxe,Transport,SR policy and PCEP,P,typed fragment,,local-incomplete local-rejection,708 710,readback / review negative evidence / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,
 iosxe,Transport,Ethernet OAM,H,typed fragment,iosxe-lab-asr1000-ethernet-cfm-oam,,,readback / deployment qualification,"Check SKU, license and physical behavior",,,,,,,,,
-iosxe,Overlay,GRE and IP tunnels,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release,,,,,,,,,
+iosxe,Overlay,GRE and IP tunnels,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release,,,,,,,,,fixtures/supplements/iosxe-eogre.json
 iosxe,Overlay,DMVPN and NHRP,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release,,,,,,,,,
 iosxe,Overlay,VXLAN,P,typed fragment,,,,readback / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,
 iosxe,Overlay,EVPN,P,typed fragment,,local-incomplete,566 592,readback / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,

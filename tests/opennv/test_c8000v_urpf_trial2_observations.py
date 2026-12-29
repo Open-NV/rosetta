@@ -6,12 +6,14 @@ import json
 from hashlib import sha256
 from pathlib import Path
 
+from lab.c8000v.history import URPF_SHARED_RUNNERS
 from lab.c8000v.replay_urpf import PROBES
 
 ROOT = Path(__file__).resolve().parents[2]
 RECORDS = ROOT / "fixtures/captures/iosxe/c8000v-urpf-trial-2"
 # Shared launchers evolve. Pin their exact bytes at the recorded revision.
 HISTORICAL = {
+    **URPF_SHARED_RUNNERS,
     "lab/c8000v/run-c8000v-urpf.exp": "32071d5ce63a00a7009c1df39c6a4e63e4be2608c9ff3a5eb8e15358a494c16e",
 }
 

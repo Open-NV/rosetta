@@ -1,0 +1,117 @@
+# This module is sourced only after the fixed boot and hostname preflight.
+# It uses the same streaming, banner-aware line selector as the TE probes.
+proc eogre_command {command id} {
+    global timeout terms_prompt_pattern command_timeout_seconds
+    set_stage_timeout "EoGRE command" $command_timeout_seconds $id
+    set result accepted
+    send -- "$command\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { exit 2 }
+        -nocase -re {(% invalid input|% incomplete command|% ambiguous command|unknown command)} {
+            set result rejected
+            exp_continue -continue_timer
+        }
+        -nocase -re {(% *error|% *authorization|% *not authorized|% *failed|% *permission|% *inconsistent|% *cannot|% *not supported|% *unsupported)} {
+            if {$result ne "rejected"} { set result error }
+            exp_continue -continue_timer
+        }
+        -re {ROSETTA-C8000V\(config-if\)# *$} { }
+        -re {ROSETTA-C8000V(\(config[-a-zA-Z0-9_]*\))?# *$} { exit 1 }
+        timeout { puts stderr "C8000V stage: EoGRE missing interface prompt at $id"; exit 124 }
+        eof { qemu_failure "EoGRE interface" }
+    }
+    return $result
+}
+
+proc eogre_read {step} {
+    global timeout terms_prompt_pattern readback_timeout_seconds
+    global te_allow te_seen te_end te_banner te_parent
+    array unset te_seen
+    set te_end 0
+    set te_banner ""
+    set te_parent ""
+    set_stage_timeout "EoGRE readback" $readback_timeout_seconds $step
+    send -- "show running-config\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { exit 2 }
+        -re {([^\r\n]*)[\r\n]+} {
+            # IOS XE can render hexadecimal digits in IPv6 literals in capitals.
+            set line $expect_out(1,string)
+            if {[string trimright $line] eq " tunnel source 2001:DB8:1::18"} {
+                set line " tunnel source 2001:db8:1::18"
+            }
+            if {[catch {te_line $line}]} {
+                puts stderr "C8000V stage: EoGRE $step malformed readback"
+                exit 1
+            }
+            exp_continue -continue_timer
+        }
+        -re {^(\x1b\[[0-9;]*m)*ROSETTA-C8000V#[ \t]*(\x1b\[[0-9;]*m)*$} {
+            if {!$te_end || $te_banner ne "" || ![info exists te_seen(|hostname\ ROSETTA-C8000V)]} {
+                puts stderr "C8000V stage: EoGRE $step incomplete frame"
+                exit 1
+            }
+        }
+        timeout { puts stderr "C8000V stage: EoGRE $step readback timeout"; exit 124 }
+        eof { qemu_failure "EoGRE readback" }
+    }
+    puts stderr "C8000V stage: EoGRE $step selected [array size te_seen] lines"
+    return [array names te_seen]
+}
+
+proc eogre_run {} {
+    global capture te_allow
+    set f [open [file join [file dirname [info script]] eogre.psv] r]
+    set rows [split [string trimright [read $f]] "\n"]
+    close $f
+    if {[llength $rows] != 37} { exit 1 }
+    foreach row $rows {
+        if {[llength [split $row "|"]] != 3} { exit 1 }
+        lassign [split $row "|"] id parent command
+        if {![regexp {^[a-z0-9-]+$} $id] ||
+            ![regexp {^interface (Loopback(2|10|18)|Tunnel(120|125|126|128|133|135))$} $parent] ||
+            ![regexp {^(ip address|ipv6 address|mac-address|tunnel (source|mode|key|vlan)) [a-zA-Z0-9:. /]+$} $command] ||
+            [info exists te_allow($parent|$command)] || [info exists planned($id)]} { exit 1 }
+        set planned($id) 1
+        set te_allow(|$parent) 1
+        set te_allow($parent|$command) 1
+    }
+    set exec_mode {ROSETTA-C8000V# *$}
+    set config_mode {ROSETTA-C8000V\(config\)# *$}
+    set interface_mode {ROSETTA-C8000V\(config-if\)# *$}
+    checked_command end $exec_mode "leave EoGRE setup"
+    checked_command "terminal length 0" $exec_mode "disable pagination"
+    checked_command "terminal width 200" $exec_mode "avoid line wrapping"
+    if {[llength [eogre_read baseline]] != 1} {
+        puts stderr "C8000V stage: EoGRE target already present"
+        exit 1
+    }
+    set current ""
+    foreach row $rows {
+        lassign [split $row "|"] id parent command
+        if {$parent ne $current} {
+            if {$current ne ""} { checked_command end $exec_mode "close interface" }
+            checked_command "configure terminal" $config_mode "enter global"
+            checked_command $parent $interface_mode "enter EoGRE parent"
+            set current $parent
+        }
+        set result($id) [eogre_command $command $id]
+        puts stderr "C8000V stage: EoGRE $id $result($id)"
+    }
+    checked_command end $exec_mode "close EoGRE probe"
+    if {[info exists ::env(ROSETTA_C8000V_SETTLE)] && $::env(ROSETTA_C8000V_SETTLE) eq "1"} { after 15000 }
+    set first [eogre_read first]
+    set second [eogre_read repeat]
+    set out [open "$capture.part" {WRONLY CREAT EXCL} 0600]
+    foreach row $rows {
+        lassign [split $row "|"] id parent command
+        set key "$parent|$command"
+        set a [expr {$key in $first}]
+        set b [expr {$key in $second}]
+        if {($a || $b) && $result($id) ne "accepted"} { exit 1 }
+        puts $out "$id|$result($id)|$a|$b"
+    }
+    close $out
+    file rename "$capture.part" $capture
+    puts stderr "C8000V stage: EoGRE projection complete"
+}

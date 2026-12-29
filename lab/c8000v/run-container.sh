@@ -98,6 +98,15 @@ if [ "${ROSETTA_C8000V_READBACK:-scoped}" = aaa ]; then
 fi
 rm -f /captures/c8000v-fabric-bgp-checkpoint.txt /captures/c8000v-fabric-base.txt
 
+if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = eogre ]; then
+    target=/captures/c8000v-eogre.psv
+    test ! -e "$target"
+    export ROSETTA_C8000V_SETTLE=1
+    timeout --signal=TERM --kill-after=30s 50m expect -f /lab/run-c8000v.exp "$image" "$target"
+    test -s "$target"
+    exit 0
+fi
+
 if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = te ]; then
     target=/captures/c8000v-te.psv
     test ! -e "$target"

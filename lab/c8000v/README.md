@@ -10,6 +10,20 @@ The default local image path is `~/Downloads/c8000v-universalk9_8G_serial.17.18.
 
 The host verifies the local image digest, streams it into the private container storage as a root-owned mode-0400 file, and verifies it again inside the container. QEMU opens the container copy read-only with snapshot mode so guest disk writes go to an ephemeral overlay and are discarded when the runner exits. Only after successful readback does the host copy the sanitized capture out to `~/Library/Caches/opennv-rosetta/c8000v/captures/` with private permissions. A stale capture is removed before every guest run. The host keeps the complete runner log private in the same cache and prints only explicit stage messages. No host file bind mounts are used.
 
+## Ethernet over GRE
+
+The [EoGRE experiment](../../docs/iosxe-eogre.md) has a separate fixed command plan for six synthetic tunnels. It checks the target interfaces are absent before applying the plan. Two complete scans select exact child commands under the expected parent after a settling period. A command can return a prompt without appearing in either scan. Probe acceptance, exact readback and actual forwarding remain separate observations.
+
+Use the same disk verification and build steps below. With other network OS guests stopped, select a fresh external cache for the whole trial.
+
+```sh
+export ROSETTA_CACHE_DIR="$(mktemp -d)"
+bash lab/c8000v/run.sh eogre
+python3 lab/c8000v/replay_eogre.py "$ROSETTA_CACHE_DIR/captures/c8000v-eogre.psv"
+```
+
+A fresh run should be checked for unsupported commands and unstable readbacks even if the script exits successfully. No DHCP, traffic delivery, endpoint compatibility or encryption result follows from the stored lines.
+
 ## Vendor constraints
 
 Cisco's current KVM guide lists supported 17.18.x hosts and gives a `.qcow2` example with one vCPU, 4096 MB, an IDE disk, and a VirtIO NIC. It lists VirtIO as supported from IOS XE 17.4.1 and later and one vCPU with 4 GB minimum. The same guide describes KVM on x86 hardware with virtualization extensions. It does not qualify QEMU TCG on ARM64 Docker, so this runner is a best-effort parser and CLI lab rather than a supported Catalyst 8000V deployment. TCG startup can be slow. The 4 GB guest budget is limited to this synthetic CLI check. [Cisco KVM installation and requirements](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/config/c8000v-installation-configuration-guide/install-cisco-catalyst-8000v-in-kvm-environment/installing-in-kvm-environments-overview.html) · [Cisco KVM CLI sample](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/config/c8000v-installation-configuration-guide/install-cisco-catalyst-8000v-in-kvm-environment/create-vm-using-cli.html) · [Cisco install overview](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/config/c8000v-installation-configuration-guide/installation-overview/overview-of-c8000v-installation.html)

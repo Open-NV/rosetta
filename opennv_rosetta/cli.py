@@ -38,6 +38,8 @@ def main():
         "translate-supermicro-igmp",
         "parse-sonic-dhcp-snooping",
         "translate-sonic-dhcp-snooping",
+        "parse-iosxe-eogre",
+        "translate-iosxe-eogre",
         "parse-dell-ptp",
         "translate-dell-ptp",
         "parse-asternos-urpf",
@@ -254,6 +256,19 @@ def main():
                 else sdwan_upgrade.render_plan(value)
             )
             print(json.dumps({"offline_plan_valid": True, "plan": plan}, indent=2))
+            return
+        if args.action in {"parse-iosxe-eogre", "translate-iosxe-eogre"}:
+            from . import iosxe_eogre
+
+            with args.input.open("rb") as stream:
+                payload = stream.read(65537)
+            if len(payload) > 65536:
+                raise ConfigError("Oversized IOS XE Ethernet over GRE input")
+            text = payload.decode("ascii")
+            if args.action == "parse-iosxe-eogre":
+                print(json.dumps(iosxe_eogre.parse(text), indent=2))
+            else:
+                sys.stdout.write(iosxe_eogre.render(decode_json(text)))
             return
         if args.action in {"parse-dell-ptp", "translate-dell-ptp"}:
             from . import sonic_dell_ptp
