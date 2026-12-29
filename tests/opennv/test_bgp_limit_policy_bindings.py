@@ -231,3 +231,14 @@ def test_broken_outbound_policy_attachment_is_reported(profile):
     issues = check_references(parse(profile, broken))
     assert [issue.code for issue in issues] == [REFERENCE_ISSUES[profile]]
     assert check_device(profile, text, readback=broken).comparison == "different"
+
+
+@pytest.mark.parametrize("profile", PROFILES)
+def test_peer_budget_swaps_survive_syntax_and_reference_checks_but_change_intent(profile):
+    from tools.metric_neighbors import verify_limits
+
+    row = verify_limits(profile, count=8)
+    assert row["neighbors"] == row["policies"] == row["limits"] == 8
+    assert row["detected"] == 3
+    assert set(row["sha256"]) == {"base", "cap", "swap-caps", "swap"}
+    assert len(set(row["sha256"].values())) == 4

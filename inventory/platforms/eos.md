@@ -172,13 +172,13 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Instance and AS | V | [local-rejection 52](#source-52) · [local-readback 88](#source-88) | [Path](../schema/search.md#match-eos-instance-and-as) | [Strict 1](../../fixtures/research/eos.json#L374) | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
-| Neighbors | V | [local-readback 88](#source-88) · [local-control-plane 211](#source-211) · [local-control-plane 353](#source-353) · [local-incomplete 639](#source-639) · [local-control-plane 640](#source-640) · [local-control-plane 641](#source-641) · [local-readback 665](#source-665) · [local-control-plane 869](#source-869) · [local-readback 1001](#source-1001) · [local-control-plane 1002](#source-1002) | [Path](../schema/search.md#match-eos-neighbors) | [Vector 3](../../fixtures/typed/eos.json#L2270) · [Strict 2](../../fixtures/research/eos.json#L45) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
-| Templates | V | [local-readback 905](#source-905) | [Path](../schema/search.md#match-eos-templates) | [Strict 1](../../fixtures/research/eos.json#L381) · [Inspect 1](../../fixtures/research/eos.json#L122) | Peer groups, session/policy templates, inheritance order and overrides |
+| Neighbors | V | [local-readback 88](#source-88) · [local-control-plane 211](#source-211) · [local-control-plane 353](#source-353) · [local-incomplete 639](#source-639) · [local-control-plane 640](#source-640) · [local-control-plane 641](#source-641) · [local-readback 665](#source-665) · [local-control-plane 869](#source-869) · [local-readback 1001](#source-1001) · [local-control-plane 1002](#source-1002) | [Path](../schema/search.md#match-eos-neighbors) | [Vector 3](../../fixtures/typed/eos.json#L2270) · [Strict 11](../../fixtures/research/eos.json#L45) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
+| Templates | V | [local-readback 905](#source-905) | [Path](../schema/search.md#match-eos-templates) | [Strict 4](../../fixtures/research/eos.json#L122) | Peer groups, session/policy templates, inheritance order and overrides |
 | Address families | V | [local-readback 88](#source-88) · [local-control-plane 211](#source-211) · [local-control-plane 353](#source-353) · [local-incomplete 639](#source-639) · [local-control-plane 640](#source-640) · [local-control-plane 641](#source-641) · [local-readback 665](#source-665) | — | [Strict 1](../../fixtures/research/eos.json#L388) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
 | Session protection | V | [local-readback 856](#source-856) | — | [Vector 7](../../fixtures/typed/eos.json#L2368) · [Strict 1](../../fixtures/research/eos.json#L395) | TTL security, multihop, password reference, update source and allowed AS |
 | Timers and restart | V | [local-readback 871](#source-871) · [local-readback 873](#source-873) | [Path](../schema/search.md#match-eos-timers-and-restart) | [Vector 5](../../fixtures/typed/eos.json#L2342) · [Strict 5](../../fixtures/research/eos.json#L402) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
 | Policy attachment | V | [local-readback 352](#source-352) · [local-control-plane 353](#source-353) · [local-incomplete 639](#source-639) · [local-control-plane 640](#source-640) · [local-control-plane 641](#source-641) · [local-control-plane 869](#source-869) · [local-readback 1001](#source-1001) · [local-control-plane 1002](#source-1002) | — | [Vector 1](../../fixtures/typed/eos.json#L2495) · [Strict 1](../../fixtures/research/eos.json#L409) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
-| Prefix limits | V | [local-readback 905](#source-905) | [Path](../schema/search.md#match-eos-prefix-limits) | [Strict 8](../../fixtures/research/eos.json#L416) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
+| Prefix limits | V | [local-readback 905](#source-905) · [local-incomplete 1007](#source-1007) · [local-readback 1008](#source-1008) · [local-readback 1009](#source-1009) · [local-readback 1010](#source-1010) · [local-readback 1011](#source-1011) · [local-readback 1012](#source-1012) · [local-control-plane 1013](#source-1013) · [local-control-plane 1014](#source-1014) · [local-control-plane 1015](#source-1015) · [local-control-plane 1016](#source-1016) · [local-control-plane 1017](#source-1017) · [local-readback 1019](#source-1019) · [local-rejection 1020](#source-1020) · [local-mismatch 1021](#source-1021) · [local-readback 1023](#source-1023) · [local-control-plane 1024](#source-1024) · [local-readback 1025](#source-1025) | [Path](../schema/search.md#match-eos-prefix-limits) | [Strict 20](../../fixtures/research/eos.json#L416) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | V | [local-readback 88](#source-88) · [local-control-plane 211](#source-211) · [local-control-plane 353](#source-353) · [local-control-plane 640](#source-640) · [local-control-plane 641](#source-641) · [local-control-plane 869](#source-869) · [local-control-plane 1002](#source-1002) | — | [Vector 3](../../fixtures/typed/eos.json#L2449) · [Strict 1](../../fixtures/research/eos.json#L423) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | [local-readback 905](#source-905) | — | [Strict 2](../../fixtures/research/eos.json#L430) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
 | Route reflection | V | [local-readback 905](#source-905) | [Path](../schema/search.md#match-eos-route-reflection) | [Strict 2](../../fixtures/research/eos.json#L437) | Client, cluster ID, advertise additional paths, route server and next hop |
@@ -1591,3 +1591,105 @@ The scoped readback matched the prefix rules, two route maps, exporter MED 75 un
 **local-control-plane** · [cEOSarm 4.35.8M export metric after continuation](../../fixtures/captures/eos/policy-med/exchange.json)
 
 Only 198.51.100.0/25 reached the isolated eBGP peer with MED 75 after continuation. The denied prefix remained absent. Inbound selection and withdrawal passed. No forwarding measurement.
+
+### Source 1007
+
+**local-incomplete** · [cEOSarm 4.35.8M limit setup percent 1](../../fixtures/captures/eos/prefix-limits/percent-1/trial.json)
+
+Baseline hostname change returned an unexpected prompt. The trial stopped before applying any prefix limit or starting a peer. Percent trial 2 is independent.
+
+### Source 1008
+
+**local-readback** · [cEOSarm 4.35.8M peer cap hard-1](../../fixtures/captures/eos/prefix-limits/hard-1/trial.json)
+
+The exact global BGP neighbor line neighbor 192.0.2.102 maximum-routes 3 returned in the isolated router process with the expected AF activation and local control prefix.
+
+### Source 1009
+
+**local-readback** · [cEOSarm 4.35.8M peer cap count-1](../../fixtures/captures/eos/prefix-limits/count-1/trial.json)
+
+The exact global BGP neighbor line neighbor 192.0.2.102 maximum-routes 3 warning-limit 2 returned in the isolated router process with the expected AF activation and local control prefix.
+
+### Source 1010
+
+**local-readback** · [cEOSarm 4.35.8M peer cap percent-2](../../fixtures/captures/eos/prefix-limits/percent-2/trial.json)
+
+The exact global BGP neighbor line neighbor 192.0.2.102 maximum-routes 3 warning-limit 50 percent returned in the isolated router process with the expected AF activation and local control prefix.
+
+### Source 1011
+
+**local-readback** · [cEOSarm 4.35.8M peer cap warning-1](../../fixtures/captures/eos/prefix-limits/warning-1/trial.json)
+
+The exact global BGP neighbor line neighbor 192.0.2.102 maximum-routes 3 warning-only returned in the isolated router process with the expected AF activation and local control prefix.
+
+### Source 1012
+
+**local-readback** · [cEOSarm 4.35.8M peer cap unlimited-1](../../fixtures/captures/eos/prefix-limits/unlimited-1/trial.json)
+
+The exact global BGP neighbor line neighbor 192.0.2.102 maximum-routes 0 returned in the isolated router process with the expected AF activation and local control prefix.
+
+### Source 1013
+
+**local-control-plane** · [cEOSarm 4.35.8M hard cap](../../fixtures/captures/eos/prefix-limits/hard-1/exchange.json)
+
+Three selected prefixes survived a duplicate advertisement. The fourth triggered a maximum-prefix Cease and loss of all peer paths while the local control route remained.
+
+### Source 1014
+
+**local-control-plane** · [cEOSarm 4.35.8M warning at count](../../fixtures/captures/eos/prefix-limits/count-1/exchange.json)
+
+A warning count of two produced an early warning log code. The fourth distinct prefix triggered a maximum-prefix Cease and removal of all learned paths. Log timing was not measured.
+
+### Source 1015
+
+**local-control-plane** · [cEOSarm 4.35.8M percentage trial 2](../../fixtures/captures/eos/prefix-limits/percent-2/exchange.json)
+
+The 50 percent form produced an early warning code in the two-route sample. The fourth distinct prefix triggered a maximum-prefix Cease. No convergence timing claim.
+
+### Source 1016
+
+**local-control-plane** · [cEOSarm 4.35.8M warning-only](../../fixtures/captures/eos/prefix-limits/warning-1/exchange.json)
+
+The fourth IPv4 route was absent, the first three remained selected and the peer warning was observed. The same session accepted withdrawal, drain, re-advertisement and final withdrawal.
+
+### Source 1017
+
+**local-control-plane** · [cEOSarm 4.35.8M zero ceiling](../../fixtures/captures/eos/prefix-limits/unlimited-1/exchange.json)
+
+All four routes were selected, then withdrawals and re-advertisement succeeded on one session. This is a control at four routes and provides no scale or forwarding evidence.
+
+### Source 1019
+
+**local-readback** · [cEOSarm 4.35.8M cap boundaries trial 1](../../fixtures/captures/eos/prefix-boundaries/trial-1.json)
+
+Ten exact per-neighbor checks included upper count, percentage endpoints 1 and 100, IPv6 transport, internal peers and a combined numeric warning with warning-only. No routes sent.
+
+### Source 1020
+
+**local-rejection** · [cEOSarm 4.35.8M cap boundaries trial 1](../../fixtures/captures/eos/prefix-boundaries/trial-1.json)
+
+The percentage warning value zero was rejected on this build. Other percentage settings were checked on independent peers.
+
+### Source 1021
+
+**local-mismatch** · [cEOSarm 4.35.8M cap boundaries trial 1](../../fixtures/captures/eos/prefix-boundaries/trial-1.json)
+
+The command with an absolute warning count of zero was accepted. The full spelling was absent from this exact-line readback. This differs from the percentage rejection.
+
+### Source 1023
+
+**local-readback** · [cEOSarm 4.35.8M combined limit and warning](../../fixtures/captures/eos/prefix-limits/combined-1/observed.cfg)
+
+The configured warning count and warning-only flag appeared together under neighbor 192.0.2.102 in the isolated BGP process.
+
+### Source 1024
+
+**local-control-plane** · [cEOSarm 4.35.8M combined limit and warning](../../fixtures/captures/eos/prefix-limits/combined-1/exchange.json)
+
+Both early and overflow warning codes appeared. Three routes remained selected after the fourth announcement. Withdrawal, drain and re-advertisement used the same session. No forwarding or trigger timing claim.
+
+### Source 1025
+
+**local-readback** · [cEOSarm 4.35.8M cap boundaries trial 2](../../fixtures/captures/eos/prefix-boundaries/trial-2.json)
+
+Eight selected forms matched. Two zero counts returned without warning-limit, with warning-only preserved where set. Both corresponding controls, a count of one, and combined count or percent forms matched. No peers.

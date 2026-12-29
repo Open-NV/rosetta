@@ -7,11 +7,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
 | ios | [226](../fixtures/typed/ios.json) | [365](../fixtures/research/ios.json) | 352 | 0 | 148 |
-| iosxe | [255](../fixtures/typed/iosxe.json) | [447](../fixtures/research/iosxe.json) | 422 | 0 | 161 |
+| iosxe | [255](../fixtures/typed/iosxe.json) | [449](../fixtures/research/iosxe.json) | 424 | 0 | 161 |
 | iosxe_sdwan | [252](../fixtures/typed/iosxe_sdwan.json) | [227](../fixtures/research/iosxe_sdwan.json) | 216 | 0 | 95 |
-| nxos | [224](../fixtures/typed/nxos.json) | [382](../fixtures/research/nxos.json) | 352 | 0 | 145 |
+| nxos | [224](../fixtures/typed/nxos.json) | [386](../fixtures/research/nxos.json) | 357 | 0 | 145 |
 | iosxr | [173](../fixtures/typed/iosxr.json) | [481](../fixtures/research/iosxr.json) | 404 | 52 | 139 |
-| eos | [201](../fixtures/typed/eos.json) | [360](../fixtures/research/eos.json) | 338 | 0 | 153 |
+| eos | [201](../fixtures/typed/eos.json) | [383](../fixtures/research/eos.json) | 362 | 0 | 154 |
 | sonic | [123](../fixtures/typed/sonic.json) | [483](../fixtures/research/sonic.json) | 480 | 0 | 179 |
 | vyos | [178](../fixtures/typed/vyos.json) | [452](../fixtures/research/vyos.json) | 441 | 0 | 166 |
 
@@ -836,6 +836,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-bgp-discard-extra-threshold | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html) |
 | iosxe-bgp-discard-extra-service-vrf | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html) |
 | iosxe-bgp-discard-extra-ipv6 | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html) |
+| iosxe-bgp-cap-trial-limits | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html) |
+| iosxe-bgp-cap-trial-limitdefaults | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html) |
 
 ## iosxe_sdwan
 
@@ -1078,7 +1080,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-trunk-port | switching-trunk-port | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_layer_2_interfaces_9x.html) |
 | nxos-lacp-port-channel | switching-etherchannel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x.html) |
 | nxos-vpc-domain | switching-vpc | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x.html) |
-| nxos-bgp-feature | routing-bgp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
+| nxos-bgp-feature | routing-bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
 | nxos-ospf-feature | routing-ospf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html) |
 | nxos-vlan-acl | security-acl | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ip-acls.html) |
 | nxos-macsec-enable | security-macsec | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html) |
@@ -1455,6 +1457,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-bgp-discard-ipv6-threshold | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_m_cmds.pdf#page=140) |
 | nxos-bgp-restart-implied-threshold | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_m_cmds.pdf#page=140) |
 | nxos-bgp-threshold-only | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_m_cmds.pdf#page=140) |
+| nxos-bgp-advertise-standard | routing-bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_s_cmds.html) |
+| nxos-bgp-advertise-extended | routing-bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_s_cmds.html) |
+| nxos-bgp-advertise-both-discard | routing-bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_s_cmds.html) |
+| nxos-bgp-advertise-v6-bare-restart | routing-bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_s_cmds.html) |
 
 ## iosxr
 
@@ -1963,7 +1969,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-ospf-interface | ospf | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
 | eos-static-route | static-route | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
 | eos-vrrp | vrrp | Typed | [Source](https://www.arista.com/en/um-eos/eos-vrrp-and-varp) |
-| eos-bgp-peer-group | bgp-peer-group | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-peer-group | bgp-peer-group | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bgp-evpn | bgp-evpn | Typed | [Source](https://www.arista.com/en/um-eos/eos-vxlan) |
 | eos-ospf-passive-interface | ospf-passive | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
 | eos-ospf-authentication | ospf-auth | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-ospf) |
@@ -2306,6 +2312,29 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-bgp-routes-unlimited | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bgp-routes-percent-boundary | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bgp-routes-count-at-cap | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-routes-combined-warning | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-caps-count-one | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-caps-percentage-warning-only | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-caps-zero-count-warning-only | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-caps-v6-count-warning-only | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-caps-v6-percent-warning-only | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-communities-bare | routing-bgp | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-communities-standard | routing-bgp | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-communities-extended | routing-bgp | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-communities-large | routing-bgp | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-communities-standard-extended | routing-bgp | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-communities-standard-large | routing-bgp | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-communities-extended-large | routing-bgp | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-communities-all-explicit | routing-bgp | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-communities-ipv6-internal | routing-bgp | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-communities-group-ipv6 | templates | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-communities-group-internal | templates | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-cap-trial-hard-1 | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-cap-trial-count-1 | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-cap-trial-percent-2 | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-cap-trial-warning-1 | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-cap-trial-combined-1 | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-cap-trial-unlimited-1 | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 
 ## sonic
 

@@ -1340,6 +1340,202 @@
       }
     }
   },
+  "iosxe-bgp-cap-trial-limitdefaults": {
+    "native_sha256": "399a1fd174de0d1487639352f0e653ccd28cf7697eed8635457ec75016b8d3e5",
+    "statements": 12,
+    "syntax_sha256": "fb2b00b109e600e45741a0b8fa6f91551cc7fea0d522055e96e39fa7e1754d1a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.201"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.19",
+                "config": {
+                  "peer-controls": {
+                    "maximum-prefix": 180,
+                    "profile": "iosxe",
+                    "threshold-percent": 75
+                  },
+                  "remote-as": 64513
+                }
+              },
+              {
+                "address": "192.0.2.20",
+                "config": {
+                  "peer-controls": {
+                    "maximum-prefix": 180,
+                    "profile": "iosxe"
+                  },
+                  "remote-as": 64513
+                }
+              },
+              {
+                "address": "192.0.2.21",
+                "config": {
+                  "peer-controls": {
+                    "maximum-prefix": 190,
+                    "profile": "iosxe",
+                    "threshold-percent": 75,
+                    "warning-only": true
+                  },
+                  "remote-as": 64513
+                }
+              },
+              {
+                "address": "192.0.2.22",
+                "config": {
+                  "peer-controls": {
+                    "maximum-prefix": 200,
+                    "profile": "iosxe",
+                    "restart-minutes": 7,
+                    "threshold-percent": 85
+                  },
+                  "remote-as": 64513
+                }
+              },
+              {
+                "address": "192.0.2.23",
+                "config": {
+                  "peer-controls": {
+                    "discard-excess": true,
+                    "maximum-prefix": 210,
+                    "profile": "iosxe",
+                    "threshold-percent": 75
+                  },
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-bgp-cap-trial-limits": {
+    "native_sha256": "ec03da03076f1b6f840a1fa23d8bbeb8aa5ac9dae3ef2bbc7fc6e876ec86125e",
+    "statements": 20,
+    "syntax_sha256": "c3c5cfd3fe412842cb5166d814bf3debe34e50eebce5f8dc1602001f67356283",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.201"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.11",
+                "config": {
+                  "peer-controls": {
+                    "maximum-prefix": 100,
+                    "profile": "iosxe"
+                  },
+                  "remote-as": 64513
+                }
+              },
+              {
+                "address": "192.0.2.12",
+                "config": {
+                  "peer-controls": {
+                    "maximum-prefix": 110,
+                    "profile": "iosxe",
+                    "threshold-percent": 70
+                  },
+                  "remote-as": 64513
+                }
+              },
+              {
+                "address": "192.0.2.13",
+                "config": {
+                  "peer-controls": {
+                    "maximum-prefix": 120,
+                    "profile": "iosxe",
+                    "warning-only": true
+                  },
+                  "remote-as": 64513
+                }
+              },
+              {
+                "address": "192.0.2.14",
+                "config": {
+                  "peer-controls": {
+                    "maximum-prefix": 130,
+                    "profile": "iosxe",
+                    "threshold-percent": 85,
+                    "warning-only": true
+                  },
+                  "remote-as": 64513
+                }
+              },
+              {
+                "address": "192.0.2.15",
+                "config": {
+                  "peer-controls": {
+                    "maximum-prefix": 140,
+                    "profile": "iosxe",
+                    "restart-minutes": 8
+                  },
+                  "remote-as": 64513
+                }
+              },
+              {
+                "address": "192.0.2.16",
+                "config": {
+                  "peer-controls": {
+                    "maximum-prefix": 150,
+                    "profile": "iosxe",
+                    "restart-minutes": 9,
+                    "threshold-percent": 65
+                  },
+                  "remote-as": 64513
+                }
+              },
+              {
+                "address": "192.0.2.17",
+                "config": {
+                  "peer-controls": {
+                    "discard-excess": true,
+                    "maximum-prefix": 160,
+                    "profile": "iosxe"
+                  },
+                  "remote-as": 64513
+                }
+              },
+              {
+                "address": "192.0.2.18",
+                "config": {
+                  "peer-controls": {
+                    "discard-excess": true,
+                    "maximum-prefix": 170,
+                    "profile": "iosxe",
+                    "threshold-percent": 80
+                  },
+                  "remote-as": 64513
+                }
+              },
+              {
+                "address": "192.0.2.19",
+                "config": {
+                  "peer-controls": {
+                    "maximum-prefix": 180,
+                    "profile": "iosxe",
+                    "threshold-percent": 75
+                  },
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "iosxe-bgp-discard-extra-global": {
     "native_sha256": "392e30e61678e998051a798281eaaf9844f9e4ef96b185dd978b5762176e8b83",
     "statements": 3,

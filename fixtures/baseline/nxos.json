@@ -847,6 +847,181 @@
       }
     }
   },
+  "nxos-bgp-advertise-both-discard": {
+    "native_sha256": "ad0aeffa8ecfd832f919d17e0b1cb1dc6f0837ec0ed1c6adb107782566d717ed",
+    "statements": 7,
+    "syntax_sha256": "ee44daa9a7eb966fae6de198d7c2c1df4aead157c7beb09a5b443d56cf2fc746",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.44",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "discard-excess": true,
+                        "maximum-prefix": 2000,
+                        "profile": "nxos",
+                        "threshold-percent": 80
+                      },
+                      "send-community": "both"
+                    },
+                    "name": "ipv4-unicast",
+                    "profile": "nxos"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "bgp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-bgp-advertise-extended": {
+    "native_sha256": "b710e626d7c35cda4235bb4a131fb5579a19a3f8b00ea41b423ab99293ec3cf3",
+    "statements": 6,
+    "syntax_sha256": "d02601fdb053b64f0a477f6d176d9af2f5b48365ef78650ff063c1d6338ffa4b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:53::12",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "send-community": "extended"
+                    },
+                    "name": "ipv6-unicast",
+                    "profile": "nxos"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "bgp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-bgp-advertise-standard": {
+    "native_sha256": "56dc6230e307e89d30055eff66869461897d8b15b0e2a9b44acbd63c11768b55",
+    "statements": 6,
+    "syntax_sha256": "2379b8391d9041c584981aed5cb7c7382759614d74af289e32df0e97e5233635",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.43",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "send-community": "standard"
+                    },
+                    "name": "ipv4-unicast",
+                    "profile": "nxos"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "bgp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-bgp-advertise-v6-bare-restart": {
+    "native_sha256": "fe1cf339d8879b4af2eee1ebc24e851fd64b4f1cd60ddafc1f46c0a05e932cf9",
+    "statements": 7,
+    "syntax_sha256": "a358157c80c7a63c37a4770702c5b54d69488e8ba9ca1abb7bd8c81069ca76e5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:53::13",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 900,
+                        "profile": "nxos",
+                        "restart-minutes": 5
+                      },
+                      "send-community": "bare"
+                    },
+                    "name": "ipv6-unicast",
+                    "profile": "nxos"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "bgp"
+            ]
+          }
+        }
+      }
+    }
+  },
   "nxos-bgp-as-path-anchored": {
     "native_sha256": "9475c38815e59cee821b5f41a90c832054202b25fea563b5a85e55dda09b75c8",
     "statements": 3,
@@ -1075,7 +1250,43 @@
     "native_sha256": "3b59cca23ea50a99e47b1efa50caae56d6cc06b2857f2f7eb036e657db395b53",
     "statements": 7,
     "syntax_sha256": "e5c0cf76821e5f58bca16fe613ba7b5ca7852087691892550d3dd5c8bbda0518",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.10"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "send-community": "bare"
+                    },
+                    "name": "ipv4-unicast",
+                    "profile": "nxos"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "bgp"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-bgp-graceful-restart-issu": {
     "native_sha256": "966c3971878a936c2fd1091932e74fc7cd92a4411cec70d2a60c9cdc26ed537d",

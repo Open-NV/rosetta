@@ -1991,9 +1991,9 @@
     }
   },
   "sonic-bgp-prefix-limit-threshold-1-warning-only": {
-    "native_sha256": "5683c6fef722822fea487930dbb9ca4d9cb182bb9df24a45c585c95a36a33035",
+    "native_sha256": "ba30b77540bcd2dd616a07e2c3b19333665f30a532be230c0d4082f879093625",
     "statements": 3,
-    "syntax_sha256": "be03e5fa460176b24ab07c657c2a7d0e389de09a745e7373991dcc39c2c0f244",
+    "syntax_sha256": "917221df632e5077d327adf3dd0e3ea8eee93a9fccd38055f662f4f1801ea0c2",
     "typed": {
       "opennv-rosetta:device": {
         "routing": {
@@ -2015,7 +2015,8 @@
                       "peer-controls": {
                         "maximum-prefix": 1000,
                         "profile": "sonic",
-                        "threshold-percent": 1
+                        "threshold-percent": 1,
+                        "warning-only": true
                       }
                     },
                     "name": "ipv4-unicast",
@@ -2030,9 +2031,9 @@
     }
   },
   "sonic-bgp-prefix-limit-threshold-100-enforced": {
-    "native_sha256": "9cf4ecba2b4e3f2301d02afe5c71c6220cbabe789d6b784de85b834cda6a7a71",
+    "native_sha256": "4e2e96b802293d3b73b71a2de7eb26728075dd481e2d21a5d317748810fc11cf",
     "statements": 3,
-    "syntax_sha256": "7f1e4ac6569a1030cc5b64b7d9f3679d43b09ba3e1439ed127b08f3543a69369",
+    "syntax_sha256": "36d7b81937da6f51e327f9026b8ca9a0e484c19a70532d57750f0274bbe49024",
     "typed": {
       "opennv-rosetta:device": {
         "routing": {
@@ -2054,7 +2055,8 @@
                       "peer-controls": {
                         "maximum-prefix": 1000,
                         "profile": "sonic",
-                        "threshold-percent": 100
+                        "threshold-percent": 100,
+                        "warning-only": false
                       }
                     },
                     "name": "ipv4-unicast",

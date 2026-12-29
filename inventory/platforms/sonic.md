@@ -179,7 +179,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Session protection | V | [local-readback 920](#source-920) | — | [Vector 3](../../fixtures/typed/sonic.json#L1738) · [Strict 4](../../fixtures/research/sonic.json#L2838) | TTL security, multihop, password reference, update source and allowed AS |
 | Timers and restart | V | [local-readback 254](#source-254) | — | [Vector 1](../../fixtures/typed/sonic.json#L1712) · [Strict 1](../../fixtures/research/sonic.json#L577) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
 | Policy attachment | V | [local-readback 257](#source-257) · [local-readback 632](#source-632) · [local-readback 634](#source-634) · [local-readback 1003](#source-1003) | — | [Strict 4](../../fixtures/research/sonic.json#L598) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
-| Prefix limits | V | [local-readback 256](#source-256) · [local-readback 359](#source-359) · [local-readback 360](#source-360) · [local-readback 361](#source-361) · [local-readback 632](#source-632) | — | [Strict 14](../../fixtures/research/sonic.json#L591) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
+| Prefix limits | V | [local-readback 256](#source-256) · [local-readback 359](#source-359) · [local-readback 360](#source-360) · [local-readback 361](#source-361) · [local-readback 632](#source-632) · [local-readback 1018](#source-1018) | — | [Strict 14](../../fixtures/research/sonic.json#L591) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | V | [local-readback 253](#source-253) · [local-readback 632](#source-632) · [local-readback 634](#source-634) | [Path](../schema/search.md#match-sonic-origination) | [Strict 7](../../fixtures/research/sonic.json#L570) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | [local-readback 252](#source-252) · [local-readback 632](#source-632) | — | [Strict 4](../../fixtures/research/sonic.json#L563) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
 | Route reflection | V | [local-readback 255](#source-255) · [local-readback 362](#source-362) · [local-readback 363](#source-363) · [local-readback 632](#source-632) | — | [Strict 4](../../fixtures/research/sonic.json#L584) | Client, cluster ID, advertise additional paths, route server and next hop |
@@ -2234,3 +2234,9 @@ Named sets and statements with MED, local preference and inline community fields
 **local-readback** · [SONiC VS master.1318746-cbd805516 declared maps](../../fixtures/captures/sonic/campaigns/sonic-route-map-actions-6/manifest.json)
 
 Six CONFIG_DB cases matched including numeric-string MED, local preference, two inline communities in order, an explicit set and an IPv4 neighbor export list. No policy evaluation or BGP session tested.
+
+### Source 1018
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 prefix caps](../../fixtures/captures/sonic/campaigns/sonic-prefix-limits-9/manifest.json)
+
+Nine IPv4 neighbor AF projections matched including unsigned limits, threshold endpoints, explicit true and false flags and restart intervals of 1 and 65535 seconds. No daemon enforcement, restart timing or routing behavior was tested.

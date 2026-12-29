@@ -14,3 +14,13 @@ Each offline input configures a receive limit of 200 alongside the [export metri
 | [VyOS](vyos.set) | IPv4 unicast | Independent send cap of 40 alongside the receive cap |
 
 **Use these fragments only for offline regression.** The SONiC example has an unfiltered permit. The other policies select one test prefix. None provisions a complete peering, traffic path, inbound filter or change procedure. The [vendor references and separate guest results](../../../docs/bgp-prefix-limits.md) apply to individual settings. These combined examples have no end-to-end lab result.
+
+## Multi-peer regression
+
+Run this from the repository root with Rosetta available in the Python environment.
+
+```sh
+python tools/metric_neighbors.py --prefix-limits
+```
+
+The [offline sweep](../../../tools/metric_neighbors.py) generates 128 synthetic neighbors per profile. Each gets its own receive limit, export policy and metric. It checks the typed value under every peer and compares three readbacks. One increases the final receive limit by one, another swaps the first and last limits and the third swaps the two valid export attachments. All referenced policies still exist. The two swaps leave aggregate totals unchanged. The output contains hashes and counts. This measures configuration drift detection only.

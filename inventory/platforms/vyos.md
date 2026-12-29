@@ -179,7 +179,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Session protection | V | [local-readback 646](#source-646) | — | [Vector 3](../../fixtures/typed/vyos.json#L1726) · [Strict 2](../../fixtures/research/vyos.json#L402) | TTL security, multihop, password reference, update source and allowed AS |
 | Timers and restart | V | [local-readback 369](#source-369) · [local-readback 646](#source-646) | [Path](../schema/search.md#match-vyos-timers-and-restart) | [Vector 3](../../fixtures/typed/vyos.json#L1700) · [Strict 3](../../fixtures/research/vyos.json#L409) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
 | Policy attachment | V | [local-readback 646](#source-646) | — | [Strict 7](../../fixtures/research/vyos.json#L416) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
-| Prefix limits | V | [local-readback 369](#source-369) | [Path](../schema/search.md#match-vyos-prefix-limits) | [Strict 9](../../fixtures/research/vyos.json#L423) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
+| Prefix limits | V | [local-readback 369](#source-369) · [local-readback 1022](#source-1022) | [Path](../schema/search.md#match-vyos-prefix-limits) | [Strict 9](../../fixtures/research/vyos.json#L423) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | V | [local-readback 208](#source-208) · [local-readback 369](#source-369) | — | [Vector 2](../../fixtures/typed/vyos.json#L1807) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | [local-readback 924](#source-924) · [local-readback 926](#source-926) | [Path](../schema/search.md#match-vyos-path-selection) | [Strict 2](../../fixtures/research/vyos.json#L430) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
 | Route reflection | V | [local-readback 369](#source-369) | [Path](../schema/search.md#match-vyos-route-reflection) | [Strict 3](../../fixtures/research/vyos.json#L437) | Client, cluster ID, advertise additional paths, route server and next hop |
@@ -1268,3 +1268,9 @@ Numeric metrics, signed changes and round-trip time operands. Check image valida
 **local-readback** · [VyOS rolling 2026.12.24-0014 route metric trial 1](../../fixtures/captures/vyos/metric/trial-1.json)
 
 Eight clauses committed. All 16 canonical statements returned in device order with equivalent typed models. No peer, traffic or restart test.
+
+### Source 1022
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 dual-stack limits](../../fixtures/captures/vyos/aflimits/provenance.json)
+
+Six statements committed. The IPv4 peer showed separate inbound and outbound caps and the IPv6 peer showed only the outbound cap. Address quoting changed. No peers or persistence exercise.

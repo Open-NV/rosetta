@@ -5,6 +5,7 @@ The default uses 128 synthetic neighbors from the documentation address block.
 Each neighbor gets a dedicated export policy. Tests use the same builder with a smaller peer count.
 """
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -29,13 +30,21 @@ def metric(i):
     return 65535 + 13 * i
 
 
-def input_for(p, count, change=""):
+def cap(i):
+    return 200 + 7 * i
+
+
+def input_for(p, count, change="", *, prefix_limits=False):
     """Clone the profile-specific example, preserving address-family and VRF boundaries."""
     if type(count) is not int or not 2 <= count <= 253:
         raise ValueError("Expected 2 to 253 IPv4 neighbors")
-    if change not in {"", "med", "swap", "unresolved"}:
+    mutations = (
+        {"", "cap", "swap-caps", "swap"} if prefix_limits else {"", "med", "swap", "unresolved"}
+    )
+    if change not in mutations:
         raise ValueError("Unknown mutation")
-    native = (SOURCE / (p + {"sonic": ".json", "vyos": ".set"}.get(p, ".cfg"))).read_text()
+    directory = SOURCE.with_name("prefix-limits") if prefix_limits else SOURCE
+    native = (directory / (p + {"sonic": ".json", "vyos": ".set"}.get(p, ".cfg"))).read_text()
     ids = range(1, count + 1)
 
     def expand(fragment, i, binding=False):
@@ -46,6 +55,14 @@ def input_for(p, count, change=""):
             if change == "unresolved" and i == count:
                 j = count + 1
         text = fragment.replace("192.0.2.2", peer(i)).replace("LAB-EXPORT", name(j))
+        if prefix_limits and binding:
+            owner = {1: count, count: 1}.get(i, i) if change == "swap-caps" else i
+            budget = cap(owner) + int(change == "cap" and i == count)
+            text = (
+                text.replace("maximum-prefix 200", f"maximum-prefix {budget}")
+                .replace("maximum-routes 200", f"maximum-routes {budget}")
+                .replace('"max_prefix_limit": "200"', f'"max_prefix_limit": "{budget}"')
+            )
         amount = str(metric(i) + int(change == "med" and i == count))
         return (
             text.replace("set metric 75", "set metric " + amount)
@@ -158,9 +175,101 @@ def verify(p, count=DEFAULT_COUNT):
     )
 
 
+def verify_limits(p, count=DEFAULT_COUNT):
+    """Verify a peer-by-peer budget, including a swap that preserves all totals."""
+    base = input_for(p, count, prefix_limits=True)
+    model = parse(p, base)
+    assert not check_references(model)
+    assert model == parse(p, translate(p, model))
+    values, bindings = projection(p, model[ROOT])
+    assert values == {name(i): metric(i) for i in range(1, count + 1)}
+    assert bindings == {peer(i): name(i) for i in range(1, count + 1)}
+    expected = {peer(i): cap(i) for i in range(1, count + 1)}
+    assert limits(p, model[ROOT]) == expected
+    digests = {"base": hashlib.sha256(base.encode()).hexdigest()}
+    for mutation in ("cap", "swap-caps", "swap"):
+        text = input_for(p, count, mutation, prefix_limits=True)
+        changed = parse(p, text)
+        assert not check_references(changed)
+        assert changed == parse(p, translate(p, changed))
+        # The two end peers still have valid named export targets in all cases.
+        amounts, targets = projection(p, changed[ROOT])
+        expect_targets = bindings.copy()
+        expect_caps = expected.copy()
+        if mutation == "cap":
+            expect_caps[peer(count)] += 1
+        elif mutation == "swap-caps":
+            expect_caps[peer(1)], expect_caps[peer(count)] = cap(count), cap(1)
+        else:
+            expect_targets[peer(1)], expect_targets[peer(count)] = name(count), name(1)
+        assert amounts == values and targets == expect_targets
+        assert limits(p, changed[ROOT]) == expect_caps
+        assert check_device(p, base, readback=text).comparison == "different"
+        digests[mutation] = hashlib.sha256(text.encode()).hexdigest()
+    assert len(set(digests.values())) == 4
+    return dict(
+        profile=p,
+        neighbors=count,
+        policies=len(values),
+        limits=len(expected),
+        detected=3,
+        sha256=digests,
+    )
+
+
+def limits(p, root):
+    """Read receive limits from the expected native scope only."""
+    bgp = root["routing"]["bgp"]
+    if p == "sonic":
+        rows = root["sonic-bgp"]["session-family"]
+        assert all(
+            r["vrf"] == "default"
+            and r["family"] == "ipv4-unicast"
+            and r["restart-seconds"] == 300
+            and r["warning-only"] is False
+            for r in rows
+        )
+        return {r["address"]: r["maximum-prefix"] for r in rows}
+    if p in ("iosxe", "iosxe_sdwan"):
+        (family,) = bgp["afi-safi" if p == "iosxe" else "vrf-afi-safi"]
+        assert family["name"] == "ipv4-unicast"
+        if p == "iosxe_sdwan":
+            assert family["vrf"] == "10"
+        rows = family["peer" if p == "iosxe" else "neighbor"]
+    else:
+        rows = bgp["neighbor"]
+    result = {}
+    for row in rows:
+        target = row
+        if p in ("nxos", "iosxr", "vyos"):
+            (target,) = row["neighbor-afi-safi"]
+            assert target["name"] == "ipv4-unicast"
+        opts = target["config"]["peer-controls"]
+        assert opts["profile"] == p
+        if p == "vyos":
+            assert opts["maximum-prefix-out"] == 40
+        else:
+            assert opts["threshold-percent"] == 90
+            if p in ("nxos", "iosxr", "iosxe"):
+                assert opts["discard-excess"] is True
+            elif p == "eos":
+                assert opts["warning-only"] is True
+            else:
+                assert opts["restart-minutes"] == 5
+        result[row["address"]] = opts["maximum-prefix"]
+    return result
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without Python optimization to enable the checks")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--prefix-limits",
+        action="store_true",
+        help="Check independent receive limits and policy bindings",
+    )
+    check = verify_limits if parser.parse_args().prefix_limits else verify
     print(
-        json.dumps({"scope": "synthetic offline", "rows": [verify(p) for p in PROFILES]}, indent=2)
+        json.dumps({"scope": "synthetic offline", "rows": [check(p) for p in PROFILES]}, indent=2)
     )
