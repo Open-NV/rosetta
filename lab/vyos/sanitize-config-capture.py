@@ -43,6 +43,15 @@ PHASES: dict[str, dict[str, Any]] = {
         "end": "ROSETTA_BGPCONTROLS_READBACK_END",
         "count": 15,
     },
+    "aflimits": {
+        "candidate": "aflimits.set",
+        "raw": "aflimits.raw.txt",
+        "fixture": None,
+        "start": "ROSETTA_AFLIMITS_READBACK_START",
+        "end": "ROSETTA_AFLIMITS_READBACK_END",
+        "count": 6,
+        "strict_prefixes": ("set protocols bgp ",),
+    },
     "updates": {
         "candidate": "updates.set",
         "raw": "updates.raw.txt",
@@ -663,6 +672,7 @@ def main() -> int:
     # unchanged defaults from a bounded initial readback. Never export a MAC.
     boot_defaults = set()
     if phase in {
+        "aflimits",
         "segment",
         "igp",
         "multicast",
@@ -731,6 +741,7 @@ def main() -> int:
                 "containerbridge": ("set", "container"),
                 "containeridle": ("set", "container"),
                 "containerlog": ("set", "container"),
+                "aflimits": ("set", "protocols", "bgp"),
                 "monitoring": ("set", "service", "monitoring"),
                 "conntrack": ("set", "system", "conntrack"),
                 "webproxy": ("set", "service", "webproxy"),

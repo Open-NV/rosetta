@@ -68,6 +68,8 @@ def test_hosting_evidence_is_scoped_to_commands_only():
         "lab/c8000v/run.sh": "96ccf9c1f71bdb34c116c4b9e433519706062a8c408d9fe64300033d50372091",
         "lab/c8000v/run-container.sh": "29ace52c6961935a8545f7cafef1f9a2d5060f7dddb6068407f4ed2239a2b27a",
         "lab/c8000v/run-c8000v.exp": "5a2d4b14f7f5dcbfab75fe9f1c17e034536d95357b70a41cd0565c5f17453d4d",
+        "lab/c8000v/replay_tuning.py": "1687758aef4cc76f899730d5f1107c5e0f3361416aef5357672ecf87970d1806",
+        "lab/c8000v/run-c8000v-tuning.exp": "6da0fb49aa020f9bfef2ade395601f3d0e81feb6823740b96e2f2e9be5694454",
     }
     for name, digest in trial["runner_sha256"].items():
         if name in historical:
