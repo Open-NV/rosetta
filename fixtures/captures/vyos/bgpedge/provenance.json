@@ -1,0 +1,48 @@
+{
+  "phase": "bgpedge",
+  "guest_version": "VyOS 2026.12.24-0014-rolling",
+  "candidate_sha256": "7fd26788e08fcdf4a1339e0866053d40e5cae8dbe211943dc7fc38fa5134d40e",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "minisign_verified": true,
+  "capture_time_utc": "2026-12-29T06:19:43.289930+00:00",
+  "guest_type": "VyOS rolling live ISO under QEMU TCG",
+  "guest_resources": {
+    "vcpus": 1,
+    "memory_mib": 2048
+  },
+  "container_limits": {
+    "memory_gib": 3,
+    "cpus": 1,
+    "network": "none"
+  },
+  "qemu_network": "one isolated internal hub; no host uplink",
+  "readback_scope": "IPv4 eBGP peer group, import policy, maximum paths, network and static redistribution",
+  "candidate_statement_count": 14,
+  "readback_statement_count": 14,
+  "commit_readback_confirmed": true,
+  "hardware_identity_exported": false,
+  "bgp_session_asserted": false,
+  "route_installation_asserted": false,
+  "forwarding_asserted": false,
+  "test_traffic_injected": false,
+  "configuration_installed": false,
+  "raw_transcript_removed_after_sanitization": true,
+  "observed_warnings": [
+    "BGP neighbor 192.0.2.2 requires address-family"
+  ],
+  "started_utc": "2026-12-29T06:15:34Z",
+  "finished_utc": "2026-12-29T06:19:52Z",
+  "source": "https://docs.vyos.io/en/1.5/configuration/protocols/bgp.html",
+  "runner_sha256": {
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/vyos/run.sh": "ff0c004b60a41a4bcecedf2f26040a3ff456096d660cd79b1b6d9f42a9f962aa",
+    "lab/vyos/run-container.py": "3c67aba95b38352ae7f7f73d2b22a7f403113d877d749474b2f84146c8822ccb",
+    "lab/vyos/run-container.sh": "1f2df4c340c922936cac9308986852d3e32526ba579dee5e7025bdde7f81bc3d",
+    "lab/vyos/run-vyos-config.exp": "ed8169ca4c0ca978da5e504e71c99d0e945e7b323a0989a703617ffa4e741f1f",
+    "lab/vyos/bgpedge/candidate.set": "7fd26788e08fcdf4a1339e0866053d40e5cae8dbe211943dc7fc38fa5134d40e",
+    "lab/vyos/bgpedge/sanitize.py": "9c353cfdbf9b3421e0abc502270efeecc07ea18f2910e91cc0c92b43e58973ac",
+    "lab/vyos/bgpedge/preflight.py": "3a0f11baa221f811b2ef55554352c644aa82ed4d4526aaa0eb2628f76c45a572",
+    "lab/vyos/bgpedge/expected.json": "2846c7e55f856ee5ba7682e5333de360072c2ee3a6a21af2e7d9085d1cd0075b"
+  },
+  "readback_sha256": "9e285159c53e0e2811fe6b493f6137f06c9265edc90cfc1708dd3de8c6dbe165"
+}

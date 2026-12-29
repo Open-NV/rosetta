@@ -872,6 +872,23 @@ class Projection:
                 assign(self.bgp, "local-as", number(m[1]))
             elif legacy and (m := re.fullmatch(r"ip route (\S+) (\d+\.\d+\.\d+\.\d+) (\S+)", line)):
                 self.route(f"{m[1]}/{m[2]}", m[3])
+            elif os in {"ios", "iosxe"} and (
+                m := re.fullmatch(
+                    r"ip route (\d+\.\d+\.\d+\.\d+) (\d+\.\d+\.\d+\.\d+) "
+                    r"(\d+\.\d+\.\d+\.\d+)(?: ([0-9]+))?(?: track ([0-9]+))?",
+                    line,
+                )
+            ):
+                route = {
+                    "prefix": ip(f"{m[1]}/{m[2]}", "network"),
+                    "next-hop": ip(m[3], family=4),
+                    "profile": os,
+                }
+                if m[4] is not None:
+                    route["distance"] = number(m[4])
+                if m[5] is not None:
+                    route["track"] = number(m[5])
+                self.routes.append(route)
             elif not xr and (m := re.fullmatch(r"(ip|ipv6) route (\S+/\d+) (\S+)", line)):
                 if legacy and m[1] == "ip":
                     return False
@@ -1399,6 +1416,33 @@ class Projection:
                     "network",
                     ip(prefix, "network", 4 if af == "ipv4-unicast" else 6),
                 )
+            case (
+                "set",
+                "protocols",
+                "bgp",
+                "address-family",
+                ("ipv4-unicast" | "ipv6-unicast") as af,
+                "redistribute",
+                source,
+                *tail,
+            ):
+                if source not in {"connected", "static"} or af != "ipv4-unicast":
+                    return False
+                if tail and (
+                    len(tail) != 2
+                    or tail[0] != "route-map"
+                    or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}", tail[1])
+                ):
+                    return False
+                family = self.family(af)
+                field = "redistribute-" + source
+                if family.get(field):
+                    raise ConfigError("Duplicate BGP redistribution source")
+                family["profile"] = "vyos"
+                family[field] = True
+                if tail:
+                    family[field + "-route-map"] = tail[1]
+                return True
             case (
                 "set",
                 "protocols",

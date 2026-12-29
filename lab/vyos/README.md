@@ -84,6 +84,8 @@ TCG makes this noticeably slower than native virtualization. With the current Do
 
 ## Additional isolated trials
 
+The [BGP peer group and redistribution trial](../../docs/vyos-bgp-redistribution.md) checks a policy used for both neighbor import and static redistribution.
+
 [Bridge VLANs](bridgevlans/README.md) covers one native member and one tagged trunk, two routed VLAN interfaces, STP, MTU and an administratively disabled second bridge. This is a separate run from the EVPN bond trial.
 
 - [BGP peer controls](README-bgp.md) checks 15 commands against a committed dual-stack configuration.

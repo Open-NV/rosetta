@@ -1,0 +1,14 @@
+set protocols bgp system-as 64512
+set protocols bgp parameters router-id 192.0.2.1
+set protocols bgp peer-group DOC-EDGE remote-as 64513
+set protocols bgp neighbor 192.0.2.2 peer-group DOC-EDGE
+set protocols bgp neighbor 192.0.2.3 remote-as 64514
+set protocols bgp address-family ipv4-unicast maximum-paths ebgp 2
+set protocols bgp address-family ipv4-unicast network 198.51.100.0/24
+set protocols bgp address-family ipv4-unicast redistribute static route-map DOC-IN
+set protocols bgp neighbor 192.0.2.3 address-family ipv4-unicast route-map import DOC-IN
+set policy prefix-list DOC-IN rule 10 action permit
+set policy prefix-list DOC-IN rule 10 prefix 203.0.113.0/24
+set policy route-map DOC-IN rule 10 action permit
+set policy route-map DOC-IN rule 10 match ip address prefix-list DOC-IN
+set policy route-map DOC-IN rule 10 set local-preference 200

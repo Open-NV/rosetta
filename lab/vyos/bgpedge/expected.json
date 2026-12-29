@@ -1,0 +1,100 @@
+{
+  "opennv-rosetta:device": {
+    "vyos-bgp-policy": {
+      "profile": "vyos",
+      "neighbor": [
+        {
+          "address": "192.0.2.3",
+          "vyos-af-policy": [
+            {
+              "family": "ipv4-unicast",
+              "kind": "route-map",
+              "direction": "import",
+              "name": "DOC-IN"
+            }
+          ]
+        }
+      ]
+    },
+    "routing-policy": {
+      "prefix-list": [
+        {
+          "name": "DOC-IN",
+          "family": "ipv4",
+          "rule": [
+            {
+              "sequence": 10,
+              "action": "permit",
+              "prefix": "203.0.113.0/24"
+            }
+          ]
+        }
+      ],
+      "route-map": [
+        {
+          "name": "DOC-IN",
+          "statement": [
+            {
+              "sequence": 10,
+              "action": "permit",
+              "match-ipv4-prefix-list": "DOC-IN",
+              "local-preference": 200
+            }
+          ]
+        }
+      ]
+    },
+    "routing": {
+      "bgp": {
+        "config": {
+          "local-as": 64512,
+          "router-id": "192.0.2.1"
+        },
+        "peer-templates": {
+          "profile": "vyos",
+          "definition": [
+            {
+              "kind": "peer-group",
+              "name": "DOC-EDGE",
+              "config": {
+                "remote-as": 64513
+              }
+            }
+          ]
+        },
+        "afi-safi": [
+          {
+            "name": "ipv4-unicast",
+            "profile": "vyos",
+            "path-selection": {
+              "profile": "vyos",
+              "maximum-ebgp": 2
+            },
+            "network": [
+              "198.51.100.0/24"
+            ],
+            "redistribute-static": true,
+            "redistribute-static-route-map": "DOC-IN"
+          }
+        ],
+        "neighbor": [
+          {
+            "address": "192.0.2.2",
+            "config": {
+              "inherit-session": {
+                "kind": "peer-group",
+                "name": "DOC-EDGE"
+              }
+            }
+          },
+          {
+            "address": "192.0.2.3",
+            "config": {
+              "remote-as": 64514
+            }
+          }
+        ]
+      }
+    }
+  }
+}

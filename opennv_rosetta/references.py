@@ -634,6 +634,9 @@ def check_references(
             ref("pbr-interface", index, name in interface_names)
     tracks = {row["id"] for row in device.get("active-probes", {}).get("track", [])}
     tracks.update(row["id"] for row in system.get("interface-track", []))
+    for index, route in enumerate(routing.get("static-route", []), 1):
+        if "track" in route:
+            ref("static-route-track", index, route["track"] in tracks)
     for index, interface in enumerate(device.get("interfaces", {}).get("interface", []), 1):
         for binding in interface["config"].get("pbr-attachment", []):
             ref("pbr-route-map", index, binding["route-map"] in route_maps)
@@ -819,6 +822,11 @@ def check_references(
             ref("bgp-add-path-policy", index, selection in route_policies)
         if "redistribute-omp-route-map" in family:
             ref("bgp-route-map", index, family["redistribute-omp-route-map"] in route_maps)
+        if family.get("profile") == "vyos":
+            for source in ("connected", "static"):
+                field = "redistribute-" + source + "-route-map"
+                if field in family:
+                    ref("bgp-route-map", index, family[field] in route_maps)
         for peer in family.get("peer", []):
             for field in ("route-map-in", "route-map-out"):
                 if field in peer.get("config", {}):

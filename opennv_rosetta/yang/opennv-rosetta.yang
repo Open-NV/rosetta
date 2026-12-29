@@ -1898,7 +1898,7 @@ module opennv-rosetta {
         }
         list track {
             key "id";
-            leaf id { type uint32 { range "1..2147483647"; } }
+            leaf id { type uint16 { range "1..1000"; } }
             leaf operation-id { type uint32 { range "1..2147483647"; } mandatory true; }
             leaf mode { type enumeration { enum reachability; } mandatory true; }
         }
@@ -8754,6 +8754,15 @@ module opennv-rosetta {
              behavior. They are deliberately distinct keys.";
         }
         uses static-path;
+        leaf profile {
+          type enumeration { enum ios; enum iosxe; }
+          description "Source profile for autonomous IOS/IOS XE static-route options.";
+        }
+        leaf distance { type uint8 { range "1..255"; } }
+        leaf track { type uint16 { range "1..1000"; } }
+        must "not(distance or track) or profile";
+        must "not(profile) or distance or track";
+        must "not(track) or (not(contains(prefix, ':')) and not(contains(next-hop, ':')))";
       }
       container bgp {
         container eos-vpls {
@@ -8877,10 +8886,26 @@ module opennv-rosetta {
             leaf selection-policy { type identifier; }
           }
           leaf name { type enumeration { enum ipv4-unicast; enum ipv6-unicast; enum link-state-link-state; enum link-state; } }
-          leaf profile { type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum iosxr; enum nxos; } }
+          leaf profile { type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum iosxr; enum nxos; enum vyos; } }
           leaf-list network { type prefix; ordered-by user; }
           leaf redistribute-omp { type boolean; }
           leaf redistribute-omp-route-map { type identifier; }
+          leaf redistribute-connected {
+            type boolean;
+            must ". = 'true' and ../name = 'ipv4-unicast' and ../profile = 'vyos'";
+          }
+          leaf redistribute-connected-route-map {
+            type identifier;
+            must "../redistribute-connected = 'true'";
+          }
+          leaf redistribute-static {
+            type boolean;
+            must ". = 'true' and ../name = 'ipv4-unicast' and ../profile = 'vyos'";
+          }
+          leaf redistribute-static-route-map {
+            type identifier;
+            must "../redistribute-static = 'true'";
+          }
           list peer-group-limit {
             key "name";
             description

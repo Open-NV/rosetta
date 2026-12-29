@@ -627,6 +627,19 @@ def validate(candidate):
                 raise ConfigError("Discard route cannot specify another interface")
         elif ip(hop, family=ip_network(prefix).version) != hop:
             raise ConfigError("Use canonical route keys")
+        if {"profile", "distance", "track"} & set(row):
+            if row.get("profile") not in {"ios", "iosxe"}:
+                raise ConfigError(
+                    "Tracked or distance-qualified static routes require IOS or IOS XE"
+                )
+            if ip_network(prefix).version != 4 or hop in {"Null0", "blackhole", "reject"}:
+                raise ConfigError("IOS static route options require an IPv4 next-hop route")
+            if not {"distance", "track"}.intersection(row):
+                raise ConfigError("A static route profile requires an explicit option")
+            if {"outgoing-interface", "sonic-options"} & row.keys():
+                raise ConfigError("IOS static route options cannot be combined with SONiC settings")
+            if "track" in row and (type(row["track"]) is not int or not 1 <= row["track"] <= 1000):
+                raise ConfigError("Static route track ID must be between 1 and 1000")
     for row in routing.get("vrf-static-route", []):
         prefix, hop = row["prefix"], row["next-hop"]
         if ip(prefix, "network") != prefix or (

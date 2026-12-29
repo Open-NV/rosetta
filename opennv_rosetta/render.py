@@ -480,7 +480,12 @@ def _cli(
                 lines.append(f"ipv6 route {prefix} {hop}")
             elif legacy:
                 net = ip_network(prefix)
-                lines.append(f"ip route {net.network_address} {net.netmask} {hop}")
+                command = f"ip route {net.network_address} {net.netmask} {hop}"
+                if "distance" in route:
+                    command += f" {route['distance']}"
+                if "track" in route:
+                    command += f" track {route['track']}"
+                lines.append(command)
             else:
                 lines.append(f"ip route {prefix} {hop}")
     if xr and routes:
@@ -1031,6 +1036,8 @@ def translate(platform, candidate):
     if monitor and monitor["profile"] != platform:
         raise ConfigError("BGP monitoring requires the original profile")
     for route in device.get("routing", {}).get("static-route", []):
+        if route.get("profile") and route["profile"] != platform:
+            raise ConfigError("IOS static-route options require their source profile")
         hop = route["next-hop"]
         if (hop in {"blackhole", "reject"} and platform != "vyos") or (
             hop == "Null0" and platform in {"vyos", "sonic"}

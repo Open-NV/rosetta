@@ -347,7 +347,7 @@ def validate(data: dict) -> None:
         if (
             not isinstance(row, dict)
             or set(row) != {"id", "operation-id", "mode"}
-            or not _number(row["id"], 1, 2147483647)
+            or not _number(row["id"], 1, 1000)
             or not _number(row["operation-id"], 1, 2_147_483_647)
             or row["mode"] != "reachability"
             or row["id"] in track_ids

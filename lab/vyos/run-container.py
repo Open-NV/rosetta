@@ -44,6 +44,7 @@ def main() -> int:
         "bond",
         "evpnbond",
         "bridgevlans",
+        "bgpedge",
         "macsec",
         "macsec-recovery",
         "qos",
@@ -128,6 +129,7 @@ def main() -> int:
             "bond",
             "evpnbond",
             "bridgevlans",
+            "bgpedge",
             "access",
             "pbr",
             "fabric",
@@ -240,6 +242,8 @@ def main() -> int:
                 candidate = Path(__file__).parent / "evpnbond/candidate.set"
             elif config_phase == "bridgevlans":
                 candidate = Path(__file__).parent / "bridgevlans/candidate.set"
+            elif config_phase == "bgpedge":
+                candidate = Path(__file__).parent / "bgpedge/candidate.set"
             elif config_phase == "access":
                 candidate = Path(__file__).parent / "access/candidate.set"
             elif config_phase == "pbr":
@@ -315,6 +319,15 @@ def main() -> int:
                     [
                         sys.executable,
                         str(Path(__file__).parent / "bridgevlans/preflight.py"),
+                        str(candidate),
+                    ],
+                    check=True,
+                )
+            elif config_phase == "bgpedge":
+                subprocess.run(
+                    [
+                        sys.executable,
+                        str(Path(__file__).parent / "bgpedge/preflight.py"),
                         str(candidate),
                     ],
                     check=True,
@@ -479,6 +492,13 @@ def main() -> int:
                 sanitize_command = [
                     sys.executable,
                     str(Path(__file__).parent / "bridgevlans/sanitize.py"),
+                    str(scratch_dir),
+                    str(capture_dir),
+                ]
+            elif config_phase == "bgpedge":
+                sanitize_command = [
+                    sys.executable,
+                    str(Path(__file__).parent / "bgpedge/sanitize.py"),
                     str(scratch_dir),
                     str(capture_dir),
                 ]

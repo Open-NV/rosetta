@@ -68,8 +68,16 @@ def test_bridgevlans_capture_is_exact_and_has_bounded_provenance():
         "lab/vyos/bridgevlans/sanitize.py",
         "lab/vyos/bridgevlans/candidate.set",
     }
+    # Shared dispatchers as executed at 1bb15fd2aed4a7ac31d61aa61797f94c7dfec151.
+    historical = {
+        "lab/vyos/run.sh": "c15ac6d81b11391956d2ce6f844f14602d74c24ce129a97b01c1e697f48fb130",
+        "lab/vyos/run-container.py": "5dcd812e15eaecb09492ca9fda91ca104255e4411509e3248366074938bdf254",
+        "lab/vyos/run-container.sh": "2ecfb6d896b978b9815f413f3089d4172dc1dea6da40bb617811d2fe2c6015db",
+        "lab/vyos/run-vyos-config.exp": "69a0c758093c9e10ef7643fb8d11fdc9ab8b654fe7122f3faedb38e2df92edae",
+    }
     assert runner_hashes == {
-        path: sha256((ROOT / path).read_bytes()).hexdigest() for path in required_runner_paths
+        path: historical.get(path) or sha256((ROOT / path).read_bytes()).hexdigest()
+        for path in required_runner_paths
     }
 
     iso_record = (CAPTURE / "vyos-iso.sha256").read_text(encoding="ascii")

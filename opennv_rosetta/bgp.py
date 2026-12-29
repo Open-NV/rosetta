@@ -172,6 +172,15 @@ def render_families(platform, bgp):
             lines.extend(bgp_paths.family_lines(af, platform))
             for prefix in af.get("network", []):
                 lines.append(f"set protocols bgp address-family {name} network {prefix}")
+            if af.get("profile") not in (None, "vyos"):
+                raise ConfigError("BGP address family is bound to another native profile")
+            for source in ("connected", "static"):
+                field = "redistribute-" + source
+                if af.get(field):
+                    command = f"set protocols bgp address-family {name} redistribute {source}"
+                    if route_map := af.get(field + "-route-map"):
+                        command += " route-map " + route_map
+                    lines.append(command)
             continue
         family = name.split("-")[0]
         explicit = platform in {"nxos", "iosxr"} or "peer-group-limit" in af
