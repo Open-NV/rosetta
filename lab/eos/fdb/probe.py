@@ -64,17 +64,32 @@ PHASES = {
         (IP + " interface ethernet 3,5",),
         (IP6 + " interface Ethernet4",),
     ),
-    "list": ((MC + " interface ethernet 3,5",), (UC + " interface Ethernet5",)),
+    "list": (("no " + MC,), (MC + " interface ethernet 3,5",), (UC + " interface Ethernet5",)),
     "compact": (
+        ("no " + MC,),
         (MC + " interface Ethernet5 Ethernet4",),
+        ("no " + IP,),
         (IP + " interface port-channel 21 port-channel 22",),
     ),
-    "mixed": ((IP + " interface ethernet 3 port-channel 21",), (MC + " interface Ethernet4",)),
+    "mixed": (
+        ("no " + IP,),
+        (IP + " interface ethernet 3 port-channel 21",),
+        (MC + " interface Ethernet3",),
+    ),
+    "single": (("no " + MC,), (MC + " interface Ethernet4",)),
+    "aggregate": (("no " + MC,), (MC + " interface port-channel 21 port-channel 22",)),
+    "combined": (("no " + MC,), (MC + " interface Ethernet3 Port-Channel21",)),
     "removed": (("no " + UC,), ("no " + MC,), ("no " + IP,), ("no " + IP6,)),
 }
 PARENTS = {**PORTS, **CHANNELS, LINK_PORT: (LINK, "no " + LINK)}
 SUFFIX = re.compile(
-    r"(?:drop|interface (?:Ethernet|ethernet|Port-Channel|port-channel) ?(?:[2-5]|2[12])(?:(?:,|-| (?:(?:Ethernet|ethernet|Port-Channel|port-channel) ?))(?:[2-5]|2[12])){0,4})"
+    r"(?:drop|interface (?:Ethernet|ethernet|Et|Port-Channel|port-channel|Po) ?(?:[2-5]|2[12])"
+    r"(?:(?:, ?|-| )(?:interface )?(?:(?:Ethernet|ethernet|Et|Port-Channel|port-channel|Po) ?)?(?:[2-5]|2[12])){0,6})"
+)
+VLANS = ("vlan 314", "vlan 315", "vlan 314-315", "vlan 314,315")
+GROUP = re.compile(
+    r"(?:ip|ipv6) (?:igmp|mld) snooping (?:vlan 314 )?static-group "
+    r"(?:[0-9]{3}\.64\.3\.1|ff02::1:ff00:314|[0-9a-f]{4}\.[0-9a-f]{4}\.0(?:301|314)) "
 )
 
 
@@ -99,8 +114,13 @@ def project(output):
         if not raw[0].isspace():
             parent = line if line in PARENTS else None
             entered = False
-            if line in ("vlan 314", "vlan 315", LINK + " global", "no " + LINK + " global"):
+            if line in (*VLANS, LINK + " global", "no " + LINK + " global"):
                 selected.append(line)
+            elif group := GROUP.match(line):
+                if SUFFIX.fullmatch(line[group.end() :]):
+                    selected.append(line)
+                else:
+                    other += 1
             elif line.startswith("mac address-table static "):
                 if any(
                     line.startswith(prefix + " ") and SUFFIX.fullmatch(line[len(prefix) + 1 :])
@@ -112,7 +132,9 @@ def project(output):
             elif line.startswith((LINK, "no " + LINK)):
                 other += 1
         elif parent:
-            if line in PARENTS[parent]:
+            if line in PARENTS[parent] or (
+                parent in CHANNELS and line == "switchport trunk allowed vlan 314-315"
+            ):
                 if not entered:
                     selected.append(parent)
                     entered = True
@@ -217,7 +239,7 @@ def run(cid, out):
                 if name == "baseline" and status[0] != "accepted":
                     raise CampaignError("Incomplete switch topology")
             if name == "baseline":
-                time.sleep(40)
+                time.sleep(70)
             for read in ("first", "repeat"):
                 time.sleep(2)
                 phase[read] = project(cli.command("show running-config", "exec", retries=0))
