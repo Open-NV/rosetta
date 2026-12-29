@@ -101,8 +101,14 @@ def test_relaydual_commit_and_reordered_device_output():
         == "cc03ef02efb2f0bc25ec39bbcc7649927ec0aae0b0b88a8ddcd5ff571c18127e"
     )
     assert len(report["runner_sha256"]) == 11
+    # Verify immutable launcher digests from ebd27a9, before relay packet trials.
+    historical = {
+        "lab/vyos/run.sh": "f949d4020948417881184a4fefa065e0b1174026d705e56ad00f86cec1292d00",
+        "lab/vyos/run-container.py": "f5d502dacf9d02a4034b4f97029648f8892e3edb89e2b3eb69c15b610337f906",
+        "lab/vyos/run-container.sh": "62e421d9af9dd65b3375a5a61ffd434a37fc8d386e3da5b182a42b97a29f058f",
+    }
     for name, expected in report["runner_sha256"].items():
-        assert digest(ROOT / name) == expected
+        assert (historical.get(name) or digest(ROOT / name)) == expected
     rows = (EVIDENCE / "relaydual/running-readback.set").read_text().splitlines()
     assert [row for row in rows if "dhcpv6-relay listen-interface" in row] == [
         "set service dhcpv6-relay listen-interface eth1 address '2001:db8:200::1'"

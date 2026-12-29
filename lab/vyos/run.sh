@@ -164,6 +164,12 @@ case "${1:-basic}" in
         "$rosetta_root/.venv/bin/python" "$rosetta_root/lab/vyos/validate-extra.py" "$rosetta_root/lab/vyos/forwarding/candidate.set"
         capture_dir="$rosetta_root/.lab-cache/vyos-forwarding/$(date -u +%Y%m%dT%H%M%SZ)-$$"
         umask 077 ;;
+    relayprobe)
+        export PYTHONPATH="$rosetta_root"
+        launcher_python="$rosetta_root/.venv/bin/python"
+        "$rosetta_root/.venv/bin/python" "$rosetta_root/lab/vyos/validate-extra.py" "$rosetta_root/lab/vyos/relayprobe/candidate.set"
+        capture_dir="$rosetta_root/.lab-cache/vyos-relayprobe/$(date -u +%Y%m%dT%H%M%SZ)-$$"
+        umask 077 ;;
     dhcp-lease)
         export PYTHONPATH="$rosetta_root"
         launcher_python="$rosetta_root/.venv/bin/python"
@@ -227,7 +233,7 @@ case "${1:-basic}" in
         capture_dir="$rosetta_root/.lab-cache/vyos-gre/$(date -u +%Y%m%dT%H%M%SZ)-$$"
         umask 077 ;;
     basic) ;;
-    *) echo "Usage: run.sh [basic|webproxy|ipoe|extra|policy|ospfv3|bgpcontrols|updates|reststrict|restauth|containerlog|containeridle|containerbridge|ntpptp|offload|transit|v3links|aaa|aaa-radius|monitoring|conntrack|rings|segment|igp|multicast|discovery|wan|links|bond|evpnbond|bridgevlans|relayedge|relaydual|bgpedge|failover|qos|qinq|ethernet-tunnels|vrrp|forwarding|nat44|macsec|macsec-recovery|gre|vxlan|access|pbr|fabric|edge-services|mgmt|nat64|cgnat|filter|ipsec|bgppolicy|dhcp-rpki|dhcp-lease|dns-probe|rip|rip-tagged|rip-guard]" >&2; exit 1 ;;
+    *) echo "Usage: run.sh [basic|webproxy|ipoe|extra|policy|ospfv3|bgpcontrols|updates|reststrict|restauth|containerlog|containeridle|containerbridge|ntpptp|offload|transit|v3links|aaa|aaa-radius|monitoring|conntrack|rings|segment|igp|multicast|discovery|wan|links|bond|evpnbond|bridgevlans|relayedge|relaydual|bgpedge|failover|qos|qinq|ethernet-tunnels|vrrp|forwarding|nat44|macsec|macsec-recovery|gre|vxlan|access|pbr|fabric|edge-services|mgmt|nat64|cgnat|filter|ipsec|bgppolicy|dhcp-rpki|relayprobe|dhcp-lease|dns-probe|rip|rip-tagged|rip-guard]" >&2; exit 1 ;;
 esac
 image_name=opennv-rosetta-vyos-lab:local
 container_name=opennv-rosetta-lab
