@@ -56,6 +56,8 @@ The [regressions](../tests/opennv/test_managed_macsec_binding.py) exercise the s
 
 ## Qualification sequence
 
+The [traffic replay](macsec-traffic.md) checks three windows on a must-secure pair, including an interval with carrier up and no secure session. The checked-in example uses synthetic counters.
+
 1. Record the two isolated endpoint models, transceivers, software, licenses, parent and member interfaces, and supported ciphers. Agree on an expected security policy before activation. A should-secure policy can permit cleartext.
 2. Provision lab keys outside the repository. Record only opaque references. For each peer record the selected MKA key server, negotiated cipher, SCI and secured state. Verify encrypted transmit and validated receive counters advance in both directions with known test traffic.
 3. In a disposable physical lab test mismatched peer credentials and a peer restart. Verify the expected traffic disposition and counters under the selected failure policy. Observe key rotation, fallback, recovery, replay drops and packet reordering independently.

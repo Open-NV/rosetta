@@ -1,0 +1,134 @@
+{
+  "schema": "macsec-traffic-v1",
+  "source": "synthetic",
+  "left": {
+    "case": "iosxe-macsec-fallback-a",
+    "sha256": "4738057aac8a89e28d32741d7eeafa4382f3075ab51d167a8d6715c7ac6ba63c"
+  },
+  "right": {
+    "case": "nxos-macsec-link-b",
+    "sha256": "d6ecd30d03a17af284721a3799160a306fe52b69ce5f3b1e8d0b7edf3dabed5c"
+  },
+  "windows": [
+    {
+      "phase": "secured",
+      "left": {
+        "carrier": true,
+        "secured": true,
+        "cipher": "GCM-AES-256"
+      },
+      "right": {
+        "carrier": true,
+        "secured": true,
+        "cipher": "GCM-AES-256"
+      },
+      "monitor_drops": 0,
+      "left_to_right": {
+        "offered": 32,
+        "delivered": 32,
+        "clear_seen": 0,
+        "encrypted_tx": [
+          1100,
+          1132
+        ],
+        "validated_rx": [
+          1107,
+          1139
+        ]
+      },
+      "right_to_left": {
+        "offered": 16,
+        "delivered": 16,
+        "clear_seen": 0,
+        "encrypted_tx": [
+          500,
+          516
+        ],
+        "validated_rx": [
+          507,
+          523
+        ]
+      }
+    },
+    {
+      "phase": "unsecured",
+      "left": {
+        "carrier": true,
+        "secured": false,
+        "cipher": null
+      },
+      "right": {
+        "carrier": true,
+        "secured": false,
+        "cipher": null
+      },
+      "monitor_drops": 0,
+      "left_to_right": {
+        "offered": 33,
+        "delivered": 0,
+        "clear_seen": 0,
+        "encrypted_tx": [
+          1400,
+          1400
+        ],
+        "validated_rx": [
+          1407,
+          1407
+        ]
+      },
+      "right_to_left": {
+        "offered": 17,
+        "delivered": 0,
+        "clear_seen": 0,
+        "encrypted_tx": [
+          650,
+          650
+        ],
+        "validated_rx": [
+          657,
+          657
+        ]
+      }
+    },
+    {
+      "phase": "restored",
+      "left": {
+        "carrier": true,
+        "secured": true,
+        "cipher": "GCM-AES-256"
+      },
+      "right": {
+        "carrier": true,
+        "secured": true,
+        "cipher": "GCM-AES-256"
+      },
+      "monitor_drops": 0,
+      "left_to_right": {
+        "offered": 34,
+        "delivered": 34,
+        "clear_seen": 0,
+        "encrypted_tx": [
+          1700,
+          1734
+        ],
+        "validated_rx": [
+          1707,
+          1741
+        ]
+      },
+      "right_to_left": {
+        "offered": 18,
+        "delivered": 18,
+        "clear_seen": 0,
+        "encrypted_tx": [
+          800,
+          818
+        ],
+        "validated_rx": [
+          807,
+          825
+        ]
+      }
+    }
+  ]
+}
