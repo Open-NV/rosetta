@@ -1,0 +1,42 @@
+Synthetic IOS XE tracking candidate:
+interface GigabitEthernet1
+ description LAB-TRACK-PRIMARY-ETHERNET
+ ip address 192.0.2.1 255.255.255.252
+interface GigabitEthernet2
+ description LAB-TRACK-BACKUP-ETHERNET
+ ip address 198.51.100.1 255.255.255.252
+ip sla 101
+ icmp-echo 192.0.2.2 source-interface GigabitEthernet1
+ frequency 10
+ timeout 1000
+track 101 ip sla 101 reachability
+ip route 203.0.113.0 255.255.255.0 192.0.2.2 track 101
+ip route 203.0.113.0 255.255.255.0 198.51.100.2 250
+Individual command acceptance results:
+command 1 accepted
+command 2 accepted
+command 3 accepted
+command 4 accepted
+command 5 accepted
+command 6 accepted
+command 7 accepted
+command 8 accepted
+command 9 accepted
+command 10 accepted
+command 11 accepted
+command 12 accepted
+command 13 accepted
+Individual canonical readback results:
+readback 1 matched
+readback 2 matched
+readback 3 matched
+readback 4 matched
+readback 5 matched
+readback 6 matched
+readback 7 matched
+readback 8 matched
+readback 9 matched
+readback 10 matched
+readback 11 matched
+readback 12 matched
+readback 13 matched

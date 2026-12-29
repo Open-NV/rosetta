@@ -970,6 +970,11 @@ def translate(platform, candidate):
     if platform != "iosxr" and xr_bundle.has_profile_bound_bundle(device):
         raise ConfigError("IOS XR Bundle-Ether settings require the IOS XR renderer")
     scoped_routes = device.get("routing", {}).get("vrf-static-route", [])
+    if any(
+        route.get("profile") in {"ios", "iosxe"} and route["profile"] != platform
+        for route in scoped_routes
+    ):
+        raise ConfigError("IOS VRF route options require their original profile")
     if scoped_routes and any(route.get("profile") == "nxos" for route in scoped_routes):
         if platform != "nxos":
             raise ConfigError("NX-OS management VRF routes require an NX-OS target")

@@ -2721,5 +2721,117 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp1.html",
     "assumption": "Autonomous XE only. Compare the process hold minimum and explicit restart knob with per-peer timers. Check the negotiated hold time and restart behavior with a live peer separately.",
     "native": "router bgp 64512\n bgp router-id 192.0.2.201\n timers bgp 30 90 45\n bgp graceful-restart\n bgp graceful-restart restart-time 130\n bgp graceful-restart stalepath-time 350\n neighbor 192.0.2.11 remote-as 64513\n neighbor 192.0.2.11 timers 15 45\n"
+  },
+  {
+    "id": "iosxe-edge-track-id-1",
+    "feature": "static-route",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/ipsla/command/reference/sla_book/sla_05.html",
+    "assumption": "Autonomous IOS XE. The object number differs from the SLA operation ID. The primary uses implicit distance and the backup uses 240. No probe schedule or failover claim.",
+    "native": "ip sla 1200\n icmp-echo 192.0.2.2\n frequency 20\n!\ntrack 1 ip sla 1200 reachability\nip route 203.0.113.0 255.255.255.0 192.0.2.2 track 1\nip route 203.0.113.0 255.255.255.0 198.51.100.2 240\n"
+  },
+  {
+    "id": "iosxe-edge-track-id-500",
+    "feature": "static-route",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html",
+    "assumption": "Autonomous IOS XE. The object number differs from the SLA operation ID. The primary uses implicit distance and the backup uses 240. No probe schedule or failover claim.",
+    "native": "ip sla 1200\n icmp-echo 192.0.2.2\n frequency 20\n!\ntrack 500 ip sla 1200 reachability\nip route 203.0.113.0 255.255.255.0 192.0.2.2 track 500\nip route 203.0.113.0 255.255.255.0 198.51.100.2 240\n"
+  },
+  {
+    "id": "iosxe-edge-floating-default-2",
+    "feature": "static-route",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iri-iprouting.html",
+    "assumption": "Autonomous IOS XE. Two distinct IPv4 next hops. Resolve each next hop on the intended Ethernet handoff and verify effective route preference.",
+    "native": "ip route 0.0.0.0 0.0.0.0 192.0.2.2 1\nip route 0.0.0.0 0.0.0.0 198.51.100.2 2\n"
+  },
+  {
+    "id": "iosxe-edge-floating-default-254",
+    "feature": "static-route",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iri-iprouting.html",
+    "assumption": "Autonomous IOS XE. Two distinct IPv4 next hops. Resolve each next hop on the intended Ethernet handoff and verify effective route preference.",
+    "native": "ip route 0.0.0.0 0.0.0.0 192.0.2.2 1\nip route 0.0.0.0 0.0.0.0 198.51.100.2 254\n"
+  },
+  {
+    "id": "iosxe-edge-tracked-ethernet-backup",
+    "feature": "static-route",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iri-iprouting.html",
+    "assumption": "Autonomous IOS XE. Two isolated Ethernet handoffs, one unscheduled SLA definition and two next hops with distances 1 and 250. No forwarding or route transition is inferred.",
+    "native": "hostname ROSETTA-C8000V\n!\ninterface GigabitEthernet1\n description LAB-TRACK-PRIMARY-ETHERNET\n ip address 192.0.2.1 255.255.255.252\n no shutdown\n!\ninterface GigabitEthernet2\n description LAB-TRACK-BACKUP-ETHERNET\n ip address 198.51.100.1 255.255.255.252\n no shutdown\n!\nip sla 101\n icmp-echo 192.0.2.2 source-interface GigabitEthernet1\n frequency 10\n timeout 1000\n!\ntrack 101 ip sla 101 reachability\n!\nip route 203.0.113.0 255.255.255.0 192.0.2.2 1 track 101\nip route 203.0.113.0 255.255.255.0 198.51.100.2 250\n!\n"
+  },
+  {
+    "id": "iosxe-edge-interface-tracker-line-protocol",
+    "feature": "static-route",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html",
+    "assumption": "Verify support against the exact train. A local interface state check cannot detect every failure upstream of the Ethernet handoff. Resolve the floating backup next hop separately.",
+    "native": "interface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\n!\ntrack 111 interface GigabitEthernet1 line-protocol\nip route 203.0.113.0 255.255.255.0 192.0.2.2 track 111\nip route 203.0.113.0 255.255.255.0 198.51.100.2 225\n"
+  },
+  {
+    "id": "iosxe-edge-interface-tracker-ip-routing",
+    "feature": "static-route",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html",
+    "assumption": "Verify support against the exact train. A local interface state check cannot detect every failure upstream of the Ethernet handoff. Resolve the floating backup next hop separately.",
+    "native": "interface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\n!\ntrack 111 interface GigabitEthernet1 ip routing\nip route 203.0.113.0 255.255.255.0 192.0.2.2 track 111\nip route 203.0.113.0 255.255.255.0 198.51.100.2 225\n"
+  },
+  {
+    "id": "iosxe-edge-vrf-101-track-number",
+    "feature": "static-route",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html",
+    "assumption": "A numeric object gates the primary VRF route, with a higher-distance backup via a separate Ethernet segment. Interface state cannot prove reachability beyond the handoff.",
+    "native": "vrf definition EXTRANET101\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet1\n vrf forwarding EXTRANET101\n ip address 192.0.2.1 255.255.255.252\n!\ninterface GigabitEthernet2\n vrf forwarding EXTRANET101\n ip address 198.51.100.1 255.255.255.252\n!\ntrack 10 interface GigabitEthernet1 line-protocol\nip route vrf EXTRANET101 203.0.113.0 255.255.255.0 192.0.2.2 track 10\nip route vrf EXTRANET101 203.0.113.0 255.255.255.0 198.51.100.2 210\n"
+  },
+  {
+    "id": "iosxe-edge-vrf-101-floating",
+    "feature": "static-route",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html",
+    "assumption": "Two distinct next hops in an extranet VRF. Confirm availability of both directly connected networks in that VRF and verify installation and recovery on the target.",
+    "native": "vrf definition EXTRANET101\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet1\n vrf forwarding EXTRANET101\n ip address 192.0.2.1 255.255.255.252\n!\ninterface GigabitEthernet2\n vrf forwarding EXTRANET101\n ip address 198.51.100.1 255.255.255.252\n!\nip route vrf EXTRANET101 203.0.113.0 255.255.255.0 192.0.2.2 1\nip route vrf EXTRANET101 203.0.113.0 255.255.255.0 198.51.100.2 210\n"
+  },
+  {
+    "id": "iosxe-edge-vrf-202-track-number",
+    "feature": "static-route",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html",
+    "assumption": "A numeric object gates the primary VRF route, with a higher-distance backup via a separate Ethernet segment. Interface state cannot prove reachability beyond the handoff.",
+    "native": "vrf definition EXTRANET202\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet1\n vrf forwarding EXTRANET202\n ip address 192.0.2.1 255.255.255.252\n!\ninterface GigabitEthernet2\n vrf forwarding EXTRANET202\n ip address 198.51.100.1 255.255.255.252\n!\ntrack 500 interface GigabitEthernet1 ip routing\nip route vrf EXTRANET202 203.0.113.0 255.255.255.0 192.0.2.2 5 track 500\nip route vrf EXTRANET202 203.0.113.0 255.255.255.0 198.51.100.2 210\n"
+  },
+  {
+    "id": "iosxe-edge-vrf-202-floating",
+    "feature": "static-route",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html",
+    "assumption": "Two distinct next hops in an extranet VRF. Confirm availability of both directly connected networks in that VRF and verify installation and recovery on the target.",
+    "native": "vrf definition EXTRANET202\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet1\n vrf forwarding EXTRANET202\n ip address 192.0.2.1 255.255.255.252\n!\ninterface GigabitEthernet2\n vrf forwarding EXTRANET202\n ip address 198.51.100.1 255.255.255.252\n!\nip route vrf EXTRANET202 203.0.113.0 255.255.255.0 192.0.2.2 10\nip route vrf EXTRANET202 203.0.113.0 255.255.255.0 198.51.100.2 210\n"
+  },
+  {
+    "id": "iosxe-sla-vrf-explicit-address",
+    "feature": "active-probes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/ipsla/command/reference/sla_book/sla_05.html",
+    "assumption": "A VRF-scoped echo tests the primary next hop in a synthetic Ethernet extranet. The definition is unscheduled. Check source selection and state transitions before relying on the backup route.",
+    "native": "vrf definition EXTRANET\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet1\n vrf forwarding EXTRANET\n ip address 192.0.2.1 255.255.255.252\n!\ninterface GigabitEthernet2\n vrf forwarding EXTRANET\n ip address 198.51.100.1 255.255.255.252\n!\nip sla 1200\n icmp-echo 192.0.2.2 source-ip 192.0.2.1\n vrf EXTRANET\n frequency 15\n timeout 2000\n!\ntrack 42 ip sla 1200 reachability\nip route vrf EXTRANET 203.0.113.0 255.255.255.0 192.0.2.2 5 track 42\nip route vrf EXTRANET 203.0.113.0 255.255.255.0 198.51.100.2 220\n"
+  },
+  {
+    "id": "iosxe-sla-vrf-ethernet-source",
+    "feature": "active-probes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/ipsla/command/reference/sla_book/sla_05.html",
+    "assumption": "A VRF-scoped echo tests the primary next hop in a synthetic Ethernet extranet. The definition is unscheduled. Check source selection and state transitions before relying on the backup route.",
+    "native": "vrf definition EXTRANET\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet1\n vrf forwarding EXTRANET\n ip address 192.0.2.1 255.255.255.252\n!\ninterface GigabitEthernet2\n vrf forwarding EXTRANET\n ip address 198.51.100.1 255.255.255.252\n!\nip sla 1200\n icmp-echo 192.0.2.2 source-interface GigabitEthernet1\n vrf EXTRANET\n frequency 15\n timeout 2000\n!\ntrack 42 ip sla 1200 reachability\nip route vrf EXTRANET 203.0.113.0 255.255.255.0 192.0.2.2 5 track 42\nip route vrf EXTRANET 203.0.113.0 255.255.255.0 198.51.100.2 220\n"
+  },
+  {
+    "id": "iosxe-sla-vrf-vrf-default-source",
+    "feature": "active-probes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/ipsla/command/reference/sla_book/sla_05.html",
+    "assumption": "A VRF-scoped echo tests the primary next hop in a synthetic Ethernet extranet. The definition is unscheduled. Check source selection and state transitions before relying on the backup route.",
+    "native": "vrf definition EXTRANET\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet1\n vrf forwarding EXTRANET\n ip address 192.0.2.1 255.255.255.252\n!\ninterface GigabitEthernet2\n vrf forwarding EXTRANET\n ip address 198.51.100.1 255.255.255.252\n!\nip sla 1200\n icmp-echo 192.0.2.2\n vrf EXTRANET\n frequency 15\n timeout 2000\n!\ntrack 42 ip sla 1200 reachability\nip route vrf EXTRANET 203.0.113.0 255.255.255.0 192.0.2.2 5 track 42\nip route vrf EXTRANET 203.0.113.0 255.255.255.0 198.51.100.2 220\n"
+  },
+  {
+    "id": "iosxe-sla-source-ip-first",
+    "feature": "active-probes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_sla_icmp_echo.html",
+    "assumption": "Unscheduled IPv4 ICMP echo with an explicit local source. Validate on the matching release. Verify probe return traffic separately.",
+    "native": "interface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\n!\nip sla 700\n icmp-echo 192.0.2.2 source-ip 192.0.2.1\n frequency 20\n timeout 1000\n!\n"
+  },
+  {
+    "id": "iosxe-sla-source-ip-secondary",
+    "feature": "active-probes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_sla_icmp_echo.html",
+    "assumption": "Unscheduled IPv4 ICMP echo with an explicit local source. Validate on the matching release. Verify probe return traffic separately.",
+    "native": "interface GigabitEthernet1\n ip address 198.51.100.1 255.255.255.252\n!\nip sla 700\n icmp-echo 198.51.100.2 source-ip 198.51.100.1\n frequency 20\n timeout 1000\n!\n"
   }
 ]

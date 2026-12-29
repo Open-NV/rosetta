@@ -1,6 +1,7 @@
 record|sha256|plan_check|passed|cli_rejected|prompt_mismatch|readback_mismatch|identical|equivalent-model|different|unavailable|offline_pass|unmatched_fragments
 aaa/trial-1.json|0098e347242e65c421f6bf1d43f1f355235db96961ff14e545615b2775fff9e9|current-plan|6|0|0|0|6|0|0|0|0|
 access/trial-1.json|3bea45f9827f002ac4bbc18fafc72fd33c611f29504412d68ac70074f8e5ed4d|current-plan|3|0|0|2|1|2|0|0|0|
+access-edge/trial-1.json|30883fc454bec7487e2cdba63d846dbb48895ad03c7cc4f1d768d2f29362f3bd|current-plan|3|0|0|0|1|2|0|0|3|
 campaign/trial-1.json|04e07066c81024b1eeeb026a1241573dd1ff9c2b826a7851ad8b9fb7d47f1527|historical|5|1|1|2|2|3|0|0|5|
 campaign/trial-2.json|4be03bb02b04f5b977e08f8e23f18a47351ad4b100cb69d28ebdf2ba521eae29|historical|7|0|2|0|3|4|0|0|7|
 campaign/trial-3.json|1dd43c652bc6d0248a366063b42fe0a000ebdc185f1b60c17142c6ef1138af4c|historical|8|1|0|0|4|4|0|0|8|
@@ -89,6 +90,7 @@ segment/trial-2.json|8ed1c1e4949a1649292b9d11a5cd30a8511856b5fa4b1973f7a6b21d94b
 segment/trial-3.json|ff68b973d90c433e08ee40d74705616361b525a8377ee670f8ecb86ed88afe99|current-plan|12|0|0|0|12|0|0|0|1|
 servers/trial-1.json|1be504048ad8e1167bf37f1647b0915d29fdcfc36e39e6af927cea3424a44c5b|current-plan|4|0|0|0|3|1|0|0|0|
 services/trial-1.json|199f1322adfd3811be55e3d3ddae8503859312d441a9512047028b6717d7bbb4|current-plan|5|1|0|1|4|1|0|0|3|
+standard-acl/trial-1.json|b8e9dcfa3299976853a73d656f495283988c3c81ba50aedca01368c762fc5ee2|current-plan|1|0|0|0|1|0|0|0|1|
 stp/trial-1.json|f9e6ef2ba2cf1369a3472074c50b81fcc11e21f09392760809cef69a79efad00|current-plan|6|0|0|0|5|1|0|0|2|
 switching-features/trial-1.json|14d7befc83ff0939b77146ba0a0ba5df9843cf32fa356b9cc45c4911f96a0e99|current-plan|1|2|0|2|0|1|0|0|1|
 switching-features/trial-2.json|2a644de278a4c4db632ec768429a657bb903ab33c5c17a1a3497099b5e569fe3|current-plan|3|0|0|0|1|2|0|0|1|

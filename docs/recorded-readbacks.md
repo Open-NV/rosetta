@@ -10,6 +10,13 @@ python -m pytest -q tests/opennv/test_readback_audit.py
 
 The [audit](../tools/readback_audit.py) uses only the public fixture tree. It has no device connections or credential inputs. Its output includes record paths, input and observation digests, comparison classes, and review codes. It omits configuration values. The digests represent the compared text, with sorted JSON object keys for SONiC. Use each original capture manifest for the hashes of files or commands used during the live run.
 
+The [Catalyst Ethernet and tracking trial](../fixtures/captures/iosxe/c8000v-track/trial-1.json)
+stores 13 command responses and 13 independently counted matches. Its
+[regression test](../tests/opennv/test_c8000v_track_evidence.py) verifies
+the pinned candidate, probe dependencies, backup distance and retained
+operational review flags. The filtered record contains no full running
+configuration and contributes no synthetic pair to this audit.
+
 The [Catalyst BGP timer trial](../fixtures/captures/iosxe/c8000v-tuning/trial-1.json) stores per-command matches separately from full native readback pairs. Its [dedicated tests](../tests/opennv/test_c8000v_tuning.py) require both the original synthetic input and independent outcome markers. It contributes no reconstructed device snapshot to the pair audit.
 
 The [Catalyst FlexVPN trial](../fixtures/captures/iosxe/c8000v-flex/trial-1.json)
@@ -30,6 +37,8 @@ The audit discovers EOS, autonomous IOS XE and VyOS `running-readback` files pai
 For each eligible pair, the comparison requires both typed inputs to round-trip. A model-equivalent result can have different command spelling or ordering. A review requirement or an external dependency can hold the offline device check even when the configurations match. An observed omission is a difference in the two selected configurations. It cannot establish default state on the device by itself.
 
 The [exception ledger](../inventory/readback-exceptions.psv) records each known difference or unavailable comparison with a specific reason. The test checks both directions. Investigate a changed result and update the ledger only with evidence. Never change a historical readback to make the comparison pass.
+
+The [VyOS bridge lab](../lab/vyos/bridgevlans/README.md) preserves the device's reordered and quoted commands alongside the ten inputs. The [SONiC Ethernet campaign](sonic-ethernet-variants.md) preserves 22 supplied and retrieved field sets, including multihop eBGP and priority-tagged membership. Neither trial exercised forwarding.
 
 ## SONiC release boundaries
 
@@ -53,12 +62,12 @@ The [per-trial ledger](../inventory/eos-campaigns.psv) pins each report digest, 
 
 | Recorded result | Checks | What to investigate |
 |---|---:|---|
-| Selected lines matched | 437 | Confirm dependencies and behavior before using any setting. |
+| Selected lines matched | 441 | Confirm dependencies and behavior before using any setting. |
 | CLI rejected a command | 54 | Check image, interface type, mode and release prerequisites. |
 | Unexpected prompt | 45 | Verify the runner recognized the right mode before interpreting acceptance. |
 | Expected lines missing after accepted commands | 39 | Inspect scope, defaults, syntax normalization and active state. |
 
-The second comparison covers 437 matches. Of those, 319 were identical, 87 had equivalent typed models and 31 lacked a complete standalone comparison. Of the matched cases, 232 passed all offline checks. The results cover 575 attempts in 94 reports, including repeat attempts.
+The second comparison covers 441 matches. Of those, 321 were identical, 89 had equivalent typed models and 31 lacked a complete standalone comparison. Of the matched cases, 236 passed all offline checks. The results cover 579 attempts in 96 reports, including repeat attempts.
 
 The 31 incomplete fragments come from VXLAN flooding, BMP and IS-IS, private VLANs and segment routing. Keep parent configuration and referenced objects together when reviewing those features. The [full private VLAN readback](../fixtures/captures/eos/pvlan/combined-readback.cfg) and [combined multi-topology IS-IS trial](../fixtures/captures/eos/isis-mt/combined-scoped.cfg) illustrate the difference between an individual setting and a larger configuration. Never fill a missing statement with an expectation from a different trial.
 

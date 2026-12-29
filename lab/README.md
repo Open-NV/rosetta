@@ -1,5 +1,7 @@
 # Isolated image qualification
 
+Run [SONiC CONFIG_DB](sonic/README.md#ethernet-and-multihop-ebgp), [VyOS bridge VLAN](vyos/bridgevlans/README.md) and [cEOS interface and SNMP](../docs/eos-access-edge.md) trials separately. Confirm that the previous guest has exited and been removed before starting another.
+
 Only one network OS guest may run at a time. Every local Docker runner must claim the unique name `opennv-rosetta-lab` before it starts. A name collision stops the run. Leave other projects alone. Use a dedicated isolated lab and a separate authorization for a multi-node topology. Never connect a production interface.
 
 [Ethernet partner checks](../docs/ethernet-wan.md#checking-an-extranet-agreement) include [VyOS passive port controls](vyos/rip_guard/) and the [cEOS interface filter mismatch](eos/rip/README.md#observed-filter-behavior-on-ceosarm-lab-4358m). Review the observed routes separately from configuration readback.
@@ -128,6 +130,7 @@ The last two campaigns retain negative cases. A nonzero result requires review o
 
 ## EVPN checkpoint and DHCP selections
 
+- [Autonomous 17.18.5 tracking trial](../fixtures/captures/iosxe/c8000v-track/trial-1.json) accepted all 13 lines and read them back once. The [fixed input](c8000v/track.cfg) has two Ethernet addresses, an unscheduled ICMP operation, its tracking object and primary and backup routes. The guest had no live peers.
 - [C8000V 17.18.5 trial 10](../fixtures/captures/iosxe/c8000v-trial-10/result.json) reached the BGP process and timed out waiting for the EVPN prompt. The first 17 commands received matching prompts. No configuration readback, NVE probe or operating session resulted.
 - [C8000V 17.18.5 trial 11](../fixtures/captures/iosxe/c8000v-trial-11/result.json) matched 11 Ethernet, loopback and BGP baseline lines. The guest returned to router configuration without entering EVPN. No NVE probes followed.
 - [SONiC VS DHCP selections](../fixtures/captures/sonic/campaigns/sonic-dhcp-6/manifest.json) returned all six combined sets of CONFIG_DB rows exactly. The assignments cover explicit addresses, named ranges, port bindings, option 60, circuit ID, and both conditions together. Client leases and hardware handling remain open.

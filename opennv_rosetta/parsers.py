@@ -394,7 +394,9 @@ class Projection:
         key = number(vid)
         return self.vlans.setdefault(key, {"vlan-id": key})
 
-    def vrf_route(self, vrf, prefix, hop, family, profile=None, distance=None, tracker=None):
+    def vrf_route(
+        self, vrf, prefix, hop, family, profile=None, distance=None, tracker=None, *, track=None
+    ):
         row = {
             "vrf": vrf,
             "prefix": ip(prefix, "network", family),
@@ -406,6 +408,8 @@ class Projection:
             row["distance"] = number(distance)
         if tracker is not None:
             row["tracker"] = tracker
+        if track is not None:
+            row["track"] = number(track)
         self.scoped_routes.append(row)
 
     def ntp(self, server, **options):
@@ -833,6 +837,26 @@ class Projection:
                 if not is_service_vpn(m[1]):
                     raise ConfigError("Tracked static route requires a managed service VPN")
                 self.vrf_route(m[1], f"{m[2]}/{m[3]}", m[4], 4, "iosxe_sdwan", m[5], m[6])
+            elif (
+                os in {"ios", "iosxe", "iosxe_sdwan"}
+                and (
+                    m := re.fullmatch(
+                        r"ip route vrf (\S+) (\d+\.\d+\.\d+\.\d+) "
+                        r"(\d+\.\d+\.\d+\.\d+) (\d+\.\d+\.\d+\.\d+)"
+                        r"(?: ([0-9]+))?(?: track ([0-9]+))?",
+                        line,
+                    )
+                )
+                and (m[5] or m[6])
+            ):
+                if os == "iosxe_sdwan":
+                    from .sdwan import is_service_vpn
+
+                    if not is_service_vpn(m[1]) or m[5] is not None:
+                        raise ConfigError(
+                            "Numeric managed route tracking requires a service VPN and no explicit distance"
+                        )
+                self.vrf_route(m[1], f"{m[2]}/{m[3]}", m[4], 4, os, m[5], track=m[6])
             elif legacy and (
                 m := re.fullmatch(r"ip route vrf (\S+) (\S+) (\d+\.\d+\.\d+\.\d+) (\S+)", line)
             ):

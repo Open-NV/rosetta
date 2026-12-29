@@ -1,0 +1,122 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-ethernet-22",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 22,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-edge-hostname-hyphen",
+      "status": "passed",
+      "input_sha256": "544020816bd2285ecd24674e8eaebad14ffb3e4cc37641a9013cc81dc54b59e7"
+    },
+    {
+      "case_id": "sonic-edge-hostname-mixed",
+      "status": "passed",
+      "input_sha256": "67195802857bf7a1c0ff529ff9499f81e5bf7c05fbf90e60349edcd52f7620a1"
+    },
+    {
+      "case_id": "sonic-edge-hostname-short",
+      "status": "passed",
+      "input_sha256": "f766da911ca1164b1c5962713507b803c75d5c08f90fbad4994c5d59eb00125b"
+    },
+    {
+      "case_id": "sonic-edge-description-slashes",
+      "status": "passed",
+      "input_sha256": "bca89ac9c04f40d60ca0485bf9b8ef40bfceb4b4a1fd665667cb0a6e3fa11cee"
+    },
+    {
+      "case_id": "sonic-edge-description-punctuation",
+      "status": "passed",
+      "input_sha256": "1c31a17187ea72dccb2cb4e4b43115d806b79e483814b3e659c92d4133a1c116"
+    },
+    {
+      "case_id": "sonic-edge-description-space",
+      "status": "passed",
+      "input_sha256": "b999db196b946b88af56610ee14b8694b912f71b744731f178ea2245a666b8a2"
+    },
+    {
+      "case_id": "sonic-edge-vlan-low",
+      "status": "passed",
+      "input_sha256": "24ca599f2e07889542ba1c31079b0283f2a6d66630fae7b94c825634310aaaea"
+    },
+    {
+      "case_id": "sonic-edge-vlan-middle",
+      "status": "passed",
+      "input_sha256": "b025efda0898e85a9faf6327cd8e060f380ce718e6fbb0cf93652b7e363d3719"
+    },
+    {
+      "case_id": "sonic-edge-vlan-high",
+      "status": "passed",
+      "input_sha256": "5cf2f97614aad8d88363fd13d227ac4f19b1967bf630c11a507f2e102d3a3c5f"
+    },
+    {
+      "case_id": "sonic-edge-membership-tagged",
+      "status": "passed",
+      "input_sha256": "9dc4068740cf3bd91887332c569b1925fe295d04344aa250177620b7d5cabd26"
+    },
+    {
+      "case_id": "sonic-edge-membership-hybrid",
+      "status": "passed",
+      "input_sha256": "709454ad58c0de8ba6c98b3737561025faec2af24a855226d54fed5a4b101ee1"
+    },
+    {
+      "case_id": "sonic-edge-membership-priority",
+      "status": "passed",
+      "input_sha256": "e7e4ee40172ea81fe8b0d959da1e45a27de7c30be8c745a4bd91a1af6ed28859"
+    },
+    {
+      "case_id": "sonic-edge-membership-two-ports",
+      "status": "passed",
+      "input_sha256": "47e6420da4d574259b963bb9ce27681fd3ff9d77943f7cff21fab8b55e3701a4"
+    },
+    {
+      "case_id": "sonic-edge-address-subnet",
+      "status": "passed",
+      "input_sha256": "6a1314c038d1c6b56033bec5332e1cd5799a1db879a53413a1255886250b90c6"
+    },
+    {
+      "case_id": "sonic-edge-address-point",
+      "status": "passed",
+      "input_sha256": "b1338827613282e9fc1a5070110ebf92ee22ee8075598fdfe35a18239310c849"
+    },
+    {
+      "case_id": "sonic-edge-address-host",
+      "status": "passed",
+      "input_sha256": "05d3b677542069f9ce37c15c5a5c817510698a4723d42cccf847ed78db216aff"
+    },
+    {
+      "case_id": "sonic-edge-address-dual",
+      "status": "passed",
+      "input_sha256": "59e86d5b91d423bea0d180a101c9d9faadd51af620ecebe5b2ce0c9f70206d75"
+    },
+    {
+      "case_id": "sonic-edge-multihop-minimum",
+      "status": "passed",
+      "input_sha256": "2a7c56ece0b0b634b684202108c4b76c4aa5f0a461bfaaeeb4ece435bc606fd6"
+    },
+    {
+      "case_id": "sonic-edge-multihop-v6",
+      "status": "passed",
+      "input_sha256": "1d5f99109abf77b57060ce75472dd8cd4196919383657a529ee64500105ad735"
+    },
+    {
+      "case_id": "sonic-edge-multihop-maximum",
+      "status": "passed",
+      "input_sha256": "c70879afd69f6ca98461477f4ce24d8dea331d3ee5eeae2662054c9e759e41ab"
+    },
+    {
+      "case_id": "sonic-edge-multihop-dual",
+      "status": "passed",
+      "input_sha256": "ee10b6bceb001d827ccbac6d73a7a803aca7b45951b57fc50c0920cba551684c"
+    },
+    {
+      "case_id": "sonic-edge-description-lanes",
+      "status": "passed",
+      "input_sha256": "ef5f73d43d54a6685872cc31facd7ed9942aa76e0855adb67ff8dedc762a848e"
+    }
+  ]
+}

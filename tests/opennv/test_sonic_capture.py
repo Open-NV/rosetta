@@ -10,6 +10,8 @@ ROOT = Path(__file__).parents[2]
 FIXTURES = ROOT / "fixtures" / "research" / "sonic.json"
 CAPTURES = ROOT / "fixtures" / "captures" / "sonic"
 READBACK_MODULE = ROOT / "lab" / "sonic" / "verify_readback.py"
+ETHERNET_CAMPAIGN = ROOT / "lab" / "sonic" / "campaign-ethernet-22.json"
+ETHERNET_CAPTURES = CAPTURES / "campaigns" / "sonic-ethernet-22"
 
 _SPEC = importlib.util.spec_from_file_location("verify_readback", READBACK_MODULE)
 assert _SPEC is not None and _SPEC.loader is not None
@@ -76,6 +78,59 @@ def test_each_capture_matches_fixture_and_every_actual_readback_field():
             "memory_bytes": 3221225472,
         }
         assert re.fullmatch(r"[0-9a-f]{40}", provenance["source_revision"])
+
+
+def test_ethernet_variant_campaign_matches_all_22_observed_config_db_cases():
+    spec = json.loads(ETHERNET_CAMPAIGN.read_text(encoding="utf-8"))
+    manifest = json.loads((ETHERNET_CAPTURES / "manifest.json").read_text(encoding="utf-8"))
+    fixtures = _fixture_payloads()
+    requested_ids = set(spec["source_fixture_ids"])
+    cases = {case["case_id"]: case for case in manifest["cases"]}
+
+    assert spec["campaign_id"] == manifest["campaign_id"] == "sonic-ethernet-22"
+    assert manifest["passed"] == 22
+    assert manifest["failed"] == 0
+    assert len(cases) == len(manifest["cases"]) == len(requested_ids)
+    assert set(cases) == requested_ids
+    assert {case_id for case_id in requested_ids if case_id.startswith("sonic-edge-hostname-")} == {
+        "sonic-edge-hostname-hyphen",
+        "sonic-edge-hostname-mixed",
+        "sonic-edge-hostname-short",
+    }
+    assert {case_id for case_id in requested_ids if case_id.startswith("sonic-edge-multihop-")} == {
+        "sonic-edge-multihop-minimum",
+        "sonic-edge-multihop-v6",
+        "sonic-edge-multihop-maximum",
+        "sonic-edge-multihop-dual",
+    }
+
+    digest = manifest["artifact_sha256"]
+    assert re.fullmatch(r"[0-9a-f]{64}", digest)
+    for case_id, case in cases.items():
+        capture = json.loads((ETHERNET_CAPTURES / f"{case_id}.json").read_text(encoding="utf-8"))
+        expected = fixtures[case_id]
+        staged = (json.dumps(expected, indent=2) + "\n").encode("utf-8")
+
+        assert case["status"] == capture["status"] == "passed"
+        assert capture["schema"] == "opennv-rosetta-sonic-configdb-capture/v1"
+        assert capture["case_id"] == case_id
+        assert case["input_sha256"] == hashlib.sha256(staged).hexdigest()
+        assert capture["input_sha256"] == case["input_sha256"]
+        assert capture["expected_config"] == expected
+        assert capture["sanitized_readback_config"] == expected
+        assert capture["issues"] == []
+        assert capture["artifact"]["sha256"] == digest
+        assert capture["artifact"]["config_id"] == manifest["image_config_id"]
+        assert capture["artifact"]["build_label"] == manifest["build_label"]
+        assert capture["provenance"]["source_revision"] == manifest["source_revision"]
+        assert capture["provenance"]["campaign_id"] == "sonic-ethernet-22"
+        assert capture["provenance"]["database"] == "CONFIG_DB"
+        assert capture["provenance"]["redis_database_id"] == 4
+        assert capture["provenance"]["isolated_container"] == {
+            "network": "none",
+            "cpus": 1,
+            "memory_bytes": 3221225472,
+        }
 
 
 def test_actual_acl_roundtrips_are_included_and_macsec_is_excluded():
@@ -162,7 +217,9 @@ ECMP_RA = json.loads((ROOT / "lab/sonic/campaign-ecmp-ra-9.json").read_text())
 ROUTING = json.loads((ROOT / "lab/sonic/campaign-routing-18.json").read_text())
 POLICY_CONTROLS = json.loads((ROOT / "lab/sonic/campaign-policy-controls-18.json").read_text())
 PFCWD = json.loads((ROOT / "lab/sonic/campaign-pfcwd-9.json").read_text())
+ETHERNET = json.loads((ROOT / "lab/sonic/campaign-ethernet-22.json").read_text())
 CAMPAIGNS = [
+    (ETHERNET, 22, 0),
     (PFCWD, 9, 0),
     (ROUTING, 18, 0),
     (POLICY_CONTROLS, 18, 0),
@@ -277,7 +334,7 @@ def test_sonic_campaign_pins_exact_observed_values(plan, key):
     "plan,key",
     [
         pytest.param(plan, key, id=key)
-        for plan in (GATEWAY, RESOURCES, RESTART_EVENTS, PASSWH, MUX, PFCWD)
+        for plan in (GATEWAY, RESOURCES, RESTART_EVENTS, PASSWH, MUX, PFCWD, ETHERNET)
         for key in plan["source_fixture_ids"]
     ],
 )
@@ -304,8 +361,8 @@ def test_all_database_campaigns_are_accounted_for_without_double_counting():
         for manifest in CAPTURES.rglob("manifest.json")
         for case in json.loads(manifest.read_text())["cases"]
     ]
-    assert len(results) == len({row["case_id"] for row in results}) == 366
-    assert sum(row["status"] == "passed" for row in results) == 362
+    assert len(results) == len({row["case_id"] for row in results}) == 388
+    assert sum(row["status"] == "passed" for row in results) == 384
     assert {row["case_id"] for row in results if row["status"] == "failed"} == set(OBSERVED_TYPES)
 
 

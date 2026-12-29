@@ -148,7 +148,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Static routes | C | [documented 65](#source-65) · [documented 161](#source-161) | [Path](../schema/search.md#match-iosxe_sdwan-static-routes) | [Vector 9](../../fixtures/typed/iosxe_sdwan.json#L3496) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L101) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
+| Static routes | C | [documented 65](#source-65) · [documented 161](#source-161) | [Path](../schema/search.md#match-iosxe_sdwan-static-routes) | [Vector 9](../../fixtures/typed/iosxe_sdwan.json#L3496) · [Strict 4](../../fixtures/research/iosxe_sdwan.json#L101) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
 | Policy-based routing | C | [documented 146](#source-146) | [Path](../schema/search.md#match-iosxe_sdwan-policy-based-routing) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L3976) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L579) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | C | [documented 156](#source-156) | — | [Strict 8](../../fixtures/research/iosxe_sdwan.json#L1382) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L453) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | C | — | [Path](../schema/search.md#match-iosxe_sdwan-bfd) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L192) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles and protocol binding |

@@ -81,13 +81,26 @@ while True:
         state = "ROSETTA-C8000V#"
     elif command.startswith(("interface ", "description ", "ip address ", "ip sla ", "icmp-echo ", "frequency ", "timeout ", "track ", "ip route ")):
         if scenario == "reject-route" and command.startswith("ip route "):
+            assert "198.51.100.2" not in command
             print("% Invalid input detected")
+        elif scenario == "reject-second-parent" and command == "interface GigabitEthernet2":
+            print("% Invalid input detected")
+        elif scenario == "silent-parent" and command == "interface GigabitEthernet2":
+            state = "ROSETTA-C8000V(config)#"
+        elif scenario == "silent-echo" and command.startswith("icmp-echo "):
+            state = "ROSETTA-C8000V(config-ip-sla)#"
+        elif scenario in {"reject-second-parent", "silent-parent"} and "BACKUP" in command:
+            raise AssertionError("unexpected child after parent failure")
+        elif scenario == "silent-echo" and command.startswith("frequency "):
+            raise AssertionError("unexpected child after echo context failure")
         else:
             accepted.append(command)
             if command.startswith("interface "):
                 state = "ROSETTA-C8000V(config-if)#"
             elif command == "ip sla 101":
                 state = "ROSETTA-C8000V(config-ip-sla)#"
+            elif command.startswith("icmp-echo "):
+                state = "ROSETTA-C8000V(config-ip-sla-echo)#"
             elif command.startswith("track 101 "):
                 state = "ROSETTA-C8000V(config-track)#"
     else:
@@ -124,6 +137,9 @@ def run_console(tmp_path: Path, scenario: str):
         "default-interfaces",
         "preexisting",
         "reject-route",
+        "reject-second-parent",
+        "silent-parent",
+        "silent-echo",
         "extra-scoped",
         "secret",
         "swapped-addresses",
@@ -144,8 +160,22 @@ def test_track_expect_runner_is_bounded_and_sanitized(tmp_path, scenario):
     assert b"PRIVATE-CANARY" not in raw
     evidence = replay_track.verify(raw)
     if scenario == "reject-route":
-        assert evidence["commands"][-2:] == ["rejected-invalid-input", "rejected-invalid-input"]
+        assert evidence["commands"][-2:] == ["rejected-invalid-input", "skipped-after-failure"]
         assert evidence["readbacks"][-2:] == ["not-present", "not-present"]
+    elif scenario in {"reject-second-parent", "silent-parent", "silent-echo"}:
+        pos = 7 if scenario == "silent-echo" else 3
+        error = (
+            "rejected-invalid-input"
+            if scenario == "reject-second-parent"
+            else "unconfirmed-context"
+        )
+        assert evidence["commands"] == ["accepted"] * pos + [error] + ["skipped-after-failure"] * (
+            12 - pos
+        )
+        assert evidence["readbacks"] == ["matched"] * pos + ["not-present"] * (13 - pos)
+        altered = raw.replace(b"command 1 accepted", b"command 1 skipped-after-failure")
+        with pytest.raises(ConfigError, match="skip sequence"):
+            replay_track.verify(altered)
     elif scenario in {"extra-scoped", "swapped-addresses"}:
         assert evidence["readbacks"] == ["unavailable"] * len(replay_track.EXPECTED)
     else:
@@ -154,20 +184,23 @@ def test_track_expect_runner_is_bounded_and_sanitized(tmp_path, scenario):
     for mutation in (raw + b"extra\n", raw.replace(b"LAB-TRACK", b"LAB-ALTERED"), raw[:-1]):
         with pytest.raises(ConfigError):
             replay_track.verify(mutation)
-    if scenario == "success":
-        checked = subprocess.run(
-            [
-                sys.executable,
-                str(ROOT / "lab/c8000v/replay_track.py"),
-                str(capture),
-                "--status",
-                str(status),
-            ],
-            capture_output=True,
-            text=True,
-            timeout=5,
-        )
-        assert checked.returncode == 0, checked.stderr
+    matched = scenario in {"success", "default-interfaces", "secret"}
+    assert replay_track.matched(evidence) is matched
+    checked = subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "lab/c8000v/replay_track.py"),
+            str(capture),
+            "--status",
+            str(status),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=5,
+    )
+    assert checked.returncode == (0 if matched else 2), checked.stderr
+    assert ("All 13 commands and readbacks matched" in checked.stdout) is matched
+    assert ("unconfirmed" in checked.stderr) is not matched
 
 
 def test_tracking_replay_rejects_unfixed_candidate_and_status():

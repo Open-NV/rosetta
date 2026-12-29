@@ -2714,5 +2714,159 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-pfcwd.yang",
     "assumption": "PFC enablement and watchdog priorities use independent PORT_QOS_MAP masks. Check actual priority-to-queue mapping.",
     "native": "{\"PFC_WD\":{\"Ethernet0\":{\"action\":\"alert\",\"detection_time\":\"400\",\"restoration_time\":\"800\"}},\"PORT_QOS_MAP\":{\"Ethernet0\":{\"pfc_enable\":\"3,4\",\"pfcwd_sw_enable\":\"3\"}}}"
+  },
+  {
+    "id": "sonic-edge-hostname-hyphen",
+    "feature": "hostname",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-device_metadata.yang",
+    "assumption": "SONiC VS master.1318746. The localhost row is deliberately partial. Only the hostname leaf and the explicitly configured port fields are selected. No hostname service test.",
+    "native": "{\n  \"DEVICE_METADATA\": {\n    \"localhost\": {\n      \"hostname\": \"edge-west-17\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"description\": \"Lab Ethernet 0\",\n      \"admin_status\": \"up\",\n      \"speed\": \"100000\",\n      \"mtu\": \"9100\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-edge-hostname-mixed",
+    "feature": "hostname",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-device_metadata.yang",
+    "assumption": "SONiC VS master.1318746. The localhost row is deliberately partial. Only the hostname leaf and the explicitly configured port fields are selected. No hostname service test.",
+    "native": "{\n  \"DEVICE_METADATA\": {\n    \"localhost\": {\n      \"hostname\": \"Transit-Edge9\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"description\": \"Lab Ethernet 0\",\n      \"admin_status\": \"up\",\n      \"speed\": \"100000\",\n      \"mtu\": \"9100\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-edge-hostname-short",
+    "feature": "hostname",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-device_metadata.yang",
+    "assumption": "SONiC VS master.1318746. The localhost row is deliberately partial. Only the hostname leaf and the explicitly configured port fields are selected. No hostname service test.",
+    "native": "{\n  \"DEVICE_METADATA\": {\n    \"localhost\": {\n      \"hostname\": \"x7\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"description\": \"Lab Ethernet 0\",\n      \"admin_status\": \"up\",\n      \"speed\": \"100000\",\n      \"mtu\": \"9100\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-edge-description-slashes",
+    "feature": "description",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-port.yang",
+    "assumption": "SONiC VS master.1318746. Two port identities with different descriptions and administrative states. The physical lane map and installed optics are external.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"description\": \"Lab Ethernet 0\",\n      \"admin_status\": \"up\",\n      \"speed\": \"100000\",\n      \"mtu\": \"9100\"\n    },\n    \"Ethernet4\": {\n      \"description\": \"Rack 22 / patch 7\",\n      \"admin_status\": \"down\",\n      \"speed\": \"100000\",\n      \"mtu\": \"9100\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-edge-description-punctuation",
+    "feature": "description",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-port.yang",
+    "assumption": "SONiC VS master.1318746. Two port identities with different descriptions and administrative states. The physical lane map and installed optics are external.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"description\": \"Lab Ethernet 0\",\n      \"admin_status\": \"up\",\n      \"speed\": \"100000\",\n      \"mtu\": \"9100\"\n    },\n    \"Ethernet4\": {\n      \"description\": \"WAN: Transit_A-100.2\",\n      \"admin_status\": \"down\",\n      \"speed\": \"100000\",\n      \"mtu\": \"9100\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-edge-description-space",
+    "feature": "description",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-port.yang",
+    "assumption": "SONiC VS master.1318746. Two port identities with different descriptions and administrative states. The physical lane map and installed optics are external.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"description\": \"Lab Ethernet 0\",\n      \"admin_status\": \"up\",\n      \"speed\": \"100000\",\n      \"mtu\": \"9100\"\n    },\n    \"Ethernet4\": {\n      \"description\": \"Peer trunk to lab B\",\n      \"admin_status\": \"down\",\n      \"speed\": \"100000\",\n      \"mtu\": \"9100\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-edge-vlan-low",
+    "feature": "vlan",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang",
+    "assumption": "SONiC VS master.1318746. VLAN name and numeric ID must agree. VLAN state and alias persistence do not imply a forwarding instance.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan2\": {\n      \"vlanid\": \"2\",\n      \"alias\": \"LAB_2\",\n      \"admin_status\": \"up\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-edge-vlan-middle",
+    "feature": "vlan",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang",
+    "assumption": "SONiC VS master.1318746. VLAN name and numeric ID must agree. VLAN state and alias persistence do not imply a forwarding instance.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan1777\": {\n      \"vlanid\": \"1777\",\n      \"alias\": \"LAB_1777\",\n      \"admin_status\": \"down\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-edge-vlan-high",
+    "feature": "vlan",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang",
+    "assumption": "SONiC VS master.1318746. VLAN name and numeric ID must agree. VLAN state and alias persistence do not imply a forwarding instance.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan4094\": {\n      \"vlanid\": \"4094\",\n      \"alias\": \"LAB_4094\",\n      \"admin_status\": \"up\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-edge-membership-tagged",
+    "feature": "membership",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang",
+    "assumption": "SONiC VS master.1318746. At most one untagged or priority-tagged VLAN per port. Test the exact member keys separately from tag rewrite on the wire.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"description\": \"Lab Ethernet 0\",\n      \"admin_status\": \"up\",\n      \"speed\": \"100000\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"VLAN\": {\n    \"Vlan100\": {\n      \"vlanid\": \"100\",\n      \"alias\": \"LAB_100\"\n    },\n    \"Vlan300\": {\n      \"vlanid\": \"300\",\n      \"alias\": \"LAB_300\"\n    }\n  },\n  \"VLAN_MEMBER\": {\n    \"Vlan100|Ethernet0\": {\n      \"tagging_mode\": \"tagged\"\n    },\n    \"Vlan300|Ethernet0\": {\n      \"tagging_mode\": \"tagged\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-edge-membership-hybrid",
+    "feature": "membership",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang",
+    "assumption": "SONiC VS master.1318746. At most one untagged or priority-tagged VLAN per port. Test the exact member keys separately from tag rewrite on the wire.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"description\": \"Lab Ethernet 0\",\n      \"admin_status\": \"up\",\n      \"speed\": \"100000\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"VLAN\": {\n    \"Vlan20\": {\n      \"vlanid\": \"20\",\n      \"alias\": \"LAB_20\"\n    },\n    \"Vlan222\": {\n      \"vlanid\": \"222\",\n      \"alias\": \"LAB_222\"\n    }\n  },\n  \"VLAN_MEMBER\": {\n    \"Vlan222|Ethernet0\": {\n      \"tagging_mode\": \"tagged\"\n    },\n    \"Vlan20|Ethernet0\": {\n      \"tagging_mode\": \"untagged\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-edge-membership-priority",
+    "feature": "membership",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang",
+    "assumption": "SONiC VS master.1318746. At most one untagged or priority-tagged VLAN per port. Test the exact member keys separately from tag rewrite on the wire.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"description\": \"Lab Ethernet 0\",\n      \"admin_status\": \"up\",\n      \"speed\": \"100000\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"VLAN\": {\n    \"Vlan20\": {\n      \"vlanid\": \"20\",\n      \"alias\": \"LAB_20\"\n    },\n    \"Vlan100\": {\n      \"vlanid\": \"100\",\n      \"alias\": \"LAB_100\"\n    }\n  },\n  \"VLAN_MEMBER\": {\n    \"Vlan20|Ethernet0\": {\n      \"tagging_mode\": \"priority_tagged\"\n    },\n    \"Vlan100|Ethernet0\": {\n      \"tagging_mode\": \"tagged\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-edge-membership-two-ports",
+    "feature": "membership",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang",
+    "assumption": "SONiC VS master.1318746. At most one untagged or priority-tagged VLAN per port. Test the exact member keys separately from tag rewrite on the wire.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"description\": \"Lab Ethernet 0\",\n      \"admin_status\": \"up\",\n      \"speed\": \"100000\",\n      \"mtu\": \"9100\"\n    },\n    \"Ethernet4\": {\n      \"description\": \"Lab Ethernet 4\",\n      \"admin_status\": \"up\",\n      \"speed\": \"100000\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"VLAN\": {\n    \"Vlan100\": {\n      \"vlanid\": \"100\",\n      \"alias\": \"LAB_100\"\n    },\n    \"Vlan300\": {\n      \"vlanid\": \"300\",\n      \"alias\": \"LAB_300\"\n    }\n  },\n  \"VLAN_MEMBER\": {\n    \"Vlan100|Ethernet0\": {\n      \"tagging_mode\": \"tagged\"\n    },\n    \"Vlan100|Ethernet4\": {\n      \"tagging_mode\": \"tagged\"\n    },\n    \"Vlan300|Ethernet0\": {\n      \"tagging_mode\": \"tagged\"\n    },\n    \"Vlan300|Ethernet4\": {\n      \"tagging_mode\": \"untagged\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-edge-address-subnet",
+    "feature": "address",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-interface.yang",
+    "assumption": "SONiC VS master.1318746. Parent interface and address rows have empty mappings. Preserve existence and prefix length. No route installation inferred.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"description\": \"Lab Ethernet 0\",\n      \"admin_status\": \"up\",\n      \"speed\": \"100000\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"INTERFACE\": {\n    \"Ethernet0\": {},\n    \"Ethernet0|192.0.2.254/24\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-edge-address-point",
+    "feature": "address",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-interface.yang",
+    "assumption": "SONiC VS master.1318746. Parent interface and address rows have empty mappings. Preserve existence and prefix length. No route installation inferred.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"description\": \"Lab Ethernet 0\",\n      \"admin_status\": \"up\",\n      \"speed\": \"100000\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"INTERFACE\": {\n    \"Ethernet0\": {},\n    \"Ethernet0|198.51.100.0/31\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-edge-address-host",
+    "feature": "address",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-interface.yang",
+    "assumption": "SONiC VS master.1318746. Parent interface and address rows have empty mappings. Preserve existence and prefix length. No route installation inferred.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"description\": \"Lab Ethernet 0\",\n      \"admin_status\": \"up\",\n      \"speed\": \"100000\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"INTERFACE\": {\n    \"Ethernet0\": {},\n    \"Ethernet0|203.0.113.8/32\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-edge-address-dual",
+    "feature": "address",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-interface.yang",
+    "assumption": "SONiC VS master.1318746. Parent interface and address rows have empty mappings. Preserve existence and prefix length. No route installation inferred.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"description\": \"Lab Ethernet 0\",\n      \"admin_status\": \"up\",\n      \"speed\": \"100000\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"INTERFACE\": {\n    \"Ethernet0\": {},\n    \"Ethernet0|192.0.2.9/31\": {},\n    \"Ethernet0|2001:db8:1::1/127\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-edge-multihop-minimum",
+    "feature": "multihop",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "SONiC VS master.1318746. eBGP hop count and session timers use string-valued fields. The database test has no remote neighbor. Check FRR and TTL behavior separately.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.2\": {\n      \"asn\": \"64513\",\n      \"ebgp_multihop\": \"true\",\n      \"ebgp_multihop_ttl\": \"1\",\n      \"holdtime\": \"90\",\n      \"keepalive\": \"30\",\n      \"name\": \"Transit 1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-edge-multihop-v6",
+    "feature": "multihop",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "SONiC VS master.1318746. eBGP hop count and session timers use string-valued fields. The database test has no remote neighbor. Check FRR and TTL behavior separately.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|2001:db8::11\": {\n      \"asn\": \"64513\",\n      \"ebgp_multihop\": \"true\",\n      \"ebgp_multihop_ttl\": \"9\",\n      \"holdtime\": \"90\",\n      \"keepalive\": \"30\",\n      \"name\": \"Transit 1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-edge-multihop-maximum",
+    "feature": "multihop",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "SONiC VS master.1318746. eBGP hop count and session timers use string-valued fields. The database test has no remote neighbor. Check FRR and TTL behavior separately.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|203.0.113.3\": {\n      \"asn\": \"64513\",\n      \"ebgp_multihop\": \"true\",\n      \"ebgp_multihop_ttl\": \"255\",\n      \"holdtime\": \"90\",\n      \"keepalive\": \"30\",\n      \"name\": \"Transit 1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-edge-multihop-dual",
+    "feature": "multihop",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "SONiC VS master.1318746. eBGP hop count and session timers use string-valued fields. The database test has no remote neighbor. Check FRR and TTL behavior separately.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|198.51.100.2\": {\n      \"asn\": \"64513\",\n      \"ebgp_multihop\": \"true\",\n      \"ebgp_multihop_ttl\": \"2\",\n      \"holdtime\": \"90\",\n      \"keepalive\": \"30\",\n      \"name\": \"Transit 1\"\n    },\n    \"default|2001:db8:1::10\": {\n      \"asn\": \"64513\",\n      \"ebgp_multihop\": \"true\",\n      \"ebgp_multihop_ttl\": \"8\",\n      \"holdtime\": \"90\",\n      \"keepalive\": \"30\",\n      \"name\": \"Transit 2\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-edge-description-lanes",
+    "feature": "description",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-port.yang",
+    "assumption": "SONiC VS master.1318746. Two independent aliases and two-lane maps at 50 Gb/s. No physical lane configuration, optical or speed validation on VS.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"alias\": \"Eth1/1\",\n      \"index\": \"0\",\n      \"lanes\": \"0,1\",\n      \"speed\": \"50000\",\n      \"description\": \"Transit port 0\"\n    },\n    \"Ethernet2\": {\n      \"alias\": \"Eth1/2\",\n      \"index\": \"1\",\n      \"lanes\": \"2,3\",\n      \"speed\": \"50000\",\n      \"description\": \"Transit port 2\"\n    }\n  }\n}\n"
   }
 ]

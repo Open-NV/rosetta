@@ -102,7 +102,7 @@ def run_sanitizer(scratch: Path, capture: Path) -> subprocess.CompletedProcess[s
 def test_candidate_is_fixed_typed_and_round_trips_offline():
     text = candidate()
     assert hashlib.sha256(text.encode("ascii")).hexdigest() == preflight.CANDIDATE_SHA256
-    assert len(require_valid(text).commands) == 14
+    assert len(require_valid(text).commands) == 15
     model = parse("vyos", text)
     assert parse("vyos", translate("vyos", model)) == model
     assert run_preflight().returncode == 0
@@ -156,8 +156,8 @@ def test_sanitizer_preserves_actual_readback_order_and_exports_no_identity(tmp_p
     assert HWID not in exported
     provenance = json.loads((capture / "provenance.json").read_text(encoding="utf-8"))
     assert provenance["phase"] == "bgpedge"
-    assert provenance["candidate_statement_count"] == 14
-    assert provenance["readback_statement_count"] == 14
+    assert provenance["candidate_statement_count"] == 15
+    assert provenance["readback_statement_count"] == 15
     assert provenance["commit_readback_confirmed"] is True
     assert provenance["hardware_identity_exported"] is False
     assert provenance["bgp_session_asserted"] is False
@@ -206,3 +206,18 @@ def test_sanitizer_rejects_unexpected_or_secret_bearing_configuration(tmp_path: 
     scratch, capture = setup(tmp_path, raw_readback(extra=(extra,)))
     assert run_sanitizer(scratch, capture).returncode != 0
     assert not capture.exists()
+
+
+@pytest.mark.parametrize("warning", [True, False])
+def test_commit_warning_is_separate_from_readback_success(tmp_path, warning):
+    raw = raw_readback()
+    if warning:
+        raw = raw.replace(
+            "vyos@lab# commit\n",
+            "vyos@lab# commit\nWARNING: BGP neighbor 192.0.2.2 requires address-family\n",
+        )
+    scratch, capture = setup(tmp_path, raw)
+    assert run_sanitizer(scratch, capture).returncode == 0
+    provenance = json.loads((capture / "provenance.json").read_text())
+    assert provenance["member_address_family_warning"] is warning
+    assert provenance["commit_readback_confirmed"] is True

@@ -36,3 +36,34 @@ To run the isolated test, follow the [VyOS prerequisites](../lab/vyos/README.md#
 With no guest running, use `sh lab/vyos/run.sh bgpedge`. The runner verifies
 the signed ISO before boot and compares the complete filtered BGP and policy
 configuration with the fixed input after commit.
+
+## What the rolling ISO retained
+
+On 2026.12.24-0014, the [first candidate](../fixtures/captures/vyos/bgpedge/candidate.set)
+had 14 exact token matches after commit. VyOS still
+[warned](../fixtures/captures/vyos/bgpedge/provenance.json) that the member
+192.0.2.2 needed an address family. The second trial added one line.
+
+```text
+set protocols bgp neighbor 192.0.2.2 address-family ipv4-unicast route-map import DOC-IN
+```
+
+All 15 statements were present in the
+[second readback](../fixtures/captures/vyos/bgpedge-af/running-readback.set).
+The [specific warning was absent](../fixtures/captures/vyos/bgpedge-af/provenance.json).
+A local model check now points out a peer-group member without visible
+address-family configuration. Verify any configuration inherited outside
+the supplied fragment. Both trials still require a review of redistribution
+and import policy before use.
+
+Run the two comparisons individually after [installing Rosetta](../README.md#try-it-offline).
+
+```sh
+rosetta check-device vyos fixtures/captures/vyos/bgpedge/candidate.set --readback fixtures/captures/vyos/bgpedge/running-readback.set
+rosetta check-device vyos fixtures/captures/vyos/bgpedge-af/candidate.set --readback fixtures/captures/vyos/bgpedge-af/running-readback.set
+```
+
+Each command exits with status 1 and reports `equivalent-model`. Only
+the first includes `vyos-bgp-peer-group-address-family-review-required`.
+The policy and redistribution checks still require review in both runs.
+Do not use model equivalence alone to approve an export policy.

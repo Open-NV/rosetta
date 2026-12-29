@@ -2952,6 +2952,502 @@
       }
     }
   },
+  "vyos-edge-policy-import-and-export": {
+    "native_sha256": "7fd26788e08fcdf4a1339e0866053d40e5cae8dbe211943dc7fc38fa5134d40e",
+    "statements": 14,
+    "syntax_sha256": "af404ca9d74cd3b5b47d13fe7bb851c1d5db3a911f089b4bf292c667f9df49b0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "network": [
+                  "198.51.100.0/24"
+                ],
+                "path-selection": {
+                  "maximum-ebgp": 2,
+                  "profile": "vyos"
+                },
+                "profile": "vyos",
+                "redistribute-static": true,
+                "redistribute-static-route-map": "DOC-IN"
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "inherit-session": {
+                    "kind": "peer-group",
+                    "name": "DOC-EDGE"
+                  }
+                }
+              },
+              {
+                "address": "192.0.2.3",
+                "config": {
+                  "remote-as": 64514
+                }
+              }
+            ],
+            "peer-templates": {
+              "definition": [
+                {
+                  "config": {
+                    "remote-as": 64513
+                  },
+                  "kind": "peer-group",
+                  "name": "DOC-EDGE"
+                }
+              ],
+              "profile": "vyos"
+            }
+          }
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "DOC-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "DOC-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "local-preference": 200,
+                  "match-ipv4-prefix-list": "DOC-IN",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "vyos-bgp-policy": {
+          "neighbor": [
+            {
+              "address": "192.0.2.3",
+              "vyos-af-policy": [
+                {
+                  "direction": "import",
+                  "family": "ipv4-unicast",
+                  "kind": "route-map",
+                  "name": "DOC-IN"
+                }
+              ]
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-edge-redistribute-connected-bare": {
+    "native_sha256": "243505dcc03931ef318adf8237275b9ac2b8757c2bdfca95f1473a4d1565e116",
+    "statements": 3,
+    "syntax_sha256": "80309a9f5337240c089a1f9fb945644e5f1f8d497cf3d836dc38cc2c29dfd961",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "profile": "vyos",
+                "redistribute-connected": true
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        }
+      }
+    }
+  },
+  "vyos-edge-redistribute-connected-map": {
+    "native_sha256": "21e1fec04984eba29bd23c76d3f903f0afd69adb18c6b218acd064de9a66ca83",
+    "statements": 7,
+    "syntax_sha256": "0d063ec9822b0379fca3e0895db52a76f0feee2ab2a2841187d2f6627fb1143b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "profile": "vyos",
+                "redistribute-connected": true,
+                "redistribute-connected-route-map": "EXTRANET"
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "PEER",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "EXTRANET",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "PEER",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-edge-redistribute-distinct-sources": {
+    "native_sha256": "a1a8a5a29867cf80c98c12c84e5e689e5b09fe773f484142d2576ebd3ff7e3b5",
+    "statements": 6,
+    "syntax_sha256": "58d54c5cba69e96b4b93ab8f533049e3180c50258706daec2ea441e3b2f98bda",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "profile": "vyos",
+                "redistribute-connected": true,
+                "redistribute-connected-route-map": "DROP-LINKS",
+                "redistribute-static": true,
+                "redistribute-static-route-map": "DROP-STATIC"
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "DROP-LINKS",
+              "statement": [
+                {
+                  "action": "deny",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "name": "DROP-STATIC",
+              "statement": [
+                {
+                  "action": "deny",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-edge-redistribute-static-bare": {
+    "native_sha256": "87ae86b25694686eaa6788be6e7cd07ee74623c873b0889ec4ea7a7da24ba6cb",
+    "statements": 3,
+    "syntax_sha256": "8916646d3f2500e84de2b1722c6a8ef5951b4509c9120d68b695ec37c158ecf6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "profile": "vyos",
+                "redistribute-static": true
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        }
+      }
+    }
+  },
+  "vyos-edge-redistribute-static-map": {
+    "native_sha256": "006c2319f9f5935aacdd3cc556ec2f8198cffa82a8dd5a7a48b26a6c3f7339f5",
+    "statements": 7,
+    "syntax_sha256": "78119250348bf26fc2466ce4ab06365cecbdac88b1b088bcbf89dbe1889eb520",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "profile": "vyos",
+                "redistribute-static": true,
+                "redistribute-static-route-map": "EXTRANET"
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "PEER",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "EXTRANET",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "PEER",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-edge-stp-native-and-trunk": {
+    "native_sha256": "71faa22b6ee74be4373b6d16779d539a420d46f959781ee871259adc1d143891",
+    "statements": 12,
+    "syntax_sha256": "bee1b124a7c1002a149af9002138d0054b5d6703560cc7f8e791c4e48d4b29ef",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "TRUNK",
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "description": "ACCESS",
+                "name": "eth1"
+              },
+              "name": "eth1"
+            },
+            {
+              "config": {
+                "mtu": 1500,
+                "name": "br100",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "allowed-vlan": [
+                        "10-20"
+                      ],
+                      "interface": "eth0"
+                    },
+                    {
+                      "interface": "eth1",
+                      "native-vlan": 10
+                    }
+                  ],
+                  "bridge-vif": [
+                    {
+                      "vif-address": [
+                        "192.0.2.1/24"
+                      ],
+                      "vlan-id": 10
+                    },
+                    {
+                      "vif-address": [
+                        "198.51.100.1/24"
+                      ],
+                      "vlan-id": 20
+                    }
+                  ],
+                  "enable-vlan": true,
+                  "hello-time": 2,
+                  "stp": true
+                }
+              },
+              "name": "br100"
+            },
+            {
+              "config": {
+                "enabled": false,
+                "mtu": 1400,
+                "name": "br101",
+                "vyos-bridge": {}
+              },
+              "name": "br101"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-edge-template-af-import": {
+    "native_sha256": "1487588debe18dccd9801e4071b28ded65f533baff73d43836281e4c5a1dfd75",
+    "statements": 15,
+    "syntax_sha256": "da48c1462824227e8ce21ae875c761d31a4804d88970005ffeff8e6a20712768",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "network": [
+                  "198.51.100.0/24"
+                ],
+                "path-selection": {
+                  "maximum-ebgp": 2,
+                  "profile": "vyos"
+                },
+                "profile": "vyos",
+                "redistribute-static": true,
+                "redistribute-static-route-map": "DOC-IN"
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "inherit-session": {
+                    "kind": "peer-group",
+                    "name": "DOC-EDGE"
+                  }
+                }
+              },
+              {
+                "address": "192.0.2.3",
+                "config": {
+                  "remote-as": 64514
+                }
+              }
+            ],
+            "peer-templates": {
+              "definition": [
+                {
+                  "config": {
+                    "remote-as": 64513
+                  },
+                  "kind": "peer-group",
+                  "name": "DOC-EDGE"
+                }
+              ],
+              "profile": "vyos"
+            }
+          }
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "DOC-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "DOC-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "local-preference": 200,
+                  "match-ipv4-prefix-list": "DOC-IN",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "vyos-bgp-policy": {
+          "neighbor": [
+            {
+              "address": "192.0.2.2",
+              "vyos-af-policy": [
+                {
+                  "direction": "import",
+                  "family": "ipv4-unicast",
+                  "kind": "route-map",
+                  "name": "DOC-IN"
+                }
+              ]
+            },
+            {
+              "address": "192.0.2.3",
+              "vyos-af-policy": [
+                {
+                  "direction": "import",
+                  "family": "ipv4-unicast",
+                  "kind": "route-map",
+                  "name": "DOC-IN"
+                }
+              ]
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
   "vyos-ethernet-ipv4": {
     "native_sha256": "0e1cfa46d0e51c015240289196c8510908031735a69bf13ac29d182d4ae66f41",
     "statements": 2,

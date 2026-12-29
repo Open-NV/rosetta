@@ -512,4 +512,26 @@ The opt-in `track` mode uses a fresh isolated C8000V guest and [track.cfg](track
 
 Run it with `lab/c8000v/run.sh track`. The runner checks that neither target interface has a preexisting positive address or description and that SLA 101, track object 101, and the destination prefix are absent. It exits interface, SLA, and track submodes explicitly before the next configuration section. It does not add `ip sla schedule`, inspect operational state, probe a peer, or test failover. The container has no network and both interface admin state and route state are outside the evidence claim.
 
-The runner scans a bounded `show running-config` response with a target-specific allowlist, rejects unmodeled lines inside the two interface or SLA 101 contexts, and writes only fixed candidate lines and per-command/readback classifications to its private capture. Raw console lines are not copied into the artifact. [replay_track.py](replay_track.py) checks the exact fixed candidate, bounded artifact structure, and status file. This local campaign checks IOS XE CLI/readback behavior only; it is not a qualified forwarding test.
+The runner scans a bounded `show running-config` response. It binds selected
+descriptions and positive addresses to the expected interfaces and ignores
+unrelated interface defaults. Unexpected selected values and extra IP SLA
+settings make the comparison unavailable. The filtered record retains
+only the candidate and result labels. Raw console lines remain private.
+
+[Trial 1](../../fixtures/captures/iosxe/c8000v-track/trial-1.json) on autonomous
+17.18.5 accepted all 13 commands. Each [readback marker](../../fixtures/captures/iosxe/c8000v-track/readback.txt)
+records one match. The trial used the [pinned runner](https://github.com/Open-NV/rosetta/tree/492c449393e8164edc3b8e379206ba4123b105ab/lab/c8000v).
+The report includes SHA-256 digests of all nine runner and input files.
+
+A subsequent change stops further candidate writes after a rejection or an
+unexpected configuration prompt. The [console tests](../../tests/opennv/test_c8000v_track.py)
+simulate these failures. The changed prompt handling has not been run on
+the guest. The echo context follows the [IOS XE IP SLA guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_sla_icmp_echo.html).
+A status of `complete` means collection ended. [Replay](replay_track.py)
+now exits with code 2 for a valid capture with an unconfirmed command or
+readback and code 1 for malformed evidence. Only all matches return 0.
+Run the archived test without starting a VM.
+
+```sh
+python3 -m pytest -q tests/opennv/test_c8000v_track_evidence.py
+```

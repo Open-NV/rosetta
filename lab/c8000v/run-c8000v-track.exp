@@ -116,6 +116,41 @@ proc track_query {phase expected} {
     return [list ok $result]
 }
 
+# Only advance a dependent command when the preceding prompt confirms
+# its intended context. A successful exit from Expect records a capture.
+proc track_command {command index target} {
+    global command_timeout_seconds timeout terms_prompt_pattern
+    set_stage_timeout "tracking command" $command_timeout_seconds "fixed command $index"
+    set outcome accepted
+    send -- "$command\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { exit 2 }
+        -nocase -re {% invalid input} {
+            set outcome rejected-invalid-input
+            exp_continue -continue_timer
+        }
+        -nocase -re {% incomplete command} {
+            set outcome rejected-incomplete-command
+            exp_continue -continue_timer
+        }
+        -nocase -re {% ambiguous command} {
+            set outcome rejected-ambiguous-command
+            exp_continue -continue_timer
+        }
+        -nocase -re {% error|unknown command} {
+            set outcome rejected-command-error
+            exp_continue -continue_timer
+        }
+        -re {(^|[\r\n])ROSETTA-C8000V\((config[^)\r\n]*)\)# *$} {
+            if {$outcome ne "accepted"} { return $outcome }
+            if {$expect_out(2,string) ne $target} { return unconfirmed-context }
+            return accepted
+        }
+        timeout { track_status command-timeout; exit 124 }
+        eof { track_status command-error; exit 1 }
+    }
+}
+
 proc track_readback_run {} {
     global capture
     set ::mode track
@@ -150,12 +185,26 @@ proc track_readback_run {} {
     checked_command "configure terminal" {ROSETTA-C8000V\(config\)# *$} "enter tracking candidate configuration"
     set acceptance {}
     set index 0
-    foreach candidate $expected {
+    set halted 0
+    set prompts {
+        config-if config-if config-if
+        config-if config-if config-if
+        config-ip-sla config-ip-sla-echo config-ip-sla-echo config-ip-sla-echo
+        config-track config config
+    }
+    foreach candidate $expected target $prompts {
         incr index
-        set result [tuning_command [string trim $candidate] $index]
+        if {$halted} {
+            lappend acceptance skipped-after-failure
+            continue
+        }
+        set result [track_command [string trim $candidate] $index $target]
         lappend acceptance $result
         puts stderr "C8000V stage: tracking command $index $result"
-        if {$result eq "accepted" && $index in {3 6 10 11}} {
+        if {$result ne "accepted"} {
+            # End the experiment instead of risking another write in the wrong context.
+            set halted 1
+        } elseif {$index in {3 6 10 11}} {
             checked_command "end" {ROSETTA-C8000V# *$} "leave candidate submode"
             checked_command "configure terminal" {ROSETTA-C8000V\(config\)# *$} "return to global configuration"
         }
@@ -176,4 +225,3 @@ proc track_readback_run {} {
     track_status complete
     puts stderr "C8000V stage: tracking command and readback outcomes captured"
 }
-

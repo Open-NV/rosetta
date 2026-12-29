@@ -108,7 +108,19 @@ class Projection:
                 raise ConfigError("Malformed active probe command")
             if len(parents) == 1 and (m := re.fullmatch(r"ip sla ([0-9]+)", parents[0])):
                 row = self._operation(m[1])
-                if p in {"ios", "iosxe", "iosxe_sdwan"} and (
+                if p in {"ios", "iosxe"} and (
+                    m := re.fullmatch(
+                        r"icmp-echo (\S+)(?: (source-ip|source-interface) (\S+))?", line
+                    )
+                ):
+                    self._put(row, "type", "icmp-echo")
+                    self._put(row, "target", m[1])
+                    if m[2] == "source-ip":
+                        self._put(row, "source-ip", _ipv4(m[3]))
+                    elif m[2] == "source-interface":
+                        self._put(row, "source-interface", m[3])
+                    return True
+                if p == "iosxe_sdwan" and (
                     m := re.fullmatch(r"icmp-echo (\S+)(?: source-interface (\S+))?", line)
                 ):
                     self._put(row, "type", "icmp-echo")
@@ -123,6 +135,11 @@ class Projection:
                     self._put(row, "target", m[1])
                     if m[2]:
                         self._put(row, "source-interface", m[2])
+                    return True
+                if p in {"ios", "iosxe"} and (m := re.fullmatch(r"vrf (\S+)", line)):
+                    if row.get("type") != "icmp-echo":
+                        raise ConfigError("IP SLA VRF requires an ICMP echo operation")
+                    self._put(row, "vrf", m[1])
                     return True
                 if p in {"ios", "iosxe"} and (
                     m := re.fullmatch(
@@ -284,6 +301,8 @@ def validate(data: dict) -> None:
         common = {"id", "type", "frequency", "timeout", "threshold", "schedule"}
         if kind == "icmp-echo":
             fields = common | {"target", "source-interface"}
+            if profile in {"ios", "iosxe"}:
+                fields |= {"source-ip", "vrf"}
             if profile == "iosxe_sdwan":
                 fields = {"id", "type", "target"}
             if profile == "iosxr":
@@ -314,9 +333,18 @@ def validate(data: dict) -> None:
             or not re.fullmatch(_IFACE, row["source-interface"])
         ):
             _fail()
+        if kind == "icmp-echo" and {"source-interface", "source-ip"} <= set(row):
+            _fail()
         if "source-ip" in row:
             if _ipv4(row["source-ip"]) != row["source-ip"]:
                 _fail()
+        if "vrf" in row and (
+            profile not in {"ios", "iosxe"}
+            or kind != "icmp-echo"
+            or not isinstance(row["vrf"], str)
+            or not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,31}", row["vrf"])
+        ):
+            _fail()
         if "destination-port" in row and not _number(row["destination-port"], 1, 65535):
             _fail()
         if "num-packets" in row and not _number(row["num-packets"], 1, 1000):
@@ -446,6 +474,8 @@ def render(profile: str, data: dict) -> str:
                 line = f" icmp-echo {row['target']}"
                 if row.get("source-interface"):
                     line += f" source-interface {row['source-interface']}"
+                elif row.get("source-ip"):
+                    line += f" source-ip {row['source-ip']}"
                 lines.append(line)
             elif row["type"] == "udp-jitter":
                 lines.append(
@@ -456,6 +486,8 @@ def render(profile: str, data: dict) -> str:
             for field in ("timeout", "threshold", "frequency"):
                 if field in row:
                     lines.append(f" {field} {row[field]}")
+            if "vrf" in row:
+                lines.append(f" vrf {row['vrf']}")
             if schedule := row.get("schedule"):
                 lines.append(
                     f"ip sla schedule {row['id']} life {schedule['life']} start-time {schedule['start']}"

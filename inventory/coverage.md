@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [226](../fixtures/typed/ios.json) | [314](../fixtures/research/ios.json) | 300 | 0 | 144 |
-| iosxe | [255](../fixtures/typed/iosxe.json) | [389](../fixtures/research/iosxe.json) | 363 | 0 | 158 |
-| iosxe_sdwan | [252](../fixtures/typed/iosxe_sdwan.json) | [217](../fixtures/research/iosxe_sdwan.json) | 205 | 0 | 93 |
+| ios | [226](../fixtures/typed/ios.json) | [330](../fixtures/research/ios.json) | 316 | 0 | 145 |
+| iosxe | [255](../fixtures/typed/iosxe.json) | [405](../fixtures/research/iosxe.json) | 379 | 0 | 159 |
+| iosxe_sdwan | [252](../fixtures/typed/iosxe_sdwan.json) | [219](../fixtures/research/iosxe_sdwan.json) | 207 | 0 | 94 |
 | nxos | [224](../fixtures/typed/nxos.json) | [337](../fixtures/research/nxos.json) | 306 | 0 | 143 |
 | iosxr | [173](../fixtures/typed/iosxr.json) | [434](../fixtures/research/iosxr.json) | 353 | 51 | 138 |
 | eos | [201](../fixtures/typed/eos.json) | [313](../fixtures/research/eos.json) | 291 | 0 | 151 |
-| sonic | [123](../fixtures/typed/sonic.json) | [388](../fixtures/research/sonic.json) | 385 | 0 | 172 |
-| vyos | [178](../fixtures/typed/vyos.json) | [397](../fixtures/research/vyos.json) | 385 | 0 | 165 |
+| sonic | [123](../fixtures/typed/sonic.json) | [410](../fixtures/research/sonic.json) | 407 | 0 | 178 |
+| vyos | [178](../fixtures/typed/vyos.json) | [405](../fixtures/research/vyos.json) | 393 | 0 | 165 |
 
 ## ios
 
@@ -333,6 +333,22 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-aging-scope-discard | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/configuration/guide/scg2960/swadmin.html) |
 | ios-bgp-hold-minimum | timers-and-restart | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp5.html) |
 | ios-bgp-recovery-timers | timers-and-restart | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp1.html) |
+| ios-edge-track-id-1 | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipsla/command/reference/sla_book/sla_05.html) |
+| ios-edge-track-id-500 | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
+| ios-edge-floating-default-2 | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iri-iprouting.html) |
+| ios-edge-floating-default-254 | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iri-iprouting.html) |
+| ios-edge-tracked-ethernet-backup | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iri-iprouting.html) |
+| ios-edge-interface-tracker-line-protocol | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html) |
+| ios-edge-interface-tracker-ip-routing | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html) |
+| ios-edge-vrf-101-track-number | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
+| ios-edge-vrf-101-floating | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
+| ios-edge-vrf-202-track-number | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
+| ios-edge-vrf-202-floating | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
+| ios-sla-vrf-explicit-address | active-probes | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipsla/command/reference/sla_book/sla_05.html) |
+| ios-sla-vrf-ethernet-source | active-probes | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipsla/command/reference/sla_book/sla_05.html) |
+| ios-sla-vrf-vrf-default-source | active-probes | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipsla/command/reference/sla_book/sla_05.html) |
+| ios-sla-source-ip-first | active-probes | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_sla_icmp_echo.html) |
+| ios-sla-source-ip-secondary | active-probes | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_sla_icmp_echo.html) |
 
 ## iosxe
 
@@ -727,6 +743,22 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-bgp-hold-minimum | timers-and-restart | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp5.html) |
 | iosxe-bgp-recovery-timers | timers-and-restart | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp1.html) |
 | iosxe-bgp-process-neighbor-override | timers-and-restart | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp1.html) |
+| iosxe-edge-track-id-1 | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipsla/command/reference/sla_book/sla_05.html) |
+| iosxe-edge-track-id-500 | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
+| iosxe-edge-floating-default-2 | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iri-iprouting.html) |
+| iosxe-edge-floating-default-254 | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iri-iprouting.html) |
+| iosxe-edge-tracked-ethernet-backup | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iri-iprouting.html) |
+| iosxe-edge-interface-tracker-line-protocol | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html) |
+| iosxe-edge-interface-tracker-ip-routing | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html) |
+| iosxe-edge-vrf-101-track-number | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
+| iosxe-edge-vrf-101-floating | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
+| iosxe-edge-vrf-202-track-number | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
+| iosxe-edge-vrf-202-floating | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
+| iosxe-sla-vrf-explicit-address | active-probes | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipsla/command/reference/sla_book/sla_05.html) |
+| iosxe-sla-vrf-ethernet-source | active-probes | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipsla/command/reference/sla_book/sla_05.html) |
+| iosxe-sla-vrf-vrf-default-source | active-probes | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipsla/command/reference/sla_book/sla_05.html) |
+| iosxe-sla-source-ip-first | active-probes | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_sla_icmp_echo.html) |
+| iosxe-sla-source-ip-secondary | active-probes | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_sla_icmp_echo.html) |
 
 ## iosxe_sdwan
 
@@ -949,6 +981,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-ethernet-icmp-redirect-on | ethernet-icmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
 | iosxe-sdwan-template-bgp-restart-off | timers-and-restart | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
 | iosxe-sdwan-template-bgp-hold-minimum | timers-and-restart | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
+| iosxe-sdwan-edge-vrf-101-track-number | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
+| iosxe-sdwan-edge-vrf-202-track-number | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
 
 ## nxos
 
@@ -2441,6 +2475,28 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-pfcwd-mixed | lossless-ethernet | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-pfcwd.yang) |
 | sonic-pfcwd-port | lossless-ethernet | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-pfcwd.yang) |
 | sonic-pfcwd-priorities | lossless-ethernet | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-pfcwd.yang) |
+| sonic-edge-hostname-hyphen | hostname | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-device_metadata.yang) |
+| sonic-edge-hostname-mixed | hostname | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-device_metadata.yang) |
+| sonic-edge-hostname-short | hostname | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-device_metadata.yang) |
+| sonic-edge-description-slashes | description | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-port.yang) |
+| sonic-edge-description-punctuation | description | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-port.yang) |
+| sonic-edge-description-space | description | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-port.yang) |
+| sonic-edge-vlan-low | vlan | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang) |
+| sonic-edge-vlan-middle | vlan | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang) |
+| sonic-edge-vlan-high | vlan | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang) |
+| sonic-edge-membership-tagged | membership | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang) |
+| sonic-edge-membership-hybrid | membership | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang) |
+| sonic-edge-membership-priority | membership | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang) |
+| sonic-edge-membership-two-ports | membership | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang) |
+| sonic-edge-address-subnet | address | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-interface.yang) |
+| sonic-edge-address-point | address | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-interface.yang) |
+| sonic-edge-address-host | address | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-interface.yang) |
+| sonic-edge-address-dual | address | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-interface.yang) |
+| sonic-edge-multihop-minimum | multihop | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
+| sonic-edge-multihop-v6 | multihop | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
+| sonic-edge-multihop-maximum | multihop | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
+| sonic-edge-multihop-dual | multihop | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
+| sonic-edge-description-lanes | description | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-port.yang) |
 
 ## vyos
 
@@ -2843,3 +2899,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-policy-step-next | route-map | Typed | [Source](https://docs.vyos.io/en/1.6/configuration/policy/route-map.html) |
 | vyos-policy-step-goto | route-map | Typed | [Source](https://docs.vyos.io/en/1.6/configuration/policy/route-map.html) |
 | vyos-ipoe-local-shared-ethernet | bng-and-service-policies | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/ipoe-server.html) |
+| vyos-edge-policy-import-and-export | redistribution | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/protocols/bgp.html) |
+| vyos-edge-redistribute-static-bare | redistribution | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/protocols/bgp.html) |
+| vyos-edge-redistribute-static-map | redistribution | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/protocols/bgp.html) |
+| vyos-edge-redistribute-connected-bare | redistribution | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/protocols/bgp.html) |
+| vyos-edge-redistribute-connected-map | redistribution | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/protocols/bgp.html) |
+| vyos-edge-redistribute-distinct-sources | redistribution | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/protocols/bgp.html) |
+| vyos-edge-stp-native-and-trunk | bridge-vlan | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/interfaces/bridge.html) |
+| vyos-edge-template-af-import | templates | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/protocols/bgp.html) |

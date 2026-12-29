@@ -4,6 +4,17 @@
       "profile": "vyos",
       "neighbor": [
         {
+          "address": "192.0.2.2",
+          "vyos-af-policy": [
+            {
+              "family": "ipv4-unicast",
+              "kind": "route-map",
+              "direction": "import",
+              "name": "DOC-IN"
+            }
+          ]
+        },
+        {
           "address": "192.0.2.3",
           "vyos-af-policy": [
             {

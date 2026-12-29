@@ -32,3 +32,10 @@ capabilities and server reachability separately. Loss of a trust command
 or a changed relay destination must fail the intended-state comparison,
 even when both inputs are individually representable. Removing a VLAN
 or changing the guarded client's VLAN breaks a local dependency.
+
+## Ethernet WAN tracking
+
+[Two partner VRFs](wan-tracking/README.md) reuse addresses on separate Ethernet
+links. The IOS and autonomous IOS XE examples have separate SLA operations
+and floating routes. The managed example contrasts a numeric track object
+with a named endpoint tracker. These are synthetic offline regression inputs.

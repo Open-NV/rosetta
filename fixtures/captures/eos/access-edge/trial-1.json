@@ -1,0 +1,188 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-access-edge-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "nd-timer-ethernet1",
+      "expected_readback": [
+        "interface Ethernet1",
+        " ipv6 nd reachable-time 25000"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ipv6 nd reachable-time 25000",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        " ipv6 nd reachable-time 25000"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "gre-tunnel-no-underlay",
+      "expected_readback": [
+        "interface Loopback10",
+        " ip address 192.0.2.1/32",
+        "interface Tunnel10",
+        " tunnel mode gre",
+        " tunnel source interface Loopback10",
+        " tunnel destination 198.51.100.20",
+        " ip address 203.0.113.1/30"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Loopback10",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ip address 192.0.2.1/32",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "interface Tunnel10",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "tunnel mode gre",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "tunnel source interface Loopback10",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "tunnel destination 198.51.100.20",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "ip address 203.0.113.1/30",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 8,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Loopback10",
+        " ip address 192.0.2.1/32",
+        "interface Tunnel10",
+        " ip address 203.0.113.1/30",
+        " tunnel mode gre",
+        " tunnel source interface Loopback10",
+        " tunnel destination 198.51.100.20"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "snmp-metadata-only",
+      "expected_readback": [
+        "snmp-server location EOS-EDGE-READBACK",
+        "snmp-server contact rosetta-lab@example.invalid"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "snmp-server location EOS-EDGE-READBACK",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "snmp-server contact rosetta-lab@example.invalid",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "snmp-server contact rosetta-lab@example.invalid",
+        "snmp-server location EOS-EDGE-READBACK"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "passed",
+  "captured_utc": "2026-12-29T06:13:42.348029+00:00"
+}

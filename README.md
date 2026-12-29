@@ -7,11 +7,45 @@ by **Network to Code, LLC**. It retains the original Git history, [Apache 2.0 li
 **Pre-alpha.** Use this repository for offline modeling and isolated lab evaluation.
 The eight target profiles have different evidence and implementation coverage.
 
+## Start here
+
+- [Compare features and lab requirements](inventory/README.md). Choose [IOS](inventory/platforms/ios.md), [autonomous IOS XE](inventory/platforms/iosxe.md), [managed IOS XE](inventory/platforms/iosxe_sdwan.md), [NX-OS](inventory/platforms/nxos.md), [IOS XR](inventory/platforms/iosxr.md), [EOS](inventory/platforms/eos.md), [SONiC](inventory/platforms/sonic.md) or [VyOS](inventory/platforms/vyos.md).
+- [Check the evidence](inventory/qualification.md) for the specific feature and release. Open the [interactive inventory](inventory/explorer.html) locally to filter the matrix. A virtual test plan alone makes no claim of device acceptance.
+- [Install and run the offline tests](#try-it-offline). Try the [partner WAN configurations](fixtures/devices/wan-tracking/README.md) to see how the model separates identical prefixes in two VRFs.
+- [Replay the stored results](docs/recorded-readbacks.md) or [run one isolated guest](lab/README.md). The [VyOS BGP warning](docs/vyos-bgp-redistribution.md#what-the-rolling-iso-retained) illustrates why successful readback and deployment readiness are separate checks.
+
+## Build a lab plan
+
+From the checkout, select all eight profiles or name just the ones in a change.
+The following commands require only Python and never start a guest.
+
+```sh
+python3 -I tools/lab_plan.py --ethernet-wan > ethernet-wan.json
+python3 -I tools/lab_plan.py --platform iosxe --platform iosxe_sdwan \
+  --feature 'RIP and RIPng' --feature 'MACsec forwarding' > handoff.json
+```
+
+The [plan generator](tools/lab_plan.py) joins each selected feature with its
+lab requirement, open checks, configuration IDs and image-specific evidence.
+It preserves rejections alongside successful observations. Use exact feature
+names from the [matrix](inventory/matrix.csv). Repeat `--feature` to extend
+the Ethernet plan or build a custom list.
+
+The Ethernet selection covers port identity, routed handoffs, VLAN tagging,
+LACP, IPv4, static routes, active probes, RIP and MACsec. It keeps policy
+readback separate from testing encrypted frames. A successfully generated
+plan can contain unresolved features and failed tests. It grants no deployment
+approval.
+
 ## Ethernet scope
 
 Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including routed ports, tags, bundles and services carried over Ethernet. A virtual port can exercise configuration and selected software behavior. Confirm physical media, MTU, link failure and forwarding on the intended platform. Management console settings are separate from network connectivity. Imported standards and raw vendor schema extracts keep their original definitions for reference.
 
 ## Coverage
+
+[Autonomous IOS XE route tracking](docs/tracked-static-routes.md#catalyst-8000v-readback) matched all 13 lines on Catalyst 8000V. The probe was unscheduled. [Paired partner inputs](fixtures/devices/wan-tracking/README.md) exercise the separate offline models for VRFs and managed XE.
+
+The [SONiC Ethernet and eBGP trials](docs/sonic-ethernet-variants.md) cover 22 CONFIG_DB inputs, from priority-tagged VLAN membership to dual-stack addressing. The [VyOS bridge lab](lab/vyos/bridgevlans/README.md) checks tagged and untagged members and gateway addresses. The [cEOS lab](docs/eos-access-edge.md) tests neighbor discovery timers, a GRE tunnel and SNMP metadata.
 
 The [capture plans](docs/capture-plan.md) retain Ethernet filters and setup parameters without starting a capture. The [session and checkpoint examples](docs/change-marker.md) preserve change boundaries. [VyOS queue policies](docs/vyos-qos-variants.md) include CAKE, Fair Queue and Priority Queue variations.
 
@@ -19,7 +53,7 @@ For startup and system settings, see [Cisco provisioning](docs/cisco-provisionin
 
 For subscriber and security settings, see [FlexVPN pools](docs/flexvpn.md), [XR DHCP snooping](docs/xr-snoop.md), [NCS 540 IKEv2 policies](docs/xr-ike.md), [VyOS IPoE](docs/vyos-ipoe.md), [VyOS proxy and IKEv2](docs/vyos-edge-services.md), [IOS and IOS XE protocol discovery](docs/nbar.md) and [IOS XE threat inspection](docs/utd-policy.md). [Nexus 7000 traffic engineering](docs/nx-te.md), [EOS VPN multicast and EVPN interconnect](docs/eos-interconnect.md) and [EOS package repositories and guest declarations](docs/eos-packages.md) have separate platform requirements.
 
-Review [BGP timers and graceful restart](docs/bgp-process.md), [IS-IS paths and Ethernet adjacency](docs/nexus-isis.md) and [VRRP tracking behavior](docs/eos-tracking.md) for platform-specific examples and lab limits.
+Review [tracked static routes on IOS and IOS XE](docs/tracked-static-routes.md), [managed reverse-path validation limits](docs/managed-urpf.md), [VyOS BGP redistribution](docs/vyos-bgp-redistribution.md), [BGP timers and graceful restart](docs/bgp-process.md), [IS-IS paths and Ethernet adjacency](docs/nexus-isis.md) and [VRRP tracking behavior](docs/eos-tracking.md) for platform-specific examples and lab limits.
 
 [Deployment qualification gaps](inventory/qualification.md) shows missing examples, native-only cases, typed coverage, actual readbacks and negative evidence separately.
 
@@ -210,7 +244,16 @@ python -m build --wheel
 python -m venv .lab-cache/wheel-venv
 .lab-cache/wheel-venv/bin/python -m pip install dist/*.whl
 .lab-cache/wheel-venv/bin/python -I tools/test_wheel.py
+.lab-cache/wheel-venv/bin/python -I tools/hostname_composition.py
+.lab-cache/wheel-venv/bin/python -I tools/tracking_scale.py
 ```
+
+The [hostname check](tools/hostname_composition.py) runs two changes per typed
+example across all eight profiles. It adds the hostname before and after the
+original commands, or renames an existing hostname in place using two different
+values. Each result must preserve every other field in the checked-in model,
+including on a second parse after rendering. The [Ethernet route check](docs/scale.md#overlapping-ethernet-handoffs)
+verifies that identical prefixes on different partner links remain distinct.
 
 Open `inventory/explorer.html` in your browser. This local report works offline. Combine platform and lab evidence filters with offline checks. Search by feature, case ID, review code or missing dependency. The mixed filter finds families with both typed and untyped variations. The typed, native-only and missing filters cover the working set in the [qualification report](inventory/qualification.md). Open a row to see the test objective, open checks, examples, related files and sources. Run `make explorer` again after updating cases.
 

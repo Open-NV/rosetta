@@ -35,6 +35,27 @@ The generator also injects one unsupported last statement or field in each full-
 
 A run with 5,000 entries per document processes 120,000 entries across 24 independent documents. The ECMP member and translation pool counts stress parser behavior only. These examples do not predict available buckets or the kernel translation capacity. The RIP cases exercise parsing and order preservation. Their synthetic interface counts and externally named filters do not imply hardware capacity or a complete partner deployment.
 
+## Overlapping Ethernet handoffs
+
+Run `PYTHONPATH=. python3 tools/tracking_scale.py --pairs 250` to check IOS,
+autonomous IOS XE and managed IOS XE. The [generator](../tools/tracking_scale.py)
+uses two VRFs with the same 250 prefixes, source subnets and next hops.
+Each of the 500 routes depends on its own Ethernet subinterface, VLAN and
+line-protocol tracker. Only the autonomous examples set a distance.
+
+The test calculates the expected bindings from each route's prefix and VRF,
+checks the parsed model, renders it, parses it again and checks both the
+bindings and the normalized models. It reports SHA-256 digests of the input
+and output so runs can be reproduced. Rendering can change command order.
+The checks compare the meaning of the declarations even when their digests
+differ.
+
+The [smaller examples](../fixtures/devices/wan-tracking/README.md) also
+exercise IP SLA and named endpoint trackers. These are offline tests.
+The managed profile still requires Manager validation, and the generated
+counts do not establish the number of subinterfaces or trackers supported
+on any specific device.
+
 ## Fleet comparisons
 
 Run `python tools/scale_fleet.py --copies 128` from the repository root with the project installed. The [batch checker](fleet.md) processes each of 1,024 synthetic device pairs in sequence. The generator uses a different hostname for every device and changes the observed hostname in 64 pairs, spread across all eight profiles. All other pairs retain the alternate native formatting.

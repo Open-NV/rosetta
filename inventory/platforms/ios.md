@@ -68,7 +68,7 @@ Example links open the first case in each group. Vector includes independent exp
 | sFlow | H | [caveat 427](#source-427) | — | [Strict 2](../../fixtures/research/ios.json#L1389) | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | X | [excluded 11](#source-11) | — | [Strict 1](../../fixtures/research/ios.json#L1536) · [Plan 1](../../fixtures/hardware/ios.json#L75) | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L1137) | Embedded capture, direction, circular buffer, ACL and export |
-| Active probes | V | [documented 3](#source-3) | — | [Strict 2](../../fixtures/research/ios.json#L206) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
+| Active probes | V | [documented 3](#source-3) | — | [Strict 7](../../fixtures/research/ios.json#L206) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | — | — | [Strict 2](../../fixtures/research/ios.json#L1144) | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | — | — | [Plan 2](../../fixtures/hardware/ios.json#L111) | Power budget, sensors, fan thresholds and failure notifications |
 
@@ -150,7 +150,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Static routes | V | — | — | [Vector 9](../../fixtures/typed/ios.json#L2197) · [Strict 1](../../fixtures/research/ios.json#L3) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
+| Static routes | V | — | — | [Vector 9](../../fixtures/typed/ios.json#L2197) · [Strict 12](../../fixtures/research/ios.json#L3) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
 | Policy-based routing | V | — | — | [Vector 2](../../fixtures/typed/ios.json#L3555) · [Strict 1](../../fixtures/research/ios.json#L514) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | — | — | [Strict 1](../../fixtures/research/ios.json#L563) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | X | [excluded 8](#source-8) | — | [Strict 1](../../fixtures/research/ios.json#L584) · [Plan 1](../../fixtures/hardware/ios.json#L93) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles and protocol binding |

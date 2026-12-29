@@ -2788,3 +2788,67 @@ nxos-otv-multicast-data-range|OTV
 nxos-otv-edit-then-prune|OTV
 vyos-ipoe-local-shared-ethernet|BNG and service policies
 iosxr-ncs540-ikev2-global-policy|IPsec and IKE
+sonic-edge-hostname-hyphen|Hostname
+sonic-edge-hostname-mixed|Hostname
+sonic-edge-hostname-short|Hostname
+sonic-edge-description-slashes|Ethernet identity
+sonic-edge-description-punctuation|Ethernet identity
+sonic-edge-description-space|Ethernet identity
+sonic-edge-vlan-low|VLAN database
+sonic-edge-vlan-middle|VLAN database
+sonic-edge-vlan-high|VLAN database
+sonic-edge-membership-tagged|Trunk VLANs
+sonic-edge-membership-hybrid|Trunk VLANs
+sonic-edge-membership-priority|Trunk VLANs
+sonic-edge-membership-two-ports|Trunk VLANs
+sonic-edge-address-subnet|IPv4 addressing
+sonic-edge-address-point|IPv4 addressing
+sonic-edge-address-host|IPv4 addressing
+sonic-edge-address-dual|IPv4 addressing
+sonic-edge-multihop-minimum|Session protection
+sonic-edge-multihop-v6|Session protection
+sonic-edge-multihop-maximum|Session protection
+sonic-edge-multihop-dual|Session protection
+sonic-edge-description-lanes|Ethernet identity
+vyos-edge-policy-import-and-export|Redistribution
+vyos-edge-redistribute-static-bare|Redistribution
+vyos-edge-redistribute-static-map|Redistribution
+vyos-edge-redistribute-connected-bare|Redistribution
+vyos-edge-redistribute-connected-map|Redistribution
+vyos-edge-redistribute-distinct-sources|Redistribution
+vyos-edge-stp-native-and-trunk|Trunk VLANs
+ios-edge-track-id-1|Static routes
+ios-edge-track-id-500|Static routes
+ios-edge-floating-default-2|Static routes
+ios-edge-floating-default-254|Static routes
+ios-edge-tracked-ethernet-backup|Static routes
+iosxe-edge-track-id-1|Static routes
+iosxe-edge-track-id-500|Static routes
+iosxe-edge-floating-default-2|Static routes
+iosxe-edge-floating-default-254|Static routes
+iosxe-edge-tracked-ethernet-backup|Static routes
+ios-edge-interface-tracker-line-protocol|Static routes
+ios-edge-interface-tracker-ip-routing|Static routes
+iosxe-edge-interface-tracker-line-protocol|Static routes
+iosxe-edge-interface-tracker-ip-routing|Static routes
+vyos-edge-template-af-import|Templates
+ios-edge-vrf-101-track-number|Static routes
+ios-edge-vrf-101-floating|Static routes
+ios-edge-vrf-202-track-number|Static routes
+ios-edge-vrf-202-floating|Static routes
+iosxe-edge-vrf-101-track-number|Static routes
+iosxe-edge-vrf-101-floating|Static routes
+iosxe-edge-vrf-202-track-number|Static routes
+iosxe-edge-vrf-202-floating|Static routes
+iosxe-sdwan-edge-vrf-101-track-number|Static routes
+iosxe-sdwan-edge-vrf-202-track-number|Static routes
+ios-sla-vrf-explicit-address|Active probes
+ios-sla-vrf-ethernet-source|Active probes
+ios-sla-vrf-vrf-default-source|Active probes
+ios-sla-source-ip-first|Active probes
+ios-sla-source-ip-secondary|Active probes
+iosxe-sla-vrf-explicit-address|Active probes
+iosxe-sla-vrf-ethernet-source|Active probes
+iosxe-sla-vrf-vrf-default-source|Active probes
+iosxe-sla-source-ip-first|Active probes
+iosxe-sla-source-ip-secondary|Active probes

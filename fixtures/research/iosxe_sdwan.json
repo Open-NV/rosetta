@@ -1517,5 +1517,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html",
     "assumption": "The timer command is qualified for vManage CLI templates in 17.2.1v. Check device role, peer minimum and Manager rendering for the deployed train.",
     "native": "router bgp 64512\n timers bgp 30 90 45\n bgp graceful-restart\n"
+  },
+  {
+    "id": "iosxe-sdwan-edge-vrf-101-track-number",
+    "feature": "static-route",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Synthetic service VPN and numeric static route tracking. Confirm the object definition, interface names and binding in Manager preview and in both device readbacks. This is not a named endpoint tracker.",
+    "native": "vrf definition 101\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet1\n vrf forwarding 101\n ip address 192.0.2.1 255.255.255.252\n!\ninterface GigabitEthernet2\n vrf forwarding 101\n ip address 198.51.100.1 255.255.255.252\n!\ntrack 10 interface GigabitEthernet1 line-protocol\nip route vrf 101 203.0.113.0 255.255.255.0 192.0.2.2 track 10\n"
+  },
+  {
+    "id": "iosxe-sdwan-edge-vrf-202-track-number",
+    "feature": "static-route",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Synthetic service VPN and numeric static route tracking. Confirm the object definition, interface names and binding in Manager preview and in both device readbacks. This is not a named endpoint tracker.",
+    "native": "vrf definition 202\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet1\n vrf forwarding 202\n ip address 192.0.2.1 255.255.255.252\n!\ninterface GigabitEthernet2\n vrf forwarding 202\n ip address 198.51.100.1 255.255.255.252\n!\ntrack 500 interface GigabitEthernet1 ip routing\nip route vrf 202 203.0.113.0 255.255.255.0 192.0.2.2 track 500\n"
   }
 ]

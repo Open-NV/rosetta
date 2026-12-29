@@ -48,7 +48,23 @@ def test_native_template_definitions(profile, case):
     rendered = translate(profile, model)
     assert parse(profile, rendered) == model
     if "inherit-session" in str(bgp):
-        assert sum("remote-as " in line for line in rendered.splitlines()) == 1
+        # Independent neighbors can coexist with a group member. The renderer
+        # must not expand the inherited remote AS onto the member.
+        declared = sorted(
+            line.split("remote-as ", 1)[1].strip("'")
+            for line in case["native"].splitlines()
+            if "remote-as " in line
+        )
+        actual = sorted(
+            line.split("remote-as ", 1)[1].strip("'")
+            for line in rendered.splitlines()
+            if "remote-as " in line
+        )
+        assert declared and actual == declared
+        if profile == "vyos":
+            for peer in bgp.get("neighbor", []):
+                if "inherit-session" in peer["config"]:
+                    assert f"neighbor {peer['address']} remote-as " not in rendered
     for target in set(PLATFORMS) - {profile}:
         with pytest.raises(ConfigError):
             translate(target, model)

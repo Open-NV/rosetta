@@ -638,15 +638,34 @@ def validate(candidate):
                 raise ConfigError("A static route profile requires an explicit option")
             if {"outgoing-interface", "sonic-options"} & row.keys():
                 raise ConfigError("IOS static route options cannot be combined with SONiC settings")
-            if "track" in row and (type(row["track"]) is not int or not 1 <= row["track"] <= 1000):
-                raise ConfigError("Static route track ID must be between 1 and 1000")
+            if "track" in row and (type(row["track"]) is not int or not 1 <= row["track"] <= 500):
+                raise ConfigError("Static route track ID must be between 1 and 500")
     for row in routing.get("vrf-static-route", []):
         prefix, hop = row["prefix"], row["next-hop"]
         if ip(prefix, "network") != prefix or (
             hop != "Null0" and ip(hop, family=ip_network(prefix).version) != hop
         ):
             raise ConfigError("Use canonical VRF route keys")
-        if row.get("profile") == "nxos":
+        if "track" in row or row.get("profile") in {"ios", "iosxe"}:
+            if (
+                row.get("profile") not in {"ios", "iosxe", "iosxe_sdwan"}
+                or "tracker" in row
+                or ip_network(prefix).version != 4
+                or hop == "Null0"
+                or {"outgoing-interface", "sonic-options"}.intersection(row)
+                or not {"distance", "track"}.intersection(row)
+            ):
+                raise ConfigError("Invalid profile or next hop for IPv4 VRF static-route options")
+            if "track" in row and (type(row["track"]) is not int or not 1 <= row["track"] <= 500):
+                raise ConfigError("Static route track ID must be between 1 and 500")
+            if row["profile"] == "iosxe_sdwan":
+                from .sdwan import is_service_vpn
+
+                if not is_service_vpn(row["vrf"]) or "distance" in row:
+                    raise ConfigError(
+                        "Numeric managed route tracking requires a service VPN and no explicit distance"
+                    )
+        elif row.get("profile") == "nxos":
             if "tracker" in row or "distance" in row:
                 raise ConfigError("NX-OS management route does not support SD-WAN tracking")
         elif row.get("profile") == "iosxe_sdwan":

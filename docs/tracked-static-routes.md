@@ -42,7 +42,81 @@ forwarding, or restoration behavior on hardware.
 
 Cisco's [track ip sla command reference](https://www.cisco.com/c/en/us/td/docs/ios/ipsla/command/reference/sla_book/sla_05.html)
 specifies object numbers 1 through 1000. The object number and the SLA
-operation number are independent. Rosetta checks the same object range in the
-definition and the route. Multiple next hops may share a destination. The list
+operation number are independent. The [IOS routing command reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html)
+specifies 1 through 500 for the numeric `ip route` track argument. Rosetta
+uses this narrower documented range on the route. An object numbered 501
+through 1000 can be declared independently. Verify any larger route limits
+on a specific platform and release before broadening this profile.
+
+Multiple next hops may share a destination. The list
 key combines destination and next hop, so two entries differing only by
 distance or tracking ID for the same next hop are rejected.
+
+## VRF and service VPN examples
+
+The [VRF tests](../tests/opennv/test_vrf_numeric_tracking.py) combine a
+destination prefix in the global table with a separate route to the same
+prefix in a VRF. Each VRF route key includes its VRF name, prefix and next
+hop. An interface tracker may follow line protocol or IP routing. Check that
+the tracked handoff and next-hop resolution refer to the intended customer.
+
+| Platform | Input fragment | Meaning |
+|---|---|---|
+| IOS or autonomous IOS XE | `ip route vrf EXTRANET202 203.0.113.0 255.255.255.0 192.0.2.2 5 track 500` | Install with distance 5 while object 500 is up. |
+| IOS or autonomous IOS XE | `ip route vrf EXTRANET202 203.0.113.0 255.255.255.0 198.51.100.2 210` | Floating alternate next hop on separate Ethernet. |
+| Managed IOS XE | `ip route vrf 101 203.0.113.0 255.255.255.0 192.0.2.2 track 10` | Reference numeric tracking object 10 in service VPN 101. |
+| Managed IOS XE | `ip route vrf 101 203.0.113.0 255.255.255.0 192.0.2.2 10 track name CHECK` | Reference the named [endpoint tracker](managed-tracker-variants.md) CHECK, with distance 10. |
+
+The [qualified SD-WAN IP command reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html)
+documents the numeric route option and its 1–500 range. That form has
+no explicit distance in this profile. The typed model keeps the numeric
+`track` leaf separate from the `tracker` name. VPN 0, VPN 512 and
+noncanonical service VPN numbers are rejected for both bindings.
+Check the exact cEdge platform and release, Manager template support and
+the controller's configuration preview. Confirm both running configurations
+on the device and inspect the route and tracking state before, during and
+after an isolated failure. No controller deployment was performed.
+
+## Check the probe's routing context
+
+For IOS and autonomous IOS XE, [VRF-aware ICMP echo](ios-sla-vrf.md)
+can use an explicit local IPv4 address, a source interface or the VRF's
+selected source. The ten additional [IOS](../fixtures/research/ios.json)
+and [IOS XE](../fixtures/research/iosxe.json) inputs include the different
+sources and a primary and backup route in the same extranet VRF. These
+examples are unscheduled.
+
+Rosetta flags a probe using an interface in a different routing context.
+It also flags a route whose named VRF or global context differs from
+the one used by the corresponding IP SLA operation. Check intentional
+cross-VRF tracking and missing declarations before using those inputs.
+An unrelated interface or a matching text readback cannot establish
+that the intended path failed over.
+
+For an explicit IPv4 probe source, the device check looks for that address
+in the selected VRF or global table. An address configured only on the
+other partner's link cannot satisfy that check. Missing ownership prompts
+review because a fragment might omit the local interface. A numeric
+interface tracker pointing outside its route's VRF also prompts review.
+Cross-VRF dependencies can be intentional, so these checks preserve the
+configuration while identifying what needs confirmation.
+
+See [the paired Ethernet examples](../fixtures/devices/wan-tracking/README.md)
+and the [500-route offline test](scale.md#overlapping-ethernet-handoffs).
+
+## Catalyst 8000V readback
+
+Autonomous 17.18.5 [accepted all 13 inputs](../fixtures/captures/iosxe/c8000v-track/trial-1.json)
+and each matched once in its expected running configuration scope. The
+[exact candidate](../lab/c8000v/track.cfg) omits the primary distance.
+The earlier explicit-distance example above remains an offline variation.
+The links use different /30s. Operation 101 targets the primary next hop,
+track 101 follows that operation, and the backup has distance 250.
+
+The [per-command evidence](../fixtures/captures/iosxe/c8000v-track/readback.txt)
+covers configuration only. The probe had no schedule and the isolated
+guest had no peer. This cannot establish route installation or failover.
+With an approved topology, compare the routing and forwarding tables and
+the actual packet path before loss, during failure and after recovery.
+Check the backup path independently. Repeat in every intended routing
+context and confirm probe traffic stays on the intended primary path.

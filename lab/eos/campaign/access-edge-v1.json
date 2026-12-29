@@ -1,0 +1,64 @@
+{
+  "case_set_id": "eos-access-edge-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "interface Tunnel10",
+    "ipv6 nd reachable-time 25000",
+    "snmp-server location EOS-EDGE-READBACK",
+    "snmp-server contact rosetta-lab@example.invalid"
+  ],
+  "cases": [
+    {
+      "id": "nd-timer-ethernet1",
+      "source": "https://www.arista.com/en/um-eos/eos-ipv6",
+      "assumption": "Configuration readback only. Ethernet1 receives no IPv6 address and no router-advertisement interval is configured, so this only records the documented ND reachable-time parameter. The owned cEOS guest is network-none; no packet generation or neighbor discovery is exercised.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "interface Ethernet1", "mode": "interface"},
+        {"command": "ipv6 nd reachable-time 25000", "mode": "interface"}
+      ],
+      "expected": [
+        "interface Ethernet1",
+        " ipv6 nd reachable-time 25000"
+      ]
+    },
+    {
+      "id": "gre-tunnel-no-underlay",
+      "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+      "assumption": "Configuration readback only. Loopback10 is a local tunnel source; the documentation-only destination is in TEST-NET-2 and no route or peer is configured. The guest has no network attachment, so no encapsulated traffic is generated and tunnel forwarding is not tested.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "interface Loopback10", "mode": "interface"},
+        {"command": "ip address 192.0.2.1/32", "mode": "interface"},
+        {"command": "interface Tunnel10", "mode": "interface"},
+        {"command": "tunnel mode gre", "mode": "interface"},
+        {"command": "tunnel source interface Loopback10", "mode": "interface"},
+        {"command": "tunnel destination 198.51.100.20", "mode": "interface"},
+        {"command": "ip address 203.0.113.1/30", "mode": "interface"}
+      ],
+      "expected": [
+        "interface Loopback10",
+        " ip address 192.0.2.1/32",
+        "interface Tunnel10",
+        " tunnel mode gre",
+        " tunnel source interface Loopback10",
+        " tunnel destination 198.51.100.20",
+        " ip address 203.0.113.1/30"
+      ]
+    },
+    {
+      "id": "snmp-metadata-only",
+      "source": "https://www.arista.com/en/um-eos/eos-snmp",
+      "assumption": "Set contact and location strings only. No SNMP community, user, host, trap, or notification target is configured. EOS documents that SNMP agent operation is enabled by a community or user command; those commands are intentionally absent. No listener or polling is exercised.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "snmp-server location EOS-EDGE-READBACK", "mode": "global"},
+        {"command": "snmp-server contact rosetta-lab@example.invalid", "mode": "global"}
+      ],
+      "expected": [
+        "snmp-server location EOS-EDGE-READBACK",
+        "snmp-server contact rosetta-lab@example.invalid"
+      ]
+    }
+  ]
+}

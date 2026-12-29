@@ -392,6 +392,8 @@ def check_references(
     for index, probe in enumerate(device.get("active-probes", {}).get("operation", []), start=1):
         if "source-interface" in probe:
             ref("probe-source-interface", index, probe["source-interface"] in interface_names)
+        if "vrf" in probe:
+            ref("probe-vrf", index, probe["vrf"] in vrfs)
     for index, limit in enumerate(
         device.get("sonic-storm-control", {}).get("storm-limit", []), start=1
     ):
@@ -1267,6 +1269,8 @@ def check_references(
     }
     for index, row in enumerate(routing.get("vrf-static-route", []), start=1):
         ref("static-route-vrf", index, row["vrf"] in vrfs)
+        if "track" in row:
+            ref("vrf-static-route-track", index, row["track"] in tracks)
         if row.get("profile") == "iosxe_sdwan" and row.get("tracker"):
             tracker = row["tracker"]
             ref("static-route-endpoint-tracker", index, tracker in endpoint_trackers)

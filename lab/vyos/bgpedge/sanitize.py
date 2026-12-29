@@ -97,6 +97,11 @@ def sanitize(scratch: Path, capture: Path) -> int:
         return fail("The exact expected VyOS release was not captured.")
 
     session = source[initial_end:readback_start]
+    # A verified commit alone can leave a peer without an activated AF.
+    # Keep the first run's warning as an explicit, separately tested outcome.
+    incomplete_peer = bool(
+        re.search(r"(?i)BGP neighbor 192\.0\.2\.2 requires address-family", session)
+    )
     position = 0
     for command in (*expected_lines, "commit", "run show version", "exit"):
         echoes = list(re.finditer(r"(?m)^[^\n]*#[ \t]*" + re.escape(command) + r"[ \t]*$", session))
@@ -162,6 +167,7 @@ def sanitize(scratch: Path, capture: Path) -> int:
         "readback_statement_count": len(observed),
         "commit_readback_confirmed": True,
         "hardware_identity_exported": False,
+        "member_address_family_warning": incomplete_peer,
         "bgp_session_asserted": False,
         "route_installation_asserted": False,
         "forwarding_asserted": False,

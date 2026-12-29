@@ -14,7 +14,7 @@ from opennv_rosetta.references import check_references
 from opennv_rosetta.render import translate
 from opennv_rosetta.vyos_paths import require_valid
 
-CANDIDATE_SHA256 = "7fd26788e08fcdf4a1339e0866053d40e5cae8dbe211943dc7fc38fa5134d40e"
+CANDIDATE_SHA256 = "1487588debe18dccd9801e4071b28ded65f533baff73d43836281e4c5a1dfd75"
 
 
 def validate(candidate: Path) -> dict:
@@ -26,7 +26,7 @@ def validate(candidate: Path) -> dict:
         raise ConfigError("BGP candidate is not ASCII") from None
     if hashlib.sha256(raw).hexdigest() != CANDIDATE_SHA256:
         raise ConfigError("BGP candidate differs from its fixed digest")
-    if len(require_valid(text).commands) != 14:
+    if len(require_valid(text).commands) != 15:
         raise ConfigError("BGP candidate statement count differs")
     model = parse("vyos", text)
     expected = json.loads(expected_path.read_text(encoding="ascii"))

@@ -29,6 +29,7 @@ EXPECTED = [
 COMMAND_STATES = {
     "accepted", "rejected-invalid-input", "rejected-incomplete-command",
     "rejected-ambiguous-command", "rejected-command-error",
+    "unconfirmed-context", "skipped-after-failure",
 }
 READBACK_STATES = {"matched", "not-present", "duplicate", "unavailable"}
 
@@ -74,7 +75,23 @@ def verify(capture: bytes) -> dict[str, list[str]]:
         if not match or match[1] not in READBACK_STATES:
             raise ConfigError("Invalid tracking readback result")
         readbacks.append(match[1])
+    if "skipped-after-failure" in commands:
+        first = commands.index("skipped-after-failure")
+        if (
+            first == 0
+            or commands[first - 1] == "accepted"
+            or any(c != "skipped-after-failure" for c in commands[first:])
+        ):
+            raise ConfigError("Invalid tracking skip sequence")
     return {"commands": commands, "readbacks": readbacks}
+
+
+def matched(evidence: dict[str, list[str]]) -> bool:
+    return (
+        evidence["commands"] == ["accepted"] * len(EXPECTED)
+        and evidence["readbacks"] == ["matched"] * len(EXPECTED)
+    )
+
 
 if __name__ == "__main__":
     import argparse
@@ -85,9 +102,13 @@ if __name__ == "__main__":
     parser.add_argument("--status", type=Path, required=True)
     args = parser.parse_args()
     try:
-        verify_status(args.status.read_bytes())
+        if verify_status(args.status.read_bytes()) != "complete":
+            raise ConfigError("Tracking preflight did not pass")
         evidence = verify(args.capture.read_bytes())
     except (OSError, ConfigError, ValueError):
         print("C8000V tracking artifact rejected.", file=sys.stderr)
         raise SystemExit(1)
-    print("C8000V tracking artifact verified.")
+    if not matched(evidence):
+        print("C8000V tracking capture valid. Command or readback unconfirmed.", file=sys.stderr)
+        raise SystemExit(2)
+    print("C8000V tracking artifact verified. All 13 commands and readbacks matched.")

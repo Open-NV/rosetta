@@ -111,7 +111,16 @@ def render_vrf_routes(platform, rows):
         vrf = row["vrf"]
         network = ip_network(row["prefix"])
         hop = row["next-hop"]
-        if "tracker" in row:
+        if "track" in row or row.get("profile") in {"ios", "iosxe"}:
+            if platform != row.get("profile") or network.version != 4 or "tracker" in row:
+                raise ConfigError("Numeric VRF route options require the original profile")
+            command = f"ip route vrf {vrf} {network.network_address} {network.netmask} {hop}"
+            if "distance" in row:
+                command += f" {row['distance']}"
+            if "track" in row:
+                command += f" track {row['track']}"
+            lines.append(command)
+        elif "tracker" in row:
             if platform != "iosxe_sdwan" or row.get("profile") != "iosxe_sdwan":
                 raise ConfigError("Tracked static routes require the managed IOS XE SD-WAN profile")
             if network.version != 4 or hop == "Null0":

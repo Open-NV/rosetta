@@ -1,0 +1,43 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign/v1",
+  "campaign_id": "sonic-ethernet-22",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "source_fixture_ids": [
+    "sonic-edge-hostname-hyphen",
+    "sonic-edge-hostname-mixed",
+    "sonic-edge-hostname-short",
+    "sonic-edge-description-slashes",
+    "sonic-edge-description-punctuation",
+    "sonic-edge-description-space",
+    "sonic-edge-vlan-low",
+    "sonic-edge-vlan-middle",
+    "sonic-edge-vlan-high",
+    "sonic-edge-membership-tagged",
+    "sonic-edge-membership-hybrid",
+    "sonic-edge-membership-priority",
+    "sonic-edge-membership-two-ports",
+    "sonic-edge-address-subnet",
+    "sonic-edge-address-point",
+    "sonic-edge-address-host",
+    "sonic-edge-address-dual",
+    "sonic-edge-multihop-minimum",
+    "sonic-edge-multihop-v6",
+    "sonic-edge-multihop-maximum",
+    "sonic-edge-multihop-dual",
+    "sonic-edge-description-lanes"
+  ],
+  "excluded": [
+    "MACsec fixtures"
+  ],
+  "limits": {
+    "container_name": "opennv-rosetta-lab",
+    "network": "none",
+    "cpus": 1,
+    "memory_bytes": 3221225472,
+    "host_mounts": false,
+    "privileged": false
+  }
+}

@@ -48,3 +48,5 @@ Local parse/render checks verify only that route and tracker definitions project
 
 - [Cisco IOS XE Catalyst SD-WAN Qualified Command Reference, Tracker Commands](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-tracker.html): endpoint grammar, option ranges, release history, and command examples.
 - [Cisco Catalyst SD-WAN Systems and Interfaces Configuration Guide, IOS XE 17.x: Track Static Routes for Service VPNs](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/track-static-routes-for-service-vpns.html): feature history, Manager field ranges, CLI examples, service-VPN restrictions, and `ip route ... track name ...` association.
+
+The separate [numeric VRF tracking form](tracked-static-routes.md#vrf-and-service-vpn-examples) references a numbered object. It has its own range and service VPN checks. The named tracker syntax above retains its explicit distance.

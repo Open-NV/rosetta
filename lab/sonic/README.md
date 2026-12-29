@@ -2,6 +2,15 @@
 
 This runner tests synthetic CONFIG_DB fixtures against the official SONiC VS image. The archive is cached outside the repository at `~/Library/Caches/opennv-rosetta/docker-sonic-vs.gz`. Its SHA-256 is checked before inspection and load.
 
+## Ethernet and multihop eBGP
+
+The [fixed manifest](campaign-ethernet-22.json) selects 22 synthetic inputs by ID. Review the [field assertions and boundaries](../../docs/sonic-ethernet-variants.md) and [observed results](../../fixtures/captures/sonic/campaigns/sonic-ethernet-22/manifest.json). Reproduce locally from the repository root after following the image setup below. Export to a new directory to preserve historical evidence.
+
+```sh
+bash lab/sonic/run.sh campaign lab/sonic/campaign-ethernet-22.json
+bash lab/sonic/run.sh export-campaign lab/sonic/campaign-ethernet-22.json .lab-cache/sonic-ethernet-replay
+```
+
 ## Artifact and image provenance
 
 The [official VS endpoint](https://sonic-build.azurewebsites.net/api/sonic/artifacts?branchName=master&platform=vs&target=target/docker-sonic-vs.gz) tracks a moving branch. The fetched archive SHA-256 was `70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15`. This digest identifies the local bytes. No independent upstream signed checksum was established.

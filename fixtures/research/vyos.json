@@ -2777,5 +2777,61 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/service/ipoe-server.html",
     "assumption": "Rolling VyOS with a shared Ethernet segment and locally authorized client. The fixed address is outside the dynamic pool. Verify subscriber identity, gateway, DHCP leases, accounting and both traffic limits independently.",
     "native": "set interfaces ethernet eth0 address '192.0.2.1/24'\nset service ipoe-server authentication mode 'local'\nset service ipoe-server client-ip-pool IPOE-LAB range '192.0.2.100-192.0.2.199'\nset service ipoe-server default-pool 'IPOE-LAB'\nset service ipoe-server gateway-address '192.0.2.1/24'\nset service ipoe-server interface eth0 mode 'l2'\nset service ipoe-server interface eth0 network 'shared'\nset service ipoe-server interface eth0 start-session 'dhcp'\nset service ipoe-server authentication interface eth0 mac '02:00:00:00:00:10'\nset service ipoe-server authentication interface eth0 mac '02:00:00:00:00:10' ip-address '192.0.2.50'\nset service ipoe-server authentication interface eth0 mac '02:00:00:00:00:10' rate-limit download '50000'\nset service ipoe-server authentication interface eth0 mac '02:00:00:00:00:10' rate-limit upload '10000'\n"
+  },
+  {
+    "id": "vyos-edge-policy-import-and-export",
+    "feature": "redistribution",
+    "source": "https://docs.vyos.io/en/1.5/configuration/protocols/bgp.html",
+    "assumption": "Rolling VyOS retained every statement and warned that 192.0.2.2 needs an address family. Preserve this incomplete example and compare vyos-edge-template-af-import. Check route presence and peer activation separately.",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp parameters router-id 192.0.2.1\nset protocols bgp peer-group DOC-EDGE remote-as 64513\nset protocols bgp neighbor 192.0.2.2 peer-group DOC-EDGE\nset protocols bgp neighbor 192.0.2.3 remote-as 64514\nset protocols bgp address-family ipv4-unicast maximum-paths ebgp 2\nset protocols bgp address-family ipv4-unicast network 198.51.100.0/24\nset protocols bgp address-family ipv4-unicast redistribute static route-map DOC-IN\nset protocols bgp neighbor 192.0.2.3 address-family ipv4-unicast route-map import DOC-IN\nset policy prefix-list DOC-IN rule 10 action permit\nset policy prefix-list DOC-IN rule 10 prefix 203.0.113.0/24\nset policy route-map DOC-IN rule 10 action permit\nset policy route-map DOC-IN rule 10 match ip address prefix-list DOC-IN\nset policy route-map DOC-IN rule 10 set local-preference 200\n"
+  },
+  {
+    "id": "vyos-edge-redistribute-static-bare",
+    "feature": "redistribution",
+    "source": "https://docs.vyos.io/en/1.5/configuration/protocols/bgp.html",
+    "assumption": "Unfiltered redistribution syntax only. This can expose all eligible routes and must be reviewed for policy boundaries.",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp parameters router-id 192.0.2.1\nset protocols bgp address-family ipv4-unicast redistribute static\n"
+  },
+  {
+    "id": "vyos-edge-redistribute-static-map",
+    "feature": "redistribution",
+    "source": "https://docs.vyos.io/en/1.5/configuration/protocols/bgp.html",
+    "assumption": "Prefix-list restricted export. Verify the intended matching routes before enabling redistribution.",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp parameters router-id 192.0.2.1\nset protocols bgp address-family ipv4-unicast redistribute static route-map EXTRANET\nset policy prefix-list PEER rule 10 action permit\nset policy prefix-list PEER rule 10 prefix 198.51.100.0/24\nset policy route-map EXTRANET rule 10 action permit\nset policy route-map EXTRANET rule 10 match ip address prefix-list PEER\n"
+  },
+  {
+    "id": "vyos-edge-redistribute-connected-bare",
+    "feature": "redistribution",
+    "source": "https://docs.vyos.io/en/1.5/configuration/protocols/bgp.html",
+    "assumption": "Unfiltered redistribution syntax only. This can expose all eligible routes and must be reviewed for policy boundaries.",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp parameters router-id 192.0.2.1\nset protocols bgp address-family ipv4-unicast redistribute connected\n"
+  },
+  {
+    "id": "vyos-edge-redistribute-connected-map",
+    "feature": "redistribution",
+    "source": "https://docs.vyos.io/en/1.5/configuration/protocols/bgp.html",
+    "assumption": "Prefix-list restricted export. Verify the intended matching routes before enabling redistribution.",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp parameters router-id 192.0.2.1\nset protocols bgp address-family ipv4-unicast redistribute connected route-map EXTRANET\nset policy prefix-list PEER rule 10 action permit\nset policy prefix-list PEER rule 10 prefix 198.51.100.0/24\nset policy route-map EXTRANET rule 10 action permit\nset policy route-map EXTRANET rule 10 match ip address prefix-list PEER\n"
+  },
+  {
+    "id": "vyos-edge-redistribute-distinct-sources",
+    "feature": "redistribution",
+    "source": "https://docs.vyos.io/en/1.5/configuration/protocols/bgp.html",
+    "assumption": "Independent route maps reject all routes from each source. Check for missing matches and implicit deny behavior.",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp parameters router-id 192.0.2.1\nset protocols bgp address-family ipv4-unicast redistribute connected route-map DROP-LINKS\nset protocols bgp address-family ipv4-unicast redistribute static route-map DROP-STATIC\nset policy route-map DROP-LINKS rule 10 action deny\nset policy route-map DROP-STATIC rule 10 action deny\n"
+  },
+  {
+    "id": "vyos-edge-stp-native-and-trunk",
+    "feature": "bridge-vlan",
+    "source": "https://docs.vyos.io/en/1.5/configuration/interfaces/bridge.html",
+    "assumption": "The offline example adds Ethernet descriptions to identify both members on a VLAN-aware bridge with per-VLAN gateways. The other bridge is disabled. Test spanning tree, trunk negotiation and packet size on the intended link.",
+    "native": "set interfaces ethernet eth0 description TRUNK\nset interfaces ethernet eth1 description ACCESS\nset interfaces bridge br100 enable-vlan\nset interfaces bridge br100 stp\nset interfaces bridge br100 hello-time 2\nset interfaces bridge br100 member interface eth0 allowed-vlan 10-20\nset interfaces bridge br100 member interface eth1 native-vlan 10\nset interfaces bridge br100 vif 10 address 192.0.2.1/24\nset interfaces bridge br100 vif 20 address 198.51.100.1/24\nset interfaces bridge br100 mtu 1500\nset interfaces bridge br101 mtu 1400\nset interfaces bridge br101 disable\n"
+  },
+  {
+    "id": "vyos-edge-template-af-import",
+    "feature": "templates",
+    "source": "https://docs.vyos.io/en/1.5/configuration/protocols/bgp.html",
+    "assumption": "Both documentation neighbors have explicit IPv4 import policy. Confirm each inheriting neighbor has an active address family on the intended release. This sample does not establish a BGP session.",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp parameters router-id 192.0.2.1\nset protocols bgp peer-group DOC-EDGE remote-as 64513\nset protocols bgp neighbor 192.0.2.2 peer-group DOC-EDGE\nset protocols bgp neighbor 192.0.2.3 remote-as 64514\nset protocols bgp address-family ipv4-unicast maximum-paths ebgp 2\nset protocols bgp address-family ipv4-unicast network 198.51.100.0/24\nset protocols bgp address-family ipv4-unicast redistribute static route-map DOC-IN\nset protocols bgp neighbor 192.0.2.2 address-family ipv4-unicast route-map import DOC-IN\nset protocols bgp neighbor 192.0.2.3 address-family ipv4-unicast route-map import DOC-IN\nset policy prefix-list DOC-IN rule 10 action permit\nset policy prefix-list DOC-IN rule 10 prefix 203.0.113.0/24\nset policy route-map DOC-IN rule 10 action permit\nset policy route-map DOC-IN rule 10 match ip address prefix-list DOC-IN\nset policy route-map DOC-IN rule 10 set local-preference 200\n"
   }
 ]

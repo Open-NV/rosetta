@@ -58,6 +58,51 @@ class DeviceCheck:
     passed_offline_checks: bool
 
 
+def _tracking_review(profile, device, issues):
+    """Identify cross-context dependencies without assuming a complete device."""
+    probes = device.get("active-probes", {})
+    routing = device.get("routing", {})
+    routes = [
+        route
+        for key in ("static-route", "vrf-static-route")
+        for route in routing.get(key, [])
+        if "track" in route
+    ]
+    if not probes and not routes:
+        return
+    if routes:
+        issues.add("static-route-tracking-failover-review-required")
+        if profile == "iosxe_sdwan":
+            issues.add("sdwan-numeric-tracking-manager-readback-review-required")
+    ports = {
+        row["name"]: row["config"] for row in device.get("interfaces", {}).get("interface", [])
+    }
+    operations = {op["id"]: op for op in probes.get("operation", [])}
+    owners = {
+        (config.get("vrf"), address.split("/", 1)[0])
+        for config in ports.values()
+        for address in config.get("address", [])
+    }
+    for op in operations.values():
+        source = op.get("source-interface")
+        if source in ports and op.get("vrf") != ports[source].get("vrf"):
+            issues.add("probe-source-interface-vrf-review-required")
+        if "source-ip" in op and (op.get("vrf"), op["source-ip"]) not in owners:
+            issues.add("probe-source-ip-in-routing-context-unconfirmed")
+    tracked = {row["id"]: row["operation-id"] for row in probes.get("track", [])}
+    links = {
+        row["id"]: row["interface"]
+        for row in device.get("system", {}).get("config", {}).get("interface-track", [])
+    }
+    for route in routes:
+        probe = operations.get(tracked.get(route["track"]))
+        if probe and probe.get("vrf") != route.get("vrf"):
+            issues.add("tracked-route-and-probe-vrf-review-required")
+        source = links.get(route["track"])
+        if source in ports and ports[source].get("vrf") != route.get("vrf"):
+            issues.add("tracked-route-and-interface-vrf-review-required")
+
+
 def _check(profile, text, implicit_vrfs):
     count = 0
     issues = set()
@@ -103,6 +148,28 @@ def _check(profile, text, implicit_vrfs):
     if "ios-cgn" in device:
         issues.add("iosxe-cgn-mode-transition-and-outside-mapping-review-required")
     global_bgp = device.get("routing", {}).get("bgp", {})
+    if profile in {"ios", "iosxe", "iosxe_sdwan"}:
+        _tracking_review(profile, device, issues)
+    if profile == "vyos":
+        # A global network or an AF on a different peer did not activate a
+        # peer-group member on the rolling image. Review inherited AFs, too.
+        policy_peers = {
+            row["address"]
+            for row in device.get("vyos-bgp-policy", {}).get("neighbor", [])
+            if row.get("vyos-af-policy")
+        }
+        for peer in global_bgp.get("neighbor", []):
+            if (
+                peer.get("config", {}).get("inherit-session", {}).get("kind") == "peer-group"
+                and not peer.get("neighbor-afi-safi")
+                and peer["address"] not in policy_peers
+            ):
+                issues.add("vyos-bgp-peer-group-address-family-review-required")
+        if any(
+            af.get("redistribute-static") or af.get("redistribute-connected")
+            for af in global_bgp.get("afi-safi", [])
+        ):
+            issues.add("vyos-bgp-redistribution-policy-review-required")
     if "process-tuning" in global_bgp.get("config", {}):
         issues.add("bgp-global-session-timers-and-restart-review-required")
         if profile == "iosxe_sdwan":

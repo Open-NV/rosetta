@@ -1,0 +1,25 @@
+{
+  "case_set_id": "eos-standard-acl-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "EOS-PLAN-STD-ACL"
+  ],
+  "cases": [
+    {
+      "id": "unbound-standard-ipv4-acl",
+      "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+      "assumption": "Offline-validated configuration readback only. This creates a standalone standard IPv4 ACL with synthetic TEST-NET source prefixes and does not attach it to an interface, class map, route map, or control-plane feature. No traffic is generated and no filtering effect is claimed.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "ip access-list standard EOS-PLAN-STD-ACL", "mode": "std-acl-plan"},
+        {"command": "10 permit 198.51.100.0/24", "mode": "std-acl-plan"},
+        {"command": "20 deny any", "mode": "std-acl-plan"}
+      ],
+      "expected": [
+        "ip access-list standard EOS-PLAN-STD-ACL",
+        " 10 permit 198.51.100.0/24",
+        " 20 deny any"
+      ]
+    }
+  ]
+}

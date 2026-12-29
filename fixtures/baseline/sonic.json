@@ -2972,6 +2972,746 @@
       }
     }
   },
+  "sonic-edge-address-dual": {
+    "native_sha256": "59e86d5b91d423bea0d180a101c9d9faadd51af620ecebe5b2ce0c9f70206d75",
+    "statements": 4,
+    "syntax_sha256": "13ed1e1dd14ef491886ca9f4897e38e57dab6a8aeea4a6623083dee5983c1e5f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.9/31",
+                  "2001:db8:1::1/127"
+                ],
+                "description": "Lab Ethernet 0",
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-edge-address-host": {
+    "native_sha256": "05d3b677542069f9ce37c15c5a5c817510698a4723d42cccf847ed78db216aff",
+    "statements": 3,
+    "syntax_sha256": "eb0edefc5eed87e090bef0cc5cfa85a293c5e0141e99db7d7feddd3326f3ffe4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "203.0.113.8/32"
+                ],
+                "description": "Lab Ethernet 0",
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-edge-address-point": {
+    "native_sha256": "b1338827613282e9fc1a5070110ebf92ee22ee8075598fdfe35a18239310c849",
+    "statements": 3,
+    "syntax_sha256": "ed03ef83be1bbb3d485f51f6d1519df5e304b4fb66ca20ced46bb4794fa3933c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.0/31"
+                ],
+                "description": "Lab Ethernet 0",
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-edge-address-subnet": {
+    "native_sha256": "6a1314c038d1c6b56033bec5332e1cd5799a1db879a53413a1255886250b90c6",
+    "statements": 3,
+    "syntax_sha256": "07d4688424a9a0e7f311488ee7068f83aa585701ff7975da781c5dd0a9e72aa3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.254/24"
+                ],
+                "description": "Lab Ethernet 0",
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-edge-description-lanes": {
+    "native_sha256": "ef5f73d43d54a6685872cc31facd7ed9942aa76e0855adb67ff8dedc762a848e",
+    "statements": 2,
+    "syntax_sha256": "d3e4134b5766d8c487701459035d20d709eec444969e61ce639a4d139a0aec92",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "alias": "Eth1/1",
+                "description": "Transit port 0",
+                "lanes": "0,1",
+                "name": "Ethernet0",
+                "port-index": 0,
+                "speed-mbps": 50000
+              },
+              "name": "Ethernet0"
+            },
+            {
+              "config": {
+                "alias": "Eth1/2",
+                "description": "Transit port 2",
+                "lanes": "2,3",
+                "name": "Ethernet2",
+                "port-index": 1,
+                "speed-mbps": 50000
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-edge-description-punctuation": {
+    "native_sha256": "1c31a17187ea72dccb2cb4e4b43115d806b79e483814b3e659c92d4133a1c116",
+    "statements": 2,
+    "syntax_sha256": "6c9c90fa162c2c42acdab1cbcf684cc9abc2ba5e7b75d39cfcd3a6c03ca75bf5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "Lab Ethernet 0",
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            },
+            {
+              "config": {
+                "description": "WAN: Transit_A-100.2",
+                "enabled": false,
+                "mtu": 9100,
+                "name": "Ethernet4",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-edge-description-slashes": {
+    "native_sha256": "bca89ac9c04f40d60ca0485bf9b8ef40bfceb4b4a1fd665667cb0a6e3fa11cee",
+    "statements": 2,
+    "syntax_sha256": "161e6c648059b0bd839d6f6341216b53adea3512110a3c9ca1e071110d8903fd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "Lab Ethernet 0",
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            },
+            {
+              "config": {
+                "description": "Rack 22 / patch 7",
+                "enabled": false,
+                "mtu": 9100,
+                "name": "Ethernet4",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-edge-description-space": {
+    "native_sha256": "b999db196b946b88af56610ee14b8694b912f71b744731f178ea2245a666b8a2",
+    "statements": 2,
+    "syntax_sha256": "f2b9437f9baf82920db40fd40f89d2d5839b48b96bf8d108338bdebb007578a4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "Lab Ethernet 0",
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            },
+            {
+              "config": {
+                "description": "Peer trunk to lab B",
+                "enabled": false,
+                "mtu": 9100,
+                "name": "Ethernet4",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-edge-hostname-hyphen": {
+    "native_sha256": "544020816bd2285ecd24674e8eaebad14ffb3e4cc37641a9013cc81dc54b59e7",
+    "statements": 2,
+    "syntax_sha256": "c944eb27e7360da5ff04369809f84a71c9664be3862dbfcf8f6202c86d41df4f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "Lab Ethernet 0",
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "hostname": "edge-west-17"
+          }
+        }
+      }
+    }
+  },
+  "sonic-edge-hostname-mixed": {
+    "native_sha256": "67195802857bf7a1c0ff529ff9499f81e5bf7c05fbf90e60349edcd52f7620a1",
+    "statements": 2,
+    "syntax_sha256": "0e53bba1b3d6a938149a69cd0a481dec2cd5775f949a8c28c2b7c716f80dbd2f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "Lab Ethernet 0",
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "hostname": "Transit-Edge9"
+          }
+        }
+      }
+    }
+  },
+  "sonic-edge-hostname-short": {
+    "native_sha256": "f766da911ca1164b1c5962713507b803c75d5c08f90fbad4994c5d59eb00125b",
+    "statements": 2,
+    "syntax_sha256": "e1eb204f0564bd51ad10222d6041cfd4c5a8d1cd8b7e21922acbc9370389d7f6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "Lab Ethernet 0",
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "hostname": "x7"
+          }
+        }
+      }
+    }
+  },
+  "sonic-edge-membership-hybrid": {
+    "native_sha256": "709454ad58c0de8ba6c98b3737561025faec2af24a855226d54fed5a4b101ee1",
+    "statements": 5,
+    "syntax_sha256": "3803e3554e8a28e0e797dc411a2f5787a53c06ce2e1fc84406770ab77488ee4b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "Lab Ethernet 0",
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "tagged",
+              "vlan-id": 222
+            },
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "untagged",
+              "vlan-id": 20
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "name": "LAB_20",
+                "vlan-id": 20
+              },
+              "vlan-id": 20
+            },
+            {
+              "config": {
+                "name": "LAB_222",
+                "vlan-id": 222
+              },
+              "vlan-id": 222
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-edge-membership-priority": {
+    "native_sha256": "e7e4ee40172ea81fe8b0d959da1e45a27de7c30be8c745a4bd91a1af6ed28859",
+    "statements": 5,
+    "syntax_sha256": "37df33312964a422b2bc6ba3b73d9be1f2ff9be4c57cd1ede71712335fd6ae2f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "Lab Ethernet 0",
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "priority_tagged",
+              "vlan-id": 20
+            },
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "tagged",
+              "vlan-id": 100
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "name": "LAB_20",
+                "vlan-id": 20
+              },
+              "vlan-id": 20
+            },
+            {
+              "config": {
+                "name": "LAB_100",
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-edge-membership-tagged": {
+    "native_sha256": "9dc4068740cf3bd91887332c569b1925fe295d04344aa250177620b7d5cabd26",
+    "statements": 5,
+    "syntax_sha256": "302f6417fee6fc6bf112c39e85e01f1a542bd5c3f0939982ec64fbb6bf4be51e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "Lab Ethernet 0",
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "tagged",
+              "vlan-id": 100
+            },
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "tagged",
+              "vlan-id": 300
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "name": "LAB_100",
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            },
+            {
+              "config": {
+                "name": "LAB_300",
+                "vlan-id": 300
+              },
+              "vlan-id": 300
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-edge-membership-two-ports": {
+    "native_sha256": "47e6420da4d574259b963bb9ce27681fd3ff9d77943f7cff21fab8b55e3701a4",
+    "statements": 8,
+    "syntax_sha256": "4c9ea7a1881a99faa03c8f8df7298a727581193db2f4bb0a714a4aa37367e71f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "Lab Ethernet 0",
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet0"
+            },
+            {
+              "config": {
+                "description": "Lab Ethernet 4",
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet4",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        },
+        "vlans": {
+          "member": [
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "tagged",
+              "vlan-id": 100
+            },
+            {
+              "interface": "Ethernet4",
+              "tagging-mode": "tagged",
+              "vlan-id": 100
+            },
+            {
+              "interface": "Ethernet0",
+              "tagging-mode": "tagged",
+              "vlan-id": 300
+            },
+            {
+              "interface": "Ethernet4",
+              "tagging-mode": "untagged",
+              "vlan-id": 300
+            }
+          ],
+          "vlan": [
+            {
+              "config": {
+                "name": "LAB_100",
+                "vlan-id": 100
+              },
+              "vlan-id": 100
+            },
+            {
+              "config": {
+                "name": "LAB_300",
+                "vlan-id": 300
+              },
+              "vlan-id": 300
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-edge-multihop-dual": {
+    "native_sha256": "ee10b6bceb001d827ccbac6d73a7a803aca7b45951b57fc50c0920cba551684c",
+    "statements": 3,
+    "syntax_sha256": "42eaae7c232c14d16a35671e7c9c3aaa9ab87fd5e503e8d363c00a4bf925dad8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "198.51.100.2",
+                "config": {
+                  "description": "Transit 1",
+                  "ebgp-multihop": 2,
+                  "hold-time": 90,
+                  "keepalive": 30,
+                  "remote-as": 64513
+                }
+              },
+              {
+                "address": "2001:db8:1::10",
+                "config": {
+                  "description": "Transit 2",
+                  "ebgp-multihop": 8,
+                  "hold-time": 90,
+                  "keepalive": 30,
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-edge-multihop-maximum": {
+    "native_sha256": "c70879afd69f6ca98461477f4ce24d8dea331d3ee5eeae2662054c9e759e41ab",
+    "statements": 2,
+    "syntax_sha256": "9437b2fde7bf74019bfad927fb2be05c0391551b38eab917b333030387a94a1f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "203.0.113.3",
+                "config": {
+                  "description": "Transit 1",
+                  "ebgp-multihop": 255,
+                  "hold-time": 90,
+                  "keepalive": 30,
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-edge-multihop-minimum": {
+    "native_sha256": "2a7c56ece0b0b634b684202108c4b76c4aa5f0a461bfaaeeb4ece435bc606fd6",
+    "statements": 2,
+    "syntax_sha256": "188c1a5d5c88343a6fd44732dd2240ef0052ce0a8012f241b84e2fcfdde972c2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "description": "Transit 1",
+                  "ebgp-multihop": 1,
+                  "hold-time": 90,
+                  "keepalive": 30,
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-edge-multihop-v6": {
+    "native_sha256": "1d5f99109abf77b57060ce75472dd8cd4196919383657a529ee64500105ad735",
+    "statements": 2,
+    "syntax_sha256": "10009c9f71782277bf69a86a6e40ff69eda8014ccb03c5c59a074488327216fd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8::11",
+                "config": {
+                  "description": "Transit 1",
+                  "ebgp-multihop": 9,
+                  "hold-time": 90,
+                  "keepalive": 30,
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-edge-vlan-high": {
+    "native_sha256": "5cf2f97614aad8d88363fd13d227ac4f19b1967bf630c11a507f2e102d3a3c5f",
+    "statements": 1,
+    "syntax_sha256": "e8681c8a5487ba968587207ae6443cdf7cb62e3822d594af0f66ba7c043d82c2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "LAB_4094",
+                "vlan-id": 4094
+              },
+              "vlan-id": 4094
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-edge-vlan-low": {
+    "native_sha256": "24ca599f2e07889542ba1c31079b0283f2a6d66630fae7b94c825634310aaaea",
+    "statements": 1,
+    "syntax_sha256": "fc7892f8682d4d944d23148690c270e82cdce88b7c8f3966c152b37421484385",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "LAB_2",
+                "vlan-id": 2
+              },
+              "vlan-id": 2
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-edge-vlan-middle": {
+    "native_sha256": "b025efda0898e85a9faf6327cd8e060f380ce718e6fbb0cf93652b7e363d3719",
+    "statements": 1,
+    "syntax_sha256": "7dd79be3db82410495a3946e0596fdc8f2a1ce98bf2f3ae0cb12e4560c864c79",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "enabled": false,
+                "name": "LAB_1777",
+                "vlan-id": 1777
+              },
+              "vlan-id": 1777
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-erspan-capture": {
     "native_sha256": "f80c630ce9718589c57b166042f3d11b10a29b17f03b28c1e0723d901abad033",
     "statements": 1,

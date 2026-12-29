@@ -100,13 +100,13 @@ def test_tracked_static_route_syntax_is_not_inferred_on_other_profiles(profile, 
 
 
 @pytest.mark.parametrize("profile", ["ios", "iosxe"])
-@pytest.mark.parametrize("track", [0, 1, 1000, 1001, 2147483647])
-def test_route_and_ip_sla_use_the_same_object_number_range(profile, track):
+@pytest.mark.parametrize("track", [0, 1, 500, 501, 1000, 1001, 2147483647])
+def test_static_route_reference_has_a_narrower_range_than_the_sla_object(profile, track):
     # The independent SLA operation number can exceed the tracking object limit.
     route = f"ip route 203.0.113.0 255.255.255.0 192.0.2.2 track {track}\n"
     obj = f"track {track} ip sla 1200 reachability\n"
-    for text in (route, obj):
-        if 1 <= track <= 1000:
+    for text, limit in ((route, 500), (obj, 1000)):
+        if 1 <= track <= limit:
             model = parse(profile, text)
             assert parse(profile, translate(profile, model)) == model
         else:
@@ -134,3 +134,18 @@ def test_tracking_source_can_be_an_ethernet_interface_but_must_be_unique(profile
     assert parse(profile, translate(profile, model)) == model
     with pytest.raises(ConfigError, match="multiple sources"):
         parse(profile, source + ROUTE + "\ntrack 101 ip sla 77 reachability\n")
+
+
+@pytest.mark.parametrize("profile", ["ios", "iosxe"])
+def test_resolved_local_tracker_still_needs_a_failover_test(profile):
+    from opennv_rosetta import check_device
+
+    cfg = (
+        "interface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.252\n!\n"
+        "track 101 interface GigabitEthernet1 line-protocol\n" + ROUTE
+    )
+    check = check_device(profile, cfg, readback=cfg)
+    assert check.comparison == "identical"
+    assert check.candidate.round_trip and not check.candidate.unresolved
+    assert "static-route-tracking-failover-review-required" in check.candidate.issues
+    assert not check.passed_offline_checks

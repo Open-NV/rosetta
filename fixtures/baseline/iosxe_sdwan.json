@@ -1657,6 +1657,142 @@
       }
     }
   },
+  "iosxe-sdwan-edge-vrf-101-track-number": {
+    "native_sha256": "e8ba4fc8e91c69577634a46c1caeaa5cabb4839060db158221f1c32d58341fa8",
+    "statements": 11,
+    "syntax_sha256": "af0b2775b8cfd206d68e067932ca0d3ab55ba744f6ab63865273093aa093c0af",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet1",
+                "vrf": "101"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "GigabitEthernet2",
+                "vrf": "101"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "101"
+              },
+              "name": "101"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "next-hop": "192.0.2.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "iosxe_sdwan",
+              "track": 10,
+              "vrf": "101"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 10,
+                "interface": "GigabitEthernet1",
+                "mode": "line-protocol"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-edge-vrf-202-track-number": {
+    "native_sha256": "ab1277095e0d754cde4147c3f04888c311348dea38c4db2509011cc3ad7fdf65",
+    "statements": 11,
+    "syntax_sha256": "a0813e41799a1d1a05222075de3d7db91cca438b2ec2cfe8d36c687971b45d16",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet1",
+                "vrf": "202"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "GigabitEthernet2",
+                "vrf": "202"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "202"
+              },
+              "name": "202"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "next-hop": "192.0.2.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "iosxe_sdwan",
+              "track": 500,
+              "vrf": "202"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 500,
+                "interface": "GigabitEthernet1",
+                "mode": "ip-routing"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "iosxe-sdwan-eigrp-omp-redistribute-metric": {
     "native_sha256": "9b83d01222c3164475ec3474552f26564639bf1440cd27c101cec112c6d9d948",
     "statements": 4,

@@ -15,7 +15,8 @@ CASES = [
     (p.stem, item)
     for p in (Path(__file__).parents[2] / "fixtures/research").glob("*.json")
     for item in json.loads(p.read_text())
-    if "rip" in item["feature"].lower()
+    # Match protocol tokens. "description" is also an Ethernet feature.
+    if {"rip", "ripng"}.intersection(item["feature"].lower().split("-"))
 ]
 
 

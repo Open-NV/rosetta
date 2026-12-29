@@ -1877,6 +1877,10 @@ module opennv-rosetta {
             leaf target { type string { length "1..253"; } }
             leaf source-interface { type string { length "1..64"; } }
             leaf source-ip { type string { length "1..64"; } }
+            leaf vrf {
+                type identifier;
+                must "../type = 'icmp-echo' and (../../profile = 'ios' or ../../profile = 'iosxe')";
+            }
             leaf destination-port { type uint16 { range "1..65535"; } }
             leaf num-packets { type uint16 { range "1..1000"; } }
             leaf query-name { type string { length "1..253"; } }
@@ -1895,6 +1899,7 @@ module opennv-rosetta {
                 }
                 leaf start { type enumeration { enum now; } mandatory true; }
             }
+            must "not(source-interface and source-ip)";
         }
         list track {
             key "id";
@@ -8732,13 +8737,19 @@ module opennv-rosetta {
         leaf prefix { type prefix; }
         leaf next-hop { type union { type ip-literal; type enumeration { enum Null0; } } }
         leaf distance { type uint8 { range "1..255"; } }
+        leaf track {
+          type uint16 { range "1..500"; }
+          description "Numeric tracking object. This is distinct from an SD-WAN named endpoint tracker.";
+        }
         leaf tracker { type identifier; }
         leaf profile {
           type cli-profile;
           description "Native profile required when route syntax has profile-specific semantics.";
         }
         must "not(tracker) or (profile = 'iosxe_sdwan' and distance and not(contains(prefix, ':')) and not(contains(next-hop, ':')))";
-        must "not(distance) or tracker";
+        must "not(distance) or tracker or profile = 'ios' or profile = 'iosxe'";
+        must "not(track) or ((profile = 'ios' or profile = 'iosxe' or (profile = 'iosxe_sdwan' and not(distance))) and not(tracker) and not(contains(prefix, ':')) and not(contains(next-hop, ':')) and next-hop != 'Null0')";
+        must "not(profile = 'ios' or profile = 'iosxe') or ((distance or track) and not(tracker))";
       }
       list static-route {
         key "prefix next-hop";
@@ -8759,7 +8770,10 @@ module opennv-rosetta {
           description "Source profile for autonomous IOS/IOS XE static-route options.";
         }
         leaf distance { type uint8 { range "1..255"; } }
-        leaf track { type uint16 { range "1..1000"; } }
+        leaf track {
+          type uint16 { range "1..500"; }
+          description "Numeric IOS route reference, narrower than the tracking object range.";
+        }
         must "not(distance or track) or profile";
         must "not(profile) or distance or track";
         must "not(track) or (not(contains(prefix, ':')) and not(contains(next-hop, ':')))";

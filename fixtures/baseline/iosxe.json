@@ -3188,6 +3188,596 @@
       }
     }
   },
+  "iosxe-edge-floating-default-2": {
+    "native_sha256": "35213b7c59079dcc408a83f2a73c1294a96f0785fbb492620c179e43632edeab",
+    "statements": 2,
+    "syntax_sha256": "5b6fb7f0e5ecf73916ff7337b4a3955dd1746666e77a3405f4e5b41a676e4d03",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "distance": 1,
+              "next-hop": "192.0.2.2",
+              "prefix": "0.0.0.0/0",
+              "profile": "iosxe"
+            },
+            {
+              "distance": 2,
+              "next-hop": "198.51.100.2",
+              "prefix": "0.0.0.0/0",
+              "profile": "iosxe"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-edge-floating-default-254": {
+    "native_sha256": "33dbc8d1b320b4ba97fe167428e0d2b2dd7efd6d0d6742eaf695e8e67eeeef32",
+    "statements": 2,
+    "syntax_sha256": "d743e9aff4e8e5412540a726e3a182fc8e52d9c44ca9d60bb3e6369fd2105f63",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "distance": 1,
+              "next-hop": "192.0.2.2",
+              "prefix": "0.0.0.0/0",
+              "profile": "iosxe"
+            },
+            {
+              "distance": 254,
+              "next-hop": "198.51.100.2",
+              "prefix": "0.0.0.0/0",
+              "profile": "iosxe"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-edge-interface-tracker-ip-routing": {
+    "native_sha256": "c8ad87fe03dc676bf85c4fceaf52c611044d115ded00ec2880598250047f1b3b",
+    "statements": 5,
+    "syntax_sha256": "d10ac8829c8a8054dcad35e8ef1f7328063f158312e541b697606faec6cfb65a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "iosxe",
+              "track": 111
+            },
+            {
+              "distance": 225,
+              "next-hop": "198.51.100.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "iosxe"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 111,
+                "interface": "GigabitEthernet1",
+                "mode": "ip-routing"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-edge-interface-tracker-line-protocol": {
+    "native_sha256": "058e0e96125178e8c595e6640d6edd190a3239cb19b26f2eeb7699c765bc785d",
+    "statements": 5,
+    "syntax_sha256": "70916b6d35da9653cb9e34108e0362713831eb22c3c1cc118c1f2cb8f38332f3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "iosxe",
+              "track": 111
+            },
+            {
+              "distance": 225,
+              "next-hop": "198.51.100.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "iosxe"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 111,
+                "interface": "GigabitEthernet1",
+                "mode": "line-protocol"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-edge-track-id-1": {
+    "native_sha256": "2025c48263365c399333db062f30afd4472064ebeb06c6c18946fad39a03cc8a",
+    "statements": 6,
+    "syntax_sha256": "61a590b17d8a1ca1de07cac5b3f9e5a9f868bc362195af75595178e9eecbc9fb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "active-probes": {
+          "operation": [
+            {
+              "frequency": 20,
+              "id": 1200,
+              "target": "192.0.2.2",
+              "type": "icmp-echo"
+            }
+          ],
+          "profile": "iosxe",
+          "track": [
+            {
+              "id": 1,
+              "mode": "reachability",
+              "operation-id": 1200
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "iosxe",
+              "track": 1
+            },
+            {
+              "distance": 240,
+              "next-hop": "198.51.100.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "iosxe"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-edge-track-id-500": {
+    "native_sha256": "aa157aa47c68742cac9b993223a42e43dc19ae2a956ac28eede3ba2b82a7dd63",
+    "statements": 6,
+    "syntax_sha256": "dbfa5d1a3ed8ddd03219c63d57dc391806f09202f8def058bd121f993aac3d9e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "active-probes": {
+          "operation": [
+            {
+              "frequency": 20,
+              "id": 1200,
+              "target": "192.0.2.2",
+              "type": "icmp-echo"
+            }
+          ],
+          "profile": "iosxe",
+          "track": [
+            {
+              "id": 500,
+              "mode": "reachability",
+              "operation-id": 1200
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "iosxe",
+              "track": 500
+            },
+            {
+              "distance": 240,
+              "next-hop": "198.51.100.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "iosxe"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-edge-tracked-ethernet-backup": {
+    "native_sha256": "30f81588d6f708e29e166817f7bc8585965adf41567cb69ef2752060101206a7",
+    "statements": 16,
+    "syntax_sha256": "77c6c6513ac6158ea03638d4298bec039605eb9cf0eb7a1d22a7b38c46bb8ba1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "active-probes": {
+          "operation": [
+            {
+              "frequency": 10,
+              "id": 101,
+              "source-interface": "GigabitEthernet1",
+              "target": "192.0.2.2",
+              "timeout": 1000,
+              "type": "icmp-echo"
+            }
+          ],
+          "profile": "iosxe",
+          "track": [
+            {
+              "id": 101,
+              "mode": "reachability",
+              "operation-id": 101
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "description": "LAB-TRACK-PRIMARY-ETHERNET",
+                "enabled": true,
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "description": "LAB-TRACK-BACKUP-ETHERNET",
+                "enabled": true,
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "distance": 1,
+              "next-hop": "192.0.2.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "iosxe",
+              "track": 101
+            },
+            {
+              "distance": 250,
+              "next-hop": "198.51.100.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "iosxe"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "hostname": "ROSETTA-C8000V"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-edge-vrf-101-floating": {
+    "native_sha256": "5a129d57c11fbd6cc65a9576fcfe2f86a253cf1f066516bafa4893945edf878d",
+    "statements": 11,
+    "syntax_sha256": "73fca9cd93068024757af0314c6342089d4c714c2a46e51320d9c7359461d9eb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet1",
+                "vrf": "EXTRANET101"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "GigabitEthernet2",
+                "vrf": "EXTRANET101"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "EXTRANET101"
+              },
+              "name": "EXTRANET101"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "distance": 1,
+              "next-hop": "192.0.2.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "iosxe",
+              "vrf": "EXTRANET101"
+            },
+            {
+              "distance": 210,
+              "next-hop": "198.51.100.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "iosxe",
+              "vrf": "EXTRANET101"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-edge-vrf-101-track-number": {
+    "native_sha256": "4e9865caefc296491e95ebada5b72d9a549187592d38127e0fb9de1619622e67",
+    "statements": 12,
+    "syntax_sha256": "75cf553b6d580b6205a81b417798d8079c4731a17104024a298e8ac1c1049430",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet1",
+                "vrf": "EXTRANET101"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "GigabitEthernet2",
+                "vrf": "EXTRANET101"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "EXTRANET101"
+              },
+              "name": "EXTRANET101"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "next-hop": "192.0.2.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "iosxe",
+              "track": 10,
+              "vrf": "EXTRANET101"
+            },
+            {
+              "distance": 210,
+              "next-hop": "198.51.100.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "iosxe",
+              "vrf": "EXTRANET101"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 10,
+                "interface": "GigabitEthernet1",
+                "mode": "line-protocol"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-edge-vrf-202-floating": {
+    "native_sha256": "d333aa183b7de88cfdc7df8c463b4506d850516d75f49ea97f2dac0aaaf9d50b",
+    "statements": 11,
+    "syntax_sha256": "3286d332358ba30010a9799ffd8a0a7b5cdf0739e28d52faf64a052328d613ee",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet1",
+                "vrf": "EXTRANET202"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "GigabitEthernet2",
+                "vrf": "EXTRANET202"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "EXTRANET202"
+              },
+              "name": "EXTRANET202"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "distance": 10,
+              "next-hop": "192.0.2.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "iosxe",
+              "vrf": "EXTRANET202"
+            },
+            {
+              "distance": 210,
+              "next-hop": "198.51.100.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "iosxe",
+              "vrf": "EXTRANET202"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-edge-vrf-202-track-number": {
+    "native_sha256": "cfd572379e54445444c07f91e4af8deb70d5d61e5e115a33cd8e781d87809441",
+    "statements": 12,
+    "syntax_sha256": "33ec3b2a295edcd0757624e42b0b239d30136f8edf00bd45d47f2b6e9f1cb5c2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet1",
+                "vrf": "EXTRANET202"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "GigabitEthernet2",
+                "vrf": "EXTRANET202"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "EXTRANET202"
+              },
+              "name": "EXTRANET202"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "distance": 5,
+              "next-hop": "192.0.2.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "iosxe",
+              "track": 500,
+              "vrf": "EXTRANET202"
+            },
+            {
+              "distance": 210,
+              "next-hop": "198.51.100.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "iosxe",
+              "vrf": "EXTRANET202"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 500,
+                "interface": "GigabitEthernet1",
+                "mode": "ip-routing"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "iosxe-eem-notice-high-watermark": {
     "native_sha256": "a3f75035060f90a2b7c39f4dac3c499e1487b72ecd3611219a1bb3ca22ed98d1",
     "statements": 3,
@@ -10356,6 +10946,333 @@
             }
           ],
           "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-sla-source-ip-first": {
+    "native_sha256": "ab28d30b9c2d3a142ea8742235f070a34bcca17d1365fe6b482f16cbe12e96c7",
+    "statements": 6,
+    "syntax_sha256": "6f0a6fa60404443704be063e3335651cbc7fa0742281f1d137603820b8aa6ff7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "active-probes": {
+          "operation": [
+            {
+              "frequency": 20,
+              "id": 700,
+              "source-ip": "192.0.2.1",
+              "target": "192.0.2.2",
+              "timeout": 1000,
+              "type": "icmp-echo"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sla-source-ip-secondary": {
+    "native_sha256": "d4f8803fc1edbd134146e63084521f3281483e6bed1cf55ddafea0c63a0f9136",
+    "statements": 6,
+    "syntax_sha256": "946ce2f318153cf13c10870ca46a762f6b292a9f350d76c40488cf7a1d60dfad",
+    "typed": {
+      "opennv-rosetta:device": {
+        "active-probes": {
+          "operation": [
+            {
+              "frequency": 20,
+              "id": 700,
+              "source-ip": "198.51.100.1",
+              "target": "198.51.100.2",
+              "timeout": 1000,
+              "type": "icmp-echo"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sla-vrf-ethernet-source": {
+    "native_sha256": "92be6b14b3b8bff659c23951f04043047c333dfb2a6e932a2b31a98e89873e6f",
+    "statements": 17,
+    "syntax_sha256": "46e94690a3dd5022a82105f734007b624318d33c546257fc414367f4cc34d2c6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "active-probes": {
+          "operation": [
+            {
+              "frequency": 15,
+              "id": 1200,
+              "source-interface": "GigabitEthernet1",
+              "target": "192.0.2.2",
+              "timeout": 2000,
+              "type": "icmp-echo",
+              "vrf": "EXTRANET"
+            }
+          ],
+          "profile": "iosxe",
+          "track": [
+            {
+              "id": 42,
+              "mode": "reachability",
+              "operation-id": 1200
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet1",
+                "vrf": "EXTRANET"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "GigabitEthernet2",
+                "vrf": "EXTRANET"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "EXTRANET"
+              },
+              "name": "EXTRANET"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "distance": 5,
+              "next-hop": "192.0.2.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "iosxe",
+              "track": 42,
+              "vrf": "EXTRANET"
+            },
+            {
+              "distance": 220,
+              "next-hop": "198.51.100.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "iosxe",
+              "vrf": "EXTRANET"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sla-vrf-explicit-address": {
+    "native_sha256": "84c06fc126a403597adfc7f7c5213df8ea0a9656094edd22cf9ddb8033616716",
+    "statements": 17,
+    "syntax_sha256": "94cd7253b8fa03f38037e04d301de6787c69495150ad95ea98484d2fc6dc20a7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "active-probes": {
+          "operation": [
+            {
+              "frequency": 15,
+              "id": 1200,
+              "source-ip": "192.0.2.1",
+              "target": "192.0.2.2",
+              "timeout": 2000,
+              "type": "icmp-echo",
+              "vrf": "EXTRANET"
+            }
+          ],
+          "profile": "iosxe",
+          "track": [
+            {
+              "id": 42,
+              "mode": "reachability",
+              "operation-id": 1200
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet1",
+                "vrf": "EXTRANET"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "GigabitEthernet2",
+                "vrf": "EXTRANET"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "EXTRANET"
+              },
+              "name": "EXTRANET"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "distance": 5,
+              "next-hop": "192.0.2.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "iosxe",
+              "track": 42,
+              "vrf": "EXTRANET"
+            },
+            {
+              "distance": 220,
+              "next-hop": "198.51.100.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "iosxe",
+              "vrf": "EXTRANET"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sla-vrf-vrf-default-source": {
+    "native_sha256": "a8cb1e83a93095f8113b9b2f03babe13a59e5b45feeeb54cc96252ee55f6c109",
+    "statements": 17,
+    "syntax_sha256": "8ffb9aa2c33586f754b1769f87a41913bf87877c58175cd8b4d18f9b6a2c68d1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "active-probes": {
+          "operation": [
+            {
+              "frequency": 15,
+              "id": 1200,
+              "target": "192.0.2.2",
+              "timeout": 2000,
+              "type": "icmp-echo",
+              "vrf": "EXTRANET"
+            }
+          ],
+          "profile": "iosxe",
+          "track": [
+            {
+              "id": 42,
+              "mode": "reachability",
+              "operation-id": 1200
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet1",
+                "vrf": "EXTRANET"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "GigabitEthernet2",
+                "vrf": "EXTRANET"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "EXTRANET"
+              },
+              "name": "EXTRANET"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "distance": 5,
+              "next-hop": "192.0.2.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "iosxe",
+              "track": 42,
+              "vrf": "EXTRANET"
+            },
+            {
+              "distance": 220,
+              "next-hop": "198.51.100.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "iosxe",
+              "vrf": "EXTRANET"
+            }
+          ]
         }
       }
     }
