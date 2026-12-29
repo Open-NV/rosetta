@@ -1,0 +1,653 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-prefix-limits-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "routes-zero-count",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.61 remote-as 64513",
+        "   neighbor 192.0.2.61 maximum-routes 1500 warning-limit 0"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 192.0.2.61 remote-as 64513",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "neighbor 192.0.2.61 maximum-routes 1500 warning-limit 0",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.61 remote-as 64513"
+      ],
+      "missing": [
+        "   neighbor 192.0.2.61 maximum-routes 1500 warning-limit 0"
+      ],
+      "status": "readback_mismatch"
+    },
+    {
+      "id": "routes-percentage-first",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.62 remote-as 64513",
+        "   neighbor 192.0.2.62 maximum-routes 500 warning-limit 1 percent"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 192.0.2.62 remote-as 64513",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "neighbor 192.0.2.62 maximum-routes 500 warning-limit 1 percent",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.62 remote-as 64513",
+        "   neighbor 192.0.2.62 maximum-routes 500 warning-limit 1 percent"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "routes-percentage-intermediate",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.63 remote-as 64513",
+        "   neighbor 192.0.2.63 maximum-routes 10000 warning-limit 80 percent"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 192.0.2.63 remote-as 64513",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "neighbor 192.0.2.63 maximum-routes 10000 warning-limit 80 percent",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.63 remote-as 64513",
+        "   neighbor 192.0.2.63 maximum-routes 10000 warning-limit 80 percent"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "routes-percentage-at-cap",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.64 remote-as 64513",
+        "   neighbor 192.0.2.64 maximum-routes 2000 warning-limit 100 percent"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 192.0.2.64 remote-as 64513",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "neighbor 192.0.2.64 maximum-routes 2000 warning-limit 100 percent",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.64 remote-as 64513",
+        "   neighbor 192.0.2.64 maximum-routes 2000 warning-limit 100 percent"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "routes-count-at-cap",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.65 remote-as 64513",
+        "   neighbor 192.0.2.65 maximum-routes 100 warning-limit 100"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 192.0.2.65 remote-as 64513",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "neighbor 192.0.2.65 maximum-routes 100 warning-limit 100",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.65 remote-as 64513",
+        "   neighbor 192.0.2.65 maximum-routes 100 warning-limit 100"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "routes-count-before-cap",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.66 remote-as 64513",
+        "   neighbor 192.0.2.66 maximum-routes 101 warning-limit 100"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 192.0.2.66 remote-as 64513",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "neighbor 192.0.2.66 maximum-routes 101 warning-limit 100",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.66 remote-as 64513",
+        "   neighbor 192.0.2.66 maximum-routes 101 warning-limit 100"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "routes-unlimited-internal",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.67 remote-as 64512",
+        "   neighbor 192.0.2.67 maximum-routes 0"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 192.0.2.67 remote-as 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "neighbor 192.0.2.67 maximum-routes 0",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.67 remote-as 64512",
+        "   neighbor 192.0.2.67 maximum-routes 0"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "routes-ceiling-internal",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.68 remote-as 64512",
+        "   neighbor 192.0.2.68 maximum-routes 4294967294"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 192.0.2.68 remote-as 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "neighbor 192.0.2.68 maximum-routes 4294967294",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.68 remote-as 64512",
+        "   neighbor 192.0.2.68 maximum-routes 4294967294"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "routes-ipv6-external-only",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 2001:db8:110::69 remote-as 64513",
+        "   neighbor 2001:db8:110::69 maximum-routes 10000 warning-only"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 2001:db8:110::69 remote-as 64513",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "neighbor 2001:db8:110::69 maximum-routes 10000 warning-only",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 2001:db8:110::69 remote-as 64513",
+        "   neighbor 2001:db8:110::69 maximum-routes 10000 warning-only"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "routes-ipv6-internal-percent",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 2001:db8:110::70 remote-as 64512",
+        "   neighbor 2001:db8:110::70 maximum-routes 15000 warning-limit 65 percent"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 2001:db8:110::70 remote-as 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "neighbor 2001:db8:110::70 maximum-routes 15000 warning-limit 65 percent",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 2001:db8:110::70 remote-as 64512",
+        "   neighbor 2001:db8:110::70 maximum-routes 15000 warning-limit 65 percent"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "routes-percentage-zero",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.71 remote-as 64513",
+        "   neighbor 192.0.2.71 maximum-routes 800 warning-limit 0 percent"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 192.0.2.71 remote-as 64513",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "neighbor 192.0.2.71 maximum-routes 800 warning-limit 0 percent",
+          "mode": "fabric-bgp",
+          "status": "cli_rejected",
+          "attempts": 1,
+          "cli_reason": "invalid_input"
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.71 remote-as 64513"
+      ],
+      "missing": [
+        "   neighbor 192.0.2.71 maximum-routes 800 warning-limit 0 percent"
+      ],
+      "failed_command_index": 3,
+      "failed_command": "neighbor 192.0.2.71 maximum-routes 800 warning-limit 0 percent",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    },
+    {
+      "id": "routes-combined-warning",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.72 remote-as 64513",
+        "   neighbor 192.0.2.72 maximum-routes 800 warning-limit 600 warning-only"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 192.0.2.72 remote-as 64513",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "neighbor 192.0.2.72 maximum-routes 800 warning-limit 600 warning-only",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.72 remote-as 64513",
+        "   neighbor 192.0.2.72 maximum-routes 800 warning-limit 600 warning-only"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-29T13:30:23.315106+00:00"
+}

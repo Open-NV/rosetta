@@ -1,0 +1,26 @@
+{
+  "platform": "eos",
+  "release": "4.35.8M",
+  "image": "cEOSarm-lab-4.35.8M.tar.xz",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "runner_revision": "5e2a2c9dc14ba8b2ebed9f49ba38af4996e4f715",
+  "runner_sha256": {
+    "lab/eos/run.sh": "850b150e8d8b68751a80983bf7aded314c7b12ea0a1ab25f2445fd40f4525efc",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/routing_session.py": "59da364caa289d756efffbee94ed2e2c6ef4855a83f4600e516ae1f2dc868905",
+    "lab/eos/peer/invoke.py": "d2d5db1df3683302cb44de09cef3c57d6d284b6306ac20088e18d96d6fb7d3d4",
+    "lab/eos/peer/peer_worker.py": "d24d261d970cd6b81bb7ad309e5aa25130b238271c449c4eb3dfac870ae50cc9",
+    "lab/eos/peer/prepare.py": "31b70d5cd78d872070d31af94ed338aec1f40b5fd20251117d10973d051b8962",
+    "lab/eos/limits/worker.py": "8db3bb2c460d46bff4075f04838e9082cd6b109fa633cde26e059ebd8025fc39",
+    "lab/eos/limits/invoke.py": "382838fec74b0fd9143a2357e58b2762650b361c6df1f0a5323a4e6a0f099ecb"
+  },
+  "started_utc": "2026-12-29T13:23:30Z",
+  "finished_utc": "2026-12-29T13:24:36Z",
+  "mode": "limit-percent",
+  "outcome": "incomplete",
+  "stage": "baseline",
+  "reason": "cEOS routing CLI check failed during applying synthetic command 1 (global): EOS returned an unexpected prompt after a synthetic command in global mode",
+  "limit_command_attempted": false,
+  "peer_started": false,
+  "raw_cli_output_retained": false
+}

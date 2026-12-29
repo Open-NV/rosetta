@@ -1,0 +1,49 @@
+{
+  "mode": "limit-count",
+  "scope": "isolated-ipv4-ebgp",
+  "network": "none",
+  "namespace": "rosetta-peer",
+  "max_command": "neighbor 192.0.2.102 maximum-routes 3 warning-limit 2",
+  "result": "matched",
+  "stage": "finished",
+  "forwarding_tested": false,
+  "warning_timing_verified": false,
+  "persistence_tested": false,
+  "control_prefix_received": true,
+  "selected": {
+    "baseline": [],
+    "one": [
+      "203.0.113.0/26"
+    ],
+    "two": [
+      "203.0.113.0/26",
+      "203.0.113.64/26"
+    ],
+    "three": [
+      "203.0.113.0/26",
+      "203.0.113.64/26",
+      "203.0.113.128/26"
+    ],
+    "repeat": [
+      "203.0.113.0/26",
+      "203.0.113.64/26",
+      "203.0.113.128/26"
+    ],
+    "excess": []
+  },
+  "peer_log_samples": {
+    "baseline": {},
+    "one": {},
+    "two": {},
+    "three": {},
+    "repeat": {
+      "BGP-5-IF_MAXROUTESEARLYWARNING": 1
+    },
+    "excess": {
+      "BGP-5-IF_MAXROUTESEARLYWARNING": 1,
+      "BGP-5-IF_MAXROUTESLIMIT": 1
+    }
+  },
+  "signal": "maximum_cease",
+  "captured_utc": "2026-12-29T13:23:25.705951+00:00"
+}

@@ -43,3 +43,19 @@ Use a disposable isolated network, one guest at a time. Define a route budget fa
 5. Repeat with both address families, service VRFs, a filter that rejects some updates, full policy inheritance and the intended production release. Recheck state after restart and after any controller reconciliation.
 
 The [qualification report](../inventory/qualification.md) keeps readback, protocol behavior and forwarding evidence separate. A routing table check cannot establish packet delivery, production capacity or resilience during failover.
+
+## What happened on cEOSarm 4.35.8M
+
+Five fresh, disconnected guests used the same [baseline](../fixtures/captures/eos/routing/candidate.txt), one at a time. A private namespace contained the synthetic peer. The [test](../lab/eos/limits/invoke.py) checked two successive IPv4 BGP table samples at each step. It required the switch's own control route and verified the next hop and AS of each learned route. With one exception during baseline setup, each trial reached the same first three routes and a duplicate of the third. The [first percentage attempt](../fixtures/captures/eos/prefix-limits/percent-1/trial.json) stopped before the limit was sent.
+
+| `maximum-routes` arguments | Fourth distinct prefix | Session evidence |
+|---|---|---|
+| [3](../fixtures/captures/eos/prefix-limits/hard-1/exchange.json) | Zero peer paths remained | Maximum-prefix Cease |
+| [3 warning-limit 2](../fixtures/captures/eos/prefix-limits/count-1/exchange.json) | Zero peer paths remained | Early warning code and maximum-prefix Cease |
+| [3 warning-limit 50 percent](../fixtures/captures/eos/prefix-limits/percent-2/exchange.json) | Zero peer paths remained | Early warning code and maximum-prefix Cease |
+| [3 warning-only](../fixtures/captures/eos/prefix-limits/warning-1/exchange.json) | The original three stayed selected | Warning code. The original connection carried the subsequent changes. |
+| [0](../fixtures/captures/eos/prefix-limits/unlimited-1/exchange.json) | All four selected | The original connection carried the subsequent changes. |
+
+In both retained sessions the peer removed the second route, drained all routes, announced the fourth again and withdrew it. Each change had to appear in the correct order. The initial no-Cease window was six seconds. The [peer worker](../lab/eos/limits/worker.py) never opened a second connection. We retained event codes for the pinned neighbor from [buffered system logs](https://www.arista.com/en/um-eos/eos-system-event-logging). Sampling cannot establish the precise trigger time or rule out delayed messages.
+
+[Offline replay](../tests/opennv/test_eos_bgp_limit_observations.py) checks the recorded digests, reconstructed configuration, event ordering, selected paths and guest intervals. To repeat on a licensed host, use `bash lab/eos/run.sh` with one of `limit-hard`, `limit-count`, `limit-percent`, `limit-warning` or `limit-unlimited` and a fresh private `ROSETTA_CACHE_DIR` per run. Confirm cleanup before the next guest.

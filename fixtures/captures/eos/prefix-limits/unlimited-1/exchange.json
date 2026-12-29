@@ -1,0 +1,59 @@
+{
+  "mode": "limit-unlimited",
+  "scope": "isolated-ipv4-ebgp",
+  "network": "none",
+  "namespace": "rosetta-peer",
+  "max_command": "neighbor 192.0.2.102 maximum-routes 0",
+  "result": "matched",
+  "stage": "finished",
+  "forwarding_tested": false,
+  "warning_timing_verified": false,
+  "persistence_tested": false,
+  "control_prefix_received": true,
+  "selected": {
+    "baseline": [],
+    "one": [
+      "203.0.113.0/26"
+    ],
+    "two": [
+      "203.0.113.0/26",
+      "203.0.113.64/26"
+    ],
+    "three": [
+      "203.0.113.0/26",
+      "203.0.113.64/26",
+      "203.0.113.128/26"
+    ],
+    "repeat": [
+      "203.0.113.0/26",
+      "203.0.113.64/26",
+      "203.0.113.128/26"
+    ],
+    "excess": [
+      "203.0.113.0/26",
+      "203.0.113.64/26",
+      "203.0.113.128/26",
+      "203.0.113.192/26"
+    ],
+    "remove_one": [
+      "203.0.113.0/26",
+      "203.0.113.128/26",
+      "203.0.113.192/26"
+    ],
+    "drain": [],
+    "retry": [
+      "203.0.113.192/26"
+    ],
+    "empty": []
+  },
+  "peer_log_samples": {
+    "baseline": {},
+    "one": {},
+    "two": {},
+    "three": {},
+    "repeat": {},
+    "excess": {}
+  },
+  "signal": "no_cease_in_window",
+  "captured_utc": "2026-12-29T13:29:07.204703+00:00"
+}

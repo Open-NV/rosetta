@@ -200,7 +200,12 @@ def test_limit_boundary_values_and_omission(slug, values):
     )
     key = "sonic-bgp-prefix-limit-" + slug
     db = LIMIT_INPUTS[key]
-    model = parse("sonic", json.dumps(db))
+    capture = json.loads((CAPTURES / LIMIT_SPEC["campaign_id"] / f"{key}.json").read_text())
+    observed = capture["sanitized_readback_config"]
+    assert observed == db
+    result = check_device("sonic", json.dumps(db), readback=json.dumps(observed))
+    assert result.comparison in {"identical", "equivalent-model"}
+    model = parse("sonic", json.dumps(observed))
     expected = {"profile": "sonic"}
     fields = {"admin_status": "up"}
     for short, native, value in zip(

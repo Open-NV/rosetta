@@ -1,0 +1,4 @@
+configure
+router bgp 64512
+neighbor 192.0.2.102 maximum-routes 0
+end

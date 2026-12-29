@@ -1,0 +1,57 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-prefix-limits-9",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 9,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-bgp-prefix-limit-minimum",
+      "status": "passed",
+      "input_sha256": "f89a7b1ab18e0b8b6cfabe71853901c47b24607269f6196ff39d0f1867b85a83"
+    },
+    {
+      "case_id": "sonic-bgp-prefix-limit-uint32-maximum",
+      "status": "passed",
+      "input_sha256": "3a12217322fab1814191df0696b36d1579f9bf68582d8017e5727b8aa114729b"
+    },
+    {
+      "case_id": "sonic-bgp-prefix-limit-threshold-1-warning-only",
+      "status": "passed",
+      "input_sha256": "ba30b77540bcd2dd616a07e2c3b19333665f30a532be230c0d4082f879093625"
+    },
+    {
+      "case_id": "sonic-bgp-prefix-limit-threshold-100-enforced",
+      "status": "passed",
+      "input_sha256": "4e2e96b802293d3b73b71a2de7eb26728075dd481e2d21a5d317748810fc11cf"
+    },
+    {
+      "case_id": "sonic-bgp-prefix-limit-restart-1-second",
+      "status": "passed",
+      "input_sha256": "967e55d9d97c88eee83ce8776cba025fb13b0d7b451689ce44e73fbb40c0694e"
+    },
+    {
+      "case_id": "sonic-bgp-prefix-limit-restart-65535-seconds",
+      "status": "passed",
+      "input_sha256": "f54209d8eac6a94a287316afbe42d6557482ca84514a0b1382e6d5575899b710"
+    },
+    {
+      "case_id": "sonic-bgp-prefix-limit-threshold-restart-enforced",
+      "status": "passed",
+      "input_sha256": "ee21a87601eae289ecd9ff20e1ccca28b1cdf9241255217ff718efaa5e057e74"
+    },
+    {
+      "case_id": "sonic-bgp-prefix-limit-threshold-warning-only",
+      "status": "passed",
+      "input_sha256": "79fc5e454ac09b034d00d5f40731e4472e0a08bac047816f2a7cb5afa252e827"
+    },
+    {
+      "case_id": "sonic-bgp-prefix-limit-explicit-false-no-restart",
+      "status": "passed",
+      "input_sha256": "14e30f8eae3251bbd8fb3aed4e05c6093c74232827325a80c6d3c0144b2c653f"
+    }
+  ]
+}
