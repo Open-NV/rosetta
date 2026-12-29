@@ -543,3 +543,20 @@ Run `bash lab/c8000v/run.sh policy` with the other lab guests stopped. The [fixe
 The [collector](run-c8000v-policy.exp) first checks for existing definitions in the selected namespaces. It checks each command prompt, stops applying statements after a rejection and scans the running configuration under the expected router hostname. The export records only fixed command results, observation indices and an allowlisted IPv6 spelling. It discards unrelated running text. The [replay checker](replay_policy.py) requires one copy of every expected row, the correct parent for each child and the declared order of both unsequenced filters. A completed collection can still have a nonzero result.
 
 [The regression inputs](../../tests/opennv/test_route_metric_plans.py) check both prefix-length intervals and both route-map actions. [The metric guide](../../docs/route-metrics.md) lists the separate controls needed for route advertisement and forwarding.
+
+## Global BGP prefix limits
+
+Use one fresh, private `ROSETTA_CACHE_DIR` per run. Verify that the first guest has been removed before launching the second.
+
+| Runner command | Fixed candidate and observation |
+|---|---|
+| `bash lab/c8000v/run.sh limits` | [Nine peers](bgp-limits.cfg) with distinct caps and actions. The post-check requires a literal global line. |
+| `bash lab/c8000v/run.sh limitdefaults` | [Five peers](bgp-limitdefaults.cfg) with explicit and omitted 75, a restart control at 85 percent, warning-only and discard-extra. The probe distinguishes the full and shortened spellings. |
+
+The [console reader](run-c8000v-tuning.exp) verifies that the initial configuration has no positive BGP process, sends the fixed commands and scans the full running configuration. Only the matching global `router bgp 64512` process qualifies. An address-family statement cannot satisfy a global neighbor check. The sanitized output records the submitted text and an acceptance result and readback label for each line.
+
+The [first run](../../fixtures/captures/iosxe/c8000v-limits/trial-1.json) on 17.18.5 accepted all 20 commands. The check found 19 exact lines. The explicit `maximum-prefix 180 75` was absent at that spelling. This trial alone could not identify a shorter form.
+
+[Projection code](limit_projection.py) reconstructs only uniquely identified lines in input order from the second probe. It fails on any rejected, unavailable, duplicate or missing observation. The [tests](../../tests/opennv/test_c8000v_limit_projection.py) cover all 16 combinations of the four default-sensitive lines. Neither mode connects a BGP peer, changes a physical interface, saves configuration or verifies effective enforcement.
+
+In the [first five-peer trial](../../fixtures/captures/iosxe/c8000v-limitdefaults/trial-1.json), all commands were accepted, but the first scan confirmed only the process and router ID. This cannot resolve the earlier threshold discrepancy. The revised runner keeps the immediate scan in `c8000v-limitdefaults-initial.txt`. It waits 30 seconds before a second full query in the container. If the first query has invalid framing, the runner stops probing and retains unavailable results. The two files must be reviewed separately. [Emulated console tests](../../tests/opennv/test_c8000v_tuning.py) include late appearance of neighbors and malformed responses.

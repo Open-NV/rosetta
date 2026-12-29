@@ -77,3 +77,33 @@ def test_first_runner_at_recorded_revision():
         hashlib.sha256((ROOT_DIR / record["candidate"]).read_bytes()).hexdigest()
         == record["runner_sha256"][record["candidate"]]
     )
+
+
+def test_earlier_accepted_commands_without_neighbor_readback_remain_unresolved():
+    import pytest
+
+    from lab.c8000v.limit_projection import project
+    from opennv_rosetta import ConfigError
+
+    path = CAPTURE.with_name("c8000v-limitdefaults")
+    record = json.loads((path / "trial-1.json").read_text())
+    raw = (path / "readback.txt").read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == record["readback_sha256"]
+    fields = replay.verify(raw, mode="limitdefaults")
+    assert fields["commands"] == record["command_results"] == ["accepted"] * 12
+    assert (
+        fields["readbacks"] == record["readback_results"] == ["matched"] * 2 + ["not-present"] * 10
+    )
+    assert record["runner_revision"] == "077bd7caf9bed177de69e3bc5f0000787b3f5790"
+    assert record["readback_verified"] is False
+    historical = {
+        "lab/c8000v/run.sh": "a0a8cb299057b741477cdfe1d9e1b4991272ca6b4ee82559fbcba9c2b2f9662c",
+        "lab/c8000v/run-c8000v-tuning.exp": "e4d2774899bbfa6d6a2f17be73a7114f63c1df00f61a2914d6747afdb22765c7",
+    }
+    assert len(record["runner_sha256"]) == 8
+    for name, sha in record["runner_sha256"].items():
+        assert sha == historical.get(
+            name, hashlib.sha256((ROOT_DIR / name).read_bytes()).hexdigest()
+        )
+    with pytest.raises(ConfigError):
+        project(raw)

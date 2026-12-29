@@ -122,6 +122,8 @@ while True:
             print(" neighbor 192.0.2.99 remote-as 64500")
         elif show_count > 1:
             for line in accepted:
+                if case == "delayed-neighbors" and show_count == 2 and line.startswith("neighbor "):
+                    continue
                 if os.environ.get("ROSETTA_C8000V_READBACK") == "limitdefaults" and "maximum-prefix" in line:
                     if case == "omitted-default" and "192.0.2.21" in line:
                         continue
@@ -387,6 +389,7 @@ def test_prefix_limit_runner_confirms_context_and_counts_global_commands(tmp_pat
     [
         "success",
         "canonical-defaults",
+        "delayed-neighbors",
         "omitted-default",
         "conflict-default",
         "repeat-default",
@@ -420,6 +423,16 @@ def test_prefix_limitdefaults_classifies_only_exact_scoped_canonical_lines(tmp_p
     assert status == "complete"
     artifact_bytes = capture.read_bytes()
     evidence = replay_tuning.verify(artifact_bytes, mode="limitdefaults")
+    initial_bytes = (tmp_path / "c8000v-limitdefaults-initial.txt").read_bytes()
+    initial = replay_tuning.verify(initial_bytes, mode="limitdefaults")
+    assert b"PRIVATE-CANARY" not in initial_bytes
+    assert initial["commands"] == evidence["commands"]
+    if scenario == "delayed-neighbors":
+        assert initial["readbacks"] == ["matched"] * 2 + ["not-present"] * 10
+        assert "not-present" not in evidence["readbacks"]
+    else:
+        assert initial == evidence
+    assert result.stderr.count("post result") == (1 if scenario == "unsafe-default" else 2)
     assert b"PRIVATE-CANARY" not in artifact_bytes
     if scenario in {"conflict-default", "repeat-default"}:
         assert evidence["readbacks"][3] == "duplicate"

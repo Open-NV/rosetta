@@ -280,6 +280,22 @@ proc tuning_readback {expected} {
     return $result
 }
 
+proc tuning_write_results {capture expected acceptance readbacks} {
+    set output [open "$capture.part" w]
+    puts $output "Synthetic IOS XE $::label candidate:"
+    foreach line $expected { puts $output $line }
+    puts $output "Individual command acceptance results:"
+    for {set i 0} {$i < [llength $acceptance]} {incr i} {
+        puts $output "command [expr {$i + 1}] [lindex $acceptance $i]"
+    }
+    puts $output "Individual canonical readback results:"
+    for {set i 0} {$i < [llength $readbacks]} {incr i} {
+        puts $output "readback [expr {$i + 1}] [lindex $readbacks $i]"
+    }
+    close $output
+    file rename -force -- "$capture.part" $capture
+}
+
 proc tuning_readback_run {plan} {
     set ::mode $plan
     global capture command_timeout_seconds timeout sent_commands
@@ -327,6 +343,8 @@ proc tuning_readback_run {plan} {
         set ::label "BGP prefix default serialization"
         set ::preexisting preexisting-bgp
         set file bgp-limitdefaults.cfg
+        set initial [file join [file dirname $capture] c8000v-limitdefaults-initial.txt]
+        file delete -force -- $initial "$initial.part"
         set expected {
             "router bgp 64512"
             " bgp router-id 192.0.2.201"
@@ -430,19 +448,21 @@ proc tuning_readback_run {plan} {
     checked_command "terminal length 0" {ROSETTA-C8000V# *$} "disable pagination for tuning readback"
     set readbacks [tuning_readback $expected]
 
-    set output [open "$capture.part" w]
-    puts $output "Synthetic IOS XE $::label candidate:"
-    foreach line $expected { puts $output $line }
-    puts $output "Individual command acceptance results:"
-    for {set i 0} {$i < [llength $acceptance]} {incr i} {
-        puts $output "command [expr {$i + 1}] [lindex $acceptance $i]"
+    if {$plan eq "limitdefaults"} {
+        # Retain both observations. An early mismatch must not disappear on retry.
+        tuning_write_results $initial $expected $acceptance $readbacks
+        if {[lsearch -exact $readbacks unavailable] >= 0} {
+            # Do not send another command when terminal framing is uncertain.
+            puts stderr "C8000V stage: initial threshold scan unavailable, no retry"
+        } else {
+            if {[info exists ::env(ROSETTA_C8000V_SETTLE)] && $::env(ROSETTA_C8000V_SETTLE) eq "1"} {
+                puts stderr "C8000V stage: waiting 30 seconds for independent threshold readback"
+                after 30000
+            }
+            set readbacks [tuning_readback $expected]
+        }
     }
-    puts $output "Individual canonical readback results:"
-    for {set i 0} {$i < [llength $readbacks]} {incr i} {
-        puts $output "readback [expr {$i + 1}] [lindex $readbacks $i]"
-    }
-    close $output
-    file rename -force -- "$capture.part" $capture
+    tuning_write_results $capture $expected $acceptance $readbacks
     tuning_status complete
     puts stderr "C8000V stage: $::label command and readback outcomes captured"
 }

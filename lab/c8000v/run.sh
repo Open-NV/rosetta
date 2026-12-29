@@ -352,6 +352,14 @@ PY
     [[ "$(cat "$tuning_status")" == complete ]] || return 1
     docker cp "$OWNED_CID:/captures/c8000v-readback-verified.txt" "$tuning_capture" >/dev/null || return 1
     chmod 600 "$tuning_capture"
+    if [[ "$readback_mode" == 'limitdefaults' ]]; then
+      local initial_capture="$CAPTURE_DIR/c8000v-limitdefaults-initial.txt"
+      docker cp "$OWNED_CID:/captures/c8000v-limitdefaults-initial.txt" "$initial_capture" >/dev/null || return 1
+      chmod 600 "$initial_capture"
+      echo 'Initial threshold scan'
+      PYTHONPATH="$SCRIPT_DIR/../.." python3 "$SCRIPT_DIR/replay_tuning.py" --mode limitdefaults "$initial_capture" --status "$tuning_status" || return 1
+      echo 'Final threshold scan'
+    fi
     PYTHONPATH="$SCRIPT_DIR/../.." python3 "$SCRIPT_DIR/replay_tuning.py" --mode "$readback_mode" "$tuning_capture" --status "$tuning_status" || return 1
     return "$start_status"
   fi
