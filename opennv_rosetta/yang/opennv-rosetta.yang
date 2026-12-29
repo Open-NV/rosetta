@@ -291,8 +291,31 @@ module opennv-rosetta {
         mandatory true;
       }
       leaf maximum-prefix { type uint32; }
+      leaf maximum-prefix-out {
+        type uint32 { range "1..max"; }
+        must "../profile='vyos'";
+        description
+          "VyOS per-neighbor limit on advertised routes in this unicast
+           address family. The receive limit remains independent.";
+      }
       leaf threshold-percent { type uint8 { range "0..100"; } units percent; }
       leaf threshold-routes { type uint32; }
+      leaf discard-excess {
+        type boolean;
+        must ".='true' and ../maximum-prefix and not(../warning-only or ../restart-minutes or ../restart-seconds)";
+        must "../profile='iosxe' or ../profile='nxos' or ../profile='iosxr'";
+        description
+          "Explicit discard action in the native prefix limit. Check release
+           support and recovery behavior before deploying this policy.";
+      }
+      leaf prefix-limit-restart-seconds {
+        type uint16 { range "1..65535"; }
+        units seconds;
+        must "../profile='iosxr'";
+        description
+          "IOS XR neighbor command maximum-prefix-restart-time. Independent
+           of the address-family restart interval expressed in minutes.";
+      }
       leaf weight { type uint16 { range "1..65535"; } description "Explicit EOS per-neighbor weight."; }
       leaf warning-only { type boolean; }
       leaf restart-seconds { type uint16 { range "1..65535"; } units seconds; }

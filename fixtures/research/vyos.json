@@ -3120,5 +3120,47 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/policy/route-map.html",
     "assumption": "One independent VyOS rule. The metric value precedes the permit action in the submitted candidate. Verify commit, FRR rendering and BGP MED behavior separately.",
     "native": "set policy route-map LAB-METRIC-DEC-RTT rule 10 set metric -rtt\nset policy route-map LAB-METRIC-DEC-RTT rule 10 action permit\n"
+  },
+  {
+    "id": "vyos-bgp-export-only",
+    "feature": "prefix-limits",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "VyOS rolling neighbor AF. Limit advertisements to this IPv4 peer. Check that no implicit inbound cap was added.",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp neighbor 192.0.2.35 remote-as 64513\nset protocols bgp neighbor 192.0.2.35 address-family ipv4-unicast maximum-prefix-out 5000\n"
+  },
+  {
+    "id": "vyos-bgp-export-ipv6-only",
+    "feature": "prefix-limits",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "VyOS rolling neighbor AF. An outbound-only IPv6 cap leaves the inbound limit unspecified. Check the live advertisement count with a controlled peer.",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp neighbor 2001:db8:120::32 remote-as 64513\nset protocols bgp neighbor 2001:db8:120::32 address-family ipv6-unicast maximum-prefix-out 600\n"
+  },
+  {
+    "id": "vyos-bgp-two-directions",
+    "feature": "prefix-limits",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "VyOS rolling neighbor AF. Inbound session protection and the lower export ceiling are independent. Validate changes to either field without overwriting the other.",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp neighbor 192.0.2.31 remote-as 64513\nset protocols bgp neighbor 192.0.2.31 address-family ipv4-unicast maximum-prefix 2500\nset protocols bgp neighbor 192.0.2.31 address-family ipv4-unicast maximum-prefix-out 400\n"
+  },
+  {
+    "id": "vyos-bgp-two-directions-ipv6",
+    "feature": "prefix-limits",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "VyOS rolling neighbor AF. Accept the reverse command order and asymmetric IPv6 limits. Establish the actual session impact in a separate live exchange.",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp neighbor 2001:db8:120::33 remote-as 64513\nset protocols bgp neighbor 2001:db8:120::33 address-family ipv6-unicast maximum-prefix-out 500\nset protocols bgp neighbor 2001:db8:120::33 address-family ipv6-unicast maximum-prefix 100\n"
+  },
+  {
+    "id": "vyos-bgp-export-first-route",
+    "feature": "prefix-limits",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "VyOS rolling neighbor AF. The documented lower bound permits only one advertisement. Confirm how changes to the selected route affect updates.",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp neighbor 192.0.2.36 remote-as 64513\nset protocols bgp neighbor 192.0.2.36 address-family ipv4-unicast maximum-prefix-out 1\n"
+  },
+  {
+    "id": "vyos-bgp-export-uint32",
+    "feature": "prefix-limits",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "VyOS rolling neighbor AF. The documented upper bound exercises unsigned storage only. This value does not indicate device capacity or prescribe an operating limit.",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp neighbor 2001:db8:120::36 remote-as 64513\nset protocols bgp neighbor 2001:db8:120::36 address-family ipv6-unicast maximum-prefix-out 4294967295\n"
   }
 ]

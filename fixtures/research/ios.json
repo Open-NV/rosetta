@@ -2532,5 +2532,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/command/ire-cr-book/ire-s1.html",
     "assumption": "Redistribution vector for a separate synthetic link with greater delay and an explicit jumbo MTU. Verify the entire path MTU.",
     "native": "route-map LAB-METRIC permit 10\n set metric 100000 45 255 5 9000\n"
+  },
+  {
+    "id": "ios-bgp-restart-without-threshold",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html",
+    "assumption": "Classic IOS 15.x external IPv4 peer on a release supporting restart. Keep the warning percentage implicit. Confirm automatic recovery in minutes.",
+    "native": "router bgp 64512\n neighbor 192.0.2.42 remote-as 64513\n neighbor 192.0.2.42 maximum-prefix 500 restart 3\n"
+  },
+  {
+    "id": "ios-bgp-explicit-default-threshold",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html",
+    "assumption": "An explicit 75 percent matches the documented default. The renderer preserves the supplied value, though some releases may suppress defaults in the running configuration.",
+    "native": "router bgp 64512\n neighbor 192.0.2.42 remote-as 64513\n neighbor 192.0.2.42 maximum-prefix 2500 75\n"
+  },
+  {
+    "id": "ios-bgp-ceiling-warning-boundary",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html",
+    "assumption": "The warning and the configured ceiling coincide. Verify the warning and the session separately on the target IOS maintenance release.",
+    "native": "router bgp 64512\n neighbor 192.0.2.42 remote-as 64513\n neighbor 192.0.2.42 maximum-prefix 900 100 warning-only\n"
   }
 ]

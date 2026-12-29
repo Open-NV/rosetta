@@ -1559,5 +1559,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html",
     "assumption": "Self-contained match and metric for a service-side policy. Check template ownership, Manager delivery and the protocol using this map.",
     "native": "ip prefix-list LAB-V4 seq 10 permit 198.51.100.0/24\nroute-map LAB-CE-MED permit 10\n match ip address prefix-list LAB-V4\n set metric 70\nroute-map LAB-CE-MED deny 100\n"
+  },
+  {
+    "id": "iosxe-sdwan-bgp-vpn-hard-cap",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html",
+    "assumption": "Qualified cEdge command, 17.2.1v or later on an Ethernet service peer. Implicit warning threshold and no automatic restart. Check service VPN attachment, device template ownership and effective default action.",
+    "native": "router bgp 64512\n address-family ipv4 vrf 410\n  neighbor 192.0.2.56 remote-as 64513\n  neighbor 192.0.2.56 activate\n  neighbor 192.0.2.56 maximum-prefix 300\n"
+  },
+  {
+    "id": "iosxe-sdwan-bgp-vpn-restart-without-threshold",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html",
+    "assumption": "Qualified cEdge command, 17.2.1v or later on an Ethernet service peer. Keep the threshold omitted and the five-minute restart explicit. A lab needs Manager template deployment and subsequent status checks.",
+    "native": "router bgp 64512\n address-family ipv4 vrf 411\n  neighbor 192.0.2.56 remote-as 64513\n  neighbor 192.0.2.56 activate\n  neighbor 192.0.2.56 maximum-prefix 500 restart 5\n"
+  },
+  {
+    "id": "iosxe-sdwan-bgp-vpn-explicit-default",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html",
+    "assumption": "Qualified cEdge command, 17.2.1v or later on an Ethernet service peer. The explicit 75 percent is the documented default. Verify whether Manager retains it in effective configuration.",
+    "native": "router bgp 64512\n address-family ipv4 vrf 412\n  neighbor 192.0.2.56 remote-as 64513\n  neighbor 192.0.2.56 activate\n  neighbor 192.0.2.56 maximum-prefix 600 75\n"
+  },
+  {
+    "id": "iosxe-sdwan-bgp-group-threshold-and-restart",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html",
+    "assumption": "Assume a pre-existing named group and members in the correct Manager template. Group membership, precedence and push validation require a controller.",
+    "native": "router bgp 64512\n address-family ipv4 unicast\n  neighbor LAB-EDGE maximum-prefix 800 95 restart 3\n exit-address-family\n"
   }
 ]

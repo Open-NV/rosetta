@@ -3099,5 +3099,33 @@
     "source": "https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/17181/Cisco-IOS-XE-route-map.yang",
     "assumption": "Redistribution vector for a separate synthetic link with greater delay and an explicit jumbo MTU. Verify the entire path MTU.",
     "native": "route-map LAB-METRIC permit 10\n set metric 100000 45 255 5 9000\n"
+  },
+  {
+    "id": "iosxe-bgp-discard-extra-global",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html",
+    "assumption": "Autonomous IOS XE 17.13.1a or later. Review retained routes and route refresh after overflow. The command history does not authorize this action for classic IOS or cEdge.",
+    "native": "router bgp 64512\n neighbor 192.0.2.17 remote-as 64513\n neighbor 192.0.2.17 maximum-prefix 160 discard-extra\n"
+  },
+  {
+    "id": "iosxe-bgp-discard-extra-threshold",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html",
+    "assumption": "Separate the advance warning at 80 percent from the discard action above 170. Assume autonomous IOS XE 17.13.1a or later with the feature enabled.",
+    "native": "router bgp 64512\n neighbor 192.0.2.18 remote-as 64513\n neighbor 192.0.2.18 maximum-prefix 170 80 discard-extra\n"
+  },
+  {
+    "id": "iosxe-bgp-discard-extra-service-vrf",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html",
+    "assumption": "The global command history starts at autonomous IOS XE 17.13.1a for discard-extra. Extending it to a pre-existing IPv4 service VRF is an unverified placement assumption. Confirm AF support and post-loss refresh on hardware.",
+    "native": "router bgp 64512\n address-family ipv4 vrf LAB-BLUE\n  neighbor 192.0.2.55 remote-as 64513\n  neighbor 192.0.2.55 activate\n  neighbor 192.0.2.55 maximum-prefix 2000 85 discard-extra\n"
+  },
+  {
+    "id": "iosxe-bgp-discard-extra-ipv6",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-m1.html",
+    "assumption": "Assume an IPv6-capable autonomous XE release after 17.13.1a. Check AF-specific command availability and recovery before using this placement.",
+    "native": "router bgp 64512\n neighbor 2001:db8:100::20 remote-as 64513\n address-family ipv6 unicast\n  neighbor 2001:db8:100::20 activate\n  neighbor 2001:db8:100::20 maximum-prefix 900 70 discard-extra\n"
   }
 ]

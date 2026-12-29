@@ -2483,5 +2483,40 @@
     "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
     "assumption": "Matched the scoped cEOSarm 4.35.8M configuration in trial 2. Both signs are joined to their magnitude. Explicit zero was accepted. Check arithmetic on the actual peer separately.",
     "native": "route-map EOS-MED-ZERO permit 10\n   set metric 0\n"
+  },
+  {
+    "id": "eos-bgp-routes-percent-warning",
+    "feature": "prefix-limits",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Use a percentage of the ceiling, preserving the explicit unit. Confirm log timing on the target EOS image.",
+    "native": "router bgp 64512\n neighbor 192.0.2.43 remote-as 64513\n neighbor 192.0.2.43 maximum-routes 10000 warning-limit 80 percent\n"
+  },
+  {
+    "id": "eos-bgp-routes-threshold-disabled",
+    "feature": "prefix-limits",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "An explicit zero disables the advance warning. The finite cap is still present.",
+    "native": "router bgp 64512\n neighbor 192.0.2.43 remote-as 64513\n neighbor 192.0.2.43 maximum-routes 1500 warning-limit 0\n"
+  },
+  {
+    "id": "eos-bgp-routes-unlimited",
+    "feature": "prefix-limits",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Zero indicates no defined route ceiling. Use only with appropriate resource and import controls.",
+    "native": "router bgp 64512\n neighbor 192.0.2.43 remote-as 64513\n neighbor 192.0.2.43 maximum-routes 0\n"
+  },
+  {
+    "id": "eos-bgp-routes-percent-boundary",
+    "feature": "prefix-limits",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "The percentage warning coincides with the finite cap. Confirm the CLI accepts the endpoint on this release.",
+    "native": "router bgp 64512\n neighbor 192.0.2.43 remote-as 64513\n neighbor 192.0.2.43 maximum-routes 2000 warning-limit 100 percent\n"
+  },
+  {
+    "id": "eos-bgp-routes-count-at-cap",
+    "feature": "prefix-limits",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "The alert count equals the prefix count. An absent percent keyword means an absolute count.",
+    "native": "router bgp 64512\n neighbor 192.0.2.43 remote-as 64513\n neighbor 192.0.2.43 maximum-routes 100 warning-limit 100\n"
   }
 ]

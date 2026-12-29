@@ -1346,6 +1346,15 @@ class Projection:
                     return self.peer(m[1], source)
                 if a := re.fullmatch(r"remote-as (\d+)", line):
                     return self.peer(m[1], {"remote-as": number(a[1])})
+                if os == "iosxr" and (
+                    timer := re.fullmatch(r"maximum-prefix-restart-time ([0-9]+)", line)
+                ):
+                    bgp_controls.attach(
+                        self.peers.setdefault(ip(m[1]), {}),
+                        os,
+                        {bgp_controls.XR_SESSION_TIMER: bgp_controls.decimal(timer[1])},
+                    )
+                    return True
                 if options := session_options(line):
                     return self.peer(m[1], options)
         return False

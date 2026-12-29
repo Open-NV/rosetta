@@ -1372,7 +1372,13 @@ def merge(candidate, running):
                 field: value
                 for field, value in old.items()
                 if field
-                not in {"threshold-percent", "threshold-routes", "warning-only", "restart-minutes"}
+                not in {
+                    "threshold-percent",
+                    "threshold-routes",
+                    "warning-only",
+                    "restart-minutes",
+                    "discard-excess",
+                }
             }
         if member in {"peer-templates", "inherit-session", "inherit-policy"} and old != new:
             raise ConfigError("Review BGP inheritance changes separately")

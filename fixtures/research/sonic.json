@@ -3316,5 +3316,68 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang",
     "assumption": "Declared eBGP export policy with a list-valued attachment. The permit statement has no prefix match. Isolated CONFIG_DB readback only. Do not apply this unfiltered example on a peer.",
     "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.2\": {\n      \"asn\": \"64513\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.2|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"route_map_out\": [\n        \"LAB-EXPORT\"\n      ]\n    }\n  },\n  \"ROUTE_MAP_SET\": {\n    \"LAB-EXPORT\": {\n      \"name\": \"LAB-EXPORT\"\n    }\n  },\n  \"ROUTE_MAP\": {\n    \"LAB-EXPORT|10\": {\n      \"route_operation\": \"permit\",\n      \"set_med\": \"75\",\n      \"set_local_pref\": \"150\",\n      \"set_community_inline\": [\n        \"64512:1\",\n        \"64512:2\"\n      ]\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-prefix-limit-minimum",
+    "feature": "prefix-limits",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "Synthetic CONFIG_DB for an IPv4 unicast external peer on an Ethernet-only SONiC VS lab. The pinned YANG declares max_prefix_limit uint32, warning threshold 1..100 percent, warning-only boolean, and restart interval 1..65535 seconds. Confirm selected image framework and FRR behavior independently; database readback does not prove warnings, session shutdown, restart timing, negotiated AF, or forwarding impact.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.80\": {\n      \"asn\": \"64513\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.80|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"max_prefix_limit\": \"1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-prefix-limit-uint32-maximum",
+    "feature": "prefix-limits",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "Synthetic CONFIG_DB for an IPv4 unicast external peer on an Ethernet-only SONiC VS lab. The pinned YANG declares max_prefix_limit uint32, warning threshold 1..100 percent, warning-only boolean, and restart interval 1..65535 seconds. Confirm selected image framework and FRR behavior independently; database readback does not prove warnings, session shutdown, restart timing, negotiated AF, or forwarding impact.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.81\": {\n      \"asn\": \"64513\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.81|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"max_prefix_limit\": \"4294967295\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-prefix-limit-threshold-1-warning-only",
+    "feature": "prefix-limits",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "Synthetic CONFIG_DB for an IPv4 unicast external peer on an Ethernet-only SONiC VS lab. The pinned YANG declares max_prefix_limit uint32, warning threshold 1..100 percent, warning-only boolean, and restart interval 1..65535 seconds. Confirm selected image framework and FRR behavior independently; database readback does not prove warnings, session shutdown, restart timing, negotiated AF, or forwarding impact.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.82\": {\n      \"asn\": \"64513\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.82|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"max_prefix_limit\": \"1000\",\n      \"max_prefix_warning_threshold\": \"1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-prefix-limit-threshold-100-enforced",
+    "feature": "prefix-limits",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "Synthetic CONFIG_DB for an IPv4 unicast external peer on an Ethernet-only SONiC VS lab. The pinned YANG declares max_prefix_limit uint32, warning threshold 1..100 percent, warning-only boolean, and restart interval 1..65535 seconds. Confirm selected image framework and FRR behavior independently; database readback does not prove warnings, session shutdown, restart timing, negotiated AF, or forwarding impact.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.83\": {\n      \"asn\": \"64513\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.83|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"max_prefix_limit\": \"1000\",\n      \"max_prefix_warning_threshold\": \"100\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-prefix-limit-restart-1-second",
+    "feature": "prefix-limits",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "Synthetic CONFIG_DB for an IPv4 unicast external peer on an Ethernet-only SONiC VS lab. The pinned YANG declares max_prefix_limit uint32, warning threshold 1..100 percent, warning-only boolean, and restart interval 1..65535 seconds. Confirm selected image framework and FRR behavior independently; database readback does not prove warnings, session shutdown, restart timing, negotiated AF, or forwarding impact.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.84\": {\n      \"asn\": \"64513\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.84|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"max_prefix_limit\": \"1000\",\n      \"max_prefix_restart_interval\": \"1\",\n      \"max_prefix_warning_only\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-prefix-limit-restart-65535-seconds",
+    "feature": "prefix-limits",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "Synthetic CONFIG_DB for an IPv4 unicast external peer on an Ethernet-only SONiC VS lab. The pinned YANG declares max_prefix_limit uint32, warning threshold 1..100 percent, warning-only boolean, and restart interval 1..65535 seconds. Confirm selected image framework and FRR behavior independently; database readback does not prove warnings, session shutdown, restart timing, negotiated AF, or forwarding impact.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.85\": {\n      \"asn\": \"64513\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.85|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"max_prefix_limit\": \"1000\",\n      \"max_prefix_restart_interval\": \"65535\",\n      \"max_prefix_warning_only\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-prefix-limit-threshold-restart-enforced",
+    "feature": "prefix-limits",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "Synthetic CONFIG_DB for an IPv4 unicast external peer on an Ethernet-only SONiC VS lab. The pinned YANG declares max_prefix_limit uint32, warning threshold 1..100 percent, warning-only boolean, and restart interval 1..65535 seconds. Confirm selected image framework and FRR behavior independently; database readback does not prove warnings, session shutdown, restart timing, negotiated AF, or forwarding impact.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.86\": {\n      \"asn\": \"64513\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.86|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"max_prefix_limit\": \"2500\",\n      \"max_prefix_warning_threshold\": \"80\",\n      \"max_prefix_warning_only\": \"false\",\n      \"max_prefix_restart_interval\": \"30\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-prefix-limit-threshold-warning-only",
+    "feature": "prefix-limits",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "Synthetic CONFIG_DB for an IPv4 unicast external peer on an Ethernet-only SONiC VS lab. The pinned YANG declares max_prefix_limit uint32, warning threshold 1..100 percent, warning-only boolean, and restart interval 1..65535 seconds. Confirm selected image framework and FRR behavior independently; database readback does not prove warnings, session shutdown, restart timing, negotiated AF, or forwarding impact.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.87\": {\n      \"asn\": \"64513\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.87|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"max_prefix_limit\": \"1200\",\n      \"max_prefix_warning_threshold\": \"80\",\n      \"max_prefix_warning_only\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-prefix-limit-explicit-false-no-restart",
+    "feature": "prefix-limits",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "Synthetic CONFIG_DB for an IPv4 unicast external peer on an Ethernet-only SONiC VS lab. The pinned YANG declares max_prefix_limit uint32, warning threshold 1..100 percent, warning-only boolean, and restart interval 1..65535 seconds. Confirm selected image framework and FRR behavior independently; database readback does not prove warnings, session shutdown, restart timing, negotiated AF, or forwarding impact.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.88\": {\n      \"asn\": \"64513\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.88|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"max_prefix_limit\": \"900\",\n      \"max_prefix_warning_only\": \"false\"\n    }\n  }\n}\n"
   }
 ]

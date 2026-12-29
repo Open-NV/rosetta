@@ -3323,5 +3323,47 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/cumulative/command/reference/b-routing-cr-cisco8000/m-rpl-commands-1.html",
     "assumption": "Combined actions apply only on a prefix-set match. The unmatched branch explicitly drops.",
     "native": "prefix-set LAB-V4\n 198.51.100.0/24 ge 26 le 30\nend-set\nroute-policy LAB-MED\n if destination in LAB-V4 then\n  set local-preference 150\n  set community (64512:70) additive\n  set med 70\n  pass\n else\n  drop\n endif\nend-policy\n"
+  },
+  {
+    "id": "iosxr-bgp-discard-ipv4",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html",
+    "assumption": "NCS 5500 IOS XR neighbor unicast AF. Threshold omitted. Validate whether refresh is needed to repopulate dropped routes. Count unique received path IDs separately if additional paths are negotiated.",
+    "native": "router bgp 64512\n neighbor 192.0.2.73\n  remote-as 64513\n  address-family ipv4 unicast\n   maximum-prefix 1250 discard-extra-paths\n"
+  },
+  {
+    "id": "iosxr-bgp-discard-ipv6-threshold",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html",
+    "assumption": "NCS 5500 IOS XR neighbor unicast AF. Check warning generation independently of excess path handling on IPv6. Count unique received path IDs separately if additional paths are negotiated.",
+    "native": "router bgp 64512\n neighbor 2001:db8:120::73\n  remote-as 64513\n  address-family ipv6 unicast\n   maximum-prefix 3500 90 discard-extra-paths\n"
+  },
+  {
+    "id": "iosxr-bgp-restart-implied-threshold",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html",
+    "assumption": "NCS 5500 IOS XR neighbor unicast AF. The AF restart interval is in minutes. Verify session recovery without an explicit warning percentage. Count unique received path IDs separately if additional paths are negotiated.",
+    "native": "router bgp 64512\n neighbor 192.0.2.74\n  remote-as 64513\n  address-family ipv4 unicast\n   maximum-prefix 200 restart 5\n"
+  },
+  {
+    "id": "iosxr-bgp-threshold-only",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html",
+    "assumption": "NCS 5500 IOS XR neighbor unicast AF. Test the upper warning threshold and the default overflow response independently. Count unique received path IDs separately if additional paths are negotiated.",
+    "native": "router bgp 64512\n neighbor 2001:db8:120::74\n  remote-as 64513\n  address-family ipv6 unicast\n   maximum-prefix 9000 100\n"
+  },
+  {
+    "id": "iosxr-bgp-neighbor-restart-seconds",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html",
+    "assumption": "NCS 5500 IOS XR 7.10.1 or later. A neighbor-level timer is in seconds. No AF restart is supplied. Verify the observed reconnection delay.",
+    "native": "router bgp 64512\n neighbor 192.0.2.75\n  remote-as 64513\n  maximum-prefix-restart-time 4545\n  address-family ipv4 unicast\n   maximum-prefix 3500 85\n"
+  },
+  {
+    "id": "iosxr-bgp-neighbor-and-family-restart",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html",
+    "assumption": "NCS 5500 IOS XR 7.10.1 or later. The neighbor seconds and the AF minutes are distinct settings. Their coexistence and precedence need device testing. Do not infer an effective interval.",
+    "native": "router bgp 64512\n neighbor 2001:db8:120::75\n  remote-as 64513\n  maximum-prefix-restart-time 91\n  address-family ipv6 unicast\n   maximum-prefix 900 80 restart 3\n"
   }
 ]

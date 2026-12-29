@@ -201,6 +201,22 @@ def _check(profile, text, implicit_vrfs):
             port.get("network-type") == "point-to-point" for port in process.get("interface", [])
         ):
             issues.add("eos-isis-link-type-and-neighbor-review-required")
+    if any(
+        "prefix-limit-restart-seconds" in p["config"].get("peer-controls", {})
+        for p in global_bgp.get("neighbor", [])
+    ):
+        issues.add("iosxr-neighbor-prefix-restart-timer-review-required")
+    peer_rows = global_bgp.get("neighbor", [])
+    scopes = [
+        *peer_rows,
+        *(af for p in peer_rows for af in p.get("neighbor-afi-safi", [])),
+        *(p for f in global_bgp.get("afi-safi", []) for p in f.get("peer", [])),
+        *(p for f in global_bgp.get("vrf-afi-safi", []) for p in f.get("neighbor", [])),
+    ]
+    if any("maximum-prefix-out" in p.get("config", {}).get("peer-controls", {}) for p in scopes):
+        issues.add("vyos-bgp-outbound-prefix-limit-and-advertisement-review-required")
+    if any(p.get("config", {}).get("peer-controls", {}).get("discard-excess") for p in scopes):
+        issues.add("bgp-prefix-discard-release-and-route-recovery-review-required")
     if any(af.get("peer-group-limit") for af in global_bgp.get("afi-safi", [])):
         issues.add("bgp-peer-group-membership-and-prefix-limit-review-required")
     for peer in global_bgp.get("neighbor", []):

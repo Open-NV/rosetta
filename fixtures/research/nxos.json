@@ -2644,5 +2644,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/unicast/configuration/guide/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x_chapter_0100000.html",
     "assumption": "Associate the five-component policy with static redistribution in the Nexus EIGRP IPv4 family. Verify feature state, topology and imported prefixes on the target release.",
     "native": "route-map LAB-METRIC permit 10\n set metric 50000 8 250 2 1500\nrouter eigrp LAB\n address-family ipv4 unicast\n  redistribute static route-map LAB-METRIC\n"
+  },
+  {
+    "id": "nxos-bgp-discard-ipv4",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_m_cmds.pdf#page=140",
+    "assumption": "Nexus 9000 10.6(3) neighbor unicast AF. Threshold omitted. Validate whether refresh is needed to repopulate dropped routes. The local profile keeps a conservative 300000-prefix ceiling.",
+    "native": "router bgp 64512\n neighbor 192.0.2.73\n  remote-as 64513\n  address-family ipv4 unicast\n   maximum-prefix 1250 discard\n"
+  },
+  {
+    "id": "nxos-bgp-discard-ipv6-threshold",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_m_cmds.pdf#page=140",
+    "assumption": "Nexus 9000 10.6(3) neighbor unicast AF. Check warning generation independently of excess path handling on IPv6. The local profile keeps a conservative 300000-prefix ceiling.",
+    "native": "router bgp 64512\n neighbor 2001:db8:120::73\n  remote-as 64513\n  address-family ipv6 unicast\n   maximum-prefix 3500 90 discard\n"
+  },
+  {
+    "id": "nxos-bgp-restart-implied-threshold",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_m_cmds.pdf#page=140",
+    "assumption": "Nexus 9000 10.6(3) neighbor unicast AF. The AF restart interval is in minutes. Verify session recovery without an explicit warning percentage. The local profile keeps a conservative 300000-prefix ceiling.",
+    "native": "router bgp 64512\n neighbor 192.0.2.74\n  remote-as 64513\n  address-family ipv4 unicast\n   maximum-prefix 200 restart 5\n"
+  },
+  {
+    "id": "nxos-bgp-threshold-only",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_m_cmds.pdf#page=140",
+    "assumption": "Nexus 9000 10.6(3) neighbor unicast AF. Test the upper warning threshold and the default overflow response independently. The local profile keeps a conservative 300000-prefix ceiling.",
+    "native": "router bgp 64512\n neighbor 2001:db8:120::74\n  remote-as 64513\n  address-family ipv6 unicast\n   maximum-prefix 9000 100\n"
   }
 ]

@@ -6,6 +6,8 @@ from .model import ConfigError, ip
 
 IOS = {"ios", "iosxe", "iosxe_sdwan"}
 SUBMODE = {"iosxr", "nxos"}
+DISCARD_ACTION = {"iosxe": "discard-extra", "nxos": "discard", "iosxr": "discard-extra-paths"}
+XR_SESSION_TIMER = "prefix-limit-restart-seconds"
 FAMILIES = {"ipv4-unicast", "ipv6-unicast"}
 NUMBERS = {
     "max_prefix_limit": "maximum-prefix",
@@ -55,8 +57,11 @@ def parse_cli(profile, command):
             return {"weight": decimal(match[1])}
         if match := re.fullmatch(r"route-map (\S+) (in|out)", command):
             return {"route-map-" + match[2]: match[1]}
-        if match := re.fullmatch(r"maximum-routes ([0-9]+) warning-limit ([0-9]+)", command):
-            return {"maximum-prefix": decimal(match[1]), "threshold-routes": decimal(match[2])}
+        if match := re.fullmatch(
+            r"maximum-routes ([0-9]+) warning-limit ([0-9]+)( percent)?", command
+        ):
+            threshold = "threshold-percent" if match[3] else "threshold-routes"
+            return {"maximum-prefix": decimal(match[1]), threshold: decimal(match[2])}
         if match := re.fullmatch(r"maximum-routes ([0-9]+)( warning-only)?", command):
             values = {"maximum-prefix": decimal(match[1])}
             if match[2]:
@@ -64,12 +69,14 @@ def parse_cli(profile, command):
             return values
         return None
     if profile == "vyos":
-        if match := re.fullmatch(r"maximum-prefix ([0-9]+)", command):
-            return {"maximum-prefix": decimal(match[1])}
+        if match := re.fullmatch(r"(maximum-prefix(?:-out)?) ([0-9]+)", command):
+            return {match[1]: decimal(match[2])}
         return None
     if profile in IOS | SUBMODE and (
         match := re.fullmatch(
-            r"maximum-prefix ([0-9]+)(?: ([0-9]+))?(?:( warning-only)| restart ([0-9]+))?", command
+            r"maximum-prefix ([0-9]+)(?: ([0-9]+))?"
+            r"(?:( warning-only)| restart ([0-9]+)| (discard|discard-extra|discard-extra-paths))?",
+            command,
         )
     ):
         values = {"maximum-prefix": decimal(match[1])}
@@ -79,6 +86,10 @@ def parse_cli(profile, command):
             values["warning-only"] = True
         if match[4]:
             values["restart-minutes"] = decimal(match[4])
+        if match[5]:
+            if match[5] != DISCARD_ACTION.get(profile):
+                raise ConfigError("Prefix discard action requires the matching platform")
+            values["discard-excess"] = True
         return values
     return None
 
@@ -95,11 +106,16 @@ def prefix_line(profile, opts, lead):
     keyword = "maximum-routes" if profile == "eos" else "maximum-prefix"
     cmd = lead + keyword + " " + str(opts["maximum-prefix"])
     if "threshold-percent" in opts:
-        cmd += " " + str(opts["threshold-percent"])
+        threshold = opts["threshold-percent"]
+        cmd += f" warning-limit {threshold} percent" if profile == "eos" else f" {threshold}"
     if "threshold-routes" in opts:
         cmd += " warning-limit " + str(opts["threshold-routes"])
     if opts.get("warning-only"):
         cmd += " warning-only"
+    if opts.get("discard-excess"):
+        if profile not in DISCARD_ACTION:
+            raise ConfigError("Unsupported prefix discard profile")
+        cmd += " " + DISCARD_ACTION[profile]
     if "restart-minutes" in opts:
         cmd += " restart " + str(opts["restart-minutes"])
     return cmd
@@ -112,6 +128,10 @@ def lines(profile, config, lead):
         raise ConfigError("BGP peer controls require the original native profile")
     if "maximum-prefix" in opts:
         yield prefix_line(profile, opts, lead)
+    if "maximum-prefix-out" in opts:
+        yield lead + "maximum-prefix-out " + str(opts["maximum-prefix-out"])
+    if XR_SESSION_TIMER in opts:
+        yield lead + "maximum-prefix-restart-time " + str(opts[XR_SESSION_TIMER])
     if "ttl-security-hops" in opts:
         command = "ttl maximum-hops" if profile == "eos" else "ttl-security hops"
         yield lead + f"{command} {opts['ttl-security-hops']}"
@@ -189,6 +209,11 @@ def _validate(config, allowed, local_as, remote_as, *, session_address=None):
     profile = options["profile"]
     if profile not in allowed or len(options) == 1:
         raise ConfigError("Missing BGP control or incorrect native scope")
+    if profile == "iosxr" and session_address is not None:
+        if not remote_as or set(options) != {"profile", XR_SESSION_TIMER}:
+            raise ConfigError("Only the explicit IOS XR prefix restart timer is in neighbor scope")
+    elif XR_SESSION_TIMER in options:
+        raise ConfigError("Prefix restart seconds require an IOS XR neighbor")
     _validate_router_policy(config, options, session_address, local_as, remote_as)
     if options.get("route-reflector-client") and (not local_as or remote_as != local_as):
         raise ConfigError("Route reflector clients require an internal peer")
@@ -204,7 +229,14 @@ def _validate(config, allowed, local_as, remote_as, *, session_address=None):
         profile == "eos" or (profile in {"ios", "iosxe"} and session_address)
     ):
         raise ConfigError("Unsupported route-map location on this peer")
-    if profile == "vyos" and set(options) - {"maximum-prefix", "route-reflector-client", "profile"}:
+    if "maximum-prefix-out" in options and profile != "vyos":
+        raise ConfigError("Outbound prefix caps require a VyOS neighbor address family")
+    if profile == "vyos" and set(options) - {
+        "maximum-prefix",
+        "maximum-prefix-out",
+        "route-reflector-client",
+        "profile",
+    }:
         raise ConfigError("Unexpected VyOS prefix option")
     if (
         profile in {"sonic", "eos"}
@@ -214,6 +246,7 @@ def _validate(config, allowed, local_as, remote_as, *, session_address=None):
     ):
         raise ConfigError("Incorrect native restart timer unit")
     actions = options.keys() & {
+        "discard-excess",
         "warning-only",
         "restart-minutes",
         "restart-seconds",
@@ -222,11 +255,17 @@ def _validate(config, allowed, local_as, remote_as, *, session_address=None):
     }
     if actions and "maximum-prefix" not in options:
         raise ConfigError("Prefix limit options need an explicit limit")
+    if "discard-excess" in options and (
+        options["discard-excess"] is not True
+        or profile not in DISCARD_ACTION
+        or actions & {"warning-only", "restart-minutes", "restart-seconds"}
+    ):
+        raise ConfigError("Discard must be the only prefix overflow action")
     if options.get("warning-only") and actions & {"restart-seconds", "restart-minutes"}:
         raise ConfigError("Warning only and restart conflict")
     if profile == "eos":
         if (
-            "threshold-percent" in options
+            options.get("threshold-percent") == 0
             or len(actions) > 1
             or options.get("maximum-prefix", 0) > 4294967294
         ):
@@ -262,7 +301,11 @@ def validate(bgp):
         remote_as = config.get("remote-as")
         neighbors[peer["address"]] = remote_as
         _validate(
-            config, {"ios", "iosxe", "eos"}, local_as, remote_as, session_address=peer["address"]
+            config,
+            {"ios", "iosxe", "eos", "iosxr"},
+            local_as,
+            remote_as,
+            session_address=peer["address"],
         )
         for af in peer.get("neighbor-afi-safi", []):
             profile = af["profile"]
