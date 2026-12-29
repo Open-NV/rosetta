@@ -61,6 +61,7 @@ Review [tracked static routes on IOS and IOS XE](docs/tracked-static-routes.md),
 
 [Deployment qualification gaps](inventory/qualification.md) shows missing examples, native-only cases, typed coverage, actual readbacks and negative evidence separately.
 
+- [Replay 23 incomplete examples](docs/fragment-context.md) across eight profiles with the referenced settings supplied.
 - [Configuration variations by platform](inventory/case-review.md) separates stable round trips, unresolved references, manual reviews and examples requiring a separate parser. [Filter the individual results](inventory/case-review.csv) by platform, feature or case ID.
 - [Compare the stored lab inputs and readbacks](docs/recorded-readbacks.md) and review [known differences](inventory/readback-exceptions.psv) or [cEOS trial outcomes](inventory/eos-campaigns.psv).
 - [Feature inventory and lab requirements](inventory/README.md) compares IOS, autonomous IOS XE, managed Catalyst SD-WAN IOS XE, Nexus NX-OS, IOS XR, Arista EOS, community SONiC and VyOS.
