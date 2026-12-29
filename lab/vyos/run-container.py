@@ -87,6 +87,7 @@ def main() -> int:
         "dns-probe",
         "pref64",
         "pref64-wire",
+        "urpf",
         "rip",
         "rip-tagged",
         "rip-guard",
@@ -112,6 +113,7 @@ def main() -> int:
             "relayprobe",
             "dhcp-lease",
             "pref64",
+            "urpf",
             "rip",
             "rip-tagged",
         }
@@ -236,6 +238,7 @@ def main() -> int:
             "ethernet_tunnels",
             "lacp",
             "pref64_wire",
+            "urpf",
             "vrrp",
             "qos",
             "qinq",

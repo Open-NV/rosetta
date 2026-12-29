@@ -1,0 +1,8 @@
+set interfaces ethernet eth0 address 192.0.2.1/24
+set interfaces ethernet eth0 address 2001:db8:1::1/64
+set interfaces ethernet eth1 address 198.51.100.1/24
+set interfaces ethernet eth1 address 2001:db8:2::1/64
+set protocols static route 203.0.113.10/32 next-hop 198.51.100.2
+set protocols static route6 2001:db8:3::10/128 next-hop 2001:db8:2::2
+set interfaces ethernet eth0 ip source-validation strict
+set interfaces ethernet eth0 ipv6 source-validation strict
