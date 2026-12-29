@@ -30,3 +30,15 @@ permits a group token. The [managed IPv4 group limit](managed-bgp-limits.md)
 round-trips as a reference. The group remains an unresolved dependency.
 SONiC CONFIG_DB group syntax is outside this implementation. No template test proves policy behavior on a
 running peer.
+
+## EOS community attributes on a group
+
+[Arista's BGP reference](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) documents `neighbor send-community` in router mode for peer addresses and group names. `neighbor activate` belongs to the selected address family. Rosetta keeps the group definition, membership and each explicit IPv4 or IPv6 activation separate. It does not expand inherited settings onto group members.
+
+The [EOS inputs](../fixtures/research/eos.json) include the following distinctions.
+
+* Absence means the input leaves transmission unspecified. The bare command requests all community types. An explicit list of standard, extended and large types remains a list even when it includes all three.
+* Rosetta retains the supplied order. Incremental `add` or `remove`, link-bandwidth, and member overrides require more context and remain outside this subset.
+* Explicit IPv4 activation may be affected by defaults. Confirm transport family compatibility before using a group with mixed member addresses. Verify the effective export policy and attributes received by another speaker.
+
+[Tests](../tests/opennv/test_eos_bgp_communities.py) exercise each ordering of the supported selectors, missing definitions and incorrect scope. The [fixed campaign](../lab/eos/campaign/communities-v1.json) uses one owner per CLI case. Run `bash lab/eos/run.sh campaign-communities` on an isolated licensed guest. A configuration match alone gives no evidence about BGP UPDATE contents.

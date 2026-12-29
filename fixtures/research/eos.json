@@ -2560,5 +2560,82 @@
     "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
     "assumption": "Scoped cEOSarm 4.35.8M readback matched in prefix boundary trial 2. Verify warnings with the intended peer, release and route family.",
     "native": "router bgp 64512\n   neighbor 2001:db8:110::68 remote-as 64513\n   neighbor 2001:db8:110::68 maximum-routes 600 warning-limit 75 percent warning-only\n"
+  },
+  {
+    "id": "eos-bgp-communities-bare",
+    "feature": "routing-bgp",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Inspect the explicit community types in the running BGP configuration. Verify route content and policy with a separate peer. The bare spelling has no type arguments.",
+    "native": "router bgp 64512\n   neighbor 192.0.2.71 remote-as 64513\n   neighbor 192.0.2.71 send-community\n"
+  },
+  {
+    "id": "eos-bgp-communities-standard",
+    "feature": "routing-bgp",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Inspect the explicit community types in the running BGP configuration. Verify route content and policy with a separate peer.",
+    "native": "router bgp 64512\n   neighbor 192.0.2.72 remote-as 64513\n   neighbor 192.0.2.72 send-community standard\n"
+  },
+  {
+    "id": "eos-bgp-communities-extended",
+    "feature": "routing-bgp",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Inspect the explicit community types in the running BGP configuration. Verify route content and policy with a separate peer.",
+    "native": "router bgp 64512\n   neighbor 192.0.2.73 remote-as 64513\n   neighbor 192.0.2.73 send-community extended\n"
+  },
+  {
+    "id": "eos-bgp-communities-large",
+    "feature": "routing-bgp",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Inspect the explicit community types in the running BGP configuration. Verify route content and policy with a separate peer.",
+    "native": "router bgp 64512\n   neighbor 192.0.2.74 remote-as 64513\n   neighbor 192.0.2.74 send-community large\n"
+  },
+  {
+    "id": "eos-bgp-communities-standard-extended",
+    "feature": "routing-bgp",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Inspect the explicit community types in the running BGP configuration. Verify route content and policy with a separate peer.",
+    "native": "router bgp 64512\n   neighbor 192.0.2.75 remote-as 64513\n   neighbor 192.0.2.75 send-community standard extended\n"
+  },
+  {
+    "id": "eos-bgp-communities-standard-large",
+    "feature": "routing-bgp",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Inspect the explicit community types in the running BGP configuration. Verify route content and policy with a separate peer.",
+    "native": "router bgp 64512\n   neighbor 192.0.2.76 remote-as 64513\n   neighbor 192.0.2.76 send-community standard large\n"
+  },
+  {
+    "id": "eos-bgp-communities-extended-large",
+    "feature": "routing-bgp",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Inspect the explicit community types in the running BGP configuration. Verify route content and policy with a separate peer.",
+    "native": "router bgp 64512\n   neighbor 192.0.2.77 remote-as 64513\n   neighbor 192.0.2.77 send-community extended large\n"
+  },
+  {
+    "id": "eos-bgp-communities-all-explicit",
+    "feature": "routing-bgp",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Inspect the explicit community types in the running BGP configuration. Verify route content and policy with a separate peer.",
+    "native": "router bgp 64512\n   neighbor 192.0.2.78 remote-as 64513\n   neighbor 192.0.2.78 send-community standard extended large\n"
+  },
+  {
+    "id": "eos-bgp-communities-ipv6-internal",
+    "feature": "routing-bgp",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Inspect the explicit community types in the running BGP configuration. Verify route content and policy with a separate peer.",
+    "native": "router bgp 64512\n   neighbor 2001:db8:201::79 remote-as 64512\n   neighbor 2001:db8:201::79 send-community large\n"
+  },
+  {
+    "id": "eos-bgp-communities-group-ipv6",
+    "feature": "templates",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Preserve group configuration and membership separately. Check effective activation and exported attributes in a live adjacency.",
+    "native": "router bgp 64512\n   neighbor LAB-V6 peer group\n   neighbor LAB-V6 remote-as 64513\n   neighbor LAB-V6 send-community standard large\n   neighbor 2001:db8:201::80 peer group LAB-V6\n   address-family ipv6\n      neighbor LAB-V6 activate\n"
+  },
+  {
+    "id": "eos-bgp-communities-group-internal",
+    "feature": "templates",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Preserve group configuration and membership separately. Check effective activation and exported attributes in a live adjacency.",
+    "native": "router bgp 64512\n   neighbor LAB-IBGP peer group\n   neighbor LAB-IBGP remote-as 64512\n   neighbor LAB-IBGP send-community extended\n   neighbor 192.0.2.81 peer group LAB-IBGP\n"
   }
 ]

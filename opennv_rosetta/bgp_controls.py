@@ -49,10 +49,36 @@ def parse_router_policy(profile, command):
     return None
 
 
+def eos_communities(command):
+    """Parse a full selector without evaluating incremental add/remove operations."""
+    if command == "send-community":
+        return {"eos-send-community": ["bare"]}
+    if re.fullmatch(r"send-community(?: (?:standard|extended|large)){1,3}", command):
+        selected = command.split()[1:]
+        validate_eos_communities(selected)
+        return {"eos-send-community": selected}
+    return None
+
+
+def validate_eos_communities(selected):
+    if (
+        not selected
+        or len(selected) != len(set(selected))
+        or ("bare" in selected and len(selected) != 1)
+    ):
+        raise ConfigError("Expected distinct EOS community types or the bare command")
+
+
+def eos_community_line(selected):
+    return "send-community" + ("" if selected == ["bare"] else " " + " ".join(selected))
+
+
 def parse_cli(profile, command):
     if command == "route-reflector-client" and profile != "iosxe_sdwan":
         return {"route-reflector-client": True}
     if profile == "eos":
+        if selected := eos_communities(command):
+            return selected
         if match := re.fullmatch(r"weight ([0-9]+)", command):
             return {"weight": decimal(match[1])}
         if match := re.fullmatch(r"route-map (\S+) (in|out)", command):
@@ -129,6 +155,8 @@ def lines(profile, config, lead):
         return
     if opts["profile"] != profile:
         raise ConfigError("BGP peer controls require the original native profile")
+    if "eos-send-community" in opts:
+        yield lead + eos_community_line(opts["eos-send-community"])
     if "maximum-prefix" in opts:
         yield prefix_line(profile, opts, lead)
     if "maximum-prefix-out" in opts:
@@ -226,6 +254,12 @@ def _validate(config, allowed, local_as, remote_as, *, session_address=None):
         raise ConfigError("Prefix limit exceeds the Nexus 9000 10.2 profile")
     if profile == "iosxe_sdwan" and options.keys() & {"route-reflector-client", "warning-only"}:
         raise ConfigError("Unsupported qualified managed neighbor option")
+    if "eos-send-community" in options:
+        if profile != "eos" or not session_address or not remote_as:
+            raise ConfigError(
+                "EOS community transmission needs a direct neighbor or a defined group"
+            )
+        validate_eos_communities(options["eos-send-community"])
     if profile != "eos" and options.keys() & {"threshold-routes", "weight"}:
         raise ConfigError("Expected an EOS neighbor option")
     if options.keys() & {"route-map-in", "route-map-out"} and not (

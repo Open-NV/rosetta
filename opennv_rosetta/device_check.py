@@ -225,6 +225,13 @@ def _check(profile, text, implicit_vrfs):
         for row in neighbor.get("neighbor-afi-safi", [])
     ):
         issues.add("nxos-bgp-community-export-and-peer-refresh-review-required")
+    if any("eos-send-community" in p["config"].get("peer-controls", {}) for p in peer_rows) or any(
+        "eos-send-community" in row["config"]
+        for row in global_bgp.get("peer-templates", {}).get("definition", [])
+    ):
+        issues.add("eos-bgp-community-advertisement-review-required")
+    if any(af.get("eos-activate-peer-group") for af in global_bgp.get("afi-safi", [])):
+        issues.add("eos-bgp-family-and-group-inheritance-review-required")
     if any(af.get("peer-group-limit") for af in global_bgp.get("afi-safi", [])):
         issues.add("bgp-peer-group-membership-and-prefix-limit-review-required")
     for peer in global_bgp.get("neighbor", []):

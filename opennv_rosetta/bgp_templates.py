@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
+from . import bgp_controls
 from .model import ConfigError, ip, text_value
 
 KINDS = {
@@ -123,6 +124,9 @@ class Templates:
                 if m := re.fullmatch(r"neighbor (\S+) (.+)", line):
                     row = self.rows.get(("peer-group", m[1]))
                     if row:
+                        if os == "eos" and (selection := bgp_controls.eos_communities(m[2])):
+                            _add(row["config"], selection)
+                            return True
                         return _options(row["config"], "peer-group", m[2])
         if len(parents) == 2:
             if key := _block(os, parents[1]):
@@ -181,6 +185,9 @@ def validate(bgp):
             allowed = {"remote-as"}
             if profile != "vyos":
                 allowed.update({"description", "update-source", "keepalive", "hold-time"})
+            if profile == "eos" and kind == "peer-group" and "eos-send-community" in cfg:
+                allowed.add("eos-send-community")
+                bgp_controls.validate_eos_communities(cfg["eos-send-community"])
             if kind == "neighbor-group":
                 allowed.add("address-family")
             _require(not set(cfg) - allowed)
@@ -199,6 +206,12 @@ def validate(bgp):
         _require(set(cfg) == {"inherit-session"} and "neighbor-afi-safi" not in row)
         sessions[row["address"]] = kind
     for family in bgp.get("afi-safi", []):
+        if "eos-activate-peer-group" in family:
+            groups = family["eos-activate-peer-group"]
+            _require(profile == "eos" and family["name"] in bgp_controls.FAMILIES and groups)
+            _require(len(groups) == len(set(groups)))
+            for group in groups:
+                _require(bgp_controls.group_name(group) and ("peer-group", group) in defined)
         for peer in family.get("peer", []):
             cfg = peer.get("config", {})
             if "inherit-policy" in cfg:
@@ -223,6 +236,8 @@ def _body(kind, cfg):
             yield f"{field_name} {cfg[field_name]}"
     if "keepalive" in cfg:
         yield f"timers {cfg['keepalive']} {cfg['hold-time']}"
+    if "eos-send-community" in cfg:
+        yield bgp_controls.eos_community_line(cfg["eos-send-community"])
     if "address-family" in cfg:
         yield "address-family " + cfg["address-family"].replace("-", " ")
 

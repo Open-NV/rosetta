@@ -232,6 +232,14 @@ class Projection:
             if m:
                 af["redistribute-omp-route-map"] = m[1]
             return True
+        if (
+            self.platform == "eos"
+            and name in bgp_controls.FAMILIES
+            and (group := re.fullmatch(r"neighbor (\S+) activate", line))
+            and bgp_controls.group_name(group[1])
+        ):
+            append(af, "eos-activate-peer-group", group[1])
+            return True
         if self.platform == "iosxe" and (
             m := re.fullmatch(r"neighbor (\S+) inherit peer-policy (\S+)", line)
         ):

@@ -3206,3 +3206,14 @@ eos-bgp-caps-percentage-warning-only|Prefix limits
 eos-bgp-caps-zero-count-warning-only|Prefix limits
 eos-bgp-caps-v6-count-warning-only|Prefix limits
 eos-bgp-caps-v6-percent-warning-only|Prefix limits
+eos-bgp-communities-bare|Neighbors
+eos-bgp-communities-standard|Neighbors
+eos-bgp-communities-extended|Neighbors
+eos-bgp-communities-large|Neighbors
+eos-bgp-communities-standard-extended|Neighbors
+eos-bgp-communities-standard-large|Neighbors
+eos-bgp-communities-extended-large|Neighbors
+eos-bgp-communities-all-explicit|Neighbors
+eos-bgp-communities-ipv6-internal|Neighbors
+eos-bgp-communities-group-ipv6|Templates
+eos-bgp-communities-group-internal|Templates

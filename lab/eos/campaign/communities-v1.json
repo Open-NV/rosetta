@@ -1,0 +1,395 @@
+{
+  "case_set_id": "eos-communities-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "router bgp "
+  ],
+  "cases": [
+    {
+      "id": "communities-bare",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Inspect the explicit community types in the running BGP configuration. Verify route content and policy with a separate peer. The bare spelling has no type arguments.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.71 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.71 send-community",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.71 remote-as 64513",
+        "   neighbor 192.0.2.71 send-community"
+      ]
+    },
+    {
+      "id": "communities-standard",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Inspect the explicit community types in the running BGP configuration. Verify route content and policy with a separate peer.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.72 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.72 send-community standard",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.72 remote-as 64513",
+        "   neighbor 192.0.2.72 send-community standard"
+      ]
+    },
+    {
+      "id": "communities-extended",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Inspect the explicit community types in the running BGP configuration. Verify route content and policy with a separate peer.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.73 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.73 send-community extended",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.73 remote-as 64513",
+        "   neighbor 192.0.2.73 send-community extended"
+      ]
+    },
+    {
+      "id": "communities-large",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Inspect the explicit community types in the running BGP configuration. Verify route content and policy with a separate peer.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.74 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.74 send-community large",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.74 remote-as 64513",
+        "   neighbor 192.0.2.74 send-community large"
+      ]
+    },
+    {
+      "id": "communities-standard-extended",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Inspect the explicit community types in the running BGP configuration. Verify route content and policy with a separate peer.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.75 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.75 send-community standard extended",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.75 remote-as 64513",
+        "   neighbor 192.0.2.75 send-community standard extended"
+      ]
+    },
+    {
+      "id": "communities-standard-large",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Inspect the explicit community types in the running BGP configuration. Verify route content and policy with a separate peer.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.76 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.76 send-community standard large",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.76 remote-as 64513",
+        "   neighbor 192.0.2.76 send-community standard large"
+      ]
+    },
+    {
+      "id": "communities-extended-large",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Inspect the explicit community types in the running BGP configuration. Verify route content and policy with a separate peer.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.77 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.77 send-community extended large",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.77 remote-as 64513",
+        "   neighbor 192.0.2.77 send-community extended large"
+      ]
+    },
+    {
+      "id": "communities-all-explicit",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Inspect the explicit community types in the running BGP configuration. Verify route content and policy with a separate peer.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.78 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.78 send-community standard extended large",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.78 remote-as 64513",
+        "   neighbor 192.0.2.78 send-community standard extended large"
+      ]
+    },
+    {
+      "id": "communities-ipv6-internal",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Inspect the explicit community types in the running BGP configuration. Verify route content and policy with a separate peer.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 2001:db8:201::79 remote-as 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 2001:db8:201::79 send-community large",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 2001:db8:201::79 remote-as 64512",
+        "   neighbor 2001:db8:201::79 send-community large"
+      ]
+    },
+    {
+      "id": "communities-group-ipv4",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Preserve group configuration and membership separately. Check effective activation and exported attributes in a live adjacency. The bare spelling has no type arguments.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor LAB-PEERS peer group",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor LAB-PEERS remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor LAB-PEERS send-community",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 198.51.100.1 peer group LAB-PEERS",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "address-family ipv4",
+          "mode": "fabric-af"
+        },
+        {
+          "command": "neighbor LAB-PEERS activate",
+          "mode": "fabric-af"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor LAB-PEERS peer group",
+        "   neighbor LAB-PEERS remote-as 64513",
+        "   neighbor LAB-PEERS send-community",
+        "   neighbor 198.51.100.1 peer group LAB-PEERS",
+        "   address-family ipv4",
+        "      neighbor LAB-PEERS activate"
+      ]
+    },
+    {
+      "id": "communities-group-ipv6",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Preserve group configuration and membership separately. Check effective activation and exported attributes in a live adjacency.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor LAB-V6 peer group",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor LAB-V6 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor LAB-V6 send-community standard large",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 2001:db8:201::80 peer group LAB-V6",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "address-family ipv6",
+          "mode": "fabric-af"
+        },
+        {
+          "command": "neighbor LAB-V6 activate",
+          "mode": "fabric-af"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor LAB-V6 peer group",
+        "   neighbor LAB-V6 remote-as 64513",
+        "   neighbor LAB-V6 send-community standard large",
+        "   neighbor 2001:db8:201::80 peer group LAB-V6",
+        "   address-family ipv6",
+        "      neighbor LAB-V6 activate"
+      ]
+    },
+    {
+      "id": "communities-group-internal",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Preserve group configuration and membership separately. Check effective activation and exported attributes in a live adjacency.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor LAB-IBGP peer group",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor LAB-IBGP remote-as 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor LAB-IBGP send-community extended",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.81 peer group LAB-IBGP",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor LAB-IBGP peer group",
+        "   neighbor LAB-IBGP remote-as 64512",
+        "   neighbor LAB-IBGP send-community extended",
+        "   neighbor 192.0.2.81 peer group LAB-IBGP"
+      ]
+    }
+  ]
+}

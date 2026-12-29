@@ -65,7 +65,9 @@ def test_separate_guest_provenance_and_full_configuration_replay(experiment):
         "lab/eos/limits/invoke.py": "382838fec74b0fd9143a2357e58b2762650b361c6df1f0a5323a4e6a0f099ecb",
     }
     if experiment == "combined":
-        historical.clear()
+        historical = {
+            "lab/eos/run.sh": "57fb3275fbbf73138e3381b66eb3a91ffff2561cf38a13137429bbd9e8774c45"
+        }
     for name, sha in trial["runner_sha256"].items():
         assert historical.get(name, digest(BASE / name)) == sha
     assert trial["baseline_sha256"] == {
@@ -201,7 +203,10 @@ def test_exact_campaign_targets_and_original_input_are_checked_separately(number
             "lab/eos/campaign/run.py": "e5cb2136e633785ba4a9533def73784b1ba2e59b3b216cec30e056ed9d82c887",
         }
         if number == 1
-        else {}
+        else {
+            "lab/eos/run.sh": "57fb3275fbbf73138e3381b66eb3a91ffff2561cf38a13137429bbd9e8774c45",
+            "lab/eos/campaign/run.py": "678b76ee70f25f7e791b65e8c152ae151ba85a2bc7350e9db011da391ca32351",
+        }
     )
     assert set(meta["runner_sha256"]) == {
         f"lab/eos/{name}"

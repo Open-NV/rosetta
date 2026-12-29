@@ -218,6 +218,10 @@ def render_families(platform, bgp):
             for direction in ("in", "out"):
                 if route_map := cfg.get("route-map-" + direction):
                     lines.append(f"{neighbor} route-map {route_map} {direction}")
+        for group in af.get("eos-activate-peer-group", []):
+            if platform != "eos":
+                raise ConfigError("Group activation requires EOS")
+            lines.append(f"  neighbor {group} activate")
         for limit in af.get("peer-group-limit", []):
             lines.append(bgp_controls.prefix_line(platform, limit, f"  neighbor {limit['name']} "))
         if af.get("redistribute-omp"):

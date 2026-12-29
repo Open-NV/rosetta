@@ -277,6 +277,17 @@ module opennv-rosetta {
       leaf advertise { type boolean; }
     }
   }
+  grouping eos-community-transmission {
+    leaf-list eos-send-community {
+      type enumeration { enum bare; enum standard; enum extended; enum large; }
+      ordered-by user;
+      max-elements 3;
+      must "not(.='bare') or count(../eos-send-community)=1";
+      description
+        "Explicit EOS neighbor or group command. Bare retains the command
+         without arguments. Absence, bare and explicit lists are distinct.";
+    }
+  }
   grouping bgp-peer-controls {
     container peer-controls {
       presence "Explicit neighbor or neighbor address-family options.";
@@ -290,6 +301,7 @@ module opennv-rosetta {
         }
         mandatory true;
       }
+      uses eos-community-transmission;
       leaf maximum-prefix { type uint32; }
       leaf maximum-prefix-out {
         type uint32 { range "1..max"; }
@@ -9173,6 +9185,7 @@ module opennv-rosetta {
             }
             leaf name { type identifier; }
             container config {
+              uses eos-community-transmission;
               leaf remote-as { type uint32 { range "1..4294967295"; } }
               leaf description { type string { length "1..80"; } }
               leaf update-source { type identifier; }
@@ -9220,6 +9233,13 @@ module opennv-rosetta {
           leaf redistribute-static-route-map {
             type identifier;
             must "../redistribute-static = 'true'";
+          }
+          leaf-list eos-activate-peer-group {
+            type identifier;
+            ordered-by user;
+            description
+              "Explicit EOS neighbor group activation under this unicast
+               address family. Preserve group membership separately.";
           }
           list peer-group-limit {
             key "name";
