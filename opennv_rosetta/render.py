@@ -81,6 +81,7 @@ from . import (
     vyos_bridge,
     vyos_files,
     vyos_l2_tunnel,
+    vyos_mac_learning,
     vyos_macsec,
     vyos_qinq,
     xr_bundle,
@@ -950,6 +951,10 @@ def translate(platform, candidate):
     if platform not in PLATFORMS:
         raise ConfigError("Unknown platform")
     device = validate(candidate)[ROOT]
+    if urpf.VYOS_GLOBAL in device and platform != "vyos":
+        raise ConfigError("VyOS global source validation requires VyOS")
+    if vyos_mac_learning.KEY in device and platform != "vyos":
+        raise ConfigError("VyOS VPP MAC learning settings require VyOS")
     for port in device.get("interfaces", {}).get("interface", []):
         if port.get("config", {}).get("address-client", {}).get("profile", platform) != platform:
             raise ConfigError("DHCP client requires its source profile")
@@ -1167,6 +1172,15 @@ def translate(platform, candidate):
             + (bmp.render(monitor) if monitor else [])
             + (filter_native.render("vyos", filters) if filters else [])
         ) + _vyos(*args)
+        if urpf.VYOS_GLOBAL in device:
+            result += "".join(
+                line + "\n" for line in urpf.vyos_global_lines(device[urpf.VYOS_GLOBAL])
+            )
+        if vyos_mac_learning.KEY in device:
+            result += "".join(
+                line + "\n"
+                for line in vyos_mac_learning.lines(platform, device[vyos_mac_learning.KEY])
+            )
     else:
         result = _cli(
             platform,

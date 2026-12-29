@@ -13,6 +13,9 @@ from opennv_rosetta import PLATFORMS
 BASE = Path(__file__).resolve().parents[1]
 
 VECTOR_FEATURE = {
+    "urpf": "Reverse path validation",
+    "bridgeage": "Bridging and FDB",
+    "vppmac": "VyOS VPP",
     "largecomm": "BGP large communities",
     "vymka": "MACsec policy",
     "iosrr": "FlowSpec",

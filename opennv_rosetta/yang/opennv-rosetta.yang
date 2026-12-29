@@ -38,7 +38,10 @@ module opennv-rosetta {
        Preserve SONiC actions on statements in declared policy sets.
        Separate standard and enhanced application polling, SLA dampening
        and transport color failure detection for managed IOS XE.
-       Keep centralized Controller policies in opennv-sdwan-controller.";
+       Preserve checked IPv4 and IPv6 source validation exceptions,
+       lookup modes, Cisco ACL references and strict source MAC checks.
+       Keep centralized Controller policies in opennv-sdwan-controller.
+       Represent VyOS bridge MAC aging and VPP MAC learning capacity.";
   }
   revision 2026-12-28 {
     description
@@ -470,6 +473,21 @@ module opennv-rosetta {
 
   container device {
     uses bgp-flowspec-address-families;
+    container vyos-source-validation {
+      presence "VyOS global firewall source checks, separate from interface-specific settings.";
+      leaf profile { type enumeration { enum vyos; } mandatory true; }
+      leaf ipv4 { type enumeration { enum strict; enum loose; enum disabled; } }
+      leaf ipv6 { type enumeration { enum strict; enum loose; enum disabled; } }
+      must "ipv4 or ipv6";
+    }
+    container vyos-vpp {
+      presence "VyOS VPP dataplane resource settings.";
+      leaf profile { type enumeration { enum vyos; } mandatory true; }
+      leaf mac-limit {
+        type uint32 { range "1..4294967295"; }
+        mandatory true;
+      }
+    }
     container dc-queues {
       presence "Typed Ethernet egress congestion-management settings.";
       leaf profile { type enumeration { enum eos; } mandatory true; }
@@ -7264,15 +7282,55 @@ module opennv-rosetta {
               type enumeration { enum ios; enum iosxe; enum nxos; enum iosxr; enum eos; enum vyos; }
               mandatory true;
             }
+            must "ipv4 or ipv6";
             container ipv4 {
               presence "IPv4 reverse-path validation.";
               leaf mode { type enumeration { enum strict; enum loose; enum disabled; } mandatory true; }
-              leaf allow-default { type boolean; }
+              must "mode != 'disabled' or ../profile = 'vyos'";
+              leaf allow-default {
+                type boolean;
+                must ". = 'true'";
+                must "../../profile = 'ios' or (../../profile = 'iosxe' and ../mode = 'loose')"
+                   + " or (../../profile = 'eos' and ../mode = 'strict')"
+                   + " or ((../../profile = 'nxos' or ../../profile = 'iosxr') and ../mode = 'loose')";
+              }
+              leaf allow-self-ping {
+                type boolean;
+                must ". = 'true' and ../../profile = 'ios'";
+                description "Keep this exception explicit for security review.";
+              }
+              leaf l2-src {
+                type boolean;
+                must ". = 'true' and ../../profile = 'ios' and ../mode = 'strict'";
+                description "Source MAC binding on supporting platforms.";
+              }
+              leaf access-list {
+                type string { pattern '[1-9][0-9]{0,3}'; }
+                must "../../profile = 'ios' and (number(.) <= 199 or (number(.) >= 1300 and number(.) <= 2699))";
+                description "Numbered IPv4 reverse-path exception ACL.";
+              }
             }
             container ipv6 {
               presence "IPv6 reverse-path validation.";
               leaf mode { type enumeration { enum strict; enum loose; enum disabled; } mandatory true; }
-              leaf allow-default { type boolean; }
+              must "mode != 'disabled' or ../profile = 'vyos'";
+              leaf allow-default {
+                type boolean;
+                must ". = 'true'";
+                must "../../profile = 'ios' or ../../profile = 'iosxe'"
+                   + " or (../../profile = 'eos' and ../mode = 'strict')"
+                   + " or ((../../profile = 'nxos' or ../../profile = 'iosxr') and ../mode = 'loose')";
+              }
+              leaf allow-self-ping {
+                type boolean;
+                must ". = 'true' and ../../profile = 'ios'";
+                description "Keep this exception explicit for security review.";
+              }
+              leaf access-list {
+                type string { pattern '[A-Za-z][A-Za-z0-9_.-]{0,63}'; }
+                must "../../profile = 'ios' or ../../profile = 'iosxe'";
+                description "Named IPv6 reverse-path exception ACL.";
+              }
             }
           }
           container storm-control {
@@ -7462,6 +7520,12 @@ module opennv-rosetta {
           }
           container vyos-bridge {
             presence "VyOS software bridge.";
+            leaf aging {
+              type uint32;
+              must ". = 0 or (. >= 10 and . <= 1000000)";
+              units seconds;
+              description "Bridge learned-MAC aging interval, or zero to disable learning.";
+            }
             leaf enable-vlan { type boolean; }
             leaf protocol { type enumeration { enum "802.1ad"; enum "802.1q"; } }
             leaf stp { type boolean; }

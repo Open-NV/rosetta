@@ -4730,6 +4730,429 @@
     }
   },
   {
+    "id": "urpf-ios-ipv4-strict-base",
+    "native": "interface GigabitEthernet0/1\n ip verify unicast source reachable-via rx\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "urpf": {
+                  "profile": "ios",
+                  "ipv4": {
+                    "mode": "strict"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-ios-ipv4-strict-default",
+    "native": "interface GigabitEthernet0/1\n ip verify unicast source reachable-via rx allow-default\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "urpf": {
+                  "profile": "ios",
+                  "ipv4": {
+                    "mode": "strict",
+                    "allow-default": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-ios-ipv4-strict-self",
+    "native": "interface GigabitEthernet0/1\n ip verify unicast source reachable-via rx allow-self-ping\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "urpf": {
+                  "profile": "ios",
+                  "ipv4": {
+                    "mode": "strict",
+                    "allow-self-ping": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-ios-ipv4-strict-acl",
+    "native": "interface GigabitEthernet0/1\n ip verify unicast source reachable-via rx 2010\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "urpf": {
+                  "profile": "ios",
+                  "ipv4": {
+                    "mode": "strict",
+                    "access-list": "2010"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-ios-ipv4-strict-mac",
+    "native": "interface GigabitEthernet0/1\n ip verify unicast source reachable-via rx l2-src allow-default 10\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "urpf": {
+                  "profile": "ios",
+                  "ipv4": {
+                    "mode": "strict",
+                    "l2-src": true,
+                    "allow-default": true,
+                    "access-list": "10"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-ios-ipv4-loose-base",
+    "native": "interface GigabitEthernet0/1\n ip verify unicast source reachable-via any\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "urpf": {
+                  "profile": "ios",
+                  "ipv4": {
+                    "mode": "loose"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-ios-ipv4-loose-default",
+    "native": "interface GigabitEthernet0/1\n ip verify unicast source reachable-via any allow-default\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "urpf": {
+                  "profile": "ios",
+                  "ipv4": {
+                    "mode": "loose",
+                    "allow-default": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-ios-ipv4-loose-self",
+    "native": "interface GigabitEthernet0/1\n ip verify unicast source reachable-via any allow-self-ping\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "urpf": {
+                  "profile": "ios",
+                  "ipv4": {
+                    "mode": "loose",
+                    "allow-self-ping": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-ios-ipv4-loose-acl",
+    "native": "interface GigabitEthernet0/1\n ip verify unicast source reachable-via any 2010\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "urpf": {
+                  "profile": "ios",
+                  "ipv4": {
+                    "mode": "loose",
+                    "access-list": "2010"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-ios-ipv6-strict-base",
+    "native": "interface GigabitEthernet0/1\n ipv6 verify unicast source reachable-via rx\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "urpf": {
+                  "profile": "ios",
+                  "ipv6": {
+                    "mode": "strict"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-ios-ipv6-strict-default",
+    "native": "interface GigabitEthernet0/1\n ipv6 verify unicast source reachable-via rx allow-default\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "urpf": {
+                  "profile": "ios",
+                  "ipv6": {
+                    "mode": "strict",
+                    "allow-default": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-ios-ipv6-strict-name",
+    "native": "interface GigabitEthernet0/1\n ipv6 verify unicast source reachable-via rx RPF-V6\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "urpf": {
+                  "profile": "ios",
+                  "ipv6": {
+                    "mode": "strict",
+                    "access-list": "RPF-V6"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-ios-ipv6-strict-self",
+    "native": "interface GigabitEthernet0/1\n ipv6 verify unicast source reachable-via rx allow-self-ping\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "urpf": {
+                  "profile": "ios",
+                  "ipv6": {
+                    "mode": "strict",
+                    "allow-self-ping": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-ios-ipv6-loose-base",
+    "native": "interface GigabitEthernet0/1\n ipv6 verify unicast source reachable-via any\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "urpf": {
+                  "profile": "ios",
+                  "ipv6": {
+                    "mode": "loose"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-ios-ipv6-loose-default",
+    "native": "interface GigabitEthernet0/1\n ipv6 verify unicast source reachable-via any allow-default\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "urpf": {
+                  "profile": "ios",
+                  "ipv6": {
+                    "mode": "loose",
+                    "allow-default": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-ios-ipv6-loose-name",
+    "native": "interface GigabitEthernet0/1\n ipv6 verify unicast source reachable-via any RPF-V6\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "urpf": {
+                  "profile": "ios",
+                  "ipv6": {
+                    "mode": "loose",
+                    "access-list": "RPF-V6"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-ios-ipv6-loose-self",
+    "native": "interface GigabitEthernet0/1\n ipv6 verify unicast source reachable-via any allow-self-ping\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "urpf": {
+                  "profile": "ios",
+                  "ipv6": {
+                    "mode": "loose",
+                    "allow-self-ping": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "provision-network",
     "native": "service config\nboot network tftp://192.0.2.201/network-confg\n",
     "expected": {

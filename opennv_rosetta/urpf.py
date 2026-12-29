@@ -8,6 +8,8 @@ from .model import ConfigError
 
 _PROFILES = {"ios", "iosxe", "nxos", "iosxr", "eos", "vyos"}
 _FAMILIES = {"ipv4", "ipv6"}
+VYOS_GLOBAL = "vyos-source-validation"
+_GLOBAL = {"source-validation": "ipv4", "ipv6-source-validation": "ipv6"}
 _MODES = {"strict", "loose"}
 _ETHERNET = re.compile(
     r"(?:Ethernet|FastEthernet|GigabitEthernet|TenGigabitEthernet|FortyGigabitEthernet|HundredGigE|TenGigE|GigE|Bundle-Ether|Port-channel|Port-Channel|Vlan)[0-9]+(?:/[0-9]+){0,3}(?:\.[0-9]+)?",
@@ -29,22 +31,68 @@ def _interface_supported(profile: str, name: str) -> bool:
     return bool(_ETHERNET.fullmatch(name) or _SPACED_ETHERNET.fullmatch(name))
 
 
-def _record(
-    config: dict, profile: str, family: str, mode: str, allow_default: bool = False
-) -> None:
-    if "urpf" not in config:
-        config["urpf"] = {"profile": profile}
-    if not isinstance(config["urpf"], dict):
+def _default_supported(profile: str, family: str, mode: str) -> bool:
+    if profile == "ios" or (profile == "iosxe" and family == "ipv6"):
+        return True
+    if profile == "eos":
+        return mode == "strict"
+    return profile in {"iosxr", "iosxe", "nxos"} and mode == "loose"
+
+
+def _valid_acl(profile: str, family: str, value: object) -> bool:
+    if not isinstance(value, str):
+        return False
+    if family == "ipv4":
+        return (
+            profile == "ios"
+            and bool(re.fullmatch(r"[1-9][0-9]{0,3}", value))
+            and (1 <= int(value) <= 199 or 1300 <= int(value) <= 2699)
+        )
+    return (
+        profile in {"ios", "iosxe"}
+        and bool(re.fullmatch(r"[A-Za-z][A-Za-z0-9_.-]{0,63}", value))
+        and value.lower() not in {"allow-default", "allow-self-ping", "l2-src", "rx", "any"}
+    )
+
+
+def _valid_options(profile: str, family: str, options: dict) -> bool:
+    if not isinstance(options, dict) or set(options) - {
+        "mode",
+        "allow-default",
+        "allow-self-ping",
+        "l2-src",
+        "access-list",
+    }:
+        return False
+    mode = options.get("mode")
+    if not isinstance(mode, str) or mode not in (
+        _MODES | {"disabled"} if profile == "vyos" else _MODES
+    ):
+        return False
+    if any(
+        options[k] is not True
+        for k in ("allow-default", "allow-self-ping", "l2-src")
+        if k in options
+    ):
+        return False
+    if "allow-default" in options and not _default_supported(profile, family, mode):
+        return False
+    if "allow-self-ping" in options and profile != "ios":
+        return False
+    if "l2-src" in options and (profile, family, mode) != ("ios", "ipv4", "strict"):
+        return False
+    return "access-list" not in options or _valid_acl(profile, family, options["access-list"])
+
+
+def _record(config: dict, profile: str, family: str, options: dict) -> None:
+    state = config.setdefault("urpf", {"profile": profile})
+    if not isinstance(state, dict) or state.get("profile") != profile or family in state:
         _fail()
-    if config["urpf"].get("profile") != profile or family in config["urpf"]:
-        _fail()
-    config["urpf"][family] = {"mode": mode}
-    if allow_default:
-        config["urpf"][family]["allow-default"] = True
+    state[family] = options
 
 
 def consume(profile: str, name: str, command: str, config: dict) -> bool:
-    """Consume one native interface child and update config['urpf']."""
+    """Consume a complete native setting without retaining a partially parsed option."""
     if profile not in _PROFILES or not _interface_supported(profile, name):
         return False
     if profile == "vyos":
@@ -52,101 +100,66 @@ def consume(profile: str, name: str, command: str, config: dict) -> bool:
         if not match:
             return False
         family = "ipv4" if match[1] == "ip" else "ipv6"
-        mode = {"strict": "strict", "loose": "loose", "disable": "disabled"}[match[2]]
-        _record(config, profile, family, mode)
-        return True
-
-    if profile == "iosxr":
-        match = re.fullmatch(
-            r"(ipv4|ipv6) verify unicast source reachable-via (rx|any)( allow-default)?",
-            command,
+        _record(
+            config, profile, family, {"mode": "disabled" if match[2] == "disable" else match[2]}
         )
-        if not match:
-            return False
-        family = match[1]
-        mode = {"rx": "strict", "any": "loose"}[match[2]]
-        allow_default = bool(match[3])
-        if allow_default and mode != "loose":
-            return False
-        _record(config, profile, family, mode, allow_default)
         return True
-
     match = re.fullmatch(
-        r"(ip|ipv6) verify unicast source reachable-via (rx|any)( allow-default)?",
+        r"(ip|ipv4|ipv6) verify unicast source reachable-via (rx|any)"
+        r"( l2-src)?( allow-default)?( allow-self-ping)?( l2-src)?(?: ([^\s]+))?",
         command,
     )
-    if not match:
+    if (
+        not match
+        or (profile == "iosxr" and match[1] == "ip")
+        or (profile != "iosxr" and match[1] == "ipv4")
+    ):
         return False
-    family = "ipv4" if match[1] == "ip" else "ipv6"
-    mode = {"rx": "strict", "any": "loose"}[match[2]]
-    allow_default = bool(match[3])
-    if profile == "nxos" and allow_default and mode != "loose":
+    family = "ipv6" if match[1] == "ipv6" else "ipv4"
+    options = {"mode": "strict" if match[2] == "rx" else "loose"}
+    if match[3] and match[6]:
         return False
-    if profile == "eos" and allow_default and mode != "strict":
+    for value in (match[3], match[4], match[5], match[6]):
+        if value:
+            options[value.strip()] = True
+    if match[7]:
+        options["access-list"] = match[7]
+    if not _valid_options(profile, family, options):
         return False
-    if profile in {"ios", "iosxe"} and allow_default and mode != "loose":
-        return False
-    _record(config, profile, family, mode, allow_default)
+    _record(config, profile, family, options)
     return True
 
 
 def validate(name: str, config: dict) -> None:
-    """Validate the profile-neutral typed interface subtree."""
     if "urpf" not in config:
         return
-    profile = config["urpf"].get("profile") if isinstance(config["urpf"], dict) else None
-    if profile not in _PROFILES or not _interface_supported(profile, name):
-        _fail()
     urpf = config["urpf"]
-    if not isinstance(urpf, dict) or not set(urpf) <= _FAMILIES | {"profile"}:
+    profile = urpf.get("profile") if isinstance(urpf, dict) else None
+    if (
+        not isinstance(profile, str)
+        or profile not in _PROFILES
+        or not _interface_supported(profile, name)
+        or set(urpf) - _FAMILIES - {"profile"}
+        or not _FAMILIES.intersection(urpf)
+    ):
         _fail()
-    if not any(family in urpf for family in _FAMILIES):
-        _fail()
-    for family, options in urpf.items():
-        if family == "profile":
-            continue
-        if not isinstance(options, dict) or set(options) - {"mode", "allow-default"}:
-            _fail()
-        mode = options.get("mode")
-        allow_default = options.get("allow-default", False)
-        if mode not in _MODES | {"disabled"} or type(allow_default) is not bool:
-            _fail()
-        if mode == "disabled" and allow_default:
+    for family in _FAMILIES.intersection(urpf):
+        if not _valid_options(profile, family, urpf[family]):
             _fail()
 
 
 def _command(profile: str, family: str, options: dict) -> str:
     mode = options["mode"]
-    allow_default = options.get("allow-default", False)
+    prefix = "ip" if family == "ipv4" and profile != "iosxr" else family
     if profile == "vyos":
-        return (
-            f"{family.replace('ipv4', 'ip')} source-validation "
-            + {
-                "strict": "strict",
-                "loose": "loose",
-                "disabled": "disable",
-            }[mode]
-        )
-    if mode == "disabled":
-        _fail()
-    if allow_default:
-        supported = (
-            profile == "iosxr"
-            and mode == "loose"
-            or profile == "nxos"
-            and mode == "loose"
-            or profile in {"ios", "iosxe"}
-            and mode == "loose"
-            or profile == "eos"
-            and mode == "strict"
-        )
-        if not supported:
-            _fail()
+        value = "disable" if mode == "disabled" else mode
+        return f"{prefix} source-validation {value}"
     keyword = {"strict": "rx", "loose": "any"}[mode]
-    prefix = family if profile == "iosxr" else family.replace("ipv4", "ip")
-    return f"{prefix} verify unicast source reachable-via {keyword}" + (
-        " allow-default" if allow_default else ""
-    )
+    words = [prefix, "verify", "unicast", "source", "reachable-via", keyword]
+    words.extend(key for key in ("l2-src", "allow-default", "allow-self-ping") if key in options)
+    if "access-list" in options:
+        words.append(options["access-list"])
+    return " ".join(words)
 
 
 def lines(profile: str, name: str, config: dict) -> list[str]:
@@ -172,3 +185,27 @@ def lines(profile: str, name: str, config: dict) -> list[str]:
             path += f" vif {match[2]}"
         result.append(f"{path} {command}")
     return result
+
+
+def consume_vyos_global(fields: tuple[str, ...], data: dict) -> bool:
+    if (
+        len(fields) < 4
+        or fields[:3] != ("set", "firewall", "global-options")
+        or fields[3] not in _GLOBAL
+    ):
+        return False
+    family = _GLOBAL[fields[3]]
+    if len(fields) != 5 or fields[4] not in {"strict", "loose", "disable"} or family in data:
+        _fail()
+    data["profile"] = "vyos"
+    data[family] = "disabled" if fields[4] == "disable" else fields[4]
+    return True
+
+
+def vyos_global_lines(data: dict) -> list[str]:
+    """Preserve omitted families and explicit disable independently."""
+    return [
+        f"set firewall global-options {key} {'disable' if data[family] == 'disabled' else data[family]}"
+        for key, family in _GLOBAL.items()
+        if family in data
+    ]

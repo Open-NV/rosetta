@@ -14,6 +14,7 @@ if __package__:
     from .managed_dhcp_vectors import vectors as managed_dhcp_vectors
     from .provisioning_vectors import vectors as provisioning_vectors
     from .tracker_vectors import vectors as tracker_vectors
+    from .urpf_vectors import vectors as urpf_vectors
     from .vyos_evpn_vectors import vectors as vyos_evpn_vectors
     from .vyos_mka_vectors import vectors as vyos_mka_vectors
     from .vyos_qos_vectors import vectors as vyos_qos_vectors
@@ -26,6 +27,7 @@ else:
     from managed_dhcp_vectors import vectors as managed_dhcp_vectors
     from provisioning_vectors import vectors as provisioning_vectors
     from tracker_vectors import vectors as tracker_vectors
+    from urpf_vectors import vectors as urpf_vectors
     from vyos_evpn_vectors import vectors as vyos_evpn_vectors
     from vyos_mka_vectors import vectors as vyos_mka_vectors
     from vyos_qos_vectors import vectors as vyos_qos_vectors
@@ -4964,6 +4966,7 @@ def vectors(platform):
     yield from forwarding_vectors(platform, case)
     yield from isis_vectors(platform, case)
     yield from large_community_vectors(platform, case)
+    yield from urpf_vectors(platform, case)
     yield from provisioning_vectors(platform, case)
     if platform == "iosxr":
         for interval, delay in [(1, 1), (456, 20), (65535, 30)]:

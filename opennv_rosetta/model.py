@@ -160,6 +160,10 @@ def validate(candidate):
     from . import archive, eem, file_services, nxos_fabric, vyos_files, vyos_qinq
 
     nxos_fabric.validate_device(device)
+    from . import vyos_mac_learning
+
+    if vyos_mac_learning.KEY in device:
+        vyos_mac_learning.validate(device[vyos_mac_learning.KEY])
 
     if "config-archive" in device:
         archive.validate(device["config-archive"])

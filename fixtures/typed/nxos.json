@@ -4862,6 +4862,152 @@
     }
   },
   {
+    "id": "urpf-nxos-ipv4-strict-base",
+    "native": "interface Ethernet1/1\n ip verify unicast source reachable-via rx\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "urpf": {
+                  "profile": "nxos",
+                  "ipv4": {
+                    "mode": "strict"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-nxos-ipv4-loose-base",
+    "native": "interface Ethernet1/1\n ip verify unicast source reachable-via any\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "urpf": {
+                  "profile": "nxos",
+                  "ipv4": {
+                    "mode": "loose"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-nxos-ipv4-loose-default",
+    "native": "interface Ethernet1/1\n ip verify unicast source reachable-via any allow-default\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "urpf": {
+                  "profile": "nxos",
+                  "ipv4": {
+                    "mode": "loose",
+                    "allow-default": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-nxos-ipv6-strict-base",
+    "native": "interface Ethernet1/1\n ipv6 verify unicast source reachable-via rx\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "urpf": {
+                  "profile": "nxos",
+                  "ipv6": {
+                    "mode": "strict"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-nxos-ipv6-loose-base",
+    "native": "interface Ethernet1/1\n ipv6 verify unicast source reachable-via any\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "urpf": {
+                  "profile": "nxos",
+                  "ipv6": {
+                    "mode": "loose"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-nxos-ipv6-loose-default",
+    "native": "interface Ethernet1/1\n ipv6 verify unicast source reachable-via any allow-default\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "urpf": {
+                  "profile": "nxos",
+                  "ipv6": {
+                    "mode": "loose",
+                    "allow-default": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "provision-poap-enable",
     "native": "boot poap enable\n",
     "expected": {

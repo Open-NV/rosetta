@@ -3887,6 +3887,152 @@
     }
   },
   {
+    "id": "urpf-iosxr-ipv4-strict-base",
+    "native": "interface GigabitEthernet0/0/0/0\n ipv4 verify unicast source reachable-via rx\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/0/0/0",
+              "config": {
+                "name": "GigabitEthernet0/0/0/0",
+                "urpf": {
+                  "profile": "iosxr",
+                  "ipv4": {
+                    "mode": "strict"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-iosxr-ipv4-loose-base",
+    "native": "interface GigabitEthernet0/0/0/0\n ipv4 verify unicast source reachable-via any\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/0/0/0",
+              "config": {
+                "name": "GigabitEthernet0/0/0/0",
+                "urpf": {
+                  "profile": "iosxr",
+                  "ipv4": {
+                    "mode": "loose"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-iosxr-ipv4-loose-default",
+    "native": "interface GigabitEthernet0/0/0/0\n ipv4 verify unicast source reachable-via any allow-default\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/0/0/0",
+              "config": {
+                "name": "GigabitEthernet0/0/0/0",
+                "urpf": {
+                  "profile": "iosxr",
+                  "ipv4": {
+                    "mode": "loose",
+                    "allow-default": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-iosxr-ipv6-strict-base",
+    "native": "interface GigabitEthernet0/0/0/0\n ipv6 verify unicast source reachable-via rx\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/0/0/0",
+              "config": {
+                "name": "GigabitEthernet0/0/0/0",
+                "urpf": {
+                  "profile": "iosxr",
+                  "ipv6": {
+                    "mode": "strict"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-iosxr-ipv6-loose-base",
+    "native": "interface GigabitEthernet0/0/0/0\n ipv6 verify unicast source reachable-via any\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/0/0/0",
+              "config": {
+                "name": "GigabitEthernet0/0/0/0",
+                "urpf": {
+                  "profile": "iosxr",
+                  "ipv6": {
+                    "mode": "loose"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-iosxr-ipv6-loose-default",
+    "native": "interface GigabitEthernet0/0/0/0\n ipv6 verify unicast source reachable-via any allow-default\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/0/0/0",
+              "config": {
+                "name": "GigabitEthernet0/0/0/0",
+                "urpf": {
+                  "profile": "iosxr",
+                  "ipv6": {
+                    "mode": "loose",
+                    "allow-default": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "eventreg-health",
     "native": "event manager policy health.tcl username lab.user type user\n",
     "expected": {

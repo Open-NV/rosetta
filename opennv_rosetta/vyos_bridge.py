@@ -24,6 +24,13 @@ def number(value):
     return int(value)
 
 
+def aging_time(value):
+    require(isinstance(value, str) and re.fullmatch(r"0|[1-9][0-9]{0,6}", value))
+    parsed = int(value)
+    require(parsed == 0 or 10 <= parsed <= 1_000_000)
+    return parsed
+
+
 def add(obj, key, value):
     require(key not in obj)
     obj[key] = value
@@ -48,6 +55,8 @@ def consume(cfg, tail):
     require(NAME.fullmatch(cfg["name"]))
     bridge = cfg.setdefault("vyos-bridge", {})
     match tail:
+        case ["aging", value]:
+            add(bridge, "aging", aging_time(value))
         case [flag] if flag in FLAGS:
             add(bridge, flag, True)
         case [field, value] if field in TIMERS:
@@ -176,6 +185,8 @@ def validate_interfaces(rows, multicast):
 
 def render(base, bridge):
     output = []
+    if "aging" in bridge:
+        output.append(f"{base} aging {bridge['aging']}")
     for field in (*FLAGS, *TIMERS, "protocol"):
         if field in bridge:
             output.append(f"{base} {field}" + ("" if field in FLAGS else f" {bridge[field]}"))

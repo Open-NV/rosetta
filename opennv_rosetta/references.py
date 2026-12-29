@@ -590,6 +590,15 @@ def check_references(
         (row["platform"], row["family"], row["name"]): row
         for row in device.get("access-lists", {}).get("cli-acl", [])
     }
+    for index, interface in enumerate(interfaces, 1):
+        source = interface.get("config", {}).get("urpf", {})
+        for family in ("ipv4", "ipv6"):
+            if acl := source.get(family, {}).get("access-list"):
+                ref(
+                    f"urpf-{family}-exception-acl",
+                    index,
+                    (source["profile"], family, acl) in acl_definitions,
+                )
     if nat64 := device.get("ios-nat64"):
         prefix = nat64.get("stateful-prefix", {})
         if "vrf" in prefix:

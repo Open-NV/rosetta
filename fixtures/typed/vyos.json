@@ -4465,6 +4465,789 @@
     }
   },
   {
+    "id": "bridgeage-vyos-0",
+    "native": "set interfaces bridge br50 aging 0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br50",
+              "config": {
+                "name": "br50",
+                "vyos-bridge": {
+                  "aging": 0
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgeage-vyos-10",
+    "native": "set interfaces bridge br50 aging 10\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br50",
+              "config": {
+                "name": "br50",
+                "vyos-bridge": {
+                  "aging": 10
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgeage-vyos-300",
+    "native": "set interfaces bridge br50 aging 300\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br50",
+              "config": {
+                "name": "br50",
+                "vyos-bridge": {
+                  "aging": 300
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgeage-vyos-600",
+    "native": "set interfaces bridge br50 aging 600\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br50",
+              "config": {
+                "name": "br50",
+                "vyos-bridge": {
+                  "aging": 600
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridgeage-vyos-1000000",
+    "native": "set interfaces bridge br50 aging 1000000\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br50",
+              "config": {
+                "name": "br50",
+                "vyos-bridge": {
+                  "aging": 1000000
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vppmac-vyos-1",
+    "native": "set vpp settings resource-allocation mac-limit 1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-vpp": {
+          "profile": "vyos",
+          "mac-limit": 1
+        }
+      }
+    }
+  },
+  {
+    "id": "vppmac-vyos-65536",
+    "native": "set vpp settings resource-allocation mac-limit 65536\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-vpp": {
+          "profile": "vyos",
+          "mac-limit": 65536
+        }
+      }
+    }
+  },
+  {
+    "id": "vppmac-vyos-4194304",
+    "native": "set vpp settings resource-allocation mac-limit 4194304\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-vpp": {
+          "profile": "vyos",
+          "mac-limit": 4194304
+        }
+      }
+    }
+  },
+  {
+    "id": "vppmac-vyos-4294967295",
+    "native": "set vpp settings resource-allocation mac-limit 4294967295\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-vpp": {
+          "profile": "vyos",
+          "mac-limit": 4294967295
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-vyos-global-strict-strict",
+    "native": "set firewall global-options source-validation strict\nset firewall global-options ipv6-source-validation strict\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-source-validation": {
+          "profile": "vyos",
+          "ipv4": "strict",
+          "ipv6": "strict"
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-vyos-eth0-strict-strict",
+    "native": "set interfaces ethernet eth0 ip source-validation strict\nset interfaces ethernet eth0 ipv6 source-validation strict\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0",
+              "config": {
+                "name": "eth0",
+                "urpf": {
+                  "profile": "vyos",
+                  "ipv4": {
+                    "mode": "strict"
+                  },
+                  "ipv6": {
+                    "mode": "strict"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-vyos-eth0.101-strict-strict",
+    "native": "set interfaces ethernet eth0 vif 101 ip source-validation strict\nset interfaces ethernet eth0 vif 101 ipv6 source-validation strict\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0.101",
+              "config": {
+                "name": "eth0.101",
+                "dot1q": {
+                  "outer-id": 101
+                },
+                "urpf": {
+                  "profile": "vyos",
+                  "ipv4": {
+                    "mode": "strict"
+                  },
+                  "ipv6": {
+                    "mode": "strict"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-vyos-global-strict-loose",
+    "native": "set firewall global-options source-validation strict\nset firewall global-options ipv6-source-validation loose\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-source-validation": {
+          "profile": "vyos",
+          "ipv4": "strict",
+          "ipv6": "loose"
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-vyos-eth0-strict-loose",
+    "native": "set interfaces ethernet eth0 ip source-validation strict\nset interfaces ethernet eth0 ipv6 source-validation loose\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0",
+              "config": {
+                "name": "eth0",
+                "urpf": {
+                  "profile": "vyos",
+                  "ipv4": {
+                    "mode": "strict"
+                  },
+                  "ipv6": {
+                    "mode": "loose"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-vyos-eth0.101-strict-loose",
+    "native": "set interfaces ethernet eth0 vif 101 ip source-validation strict\nset interfaces ethernet eth0 vif 101 ipv6 source-validation loose\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0.101",
+              "config": {
+                "name": "eth0.101",
+                "dot1q": {
+                  "outer-id": 101
+                },
+                "urpf": {
+                  "profile": "vyos",
+                  "ipv4": {
+                    "mode": "strict"
+                  },
+                  "ipv6": {
+                    "mode": "loose"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-vyos-global-strict-disable",
+    "native": "set firewall global-options source-validation strict\nset firewall global-options ipv6-source-validation disable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-source-validation": {
+          "profile": "vyos",
+          "ipv4": "strict",
+          "ipv6": "disabled"
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-vyos-eth0-strict-disable",
+    "native": "set interfaces ethernet eth0 ip source-validation strict\nset interfaces ethernet eth0 ipv6 source-validation disable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0",
+              "config": {
+                "name": "eth0",
+                "urpf": {
+                  "profile": "vyos",
+                  "ipv4": {
+                    "mode": "strict"
+                  },
+                  "ipv6": {
+                    "mode": "disabled"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-vyos-eth0.101-strict-disable",
+    "native": "set interfaces ethernet eth0 vif 101 ip source-validation strict\nset interfaces ethernet eth0 vif 101 ipv6 source-validation disable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0.101",
+              "config": {
+                "name": "eth0.101",
+                "dot1q": {
+                  "outer-id": 101
+                },
+                "urpf": {
+                  "profile": "vyos",
+                  "ipv4": {
+                    "mode": "strict"
+                  },
+                  "ipv6": {
+                    "mode": "disabled"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-vyos-global-loose-strict",
+    "native": "set firewall global-options source-validation loose\nset firewall global-options ipv6-source-validation strict\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-source-validation": {
+          "profile": "vyos",
+          "ipv4": "loose",
+          "ipv6": "strict"
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-vyos-eth0-loose-strict",
+    "native": "set interfaces ethernet eth0 ip source-validation loose\nset interfaces ethernet eth0 ipv6 source-validation strict\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0",
+              "config": {
+                "name": "eth0",
+                "urpf": {
+                  "profile": "vyos",
+                  "ipv4": {
+                    "mode": "loose"
+                  },
+                  "ipv6": {
+                    "mode": "strict"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-vyos-eth0.101-loose-strict",
+    "native": "set interfaces ethernet eth0 vif 101 ip source-validation loose\nset interfaces ethernet eth0 vif 101 ipv6 source-validation strict\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0.101",
+              "config": {
+                "name": "eth0.101",
+                "dot1q": {
+                  "outer-id": 101
+                },
+                "urpf": {
+                  "profile": "vyos",
+                  "ipv4": {
+                    "mode": "loose"
+                  },
+                  "ipv6": {
+                    "mode": "strict"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-vyos-global-loose-loose",
+    "native": "set firewall global-options source-validation loose\nset firewall global-options ipv6-source-validation loose\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-source-validation": {
+          "profile": "vyos",
+          "ipv4": "loose",
+          "ipv6": "loose"
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-vyos-eth0-loose-loose",
+    "native": "set interfaces ethernet eth0 ip source-validation loose\nset interfaces ethernet eth0 ipv6 source-validation loose\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0",
+              "config": {
+                "name": "eth0",
+                "urpf": {
+                  "profile": "vyos",
+                  "ipv4": {
+                    "mode": "loose"
+                  },
+                  "ipv6": {
+                    "mode": "loose"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-vyos-eth0.101-loose-loose",
+    "native": "set interfaces ethernet eth0 vif 101 ip source-validation loose\nset interfaces ethernet eth0 vif 101 ipv6 source-validation loose\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0.101",
+              "config": {
+                "name": "eth0.101",
+                "dot1q": {
+                  "outer-id": 101
+                },
+                "urpf": {
+                  "profile": "vyos",
+                  "ipv4": {
+                    "mode": "loose"
+                  },
+                  "ipv6": {
+                    "mode": "loose"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-vyos-global-loose-disable",
+    "native": "set firewall global-options source-validation loose\nset firewall global-options ipv6-source-validation disable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-source-validation": {
+          "profile": "vyos",
+          "ipv4": "loose",
+          "ipv6": "disabled"
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-vyos-eth0-loose-disable",
+    "native": "set interfaces ethernet eth0 ip source-validation loose\nset interfaces ethernet eth0 ipv6 source-validation disable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0",
+              "config": {
+                "name": "eth0",
+                "urpf": {
+                  "profile": "vyos",
+                  "ipv4": {
+                    "mode": "loose"
+                  },
+                  "ipv6": {
+                    "mode": "disabled"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-vyos-eth0.101-loose-disable",
+    "native": "set interfaces ethernet eth0 vif 101 ip source-validation loose\nset interfaces ethernet eth0 vif 101 ipv6 source-validation disable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0.101",
+              "config": {
+                "name": "eth0.101",
+                "dot1q": {
+                  "outer-id": 101
+                },
+                "urpf": {
+                  "profile": "vyos",
+                  "ipv4": {
+                    "mode": "loose"
+                  },
+                  "ipv6": {
+                    "mode": "disabled"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-vyos-global-disable-strict",
+    "native": "set firewall global-options source-validation disable\nset firewall global-options ipv6-source-validation strict\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-source-validation": {
+          "profile": "vyos",
+          "ipv4": "disabled",
+          "ipv6": "strict"
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-vyos-eth0-disable-strict",
+    "native": "set interfaces ethernet eth0 ip source-validation disable\nset interfaces ethernet eth0 ipv6 source-validation strict\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0",
+              "config": {
+                "name": "eth0",
+                "urpf": {
+                  "profile": "vyos",
+                  "ipv4": {
+                    "mode": "disabled"
+                  },
+                  "ipv6": {
+                    "mode": "strict"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-vyos-eth0.101-disable-strict",
+    "native": "set interfaces ethernet eth0 vif 101 ip source-validation disable\nset interfaces ethernet eth0 vif 101 ipv6 source-validation strict\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0.101",
+              "config": {
+                "name": "eth0.101",
+                "dot1q": {
+                  "outer-id": 101
+                },
+                "urpf": {
+                  "profile": "vyos",
+                  "ipv4": {
+                    "mode": "disabled"
+                  },
+                  "ipv6": {
+                    "mode": "strict"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-vyos-global-disable-loose",
+    "native": "set firewall global-options source-validation disable\nset firewall global-options ipv6-source-validation loose\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-source-validation": {
+          "profile": "vyos",
+          "ipv4": "disabled",
+          "ipv6": "loose"
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-vyos-eth0-disable-loose",
+    "native": "set interfaces ethernet eth0 ip source-validation disable\nset interfaces ethernet eth0 ipv6 source-validation loose\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0",
+              "config": {
+                "name": "eth0",
+                "urpf": {
+                  "profile": "vyos",
+                  "ipv4": {
+                    "mode": "disabled"
+                  },
+                  "ipv6": {
+                    "mode": "loose"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-vyos-eth0.101-disable-loose",
+    "native": "set interfaces ethernet eth0 vif 101 ip source-validation disable\nset interfaces ethernet eth0 vif 101 ipv6 source-validation loose\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0.101",
+              "config": {
+                "name": "eth0.101",
+                "dot1q": {
+                  "outer-id": 101
+                },
+                "urpf": {
+                  "profile": "vyos",
+                  "ipv4": {
+                    "mode": "disabled"
+                  },
+                  "ipv6": {
+                    "mode": "loose"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-vyos-global-disable-disable",
+    "native": "set firewall global-options source-validation disable\nset firewall global-options ipv6-source-validation disable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-source-validation": {
+          "profile": "vyos",
+          "ipv4": "disabled",
+          "ipv6": "disabled"
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-vyos-eth0-disable-disable",
+    "native": "set interfaces ethernet eth0 ip source-validation disable\nset interfaces ethernet eth0 ipv6 source-validation disable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0",
+              "config": {
+                "name": "eth0",
+                "urpf": {
+                  "profile": "vyos",
+                  "ipv4": {
+                    "mode": "disabled"
+                  },
+                  "ipv6": {
+                    "mode": "disabled"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-vyos-eth0.101-disable-disable",
+    "native": "set interfaces ethernet eth0 vif 101 ip source-validation disable\nset interfaces ethernet eth0 vif 101 ipv6 source-validation disable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0.101",
+              "config": {
+                "name": "eth0.101",
+                "dot1q": {
+                  "outer-id": 101
+                },
+                "urpf": {
+                  "profile": "vyos",
+                  "ipv4": {
+                    "mode": "disabled"
+                  },
+                  "ipv6": {
+                    "mode": "disabled"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "bgp-process-stalepath-1",
     "native": "set protocols bgp system-as 64512\nset protocols bgp parameters graceful-restart stalepath-time 1\n",
     "expected": {

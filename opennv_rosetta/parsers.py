@@ -76,6 +76,7 @@ from . import (
     vyos_bridge,
     vyos_files,
     vyos_l2_tunnel,
+    vyos_mac_learning,
     vyos_macsec,
     vyos_qinq,
     xr_bundle,
@@ -169,6 +170,8 @@ class Projection:
     sonic_buffer_rows: list = field(default_factory=list)
     frr: dict = field(default_factory=dict)
     qos: dict = field(default_factory=dict)
+    vyos_vpp: dict = field(default_factory=dict)
+    global_source_check: dict = field(default_factory=dict)
     pfcwd: dict = field(default_factory=dict)
     nvgre: dict = field(default_factory=dict)
     sonic_vxlan_db: dict = field(default_factory=dict)
@@ -532,6 +535,10 @@ class Projection:
             for name, extension in extensions.items()
             if (value := extension.data()) is not None
         }
+        if self.global_source_check:
+            device[urpf.VYOS_GLOBAL] = self.global_source_check
+        if self.platform == "vyos" and self.vyos_vpp:
+            device[vyos_mac_learning.KEY] = self.vyos_vpp
         if self.archive_config:
             device["config-archive"] = self.archive_config
         if self.applets:
@@ -1400,6 +1407,10 @@ class Projection:
         return False
 
     def vyos(self, s):
+        if urpf.consume_vyos_global(s.fields, self.global_source_check):
+            return True
+        if vyos_mac_learning.consume(s.fields, self.vyos_vpp):
+            return True
         if s.fields[:3] == ("set", "service", "tftp-server"):
             return vyos_files.consume(self.file_config, s.fields)
         if self.dhcpv6_config.vyos(s.fields):

@@ -1051,8 +1051,21 @@ def _check(profile, text, implicit_vrfs):
         issues.add("sdwan-csc-provider-peer-and-manager-review-required")
     if "mpls" in device or any("sonic-mpls-enabled" in cfg for cfg in port_configs):
         issues.add("mpls-label-forwarding-review-required")
-    if any("urpf" in cfg for cfg in port_configs):
+    if "vyos-vpp" in device:
+        issues.add("vyos-vpp-startup-and-memory-review-required")
+    if "vyos-source-validation" in device:
+        issues.add("urpf-global-and-interface-scope-review-required")
+    if "vyos-source-validation" in device or any("urpf" in cfg for cfg in port_configs):
         issues.add("urpf-return-path-review-required")
+        for cfg in port_configs:
+            for family in ("ipv4", "ipv6"):
+                options = cfg.get("urpf", {}).get(family, {})
+                if "access-list" in options:
+                    issues.add("urpf-exception-acl-review-required")
+                if options.get("allow-self-ping"):
+                    issues.add("urpf-self-ping-exception-review-required")
+                if options.get("l2-src"):
+                    issues.add("urpf-source-mac-and-hardware-review-required")
     if (
         "xr-storm" in device
         or "sonic-storm-control" in device

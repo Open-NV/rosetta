@@ -4986,6 +4986,152 @@
     }
   },
   {
+    "id": "urpf-eos-ipv4-strict-base",
+    "native": "interface Ethernet1\n ip verify unicast source reachable-via rx\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1",
+                "urpf": {
+                  "profile": "eos",
+                  "ipv4": {
+                    "mode": "strict"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-eos-ipv4-strict-default",
+    "native": "interface Ethernet1\n ip verify unicast source reachable-via rx allow-default\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1",
+                "urpf": {
+                  "profile": "eos",
+                  "ipv4": {
+                    "mode": "strict",
+                    "allow-default": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-eos-ipv4-loose-base",
+    "native": "interface Ethernet1\n ip verify unicast source reachable-via any\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1",
+                "urpf": {
+                  "profile": "eos",
+                  "ipv4": {
+                    "mode": "loose"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-eos-ipv6-strict-base",
+    "native": "interface Ethernet1\n ipv6 verify unicast source reachable-via rx\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1",
+                "urpf": {
+                  "profile": "eos",
+                  "ipv6": {
+                    "mode": "strict"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-eos-ipv6-strict-default",
+    "native": "interface Ethernet1\n ipv6 verify unicast source reachable-via rx allow-default\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1",
+                "urpf": {
+                  "profile": "eos",
+                  "ipv6": {
+                    "mode": "strict",
+                    "allow-default": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "urpf-eos-ipv6-loose-base",
+    "native": "interface Ethernet1\n ipv6 verify unicast source reachable-via any\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1",
+                "urpf": {
+                  "profile": "eos",
+                  "ipv6": {
+                    "mode": "loose"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "filesvc-crash",
     "native": "management file-systems\n nfs crash:\n",
     "expected": {
