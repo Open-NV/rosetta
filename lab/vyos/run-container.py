@@ -58,6 +58,7 @@ def main() -> int:
         "gre",
         "vxlan",
         "failover",
+        "lacp",
         "access",
         "pbr",
         "fabric",
@@ -101,6 +102,7 @@ def main() -> int:
             "gre",
             "vxlan",
             "failover",
+            "lacp",
             "relayguard",
             "relayprobe",
             "dhcp-lease",
@@ -212,6 +214,7 @@ def main() -> int:
             scratch_file.chmod(0o600)
         if guest_probe in {
             "ethernet_tunnels",
+            "lacp",
             "vrrp",
             "qos",
             "qinq",

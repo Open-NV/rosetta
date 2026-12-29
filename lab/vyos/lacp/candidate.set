@@ -1,0 +1,8 @@
+set interfaces bonding bond0 mode 802.3ad
+set interfaces bonding bond0 member interface eth0
+set interfaces bonding bond0 member interface eth1
+set interfaces bonding bond0 address 192.0.2.10/30
+set interfaces bonding bond0 lacp-rate fast
+set interfaces bonding bond0 min-links 1
+set interfaces bonding bond0 hash-policy layer2+3
+set system config-management commit-revisions 25

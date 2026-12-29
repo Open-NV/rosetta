@@ -1,0 +1,29 @@
+{
+  "candidate_sha256": "55e8ce840e19b55d3f1f4c312e3163ab76ca5177acc048d21eecd431bc315347",
+  "configuration_readback_verified": true,
+  "container": {
+    "cpus": 1,
+    "memory_gib": 3,
+    "network": "none"
+  },
+  "guest": {
+    "emulation": "qemu-system-x86_64 TCG",
+    "memory_mib": 2048,
+    "vcpus": 1
+  },
+  "iso": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "last_step": "readback",
+  "metrics": {},
+  "observations": [],
+  "observed_utc": "2026-12-29T10:52:52.709148+00:00",
+  "physical_failover_asserted": false,
+  "physical_interfaces_or_identifiers_exported": false,
+  "pings_per_direction": 3,
+  "probe_sha256": "58d6d361dfd61039dd695fcbd60fd34b2daaa44f72fb60475d30a500f547780f",
+  "readback_statement_count": 8,
+  "reason": "negotiation",
+  "schema": "opennv-vyos-lacp-8023ad-single-guest/v1",
+  "status": "fail",
+  "topology": "one VyOS guest with two bonded members and two peer ports on private guest-only links"
+}
