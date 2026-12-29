@@ -227,6 +227,13 @@ if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) 
     bgp_readback
     exit 0
 }
+if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "track"} {
+    source [file join [file dirname [info script]] run-c8000v-full-readback.exp]
+    source [file join [file dirname [info script]] run-c8000v-tuning.exp]
+    source [file join [file dirname [info script]] run-c8000v-track.exp]
+    track_readback_run
+    exit 0
+}
 if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {tuning flex hosting}} {
     source [file join [file dirname [info script]] run-c8000v-full-readback.exp]
     source [file join [file dirname [info script]] run-c8000v-tuning.exp]

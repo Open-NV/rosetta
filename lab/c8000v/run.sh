@@ -31,6 +31,7 @@ Commands:
   flex     check autonomous IPv4 and IPv6 authorization pool bindings
   hosting  verify IOS XE app-hosting management guest-interface syntax only
   tuning   test autonomous BGP process timers and graceful-restart controls
+  track    read back unscheduled IP SLA, track object and static routes
   nat64-numbered  test the same plan with an explicitly numbered IPv6 permit entry
   nat64    probe two isolated Ethernet attachments, scoped NAT64 mappings and a pool variant
   aaa      probe isolated TACACS+/RADIUS named endpoints and ordered groups
@@ -183,6 +184,9 @@ start_container() {
   elif [[ "$readback_mode" == 'bgp' ]]; then
     rm -f "$CAPTURE_DIR/c8000v-bgp-status.txt"
     readback_env=(-e ROSETTA_C8000V_READBACK=bgp)
+  elif [[ "$readback_mode" == 'track' ]]; then
+    rm -f "$CAPTURE_DIR/c8000v-track-status.txt"
+    readback_env=(-e ROSETTA_C8000V_READBACK=track)
   elif [[ "$readback_mode" == 'tuning' || "$readback_mode" == 'flex' || "$readback_mode" == 'hosting' ]]; then
     rm -f "$CAPTURE_DIR/c8000v-$readback_mode-status.txt"
     readback_env=(-e "ROSETTA_C8000V_READBACK=$readback_mode")
@@ -307,6 +311,21 @@ PY
       return 1
     fi
   fi
+  if [[ "$readback_mode" == 'track' ]]; then
+    local track_capture="$CAPTURE_DIR/c8000v-readback-verified.txt"
+    local track_status="$CAPTURE_DIR/c8000v-track-status.txt"
+    docker cp "$OWNED_CID:/captures/c8000v-track-status.txt" "$track_status" >/dev/null || return 1
+    chmod 600 "$track_status"
+    if [[ "$(cat "$track_status")" == preexisting-track ]]; then
+      echo 'C8000V tracking preflight found an existing target configuration.' >&2
+      return 1
+    fi
+    [[ "$(cat "$track_status")" == complete ]] || return 1
+    docker cp "$OWNED_CID:/captures/c8000v-readback-verified.txt" "$track_capture" >/dev/null || return 1
+    chmod 600 "$track_capture"
+    PYTHONPATH="$SCRIPT_DIR/../.." python3 "$SCRIPT_DIR/replay_track.py" "$track_capture" --status "$track_status" || return 1
+    return "$start_status"
+  fi
   if [[ "$readback_mode" == 'tuning' || "$readback_mode" == 'flex' || "$readback_mode" == 'hosting' ]]; then
     local tuning_capture="$CAPTURE_DIR/c8000v-readback-verified.txt"
     local tuning_status="$CAPTURE_DIR/c8000v-$readback_mode-status.txt"
@@ -424,6 +443,7 @@ case "$command_name" in
   ospfv3) start_container ospfv3 ;;
   bgp) start_container bgp ;;
   tuning) start_container tuning ;;
+  track) start_container track ;;
   flex) start_container flex ;;
   hosting) start_container hosting ;;
   nat64) start_container nat64 ;;

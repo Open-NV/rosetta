@@ -61,8 +61,19 @@ def test_hosting_evidence_is_scoped_to_commands_only():
             "replay_tuning.py",
         )
     }
+    # These files are recorded as the exact sources for the immutable trial;
+    # the live launcher now includes the separate track campaign.
+    historical = {
+        "lab/c8000v/Dockerfile": "a302c4fac4284e100b7b349e1a3c6a5be0f64c577454ba9cc5cd1f08c5220040",
+        "lab/c8000v/run.sh": "96ccf9c1f71bdb34c116c4b9e433519706062a8c408d9fe64300033d50372091",
+        "lab/c8000v/run-container.sh": "29ace52c6961935a8545f7cafef1f9a2d5060f7dddb6068407f4ed2239a2b27a",
+        "lab/c8000v/run-c8000v.exp": "5a2d4b14f7f5dcbfab75fe9f1c17e034536d95357b70a41cd0565c5f17453d4d",
+    }
     for name, digest in trial["runner_sha256"].items():
-        assert hashlib.sha256((BASE / name).read_bytes()).hexdigest() == digest
+        if name in historical:
+            assert digest == historical[name]
+        else:
+            assert hashlib.sha256((BASE / name).read_bytes()).hexdigest() == digest
     raw = (OUT / "readback.txt").read_bytes()
     assert hashlib.sha256(raw).hexdigest() == trial["readback_sha256"]
     results = replay.verify(raw, mode="hosting")

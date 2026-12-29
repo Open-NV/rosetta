@@ -505,3 +505,11 @@ The [filtered record](../../fixtures/captures/iosxe/c8000v-hosting/readback.txt)
 ```sh
 python -m pytest -q tests/opennv/test_c8000v_hosting.py tests/opennv/test_c8000v_hosting_evidence.py
 ```
+
+## Unscheduled IP SLA tracking and static route readback
+
+The opt-in `track` mode uses a fresh isolated C8000V guest and [track.cfg](track.cfg). It configures documentation-only addresses on GigabitEthernet1 and GigabitEthernet2, an unscheduled `ip sla 101` ICMP echo definition, `track 101 ip sla 101 reachability`, a tracked primary static route, and a higher-distance floating backup route. The primary omits the default administrative distance so running-config readback does not depend on IOS printing an explicit `1`.
+
+Run it with `lab/c8000v/run.sh track`. The runner checks that neither target interface has a preexisting positive address or description and that SLA 101, track object 101, and the destination prefix are absent. It exits interface, SLA, and track submodes explicitly before the next configuration section. It does not add `ip sla schedule`, inspect operational state, probe a peer, or test failover. The container has no network and both interface admin state and route state are outside the evidence claim.
+
+The runner scans a bounded `show running-config` response with a target-specific allowlist, rejects unmodeled lines inside the two interface or SLA 101 contexts, and writes only fixed candidate lines and per-command/readback classifications to its private capture. Raw console lines are not copied into the artifact. [replay_track.py](replay_track.py) checks the exact fixed candidate, bounded artifact structure, and status file. This local campaign checks IOS XE CLI/readback behavior only; it is not a qualified forwarding test.

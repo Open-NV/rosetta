@@ -1,0 +1,179 @@
+#!/usr/bin/expect -f
+
+proc track_status {value} {
+    global capture
+    set ::mode track
+    set path [file join [file dirname $capture] c8000v-track-status.txt]
+    set part "$path.part"
+    set handle [open $part w]
+    puts $handle $value
+    close $handle
+    file rename -force -- $part $path
+}
+
+proc track_query {phase expected} {
+    global readback_timeout_seconds timeout terms_prompt_pattern
+    set_stage_timeout "tracking $phase readback" $readback_timeout_seconds "full running-config scan"
+    set echo_count 0
+    set header_seen 0
+    set ended 0
+    set error_seen 0
+    set hostname_seen 0
+    set existing 0
+    set in_scope ""
+    set banner_delimiter ""
+    array set count {}
+    foreach line $expected { set count($line) 0 }
+    send -- "show running-config\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { set error_seen 1 }
+        -nocase -re {% invalid input|% incomplete command|% ambiguous command|% error|unknown command|--more--|press any key} {
+            set error_seen 1
+            exp_continue -continue_timer
+        }
+        -re {^([^\r\n]*)[\r\n]+} {
+            if {[catch {full_clean_line $expect_out(1,string)} line]} { set error_seen 1; exp_continue -continue_timer }
+            if {$line eq ""} { exp_continue -continue_timer }
+            if {$line eq "show running-config" || [regexp {^ROSETTA-C8000V#[ \t]*show running-config$} $line]} {
+                incr echo_count
+                if {$echo_count != 1 || $header_seen} { set error_seen 1 }
+                exp_continue -continue_timer
+            }
+            if {$banner_delimiter ne ""} {
+                if {$line eq $banner_delimiter} { set banner_delimiter "" }
+                exp_continue -continue_timer
+            }
+            if {[regexp {^banner[ \t]+[^ \t]+[ \t]+([^ \t]+)[ \t]*$} $line -> delimiter]} { set banner_delimiter $delimiter; exp_continue -continue_timer }
+            if {$line eq "Building configuration..."} { exp_continue -continue_timer }
+            if {[regexp {^Current configuration *: [0-9]+ bytes$} $line]} {
+                if {$header_seen || !$echo_count} { set error_seen 1 }
+                set header_seen 1
+                exp_continue -continue_timer
+            }
+            if {!$header_seen} { exp_continue -continue_timer }
+            if {$line eq "end"} { set ended 1; set in_scope ""; exp_continue -continue_timer }
+            if {$ended} { set error_seen 1; exp_continue -continue_timer }
+            if {[regexp {^hostname([ \t]|$)} $line]} {
+                if {$hostname_seen || $line ne "hostname ROSETTA-C8000V"} { set error_seen 1 }
+                set hostname_seen 1
+                set in_scope ""
+                exp_continue -continue_timer
+            }
+            if {[regexp {^interface (GigabitEthernet[12])$} $line]} {
+                set in_scope $line
+                if {[info exists count($line)]} { incr count($line) }
+                exp_continue -continue_timer
+            }
+            if {[regexp {^ip sla 101$} $line]} {
+                set in_scope $line
+                if {$phase eq "pre"} { set existing 1 }
+                incr count($line)
+                exp_continue -continue_timer
+            }
+            if {[regexp {^track 101([ \t]|$)} $line]} {
+                if {$phase eq "pre"} { set existing 1 }
+                if {[info exists count($line)]} { incr count($line) } else { set error_seen 1 }
+                set in_scope ""
+                exp_continue -continue_timer
+            }
+            if {[regexp {^ip route 203\.0\.113\.0 255\.255\.255\.0([ \t]|$)} $line]} {
+                if {$phase eq "pre"} { set existing 1 }
+                if {[info exists count($line)]} { incr count($line) } else { set error_seen 1 }
+                set in_scope ""
+                exp_continue -continue_timer
+            }
+            if {$in_scope ne "" && [string index $line 0] eq " "} {
+                if {[string match "interface *" $in_scope]} {
+                    set canonical " [string trimleft $line]"
+                    if {[regexp {^( description | ip address )} $canonical]} {
+                        if {$phase eq "pre"} { set existing 1 }
+                        set bound 0
+                        if {$in_scope eq "interface GigabitEthernet1" && $canonical in {" description LAB-TRACK-PRIMARY-ETHERNET" " ip address 192.0.2.1 255.255.255.252"}} { set bound 1 }
+                        if {$in_scope eq "interface GigabitEthernet2" && $canonical in {" description LAB-TRACK-BACKUP-ETHERNET" " ip address 198.51.100.1 255.255.255.252"}} { set bound 1 }
+                        if {$bound && [info exists count($canonical)]} { incr count($canonical) } elseif {$phase eq "post"} { set error_seen 1 }
+                    }
+                } elseif {$in_scope eq "ip sla 101"} {
+                    set canonical " [string trimleft $line]"
+                    if {[info exists count($canonical)]} { incr count($canonical) } elseif {$phase eq "post"} { set error_seen 1 }
+                }
+                exp_continue -continue_timer
+            }
+            if {[string index $line 0] ne " " && [string index $line 0] ne "\t"} { set in_scope "" }
+            exp_continue -continue_timer
+        }
+        -re {^ROSETTA-C8000V#[ \t]*(\x1b\[[0-9;]*m)*$} { }
+        timeout { return [list error [lrepeat [llength $expected] unavailable]] }
+        eof { return [list error [lrepeat [llength $expected] unavailable]] }
+    }
+    if {$error_seen || $echo_count != 1 || !$header_seen || !$ended || !$hostname_seen || $banner_delimiter ne ""} {
+        return [list error [lrepeat [llength $expected] unavailable]]
+    }
+    if {$phase eq "pre"} { return [list [expr {$existing ? "preexisting" : "clean"}] {}] }
+    set result {}
+    foreach line $expected {
+        if {$count($line) == 1} { lappend result matched } elseif {$count($line) > 1} { lappend result duplicate } else { lappend result not-present }
+    }
+    return [list ok $result]
+}
+
+proc track_readback_run {} {
+    global capture
+    set ::mode track
+    set ::label "IP SLA tracking"
+    set ::preexisting "preexisting-track"
+    set directory [file dirname [info script]]
+    set expected {
+        "interface GigabitEthernet1"
+        " description LAB-TRACK-PRIMARY-ETHERNET"
+        " ip address 192.0.2.1 255.255.255.252"
+        "interface GigabitEthernet2"
+        " description LAB-TRACK-BACKUP-ETHERNET"
+        " ip address 198.51.100.1 255.255.255.252"
+        "ip sla 101"
+        " icmp-echo 192.0.2.2 source-interface GigabitEthernet1"
+        " frequency 10"
+        " timeout 1000"
+        "track 101 ip sla 101 reachability"
+        "ip route 203.0.113.0 255.255.255.0 192.0.2.2 track 101"
+        "ip route 203.0.113.0 255.255.255.0 198.51.100.2 250"
+    }
+    set source [open [file join $directory track.cfg] r]
+    set fixed [read $source 2049]
+    close $source
+    if {$fixed ne "[join $expected \n]\n"} { track_status candidate-not-fixed; exit 1 }
+    set status_path [file join [file dirname $capture] c8000v-track-status.txt]
+    file delete -force -- $status_path "$status_path.part" $capture "$capture.part"
+    checked_command "end" {ROSETTA-C8000V# *$} "leave setup before tracking preflight"
+    checked_command "terminal length 0" {ROSETTA-C8000V# *$} "disable pagination for tracking preflight"
+    lassign [track_query pre $expected] state ignored
+    if {$state ne "clean"} { track_status [expr {$state eq "preexisting" ? "preexisting-track" : "preflight-error"}]; exit 1 }
+    checked_command "configure terminal" {ROSETTA-C8000V\(config\)# *$} "enter tracking candidate configuration"
+    set acceptance {}
+    set index 0
+    foreach candidate $expected {
+        incr index
+        set result [tuning_command [string trim $candidate] $index]
+        lappend acceptance $result
+        puts stderr "C8000V stage: tracking command $index $result"
+        if {$result eq "accepted" && $index in {3 6 10 11}} {
+            checked_command "end" {ROSETTA-C8000V# *$} "leave candidate submode"
+            checked_command "configure terminal" {ROSETTA-C8000V\(config\)# *$} "return to global configuration"
+        }
+    }
+    checked_command "end" {ROSETTA-C8000V# *$} "finish tracking candidate"
+    checked_command "terminal length 0" {ROSETTA-C8000V# *$} "disable pagination for tracking readback"
+    lassign [track_query post $expected] state readbacks
+    if {$state ne "ok"} { set readbacks [lrepeat [llength $expected] unavailable] }
+    set output [open "$capture.part" w]
+    puts $output "Synthetic IOS XE tracking candidate:"
+    foreach line $expected { puts $output $line }
+    puts $output "Individual command acceptance results:"
+    for {set i 0} {$i < [llength $acceptance]} {incr i} { puts $output "command [expr {$i + 1}] [lindex $acceptance $i]" }
+    puts $output "Individual canonical readback results:"
+    for {set i 0} {$i < [llength $readbacks]} {incr i} { puts $output "readback [expr {$i + 1}] [lindex $readbacks $i]" }
+    close $output
+    file rename -force -- "$capture.part" $capture
+    track_status complete
+    puts stderr "C8000V stage: tracking command and readback outcomes captured"
+}
+

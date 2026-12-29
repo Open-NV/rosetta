@@ -42,6 +42,21 @@ if [ "${ROSETTA_C8000V_READBACK:-scoped}" = bgp ]; then
     exit 0
 fi
 
+if [ "${ROSETTA_C8000V_READBACK:-scoped}" = track ]; then
+    status=/captures/c8000v-track-status.txt
+    rm -f "$status" "$status.part" "$capture"
+    export ROSETTA_C8000V_SETTLE=1
+    runner_status=0
+    timeout --signal=TERM --kill-after=30s 50m \
+        expect -f /lab/run-c8000v.exp "$image" "$capture" || runner_status=$?
+    test -s "$status" || { echo 'C8000V tracking runner did not produce a fixed result status.' >&2; exit 1; }
+    [ "$(cat "$status")" = complete ] && [ "$runner_status" -eq 0 ] && test -s "$capture" || {
+        echo 'C8000V tracking configuration or private readback did not complete.' >&2; exit 1;
+    }
+    echo 'C8000V tracking configuration and bounded readback captured.'
+    exit 0
+fi
+
 if [ "${ROSETTA_C8000V_READBACK:-scoped}" = tuning ] || [ "${ROSETTA_C8000V_READBACK:-scoped}" = flex ] || [ "${ROSETTA_C8000V_READBACK:-scoped}" = hosting ]; then
     status="/captures/c8000v-$ROSETTA_C8000V_READBACK-status.txt"
     rm -f "$status" "$status.part"
