@@ -1,0 +1,737 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-communities-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "communities-bare",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.71 remote-as 64513",
+        "   neighbor 192.0.2.71 send-community"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 192.0.2.71 remote-as 64513",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "neighbor 192.0.2.71 send-community",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.71 remote-as 64513",
+        "   neighbor 192.0.2.71 send-community"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "communities-standard",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.72 remote-as 64513",
+        "   neighbor 192.0.2.72 send-community standard"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 192.0.2.72 remote-as 64513",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "neighbor 192.0.2.72 send-community standard",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.72 remote-as 64513",
+        "   neighbor 192.0.2.72 send-community standard"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "communities-extended",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.73 remote-as 64513",
+        "   neighbor 192.0.2.73 send-community extended"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 192.0.2.73 remote-as 64513",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "neighbor 192.0.2.73 send-community extended",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.73 remote-as 64513",
+        "   neighbor 192.0.2.73 send-community extended"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "communities-large",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.74 remote-as 64513",
+        "   neighbor 192.0.2.74 send-community large"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 192.0.2.74 remote-as 64513",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "neighbor 192.0.2.74 send-community large",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.74 remote-as 64513",
+        "   neighbor 192.0.2.74 send-community large"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "communities-standard-extended",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.75 remote-as 64513",
+        "   neighbor 192.0.2.75 send-community standard extended"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 192.0.2.75 remote-as 64513",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "neighbor 192.0.2.75 send-community standard extended",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.75 remote-as 64513",
+        "   neighbor 192.0.2.75 send-community standard extended"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "communities-standard-large",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.76 remote-as 64513",
+        "   neighbor 192.0.2.76 send-community standard large"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 192.0.2.76 remote-as 64513",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "neighbor 192.0.2.76 send-community standard large",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.76 remote-as 64513",
+        "   neighbor 192.0.2.76 send-community standard large"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "communities-extended-large",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.77 remote-as 64513",
+        "   neighbor 192.0.2.77 send-community extended large"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 192.0.2.77 remote-as 64513",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "neighbor 192.0.2.77 send-community extended large",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.77 remote-as 64513",
+        "   neighbor 192.0.2.77 send-community extended large"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "communities-all-explicit",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.78 remote-as 64513",
+        "   neighbor 192.0.2.78 send-community standard extended large"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 192.0.2.78 remote-as 64513",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "neighbor 192.0.2.78 send-community standard extended large",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.78 remote-as 64513",
+        "   neighbor 192.0.2.78 send-community standard extended large"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "communities-ipv6-internal",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 2001:db8:201::79 remote-as 64512",
+        "   neighbor 2001:db8:201::79 send-community large"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 2001:db8:201::79 remote-as 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "neighbor 2001:db8:201::79 send-community large",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 2001:db8:201::79 remote-as 64512",
+        "   neighbor 2001:db8:201::79 send-community large"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "communities-group-ipv4",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor LAB-PEERS peer group",
+        "   neighbor LAB-PEERS remote-as 64513",
+        "   neighbor LAB-PEERS send-community",
+        "   neighbor 198.51.100.1 peer group LAB-PEERS",
+        "   address-family ipv4",
+        "      neighbor LAB-PEERS activate"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor LAB-PEERS peer group",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "neighbor LAB-PEERS remote-as 64513",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "neighbor LAB-PEERS send-community",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "neighbor 198.51.100.1 peer group LAB-PEERS",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "address-family ipv4",
+          "mode": "fabric-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "neighbor LAB-PEERS activate",
+          "mode": "fabric-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 8,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor LAB-PEERS peer group",
+        "   neighbor LAB-PEERS remote-as 64513",
+        "   neighbor LAB-PEERS send-community",
+        "   neighbor 198.51.100.1 peer group LAB-PEERS",
+        "   address-family ipv4",
+        "      neighbor LAB-PEERS activate"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "communities-group-ipv6",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor LAB-V6 peer group",
+        "   neighbor LAB-V6 remote-as 64513",
+        "   neighbor LAB-V6 send-community standard large",
+        "   neighbor 2001:db8:201::80 peer group LAB-V6",
+        "   address-family ipv6",
+        "      neighbor LAB-V6 activate"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor LAB-V6 peer group",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "neighbor LAB-V6 remote-as 64513",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "neighbor LAB-V6 send-community standard large",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "neighbor 2001:db8:201::80 peer group LAB-V6",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "address-family ipv6",
+          "mode": "fabric-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "neighbor LAB-V6 activate",
+          "mode": "fabric-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 8,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor LAB-V6 peer group",
+        "   neighbor LAB-V6 remote-as 64513",
+        "   neighbor LAB-V6 send-community standard large",
+        "   neighbor 2001:db8:201::80 peer group LAB-V6",
+        "   address-family ipv6",
+        "      neighbor LAB-V6 activate"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "communities-group-internal",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor LAB-IBGP peer group",
+        "   neighbor LAB-IBGP remote-as 64512",
+        "   neighbor LAB-IBGP send-community extended",
+        "   neighbor 192.0.2.81 peer group LAB-IBGP"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor LAB-IBGP peer group",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "neighbor LAB-IBGP remote-as 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "neighbor LAB-IBGP send-community extended",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "neighbor 192.0.2.81 peer group LAB-IBGP",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor LAB-IBGP peer group",
+        "   neighbor LAB-IBGP remote-as 64512",
+        "   neighbor LAB-IBGP send-community extended",
+        "   neighbor 192.0.2.81 peer group LAB-IBGP"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "passed",
+  "captured_utc": "2026-12-29T14:04:26.255721+00:00"
+}

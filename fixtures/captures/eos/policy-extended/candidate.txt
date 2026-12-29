@@ -1,0 +1,55 @@
+hostname ROSETTA-EOS-BGP-POLICY
+ip routing
+interface Loopback101
+description LAB-ROSETTA-BGP-POLICY-ROUTER-ID
+ip address 192.0.2.10/32
+exit
+interface Ethernet1
+description LAB-ROSETTA-BGP-POLICY-PEER-LINK
+no switchport
+ip address 192.0.2.101/30
+exit
+ip route 198.51.100.0/25 Null0
+ip route 198.51.100.128/25 Null0
+ip prefix-list LAB-PEER-IN seq 10 permit 203.0.113.0/25
+ip prefix-list LAB-PEER-IN seq 20 permit 203.0.113.128/25
+ip prefix-list LAB-DENY-IN seq 10 permit 203.0.113.128/25
+ip prefix-list LAB-EOS-OUT seq 10 permit 198.51.100.0/25
+ip prefix-list LAB-EOS-OUT seq 20 permit 198.51.100.128/25
+ip prefix-list LAB-DENY-OUT seq 10 permit 198.51.100.128/25
+route-map LAB-PEER-IN permit 10
+match ip address prefix-list LAB-PEER-IN
+continue 30
+exit
+route-map LAB-PEER-IN deny 20
+match ip address prefix-list LAB-PEER-IN
+exit
+route-map LAB-PEER-IN deny 30
+match ip address prefix-list LAB-DENY-IN
+exit
+route-map LAB-PEER-IN permit 40
+match ip address prefix-list LAB-PEER-IN
+exit
+route-map LAB-EOS-OUT permit 10
+match ip address prefix-list LAB-EOS-OUT
+continue
+exit
+route-map LAB-EOS-OUT deny 20
+match ip address prefix-list LAB-DENY-OUT
+exit
+route-map LAB-EOS-OUT permit 30
+match ip address prefix-list LAB-EOS-OUT
+set metric 75
+set community 64512:120 additive
+exit
+router bgp 64512
+router-id 192.0.2.101
+neighbor 192.0.2.102 remote-as 64513
+neighbor 192.0.2.102 route-map LAB-PEER-IN in
+neighbor 192.0.2.102 route-map LAB-EOS-OUT out
+neighbor 192.0.2.102 send-community extended
+address-family ipv4
+neighbor 192.0.2.102 activate
+network 198.51.100.0/25
+network 198.51.100.128/25
+end

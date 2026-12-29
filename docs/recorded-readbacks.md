@@ -82,12 +82,14 @@ The [per-trial ledger](../inventory/eos-campaigns.psv) pins each report digest, 
 
 | Recorded result | Checks | What to investigate |
 |---|---:|---|
-| Selected lines matched | 489 | Confirm dependencies and behavior before using any setting. |
+| Selected lines matched | 501 | Confirm dependencies and behavior before using any setting. |
 | CLI rejected a command | 57 | Check image, interface type, mode and release prerequisites. |
 | Unexpected prompt | 45 | Verify the runner recognized the right mode before interpreting acceptance. |
 | Expected lines missing after accepted commands | 40 | Inspect scope, defaults, syntax normalization and active state. |
 
-The second comparison covers 489 matches. Of those, 349 were identical, 109 had equivalent typed models and 31 lacked a complete standalone comparison. Of the matched cases, 259 passed all offline checks. The results cover 631 attempts in 107 reports, including repeat attempts.
+The second comparison covers 501 matches. Of those, 361 were identical, 109 had equivalent typed models and 31 lacked a complete standalone comparison. Of the matched cases, 258 passed all offline checks. The results cover 643 attempts in 108 reports, including repeat attempts.
+
+All twelve [EOS community selector checks](../fixtures/captures/eos/community-selection/trial-1.json) matched. Each carries an advertisement review flag. An unlimited route ceiling also triggers capacity review even when the input matches the running line.
 
 In [prefix boundary trial 2](../fixtures/captures/eos/prefix-boundaries/trial-2.json), two zero-count commands used the shorter returned form as the expected text. The audit compares the expected lines to observed lines. Both literal inputs still differ from their readbacks. [Specific regression checks](../tests/opennv/test_eos_bgp_limit_observations.py) cover both comparisons.
 

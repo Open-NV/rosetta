@@ -188,3 +188,38 @@ def test_campaign_independent_peers_and_group_families():
                 else text.replace("address-family ipv6", "address-family ipv4")
             )
             assert filter_readback(swapped, expected)[1] == expected[-2:]
+
+
+def test_twelve_scopes_match_the_isolated_readback():
+    import hashlib
+    from datetime import datetime
+
+    from lab.eos.campaign.validate_report import validate_report
+
+    root = BASE / "fixtures/captures/eos/community-selection"
+    path = root / "trial-1.json"
+    record = json.loads((root / "provenance.json").read_text())
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == record["artifact_sha256"]
+    assert record["runner_revision"] == "8775467d47045f5a55e0a147dac751559d3ec48b"
+    assert record["release"] == "4.35.8M" and record["configuration_only"]
+    assert record["archive_sha512"] in (BASE / "lab/eos/run.sh").read_text()
+    assert len(record["runner_sha256"]) == 5
+    for name, sha in record["runner_sha256"].items():
+        assert hashlib.sha256((BASE / name).read_bytes()).hexdigest() == sha
+    report = json.loads(path.read_text())
+    assert report["case_set_id"] == "eos-communities-v1"
+    assert (
+        datetime.fromisoformat(record["started_utc"])
+        < datetime.fromisoformat(report["captured_utc"]).replace(microsecond=0)
+        <= datetime.fromisoformat(record["finished_utc"])
+    )
+    assert report["network_mode"] == "none" and report["raw_cli_output_retained"] is False
+    assert len(report["cases"]) == len(validate_report(path)) == 12
+    for row in report["cases"]:
+        assert row["cli_status"] == "accepted" and row["status"] == "passed"
+        assert row["readback"] == row["expected_readback"]
+        observed = "\n".join(row["readback"]) + "\n"
+        submitted = [entry["command"] for entry in row["commands"]]
+        assert submitted == ["configure", *(s.strip() for s in row["readback"]), "end"]
+        data = parse("eos", observed)
+        assert parse("eos", translate("eos", data)) == data

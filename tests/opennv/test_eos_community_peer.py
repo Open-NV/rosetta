@@ -100,3 +100,84 @@ def test_capture_modes_are_isolated_and_selector_is_not_free_form(monkeypatch, t
         invoke.worker_source(selector="standard")
     with pytest.raises(ValueError):
         continue_policy.steps(session.STEPS, selector="extended")
+
+
+@pytest.mark.parametrize("selector", ["standard", "extended"])
+def test_saved_exchange_checks_the_allowed_prefix_on_the_expected_peer(selector):
+    import hashlib
+    from datetime import datetime
+
+    mode = "policy-" + selector
+    root = BASE / "fixtures/captures/eos" / mode
+    (trial,) = list(root.glob("trial-*.json"))
+    record = json.loads(trial.read_text())
+    assert record["platform"] == "eos" and record["release"] == "4.35.8M"
+    assert (
+        record["selector"] == selector
+        and not record["forwarding_tested"]
+        and not record["persistence_tested"]
+    )
+    assert record["archive_sha512"] in (BASE / "lab/eos/run.sh").read_text()
+    assert record["runner_revision"] == "8775467d47045f5a55e0a147dac751559d3ec48b"
+    assert set(record["runner_sha256"]) == {
+        "lab/eos/" + name
+        for name in (
+            "run.sh",
+            "cli_session.py",
+            "peer/peer_worker.py",
+            "peer/prepare.py",
+            "peer/invoke.py",
+            "policy/continue_policy.py",
+            "policy/session.py",
+            "policy/invoke.py",
+            "policy/med_wire.py",
+            "policy/community_wire.py",
+            "policy/peer_worker.py",
+        )
+    }
+    for name, digest in record["runner_sha256"].items():
+        assert hashlib.sha256((BASE / name).read_bytes()).hexdigest() == digest
+    assert record["artifacts"] == {
+        name: hashlib.sha256((root / name).read_bytes()).hexdigest()
+        for name in ("candidate.txt", "communities.cfg", "exchange.json")
+    }
+    cli = (root / "candidate.txt").read_text().splitlines()
+    assert [command.replace("interface Ethernet1/1", "interface Ethernet1") for command in cli] == [
+        cmd for cmd, _ in continue_policy.steps(session.STEPS, med=True, selector=selector)
+    ]
+    observed = (root / "communities.cfg").read_text()
+    assert observed == continue_policy.selected_config(observed, med=True, selector=selector)
+    assert parse("eos", observed) == parse("eos", selected(selector))
+    event = json.loads((root / "exchange.json").read_text())
+    assert (
+        datetime.fromisoformat(record["started_utc"])
+        < datetime.fromisoformat(event["captured_utc"]).replace(microsecond=0)
+        <= datetime.fromisoformat(record["finished_utc"])
+    )
+    assert event["container_network_mode"] == "none" and event["peer_namespace"] == "rosetta-peer"
+    assert not event["raw_cli_output_retained"]
+    assert event["synthetic_policy"] == {
+        "accepted_inbound": "203.0.113.0/25",
+        "denied_inbound": "203.0.113.128/25",
+        "accepted_outbound": "198.51.100.0/25",
+        "denied_outbound": "198.51.100.128/25",
+    }
+    checks = event["checks"]
+    assert checks["community_selector"] == selector
+    assert checks["exported_med"] == 75
+    assert checks["exported_standard_communities"] == (
+        ["64512:120"] if selector == "standard" else []
+    )
+    assert checks["other_community_attributes"] is False
+    assert checks["outbound_exact_set"] == ["198.51.100.0/25"]
+    for key in (
+        "inbound_rechecked_after_export",
+        "inbound_allowed_selected_via_peer",
+        "inbound_denied_absent",
+        "both_export_candidates_selected_locally",
+        "outbound_denied_absent",
+        "accepted_inbound_absent_after_withdrawal",
+        "local_allowed_export_still_present",
+        "local_denied_export_still_present",
+    ):
+        assert checks[key] is True

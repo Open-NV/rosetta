@@ -1,0 +1,32 @@
+{
+  "platform": "eos",
+  "release": "4.35.8M",
+  "image": "cEOSarm-lab-4.35.8M.tar.xz",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "started_utc": "2026-12-29T14:04:32Z",
+  "finished_utc": "2026-12-29T14:05:44Z",
+  "runner_revision": "8775467d47045f5a55e0a147dac751559d3ec48b",
+  "runner_sha256": {
+    "lab/eos/run.sh": "0c7aeee619a7535a5733e80d5df59e9ea6606ec95741810001105e30c856454c",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/peer/invoke.py": "d2d5db1df3683302cb44de09cef3c57d6d284b6306ac20088e18d96d6fb7d3d4",
+    "lab/eos/peer/peer_worker.py": "d24d261d970cd6b81bb7ad309e5aa25130b238271c449c4eb3dfac870ae50cc9",
+    "lab/eos/peer/prepare.py": "31b70d5cd78d872070d31af94ed338aec1f40b5fd20251117d10973d051b8962",
+    "lab/eos/policy/continue_policy.py": "b16da2ade5694d0128473972873262a4b218db7a3ea2e6539b6138e45debc406",
+    "lab/eos/policy/med_wire.py": "8e96a24b2ef852c7a7fdb21138e50b34fdcf35fc88f328a3da0c5ed1d2b7f273",
+    "lab/eos/policy/community_wire.py": "029b37851bb81b08f7392a38ad83d1b7bddc62a459448522eb6e545078a0ad75",
+    "lab/eos/policy/peer_worker.py": "6b4fa677ea7bc180c0ef77f95445e2be64eb135b94ea081fabc6a3b4f6afaad1",
+    "lab/eos/policy/session.py": "46d2c33c80680d1f1e84be3c78049992281d46eabeb5263138ccba499ab527d9",
+    "lab/eos/policy/invoke.py": "6610c07a327be54b09333e8e9af941dad87ca53fe003659f161517968f24117e"
+  },
+  "artifacts": {
+    "candidate.txt": "7cd22a636df4a4bdcb2826fb3ad602a1b84c58a7daa3f842de1b38e200565c2f",
+    "communities.cfg": "66f7083bdfdb5024ce6c22460af46bb71237e026f8b376aaf6ec5685d35448e1",
+    "exchange.json": "b416b214f5f146a0659020aff16c45862d106c19310258f899c283cee3c7eb01"
+  },
+  "interval_precision_seconds": 1,
+  "forwarding_tested": false,
+  "persistence_tested": false,
+  "selector": "standard",
+  "scope": "Isolated IPv4 eBGP policy exchange with an explicit community selector. The peer checked the exact export set, MED and standard community on every IPv4 announcement. No extended or large communities were originated."
+}

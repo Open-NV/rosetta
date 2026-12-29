@@ -179,7 +179,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Session protection | V | [local-readback 867](#source-867) | — | [Vector 5](../../fixtures/typed/iosxe.json#L3141) | TTL security, multihop, password reference, update source and allowed AS |
 | Timers and restart | V | [local-readback 880](#source-880) | [Path](../schema/search.md#match-iosxe-timers-and-restart) | [Vector 10](../../fixtures/typed/iosxe.json#L3115) · [Strict 3](../../fixtures/research/iosxe.json#L2705) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
 | Policy attachment | V | [local-readback 867](#source-867) | — | [Vector 4](../../fixtures/typed/iosxe.json#L3268) · [Strict 1](../../fixtures/research/iosxe.json#L1137) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
-| Prefix limits | V | [local-readback 1005](#source-1005) · [local-mismatch 1006](#source-1006) | [Path](../schema/search.md#match-iosxe-prefix-limits) | [Strict 11](../../fixtures/research/iosxe.json#L1368) · [Inspect 1](../../fixtures/research/iosxe.json#L738) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
+| Prefix limits | V | [local-readback 1005](#source-1005) · [local-mismatch 1006](#source-1006) · [local-mismatch 1026](#source-1026) | [Path](../schema/search.md#match-iosxe-prefix-limits) | [Strict 11](../../fixtures/research/iosxe.json#L1368) · [Inspect 1](../../fixtures/research/iosxe.json#L738) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | V | [local-readback 867](#source-867) | — | [Vector 6](../../fixtures/typed/iosxe.json#L3222) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | — | [Path](../schema/search.md#match-iosxe-path-selection) | [Strict 5](../../fixtures/research/iosxe.json#L1123) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
 | Route reflection | V | — | [Path](../schema/search.md#match-iosxe-route-reflection) | [Strict 3](../../fixtures/research/iosxe.json#L745) | Client, cluster ID, advertise additional paths, route server and next hop |
@@ -734,3 +734,9 @@ On nine external peers all 20 commands were accepted. Nineteen lines matched ver
 **local-mismatch** · [C8000V 17.18.5 explicit default trial 1](../../fixtures/captures/iosxe/c8000v-limits/readback.txt)
 
 The explicit 75 percent line for 192.0.2.19 was accepted but its literal spelling was absent in global BGP. This trial did not check the form with the threshold omitted.
+
+### Source 1026
+
+**local-mismatch** · [Catalyst 8000V 17.18.5 global default controls trial 1](../../fixtures/captures/iosxe/c8000v-limitdefaults/trial-1.json)
+
+All twelve commands were accepted. The post-check matched only the process and router ID. All five neighbor definitions and limits were absent from the scoped match. No alternative threshold spelling was confirmed.

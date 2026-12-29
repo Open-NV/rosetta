@@ -42,3 +42,16 @@ The [EOS inputs](../fixtures/research/eos.json) include the following distinctio
 * Explicit IPv4 activation may be affected by defaults. Confirm transport family compatibility before using a group with mixed member addresses. Verify the effective export policy and attributes received by another speaker.
 
 [Tests](../tests/opennv/test_eos_bgp_communities.py) exercise each ordering of the supported selectors, missing definitions and incorrect scope. The [fixed campaign](../lab/eos/campaign/communities-v1.json) uses one owner per CLI case. Run `bash lab/eos/run.sh campaign-communities` on an isolated licensed guest. A configuration match alone gives no evidence about BGP UPDATE contents.
+
+On cEOSarm 4.35.8M, [12 selected-line comparisons](../fixtures/captures/eos/community-selection/trial-1.json) matched, including the explicit three-type spelling and the bare spelling on separate neighbors. A group with an IPv4 member and a group with an IPv6 member each retained the corresponding family activation. An internal group retained its extended selector without an explicit activation in the candidate. These checks say nothing about inherited policy precedence or mixed-family peers.
+
+### What the isolated eBGP peer received
+
+On two fresh guests, the same [route policy](../fixtures/captures/eos/policy-standard/communities.cfg) admitted one documentation prefix and set MED 75 and standard community `64512:120` at the final permit. Only the neighbor selector changed. The [worker](../lab/eos/policy/peer_worker.py) checked every IPv4 announcement, including updates received while waiting for the inbound withdrawal.
+
+| Peer selector | Accepted outbound prefix | Observed MED | Observed standard community |
+|---|---|---:|---|
+| [standard](../fixtures/captures/eos/policy-standard/exchange.json) | 198.51.100.0/25 | 75 | 64512:120 |
+| [extended](../fixtures/captures/eos/policy-extended/exchange.json) | 198.51.100.0/25 | 75 | Absent |
+
+The denied half of the /24 never arrived at the peer during either trial. Both local candidates remained selected. The extended-only control tested suppression of a standard tag. Neither trial originated large or extended communities, used peer groups or measured forwarding. [Repeat the comparison](../lab/eos/policy/README.md#standard-community-export) in an isolated environment. [Tests](../tests/opennv/test_eos_community_peer.py) verify the recorded controls, line scope and worker assembly.

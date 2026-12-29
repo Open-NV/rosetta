@@ -13,6 +13,7 @@ carrier/trial-1.json|54aaca8d15dcfcbafc79c4bad08dbf5ba8158d04ec0d889af753408bde6
 carrier/trial-2.json|29935767fe3f74c550039731280f9c60d7393845076d63aa29294110eb49348f|current-plan|2|0|2|1|2|0|0|0|2|
 carrier/trial-3.json|5208962c92418f35d52b9db36e5e51fea95d29964cde7cf3b2400dcccf040273|current-plan|3|0|2|0|3|0|0|0|2|
 carrier/trial-4.json|ad20fb630132ab4799e8704a7006bd750d1a88c20ee24dfdf0fe1e01294620b8|current-plan|5|0|0|0|5|0|0|0|2|
+community-selection/trial-1.json|7b2d52b34d0dde45f0069fa706a5afcc014de3f907fbaf737512fde467182e65|current-plan|12|0|0|0|12|0|0|0|0|
 compat/trial-1.json|c2ace81644a8b40cf33eb65c5227ecf64f954af1362314fc4fbc6b8494a873ad|current-plan|4|0|2|0|4|0|0|0|4|
 compat/trial-2.json|1b0d7e4b7d1d277f81a17d0dc256260eb8011c78c333aa7c2b476c7983b5b91f|current-plan|4|1|1|0|4|0|0|0|4|
 compat/trial-3.json|3e82893e408d5c3beb5b9552bad612e55587ed6f8d1037f256909963598f5641|current-plan|4|1|1|0|4|0|0|0|4|
@@ -71,7 +72,7 @@ pbr/trial-2.json|7135a93e5dcaf07a8ff7af1d258b2ce465df149152b3a7a03d2109b7c26aa15
 pbr/trial-3.json|2072b79cc83e09509c161a5c205926011c2c00cb3f6af7bbe72f8dee4efd7e88|current-plan|1|0|0|2|1|0|0|0|0|
 pbr/trial-4.json|ac47b410c4c85d728c2d64be1463c644779562b29ac95ca264f9ab34d3883c95|current-plan|3|0|0|0|1|2|0|0|0|
 pbr/trial-5.json|fbe29579585a012b24f46c5ed21c0d904ec0b032d863cb4e8a180509264249f3|current-plan|3|0|0|0|1|2|0|0|0|
-prefix-boundaries/trial-1.json|5b20d9c48d81550d244e777e83e8e24c035130717496dff0a79250c1b3236d31|current-plan|10|1|0|1|10|0|0|0|10|
+prefix-boundaries/trial-1.json|5b20d9c48d81550d244e777e83e8e24c035130717496dff0a79250c1b3236d31|current-plan|10|1|0|1|10|0|0|0|9|
 prefix-boundaries/trial-2.json|9a9671036caff9b812a19e25f8f9604cc5ca9c6782e748430c7d84448e467b75|current-plan|8|0|0|0|8|0|0|0|8|
 pvlan/trial-1.json|80e5305b9742548f2591c01bef3b8e6cbd687ebd2f97b2a9306629ba1fc1055f|current-plan|6|0|0|0|2|0|0|4|2|pvlan-isolated pvlan-community pvlan-secondary-trunk pvlan-promiscuous
 qinq/trial-1.json|22ca807827fe78f0e9923d47c0256bc4b5a2229274da450a01dedebbd6106cbf|packet-extended|3|0|0|0|1|2|0|0|2|
