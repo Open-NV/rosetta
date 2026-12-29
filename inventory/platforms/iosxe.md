@@ -224,7 +224,7 @@ Example links open the first case in each group. Vector includes independent exp
 | EVPN multihoming | P | — | [Path](../schema/search.md#match-iosxe-evpn-multihoming) | [Strict 3](../../fixtures/research/iosxe.json#L1151) | ESI, DF election, aliasing, mass withdrawal and split horizon |
 | DC interconnect | ? | — | — | — | Multisite, border gateway, split horizon, VNI translation and storm control |
 | LISP and fabric access | P | — | [Path](../schema/search.md#match-iosxe-lisp-and-fabric-access) | [Vector 2](../../fixtures/typed/iosxe.json#L4668) · [Strict 8](../../fixtures/research/iosxe.json#L1179) | EID, RLOC, map resolver/server, instance IDs and policy groups |
-| OTV | P | [documented 831](#source-831) · [caveat 832](#source-832) · [documented 836](#source-836) | [Path](../schema/search.md#match-iosxe-otv) | [Strict 14](../../fixtures/research/iosxe.json#L1165) · [Inspect 1](../../fixtures/research/iosxe.json#L892) | Join interface, internal VLAN, adjacency server and AED election |
+| OTV | P | [documented 831](#source-831) · [caveat 832](#source-832) · [documented 836](#source-836) · [caveat 934](#source-934) | [Path](../schema/search.md#match-iosxe-otv) | [Strict 14](../../fixtures/research/iosxe.json#L1165) · [Inspect 1](../../fixtures/research/iosxe.json#L892) | Join interface, internal VLAN, adjacency server and AED election |
 | GENEVE and GRETAP | ? | — | — | — | Encapsulation, bridge membership, UDP, learning, MTU and mappings |
 
 ## Security
@@ -668,3 +668,9 @@ Cisco documents a Manager policy for SD-Routing devices in autonomous routing mo
 **local-readback** · [Catalyst 8000V 17.18.5 IP SLA tracking trial 1](../../fixtures/captures/iosxe/c8000v-track/trial-1.json)
 
 All 13 commands accepted and matched once. Two Ethernet descriptions and IPv4 addresses, unscheduled ICMP echo with a source interface, object tracking and primary and floating backup routes. Autonomous configuration only. No peer, route installation or failover test.
+
+### Source 934
+
+**caveat** · [ASR 1000 OTV over Ethernet](https://www.cisco.com/c/en/us/support/docs/routers/asr-1000-series-aggregation-services-routers/117157-configure-otv-00.html)
+
+Cisco's example targets ASR 1000 running IOS XE 3.5S or later. Validate the join interface, site and extended VLANs, peer adjacency and path MTU separately from any IOSv or Catalyst 8000V parser result.

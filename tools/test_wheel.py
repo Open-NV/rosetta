@@ -152,18 +152,16 @@ def main():
             separate = check_separate_artifacts()
             from opennv_rosetta import controller
 
-            for sample in (
-                "aar",
-                "omp",
-                "sig",
-                "tags",
-                "variants/services",
-                "variants/joint",
-                "variants/applications",
-            ):
-                native = (FIXTURES / "controller" / f"{sample}.cfg").read_text()
-                review = controller.audit(native)
-                assert review["round_trip"] and bool(review["unresolved"]) == (sample == "tags")
+            samples = sorted((FIXTURES / "controller").rglob("*.cfg"))
+            assert (
+                len(samples) >= 13
+                and (FIXTURES / "controller/scenarios/aar-path-preference.cfg") in samples
+            )
+            for sample in samples:
+                review = controller.audit(sample.read_text())
+                assert review["round_trip"] and bool(review["unresolved"]) == (
+                    sample.name == "tags.cfg"
+                )
             # Load only the comparison helper. Never put the checkout on sys.path
             # or execute the baseline writer in the helper's __main__ block.
             fingerprint = runpy.run_path(str(CHECKOUT / "tools/syntax_baseline.py"))["fingerprint"]

@@ -1,0 +1,77 @@
+{
+  "candidate_sha256": {
+    "discard": "ce2021782e73188fc5ea62dafd19bf2d632b61121a5da5da05af6fc8772e8a70",
+    "forward": "1e7bad043d3de45da680c5408e4be3acdcbf14f97c69fe528fa1d539bd28a5ca"
+  },
+  "configuration_restored": true,
+  "container": {
+    "cpus": 1,
+    "memory_gib": 3,
+    "network": "none"
+  },
+  "ended_utc": "2026-12-29T08:26:44Z",
+  "guest": {
+    "emulation": "qemu-system-x86_64 TCG",
+    "memory_mib": 2048,
+    "vcpus": 1
+  },
+  "host_network_or_uplink_used": false,
+  "iso": {
+    "name": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+    "sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+    "signature_verified": true
+  },
+  "last_step": "complete",
+  "metrics": {
+    "discard_option_82_requests": 0,
+    "discard_untagged_requests": 2,
+    "forward_option_82_requests": 3,
+    "forward_untagged_requests": 2,
+    "restore_option_82_requests": 3,
+    "restore_untagged_requests": 2
+  },
+  "observed_utc": "2026-12-29T08:26:44.457363+00:00",
+  "original_report_sha256": "be1618a946c2a1b555b02da599255162755564042bec8d7b6b91575b2a9e618c",
+  "physical_forwarding_asserted": false,
+  "probe_sha256": "6100490b0dc71f9886834018cd13387d3bc54f41307b057abde6ae8693fd1e0c",
+  "reason": null,
+  "runner_exit": 0,
+  "runner_revision": "b8495ab812199ddc2da61696127d6c19c3694336",
+  "runner_sha256": {
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/vyos/macsec/run.exp": "8c1d2139be84809bea86c2dd74795d780e5657e1fccf33b7391ae044590f6d4a",
+    "lab/vyos/relayguard/bundle.py": "c0105f18cc7445caf3a0484771d4f5f516b115e7b080f9acee46f32699d3fb40",
+    "lab/vyos/relayguard/discard.set": "ce2021782e73188fc5ea62dafd19bf2d632b61121a5da5da05af6fc8772e8a70",
+    "lab/vyos/relayguard/forward.set": "1e7bad043d3de45da680c5408e4be3acdcbf14f97c69fe528fa1d539bd28a5ca",
+    "lab/vyos/relayguard/probe.py": "fa88b89dbbd361105392e55c137c742bbf7f6349392829c08ccd54099a4ac889",
+    "lab/vyos/relayguard/report.py": "c2d9211cb9abf1043a121418b8d65a85fe14126ed41e461af2c04675950825dc",
+    "lab/vyos/relayprobe/probe.py": "11d650abf594eebd35a137141e58fd30cc4294d102d211e5b1fe4d442a0ad1b8",
+    "lab/vyos/run-container.py": "08a00edd494587091b9c7b4c28cbcb6ae003d50d2d29d330f72a9fa5fe49102a",
+    "lab/vyos/run-container.sh": "aaa9b0bb7ce3ed2a6b1c7a2108bc5cad96997f8901c1ad909b2a2d228ecb0eb3",
+    "lab/vyos/run.sh": "5db93eff973e65d4bfa582acf6c79b6662c008ba101781e885259e92a8dd0f02",
+    "lab/vyos/validate-extra.py": "f0f3934714789756881e0792928563a9d733f22ebcce235ddda118211836ae48"
+  },
+  "schema": "opennv-vyos-dhcp-relay-guard/v1",
+  "started_utc": "2026-12-29T08:21:24Z",
+  "status": "pass",
+  "steps": [
+    {
+      "option_82_requests": 3,
+      "phase": "forward",
+      "readback_sha256": "78a784df605ba165a23c57ae5a78365fae45ed096a8d6d4014e8edefc541ef56",
+      "untagged_requests": 2
+    },
+    {
+      "option_82_requests": 0,
+      "phase": "discard",
+      "readback_sha256": "348606001240f48b69b1dd07c71bab3dd92386db691f8b7b95f6c020ffe2fb6d",
+      "untagged_requests": 2
+    },
+    {
+      "option_82_requests": 3,
+      "phase": "restore",
+      "readback_sha256": "78a784df605ba165a23c57ae5a78365fae45ed096a8d6d4014e8edefc541ef56",
+      "untagged_requests": 2
+    }
+  ]
+}

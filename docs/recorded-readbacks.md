@@ -35,6 +35,8 @@ retains the original failed verification and the corrected offline comparison
 of the same commit. Six exact commands matched. The live guest elided the
 empty interface names once their address children were present.
 
+The [VyOS packet experiment](../lab/vyos/relayprobe/README.md) reuses the same candidate with two isolated endpoints. The first attempt stopped at probe verification. The second returned all six commands and completed the four-message DHCPv4 exchange. A separate [Option 82 trial](../lab/vyos/relayguard/README.md) retained all three policy states. The server received three, zero and three marked requests across those states, along with all six controls.
+
 The [dual-stack VyOS relay](../lab/vyos/relaydual/README.md) matched 14 statements
 on a separate boot. Its IPv6 listener address implicitly declares the listener.
 The [EOS DHCP client](address-clients.md) matched all four scoped readback

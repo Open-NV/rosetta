@@ -13,7 +13,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr | [173](../fixtures/typed/iosxr.json) | [466](../fixtures/research/iosxr.json) | 388 | 52 | 139 |
 | eos | [201](../fixtures/typed/eos.json) | [321](../fixtures/research/eos.json) | 299 | 0 | 153 |
 | sonic | [123](../fixtures/typed/sonic.json) | [410](../fixtures/research/sonic.json) | 407 | 0 | 178 |
-| vyos | [178](../fixtures/typed/vyos.json) | [419](../fixtures/research/vyos.json) | 407 | 0 | 166 |
+| vyos | [178](../fixtures/typed/vyos.json) | [427](../fixtures/research/vyos.json) | 416 | 0 | 166 |
 
 ## ios
 
@@ -2585,7 +2585,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-vrrp | vrrp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/highavailability/index.html) |
 | vyos-vxlan | vxlan | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/vxlan.html) |
 | vyos-wireguard | wireguard | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html) |
-| vyos-dhcp-relay | dhcp-relay | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |
+| vyos-dhcp-relay | dhcp-relay | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |
 | vyos-dhcpv6-relay | dhcpv6-relay | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |
 | vyos-dns-forwarding | dns-forwarding | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dns.html) |
 | vyos-ntp | ntp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/ntp.html) |
@@ -2984,3 +2984,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-address-client-v6-dot1q | dhcpv6 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
 | vyos-address-client-dual-dot1q | dhcpv6 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
 | vyos-address-client-dual-static-dot1q | dhcpv6 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-relay-two-port-forward | dhcp-relay | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |
+| vyos-relay-omitted-options | dhcp-relay | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |
+| vyos-relay-disabled | dhcp-relay | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |
+| vyos-relay-append-hop-1-size-64 | dhcp-relay | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |
+| vyos-relay-append-hop-255-size-1400 | dhcp-relay | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |
+| vyos-relay-replace-hop-8-size-576 | dhcp-relay | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |
+| vyos-relay-discard-hop-2-size-1200 | dhcp-relay | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |
+| vyos-relay-forward-hop-10-size-576 | dhcp-relay | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |

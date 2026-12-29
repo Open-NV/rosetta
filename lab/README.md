@@ -40,6 +40,8 @@ The [dual-stack relay candidate](vyos/relaydual/README.md) and the
 [cEOS DHCP client](../docs/address-clients.md) run in separate guests. Their
 readbacks establish request and relay configuration without a DHCP server.
 
+The [VyOS relay packet trial](vyos/relayprobe/README.md) retains each attempt to exchange DHCP messages across two guest-only Ethernet segments. The [Option 82 trial](vyos/relayguard/README.md) adds an existing relay address, controls and a policy restore.
+
 The [VyOS DHCP relay trial](vyos/relayedge/README.md) compares six statements
 after commit on two isolated Ethernet ports. The [EOS routed VRF trial](../docs/eos-routed-vrf.md)
 checks Ethernet and BGP/MPLS in separate VRFs using the

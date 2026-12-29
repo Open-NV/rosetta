@@ -1,0 +1,50 @@
+{
+  "candidate_sha256": "ce2021782e73188fc5ea62dafd19bf2d632b61121a5da5da05af6fc8772e8a70",
+  "container": {
+    "cpus": 1,
+    "memory_gib": 3,
+    "network": "none"
+  },
+  "ended_utc": "2026-12-29T08:12:42Z",
+  "four_message_exchange_confirmed": false,
+  "guest": {
+    "emulation": "qemu-system-x86_64 TCG",
+    "memory_mib": 2048,
+    "vcpus": 1
+  },
+  "host_network_or_uplink_used": false,
+  "iso": {
+    "name": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+    "sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+    "signature_verified": true
+  },
+  "last_step": "verified",
+  "lease_renewal_tested": false,
+  "metrics": {},
+  "observed_utc": "2026-12-29T08:12:42.375670+00:00",
+  "option_82_discard_tested": false,
+  "original_report_sha256": "2e7cd0ae431a23134ef87817242f2849481f9ab4f8c7211804136cebe44220cf",
+  "physical_forwarding_asserted": false,
+  "probe_sha256": "23e8c7acd6feca8fa67d1d6cebfaad6188d1105103cc97b45077423a607e39fc",
+  "readback_representation": "candidate order with guest quote masks",
+  "readback_sha256": null,
+  "reason": "incomplete",
+  "relay_address_and_client_identity_confirmed": false,
+  "runner_exit": 1,
+  "runner_revision": "4ac74507b52f2c93042badca1046c674cd51703c",
+  "runner_sha256": {
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/vyos/macsec/run.exp": "ab7e9a8b9a063b823edf60ab0752ea3b8e86b7d710c12a5ca19b85c5fa7e304a",
+    "lab/vyos/relayprobe/candidate.set": "ce2021782e73188fc5ea62dafd19bf2d632b61121a5da5da05af6fc8772e8a70",
+    "lab/vyos/relayprobe/probe.py": "23e8c7acd6feca8fa67d1d6cebfaad6188d1105103cc97b45077423a607e39fc",
+    "lab/vyos/relayprobe/report.py": "ced11ae5ee6ac9e8f21e005d8fb51218b0ee55d576797f5b04e13998ccce4ede",
+    "lab/vyos/run-container.py": "2753f4870803014bf734646d6f5108720cdc528e87600f9ca60fa912925c8fcf",
+    "lab/vyos/run-container.sh": "e23fcb1cdc8de99855938697ee1c17ab241c5bc876a658b428d9e3ab1b45cbc4",
+    "lab/vyos/run.sh": "ad9ca538a09f82a65451d1f5c563ab005275a30b7a6866a66de17a7252a26f81",
+    "lab/vyos/validate-extra.py": "f0f3934714789756881e0792928563a9d733f22ebcce235ddda118211836ae48"
+  },
+  "schema": "opennv-vyos-dhcpv4-relay/v1",
+  "started_utc": "2026-12-29T08:08:05Z",
+  "status": "fail",
+  "topology": "Two internal hubs in one guest. eth0 to eth2 server namespace and eth1 to eth3 client namespace."
+}

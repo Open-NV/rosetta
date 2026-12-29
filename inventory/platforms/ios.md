@@ -225,7 +225,7 @@ Example links open the first case in each group. Vector includes independent exp
 | EVPN multihoming | ? | — | — | — | ESI, DF election, aliasing, mass withdrawal and split horizon |
 | DC interconnect | ? | — | — | — | Multisite, border gateway, split horizon, VNI translation and storm control |
 | LISP and fabric access | P | [caveat 6](#source-6) | — | [Vector 2](../../fixtures/typed/ios.json#L4101) · [Strict 8](../../fixtures/research/ios.json#L1158) | EID, RLOC, map resolver/server, instance IDs and policy groups |
-| OTV | X | [excluded 8](#source-8) | — | [Plan 1](../../fixtures/hardware/ios.json#L120) | Join interface, internal VLAN, adjacency server and AED election |
+| OTV | X | [excluded 8](#source-8) · [caveat 933](#source-933) | — | [Plan 1](../../fixtures/hardware/ios.json#L120) | Join interface, internal VLAN, adjacency server and AED election |
 | GENEVE and GRETAP | ? | — | — | — | Encapsulation, bridge membership, UDP, learning, MTU and mappings |
 
 ## Security
@@ -465,3 +465,9 @@ Select one SDM preference. LAN Base excludes routing templates. Confirm stack, a
 **documented** · [IOS 15.5(S) FlowSpec reflector](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book/flowspec-route-reflection.pdf)
 
 Classic IOS 15S documentation limits this feature to route reflection. Qualify an eligible image with two isolated iBGP clients. Check AF negotiation, reflection and withdrawal. No packet actions or IOSv availability inferred.
+
+### Source 933
+
+**caveat** · [IOSv and IOS XE ASR 1000 scope](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/wan/command/wan-cr-book/wan-m1.html)
+
+The IOSv exclusion is image-specific. The overlay command history starts with IOS XE 3.5S. Treat related syntax in the IOSv rejection fixture as a comparison with XE, without assuming support on classic IOS hardware.

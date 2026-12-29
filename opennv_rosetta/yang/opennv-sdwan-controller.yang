@@ -33,6 +33,15 @@ module opennv-sdwan-controller {
   typedef data-list-name {
     type label { length "1..32"; }
   }
+  typedef transport-color {
+    type enumeration {
+      enum biz-internet; enum public-internet; enum mpls; enum lte; enum "3g";
+      enum metro-ethernet; enum red; enum blue; enum green; enum gold;
+      enum silver; enum bronze; enum default;
+      enum private1; enum private2; enum private3; enum private4;
+      enum private5; enum private6;
+    }
+  }
   grouping sequences {
     list sequence {
       key "id";
@@ -40,6 +49,10 @@ module opennv-sdwan-controller {
       ordered-by user;
       leaf id { type uint16 { range "1..65535"; } }
       container match {
+        must "not(app-list and dns-app-list)";
+        leaf app-list { type data-list-name; }
+        leaf dns-app-list { type data-list-name; }
+        leaf dns { type enumeration { enum request; enum response; } }
         leaf protocol { type uint8; }
         list source-port {
           key "first";
@@ -68,13 +81,31 @@ module opennv-sdwan-controller {
         leaf prefix-list { type label; }
       }
       container action {
+        must "not(strict and backup-sla-preferred-color)";
+        must "not(preferred-color or backup-sla-preferred-color) or sla-class";
+        must "not(sig-fallback-to-routing) or sig";
+        must "not(sig and nat-use-vpn)";
+        must "not(sig or nat-use-vpn or set-dscp) or disposition = 'accept'";
         leaf sla-class { type label; }
         leaf strict { type boolean; }
+        leaf-list preferred-color {
+          type transport-color;
+          ordered-by user;
+          description "Configured order of preferred tunnel colors for the SLA class.";
+        }
+        leaf-list backup-sla-preferred-color {
+          type transport-color;
+          ordered-by user;
+          description "Color choices when no tunnel satisfies the class.";
+        }
         leaf disposition { type disposition; }
         leaf preference { type uint32; }
         leaf count { type label; }
         leaf log { type boolean; }
         leaf sig { type boolean; }
+        leaf sig-fallback-to-routing { type boolean; }
+        leaf set-dscp { type uint8 { range "0..63"; } }
+        leaf nat-use-vpn { type uint16 { range "0"; } }
       }
     }
   }
@@ -96,6 +127,19 @@ module opennv-sdwan-controller {
       key "name site-id";
       leaf name { type label; }
       leaf site-id { type uint32 { range "1..4294967295"; } mandatory true; }
+    }
+    list app-list {
+      key "name kind member";
+      ordered-by user;
+      description "One entry per application or application family. A list cannot mix kinds.";
+      leaf name { type data-list-name; }
+      leaf kind { type enumeration { enum app; enum app-family; } }
+      leaf member {
+        type string {
+          length "1..127";
+          pattern '[a-zA-Z0-9][a-zA-Z0-9_.-]*';
+        }
+      }
     }
     list data-prefix-list {
       key "name ip-prefix";

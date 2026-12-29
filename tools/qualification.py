@@ -75,9 +75,27 @@ MANAGER_EXAMPLES = {
     ),
 }
 CONTROLLER_EXAMPLES = {
-    "Application-aware routing": ("aar", "variants/applications"),
-    "Central data policy": ("tags", "sig", "variants/services", "variants/joint"),
-    "Cloud and security integration": ("sig",),
+    "Application-aware routing": (
+        "aar",
+        "variants/applications",
+        "scenarios/aar-voice-data",
+        "scenarios/aar-path-preference",
+        "scenarios/aar-dns-direction",
+    ),
+    "Central data policy": (
+        "tags",
+        "sig",
+        "variants/services",
+        "variants/joint",
+        "scenarios/central-data-voice-sig",
+        "scenarios/central-sig-fallback",
+        "scenarios/central-nat-transport",
+    ),
+    "Cloud and security integration": (
+        "sig",
+        "scenarios/central-data-voice-sig",
+        "scenarios/central-sig-fallback",
+    ),
     "Central control policy": ("omp", "variants/joint"),
 }
 FRR_EXAMPLES = {

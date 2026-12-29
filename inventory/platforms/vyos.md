@@ -127,12 +127,12 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Global IPv4 routing | P | [documented 580](#source-580) · [local-readback 625](#source-625) · [local-readback 626](#source-626) | — | [Strict 1](../../fixtures/research/vyos.json#L941) | Enable, disable, omission, default VRF, route retention and hardware prerequisites |
 | Global IPv6 unicast routing | P | [documented 581](#source-581) · [local-readback 625](#source-625) · [local-readback 626](#source-626) | — | [Strict 1](../../fixtures/research/vyos.json#L948) | Independent activation, route removal, resource template and router advertisements |
-| IPv4 addressing | V | [local-readback 22](#source-22) · [local-readback 208](#source-208) · [local-readback 375](#source-375) · [local-readback 379](#source-379) · [local-readback 385](#source-385) · [local-readback 484](#source-484) · [local-readback 501](#source-501) · [local-readback 506](#source-506) · [local-readback 534](#source-534) · [local-readback 604](#source-604) · [local-readback 615](#source-615) · [local-readback 625](#source-625) · [local-readback 644](#source-644) · [local-readback 668](#source-668) · [local-software-forwarding 669](#source-669) · [local-readback 928](#source-928) · [local-readback 931](#source-931) | — | [Vector 3](../../fixtures/typed/vyos.json#L1357) · [Strict 3](../../fixtures/research/vyos.json#L3) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
+| IPv4 addressing | V | [local-readback 22](#source-22) · [local-readback 208](#source-208) · [local-readback 375](#source-375) · [local-readback 379](#source-379) · [local-readback 385](#source-385) · [local-readback 484](#source-484) · [local-readback 501](#source-501) · [local-readback 506](#source-506) · [local-readback 534](#source-534) · [local-readback 604](#source-604) · [local-readback 615](#source-615) · [local-readback 625](#source-625) · [local-readback 644](#source-644) · [local-readback 668](#source-668) · [local-software-forwarding 669](#source-669) · [local-readback 928](#source-928) · [local-readback 931](#source-931) · [local-readback 938](#source-938) | — | [Vector 3](../../fixtures/typed/vyos.json#L1357) · [Strict 3](../../fixtures/research/vyos.json#L3) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | V | [local-readback 22](#source-22) · [local-readback 208](#source-208) · [local-readback 314](#source-314) · [local-readback 379](#source-379) · [local-readback 484](#source-484) · [local-readback 534](#source-534) · [local-readback 625](#source-625) · [local-readback 644](#source-644) · [local-readback 668](#source-668) · [local-software-forwarding 669](#source-669) · [local-readback 761](#source-761) · [local-readback 931](#source-931) | — | [Vector 2](../../fixtures/typed/vyos.json#L1420) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | [local-readback 625](#source-625) · [local-readback 626](#source-626) | [Path](../schema/search.md#match-vyos-neighbor-discovery) | [Strict 1](../../fixtures/research/vyos.json#L920) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
 | VRF and route leaking | V | [documented 220](#source-220) · [local-readback 625](#source-625) | [Path](../schema/search.md#match-vyos-vrf-and-route-leaking) | [Vector 2](../../fixtures/typed/vyos.json#L1462) · [Strict 1](../../fixtures/research/vyos.json#L31) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | V | [local-readback 574](#source-574) · [local-readback 582](#source-582) · [local-control-plane 583](#source-583) | [Path](../schema/search.md#match-vyos-dhcp-server) | [Vector 1](../../fixtures/typed/vyos.json#L2063) · [Strict 6](../../fixtures/research/vyos.json#L80) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
-| DHCP relay | V | [local-readback 928](#source-928) · [local-readback 931](#source-931) | [Path](../schema/search.md#match-vyos-dhcp-relay) | [Vector 1](../../fixtures/typed/vyos.json#L1853) · [Strict 2](../../fixtures/research/vyos.json#L2838) · [Inspect 1](../../fixtures/research/vyos.json#L143) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
+| DHCP relay | V | [local-readback 928](#source-928) · [local-readback 931](#source-931) · [local-incomplete 937](#source-937) · [local-readback 938](#source-938) · [local-control-plane 939](#source-939) · [local-readback 940](#source-940) · [local-control-plane 941](#source-941) | [Path](../schema/search.md#match-vyos-dhcp-relay) | [Vector 1](../../fixtures/typed/vyos.json#L1853) · [Strict 11](../../fixtures/research/vyos.json#L143) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | V | [local-readback 931](#source-931) | [Path](../schema/search.md#match-vyos-dhcpv6) | [Strict 13](../../fixtures/research/vyos.json#L150) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
 | DNS proxy and forwarding | V | [local-readback 615](#source-615) · [local-readback 620](#source-620) · [local-control-plane 621](#source-621) | [Path](../schema/search.md#match-vyos-dns-proxy-and-forwarding) | [Strict 2](../../fixtures/research/vyos.json#L157) | Listen addresses, conditional forwarding, cache and static mappings |
 | FHRP HSRP | - | — | — | — | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
@@ -1148,3 +1148,33 @@ The corrected verifier matched all six commands from one commit, including the l
 **local-readback** · [VyOS 2026.12.24-0014 rolling dual-stack relay trial 1](../../fixtures/captures/vyos/relaydual/provenance.json)
 
 All 14 statements matched, including two IPv4 servers, the exact IPv6 listener and upstream addresses, the interface ID option and separate hop limits. No DHCP requests, lease allocation or packet forwarding were measured.
+
+### Source 937
+
+**local-incomplete** · [VyOS rolling 2026.12.24-0014 DHCP relay packet trial 1](../../fixtures/captures/vyos/relayprobe/trial-1/trial.json)
+
+The guest verified the probe digest. The host saw no bounded startup marker after that point. No readback or packet exchange was confirmed. This is an inconclusive harness result.
+
+### Source 938
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 DHCP relay packet trial 2](../../fixtures/captures/vyos/relayprobe/trial-2/running-readback.set)
+
+A fresh four-interface guest returned the six commands including the downstream and upstream addresses, listener, upstream port, server and discard policy. The capture preserves guest quoting in candidate order.
+
+### Source 939
+
+**local-control-plane** · [VyOS rolling 2026.12.24-0014 DHCP relay packet trial 2](../../fixtures/captures/vyos/relayprobe/trial-2/trial.json)
+
+The relay carried DISCOVER and REQUEST to a synthetic server and returned OFFER and ACK to an isolated client. Both segments, the relay address, transaction and client identity matched. No installation, renewal, Option 82 discard or physical forwarding claim.
+
+### Source 940
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 DHCP relay Option 82 trial 1](../../fixtures/captures/vyos/relayguard/trial-1/trial.json)
+
+The three six-command snapshots retained forward, discard, then forward. The first and restored configurations matched byte for byte. Only the relay-agent policy changed between commits.
+
+### Source 941
+
+**local-control-plane** · [VyOS rolling 2026.12.24-0014 DHCP relay Option 82 trial 1](../../fixtures/captures/vyos/relayguard/trial-1/trial.json)
+
+The upstream server received 3 of 3 existing Circuit IDs in forward, 0 of 3 in discard, and 3 of 3 after restore with an external nonzero giaddr. All six unmarked controls arrived. Each phase observed seven seconds in a single isolated guest.

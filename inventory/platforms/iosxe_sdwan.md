@@ -102,12 +102,12 @@ Example links open the first case in each group. Vector includes independent exp
 | Access VLAN | C | [documented 142](#source-142) | [Path](../schema/search.md#match-iosxe_sdwan-access-vlan) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L381) | Untagged PVID, voice, auxiliary, access fallback and default VLAN |
 | Trunk VLANs | C | — | [Path](../schema/search.md#match-iosxe_sdwan-trunk-vlans) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L633) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
 | SVI and IRB | C | [documented 143](#source-143) | [Path](../schema/search.md#match-iosxe_sdwan-svi-and-irb) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L157) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
-| VTP and DTP | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-vtp-and-dtp) | — | Version, domain, pruning, server/client/transparent and negotiation |
-| Private VLAN | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-private-vlan) | — | Isolated, community, promiscuous, associations and trunk mapping |
+| VTP and DTP | ? | [caveat 935](#source-935) · [caveat 936](#source-936) | [Path](../schema/search.md#match-iosxe_sdwan-vtp-and-dtp) | — | Version, domain, pruning, server/client/transparent and negotiation |
+| Private VLAN | ? | [caveat 935](#source-935) · [caveat 936](#source-936) | [Path](../schema/search.md#match-iosxe_sdwan-private-vlan) | — | Isolated, community, promiscuous, associations and trunk mapping |
 | Bridging and FDB | C | [documented 133](#source-133) | [Path](../schema/search.md#match-iosxe_sdwan-bridging-and-fdb) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L426) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast |
 | STP | C | [documented 164](#source-164) | [Path](../schema/search.md#match-iosxe_sdwan-stp) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L354) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | C | [documented 165](#source-165) | [Path](../schema/search.md#match-iosxe_sdwan-stp-edge-protection) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L363) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
-| Storm control | ? | [caveat 897](#source-897) | [Path](../schema/search.md#match-iosxe_sdwan-storm-control) | — | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
+| Storm control | ? | [caveat 897](#source-897) · [caveat 936](#source-936) | [Path](../schema/search.md#match-iosxe_sdwan-storm-control) | — | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | C | [documented 157](#source-157) | [Path](../schema/search.md#match-iosxe_sdwan-cdp) | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L710) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L435) | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | C | — | [Path](../schema/search.md#match-iosxe_sdwan-lldp) | [Vector 5](../../fixtures/typed/iosxe_sdwan.json#L2967) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L353) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | ? | — | — | — | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
@@ -1213,3 +1213,15 @@ An OMP advertisement option exists for IS-IS routes. Qualify local process confi
 **caveat** · [Catalyst SD-WAN underlay and overlay](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/solution/cisco-catalyst-sd-wan-solution-overview/solution.html)
 
 MPLS transport service on a WAN handoff does not demonstrate operation of a provider label distribution or signaling protocol on the edge. Check native role and release before testing.
+
+### Source 935
+
+**caveat** · [Catalyst 8300 C-NIM-4X switching](https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8300-series-edge-platforms/catalyst-8000-series-gigabit-ethernet-lan-wan-modules-ds.html)
+
+The data sheet identifies SD-WAN module support from 20.11, VTP client, server and transparent modes, and protected ports. Neither DTP nor full primary/secondary private VLAN support follows from these entries. Verify the managed workflow and physical ports.
+
+### Source 936
+
+**caveat** · [Catalyst SD-WAN qualified LAN switching CLI](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-lan-switching.html)
+
+This chapter qualifies specific spanning-tree commands. Its scope leaves these other commands unresolved. Check Manager preview and device readback for the selected NIM, release and port mode.

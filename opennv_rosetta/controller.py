@@ -25,6 +25,7 @@ DIRECTIONS = {
     DATA: {"from-service", "from-tunnel", "all"},
 }
 LISTS = {
+    "app-list": "member",
     "vpn-list": "vpn",
     "site-list": "site-id",
     "prefix-list": "ip-prefix",
@@ -33,7 +34,13 @@ LISTS = {
 SLA = ("latency", "jitter", "loss")
 PORTS = {"source-port", "destination-port"}
 DATA_LISTS = {"source-data-prefix-list", "destination-data-prefix-list"}
-IP_MATCH = {"source-ip", "destination-ip", "protocol", "plp", "dscp"} | PORTS | DATA_LISTS
+APP_LISTS = {"app-list", "dns-app-list"}
+IP_MATCH = (
+    APP_LISTS
+    | {"dns", "source-ip", "destination-ip", "protocol", "plp", "dscp"}
+    | PORTS
+    | DATA_LISTS
+)
 TAGS = {"source-tag-instance", "destination-tag-instance"}
 
 
@@ -141,11 +148,23 @@ def _action(kind, action):
     for item in children:
         _require(not item.children)
         args = item.words
-        if kind == APP and args[0] == "sla-class" and len(args) in {2, 3}:
+        if kind == APP and args[0] == "sla-class" and len(args) >= 2:
             _put(effect, "sla-class", args[1])
-            if len(args) == 3:
-                _require(args[2] == "strict")
-                effect["strict"] = True
+            options = args[2:]
+            if options[:1] == ["strict"]:
+                _put(effect, "strict", True)
+                options = options[1:]
+            if options:
+                _require(len(options) > 1 and options[0] == "preferred-color")
+                _put(effect, "preferred-color", options[1:])
+        elif kind == APP and args[0] == "backup-sla-preferred-color" and len(args) >= 2:
+            _put(effect, args[0], args[1:])
+        elif kind == DATA and args == ["sig-action", "fallback-to-routing"]:
+            _put(effect, "sig-fallback-to-routing", True)
+        elif kind == DATA and args == ["nat", "use-vpn", "0"]:
+            _put(effect, "nat-use-vpn", 0)
+        elif kind == DATA and len(args) == 3 and args[:2] == ["set", "dscp"]:
+            _put(effect, "set-dscp", _number(args[2]))
         elif args in (["sig"], ["log"]):
             _put(effect, args[0], True)
         elif len(args) == 2 and args[0] == "count":
@@ -209,6 +228,10 @@ def _definitions(data, entries):
             _require(item.children)
             members = item.children
         for key, value in _leaf_pairs(members):
+            if kind == "app-list":
+                _require(key in {"app", "app-family"})
+                data.setdefault(kind, []).append({"name": name, "kind": key, "member": value})
+                continue
             _require(key == LISTS[kind])
             data.setdefault(kind, []).append(
                 {"name": name, key: value if key == "ip-prefix" else _number(value)}
@@ -273,11 +296,26 @@ def _validate_rule(kind, seq):
     for key in match.keys() & PORTS:
         ports = match[key]
         _require(ports and (len(ports) == 1 or all("last" not in port for port in ports)))
+    _require(len(match.keys() & APP_LISTS) <= 1)
     if "tcp" in match:
         _require(match.get("protocol", 6) == 6)
     if kind == APP:
         _require(match.keys() <= IP_MATCH)
-        _require("sla-class" in effect and effect.keys() <= {"sla-class", "strict", "log", "count"})
+        _require(
+            "sla-class" in effect
+            and effect.keys()
+            <= {
+                "sla-class",
+                "strict",
+                "log",
+                "count",
+                "preferred-color",
+                "backup-sla-preferred-color",
+            }
+        )
+        _require(not ("strict" in effect and "backup-sla-preferred-color" in effect))
+        for key in effect.keys() & {"preferred-color", "backup-sla-preferred-color"}:
+            _require(effect[key] and len(effect[key]) == len(set(effect[key])))
         _require(effect.get("strict", True) is True and effect.get("log", True) is True)
     elif kind == CONTROL:
         _require(set(match) == {"prefix-list"})
@@ -285,9 +323,22 @@ def _validate_rule(kind, seq):
         _require(effect.get("disposition") == "accept" or effect == {"disposition": "reject"})
     else:
         _require(match.keys() <= IP_MATCH | TAGS | {"packet-length", "tcp"})
-        _require(effect.keys() <= {"disposition", "sig", "count"})
-        _require(effect.get("disposition") == "accept" or effect == {"disposition": "drop"})
-        _require(effect.get("sig", True) is True)
+        base = {"disposition", "count", "log"}
+        _require(effect.get("disposition") in {"accept", "drop"})
+        if effect["disposition"] == "drop":
+            _require(effect.keys() <= base)
+        else:
+            _require(
+                effect.keys()
+                <= base | {"sig", "sig-fallback-to-routing", "set-dscp", "nat-use-vpn"}
+            )
+        _require(
+            all(
+                effect[k] is True for k in effect.keys() & {"sig", "sig-fallback-to-routing", "log"}
+            )
+        )
+        _require("sig-fallback-to-routing" not in effect or effect.get("sig") is True)
+        _require(not ("sig" in effect and "nat-use-vpn" in effect))
 
 
 def validate(candidate: dict) -> dict:
@@ -319,7 +370,9 @@ def validate(candidate: dict) -> dict:
         for name, group in _groups(data.get(kind, [])):
             _require(name not in names)
             names.add(name)
-            if LISTS[kind] == "ip-prefix":
+            if kind == "app-list":
+                _require(len({item["kind"] for item in group}) == 1)
+            elif LISTS[kind] == "ip-prefix":
                 for item in group:
                     _require(ip(item["ip-prefix"], "network", 4) == item["ip-prefix"])
     for sla in data.get("sla-class", []):
@@ -382,7 +435,8 @@ def render(candidate: dict) -> str:
             for name, members in _groups(data.get(key, [])):
                 lines.append(f"  {key} {name}")
                 for item in members:
-                    lines.append(f"   {attr} {item[attr]}")
+                    command = item["kind"] if key == "app-list" else attr
+                    lines.append(f"   {command} {item[attr]}")
                 lines.append("  !")
         lines.append(" !")
     for item in data.get("sla-class", []):
@@ -411,13 +465,21 @@ def render(candidate: dict) -> str:
                 sla = (
                     "sla-class " + effect["sla-class"] + (" strict" if effect.get("strict") else "")
                 )
-                if effect.keys() & {"count", "log"}:
+                if "preferred-color" in effect:
+                    sla += " preferred-color " + " ".join(effect["preferred-color"])
+                if effect.keys() & {"count", "log", "backup-sla-preferred-color"}:
                     lines.append(tab + " action")
                     if "count" in effect:
                         lines.append(tab + "  count " + effect["count"])
                     if "log" in effect:
                         lines.append(tab + "  log")
                     lines.append(tab + "  " + sla)
+                    if "backup-sla-preferred-color" in effect:
+                        lines.append(
+                            tab
+                            + "  backup-sla-preferred-color "
+                            + " ".join(effect["backup-sla-preferred-color"])
+                        )
                 else:
                     lines.append(tab + " action " + sla)
             else:
@@ -426,8 +488,16 @@ def render(candidate: dict) -> str:
                     lines.append(tab + "  set preference " + str(effect["preference"]))
                 if "count" in effect:
                     lines.append(tab + "  count " + effect["count"])
+                if "log" in effect:
+                    lines.append(tab + "  log")
+                if "set-dscp" in effect:
+                    lines.append(tab + "  set dscp " + str(effect["set-dscp"]))
+                if "nat-use-vpn" in effect:
+                    lines.append(tab + "  nat use-vpn 0")
                 if "sig" in effect:
                     lines.append(tab + "  sig")
+                if "sig-fallback-to-routing" in effect:
+                    lines.append(tab + "  sig-action fallback-to-routing")
             lines.append(tab + "!")
         if "default-action" in row:
             lines.append(tab + "default-action " + row["default-action"])
@@ -482,6 +552,20 @@ def audit(text: str) -> dict:
                 for key in match.keys() & DATA_LISTS
             ):
                 missing.add("data-prefix-list")
+            for key in match.keys() & APP_LISTS:
+                reviews.add("application-signatures-and-list-membership")
+                if match[key] not in definitions["app-list"]:
+                    missing.add("app-list")
+            if match.keys() & {"dns", "dns-app-list"}:
+                reviews.add("dns-path-and-split-dns-resolution")
+            if action.keys() & {"preferred-color", "backup-sla-preferred-color"}:
+                reviews.add("tunnel-color-availability-and-sla-failover")
+            if "set-dscp" in action:
+                reviews.add("dscp-remarking-and-queue-treatment")
+            if "nat-use-vpn" in action:
+                reviews.add("transport-vpn-nat-and-return-path")
+            if action.get("sig-fallback-to-routing"):
+                reviews.add("sig-fallback-may-bypass-inspection")
             if match.keys() & TAGS:
                 missing.add("external-tag-instance")
             if "sla-class" in action:

@@ -143,8 +143,8 @@
     "id": "vyos-dhcp-relay",
     "feature": "dhcp-relay",
     "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html",
-    "assumption": "Relay service must have reachability to server and client broadcast domain; interface names and source policy are topology specific.",
-    "native": "set service dhcp-relay interface eth1\nset service dhcp-relay server 192.0.2.53\nset service dhcp-relay relay-options hop-count 10\n"
+    "assumption": "Rolling syntax replaces the former bidirectional interface command with explicit Ethernet listener and upstream roles. Verify the default-equivalent hop limit and both subnets on the selected release.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.1/24\nset interfaces ethernet eth1 address 198.51.100.1/24\nset service dhcp-relay listen-interface eth1\nset service dhcp-relay upstream-interface eth0\nset service dhcp-relay server 192.0.2.53\nset service dhcp-relay relay-options hop-count 10\n"
   },
   {
     "id": "vyos-dhcpv6-relay",
@@ -2838,7 +2838,7 @@
     "id": "vyos-relay-two-port-single-upstream",
     "feature": "dhcp-relay",
     "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html",
-    "assumption": "Two isolated VyOS rolling Ethernet ports retained the DHCPv4 server and discard policy after commit. No DHCP messages were sent.",
+    "assumption": "VyOS rolling retained the six commands. A later four-interface boot completed DISCOVER through ACK for an ordinary client. Packets with existing relay information require separate controls.",
     "native": "set interfaces ethernet eth0 address 198.51.100.1/24\nset interfaces ethernet eth1 address 192.0.2.1/24\nset service dhcp-relay listen-interface eth1\nset service dhcp-relay upstream-interface eth0\nset service dhcp-relay server 198.51.100.2\nset service dhcp-relay relay-options relay-agents-packets discard\n"
   },
   {
@@ -2931,5 +2931,61 @@
     "native": "set interfaces ethernet eth1 vif 221 address 192.0.2.1/24\nset interfaces ethernet eth1 vif 221 address dhcp\nset interfaces ethernet eth1 vif 221 address 2001:db8:51::1/64\nset interfaces ethernet eth1 vif 221 address dhcpv6\n",
     "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
     "assumption": "VyOS rolling Ethernet address requests. The guide permits multiple addresses. Verify which routes and source addresses take precedence on the interface and after renewal. No prefix delegation is requested."
+  },
+  {
+    "id": "vyos-relay-two-port-forward",
+    "feature": "dhcp-relay",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html",
+    "assumption": "The explicit forward mode is the control for a packet already carrying an Agent Information option and nonzero relay address. Verify server reception and option bytes.",
+    "native": "set interfaces ethernet eth0 address 198.51.100.1/24\nset interfaces ethernet eth1 address 192.0.2.1/24\nset service dhcp-relay listen-interface eth1\nset service dhcp-relay upstream-interface eth0\nset service dhcp-relay server 198.51.100.2\nset service dhcp-relay relay-options relay-agents-packets forward\n"
+  },
+  {
+    "id": "vyos-relay-omitted-options",
+    "feature": "dhcp-relay",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html",
+    "assumption": "Omission must survive a round trip. Check effective defaults independently on the target release.",
+    "native": "set interfaces ethernet eth0 address 198.51.100.1/24\nset interfaces ethernet eth1 address 192.0.2.1/24\nset service dhcp-relay listen-interface eth1\nset service dhcp-relay upstream-interface eth0\nset service dhcp-relay server 198.51.100.2\n"
+  },
+  {
+    "id": "vyos-relay-disabled",
+    "feature": "dhcp-relay",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html",
+    "assumption": "The administrative disable marker should retain interface and server intent. Check the daemon state and absence of relayed requests independently.",
+    "native": "set interfaces ethernet eth0 address 198.51.100.1/24\nset interfaces ethernet eth1 address 192.0.2.1/24\nset service dhcp-relay listen-interface eth1\nset service dhcp-relay upstream-interface eth0\nset service dhcp-relay server 198.51.100.2\nset service dhcp-relay relay-options relay-agents-packets forward\nset service dhcp-relay disable\n"
+  },
+  {
+    "id": "vyos-relay-append-hop-1-size-64",
+    "feature": "dhcp-relay",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html",
+    "assumption": "Smallest command limits. Check whether the resulting packet would exceed the insertion limit. No assumption of successful insertion.",
+    "native": "set interfaces ethernet eth0 address 198.51.100.1/24\nset interfaces ethernet eth1 address 192.0.2.1/24\nset service dhcp-relay listen-interface eth1\nset service dhcp-relay upstream-interface eth0\nset service dhcp-relay server 198.51.100.2\nset service dhcp-relay relay-options hop-count 1\nset service dhcp-relay relay-options max-size 64\nset service dhcp-relay relay-options relay-agents-packets append\n"
+  },
+  {
+    "id": "vyos-relay-append-hop-255-size-1400",
+    "feature": "dhcp-relay",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html",
+    "assumption": "Largest documented values. Verify acceptance and suboption order with an upstream packet capture.",
+    "native": "set interfaces ethernet eth0 address 198.51.100.1/24\nset interfaces ethernet eth1 address 192.0.2.1/24\nset service dhcp-relay listen-interface eth1\nset service dhcp-relay upstream-interface eth0\nset service dhcp-relay server 198.51.100.2\nset service dhcp-relay relay-options hop-count 255\nset service dhcp-relay relay-options max-size 1400\nset service dhcp-relay relay-options relay-agents-packets append\n"
+  },
+  {
+    "id": "vyos-relay-replace-hop-8-size-576",
+    "feature": "dhcp-relay",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html",
+    "assumption": "Check that existing relay information is removed and the local identifier is inserted.",
+    "native": "set interfaces ethernet eth0 address 198.51.100.1/24\nset interfaces ethernet eth1 address 192.0.2.1/24\nset service dhcp-relay listen-interface eth1\nset service dhcp-relay upstream-interface eth0\nset service dhcp-relay server 198.51.100.2\nset service dhcp-relay relay-options hop-count 8\nset service dhcp-relay relay-options max-size 576\nset service dhcp-relay relay-options relay-agents-packets replace\n"
+  },
+  {
+    "id": "vyos-relay-discard-hop-2-size-1200",
+    "feature": "dhcp-relay",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html",
+    "assumption": "Compare the hop limit with and without existing agent information. Check discard separately from packet size.",
+    "native": "set interfaces ethernet eth0 address 198.51.100.1/24\nset interfaces ethernet eth1 address 192.0.2.1/24\nset service dhcp-relay listen-interface eth1\nset service dhcp-relay upstream-interface eth0\nset service dhcp-relay server 198.51.100.2\nset service dhcp-relay relay-options hop-count 2\nset service dhcp-relay relay-options max-size 1200\nset service dhcp-relay relay-options relay-agents-packets discard\n"
+  },
+  {
+    "id": "vyos-relay-forward-hop-10-size-576",
+    "feature": "dhcp-relay",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html",
+    "assumption": "Explicit documented defaults must remain distinct from omission. Verify behavior on the selected image.",
+    "native": "set interfaces ethernet eth0 address 198.51.100.1/24\nset interfaces ethernet eth1 address 192.0.2.1/24\nset service dhcp-relay listen-interface eth1\nset service dhcp-relay upstream-interface eth0\nset service dhcp-relay server 198.51.100.2\nset service dhcp-relay relay-options hop-count 10\nset service dhcp-relay relay-options max-size 576\nset service dhcp-relay relay-options relay-agents-packets forward\n"
   }
 ]

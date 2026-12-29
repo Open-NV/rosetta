@@ -34,5 +34,5 @@ capture would be needed to establish address acquisition, renewal and release.
 
 For forwarding DHCP requests on behalf of other clients, see the separate
 [IPv4](../lab/vyos/relayedge/README.md) and [dual-stack relay](../lab/vyos/relaydual/README.md)
-trials. A Nexus relay destination is an external server address. It supplies
+trials. The [DHCPv4 packet trial](../lab/vyos/relayprobe/README.md) tests the client and server paths separately. A Nexus relay destination is an external server address. It supplies
 no evidence of a local server pool.

@@ -88,10 +88,24 @@ def test_aar_strict_and_omitted_intent_are_not_interchangeable():
 def test_every_controller_example_has_a_separate_qualification_link():
     rows = list(csv.DictReader((BASE / "inventory/gaps.csv").read_text().splitlines()))
     expected = {
-        "Application-aware routing": ["aar", "applications"],
-        "Central data policy": ["tags", "sig", "services", "joint"],
+        "Application-aware routing": [
+            "aar",
+            "applications",
+            "aar-voice-data",
+            "aar-path-preference",
+            "aar-dns-direction",
+        ],
+        "Central data policy": [
+            "tags",
+            "sig",
+            "services",
+            "joint",
+            "central-data-voice-sig",
+            "central-sig-fallback",
+            "central-nat-transport",
+        ],
         "Central control policy": ["omp", "joint"],
-        "Cloud and security integration": ["sig"],
+        "Cloud and security integration": ["sig", "central-data-voice-sig", "central-sig-fallback"],
     }
     assert {p.stem for p in EXAMPLES.glob("*.cfg")} == set(RESULTS)
     assert {
@@ -99,6 +113,8 @@ def test_every_controller_example_has_a_separate_qualification_link():
         for row in rows
         if row["controller_files"]
     } == expected
+    indexed = {BASE / name for row in rows for name in row["controller_files"].split()}
+    assert indexed == set(EXAMPLES.rglob("*.cfg"))
     for row in rows:
         if row["controller_files"]:
             assert row["platform"] == "iosxe_sdwan"

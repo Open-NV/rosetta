@@ -216,7 +216,7 @@ Review [tracked static routes on IOS and IOS XE](docs/tracked-static-routes.md),
 - [BGP monitoring](docs/bmp.md) covers BMP collectors, monitored peers and table settings.
 - [IOS XR provider and customer BGP](docs/iosxr-l3vpn.md) separates per-family VRF targets, provider VPN sessions and overlapping customer addresses. The [EOS routed VRF trial](docs/eos-routed-vrf.md) checks a dual-stack Ethernet handoff and a separate BGP VPNv4 instance.
 - [Ethernet DHCP clients](docs/address-clients.md) compares address requests across profiles. The [dual-stack relay](lab/vyos/relaydual/README.md) includes a two-server IPv4 configuration and an IPv6 listener with a selected address.
-- [VyOS DHCP relay](lab/vyos/relayedge/README.md) includes an isolated two-port commit, raw-input checks and the recorded verifier correction.
+- [VyOS DHCP relay](lab/vyos/relayedge/README.md) includes an isolated two-port commit, raw-input checks and the recorded verifier correction. The [relay packet trial](lab/vyos/relayprobe/README.md) places the client and server on separate Ethernet segments. The [Option 82 test](lab/vyos/relayguard/README.md) compares forward, discard and restoration.
 - [BGP in VRFs](docs/bgp-vrf.md) covers scoped routing policies and managed service VPNs. The [cEOS peer trial](fixtures/captures/eos/peer/) covers default-VRF eBGP exchange and withdrawal.
 - [Image qualification](lab/README.md) records lab boundaries and actual evidence. [Contributing](CONTRIBUTING.md) describes the regression workflow.
 - [IOS and IOS XE LISP](docs/lisp-itr.md), [IOx](docs/iox.md), [IOS XR and EOS control-plane rates](docs/control-plane-rates.md) and [managed QoS](docs/qos.md) describe model boundaries and release-specific checks.
@@ -295,7 +295,7 @@ rosetta merge candidate.json examples/running.json
 
 ### What the API guarantees
 
-- [Controller policy audit](docs/controller-policy.md) checks standalone application-aware routing, data policy and OMP control policy files in their own YANG schema.
+- [Controller policy audit](docs/controller-policy.md) checks standalone application-aware routing, data policy and OMP control policy files in their own YANG schema. [Managed policy scenarios](fixtures/controller/scenarios/README.md) cover application selection, preferred and backup colors, transport NAT and the inspection risk of SIG fallback.
 - [Manager previews](fixtures/manager/) compare saved cEdge responses offline and flag unsupported features and controller errors.
 - [Reference checks](docs/references.md) can flag missing local policies, ACLs, interfaces and VRFs once all configuration sources are combined.
 - [Whole-device checks](docs/device-check.md) combine strict parsing, local references, selected release checks and optional comparison with a saved native readback. A pass is limited to offline checks.

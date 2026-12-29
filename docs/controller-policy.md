@@ -41,7 +41,7 @@ The [AAR](../fixtures/controller/aar.cfg), [OMP preference](../fixtures/controll
 
 Use one `policy` block and an optional `apply-policy` block. The reader accepts
 both compact single-member definitions and indented definitions. A list may
-contain multiple distinct site IDs, service VPNs or IPv4 prefixes. The model
+contain multiple distinct site IDs, service VPNs, IPv4 prefixes, applications or application families. The model
 keys each membership by name and value. Keep entries with the same name
 together. The writer emits nested list and attachment blocks.
 
@@ -51,10 +51,19 @@ together. The writer emits nested list and attachment blocks.
 | [Central data](../fixtures/controller/variants/services.cfg) | A TCP SYN match, several destination ports, two packet-length forms, default accept and an explicit drop |
 | [Combined control and data](../fixtures/controller/variants/joint.cfg) | Independent outbound control and tunnel-side data attachments to one site, OMP preference, default reject and default drop |
 
+The [six managed policy scenarios](../fixtures/controller/scenarios/README.md) add
+application and family membership, DNS request and response selection, strict
+and preferred color actions, backup colors, transport NAT, logged drops,
+DSCP rewriting and SIG fallback. A missing application list is an unresolved
+dependency. Signature availability, split DNS behavior, color availability
+and traffic treatment require a release-specific lab. An explicit SIG
+fallback can send traffic along the routing table when inspection tunnels
+are down. The audit flags that risk even with all local references resolved.
+
 The [Cisco qualified policy commands](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html)
 show nested site and VPN membership, application actions and match forms.
 The [central policy examples in Cisco's 26.x policy guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/policies/policies-configuration-guide.pdf#page=86)
-describe default actions and policy direction. All three files use synthetic
+describe default actions and policy direction. The examples use synthetic
 values. No Manager activation, live Controller readback, tunnel measurement
 or site forwarding test was available.
 
@@ -67,16 +76,15 @@ An unresolved data prefix or default SLA class appears in the audit even
 when the remaining objects are complete.
 
 Sequences must be numbered in increasing order. The parser rejects duplicate
-sequence numbers and duplicate fields. Named site, VPN, prefix and SLA
+sequence numbers and duplicate fields. Named site, VPN, application, prefix and SLA
 references are checked against the supplied input. Source and destination tag
 instances are external dependencies and are reported unresolved because this
 subset does not include tag-instance definitions.
 
-This is not the full Manager policy language. It omits many selectors and
-actions, including application and application-group lists,
-tag-instance definitions, color preferences, fallback-best-tunnel, IPv6
+Remaining gaps include application groups, tag-instance definitions,
+fallback-best-tunnel, IPv6
 policy matches, TLOC and community-based control policy, and many data-policy
-actions. It also does not model Manager-generated policy wrappers, topology,
+actions. The reader also excludes Manager-generated policy wrappers, topology,
 VPN membership policy, policy ordering across feature blocks, or device
 capability limits. Unsupported constructs return invalid status instead of
 being passed through as opaque text.

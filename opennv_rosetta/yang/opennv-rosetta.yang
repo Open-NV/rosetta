@@ -5571,6 +5571,15 @@ module opennv-rosetta {
         leaf-list listen-interface { type identifier; ordered-by user; }
         leaf-list upstream-interface { type identifier; ordered-by user; }
         leaf hop-count { type uint8 { range "1..255"; } }
+        leaf max-size {
+          type uint16 { range "64..1400"; }
+          units "bytes";
+          description "VyOS DHCPv4 packet limit for appending agent information.";
+        }
+        leaf disabled {
+          type boolean;
+          description "Explicit VyOS service disable. Omission preserves an unspecified state.";
+        }
         leaf relay-agents-packets { type enumeration { enum append; enum discard; enum forward; enum replace; } }
         leaf link-selection { type enumeration { enum enable; enum disable; } }
         leaf vrf-selection { type enumeration { enum enable; enum disable; } }

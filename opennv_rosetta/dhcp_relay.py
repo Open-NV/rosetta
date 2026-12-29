@@ -57,7 +57,11 @@ def _interface_ref(value):
 
 
 def _number(value, maximum):
-    if not isinstance(value, str) or not re.fullmatch(r"[0-9]+", value):
+    if (
+        not isinstance(value, str)
+        or len(value) > len(str(maximum))
+        or not re.fullmatch(r"[0-9]+", value)
+    ):
         raise ConfigError("Expected a decimal relay option")
     result = int(value)
     if not 1 <= result <= maximum or str(result) != value:
@@ -283,6 +287,8 @@ def validate(model):
                 "upstream-interface",
                 "servers",
                 "hop-count",
+                "max-size",
+                "disabled",
                 "relay-agents-packets",
             }
             if set(row) - allowed or family != 4:
@@ -301,8 +307,13 @@ def validate(model):
                 raise ConfigError("VyOS relay needs at least one server")
             for address in row["servers"]:
                 _address(address, 4)
-            if "hop-count" in row and not 1 <= row["hop-count"] <= 255:
-                raise ConfigError("VyOS hop count must be 1 through 255")
+            if len(set(row["servers"])) != len(row["servers"]):
+                raise ConfigError("Duplicate VyOS relay server")
+            if "disabled" in row and row["disabled"] is not True:
+                raise ConfigError("VyOS disable is a presence command")
+            for key, low, high in (("hop-count", 1, 255), ("max-size", 64, 1400)):
+                if key in row and (type(row[key]) is not int or not low <= row[key] <= high):
+                    raise ConfigError(f"VyOS {key} must be {low} through {high}")
             if row.get("relay-agents-packets", "forward") not in {
                 "append",
                 "discard",
@@ -515,8 +526,15 @@ class RelayParser:
             value = _address(rest[1], 4) if key == "servers" else _name(rest[1])
             _unique_append(self.vyos[key], value)
             return True
-        if rest[:2] == ("relay-options", "hop-count") and len(rest) == 3:
-            self.vyos["hop-count"] = _number(rest[2], 255)
+        if rest == ("disable",):
+            if "disabled" in self.vyos:
+                raise ConfigError("Repeated VyOS DHCP relay disable")
+            self.vyos["disabled"] = True
+            return True
+        if len(rest) == 3 and rest[0] == "relay-options" and rest[1] in self.vyos:
+            raise ConfigError("Repeated VyOS DHCP relay option")
+        if len(rest) == 3 and rest[0] == "relay-options" and rest[1] in {"hop-count", "max-size"}:
+            self.vyos[rest[1]] = _number(rest[2], 255 if rest[1] == "hop-count" else 1400)
             return True
         if rest[:2] == ("relay-options", "relay-agents-packets") and len(rest) == 3:
             if rest[2] not in {"append", "discard", "forward", "replace"}:
@@ -611,6 +629,7 @@ class RelayParser:
                 not self.vyos["listen-interface"]
                 and not self.vyos["upstream-interface"]
                 and not self.vyos["servers"]
+                and len(self.vyos) == 3
             ):
                 return {"relay": []}
             if (
@@ -703,8 +722,11 @@ def render(platform, model):
                 lines.append(f"set service dhcp-relay upstream-interface {interface}")
             for server in row["servers"]:
                 lines.append(f"set service dhcp-relay server {server}")
-            if "hop-count" in row:
-                lines.append(f"set service dhcp-relay relay-options hop-count {row['hop-count']}")
+            if row.get("disabled"):
+                lines.append("set service dhcp-relay disable")
+            for key in ("hop-count", "max-size"):
+                if key in row:
+                    lines.append(f"set service dhcp-relay relay-options {key} {row[key]}")
             if "relay-agents-packets" in row:
                 lines.append(
                     f"set service dhcp-relay relay-options relay-agents-packets {row['relay-agents-packets']}"

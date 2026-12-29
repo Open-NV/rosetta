@@ -2929,3 +2929,11 @@ vyos-address-client-v4-dot1q|IPv4 addressing
 vyos-address-client-v6-dot1q|DHCPv6
 vyos-address-client-dual-dot1q|DHCPv6
 vyos-address-client-dual-static-dot1q|DHCPv6
+vyos-relay-two-port-forward|DHCP relay
+vyos-relay-omitted-options|DHCP relay
+vyos-relay-disabled|DHCP relay
+vyos-relay-append-hop-1-size-64|DHCP relay
+vyos-relay-append-hop-255-size-1400|DHCP relay
+vyos-relay-replace-hop-8-size-576|DHCP relay
+vyos-relay-discard-hop-2-size-1200|DHCP relay
+vyos-relay-forward-hop-10-size-576|DHCP relay
