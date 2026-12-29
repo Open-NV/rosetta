@@ -605,3 +605,15 @@ observation, so check the outcome of each probe.
 This is a readback experiment. The capture omits other configuration
 and cannot demonstrate packet drops, routing symmetry, ACL hit counts,
 managed-mode support, or persistence across a reload.
+
+The [four attempts on 17.18.5](../../docs/urpf.md#strict-and-loose-probes-on-separate-ethernet-ports)
+leave the IPv6 ACL comparison open. The first attempt has a partial
+capture, the other three have status records only. The current runner
+checks two different section filters when the ACL prompt is confirmed.
+It rejects a missing, extra or misplaced entry. If the first filter is
+unsupported or the ACL command was rejected, it checks a framed running
+configuration in memory. An unexpected reply cannot count as an explicit
+CLI rejection. Before relying on the ACL, repeat on an isolated console
+and check the named parent, sequence and permit entry together with the
+interface reference. Test actual exception counters with a disjoint
+source prefix and a valid return-path control.

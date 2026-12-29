@@ -302,7 +302,7 @@ iosxe,IP,Anycast gateway,P,typed fragment,,,,readback / deployment qualification
 iosxe,IP,NAT44,T,typed fragment,,,12,readback / deployment qualification,Repeat the specific vendor test on the target release,,,,,,,,,
 iosxe,IP,NAT64 and NPTv6,P,typed fragment,,local-incomplete local-readback local-mismatch local-rejection,793 802 803 804 816 824,review negative evidence / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,
 iosxe,IP,Carrier-grade NAT,H,typed fragment,iosxe-asr-cgn-mode,,863,readback / deployment qualification,"Check SKU, license and physical behavior",,,,,,,,,
-iosxe,IP,Reverse path validation,V,typed fragment,,local-incomplete local-readback,530 1088,deployment qualification,"Verify strict and loose on both families on autonomous XE. Check the named IPv6 exception, default-only behavior and per-interface counters against connected, asymmetric and unmatched paths.",,,,,,,,,
+iosxe,IP,Reverse path validation,V,typed fragment,,local-incomplete local-readback,530 1088 1094 1095 1096,deployment qualification,"Verify strict and loose on both families on autonomous XE. Check the named IPv6 exception, default-only behavior and per-interface counters against connected, asymmetric and unmatched paths.",,,,,,,,,
 iosxe,IP,ICMP and path discovery,V,typed fragment,,,12 13,readback / deployment qualification,Run isolated image checks on the target release,,,,,,,,,
 iosxe,Routing,Static routes,V,typed fragment,,local-incomplete local-readback,221 306 370 383 927,deployment qualification,Run isolated image checks on the target release,,,,,,,,,
 iosxe,Routing,Policy-based routing,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release,,,,,,,,,

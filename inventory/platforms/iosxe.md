@@ -143,7 +143,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NAT44 | T | [vendor-pass 12](#source-12) | [Path](../schema/search.md#match-iosxe-nat44) | [Strict 4](../../fixtures/research/iosxe.json#L38) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | P | [caveat 793](#source-793) · [local-readback 802](#source-802) · [local-mismatch 803](#source-803) · [local-rejection 804](#source-804) · [local-incomplete 816](#source-816) · [local-incomplete 824](#source-824) | [Path](../schema/search.md#match-iosxe-nat64-and-nptv6) | [Strict 11](../../fixtures/research/iosxe.json#L2390) · [Inspect 1](../../fixtures/research/iosxe.json#L668) | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | H | [documented 863](#source-863) | [Path](../schema/search.md#match-iosxe-carrier-grade-nat) | [Vector 2](../../fixtures/typed/iosxe.json#L4365) · [Strict 1](../../fixtures/research/iosxe.json#L2684) · [Plan 1](../../fixtures/hardware/iosxe.json#L138) | Port blocks, deterministic mappings, HA, session logging and scale |
-| Reverse path validation | V | [local-readback 530](#source-530) · [local-incomplete 1088](#source-1088) | [Path](../schema/search.md#match-iosxe-reverse-path-validation) | [Vector 9](../../fixtures/typed/iosxe.json#L5491) · [Strict 6](../../fixtures/research/iosxe.json#L654) | Strict/loose, default exception, VRF and asymmetric path tests |
+| Reverse path validation | V | [local-readback 530](#source-530) · [local-incomplete 1088](#source-1088) · [local-incomplete 1094](#source-1094) · [local-incomplete 1095](#source-1095) · [local-incomplete 1096](#source-1096) | [Path](../schema/search.md#match-iosxe-reverse-path-validation) | [Vector 9](../../fixtures/typed/iosxe.json#L5491) · [Strict 6](../../fixtures/research/iosxe.json#L654) | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | V | [vendor-pass 12](#source-12) · [caveat 13](#source-13) | [Path](../schema/search.md#match-iosxe-icmp-and-path-discovery) | [Vector 14](../../fixtures/typed/iosxe.json#L3808) · [Strict 3](../../fixtures/research/iosxe.json#L661) | Redirects, unreachables, rate limits, fragmentation and PMTUD |
 
 ## Routing
@@ -802,3 +802,21 @@ Bounded named operation with synthetic host pair and cleanup. No external traffi
 **local-incomplete** · [Catalyst 8000V 17.18.5 dual-stack uRPF trial 1](../../fixtures/captures/iosxe/c8000v-urpf-trial-1/provenance.json)
 
 The CLI returned seven expected prompts and both selected interface blocks matched in isolation. The selected sequence 10 entry lacked its ACL header. The full-scope verifier rejected the record. No exception, packet or managed XE inference.
+
+### Source 1094
+
+**local-incomplete** · [Catalyst 8000V 17.18.5 dual-stack uRPF trial 2](../../fixtures/captures/iosxe/c8000v-urpf-trial-2/provenance.json)
+
+The console reported expected command prompts. The reader stopped on an unexpected line before the configuration frame. No readback was exported. The specific cause of the line remains unknown.
+
+### Source 1095
+
+**local-incomplete** · [Catalyst 8000V 17.18.5 dual-stack uRPF trial 3](../../fixtures/captures/iosxe/c8000v-urpf-trial-3/provenance.json)
+
+All seven fixed probes received expected prompts. The bounded preamble check rejected the stream before extracting any configuration section. The cause was not isolated. No readback credit.
+
+### Source 1096
+
+**local-incomplete** · [Catalyst 8000V 17.18.5 dual-stack uRPF trial 4](../../fixtures/captures/iosxe/c8000v-urpf-trial-4/provenance.json)
+
+The first scoped ACL query stopped on unexpected content before its first confirmed ACL row. No comparison of the two selectors was possible. No inference about actual ACL storage or traffic effects.

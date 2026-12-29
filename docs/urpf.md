@@ -119,3 +119,36 @@ retained `ip verify unicast source reachable-via rx` and the Ethernet /31
 in the same interface block. The guest had no remote peer. Check symmetric
 and asymmetric paths, default-route treatment and actual drop counters
 separately before using strict source validation.
+
+### Strict and loose probes on separate Ethernet ports
+
+The [fixed autonomous input](../lab/c8000v/urpf.cfg) enables strict
+IPv4 and IPv6 on GigabitEthernet1 and loose mode on GigabitEthernet2.
+Only loose IPv6 references the named ACL. Both ports use documentation
+prefixes. This trial has no peer and tests no forwarding.
+
+1. [First attempt](../fixtures/captures/iosxe/c8000v-urpf-trial-1/provenance.json)
+   reached seven expected prompts. The [filtered sections](../fixtures/captures/iosxe/c8000v-urpf-trial-1/readback.txt)
+   contained all four interface settings and a sequenced permit entry.
+   The parent ACL header was absent from the selection. The host verifier
+   rejected the complete comparison. The two interface blocks matched
+   independently, with an unresolved ACL reference in isolation.
+2. [Second attempt](../fixtures/captures/iosxe/c8000v-urpf-trial-2/provenance.json)
+   stopped before the running configuration header. The unexpected line
+   was not retained. No full or partial readback was exported.
+3. [Third attempt](../fixtures/captures/iosxe/c8000v-urpf-trial-3/provenance.json)
+   reached the CLI checkpoints but the bounded preamble guard stopped
+   the reader. The event does not distinguish early configuration data
+   from the line limit. The reader did not save a configuration.
+
+4. [Fourth attempt](../fixtures/captures/iosxe/c8000v-urpf-trial-4/provenance.json)
+   switched to two scoped queries after a settling interval. The first
+   response contained an unexpected line before the first matched row.
+   No comparison was possible. **The parent and entry remain unverified.**
+
+The [console reader](../lab/c8000v/run-c8000v-urpf.exp) now requests two
+independent section filters for an accepted ACL. Both must return exactly
+the same parent and matching child. A rejected ACL or a rejected initial
+section command uses the full framed reader. An ambiguous answer or two
+different sections fail the check. It selects the interfaces separately. The [host replay](../lab/c8000v/replay_urpf.py) checks
+each expected parent. No absent command is inserted to make a match.
