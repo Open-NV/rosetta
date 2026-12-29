@@ -10,7 +10,7 @@ The eight target profiles have different evidence and implementation coverage.
 ## Start here
 
 - [Compare features and lab requirements](inventory/README.md). Choose [IOS](inventory/platforms/ios.md), [autonomous IOS XE](inventory/platforms/iosxe.md), [managed IOS XE](inventory/platforms/iosxe_sdwan.md), [NX-OS](inventory/platforms/nxos.md), [IOS XR](inventory/platforms/iosxr.md), [EOS](inventory/platforms/eos.md), [SONiC](inventory/platforms/sonic.md) or [VyOS](inventory/platforms/vyos.md).
-- [Check the evidence](inventory/qualification.md) for the specific feature and release. Run `make explorer` and open `inventory/explorer.html` locally to filter the matrix. The [research notes](inventory/research-notes.psv) explain open questions and the evidence needed to answer them. A virtual test plan alone makes no claim of device acceptance.
+- [Check the evidence](inventory/qualification.md) for the specific feature and release. Run `make explorer` and open `inventory/explorer.html` locally to filter the matrix. The [research notes](inventory/research-notes.psv) explain open questions. The [untyped review register](inventory/untyped-review.csv) ties the next check to the original configuration and its hash. A virtual test plan alone makes no claim of device acceptance.
 - [Install and run the offline tests](#try-it-offline). Try the [partner WAN configurations](fixtures/devices/wan-tracking/README.md) to see how the model separates identical prefixes in two VRFs.
 - [Replay the stored results](docs/recorded-readbacks.md) or [run one isolated guest](lab/README.md). The [VyOS BGP warning](docs/vyos-bgp-redistribution.md#what-the-rolling-iso-retained) illustrates why successful readback and deployment readiness are separate checks.
 
@@ -114,6 +114,7 @@ Review [tracked static routes on IOS and IOS XE](docs/tracked-static-routes.md),
 - [SONiC management](docs/sonic-management.md) and [switching](docs/sonic-switching.md) cover CONFIG_DB management services, STP, MCLAG, FDB synchronization and fine-grained ECMP.
 - [VyOS management routing](docs/vyos-management.md) covers SSH binding, dual-stack VRF routes, forwarding and IPv6 discovery settings.
 - [Fleet comparison](docs/fleet.md) checks pairs of complete configurations serially and reports drift and missing coverage.
+- [EOS named session tests](lab/eos/transactions/README.md) show when a stale commit can remove a later edit to another port. Review the [offline session marker](docs/change-marker.md) separately.
 - [Configuration history, notifications and file services](docs/configuration-services.md) covers local Cisco archives, syslog applets, SCP settings and selected TFTP controls.
 - [NETCONF and management APIs](docs/netconf.md) distinguish service configuration, transport bindings and accounting policies.
 - [Telemetry and gNMI](docs/telemetry.md) maps selected subscriptions and service settings across autonomous IOS XE, IOS XR, NX-OS and EOS.
@@ -136,7 +137,7 @@ Review [tracked static routes on IOS and IOS XE](docs/tracked-static-routes.md),
 - [RIPv2 lab results](lab/eos/rip/README.md#observed-filter-behavior-on-ceosarm-lab-4358m) flag a cEOS interface-filter mismatch. The [VyOS passive port trial](lab/vyos/rip_guard/) checked local imports before and after adding explicit filters.
 - [Partner route checks](docs/ethernet-wan.md#checking-an-extranet-agreement) compare both sides of a RIPv2 extranet against an independent exchange agreement. Examples cover [IOS with autonomous XE](fixtures/devices/extranet/), [IOS with IOS XR](docs/examples/extranet-xr/), [two Nexus switches](docs/examples/extranet-nxos/), [IOS with EOS](docs/examples/extranet-eos/) and autonomous XE with VyOS on [untagged](docs/examples/extranet-vyos/) or [single-tagged Ethernet](docs/examples/extranet-vyos-tagged/).
 - [Managed XE application visibility](docs/sdwan-coverage.md) covers Cloud OnRamp telemetry and documented limits.
-- [SONiC distribution scope](docs/sonic-coverage.md) distinguishes community CONFIG_DB from vendor MAC ACLs and [Dell DHCP snooping and PTP examples](docs/sonic-distribution.md).
+- [SONiC distribution scope](docs/sonic-coverage.md) distinguishes community CONFIG_DB from vendor MAC ACLs and [Micas and Dell DHCP snooping plus Dell PTP examples](docs/sonic-distribution.md).
 - [Cisco TrustSec](docs/trustsec-adapter.md) covers manual Ethernet security group tags and selected monitoring settings.
 - [Private VLANs](docs/private-vlan.md) cover selected Cisco and EOS domain and port configurations.
 - [Priority flow control](docs/pfc.md) and [SNMP notifications](docs/snmp-notifications.md) cover selected physical Ethernet and chassis settings.

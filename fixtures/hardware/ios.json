@@ -574,5 +574,77 @@
     "native": "interface Port-channel205\n switchport\n switchport mode fex-fabric\n fex associate 111\ninterface TenGigabitEthernet1/2/6\n switchport\n switchport mode fex-fabric\n channel-group 205 mode on\ninterface TenGigabitEthernet2/2/6\n switchport\n switchport mode fex-fabric\n channel-group 205 mode on\n",
     "scope": "Catalyst 6500 Supervisor 2T, classic IOS 15.4SY. Verify card, VSS identity, client model, link count and software compatibility.",
     "verification": "Confirm the association in show fex detail, inventory each fabric member and verify the host ports. Test a single link failure, VLAN isolation, recovery and restoration of the original parent configuration."
+  },
+  {
+    "id": "ios-instant-access-spaced-parent",
+    "feature": "Fabric extenders",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html",
+    "assumption": "VSS parent syntax variation. When present, each range selects two distinct 10G members. Port-channel and member state, including shutdown where present, must be reviewed against the intended change. Parent-only fragments cannot forward traffic.",
+    "native": "interface port-channel 118\n switchport\n switchport mode fex-fabric\n fex associate 112\n",
+    "scope": "Classic IOS Catalyst 6500 Supervisor 2T with eligible 10G ports and Instant Access clients. Match line cards, slot numbering and VSS member identity.",
+    "verification": "Check mapped client numbers, individual fabric ports and static membership. Verify the ordinary port group independently when present, then test isolation, link failure, restoration and rollback."
+  },
+  {
+    "id": "ios-instant-access-spaced-member",
+    "feature": "Fabric extenders",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html",
+    "assumption": "VSS parent syntax variation. When present, each range selects two distinct 10G members. Port-channel and member state, including shutdown where present, must be reviewed against the intended change. Parent-only fragments cannot forward traffic.",
+    "native": "interface port-channel 118\n switchport\n switchport mode fex-fabric\n fex associate 112\ninterface TenGigabitEthernet 1/2/5\n switchport\n switchport mode fex-fabric\n channel-group 118 mode on\n",
+    "scope": "Classic IOS Catalyst 6500 Supervisor 2T with eligible 10G ports and Instant Access clients. Match line cards, slot numbering and VSS member identity.",
+    "verification": "Check mapped client numbers, individual fabric ports and static membership. Verify the ordinary port group independently when present, then test isolation, link failure, restoration and rollback."
+  },
+  {
+    "id": "ios-instant-access-documented-pair",
+    "feature": "Fabric extenders",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html",
+    "assumption": "VSS parent syntax variation. When present, each range selects two distinct 10G members. Port-channel and member state, including shutdown where present, must be reviewed against the intended change. Parent-only fragments cannot forward traffic.",
+    "native": "interface port-channel 118\n switchport\n switchport mode fex-fabric\n fex associate 112\ninterface range tengigabitethernet 1/2/5, 2/2/5\n switchport\n switchport mode fex-fabric\n channel-group 118 mode on\n",
+    "scope": "Classic IOS Catalyst 6500 Supervisor 2T with eligible 10G ports and Instant Access clients. Match line cards, slot numbering and VSS member identity.",
+    "verification": "Check mapped client numbers, individual fabric ports and static membership. Verify the ordinary port group independently when present, then test isolation, link failure, restoration and rollback."
+  },
+  {
+    "id": "ios-instant-access-reverse-pair",
+    "feature": "Fabric extenders",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html",
+    "assumption": "VSS parent syntax variation. When present, each range selects two distinct 10G members. Port-channel and member state, including shutdown where present, must be reviewed against the intended change. Parent-only fragments cannot forward traffic.",
+    "native": "interface port-channel 118\n switchport\n switchport mode fex-fabric\n fex associate 112\ninterface range tengigabitethernet 2/2/5, 1/2/5\n switchport\n switchport mode fex-fabric\n channel-group 118 mode on\n",
+    "scope": "Classic IOS Catalyst 6500 Supervisor 2T with eligible 10G ports and Instant Access clients. Match line cards, slot numbering and VSS member identity.",
+    "verification": "Check mapped client numbers, individual fabric ports and static membership. Verify the ordinary port group independently when present, then test isolation, link failure, restoration and rollback."
+  },
+  {
+    "id": "ios-instant-access-descriptions",
+    "feature": "Fabric extenders",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html",
+    "assumption": "VSS parent syntax variation. When present, each range selects two distinct 10G members. Port-channel and member state, including shutdown where present, must be reviewed against the intended change. Parent-only fragments cannot forward traffic.",
+    "native": "interface port-channel 118\n switchport\n switchport mode fex-fabric\n fex associate 112\n description ia-fabric\ninterface TenGigabitEthernet 1/2/5\n switchport\n switchport mode fex-fabric\n channel-group 118 mode on\n description member-uplink\n",
+    "scope": "Classic IOS Catalyst 6500 Supervisor 2T with eligible 10G ports and Instant Access clients. Match line cards, slot numbering and VSS member identity.",
+    "verification": "Check mapped client numbers, individual fabric ports and static membership. Verify the ordinary port group independently when present, then test isolation, link failure, restoration and rollback."
+  },
+  {
+    "id": "ios-instant-access-staged-shutdown",
+    "feature": "Fabric extenders",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html",
+    "assumption": "VSS parent syntax variation. When present, each range selects two distinct 10G members. Port-channel and member state, including shutdown where present, must be reviewed against the intended change. Parent-only fragments cannot forward traffic.",
+    "native": "interface port-channel 118\n switchport\n switchport mode fex-fabric\n fex associate 112\n shutdown\ninterface range tengigabitethernet 1/2/5, 2/2/5\n switchport\n switchport mode fex-fabric\n channel-group 118 mode on\n",
+    "scope": "Classic IOS Catalyst 6500 Supervisor 2T with eligible 10G ports and Instant Access clients. Match line cards, slot numbering and VSS member identity.",
+    "verification": "Check mapped client numbers, individual fabric ports and static membership. Verify the ordinary port group independently when present, then test isolation, link failure, restoration and rollback."
+  },
+  {
+    "id": "ios-instant-access-mixed-ports",
+    "feature": "Fabric extenders",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html",
+    "assumption": "VSS parent syntax variation. When present, each range selects two distinct 10G members. Port-channel and member state, including shutdown where present, must be reviewed against the intended change. Parent-only fragments cannot forward traffic.",
+    "native": "interface port-channel 118\n switchport\n switchport mode fex-fabric\n fex associate 112\ninterface range tengigabitethernet 1/2/5, 2/2/5\n switchport\n switchport mode fex-fabric\n channel-group 118 mode on\ninterface TenGigabitEthernet1/2/8\n description ordinary-uplink\n channel-group 22 mode active\ninterface Port-channel22\n description independent\n",
+    "scope": "Classic IOS Catalyst 6500 Supervisor 2T with eligible 10G ports and Instant Access clients. Match line cards, slot numbering and VSS member identity.",
+    "verification": "Check mapped client numbers, individual fabric ports and static membership. Verify the ordinary port group independently when present, then test isolation, link failure, restoration and rollback."
+  },
+  {
+    "id": "ios-instant-access-two-static-pairs",
+    "feature": "Fabric extenders",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html",
+    "assumption": "VSS parent syntax variation. When present, each range selects two distinct 10G members. Port-channel and member state, including shutdown where present, must be reviewed against the intended change. Parent-only fragments cannot forward traffic.",
+    "native": "interface port-channel 118\n switchport\n switchport mode fex-fabric\n fex associate 112\ninterface range tengigabitethernet 1/2/5, 2/2/5\n switchport\n switchport mode fex-fabric\n channel-group 118 mode on\ninterface port-channel 128\n switchport\n switchport mode fex-fabric\n fex associate 115\ninterface range tengigabitethernet 1/2/6, 2/2/6\n switchport\n switchport mode fex-fabric\n channel-group 128 mode on\n",
+    "scope": "Classic IOS Catalyst 6500 Supervisor 2T with eligible 10G ports and Instant Access clients. Match line cards, slot numbering and VSS member identity.",
+    "verification": "Check mapped client numbers, individual fabric ports and static membership. Verify the ordinary port group independently when present, then test isolation, link failure, restoration and rollback."
   }
 ]

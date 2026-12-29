@@ -36,6 +36,10 @@ def main():
         "audit-controller",
         "parse-supermicro-igmp",
         "translate-supermicro-igmp",
+        "parse-sonic-dhcp-snooping",
+        "translate-sonic-dhcp-snooping",
+        "parse-dell-ptp",
+        "translate-dell-ptp",
         "parse-asternos-urpf",
         "translate-asternos-urpf",
         "parse-cisco-epc",
@@ -65,6 +69,10 @@ def main():
             cmd.add_argument(
                 "--implicit-vrf", action="append", default=[], help="Known target VRF, repeatable"
             )
+        if name in {"parse-sonic-dhcp-snooping", "translate-sonic-dhcp-snooping"}:
+            from .sonic_dhcp_snooping import PROFILES as SNOOPING_PROFILES
+
+            cmd.add_argument("profile", choices=SNOOPING_PROFILES)
         if name in {"parse-asternos-urpf", "translate-asternos-urpf"}:
             cmd.add_argument(
                 "profile", choices=("asternos-enterprise-v5", "asternos-enterprise-v6")
@@ -247,6 +255,35 @@ def main():
             )
             print(json.dumps({"offline_plan_valid": True, "plan": plan}, indent=2))
             return
+        if args.action in {"parse-dell-ptp", "translate-dell-ptp"}:
+            from . import sonic_dell_ptp
+
+            with args.input.open("rb") as stream:
+                payload = stream.read(65537)
+            if len(payload) > 65536:
+                raise ConfigError("Oversized Dell Enterprise SONiC PTP input")
+            text = payload.decode("ascii")
+            if args.action == "parse-dell-ptp":
+                print(json.dumps(sonic_dell_ptp.parse(text), indent=2))
+            else:
+                sys.stdout.write(sonic_dell_ptp.render(decode_json(text)))
+            return
+        if args.action in {"parse-sonic-dhcp-snooping", "translate-sonic-dhcp-snooping"}:
+            from . import sonic_dhcp_snooping as snooping
+
+            with args.input.open("rb") as stream:
+                payload = stream.read(65537)
+            if len(payload) > 65536:
+                raise ConfigError("Oversized enterprise SONiC DHCP snooping input")
+            text = payload.decode("ascii")
+            if args.action == "parse-sonic-dhcp-snooping":
+                print(json.dumps(snooping.parse(text, args.profile), indent=2))
+            else:
+                checked = snooping.validate(decode_json(text))
+                if checked[snooping.ROOT]["profile"] != args.profile:
+                    raise ConfigError("Enterprise SONiC DHCP snooping profile mismatch")
+                sys.stdout.write(snooping.render(checked))
+            return
         if args.action in {"parse-asternos-urpf", "translate-asternos-urpf"}:
             from . import sonic_asternos_urpf
 
@@ -387,6 +424,10 @@ def main():
             cli.error("Cannot read or validate the offline declaration")
         if args.action in {"parse-supermicro-igmp", "translate-supermicro-igmp"}:
             cli.error("Cannot read or validate a Supermicro IGMP snooping input")
+        if args.action in {"parse-dell-ptp", "translate-dell-ptp"}:
+            cli.error("Cannot read or validate a Dell Enterprise SONiC PTP input")
+        if args.action in {"parse-sonic-dhcp-snooping", "translate-sonic-dhcp-snooping"}:
+            cli.error("Cannot read or validate an enterprise SONiC DHCP snooping input")
         if args.action in {"parse-asternos-urpf", "translate-asternos-urpf"}:
             cli.error("Cannot read or validate an AsterNOS uRPF input")
         if args.action in {"parse-cisco-epc", "translate-cisco-epc"}:

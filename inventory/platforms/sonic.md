@@ -117,7 +117,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | P | [local-readback 283](#source-283) · [local-readback 288](#source-288) · [local-readback 289](#source-289) | — | [Strict 3](../../fixtures/research/sonic.json#L780) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
 | 802.1X and MAB | P | [local-mismatch 399](#source-399) · [local-readback 400](#source-400) | — | [Strict 4](../../fixtures/research/sonic.json#L1340) | Authenticator, MAC authentication, host mode, order, priority, reauthentication, timeouts, guest VLAN, CoA and fallback ACL |
-| DHCP snooping | P | [caveat 496](#source-496) · [caveat 1082](#source-1082) | — | — | Trust, rate limits, Option 82, bindings and persistence |
+| DHCP snooping | P | [caveat 496](#source-496) · [caveat 1082](#source-1082) · [documented 1128](#source-1128) · [documented 1129](#source-1129) | — | — | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | ? | [caveat 704](#source-704) | — | — | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | ? | — | — | — | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
 
@@ -2332,3 +2332,15 @@ All 12 query and source-specific join cases matched in the database. Includes Et
 **local-control-plane** · [SONiC VS master.1318746-cbd805516 direct FRR 10.7.1](../../fixtures/captures/sonic/igmp/direct-frr.json)
 
 The manually started IPv4 daemon reported local querier state, timers and source join through a timer change, restoration and withdrawal. Packaged pimd was disabled by default. No CONFIG_DB delivery, MLD or forwarding checked.
+
+### Source 1128
+
+**documented** · [Micas Enterprise SONiC 4.4.0](https://www.micasnetworks.com/uploads/restricted/2024-12-25/203e6af0-6539-438d-87d7-ee1bf559e1771735116952484.pdf#page=121)
+
+IPv4 and stateful DHCPv6 use distribution CLI commands for global and VLAN settings, trust, verification exceptions and static bindings. Check release, server path and lease behavior. No common table inferred.
+
+### Source 1129
+
+**documented** · [Dell Enterprise SONiC](https://www.dell.com/support/kbdoc/en-us/000218723/dell-networking-sonic-dynamic-host-configuration-protocol-dhcp-snooping)
+
+Dell documents global enablement, per-VLAN settings and trusted server interfaces. Confirm the release-specific control-plane policy and stateful server prerequisites on the exact PowerSwitch.

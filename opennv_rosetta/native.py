@@ -26,7 +26,7 @@ def decode_json(text):
 
     try:
         return json.loads(text, object_pairs_hook=unique, parse_constant=reject)
-    except (json.JSONDecodeError, RecursionError):
+    except (ValueError, RecursionError):
         raise ConfigError("Invalid JSON") from None
 
 

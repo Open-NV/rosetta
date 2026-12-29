@@ -84,7 +84,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Ethernet pause | H | — | — | [Plan 2](../../fixtures/hardware/ios.json#L102) | Transmit and receive control, advertisement, peer response and pause counters |
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
-| Breakout and lanes | H | [documented 1123](#source-1123) · [documented 1124](#source-1124) | — | [Plan 7](../../fixtures/hardware/ios.json#L444) | Profile selection, child interfaces, naming, reload and dependency order |
+| Breakout and lanes | H | [documented 1125](#source-1125) · [documented 1126](#source-1126) | — | [Plan 7](../../fixtures/hardware/ios.json#L444) | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | H | — | — | [Plan 4](../../fixtures/hardware/ios.json#L21) | Inline power, class, policing, negotiation and fault recovery |
 | Chassis and stacking | H | — | — | [Plan 3](../../fixtures/hardware/ios.json#L3) | Stack member IDs, priorities, virtual chassis, SVL and dual-active detection, VDC, slot power and module provisioning |
 | Link detection | P | — | — | [Plan 1](../../fixtures/hardware/ios.json#L48) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
@@ -113,7 +113,7 @@ Example links open the first case in each group. Vector includes independent exp
 | CDP | T | [vendor-pass 7](#source-7) | — | [Strict 4](../../fixtures/research/ios.json#L864) | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | — | — | [Vector 5](../../fixtures/typed/ios.json#L1605) · [Strict 1](../../fixtures/research/ios.json#L367) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | H | [caveat 428](#source-428) | — | [Strict 5](../../fixtures/research/ios.json#L1403) | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
-| Fabric extenders | H | [documented 1121](#source-1121) | — | [Plan 8](../../fixtures/hardware/ios.json#L507) | FEX IDs, pinning, parent fabric, host ports, dual homing |
+| Fabric extenders | H | [documented 1123](#source-1123) | — | [Plan 16](../../fixtures/hardware/ios.json#L507) | FEX IDs, pinning, parent fabric, host ports, dual homing |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | T | [vendor-pass 10](#source-10) | — | [Strict 1](../../fixtures/research/ios.json#L465) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
@@ -504,19 +504,19 @@ Five metric components with an unsigned delay. IOS CLI and XE native model have 
 
 Offline sequence with synthetic hosts, a bounded buffer, CEF point, association and removal. Check platform support and unused object names before any isolated lab work.
 
-### Source 1121
+### Source 1123
 
 **documented** · [Catalyst 6500 VSS with Supervisor 2T](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html)
 
 Instant Access uses parent port-channel associations and static 10G fabric members. Check physical cabling, module and client compatibility, VLAN isolation and recovery.
 
-### Source 1123
+### Source 1125
 
 **documented** · [Catalyst 6500 and 6800 FourX adapters](https://www.cisco.com/c/dam/en/us/td/docs/solutions/CVD/Apr2014/CVD-CampusWiredLANDesignGuide-APR14.pdf#page=90)
 
 The standalone or VSS port-group command selects 10G operation for a compatible 6900 line card. Verify adapter and bay mapping on hardware.
 
-### Source 1124
+### Source 1126
 
 **documented** · [Catalyst Supervisor 6T IOS 15.4SY](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup6T/15_4_sy_swcg_6T/configuring_interfaces.pdf#page=15)
 

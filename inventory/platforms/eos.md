@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 210 feature families, **154** have primary examples, **138** have strict offline cases and **111** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **154** have primary examples, **138** have strict offline cases and **112** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -41,7 +41,7 @@ Example links open the first case in each group. Vector includes independent exp
 | File services | V | — | — | [Vector 3](../../fixtures/typed/eos.json#L5135) · [Strict 1](../../fixtures/research/eos.json#L1179) | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | — | — | [Plan 8](../../fixtures/hardware/eos.json#L111) | Standby supervisor, SSO, NSF, BGP NSR, switchover, redundant power feeds and managed application HA |
 | Boot and upgrade | P | — | — | [Strict 5](../../fixtures/research/eos.json#L1193) | Image variables, install/boot modes, rollback, ISSU, warm restart |
-| Configuration transactions | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L675) | Archive, checkpoint, rollback, commit confirmed and persistence |
+| Configuration transactions | V | [local-readback 1121](#source-1121) · [local-readback 1122](#source-1122) | — | [Inspect 1](../../fixtures/research/eos.json#L675) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | [local-readback 1108](#source-1108) | — | [Vector 3](../../fixtures/typed/eos.json#L5189) · [Strict 3](../../fixtures/research/eos.json#L1046) | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | [documented 390](#source-390) | — | — | DHCP options, identity, bootstrap, template assignment, image drift |
 | Licensing | P | — | — | — | Entitlements, evaluation tags, feature gates and offline registration |
@@ -1905,3 +1905,15 @@ Positive and negative Ethernet7 link-status overrides and global disable read ba
 **local-readback** · [cEOSarm 4.35.8M link event trial 3](../../fixtures/captures/eos/fdb/trial-3.json)
 
 Explicit reset removed global and Ethernet7 controls on successive changes. Confirmed by two reads each. Delivery and physical failure behavior were outside the trial.
+
+### Source 1121
+
+**local-readback** · [cEOSarm 4.35.8M named session trial 1](../../fixtures/captures/eos/transactions/trial-1.json)
+
+Staged descriptions stayed invisible until commit. Abort left no change. Committing the older session removed a later Ethernet7 edit. Both interfaces were read twice at all eight checkpoints.
+
+### Source 1122
+
+**local-readback** · [cEOSarm 4.35.8M named session trial 2](../../fixtures/captures/eos/transactions/trial-2.json)
+
+A second guest reproduced loss of the intervening description after named commit. One CLI connection issued sequential edits. No parallel writers, persistence or timed rollback checks.

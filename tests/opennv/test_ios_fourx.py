@@ -244,3 +244,14 @@ def test_yang_rejects_out_of_range_mixed_context_and_vss_40g():
 def test_cross_profile_projection_rejects_ios_command():
     with pytest.raises(ConfigError):
         parse("iosxe", "hw-module slot 1 operation-mode port-group 1 TenGigabitEthernet\n")
+
+
+def test_ios_fourx_does_not_claim_unrelated_hw_module_commands():
+    projection = Projection("ios")
+    statement = inspect("ios", "hw-module uplink mode 1\n").statements[0]
+    assert projection.consume(statement) is False
+    assert projection.data() is None
+
+    malformed = inspect("ios", "hw-module slot 1 operation-mode port-group bad\n").statements[0]
+    with pytest.raises(ConfigError):
+        projection.consume(malformed)

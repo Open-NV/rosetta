@@ -123,6 +123,15 @@ def test_distribution_cli_pane_keeps_vendor_examples_out_of_primary_evidence():
     encoded = html.partition('type="application/json">')[2].partition("</script>")[0]
     assert json.loads(encoded)["rows"] == data["rows"]
     assert "Vendor-specific CLI supplements" in html
+    assert 'value="distribution"' in html and 'value="distribution-model"' in html
+    dhcp = next(
+        row for row in data["rows"] if row["p"] == "sonic" and row["feature"] == "DHCP snooping"
+    )
+    assert dhcp["coverage"] == "missing"
+    assert {c["profile"] for c in dhcp["distribution_examples"] if c.get("expected")} == {
+        "micas-4.4.0",
+        "dell-enterprise",
+    }
     assert (
         "do not count as upstream SONiC CONFIG_DB cases, device readbacks, or support qualification"
         in html

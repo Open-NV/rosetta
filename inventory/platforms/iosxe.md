@@ -224,7 +224,7 @@ Example links open the first case in each group. Vector includes independent exp
 | VXLAN | P | — | [Path](../schema/search.md#match-iosxe-vxlan) | [Strict 2](../../fixtures/research/iosxe.json#L878) | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
 | EVPN | P | [local-incomplete 566](#source-566) · [local-incomplete 592](#source-592) | [Path](../schema/search.md#match-iosxe-evpn) | [Vector 5](../../fixtures/typed/iosxe.json#L3362) · [Strict 2](../../fixtures/research/iosxe.json#L885) | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
 | EVPN multihoming | P | — | [Path](../schema/search.md#match-iosxe-evpn-multihoming) | [Strict 3](../../fixtures/research/iosxe.json#L1151) | ESI, DF election, aliasing, mass withdrawal and split horizon |
-| DC interconnect | P | [documented 1125](#source-1125) | — | [Strict 8](../../fixtures/research/iosxe.json#L3230) | Multisite, border gateway, split horizon, VNI translation and storm control |
+| DC interconnect | P | [documented 1127](#source-1127) | — | [Strict 8](../../fixtures/research/iosxe.json#L3230) | Multisite, border gateway, split horizon, VNI translation and storm control |
 | LISP and fabric access | P | — | [Path](../schema/search.md#match-iosxe-lisp-and-fabric-access) | [Vector 2](../../fixtures/typed/iosxe.json#L4668) · [Strict 8](../../fixtures/research/iosxe.json#L1179) | EID, RLOC, map resolver/server, instance IDs and policy groups |
 | OTV | P | [documented 831](#source-831) · [caveat 832](#source-832) · [documented 836](#source-836) · [caveat 934](#source-934) | [Path](../schema/search.md#match-iosxe-otv) | [Strict 14](../../fixtures/research/iosxe.json#L1165) · [Inspect 1](../../fixtures/research/iosxe.json#L892) | Join interface, internal VLAN, adjacency server and AED election |
 | GENEVE and GRETAP | ? | — | — | — | Encapsulation, bridge membership, UDP, learning, MTU and mappings |
@@ -821,7 +821,7 @@ All seven fixed probes received expected prompts. The bounded preamble check rej
 
 The first scoped ACL query stopped on unexpected content before its first confirmed ACL row. No comparison of the two selectors was possible. No inference about actual ACL storage or traffic effects.
 
-### Source 1125
+### Source 1127
 
 **documented** · [ASR1000 autonomous IOS XE 17.x](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m-evpn-vxlan-l3.html)
 

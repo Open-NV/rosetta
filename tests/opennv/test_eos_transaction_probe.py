@@ -146,3 +146,48 @@ def test_prompt_must_match_current_mode_and_host(monkeypatch):
     assert send("OTHER#", "exec") == "unexpected_prompt"
     assert send("LAB#", "session") == "unexpected_prompt"
     assert send("LAB#", "exec", "% Invalid input").startswith("cli_rejected_")
+
+
+def test_named_session_trials_capture_intervening_change_loss():
+    import hashlib
+    import json
+    import re
+    from pathlib import Path
+
+    from opennv_rosetta.change_marker import parse_change_marker, render_change_marker
+
+    root = Path(__file__).resolve().parents[2]
+    index = json.loads((root / "lab/runner-history.json").read_text())
+    research = json.loads((root / "fixtures/research/eos.json").read_text())
+    (case,) = (r for r in research if r["id"] == "eos-config-session-description")
+    marker = parse_change_marker("eos", case["native"])
+    assert render_change_marker("eos", marker).rstrip("\n") == probe.PLAN["session_command"]
+    expected = {
+        "initial": (None, None),
+        "abort_before_abort": (None, None),
+        "after_abort": (None, None),
+        "before_commit": (None, None),
+        "after_commit": ("Ethernet6-commit", None),
+        "stale_before_commit": ("Ethernet6-commit", "Ethernet7"),
+        "stale_after_commit": ("Ethernet6-stale", None),
+        "cleanup_readback": (None, None),
+    }
+    for trial in (1, 2):
+        key = f"eos/transactions/trial-{trial}.json"
+        payload = (root / "fixtures/captures" / key).read_bytes()
+        assert hashlib.sha256(payload).hexdigest() == index[key]["capture_sha256"]
+        report = json.loads(payload)
+        assert report["plan_sha256"] == probe.signature()
+        assert report["preflight"] is report["complete"] is True
+        assert len(report["stages"]) == 58
+        for step in report["stages"].values():
+            assert set(step) == {"outcome", "output_sha256"}
+            assert step["outcome"] == "ok"
+            assert re.fullmatch("[a-f0-9]{64}", step["output_sha256"])
+        assert set(report["observations"]) == set(expected)
+        for name, (first, second) in expected.items():
+            pair = {"Ethernet6": first, "Ethernet7": second}
+            assert report["observations"][name] == {"stable": True, "first": pair, "repeat": pair}
+            for repetition in ("first", "repeat"):
+                for port in pair:
+                    assert f"{name}_{repetition}_{port}" in report["stages"]

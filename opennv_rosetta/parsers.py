@@ -1955,7 +1955,9 @@ def parse(platform, text, *, mirror_platform: str | None = None):
     if platform in {"ios", "iosxe", "eos"}:
         from .ethernet_ranges import expand as expand_ranges
 
-        statements = expand_ranges(statements, eos=platform == "eos")
+        statements = expand_ranges(
+            statements, eos=platform == "eos", instant_access=platform == "ios"
+        )
     # Reserve a complete EOS CPU session for the original chassis model, even
     # when the source precedes the destination or another session interleaves.
     cpu_sessions = (
@@ -1969,7 +1971,7 @@ def parse(platform, text, *, mirror_platform: str | None = None):
         else set()
     )
     if "ios-instant-access" in extensions:
-        extensions["ios-instant-access"].prepare(statements)
+        statements = extensions["ios-instant-access"].prepare(statements)
     if "ios-te" in extensions:
         extensions["ios-te"].prepare(statements)
     if "flexvpn" in extensions:

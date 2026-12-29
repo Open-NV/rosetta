@@ -72,7 +72,14 @@ class Projection:
         command = statement.command
         if not isinstance(command, str) or any(ord(char) < 32 for char in command):
             _fail()
-        if self.profile == "ios" and command.startswith("hw-module "):
+        # Classic IOS has many unrelated hw-module commands. Claim only the
+        # operation-mode port-group family; malformed members of that family
+        # still fail closed below, while other commands reach their owners.
+        if (
+            self.profile == "ios"
+            and command.startswith("hw-module ")
+            and "operation-mode port-group" in command
+        ):
             match = _IOS_FOURX.fullmatch(command)
             if not match:
                 _fail()

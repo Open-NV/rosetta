@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 if __package__:
-    from .case_review import GROUPS, key
+    from .case_review import GROUPS, key, untyped_reviews
     from .case_review import examples as read_examples
     from .evidence import matrix
     from .inventory import BASE, HEADINGS, INV, LEGEND, PLATFORMS, read_features
@@ -18,7 +18,7 @@ if __package__:
     from .qualification import distribution_cases
     from .research_notes import load as load_research_notes
 else:
-    from case_review import GROUPS, key
+    from case_review import GROUPS, key, untyped_reviews
     from case_review import examples as read_examples
     from evidence import matrix
     from operations import index as operation_index
@@ -48,6 +48,7 @@ def payload():
         distribution.setdefault(case["feature"], []).append(case)
     with (INV / "case-review.csv").open() as stream:
         reviewed = {key(r): r for r in csv.DictReader(stream)}
+    checks = untyped_reviews(reviewed.values())
     entries = []
     for row in csv.DictReader(io.StringIO(feature_matrix)):
         p = row["platform"]
@@ -71,6 +72,7 @@ def payload():
                         "round_trip": check["round_trip"] == "yes",
                         "offline_pass": check["offline_pass"] == "yes",
                         "handling": check["special_handling"],
+                        "untyped_review": checks.get(lookup),
                         "issues": check["review_codes"].split(),
                         "missing": check["missing_references"].split(),
                     }

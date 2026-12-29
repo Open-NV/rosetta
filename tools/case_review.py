@@ -174,6 +174,52 @@ def review(matrix):
         raise ValueError("Unmapped primary examples")
 
 
+_REVIEW_FIELDS = (
+    "platform",
+    "feature",
+    "id",
+    "lab_plan",
+    "review_group",
+    "isolated_check",
+    "fixture",
+    "source",
+    "native_sha256",
+)
+_REVIEW_GROUPS = {"requires review", "retain rejection", "synthetic value"}
+
+
+def untyped_reviews(rows, path=INV / "untyped-review.csv"):
+    """Bind hand-reviewed test instructions to exact primary inputs."""
+    pending = {
+        (row["platform"], row["fixture"], row["id"]): row
+        for row in rows
+        if row["round_trip"] == "no" and not row["special_handling"]
+    }
+    result = {}
+    with path.open(encoding="utf-8", newline="") as stream:
+        records = csv.DictReader(stream)
+        if tuple(records.fieldnames or ()) != _REVIEW_FIELDS:
+            raise ValueError("Unexpected untyped review header")
+        for number, item in enumerate(records, 2):
+            record = pending.pop((item["platform"], item["fixture"], item["id"]), None)
+            if not record or None in item or any(item[k] != record[k] for k in item if k in record):
+                raise ValueError(
+                    f"Duplicate, stale or inapplicable untyped review on line {number}"
+                )
+            check = item["isolated_check"] or ""
+            if item["review_group"] not in _REVIEW_GROUPS or (
+                not check
+                or check.strip() != check
+                or len(check.splitlines()) != 1
+                or check.startswith(("+", "-", "@", "="))
+            ):
+                raise ValueError(f"Invalid untyped review on line {number}")
+            result[key(record)] = {"group": item["review_group"], "check": check}
+    if pending:
+        raise ValueError(f"Missing untyped review for {next(iter(pending))[2]}")
+    return result
+
+
 def report(matrix, rows):
     counts = {p: Counter() for p in PLATFORMS}
     groups = {}
@@ -220,6 +266,8 @@ def report(matrix, rows):
         "",
         "Mixed round trips means some examples for a feature round-trip as ordinary device input and others do not. Missing examples include unresolved applicability. Neither column establishes device support. Use the feature matrix for lab planning and read each capture for the exact commands, image and limits. An image observation never transfers to all examples in a family.",
         "",
+        "The [untyped review register](untyped-review.csv) records an isolated check for each example outside the ordinary model with no separate handling code. The labels distinguish candidates for research, synthetic values and inputs retained to test rejection. The [context tests](../docs/fragment-context.md) also exercise selected fragments with explicit dependencies. Neither a rejected fragment nor a successful software replay establishes whether a device accepts it.",
+        "",
         "Run `make inventory` to rebuild the reports and `python -m tools.case_review --check` to replay the stored cases.",
         "",
     ]
@@ -230,6 +278,7 @@ def build():
     with (INV / "matrix.csv").open() as source:
         matrix = list(csv.DictReader(source))
     rows = list(review(matrix))
+    untyped_reviews(rows)
     out = io.StringIO()
     writer = csv.DictWriter(out, fieldnames=FIELDS, lineterminator="\n")
     writer.writeheader()

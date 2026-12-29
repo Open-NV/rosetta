@@ -67,6 +67,8 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;background:var(
 <option value="platform-limit">Platform limitation</option>
 <option value="typed">Typed example</option>
 <option value="research">Sourced example</option>
+<option value="distribution">SONiC distribution CLI examples</option>
+<option value="distribution-model">SONiC distribution model examples</option>
 <option value="missing">Missing primary example in working set</option>
 <option value="native-only">Native example only in working set</option>
 </select></label>
@@ -74,6 +76,9 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;background:var(
 <option value="">All examples</option>
 <option value="mixed">Mixed round trips</option>
 <option value="untyped">Any untyped example</option>
+<option value="requires review">Untyped example to investigate</option>
+<option value="retain rejection">Deliberate rejection test</option>
+<option value="synthetic value">Synthetic value to verify</option>
 <option value="special">Separate offline artifact</option>
 <option value="review">Typed with review flags</option>
 <option value="references">Missing references</option>
@@ -106,6 +111,9 @@ function matchesOffline(examples,filter){
   switch(filter){
     case "mixed": return examples.some(c=>c.round_trip) && examples.some(c=>!c.round_trip);
     case "untyped": return examples.some(c=>!c.round_trip);
+    case "requires review":
+    case "retain rejection":
+    case "synthetic value": return examples.some(c=>c.untyped_review?.group===filter);
     case "special": return examples.some(c=>c.handling);
     case "review": return examples.some(c=>c.round_trip && c.issues.length);
     case "references": return examples.some(c=>c.missing.length);
@@ -120,10 +128,12 @@ function matches(r){
   const grade=byId("evidence").value;
   if(scope && r.p!==scope || plan && r.plan!==plan) return false;
   if(!matchesOffline(r.examples,byId("offline").value)) return false;
-  if(query && ![r.domain,r.feature,data.variants[r.feature],r.lab_objective,...(r.research_note?[r.research_note.finding,r.research_note.remaining,r.research_note.source]:[]),...r.operations,...r.supplements.flatMap(c=>[c.path,c.text]),...r.distribution_cases,...r.distribution_examples.flatMap(c=>[c.vendor,c.id,c.source,c.scope,c.verification,c.assumption,c.native]),...r.examples.flatMap(c=>[c.id,...c.issues,...c.missing])].join(" ").toLowerCase().includes(query)) return false;
+  if(query && ![r.domain,r.feature,data.variants[r.feature],r.lab_objective,...(r.research_note?[r.research_note.finding,r.research_note.remaining,r.research_note.source]:[]),...r.operations,...r.supplements.flatMap(c=>[c.path,c.text]),...r.distribution_cases,...r.distribution_examples.flatMap(c=>[c.vendor,c.profile,c.id,c.source,c.scope,c.verification,c.assumption,c.native]),...r.examples.flatMap(c=>[c.id,c.untyped_review?.check,...c.issues,...c.missing])].join(" ").toLowerCase().includes(query)) return false;
   if(["typed","missing","native-only"].includes(grade)) return r.coverage===grade;
   if(grade==="no-readback") return !!r.coverage && !records(r).some(x=>x.evidence==="local-readback");
   if(grade==="research") return r.examples.some(c=>c.source);
+  if(grade==="distribution") return r.distribution_examples.length>0;
+  if(grade==="distribution-model") return r.distribution_examples.some(c=>c.expected);
   return !grade || records(r).some(x=>x.evidence===grade);
 }
 function safeRelative(path){
@@ -191,6 +201,10 @@ function openRow(host,r){
     const verdict=ex.handling || (ex.offline_pass?"Offline pass":ex.round_trip?"Review required":"No device round trip");
     add(section,"summary",ex.id+" · "+ex.status+" · "+verdict);
     if(ex.handling) add(section,"p","Verified separately. Blocked as ordinary device input.");
+    if(ex.untyped_review){
+      add(section,"strong","Review category · "+ex.untyped_review.group);
+      add(section,"p","Isolated check · "+ex.untyped_review.check);
+    }
     if(ex.issues.length) add(section,"p","Checks · "+ex.issues.join(", "));
     if(ex.missing.length) add(section,"p","Missing references · "+ex.missing.join(", "));
     for(const key of ["scope","assumption","verification"]) if(ex[key]) add(section,"p",ex[key]);
@@ -206,7 +220,7 @@ function openRow(host,r){
     add(body,"p","Separate vendor-native examples. These do not count as upstream SONiC CONFIG_DB cases, device readbacks, or support qualification.","secondary");
     for(const ex of r.distribution_examples){
       const section=add(body,"details");
-      add(section,"summary",ex.vendor+" · "+ex.id);
+      add(section,"summary",(ex.profile||ex.vendor)+" · "+ex.id);
       for(const key of ["scope","assumption","verification"]) add(section,"p",key[0].toUpperCase()+key.slice(1)+" · "+ex[key]);
       source(section,ex.source);
       add(section,"pre",ex.native);

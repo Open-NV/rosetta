@@ -1,0 +1,55 @@
+module opennv-sonic-dell-ptp {
+  yang-version 1.1;
+  namespace "urn:opennv:sonic-dell-ptp";
+  prefix osdp;
+
+  organization "OpenNV";
+  description
+    "Offline typed subset of Dell Enterprise SONiC PTP boundary-clock CLI.
+     Separate from community SONiC CONFIG_DB and makes no SyncE claim.";
+
+  revision 2026-12-29 {
+    description "Model fixture-backed Dell Enterprise SONiC PTP commands.";
+    reference "Dell Enterprise SONiC User Manual, PTP examples, pages 128 and 136.";
+  }
+
+  container ptp {
+    must "(network-transport = 'ipv4 multicast' and source-interface and source-interface/name = port/name) or "
+       + "(network-transport = 'l2 multicast' and not(source-interface))" {
+      error-message "Only IPv4 multicast requires a source, which must be a PTP port.";
+    }
+    leaf profile {
+      type enumeration { enum dell-enterprise; }
+      mandatory true;
+    }
+    leaf mode {
+      type enumeration { enum boundary-clock; }
+      mandatory true;
+    }
+    leaf domain-profile {
+      type enumeration { enum default; }
+      mandatory true;
+    }
+    leaf network-transport {
+      type enumeration { enum "l2 multicast"; enum "ipv4 multicast"; }
+      mandatory true;
+    }
+    container source-interface {
+      presence "Required only for IPv4 multicast transport.";
+      leaf name {
+        type string { pattern 'Eth ([1-9][0-9]{0,2}/){1,2}[1-9][0-9]{0,2}'; }
+        mandatory true;
+      }
+      leaf address { type string; mandatory true; }
+    }
+    list port {
+      key name;
+      ordered-by user;
+      min-elements 2;
+      max-elements 40;
+      leaf name {
+        type string { pattern 'Eth ([1-9][0-9]{0,2}/){1,2}[1-9][0-9]{0,2}'; }
+      }
+    }
+  }
+}

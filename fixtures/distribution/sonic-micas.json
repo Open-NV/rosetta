@@ -1,0 +1,500 @@
+[
+  {
+    "id": "sonic-micas-dhcp-v4-uplink",
+    "feature": "DHCP snooping",
+    "source": "https://www.micasnetworks.com/uploads/restricted/2024-12-25/203e6af0-6539-438d-87d7-ee1bf559e1771735116952484.pdf#page=121",
+    "scope": "Micas Enterprise SONiC 4.4.0 user guide, section 5.18.4. Distribution CLI only. No community CONFIG_DB mapping.",
+    "assumption": "Ethernet1 faces the authorized server. Omitted MAC verification retains its platform default. Use an isolated VLAN with known clients and servers. Confirm membership, release and physical port naming on the target switch.",
+    "native": "ip dhcp snooping\nip dhcp snooping vlan 100\ninterface Ethernet1\n ip dhcp snooping trust",
+    "verification": "Compare global, VLAN and port state with the snooping display. Inspect lease and static entries, test the response from a trusted server and rejection from a client port, then verify recovery and rollback. Check both families independently where configured.",
+    "profile": "micas-4.4.0",
+    "expected": {
+      "opennv-sonic-dhcp-snooping:dhcp-snooping": {
+        "profile": "micas-4.4.0",
+        "family": [
+          {
+            "name": "ip",
+            "enabled": true,
+            "vlan": [
+              100
+            ],
+            "trusted-interface": [
+              "Ethernet1"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-micas-dhcp-v4-no-trust",
+    "feature": "DHCP snooping",
+    "source": "https://www.micasnetworks.com/uploads/restricted/2024-12-25/203e6af0-6539-438d-87d7-ee1bf559e1771735116952484.pdf#page=121",
+    "scope": "Micas Enterprise SONiC 4.4.0 user guide, section 5.18.4. Distribution CLI only. No community CONFIG_DB mapping.",
+    "assumption": "Incomplete staging fragment. No trusted path is configured. This can prevent lease acquisition. Use an isolated VLAN with known clients and servers. Confirm membership, release and physical port naming on the target switch.",
+    "native": "ip dhcp snooping\nip dhcp snooping vlan 100",
+    "verification": "Compare global, VLAN and port state with the snooping display. Inspect lease and static entries, test the response from a trusted server and rejection from a client port, then verify recovery and rollback. Check both families independently where configured.",
+    "profile": "micas-4.4.0",
+    "expected": {
+      "opennv-sonic-dhcp-snooping:dhcp-snooping": {
+        "profile": "micas-4.4.0",
+        "family": [
+          {
+            "name": "ip",
+            "enabled": true,
+            "vlan": [
+              100
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-micas-dhcp-v4-two-vlans",
+    "feature": "DHCP snooping",
+    "source": "https://www.micasnetworks.com/uploads/restricted/2024-12-25/203e6af0-6539-438d-87d7-ee1bf559e1771735116952484.pdf#page=121",
+    "scope": "Micas Enterprise SONiC 4.4.0 user guide, section 5.18.4. Distribution CLI only. No community CONFIG_DB mapping.",
+    "assumption": "Confirm list syntax and whether the server port carries both VLANs. Use an isolated VLAN with known clients and servers. Confirm membership, release and physical port naming on the target switch.",
+    "native": "ip dhcp snooping\nip dhcp snooping vlan 100,200\ninterface Ethernet1\n ip dhcp snooping trust",
+    "verification": "Compare global, VLAN and port state with the snooping display. Inspect lease and static entries, test the response from a trusted server and rejection from a client port, then verify recovery and rollback. Check both families independently where configured.",
+    "profile": "micas-4.4.0",
+    "expected": {
+      "opennv-sonic-dhcp-snooping:dhcp-snooping": {
+        "profile": "micas-4.4.0",
+        "family": [
+          {
+            "name": "ip",
+            "enabled": true,
+            "vlan": [
+              100,
+              200
+            ],
+            "trusted-interface": [
+              "Ethernet1"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-micas-dhcp-v4-two-uplinks",
+    "feature": "DHCP snooping",
+    "source": "https://www.micasnetworks.com/uploads/restricted/2024-12-25/203e6af0-6539-438d-87d7-ee1bf559e1771735116952484.pdf#page=121",
+    "scope": "Micas Enterprise SONiC 4.4.0 user guide, section 5.18.4. Distribution CLI only. No community CONFIG_DB mapping.",
+    "assumption": "Both uplinks must terminate on approved server paths. Verify each port independently. Use an isolated VLAN with known clients and servers. Confirm membership, release and physical port naming on the target switch.",
+    "native": "ip dhcp snooping\nip dhcp snooping vlan 100\ninterface Ethernet1\n ip dhcp snooping trust\ninterface Ethernet3\n ip dhcp snooping trust",
+    "verification": "Compare global, VLAN and port state with the snooping display. Inspect lease and static entries, test the response from a trusted server and rejection from a client port, then verify recovery and rollback. Check both families independently where configured.",
+    "profile": "micas-4.4.0",
+    "expected": {
+      "opennv-sonic-dhcp-snooping:dhcp-snooping": {
+        "profile": "micas-4.4.0",
+        "family": [
+          {
+            "name": "ip",
+            "enabled": true,
+            "vlan": [
+              100
+            ],
+            "trusted-interface": [
+              "Ethernet1",
+              "Ethernet3"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-micas-dhcp-v4-static",
+    "feature": "DHCP snooping",
+    "source": "https://www.micasnetworks.com/uploads/restricted/2024-12-25/203e6af0-6539-438d-87d7-ee1bf559e1771735116952484.pdf#page=121",
+    "scope": "Micas Enterprise SONiC 4.4.0 user guide, section 5.18.4. Distribution CLI only. No community CONFIG_DB mapping.",
+    "assumption": "Bind one static client to an untrusted access port. The address and MAC are synthetic. Use an isolated VLAN with known clients and servers. Confirm membership, release and physical port naming on the target switch.",
+    "native": "ip dhcp snooping\nip dhcp snooping vlan 100\nip source binding 192.0.2.17 02:00:00:00:00:17 vlan 100 interface Ethernet0\ninterface Ethernet1\n ip dhcp snooping trust",
+    "verification": "Compare global, VLAN and port state with the snooping display. Inspect lease and static entries, test the response from a trusted server and rejection from a client port, then verify recovery and rollback. Check both families independently where configured.",
+    "profile": "micas-4.4.0",
+    "expected": {
+      "opennv-sonic-dhcp-snooping:dhcp-snooping": {
+        "profile": "micas-4.4.0",
+        "family": [
+          {
+            "name": "ip",
+            "enabled": true,
+            "vlan": [
+              100
+            ],
+            "binding": [
+              {
+                "address": "192.0.2.17",
+                "mac": "02:00:00:00:00:17",
+                "vlan": 100,
+                "interface": "Ethernet0"
+              }
+            ],
+            "trusted-interface": [
+              "Ethernet1"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-micas-dhcp-v4-static-pair",
+    "feature": "DHCP snooping",
+    "source": "https://www.micasnetworks.com/uploads/restricted/2024-12-25/203e6af0-6539-438d-87d7-ee1bf559e1771735116952484.pdf#page=121",
+    "scope": "Micas Enterprise SONiC 4.4.0 user guide, section 5.18.4. Distribution CLI only. No community CONFIG_DB mapping.",
+    "assumption": "Keep clients in distinct VLANs. Confirm the two tuples remain separate across restart. Use an isolated VLAN with known clients and servers. Confirm membership, release and physical port naming on the target switch.",
+    "native": "ip dhcp snooping\nip dhcp snooping vlan 100,200\nip source binding 192.0.2.17 02:00:00:00:00:17 vlan 100 interface Ethernet0\nip source binding 192.0.2.18 02:00:00:00:00:18 vlan 200 interface Ethernet2\ninterface Ethernet1\n ip dhcp snooping trust",
+    "verification": "Compare global, VLAN and port state with the snooping display. Inspect lease and static entries, test the response from a trusted server and rejection from a client port, then verify recovery and rollback. Check both families independently where configured.",
+    "profile": "micas-4.4.0",
+    "expected": {
+      "opennv-sonic-dhcp-snooping:dhcp-snooping": {
+        "profile": "micas-4.4.0",
+        "family": [
+          {
+            "name": "ip",
+            "enabled": true,
+            "vlan": [
+              100,
+              200
+            ],
+            "binding": [
+              {
+                "address": "192.0.2.17",
+                "mac": "02:00:00:00:00:17",
+                "vlan": 100,
+                "interface": "Ethernet0"
+              },
+              {
+                "address": "192.0.2.18",
+                "mac": "02:00:00:00:00:18",
+                "vlan": 200,
+                "interface": "Ethernet2"
+              }
+            ],
+            "trusted-interface": [
+              "Ethernet1"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-micas-dhcp-v4-verify-disabled",
+    "feature": "DHCP snooping",
+    "source": "https://www.micasnetworks.com/uploads/restricted/2024-12-25/203e6af0-6539-438d-87d7-ee1bf559e1771735116952484.pdf#page=121",
+    "scope": "Micas Enterprise SONiC 4.4.0 user guide, section 5.18.4. Distribution CLI only. No community CONFIG_DB mapping.",
+    "assumption": "Exception for review only. Disabling MAC verification weakens the default protection. Confirm the routed unicast requirement and restore verification in the lab. Use an isolated VLAN with known clients and servers. Confirm membership, release and physical port naming on the target switch.",
+    "native": "ip dhcp snooping\nip dhcp snooping vlan 100\nno ip dhcp snooping verify mac-address\ninterface Ethernet1\n ip dhcp snooping trust",
+    "verification": "Compare global, VLAN and port state with the snooping display. Inspect lease and static entries, test the response from a trusted server and rejection from a client port, then verify recovery and rollback. Check both families independently where configured.",
+    "profile": "micas-4.4.0",
+    "expected": {
+      "opennv-sonic-dhcp-snooping:dhcp-snooping": {
+        "profile": "micas-4.4.0",
+        "family": [
+          {
+            "name": "ip",
+            "enabled": true,
+            "vlan": [
+              100
+            ],
+            "verify-mac-address": false,
+            "trusted-interface": [
+              "Ethernet1"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-micas-dhcp-v6-uplink",
+    "feature": "DHCP snooping",
+    "source": "https://www.micasnetworks.com/uploads/restricted/2024-12-25/203e6af0-6539-438d-87d7-ee1bf559e1771735116952484.pdf#page=121",
+    "scope": "Micas Enterprise SONiC 4.4.0 user guide, section 5.18.4. Distribution CLI only. No community CONFIG_DB mapping.",
+    "assumption": "Ethernet1 faces the authorized server. Omitted MAC verification retains its platform default. Use an isolated VLAN with known clients and servers. Confirm membership, release and physical port naming on the target switch. Use a stateful DHCPv6 server.",
+    "native": "ipv6 dhcp snooping\nipv6 dhcp snooping vlan 100\ninterface Ethernet1\n ipv6 dhcp snooping trust",
+    "verification": "Compare global, VLAN and port state with the snooping display. Inspect lease and static entries, test the response from a trusted server and rejection from a client port, then verify recovery and rollback. Check both families independently where configured.",
+    "profile": "micas-4.4.0",
+    "expected": {
+      "opennv-sonic-dhcp-snooping:dhcp-snooping": {
+        "profile": "micas-4.4.0",
+        "family": [
+          {
+            "name": "ipv6",
+            "enabled": true,
+            "vlan": [
+              100
+            ],
+            "trusted-interface": [
+              "Ethernet1"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-micas-dhcp-v6-no-trust",
+    "feature": "DHCP snooping",
+    "source": "https://www.micasnetworks.com/uploads/restricted/2024-12-25/203e6af0-6539-438d-87d7-ee1bf559e1771735116952484.pdf#page=121",
+    "scope": "Micas Enterprise SONiC 4.4.0 user guide, section 5.18.4. Distribution CLI only. No community CONFIG_DB mapping.",
+    "assumption": "Incomplete staging fragment. No trusted path is configured. This can prevent lease acquisition. Use an isolated VLAN with known clients and servers. Confirm membership, release and physical port naming on the target switch. Use a stateful DHCPv6 server.",
+    "native": "ipv6 dhcp snooping\nipv6 dhcp snooping vlan 100",
+    "verification": "Compare global, VLAN and port state with the snooping display. Inspect lease and static entries, test the response from a trusted server and rejection from a client port, then verify recovery and rollback. Check both families independently where configured.",
+    "profile": "micas-4.4.0",
+    "expected": {
+      "opennv-sonic-dhcp-snooping:dhcp-snooping": {
+        "profile": "micas-4.4.0",
+        "family": [
+          {
+            "name": "ipv6",
+            "enabled": true,
+            "vlan": [
+              100
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-micas-dhcp-v6-two-vlans",
+    "feature": "DHCP snooping",
+    "source": "https://www.micasnetworks.com/uploads/restricted/2024-12-25/203e6af0-6539-438d-87d7-ee1bf559e1771735116952484.pdf#page=121",
+    "scope": "Micas Enterprise SONiC 4.4.0 user guide, section 5.18.4. Distribution CLI only. No community CONFIG_DB mapping.",
+    "assumption": "Confirm list syntax and whether the server port carries both VLANs. Use an isolated VLAN with known clients and servers. Confirm membership, release and physical port naming on the target switch. Use a stateful DHCPv6 server.",
+    "native": "ipv6 dhcp snooping\nipv6 dhcp snooping vlan 100,200\ninterface Ethernet1\n ipv6 dhcp snooping trust",
+    "verification": "Compare global, VLAN and port state with the snooping display. Inspect lease and static entries, test the response from a trusted server and rejection from a client port, then verify recovery and rollback. Check both families independently where configured.",
+    "profile": "micas-4.4.0",
+    "expected": {
+      "opennv-sonic-dhcp-snooping:dhcp-snooping": {
+        "profile": "micas-4.4.0",
+        "family": [
+          {
+            "name": "ipv6",
+            "enabled": true,
+            "vlan": [
+              100,
+              200
+            ],
+            "trusted-interface": [
+              "Ethernet1"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-micas-dhcp-v6-two-uplinks",
+    "feature": "DHCP snooping",
+    "source": "https://www.micasnetworks.com/uploads/restricted/2024-12-25/203e6af0-6539-438d-87d7-ee1bf559e1771735116952484.pdf#page=121",
+    "scope": "Micas Enterprise SONiC 4.4.0 user guide, section 5.18.4. Distribution CLI only. No community CONFIG_DB mapping.",
+    "assumption": "Both uplinks must terminate on approved server paths. Verify each port independently. Use an isolated VLAN with known clients and servers. Confirm membership, release and physical port naming on the target switch. Use a stateful DHCPv6 server.",
+    "native": "ipv6 dhcp snooping\nipv6 dhcp snooping vlan 100\ninterface Ethernet1\n ipv6 dhcp snooping trust\ninterface Ethernet3\n ipv6 dhcp snooping trust",
+    "verification": "Compare global, VLAN and port state with the snooping display. Inspect lease and static entries, test the response from a trusted server and rejection from a client port, then verify recovery and rollback. Check both families independently where configured.",
+    "profile": "micas-4.4.0",
+    "expected": {
+      "opennv-sonic-dhcp-snooping:dhcp-snooping": {
+        "profile": "micas-4.4.0",
+        "family": [
+          {
+            "name": "ipv6",
+            "enabled": true,
+            "vlan": [
+              100
+            ],
+            "trusted-interface": [
+              "Ethernet1",
+              "Ethernet3"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-micas-dhcp-v6-static",
+    "feature": "DHCP snooping",
+    "source": "https://www.micasnetworks.com/uploads/restricted/2024-12-25/203e6af0-6539-438d-87d7-ee1bf559e1771735116952484.pdf#page=121",
+    "scope": "Micas Enterprise SONiC 4.4.0 user guide, section 5.18.4. Distribution CLI only. No community CONFIG_DB mapping.",
+    "assumption": "Bind one static client to an untrusted access port. The address and MAC are synthetic. Use an isolated VLAN with known clients and servers. Confirm membership, release and physical port naming on the target switch. Use a stateful DHCPv6 server.",
+    "native": "ipv6 dhcp snooping\nipv6 dhcp snooping vlan 100\nipv6 source binding 2001:db8:42::17 02:00:00:00:00:17 vlan 100 interface Ethernet0\ninterface Ethernet1\n ipv6 dhcp snooping trust",
+    "verification": "Compare global, VLAN and port state with the snooping display. Inspect lease and static entries, test the response from a trusted server and rejection from a client port, then verify recovery and rollback. Check both families independently where configured.",
+    "profile": "micas-4.4.0",
+    "expected": {
+      "opennv-sonic-dhcp-snooping:dhcp-snooping": {
+        "profile": "micas-4.4.0",
+        "family": [
+          {
+            "name": "ipv6",
+            "enabled": true,
+            "vlan": [
+              100
+            ],
+            "binding": [
+              {
+                "address": "2001:db8:42::17",
+                "mac": "02:00:00:00:00:17",
+                "vlan": 100,
+                "interface": "Ethernet0"
+              }
+            ],
+            "trusted-interface": [
+              "Ethernet1"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-micas-dhcp-v6-static-pair",
+    "feature": "DHCP snooping",
+    "source": "https://www.micasnetworks.com/uploads/restricted/2024-12-25/203e6af0-6539-438d-87d7-ee1bf559e1771735116952484.pdf#page=121",
+    "scope": "Micas Enterprise SONiC 4.4.0 user guide, section 5.18.4. Distribution CLI only. No community CONFIG_DB mapping.",
+    "assumption": "Keep clients in distinct VLANs. Confirm the two tuples remain separate across restart. Use an isolated VLAN with known clients and servers. Confirm membership, release and physical port naming on the target switch. Use a stateful DHCPv6 server.",
+    "native": "ipv6 dhcp snooping\nipv6 dhcp snooping vlan 100,200\nipv6 source binding 2001:db8:42::17 02:00:00:00:00:17 vlan 100 interface Ethernet0\nipv6 source binding 2001:db8:42::18 02:00:00:00:00:18 vlan 200 interface Ethernet2\ninterface Ethernet1\n ipv6 dhcp snooping trust",
+    "verification": "Compare global, VLAN and port state with the snooping display. Inspect lease and static entries, test the response from a trusted server and rejection from a client port, then verify recovery and rollback. Check both families independently where configured.",
+    "profile": "micas-4.4.0",
+    "expected": {
+      "opennv-sonic-dhcp-snooping:dhcp-snooping": {
+        "profile": "micas-4.4.0",
+        "family": [
+          {
+            "name": "ipv6",
+            "enabled": true,
+            "vlan": [
+              100,
+              200
+            ],
+            "binding": [
+              {
+                "address": "2001:db8:42::17",
+                "mac": "02:00:00:00:00:17",
+                "vlan": 100,
+                "interface": "Ethernet0"
+              },
+              {
+                "address": "2001:db8:42::18",
+                "mac": "02:00:00:00:00:18",
+                "vlan": 200,
+                "interface": "Ethernet2"
+              }
+            ],
+            "trusted-interface": [
+              "Ethernet1"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-micas-dhcp-v6-verify-disabled",
+    "feature": "DHCP snooping",
+    "source": "https://www.micasnetworks.com/uploads/restricted/2024-12-25/203e6af0-6539-438d-87d7-ee1bf559e1771735116952484.pdf#page=121",
+    "scope": "Micas Enterprise SONiC 4.4.0 user guide, section 5.18.4. Distribution CLI only. No community CONFIG_DB mapping.",
+    "assumption": "Exception for review only. Disabling MAC verification weakens the default protection. Confirm the routed unicast requirement and restore verification in the lab. Use an isolated VLAN with known clients and servers. Confirm membership, release and physical port naming on the target switch. Use a stateful DHCPv6 server.",
+    "native": "ipv6 dhcp snooping\nipv6 dhcp snooping vlan 100\nno ipv6 dhcp snooping verify mac-address\ninterface Ethernet1\n ipv6 dhcp snooping trust",
+    "verification": "Compare global, VLAN and port state with the snooping display. Inspect lease and static entries, test the response from a trusted server and rejection from a client port, then verify recovery and rollback. Check both families independently where configured.",
+    "profile": "micas-4.4.0",
+    "expected": {
+      "opennv-sonic-dhcp-snooping:dhcp-snooping": {
+        "profile": "micas-4.4.0",
+        "family": [
+          {
+            "name": "ipv6",
+            "enabled": true,
+            "vlan": [
+              100
+            ],
+            "verify-mac-address": false,
+            "trusted-interface": [
+              "Ethernet1"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-micas-dhcp-dual-shared-trust",
+    "feature": "DHCP snooping",
+    "source": "https://www.micasnetworks.com/uploads/restricted/2024-12-25/203e6af0-6539-438d-87d7-ee1bf559e1771735116952484.pdf#page=121",
+    "scope": "Micas Enterprise SONiC 4.4.0 user guide, section 5.18.4. Distribution CLI only. No community CONFIG_DB mapping.",
+    "assumption": "Both address families share a server-facing interface. Confirm each trust setting separately. Use an isolated VLAN with known clients and servers. Confirm membership, release and physical port naming on the target switch. Use a stateful DHCPv6 server.",
+    "native": "ip dhcp snooping\nip dhcp snooping vlan 100\nipv6 dhcp snooping\nipv6 dhcp snooping vlan 100\ninterface Ethernet1\n ip dhcp snooping trust\n ipv6 dhcp snooping trust",
+    "verification": "Compare global, VLAN and port state with the snooping display. Inspect lease and static entries, test the response from a trusted server and rejection from a client port, then verify recovery and rollback. Check both families independently where configured.",
+    "profile": "micas-4.4.0",
+    "expected": {
+      "opennv-sonic-dhcp-snooping:dhcp-snooping": {
+        "profile": "micas-4.4.0",
+        "family": [
+          {
+            "name": "ip",
+            "enabled": true,
+            "vlan": [
+              100
+            ],
+            "trusted-interface": [
+              "Ethernet1"
+            ]
+          },
+          {
+            "name": "ipv6",
+            "enabled": true,
+            "vlan": [
+              100
+            ],
+            "trusted-interface": [
+              "Ethernet1"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-micas-dhcp-dual-distinct-trust",
+    "feature": "DHCP snooping",
+    "source": "https://www.micasnetworks.com/uploads/restricted/2024-12-25/203e6af0-6539-438d-87d7-ee1bf559e1771735116952484.pdf#page=121",
+    "scope": "Micas Enterprise SONiC 4.4.0 user guide, section 5.18.4. Distribution CLI only. No community CONFIG_DB mapping.",
+    "assumption": "Different VLANs and uplinks isolate the two families. Ensure trust does not transfer to the other family. Use an isolated VLAN with known clients and servers. Confirm membership, release and physical port naming on the target switch. Use a stateful DHCPv6 server.",
+    "native": "ipv6 dhcp snooping\nipv6 dhcp snooping vlan 200\nip dhcp snooping\nip dhcp snooping vlan 100\ninterface Ethernet3\n ipv6 dhcp snooping trust\ninterface Ethernet1\n ip dhcp snooping trust",
+    "verification": "Compare global, VLAN and port state with the snooping display. Inspect lease and static entries, test the response from a trusted server and rejection from a client port, then verify recovery and rollback. Check both families independently where configured.",
+    "profile": "micas-4.4.0",
+    "expected": {
+      "opennv-sonic-dhcp-snooping:dhcp-snooping": {
+        "profile": "micas-4.4.0",
+        "family": [
+          {
+            "name": "ipv6",
+            "enabled": true,
+            "vlan": [
+              200
+            ],
+            "trusted-interface": [
+              "Ethernet3"
+            ]
+          },
+          {
+            "name": "ip",
+            "enabled": true,
+            "vlan": [
+              100
+            ],
+            "trusted-interface": [
+              "Ethernet1"
+            ]
+          }
+        ]
+      }
+    }
+  }
+]

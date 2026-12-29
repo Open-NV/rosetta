@@ -42,7 +42,7 @@ ios,Interfaces,Optics and PHY,H,Catalyst 3750-X transceiver monitoring (caveat),
 ios,Interfaces,Ethernet pause,H,,,,,,,ios-c3750x-pause-off ios-lab-hardware-pause-receive
 ios,Interfaces,NIC offload,?,,,,,,,
 ios,Interfaces,Hardware flow offload,?,,,,,,,
-ios,Interfaces,Breakout and lanes,H,Catalyst 6500 and 6800 FourX adapters (documented) / Catalyst Supervisor 6T IOS 15.4SY (documented),1123 1124,,,,,ios-catalyst-fourx-standalone ios-catalyst-fourx-two-groups ios-catalyst-fourx-vss-first ios-catalyst-fourx-vss-second ios-catalyst-reverse-eight ios-catalyst-reverse-sixteen ios-catalyst-reverse-thirty-two
+ios,Interfaces,Breakout and lanes,H,Catalyst 6500 and 6800 FourX adapters (documented) / Catalyst Supervisor 6T IOS 15.4SY (documented),1125 1126,,,,,ios-catalyst-fourx-standalone ios-catalyst-fourx-two-groups ios-catalyst-fourx-vss-first ios-catalyst-fourx-vss-second ios-catalyst-reverse-eight ios-catalyst-reverse-sixteen ios-catalyst-reverse-thirty-two
 ios,Interfaces,PoE,H,,,,,,,ios-3750x-poe-budget-cap ios-poe-auto-policing ios-poe-static-reservation ios-poe-unused-port
 ios,Interfaces,Chassis and stacking,H,,,,,,,ios-3750x-stack-priority ios-vss-election-chassis-1 ios-vss-election-chassis-2
 ios,Interfaces,Link detection,P,,,,,,,ios-3750x-udld-aggressive
@@ -66,7 +66,7 @@ ios,Switching,Storm control,P,,,,ios-storm-control,,,
 ios,Switching,CDP,T,IOSv (vendor-pass),7,,ios-cdp-advertisement-timer ios-cdp-suppression ios-cdp-v1-edge ios-cdp-v2-edge,,,
 ios,Switching,LLDP,V,,,discovery-global discovery-receive-0 discovery-receive-1 discovery-transmit-0 discovery-transmit-1,ios-system-lldp-interface,,,
 ios,Switching,Multichassis aggregation,H,Catalyst 6500 VSS 15.5SY (caveat),428,,ios-c6500-vss-domain-switch-one ios-c6500-vss-domain-switch-two ios-c6500-vss-switch-priority ios-catalyst6500-vss-deferred-activation ios-catalyst6500-vss-domain-membership,,,
-ios,Switching,Fabric extenders,H,Catalyst 6500 VSS with Supervisor 2T (documented),1121,,,,,ios-instant-access-distinct-association ios-instant-access-dual-chassis ios-instant-access-first-chassis ios-instant-access-high-id ios-instant-access-low-id ios-instant-access-parent-only ios-instant-access-second-chassis ios-instant-access-two-clients
+ios,Switching,Fabric extenders,H,Catalyst 6500 VSS with Supervisor 2T (documented),1123,,,,,ios-instant-access-descriptions ios-instant-access-distinct-association ios-instant-access-documented-pair ios-instant-access-dual-chassis ios-instant-access-first-chassis ios-instant-access-high-id ios-instant-access-low-id ios-instant-access-mixed-ports ios-instant-access-parent-only ios-instant-access-reverse-pair ios-instant-access-second-chassis ios-instant-access-spaced-member ios-instant-access-spaced-parent ios-instant-access-staged-shutdown ios-instant-access-two-clients ios-instant-access-two-static-pairs
 ios,Switching,TRILL and FabricPath,-,,,,,,,
 ios,Switching,Storage Ethernet,?,,,,,,,
 ios,Switching,Port security,T,IOSvL2 (vendor-pass),10,,ios-port-security,,,
@@ -358,7 +358,7 @@ iosxe,Overlay,DMVPN and NHRP,V,,,,iosxe-autonomous-dmvpn-mgre-spoke iosxe-dmvpn-
 iosxe,Overlay,VXLAN,P,,,,iosxe-vxlan-nve iosxe-vxlan-nve-ingress-vni-39001,,,
 iosxe,Overlay,EVPN,P,Catalyst 8000V 17.18.5 trial 10 (local-incomplete) / Catalyst 8000V 17.18.5 trial 11 (local-incomplete),566 592,evpn-activate evpn-ipv6-peer evpn-policy evpn-source evpn-two-peers,iosxe-evpn-ibgp-source iosxe-evpn-mpls,,,
 iosxe,Overlay,EVPN multihoming,P,,,,iosxe-evpn-all-active-ethernet-segment iosxe-evpn-esi-all-active-port-channel-101 iosxe-evpn-esi-single-active,,,
-iosxe,Overlay,DC interconnect,P,ASR1000 autonomous IOS XE 17.x (documented),1125,,iosxe-asr1000-dci-asymmetric iosxe-asr1000-dci-both iosxe-asr1000-dci-export iosxe-asr1000-dci-identical-value iosxe-asr1000-dci-import iosxe-asr1000-dci-multiple-imports iosxe-asr1000-dci-paired iosxe-asr1000-dci-paired-reversed,,,
+iosxe,Overlay,DC interconnect,P,ASR1000 autonomous IOS XE 17.x (documented),1127,,iosxe-asr1000-dci-asymmetric iosxe-asr1000-dci-both iosxe-asr1000-dci-export iosxe-asr1000-dci-identical-value iosxe-asr1000-dci-import iosxe-asr1000-dci-multiple-imports iosxe-asr1000-dci-paired iosxe-asr1000-dci-paired-reversed,,,
 iosxe,Overlay,LISP and fabric access,P,,,lisp-ipv4-resolver-only lisp-ipv6-resolver-only,iosxe-lisp-ipv4-itr iosxe-lisp-itr-dual iosxe-lisp-itr-v4-over-v6 iosxe-lisp-itr-v4-role iosxe-lisp-itr-v4-two iosxe-lisp-itr-v6-over-v4 iosxe-lisp-itr-v6-resolver iosxe-lisp-itr-v6-role,,,
 iosxe,Overlay,OTV,P,Autonomous IOS XE Ethernet overlays (documented) / ASR 1000 and CSR 1000V unicast adjacency (caveat) / IOS XE 17.x adjacency server chapter (documented) / ASR 1000 OTV over Ethernet (caveat),831 832 836 934,,iosxe-otv-isis-timers iosxe-otv-multicast-overlay-edge iosxe-otv-multicast-overlay-projection iosxe-otv-multiple-data-groups iosxe-otv-overlay-isis-timers iosxe-otv-overlay-multicast iosxe-otv-overlay-vlan-service-instance iosxe-otv-site-id iosxe-otv-unicast-client-alternate-site iosxe-otv-unicast-client-redundant iosxe-otv-unicast-client-single iosxe-otv-unicast-server-primary iosxe-otv-unicast-server-secondary iosxe-otv-unicast-server-self,,iosxe-otv-overlay,
 iosxe,Overlay,GENEVE and GRETAP,?,,,,,,,
@@ -1041,7 +1041,7 @@ iosxr,Platform,VyOS VPP,-,,,,,,,
 iosxr,Scale,Device resource behavior,H,Cisco 8000 LPM profile (caveat),813,,,,,iosxr-8k-lpm-banks iosxr-resources-full-scale iosxr-resources-wide-entries-shortened
 iosxr,Scale,Failure and upgrade behavior,P,,,,iosxr-nsr-process-failure-switchover,,,
 iosxr,Services,Voice and SIP,-,,,,,,,
-iosxr,Services,Application hosting,P,ASR 9000 application hosting (documented),1122,hostapp-peer-1 hostapp-peer-25 hostapp-peer-pair,iosxr-appmgr-peer-addresses iosxr-linux-protection-first-port iosxr-linux-protection-last-port iosxr-linux-protection-multiple-interfaces iosxr-linux-protection-multiple-ports iosxr-linux-protection-tcp iosxr-linux-protection-tcp-udp iosxr-linux-protection-udp,,,
+iosxr,Services,Application hosting,P,ASR 9000 application hosting (documented),1124,hostapp-peer-1 hostapp-peer-25 hostapp-peer-pair,iosxr-appmgr-peer-addresses iosxr-linux-protection-first-port iosxr-linux-protection-last-port iosxr-linux-protection-multiple-interfaces iosxr-linux-protection-multiple-ports iosxr-linux-protection-tcp iosxr-linux-protection-tcp-udp iosxr-linux-protection-udp,,,
 iosxr,Services,TLS inspection,-,,,,,,,
 iosxr,SD-WAN,Application optimization,-,,,,,,,
 iosxr,SD-WAN,Service insertion,-,,,,,,,
@@ -1066,7 +1066,7 @@ eos,System,TLS and trust,P,cEOSarm-lab 4.35.8M mirror-security trial 1 (local-in
 eos,System,File services,V,,,filesvc-all filesvc-crash filesvc-flash,eos-file-systems-crash-nfs,,,
 eos,System,Redundancy,H,,,,,,,eos-hw-mlag-peer-a-redundancy eos-hw-mlag-peer-b-redundancy eos-mlag-heartbeat-peer-a eos-mlag-heartbeat-peer-b eos-mlag-reload-delay-peer-a eos-mlag-reload-delay-peer-b eos-mlag-routed-heartbeat-a eos-mlag-routed-heartbeat-b
 eos,System,Boot and upgrade,P,,,,eos-boot-console-speed eos-boot-local-swi-and-console eos-boot-system-file eos-boot-system-usb eos-select-boot-image,,,
-eos,System,Configuration transactions,V,,,,,,eos-config-session-description,
+eos,System,Configuration transactions,V,cEOSarm 4.35.8M named session trial 1 (local-readback) / cEOSarm 4.35.8M named session trial 2 (local-readback),1121 1122,,,,eos-config-session-description,
 eos,System,Event automation,V,cEOSarm 4.35.8M interface event handler (local-readback),1108,eventreg-boot eventreg-immediate eventreg-link,eos-event-handler-echo-onboot eos-event-handler-link-delay eos-event-handler-link-replace,,,
 eos,System,Zero-touch provisioning,P,EOS initial switch access (documented),390,,,,,
 eos,System,Licensing,P,,,,,,,
@@ -1331,7 +1331,7 @@ sonic,Switching,TRILL and FabricPath,-,,,,,,,
 sonic,Switching,Storage Ethernet,?,,,,,,,
 sonic,Switching,Port security,P,SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback),283 288 289,,sonic-more-mac-move-guard-disabled sonic-more-mac-move-guard-global sonic-more-mac-move-guard-learn-action,,,
 sonic,Switching,802.1X and MAB,P,SONiC VS 70edc086 CONFIG_DB relay and PAC (local-mismatch) / SONiC VS 70edc086 CONFIG_DB relay and PAC (local-readback),399 400,,sonic-pac-db-example sonic-pac-db-example-strings sonic-pac-db-fields sonic-pac-db-fields-strings,,,
-sonic,Switching,DHCP snooping,P,Community SONiC pinned YANG 07b0b1a (caveat) / Community SONiC DHCP snooping development (caveat),496 1082,,,,,
+sonic,Switching,DHCP snooping,P,Community SONiC pinned YANG 07b0b1a (caveat) / Community SONiC DHCP snooping development (caveat) / Micas Enterprise SONiC 4.4.0 (documented) / Dell Enterprise SONiC (documented),496 1082 1128 1129,,,,,
 sonic,Switching,ARP inspection and IP source guard,?,Community schema review 07b0b1a (caveat),704,,,,,
 sonic,Switching,IPv6 first-hop security,?,,,,,,,
 sonic,IP,Global IPv4 routing,?,SONiC Linux host forwarding (caveat),861,,,,,

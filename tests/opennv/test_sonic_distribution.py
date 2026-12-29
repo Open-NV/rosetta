@@ -77,7 +77,7 @@ def test_dell_distribution_fixture_has_expected_scope(case_id):
     row = load_cases()[case_id]
     expectation = EXPECTED[case_id]
 
-    assert set(row) == {
+    fields = {
         "id",
         "feature",
         "source",
@@ -86,6 +86,9 @@ def test_dell_distribution_fixture_has_expected_scope(case_id):
         "scope",
         "verification",
     }
+    fields.update({"profile", "expected"})
+    assert row["profile"] == "dell-enterprise"
+    assert set(row) == fields
     assert row["id"].startswith("sonic-dell-")
     assert row["feature"] == expectation["feature"]
     assert row["source"].startswith("https://www.dell.com/") or row["source"].startswith(

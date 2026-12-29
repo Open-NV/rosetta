@@ -9976,8 +9976,7 @@
     "typed": {
       "opennv-rosetta:device": {
         "xr-linux-protection": {
-          "profile": "iosxr",
-          "service": [
+          "linux-protected-service": [
             {
               "default-action": "deny",
               "local-port": 1,
@@ -9986,7 +9985,8 @@
               ],
               "protocol": "tcp"
             }
-          ]
+          ],
+          "profile": "iosxr"
         }
       }
     }
@@ -9998,8 +9998,7 @@
     "typed": {
       "opennv-rosetta:device": {
         "xr-linux-protection": {
-          "profile": "iosxr",
-          "service": [
+          "linux-protected-service": [
             {
               "default-action": "deny",
               "local-port": 65535,
@@ -10008,7 +10007,8 @@
               ],
               "protocol": "udp"
             }
-          ]
+          ],
+          "profile": "iosxr"
         }
       }
     }
@@ -10020,8 +10020,7 @@
     "typed": {
       "opennv-rosetta:device": {
         "xr-linux-protection": {
-          "profile": "iosxr",
-          "service": [
+          "linux-protected-service": [
             {
               "default-action": "deny",
               "local-port": 40001,
@@ -10031,7 +10030,8 @@
               ],
               "protocol": "tcp"
             }
-          ]
+          ],
+          "profile": "iosxr"
         }
       }
     }
@@ -10043,8 +10043,7 @@
     "typed": {
       "opennv-rosetta:device": {
         "xr-linux-protection": {
-          "profile": "iosxr",
-          "service": [
+          "linux-protected-service": [
             {
               "default-action": "deny",
               "local-port": 40001,
@@ -10070,7 +10069,8 @@
               ],
               "protocol": "udp"
             }
-          ]
+          ],
+          "profile": "iosxr"
         }
       }
     }
@@ -10082,8 +10082,7 @@
     "typed": {
       "opennv-rosetta:device": {
         "xr-linux-protection": {
-          "profile": "iosxr",
-          "service": [
+          "linux-protected-service": [
             {
               "default-action": "deny",
               "local-port": 999,
@@ -10092,7 +10091,8 @@
               ],
               "protocol": "tcp"
             }
-          ]
+          ],
+          "profile": "iosxr"
         }
       }
     }
@@ -10104,8 +10104,7 @@
     "typed": {
       "opennv-rosetta:device": {
         "xr-linux-protection": {
-          "profile": "iosxr",
-          "service": [
+          "linux-protected-service": [
             {
               "default-action": "deny",
               "local-port": 999,
@@ -10122,7 +10121,8 @@
               ],
               "protocol": "udp"
             }
-          ]
+          ],
+          "profile": "iosxr"
         }
       }
     }
@@ -10134,8 +10134,7 @@
     "typed": {
       "opennv-rosetta:device": {
         "xr-linux-protection": {
-          "profile": "iosxr",
-          "service": [
+          "linux-protected-service": [
             {
               "default-action": "deny",
               "local-port": 999,
@@ -10144,7 +10143,8 @@
               ],
               "protocol": "udp"
             }
-          ]
+          ],
+          "profile": "iosxr"
         }
       }
     }

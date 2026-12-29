@@ -25,11 +25,11 @@ def _valid_interface(name: object) -> bool:
 def validate(data):
     if (
         not isinstance(data, dict)
-        or set(data) != {"profile", "service"}
+        or set(data) != {"profile", "linux-protected-service"}
         or data["profile"] != "iosxr"
     ):
         _fail()
-    rows = data["service"]
+    rows = data["linux-protected-service"]
     if not isinstance(rows, list) or not rows:
         _fail()
     seen = set()
@@ -108,7 +108,7 @@ class Projection:
             return None
         result = {
             "profile": self.profile,
-            "service": [
+            "linux-protected-service": [
                 {
                     "protocol": p,
                     "local-port": port,
@@ -127,7 +127,7 @@ def render(profile, data):
         _fail()
     validate(data)
     lines = ["linux networking", " vrf default", "  address-family ipv4", "   protection"]
-    for row in data["service"]:
+    for row in data["linux-protected-service"]:
         lines.append(
             f"    protocol {row['protocol']} local-port {row['local-port']} default-action deny"
         )

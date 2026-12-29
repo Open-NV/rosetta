@@ -8,7 +8,9 @@ module opennv-rosetta {
      identify resources. Omitted configuration is unspecified.";
   revision 2026-12-29 {
     description
-      "Add multicast FDB outputs, link-status events, NX-OS fallback DNS
+      "Add Catalyst Instant Access clients and port group operations,
+       IOS XE EVPN stitching targets, IOS XR Linux service protection,
+       multicast FDB outputs, link-status events, NX-OS fallback DNS
        and log facilities, and IOS XR RSVP bandwidth in kilobits per second.
        Add EOS IS-IS multi-topology and per-family costs, IOS XR SR-MPLS
        local blocks, prefix and adjacency SIDs and mapping policies, Cisco startup
@@ -8391,7 +8393,7 @@ module opennv-rosetta {
     container xr-linux-protection {
       presence "IOS XR application hosting Linux networking traffic protection subset";
       leaf profile { type enumeration { enum iosxr; } mandatory true; }
-      list service {
+      list linux-protected-service {
         key "protocol local-port";
         min-elements 1;
         ordered-by user;

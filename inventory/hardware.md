@@ -518,6 +518,70 @@ Classic IOS VSS parent with eligible supervisor, supported 10G line card, matchi
 
 **Verification required**  Confirm the association in show fex detail, inventory each fabric member and verify the host ports. Test a single link failure, VLAN isolation, recovery and restoration of the original parent configuration.
 
+### ios-instant-access-spaced-parent
+
+**Fabric extenders** · Classic IOS Catalyst 6500 Supervisor 2T with eligible 10G ports and Instant Access clients. Match line cards, slot numbering and VSS member identity. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html)
+
+VSS parent syntax variation. When present, each range selects two distinct 10G members. Port-channel and member state, including shutdown where present, must be reviewed against the intended change. Parent-only fragments cannot forward traffic.
+
+**Verification required**  Check mapped client numbers, individual fabric ports and static membership. Verify the ordinary port group independently when present, then test isolation, link failure, restoration and rollback.
+
+### ios-instant-access-spaced-member
+
+**Fabric extenders** · Classic IOS Catalyst 6500 Supervisor 2T with eligible 10G ports and Instant Access clients. Match line cards, slot numbering and VSS member identity. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html)
+
+VSS parent syntax variation. When present, each range selects two distinct 10G members. Port-channel and member state, including shutdown where present, must be reviewed against the intended change. Parent-only fragments cannot forward traffic.
+
+**Verification required**  Check mapped client numbers, individual fabric ports and static membership. Verify the ordinary port group independently when present, then test isolation, link failure, restoration and rollback.
+
+### ios-instant-access-documented-pair
+
+**Fabric extenders** · Classic IOS Catalyst 6500 Supervisor 2T with eligible 10G ports and Instant Access clients. Match line cards, slot numbering and VSS member identity. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html)
+
+VSS parent syntax variation. When present, each range selects two distinct 10G members. Port-channel and member state, including shutdown where present, must be reviewed against the intended change. Parent-only fragments cannot forward traffic.
+
+**Verification required**  Check mapped client numbers, individual fabric ports and static membership. Verify the ordinary port group independently when present, then test isolation, link failure, restoration and rollback.
+
+### ios-instant-access-reverse-pair
+
+**Fabric extenders** · Classic IOS Catalyst 6500 Supervisor 2T with eligible 10G ports and Instant Access clients. Match line cards, slot numbering and VSS member identity. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html)
+
+VSS parent syntax variation. When present, each range selects two distinct 10G members. Port-channel and member state, including shutdown where present, must be reviewed against the intended change. Parent-only fragments cannot forward traffic.
+
+**Verification required**  Check mapped client numbers, individual fabric ports and static membership. Verify the ordinary port group independently when present, then test isolation, link failure, restoration and rollback.
+
+### ios-instant-access-descriptions
+
+**Fabric extenders** · Classic IOS Catalyst 6500 Supervisor 2T with eligible 10G ports and Instant Access clients. Match line cards, slot numbering and VSS member identity. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html)
+
+VSS parent syntax variation. When present, each range selects two distinct 10G members. Port-channel and member state, including shutdown where present, must be reviewed against the intended change. Parent-only fragments cannot forward traffic.
+
+**Verification required**  Check mapped client numbers, individual fabric ports and static membership. Verify the ordinary port group independently when present, then test isolation, link failure, restoration and rollback.
+
+### ios-instant-access-staged-shutdown
+
+**Fabric extenders** · Classic IOS Catalyst 6500 Supervisor 2T with eligible 10G ports and Instant Access clients. Match line cards, slot numbering and VSS member identity. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html)
+
+VSS parent syntax variation. When present, each range selects two distinct 10G members. Port-channel and member state, including shutdown where present, must be reviewed against the intended change. Parent-only fragments cannot forward traffic.
+
+**Verification required**  Check mapped client numbers, individual fabric ports and static membership. Verify the ordinary port group independently when present, then test isolation, link failure, restoration and rollback.
+
+### ios-instant-access-mixed-ports
+
+**Fabric extenders** · Classic IOS Catalyst 6500 Supervisor 2T with eligible 10G ports and Instant Access clients. Match line cards, slot numbering and VSS member identity. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html)
+
+VSS parent syntax variation. When present, each range selects two distinct 10G members. Port-channel and member state, including shutdown where present, must be reviewed against the intended change. Parent-only fragments cannot forward traffic.
+
+**Verification required**  Check mapped client numbers, individual fabric ports and static membership. Verify the ordinary port group independently when present, then test isolation, link failure, restoration and rollback.
+
+### ios-instant-access-two-static-pairs
+
+**Fabric extenders** · Classic IOS Catalyst 6500 Supervisor 2T with eligible 10G ports and Instant Access clients. Match line cards, slot numbering and VSS member identity. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-4SY/config_guide/sup2T/15_2_sy_swcg_2T/instant_access.html)
+
+VSS parent syntax variation. When present, each range selects two distinct 10G members. Port-channel and member state, including shutdown where present, must be reviewed against the intended change. Parent-only fragments cannot forward traffic.
+
+**Verification required**  Check mapped client numbers, individual fabric ports and static membership. Verify the ordinary port group independently when present, then test isolation, link failure, restoration and rollback.
+
 ## [iosxe](../fixtures/hardware/iosxe.json)
 
 ### iosxe-c9300-ptp-boundary

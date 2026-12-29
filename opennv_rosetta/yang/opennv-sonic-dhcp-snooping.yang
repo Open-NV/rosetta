@@ -1,0 +1,65 @@
+module opennv-sonic-dhcp-snooping {
+  yang-version 1.1;
+  namespace "urn:opennv:sonic-dhcp-snooping";
+  prefix osds;
+
+  organization "OpenNV";
+  description
+    "Offline typed subset of Micas Enterprise SONiC 4.4.0 and Dell
+     Enterprise SONiC DHCP snooping CLI. It is separate from community
+     SONiC CONFIG_DB and does not assert support beyond the cited evidence.";
+
+  revision 2026-12-29 {
+    description "Model documented distribution-specific DHCP snooping CLI.";
+    reference
+      "Micas Networks User Guide v4.4.0, sections 5.18.4.1 and 5.18.4.4.
+       Dell Networking SONiC DHCP snooping KB 000218723.";
+  }
+
+  container dhcp-snooping {
+    leaf profile {
+      type enumeration {
+        enum micas-4.4.0;
+        enum dell-enterprise;
+      }
+      mandatory true;
+    }
+
+    list family {
+      key name;
+      ordered-by user;
+      min-elements 1;
+      leaf name {
+        type enumeration { enum ip; enum ipv6; }
+      }
+      must "../profile != 'dell-enterprise' or count(vlan) = 1";
+      leaf enabled { type boolean; mandatory true; must ". = 'true'"; }
+      leaf verify-mac-address {
+        type boolean;
+        must "../../profile = 'micas-4.4.0' and . = 'false'";
+        description "Explicit disable on Micas. Omission preserves the platform default.";
+      }
+      leaf-list vlan {
+        type uint16 { range "1..4094"; }
+        ordered-by user;
+        min-elements 1;
+      }
+      leaf-list trusted-interface {
+        type string { pattern '(Ethernet(0|[1-9][0-9]{0,3})|Eth 1/1)'; }
+        must "(../../profile = 'micas-4.4.0' and . != 'Eth 1/1') or (../../profile = 'dell-enterprise' and . = 'Eth 1/1')";
+        ordered-by user;
+      }
+      list binding {
+        key "address vlan interface";
+        unique "address vlan";
+        unique "mac vlan";
+        must "../../profile = 'micas-4.4.0' and vlan = ../vlan";
+        ordered-by user;
+        leaf address { type string; mandatory true; }
+        leaf mac { type string { pattern '[0-9a-f][02468ace](:[0-9a-f]{2}){5}'; } mandatory true; }
+        leaf vlan { type uint16 { range "1..4094"; } mandatory true; }
+        leaf interface { type string { pattern 'Ethernet(0|[1-9][0-9]{0,3})'; } mandatory true; }
+      }
+    }
+  }
+}

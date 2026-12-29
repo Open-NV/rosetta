@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 
 import ntc_rosetta
 import opennv_rosetta as app
-from opennv_rosetta import sonic_snooping
+from opennv_rosetta import sonic_dell_ptp, sonic_dhcp_snooping, sonic_snooping
 from opennv_rosetta.render import normalized
 from opennv_rosetta.sonic_paths import validate as sonic_paths
 from opennv_rosetta.vyos_paths import require_valid
@@ -30,6 +30,18 @@ def smoke():
         assert driver.parse({"dev_conf": driver.translate(doc)}).raw_value() == doc
     assert sonic_paths('{"PORT":{"Ethernet0":{"mtu":"1500"}}}').known_fields == 1
     assert require_valid("set system host-name edge-01").valid
+    for vendor in ("micas", "dell"):
+        for case in load("distribution", f"sonic-{vendor}"):
+            if case["feature"] == "PTP and SyncE":
+                model = sonic_dell_ptp.parse(case["native"])
+                assert model == case["expected"]
+                assert sonic_dell_ptp.parse(sonic_dell_ptp.render(model)) == model
+                continue
+            assert case["feature"] == "DHCP snooping"
+            model = sonic_dhcp_snooping.parse(case["native"], case["profile"])
+            assert model == case["expected"]
+            rendered = sonic_dhcp_snooping.render(model)
+            assert sonic_dhcp_snooping.parse(rendered, case["profile"]) == model
     for case in json.loads((FIXTURES / "distribution/sonic-supermicro.json").read_text()):
         native = case["native"] + "\n"
         assert sonic_snooping.parse(native) == case["expected"]

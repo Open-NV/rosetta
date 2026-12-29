@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import re
+from dataclasses import replace
 
 from .model import ConfigError
 
 PROFILES = {"ios"}
-_PORT_CHANNEL = re.compile(r"Port-channel([1-9][0-9]{0,2})", re.I | re.ASCII)
-_MEMBER = re.compile(r"TenGigabitEthernet([12]/(?:[1-9]|1[0-3])/[1-9][0-9]{0,2})", re.I | re.ASCII)
+_PORT_CHANNEL = re.compile(r"Port-channel ?([1-9][0-9]{0,2})", re.I | re.ASCII)
+_MEMBER = re.compile(
+    r"TenGigabitEthernet ?([12]/(?:[1-9]|1[0-3])/[1-9][0-9]{0,2})", re.I | re.ASCII
+)
 _ASSOC = re.compile(r"fex associate (10[1-9]|1[1-9][0-9])")
 _CHANNEL = re.compile(r"channel-group ([1-9][0-9]{0,2}) mode on")
 
@@ -42,6 +45,21 @@ def _member_name(value):
     return "TenGigabitEthernet" + _MEMBER.fullmatch(value)[1]
 
 
+def _interface_header(value):
+    """Return a normalized IA interface identity, accepting Cisco's spaced Po form."""
+    if not isinstance(value, str):
+        return None
+    match = re.fullmatch(r"(?i:interface) (.+)", value)
+    if not match:
+        return None
+    name = match[1]
+    if m := _PORT_CHANNEL.fullmatch(name):
+        return "port-channel", int(m[1])
+    if m := _MEMBER.fullmatch(name):
+        return "member", "TenGigabitEthernet" + m[1]
+    return None
+
+
 class Projection:
     def __init__(self, platform: str):
         _require(platform in PROFILES, "IOS Instant Access supports only classic IOS")
@@ -52,19 +70,41 @@ class Projection:
 
     def prepare(self, statements):
         """Only claim switchport and channel-group on explicit IA interfaces."""
-        self.selected = {
-            s.parents[0]
-            for s in statements
-            if len(s.parents) == 1
-            and s.parents[0].startswith("interface ")
-            and s.command.startswith(("switchport mode fex", "fex associate", "no fex associate"))
-        }
-        for header in self.selected:
-            name = header.removeprefix("interface ")
-            _require(
-                _PORT_CHANNEL.fullmatch(name) or _MEMBER.fullmatch(name),
-                "Malformed IOS Instant Access interface header",
-            )
+        aliases = {}
+        self.selected = set()
+        for s in statements:
+            if len(s.parents) != 1 or not s.command.startswith(
+                ("switchport mode fex", "fex associate", "no fex associate")
+            ):
+                continue
+            header = s.parents[0]
+            identity = _interface_header(header)
+            _require(identity, "Malformed IOS Instant Access interface header")
+            kind, value = identity
+            name = f"Port-channel{value}" if kind == "port-channel" else value
+            aliases[header] = f"interface {name}"
+            self.selected.add(aliases[header])
+        if not aliases:
+            return statements
+        # Resolve every descendant before the ordinary interface parser sees
+        # it. Otherwise a description or shutdown could bind to another name.
+        claimed = set()
+        normalized = []
+        for s in statements:
+            if not s.parents and s.command.lower().startswith("interface "):
+                identity = _interface_header(s.command)
+                if identity:
+                    kind, value = identity
+                    name = f"Port-channel{value}" if kind == "port-channel" else value
+                    canonical = f"interface {name}"
+                    if canonical in self.selected:
+                        _require(canonical not in claimed, "Duplicate Instant Access interface")
+                        claimed.add(canonical)
+                        s = replace(s, command=canonical)
+            elif s.parents and s.parents[0] in aliases:
+                s = replace(s, parents=(aliases[s.parents[0]], *s.parents[1:]))
+            normalized.append(s)
+        return tuple(normalized)
 
     def consume(self, statement) -> bool:
         line, parents = statement.command, statement.parents
@@ -73,8 +113,7 @@ class Projection:
         if not parents and line.lower().startswith(
             ("interface port-channel", "interface tengigabitethernet")
         ):
-            header = line.removeprefix("interface ")
-            if not (_PORT_CHANNEL.fullmatch(header) or _MEMBER.fullmatch(header)):
+            if not _interface_header(line):
                 raise ConfigError("Malformed IOS Instant Access interface header")
             return False
         if len(parents) != 1:
@@ -85,8 +124,9 @@ class Projection:
                 raise ConfigError("Unsupported nested IOS Instant Access command")
             return False
         header = parents[0]
-        if m := _PORT_CHANNEL.fullmatch(header.removeprefix("interface ")):
-            po = _port_channel(int(m[1]))
+        identity = _interface_header(header)
+        if identity and identity[0] == "port-channel":
+            po = _port_channel(identity[1])
             row = self.parents.setdefault(
                 po, {"port-channel": po, "switchport": False, "fabric": False}
             )
@@ -105,8 +145,9 @@ class Projection:
             if line.startswith(("fex associate", "no fex associate", "switchport mode fex")):
                 raise ConfigError("Malformed or unsupported IOS Instant Access parent command")
             return False
-        if m := _MEMBER.fullmatch(header.removeprefix("interface ")):
-            name = _member_name(header.removeprefix("interface "))
+        identity = _interface_header(header)
+        if identity and identity[0] == "member":
+            name = identity[1]
             row = self.members.setdefault(
                 name, {"name": name, "switchport": False, "fabric": False}
             )
@@ -125,7 +166,14 @@ class Projection:
             if line.startswith(("channel-group", "no channel-group", "switchport mode fex")):
                 raise ConfigError("Malformed or unsupported IOS Instant Access member command")
             return False
-        if header.lower().startswith(("port-channel", "tengigabitethernet")):
+        if header.lower().startswith(
+            (
+                "interface port-channel",
+                "interface tengigabitethernet",
+                "port-channel",
+                "tengigabitethernet",
+            )
+        ):
             raise ConfigError("Malformed IOS Instant Access interface header")
         return False
 
@@ -199,7 +247,20 @@ def validate(data):
 
 def validate_device(data, device):
     validate(data)
-    configs = {r["name"]: r["config"] for r in device.get("interfaces", {}).get("interface", [])}
+    configs = {}
+    seen = set()
+    for row in device.get("interfaces", {}).get("interface", []):
+        name = row["name"]
+        identity = _interface_header("interface " + name)
+        if identity and identity[0] == "port-channel":
+            name = f"Port-channel{identity[1]}"
+        elif identity and identity[0] == "member":
+            name = identity[1]
+        _require(name not in seen, "Duplicate IOS Instant Access interface alias")
+        seen.add(name)
+        # Typed interface keys must already be canonical. Native aliases
+        # are normalized together with their descendants during preparation.
+        configs[row["name"]] = row["config"]
     groups = {r["port-channel"] for r in data["client"]}
     for name in interface_commands("ios", data):
         config = configs.get(name)

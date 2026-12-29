@@ -2,6 +2,49 @@
 
 The offline inventory separates vendor CLI examples from upstream CONFIG_DB. For VLAN IGMP snooping, see the [Supermicro profile](sonic-supermicro.md). The Dell examples below cover DHCP snooping and PTP. The [AsterNOS profile](sonic-asternos-urpf.md) handles version-specific source validation. Two competing [VLAN stacking proposals](../fixtures/proposals/sonic/vlan-stacking/README.md) are retained as negative tests for community SONiC.
 
+## DHCP snooping on Micas and Dell
+
+Use the explicit distribution profile shown below. The model covers positive configuration fragments and one explicit exception. It cannot reconstruct the running state of a switch from an edit or verify that a physical interface carries the selected VLAN.
+
+| Form | `micas-4.4.0` | `dell-enterprise` |
+|---|---|---|
+| Family | IPv4, stateful DHCPv6 or both | IPv4, stateful DHCPv6 or both |
+| VLAN selection | Single ID or comma-separated list | Single ID per family |
+| Trust | Physical Ethernet ports such as `Ethernet1` | The documented `Eth 1/1` example |
+| Static source binding | Address, unicast MAC, enabled VLAN and interface | Outside this subset |
+| MAC verification | Default omitted or explicit disable | Outside this subset |
+
+The [Micas Enterprise SONiC 4.4.0 guide](https://www.micasnetworks.com/uploads/restricted/2024-12-25/203e6af0-6539-438d-87d7-ee1bf559e1771735116952484.pdf#page=121) documents IPv4 and [stateful DHCPv6](https://www.micasnetworks.com/uploads/restricted/2024-12-25/203e6af0-6539-438d-87d7-ee1bf559e1771735116952484.pdf#page=123) snooping in section 5.18.4. The [16 Micas examples](../fixtures/distribution/sonic-micas.json) vary interface trust, VLAN membership, client bindings and family order. The [Dell examples](../fixtures/distribution/sonic-dell.json) use their own port notation. Each stored DHCP example has an independent expected [YANG model](../opennv_rosetta/yang/opennv-sonic-dhcp-snooping.yang). The standalone parser keeps the generic SONiC inventory grade unchanged.
+
+### Reproduce a round trip
+
+Run these commands from the checkout with Rosetta installed. They work entirely on local files.
+
+```sh
+work_dir=$(mktemp -d)
+python - "$work_dir/example.cfg" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+rows = json.loads(Path("fixtures/distribution/sonic-micas.json").read_text())
+row = next(r for r in rows if r["id"] == "sonic-micas-dhcp-dual-shared-trust")
+Path(sys.argv[1]).write_text(row["native"] + "\n")
+PY
+rosetta parse-sonic-dhcp-snooping "$work_dir/example.cfg" micas-4.4.0 > "$work_dir/model.json"
+rosetta translate-sonic-dhcp-snooping "$work_dir/model.json" micas-4.4.0 > "$work_dir/rendered.cfg"
+rosetta parse-sonic-dhcp-snooping "$work_dir/rendered.cfg" micas-4.4.0 > "$work_dir/reparsed.json"
+cmp "$work_dir/model.json" "$work_dir/reparsed.json"
+```
+
+### Field checks
+
+1. Confirm the image, interface names, existing VLAN membership, server path and rollback configuration in an isolated topology. Check the distribution's control-plane requirements. A partial example with no trusted port can block replies from the server.
+2. Confirm the global and per-VLAN settings for each family. Verify trust only on approved server paths. MAC verification is enabled by default in the Micas guide. The explicit disable samples illustrate an exception that weakens protection and needs review.
+3. Compare the binding table against a known client and the stored static tuple. Check lease renewal, expiry, an untrusted server response and the unaffected VLAN. Check persistence and recovery after restoring the starting configuration.
+
+No distribution image or ASIC has qualified these examples. The [upstream work item](https://github.com/sonic-net/SONiC/issues/2446) alone cannot establish an upstream configuration table.
+
 ## Dell Enterprise SONiC
 
 The fixture file [sonic-dell.json](../fixtures/distribution/sonic-dell.json) stores commands documented for Dell Enterprise SONiC. Its `native` strings are distribution CLI snippets. They are not upstream SONiC CONFIG_DB objects and are not inputs to the community CONFIG_DB parser or renderer.
@@ -28,4 +71,11 @@ The [IPv4 multicast example](https://bbpimassetsp-aza7efghcfa8c2dh.a03.azurefd.n
 
 ### Dell test boundary
 
-The focused tests verify fixture shape, exact synthetic command families, source domains, and distribution scope wording. They do not parse these strings as community SONiC, validate them against a Dell CLI, execute commands, or establish hardware support beyond the cited documentation. No VM or switch test is represented by these fixtures.
+Use the distribution-specific commands below with one of the two PTP examples. The parser requires a complete boundary-clock fragment with the default profile and 2 to 40 distinct physical ports. Two is the minimum for these examples. The [port limits](https://bbpimassetsp-aza7efghcfa8c2dh.a03.azurefd.net/resources/EN_NET_Manual_EMS1G48-S_Rev1_2512_30887.pdf#page=127) also restrict dynamic and slave roles to eight. This model does not select roles, so check the effective role count separately. The IPv4 multicast case includes its source address and port selection. Confirm routed port configuration, grandmaster election, clock role, path delay, offset stability and failover with the target hardware. These cases leave SyncE unverified.
+
+~~~sh
+rosetta parse-dell-ptp ptp.cfg > ptp.json
+rosetta translate-dell-ptp ptp.json > rendered.cfg
+~~~
+
+The tests compare both [PTP model](../opennv_rosetta/yang/opennv-sonic-dell-ptp.yang) outputs with the stored expectations and reparse the rendered text. They reject these CLI fragments as community CONFIG_DB. No Dell switch or virtual appliance was used for these checks.

@@ -85,7 +85,16 @@ def _eos_ports(header):
     return tuple(f"interface Ethernet{i}" for i in range(first, last + 1))
 
 
-def expand(statements, *, eos=False):
+# The classic IOS Instant Access guide uses a pair of VSS links. The
+# second member omits the repeated media type, unlike a general port list.
+_IA_LINK = r"[12]/(?:[1-9]|1[0-3])/[1-9][0-9]{0,2}"
+_IA_PAIR = re.compile(
+    rf"interface range TenGigabitEthernet ?({_IA_LINK}) *, +({_IA_LINK})",
+    re.ASCII | re.I,
+)
+
+
+def expand(statements, *, eos=False, instant_access=False):
     def selected(command):
         if eos:
             return _EOS_SELECTION.match(command) is not None
@@ -116,14 +125,27 @@ def expand(statements, *, eos=False):
             continue
         if header.parents:
             raise ConfigError("Invalid interface range context")
-        targets = _eos_ports(header.command) if eos else ports(header.command)
+        pair = _IA_PAIR.fullmatch(header.command) if instant_access and not eos else None
+        if pair:
+            targets = tuple(f"interface TenGigabitEthernet{port}" for port in pair.groups())
+        else:
+            targets = _eos_ports(header.command) if eos else ports(header.command)
         children = []
         while offset < len(statements) and statements[offset].parents:
             entry = statements[offset]
-            if entry.parents != (header.command,) or not _CHILD.fullmatch(entry.command):
+            if entry.parents != (header.command,) or (
+                not pair and not _CHILD.fullmatch(entry.command)
+            ):
                 raise ConfigError(f"Unsupported interface range child at line {entry.index}")
             children.append(entry)
             offset += 1
+        if pair and (
+            len(children) != 3
+            or children[0].command != "switchport"
+            or children[1].command != "switchport mode fex-fabric"
+            or not re.fullmatch(r"channel-group [1-9][0-9]{0,2} mode on", children[2].command)
+        ):
+            raise ConfigError("Expected a complete static Instant Access fabric pair")
         expanded += (len(children) + 1) * len(targets)
         if not children or expanded > _MAX_EXPANDED:
             raise ConfigError("Empty or excessive interface range expansion")

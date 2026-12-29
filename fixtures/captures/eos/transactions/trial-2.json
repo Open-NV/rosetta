@@ -1,0 +1,329 @@
+{
+  "plan_sha256": "5300eff8ed1c915d06a73173e3082806e322419a154e5bfebaabfc885808c54c",
+  "preflight": true,
+  "stages": {
+    "paging_off": {
+      "outcome": "ok",
+      "output_sha256": "9cb41ef4b6bc40f64e5b3248b4c47df3fe216d1d9829413a7695e3676c613342"
+    },
+    "initial_first_Ethernet6": {
+      "outcome": "ok",
+      "output_sha256": "f9771a46041b62b11e3aea904694e01b637f05553a580df95ab6ee4357d0426f"
+    },
+    "initial_first_Ethernet7": {
+      "outcome": "ok",
+      "output_sha256": "c56e8a48377fb6ad7d19a23500a0ab11a3dd187938eea6f196cf5da4722919d2"
+    },
+    "initial_repeat_Ethernet6": {
+      "outcome": "ok",
+      "output_sha256": "f9771a46041b62b11e3aea904694e01b637f05553a580df95ab6ee4357d0426f"
+    },
+    "initial_repeat_Ethernet7": {
+      "outcome": "ok",
+      "output_sha256": "c56e8a48377fb6ad7d19a23500a0ab11a3dd187938eea6f196cf5da4722919d2"
+    },
+    "abort_session_enter": {
+      "outcome": "ok",
+      "output_sha256": "8c915dede67e2d9e2f33983c874f338f4e47098d90bac291bb7ca4ded7ff9289"
+    },
+    "abort_stage_interface": {
+      "outcome": "ok",
+      "output_sha256": "2413f7ec4fdd11f91b779636a0c683c5bde964acfa74267d205583617e9d5ded"
+    },
+    "abort_stage_description": {
+      "outcome": "ok",
+      "output_sha256": "fcd1243433801a5e22194ff63cbfa11bcc30650ebc9ec6d40b417a47fa529a2f"
+    },
+    "abort_leave": {
+      "outcome": "ok",
+      "output_sha256": "0166628047dfc9a21603696f44145d685d86d80ec9151d62a76f8c1eacc46f7e"
+    },
+    "abort_before_abort_first_Ethernet6": {
+      "outcome": "ok",
+      "output_sha256": "f9771a46041b62b11e3aea904694e01b637f05553a580df95ab6ee4357d0426f"
+    },
+    "abort_before_abort_first_Ethernet7": {
+      "outcome": "ok",
+      "output_sha256": "c56e8a48377fb6ad7d19a23500a0ab11a3dd187938eea6f196cf5da4722919d2"
+    },
+    "abort_before_abort_repeat_Ethernet6": {
+      "outcome": "ok",
+      "output_sha256": "f9771a46041b62b11e3aea904694e01b637f05553a580df95ab6ee4357d0426f"
+    },
+    "abort_before_abort_repeat_Ethernet7": {
+      "outcome": "ok",
+      "output_sha256": "c56e8a48377fb6ad7d19a23500a0ab11a3dd187938eea6f196cf5da4722919d2"
+    },
+    "abort_named": {
+      "outcome": "ok",
+      "output_sha256": "b97f144c181ede6a67a02bdc79f5fe0385d7d3fec233f7566d1ffe0144e7f92d"
+    },
+    "after_abort_first_Ethernet6": {
+      "outcome": "ok",
+      "output_sha256": "f9771a46041b62b11e3aea904694e01b637f05553a580df95ab6ee4357d0426f"
+    },
+    "after_abort_first_Ethernet7": {
+      "outcome": "ok",
+      "output_sha256": "c56e8a48377fb6ad7d19a23500a0ab11a3dd187938eea6f196cf5da4722919d2"
+    },
+    "after_abort_repeat_Ethernet6": {
+      "outcome": "ok",
+      "output_sha256": "f9771a46041b62b11e3aea904694e01b637f05553a580df95ab6ee4357d0426f"
+    },
+    "after_abort_repeat_Ethernet7": {
+      "outcome": "ok",
+      "output_sha256": "c56e8a48377fb6ad7d19a23500a0ab11a3dd187938eea6f196cf5da4722919d2"
+    },
+    "commit_session_enter": {
+      "outcome": "ok",
+      "output_sha256": "bba5069b4fdc924de743bc45e1fa8090ce1597f76c6f4e083237c327feab9a22"
+    },
+    "commit_stage_interface": {
+      "outcome": "ok",
+      "output_sha256": "147e6e9073b12f35b2de09c93fc5bce5ad22c7fb187138ba280aa48a72da1d1b"
+    },
+    "commit_stage_description": {
+      "outcome": "ok",
+      "output_sha256": "b7c88715bf80f80aaad72e0e7d0371b01a8b147fca1fb8ed5ac0eefa508eb65c"
+    },
+    "commit_leave": {
+      "outcome": "ok",
+      "output_sha256": "0a1e2617b6698c0787f263bc48211389a699507e72a79adb8a8713512a9de59a"
+    },
+    "before_commit_first_Ethernet6": {
+      "outcome": "ok",
+      "output_sha256": "f9771a46041b62b11e3aea904694e01b637f05553a580df95ab6ee4357d0426f"
+    },
+    "before_commit_first_Ethernet7": {
+      "outcome": "ok",
+      "output_sha256": "c56e8a48377fb6ad7d19a23500a0ab11a3dd187938eea6f196cf5da4722919d2"
+    },
+    "before_commit_repeat_Ethernet6": {
+      "outcome": "ok",
+      "output_sha256": "f9771a46041b62b11e3aea904694e01b637f05553a580df95ab6ee4357d0426f"
+    },
+    "before_commit_repeat_Ethernet7": {
+      "outcome": "ok",
+      "output_sha256": "c56e8a48377fb6ad7d19a23500a0ab11a3dd187938eea6f196cf5da4722919d2"
+    },
+    "commit_named": {
+      "outcome": "ok",
+      "output_sha256": "5e5a5efac630fd4020c61ba8204e27fe762c70d03367c52532a1ce041ae55f1b"
+    },
+    "after_commit_first_Ethernet6": {
+      "outcome": "ok",
+      "output_sha256": "78687a2606d95e0ca71d07e5d7089ef3a325d8df764f19984948e2dced4117fb"
+    },
+    "after_commit_first_Ethernet7": {
+      "outcome": "ok",
+      "output_sha256": "c56e8a48377fb6ad7d19a23500a0ab11a3dd187938eea6f196cf5da4722919d2"
+    },
+    "after_commit_repeat_Ethernet6": {
+      "outcome": "ok",
+      "output_sha256": "78687a2606d95e0ca71d07e5d7089ef3a325d8df764f19984948e2dced4117fb"
+    },
+    "after_commit_repeat_Ethernet7": {
+      "outcome": "ok",
+      "output_sha256": "c56e8a48377fb6ad7d19a23500a0ab11a3dd187938eea6f196cf5da4722919d2"
+    },
+    "stale_session_enter": {
+      "outcome": "ok",
+      "output_sha256": "77fd7c90e03c1762b665fa04b978e29a14a793be0a014978b6256e4dced9b4b8"
+    },
+    "stale_stage_interface": {
+      "outcome": "ok",
+      "output_sha256": "5e4133bf94b3e152d7152d8961d3091366e0329131e4d4f96c166c2945227532"
+    },
+    "stale_stage_description": {
+      "outcome": "ok",
+      "output_sha256": "9883b8553a0ccf57e2d053697d2b6a20c9eb4ad689e5208acd9a338a68c2916b"
+    },
+    "stale_leave": {
+      "outcome": "ok",
+      "output_sha256": "5e31e01fbaf3be424e6211bd320eb4b00a0131b39574aca14cd68a9ed83e63e5"
+    },
+    "normal_configure": {
+      "outcome": "ok",
+      "output_sha256": "e5829ce002beeb40721e2e4d76208d7ea6325598283e17d2456968ab42cfa9be"
+    },
+    "normal_interface": {
+      "outcome": "ok",
+      "output_sha256": "6831dbe91f790d9b63efa38f192145f2ffc8e4cdf15abfa8710164177c76c5bb"
+    },
+    "normal_description": {
+      "outcome": "ok",
+      "output_sha256": "f3343def3f29949fea41576d8db7c11eb5e0ee0665a54d2108d2485333a89dc1"
+    },
+    "normal_leave": {
+      "outcome": "ok",
+      "output_sha256": "56dc19da0b7808f7e64db74bc3c9f09655b2bf1b22a6baad6738bafe7b5bf08c"
+    },
+    "stale_before_commit_first_Ethernet6": {
+      "outcome": "ok",
+      "output_sha256": "78687a2606d95e0ca71d07e5d7089ef3a325d8df764f19984948e2dced4117fb"
+    },
+    "stale_before_commit_first_Ethernet7": {
+      "outcome": "ok",
+      "output_sha256": "1882eb86062732364f02f3437a9c47c144631d4dc3c35190103252ed34f1711d"
+    },
+    "stale_before_commit_repeat_Ethernet6": {
+      "outcome": "ok",
+      "output_sha256": "78687a2606d95e0ca71d07e5d7089ef3a325d8df764f19984948e2dced4117fb"
+    },
+    "stale_before_commit_repeat_Ethernet7": {
+      "outcome": "ok",
+      "output_sha256": "1882eb86062732364f02f3437a9c47c144631d4dc3c35190103252ed34f1711d"
+    },
+    "stale_commit": {
+      "outcome": "ok",
+      "output_sha256": "658b1bc29ac6cb60d31915c8be2c6a19a9f92dd8600e57f109bc04dbea7c527f"
+    },
+    "stale_after_commit_first_Ethernet6": {
+      "outcome": "ok",
+      "output_sha256": "eb5280572437280a67ff01664b098c48369f9f83b45371bd089614dee7cbcd89"
+    },
+    "stale_after_commit_first_Ethernet7": {
+      "outcome": "ok",
+      "output_sha256": "c56e8a48377fb6ad7d19a23500a0ab11a3dd187938eea6f196cf5da4722919d2"
+    },
+    "stale_after_commit_repeat_Ethernet6": {
+      "outcome": "ok",
+      "output_sha256": "eb5280572437280a67ff01664b098c48369f9f83b45371bd089614dee7cbcd89"
+    },
+    "stale_after_commit_repeat_Ethernet7": {
+      "outcome": "ok",
+      "output_sha256": "c56e8a48377fb6ad7d19a23500a0ab11a3dd187938eea6f196cf5da4722919d2"
+    },
+    "cleanup_configure": {
+      "outcome": "ok",
+      "output_sha256": "e5829ce002beeb40721e2e4d76208d7ea6325598283e17d2456968ab42cfa9be"
+    },
+    "cleanup_interface_Ethernet6": {
+      "outcome": "ok",
+      "output_sha256": "b7994ffe9bcee5be5a05253c7c916ea241047a99c570a70b80e527c47c6c0e90"
+    },
+    "cleanup_description_Ethernet6": {
+      "outcome": "ok",
+      "output_sha256": "1477a801fcf9a39eee35375f66efe3c91aad320e774f4f4fc8893f0fe85e2cd6"
+    },
+    "cleanup_interface_Ethernet7": {
+      "outcome": "ok",
+      "output_sha256": "6831dbe91f790d9b63efa38f192145f2ffc8e4cdf15abfa8710164177c76c5bb"
+    },
+    "cleanup_description_Ethernet7": {
+      "outcome": "ok",
+      "output_sha256": "5f4557a76abffbf107129bfd43d02dad8994b7f6592c6f0d55db4dffceb788b4"
+    },
+    "cleanup_leave": {
+      "outcome": "ok",
+      "output_sha256": "56dc19da0b7808f7e64db74bc3c9f09655b2bf1b22a6baad6738bafe7b5bf08c"
+    },
+    "cleanup_readback_first_Ethernet6": {
+      "outcome": "ok",
+      "output_sha256": "f9771a46041b62b11e3aea904694e01b637f05553a580df95ab6ee4357d0426f"
+    },
+    "cleanup_readback_first_Ethernet7": {
+      "outcome": "ok",
+      "output_sha256": "c56e8a48377fb6ad7d19a23500a0ab11a3dd187938eea6f196cf5da4722919d2"
+    },
+    "cleanup_readback_repeat_Ethernet6": {
+      "outcome": "ok",
+      "output_sha256": "f9771a46041b62b11e3aea904694e01b637f05553a580df95ab6ee4357d0426f"
+    },
+    "cleanup_readback_repeat_Ethernet7": {
+      "outcome": "ok",
+      "output_sha256": "c56e8a48377fb6ad7d19a23500a0ab11a3dd187938eea6f196cf5da4722919d2"
+    }
+  },
+  "observations": {
+    "initial": {
+      "first": {
+        "Ethernet6": null,
+        "Ethernet7": null
+      },
+      "repeat": {
+        "Ethernet6": null,
+        "Ethernet7": null
+      },
+      "stable": true
+    },
+    "abort_before_abort": {
+      "first": {
+        "Ethernet6": null,
+        "Ethernet7": null
+      },
+      "repeat": {
+        "Ethernet6": null,
+        "Ethernet7": null
+      },
+      "stable": true
+    },
+    "after_abort": {
+      "first": {
+        "Ethernet6": null,
+        "Ethernet7": null
+      },
+      "repeat": {
+        "Ethernet6": null,
+        "Ethernet7": null
+      },
+      "stable": true
+    },
+    "before_commit": {
+      "first": {
+        "Ethernet6": null,
+        "Ethernet7": null
+      },
+      "repeat": {
+        "Ethernet6": null,
+        "Ethernet7": null
+      },
+      "stable": true
+    },
+    "after_commit": {
+      "first": {
+        "Ethernet6": "Ethernet6-commit",
+        "Ethernet7": null
+      },
+      "repeat": {
+        "Ethernet6": "Ethernet6-commit",
+        "Ethernet7": null
+      },
+      "stable": true
+    },
+    "stale_before_commit": {
+      "first": {
+        "Ethernet6": "Ethernet6-commit",
+        "Ethernet7": "Ethernet7"
+      },
+      "repeat": {
+        "Ethernet6": "Ethernet6-commit",
+        "Ethernet7": "Ethernet7"
+      },
+      "stable": true
+    },
+    "stale_after_commit": {
+      "first": {
+        "Ethernet6": "Ethernet6-stale",
+        "Ethernet7": null
+      },
+      "repeat": {
+        "Ethernet6": "Ethernet6-stale",
+        "Ethernet7": null
+      },
+      "stable": true
+    },
+    "cleanup_readback": {
+      "first": {
+        "Ethernet6": null,
+        "Ethernet7": null
+      },
+      "repeat": {
+        "Ethernet6": null,
+        "Ethernet7": null
+      },
+      "stable": true
+    }
+  },
+  "complete": true
+}

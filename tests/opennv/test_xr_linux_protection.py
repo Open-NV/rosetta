@@ -1,6 +1,6 @@
 import pytest
 
-from opennv_rosetta import ROOT, ConfigError, parse, translate
+from opennv_rosetta import ROOT, ConfigError, merge, parse, translate
 from opennv_rosetta.device_check import check_device
 from opennv_rosetta.xr_linux_protection import Projection, render, validate
 
@@ -23,7 +23,7 @@ def test_cisco_example_projects_roundtrips_and_requires_review():
     candidate = parse("iosxr", NATIVE)
     expected = {
         "profile": "iosxr",
-        "service": [
+        "linux-protected-service": [
             {
                 "protocol": "tcp",
                 "local-port": 999,
@@ -39,6 +39,15 @@ def test_cisco_example_projects_roundtrips_and_requires_review():
     assert "iosxr-app-hosting-linux-traffic-protection-review-required" in report.candidate.issues
 
 
+def test_merge_requires_review_of_a_changed_linux_protection_unit():
+    original = parse("iosxr", NATIVE)
+    assert merge(original, original) == original
+    for replacement in ("protocol udp local-port 999", "protocol tcp local-port 1000"):
+        candidate = parse("iosxr", NATIVE.replace("protocol tcp local-port 999", replacement))
+        with pytest.raises(ConfigError, match="xr-linux-protection"):
+            merge(candidate, original)
+
+
 def test_multiple_udp_tcp_ports_and_permit_interfaces():
     native = (
         NATIVE.replace("protocol tcp local-port 999", "protocol tcp local-port 1")
@@ -50,11 +59,11 @@ def test_multiple_udp_tcp_ports_and_permit_interfaces():
         )
     )
     model = parse("iosxr", native)[ROOT]["xr-linux-protection"]
-    assert [(r["protocol"], r["local-port"]) for r in model["service"]] == [
+    assert [(r["protocol"], r["local-port"]) for r in model["linux-protected-service"]] == [
         ("tcp", 1),
         ("udp", 65535),
     ]
-    assert len(model["service"][0]["permit-interface"]) == 2
+    assert len(model["linux-protected-service"][0]["permit-interface"]) == 2
     assert parse("iosxr", translate("iosxr", parse("iosxr", native))) == parse("iosxr", native)
 
 
@@ -79,11 +88,11 @@ def test_unsupported_or_incomplete_scope_fails_closed(native):
 @pytest.mark.parametrize(
     "data",
     [
-        {"profile": "ios", "service": []},
-        {"profile": "iosxr", "service": []},
+        {"profile": "ios", "linux-protected-service": []},
+        {"profile": "iosxr", "linux-protected-service": []},
         {
             "profile": "iosxr",
-            "service": [
+            "linux-protected-service": [
                 {
                     "protocol": "icmp",
                     "local-port": 1,
@@ -94,7 +103,7 @@ def test_unsupported_or_incomplete_scope_fails_closed(native):
         },
         {
             "profile": "iosxr",
-            "service": [
+            "linux-protected-service": [
                 {
                     "protocol": "tcp",
                     "local-port": True,
@@ -105,7 +114,7 @@ def test_unsupported_or_incomplete_scope_fails_closed(native):
         },
         {
             "profile": "iosxr",
-            "service": [
+            "linux-protected-service": [
                 {
                     "protocol": "tcp",
                     "local-port": "999",
@@ -116,7 +125,7 @@ def test_unsupported_or_incomplete_scope_fails_closed(native):
         },
         {
             "profile": "iosxr",
-            "service": [
+            "linux-protected-service": [
                 {
                     "protocol": "tcp",
                     "local-port": "9" * 5000,
@@ -127,7 +136,7 @@ def test_unsupported_or_incomplete_scope_fails_closed(native):
         },
         {
             "profile": "iosxr",
-            "service": [
+            "linux-protected-service": [
                 {
                     "protocol": {},
                     "local-port": 1,
@@ -138,7 +147,7 @@ def test_unsupported_or_incomplete_scope_fails_closed(native):
         },
         {
             "profile": "iosxr",
-            "service": [
+            "linux-protected-service": [
                 {
                     "protocol": "tcp",
                     "local-port": 1,
@@ -187,7 +196,7 @@ def test_empty_linux_networking_header_is_not_silently_discarded():
 
 def test_unrelated_iosxr_configuration_coexists():
     candidate = parse("iosxr", NATIVE + "hw-module cts-enable all\n")
-    assert candidate[ROOT]["xr-linux-protection"]["service"][0]["local-port"] == 999
+    assert candidate[ROOT]["xr-linux-protection"]["linux-protected-service"][0]["local-port"] == 999
     assert candidate[ROOT]["xr-trustsec"]["cts-enable-all"] is True
 
 
