@@ -71,3 +71,48 @@ def test_unavailable_or_ambiguous_evidence_cannot_create_a_projection(index, sta
     old = next(line for line in raw.splitlines() if line.startswith(f"{side} {index} ".encode()))
     with pytest.raises(ConfigError):
         project(raw.replace(old, f"{side} {index} {state}".encode()))
+
+
+def test_delayed_neighbor_lines_can_fill_gaps_in_a_framed_scan():
+    final = report(["implicit-default"] * 4)
+    early = final.splitlines()
+    for i in range(3, 13):
+        early[-13 + i] = f"readback {i} not-present".encode()
+    initial = b"\n".join(early) + b"\n"
+    assert project(final, initial=initial) == project(final, initial=final) == project(final)
+    with pytest.raises(ConfigError):
+        project(initial, initial=final)
+
+
+@pytest.mark.parametrize("index", [4, 6, 8, 12])
+@pytest.mark.parametrize("spelling", ["implicit-default", "explicit-default"])
+def test_a_threshold_must_keep_its_first_positive_spelling(index, spelling):
+    final = report([spelling] * 4)
+    other = "explicit-default" if spelling == "implicit-default" else "implicit-default"
+    initial = final.replace(
+        f"readback {index} {spelling}".encode(), f"readback {index} {other}".encode()
+    )
+    assert project(initial) != project(final)
+    with pytest.raises(ConfigError, match="conflicts"):
+        project(final, initial=initial)
+
+
+@pytest.mark.parametrize("index", range(1, 13))
+@pytest.mark.parametrize("state", ["duplicate", "unavailable"])
+def test_a_later_scan_cannot_repair_an_ambiguous_first_observation(index, state):
+    final = report(["explicit-default"] * 4)
+    initial = final.splitlines()
+    initial[-13 + index] = f"readback {index} {state}".encode()
+    with pytest.raises(ConfigError, match="conflicts"):
+        project(final, initial=b"\n".join(initial) + b"\n")
+
+
+def test_scans_must_have_the_same_accepted_commands():
+    final = report(["explicit-default"] * 4)
+    changed = final.replace(b"command 4 accepted", b"command 4 rejected-invalid-input")
+    with pytest.raises(ConfigError, match="command outcomes"):
+        project(final, initial=changed)
+    with pytest.raises(ConfigError):
+        project(changed, initial=changed)
+    with pytest.raises(ConfigError):
+        project(final, initial=b"")

@@ -21,9 +21,20 @@ OPTIONS = {
 }
 
 
-def project(capture: bytes) -> str:
-    """Produce a candidate-ordered projection, failing on any inconclusive setting."""
+def project(capture: bytes, *, initial: bytes | None = None) -> str:
+    """Reconstruct the last scan, rejecting conflicts with a supplied earlier scan.
+
+    A command missing from the earlier scan may become visible. A confirmed
+    spelling must stay the same, and ambiguity in either scan blocks replay.
+    """
     results = replay_tuning.verify(capture, mode="limitdefaults")
+    if initial is not None:
+        early = replay_tuning.verify(initial, mode="limitdefaults")
+        if early["commands"] != results["commands"]:
+            raise ConfigError("The two scans have different command outcomes")
+        for before, after in zip(early["readbacks"], results["readbacks"], strict=True):
+            if before != "not-present" and before != after:
+                raise ConfigError("The earlier threshold scan conflicts with the final scan")
     lines = []
     for candidate, command, state in zip(
         replay_tuning.LIMITDEFAULTS_EXPECTED, results["commands"], results["readbacks"], strict=True
