@@ -2700,5 +2700,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/cdp-lldp-mac-udld/cdp-lldp-mac-udld-configuration-guide/c-configure-mac.html",
     "assumption": "Catalyst 9000. Confirm the routed timer on the target SKU and verify that the dynamic entry expiry does not affect the explicit drop.",
     "native": "vlan 240\n name EXTRANET\nmac address-table aging-time 120\nmac address-table aging-time 600 vlan 240\nmac address-table aging-time 0 routed-mac\nmac address-table static 0200.0000.0240 vlan 240 drop\n"
+  },
+  {
+    "id": "iosxe-bgp-hold-minimum",
+    "feature": "timers-and-restart",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp5.html",
+    "assumption": "Keepalive, hold and minimum acceptable peer hold times are separate settings. Check negotiation and change impact before applying.",
+    "native": "router bgp 64512\n timers bgp 30 90 45\n"
+  },
+  {
+    "id": "iosxe-bgp-recovery-timers",
+    "feature": "timers-and-restart",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp1.html",
+    "assumption": "Process timers for restart and stale routes. Peer support and forwarding retention require an independent disruption test.",
+    "native": "router bgp 64512\n bgp graceful-restart restart-time 130\n bgp graceful-restart stalepath-time 350\n"
+  },
+  {
+    "id": "iosxe-bgp-process-neighbor-override",
+    "feature": "timers-and-restart",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp1.html",
+    "assumption": "Autonomous XE only. Compare the process hold minimum and explicit restart knob with per-peer timers. Check the negotiated hold time and restart behavior with a live peer separately.",
+    "native": "router bgp 64512\n bgp router-id 192.0.2.201\n timers bgp 30 90 45\n bgp graceful-restart\n bgp graceful-restart restart-time 130\n bgp graceful-restart stalepath-time 350\n neighbor 192.0.2.11 remote-as 64513\n neighbor 192.0.2.11 timers 15 45\n"
   }
 ]

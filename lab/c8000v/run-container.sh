@@ -42,6 +42,21 @@ if [ "${ROSETTA_C8000V_READBACK:-scoped}" = bgp ]; then
     exit 0
 fi
 
+if [ "${ROSETTA_C8000V_READBACK:-scoped}" = tuning ]; then
+    status=/captures/c8000v-tuning-status.txt
+    rm -f "$status" "$status.part"
+    export ROSETTA_C8000V_SETTLE=1
+    runner_status=0
+    timeout --signal=TERM --kill-after=30s 50m \
+        expect -f /lab/run-c8000v.exp "$image" "$capture" || runner_status=$?
+    test -s "$status" || { echo 'C8000V BGP tuning runner did not produce its result status.' >&2; exit 1; }
+    [ "$(cat "$status")" = complete ] && [ "$runner_status" -eq 0 ] && test -s "$capture" || {
+        echo 'C8000V BGP tuning trial did not complete.' >&2; exit 1;
+    }
+    echo 'C8000V BGP tuning command and canonical readback outcomes captured.'
+    exit 0
+fi
+
 if [ "${ROSETTA_C8000V_READBACK:-scoped}" = aaa ]; then
     status=/captures/c8000v-aaa-status.txt
     export ROSETTA_C8000V_SETTLE=1

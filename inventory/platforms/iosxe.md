@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 208 feature families, **167** have primary examples, **149** have strict offline cases and **24** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **167** have primary examples, **150** have strict offline cases and **25** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -177,7 +177,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Templates | V | — | [Path](../schema/search.md#match-iosxe-templates) | [Strict 4](../../fixtures/research/iosxe.json#L1109) | Peer groups, session/policy templates, inheritance order and overrides |
 | Address families | V | — | [Path](../schema/search.md#match-iosxe-address-families) | [Strict 1](../../fixtures/research/iosxe.json#L24) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
 | Session protection | V | [local-readback 867](#source-867) | — | [Vector 5](../../fixtures/typed/iosxe.json#L3095) | TTL security, multihop, password reference, update source and allowed AS |
-| Timers and restart | V | — | [Path](../schema/search.md#match-iosxe-timers-and-restart) | [Vector 1](../../fixtures/typed/iosxe.json#L3069) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
+| Timers and restart | V | [local-readback 880](#source-880) | [Path](../schema/search.md#match-iosxe-timers-and-restart) | [Vector 10](../../fixtures/typed/iosxe.json#L3069) · [Strict 3](../../fixtures/research/iosxe.json#L2705) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
 | Policy attachment | V | [local-readback 867](#source-867) | — | [Vector 4](../../fixtures/typed/iosxe.json#L3222) · [Strict 1](../../fixtures/research/iosxe.json#L1137) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
 | Prefix limits | V | — | [Path](../schema/search.md#match-iosxe-prefix-limits) | [Strict 5](../../fixtures/research/iosxe.json#L1368) · [Inspect 1](../../fixtures/research/iosxe.json#L738) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | V | [local-readback 867](#source-867) | — | [Vector 6](../../fixtures/typed/iosxe.json#L3176) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
@@ -251,7 +251,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| BNG and service policies | P | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L1592) | Dynamic templates, IPoE, DHCP sessions, subscriber QoS and accounting |
+| BNG and service policies | P | — | — | [Vector 2](../../fixtures/typed/iosxe.json#L4927) · [Strict 1](../../fixtures/research/iosxe.json#L1592) | Dynamic templates, IPoE, DHCP sessions, subscriber QoS and accounting |
 
 ## QoS
 
@@ -626,3 +626,9 @@ An unexpected line interrupted baseline collection before sending BGP configurat
 **local-readback** · [Catalyst 8000V 17.18.5 direct BGP trial 2](../../fixtures/captures/iosxe/c8000v-bgp/trial-2.json)
 
 All ten lines matched in the global BGP process including TTL security, unconditional default origination and inbound soft reconfiguration. No peer, forwarding or restart test.
+
+### Source 880
+
+**local-readback** · [Catalyst 8000V 17.18.5 process tuning trial 1](../../fixtures/captures/iosxe/c8000v-tuning/trial-1.json)
+
+All eight commands accepted and matched once in AS 64512, including 30/90/45 process timers, explicit graceful restart with 130/350 timers and a 15/45 peer override. No peer, restart, persistence or forwarding test.

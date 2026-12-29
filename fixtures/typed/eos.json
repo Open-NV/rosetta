@@ -4334,5 +4334,239 @@
         }
       }
     }
+  },
+  {
+    "id": "bgp-process-timers-30-90",
+    "native": "router bgp 64512\n timers bgp 30 90\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "eos",
+                "keepalive-interval": 30,
+                "hold-time": 90
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-process-timers-fast",
+    "native": "router bgp 64512\n timers bgp 15 45\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "eos",
+                "keepalive-interval": 15,
+                "hold-time": 45
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-process-graceful-restart",
+    "native": "router bgp 64512\n graceful-restart\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "eos",
+                "graceful-restart": true
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-process-graceful-restart-stalepath",
+    "native": "router bgp 64512\n graceful-restart stalepath-time 300\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "eos",
+                "stale-path-time": 300
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "isis-interface-p2p",
+    "native": "router isis CORE\n net 49.0001.0000.0000.0003.00\n address-family ipv4 unicast\n!\ninterface Ethernet5\n isis enable CORE\n isis network point-to-point\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet5",
+              "config": {
+                "name": "Ethernet5"
+              }
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "id": "CORE",
+              "profile": "eos",
+              "net": [
+                "49.0001.0000.0000.0003.00"
+              ],
+              "address-family": [
+                "ipv4-unicast"
+              ],
+              "interface": [
+                {
+                  "name": "Ethernet5",
+                  "enabled": true,
+                  "network-type": "point-to-point"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "isis-interface-p2p-metric",
+    "native": "router isis CORE\n net 49.0001.0000.0000.0003.00\n address-family ipv4 unicast\n!\ninterface Ethernet5\n isis enable CORE\n isis network point-to-point\n isis metric 25\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet5",
+              "config": {
+                "name": "Ethernet5"
+              }
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "id": "CORE",
+              "profile": "eos",
+              "net": [
+                "49.0001.0000.0000.0003.00"
+              ],
+              "address-family": [
+                "ipv4-unicast"
+              ],
+              "interface": [
+                {
+                  "name": "Ethernet5",
+                  "enabled": true,
+                  "network-type": "point-to-point",
+                  "metric": 25
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vrrp-no-preempt-advertisement",
+    "native": "interface Ethernet1\n ip address 192.0.2.2/24\n no vrrp 42 preempt\n vrrp 42 priority-level 120\n vrrp 42 advertisement interval 5\n vrrp 42 ipv4 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1",
+                "address": [
+                  "192.0.2.2/24"
+                ],
+                "gateway-group": [
+                  {
+                    "protocol": "vrrp",
+                    "profile": "eos",
+                    "family": "shared",
+                    "group-id": 42,
+                    "no-preempt": true,
+                    "priority": 120,
+                    "advertisement-seconds": 5,
+                    "ipv4-address": "192.0.2.1"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vrrp-secondary-tracking",
+    "native": "interface Ethernet1\n ip address 192.0.2.2/24\n vrrp 42 tracked-object UPSTREAM decrement 20\n vrrp 42 tracked-object LINKDOWN shutdown\n vrrp 42 ipv4 192.0.2.1\n vrrp 42 ipv4 192.0.2.3 secondary\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1",
+                "address": [
+                  "192.0.2.2/24"
+                ],
+                "gateway-group": [
+                  {
+                    "protocol": "vrrp",
+                    "profile": "eos",
+                    "family": "shared",
+                    "group-id": 42,
+                    "ipv4-address": "192.0.2.1",
+                    "ipv4-secondary-address": [
+                      "192.0.2.3"
+                    ],
+                    "priority-track": [
+                      {
+                        "object": "UPSTREAM",
+                        "decrement": 20
+                      }
+                    ],
+                    "shutdown-track": [
+                      {
+                        "object": "LINKDOWN"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
   }
 ]

@@ -548,7 +548,21 @@
     "native_sha256": "61641771060e3219da3c26107712721ff3c9e9d9c62023a13bf3b6f7d16ba459",
     "statements": 2,
     "syntax_sha256": "2a2a3d798f94d0c395e2f04807faec3ecde4f9e5e3746f9ae31f38dd4e0e8439",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "nxos-fcoe-vsan": 20,
+                "vlan-id": 1020
+              },
+              "vlan-id": 1020
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-n6k-fex-ethernet-fabric-uplink": {
     "native_sha256": "b638510dfd57dd03a6d7ffb3435e6fb177314814097476793537ace7075b1297",
@@ -676,7 +690,21 @@
     "native_sha256": "ce42cf8241aade595c2de68d4ac4999ae339327c629cd03a03b8c5a102d97af2",
     "statements": 2,
     "syntax_sha256": "c98922e14937ae00b1a5d7709846efd7dc3751c09abf72c22dc951e28e349aba",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet2/10",
+                "nxos-fabricpath": true
+              },
+              "name": "Ethernet2/10"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-n7k-linecard-power": {
     "native_sha256": "2a24c87f0df2f47551ff5e7d338143cf3f7150d690548910286af3821a2bac59",
@@ -712,6 +740,97 @@
             }
           ],
           "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-n7k-lisp-itr-dual": {
+    "native_sha256": "9ee8770365b4cb41448e0a484ddc22239d218d34b75a9a043bc7abd8099285e5",
+    "statements": 5,
+    "syntax_sha256": "ba7f65886be6eb1650b804fd30208c8ba473b4a93cdc4959ae43a3c5480e05e9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "lisp-itr": {
+          "lisp-address-family": [
+            {
+              "afi": "ipv4",
+              "itr": true,
+              "map-resolver": [
+                "192.0.2.53"
+              ]
+            },
+            {
+              "afi": "ipv6",
+              "itr": true,
+              "map-resolver": [
+                "192.0.2.53"
+              ]
+            }
+          ],
+          "profile": "nxos"
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "lisp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-n7k-lisp-itr-ipv4": {
+    "native_sha256": "f76d485c5251fed745681b2d573a8832214c7c34993ac7a3da2b9a6f2d63a67d",
+    "statements": 3,
+    "syntax_sha256": "3c1744a6e37b192b07b266f6b2b753e5a90b7fe988f99265818d1d1afc639112",
+    "typed": {
+      "opennv-rosetta:device": {
+        "lisp-itr": {
+          "lisp-address-family": [
+            {
+              "afi": "ipv4",
+              "itr": true,
+              "map-resolver": [
+                "192.0.2.53"
+              ]
+            }
+          ],
+          "profile": "nxos"
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "lisp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-n7k-lisp-itr-ipv6": {
+    "native_sha256": "262c3e9924042efbe9b853bf8b2ddf87a51ff7fe50b8a8450cfe59dca0eb67c2",
+    "statements": 3,
+    "syntax_sha256": "0ec8931595209dcc39f917f6c2ba0e4cec853e244aa929fb841bc3dd144ef04c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "lisp-itr": {
+          "lisp-address-family": [
+            {
+              "afi": "ipv6",
+              "itr": true,
+              "map-resolver": [
+                "192.0.2.53"
+              ]
+            }
+          ],
+          "profile": "nxos"
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "lisp"
+            ]
+          }
         }
       }
     }

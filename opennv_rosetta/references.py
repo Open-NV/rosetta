@@ -133,7 +133,19 @@ def check_references(
                 ref("vyos-wireguard-external-preshared-key", wg_peers, False)
     vyos_offload.references(device, interface_names | {link["name"] for link in wg_interfaces}, ref)
     cli_interfaces = {name.casefold() for name in interface_names}
+    for index, template in enumerate(device.get("xr-ipoe", {}).get("template", []), 1):
+        if "ipv4-unnumbered" in template:
+            ref("xr-ipoe-loopback", index, template["ipv4-unnumbered"].casefold() in cli_interfaces)
+        if "accounting" in template:
+            ref("xr-ipoe-subscriber-accounting-list", index, False)
     for index, proc in enumerate(device.get("routing", {}).get("isis-process", []), 1):
+        if "nxos-overload-wait-for-bgp-as" in proc:
+            local_as = device.get("routing", {}).get("bgp", {}).get("config", {}).get("local-as")
+            ref(
+                "isis-overload-bgp-process",
+                index,
+                proc["nxos-overload-wait-for-bgp-as"] == local_as,
+            )
         if proc.get("profile") in {"nxos", "eos"}:
             for interface in proc.get("interface", []):
                 ref("isis-interface", index, interface["name"].casefold() in cli_interfaces)
@@ -462,6 +474,20 @@ def check_references(
     for index, row in enumerate(managed_nat.get("nat64-mapping", []), 1):
         ref("managed-nat64-ipv6-list", index, ("iosxe_sdwan", "ipv6", row["list"]) in acl_rows)
     nxos_features = set(device.get("system", {}).get("config", {}).get("nxos-feature", []))
+    if device.get("lisp-itr", {}).get("profile") == "nxos":
+        ref("nxos-lisp-feature", 1, "lisp" in nxos_features)
+    if otv := device.get("nxos-otv"):
+        ref("nxos-otv-feature", 1, "otv" in nxos_features)
+        if "site-vlan" in otv:
+            ref("nxos-otv-site-vlan", 1, otv["site-vlan"] in vlan_ids)
+        ports = {name.replace(" ", "") for name in cli_interfaces}
+        for index, overlay in enumerate(otv.get("overlay-interface", []), 1):
+            ref(
+                "nxos-otv-join-interface",
+                index,
+                overlay["join-interface"].casefold().replace(" ", "") in ports,
+            )
+            ref("nxos-otv-extended-vlans", index, set(overlay.get("extend-vlan", [])) <= vlan_ids)
 
     system = device.get("system", {}).get("config", {})
     if source := system.get("nxos-ssh-source-interface"):
@@ -995,6 +1021,13 @@ def check_references(
                 all(member["vni"] in by_vlan.values() for member in vtep["member-vni"]),
             )
         ref("nve-source-interface", index, vtep["source-interface"].casefold() in cli_interfaces)
+        if bgw := vtep.get("multisite-border-gateway-interface"):
+            ref(
+                "nve-multisite-loopback",
+                index,
+                bgw.casefold() in cli_interfaces
+                and bgw.casefold() != vtep["source-interface"].casefold(),
+            )
     vyos = device.get("vyos-vxlan", {})
     vxlan_devices = {vtep["name"] for vtep in vyos.get("vxlan", [])}
     for index, bridge in enumerate(vyos.get("bridge", []), 1):
@@ -1030,7 +1063,7 @@ def check_references(
             )
         for gateway in config.get("gateway-group", []):
             if gateway.get("profile") == "eos":
-                for track in gateway.get("priority-track", []):
+                for track in gateway.get("priority-track", []) + gateway.get("shutdown-track", []):
                     ref("eos-gateway-track", index, track["object"] in object_names)
         if source := config.get("vyos-ethernet-tunnel", {}).get("source-address"):
             ref("gretap-local-source", index, source in local_addresses)

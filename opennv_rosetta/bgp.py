@@ -3,7 +3,7 @@
 import re
 from ipaddress import ip_network
 
-from . import bgp_controls, bgp_paths, bgp_templates, evpn
+from . import bgp_controls, bgp_paths, bgp_process, bgp_templates, evpn
 from .model import ConfigError, ip, text_value
 
 IOS = {"ios", "iosxe", "iosxe_sdwan"}
@@ -245,6 +245,7 @@ def validate_bgp(bgp):
     config = bgp.get("config", {})
     if "iosxr-nsr-disabled" in config and type(config["iosxr-nsr-disabled"]) is not bool:
         raise ConfigError("IOS XR BGP NSR disable state requires a strict boolean")
+    bgp_process.validate(bgp)
     bgp_templates.validate(bgp)
     bgp_controls.validate(bgp)
     bgp_paths.validate(bgp)

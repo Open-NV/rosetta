@@ -1,0 +1,216 @@
+"""Replay primary examples independently of feature-level image evidence."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import io
+import json
+from collections import Counter
+
+from opennv_rosetta import check_device, parse_xr_session, render_xr_session
+from opennv_rosetta.macsec_template import parse_template, render_template
+from opennv_rosetta.render import normalized
+from opennv_rosetta.xr_admin import parse_xr_admin, render_xr_admin
+
+if __package__:
+    from .inventory import BASE, INV, PLATFORMS
+else:
+    from inventory import BASE, INV, PLATFORMS
+
+GROUPS = {
+    "typed_vectors": ("typed", "Typed vector"),
+    "typed_research": ("research", "Typed research"),
+    "candidate_only_research": ("research", "XR candidate"),
+    "inspect_only_research": ("research", "Inspection only"),
+    "hardware_or_controller_cases": ("hardware", "Hardware or controller"),
+}
+TEMPLATES = {
+    ("iosxe", "iosxe-macsec-policy"),
+    ("nxos", "nxos-macsec-enable"),
+    ("nxos", "nxos-macsec-keychain-rotation"),
+}
+FIELDS = (
+    "platform",
+    "domain",
+    "feature",
+    "lab_plan",
+    "collection",
+    "id",
+    "fixture",
+    "native_sha256",
+    "round_trip",
+    "offline_pass",
+    "special_handling",
+    "review_codes",
+    "missing_references",
+    "source",
+)
+
+
+def key(row):
+    return row["platform"], row["collection"], row["id"]
+
+
+def check_special(platform, field, case):
+    """Test separate artifacts without granting a device pass."""
+    native = case["native"]
+    if (
+        field == "hardware_or_controller_cases"
+        and platform == "iosxr"
+        and "hw-module power saving location" in native
+    ):
+        admin = parse_xr_admin(native)
+        if render_xr_admin(admin) != native.removesuffix("\n") + "\n":
+            raise ValueError("XR administration settings changed")
+        return "XR administration"
+    if field == "candidate_only_research":
+        if platform != "iosxr":
+            raise ValueError("Non-XR candidate")
+        first = parse_xr_session(native)
+        again = parse_xr_session(render_xr_session(first))
+        if first.boundary != again.boundary or normalized(first.candidate) != normalized(
+            again.candidate
+        ):
+            raise ValueError("XR transaction changed")
+        return "XR transaction"
+    if field == "inspect_only_research" and (platform, case["id"]) in TEMPLATES:
+        template = parse_template(case["id"], native)
+        output = render_template(template)
+        if not output.deployment_blocked or parse_template(case["id"], output.native) != template:
+            raise ValueError("Unsafe or inconsistent MACsec template")
+        return "MACsec placeholder template"
+    return ""
+
+
+def examples():
+    cases = {}
+    for platform in PLATFORMS:
+        for category in ("typed", "research", "hardware"):
+            path = BASE / f"fixtures/{category}/{platform}.json"
+            for case in json.loads(path.read_text()):
+                index = platform, category, case["id"]
+                if index in cases:
+                    raise ValueError("Duplicate primary example")
+                cases[index] = case
+    return cases
+
+
+def review(matrix):
+    cases = examples()
+    for row in matrix:
+        platform = row["platform"]
+        for field, (collection, _) in GROUPS.items():
+            for name in row[field].split():
+                case = cases.pop((platform, collection, name))
+                native = case["native"]
+                result = check_device(platform, native).candidate
+                special = check_special(platform, field, case)
+                if special and result.round_trip:
+                    raise ValueError("Separate artifact counted as ordinary device input")
+                if collection != "hardware" and result.round_trip != (
+                    field in {"typed_vectors", "typed_research"}
+                ):
+                    raise ValueError(f"Reconcile typed baseline for {platform} {name}")
+                record = {
+                    **{k: row[k] for k in ("platform", "domain", "feature", "lab_plan")},
+                    "collection": collection,
+                    "id": name,
+                    "fixture": f"fixtures/{collection}/{platform}.json",
+                    "native_sha256": hashlib.sha256(native.encode()).hexdigest(),
+                    "round_trip": "yes" if result.round_trip else "no",
+                    "offline_pass": "yes" if result.passed else "no",
+                    "special_handling": special,
+                    "review_codes": " ".join(sorted(set(result.issues))),
+                    "missing_references": " ".join(
+                        sorted({item.code for item in result.unresolved})
+                    ),
+                    "source": case.get("source", ""),
+                }
+                if any(v.lstrip().startswith(("=", "+", "-", "@")) for v in record.values()):
+                    raise ValueError("Unsafe spreadsheet cell")
+                yield record
+    if cases:
+        raise ValueError("Unmapped primary examples")
+
+
+def report(matrix, rows):
+    counts = {p: Counter() for p in PLATFORMS}
+    groups = {}
+    for row in rows:
+        p = row["platform"]
+        c = counts[p]
+        c["examples"] += 1
+        typed = row["round_trip"] == "yes"
+        groups.setdefault((p, row["feature"]), set()).add(typed)
+        if row["offline_pass"] == "yes":
+            c["pass"] += 1
+        elif typed:
+            c["flagged"] += 1
+        elif row["special_handling"]:
+            c["special"] += 1
+        else:
+            c["untyped"] += 1
+    for row in matrix:
+        p = row["platform"]
+        if row["lab_plan"] in {"N", "-"}:
+            continue
+        grades = groups.get((p, row["feature"]), set())
+        counts[p]["missing"] += not grades
+        counts[p]["mixed"] += len(grades) == 2
+    lines = [
+        "# Configuration variations by platform",
+        "",
+        "[Every primary example](case-review.csv) · [Feature matrix](matrix.csv) · [Lab evidence and remaining work](qualification.md)",
+        "",
+        "Each example appears once. The four outcome columns partition the examples. The last two columns count platform and feature combinations in the working set.",
+        "",
+        "| Profile | Examples | Offline pass | Typed with flags | Separate artifact | Other untyped | Mixed round trips | Missing example |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for p, c in [*counts.items(), ("Total", sum(counts.values(), Counter()))]:
+        label = p if p == "Total" else f"[{p}](platforms/{p}.md)"
+        columns = ("examples", "pass", "flagged", "special", "untyped", "mixed", "missing")
+        lines.append(f"| {label} | " + " | ".join(f"{c[k]:,}" for k in columns) + " |")
+    lines += [
+        "",
+        "An offline pass requires a stable native → model → native → model round trip with no review flags or unresolved references. Each input is checked in isolation. A complete device may supply missing objects. The CSV records only issue and dependency types. Locate the original text by fixture path and ID, then compare its UTF-8 SHA-256 digest.",
+        "",
+        "Separate artifacts have their own replay check. IOS XR transactions preserve an explicit commit boundary. IOS XR administration commands stay outside the router and transaction parsers. Cisco MACsec templates preserve approved placeholders and block deployment. All three fail ordinary device input checks by design. Other untyped inputs include partial examples, deliberate negative controls and unsupported syntax.",
+        "",
+        "Mixed round trips means some examples for a feature round-trip as ordinary device input and others do not. Missing examples include unresolved applicability. Neither column establishes device support. Use the feature matrix for lab planning and read each capture for the exact commands, image and limits. An image observation never transfers to all examples in a family.",
+        "",
+        "Run `make inventory` to rebuild the reports and `python -m tools.case_review --check` to replay the stored cases.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def build():
+    with (INV / "matrix.csv").open() as source:
+        matrix = list(csv.DictReader(source))
+    rows = list(review(matrix))
+    out = io.StringIO()
+    writer = csv.DictWriter(out, fieldnames=FIELDS, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    return {"case-review.csv": out.getvalue(), "case-review.md": report(matrix, rows)}
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--check", action="store_true")
+    args = cli.parse_args()
+    for name, data in build().items():
+        path = INV / name
+        if args.check:
+            if not path.is_file() or path.read_text() != data:
+                raise SystemExit(f"Stale inventory/{name}")
+        else:
+            path.write_text(data)
+        print(path.relative_to(BASE))
+
+
+if __name__ == "__main__":
+    main()

@@ -1629,6 +1629,20 @@ def platform_service_vectors(platform, case):
     def bound(key, block, tag, commands):
         return case(tag, commands, **{key: {"profile": platform, **block}})
 
+    if platform == "nxos":
+        for afi, token in [("ipv4", "ip"), ("ipv6", "ipv6")]:
+            yield bound(
+                "lisp-itr",
+                {"lisp-address-family": [{"afi": afi, "itr": True}]},
+                f"lisp-{afi}-itr",
+                f"{token} lisp itr",
+            )
+            yield bound(
+                "lisp-itr",
+                {"lisp-address-family": [{"afi": afi, "map-resolver": ["192.0.2.53"]}]},
+                f"lisp-{afi}-resolver-only",
+                f"{token} lisp itr map-resolver 192.0.2.53",
+            )
     if platform in {"ios", "iosxe"}:
         for afi, resolver in [("ipv4", "2001:db8:4::43"), ("ipv6", "192.0.2.66")]:
             yield bound(
@@ -2072,6 +2086,415 @@ def global_bgp_vectors(platform, case):
         {**conditional, **inbound, "ttl-security-hops": 5, **directions},
         (15, 45),
     )
+
+
+def ethernet_access_vectors(platform, case):
+    if platform in {"ios", "iosxe"}:
+        for unit, tag, enable in [(45, 701, True), (412, 412, False)]:
+            name = f"{PORTS[platform]}.{unit}"
+            config = {
+                "name": name,
+                "dot1q": {"outer-id": tag},
+                "enabled": enable,
+                "address": ["198.51.100.1/24"],
+                "ip-subscriber": {
+                    "profile": platform,
+                    "access-type": "l2-connected",
+                    "initiator": "dhcp",
+                },
+            }
+            state = "no shutdown" if enable else "shutdown"
+            yield case(
+                f"ipoe-initiator-dhcp-{unit}",
+                f"interface {name}\n encapsulation dot1Q {tag}\n ip address 198.51.100.1 255.255.255.0\n {state}\n ip subscriber l2-connected\n  initiator dhcp",
+                interfaces={"interface": [{"name": name, "config": config}]},
+            )
+    if platform == "iosxr":
+        for family, direction in [("ipv4", "import"), ("ipv6", "export")]:
+            targets = {
+                "profile": "iosxr",
+                "target-set": [{"family": family, "direction": direction, "value": ["64512:170"]}],
+                "stitching-target-set": [
+                    {"family": family, "direction": direction, "value": ["64512:171"]}
+                ],
+            }
+            yield case(
+                f"stitching-{family}-{direction}",
+                f"vrf DCI\n address-family {family} unicast\n  {direction} route-target\n   64512:170\n   64512:171 stitching",
+                **{
+                    "network-instances": {
+                        "network-instance": [
+                            {
+                                "name": "DCI",
+                                "config": {
+                                    "name": "DCI",
+                                    "address-family": [family],
+                                    "vpn-targets": targets,
+                                },
+                            }
+                        ]
+                    }
+                },
+            )
+    if platform == "nxos":
+        for site in ("100", "4294967296"):
+            member = {
+                "vni": 50120,
+                "replication": "ingress-bgp",
+                "multisite-ingress-replication": True,
+            }
+            profile = {
+                "profile": "nxos",
+                "feature": ["nv-overlay"],
+                "multisite-site-id": site,
+                "nve-interface": [
+                    {
+                        "name": "nve1",
+                        "source-interface": "Loopback1",
+                        "host-reachability": "bgp",
+                        "multisite-border-gateway-interface": "Loopback10",
+                        "member-vni": [member],
+                    }
+                ],
+            }
+            yield case(
+                "bgw-site-" + site,
+                "feature nv overlay\nevpn multisite border-gateway "
+                + site
+                + "\ninterface nve1\n source-interface Loopback1\n host-reachability protocol bgp\n multisite border-gateway interface Loopback10\n member vni 50120\n  ingress-replication protocol bgp\n  multisite ingress-replication",
+                interfaces={"interface": [{"name": "nve1", "config": {"name": "nve1"}}]},
+                **{"cisco-nve": profile},
+            )
+        for vlan, vsan in ((1020, 20), (2200, 200)):
+            yield case(
+                f"fcoe-vlan-{vlan}",
+                f"vlan {vlan}\n fcoe vsan {vsan}",
+                vlans={
+                    "vlan": [{"vlan-id": vlan, "config": {"vlan-id": vlan, "nxos-fcoe-vsan": vsan}}]
+                },
+            )
+        for slot, port in ((2, 10), (3, 1)):
+            name = f"Ethernet{slot}/{port}"
+            yield case(
+                f"fabricpath-port-{slot}-{port}",
+                f"interface {name}\n switchport mode fabricpath",
+                interfaces={
+                    "interface": [{"name": name, "config": {"name": name, "nxos-fabricpath": True}}]
+                },
+            )
+    if platform == "vyos":
+        base = "set interfaces macsec macsec5 "
+        for mode in ("mka", "static"):
+            commands = ["source-interface eth5", "security cipher gcm-aes-128", "security encrypt"]
+            settings = {"source-interface": "eth5", "cipher": "gcm-aes-128", "encrypt": True}
+            if mode == "mka":
+                commands.extend(
+                    [
+                        "security mka cak '${LAB_CAK_128_HEX}'",
+                        "security mka ckn '${LAB_CKN_64_HEX}'",
+                        "security mka priority 8",
+                    ]
+                )
+                settings.update(
+                    {"mka-cak-template": True, "mka-ckn-template": True, "mka-priority": 8}
+                )
+            else:
+                commands.extend(
+                    [
+                        "security static key '${LAB_CAK_128_HEX}'",
+                        "security static peer WEST mac 02:00:00:00:00:05",
+                        "security static peer WEST key '${LAB_PEER_CAK_128_HEX}'",
+                    ]
+                )
+                settings.update(
+                    {
+                        "static-tx-template": True,
+                        "static-peer": [
+                            {"name": "WEST", "mac": "02:00:00:00:00:05", "static-rx-template": True}
+                        ],
+                    }
+                )
+            yield case(
+                f"macsec-template-{mode}",
+                "\n".join(base + command for command in commands),
+                interfaces={
+                    "interface": [
+                        {"name": "macsec5", "config": {"name": "macsec5", "vyos-macsec": settings}}
+                    ]
+                },
+            )
+
+
+def bgp_process_vectors(platform, case):
+    """Independent expected vectors for process-wide BGP tuning."""
+    if platform not in {"ios", "iosxe", "iosxe_sdwan", "nxos", "eos", "vyos"}:
+        return
+    if platform == "vyos":
+        for seconds in (1, 360):
+            yield case(
+                f"bgp-process-stalepath-{seconds}",
+                f"set protocols bgp system-as 64512\n"
+                f"set protocols bgp parameters graceful-restart stalepath-time {seconds}",
+                routing={
+                    "bgp": {
+                        "config": {
+                            "local-as": 64512,
+                            "process-tuning": {
+                                "profile": "vyos",
+                                "stale-path-time": seconds,
+                            },
+                        }
+                    }
+                },
+            )
+        return
+
+    header = "router bgp 64512"
+    global_gr = (
+        "bgp graceful-restart"
+        if platform in {"ios", "iosxe", "iosxe_sdwan"}
+        else "graceful-restart"
+    )
+    if platform in {"ios", "iosxe", "iosxe_sdwan"}:
+        for minimum in (0, 45, 90):
+            yield case(
+                f"bgp-process-min-hold-{minimum}",
+                header + f"\n timers bgp 30 90 {minimum}",
+                routing={
+                    "bgp": {
+                        "config": {
+                            "local-as": 64512,
+                            "process-tuning": {
+                                "profile": platform,
+                                "keepalive-interval": 30,
+                                "hold-time": 90,
+                                "minimum-hold-time": minimum,
+                            },
+                        }
+                    }
+                },
+            )
+    if platform in {"ios", "iosxe"}:
+        for explicit in (True, False):
+            enable = " bgp graceful-restart\n" if explicit else ""
+            yield case(
+                "bgp-process-gr-timers-" + ("explicit" if explicit else "only"),
+                header + "\n" + enable + " bgp graceful-restart restart-time 130\n"
+                " bgp graceful-restart stalepath-time 350",
+                routing={
+                    "bgp": {
+                        "config": {
+                            "local-as": 64512,
+                            "process-tuning": {
+                                "profile": platform,
+                                **({"graceful-restart": True} if explicit else {}),
+                                "restart-time": 130,
+                                "stale-path-time": 350,
+                            },
+                        }
+                    }
+                },
+            )
+    config_profile = platform
+    for suffix, commands, tuning in (
+        (
+            "timers-30-90",
+            ["timers bgp 30 90"],
+            {"profile": config_profile, "keepalive-interval": 30, "hold-time": 90},
+        ),
+        (
+            "timers-fast",
+            ["timers bgp 15 45"],
+            {"profile": config_profile, "keepalive-interval": 15, "hold-time": 45},
+        ),
+        (
+            "graceful-restart",
+            [global_gr],
+            {"profile": config_profile, "graceful-restart": True},
+        ),
+        (
+            "graceful-restart-stalepath",
+            [
+                ("bgp " if platform in {"ios", "iosxe", "iosxe_sdwan"} else "")
+                + "graceful-restart stalepath-time 300"
+            ],
+            {
+                "profile": config_profile,
+                "stale-path-time": 300,
+            },
+        ),
+    ):
+        if platform == "iosxe_sdwan" and suffix == "graceful-restart-stalepath":
+            suffix, commands, tuning = (
+                "explicit-disable",
+                ["no bgp graceful-restart"],
+                {"profile": platform, "graceful-restart": False},
+            )
+        yield case(
+            f"bgp-process-{suffix}",
+            "\n".join([header, *(" " + command for command in commands)]),
+            routing={"bgp": {"config": {"local-as": 64512, "process-tuning": tuning}}},
+        )
+
+
+def nxos_isis_process_vectors(platform, case):
+    if platform != "nxos":
+        return
+    base = "feature isis\nrouter isis LAB\n net 49.0001.0000.0000.0002.00\n"
+    for paths in (1, 64):
+        yield case(
+            f"isis-maximum-paths-{paths}",
+            base + f" maximum-paths {paths}\n address-family ipv4 unicast",
+            system={"config": {"nxos-feature": ["isis"]}},
+            routing={
+                "isis-process": [
+                    {
+                        "id": "LAB",
+                        "profile": "nxos",
+                        "net": ["49.0001.0000.0000.0002.00"],
+                        "address-family": ["ipv4-unicast"],
+                        "nxos-maximum-paths": paths,
+                    }
+                ]
+            },
+        )
+    variants = (
+        (
+            "startup-wait-for-bgp",
+            "set-overload-bit on-startup wait-for bgp 64512",
+            {"overload-mode": "on-startup", "nxos-overload-wait-for-bgp-as": 64512},
+        ),
+        (
+            "startup-suppress-all",
+            "set-overload-bit on-startup wait-for bgp 64512 suppress",
+            {
+                "overload-mode": "on-startup",
+                "nxos-overload-wait-for-bgp-as": 64512,
+                "nxos-overload-suppress": "all",
+            },
+        ),
+        (
+            "startup-suppress-interlevel",
+            "set-overload-bit on-startup wait-for bgp 64512 suppress interlevel",
+            {
+                "overload-mode": "on-startup",
+                "nxos-overload-wait-for-bgp-as": 64512,
+                "nxos-overload-suppress": "interlevel",
+            },
+        ),
+        (
+            "always-suppress-external",
+            "set-overload-bit always suppress external",
+            {"overload-mode": "always", "nxos-overload-suppress": "external"},
+        ),
+    )
+    for name, command, fields in variants:
+        yield case(
+            "isis-overload-" + name,
+            base + f" {command}\n address-family ipv4 unicast",
+            system={"config": {"nxos-feature": ["isis"]}},
+            routing={
+                "isis-process": [
+                    {
+                        "id": "LAB",
+                        "profile": "nxos",
+                        "net": ["49.0001.0000.0000.0002.00"],
+                        "address-family": ["ipv4-unicast"],
+                        **fields,
+                    }
+                ]
+            },
+        )
+
+
+def eos_isis_point_to_point_vectors(platform, case):
+    if platform != "eos":
+        return
+    for name, extras, metric in (
+        ("p2p", "", None),
+        ("p2p-metric", " isis metric 25\n", 25),
+    ):
+        process_interface = {"name": "Ethernet5", "enabled": True, "network-type": "point-to-point"}
+        commands = (
+            "router isis CORE\n net 49.0001.0000.0000.0003.00\n"
+            " address-family ipv4 unicast\n!\ninterface Ethernet5\n"
+            " isis enable CORE\n isis network point-to-point\n" + extras + "!"
+        )
+        if metric is not None:
+            process_interface["metric"] = metric
+        yield case(
+            "isis-interface-" + name,
+            commands,
+            interfaces={"interface": [{"name": "Ethernet5", "config": {"name": "Ethernet5"}}]},
+            routing={
+                "isis-process": [
+                    {
+                        "id": "CORE",
+                        "profile": "eos",
+                        "net": ["49.0001.0000.0000.0003.00"],
+                        "address-family": ["ipv4-unicast"],
+                        "interface": [process_interface],
+                    }
+                ]
+            },
+        )
+
+
+def eos_vrrp_vectors(platform, case):
+    if platform != "eos":
+        return
+    cases = (
+        (
+            "no-preempt-advertisement",
+            "interface Ethernet1\n ip address 192.0.2.2/24\n"
+            " no vrrp 42 preempt\n vrrp 42 priority-level 120\n"
+            " vrrp 42 advertisement interval 5\n vrrp 42 ipv4 192.0.2.1",
+            {
+                "no-preempt": True,
+                "priority": 120,
+                "advertisement-seconds": 5,
+                "ipv4-address": "192.0.2.1",
+            },
+        ),
+        (
+            "secondary-tracking",
+            "interface Ethernet1\n ip address 192.0.2.2/24\n"
+            " vrrp 42 tracked-object UPSTREAM decrement 20\n"
+            " vrrp 42 tracked-object LINKDOWN shutdown\n"
+            " vrrp 42 ipv4 192.0.2.1\n vrrp 42 ipv4 192.0.2.3 secondary",
+            {
+                "ipv4-address": "192.0.2.1",
+                "ipv4-secondary-address": ["192.0.2.3"],
+                "priority-track": [{"object": "UPSTREAM", "decrement": 20}],
+                "shutdown-track": [{"object": "LINKDOWN"}],
+            },
+        ),
+    )
+    for name, native, fields in cases:
+        yield case(
+            "vrrp-" + name,
+            native,
+            interfaces={
+                "interface": [
+                    {
+                        "name": "Ethernet1",
+                        "config": {
+                            "name": "Ethernet1",
+                            "address": ["192.0.2.2/24"],
+                            "gateway-group": [
+                                {
+                                    "protocol": "vrrp",
+                                    "profile": "eos",
+                                    "family": "shared",
+                                    "group-id": 42,
+                                    **fields,
+                                }
+                            ],
+                        },
+                    }
+                ]
+            },
+        )
 
 
 def vectors(platform):
@@ -3825,6 +4248,63 @@ def vectors(platform):
     yield from extension_vectors(platform, port, case)
     yield from platform_service_vectors(platform, case)
     yield from global_bgp_vectors(platform, case)
+    yield from ethernet_access_vectors(platform, case)
+    if platform == "iosxr":
+        for interval, delay in [(1, 1), (456, 20), (65535, 30)]:
+            yield case(
+                f"ipoe-accounting-{interval}-{delay}",
+                "dynamic-template\n type ipsubscriber LAB\n"
+                f"  accounting aaa list default type session periodic-interval {interval} dual-stack-delay {delay}\n"
+                "  ipv4 unnumbered Loopback1\n  ipv6 enable\n !\n!",
+                **{
+                    "xr-ipoe": {
+                        "profile": "iosxr",
+                        "template": [
+                            {
+                                "name": "LAB",
+                                "accounting": {
+                                    "list": "default",
+                                    "periodic-interval": interval,
+                                    "dual-stack-delay": delay,
+                                },
+                                "ipv4-unnumbered": "Loopback1",
+                                "ipv6-enabled": True,
+                            }
+                        ],
+                    }
+                },
+            )
+    if platform == "nxos":
+        for identifier, overlay, status in (("0x1", 0, False), ("0000.ffff.ffff", 65535, True)):
+            yield case(
+                f"nxotv-overlay-{overlay}",
+                f"feature otv\notv site-vlan 100\notv site-identifier {identifier}\n"
+                f"interface overlay {overlay}\n otv join-interface ethernet 2/1\n"
+                " otv control-group 239.1.1.1\n otv data-group 232.1.1.0/28\n"
+                " otv extend-vlan 3966-3967,4048,4093\n " + ("no " if status else "") + "shutdown",
+                system={"config": {"nxos-feature": ["otv"]}},
+                **{
+                    "nxos-otv": {
+                        "profile": "nxos",
+                        "site-vlan": 100,
+                        "site-identifier": identifier,
+                        "overlay-interface": [
+                            {
+                                "id": overlay,
+                                "join-interface": "ethernet 2/1",
+                                "control-group": "239.1.1.1",
+                                "data-group": ["232.1.1.0/28"],
+                                "extend-vlan": [3966, 3967, 4048, 4093],
+                                "enabled": status,
+                            }
+                        ],
+                    }
+                },
+            )
+    yield from bgp_process_vectors(platform, case)
+    yield from nxos_isis_process_vectors(platform, case)
+    yield from eos_isis_point_to_point_vectors(platform, case)
+    yield from eos_vrrp_vectors(platform, case)
     yield from interface_icmp_vectors(platform, port, case)
     if managed:
         yield from managed_group_vectors(case)

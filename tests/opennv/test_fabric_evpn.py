@@ -307,3 +307,59 @@ def test_sonic_global_fields_equal_loaded_and_rendered_fields():
         expected = capture["expected_config"]
         assert expected == capture["sanitized_readback_config"]
         assert json.loads(translate("sonic", parse("sonic", json.dumps(expected)))) == expected
+
+
+@pytest.mark.parametrize("count", [1, 2])
+@pytest.mark.parametrize("site_id", ["1", "100", "281474976710655"])
+def test_nexus_bgw_nested_replication_and_dependencies(count, site_id):
+    case = "evpn-bgw-one-vni" if count == 1 else "evpn-bgw-two-vnis"
+    native = research("nxos", case).replace("border-gateway 100", "border-gateway " + site_id)
+    model = parse("nxos", native)
+    nve = model[ROOT]["cisco-nve"]
+    assert nve["multisite-site-id"] == site_id
+    members = nve["nve-interface"][0]["member-vni"]
+    assert [item.get("multisite-ingress-replication") for item in members] == [True] + [None] * (
+        count - 1
+    )
+    rendered = translate("nxos", model)
+    assert (
+        " member vni 50120\n  ingress-replication protocol bgp\n  multisite ingress-replication"
+        in rendered
+    )
+    report = check_device("nxos", native, readback=rendered)
+    assert report.candidate.round_trip and not report.candidate.unresolved
+    assert (
+        "nxos-evpn-multisite-platform-license-underlay-and-site-consistency-review-required"
+        in report.candidate.issues
+    )
+    assert parse("nxos", rendered) == model
+    missing = native.replace("interface loopback10\n ip address 192.0.2.10/32\n", "")
+    assert {r.code for r in check_device("nxos", missing).candidate.unresolved} == {
+        "nve-multisite-loopback"
+    }
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        ("50120", "16777215"),
+        (
+            "  multisite ingress-replication",
+            "  multisite ingress-replication\n  multisite ingress-replication",
+        ),
+        ("  ingress-replication protocol bgp\n", ""),
+        ("  multisite ingress-replication", " multisite ingress-replication"),
+        ("  multisite ingress-replication", "  multisite ingress-replication optimized"),
+        ("border-gateway 100", "border-gateway " + "9" * 4500),
+    ],
+)
+def test_bgw_member_syntax_and_site_id_fail_closed(old, new):
+    with pytest.raises(ConfigError):
+        parse("nxos", research("nxos", "evpn-bgw-one-vni").replace(old, new))
+
+
+def test_nxos_multisite_maximum_member_per_107_guide():
+    native = research("nxos", "evpn-bgw-one-vni").replace("50120", "16777214")
+    model = parse("nxos", native)
+    assert "member vni 16777214" in translate("nxos", model)
+    assert check_device("nxos", native).candidate.round_trip

@@ -394,5 +394,59 @@
     "native": "hw-module cts-enable all",
     "scope": "Cisco ASR 9000 IOS XR, Enhanced Ethernet line cards",
     "verification": "Check every installed line card and the documented controller readback on each test port. Confirm observed tag propagation at a peer. Verify classification and enforcement separately."
+  },
+  {
+    "id": "iosxr-asr9k-admin-slice-1-save",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/interfaces/command/reference/b-interfaces-hardware-component-cr-asr9000/hardware-redundancy-and-node-administration-commands.html",
+    "assumption": "Synthetic administration body for supported Ethernet hardware. This is a configuration projection only. Power saving removes interfaces and drops their traffic.",
+    "native": "hw-module power saving location 0/1/CPU0 slice 1",
+    "scope": "ASR 9000 admin-config only. Confirm the exact line card, release and slice-to-port map.",
+    "verification": "Check the saved enable or removal state and location for every slice through the dedicated administration parser. Require offline port mapping and an approved hardware maintenance plan before any physical testing."
+  },
+  {
+    "id": "iosxr-asr9k-admin-slice-1-restore",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/interfaces/command/reference/b-interfaces-hardware-component-cr-asr9000/hardware-redundancy-and-node-administration-commands.html",
+    "assumption": "Synthetic administration body for supported Ethernet hardware. This is a configuration projection only. Power saving removes interfaces and drops their traffic.",
+    "native": "no hw-module power saving location 0/1/CPU0 slice 1",
+    "scope": "ASR 9000 admin-config only. Confirm the exact line card, release and slice-to-port map.",
+    "verification": "Check the saved enable or removal state and location for every slice through the dedicated administration parser. Require offline port mapping and an approved hardware maintenance plan before any physical testing."
+  },
+  {
+    "id": "iosxr-asr9k-admin-slice-2-save",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/interfaces/command/reference/b-interfaces-hardware-component-cr-asr9000/hardware-redundancy-and-node-administration-commands.html",
+    "assumption": "Synthetic administration body for supported Ethernet hardware. This is a configuration projection only. Power saving removes interfaces and drops their traffic.",
+    "native": "hw-module power saving location 0/1/CPU0 slice 2",
+    "scope": "ASR 9000 admin-config only. Confirm the exact line card, release and slice-to-port map.",
+    "verification": "Check the saved enable or removal state and location for every slice through the dedicated administration parser. Require offline port mapping and an approved hardware maintenance plan before any physical testing."
+  },
+  {
+    "id": "iosxr-asr9k-admin-slice-2-restore",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/interfaces/command/reference/b-interfaces-hardware-component-cr-asr9000/hardware-redundancy-and-node-administration-commands.html",
+    "assumption": "Synthetic administration body for supported Ethernet hardware. This is a configuration projection only. Power saving removes interfaces and drops their traffic.",
+    "native": "no hw-module power saving location 0/1/CPU0 slice 2",
+    "scope": "ASR 9000 admin-config only. Confirm the exact line card, release and slice-to-port map.",
+    "verification": "Check the saved enable or removal state and location for every slice through the dedicated administration parser. Require offline port mapping and an approved hardware maintenance plan before any physical testing."
+  },
+  {
+    "id": "iosxr-asr9k-admin-two-slices",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/interfaces/command/reference/b-interfaces-hardware-component-cr-asr9000/hardware-redundancy-and-node-administration-commands.html",
+    "assumption": "Synthetic administration body for supported Ethernet hardware. This is a configuration projection only. Power saving removes interfaces and drops their traffic.",
+    "native": "no hw-module power saving location 0/1/CPU0 slice 1\nhw-module power saving location 0/1/CPU0 slice 2",
+    "scope": "ASR 9000 admin-config only. Confirm the exact line card, release and slice-to-port map.",
+    "verification": "Check the saved enable or removal state and location for every slice through the dedicated administration parser. Require offline port mapping and an approved hardware maintenance plan before any physical testing."
+  },
+  {
+    "id": "iosxr-asr9k-admin-different-cards",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/interfaces/command/reference/b-interfaces-hardware-component-cr-asr9000/hardware-redundancy-and-node-administration-commands.html",
+    "assumption": "Synthetic administration body for supported Ethernet hardware. This is a configuration projection only. Power saving removes interfaces and drops their traffic.",
+    "native": "hw-module power saving location 0/1/CPU0 slice 2\nno hw-module power saving location 0/2/CPU0 slice 2",
+    "scope": "ASR 9000 admin-config only. Confirm the exact line card, release and slice-to-port map.",
+    "verification": "Check the saved enable or removal state and location for every slice through the dedicated administration parser. Require offline port mapping and an approved hardware maintenance plan before any physical testing."
   }
 ]

@@ -28,6 +28,7 @@ Commands:
   ipsec    verify only the independently allowlisted non-secret IKEv2 proposal and policy
   ospfv3   verify isolated classic and process-scoped OSPFv3 interface configuration
   bgp      verify direct global IPv4 BGP neighbor controls
+  tuning   test autonomous BGP process timers and graceful-restart controls
   nat64-numbered  test the same plan with an explicitly numbered IPv6 permit entry
   nat64    probe two isolated Ethernet attachments, scoped NAT64 mappings and a pool variant
   aaa      probe isolated TACACS+/RADIUS named endpoints and ordered groups
@@ -180,6 +181,9 @@ start_container() {
   elif [[ "$readback_mode" == 'bgp' ]]; then
     rm -f "$CAPTURE_DIR/c8000v-bgp-status.txt"
     readback_env=(-e ROSETTA_C8000V_READBACK=bgp)
+  elif [[ "$readback_mode" == 'tuning' ]]; then
+    rm -f "$CAPTURE_DIR/c8000v-tuning-status.txt"
+    readback_env=(-e ROSETTA_C8000V_READBACK=tuning)
   elif [[ "$readback_mode" == 'aaa' || "$readback_mode" == 'aaa-enabled' ]]; then
     rm -f "$CAPTURE_DIR/c8000v-aaa-status.txt"
     readback_env=(-e ROSETTA_C8000V_READBACK=aaa)
@@ -301,6 +305,15 @@ PY
       return 1
     fi
   fi
+  if [[ "$readback_mode" == 'tuning' ]]; then
+    local tuning_capture="$CAPTURE_DIR/c8000v-readback-verified.txt"
+    local tuning_status="$CAPTURE_DIR/c8000v-tuning-status.txt"
+    docker cp "$OWNED_CID:/captures/c8000v-tuning-status.txt" "$tuning_status" >/dev/null || return 1
+    docker cp "$OWNED_CID:/captures/c8000v-readback-verified.txt" "$tuning_capture" >/dev/null || return 1
+    chmod 600 "$tuning_capture" "$tuning_status"
+    PYTHONPATH="$SCRIPT_DIR/../.." python3 "$SCRIPT_DIR/replay_tuning.py" "$tuning_capture" --status "$tuning_status" || return 1
+    return "$start_status"
+  fi
   if [[ "$readback_mode" == 'aaa' || "$readback_mode" == 'aaa-enabled' ]]; then
     local aaa_status_path="$CAPTURE_DIR/c8000v-aaa-status.txt"
     if docker cp "$OWNED_CID:/captures/c8000v-aaa-status.txt" "$aaa_status_path" >/dev/null 2>&1; then
@@ -406,6 +419,7 @@ case "$command_name" in
   ipsec) start_container ipsec ;;
   ospfv3) start_container ospfv3 ;;
   bgp) start_container bgp ;;
+  tuning) start_container tuning ;;
   nat64) start_container nat64 ;;
   nat64-numbered) start_container nat64-numbered ;;
   aaa) start_container aaa ;;

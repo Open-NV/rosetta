@@ -484,5 +484,32 @@
     "assumption": "Association uses the documented FEX ID upper bound 199. Port-Channel199 is a synthetic unused interface identifier.",
     "scope": "FEX mode and port-channel uplink association on a physical Nexus 9000 parent.",
     "verification": "Confirm parent and extender compatibility, device discovery and fabric port status. Verify every uplink and the host pinning distribution after link failure and recovery."
+  },
+  {
+    "id": "nxos-n7k-lisp-itr-ipv4",
+    "feature": "LISP and fabric access",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/sw/nx-os/lisp/configuration/guide/b_NX-OS_LISP_Configuration_Guide/b_NX-OS_LISP_Configuration_Guide_chapter_01.html",
+    "assumption": "One IPv4 EID family using an IPv4 resolver. Confirm the underlay uses the intended routing table.",
+    "native": "feature lisp\nip lisp itr\nip lisp itr map-resolver 192.0.2.53\n",
+    "scope": "Nexus 7000 NX-OS 8.2(1) with a supported F3 or M3 Ethernet module. Global ITR only.",
+    "verification": "Check exact module, release, license, resolver reachability, EID map-cache entries and encapsulated traffic. Verify failure and recovery after resolver loss."
+  },
+  {
+    "id": "nxos-n7k-lisp-itr-ipv6",
+    "feature": "LISP and fabric access",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/sw/nx-os/lisp/configuration/guide/b_NX-OS_LISP_Configuration_Guide/b_NX-OS_LISP_Configuration_Guide_chapter_01.html",
+    "assumption": "An IPv6 EID and IPv4 resolver are different address-family choices. Confirm IPv6 mappings separately.",
+    "native": "feature lisp\nipv6 lisp itr\nipv6 lisp itr map-resolver 192.0.2.53\n",
+    "scope": "Nexus 7000 NX-OS 8.2(1) with a supported F3 or M3 Ethernet module. Global ITR only.",
+    "verification": "Check exact module, release, license, resolver reachability, EID map-cache entries and encapsulated traffic. Verify failure and recovery after resolver loss."
+  },
+  {
+    "id": "nxos-n7k-lisp-itr-dual",
+    "feature": "LISP and fabric access",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/sw/nx-os/lisp/configuration/guide/b_NX-OS_LISP_Configuration_Guide/b_NX-OS_LISP_Configuration_Guide_chapter_01.html",
+    "assumption": "Two EID families share one resolver. Verify the families independently and account for cache state.",
+    "native": "feature lisp\nip lisp itr\nip lisp itr map-resolver 192.0.2.53\nipv6 lisp itr\nipv6 lisp itr map-resolver 192.0.2.53\n",
+    "scope": "Nexus 7000 NX-OS 8.2(1) with a supported F3 or M3 Ethernet module. Global ITR only.",
+    "verification": "Check exact module, release, license, resolver reachability, EID map-cache entries and encapsulated traffic. Verify failure and recovery after resolver loss."
   }
 ]

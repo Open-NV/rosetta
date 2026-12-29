@@ -32,7 +32,12 @@ flowspec/trial-3.json|8ab76179df63ce9c0c7c9d28c9a2547b44923d1d94ea9e9a4eb83f9bde
 flowspec/trial-4.json|974c9761c240d5aa3b3726c6b1300bd0fe83d13ba1adcb3cf32bfbcf30056121|current-plan|8|0|0|0|6|0|0|2|1|bmp-rib bmp-timers
 flowspec/trial-5.json|7be04143e8a4621682f1e832584bccfe32d0ef0bcbdfd0364b719125dd956d44|current-plan|13|0|0|1|6|0|0|7|1|bmp-rib bmp-timers isis-net isis-af4 isis-af6 isis-overload isis-port
 flowspec/trial-6.json|bb5d1198695b957601c74995a79cbc06e6b8756fa40848b68bec47efe8d8abcc|current-plan|16|0|0|0|8|0|0|8|1|bmp-rib bmp-timers isis-net isis-af4 isis-af6 isis-overload isis-port bmp-received
+gateway/trial-1.json|af5a2424f41dcbb83803ed2ec82fd1b9437bbff1030b0cdd5792bb3bfbda43b4|current-plan|8|1|0|0|4|4|0|0|2|
+gateway/trial-2.json|462edc0b09e2c2cc5f99f4287e27af860b2fa5bc171ae58393e569d464a225e1|current-plan|7|3|0|0|6|1|0|0|1|
+gateway/trial-3.json|d8da9274496ca75f40463ecb62a9b968b7d77a48ded763f3eb430eada89df46f|current-plan|9|8|0|0|8|1|0|0|1|
 gtsm/trial-1.json|ba99454aab51fbdeb4fa02769b21172d2411c694dbadf09359bcb2f154670d4e|current-plan|3|0|0|0|3|0|0|0|0|
+isis/trial-1.json|1aa382ed07ddb9e9decc823a0ae95d0281334a22596cdfbd235446655b5d18e5|current-plan|2|0|0|0|1|0|0|1|1|isis-peer-link
+isis/trial-2.json|85ff6862143cef6ab5642271e655a6cf41d70d7774e65ffe6d9e769bd6142727|current-plan|2|0|0|0|1|0|0|1|1|isis-peer-link
 link/trial-1.json|a7536b3376d7b38d618f399f52edc63b8b38bbe2f58a131c35371f7dee3201cf|current-plan|3|3|0|0|2|1|0|0|0|
 link/trial-2.json|6dbdf5bc2a331b254444bee7e0a437bbfe20f3d2a67e8a90338c813cef0ebc55|current-plan|2|1|0|1|1|1|0|0|0|
 link/trial-3.json|68be3e875616a4a7d75f75cfcf3032ef61f6558cbe59a136e3ac26093d341408|current-plan|1|2|0|0|1|0|0|0|0|

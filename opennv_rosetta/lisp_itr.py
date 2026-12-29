@@ -1,4 +1,4 @@
-"""Typed IOS and IOS XE LISP ITR controls for IPv4 and IPv6 EID families."""
+"""Profile-bound IOS, IOS XE and Nexus 7000 LISP ITR controls for IPv4 and IPv6 EID families."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import re
 
 from .model import ConfigError
 
-PROFILES = {"ios", "iosxe"}
+PROFILES = {"ios", "iosxe", "nxos"}
 _FAMILIES = {"ipv4", "ipv6"}
 
 
@@ -53,6 +53,18 @@ def validate(data):
             if not isinstance(resolvers, list) or not 1 <= len(resolvers) <= 2:
                 _fail()
             checked = [_resolver(value) for value in resolvers]
+            if data["profile"] == "nxos":
+                for value in checked:
+                    address = ipaddress.ip_address(value)
+                    if (
+                        address.version != 4
+                        or address.is_multicast
+                        or address.is_unspecified
+                        or address.is_loopback
+                        or address.is_link_local
+                        or address.is_reserved
+                    ):
+                        _fail()
             if len(checked) != len(set(checked)):
                 _fail()
         if "itr" not in row and "map-resolver" not in row:
@@ -60,7 +72,7 @@ def validate(data):
 
 
 class Projection:
-    """Collect top-level router-lisp ITR roles and map-resolver addresses."""
+    """Collect ITR roles and map resolvers in their exact native scopes."""
 
     def __init__(self, profile):
         if not isinstance(profile, str) or profile not in PROFILES:
@@ -71,6 +83,14 @@ class Projection:
 
     def consume(self, statement):
         line, parents = statement.command, statement.parents
+        if self.profile == "nxos":
+            if not parents and (
+                match := re.fullmatch(r"(ip|ipv6) lisp itr(?: map-resolver (\S+))?", line)
+            ):
+                return self._record("ipv4" if match[1] == "ip" else "ipv6", match[2])
+            if line.startswith(("ip lisp ", "ipv6 lisp ", "router lisp")):
+                _fail()
+            return False
         if not parents and line == "router lisp":
             if self._header_seen:
                 _fail()
@@ -83,21 +103,24 @@ class Projection:
             if match is None:
                 _fail()
             family, resolver = match.groups()
-            row = self._families.setdefault(family, {"afi": family})
-            if resolver is None:
-                if "itr" in row:
-                    _fail()
-                row["itr"] = True
-            else:
-                value = _resolver(resolver)
-                resolvers = row.setdefault("map-resolver", [])
-                if value in resolvers or len(resolvers) >= 2:
-                    _fail()
-                resolvers.append(value)
-            return True
+            return self._record(family, resolver)
         if line.startswith(("ipv4 itr", "ipv6 itr")):
             _fail()
         return False
+
+    def _record(self, family, resolver):
+        row = self._families.setdefault(family, {"afi": family})
+        if resolver is None:
+            if "itr" in row:
+                _fail()
+            row["itr"] = True
+        else:
+            value = _resolver(resolver)
+            resolvers = row.setdefault("map-resolver", [])
+            if value in resolvers or len(resolvers) >= 2:
+                _fail()
+            resolvers.append(value)
+        return True
 
     def data(self):
         if not self._families:
@@ -123,11 +146,15 @@ def render(profile, data):
     ):
         _fail()
     validate(data)
-    lines = ["router lisp"]
+    lines = [] if profile == "nxos" else ["router lisp"]
     for row in data["lisp-address-family"]:
         family = row["afi"]
+        if profile == "nxos":
+            prefix = ("ip" if family == "ipv4" else "ipv6") + " lisp itr"
+        else:
+            prefix = f" {family} itr"
         if row.get("itr"):
-            lines.append(f" {family} itr")
+            lines.append(prefix)
         for resolver in row.get("map-resolver", []):
-            lines.append(f" {family} itr map-resolver {resolver}")
+            lines.append(f"{prefix} map-resolver {resolver}")
     return "\n".join(lines) + "\n"

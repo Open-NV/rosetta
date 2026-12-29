@@ -75,3 +75,25 @@ def test_offline_explorer_treats_native_data_as_inert_text():
     html = render(test)
     assert test["label"] not in html
     assert "innerHTML" not in html
+
+
+def test_example_reviews_do_not_promote_siblings():
+    data = payload()
+    mixed = []
+    for row in data["rows"]:
+        examples = row["examples"]
+        if len({case["round_trip"] for case in examples}) == 2:
+            mixed.append((row["p"], row["feature"]))
+        for case in examples:
+            assert case["offline_pass"] is (
+                case["round_trip"] and not case["issues"] and not case["missing"]
+            )
+            assert case["round_trip"] == (
+                case["status"].startswith("Typed") or case["id"] in row["typed_hardware"]
+            )
+            if case["handling"]:
+                assert not case["round_trip"]
+    assert ("nxos", "MACsec policy") in mixed
+    html = render(data)
+    for choice in ("mixed", "special", "references", "review", "all-pass", "no-readback"):
+        assert f'value="{choice}"' in html

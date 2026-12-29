@@ -1,4 +1,4 @@
-"""VyOS logical MACsec interfaces. No key or key-identifier inputs."""
+"""VyOS MACsec public fields and fixed lab markers. Never store key material."""
 
 import re
 
@@ -11,8 +11,25 @@ def _store(cfg, field, value):
     cfg[field] = value
 
 
+# These are exact public fixture labels. They never come from an environment,
+# a key provider or a user-supplied identifier. The static fixture
+# uses its original CAK label for the local transmit SAK.
+MARKERS = {
+    "mka-cak": "${LAB_CAK_128_HEX}",
+    "mka-ckn": "${LAB_CKN_64_HEX}",
+    "static-tx": "${LAB_CAK_128_HEX}",
+    "static-rx": "${LAB_PEER_CAK_128_HEX}",
+}
+
+
+def _template(target, slot, value):
+    if value != MARKERS[slot] or slot + "-template" in target:
+        raise ConfigError("Expected a single fixed public MACsec marker")
+    target[slot + "-template"] = True
+
+
 def security_option(settings, parts):
-    """Match only public settings. A key or unknown option always fails closed."""
+    """Only recognize public fields and the exact pinned fixture spellings."""
     match parts:
         case ["source-interface", source]:
             _store(settings, "source-interface", source)
@@ -25,6 +42,10 @@ def security_option(settings, parts):
                 raise ConfigError("Invalid MACsec number")
             field = "mka-priority" if parts[1] == "mka" else "replay-window"
             _store(settings, field, int(value))
+        case ["security", "mka", ("cak" | "ckn") as role, value]:
+            _template(settings, "mka-" + role, value)
+        case ["security", "static", "key", value]:
+            _template(settings, "static-tx", value)
         case ["security", "static", "peer", name, *tail]:
             peers = settings.setdefault("static-peer", [])
             peer = next((p for p in peers if p["name"] == name), None)
@@ -34,6 +55,8 @@ def security_option(settings, parts):
             match tail:
                 case ["disable"]:
                     _store(peer, "disabled", True)
+                case ["key", value]:
+                    _template(peer, "static-rx", value)
                 case ["mac", address]:
                     _store(peer, "mac", address.lower())
                 case _:
@@ -55,6 +78,17 @@ def validate_interface(cfg):
     ):
         raise ConfigError("Unsupported attributes on a VyOS MACsec interface")
     settings = cfg["vyos-macsec"]
+    peers = settings.get("static-peer", [])
+    mka = {"mka-cak-template", "mka-ckn-template"} & settings.keys()
+    tx = "static-tx-template" in settings
+    rx = sum("static-rx-template" in peer for peer in peers)
+    if mka or tx or rx:
+        if settings.get("cipher") != "gcm-aes-128":
+            raise ConfigError("Fixed VyOS lab markers require an explicit 128-bit cipher")
+        if mka and (len(mka) != 2 or tx or peers):
+            raise ConfigError("Expected both MKA markers without static settings")
+        if (tx or rx) and not (tx and rx == len(peers) == 1):
+            raise ConfigError("Static lab markers require one transmit and one receive slot")
     if "mka-priority" in settings and "static-peer" in settings:
         raise ConfigError("Cannot combine MKA and static MACsec peers")
     macs = set()
@@ -74,10 +108,19 @@ def render(base, settings):
         yield sec + "encrypt"
     if "replay-window" in settings:
         yield sec + f"replay-window {settings['replay-window']}"
+    for key, command in (
+        ("mka-cak", "mka cak"),
+        ("mka-ckn", "mka ckn"),
+        ("static-tx", "static key"),
+    ):
+        if settings.get(key + "-template"):
+            yield sec + command + " '" + MARKERS[key] + "'"
     if "mka-priority" in settings:
         yield sec + f"mka priority {settings['mka-priority']}"
     for peer in settings.get("static-peer", []):
         prefix = sec + "static peer " + peer["name"]
         yield prefix + " mac " + peer["mac"]
+        if peer.get("static-rx-template"):
+            yield prefix + " key '" + MARKERS["static-rx"] + "'"
         if peer.get("disabled"):
             yield prefix + " disable"

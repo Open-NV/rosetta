@@ -2524,6 +2524,30 @@ Association uses the documented FEX ID upper bound 199. Port-Channel199 is a syn
 
 **Verification required**  Confirm parent and extender compatibility, device discovery and fabric port status. Verify every uplink and the host pinning distribution after link failure and recovery.
 
+### nxos-n7k-lisp-itr-ipv4
+
+**LISP and fabric access** · Nexus 7000 NX-OS 8.2(1) with a supported F3 or M3 Ethernet module. Global ITR only. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/sw/nx-os/lisp/configuration/guide/b_NX-OS_LISP_Configuration_Guide/b_NX-OS_LISP_Configuration_Guide_chapter_01.html)
+
+One IPv4 EID family using an IPv4 resolver. Confirm the underlay uses the intended routing table.
+
+**Verification required**  Check exact module, release, license, resolver reachability, EID map-cache entries and encapsulated traffic. Verify failure and recovery after resolver loss.
+
+### nxos-n7k-lisp-itr-ipv6
+
+**LISP and fabric access** · Nexus 7000 NX-OS 8.2(1) with a supported F3 or M3 Ethernet module. Global ITR only. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/sw/nx-os/lisp/configuration/guide/b_NX-OS_LISP_Configuration_Guide/b_NX-OS_LISP_Configuration_Guide_chapter_01.html)
+
+An IPv6 EID and IPv4 resolver are different address-family choices. Confirm IPv6 mappings separately.
+
+**Verification required**  Check exact module, release, license, resolver reachability, EID map-cache entries and encapsulated traffic. Verify failure and recovery after resolver loss.
+
+### nxos-n7k-lisp-itr-dual
+
+**LISP and fabric access** · Nexus 7000 NX-OS 8.2(1) with a supported F3 or M3 Ethernet module. Global ITR only. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/sw/nx-os/lisp/configuration/guide/b_NX-OS_LISP_Configuration_Guide/b_NX-OS_LISP_Configuration_Guide_chapter_01.html)
+
+Two EID families share one resolver. Verify the families independently and account for cache state.
+
+**Verification required**  Check exact module, release, license, resolver reachability, EID map-cache entries and encapsulated traffic. Verify failure and recovery after resolver loss.
+
 ## [iosxr](../fixtures/hardware/iosxr.json)
 
 ### iosxr-ncs5500-ptp-clock
@@ -2877,6 +2901,54 @@ The selected qualifier order follows the IPv6 common ACL example. Physical line-
 Cisco IOS XR ASR 9000 command reference. Global configuration enables CTS for all ASR 9000 Enhanced Ethernet line cards so interfaces can propagate CTS packets. This does not configure SGT classification, policy, authentication, or enforcement. Verify exact chassis and line-card support before deployment.
 
 **Verification required**  Check every installed line card and the documented controller readback on each test port. Confirm observed tag propagation at a peer. Verify classification and enforcement separately.
+
+### iosxr-asr9k-admin-slice-1-save
+
+**Chassis and stacking** · ASR 9000 admin-config only. Confirm the exact line card, release and slice-to-port map. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/interfaces/command/reference/b-interfaces-hardware-component-cr-asr9000/hardware-redundancy-and-node-administration-commands.html)
+
+Synthetic administration body for supported Ethernet hardware. This is a configuration projection only. Power saving removes interfaces and drops their traffic.
+
+**Verification required**  Check the saved enable or removal state and location for every slice through the dedicated administration parser. Require offline port mapping and an approved hardware maintenance plan before any physical testing.
+
+### iosxr-asr9k-admin-slice-1-restore
+
+**Chassis and stacking** · ASR 9000 admin-config only. Confirm the exact line card, release and slice-to-port map. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/interfaces/command/reference/b-interfaces-hardware-component-cr-asr9000/hardware-redundancy-and-node-administration-commands.html)
+
+Synthetic administration body for supported Ethernet hardware. This is a configuration projection only. Power saving removes interfaces and drops their traffic.
+
+**Verification required**  Check the saved enable or removal state and location for every slice through the dedicated administration parser. Require offline port mapping and an approved hardware maintenance plan before any physical testing.
+
+### iosxr-asr9k-admin-slice-2-save
+
+**Chassis and stacking** · ASR 9000 admin-config only. Confirm the exact line card, release and slice-to-port map. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/interfaces/command/reference/b-interfaces-hardware-component-cr-asr9000/hardware-redundancy-and-node-administration-commands.html)
+
+Synthetic administration body for supported Ethernet hardware. This is a configuration projection only. Power saving removes interfaces and drops their traffic.
+
+**Verification required**  Check the saved enable or removal state and location for every slice through the dedicated administration parser. Require offline port mapping and an approved hardware maintenance plan before any physical testing.
+
+### iosxr-asr9k-admin-slice-2-restore
+
+**Chassis and stacking** · ASR 9000 admin-config only. Confirm the exact line card, release and slice-to-port map. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/interfaces/command/reference/b-interfaces-hardware-component-cr-asr9000/hardware-redundancy-and-node-administration-commands.html)
+
+Synthetic administration body for supported Ethernet hardware. This is a configuration projection only. Power saving removes interfaces and drops their traffic.
+
+**Verification required**  Check the saved enable or removal state and location for every slice through the dedicated administration parser. Require offline port mapping and an approved hardware maintenance plan before any physical testing.
+
+### iosxr-asr9k-admin-two-slices
+
+**Chassis and stacking** · ASR 9000 admin-config only. Confirm the exact line card, release and slice-to-port map. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/interfaces/command/reference/b-interfaces-hardware-component-cr-asr9000/hardware-redundancy-and-node-administration-commands.html)
+
+Synthetic administration body for supported Ethernet hardware. This is a configuration projection only. Power saving removes interfaces and drops their traffic.
+
+**Verification required**  Check the saved enable or removal state and location for every slice through the dedicated administration parser. Require offline port mapping and an approved hardware maintenance plan before any physical testing.
+
+### iosxr-asr9k-admin-different-cards
+
+**Chassis and stacking** · ASR 9000 admin-config only. Confirm the exact line card, release and slice-to-port map. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/interfaces/command/reference/b-interfaces-hardware-component-cr-asr9000/hardware-redundancy-and-node-administration-commands.html)
+
+Synthetic administration body for supported Ethernet hardware. This is a configuration projection only. Power saving removes interfaces and drops their traffic.
+
+**Verification required**  Check the saved enable or removal state and location for every slice through the dedicated administration parser. Require offline port mapping and an approved hardware maintenance plan before any physical testing.
 
 ## [eos](../fixtures/hardware/eos.json)
 

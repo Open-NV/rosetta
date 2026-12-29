@@ -4,7 +4,7 @@
 
 Lab target — [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd.
 
-Of 208 feature families, **153** have primary examples, **127** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **153** have primary examples, **129** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -85,7 +85,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | H | — | [Path](../schema/search.md#match-iosxr-breakout-and-lanes) | [Plan 3](../../fixtures/hardware/iosxr.json#L12) | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | ? | — | — | — | Inline power, class, policing, negotiation and fault recovery |
-| Chassis and stacking | H | — | — | [Plan 2](../../fixtures/hardware/iosxr.json#L120) | Stack member IDs, priorities, virtual chassis, SVL and dual-active detection, VDC, slot power and module provisioning |
+| Chassis and stacking | H | — | — | [Plan 8](../../fixtures/hardware/iosxr.json#L120) | Stack member IDs, priorities, virtual chassis, SVL and dual-active detection, VDC, slot power and module provisioning |
 | Link detection | P | — | [Path](../schema/search.md#match-iosxr-link-detection) | [Plan 3](../../fixtures/hardware/iosxr.json#L39) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | V | — | [Path](../schema/search.md#match-iosxr-loopback) | [Strict 2](../../fixtures/research/iosxr.json#L1774) · [Candidate 1](../../fixtures/research/iosxr.json#L206) | Numbered, host routes, secondary addresses, VRF, source use |
 | Ethernet WAN | P | [documented 438](#source-438) · [documented 439](#source-439) · [documented 647](#source-647) | [Path](../schema/search.md#match-iosxr-ethernet-wan) | [Strict 3](../../fixtures/research/iosxr.json#L1396) | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |
@@ -222,7 +222,7 @@ Example links open the first case in each group. Vector includes independent exp
 | VXLAN | P | — | [Path](../schema/search.md#match-iosxr-vxlan) | [Strict 1](../../fixtures/research/iosxr.json#L1529) · [Inspect 1](../../fixtures/research/iosxr.json#L1116) | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
 | EVPN | V | — | [Path](../schema/search.md#match-iosxr-evpn) | [Vector 5](../../fixtures/typed/iosxr.json#L2082) · [Strict 9](../../fixtures/research/iosxr.json#L605) | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
 | EVPN multihoming | V | — | [Path](../schema/search.md#match-iosxr-evpn-multihoming) | [Strict 2](../../fixtures/research/iosxr.json#L640) · [Inspect 1](../../fixtures/research/iosxr.json#L633) | ESI, DF election, aliasing, mass withdrawal and split horizon |
-| DC interconnect | P | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L1333) | Multisite, border gateway, split horizon, VNI translation and storm control |
+| DC interconnect | P | — | — | [Vector 2](../../fixtures/typed/iosxr.json#L3375) · [Strict 1](../../fixtures/research/iosxr.json#L1333) | Multisite, border gateway, split horizon, VNI translation and storm control |
 | LISP and fabric access | ? | — | [Path](../schema/search.md#match-iosxr-lisp-and-fabric-access) | — | EID, RLOC, map resolver/server, instance IDs and policy groups |
 | OTV | - | — | — | — | Join interface, internal VLAN, adjacency server and AED election |
 | GENEVE and GRETAP | ? | — | — | — | Encapsulation, bridge membership, UDP, learning, MTU and mappings |
@@ -251,7 +251,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| BNG and service policies | P | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L1144) | Dynamic templates, IPoE, DHCP sessions, subscriber QoS and accounting |
+| BNG and service policies | P | — | — | [Vector 3](../../fixtures/typed/iosxr.json#L3459) · [Strict 4](../../fixtures/research/iosxr.json#L1144) | Dynamic templates, IPoE, DHCP sessions, subscriber QoS and accounting |
 
 ## QoS
 

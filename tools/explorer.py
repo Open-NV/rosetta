@@ -3,29 +3,26 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import json
 from pathlib import Path
 
 if __package__:
+    from .case_review import GROUPS, key
+    from .case_review import examples as read_examples
     from .evidence import matrix
     from .inventory import BASE, HEADINGS, INV, LEGEND, PLATFORMS, read_features
     from .operations import index as operation_index
     from .qualification import build as qualification_build
 else:
+    from case_review import GROUPS, key
+    from case_review import examples as read_examples
     from evidence import matrix
     from operations import index as operation_index
     from qualification import build as qualification_build
 
     from inventory import BASE, HEADINGS, INV, LEGEND, PLATFORMS, read_features
-
-GROUPS = {
-    "typed_vectors": ("typed", "Typed vector"),
-    "typed_research": ("research", "Typed research"),
-    "candidate_only_research": ("research", "XR candidate"),
-    "inspect_only_research": ("research", "Inspection only"),
-    "hardware_or_controller_cases": ("hardware", "Hardware or controller"),
-}
 
 
 def payload():
@@ -40,21 +37,36 @@ def payload():
     variants = {r["feature"]: r["variations and evidence to collect"] for r in features}
     with (INV / "virtual-evidence.psv").open() as stream:
         sources = dict(enumerate(csv.DictReader(stream, delimiter="|"), start=2))
-    cases = {}
-    for platform in PLATFORMS:
-        for category in ("typed", "research", "hardware"):
-            path = BASE / f"fixtures/{category}/{platform}.json"
-            for row in json.loads(path.read_text()):
-                cases[platform, category, row["id"]] = row
-
+    cases = read_examples()
+    with (INV / "case-review.csv").open() as stream:
+        reviewed = {key(r): r for r in csv.DictReader(stream)}
     entries = []
     for row in csv.DictReader(io.StringIO(feature_matrix)):
         p = row["platform"]
         qualification = qualifications[p, row["feature"]]
         examples = []
-        for key, (category, label) in GROUPS.items():
-            for name in row[key].split():
-                examples.append({"status": label, **cases.pop((p, category, name))})
+        for column, (category, label) in GROUPS.items():
+            for name in row[column].split():
+                lookup = p, category, name
+                example = cases.pop(lookup)
+                check = reviewed.pop(lookup)
+                if (
+                    check["feature"] != row["feature"]
+                    or check["native_sha256"]
+                    != hashlib.sha256(example["native"].encode()).hexdigest()
+                ):
+                    raise ValueError("Stale review. Run make inventory")
+                examples.append(
+                    {
+                        "status": label,
+                        **example,
+                        "round_trip": check["round_trip"] == "yes",
+                        "offline_pass": check["offline_pass"] == "yes",
+                        "handling": check["special_handling"],
+                        "issues": check["review_codes"].split(),
+                        "missing": check["missing_references"].split(),
+                    }
+                )
         entries.append(
             {
                 "p": p,
@@ -83,7 +95,7 @@ def payload():
                 "frr_files": qualification["frr_file_examples"].split(),
             }
         )
-    if cases:
+    if cases or reviewed:
         raise ValueError("Unmapped inventory examples")
     return {
         "names": dict(zip(PLATFORMS, HEADINGS, strict=True)),

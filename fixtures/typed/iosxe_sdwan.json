@@ -4497,6 +4497,147 @@
     }
   },
   {
+    "id": "bgp-process-min-hold-0",
+    "native": "router bgp 64512\n timers bgp 30 90 0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "iosxe_sdwan",
+                "keepalive-interval": 30,
+                "hold-time": 90,
+                "minimum-hold-time": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-process-min-hold-45",
+    "native": "router bgp 64512\n timers bgp 30 90 45\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "iosxe_sdwan",
+                "keepalive-interval": 30,
+                "hold-time": 90,
+                "minimum-hold-time": 45
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-process-min-hold-90",
+    "native": "router bgp 64512\n timers bgp 30 90 90\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "iosxe_sdwan",
+                "keepalive-interval": 30,
+                "hold-time": 90,
+                "minimum-hold-time": 90
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-process-timers-30-90",
+    "native": "router bgp 64512\n timers bgp 30 90\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "iosxe_sdwan",
+                "keepalive-interval": 30,
+                "hold-time": 90
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-process-timers-fast",
+    "native": "router bgp 64512\n timers bgp 15 45\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "iosxe_sdwan",
+                "keepalive-interval": 15,
+                "hold-time": 45
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-process-graceful-restart",
+    "native": "router bgp 64512\n bgp graceful-restart\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "iosxe_sdwan",
+                "graceful-restart": true
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-process-explicit-disable",
+    "native": "router bgp 64512\n no bgp graceful-restart\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "iosxe_sdwan",
+                "graceful-restart": false
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "icmp-interface-redirects-off-unreachables-omitted",
     "native": "interface GigabitEthernet2\n no ip redirects\n",
     "expected": {

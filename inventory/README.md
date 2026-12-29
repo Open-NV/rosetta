@@ -4,7 +4,7 @@
 
 The physical data-link scope is Ethernet, including WAN handoffs. Management consoles are a separate access path. The variation column is a set of cases to investigate across the row. A cell does not imply that every variation exists on that platform. Version, hardware, role, license, interface type and dependencies must be recorded before qualifying a feature.
 
-[Qualification gaps](qualification.md) · [Fragment dependencies](unresolved-references.csv) · [Operational examples](operations.md) · [Per-feature test cases](matrix.csv) · [Hardware and controller cases](hardware.md) · [Image evidence and limitations](virtual-evidence.psv) · [Source register](features.psv) · [Offline fixture coverage](coverage.md) · [Release-specific schema index](schema/README.md) · [Schema search by feature](schema/search.md) · [Lab status](../lab/README.md)
+[Qualification gaps](qualification.md) · [Every configuration variation](case-review.md) · [Fragment dependencies](unresolved-references.csv) · [Operational examples](operations.md) · [Per-feature test cases](matrix.csv) · [Hardware and controller cases](hardware.md) · [Image evidence and limitations](virtual-evidence.psv) · [Source register](features.psv) · [Offline fixture coverage](coverage.md) · [Release-specific schema index](schema/README.md) · [Schema search by feature](schema/search.md) · [Lab status](../lab/README.md)
 
 | Code | Interpretation |
 |---|---|
@@ -237,7 +237,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | EVPN | ? | P | ? | V | V | V | P | V | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
 | EVPN multihoming | ? | P | ? | P | V | P | P | P | ESI, DF election, aliasing, mass withdrawal and split horizon |
 | DC interconnect | ? | ? | ? | P | P | P | ? | ? | Multisite, border gateway, split horizon, VNI translation and storm control |
-| LISP and fabric access | P | P | C | ? | ? | ? | - | - | EID, RLOC, map resolver/server, instance IDs and policy groups |
+| LISP and fabric access | P | P | C | H | ? | ? | - | - | EID, RLOC, map resolver/server, instance IDs and policy groups |
 | OTV | X | P | ? | P | - | - | - | - | Join interface, internal VLAN, adjacency server and AED election |
 | GENEVE and GRETAP | ? | ? | ? | ? | ? | ? | ? | V | Encapsulation, bridge membership, UDP, learning, MTU and mappings |
 

@@ -51,9 +51,15 @@ A VyOS MACsec device is a logical network interface with its own addresses. Rose
 
 The [offline cases](../fixtures/typed/vyos.json) use a named Ethernet source. The [tests](../tests/opennv/test_vyos_macsec.py) also cover a disabled peer, duplicate peer addresses, conflicting keying modes and attempted input of keys. Rosetta limits source names to the Ethernet naming patterns it recognizes and static peer names to simple identifiers. It requires a source and an explicit unicast MAC for each static peer. These are conservative translator limits.
 
+The [public VyOS templates](../tests/opennv/test_vyos_macsec_templates.py) can retain the exact marker positions already in the repository. The model stores Boolean slots only. It accepts the paired MKA markers or a static transmit marker and one corresponding receive marker. The static example preserves the historical CAK label in the SAK position for fidelity. It does not imply that those keys can be shared. The CKN label is a fixture name and conveys no validated length. Rendering single-quotes each fixed marker without looking up environment variables. Actual keys, alternate marker text, mixed modes and incomplete pairs are rejected. Templates always require provisioning and cannot qualify a MACsec pair.
+
 These fragments are intentionally incomplete. Provision all key material separately through a private lab mechanism. Check peer identity, effective encryption, replay counters, rekey behavior and recovery using two isolated endpoints. A successful readback by itself cannot establish protected forwarding.
 
 The [isolated VyOS software probe](../lab/vyos/macsec/) pairs one VyOS endpoint with a Linux peer in a separate network namespace. Its nonsecret candidate is covered by offline regression tests. The [successful trial](../fixtures/captures/vyos/macsec/trial-9.json) recorded three replies, four additional encrypted packets at each endpoint and increases of 316 and 258 decrypted octets. Keys remained in the guest. Both endpoints shared a kernel. Physical validation remains separate.
+
+## Offline key-chain examples
+
+The [Cisco template reader](cisco-macsec-templates.md) replays three placeholder-only research inputs and the [scheduled Nexus example](../fixtures/macsec-templates/nxos-keychain-overlap.cfg). The original two-key fixture omits lifetimes. The scheduled example checks overlapping UTC send windows using the [Cisco NX-OS lifetime syntax](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html). Its deployment blocker remains set even after successful replay. Rollover and packet-loss behavior still require synchronized peers.
 
 ## Nexus 9000 attachment rules
 

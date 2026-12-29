@@ -27,6 +27,8 @@ def _target_values(
     """Return explicitly exported and imported RT values for the requested family."""
     if not isinstance(target_set, dict) or target_set.get("profile") != profile:
         raise ConfigError("Invalid VPN target scope")
+    if any(row["family"] == family for row in target_set.get("stitching-target-set", [])):
+        raise ConfigError("The VPN pair check cannot assess EVPN stitching targets")
     rows = target_set.get("target-set")
     if not isinstance(rows, list):
         raise ConfigError("Invalid VPN target entries")

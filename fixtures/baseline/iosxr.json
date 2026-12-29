@@ -1708,11 +1708,96 @@
       }
     }
   },
+  "iosxr-bng-ipoe-dual-accounting": {
+    "native_sha256": "ecf7de6197f37ce2320bfba570e33ce7d5bd5a965f7b71e68d41727898ab3a08",
+    "statements": 6,
+    "syntax_sha256": "d0d71b4bbca6f69007f8c5bb5a68fcb77410e446a0f482bbadaafa37af96defa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-ipoe": {
+          "profile": "iosxr",
+          "template": [
+            {
+              "accounting": {
+                "dual-stack-delay": 1,
+                "list": "default",
+                "periodic-interval": 60
+              },
+              "ipv4-unnumbered": "Loopback20",
+              "ipv6-enabled": true,
+              "ipv6-urpf": true,
+              "name": "PARTNER"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-bng-ipoe-dual-stack": {
     "native_sha256": "d257709e01256f1642f0c675fc6db2869c9d321a54600663dccd96477163cdaf",
     "statements": 6,
     "syntax_sha256": "a5b2a143da3feffbf95465cf13459f1adeaeb6c1f6170eaf3d3d8872311561fa",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-ipoe": {
+          "profile": "iosxr",
+          "template": [
+            {
+              "accounting": {
+                "list": "default",
+                "periodic-interval": 5
+              },
+              "ipv4-unnumbered": "Loopback1",
+              "ipv4-urpf": true,
+              "ipv6-enabled": true,
+              "name": "LAB-IPOE"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-bng-ipoe-ipv4-template": {
+    "native_sha256": "f868c5f6fa1f4a1a6f665eecb480598bcbc7a3a6eb37a3202c9241ca9d124f85",
+    "statements": 4,
+    "syntax_sha256": "6def63e433245541fcbc5a77b6d9ba9f4157c013af692a7eb0ad9fdd690d758b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-ipoe": {
+          "profile": "iosxr",
+          "template": [
+            {
+              "ipv4-unnumbered": "Loopback10",
+              "ipv4-urpf": true,
+              "name": "LAB-IPOE-V4"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-bng-ipoe-ipv6-template": {
+    "native_sha256": "88a255b83a822c8d896f08cd95d981ccab2fa647ad45b30a60194423714beb53",
+    "statements": 5,
+    "syntax_sha256": "3f99d1a0018837a79ca7607bb1f83b436bb2e2db347e9db9f415db4af2deaf48",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-ipoe": {
+          "profile": "iosxr",
+          "template": [
+            {
+              "accounting": {
+                "list": "default",
+                "periodic-interval": 60
+              },
+              "ipv6-enabled": true,
+              "ipv6-urpf": true,
+              "name": "LAB-IPOE-V6"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-bootz-hostname": {
     "native_sha256": "7dcf41f9387070731349aae4d00e04622031b500a4ef5bbf0b124bd3a85e9ab2",
@@ -2709,7 +2794,58 @@
     "native_sha256": "db0643ce458e50a088ed978116a8a3968c45dca1f28e9189f8656c2b7d8f55fa",
     "statements": 8,
     "syntax_sha256": "a2eb846d5db53613093026710b91028361cbb10bebac711c6751716820aed9c9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "LAB-DCI",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "stitching-target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:171"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:171"
+                      ]
+                    }
+                  ],
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:170"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:170"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "LAB-DCI"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-destination-set-med-extension": {
     "native_sha256": "a6a58677ad25090be3d8ba04b71b60899bc98bdbd88d0c4a0a0294f038fb6794",

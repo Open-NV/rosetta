@@ -13,6 +13,7 @@ from . import (
     bfd,
     bgp_controls,
     bgp_paths,
+    bgp_process,
     bgp_templates,
     bmp,
     campus_switch,
@@ -31,6 +32,7 @@ from . import (
     filter_native,
     flowspec,
     icmp,
+    ipoe,
     irb,
     isis,
     l2_protection,
@@ -43,6 +45,7 @@ from . import (
     nat44,
     neighbor_discovery,
     netconf,
+    nxos_fabric,
     nxos_l2vpn,
     ospf,
     ospfv3,
@@ -247,6 +250,7 @@ def _cli(
             raise ConfigError("VLAN database unavailable on this target profile")
         lines.append(f"vlan {row['vlan-id']}")
         lines.extend(" " + cmd for cmd in embedded_vlans.pop(row["vlan-id"], ()))
+        lines.extend(nxos_fabric.vlan_lines(os, row["config"]))
         if "name" in row["config"]:
             lines.append(" name " + row["config"]["name"])
         lines.append("!")
@@ -322,6 +326,7 @@ def _cli(
             lines.extend(macsec_lines(os, cfg["macsec"]))
         if "routed" in cfg:
             lines.append(" no switchport" if cfg["routed"] else " switchport")
+        lines.extend(nxos_fabric.interface_lines(os, cfg))
         if row["name"] in flow_ports:
             lines.append(" flow-spec ipv4 ipv6")
         lines.extend(bfd_interfaces.pop(row["name"], []))
@@ -433,6 +438,7 @@ def _cli(
         lines.extend(neighbor_discovery.render(os, cfg.get("neighbor-discovery")))
         if "enabled" in cfg:
             lines.append(" no shutdown" if cfg["enabled"] else " shutdown")
+        lines.extend(ipoe.lines(os, row["name"], cfg))
         lines.append("!")
     lines.extend(sdwan.lines(overlay, flow_commands=flow_commands))
     lines.extend(xr_gateway.lines(os, routing.get("xr-gateway", [])))
@@ -494,6 +500,8 @@ def _cli(
         if cfg.get("iosxr-graceful-restart"):
             lines.append(" bgp graceful-restart")
         lines.extend(process_lines(os, cfg))
+        if "process-tuning" in cfg:
+            lines.extend(bgp_process.lines(os, cfg["process-tuning"]))
         lines.extend(bgp_paths.process_lines(cfg, os))
         if cfg.get("log-neighbor-changes") and legacy:
             lines.append(" bgp log-neighbor-changes")
@@ -667,6 +675,8 @@ def _vyos(system, interfaces, vlans, routing):
         lines.append(f"set protocols bgp system-as {cfg['local-as']}")
         if "router-id" in cfg:
             lines.append("set protocols bgp parameters router-id " + cfg["router-id"])
+        if "process-tuning" in cfg:
+            lines.extend(bgp_process.lines("vyos", cfg["process-tuning"]))
         lines.extend(bgp_templates.render("vyos", bgp))
         for peer in bgp.get("neighbor", []):
             if binding := peer["config"].get("inherit-session"):
@@ -916,6 +926,7 @@ def translate(platform, candidate):
     if platform not in PLATFORMS:
         raise ConfigError("Unknown platform")
     device = validate(candidate)[ROOT]
+    nxos_fabric.require_profile(platform, device)
     system_config = device.get("system", {}).get("config", {})
     _check_ntp_target(platform, system_config)
     if (

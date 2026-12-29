@@ -301,6 +301,42 @@
       }
     }
   },
+  "iosxr-asr9k-admin-different-cards": {
+    "native_sha256": "ff2ad18198df2495963aa43d6522c97f115774259413437576a2a040922bd0a3",
+    "statements": 2,
+    "syntax_sha256": "51e3ea6fb28ea5d121ac369b519b6ed971c79b4c5579c68117b02b77a6dcf77e",
+    "typed": null
+  },
+  "iosxr-asr9k-admin-slice-1-restore": {
+    "native_sha256": "c895147f05f20f9ec6a53c92400df550fc17166744ddac7221f673b3feb3bb54",
+    "statements": 1,
+    "syntax_sha256": "5b37770939e3036ddf5724afaf5346d025cdd6842f8453e9abf191745878c257",
+    "typed": null
+  },
+  "iosxr-asr9k-admin-slice-1-save": {
+    "native_sha256": "914c2bf0f9d7ee325b986104dcd121d8f30dd843708e1da986cc08b664af5ced",
+    "statements": 1,
+    "syntax_sha256": "63267ee082b420a4ef544eb60acf60adcd4d9da567115d28f92be35211dd76e6",
+    "typed": null
+  },
+  "iosxr-asr9k-admin-slice-2-restore": {
+    "native_sha256": "5de7b66a094c3937d5e5e3e32dc26e587eb6105741dfe922545d486460a60724",
+    "statements": 1,
+    "syntax_sha256": "42ff92c96f4fbf10f54f620b9656df0e49ecb00c4a68001844bcab24ddf0a9d6",
+    "typed": null
+  },
+  "iosxr-asr9k-admin-slice-2-save": {
+    "native_sha256": "e6d5019fdef0c060842a46acdfe15c7ac8307d003254137b67a78b24897e0fb7",
+    "statements": 1,
+    "syntax_sha256": "1ee61515f2e9a068b365a89a8455ff2b9a3add7b317b8e5fdc8b5dc9ac23ed93",
+    "typed": null
+  },
+  "iosxr-asr9k-admin-two-slices": {
+    "native_sha256": "6142c69df5ecb20ab7cb4b69d3c7ac7c7a288851f5f34be6a13695552c3b0256",
+    "statements": 2,
+    "syntax_sha256": "a2e9266535943f600b0e6667d574b3901adb7de37d6ce2599f11202dbf1185e9",
+    "typed": null
+  },
   "iosxr-asr9k-cts-enable-enhanced-ethernet": {
     "native_sha256": "d2b22db5974cc00997c76a49b5cad53a3aa2cc44837ac8f2aabee4d2e9504727",
     "statements": 1,

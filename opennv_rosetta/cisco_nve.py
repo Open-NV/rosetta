@@ -27,7 +27,11 @@ def _fail(message="Unsupported or malformed Cisco fabric configuration"):
 
 
 def _uint(text, low, high):
-    if not isinstance(text, str) or not re.fullmatch(r"(?:0|[1-9][0-9]*)", text):
+    if (
+        not isinstance(text, str)
+        or len(text) > len(str(high))
+        or not re.fullmatch(r"(?:0|[1-9][0-9]*)", text)
+    ):
         _fail("Invalid Cisco fabric numeric value")
     value = int(text)
     if not low <= value <= high:
@@ -63,6 +67,7 @@ def validate(data):
         "iosxe-ethernet-segment",
         "feature",
         "evpn-multihoming",
+        "multisite-site-id",
         "esi-system-mac",
         "cisco-esi-interface",
         "cisco-no-ip-interface",
@@ -77,6 +82,7 @@ def validate(data):
             "cisco-anycast-interface",
             "feature",
             "evpn-multihoming",
+            "multisite-site-id",
             "esi-system-mac",
             "cisco-esi-interface",
         )
@@ -86,6 +92,13 @@ def validate(data):
         _fail("IOS XE Ethernet segment definitions cannot be rendered on NX-OS")
     if profile == "nxos" and "evpn-multihoming" in data and data["evpn-multihoming"] != [None]:
         _fail("Invalid NX-OS EVPN multihoming activation")
+    if "multisite-site-id" in data and (
+        profile != "nxos"
+        or not isinstance(data["multisite-site-id"], str)
+        or not re.fullmatch(r"[1-9][0-9]{0,14}", data["multisite-site-id"])
+        or int(data["multisite-site-id"]) > 281474976710655
+    ):
+        _fail("Invalid NX-OS EVPN Multi-Site site ID")
     if (
         profile == "nxos"
         and data.get("evpn-multihoming") == [None]
@@ -124,7 +137,14 @@ def validate(data):
         if (
             not isinstance(row, dict)
             or set(row)
-            - {"name", "source-interface", "host-reachability", "member-vni", "no-ip-address"}
+            - {
+                "name",
+                "source-interface",
+                "host-reachability",
+                "member-vni",
+                "no-ip-address",
+                "multisite-border-gateway-interface",
+            }
             or not {"name", "source-interface", "host-reachability", "member-vni"} <= set(row)
         ):
             _fail("Incomplete NVE interface")
@@ -138,22 +158,47 @@ def validate(data):
             _fail("NVE source-interface must be a loopback")
         if row["host-reachability"] != "bgp":
             _fail("NVE requires BGP host reachability")
+        if "multisite-border-gateway-interface" in row:
+            border_gateway = _canonical(_name(row["multisite-border-gateway-interface"]))
+            if (
+                profile != "nxos"
+                or "multisite-site-id" not in data
+                or not border_gateway.startswith("Loopback")
+                or border_gateway == _canonical(row["source-interface"])
+            ):
+                _fail("NX-OS Multi-Site BGW requires a distinct loopback and site ID")
         members = row["member-vni"]
         if not isinstance(members, list) or not members:
             _fail("NVE requires at least one VNI member")
         seen_vni = set()
         minimum = 4096 if profile == "iosxe" else 1
         for member in members:
-            if not isinstance(member, dict) or set(member) != {"vni", "replication"}:
+            if (
+                not isinstance(member, dict)
+                or not {"vni", "replication"} <= member.keys()
+                or member.keys() - {"vni", "replication", "multisite-ingress-replication"}
+            ):
                 _fail("Invalid NVE member")
+            if "multisite-ingress-replication" in member and (
+                member["multisite-ingress-replication"] is not True
+                or profile != "nxos"
+                or "multisite-border-gateway-interface" not in row
+            ):
+                _fail("Multi-Site replication requires an NX-OS border gateway")
             vni = member["vni"]
-            if type(vni) is not int or not minimum <= vni <= 16777215 or vni in seen_vni:
+            maximum = 16777214 if "multisite-site-id" in data else 16777215
+            if type(vni) is not int or not minimum <= vni <= maximum or vni in seen_vni:
                 _fail("Duplicate or invalid VNI")
             seen_vni.add(vni)
             if member["replication"] != ("ingress-bgp" if profile == "nxos" else "ingress"):
                 _fail("Unsupported or cross-profile VNI replication")
     if profile == "nxos" and nves and "nv-overlay" not in data.get("feature", []):
         _fail("NX-OS NVE requires feature nv overlay")
+    multisite_nves = [row for row in nves if "multisite-border-gateway-interface" in row]
+    if "multisite-site-id" in data and (
+        len(nves) != 1 or len(multisite_nves) != 1 or not nves[0]["member-vni"]
+    ):
+        _fail("NX-OS Multi-Site BGW requires exactly one complete NVE interface")
     mappings = data.get("cisco-vlan-vni", [])
     if not isinstance(mappings, list) or ("cisco-vlan-vni" in data and not mappings):
         _fail("Invalid VLAN to VNI mappings")
@@ -268,6 +313,15 @@ class Projection:
         if (
             self.profile == "nxos"
             and not parents
+            and (site_id := re.fullmatch(r"evpn multisite border-gateway ([0-9]+)", cmd))
+        ):
+            if "multisite-site-id" in self.row:
+                _fail("Duplicate NX-OS Multi-Site site ID")
+            self.row["multisite-site-id"] = str(_uint(site_id[1], 1, 281474976710655))
+            return True
+        if (
+            self.profile == "nxos"
+            and not parents
             and (m := re.fullmatch(r"fabric forwarding anycast-gateway-mac (\S+)", cmd))
         ):
             if "anycast-gateway-mac" in self.row:
@@ -340,6 +394,37 @@ class Projection:
                 row["host-reachability"] = "bgp"
                 return True
             if len(parents) == 1 and (
+                bgw := re.fullmatch(
+                    r"multisite border-gateway interface ((?i:loopback) ?[0-9]{1,9})", cmd
+                )
+            ):
+                if "multisite-border-gateway-interface" in row:
+                    _fail("Duplicate NX-OS Multi-Site border-gateway interface")
+                row["multisite-border-gateway-interface"] = _canonical(bgw[1].replace(" ", ""))
+                return True
+            if self.profile == "nxos":
+                if len(parents) == 1 and (
+                    member := re.fullmatch(r"member vni ([1-9][0-9]{0,7})", cmd)
+                ):
+                    row["member-vni"].append({"vni": _uint(member[1], 1, 16777215)})
+                    return True
+                if len(parents) == 2 and (
+                    member := re.fullmatch(r"member vni ([1-9][0-9]{0,7})", parents[1])
+                ):
+                    if not row["member-vni"] or row["member-vni"][-1]["vni"] != int(member[1]):
+                        _fail("Unexpected VNI context")
+                    item = row["member-vni"][-1]
+                    if cmd == "ingress-replication protocol bgp" and "replication" not in item:
+                        item["replication"] = "ingress-bgp"
+                    elif (
+                        cmd == "multisite ingress-replication"
+                        and "multisite-ingress-replication" not in item
+                    ):
+                        item["multisite-ingress-replication"] = True
+                    else:
+                        _fail("Unsupported or repeated VNI command")
+                    return True
+            if len(parents) == 1 and (
                 member := re.fullmatch(
                     r"member vni ([1-9][0-9]{0,7}) ingress-replication(?: protocol bgp)?", cmd
                 )
@@ -358,7 +443,14 @@ class Projection:
                 )
                 return True
             if len(parents) == 1 and (
-                cmd.startswith(("source-interface ", "host-reachability ", "member vni "))
+                cmd.startswith(
+                    (
+                        "source-interface ",
+                        "host-reachability ",
+                        "member vni ",
+                        "multisite border-gateway ",
+                    )
+                )
             ):
                 _fail("Unsupported NVE interface command")
             return False
@@ -470,6 +562,8 @@ def render_definitions(profile, data):
             lines.append("fabric forwarding anycast-gateway-mac " + data["anycast-gateway-mac"])
         if data.get("evpn-multihoming") == [None]:
             lines.extend(["evpn multihoming", " system-mac " + data["esi-system-mac"]])
+        if "multisite-site-id" in data:
+            lines.append(f"evpn multisite border-gateway {data['multisite-site-id']}")
     return "".join(line + "\n" for line in lines)
 
 
@@ -500,13 +594,20 @@ def interface_lines(profile, name, data):
                 lines.append("no ip address")
             lines.append("source-interface " + row["source-interface"])
             lines.append("host-reachability protocol bgp")
-            for member in row["member-vni"]:
-                suffix = (
-                    " ingress-replication protocol bgp"
-                    if profile == "nxos"
-                    else " ingress-replication"
+            if "multisite-border-gateway-interface" in row:
+                lines.append(
+                    "multisite border-gateway interface "
+                    + row["multisite-border-gateway-interface"]
                 )
-                lines.append(f"member vni {member['vni']}{suffix}")
+            for member in row["member-vni"]:
+                if profile == "nxos":
+                    lines.extend(
+                        [f"member vni {member['vni']}", " ingress-replication protocol bgp"]
+                    )
+                    if member.get("multisite-ingress-replication"):
+                        lines.append(" multisite ingress-replication")
+                else:
+                    lines.append(f"member vni {member['vni']} ingress-replication")
     for row in data.get("cisco-no-ip-interface", []):
         if row["name"] == name:
             lines.append("no ip address")

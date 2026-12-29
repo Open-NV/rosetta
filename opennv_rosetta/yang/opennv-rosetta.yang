@@ -106,9 +106,17 @@ module opennv-rosetta {
     container vpn-targets {
       presence "Literal route targets in the source configuration scope.";
       leaf profile { type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; enum iosxr; enum eos; } mandatory true; }
+      must "target-set or stitching-target-set";
+      list stitching-target-set {
+        key "family direction";
+        must "../profile = 'iosxr'";
+        description "Explicit IOS XR EVPN stitching targets in VRF address-family scope.";
+        leaf family { type enumeration { enum ipv4; enum ipv6; } }
+        leaf direction { type enumeration { enum import; enum export; } }
+        leaf-list value { type string { length "3..32"; } min-elements 1; ordered-by user; }
+      }
       list target-set {
         key "family direction";
-        min-elements 1;
         leaf family { type enumeration { enum vrf; enum ipv4; enum ipv6; } }
         leaf direction { type enumeration { enum import; enum export; enum both; } }
         leaf-list value { type string { length "3..32"; } min-elements 1; ordered-by user; }
@@ -2444,12 +2452,22 @@ module opennv-rosetta {
         ordered-by user;
       }
       leaf anycast-gateway-mac { type string; }
+      leaf multisite-site-id {
+        type uint64 { range "1..281474976710655"; }
+        must "../profile = 'nxos' and count(../nve-interface) = 1 and ../nve-interface/multisite-border-gateway-interface";
+        description "NX-OS EVPN Multi-Site local site. The offline profile uses the narrower documented site range.";
+      }
       leaf evpn-multihoming { type empty; }
       leaf esi-system-mac { type string; }
       list nve-interface {
         key name;
         leaf name { type string; }
         leaf source-interface { type string; mandatory true; }
+        leaf multisite-border-gateway-interface {
+          type string;
+          must "../../multisite-site-id and . != ../source-interface";
+          description "Explicit NX-OS border gateway virtual IP loopback.";
+        }
         leaf host-reachability { type enumeration { enum bgp; } mandatory true; }
         leaf no-ip-address { type empty; }
         list member-vni {
@@ -2457,6 +2475,11 @@ module opennv-rosetta {
           ordered-by user;
           leaf vni { type uint32; }
           leaf replication { type enumeration { enum ingress; enum ingress-bgp; } mandatory true; }
+          leaf multisite-ingress-replication {
+            type boolean;
+            must ". = 'true' and ../../multisite-border-gateway-interface and ../replication = 'ingress-bgp'";
+            description "Explicit inter-site ingress replication for this NX-OS Layer 2 VNI.";
+          }
         }
       }
       list cisco-vlan-vni {
@@ -4292,6 +4315,45 @@ module opennv-rosetta {
         }
       }
     }
+    container xr-ipoe {
+      presence "ASR 9000 dynamic IP subscriber templates for Ethernet access.";
+      leaf profile { type enumeration { enum iosxr; } mandatory true; }
+      list template {
+        key "name";
+        min-elements 1;
+        leaf name { type string { pattern '[A-Za-z][A-Za-z0-9_.-]{0,63}'; } }
+        must "ipv4-unnumbered or ipv6-enabled";
+        container accounting {
+          presence "Configure subscriber session accounting.";
+          leaf list { type string { pattern '[A-Za-z][A-Za-z0-9_.-]{0,63}'; } mandatory true; }
+          leaf periodic-interval { type uint16 { range "1..65535"; } units minutes; mandatory true; }
+          leaf dual-stack-delay { type uint8 { range "1..30"; } units seconds; }
+        }
+        leaf ipv4-urpf { type boolean; must ". = 'true' and ../ipv4-unnumbered"; }
+        leaf ipv4-unnumbered { type string { pattern 'Loopback(0|[1-9][0-9]{0,3})'; } }
+        leaf ipv6-enabled { type boolean; must ". = 'true'"; }
+        leaf ipv6-urpf { type boolean; must ". = 'true' and ../ipv6-enabled"; }
+      }
+    }
+
+    container nxos-otv {
+      presence "Nexus 7000 OTV site and overlay configuration.";
+      leaf profile { type enumeration { enum nxos; } mandatory true; }
+      must "site-vlan or site-identifier";
+      leaf site-vlan { type uint16 { range "1..3967 | 4048..4093"; } }
+      leaf site-identifier { type string; }
+      list overlay-interface {
+        key "id";
+        must "../site-identifier";
+        leaf id { type uint16; }
+        leaf join-interface { type string; mandatory true; }
+        leaf control-group { type string; mandatory true; }
+        leaf-list data-group { type string; max-elements 8; }
+        leaf-list extend-vlan { type uint16 { range "1..3967 | 4048..4093"; } }
+        leaf enabled { type boolean; }
+      }
+    }
+
     container config-archive {
       presence "Local IOS-family archives or change logging";
       leaf profile { type enumeration { enum ios; enum iosxe; } mandatory true; }
@@ -5695,7 +5757,7 @@ module opennv-rosetta {
           type enumeration {
             enum bgp; enum eigrp; enum ospf; enum ospfv3; enum isis; enum lacp;
             enum pim; enum msdp; enum rip; enum mvpn; enum "mpls l3vpn";
-            enum vpc; enum interface-vlan; enum dhcp; enum macsec; enum nat;
+            enum vpc; enum interface-vlan; enum dhcp; enum macsec; enum nat; enum otv; enum lisp;
             enum hsrp; enum vrrpv3; enum glbp; enum vtp;
             enum telemetry; enum nxapi; enum lldp; enum bfd; enum tunnel; enum udld; enum port-security; enum pbr; enum poe; enum scp-server; enum "tacacs+";
           }
@@ -6293,6 +6355,11 @@ module opennv-rosetta {
             }
           }
           leaf enabled { type boolean; }
+          leaf nxos-fabricpath {
+            type boolean;
+            must ". = 'true'";
+            description "Ethernet FabricPath mode on qualified NX-OS hardware. Verify VDC, module, license and feature set separately.";
+          }
           leaf hsrp-version { type uint8 { range "1..2"; } }
           list gateway-group {
             key "protocol group-id family";
@@ -6329,6 +6396,22 @@ module opennv-rosetta {
               leaf maximum { type uint8 { range "1..254"; } mandatory true; }
               leaf lower { type uint8; mandatory true; }
               leaf upper { type uint8; mandatory true; }
+            }
+            leaf no-preempt {
+              type boolean;
+              must ". = 'true' and ../profile = 'eos' and not(../preempt or ../preempt-delay)";
+              description "Explicit VRRP preemption suppression.";
+            }
+            leaf-list ipv4-secondary-address {
+              type ip-literal;
+              ordered-by user;
+              must "../profile = 'eos' and ../ipv4-address";
+            }
+            list shutdown-track {
+              key "object";
+              must "../profile = 'eos'";
+              leaf object { type identifier; }
+              description "Stop VRRP participation when the tracked object fails.";
             }
             list priority-track {
               key "object";
@@ -6381,6 +6464,14 @@ module opennv-rosetta {
               type boolean;
               must ". = 'true' and ../match = 'dot1q' and not(../outer-end or ../inner-id)";
             }
+          }
+          container ip-subscriber {
+            presence "A Layer 2 connected ISG IP subscriber on a tagged Ethernet interface.";
+            must "../dot1q";
+            leaf profile { type enumeration { enum ios; enum iosxe; } mandatory true; }
+            leaf access-type { type enumeration { enum l2-connected; } mandatory true; }
+            leaf initiator { type enumeration { enum dhcp; } mandatory true; }
+            description "Explicit DHCP-initiated IPoE session on IOS or autonomous IOS XE.";
           }
           container dot1q {
             presence "Explicit layer-3 subinterface encapsulation.";
@@ -6792,7 +6883,27 @@ module opennv-rosetta {
             leaf encrypt { type boolean; must ". = 'true'"; }
             leaf replay-window { type uint32; }
             leaf mka-priority { type uint8; }
+            leaf mka-cak-template {
+              type boolean;
+              must ". = 'true' and ../mka-ckn-template and ../cipher = 'gcm-aes-128' and not(../static-peer)";
+              description "Emit the fixed public lab CAK marker only.";
+            }
+            leaf mka-ckn-template {
+              type boolean;
+              must ". = 'true' and ../mka-cak-template";
+              description "Emit the fixed public lab CKN marker only.";
+            }
+            leaf static-tx-template {
+              type boolean;
+              must ". = 'true' and ../cipher = 'gcm-aes-128' and count(../static-peer) = 1 and ../static-peer/static-rx-template";
+              description "Reproduce the historical public static transmit placeholder.";
+            }
             list static-peer {
+              leaf static-rx-template {
+                type boolean;
+                must ". = 'true' and ../../static-tx-template";
+                description "Use only the public static peer receive marker.";
+              }
               key "name";
               leaf name { type identifier; must "string-length(.) <= 100"; }
               leaf mac {
@@ -6929,6 +7040,11 @@ module opennv-rosetta {
           leaf vlan-id { type uint16 { range "1..4094"; } mandatory true; }
           leaf name { type identifier; }
           leaf enabled { type boolean; }
+          leaf nxos-fcoe-vsan {
+            type uint16 { range "1..4093"; }
+            must "../vlan-id != 1";
+            description "NX-OS VLAN-to-VSAN FCoE mapping. Verify target VSAN and switching hardware before use.";
+          }
         }
       }
     }
@@ -8050,6 +8166,20 @@ module opennv-rosetta {
           must "../profile = 'nxos' or ../profile = 'eos'";
           description "Profile-specific native IS-IS overload-bit behavior.";
         }
+        leaf nxos-maximum-paths {
+          type uint8 { range "1..64"; }
+          must "../profile = 'nxos'";
+          description "Configured IS-IS path limit. Forwarding capacity depends on the platform.";
+        }
+        leaf nxos-overload-wait-for-bgp-as {
+          type uint32 { range "1..4294967295"; }
+          must "../profile = 'nxos' and ../overload-mode = 'on-startup' and not(../overload-seconds)";
+        }
+        leaf nxos-overload-suppress {
+          type enumeration { enum all; enum interlevel; enum external; }
+          must "../profile = 'nxos' and ../overload-mode";
+          description "Bare suppress applies to both route classes.";
+        }
         leaf overload-seconds {
           type uint32 { range "1..4294967295"; }
           must "../overload-mode = 'on-startup'";
@@ -8259,6 +8389,31 @@ module opennv-rosetta {
         container config {
           leaf local-as { type uint32 { range "1..4294967295"; } mandatory true; }
           leaf router-id { type ip-literal; }
+          container process-tuning {
+            presence "Explicit global BGP controls independent of individual peer settings.";
+            must "keepalive-interval or hold-time or graceful-restart or restart-time or stale-path-time";
+            must "boolean(keepalive-interval) = boolean(hold-time)";
+            leaf profile {
+              type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; enum eos; enum vyos; }
+              mandatory true;
+            }
+            leaf keepalive-interval { type uint16; units seconds; }
+            leaf hold-time { type uint16; units seconds; }
+            leaf minimum-hold-time {
+              type uint16;
+              units seconds;
+              must "(../profile = 'ios' or ../profile = 'iosxe' or ../profile = 'iosxe_sdwan') and . <= ../hold-time";
+            }
+            leaf graceful-restart {
+              type boolean;
+              must "../profile = 'iosxe_sdwan' or . = 'true'";
+              description
+                "Explicit process enable or disable command. Timer parameters
+                 alone do not imply that a separate command was present.";
+            }
+            leaf restart-time { type uint16 { range "1..3600"; } units seconds; }
+            leaf stale-path-time { type uint16 { range "1..3600"; } units seconds; }
+          }
           leaf iosxr-nsr-disabled {
             type boolean;
             description "Explicit BGP NSR disable setting. False preserves the configured inverse.";
@@ -8446,9 +8601,9 @@ module opennv-rosetta {
       }
     }
     container lisp-itr {
-      presence "Bounded IOS or IOS XE LISP ITR role and map-resolver settings.";
+      presence "IOS, autonomous IOS XE or Nexus 7000 LISP ITR settings.";
       leaf profile {
-        type enumeration { enum ios; enum iosxe; }
+        type enumeration { enum ios; enum iosxe; enum nxos; }
         mandatory true;
       }
       list lisp-address-family {

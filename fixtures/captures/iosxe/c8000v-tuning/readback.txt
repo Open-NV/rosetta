@@ -1,0 +1,27 @@
+Synthetic IOS XE BGP tuning candidate:
+router bgp 64512
+ bgp router-id 192.0.2.201
+ timers bgp 30 90 45
+ bgp graceful-restart
+ bgp graceful-restart restart-time 130
+ bgp graceful-restart stalepath-time 350
+ neighbor 192.0.2.11 remote-as 64513
+ neighbor 192.0.2.11 timers 15 45
+Individual command acceptance results:
+command 1 accepted
+command 2 accepted
+command 3 accepted
+command 4 accepted
+command 5 accepted
+command 6 accepted
+command 7 accepted
+command 8 accepted
+Individual canonical readback results:
+readback 1 matched
+readback 2 matched
+readback 3 matched
+readback 4 matched
+readback 5 matched
+readback 6 matched
+readback 7 matched
+readback 8 matched

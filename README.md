@@ -13,10 +13,14 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 
 ## Coverage
 
+Review [BGP timers and graceful restart](docs/bgp-process.md), [IS-IS paths and Ethernet adjacency](docs/nexus-isis.md) and [VRRP tracking behavior](docs/eos-tracking.md) for platform-specific examples and lab limits.
+
 [Deployment qualification gaps](inventory/qualification.md) shows missing examples, native-only cases, typed coverage, actual readbacks and negative evidence separately.
 
+- [Configuration variations by platform](inventory/case-review.md) separates stable round trips, unresolved references, manual reviews and examples requiring a separate parser. [Filter the individual results](inventory/case-review.csv) by platform, feature or case ID.
 - [Compare the stored lab inputs and readbacks](docs/recorded-readbacks.md) and review [known differences](inventory/readback-exceptions.psv) or [cEOS trial outcomes](inventory/eos-campaigns.psv).
 - [Feature inventory and lab requirements](inventory/README.md) compares IOS, autonomous IOS XE, managed Catalyst SD-WAN IOS XE, Nexus NX-OS, IOS XR, Arista EOS, community SONiC and VyOS.
+- [IOS XR subscriber templates](docs/xr-ipoe.md), [ASR 9000 slice administration](docs/xr-slice.md) [Nexus 7000 OTV](docs/nxos-otv.md) and [LISP ingress roles](docs/lisp-itr.md) spell out hardware dependencies and traffic risks.
 - [Autonomous IOS XE OTV](docs/iosxe-otv.md) includes two-site and redundant-server checks. [Nexus fabric extenders](docs/nxos-fex.md) covers parent-specific activation and physical qualification.
 - [WireGuard and OpenVPN](docs/vyos-vpn-templates.md) covers VyOS Ethernet underlays, peer checks and external credentials. [NTP over PTP](lab/vyos/ntpptp/) keeps encapsulated time service separate from native PTP.
 - [VyOS Ethernet offload](docs/vyos-offload.md) compares committed settings with the driver's effective flags. [Ethernet supplicant references](docs/vyos-ethernet-eapol.md) covers certificate and trust-chain dependencies.
@@ -196,7 +200,7 @@ python -m venv .lab-cache/wheel-venv
 .lab-cache/wheel-venv/bin/python -I tools/test_wheel.py
 ```
 
-Open `inventory/explorer.html` in your browser. This local report works offline. Filter by platform, lab requirement or evidence. The typed, native-only and missing filters cover the working set in the [qualification report](inventory/qualification.md). Open a row to see the test objective, open checks, examples, related files and sources. Run `make explorer` again after updating cases.
+Open `inventory/explorer.html` in your browser. This local report works offline. Combine platform and lab evidence filters with offline checks. Search by feature, case ID, review code or missing dependency. The mixed filter finds families with both typed and untyped variations. The typed, native-only and missing filters cover the working set in the [qualification report](inventory/qualification.md). Open a row to see the test objective, open checks, examples, related files and sources. Run `make explorer` again after updating cases.
 
 This example translates a small routed interface between CLI dialects. The interface name is carried across verbatim. Check the target port map before use.
 

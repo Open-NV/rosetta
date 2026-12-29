@@ -171,7 +171,7 @@
     "id": "nxos-macsec-keychain-rotation",
     "feature": "security-macsec",
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html",
-    "assumption": "Key IDs and placeholder PSKs must be identical on peers. configure lifetime overlap only after verifying release-specific syntax.",
+    "assumption": "Two distinct public placeholders with no send lifetimes. This is a multi-key example only. A timed rollover needs synchronized peers, a finite first lifetime, overlap and link-level verification.",
     "native": "key chain LAB-MKA macsec\n key 1000\n  key-octet-string <LAB-PSK-HEX-1> cryptographic-algorithm AES_128_CMAC\n key 2000\n  key-octet-string <LAB-PSK-HEX-2> cryptographic-algorithm AES_128_CMAC\n"
   },
   {
@@ -2294,5 +2294,61 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/configuration/layer-2-switching/cisco-nexus-9000-nx-os-layer-2-switching-configuration-guide-103x/m-configuring-layer-2-switching.html",
     "assumption": "Nexus 9000 10.3. Use the global maximum and check bridged frames separately from routed traffic. Coordinate both vPC peers.",
     "native": "vlan 240\n name EXTRANET\nmac address-table aging-time 918000\nmac address-table static 0200.0000.0240 vlan 240 drop\n"
+  },
+  {
+    "id": "nxos-bgp-process-stale-wait",
+    "feature": "timers-and-restart",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "A restart timer alone must not add the separate graceful-restart command on output. Confirm stale route behavior with neighbors and BFD.",
+    "native": "feature bgp\nrouter bgp 64512\n graceful-restart restart-time 180\n graceful-restart stalepath-time 480\n"
+  },
+  {
+    "id": "nxos-isis-paths-on-bgp",
+    "feature": "routing-isis",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
+    "assumption": "Router-level path limit and overload with dual stack. Validate suppression, hardware ECMP limits and recovery criteria on the target release.",
+    "native": "feature bgp\nrouter bgp 64512\n router-id 192.0.2.101\nfeature isis\nrouter isis LAB\n net 49.0001.0000.0000.0101.00\n is-type level-2\n maximum-paths 4\n set-overload-bit on-startup wait-for bgp 64512 suppress external\n address-family ipv4 unicast\n address-family ipv6 unicast\ninterface Ethernet1/1\n no switchport\n ip router isis LAB\n ipv6 router isis LAB\n"
+  },
+  {
+    "id": "nxos-isis-paths-dual-suppress",
+    "feature": "routing-isis",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
+    "assumption": "Router-level path limit and overload with dual stack. Validate suppression, hardware ECMP limits and recovery criteria on the target release.",
+    "native": "feature isis\nrouter isis LAB\n net 49.0001.0000.0000.0101.00\n is-type level-2\n maximum-paths 8\n set-overload-bit on-startup 180 suppress interlevel\n address-family ipv4 unicast\n address-family ipv6 unicast\ninterface Ethernet1/1\n no switchport\n ip router isis LAB\n ipv6 router isis LAB\n"
+  },
+  {
+    "id": "nxos-isis-paths-always-suppress",
+    "feature": "routing-isis",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
+    "assumption": "Router-level path limit and overload with dual stack. Validate suppression, hardware ECMP limits and recovery criteria on the target release.",
+    "native": "feature isis\nrouter isis LAB\n net 49.0001.0000.0000.0101.00\n is-type level-2\n maximum-paths 2\n set-overload-bit always suppress\n address-family ipv4 unicast\n address-family ipv6 unicast\ninterface Ethernet1/1\n no switchport\n ip router isis LAB\n ipv6 router isis LAB\n"
+  },
+  {
+    "id": "nxos-evpn-bgw-one-vni",
+    "feature": "dc-interconnect",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_multisite_93x.html",
+    "assumption": "Nexus 9000 10.7 syntax example. Explicit site ID, VLAN mapping and two loopbacks. Extend only VNI 50120 between sites. Peer exchange, DCI tracking, reachability, hardware and loop prevention require device testing.",
+    "native": "feature bgp\nfeature vn-segment-vlan-based\nvlan 120\n vn-segment 50120\nfeature nv overlay\nevpn multisite border-gateway 100\ninterface loopback1\n ip address 192.0.2.1/32\ninterface loopback10\n ip address 192.0.2.10/32\ninterface nve1\n source-interface loopback1\n host-reachability protocol bgp\n multisite border-gateway interface loopback10\n member vni 50120\n  ingress-replication protocol bgp\n  multisite ingress-replication\nrouter bgp 64512\n address-family l2vpn evpn\n"
+  },
+  {
+    "id": "nxos-evpn-bgw-two-vnis",
+    "feature": "dc-interconnect",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_multisite_93x.html",
+    "assumption": "Nexus 9000 10.7 syntax example. Explicit site ID, VLAN mapping and two loopbacks. Extend only VNI 50120 between sites. Peer exchange, DCI tracking, reachability, hardware and loop prevention require device testing.",
+    "native": "feature bgp\nfeature vn-segment-vlan-based\nvlan 121\n vn-segment 50121\nvlan 120\n vn-segment 50120\nfeature nv overlay\nevpn multisite border-gateway 100\ninterface loopback1\n ip address 192.0.2.1/32\ninterface loopback10\n ip address 192.0.2.10/32\ninterface nve1\n source-interface loopback1\n host-reachability protocol bgp\n multisite border-gateway interface loopback10\n member vni 50120\n  ingress-replication protocol bgp\n  multisite ingress-replication\n member vni 50121\n  ingress-replication protocol bgp\nrouter bgp 64512\n address-family l2vpn evpn\n"
+  },
+  {
+    "id": "nxos-otv-multicast-data-range",
+    "feature": "otv",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/otv/config/cisco_nexus7000_otv_config_guide_8x/configuring_basic_otv_features.html",
+    "assumption": "Nexus 7000 NX-OS 8.x basic multicast OTV with SSM data-group prefix. Addresses, VLANs and interface are synthetic. The site VLAN stays local.",
+    "native": "feature otv\notv site-vlan 100\notv site-identifier 0x1234\ninterface overlay 2\n otv join-interface port-channel 22\n otv control-group 239.1.1.2\n otv data-group 232.1.1.0/28\n otv extend-vlan 2,5-7\n no shutdown\n"
+  },
+  {
+    "id": "nxos-otv-edit-then-prune",
+    "feature": "otv",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/otv/config/cisco_nexus7000_otv_config_guide_8x/configuring_basic_otv_features.html",
+    "assumption": "An explicit initial VLAN list precedes add and remove. Final membership is 2,5,7,220-222. Verify consistent VLANs, group reachability and designated forwarders on both sites.",
+    "native": "feature otv\notv site-vlan 100\notv site-identifier 0x1234\ninterface overlay 2\n otv join-interface port-channel 22\n otv control-group 239.1.1.2\n otv data-group 232.1.1.0/28\n otv extend-vlan 2,5-7\n otv extend-vlan add 220-222\n otv extend-vlan remove 6\n shutdown\n"
   }
 ]

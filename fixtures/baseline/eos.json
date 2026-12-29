@@ -1313,6 +1313,92 @@
       }
     }
   },
+  "eos-bgp-process-restart-timers": {
+    "native_sha256": "561d82b09105341d67d5555d641ebfb83786c410d52d513719b6dea3d45cc7f7",
+    "statements": 4,
+    "syntax_sha256": "0e6c5cfeb4d54b34249cfa2e95d346ea6b5b1ff8cdde15396e74d65495d0d646",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "graceful-restart": true,
+                "hold-time": 90,
+                "keepalive-interval": 30,
+                "profile": "eos",
+                "stale-path-time": 500
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-bgp-process-timers-disabled": {
+    "native_sha256": "1575e075c1c01634f12f51789cbc329ec383865be9a4408071ef2df9b82b56bf",
+    "statements": 2,
+    "syntax_sha256": "ee86e2de32f1b83ecfce8b9b2940cb10a2c93230baa46867d70b4c6266748924",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "hold-time": 0,
+                "keepalive-interval": 0,
+                "profile": "eos"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-bgp-process-timers-minimum": {
+    "native_sha256": "558abeabf3ec2e5a9814ecb681cec207bd0e348a3d3614c9cb9614132c54626d",
+    "statements": 2,
+    "syntax_sha256": "a7f89f6ce2812799a1401aa83d3455ebd0601bd3b2767cc6daa0bc9a91d789f5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "hold-time": 3,
+                "keepalive-interval": 1,
+                "profile": "eos"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-bgp-process-timers-upper": {
+    "native_sha256": "09d7f85e7b7160ed8698d8bee7da15da2767b067ff92945d5785e9655f06f21d",
+    "statements": 2,
+    "syntax_sha256": "624d780b5afe189e09ba2c229170c8c02e277a5fae754f46337a66e55318b7f0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "hold-time": 7200,
+                "keepalive-interval": 3600,
+                "profile": "eos"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
   "eos-bgp-route-reflector": {
     "native_sha256": "f36c31540819d652c0ae0d8b9760af8f4c5105987b8254460e2fbd3f04cc4ab1",
     "statements": 3,
@@ -4059,6 +4145,57 @@
     "statements": 2,
     "syntax_sha256": "04bf5035daca10d9887accebc11fdbaeced16bab1808cdeae7066e489f359617",
     "typed": null
+  },
+  "eos-isis-level2-ethernet-peer": {
+    "native_sha256": "3cf8c504a1f2d8bbf6fd03c237f39bd9278028355bc350db12b787d9d0778141",
+    "statements": 11,
+    "syntax_sha256": "8ec4ac04ac280ff40e4d801d0a061ebc7cd89b86a83d8ea9c362c4f6d4c02655",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/30"
+                ],
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "address-family": [
+                "ipv4-unicast"
+              ],
+              "id": "EOS-ISIS-LAB",
+              "interface": [
+                {
+                  "enabled": true,
+                  "metric": 45,
+                  "name": "Ethernet1",
+                  "network-type": "point-to-point"
+                }
+              ],
+              "level": "level-2-only",
+              "net": [
+                "49.0001.0000.0000.0101.00"
+              ],
+              "profile": "eos"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
   },
   "eos-isis-metric-interface": {
     "native_sha256": "8c57cf4e9c28cf86a7818d4bf0a5d866ce5610d4d3297cb8abe93a8c4a0b06ed",
@@ -9586,7 +9723,33 @@
     "native_sha256": "48934f535941de03cef171064eb8131c0cf6236c614a1b9a023ba7ac0bc40713",
     "statements": 4,
     "syntax_sha256": "57a22b73e157f50acef2a6e24777dcdb27c0161c0ac7449b6e6fda10b1fc23d7",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "gateway-group": [
+                  {
+                    "family": "shared",
+                    "group-id": 120,
+                    "ipv4-address": "192.0.2.254",
+                    "priority": 110,
+                    "profile": "eos",
+                    "protocol": "vrrp"
+                  }
+                ],
+                "name": "Vlan120"
+              },
+              "name": "Vlan120"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-vrrp-ethernet-disabled": {
     "native_sha256": "db6e0165833c0315444f46485c1b9a6cd943733e332890819d8df577b0f559a3",
@@ -9674,6 +9837,161 @@
                 "routed": true
               },
               "name": "Ethernet2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  "eos-vrrp-line-protocol-decrement": {
+    "native_sha256": "8f552621faad198430a2a43979d7e05ba79369bd3dae421e7bf22bacddc70616",
+    "statements": 9,
+    "syntax_sha256": "bb6efec497576e0fd076824c05e9bcc48624e1ff52350a530c36b686f194b923",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "TRACKED",
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/24"
+                ],
+                "gateway-group": [
+                  {
+                    "family": "shared",
+                    "group-id": 42,
+                    "ipv4-address": "192.0.2.100",
+                    "priority-track": [
+                      {
+                        "decrement": 20,
+                        "object": "E3"
+                      }
+                    ],
+                    "profile": "eos",
+                    "protocol": "vrrp"
+                  }
+                ],
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "eos-track": [
+              {
+                "interface": "Ethernet3",
+                "mode": "line-protocol",
+                "name": "E3"
+              }
+            ],
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  "eos-vrrp-line-protocol-shutdown": {
+    "native_sha256": "0cc5f1e4097d22e07532ea3026c8b01cda689a73bdda9865332198427b6f0a28",
+    "statements": 9,
+    "syntax_sha256": "5b0b63f4daad9e90a5a1247bb4ca9e9169335a23fa864bb442216ad0de8de3e5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "TRACKED",
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/24"
+                ],
+                "gateway-group": [
+                  {
+                    "family": "shared",
+                    "group-id": 42,
+                    "ipv4-address": "192.0.2.100",
+                    "profile": "eos",
+                    "protocol": "vrrp",
+                    "shutdown-track": [
+                      {
+                        "object": "E3"
+                      }
+                    ]
+                  }
+                ],
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "eos-track": [
+              {
+                "interface": "Ethernet3",
+                "mode": "line-protocol",
+                "name": "E3"
+              }
+            ],
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  "eos-vrrp-shared-secondary": {
+    "native_sha256": "bbcdba5b1d0eee07dc13c6438cf1f3bde9395b28380b2bbced4a0d3681501a30",
+    "statements": 8,
+    "syntax_sha256": "31a12701d8cdeaf7d93ef3f37b4ce00c1bd1c782da68b8f1a25d27207221b92c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/24"
+                ],
+                "gateway-group": [
+                  {
+                    "advertisement-seconds": 5,
+                    "family": "shared",
+                    "group-id": 42,
+                    "ipv4-address": "192.0.2.100",
+                    "ipv4-secondary-address": [
+                      "192.0.2.120"
+                    ],
+                    "no-preempt": true,
+                    "profile": "eos",
+                    "protocol": "vrrp"
+                  }
+                ],
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
             }
           ]
         },

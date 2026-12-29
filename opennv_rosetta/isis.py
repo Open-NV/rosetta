@@ -183,6 +183,37 @@ class Projection:
                 if seconds is not None:
                     _put(process, "overload-seconds", int(seconds))
                 return True
+            if self.profile == "nxos" and (
+                overload := re.fullmatch(
+                    r"set-overload-bit (always|on-startup)(?: ([0-9]+)| wait-for bgp ([0-9]+))?(?: suppress(?: (interlevel|external))?)?",
+                    command,
+                )
+            ):
+                mode, seconds, wait_as, suppress = overload.groups()
+                if mode == "on-startup" and seconds is None and wait_as is None:
+                    raise ConfigError("NX-OS IS-IS startup overload requires a timer or BGP AS")
+                if mode == "always" and (seconds is not None or wait_as is not None):
+                    raise ConfigError("Unexpected NX-OS IS-IS overload startup control")
+                _put(process, "overload-mode", mode)
+                if seconds is not None:
+                    if not 5 <= int(seconds) <= 86400:
+                        raise ConfigError("Invalid IS-IS overload startup interval")
+                    _put(process, "overload-seconds", int(seconds))
+                if wait_as is not None:
+                    if not 1 <= int(wait_as) <= 4294967295:
+                        raise ConfigError("Invalid NX-OS IS-IS overload BGP AS")
+                    _put(process, "nxos-overload-wait-for-bgp-as", int(wait_as))
+                if "suppress" in command:
+                    _put(process, "nxos-overload-suppress", suppress or "all")
+                return True
+            if self.profile == "nxos" and (
+                maximum_paths := re.fullmatch(r"maximum-paths ([0-9]+)", command)
+            ):
+                value = int(maximum_paths[1])
+                if not 1 <= value <= 64:
+                    raise ConfigError("NX-OS IS-IS maximum-paths outside range 1..64")
+                _put(process, "nxos-maximum-paths", value)
+                return True
             if (
                 af := _af(command.removeprefix("address-family "))
                 if command.startswith("address-family ")
@@ -327,7 +358,9 @@ class Projection:
         if self.profile == "eos" and line == "isis passive":
             _put(self.passive_ports, interface, None)
             return True
-        if self.profile == "nxos" and line == "medium p2p":
+        if (self.profile == "nxos" and line == "medium p2p") or (
+            self.profile == "eos" and line == "isis network point-to-point"
+        ):
             for process in self.processes.values():
                 row = next(
                     (x for x in process.get("interface", []) if x["name"] == interface), None
@@ -427,9 +460,17 @@ def settings(profile: str, processes: list[dict], *, xr_sr=()) -> list[str]:
         if profile in {"nxos", "eos"} and process.get("overload-mode"):
             mode = process["overload-mode"]
             if mode == "always":
-                out.append(f"{indent}set-overload-bit" + (" always" if profile == "nxos" else ""))
+                command = "set-overload-bit" + (" always" if profile == "nxos" else "")
+            elif profile == "nxos" and "nxos-overload-wait-for-bgp-as" in process:
+                command = f"set-overload-bit on-startup wait-for bgp {process['nxos-overload-wait-for-bgp-as']}"
             else:
-                out.append(f"{indent}set-overload-bit on-startup {process['overload-seconds']}")
+                command = f"set-overload-bit on-startup {process['overload-seconds']}"
+            if profile == "nxos" and "nxos-overload-suppress" in process:
+                suppress = process["nxos-overload-suppress"]
+                command += " suppress" + (f" {suppress}" if suppress != "all" else "")
+            out.append(f"{indent}{command}")
+        if profile == "nxos" and "nxos-maximum-paths" in process:
+            out.append(f"{indent}maximum-paths {process['nxos-maximum-paths']}")
         out.extend(redistribution.lines(profile, process, isis=True))
         if profile in {"eos", "nxos", "iosxr"}:
             for af in process.get("address-family", []):
@@ -481,6 +522,8 @@ def attachments(profile, processes):
                 out.append(f" ip router isis {name}")
             if row.get("circuit-type") and profile in {"ios", "iosxe", "nxos"}:
                 out.append(f" isis circuit-type {_native_level(row['circuit-type'], profile)}")
+            if row.get("network-type") == "point-to-point" and profile == "eos":
+                out.append(" isis network point-to-point")
             if row.get("network-type") == "point-to-point" and profile == "nxos":
                 out.append(" medium p2p")
             if row.get("passive") and profile == "eos":
@@ -536,7 +579,13 @@ def validate(processes: list[dict], *, nxos_feature: bool = False) -> None:
         ):
             raise ConfigError("Unsupported IS-IS overload mode")
         if (overload_mode == "on-startup") != ("overload-seconds" in process):
-            raise ConfigError("IS-IS overload startup mode requires its interval")
+            if not (
+                profile == "nxos"
+                and overload_mode == "on-startup"
+                and "nxos-overload-wait-for-bgp-as" in process
+                and "overload-seconds" not in process
+            ):
+                raise ConfigError("IS-IS overload startup mode requires its interval")
         if "overload-seconds" in process and (
             isinstance(process["overload-seconds"], bool)
             or not isinstance(process["overload-seconds"], int)
@@ -545,6 +594,31 @@ def validate(processes: list[dict], *, nxos_feature: bool = False) -> None:
             <= (86400 if profile == "nxos" else 4294967295)
         ):
             raise ConfigError("Invalid IS-IS overload startup interval")
+        nxos_maximum_paths = process.get("nxos-maximum-paths")
+        if nxos_maximum_paths is not None and (
+            profile != "nxos"
+            or isinstance(nxos_maximum_paths, bool)
+            or not isinstance(nxos_maximum_paths, int)
+            or not 1 <= nxos_maximum_paths <= 64
+        ):
+            raise ConfigError("Invalid NX-OS IS-IS maximum-paths")
+        nxos_wait_as = process.get("nxos-overload-wait-for-bgp-as")
+        if nxos_wait_as is not None and (
+            profile != "nxos"
+            or overload_mode != "on-startup"
+            or "overload-seconds" in process
+            or isinstance(nxos_wait_as, bool)
+            or not isinstance(nxos_wait_as, int)
+            or not 1 <= nxos_wait_as <= 4294967295
+        ):
+            raise ConfigError("Invalid NX-OS IS-IS overload BGP AS")
+        nxos_suppress = process.get("nxos-overload-suppress")
+        if nxos_suppress is not None and (
+            profile != "nxos"
+            or overload_mode is None
+            or nxos_suppress not in {"all", "interlevel", "external"}
+        ):
+            raise ConfigError("Invalid NX-OS IS-IS overload suppress scope")
         afs = process.get("address-family", [])
         if len(afs) != len(set(afs)) or set(afs) - AFS:
             raise ConfigError("Invalid IS-IS address family")
@@ -618,7 +692,8 @@ def validate(processes: list[dict], *, nxos_feature: bool = False) -> None:
                 ):
                     raise ConfigError("IOS IS-IS metric above narrow range requires wide style")
             if "network-type" in row and (
-                row["network-type"] != "point-to-point" or profile not in {"iosxr", "vyos", "nxos"}
+                row["network-type"] != "point-to-point"
+                or profile not in {"iosxr", "vyos", "nxos", "eos"}
             ):
                 raise ConfigError("Invalid IS-IS network type")
             if "passive" in row and (row["passive"] is not True or profile not in {"vyos", "eos"}):

@@ -85,6 +85,7 @@ VECTOR_FEATURE = {
     "trunk": "Trunk VLANs",
     "static": "Static routes",
     "bgp": "Neighbors",
+    "isis": "IS-IS",
     "grouplimit": "Templates",
     "peertimers": "Timers and restart",
     "multihop": "Session protection",
@@ -108,6 +109,12 @@ VECTOR_FEATURE = {
     "rpl": "Routing Policy Language",
     "tloc": "TLOC extension",
     "macsec": "MACsec policy",
+    "ipoe": "BNG and service policies",
+    "nxotv": "OTV",
+    "fcoe": "Storage Ethernet",
+    "stitching": "DC interconnect",
+    "bgw": "DC interconnect",
+    "fabricpath": "TRILL and FabricPath",
     "edge": "STP edge protection",
     "feature": "NX-OS feature activation",
     "bundle": "LACP",
@@ -117,6 +124,8 @@ VECTOR_FEATURE = {
 
 def typed_feature(case):
     vector = case["id"]
+    if vector.startswith("bgp-process-"):
+        return "Timers and restart"
     if vector.startswith("address-"):
         interface = case["expected"]["opennv-rosetta:device"]["interfaces"]["interface"][0]
         return "IPv6 addressing" if ":" in interface["config"]["address"][0] else "IPv4 addressing"

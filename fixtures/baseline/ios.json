@@ -1177,6 +1177,28 @@
       }
     }
   },
+  "ios-bgp-hold-minimum": {
+    "native_sha256": "7bd1427fb7b28f0fa6e2aa26062ea267f302d6e153e6f22fbf96b32d189ecb4f",
+    "statements": 2,
+    "syntax_sha256": "99db8cbb50daeedd7b81233664b42d0e2ef418f62a18c483ef99ff7ab51fb5bd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "hold-time": 90,
+                "keepalive-interval": 30,
+                "minimum-hold-time": 45,
+                "profile": "ios"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
   "ios-bgp-inbound-soft-reconfiguration": {
     "native_sha256": "4ae8a3c0d21a29f74f34ac90290239550bb542dce88ad8e8b138dbd6a51fad9b",
     "statements": 3,
@@ -1673,6 +1695,27 @@
       }
     }
   },
+  "ios-bgp-recovery-timers": {
+    "native_sha256": "d3887eeadd6490734b5d72aadab0a9f01e46b8c4730f8d6af416c66165580b24",
+    "statements": 3,
+    "syntax_sha256": "1e443677611ac07a7c00dc9d310936293741559788f583be79c3da96e0e805c4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "ios",
+                "restart-time": 130,
+                "stale-path-time": 350
+              }
+            }
+          }
+        }
+      }
+    }
+  },
   "ios-bgp-reflector": {
     "native_sha256": "93b50b9be74eb5ee37d18115fd47ee8f9bd5c1c6417ffe46dd3e4e611dbba452",
     "statements": 3,
@@ -1752,7 +1795,31 @@
     "native_sha256": "696ee7659b4c95484ef3bc7f3a09fd472a1c2f1fdb793c73329b9e3c3303ca3b",
     "statements": 4,
     "syntax_sha256": "97c06856c7fcac321193278b7274ca28839903407cdc1541b97575beb432ffc6",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "graceful-restart": true,
+                "profile": "ios"
+              }
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "hold-time": 90,
+                  "keepalive": 30,
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "ios-bgp-ttl-security": {
     "native_sha256": "4d1a5f8e0588d1e2fa90c876bf354f778ee288c13abb65b7f5edc01c06996a8c",
@@ -3887,7 +3954,32 @@
     "native_sha256": "6b4b1260dc6333a45510c6a5cfe8d5cf4a91d15d8c011a71a3dd1228a5340f72",
     "statements": 6,
     "syntax_sha256": "8a36d5bceae02acf42bde4691e415e6ee16186dbc1b241febd0a6192f8e594c5",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "dot1q": {
+                  "outer-id": 401
+                },
+                "enabled": true,
+                "ip-subscriber": {
+                  "access-type": "l2-connected",
+                  "initiator": "dhcp",
+                  "profile": "ios"
+                },
+                "name": "GigabitEthernet0/1/0.401"
+              },
+              "name": "GigabitEthernet0/1/0.401"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-ipsec-profile": {
     "native_sha256": "b0e5475d6f63c7e14e34e842a57348da5c921bfbf9fe79ddda0b09a30fd8acab",

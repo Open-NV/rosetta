@@ -176,6 +176,8 @@ def check_macsec_pair(
             if binding["logical"].get("enabled") is False:
                 issues.add(f"{side}-logical-interface-shutdown")
             settings = binding["macsec"]
+            if settings.keys() & {"mka-cak-template", "static-tx-template"}:
+                issues.add(f"{side}-macsec-template-only")
             if "static-peer" in settings:
                 issues.add(f"{side}-static-peer-outside-mka-profile")
             if settings.get("encrypt") is not True:

@@ -1,0 +1,775 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-gateway-v3",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "gateway-primary",
+      "expected_readback": [
+        "ip routing",
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.101/24",
+        "   vrrp 42 priority-level 120",
+        "   vrrp 42 ipv4 192.0.2.100"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip routing",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "no switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "ip address 192.0.2.101/24",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "vrrp 42 priority-level 120",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "vrrp 42 ipv4 192.0.2.100",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.101/24",
+        "   vrrp 42 priority-level 120",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "ip routing"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "object-ref-short-hyphen",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 tracked-object L-3 shutdown"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "vrrp 42 tracked-object L-3 shutdown",
+          "mode": "interface",
+          "status": "cli_rejected",
+          "attempts": 1,
+          "cli_reason": "invalid_input"
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100"
+      ],
+      "missing": [
+        "   vrrp 42 tracked-object L-3 shutdown"
+      ],
+      "failed_command_index": 2,
+      "failed_command": "vrrp 42 tracked-object L-3 shutdown",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    },
+    {
+      "id": "object-name-short-hyphen",
+      "expected_readback": [
+        "track L-3 interface Ethernet3 line-protocol"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "track L-3 interface ethernet 3 line-protocol",
+          "mode": "global",
+          "status": "cli_rejected",
+          "attempts": 1,
+          "cli_reason": "invalid_input"
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [],
+      "missing": [
+        "track L-3 interface Ethernet3 line-protocol"
+      ],
+      "failed_command_index": 1,
+      "failed_command": "track L-3 interface ethernet 3 line-protocol",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    },
+    {
+      "id": "object-ref-short-dot",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 tracked-object L.3 shutdown"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "vrrp 42 tracked-object L.3 shutdown",
+          "mode": "interface",
+          "status": "cli_rejected",
+          "attempts": 1,
+          "cli_reason": "invalid_input"
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100"
+      ],
+      "missing": [
+        "   vrrp 42 tracked-object L.3 shutdown"
+      ],
+      "failed_command_index": 2,
+      "failed_command": "vrrp 42 tracked-object L.3 shutdown",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    },
+    {
+      "id": "object-name-short-dot",
+      "expected_readback": [
+        "track L.3 interface Ethernet3 line-protocol"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "track L.3 interface ethernet 3 line-protocol",
+          "mode": "global",
+          "status": "cli_rejected",
+          "attempts": 1,
+          "cli_reason": "invalid_input"
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [],
+      "missing": [
+        "track L.3 interface Ethernet3 line-protocol"
+      ],
+      "failed_command_index": 1,
+      "failed_command": "track L.3 interface ethernet 3 line-protocol",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    },
+    {
+      "id": "object-ref-short-underscore",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 tracked-object L_3 shutdown"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "vrrp 42 tracked-object L_3 shutdown",
+          "mode": "interface",
+          "status": "cli_rejected",
+          "attempts": 1,
+          "cli_reason": "invalid_input"
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100"
+      ],
+      "missing": [
+        "   vrrp 42 tracked-object L_3 shutdown"
+      ],
+      "failed_command_index": 2,
+      "failed_command": "vrrp 42 tracked-object L_3 shutdown",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    },
+    {
+      "id": "object-name-short-underscore",
+      "expected_readback": [
+        "track L_3 interface Ethernet3 line-protocol"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "track L_3 interface ethernet 3 line-protocol",
+          "mode": "global",
+          "status": "cli_rejected",
+          "attempts": 1,
+          "cli_reason": "invalid_input"
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [],
+      "missing": [
+        "track L_3 interface Ethernet3 line-protocol"
+      ],
+      "failed_command_index": 1,
+      "failed_command": "track L_3 interface ethernet 3 line-protocol",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    },
+    {
+      "id": "object-ref-short-alnum",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 tracked-object L33 shutdown"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "vrrp 42 tracked-object L33 shutdown",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 tracked-object L33 shutdown"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "object-name-short-alnum",
+      "expected_readback": [
+        "track L33 interface Ethernet3 line-protocol"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "track L33 interface ethernet 3 line-protocol",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "track L33 interface Ethernet3 line-protocol"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "object-ref-alnum",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 tracked-object LINK0LAB shutdown"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "vrrp 42 tracked-object LINK0LAB shutdown",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 tracked-object LINK0LAB shutdown"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "object-name-alnum",
+      "expected_readback": [
+        "track LINK0LAB interface Ethernet3 line-protocol"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "track LINK0LAB interface ethernet 3 line-protocol",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "track LINK0LAB interface Ethernet3 line-protocol"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "object-ref-long",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 tracked-object LAB1PEER2DOWN shutdown"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "vrrp 42 tracked-object LAB1PEER2DOWN shutdown",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 tracked-object LAB1PEER2DOWN shutdown"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "object-name-long",
+      "expected_readback": [
+        "track LAB1PEER2DOWN interface Ethernet3 line-protocol"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "track LAB1PEER2DOWN interface ethernet 3 line-protocol",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "track LAB1PEER2DOWN interface Ethernet3 line-protocol"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "object-ref-eight",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 tracked-object LINK-LAB shutdown"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "vrrp 42 tracked-object LINK-LAB shutdown",
+          "mode": "interface",
+          "status": "cli_rejected",
+          "attempts": 1,
+          "cli_reason": "invalid_input"
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100"
+      ],
+      "missing": [
+        "   vrrp 42 tracked-object LINK-LAB shutdown"
+      ],
+      "failed_command_index": 2,
+      "failed_command": "vrrp 42 tracked-object LINK-LAB shutdown",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    },
+    {
+      "id": "object-name-eight",
+      "expected_readback": [
+        "track LINK-LAB interface Ethernet3 line-protocol"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "track LINK-LAB interface ethernet 3 line-protocol",
+          "mode": "global",
+          "status": "cli_rejected",
+          "attempts": 1,
+          "cli_reason": "invalid_input"
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [],
+      "missing": [
+        "track LINK-LAB interface Ethernet3 line-protocol"
+      ],
+      "failed_command_index": 1,
+      "failed_command": "track LINK-LAB interface ethernet 3 line-protocol",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    },
+    {
+      "id": "object-ref-repeat",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 tracked-object E3 shutdown"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "vrrp 42 tracked-object E3 shutdown",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 tracked-object E3 shutdown"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "object-name-repeat",
+      "expected_readback": [
+        "track E3 interface Ethernet3 line-protocol"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "track E3 interface ethernet 3 line-protocol",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "track E3 interface Ethernet3 line-protocol"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-29T01:49:16.286005+00:00"
+}

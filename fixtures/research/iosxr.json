@@ -3008,5 +3008,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/qos/710x/configuration/guide/b-qos-cg-ncs5500-710x.pdf#page=176",
     "assumption": "The NCS 5500 IOS XR 7.10.x guide documents ingress policy attachment and QoS policing; its hardware profile determines supported rate and action combinations. This fragment makes no hardware or traffic-behavior claim.",
     "native": "class-map match-any LAB-BULK\n match dscp af31\nend-class-map\npolicy-map LAB-INGRESS\n class LAB-BULK\n  police rate 5 gbps\n   conform-action transmit\n   exceed-action drop\n  !\n end-class\nend-policy-map\ninterface TenGigE0/0/0/1\n service-policy input LAB-INGRESS\n!\n"
+  },
+  {
+    "id": "iosxr-bng-ipoe-ipv4-template",
+    "feature": "bng-and-service-policies",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/bng/configuration/guide/b-bng-cg-asr9000-26xx/establishing-subscriber-sessions.html",
+    "assumption": "IPv4-only subscriber template variant using documented IPv4 unnumbered and receive-side source verification commands. Session operation needs release-specific validation.",
+    "native": "dynamic-template\n type ipsubscriber LAB-IPOE-V4\n  ipv4 verify unicast source reachable-via rx\n  ipv4 unnumbered Loopback10\n !\n!\n"
+  },
+  {
+    "id": "iosxr-bng-ipoe-ipv6-template",
+    "feature": "bng-and-service-policies",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/bng/configuration/guide/b-bng-cg-asr9000-26xx/establishing-subscriber-sessions.html",
+    "assumption": "IPv6-only subscriber template variant using documented IPv6 processing and receive-side source verification. DHCPv6 and subscriber matching are external.",
+    "native": "dynamic-template\n type ipsubscriber LAB-IPOE-V6\n  accounting aaa list default type session periodic-interval 60\n  ipv6 enable\n  ipv6 verify unicast source reachable-via rx\n !\n!\n"
+  },
+  {
+    "id": "iosxr-bng-ipoe-dual-accounting",
+    "feature": "bng-and-service-policies",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/bng/configuration/guide/b-bng-cg-asr9000-26xx/establishing-subscriber-sessions.html",
+    "assumption": "Dual-stack Ethernet subscriber accounting uses a 60-minute interval with a one-second delay. Loopback20, the AAA method list, and DHCP matching require separate validation.",
+    "native": "dynamic-template\n type ipsubscriber PARTNER\n  accounting aaa list default type session periodic-interval 60 dual-stack-delay 1\n  ipv4 unnumbered Loopback20\n  ipv6 enable\n  ipv6 verify unicast source reachable-via rx\n !\n!\n"
   }
 ]

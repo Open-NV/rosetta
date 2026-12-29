@@ -199,3 +199,69 @@ def test_profile_rebinding_is_rejected():
     }
     with pytest.raises(ConfigError):
         render("ios", data)
+
+
+@pytest.mark.parametrize(
+    "suffix,families", [("ipv4", ["ipv4"]), ("ipv6", ["ipv6"]), ("dual", ["ipv4", "ipv6"])]
+)
+def test_nexus_hardware_lisp_forms_keep_profile_and_role(suffix, families):
+    rows = json.loads((ROOT / "fixtures/hardware/nxos.json").read_text())
+    case = next(row for row in rows if row["id"] == "nxos-n7k-lisp-itr-" + suffix)
+    native = case["native"]
+    model = parse("nxos", native)
+    data = model[DEVICE_ROOT]
+    assert data["system"]["config"]["nxos-feature"] == ["lisp"]
+    assert data["lisp-itr"] == {
+        "profile": "nxos",
+        "lisp-address-family": [
+            {"afi": afi, "itr": True, "map-resolver": ["192.0.2.53"]} for afi in families
+        ],
+    }
+    assert translate("nxos", model) == native
+    assert parse("nxos", translate("nxos", model)) == model
+    with pytest.raises(ConfigError):
+        translate("iosxe", model)
+    report = check_device("nxos", native).candidate
+    assert report.round_trip and not report.passed and not report.unresolved
+    assert set(report.issues) == {
+        "n7k-lisp-line-card-epld-license-and-release-review-required",
+        "lisp-itr-map-resolver-and-underlay-review-required",
+    }
+    fragment = check_device("nxos", native.removeprefix("feature lisp\n")).candidate
+    assert {r.code for r in fragment.unresolved} == {"nxos-lisp-feature"}
+
+
+def test_nexus_resolver_alone_never_adds_an_itr_or_feature_command():
+    native = "ipv6 lisp itr map-resolver 192.0.2.53\n"
+    assert translate("nxos", parse("nxos", native)) == native
+    assert not check_device("nxos", "feature lisp\n").passed_offline_checks
+
+
+@pytest.mark.parametrize(
+    "native",
+    [
+        "router lisp\n ipv4 itr",
+        "ipv4 lisp itr",
+        "ip lisp itr\nip lisp itr",
+        "ip lisp itr map-resolver 192.0.2.1\nip lisp itr map-resolver 192.0.2.1",
+        "vrf context RED\n ip lisp itr",
+        "ip lisp etr",
+        "no ip lisp itr",
+        "ipv6 lisp itr map-resolver 2001:db8::1",
+        "ip lisp itr map-resolver 224.0.0.1",
+        "ip lisp itr map-resolver 0.0.0.0",
+        "ip lisp itr map-resolver 127.0.0.1",
+        "ip lisp itr map-resolver 169.254.0.8",
+        "ip lisp itr map-resolver 255.255.255.255",
+        "ip lisp itr map-resolver 192.0.2.1 extra",
+    ],
+)
+def test_nexus_lisp_does_not_guess_scope_or_address(native):
+    with pytest.raises(ConfigError):
+        parse("nxos", "feature lisp\n" + native + "\n")
+
+
+@pytest.mark.parametrize("profile", ["ios", "iosxe", "iosxe_sdwan", "iosxr", "eos"])
+def test_no_nexus_lisp_syntax_on_other_command_line_profiles(profile):
+    with pytest.raises(ConfigError):
+        parse(profile, "ip lisp itr\n")

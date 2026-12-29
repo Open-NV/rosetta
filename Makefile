@@ -11,6 +11,8 @@ build:
 	python -m build
 inventory:
 	python tools/inventory.py
+	python -m tools.case_review
+	python tools/explorer.py
 
 .PHONY: explorer
 explorer:

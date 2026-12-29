@@ -4,16 +4,16 @@
 
 Lab target — [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset.
 
-Of 208 feature families, **158** have primary examples, **133** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **159** have primary examples, **139** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | T | 9 | Cisco reports a passing CML test for a subset. See the image-specific references below. |
 | V | 72 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
 | P | 55 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
-| H | 21 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
+| H | 22 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | X | 2 | Documented limitation of the selected virtual image. This says nothing about all physical SKUs. |
-| ? | 14 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 13 | Unresolved applicability or lab path. Do not assume support. |
 | - | 35 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -46,7 +46,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Configuration transactions | V | — | — | [Inspect 1](../../fixtures/research/nxos.json#L1291) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | — | — | [Strict 4](../../fixtures/research/nxos.json#L752) | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | — | — | [Inspect 1](../../fixtures/research/nxos.json#L1431) | DHCP options, identity, bootstrap, template assignment, image drift |
-| Licensing | P | — | [Path](../schema/search.md#match-nxos-licensing) | [Vector 2](../../fixtures/typed/nxos.json#L4059) · [Strict 4](../../fixtures/research/nxos.json#L1410) | Entitlements, evaluation tags, feature gates and offline registration |
+| Licensing | P | — | [Path](../schema/search.md#match-nxos-licensing) | [Vector 2](../../fixtures/typed/nxos.json#L4131) · [Strict 4](../../fixtures/research/nxos.json#L1410) | Entitlements, evaluation tags, feature gates and offline registration |
 
 ## API
 
@@ -114,8 +114,8 @@ Example links open the first case in each group. Vector includes independent exp
 | LLDP | V | [documented 16](#source-16) | [Path](../schema/search.md#match-nxos-lldp) | [Strict 1](../../fixtures/research/nxos.json#L346) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | T | [vendor-pass 14](#source-14) · [documented 16](#source-16) | [Path](../schema/search.md#match-nxos-multichassis-aggregation) | [Strict 1](../../fixtures/research/nxos.json#L31) · [Plan 3](../../fixtures/hardware/nxos.json#L39) | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
 | Fabric extenders | H | [documented 830](#source-830) · [documented 835](#source-835) | [Path](../schema/search.md#match-nxos-fabric-extenders) | [Plan 6](../../fixtures/hardware/nxos.json#L93) | FEX IDs, pinning, parent fabric, host ports, dual homing |
-| TRILL and FabricPath | H | — | — | [Plan 1](../../fixtures/hardware/nxos.json#L174) | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
-| Storage Ethernet | H | — | [Path](../schema/search.md#match-nxos-storage-ethernet) | [Plan 1](../../fixtures/hardware/nxos.json#L183) | FCoE, VSAN membership, vFC, FIP snooping and zoning |
+| TRILL and FabricPath | H | — | — | [Vector 2](../../fixtures/typed/nxos.json#L4275) · [Plan 1](../../fixtures/hardware/nxos.json#L174) | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
+| Storage Ethernet | H | — | [Path](../schema/search.md#match-nxos-storage-ethernet) | [Vector 2](../../fixtures/typed/nxos.json#L4237) · [Plan 1](../../fixtures/hardware/nxos.json#L183) | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | T | [vendor-pass 14](#source-14) | [Path](../schema/search.md#match-nxos-port-security) | [Strict 1](../../fixtures/research/nxos.json#L647) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
 | 802.1X and MAB | P | — | [Path](../schema/search.md#match-nxos-802-1x-and-mab) | [Vector 1](../../fixtures/typed/nxos.json#L3784) · [Strict 1](../../fixtures/research/nxos.json#L1606) · [Inspect 2](../../fixtures/research/nxos.json#L87) | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
 | DHCP snooping | P | — | — | [Strict 3](../../fixtures/research/nxos.json#L619) · [Inspect 1](../../fixtures/research/nxos.json#L73) | Trust, rate limits, Option 82, bindings and persistence |
@@ -160,7 +160,7 @@ Example links open the first case in each group. Vector includes independent exp
 | OSPFv3 | V | [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-ospfv3) | [Vector 5](../../fixtures/typed/nxos.json#L688) · [Strict 7](../../fixtures/research/nxos.json#L941) | IPv4 and IPv6 families, instances, areas, link cost, network type, timers, priority, inheritance, passive, MTU, BFD and IPsec authentication |
 | OSPF areas | V | — | — | [Strict 5](../../fixtures/research/nxos.json#L948) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | V | — | — | [Strict 1](../../fixtures/research/nxos.json#L955) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
-| IS-IS | V | [caveat 18](#source-18) | [Path](../schema/search.md#match-nxos-is-is) | [Strict 3](../../fixtures/research/nxos.json#L2026) · [Inspect 4](../../fixtures/research/nxos.json#L969) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
+| IS-IS | V | [caveat 18](#source-18) | [Path](../schema/search.md#match-nxos-is-is) | [Vector 6](../../fixtures/typed/nxos.json#L4465) · [Strict 6](../../fixtures/research/nxos.json#L2026) · [Inspect 4](../../fixtures/research/nxos.json#L969) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | ? | [caveat 492](#source-492) · [caveat 493](#source-493) | — | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | — | [Path](../schema/search.md#match-nxos-redistribution) | [Vector 6](../../fixtures/typed/nxos.json#L3165) · [Strict 6](../../fixtures/research/nxos.json#L990) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | — | — | [Vector 7](../../fixtures/typed/nxos.json#L1032) · [Strict 4](../../fixtures/research/nxos.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
@@ -178,7 +178,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Templates | V | — | — | [Strict 1](../../fixtures/research/nxos.json#L409) | Peer groups, session/policy templates, inheritance order and overrides |
 | Address families | V | [documented 17](#source-17) | — | [Strict 1](../../fixtures/research/nxos.json#L416) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
 | Session protection | V | — | — | [Vector 3](../../fixtures/typed/nxos.json#L2815) · [Inspect 1](../../fixtures/research/nxos.json#L423) | TTL security, multihop, password reference, update source and allowed AS |
-| Timers and restart | V | — | — | [Vector 1](../../fixtures/typed/nxos.json#L2789) · [Inspect 1](../../fixtures/research/nxos.json#L430) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
+| Timers and restart | V | — | — | [Vector 5](../../fixtures/typed/nxos.json#L2789) · [Strict 2](../../fixtures/research/nxos.json#L430) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
 | Policy attachment | V | — | — | [Strict 1](../../fixtures/research/nxos.json#L437) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
 | Prefix limits | V | — | — | [Strict 3](../../fixtures/research/nxos.json#L444) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | V | — | — | [Vector 2](../../fixtures/typed/nxos.json#L2896) · [Strict 1](../../fixtures/research/nxos.json#L451) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
@@ -223,9 +223,9 @@ Example links open the first case in each group. Vector includes independent exp
 | VXLAN | V | [documented 16](#source-16) | — | [Strict 1](../../fixtures/research/nxos.json#L535) | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
 | EVPN | V | [documented 16](#source-16) | [Path](../schema/search.md#match-nxos-evpn) | [Vector 5](../../fixtures/typed/nxos.json#L2983) · [Strict 2](../../fixtures/research/nxos.json#L542) | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
 | EVPN multihoming | P | — | [Path](../schema/search.md#match-nxos-evpn-multihoming) | [Strict 2](../../fixtures/research/nxos.json#L549) | ESI, DF election, aliasing, mass withdrawal and split horizon |
-| DC interconnect | P | — | — | [Inspect 1](../../fixtures/research/nxos.json#L556) | Multisite, border gateway, split horizon, VNI translation and storm control |
-| LISP and fabric access | ? | — | — | — | EID, RLOC, map resolver/server, instance IDs and policy groups |
-| OTV | P | — | — | [Inspect 1](../../fixtures/research/nxos.json#L1347) | Join interface, internal VLAN, adjacency server and AED election |
+| DC interconnect | P | — | — | [Vector 2](../../fixtures/typed/nxos.json#L4157) · [Strict 2](../../fixtures/research/nxos.json#L2327) · [Inspect 1](../../fixtures/research/nxos.json#L556) | Multisite, border gateway, split horizon, VNI translation and storm control |
+| LISP and fabric access | H | [documented 881](#source-881) | — | [Vector 4](../../fixtures/typed/nxos.json#L4059) · [Plan 3](../../fixtures/hardware/nxos.json#L489) | EID, RLOC, map resolver/server, instance IDs and policy groups |
+| OTV | P | — | — | [Vector 2](../../fixtures/typed/nxos.json#L4313) · [Strict 3](../../fixtures/research/nxos.json#L1347) | Join interface, internal VLAN, adjacency server and AED election |
 | GENEVE and GRETAP | ? | — | — | — | Encapsulation, bridge membership, UDP, learning, MTU and mappings |
 
 ## Security
@@ -310,7 +310,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Device resource behavior | H | [caveat 811](#source-811) | — | [Plan 3](../../fixtures/hardware/nxos.json#L147) | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
-| Failure and upgrade behavior | P | — | — | [Inspect 1](../../fixtures/research/nxos.json#L1473) | Boot order, concurrent management, failover, restart, rollback and route convergence |
+| Failure and upgrade behavior | P | — | — | [Strict 1](../../fixtures/research/nxos.json#L1473) | Boot order, concurrent management, failover, restart, rollback and route convergence |
 
 ## Services
 
@@ -507,3 +507,9 @@ The switch can relay DHCPv4 to a separate local Guest Shell or host-networked co
 **caveat** · [Nexus 9000 10.6 and 10.7](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_layer_3_interfaces_9x.html)
 
 Routed port mode and IPv6 addressing are interface settings. The cited command set does not establish a device-wide switch for either family.
+
+### Source 881
+
+**documented** · [Nexus 7000 NX-OS 8.2(1) line cards](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/sw/nx-os/lisp/configuration/guide/b_NX-OS_LISP_Configuration_Guide/b_NX-OS_LISP_Configuration_Guide_chapter_01.html)
+
+Global IPv4 and IPv6 ITR and resolver forms on supported hardware. F3 and M3 from 8.2(1), F2 excluded. No 9300v Lite validation.

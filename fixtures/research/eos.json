@@ -114,8 +114,8 @@
   {
     "id": "eos-vrrp",
     "feature": "vrrp",
-    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
-    "assumption": "EOS release and platform must support VRRP; configure a shared virtual address consistently on peers.",
+    "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
+    "assumption": "Gateway trial 1 accepted the abbreviated priority on Ethernet1 and read back priority-level. This VLAN interface and a partner election are separate assumptions.",
     "native": "interface Vlan120\n   ip address 192.0.2.1/24\n   vrrp 120 priority 110\n   vrrp 120 ipv4 192.0.2.254\n"
   },
   {
@@ -2133,5 +2133,61 @@
     "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
     "assumption": "Disable aging and explicitly discard one test unicast address. Verify expiry and loss on a disposable VLAN.",
     "native": "vlan 240\n name EXTRANET\nmac address-table aging-time 0\nmac address-table static 0200.0000.0240 vlan 240 drop\n"
+  },
+  {
+    "id": "eos-isis-level2-ethernet-peer",
+    "feature": "routing-isis",
+    "source": "https://www.arista.com/en/um-eos/eos-is-is",
+    "assumption": "Combined selected lines from the second cEOS 4.35.8M trial. A synthetic peer reached Up and expired after silence. No SPF or data-plane claim.",
+    "native": "ip routing\nrouter isis EOS-ISIS-LAB\n   net 49.0001.0000.0000.0101.00\n   is-type level-2\n   address-family ipv4 unicast\ninterface Ethernet1\n   no switchport\n   ip address 192.0.2.101/30\n   isis enable EOS-ISIS-LAB\n   isis metric 45\n   isis network point-to-point\n"
+  },
+  {
+    "id": "eos-bgp-process-restart-timers",
+    "feature": "timers-and-restart",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Each command read back in gateway trial 1 on cEOS 4.35.8M. This combined input does not test a peer restart.",
+    "native": "router bgp 64512\n timers bgp 30 90\n graceful-restart\n graceful-restart stalepath-time 500\n"
+  },
+  {
+    "id": "eos-bgp-process-timers-disabled",
+    "feature": "timers-and-restart",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "This pair read back in gateway trial 2. No neighbor was attached. Check peer liveness requirements before using it.",
+    "native": "router bgp 64512\n timers bgp 0 0\n"
+  },
+  {
+    "id": "eos-bgp-process-timers-upper",
+    "feature": "timers-and-restart",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "This pair read back in gateway trial 2. No neighbor was attached. Check peer liveness requirements before using it.",
+    "native": "router bgp 64512\n timers bgp 3600 7200\n"
+  },
+  {
+    "id": "eos-bgp-process-timers-minimum",
+    "feature": "timers-and-restart",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "This pair read back in gateway trial 2. No neighbor was attached. Check peer liveness requirements before using it.",
+    "native": "router bgp 64512\n timers bgp 1 3\n"
+  },
+  {
+    "id": "eos-vrrp-shared-secondary",
+    "feature": "fhrp-vrrp",
+    "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
+    "assumption": "cEOS 4.35.8M accepted the individual interval, preemption and secondary settings. Validate virtual address order, advertisements and failback with a partner.",
+    "native": "ip routing\ninterface Ethernet1\n no switchport\n ip address 192.0.2.101/24\n no vrrp 42 preempt\n vrrp 42 advertisement interval 5\n vrrp 42 ipv4 192.0.2.100\n vrrp 42 ipv4 192.0.2.120 secondary\n"
+  },
+  {
+    "id": "eos-vrrp-line-protocol-shutdown",
+    "feature": "fhrp-vrrp",
+    "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
+    "assumption": "The E3 declaration and this action read back on cEOS 4.35.8M. Ethernet3 is a detached object target. The tracking transition and any peer takeover need separate tests.",
+    "native": "track E3 interface Ethernet3 line-protocol\ninterface Ethernet3\n description TRACKED\nip routing\ninterface Ethernet1\n no switchport\n ip address 192.0.2.101/24\n vrrp 42 tracked-object E3 shutdown\n vrrp 42 ipv4 192.0.2.100\n"
+  },
+  {
+    "id": "eos-vrrp-line-protocol-decrement",
+    "feature": "fhrp-vrrp",
+    "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
+    "assumption": "The E3 declaration and this action read back on cEOS 4.35.8M. Ethernet3 is a detached object target. The tracking transition and any peer takeover need separate tests.",
+    "native": "track E3 interface Ethernet3 line-protocol\ninterface Ethernet3\n description TRACKED\nip routing\ninterface Ethernet1\n no switchport\n ip address 192.0.2.101/24\n vrrp 42 tracked-object E3 decrement 20\n vrrp 42 ipv4 192.0.2.100\n"
   }
 ]

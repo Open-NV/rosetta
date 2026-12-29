@@ -1,0 +1,247 @@
+{
+  "case_set_id": "eos-gateway-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "192.0.2.10",
+    "192.0.2.12",
+    "vrrp 42",
+    "vrrp 43",
+    "LAB-PEER-DOWN"
+  ],
+  "cases": [
+    {
+      "id": "gateway-primary",
+      "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
+      "assumption": "Place a single VRRP gateway on the isolated routed Ethernet lab link. Check explicit priority and primary IPv4 address.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip routing",
+          "mode": "global",
+          "retries": 6,
+          "retry_delay": 15
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "no switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "ip address 192.0.2.101/24",
+          "mode": "interface"
+        },
+        {
+          "command": "vrrp 42 priority-level 120",
+          "mode": "interface"
+        },
+        {
+          "command": "vrrp 42 ipv4 192.0.2.100",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "ip routing",
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.101/24",
+        "   vrrp 42 priority-level 120",
+        "   vrrp 42 ipv4 192.0.2.100"
+      ]
+    },
+    {
+      "id": "gateway-advertisement",
+      "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
+      "assumption": "Five-second VRRP timer. Compare with the partner before deploying.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "vrrp 42 advertisement interval 5",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 advertisement interval 5"
+      ]
+    },
+    {
+      "id": "gateway-preempt-off",
+      "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
+      "assumption": "Explicitly suppress automatic preemption. This test does not measure failback.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "no vrrp 42 preempt",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   no vrrp 42 preempt"
+      ]
+    },
+    {
+      "id": "gateway-secondary",
+      "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
+      "assumption": "Secondary address in the same IPv4 subnet. Check the primary remains selected.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "vrrp 42 ipv4 192.0.2.120 secondary",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 ipv4 192.0.2.120 secondary"
+      ]
+    },
+    {
+      "id": "gateway-track-shutdown",
+      "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
+      "assumption": "Preserve the shutdown action with an external object reference. Object availability and failover require a separate test.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "vrrp 42 tracked-object LAB-PEER-DOWN shutdown",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 tracked-object LAB-PEER-DOWN shutdown"
+      ]
+    },
+    {
+      "id": "gateway-priority-short",
+      "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
+      "assumption": "Probe the short form found in implementation examples and check the canonical priority spelling.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "vrrp 42 priority 110",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 priority-level 110"
+      ]
+    },
+    {
+      "id": "gateway-bgp-timers",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Global keepalive and hold timer pair, with no neighbor overrides.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "timers bgp 30 90",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   timers bgp 30 90"
+      ]
+    },
+    {
+      "id": "gateway-bgp-graceful-restart",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Enable graceful restart at the BGP process level. No peer negotiation or daemon restart.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "graceful-restart",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   graceful-restart"
+      ]
+    },
+    {
+      "id": "gateway-bgp-stale-time",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Stale path retention is separate from the peer restart time.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "graceful-restart stalepath-time 500",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   graceful-restart stalepath-time 500"
+      ]
+    }
+  ]
+}

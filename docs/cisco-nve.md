@@ -19,3 +19,29 @@ IOS XE ESI examples are limited to type-3 system-MAC identifiers and all-active 
 NX-OS ESI port-channel support uses global `evpn multihoming` plus `system-mac`, followed by the interface `ethernet-segment` and `esi system-mac` command. Cisco's [NX-OS 10.6 ESI multihoming guide](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/vxlan/cisco-nexus-9000-series-nx-os-vxlan-configuration-guide-release-106x/configuring-esi-tx.html) requires a Layer 2 port-channel, BGP EVPN, and a configured global system MAC. The projection covers the inherited system MAC form and uses an explicit local discriminator. Confirm overlay, port-channel, feature, ASIC, and release prerequisites on the target.
 
 The CLI renderer adds a single shared interface or VLAN header. It preserves the nested Ethernet-segment command scope. Reachability, designated forwarder selection, link convergence and hardware programming require separate observation.
+
+## NX-OS EVPN Multi-Site border gateway
+
+The bounded Multi-Site projection accepts one complete BGW NVE with global `evpn multisite border-gateway <site-id>`, an NVE source loopback, BGP host reachability, a distinct border-gateway loopback, and at least one VNI member. The site ID is 1 through 281474976710655 and must match across all BGWs in the same site. Cisco's 10.7 guide gives a conflicting larger number in one section; this implementation uses the 48-bit maximum also stated in the guide's vPC procedure. Cisco requires the source and border-gateway loopbacks to have valid /32 addresses advertised through the transport network; this model cannot verify reachability, advertisement, site consistency, or operational Multi-Site prerequisites. The command is preserved only when explicitly configured.
+
+The existing `nxos-evpn-multisite-bgw` research fragment is intentionally incomplete and must remain untyped. The following fragment exercises the NVE subcommands.
+
+```text
+feature nv overlay
+evpn multisite border-gateway 100
+interface loopback1
+ ip address 192.0.2.1/32
+interface loopback10
+ ip address 192.0.2.10/32
+interface nve1
+ source-interface loopback1
+ host-reachability protocol bgp
+ multisite border-gateway interface loopback10
+ member vni 50120
+  ingress-replication protocol bgp
+  multisite ingress-replication
+```
+
+These examples test syntax only. Confirm the target Nexus platform and release, VXLAN/EVPN feature support, BGP EVPN and transport routing, loopback uniqueness and reachability, site-ID agreement, DCI topology, MTU, and any vPC/anycast BGW requirements before deployment. Cisco documents the command location, one-NVE limit, site-ID range, distinct loopback requirement, and /32 transport advertisement in the [NX-OS 10.7 Multi-Site guide](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_multisite_93x.html).
+
+The [10.7 Multi-Site procedure](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_multisite_93x.html) enters the VNI submode for intra-site BGP replication and optional inter-site replication. The parser keeps the earlier compact form for input compatibility. The NX-OS renderer emits a nested member block and retains the inter-site setting separately per VNI. The site ID is a string in RFC 7951 JSON because its YANG type is uint64.

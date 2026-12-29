@@ -5354,6 +5354,49 @@
       }
     }
   },
+  "iosxe-sdwan-template-bgp-hold-minimum": {
+    "native_sha256": "991f630383332c4db64765d1a751365642b0990394519b827e0080c6797bb64d",
+    "statements": 3,
+    "syntax_sha256": "dd686704c685953b98fc3cf6b76acc7aa38dbec7f5a671f85d66168a946af349",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "graceful-restart": true,
+                "hold-time": 90,
+                "keepalive-interval": 30,
+                "minimum-hold-time": 45,
+                "profile": "iosxe_sdwan"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-template-bgp-restart-off": {
+    "native_sha256": "c70a50ee7af63cd79c6a23580558a1b8b76858e3cd2a018b336400cf359c7813",
+    "statements": 2,
+    "syntax_sha256": "d4daee010810a8493a19d9dc19c684ea562a3104e215691915326036c1d76a1c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64496,
+              "process-tuning": {
+                "graceful-restart": false,
+                "profile": "iosxe_sdwan"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
   "iosxe-sdwan-transport-explicit-denials": {
     "native_sha256": "3b7f9548beb692a470dd52791a5fa3b8a051f25e36643c33167c0e081fe74672",
     "statements": 9,

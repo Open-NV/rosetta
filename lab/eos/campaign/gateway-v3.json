@@ -1,0 +1,394 @@
+{
+  "case_set_id": "eos-gateway-v3",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "192.0.2.10",
+    "vrrp 42",
+    "track E3",
+    "tracked-object",
+    "track L"
+  ],
+  "cases": [
+    {
+      "id": "gateway-primary",
+      "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
+      "assumption": "Place a single VRRP gateway on the isolated routed Ethernet lab link. Check explicit priority and primary IPv4 address.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip routing",
+          "mode": "global",
+          "retries": 6,
+          "retry_delay": 15
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "no switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "ip address 192.0.2.101/24",
+          "mode": "interface"
+        },
+        {
+          "command": "vrrp 42 priority-level 120",
+          "mode": "interface"
+        },
+        {
+          "command": "vrrp 42 ipv4 192.0.2.100",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "ip routing",
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.101/24",
+        "   vrrp 42 priority-level 120",
+        "   vrrp 42 ipv4 192.0.2.100"
+      ]
+    },
+    {
+      "id": "object-ref-short-hyphen",
+      "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
+      "assumption": "Test a new reference before declaration. Compare punctuation and length on the same group.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "vrrp 42 tracked-object L-3 shutdown",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 tracked-object L-3 shutdown"
+      ]
+    },
+    {
+      "id": "object-name-short-hyphen",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Use the same Ethernet3 endpoint for each distinct declaration. Check that the exact object name survives.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "track L-3 interface ethernet 3 line-protocol",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "track L-3 interface Ethernet3 line-protocol"
+      ]
+    },
+    {
+      "id": "object-ref-short-dot",
+      "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
+      "assumption": "Test a new reference before declaration. Compare punctuation and length on the same group.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "vrrp 42 tracked-object L.3 shutdown",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 tracked-object L.3 shutdown"
+      ]
+    },
+    {
+      "id": "object-name-short-dot",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Use the same Ethernet3 endpoint for each distinct declaration. Check that the exact object name survives.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "track L.3 interface ethernet 3 line-protocol",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "track L.3 interface Ethernet3 line-protocol"
+      ]
+    },
+    {
+      "id": "object-ref-short-underscore",
+      "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
+      "assumption": "Test a new reference before declaration. Compare punctuation and length on the same group.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "vrrp 42 tracked-object L_3 shutdown",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 tracked-object L_3 shutdown"
+      ]
+    },
+    {
+      "id": "object-name-short-underscore",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Use the same Ethernet3 endpoint for each distinct declaration. Check that the exact object name survives.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "track L_3 interface ethernet 3 line-protocol",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "track L_3 interface Ethernet3 line-protocol"
+      ]
+    },
+    {
+      "id": "object-ref-short-alnum",
+      "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
+      "assumption": "Test a new reference before declaration. Compare punctuation and length on the same group.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "vrrp 42 tracked-object L33 shutdown",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 tracked-object L33 shutdown"
+      ]
+    },
+    {
+      "id": "object-name-short-alnum",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Use the same Ethernet3 endpoint for each distinct declaration. Check that the exact object name survives.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "track L33 interface ethernet 3 line-protocol",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "track L33 interface Ethernet3 line-protocol"
+      ]
+    },
+    {
+      "id": "object-ref-alnum",
+      "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
+      "assumption": "Test a new reference before declaration. Compare punctuation and length on the same group.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "vrrp 42 tracked-object LINK0LAB shutdown",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 tracked-object LINK0LAB shutdown"
+      ]
+    },
+    {
+      "id": "object-name-alnum",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Use the same Ethernet3 endpoint for each distinct declaration. Check that the exact object name survives.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "track LINK0LAB interface ethernet 3 line-protocol",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "track LINK0LAB interface Ethernet3 line-protocol"
+      ]
+    },
+    {
+      "id": "object-ref-long",
+      "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
+      "assumption": "Test a new reference before declaration. Compare punctuation and length on the same group.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "vrrp 42 tracked-object LAB1PEER2DOWN shutdown",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 tracked-object LAB1PEER2DOWN shutdown"
+      ]
+    },
+    {
+      "id": "object-name-long",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Use the same Ethernet3 endpoint for each distinct declaration. Check that the exact object name survives.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "track LAB1PEER2DOWN interface ethernet 3 line-protocol",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "track LAB1PEER2DOWN interface Ethernet3 line-protocol"
+      ]
+    },
+    {
+      "id": "object-ref-eight",
+      "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
+      "assumption": "Test a new reference before declaration. Compare punctuation and length on the same group.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "vrrp 42 tracked-object LINK-LAB shutdown",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 tracked-object LINK-LAB shutdown"
+      ]
+    },
+    {
+      "id": "object-name-eight",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Use the same Ethernet3 endpoint for each distinct declaration. Check that the exact object name survives.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "track LINK-LAB interface ethernet 3 line-protocol",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "track LINK-LAB interface Ethernet3 line-protocol"
+      ]
+    },
+    {
+      "id": "object-ref-repeat",
+      "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
+      "assumption": "Test a new reference before declaration. Compare punctuation and length on the same group.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "vrrp 42 tracked-object E3 shutdown",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 tracked-object E3 shutdown"
+      ]
+    },
+    {
+      "id": "object-name-repeat",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Use the same Ethernet3 endpoint for each distinct declaration. Check that the exact object name survives.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "track E3 interface ethernet 3 line-protocol",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "track E3 interface Ethernet3 line-protocol"
+      ]
+    }
+  ]
+}

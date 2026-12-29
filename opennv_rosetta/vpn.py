@@ -14,7 +14,7 @@ def require(condition):
 
 def group(config, platform, family, direction, *, create=False):
     targets = config.setdefault("vpn-targets", {"profile": platform, "target-set": []})
-    sets = targets["target-set"]
+    sets = targets.setdefault("target-set", [])
     for item in sets:
         if (item["family"], item["direction"]) == (family, direction):
             require(not create)
@@ -28,6 +28,27 @@ def add(config, platform, family, direction, value):
     values = group(config, platform, family, direction)["value"]
     require(value not in values)
     values.append(value)
+
+
+def add_stitching(config, family, direction, value):
+    targets = config["vpn-targets"]
+    # Each XR direction header creates an empty regular group so that a header
+    # with no values fails validation. Move it when the first value is stitched.
+    ordinary = targets.get("target-set", [])
+    key = (family, direction)
+    for row in ordinary:
+        if (row["family"], row["direction"]) == key and not row["value"]:
+            ordinary.remove(row)
+            if not ordinary:
+                del targets["target-set"]
+            break
+    stitched = targets.setdefault("stitching-target-set", [])
+    for item in stitched:
+        if (item["family"], item["direction"]) == key:
+            require(value not in item["value"])
+            item["value"].append(value)
+            return
+    stitched.append({"family": family, "direction": direction, "value": [value]})
 
 
 def consume_vrf(platform, config, parents, line):
@@ -75,12 +96,22 @@ def consume_vrf(platform, config, parents, line):
     require(af[1] in config.get("address-family", []))
     if platform == "iosxr":
         if len(parents) == 2 and (header := re.fullmatch(r"(import|export) route-target", line)):
+            require(
+                not any(
+                    row["family"] == af[1] and row["direction"] == header[1]
+                    for row in config["vpn-targets"].get("stitching-target-set", [])
+                )
+            )
             group(config, platform, af[1], header[1], create=True)
             return True
         if len(parents) == 3 and (
             header := re.fullmatch(r"(import|export) route-target", parents[2])
         ):
-            add(config, platform, af[1], header[1], line)
+            if value := re.fullmatch(r"(\S+) stitching", line):
+                add_stitching(config, af[1], header[1], value[1])
+            else:
+                require(re.fullmatch(r"\S+", line))
+                add(config, platform, af[1], header[1], line)
             return True
     elif len(parents) == 2 and (
         match := re.fullmatch(r"route-target (import|export|both) (\S+)", line)
@@ -123,7 +154,12 @@ def validate_targets(config, *, bgp=False):
     require((platform == "eos") == bgp)
     families = set()
     seen = set()
-    for row in data["target-set"]:
+    regular_rows = data.get("target-set", [])
+    stitching_rows = data.get("stitching-target-set", [])
+    require(regular_rows or stitching_rows)
+    if stitching_rows:
+        require(platform == "iosxr" and not bgp)
+    for row in regular_rows:
         family = row["family"]
         direction = row["direction"]
         require((platform == "ios") == (family == "vrf"))
@@ -136,6 +172,17 @@ def validate_targets(config, *, bgp=False):
                 item = (family, key, value)
                 require(item not in seen)
                 seen.add(item)
+    for row in stitching_rows:
+        family = row["family"]
+        direction = row["direction"]
+        require(family in {"ipv4", "ipv6"} and direction in {"import", "export"})
+        require(family in config.get("address-family", []))
+        families.add(family)
+        for value in row["value"]:
+            validate_rd(value)
+            item = (family, direction, value)
+            require(item not in seen)
+            seen.add(item)
     if platform in {"iosxr", "nxos"}:
         require(families == set(config.get("address-family", [])))
     if platform == "iosxe":
@@ -166,17 +213,42 @@ def lines(profile, config, family):
         return []
     require(profile == data["profile"])
     result = []
-    for row in data["target-set"]:
+    regular_rows = data.get("target-set", [])
+    stitching_rows = data.get("stitching-target-set", [])
+    if profile == "iosxr":
+        # Keep the order of complete XR import/export groups, including
+        # export-first configurations and groups with only stitched values.
+        groups = [
+            [row for row in rows if not family or row["family"] == family]
+            for rows in (regular_rows, stitching_rows)
+        ]
+        directions = dict.fromkeys(
+            row["direction"] for group in sorted(groups, key=len, reverse=True) for row in group
+        )
+        for direction in directions:
+            regular = [
+                row
+                for row in regular_rows
+                if row["direction"] == direction and (not family or row["family"] == family)
+            ]
+            stitching = [
+                row
+                for row in stitching_rows
+                if row["direction"] == direction and (not family or row["family"] == family)
+            ]
+            values = [value for row in regular for value in row["value"]]
+            values.extend(value + " stitching" for row in stitching for value in row["value"])
+            if values:
+                result.append(f"  {direction} route-target")
+                result.extend("   " + value for value in values)
+        return result
+    for row in regular_rows:
         if family and row["family"] != family:
             continue
         direction = row["direction"]
-        if profile == "iosxr":
-            result.append(f"  {direction} route-target")
-            result.extend("   " + v for v in row["value"])
-        else:
-            padding = " " if profile == "ios" else "  "
-            selector = "vpn-" + row["family"] + " " if profile == "eos" else ""
-            result.extend(f"{padding}route-target {direction} {selector}{v}" for v in row["value"])
+        padding = " " if profile == "ios" else "  "
+        selector = "vpn-" + row["family"] + " " if profile == "eos" else ""
+        result.extend(f"{padding}route-target {direction} {selector}{v}" for v in row["value"])
     return result
 
 

@@ -3372,6 +3372,159 @@
     }
   },
   {
+    "id": "stitching-ipv4-import",
+    "native": "vrf DCI\n address-family ipv4 unicast\n  import route-target\n   64512:170\n   64512:171 stitching\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "DCI",
+              "config": {
+                "name": "DCI",
+                "address-family": [
+                  "ipv4"
+                ],
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "family": "ipv4",
+                      "direction": "import",
+                      "value": [
+                        "64512:170"
+                      ]
+                    }
+                  ],
+                  "stitching-target-set": [
+                    {
+                      "family": "ipv4",
+                      "direction": "import",
+                      "value": [
+                        "64512:171"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "stitching-ipv6-export",
+    "native": "vrf DCI\n address-family ipv6 unicast\n  export route-target\n   64512:170\n   64512:171 stitching\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "DCI",
+              "config": {
+                "name": "DCI",
+                "address-family": [
+                  "ipv6"
+                ],
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "family": "ipv6",
+                      "direction": "export",
+                      "value": [
+                        "64512:170"
+                      ]
+                    }
+                  ],
+                  "stitching-target-set": [
+                    {
+                      "family": "ipv6",
+                      "direction": "export",
+                      "value": [
+                        "64512:171"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ipoe-accounting-1-1",
+    "native": "dynamic-template\n type ipsubscriber LAB\n  accounting aaa list default type session periodic-interval 1 dual-stack-delay 1\n  ipv4 unnumbered Loopback1\n  ipv6 enable\n !\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "xr-ipoe": {
+          "profile": "iosxr",
+          "template": [
+            {
+              "name": "LAB",
+              "accounting": {
+                "list": "default",
+                "periodic-interval": 1,
+                "dual-stack-delay": 1
+              },
+              "ipv4-unnumbered": "Loopback1",
+              "ipv6-enabled": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ipoe-accounting-456-20",
+    "native": "dynamic-template\n type ipsubscriber LAB\n  accounting aaa list default type session periodic-interval 456 dual-stack-delay 20\n  ipv4 unnumbered Loopback1\n  ipv6 enable\n !\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "xr-ipoe": {
+          "profile": "iosxr",
+          "template": [
+            {
+              "name": "LAB",
+              "accounting": {
+                "list": "default",
+                "periodic-interval": 456,
+                "dual-stack-delay": 20
+              },
+              "ipv4-unnumbered": "Loopback1",
+              "ipv6-enabled": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ipoe-accounting-65535-30",
+    "native": "dynamic-template\n type ipsubscriber LAB\n  accounting aaa list default type session periodic-interval 65535 dual-stack-delay 30\n  ipv4 unnumbered Loopback1\n  ipv6 enable\n !\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "xr-ipoe": {
+          "profile": "iosxr",
+          "template": [
+            {
+              "name": "LAB",
+              "accounting": {
+                "list": "default",
+                "periodic-interval": 65535,
+                "dual-stack-delay": 30
+              },
+              "ipv4-unnumbered": "Loopback1",
+              "ipv6-enabled": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "icmp-interface-redirects-omitted-unreachables-off",
     "native": "interface GigabitEthernet0/0/0/0\n ipv4 unreachables disable\n",
     "expected": {

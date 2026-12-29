@@ -90,6 +90,19 @@ def _check(profile, text, implicit_vrfs):
     if "ios-cgn" in device:
         issues.add("iosxe-cgn-mode-transition-and-outside-mapping-review-required")
     global_bgp = device.get("routing", {}).get("bgp", {})
+    if "process-tuning" in global_bgp.get("config", {}):
+        issues.add("bgp-global-session-timers-and-restart-review-required")
+        if profile == "iosxe_sdwan":
+            issues.add("sdwan-bgp-manager-template-release-and-omp-review-required")
+    for process in device.get("routing", {}).get("isis-process", []):
+        if "nxos-maximum-paths" in process:
+            issues.add("nxos-isis-ecmp-hardware-limit-review-required")
+        if process.keys() & {"nxos-overload-wait-for-bgp-as", "nxos-overload-suppress"}:
+            issues.add("nxos-isis-overload-recovery-and-leaks-review-required")
+        if process.get("profile") == "eos" and any(
+            port.get("network-type") == "point-to-point" for port in process.get("interface", [])
+        ):
+            issues.add("eos-isis-link-type-and-neighbor-review-required")
     if any(af.get("peer-group-limit") for af in global_bgp.get("afi-safi", [])):
         issues.add("bgp-peer-group-membership-and-prefix-limit-review-required")
     for peer in global_bgp.get("neighbor", []):
@@ -145,9 +158,27 @@ def _check(profile, text, implicit_vrfs):
             )
         ):
             issues.add("bgp-link-state-export-and-collector-review-required")
+    if "xr-ipoe" in device:
+        issues.add("iosxr-ipoe-access-policy-dhcp-and-aaa-review-required")
+    if "nxos-otv" in device:
+        issues.add("nxos-otv-n7k-license-site-igmpv3-and-multicast-review-required")
     if "cisco-l2vpn" in device:
         issues.add("mpls-pseudowire-peer-and-l2vpn-service-impact-review-required")
     port_configs = [row["config"] for row in device.get("interfaces", {}).get("interface", [])]
+    if any("nxos-fabricpath" in port for port in port_configs):
+        issues.add("n7k-fabricpath-module-vdc-license-and-feature-set-review-required")
+    if any("nxos-fcoe-vsan" in vlan["config"] for vlan in device.get("vlans", {}).get("vlan", [])):
+        issues.add("n5k-fcoe-vsan-vlan-and-hardware-review-required")
+    if any("ip-subscriber" in port for port in port_configs):
+        issues.add("ipoe-subscriber-dhcp-aaa-and-service-policy-review-required")
+    if any(
+        gateway.get("profile") == "eos"
+        and gateway.keys()
+        & {"no-preempt", "ipv4-secondary-address", "advertisement-seconds", "shutdown-track"}
+        for port in port_configs
+        for gateway in port.get("gateway-group", [])
+    ):
+        issues.add("eos-vrrp-interval-role-and-peer-review-required")
     if any(
         cfg.get("mode") == "dot1q-tunnel"
         or cfg.keys() & {"vlan-mapping", "eos-dot1q-ethertype", "eos-priority-tag-transmit"}
@@ -159,6 +190,8 @@ def _check(profile, text, implicit_vrfs):
     ):
         issues.add("ios-te-reservations-labels-and-forwarding-review-required")
     system = device.get("system", {}).get("config", {})
+    if "otv" in system.get("nxos-feature", []):
+        issues.add("nxos-otv-feature-and-hardware-review-required")
     issues.update(nat64_checks.review(device))
     issues.update(sonic_resolver.review(system))
     if any(
@@ -173,6 +206,11 @@ def _check(profile, text, implicit_vrfs):
         issues.update(control_plane_rates.review(settings))
     if settings := device.get("iox"):
         issues.update(iox.review(settings))
+    if (
+        "lisp" in system.get("nxos-feature", [])
+        or device.get("lisp-itr", {}).get("profile") == "nxos"
+    ):
+        issues.add("n7k-lisp-line-card-epld-license-and-release-review-required")
     if "lisp-itr" in device:
         issues.add("lisp-itr-map-resolver-and-underlay-review-required")
     if licensing := device.get("cisco-licensing"):
@@ -328,6 +366,11 @@ def _check(profile, text, implicit_vrfs):
     ):
         issues.add("vpn-route-leak-and-reachability-review-required")
     if any(
+        "stitching-target-set" in item["config"].get("vpn-targets", {})
+        for item in device.get("network-instances", {}).get("network-instance", [])
+    ):
+        issues.add("iosxr-evpn-stitching-route-import-and-export-review-required")
+    if any(
         item["config"].get("iosxe-sdwan-vrf")
         for item in device.get("network-instances", {}).get("network-instance", [])
     ):
@@ -349,6 +392,10 @@ def _check(profile, text, implicit_vrfs):
         or "evpn" in device.get("routing", {}).get("bgp", {})
     ):
         issues.add("fabric-underlay-and-forwarding-review-required")
+    if "multisite-site-id" in device.get("cisco-nve", {}):
+        issues.add(
+            "nxos-evpn-multisite-platform-license-underlay-and-site-consistency-review-required"
+        )
     if switching := device.get("sonic-switching"):
         if "port" in switching or "global" in switching:
             issues.add("sonic-stp-topology-and-mode-review-required")
@@ -409,6 +456,8 @@ def _check(profile, text, implicit_vrfs):
         disabled = {cfg["name"] for cfg in port_configs if cfg.get("enabled") is False}
         for cfg in port_configs:
             if settings := cfg.get("vyos-macsec"):
+                if settings.keys() & {"mka-cak-template", "static-tx-template"}:
+                    issues.add("vyos-macsec-placeholder-provisioning-required")
                 if cfg["name"] in disabled or settings["source-interface"] in disabled:
                     issues.add("macsec-disabled-interface")
                 if settings.get("encrypt") is not True:
@@ -680,6 +729,17 @@ def _check(profile, text, implicit_vrfs):
         issues.add("pbr-forwarding-review-required")
         if profile == "iosxe_sdwan":
             issues.add("pbr-manager-delivery-review-required")
+    if profile == "eos":
+        objects = [r["name"] for r in system.get("eos-track", [])]
+        objects.extend(
+            track["object"]
+            for port in port_configs
+            for group in port.get("gateway-group", [])
+            for kind in ("priority-track", "shutdown-track")
+            for track in group.get(kind, [])
+        )
+        if any(not name.isascii() or not name.isalnum() for name in objects):
+            issues.add("eos-track-name-punctuation-rejected-on-ceos")
     if (
         "ethernet" in system
         or "eos-track" in system

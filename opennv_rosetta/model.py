@@ -157,7 +157,9 @@ def validate(candidate):
         raise ConfigError("Candidate changed during YANG decoding")
     device = raw[ROOT]
     validate_interface_references(device)
-    from . import archive, eem, file_services, vyos_files, vyos_qinq
+    from . import archive, eem, file_services, nxos_fabric, vyos_files, vyos_qinq
+
+    nxos_fabric.validate_device(device)
 
     if "config-archive" in device:
         archive.validate(device["config-archive"])
@@ -249,6 +251,7 @@ def validate(candidate):
         dhcpv6,
         eigrp,
         fhrp,
+        ipoe,
         irb,
         isis,
         local_access,
@@ -298,6 +301,7 @@ def validate(candidate):
         managed_nat.validate(device[managed_nat.KEY])
     managed_lan.validate(device.get(managed_lan.KEY, {}))
     managed_lan.validate_interfaces(device.get("interfaces", {}).get("interface", []))
+    ipoe.validate_device(device.get("interfaces", {}).get("interface", []))
     isis.validate(
         device.get("routing", {}).get("isis-process", []),
         nxos_feature="isis" in system.get("nxos-feature", []),
@@ -870,6 +874,7 @@ KEYS = {
     "vpn-family": ("vrf", "family"),
     "vpn-instance": ("vrf",),
     "target-set": ("family", "direction"),
+    "stitching-target-set": ("family", "direction"),
     "targeted-neighbor": ("address",),
     "eos-pseudowire": ("name",),
     "eos-patch": ("name",),

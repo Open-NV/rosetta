@@ -4379,6 +4379,248 @@
     }
   },
   {
+    "id": "ipoe-initiator-dhcp-45",
+    "native": "interface GigabitEthernet0/1.45\n encapsulation dot1Q 701\n ip address 198.51.100.1 255.255.255.0\n no shutdown\n ip subscriber l2-connected\n  initiator dhcp\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1.45",
+              "config": {
+                "name": "GigabitEthernet0/1.45",
+                "dot1q": {
+                  "outer-id": 701
+                },
+                "enabled": true,
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "ip-subscriber": {
+                  "profile": "ios",
+                  "access-type": "l2-connected",
+                  "initiator": "dhcp"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ipoe-initiator-dhcp-412",
+    "native": "interface GigabitEthernet0/1.412\n encapsulation dot1Q 412\n ip address 198.51.100.1 255.255.255.0\n shutdown\n ip subscriber l2-connected\n  initiator dhcp\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1.412",
+              "config": {
+                "name": "GigabitEthernet0/1.412",
+                "dot1q": {
+                  "outer-id": 412
+                },
+                "enabled": false,
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "ip-subscriber": {
+                  "profile": "ios",
+                  "access-type": "l2-connected",
+                  "initiator": "dhcp"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-process-min-hold-0",
+    "native": "router bgp 64512\n timers bgp 30 90 0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "ios",
+                "keepalive-interval": 30,
+                "hold-time": 90,
+                "minimum-hold-time": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-process-min-hold-45",
+    "native": "router bgp 64512\n timers bgp 30 90 45\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "ios",
+                "keepalive-interval": 30,
+                "hold-time": 90,
+                "minimum-hold-time": 45
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-process-min-hold-90",
+    "native": "router bgp 64512\n timers bgp 30 90 90\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "ios",
+                "keepalive-interval": 30,
+                "hold-time": 90,
+                "minimum-hold-time": 90
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-process-gr-timers-explicit",
+    "native": "router bgp 64512\n bgp graceful-restart\n bgp graceful-restart restart-time 130\n bgp graceful-restart stalepath-time 350\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "ios",
+                "graceful-restart": true,
+                "restart-time": 130,
+                "stale-path-time": 350
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-process-gr-timers-only",
+    "native": "router bgp 64512\n bgp graceful-restart restart-time 130\n bgp graceful-restart stalepath-time 350\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "ios",
+                "restart-time": 130,
+                "stale-path-time": 350
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-process-timers-30-90",
+    "native": "router bgp 64512\n timers bgp 30 90\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "ios",
+                "keepalive-interval": 30,
+                "hold-time": 90
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-process-timers-fast",
+    "native": "router bgp 64512\n timers bgp 15 45\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "ios",
+                "keepalive-interval": 15,
+                "hold-time": 45
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-process-graceful-restart",
+    "native": "router bgp 64512\n bgp graceful-restart\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "ios",
+                "graceful-restart": true
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-process-graceful-restart-stalepath",
+    "native": "router bgp 64512\n bgp graceful-restart stalepath-time 300\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "ios",
+                "stale-path-time": 300
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "icmp-interface-redirects-omitted-unreachables-off",
     "native": "interface GigabitEthernet0/1\n no ip unreachables\n",
     "expected": {

@@ -14,6 +14,7 @@ from . import (
     bfd,
     bgp_controls,
     bgp_paths,
+    bgp_process,
     bgp_templates,
     bmp,
     campus_switch,
@@ -32,6 +33,7 @@ from . import (
     file_services,
     filter_native,
     icmp,
+    ipoe,
     irb,
     isis,
     l2_protection,
@@ -648,6 +650,8 @@ class Projection:
     def cli(self, s):
         line = s.command
         os = self.platform
+        if ipoe.consume(os, s, self.interfaces):
+            return True
         if (s.parents or (line,))[0] == "archive":
             self.open_family = None
             return archive.cli(os, self.archive_config, s)
@@ -1025,6 +1029,10 @@ class Projection:
                     managed_switching.bind(cfg)
             elif line in {"switchport", "no switchport"} and not xr:
                 assign(cfg, "routed", line == "no switchport")
+            elif os == "nxos" and line == "switchport mode fabricpath":
+                if "nxos-fabricpath" in cfg:
+                    raise ConfigError("Duplicate NX-OS FabricPath mode")
+                assign(cfg, "nxos-fabricpath", True)
             elif not xr and (m := re.fullmatch(r"switchport mode (access|trunk)", line)):
                 assign(cfg, "mode", m[1])
             elif os in SWITCHES and line == "switchport mode dot1q-tunnel":
@@ -1088,10 +1096,18 @@ class Projection:
             len(s.parents) == 1
             and (m := re.fullmatch(r"vlan (\d+)", parent))
             and number(m[1]) in self.vlans
-            and line.startswith("name ")
         ):
-            assign(self.vlan(m[1]), "name", line[5:])
-            return True
+            if line.startswith("name "):
+                assign(self.vlan(m[1]), "name", line[5:])
+                return True
+            if os == "nxos" and (fcoe := re.fullmatch(r"fcoe vsan ([0-9]+)", line)):
+                vlan = number(m[1])
+                if vlan == 1:
+                    raise ConfigError("FCoE cannot use VLAN 1")
+                if "nxos-fcoe-vsan" in self.vlan(m[1]):
+                    raise ConfigError("Duplicate NX-OS FCoE VLAN mapping")
+                assign(self.vlan(m[1]), "nxos-fcoe-vsan", number(fcoe[1]))
+                return True
         if os == "iosxe_sdwan" and s.parents == ("system",):
             if managed_lan.system_command(os, line, self.managed_lan_state):
                 return True
@@ -1156,6 +1172,9 @@ class Projection:
                 if af := family_header(os, s.parents[1]):
                     return self.bgp_af(af, line)
             if len(s.parents) == 1:
+                if process_tuning := bgp_process.parse_cli(os, line):
+                    bgp_process.merge(self.bgp, process_tuning)
+                    return True
                 if os == "iosxr" and (setting := parse_process_setting(os, line)):
                     for key, value in setting.items():
                         assign(self.bgp, key, value)
@@ -1250,6 +1269,10 @@ class Projection:
             return True
         if self.routing_policy.vyos(s.fields) or self.maps.vyos(s.fields):
             return True
+        if s.fields[:3] == ("set", "protocols", "bgp"):
+            if process_tuning := bgp_process.parse_cli("vyos", " ".join(s.fields)):
+                bgp_process.merge(self.bgp, process_tuning)
+                return True
         match s.fields:
             case ("set", "protocols", "ospfv3", *parts):
                 return ospfv3.vyos(self.v3_processes, parts)

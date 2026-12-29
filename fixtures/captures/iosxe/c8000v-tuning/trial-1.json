@@ -1,0 +1,59 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "started_utc": "2026-12-29T01:53:28Z",
+  "finished_utc": "2026-12-29T02:18:09Z",
+  "candidate": "lab/c8000v/bgp-tuning.cfg",
+  "candidate_lines": 8,
+  "research_id": "iosxe-bgp-process-neighbor-override",
+  "status": "complete",
+  "baseline": "no global BGP process before the candidate",
+  "command_results": [
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted"
+  ],
+  "readback_results": [
+    "matched",
+    "matched",
+    "matched",
+    "matched",
+    "matched",
+    "matched",
+    "matched",
+    "matched"
+  ],
+  "readback_verified": true,
+  "peer_tested": false,
+  "forwarding_tested": false,
+  "persistence_tested": false,
+  "restart_tested": false,
+  "runner_sha256": {
+    "lab/c8000v/run.sh": "186520757eda10465205841a48b77c779de79e3e2fbccc2af24a0a149e4f5a73",
+    "lab/c8000v/run-container.sh": "fd335459ef76e590c5494a0bf71a16f12a692e608912a5b22efd899282f9c09f",
+    "lab/c8000v/Dockerfile": "ca7f0e81a7a448b9b7dfb3798da3c8b9c1b6464a96a67721bbe66c4ca1148846",
+    "lab/c8000v/run-c8000v.exp": "56dbcae06273b941cb6fd824cba40a8bcd0f16e80d50b9808baf8c2b616630b3",
+    "lab/c8000v/run-c8000v-tuning.exp": "e16d6d47a26a8f921c9f7a1256b1abd136cdf89af40af9f05207163152bf4778",
+    "lab/c8000v/run-c8000v-full-readback.exp": "888cad6570635f1a6e673f390fb298da81f7f6b2bb55e538a65307613ee3b54a",
+    "lab/c8000v/bgp-tuning.cfg": "b394772d8268fc99fc772d2747cca9131c054bb93130d0f120e453a629ec7ba0",
+    "lab/c8000v/replay_tuning.py": "51527cd910344a623b7f859f8c804457e317a8561922db63a9f4563af03284b7"
+  },
+  "readback_sha256": "050f98a399f9b3a60c777891bfef9f7a8399975c7e51bf908642a86aa0e9f9b4",
+  "evidence": "local-readback",
+  "scope": "One exact occurrence of each allowlisted command in the target global BGP process. Only the fixed inputs and per-line outcomes were retained. No unfiltered running configuration or peer negotiation was collected."
+}

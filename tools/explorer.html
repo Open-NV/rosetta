@@ -13,7 +13,7 @@ p, h2, h3 {margin:.4rem 0}
 small, .secondary, label {color:var(--quiet)}
 header > strong {text-transform:uppercase;letter-spacing:.12em;color:var(--ink);font-size:.8rem}
 header p {max-width:80ch}
-form {margin:1.6rem 0 1rem;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:.8rem}
+form {margin:1.6rem 0 1rem;display:grid;grid-template-columns:1.4fr repeat(4,minmax(0,1fr));gap:.8rem}
 label {font-size:.9rem;font-weight:550}
 input, select, button {font:inherit;color:CanvasText;background:Canvas;border:1px solid var(--line);border-radius:.4rem;padding:.55rem .65rem}
 input, select {display:block;width:100%;margin-top:.25rem}
@@ -44,7 +44,7 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;background:var(
 <header>
 <strong>OpenNV &nbsp; / &nbsp; Rosetta</strong>
 <h1>Feature inventory</h1>
-<p class="secondary">Each row is a test plan for one platform. Open it for native configurations, assumptions and source evidence. A readback confirms only the recorded fields on the named build.</p>
+<p class="secondary">Each row is a test plan for one platform. Open it for native configurations, assumptions and source evidence. A readback confirms only the recorded fields on the named build. Offline checks apply to individual examples in isolation.</p>
 </header>
 <form id="filters">
 <label>Feature or variation<input id="term" type="search" placeholder="Try MACsec or VRF"></label>
@@ -59,6 +59,7 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;background:var(
 <option value="local-incomplete">Local incomplete trial</option>
 <option value="local-control-plane">Local control plane</option>
 <option value="local-readback">Local readback</option>
+<option value="no-readback">No local readback in working set</option>
 <option value="local-mismatch">Local mismatch</option>
 <option value="local-rejection">Local rejection</option>
 <option value="vendor-pass">Vendor test</option>
@@ -68,6 +69,15 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;background:var(
 <option value="research">Sourced example</option>
 <option value="missing">Missing primary example in working set</option>
 <option value="native-only">Native example only in working set</option>
+</select></label>
+<label>Offline checks<select id="offline">
+<option value="">All examples</option>
+<option value="mixed">Mixed round trips</option>
+<option value="untyped">Any untyped example</option>
+<option value="special">XR session, admin or Cisco template</option>
+<option value="review">Typed with review flags</option>
+<option value="references">Missing references</option>
+<option value="all-pass">All examples pass offline</option>
 </select></label>
 </form>
 <div class="bar"><output id="count" aria-live="polite"></output><button form="filters" type="reset">Clear filters</button></div>
@@ -90,14 +100,29 @@ for(const [k,name] of Object.entries(data.names)) byId("platform").add(new Optio
 for(const [k,name] of Object.entries(plans)) byId("plan").add(new Option(name,k));
 const records=r=>r.refs.map(i=>data.sources[i]);
 const typed=r=>r.examples.filter(c=>c.status.startsWith("Typed") || r.typed_hardware.includes(c.id));
+function matchesOffline(examples,filter){
+  if(!filter) return true;
+  if(!examples.length) return false;
+  switch(filter){
+    case "mixed": return examples.some(c=>c.round_trip) && examples.some(c=>!c.round_trip);
+    case "untyped": return examples.some(c=>!c.round_trip);
+    case "special": return examples.some(c=>c.handling);
+    case "review": return examples.some(c=>c.round_trip && c.issues.length);
+    case "references": return examples.some(c=>c.missing.length);
+    case "all-pass": return examples.every(c=>c.offline_pass);
+    default: return false;
+  }
+}
 function matches(r){
   const query=byId("term").value.toLowerCase().trim();
   const scope=byId("platform").value;
   const plan=byId("plan").value;
   const grade=byId("evidence").value;
   if(scope && r.p!==scope || plan && r.plan!==plan) return false;
-  if(query && ![r.domain,r.feature,data.variants[r.feature],r.lab_objective,...r.operations,...r.distribution_cases,...r.examples.map(c=>c.id)].join(" ").toLowerCase().includes(query)) return false;
+  if(!matchesOffline(r.examples,byId("offline").value)) return false;
+  if(query && ![r.domain,r.feature,data.variants[r.feature],r.lab_objective,...r.operations,...r.distribution_cases,...r.examples.flatMap(c=>[c.id,...c.issues,...c.missing])].join(" ").toLowerCase().includes(query)) return false;
   if(["typed","missing","native-only"].includes(grade)) return r.coverage===grade;
+  if(grade==="no-readback") return !!r.coverage && !records(r).some(x=>x.evidence==="local-readback");
   if(grade==="research") return r.examples.some(c=>c.source);
   return !grade || records(r).some(x=>x.evidence===grade);
 }
@@ -155,7 +180,11 @@ function openRow(host,r){
   add(body,"h3",r.examples.length?"Primary examples":"No primary examples recorded");
   for(const ex of r.examples){
     const section=add(body,"details");
-    add(section,"summary",ex.id+" · "+ex.status+(r.typed_hardware.includes(ex.id)?" · Typed":""));
+    const verdict=ex.handling || (ex.offline_pass?"Offline pass":ex.round_trip?"Review required":"No device round trip");
+    add(section,"summary",ex.id+" · "+ex.status+" · "+verdict);
+    if(ex.handling) add(section,"p","Verified separately. Blocked as ordinary device input.");
+    if(ex.issues.length) add(section,"p","Checks · "+ex.issues.join(", "));
+    if(ex.missing.length) add(section,"p","Missing references · "+ex.missing.join(", "));
     for(const key of ["scope","assumption","verification"]) if(ex[key]) add(section,"p",ex[key]);
     source(section,ex.source);
     add(section,"pre",ex.native);
@@ -194,7 +223,7 @@ function draw(){
     const local=records(r).filter(x=>x.evidence.startsWith("local-"));
     const summary=local.length?[...new Set(local.map(x=>x.evidence.replace("local-","Local ")))].join(" / "):"No local result";
     add(head,"span",summary,local.length?"observed":"secondary");
-    add(head,"span",r.coverage ? typed(r).length+" typed · "+r.examples.length+" total" : "Outside working set","secondary");
+    add(head,"span",r.coverage ? typed(r).length+" typed · "+r.examples.length+" total"+(matchesOffline(r.examples,"mixed")?" · Mixed":"") : "Outside working set","secondary");
     row.addEventListener("toggle",()=>{if(row.open && row.children.length===1) openRow(row,r)});
   }
 }

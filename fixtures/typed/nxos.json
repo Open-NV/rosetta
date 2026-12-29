@@ -4056,6 +4056,78 @@
     }
   },
   {
+    "id": "lisp-ipv4-itr",
+    "native": "ip lisp itr\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "lisp-itr": {
+          "profile": "nxos",
+          "lisp-address-family": [
+            {
+              "afi": "ipv4",
+              "itr": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "lisp-ipv4-resolver-only",
+    "native": "ip lisp itr map-resolver 192.0.2.53\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "lisp-itr": {
+          "profile": "nxos",
+          "lisp-address-family": [
+            {
+              "afi": "ipv4",
+              "map-resolver": [
+                "192.0.2.53"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "lisp-ipv6-itr",
+    "native": "ipv6 lisp itr\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "lisp-itr": {
+          "profile": "nxos",
+          "lisp-address-family": [
+            {
+              "afi": "ipv6",
+              "itr": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "lisp-ipv6-resolver-only",
+    "native": "ipv6 lisp itr map-resolver 192.0.2.53\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "lisp-itr": {
+          "profile": "nxos",
+          "lisp-address-family": [
+            {
+              "afi": "ipv6",
+              "map-resolver": [
+                "192.0.2.53"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "licensing-transport-callhome",
     "native": "license smart transport callhome\n",
     "expected": {
@@ -4077,6 +4149,500 @@
           "profile": "nxos",
           "control": "smart-transport",
           "transport": "off"
+        }
+      }
+    }
+  },
+  {
+    "id": "bgw-site-100",
+    "native": "feature nv overlay\nevpn multisite border-gateway 100\ninterface nve1\n source-interface Loopback1\n host-reachability protocol bgp\n multisite border-gateway interface Loopback10\n member vni 50120\n  ingress-replication protocol bgp\n  multisite ingress-replication\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "nve1",
+              "config": {
+                "name": "nve1"
+              }
+            }
+          ]
+        },
+        "cisco-nve": {
+          "profile": "nxos",
+          "feature": [
+            "nv-overlay"
+          ],
+          "multisite-site-id": "100",
+          "nve-interface": [
+            {
+              "name": "nve1",
+              "source-interface": "Loopback1",
+              "host-reachability": "bgp",
+              "multisite-border-gateway-interface": "Loopback10",
+              "member-vni": [
+                {
+                  "vni": 50120,
+                  "replication": "ingress-bgp",
+                  "multisite-ingress-replication": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bgw-site-4294967296",
+    "native": "feature nv overlay\nevpn multisite border-gateway 4294967296\ninterface nve1\n source-interface Loopback1\n host-reachability protocol bgp\n multisite border-gateway interface Loopback10\n member vni 50120\n  ingress-replication protocol bgp\n  multisite ingress-replication\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "nve1",
+              "config": {
+                "name": "nve1"
+              }
+            }
+          ]
+        },
+        "cisco-nve": {
+          "profile": "nxos",
+          "feature": [
+            "nv-overlay"
+          ],
+          "multisite-site-id": "4294967296",
+          "nve-interface": [
+            {
+              "name": "nve1",
+              "source-interface": "Loopback1",
+              "host-reachability": "bgp",
+              "multisite-border-gateway-interface": "Loopback10",
+              "member-vni": [
+                {
+                  "vni": 50120,
+                  "replication": "ingress-bgp",
+                  "multisite-ingress-replication": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "fcoe-vlan-1020",
+    "native": "vlan 1020\n fcoe vsan 20\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "vlan": [
+            {
+              "vlan-id": 1020,
+              "config": {
+                "vlan-id": 1020,
+                "nxos-fcoe-vsan": 20
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "fcoe-vlan-2200",
+    "native": "vlan 2200\n fcoe vsan 200\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "vlan": [
+            {
+              "vlan-id": 2200,
+              "config": {
+                "vlan-id": 2200,
+                "nxos-fcoe-vsan": 200
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "fabricpath-port-2-10",
+    "native": "interface Ethernet2/10\n switchport mode fabricpath\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet2/10",
+              "config": {
+                "name": "Ethernet2/10",
+                "nxos-fabricpath": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "fabricpath-port-3-1",
+    "native": "interface Ethernet3/1\n switchport mode fabricpath\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet3/1",
+              "config": {
+                "name": "Ethernet3/1",
+                "nxos-fabricpath": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "nxotv-overlay-0",
+    "native": "feature otv\notv site-vlan 100\notv site-identifier 0x1\ninterface overlay 0\n otv join-interface ethernet 2/1\n otv control-group 239.1.1.1\n otv data-group 232.1.1.0/28\n otv extend-vlan 3966-3967,4048,4093\n shutdown\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "otv"
+            ]
+          }
+        },
+        "nxos-otv": {
+          "profile": "nxos",
+          "site-vlan": 100,
+          "site-identifier": "0x1",
+          "overlay-interface": [
+            {
+              "id": 0,
+              "join-interface": "ethernet 2/1",
+              "control-group": "239.1.1.1",
+              "data-group": [
+                "232.1.1.0/28"
+              ],
+              "extend-vlan": [
+                3966,
+                3967,
+                4048,
+                4093
+              ],
+              "enabled": false
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "nxotv-overlay-65535",
+    "native": "feature otv\notv site-vlan 100\notv site-identifier 0000.ffff.ffff\ninterface overlay 65535\n otv join-interface ethernet 2/1\n otv control-group 239.1.1.1\n otv data-group 232.1.1.0/28\n otv extend-vlan 3966-3967,4048,4093\n no shutdown\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "otv"
+            ]
+          }
+        },
+        "nxos-otv": {
+          "profile": "nxos",
+          "site-vlan": 100,
+          "site-identifier": "0000.ffff.ffff",
+          "overlay-interface": [
+            {
+              "id": 65535,
+              "join-interface": "ethernet 2/1",
+              "control-group": "239.1.1.1",
+              "data-group": [
+                "232.1.1.0/28"
+              ],
+              "extend-vlan": [
+                3966,
+                3967,
+                4048,
+                4093
+              ],
+              "enabled": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-process-timers-30-90",
+    "native": "router bgp 64512\n timers bgp 30 90\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "nxos",
+                "keepalive-interval": 30,
+                "hold-time": 90
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-process-timers-fast",
+    "native": "router bgp 64512\n timers bgp 15 45\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "nxos",
+                "keepalive-interval": 15,
+                "hold-time": 45
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-process-graceful-restart",
+    "native": "router bgp 64512\n graceful-restart\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "nxos",
+                "graceful-restart": true
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-process-graceful-restart-stalepath",
+    "native": "router bgp 64512\n graceful-restart stalepath-time 300\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "nxos",
+                "stale-path-time": 300
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "isis-maximum-paths-1",
+    "native": "feature isis\nrouter isis LAB\n net 49.0001.0000.0000.0002.00\n maximum-paths 1\n address-family ipv4 unicast\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "isis"
+            ]
+          }
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "id": "LAB",
+              "profile": "nxos",
+              "net": [
+                "49.0001.0000.0000.0002.00"
+              ],
+              "address-family": [
+                "ipv4-unicast"
+              ],
+              "nxos-maximum-paths": 1
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "isis-maximum-paths-64",
+    "native": "feature isis\nrouter isis LAB\n net 49.0001.0000.0000.0002.00\n maximum-paths 64\n address-family ipv4 unicast\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "isis"
+            ]
+          }
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "id": "LAB",
+              "profile": "nxos",
+              "net": [
+                "49.0001.0000.0000.0002.00"
+              ],
+              "address-family": [
+                "ipv4-unicast"
+              ],
+              "nxos-maximum-paths": 64
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "isis-overload-startup-wait-for-bgp",
+    "native": "feature isis\nrouter isis LAB\n net 49.0001.0000.0000.0002.00\n set-overload-bit on-startup wait-for bgp 64512\n address-family ipv4 unicast\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "isis"
+            ]
+          }
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "id": "LAB",
+              "profile": "nxos",
+              "net": [
+                "49.0001.0000.0000.0002.00"
+              ],
+              "address-family": [
+                "ipv4-unicast"
+              ],
+              "overload-mode": "on-startup",
+              "nxos-overload-wait-for-bgp-as": 64512
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "isis-overload-startup-suppress-all",
+    "native": "feature isis\nrouter isis LAB\n net 49.0001.0000.0000.0002.00\n set-overload-bit on-startup wait-for bgp 64512 suppress\n address-family ipv4 unicast\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "isis"
+            ]
+          }
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "id": "LAB",
+              "profile": "nxos",
+              "net": [
+                "49.0001.0000.0000.0002.00"
+              ],
+              "address-family": [
+                "ipv4-unicast"
+              ],
+              "overload-mode": "on-startup",
+              "nxos-overload-wait-for-bgp-as": 64512,
+              "nxos-overload-suppress": "all"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "isis-overload-startup-suppress-interlevel",
+    "native": "feature isis\nrouter isis LAB\n net 49.0001.0000.0000.0002.00\n set-overload-bit on-startup wait-for bgp 64512 suppress interlevel\n address-family ipv4 unicast\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "isis"
+            ]
+          }
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "id": "LAB",
+              "profile": "nxos",
+              "net": [
+                "49.0001.0000.0000.0002.00"
+              ],
+              "address-family": [
+                "ipv4-unicast"
+              ],
+              "overload-mode": "on-startup",
+              "nxos-overload-wait-for-bgp-as": 64512,
+              "nxos-overload-suppress": "interlevel"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "isis-overload-always-suppress-external",
+    "native": "feature isis\nrouter isis LAB\n net 49.0001.0000.0000.0002.00\n set-overload-bit always suppress external\n address-family ipv4 unicast\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "isis"
+            ]
+          }
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "id": "LAB",
+              "profile": "nxos",
+              "net": [
+                "49.0001.0000.0000.0002.00"
+              ],
+              "address-family": [
+                "ipv4-unicast"
+              ],
+              "overload-mode": "always",
+              "nxos-overload-suppress": "external"
+            }
+          ]
         }
       }
     }

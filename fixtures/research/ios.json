@@ -2182,5 +2182,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/configuration/guide/scg2960/swadmin.html",
     "assumption": "Catalyst 2960. Verify the scope of disabled aging and source and destination filtering on this VLAN.",
     "native": "vlan 240\n name EXTRANET\nmac address-table aging-time 600\nmac address-table aging-time 0 vlan 240\nmac address-table static 0200.0000.0240 vlan 240 drop\n"
+  },
+  {
+    "id": "ios-bgp-hold-minimum",
+    "feature": "timers-and-restart",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp5.html",
+    "assumption": "Keepalive, hold and minimum acceptable peer hold times are separate settings. Check negotiation and change impact before applying.",
+    "native": "router bgp 64512\n timers bgp 30 90 45\n"
+  },
+  {
+    "id": "ios-bgp-recovery-timers",
+    "feature": "timers-and-restart",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp1.html",
+    "assumption": "Process timers for restart and stale routes. Peer support and forwarding retention require an independent disruption test.",
+    "native": "router bgp 64512\n bgp graceful-restart restart-time 130\n bgp graceful-restart stalepath-time 350\n"
   }
 ]

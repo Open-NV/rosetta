@@ -1,0 +1,236 @@
+#!/usr/bin/expect -f
+
+proc tuning_status {value} {
+    global capture
+    set path [file join [file dirname $capture] c8000v-tuning-status.txt]
+    set part "$path.part"
+    set handle [open $part w]
+    puts $handle $value
+    close $handle
+    file rename -force -- $part $path
+}
+
+proc tuning_query {phase expected} {
+    global readback_timeout_seconds timeout terms_prompt_pattern
+    set_stage_timeout "BGP tuning readback" $readback_timeout_seconds "full running-config $phase scan"
+    set command_echo "show running-config"
+    set echo_count 0
+    set header_seen 0
+    set ended 0
+    set response_error 0
+    set hostname_seen 0
+    set banner_delimiter ""
+    set process_count 0
+    set in_candidate_process 0
+    array set count {}
+    foreach line $expected { set count($line) 0 }
+    puts stderr "C8000V stage: scanning full running-config for BGP $phase result"
+    send -- "$command_echo\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { set response_error 1 }
+        -nocase -re {% invalid input|% incomplete command|% ambiguous command|% error|unknown command|--more--|press any key} {
+            set response_error 1
+            exp_continue -continue_timer
+        }
+        -re {^([^\r\n]*)[\r\n]+} {
+            if {[catch {full_clean_line $expect_out(1,string)} line]} {
+                set response_error 1
+                exp_continue -continue_timer
+            }
+            if {$line eq ""} { exp_continue -continue_timer }
+            if {$line eq $command_echo || [regexp {^ROSETTA-C8000V#[ \t]*show running-config$} $line]} {
+                incr echo_count
+                if {$echo_count != 1 || $header_seen} { set response_error 1 }
+                exp_continue -continue_timer
+            }
+            if {$banner_delimiter ne ""} {
+                if {$line eq $banner_delimiter} { set banner_delimiter "" }
+                exp_continue -continue_timer
+            }
+            if {[regexp {^banner[ \t]+[^ \t]+[ \t]+([^ \t]+)[ \t]*$} $line -> delimiter]} {
+                set banner_delimiter $delimiter
+                exp_continue -continue_timer
+            }
+            if {$line eq "Building configuration..."} {
+                exp_continue -continue_timer
+            }
+            if {[regexp {^Current configuration *: [0-9]+ bytes$} $line]} {
+                if {$header_seen || !$echo_count} { set response_error 1 }
+                set header_seen 1
+                exp_continue -continue_timer
+            }
+            if {!$header_seen} {
+                if {[regexp {^[ \t]*(hostname([ \t]|$)|router bgp([ \t]|$)|end$)} $line]} {
+                    set response_error 1
+                }
+                exp_continue -continue_timer
+            }
+            if {$line eq "end"} {
+                set ended 1
+                set in_candidate_process 0
+                exp_continue -continue_timer
+            }
+            if {$ended} { set response_error 1; exp_continue -continue_timer }
+            if {[regexp {^hostname([ \t]|$)} $line]} {
+                if {$hostname_seen || $line ne "hostname ROSETTA-C8000V"} { set response_error 1 }
+                set hostname_seen 1
+                set in_candidate_process 0
+                exp_continue -continue_timer
+            }
+            if {[regexp {^router bgp ([0-9]+)$} $line]} {
+                incr process_count
+                set in_candidate_process [expr {$line eq "router bgp 64512"}]
+                if {$phase eq "post" && $in_candidate_process} {
+                    set process_line "router bgp 64512"
+                    incr count($process_line)
+                }
+                exp_continue -continue_timer
+            }
+            if {$line eq "!"} {
+                set in_candidate_process 0
+                exp_continue -continue_timer
+            }
+            if {$phase eq "post" && $in_candidate_process && [info exists count($line)]} {
+                incr count($line)
+            }
+            if {[string index $line 0] ne " " && [string index $line 0] ne "\t"} {
+                set in_candidate_process 0
+            }
+            exp_continue -continue_timer
+        }
+        -re {^ROSETTA-C8000V#[ \t]*(\x1b\[[0-9;]*m)*$} { }
+        timeout { return [list error [lrepeat [llength $expected] unavailable]] }
+        eof { return [list error [lrepeat [llength $expected] unavailable]] }
+    }
+    if {$response_error || $echo_count != 1 || !$header_seen || !$ended || !$hostname_seen || $banner_delimiter ne ""} {
+        puts stderr "C8000V stage: BGP query framing rejected (echo=$echo_count header=$header_seen hostname=$hostname_seen end=$ended error=$response_error)"
+        return [list error [lrepeat [llength $expected] unavailable]]
+    }
+    if {$phase eq "pre"} {
+        return [list [expr {$process_count == 0 ? "clean" : "preexisting"}] {}]
+    }
+    set result {}
+    foreach line $expected {
+        if {$count($line) == 1} {
+            lappend result matched
+        } elseif {$count($line) > 1} {
+            lappend result duplicate
+        } else {
+            lappend result not-present
+        }
+    }
+    return [list ok $result]
+}
+
+proc tuning_preflight {expected} {
+    lassign [tuning_query pre $expected] state ignored
+    if {$state ne "clean"} {
+        tuning_status [expr {$state eq "preexisting" ? "preexisting-bgp" : "preflight-error"}]
+        exit 1
+    }
+}
+
+proc tuning_command {command index} {
+    global command_timeout_seconds timeout terms_prompt_pattern
+    set_stage_timeout "BGP tuning command" $command_timeout_seconds "fixed command $index"
+    send -- "$command\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { exit 2 }
+        -nocase -re {% invalid input} {
+            expect {
+                -re {ROSETTA-C8000V\(config[^)]*\)# *$} { return "rejected-invalid-input" }
+                timeout { tuning_status "command-timeout"; exit 124 }
+                eof { tuning_status "command-error"; exit 1 }
+            }
+        }
+        -nocase -re {% incomplete command} {
+            expect {
+                -re {ROSETTA-C8000V\(config[^)]*\)# *$} { return "rejected-incomplete-command" }
+                timeout { tuning_status "command-timeout"; exit 124 }
+                eof { tuning_status "command-error"; exit 1 }
+            }
+        }
+        -nocase -re {% ambiguous command} {
+            expect {
+                -re {ROSETTA-C8000V\(config[^)]*\)# *$} { return "rejected-ambiguous-command" }
+                timeout { tuning_status "command-timeout"; exit 124 }
+                eof { tuning_status "command-error"; exit 1 }
+            }
+        }
+        -nocase -re {% error|unknown command} {
+            expect {
+                -re {ROSETTA-C8000V\(config[^)]*\)# *$} { return "rejected-command-error" }
+                timeout { tuning_status "command-timeout"; exit 124 }
+                eof { tuning_status "command-error"; exit 1 }
+            }
+        }
+        -re {ROSETTA-C8000V\(config[^)]*\)# *$} { return "accepted" }
+        timeout { tuning_status "command-timeout"; exit 124 }
+        eof { tuning_status "command-error"; exit 1 }
+    }
+}
+
+proc tuning_readback {expected} {
+    global readback_timeout_seconds timeout terms_prompt_pattern
+    set_stage_timeout "BGP tuning readback" $readback_timeout_seconds "filtered router process"
+    array set count {}
+    foreach line $expected { set count($line) 0 }
+    lassign [tuning_query post $expected] state result
+    if {$state ne "ok"} { return [lrepeat [llength $expected] unavailable] }
+    return $result
+}
+
+proc tuning_readback_run {} {
+    global capture command_timeout_seconds timeout sent_commands
+    set status_path [file join [file dirname $capture] c8000v-tuning-status.txt]
+    file delete -force -- $status_path "$status_path.part" $capture "$capture.part"
+    set directory [file dirname [info script]]
+    set handle [open [file join $directory bgp-tuning.cfg] r]
+    set fixed [read $handle 4097]
+    close $handle
+    set expected {
+        "router bgp 64512"
+        " bgp router-id 192.0.2.201"
+        " timers bgp 30 90 45"
+        " bgp graceful-restart"
+        " bgp graceful-restart restart-time 130"
+        " bgp graceful-restart stalepath-time 350"
+        " neighbor 192.0.2.11 remote-as 64513"
+        " neighbor 192.0.2.11 timers 15 45"
+    }
+    if {[string trimright $fixed "\n"] ne [join $expected "\n"]} {
+        tuning_status "candidate-not-fixed"
+        exit 1
+    }
+    checked_command "end" {ROSETTA-C8000V# *$} "leave shared setup before tuning preflight"
+    checked_command "terminal length 0" {ROSETTA-C8000V# *$} "disable pagination for tuning preflight"
+    tuning_preflight $expected
+    checked_command "configure terminal" {ROSETTA-C8000V\(config\)# *$} "enter tuning configuration"
+    set acceptance {}
+    set index 0
+    foreach candidate $expected {
+        incr index
+        set status [tuning_command [string trim $candidate] $index]
+        lappend acceptance $status
+        puts stderr "C8000V stage: BGP tuning command $index $status"
+    }
+    checked_command "end" {ROSETTA-C8000V# *$} "finish BGP tuning commands"
+    checked_command "terminal length 0" {ROSETTA-C8000V# *$} "disable pagination for tuning readback"
+    set readbacks [tuning_readback $expected]
+
+    set output [open "$capture.part" w]
+    puts $output "Synthetic IOS XE BGP tuning candidate:"
+    foreach line $expected { puts $output $line }
+    puts $output "Individual command acceptance results:"
+    for {set i 0} {$i < [llength $acceptance]} {incr i} {
+        puts $output "command [expr {$i + 1}] [lindex $acceptance $i]"
+    }
+    puts $output "Individual canonical readback results:"
+    for {set i 0} {$i < [llength $readbacks]} {incr i} {
+        puts $output "readback [expr {$i + 1}] [lindex $readbacks $i]"
+    }
+    close $output
+    file rename -force -- "$capture.part" $capture
+    tuning_status complete
+    puts stderr "C8000V stage: BGP tuning command and readback outcomes captured"
+}

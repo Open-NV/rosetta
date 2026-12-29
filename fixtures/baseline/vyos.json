@@ -775,7 +775,39 @@
     "native_sha256": "c02f5a2b6cf535f6a77a40ce4a4f1cc6bb25ea252f5326632b81a8a038a76458",
     "statements": 4,
     "syntax_sha256": "76ce6ffeef64a0d10d6bf11d576ac2b5ee337516472a6508df3ceffba77d7662",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "vyos",
+                "stale-path-time": 360
+              }
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.31",
+                "config": {
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        },
+        "vyos-bgp-policy": {
+          "neighbor": [
+            {
+              "address": "192.0.2.31",
+              "graceful-restart": true,
+              "vyos-af-policy": []
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-bgp-inbound-prefix-limit": {
     "native_sha256": "e835d52c8137e78ab4ab91871bb8145623efc98d392e441fa1406c330683159e",
@@ -4930,13 +4962,63 @@
     "native_sha256": "79bd1a5c85b5668d2dcef5b78cb4614a9ca91c46c5b7d61b52a4f06b78e42dd9",
     "statements": 8,
     "syntax_sha256": "0da48cd359d491d9da8b2668a27d6aabd1b204e71026927314279753cfee0b1a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "macsec0",
+                "vyos-macsec": {
+                  "cipher": "gcm-aes-128",
+                  "encrypt": true,
+                  "mka-cak-template": true,
+                  "mka-ckn-template": true,
+                  "mka-priority": 10,
+                  "replay-window": 128,
+                  "source-interface": "eth1"
+                }
+              },
+              "name": "macsec0"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-macsec-mka-replay-window": {
     "native_sha256": "8c7e986d53ed239516429a99e14092febf801140de4de5d821bd7b9aa8f4f0d0",
     "statements": 8,
     "syntax_sha256": "5b47d0e1d99e507a2770eb892942ac4026a44385edff17c479efd685c91d3b66",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.5/30"
+                ],
+                "name": "macsec2",
+                "vyos-macsec": {
+                  "cipher": "gcm-aes-128",
+                  "encrypt": true,
+                  "mka-cak-template": true,
+                  "mka-ckn-template": true,
+                  "mka-priority": 10,
+                  "replay-window": 128,
+                  "source-interface": "eth2"
+                }
+              },
+              "name": "macsec2"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-macsec-software-traffic": {
     "native_sha256": "fa5719d12267553f2c1aa8f348ad98aca64601bbddbc6e550230f577303a36a2",
@@ -4970,7 +5052,36 @@
     "native_sha256": "ead74dfcb281d5140c73c8729660655af5b353b0ff022679993785f51302fde7",
     "statements": 7,
     "syntax_sha256": "e8ab0c5677f934330bc0df3b52a46cb8eab036b08c8f75d88e7f8fb87523474e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "macsec1",
+                "vyos-macsec": {
+                  "cipher": "gcm-aes-128",
+                  "encrypt": true,
+                  "source-interface": "eth1",
+                  "static-peer": [
+                    {
+                      "mac": "02:00:00:00:00:02",
+                      "name": "LAB-PEER",
+                      "static-rx-template": true
+                    }
+                  ],
+                  "static-tx-template": true
+                }
+              },
+              "name": "macsec1"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-mld-interval-count": {
     "native_sha256": "dad150b892e0f78564dbe1a735b19c0b56548c442755de5e72dd646f086bbfe6",

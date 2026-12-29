@@ -772,7 +772,23 @@
     "native_sha256": "966c3971878a936c2fd1091932e74fc7cd92a4411cec70d2a60c9cdc26ed537d",
     "statements": 4,
     "syntax_sha256": "768a836593f2bce1df8d5d62a7b7b881e51d38b9edd29f9dcf9796c4d09c5bde",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "graceful-restart": true,
+                "profile": "nxos",
+                "restart-time": 300,
+                "stale-path-time": 450
+              }
+            }
+          }
+        }
+      }
+    }
   },
   "nxos-bgp-ibgp-and-ebgp-max": {
     "native_sha256": "4132137d403c64ec8c7e26f401319def918e58b26ad6045d6a19bf3b7ee6ecb2",
@@ -1116,6 +1132,34 @@
       }
     }
   },
+  "nxos-bgp-process-stale-wait": {
+    "native_sha256": "b094b9f41fe8d2d16c1eef4487c9f3cfea544c8b8af1cc752f239369f931e889",
+    "statements": 4,
+    "syntax_sha256": "34a7ff0f3c51213f660269886930b1ee3203b9a1a4d31845c2d14587b8535dfc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "nxos",
+                "restart-time": 180,
+                "stale-path-time": 480
+              }
+            }
+          }
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "bgp"
+            ]
+          }
+        }
+      }
+    }
+  },
   "nxos-bgp-route-reflection": {
     "native_sha256": "21b75bad5b8515841af4ca52028d1c21471f38942996b564da8a50d83bcf31c3",
     "statements": 5,
@@ -1240,7 +1284,23 @@
     "native_sha256": "13bcc3cebc15923750f76e7b8a541265911a9c4131270a237977cf59e28753d7",
     "statements": 3,
     "syntax_sha256": "adde8192fd0a82782e1e24d1881449c6711d0bf0f5f408a7eb5c7dee6f6f2309",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "graceful-restart": true,
+                "hold-time": 90,
+                "keepalive-interval": 30,
+                "profile": "nxos"
+              }
+            }
+          }
+        }
+      }
+    }
   },
   "nxos-bgp-vrf-neighbor": {
     "native_sha256": "1da07ee780e51a70b01e59da78f101c734eec9a135604619959bfff79b279576",
@@ -2586,6 +2646,208 @@
       }
     }
   },
+  "nxos-evpn-bgw-one-vni": {
+    "native_sha256": "db3e2f8cc9fecc9e5e91c521688465c131236b9b6d2db4ede4c7fd532f347fef",
+    "statements": 19,
+    "syntax_sha256": "fc701ff3bf2ba888a5e27cfcf454183724454657b6afa4d57b5a1e5790f5554f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-nve": {
+          "cisco-vlan-vni": [
+            {
+              "vlan": 120,
+              "vni": 50120
+            }
+          ],
+          "feature": [
+            "vn-segment-vlan-based",
+            "nv-overlay"
+          ],
+          "multisite-site-id": "100",
+          "nve-interface": [
+            {
+              "host-reachability": "bgp",
+              "member-vni": [
+                {
+                  "multisite-ingress-replication": true,
+                  "replication": "ingress-bgp",
+                  "vni": 50120
+                }
+              ],
+              "multisite-border-gateway-interface": "Loopback10",
+              "name": "nve1",
+              "source-interface": "Loopback1"
+            }
+          ],
+          "profile": "nxos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/32"
+                ],
+                "name": "loopback1"
+              },
+              "name": "loopback1"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.10/32"
+                ],
+                "name": "loopback10"
+              },
+              "name": "loopback10"
+            },
+            {
+              "config": {
+                "name": "nve1"
+              },
+              "name": "nve1"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "evpn": {
+              "global-family": true,
+              "profile": "nxos"
+            }
+          }
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "bgp"
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-evpn-bgw-two-vnis": {
+    "native_sha256": "c4c077a44c91ea20b6016dfc8896c2b96af46e81f83d7e7d1f73c6f93b3055ca",
+    "statements": 23,
+    "syntax_sha256": "ce4e32932eeb42591322d2d5e8d328e736de19f0a2832378a56ac6bc401c42c7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-nve": {
+          "cisco-vlan-vni": [
+            {
+              "vlan": 121,
+              "vni": 50121
+            },
+            {
+              "vlan": 120,
+              "vni": 50120
+            }
+          ],
+          "feature": [
+            "vn-segment-vlan-based",
+            "nv-overlay"
+          ],
+          "multisite-site-id": "100",
+          "nve-interface": [
+            {
+              "host-reachability": "bgp",
+              "member-vni": [
+                {
+                  "multisite-ingress-replication": true,
+                  "replication": "ingress-bgp",
+                  "vni": 50120
+                },
+                {
+                  "replication": "ingress-bgp",
+                  "vni": 50121
+                }
+              ],
+              "multisite-border-gateway-interface": "Loopback10",
+              "name": "nve1",
+              "source-interface": "Loopback1"
+            }
+          ],
+          "profile": "nxos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/32"
+                ],
+                "name": "loopback1"
+              },
+              "name": "loopback1"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.10/32"
+                ],
+                "name": "loopback10"
+              },
+              "name": "loopback10"
+            },
+            {
+              "config": {
+                "name": "nve1"
+              },
+              "name": "nve1"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "evpn": {
+              "global-family": true,
+              "profile": "nxos"
+            }
+          }
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "bgp"
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 121
+              },
+              "vlan-id": 121
+            },
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-evpn-esi-multihoming": {
     "native_sha256": "7a282c73e21fd1ff47abe5b8763598fc0bb7b62c343e40655e469251d6e12c76",
     "statements": 5,
@@ -3586,6 +3848,183 @@
     "statements": 2,
     "syntax_sha256": "15c8d47718df1ca05d2179697518dfeeb61fa456da3bd7ec1e91601cad16c6e2",
     "typed": null
+  },
+  "nxos-isis-paths-always-suppress": {
+    "native_sha256": "dfe8668e41c4d5ed730745308ab06997b5ed8597917b24ab1c179e72aeae0ceb",
+    "statements": 12,
+    "syntax_sha256": "58b24ca09941402298e7dbc76f18099b8c4f8f9bb85463a688ad24264ac17d36",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/1",
+                "routed": true
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "address-family": [
+                "ipv4-unicast",
+                "ipv6-unicast"
+              ],
+              "id": "LAB",
+              "interface": [
+                {
+                  "activation-family": [
+                    "ipv4",
+                    "ipv6"
+                  ],
+                  "enabled": true,
+                  "name": "Ethernet1/1"
+                }
+              ],
+              "level": "level-2-only",
+              "net": [
+                "49.0001.0000.0000.0101.00"
+              ],
+              "nxos-maximum-paths": 2,
+              "nxos-overload-suppress": "all",
+              "overload-mode": "always",
+              "profile": "nxos"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "isis"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-isis-paths-dual-suppress": {
+    "native_sha256": "50f5a49134bf76cd4e99ae0cbdf27fd792734d778c232e38d91c3ed4194245aa",
+    "statements": 12,
+    "syntax_sha256": "8b755e1258cdc40217df97d1e1c0a645d3e7ccdb4284c20ea411ace1e26a13e5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/1",
+                "routed": true
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "address-family": [
+                "ipv4-unicast",
+                "ipv6-unicast"
+              ],
+              "id": "LAB",
+              "interface": [
+                {
+                  "activation-family": [
+                    "ipv4",
+                    "ipv6"
+                  ],
+                  "enabled": true,
+                  "name": "Ethernet1/1"
+                }
+              ],
+              "level": "level-2-only",
+              "net": [
+                "49.0001.0000.0000.0101.00"
+              ],
+              "nxos-maximum-paths": 8,
+              "nxos-overload-suppress": "interlevel",
+              "overload-mode": "on-startup",
+              "overload-seconds": 180,
+              "profile": "nxos"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "isis"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-isis-paths-on-bgp": {
+    "native_sha256": "d58b212f816caa6483bc8faf0388bb1da5ea26247622be4be398808bc2846582",
+    "statements": 15,
+    "syntax_sha256": "2c44f8cbc52f1cf71e3bfc3aee052e30b93ba3cb35294233f1622cd37a820c0e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/1",
+                "routed": true
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.101"
+            }
+          },
+          "isis-process": [
+            {
+              "address-family": [
+                "ipv4-unicast",
+                "ipv6-unicast"
+              ],
+              "id": "LAB",
+              "interface": [
+                {
+                  "activation-family": [
+                    "ipv4",
+                    "ipv6"
+                  ],
+                  "enabled": true,
+                  "name": "Ethernet1/1"
+                }
+              ],
+              "level": "level-2-only",
+              "net": [
+                "49.0001.0000.0000.0101.00"
+              ],
+              "nxos-maximum-paths": 4,
+              "nxos-overload-suppress": "external",
+              "nxos-overload-wait-for-bgp-as": 64512,
+              "overload-mode": "on-startup",
+              "profile": "nxos"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "bgp",
+              "isis"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-l2-dai-boundary": {
     "native_sha256": "e171c29119e8a766fac5e1cf8d3753e5471bed5f3acd9101aa457521a1012b4a",
@@ -5767,7 +6206,111 @@
     "native_sha256": "a3359ebd640b9fded72c01fba8cbf65dd06de5c6d95eaa37bf530f8d05f2e807",
     "statements": 8,
     "syntax_sha256": "817decc4a06f7df881512d2c8b9fa3f7230eb6ee8126f9cce3777f7f21e45dde",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "nxos-otv": {
+          "overlay-interface": [
+            {
+              "control-group": "239.1.1.1",
+              "enabled": true,
+              "extend-vlan": [
+                220
+              ],
+              "id": 1,
+              "join-interface": "ethernet 2/1"
+            }
+          ],
+          "profile": "nxos",
+          "site-identifier": "0x1234",
+          "site-vlan": 100
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "otv"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-otv-edit-then-prune": {
+    "native_sha256": "b3fb2740da79c82062d8fb1b767d07420453ece6426fd1c5d98171816790e7dc",
+    "statements": 11,
+    "syntax_sha256": "a026ad00fe07f14e8d4bdc66c17bc2d57be76b240bf139e24f867f6f254d7438",
+    "typed": {
+      "opennv-rosetta:device": {
+        "nxos-otv": {
+          "overlay-interface": [
+            {
+              "control-group": "239.1.1.2",
+              "data-group": [
+                "232.1.1.0/28"
+              ],
+              "enabled": false,
+              "extend-vlan": [
+                2,
+                5,
+                7,
+                220,
+                221,
+                222
+              ],
+              "id": 2,
+              "join-interface": "port-channel 22"
+            }
+          ],
+          "profile": "nxos",
+          "site-identifier": "0x1234",
+          "site-vlan": 100
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "otv"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-otv-multicast-data-range": {
+    "native_sha256": "9ad0b2ccdb3f89c7a9d900d967dfaf425710805af5708586311fd50500602e40",
+    "statements": 9,
+    "syntax_sha256": "13a1a91bbfa081bf1ac42f961734a744a7716bd57426e67fed04b893ef342ae0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "nxos-otv": {
+          "overlay-interface": [
+            {
+              "control-group": "239.1.1.2",
+              "data-group": [
+                "232.1.1.0/28"
+              ],
+              "enabled": true,
+              "extend-vlan": [
+                2,
+                5,
+                6,
+                7
+              ],
+              "id": 2,
+              "join-interface": "port-channel 22"
+            }
+          ],
+          "profile": "nxos",
+          "site-identifier": "0x1234",
+          "site-vlan": 100
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "otv"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-pacl-bind": {
     "native_sha256": "20d8e65b8c511c4a143b20372cd1bb917bced9e1951fe0b1b7544668bac42e70",

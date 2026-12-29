@@ -2759,3 +2759,29 @@ eos-jump-in-and-next-out|Route maps
 eos-aging-scope-discard|Bridging and FDB
 vyos-policy-step-next|Route maps
 vyos-policy-step-goto|Route maps
+ios-bgp-hold-minimum|Timers and restart
+ios-bgp-recovery-timers|Timers and restart
+iosxe-bgp-hold-minimum|Timers and restart
+iosxe-bgp-recovery-timers|Timers and restart
+iosxe-sdwan-template-bgp-restart-off|Timers and restart
+iosxe-sdwan-template-bgp-hold-minimum|Timers and restart
+nxos-bgp-process-stale-wait|Timers and restart
+nxos-isis-paths-on-bgp|IS-IS
+nxos-isis-paths-dual-suppress|IS-IS
+nxos-isis-paths-always-suppress|IS-IS
+eos-isis-level2-ethernet-peer|IS-IS
+eos-bgp-process-restart-timers|Timers and restart
+eos-bgp-process-timers-disabled|Timers and restart
+eos-bgp-process-timers-upper|Timers and restart
+eos-bgp-process-timers-minimum|Timers and restart
+eos-vrrp-shared-secondary|FHRP VRRP
+eos-vrrp-line-protocol-shutdown|FHRP VRRP
+eos-vrrp-line-protocol-decrement|FHRP VRRP
+nxos-evpn-bgw-one-vni|DC interconnect
+nxos-evpn-bgw-two-vnis|DC interconnect
+iosxe-bgp-process-neighbor-override|Timers and restart
+iosxr-bng-ipoe-ipv4-template|BNG and service policies
+iosxr-bng-ipoe-ipv6-template|BNG and service policies
+iosxr-bng-ipoe-dual-accounting|BNG and service policies
+nxos-otv-multicast-data-range|OTV
+nxos-otv-edit-then-prune|OTV

@@ -1,0 +1,458 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-gateway-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "gateway-primary",
+      "expected_readback": [
+        "ip routing",
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.101/24",
+        "   vrrp 42 priority-level 120",
+        "   vrrp 42 ipv4 192.0.2.100"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip routing",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "no switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "ip address 192.0.2.101/24",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "vrrp 42 priority-level 120",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "vrrp 42 ipv4 192.0.2.100",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.101/24",
+        "   vrrp 42 priority-level 120",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "ip routing"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "gateway-advertisement",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 advertisement interval 5"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "vrrp 42 advertisement interval 5",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   vrrp 42 advertisement interval 5",
+        "   vrrp 42 ipv4 192.0.2.100"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "gateway-preempt-off",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   no vrrp 42 preempt"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "no vrrp 42 preempt",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   no vrrp 42 preempt",
+        "   vrrp 42 ipv4 192.0.2.100"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "gateway-secondary",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 ipv4 192.0.2.120 secondary"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "vrrp 42 ipv4 192.0.2.120 secondary",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 ipv4 192.0.2.120 secondary"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "gateway-track-shutdown",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 tracked-object LAB-PEER-DOWN shutdown"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "vrrp 42 tracked-object LAB-PEER-DOWN shutdown",
+          "mode": "interface",
+          "status": "cli_rejected",
+          "attempts": 1,
+          "cli_reason": "invalid_input"
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100"
+      ],
+      "missing": [
+        "   vrrp 42 tracked-object LAB-PEER-DOWN shutdown"
+      ],
+      "failed_command_index": 2,
+      "failed_command": "vrrp 42 tracked-object LAB-PEER-DOWN shutdown",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    },
+    {
+      "id": "gateway-priority-short",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 priority-level 110"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "vrrp 42 priority 110",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   vrrp 42 priority-level 110",
+        "   vrrp 42 ipv4 192.0.2.100"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "gateway-bgp-timers",
+      "expected_readback": [
+        "router bgp 64512",
+        "   timers bgp 30 90"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "timers bgp 30 90",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   timers bgp 30 90"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "gateway-bgp-graceful-restart",
+      "expected_readback": [
+        "router bgp 64512",
+        "   graceful-restart"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "graceful-restart",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   graceful-restart"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "gateway-bgp-stale-time",
+      "expected_readback": [
+        "router bgp 64512",
+        "   graceful-restart stalepath-time 500"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "graceful-restart stalepath-time 500",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   graceful-restart stalepath-time 500"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-29T01:40:50.088721+00:00"
+}

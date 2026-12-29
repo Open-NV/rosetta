@@ -51,10 +51,63 @@ def test_nxos_nve_vlan_mapping_and_anycast_gateway_round_trip():
     assert interface_lines("nxos", "nve1", data) == [
         "source-interface Loopback1",
         "host-reachability protocol bgp",
-        "member vni 10220 ingress-replication protocol bgp",
+        "member vni 10220",
+        " ingress-replication protocol bgp",
     ]
     assert interface_lines("nxos", "Vlan220", data) == ["fabric forwarding mode anycast-gateway"]
     assert interface_names(data) == {"nve1", "Vlan220"}
+
+
+def test_nxos_multisite_bgw_requires_and_round_trips_complete_site_and_nve():
+    native = (
+        "feature nv overlay\n"
+        "evpn multisite border-gateway 100\n"
+        "interface nve1\n"
+        " source-interface loopback1\n"
+        " host-reachability protocol bgp\n"
+        " multisite border-gateway interface loopback10\n"
+        " member vni 50120 ingress-replication protocol bgp\n"
+    )
+    data = project("nxos", native)
+    assert data["multisite-site-id"] == "100"
+    assert data["nve-interface"][0]["multisite-border-gateway-interface"] == "Loopback10"
+    assert render_definitions("nxos", data) == (
+        "feature nv overlay\nevpn multisite border-gateway 100\n"
+    )
+    assert interface_lines("nxos", "nve1", data) == [
+        "source-interface Loopback1",
+        "host-reachability protocol bgp",
+        "multisite border-gateway interface Loopback10",
+        "member vni 50120",
+        " ingress-replication protocol bgp",
+    ]
+
+
+@pytest.mark.parametrize(
+    "native",
+    [
+        "interface nve1\n multisite border-gateway interface loopback10\n",
+        "evpn multisite border-gateway 100\ninterface nve1\n"
+        " source-interface loopback1\n host-reachability protocol bgp\n"
+        " multisite border-gateway interface loopback1\n"
+        " member vni 50120 ingress-replication protocol bgp\n",
+        "evpn multisite border-gateway 0\n",
+        "evpn multisite border-gateway 281474976710656\n",
+        "evpn multisite border-gateway 100\nevpn multisite border-gateway 101\n",
+    ],
+)
+def test_nxos_multisite_bgw_rejects_incomplete_or_invalid_context(native):
+    with pytest.raises(ConfigError):
+        project("nxos", native)
+
+
+def test_nxos_multisite_bgw_fragment_stays_incomplete():
+    fragment = (
+        "interface loopback10\n ip address 192.0.2.10/32\n"
+        "interface nve1\n multisite border-gateway interface loopback10\n"
+    )
+    with pytest.raises(ConfigError):
+        project("nxos", fragment)
 
 
 def test_iosxe_nve_and_all_active_esi_are_profile_specific():

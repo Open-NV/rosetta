@@ -1,0 +1,94 @@
+{
+  "case_set_id": "eos-isis-peer-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "192.0.2.10",
+    "router isis",
+    "EOS-ISIS-LAB"
+  ],
+  "cases": [
+    {
+      "id": "isis-peer-process",
+      "source": "https://www.arista.com/en/um-eos/eos-is-is",
+      "assumption": "Use an explicit synthetic NET and a single Level 2 IPv4 address family.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip routing",
+          "mode": "global",
+          "retries": 6,
+          "retry_delay": 15
+        },
+        {
+          "command": "router isis EOS-ISIS-LAB",
+          "mode": "isis"
+        },
+        {
+          "command": "net 49.0001.0000.0000.0101.00",
+          "mode": "isis"
+        },
+        {
+          "command": "is-type level-2",
+          "mode": "isis"
+        },
+        {
+          "command": "address-family ipv4 unicast",
+          "mode": "isis-af"
+        }
+      ],
+      "expected": [
+        "ip routing",
+        "router isis EOS-ISIS-LAB",
+        "   net 49.0001.0000.0000.0101.00",
+        "   is-type level-2",
+        "   address-family ipv4 unicast"
+      ]
+    },
+    {
+      "id": "isis-peer-link",
+      "source": "https://www.arista.com/en/um-eos/eos-is-is",
+      "assumption": "Enable the same IS-IS process on a routed point-to-point Ethernet handoff.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "no switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "ip address 192.0.2.101/30",
+          "mode": "interface"
+        },
+        {
+          "command": "isis enable EOS-ISIS-LAB",
+          "mode": "interface"
+        },
+        {
+          "command": "isis network point-to-point",
+          "mode": "interface"
+        },
+        {
+          "command": "isis metric 45",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.101/30",
+        "   isis enable EOS-ISIS-LAB",
+        "   isis network point-to-point",
+        "   isis metric 45"
+      ]
+    }
+  ]
+}

@@ -77,6 +77,16 @@ def command(platform, interfaces, s):
     if cfg is None:
         return False
     line = s.command
+    # EOS expresses preemption-off as an unqualified negative command rather
+    # than a positive setting inside the VRRP group.
+    if (
+        platform == "eos"
+        and len(s.parents) == 1
+        and (m := re.fullmatch(r"no vrrp ([0-9]+) preempt", line))
+    ):
+        row = group(cfg, platform, "vrrp", m[1], "shared")
+        put(row, "no-preempt", True)
+        return True
     if len(s.parents) == 2:
         row = nested(platform, cfg, s.parents[1])
         if row is None:
@@ -102,7 +112,7 @@ def command(platform, interfaces, s):
     family = row["family"]
     af = row.get("address-family-mode", False)
     eos = platform == "eos"
-    if m := re.fullmatch(("priority-level" if eos else "priority") + r" ([0-9]+)", line):
+    if m := re.fullmatch(("priority(?:-level)?" if eos else "priority") + r" ([0-9]+)", line):
         put(row, "priority", decimal(m[1], 255))
     elif m := re.fullmatch(r"preempt(?: delay minimum ([0-9]+))?", line):
         put(row, "preempt", True)
@@ -140,6 +150,10 @@ def command(platform, interfaces, s):
         put(row, "ipv4-version", int(m[1]))
     elif eos and (m := re.fullmatch(r"ipv([46]) (\S+)", line)):
         put(row, "ipv" + m[1] + "-address", ip(m[2], family=int(m[1])))
+    elif eos and (m := re.fullmatch(r"ipv4 (\S+) secondary", line)):
+        add(row, "ipv4-secondary-address", ip(m[1], family=4))
+    elif eos and (m := re.fullmatch(r"advertisement interval ([0-9]+)", line)):
+        put(row, "advertisement-seconds", decimal(m[1], 255))
     elif af and (m := re.fullmatch(r"address (\S+) primary", line)):
         put(row, family + "-address", ip(m[1], family=int(family[-1])))
     elif (
@@ -151,6 +165,8 @@ def command(platform, interfaces, s):
         add(row, "additional-address", ip(m[1], "interface", 6))
     elif not (af or eos) and (m := re.fullmatch(r"ip (\S+)", line)):
         put(row, family + "-address", ip(m[1], family=int(family[-1])))
+    elif eos and (m := re.fullmatch(r"tracked-object (\S+) shutdown", line)):
+        add(row, "shutdown-track", {"object": m[1]})
     elif m := re.fullmatch(tracking_label(row) + r" (\S+) decrement ([0-9]+)", line):
         if not eos:
             decimal(m[1], 1000)
@@ -274,14 +290,25 @@ def validate_interface(cfg):
                 raise ConfigError("VRRP family syntax does not match profile")
         if "preempt-delay" in row and not row.get("preempt"):
             raise ConfigError("Preempt delay without preemption")
+        if "no-preempt" in row and (
+            p != "eos"
+            or row["no-preempt"] is not True
+            or row.get("preempt")
+            or "preempt-delay" in row
+        ):
+            raise ConfigError("Invalid explicit VRRP preemption disable")
         if ("hello" in row) != ("hold" in row) or "hold" in row and row["hold"] <= row["hello"]:
             raise ConfigError("Invalid first-hop hello and hold timers")
         if proto == "vrrp" and "hello" in row:
             raise ConfigError("VRRP uses an advertisement interval")
         if "advertisement-ms" in row and (not af or row["advertisement-ms"] < 100):
             raise ConfigError("Invalid VRRP advertisement interval in milliseconds")
-        if "advertisement-seconds" in row and (af or proto != "vrrp" or p == "eos"):
+        if "advertisement-seconds" in row and (
+            af or proto != "vrrp" or (p == "eos" and not 1 <= row["advertisement-seconds"] <= 255)
+        ):
             raise ConfigError("Invalid VRRP advertisement interval in seconds")
+        if "advertisement-seconds" in row and p not in {"eos", "ios", "iosxe"}:
+            raise ConfigError("VRRP advertisement interval is outside the profile")
         if proto != "glbp" and row.keys() & {
             "weighting",
             "forwarder-preempt-delay",
@@ -293,6 +320,12 @@ def validate_interface(cfg):
                 raise ConfigError("Inconsistent GLBP weighting thresholds")
         if "ipv4-version" in row and p != "eos":
             raise ConfigError("Unexpected IPv4 VRRP version selector")
+        if "ipv4-secondary-address" in row and (p != "eos" or "ipv4-address" not in row):
+            raise ConfigError("IPv4 secondary VRRP addresses require EOS")
+        for addr in row.get("ipv4-secondary-address", []):
+            unicast(addr, 4)
+            if addr == row.get("ipv4-address"):
+                raise ConfigError("Duplicate primary and secondary VRRP address")
         for version in (4, 6):
             key = f"ipv{version}-address"
             if key in row:
@@ -308,6 +341,8 @@ def validate_interface(cfg):
         for track in row.get("priority-track", []):
             if p != "eos" and decimal(track["object"], 1000) == 0:
                 raise ConfigError("Invalid tracking reference")
+        if "shutdown-track" in row and p != "eos":
+            raise ConfigError("Tracked shutdown requires an EOS VRRP group")
 
 
 def global_lines(platform, system):
@@ -375,9 +410,15 @@ def interface_lines(platform, cfg):
         if row.get("preempt"):
             delay = f" delay minimum {row['preempt-delay']}" if "preempt-delay" in row else ""
             out.append(lead + "preempt" + delay)
+        if row.get("no-preempt"):
+            out.append(f" no vrrp {n} preempt")
+        if "advertisement-seconds" in row and platform == "eos":
+            out.append(lead + f"advertisement interval {row['advertisement-seconds']}")
         if "hello" in row:
             out.append(lead + f"timers {row['hello']} {row['hold']}")
         for key in ("advertisement-ms", "advertisement-seconds"):
+            if key == "advertisement-seconds" and platform == "eos":
+                continue
             if key in row:
                 out.append(lead + "timers advertise " + str(row[key]))
         if "load-balancing" in row:
@@ -392,6 +433,10 @@ def interface_lines(platform, cfg):
             out.append(
                 lead + f"{tracking_label(row)} {track['object']} decrement {track['decrement']}"
             )
+        for track in row.get("shutdown-track", []):
+            if platform != "eos":
+                raise ConfigError("Tracked shutdown requires EOS")
+            out.append(lead + f"tracked-object {track['object']} shutdown")
         for fam in ("ipv4", "ipv6"):
             if value := row.get(fam + "-address"):
                 if af:
@@ -402,4 +447,6 @@ def interface_lines(platform, cfg):
                     out.append(lead + "ip " + value)
         for addr in row.get("additional-address", []):
             out.append(lead + "address " + addr)
+        for addr in row.get("ipv4-secondary-address", []):
+            out.append(lead + f"ipv4 {addr} secondary")
     return out

@@ -1,0 +1,273 @@
+"""Offline tests for autonomous IOS XE BGP tuning observations."""
+
+from __future__ import annotations
+
+import os
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from lab.c8000v import replay_tuning
+from opennv_rosetta import ConfigError
+
+ROOT = Path(__file__).parents[2]
+RUNNER = ROOT / "lab/c8000v/run-c8000v.exp"
+
+
+def artifact(commands=None, readbacks=None):
+    commands = commands or ["accepted"] * len(replay_tuning.EXPECTED)
+    readbacks = readbacks or ["matched"] * len(replay_tuning.EXPECTED)
+    lines = [replay_tuning.HEADER, *replay_tuning.EXPECTED, replay_tuning.COMMAND_RESULTS]
+    lines.extend(f"command {index} {value}" for index, value in enumerate(commands, 1))
+    lines.append(replay_tuning.READBACK_RESULTS)
+    lines.extend(f"readback {index} {value}" for index, value in enumerate(readbacks, 1))
+    return ("\n".join(lines) + "\n").encode("ascii")
+
+
+def test_replay_preserves_command_and_readback_outcomes_independently():
+    commands = ["accepted"] * len(replay_tuning.EXPECTED)
+    commands[2] = "rejected-invalid-input"
+    readbacks = ["matched"] * len(replay_tuning.EXPECTED)
+    readbacks[2] = "not-present"
+    assert replay_tuning.verify_status(b"complete\n") == "complete"
+    assert replay_tuning.verify(artifact(commands, readbacks)) == {
+        "commands": commands,
+        "readbacks": readbacks,
+    }
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        b"",
+        b"complete",
+        b"complete\ncomplete\n",
+        b"raw console output\n",
+    ],
+)
+def test_replay_rejects_nonfixed_status(raw):
+    with pytest.raises(ConfigError):
+        replay_tuning.verify_status(raw)
+
+
+@pytest.mark.parametrize(
+    "mutate",
+    [
+        lambda lines: lines.__setitem__(1, "router bgp 64513"),
+        lambda lines: lines.__setitem__(10, "command 1 accepted extra"),
+        lambda lines: lines.__setitem__(11, "command 2 raw-console-secret"),
+        lambda lines: lines.__setitem__(20, "readback 2 canonical-secret"),
+        lambda lines: lines.append("neighbor 192.0.2.11 password secret"),
+    ],
+)
+def test_replay_rejects_changed_or_unsanitized_capture(mutate):
+    lines = artifact().decode("ascii").splitlines()
+    mutate(lines)
+    raw = ("\n".join(lines) + "\n").encode("ascii")
+    with pytest.raises(ConfigError):
+        replay_tuning.verify(raw)
+
+
+CONSOLE = r"""#!/usr/bin/env python3
+import os
+import sys
+
+case = os.environ["TUNING_CASE"]
+candidate = [
+    "router bgp 64512",
+    "bgp router-id 192.0.2.201",
+    "timers bgp 30 90 45",
+    "bgp graceful-restart",
+    "bgp graceful-restart restart-time 130",
+    "bgp graceful-restart stalepath-time 350",
+    "neighbor 192.0.2.11 remote-as 64513",
+    "neighbor 192.0.2.11 timers 15 45",
+]
+accepted = []
+index = 0
+show_count = 0
+def prompt(value):
+    print(value, end="", flush=True)
+    return input()
+
+print("Cisco IOS XE Software, Version synthetic")
+assert prompt("Would you like to enter the initial configuration dialog? [yes/no]: ") == "no"
+assert prompt("Would you like to terminate autoinstall? [yes]: ") == "yes"
+assert prompt("Press RETURN to get started!") == ""
+assert prompt("Router>") == "enable"
+state = "Router#"
+while True:
+    print(state, end="", flush=True)
+    command = input()
+    if command == "configure terminal":
+        state = "Router(config)#" if state == "Router#" else "ROSETTA-C8000V(config)#"
+    elif command == "hostname ROSETTA-C8000V":
+        state = "ROSETTA-C8000V(config)#"
+    elif command == "end":
+        state = "ROSETTA-C8000V#"
+    elif command == "terminal length 0":
+        state = "ROSETTA-C8000V#" if state == "ROSETTA-C8000V#" else state
+    elif command == "show running-config":
+        show_count += 1
+        print("Building configuration...")
+        print("Current configuration : 900 bytes")
+        print("hostname ROSETTA-C8000V")
+        print("!")
+        if case == "preexisting" and show_count == 1:
+            print("router bgp 64500")
+            print(" neighbor 192.0.2.99 remote-as 64500")
+        elif show_count > 1:
+            for line in accepted:
+                if case == "default-difference" and line == "bgp graceful-restart":
+                    continue
+                print(line if line == "router bgp 64512" else " " + line)
+            if case == "secret":
+                print(" neighbor 192.0.2.11 password PRIVATE-CANARY")
+        print("!")
+        print("end")
+        state = "ROSETTA-C8000V#"
+    elif command == "router bgp 64512":
+        index += 1
+        if case == "reject-timer" and index == 3:
+            print("% Invalid input detected")
+        else:
+            accepted.append(command)
+            state = "ROSETTA-C8000V(config-router)#"
+    elif command in candidate:
+        index += 1
+        if case == "reject-timer" and index == 3:
+            print("% Invalid input detected")
+        else:
+            accepted.append(command)
+    else:
+        raise AssertionError("unexpected synthetic command")
+"""
+
+
+@pytest.mark.parametrize("scenario", ["success", "reject-timer", "default-difference", "secret"])
+def test_expect_runner_keeps_per_command_acceptance_and_readback(tmp_path, scenario):
+    if not shutil.which("expect"):
+        pytest.skip("requires Tcl Expect")
+    emulator = tmp_path / "qemu-system-x86_64"
+    emulator.write_text(CONSOLE, encoding="utf-8")
+    emulator.chmod(0o700)
+    capture = tmp_path / "readback.txt"
+    result = subprocess.run(
+        ["expect", "-f", str(RUNNER), "dummy.qcow2", str(capture)],
+        env={
+            **os.environ,
+            "PATH": str(tmp_path) + os.pathsep + os.environ["PATH"],
+            "ROSETTA_C8000V_READBACK": "tuning",
+            "ROSETTA_C8000V_SETTLE": "0",
+            "TUNING_CASE": scenario,
+        },
+        capture_output=True,
+        text=True,
+        timeout=10,
+    )
+    status_path = tmp_path / "c8000v-tuning-status.txt"
+    assert status_path.exists(), result.stderr + result.stdout
+    assert replay_tuning.verify_status(status_path.read_bytes()) == "complete"
+    assert result.returncode == 0, result.stderr + result.stdout
+    evidence = replay_tuning.verify(capture.read_bytes())
+    assert "PRIVATE-CANARY" not in capture.read_text(encoding="ascii")
+    if scenario == "reject-timer":
+        assert evidence["commands"][2] == "rejected-invalid-input"
+        assert evidence["readbacks"][2] == "not-present"
+    elif scenario == "default-difference":
+        assert evidence["commands"][3] == "accepted"
+        assert evidence["readbacks"][3] == "not-present"
+    else:
+        assert evidence["commands"] == ["accepted"] * len(replay_tuning.EXPECTED)
+
+
+def test_expect_runner_refuses_a_preexisting_process(tmp_path):
+    if not shutil.which("expect"):
+        pytest.skip("requires Tcl Expect")
+    emulator = tmp_path / "qemu-system-x86_64"
+    emulator.write_text(CONSOLE, encoding="utf-8")
+    emulator.chmod(0o700)
+    capture = tmp_path / "readback.txt"
+    result = subprocess.run(
+        ["expect", "-f", str(RUNNER), "dummy.qcow2", str(capture)],
+        env={
+            **os.environ,
+            "PATH": str(tmp_path) + os.pathsep + os.environ["PATH"],
+            "ROSETTA_C8000V_READBACK": "tuning",
+            "ROSETTA_C8000V_SETTLE": "0",
+            "TUNING_CASE": "preexisting",
+        },
+        capture_output=True,
+        text=True,
+        timeout=10,
+    )
+    status_path = tmp_path / "c8000v-tuning-status.txt"
+    assert result.returncode != 0
+    assert status_path.read_text(encoding="ascii") == "preexisting-bgp\n"
+    assert not capture.exists()
+
+
+def test_17185_tuning_capture_and_independent_candidate():
+    import json
+    from datetime import datetime
+    from hashlib import sha256
+
+    from opennv_rosetta import check_device
+
+    root = Path(__file__).resolve().parents[2]
+    out = root / "fixtures/captures/iosxe/c8000v-tuning"
+    assert {p.name for p in out.iterdir()} == {"trial-1.json", "readback.txt"}
+    trial = json.loads((out / "trial-1.json").read_bytes())
+    previous = json.loads((out.parent / "c8000v-bgp/trial-2.json").read_bytes())
+    for field in (
+        "platform",
+        "release",
+        "image",
+        "image_sha512",
+        "source",
+        "emulator",
+        "resources",
+    ):
+        assert trial[field] == previous[field]
+    assert trial["release"] == "17.18.5"
+    assert datetime.fromisoformat(trial["started_utc"]) < datetime.fromisoformat(
+        trial["finished_utc"]
+    )
+    assert trial["status"] == "complete" and trial["evidence"] == "local-readback"
+    assert trial["readback_verified"] is True
+    assert not any(
+        trial[k]
+        for k in ("peer_tested", "forwarding_tested", "persistence_tested", "restart_tested")
+    )
+    assert set(trial["runner_sha256"]) == {
+        "lab/c8000v/" + name
+        for name in (
+            "run.sh",
+            "run-container.sh",
+            "Dockerfile",
+            "run-c8000v.exp",
+            "run-c8000v-tuning.exp",
+            "run-c8000v-full-readback.exp",
+            "bgp-tuning.cfg",
+            "replay_tuning.py",
+        )
+    }
+    for path, digest in trial["runner_sha256"].items():
+        assert sha256((root / path).read_bytes()).hexdigest() == digest
+    raw = (out / "readback.txt").read_bytes()
+    assert sha256(raw).hexdigest() == trial["readback_sha256"]
+    results = replay_tuning.verify(raw)
+    assert results["commands"] == trial["command_results"] == ["accepted"] * 8
+    assert results["readbacks"] == trial["readback_results"] == ["matched"] * 8
+    assert trial["candidate"] == "lab/c8000v/bgp-tuning.cfg"
+    cases = json.loads((root / "fixtures/research/iosxe.json").read_bytes())
+    original = next(r for r in cases if r["id"] == trial["research_id"])["native"]
+    assert original == (root / trial["candidate"]).read_text()
+    assert original.splitlines() == replay_tuning.EXPECTED and trial["candidate_lines"] == 8
+    offline = check_device("iosxe", original).candidate
+    assert (
+        offline.round_trip
+        and "bgp-global-session-timers-and-restart-review-required" in offline.issues
+    )

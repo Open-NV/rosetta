@@ -1503,5 +1503,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
     "assumption": "Synthetic numbered Ethernet handoff. The qualified cEdge interface form requires Manager preview. The provisioned interface address and VPN must agree with the template. Verify ICMP generation and actual response delivery independently.",
     "native": "interface GigabitEthernet2\n ip address 192.0.2.14 255.255.255.252\n ip redirects\n"
+  },
+  {
+    "id": "iosxe-sdwan-template-bgp-restart-off",
+    "feature": "timers-and-restart",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html",
+    "assumption": "Global CLI template form qualified in 17.2.1r. Confirm release-specific Manager preview. BGP graceful restart is independent of OMP.",
+    "native": "router bgp 64496\n no bgp graceful-restart\n"
+  },
+  {
+    "id": "iosxe-sdwan-template-bgp-hold-minimum",
+    "feature": "timers-and-restart",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html",
+    "assumption": "The timer command is qualified for vManage CLI templates in 17.2.1v. Check device role, peer minimum and Manager rendering for the deployed train.",
+    "native": "router bgp 64512\n timers bgp 30 90 45\n bgp graceful-restart\n"
   }
 ]

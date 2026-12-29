@@ -3615,5 +3615,100 @@
         }
       }
     }
+  },
+  {
+    "id": "macsec-template-mka",
+    "native": "set interfaces macsec macsec5 source-interface eth5\nset interfaces macsec macsec5 security cipher gcm-aes-128\nset interfaces macsec macsec5 security encrypt\nset interfaces macsec macsec5 security mka cak '${LAB_CAK_128_HEX}'\nset interfaces macsec macsec5 security mka ckn '${LAB_CKN_64_HEX}'\nset interfaces macsec macsec5 security mka priority 8\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "macsec5",
+              "config": {
+                "name": "macsec5",
+                "vyos-macsec": {
+                  "source-interface": "eth5",
+                  "cipher": "gcm-aes-128",
+                  "encrypt": true,
+                  "mka-cak-template": true,
+                  "mka-ckn-template": true,
+                  "mka-priority": 8
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-template-static",
+    "native": "set interfaces macsec macsec5 source-interface eth5\nset interfaces macsec macsec5 security cipher gcm-aes-128\nset interfaces macsec macsec5 security encrypt\nset interfaces macsec macsec5 security static key '${LAB_CAK_128_HEX}'\nset interfaces macsec macsec5 security static peer WEST mac 02:00:00:00:00:05\nset interfaces macsec macsec5 security static peer WEST key '${LAB_PEER_CAK_128_HEX}'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "macsec5",
+              "config": {
+                "name": "macsec5",
+                "vyos-macsec": {
+                  "source-interface": "eth5",
+                  "cipher": "gcm-aes-128",
+                  "encrypt": true,
+                  "static-tx-template": true,
+                  "static-peer": [
+                    {
+                      "name": "WEST",
+                      "mac": "02:00:00:00:00:05",
+                      "static-rx-template": true
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-process-stalepath-1",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp parameters graceful-restart stalepath-time 1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "vyos",
+                "stale-path-time": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-process-stalepath-360",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp parameters graceful-restart stalepath-time 360\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "process-tuning": {
+                "profile": "vyos",
+                "stale-path-time": 360
+              }
+            }
+          }
+        }
+      }
+    }
   }
 ]

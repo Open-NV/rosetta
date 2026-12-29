@@ -439,3 +439,23 @@ To check the stored evidence offline, run the following command from the checkou
 ```sh
 python lab/c8000v/replay_bgp.py fixtures/captures/iosxe/c8000v-bgp/readback.txt
 ```
+
+## BGP process and peer timers
+
+The [fixed candidate](bgp-tuning.cfg) tests global timers, restart settings and a neighbor-specific override in one autonomous IOS XE process. Use a fresh isolated guest and a new external capture directory. As with the neighbor trial, review the image and cache requirements above before running.
+
+```sh
+bash lab/c8000v/run.sh build
+bash lab/c8000v/run.sh tuning
+bash lab/c8000v/run.sh status
+```
+
+The [runner](run-c8000v-tuning.exp) checks for a clean BGP baseline, records the immediate outcome of each command and independently counts exact lines in the final running configuration under AS 64512. It stores only fixed input text and allowlisted per-command results. A complete trial can include rejections, duplicate lines, absent settings or unavailable readback. A missing line alone cannot distinguish default suppression from a different spelling or an unapplied command.
+
+[Trial 1](../../fixtures/captures/iosxe/c8000v-tuning/trial-1.json) on 17.18.5 accepted all eight commands and matched each once. The [filtered record](../../fixtures/captures/iosxe/c8000v-tuning/readback.txt) cannot be used to reconstruct the surrounding configuration. The 30/90/45 global timers, separate graceful-restart command, restart and stale-path timers of 130/350 and the peer override of 15/45 all coexist in this build. The isolated guest had no connected BGP peer. No timer negotiation, forwarding retention, restart, save or reload was exercised.
+
+To replay the archived results and the simulated error paths offline, run the focused tests. The archived trial pins all eight source inputs and the filtered output by SHA-256.
+
+```sh
+python -m pytest -q tests/opennv/test_c8000v_tuning.py
+```
