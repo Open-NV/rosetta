@@ -14,6 +14,8 @@ The eight target profiles have different evidence and implementation coverage.
 - [Install and run the offline tests](#try-it-offline). Try the [partner WAN configurations](fixtures/devices/wan-tracking/README.md) to see how the model separates identical prefixes in two VRFs.
 - [Replay the stored results](docs/recorded-readbacks.md) or [run one isolated guest](lab/README.md). The [VyOS BGP warning](docs/vyos-bgp-redistribution.md#what-the-rolling-iso-retained) illustrates why successful readback and deployment readiness are separate checks.
 
+Use the [image inventory](lab/images.json) to identify the required OS or service. The [local file check](lab/README.md#identify-a-local-image) compares a downloaded artifact with a saved trial without booting it.
+
 ## Build a lab plan
 
 From the checkout, select all eight profiles or name just the ones in a change.

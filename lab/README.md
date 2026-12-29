@@ -36,6 +36,30 @@ Each record applies only to the named build, interface type and measured operati
 
 These facts describe one local campaign. They are not software support statements. A reference platform supplied by Cisco Modeling Labs is [restricted to its licensed environment](https://developer.cisco.com/docs/modeling-labs/vm-images-for-cml-labs/) unless independent rights are available. Keep all images and credentials outside this repository. Local lab runs are opt-in and separate from CI.
 
+## Identify a local image
+
+The [target list](images.json) covers all eight profiles. Separate entries
+track classic IOS routing and switching, XRd and XRv, and the two XE
+management modes. List targets or compare one local file without starting
+a guest, importing an image or using the network.
+
+```sh
+python3 -I tools/lab_images.py
+python3 -I tools/lab_images.py --json
+python3 -I tools/lab_images.py --verify ceosarm "$EOS_ARCHIVE_PATH"
+python3 -I tools/lab_images.py --json --verify c8000v "$C8000V_IMAGE_PATH"
+```
+
+Set each path to the original file outside the checkout. The [checker](../tools/lab_images.py)
+reads one regular file and compares its size and digest with the selected
+record. Exit codes are 0 for a match, 1 for different bytes and 2 for an
+unreadable file or unavailable target. A match identifies the same bytes
+used for a recorded trial. The Nexus status remains `boot-incomplete`
+even if the file matches. The [SONiC endpoint](sonic/README.md) tracks a
+moving branch. Its local digest alone cannot establish publisher identity.
+Continue to use the licensed source, vendor verification procedure and
+runner checks, including the VyOS detached signature.
+
 ## Confirmed local observations
 
 The [dual-stack relay candidate](vyos/relaydual/README.md) and the

@@ -1,0 +1,127 @@
+[
+  {
+    "id": "iosv",
+    "platform": "ios",
+    "target": "CML IOSv",
+    "status": "cml-required",
+    "source": "https://developer.cisco.com/docs/modeling-labs/iosv/",
+    "scope": "Routing target. Run only in an authorized CML environment unless separately licensed."
+  },
+  {
+    "id": "iosvl2",
+    "platform": "ios",
+    "target": "IOSvL2",
+    "status": "cml-required",
+    "source": "https://developer.cisco.com/docs/modeling-labs/iosvl2/",
+    "scope": "Ethernet switching target. Use a licensed switching image and check its individual feature tests."
+  },
+  {
+    "id": "c8000v",
+    "platform": "iosxe",
+    "target": "Catalyst 8000V 17.18.5",
+    "status": "observations",
+    "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+    "scope": "Autonomous global BGP configuration observations. Physical switching and controller delivery require separate checks.",
+    "evidence": "fixtures/captures/iosxe/c8000v-limitdefaults/trial-2.json",
+    "artifact": {
+      "filename": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+      "bytes": 1973747712,
+      "algorithm": "sha512",
+      "digest": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+      "evidence_key": "image_sha512",
+      "verification": "Cisco SHA-512"
+    }
+  },
+  {
+    "id": "cedge",
+    "platform": "iosxe_sdwan",
+    "target": "Catalyst SD-WAN",
+    "status": "controller-required",
+    "source": "https://software.cisco.com/download/home/286327102/type",
+    "scope": "Requires a lab identity, Manager, validator and controller. No onboarded cEdge was tested."
+  },
+  {
+    "id": "n9300v-lite",
+    "platform": "nxos",
+    "target": "Nexus 9300v Lite 10.7(1)",
+    "status": "boot-incomplete",
+    "source": "https://software.cisco.com/download/home/286312239/type/282088129/release/10.7%281%29",
+    "scope": "Two emulated boots ended before a CLI prompt. Retry on a supported KVM host.",
+    "evidence": "fixtures/captures/nxos/trial-2.json",
+    "artifact": {
+      "filename": "nexus9300v64-lite.10.7.1.qcow2",
+      "bytes": 2173698048,
+      "algorithm": "sha512",
+      "digest": "7de870ef75957b68a73bf14dffa9343cfb25b3af06878e4983f9bd3a5a870cb8853fcdaef7e4f5c17123479adfb166247ad174f94ab23e531874c0dca7fa7d55",
+      "evidence_key": "image_sha512",
+      "verification": "Cisco SHA-512"
+    }
+  },
+  {
+    "id": "xrd",
+    "platform": "iosxr",
+    "target": "XRd",
+    "status": "entitlement-required",
+    "source": "https://software.cisco.com/download/home/286331236/type/280805694/release/25.4.2",
+    "scope": "XRd 25.4.2 access requires a separate entitlement. Confirm deployment prerequisites and mode."
+  },
+  {
+    "id": "xrv9000",
+    "platform": "iosxr",
+    "target": "XRv 9000",
+    "status": "resource-limited",
+    "source": "https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/",
+    "scope": "The 26.2.2 vRR profile needs at least 24 GB of memory, above the local guest budget."
+  },
+  {
+    "id": "ceosarm",
+    "platform": "eos",
+    "target": "cEOSarm Lab 4.35.8M",
+    "status": "observations",
+    "source": "https://www.arista.com/en/support/software-download",
+    "scope": "ARM lab container. The linked observation tests prefix limits in a disposable peer session.",
+    "evidence": "fixtures/captures/eos/prefix-limits/hard-1/trial.json",
+    "artifact": {
+      "filename": "cEOSarm-lab-4.35.8M.tar.xz",
+      "bytes": 588499260,
+      "algorithm": "sha512",
+      "digest": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+      "evidence_key": "archive_sha512",
+      "verification": "Arista archive and adjacent SHA-512"
+    }
+  },
+  {
+    "id": "sonic-vs",
+    "platform": "sonic",
+    "target": "SONiC VS master.1318746-cbd805516",
+    "status": "observations",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md",
+    "scope": "Moving branch. A CONFIG_DB projection cannot establish hardware behavior or FRR activation.",
+    "evidence": "fixtures/captures/sonic/campaigns/sonic-prefix-limits-9/manifest.json",
+    "artifact": {
+      "filename": "docker-sonic-vs.gz",
+      "bytes": 236378737,
+      "algorithm": "sha256",
+      "digest": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+      "evidence_key": "artifact_sha256",
+      "verification": "Local archive SHA-256 only. No independent publisher signature was established."
+    }
+  },
+  {
+    "id": "vyos-rolling",
+    "platform": "vyos",
+    "target": "2026.12.24 rolling generic amd64",
+    "status": "observations",
+    "source": "https://vyos.io/vyos-rolling-release",
+    "scope": "Live ISO. The linked record covers committed AF limit settings on this one rolling build.",
+    "evidence": "fixtures/captures/vyos/aflimits/provenance.json",
+    "artifact": {
+      "filename": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+      "bytes": 653262848,
+      "algorithm": "sha256",
+      "digest": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+      "evidence_key": "iso_sha256",
+      "verification": "Pinned SHA-256 and detached Minisign signature"
+    }
+  }
+]
