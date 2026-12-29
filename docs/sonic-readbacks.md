@@ -28,7 +28,7 @@ passed.
 
 ## Isolated database comparisons
 
-| Isolated run | Exact CONFIG_DB matches | Differences |
+| Isolated run | Exact CONFIG_DB matches | Notes |
 |---|---:|---|
 | [Baseline](../fixtures/captures/sonic/manifest.json) | 28 of 28 | None |
 | [Additional settings](../fixtures/captures/sonic/campaigns/sonic-extra-20/manifest.json) | 18 of 20 | The syslog and LLDP scalar types above |
@@ -41,17 +41,37 @@ passed.
 | [NAT](../fixtures/captures/sonic/campaigns/sonic-nat-4/manifest.json) | 4 of 4 | None |
 | [DHCPv6, PAC and scalar retries](../fixtures/captures/sonic/campaigns/sonic-relay-pac-8/manifest.json) | 6 of 8 | Two PAC cases returned strings for both numeric fields |
 | [OSPF interface scope](../fixtures/captures/sonic/campaigns/sonic-ospf-scope-8/manifest.json) | 8 of 8 | Two of four [input pairs](sonic-frr.md#interface-scope-comparisons) produced indistinguishable static commands |
-| [Flexible counters](sonic-flex.md) | 30 of 30 | 26 groups and four additional cases |
+| [Flexible counters](../fixtures/captures/sonic/campaigns/sonic-flex-30/manifest.json) | 30 of 30 | 26 groups and four additional cases |
 | [Ethernet handoffs](../fixtures/captures/sonic/campaigns/sonic-wan-6/manifest.json) | 6 of 6 | Routed and tagged, /31 and /127, VRFs and admin state |
 | [VXLAN mappings](../fixtures/captures/sonic/campaigns/sonic-fabric-6/manifest.json) | 6 of 6 | Explicit VLAN names, TTL modes, IPv6 and NVO references |
 | [Fabric globals](../fixtures/captures/sonic/campaigns/sonic-fabric-globals-3/manifest.json) | 3 of 3 | Static anycast MAC and EVPN multihoming timers |
-| Total | 243 of 247 | Four distinct input cases with type changes |
+| [Dual ToR mux](../fixtures/captures/sonic/campaigns/sonic-mux-10/manifest.json) | 10 of 10 | Heartbeat and link settings |
+| [Resource monitoring](../fixtures/captures/sonic/campaigns/sonic-resources-8/manifest.json) | 8 of 8 | CRM thresholds |
+| [Password policy](../fixtures/captures/sonic/campaigns/sonic-passwh-9/manifest.json) | 9 of 9 | Expiration, history and complexity settings |
+| [Restart and events](../fixtures/captures/sonic/campaigns/sonic-restart-events-14/manifest.json) | 14 of 14 | Timers and event controls |
+| [DHCP server](../fixtures/captures/sonic/campaigns/sonic-dhcp-6/manifest.json) | 6 of 6 | Static addresses and ranges |
+| [Chassis](../fixtures/captures/sonic/campaigns/sonic-chassis-9/manifest.json) | 9 of 9 | Thermal and platform settings |
+| [Management](../fixtures/captures/sonic/campaigns/sonic-management-9/manifest.json) | 9 of 9 | Management VRF and SSH settings |
+| [ECMP and router advertisements](../fixtures/captures/sonic/campaigns/sonic-ecmp-ra-9/manifest.json) | 9 of 9 | Fine-grained paths and IPv6 announcements |
+| [Routing](../fixtures/captures/sonic/campaigns/sonic-routing-18/manifest.json) | 18 of 18 | BGP groups and address families |
+| [Policy controls](../fixtures/captures/sonic/campaigns/sonic-policy-controls-18/manifest.json) | 18 of 18 | Control-plane policy and related settings |
+| [PFC watchdog](../fixtures/captures/sonic/campaigns/sonic-pfcwd-9/manifest.json) | 9 of 9 | Timers and actions |
+| [Ethernet variants](../fixtures/captures/sonic/campaigns/sonic-ethernet-22/manifest.json) | 22 of 22 | [Naming and Ethernet cases](sonic-ethernet-variants.md) |
+| [Fabric variants](../fixtures/captures/sonic/campaigns/sonic-fabric-30/manifest.json) | 30 of 30 | [Priority maps, scheduling and VXLAN](sonic-fabric-variants.md) |
+| [Linked configurations](../fixtures/captures/sonic/campaigns/sonic-linked-24/manifest.json) | 24 of 24 | [Route dependencies, empty ECMP positions, relay and port QoS](sonic-routes.md) |
+| Total | 438 of 442 | Four distinct input cases with type changes |
 
-These 247 cases use the same Docker VS image. The suite compares each supplied row against an isolated CONFIG_DB write and read. It checks the serialized input digest, each observed field and its JSON type. The public projection omits unrelated rows. A matching port-channel reference, for instance, does not prove the port exists or that the switch can apply that queue map. This test covers database representation only. No MACsec profile, production configuration or key material was used.
+All manifests record the same SONiC VS build, `master.1318746-cbd805516`, and the same local image digest. The totals count each case ID once. A retry with different input types has its own ID. The suite compares each supplied row against an isolated CONFIG_DB write and read. It checks the serialized input digest, each observed field and its JSON type. The public projection omits unrelated rows. A matching port-channel reference, for instance, does not prove the port exists or that the switch can apply that queue map. This test covers database representation only. No MACsec profile, production configuration or key material was used.
 
 ## Database test ledger
 
 [Campaign regression tests](../tests/opennv/test_sonic_capture.py) reconcile every manifest and reject repeated case IDs. [Captured rows and image identities](../fixtures/captures/sonic/) remain available for replay.
+
+Replay all stored cases offline from the repository root. This checks the original mismatches too.
+
+```sh
+.venv/bin/python -m pytest -q tests/opennv/test_sonic_capture.py
+```
 
 A database match is one stage. The [OSPF rendering checks](sonic-frr.md) found two independent cases in which exact storage did not preserve the intended generated FRR configuration. Review those results separately before relying on the affected templates.
 

@@ -363,6 +363,32 @@ def test_selected_campaign_translation_matches_observed_fields_and_types(plan, k
     assert _READBACK._strict_equal(rendered, observed)
 
 
+def test_documented_database_ledger_matches_each_saved_manifest():
+    """Keep the public evidence table in sync even when totals happen to match."""
+    manifests = sorted(CAPTURES.rglob("manifest.json"))
+    expected = {}
+    builds = set()
+    for path in manifests:
+        data = json.loads(path.read_text())
+        image_key = "config_id" if path.parent == CAPTURES else "image_config_id"
+        builds.add((data["artifact_sha256"], data[image_key], data["build_label"]))
+        passed = sum(case["status"] == "passed" for case in data["cases"])
+        expected["../" + path.relative_to(ROOT).as_posix()] = (passed, len(data["cases"]))
+
+    document = (ROOT / "docs/sonic-readbacks.md").read_text()
+    section = document.split("## Isolated database comparisons\n", 1)[1].split("\n## ", 1)[0]
+    rows = re.findall(r"^\| \[[^]]+\]\(([^)]+)\) \| (\d+) of (\d+) \|", section, re.M)
+    assert len(rows) == len(expected)
+    assert {link: (int(yes), int(total)) for link, yes, total in rows} == expected
+    passed = sum(count for count, _ in expected.values())
+    total = sum(count for _, count in expected.values())
+    assert re.findall(r"^\| Total \| (\d+) of (\d+) \|", section, re.M) == [
+        (str(passed), str(total))
+    ]
+    assert len(builds) == 1
+    assert next(iter(builds))[2] in section
+
+
 def test_all_database_campaigns_are_accounted_for_without_double_counting():
     plans = {p["campaign_id"] for p, _, _ in CAMPAIGNS}
     assert plans == {p.parent.name for p in (CAPTURES / "campaigns").glob("*/manifest.json")}
