@@ -85,7 +85,7 @@ candidate = [
     "neighbor 192.0.2.11 remote-as 64513",
     "neighbor 192.0.2.11 timers 15 45",
 ]
-if os.environ.get("ROSETTA_C8000V_READBACK") == "limits":
+if os.environ.get("ROSETTA_C8000V_READBACK") in {"limits", "limitdefaults"}:
     candidate = os.environ["LIMITS_PLAN"].splitlines()
 accepted = []
 index = 0
@@ -122,6 +122,25 @@ while True:
             print(" neighbor 192.0.2.99 remote-as 64500")
         elif show_count > 1:
             for line in accepted:
+                if os.environ.get("ROSETTA_C8000V_READBACK") == "limitdefaults" and "maximum-prefix" in line:
+                    if case == "omitted-default" and "192.0.2.21" in line:
+                        continue
+                    if case == "canonical-defaults" and ("192.0.2.21" in line or "192.0.2.23" in line):
+                        print(" " + line.replace(" 75 ", " "))
+                        continue
+                    if case in ("conflict-default", "repeat-default") and "192.0.2.19" in line:
+                        print(" " + line)
+                        print(" neighbor 192.0.2.19 maximum-prefix 180" if case == "conflict-default" else " " + line)
+                        continue
+                    if case == "canonical-defaults" and "192.0.2.19" in line:
+                        print(" neighbor 192.0.2.19 maximum-prefix 180")
+                        continue
+                    if case == "canonical-defaults" and "192.0.2.20" in line:
+                        print(" neighbor 192.0.2.20 maximum-prefix 180 75")
+                        continue
+                    if case == "unsafe-default" and "192.0.2.21" in line:
+                        print(" neighbor 192.0.2.21 maximum-prefix 190 70 warning-only")
+                        continue
                 if case == "submode" and " maximum-prefix " in line:
                     print(" address-family ipv4")
                 if case == "omitted" and " maximum-prefix 110 " in line:
@@ -361,3 +380,70 @@ def test_prefix_limit_runner_confirms_context_and_counts_global_commands(tmp_pat
     ):
         with pytest.raises(ConfigError):
             replay_tuning.verify(bad, mode="limits")
+
+
+@pytest.mark.parametrize(
+    "scenario",
+    [
+        "success",
+        "canonical-defaults",
+        "omitted-default",
+        "conflict-default",
+        "repeat-default",
+        "unsafe-default",
+    ],
+)
+def test_prefix_limitdefaults_classifies_only_exact_scoped_canonical_lines(tmp_path, scenario):
+    if not shutil.which("expect"):
+        pytest.skip("requires Tcl Expect")
+    emulator = tmp_path / "qemu-system-x86_64"
+    emulator.write_text(CONSOLE, encoding="utf-8")
+    emulator.chmod(0o700)
+    capture = tmp_path / "readback.txt"
+    candidate = replay_tuning.LIMITDEFAULTS_EXPECTED
+    result = subprocess.run(
+        ["expect", "-f", str(RUNNER), "dummy.qcow2", str(capture)],
+        env={
+            **os.environ,
+            "PATH": str(tmp_path) + os.pathsep + os.environ["PATH"],
+            "ROSETTA_C8000V_READBACK": "limitdefaults",
+            "ROSETTA_C8000V_SETTLE": "0",
+            "LIMITS_PLAN": "\n".join(s.strip() for s in candidate),
+            "TUNING_CASE": scenario,
+        },
+        capture_output=True,
+        text=True,
+        timeout=12,
+    )
+    assert result.returncode == 0, result.stderr + result.stdout
+    status = (tmp_path / "c8000v-limitdefaults-status.txt").read_text().strip()
+    assert status == "complete"
+    artifact_bytes = capture.read_bytes()
+    evidence = replay_tuning.verify(artifact_bytes, mode="limitdefaults")
+    assert b"PRIVATE-CANARY" not in artifact_bytes
+    if scenario in {"conflict-default", "repeat-default"}:
+        assert evidence["readbacks"][3] == "duplicate"
+        return
+    if scenario == "unsafe-default":
+        assert set(evidence["readbacks"]) == {"unavailable"}
+        return
+    assert evidence["readbacks"][3] == (
+        "implicit-default" if scenario == "canonical-defaults" else "explicit-default"
+    )
+    assert evidence["readbacks"][5] == (
+        "explicit-default" if scenario == "canonical-defaults" else "implicit-default"
+    )
+    compound = "implicit-default" if scenario == "canonical-defaults" else "explicit-default"
+    assert evidence["readbacks"][7] == (
+        "not-present" if scenario == "omitted-default" else compound
+    )
+    assert evidence["readbacks"][9] == "alternate-threshold"
+    assert evidence["readbacks"][11] == compound
+    for source, invalid in [
+        (b"readback 1 matched", b"readback 1 explicit-default"),
+        (b"readback 10 alternate-threshold", b"readback 10 implicit-default"),
+        (b"readback 12 " + compound.encode(), b"readback 12 matched"),
+    ]:
+        assert source in artifact_bytes
+        with pytest.raises(ConfigError):
+            replay_tuning.verify(artifact_bytes.replace(source, invalid), mode="limitdefaults")

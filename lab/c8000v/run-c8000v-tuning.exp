@@ -118,11 +118,20 @@ proc tuning_query {phase expected} {
                 if {$in_scope} { incr count($line) }
                 exp_continue -continue_timer
             }
+            if {$::mode eq "limitdefaults" && $phase eq "post" && $in_scope && [regexp {^ neighbor 192\.0\.2\.(19|20|21|22|23) maximum-prefix } $line]} {
+                set peer [lindex $line 1]
+                if {[lsearch -exact [dict get $::limit_variants $peer] $line] < 0} {
+                    set response_error 1
+                } else {
+                    incr count($line)
+                }
+                exp_continue -continue_timer
+            }
             if {$line eq "!"} {
                 set in_scope 0
                 exp_continue -continue_timer
             }
-            if {$::mode eq "limits" && $in_scope && [regexp {^ address-family } $line]} {
+            if {$::mode in {limits limitdefaults} && $in_scope && [regexp {^ address-family } $line]} {
                 # This candidate contains only global statements. Never count a nested line.
                 set in_scope 0
             }
@@ -147,6 +156,23 @@ proc tuning_query {phase expected} {
     }
     set result {}
     foreach line $expected {
+        if {$::mode eq "limitdefaults" && [string match "* maximum-prefix *" $line]} {
+            set peer [lindex $line 1]
+            set observed {}
+            foreach variant [dict get $::limit_variants $peer] {
+                if {[info exists count($variant)] && $count($variant) > 0} { lappend observed $variant }
+            }
+            if {[llength $observed] > 1} {
+                lappend result duplicate
+            } elseif {[llength $observed] == 0} {
+                lappend result not-present
+            } elseif {$count([lindex $observed 0]) > 1} {
+                lappend result duplicate
+            } else {
+                lappend result [dict get $::limit_classes [lindex $observed 0]]
+            }
+            continue
+        }
         if {$count($line) == 1} {
             lappend result matched
         } elseif {$count($line) > 1} {
@@ -297,6 +323,40 @@ proc tuning_readback_run {plan} {
             " neighbor 192.0.2.19 remote-as 64513"
             " neighbor 192.0.2.19 maximum-prefix 180 75"
         }
+    } elseif {$plan eq "limitdefaults"} {
+        set ::label "BGP prefix default serialization"
+        set ::preexisting preexisting-bgp
+        set file bgp-limitdefaults.cfg
+        set expected {
+            "router bgp 64512"
+            " bgp router-id 192.0.2.201"
+            " neighbor 192.0.2.19 remote-as 64513"
+            " neighbor 192.0.2.19 maximum-prefix 180 75"
+            " neighbor 192.0.2.20 remote-as 64513"
+            " neighbor 192.0.2.20 maximum-prefix 180"
+            " neighbor 192.0.2.21 remote-as 64513"
+            " neighbor 192.0.2.21 maximum-prefix 190 75 warning-only"
+            " neighbor 192.0.2.22 remote-as 64513"
+            " neighbor 192.0.2.22 maximum-prefix 200 85 restart 7"
+            " neighbor 192.0.2.23 remote-as 64513"
+            " neighbor 192.0.2.23 maximum-prefix 210 75 discard-extra"
+        }
+        set ::limit_variants [dict create \
+            192.0.2.19 [list " neighbor 192.0.2.19 maximum-prefix 180 75" " neighbor 192.0.2.19 maximum-prefix 180"] \
+            192.0.2.20 [list " neighbor 192.0.2.20 maximum-prefix 180" " neighbor 192.0.2.20 maximum-prefix 180 75"] \
+            192.0.2.21 [list " neighbor 192.0.2.21 maximum-prefix 190 75 warning-only" " neighbor 192.0.2.21 maximum-prefix 190 warning-only"] \
+            192.0.2.22 [list " neighbor 192.0.2.22 maximum-prefix 200 85 restart 7"] \
+            192.0.2.23 [list " neighbor 192.0.2.23 maximum-prefix 210 75 discard-extra" " neighbor 192.0.2.23 maximum-prefix 210 discard-extra"]]
+        set ::limit_classes [dict create \
+            " neighbor 192.0.2.19 maximum-prefix 180 75" explicit-default \
+            " neighbor 192.0.2.19 maximum-prefix 180" implicit-default \
+            " neighbor 192.0.2.20 maximum-prefix 180" implicit-default \
+            " neighbor 192.0.2.20 maximum-prefix 180 75" explicit-default \
+            " neighbor 192.0.2.21 maximum-prefix 190 warning-only" implicit-default \
+            " neighbor 192.0.2.21 maximum-prefix 190 75 warning-only" explicit-default \
+            " neighbor 192.0.2.22 maximum-prefix 200 85 restart 7" alternate-threshold \
+            " neighbor 192.0.2.23 maximum-prefix 210 75 discard-extra" explicit-default \
+            " neighbor 192.0.2.23 maximum-prefix 210 discard-extra" implicit-default]
     } elseif {$plan eq "tuning"} {
         set ::label "BGP tuning"
         set ::preexisting preexisting-bgp
@@ -351,7 +411,7 @@ proc tuning_readback_run {plan} {
         set index 0
         foreach candidate $expected {
             incr index
-            if {$plan eq "limits"} {
+            if {$plan eq "limits" || $plan eq "limitdefaults"} {
                 # Only permit these commands at the confirmed router prompt.
                 set status [hosting_command [string trim $candidate] $index config-router]
                 if {[string match "unconfirmed-*" $status] ||

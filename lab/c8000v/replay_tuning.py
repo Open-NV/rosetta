@@ -44,6 +44,21 @@ LIMITS_EXPECTED = [
     " neighbor 192.0.2.19 remote-as 64513",
     " neighbor 192.0.2.19 maximum-prefix 180 75",
 ]
+LIMITDEFAULTS_HEADER = "Synthetic IOS XE BGP prefix default serialization candidate:"
+LIMITDEFAULTS_EXPECTED = [
+    "router bgp 64512",
+    " bgp router-id 192.0.2.201",
+    " neighbor 192.0.2.19 remote-as 64513",
+    " neighbor 192.0.2.19 maximum-prefix 180 75",
+    " neighbor 192.0.2.20 remote-as 64513",
+    " neighbor 192.0.2.20 maximum-prefix 180",
+    " neighbor 192.0.2.21 remote-as 64513",
+    " neighbor 192.0.2.21 maximum-prefix 190 75 warning-only",
+    " neighbor 192.0.2.22 remote-as 64513",
+    " neighbor 192.0.2.22 maximum-prefix 200 85 restart 7",
+    " neighbor 192.0.2.23 remote-as 64513",
+    " neighbor 192.0.2.23 maximum-prefix 210 75 discard-extra",
+]
 FLEX_EXPECTED = [
     "ip local pool LAB-RA 192.0.2.65 192.0.2.110",
     "ipv6 local pool LAB-V6 2001:db8:400::/56 64",
@@ -66,6 +81,8 @@ COMMAND_STATES = {
 }
 HOSTING_STATES = COMMAND_STATES | {"unconfirmed-global", "unconfirmed-submode"}
 READBACK_STATES = {"matched", "not-present", "duplicate", "unavailable"}
+DEFAULT_SPELLINGS = {"implicit-default", "explicit-default"}
+CONTROL_SPELLING = {"alternate-threshold"}
 
 
 def _fixed_candidate(source: Path, expected: list[str]) -> list[str]:
@@ -86,7 +103,12 @@ def verify_status(raw: bytes) -> str:
 
 def verify(capture: bytes, *, mode: str = "tuning") -> dict[str, list[str]]:
     """Validate the complete allowlisted artifact without raw console content."""
-    if mode == "limits":
+    if mode == "limitdefaults":
+        header = LIMITDEFAULTS_HEADER
+        expected = _fixed_candidate(
+            SOURCE.with_name("bgp-limitdefaults.cfg"), LIMITDEFAULTS_EXPECTED
+        )
+    elif mode == "limits":
         header = LIMITS_HEADER
         expected = _fixed_candidate(SOURCE.with_name("bgp-limits.cfg"), LIMITS_EXPECTED)
     elif mode == "flex":
@@ -123,7 +145,7 @@ def verify(capture: bytes, *, mode: str = "tuning") -> dict[str, list[str]]:
     for index, line in enumerate(lines[candidate_end + 1 : result_end], start=1):
         match = re.fullmatch(rf"command {index} ([a-z-]+)", line)
         allowed = HOSTING_STATES if mode == "hosting" else COMMAND_STATES
-        if mode == "limits" and " maximum-prefix " not in expected[index - 1]:
+        if mode in {"limits", "limitdefaults"} and " maximum-prefix " not in expected[index - 1]:
             allowed = {"accepted"}
         if mode == "hosting" and index == 2 and commands[0] != "accepted":
             allowed = {
@@ -137,7 +159,11 @@ def verify(capture: bytes, *, mode: str = "tuning") -> dict[str, list[str]]:
     readbacks = []
     for index, line in enumerate(lines[result_end + 1 : readback_end], start=1):
         match = re.fullmatch(rf"readback {index} ([a-z-]+)", line)
-        if not match or match[1] not in READBACK_STATES:
+        states = READBACK_STATES
+        if mode == "limitdefaults" and " maximum-prefix " in expected[index - 1]:
+            forms = CONTROL_SPELLING if " 85 restart " in expected[index - 1] else DEFAULT_SPELLINGS
+            states = (READBACK_STATES - {"matched"}) | forms
+        if not match or match[1] not in states:
             raise ConfigError("Invalid fixed candidate readback result")
         readbacks.append(match[1])
     return {"commands": commands, "readbacks": readbacks}
@@ -148,7 +174,9 @@ if __name__ == "__main__":
     import sys
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode", choices=("tuning", "flex", "hosting", "limits"), default="tuning")
+    parser.add_argument(
+        "--mode", choices=("tuning", "flex", "hosting", "limits", "limitdefaults"), default="tuning"
+    )
     parser.add_argument("capture", type=Path)
     parser.add_argument("--status", type=Path, required=True)
     args = parser.parse_args()
@@ -161,5 +189,5 @@ if __name__ == "__main__":
     print(
         f"Verified {args.mode} trial: {status}; "
         f"{sum(value == 'accepted' for value in evidence['commands'])}/{len(evidence['commands'])} commands accepted; "
-        f"{sum(value == 'matched' for value in evidence['readbacks'])}/{len(evidence['commands'])} canonical settings matched."
+        f"{sum(value in {'matched'} | DEFAULT_SPELLINGS | CONTROL_SPELLING for value in evidence['readbacks'])}/{len(evidence['commands'])} settings recognized."
     )

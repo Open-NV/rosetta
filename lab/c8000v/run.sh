@@ -31,6 +31,7 @@ Commands:
   flex     check autonomous IPv4 and IPv6 authorization pool bindings
   hosting  verify IOS XE app-hosting management guest-interface syntax only
   limits   compare per-neighbor BGP prefix-limit actions on autonomous XE
+  limitdefaults compare implicit and explicit BGP prefix-limit defaults on autonomous XE
   tuning   test autonomous BGP process timers and graceful-restart controls
   policy   test isolated IPv4 and IPv6 routing filters and route maps
   track    read back unscheduled IP SLA, track object and static routes
@@ -192,7 +193,7 @@ start_container() {
   elif [[ "$readback_mode" == 'track' ]]; then
     rm -f "$CAPTURE_DIR/c8000v-track-status.txt"
     readback_env=(-e ROSETTA_C8000V_READBACK=track)
-  elif [[ "$readback_mode" == 'tuning' || "$readback_mode" == 'limits' || "$readback_mode" == 'flex' || "$readback_mode" == 'hosting' ]]; then
+  elif [[ "$readback_mode" == 'tuning' || "$readback_mode" == 'limits' || "$readback_mode" == 'limitdefaults' || "$readback_mode" == 'flex' || "$readback_mode" == 'hosting' ]]; then
     rm -f "$CAPTURE_DIR/c8000v-$readback_mode-status.txt"
     readback_env=(-e "ROSETTA_C8000V_READBACK=$readback_mode")
   elif [[ "$readback_mode" == 'aaa' || "$readback_mode" == 'aaa-enabled' ]]; then
@@ -343,7 +344,7 @@ PY
     PYTHONPATH="$SCRIPT_DIR/../.." python3 "$SCRIPT_DIR/replay_track.py" "$track_capture" --status "$track_status" || return 1
     return "$start_status"
   fi
-  if [[ "$readback_mode" == 'tuning' || "$readback_mode" == 'limits' || "$readback_mode" == 'flex' || "$readback_mode" == 'hosting' ]]; then
+  if [[ "$readback_mode" == 'tuning' || "$readback_mode" == 'limits' || "$readback_mode" == 'limitdefaults' || "$readback_mode" == 'flex' || "$readback_mode" == 'hosting' ]]; then
     local tuning_capture="$CAPTURE_DIR/c8000v-readback-verified.txt"
     local tuning_status="$CAPTURE_DIR/c8000v-$readback_mode-status.txt"
     docker cp "$OWNED_CID:/captures/c8000v-$readback_mode-status.txt" "$tuning_status" >/dev/null || return 1
@@ -460,6 +461,7 @@ case "$command_name" in
   ospfv3) start_container ospfv3 ;;
   bgp) start_container bgp ;;
   limits) start_container limits ;;
+  limitdefaults) start_container limitdefaults ;;
   tuning) start_container tuning ;;
   policy) start_container policy ;;
   track) start_container track ;;
