@@ -28,6 +28,7 @@ Commands:
   ipsec    verify only the independently allowlisted non-secret IKEv2 proposal and policy
   ospfv3   verify isolated classic and process-scoped OSPFv3 interface configuration
   bgp      verify direct global IPv4 BGP neighbor controls
+  flex     check autonomous IPv4 and IPv6 authorization pool bindings
   tuning   test autonomous BGP process timers and graceful-restart controls
   nat64-numbered  test the same plan with an explicitly numbered IPv6 permit entry
   nat64    probe two isolated Ethernet attachments, scoped NAT64 mappings and a pool variant
@@ -181,9 +182,9 @@ start_container() {
   elif [[ "$readback_mode" == 'bgp' ]]; then
     rm -f "$CAPTURE_DIR/c8000v-bgp-status.txt"
     readback_env=(-e ROSETTA_C8000V_READBACK=bgp)
-  elif [[ "$readback_mode" == 'tuning' ]]; then
-    rm -f "$CAPTURE_DIR/c8000v-tuning-status.txt"
-    readback_env=(-e ROSETTA_C8000V_READBACK=tuning)
+  elif [[ "$readback_mode" == 'tuning' || "$readback_mode" == 'flex' ]]; then
+    rm -f "$CAPTURE_DIR/c8000v-$readback_mode-status.txt"
+    readback_env=(-e "ROSETTA_C8000V_READBACK=$readback_mode")
   elif [[ "$readback_mode" == 'aaa' || "$readback_mode" == 'aaa-enabled' ]]; then
     rm -f "$CAPTURE_DIR/c8000v-aaa-status.txt"
     readback_env=(-e ROSETTA_C8000V_READBACK=aaa)
@@ -305,13 +306,13 @@ PY
       return 1
     fi
   fi
-  if [[ "$readback_mode" == 'tuning' ]]; then
+  if [[ "$readback_mode" == 'tuning' || "$readback_mode" == 'flex' ]]; then
     local tuning_capture="$CAPTURE_DIR/c8000v-readback-verified.txt"
-    local tuning_status="$CAPTURE_DIR/c8000v-tuning-status.txt"
-    docker cp "$OWNED_CID:/captures/c8000v-tuning-status.txt" "$tuning_status" >/dev/null || return 1
+    local tuning_status="$CAPTURE_DIR/c8000v-$readback_mode-status.txt"
+    docker cp "$OWNED_CID:/captures/c8000v-$readback_mode-status.txt" "$tuning_status" >/dev/null || return 1
     docker cp "$OWNED_CID:/captures/c8000v-readback-verified.txt" "$tuning_capture" >/dev/null || return 1
     chmod 600 "$tuning_capture" "$tuning_status"
-    PYTHONPATH="$SCRIPT_DIR/../.." python3 "$SCRIPT_DIR/replay_tuning.py" "$tuning_capture" --status "$tuning_status" || return 1
+    PYTHONPATH="$SCRIPT_DIR/../.." python3 "$SCRIPT_DIR/replay_tuning.py" --mode "$readback_mode" "$tuning_capture" --status "$tuning_status" || return 1
     return "$start_status"
   fi
   if [[ "$readback_mode" == 'aaa' || "$readback_mode" == 'aaa-enabled' ]]; then
@@ -420,6 +421,7 @@ case "$command_name" in
   ospfv3) start_container ospfv3 ;;
   bgp) start_container bgp ;;
   tuning) start_container tuning ;;
+  flex) start_container flex ;;
   nat64) start_container nat64 ;;
   nat64-numbered) start_container nat64-numbered ;;
   aaa) start_container aaa ;;

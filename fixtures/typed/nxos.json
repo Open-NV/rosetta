@@ -4154,6 +4154,93 @@
     }
   },
   {
+    "id": "n7kte-dynamic-0",
+    "native": "feature mpls traffic-engineering\ninterface tunnel-te 0\n ip unnumbered loopback 7\n destination 198.51.100.7\n path-option 1000 dynamic\n shutdown\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "nx-te": {
+          "profile": "nxos",
+          "mpls-te-enabled": true,
+          "ospf-te": [],
+          "te-interface": [],
+          "te-dynamic-tunnel": [
+            {
+              "id": 0,
+              "unnumbered": "Loopback7",
+              "destination": "198.51.100.7",
+              "path-option": [
+                {
+                  "preference": 1000
+                }
+              ],
+              "enabled": false
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "n7kte-dynamic-101",
+    "native": "feature mpls traffic-engineering\ninterface tunnel-te 101\n ip unnumbered loopback 7\n destination 198.51.100.7\n bandwidth 5000\n path-option 10 dynamic\n path-option 20 dynamic\n autoroute announce\n no shutdown\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "nx-te": {
+          "profile": "nxos",
+          "mpls-te-enabled": true,
+          "ospf-te": [],
+          "te-interface": [],
+          "te-dynamic-tunnel": [
+            {
+              "id": 101,
+              "unnumbered": "Loopback7",
+              "destination": "198.51.100.7",
+              "bandwidth": 5000,
+              "path-option": [
+                {
+                  "preference": 10
+                },
+                {
+                  "preference": 20
+                }
+              ],
+              "autoroute-announce": true,
+              "enabled": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "n7kte-dynamic-65503",
+    "native": "feature mpls traffic-engineering\ninterface tunnel-te 65503\n ip unnumbered loopback 7\n destination 198.51.100.7\n bandwidth 250\n path-option 1 dynamic\n no shutdown\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "nx-te": {
+          "profile": "nxos",
+          "mpls-te-enabled": true,
+          "ospf-te": [],
+          "te-interface": [],
+          "te-dynamic-tunnel": [
+            {
+              "id": 65503,
+              "unnumbered": "Loopback7",
+              "destination": "198.51.100.7",
+              "bandwidth": 250,
+              "path-option": [
+                {
+                  "preference": 1
+                }
+              ],
+              "enabled": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "bgw-site-100",
     "native": "feature nv overlay\nevpn multisite border-gateway 100\ninterface nve1\n source-interface Loopback1\n host-reachability protocol bgp\n multisite border-gateway interface Loopback10\n member vni 50120\n  ingress-replication protocol bgp\n  multisite ingress-replication\n",
     "expected": {

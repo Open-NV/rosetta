@@ -73,7 +73,7 @@ def test_path_model_records_pinned_source_provenance():
     model = json.loads((ROOT / "opennv_rosetta" / "yang" / "vyos-paths.json").read_text())
     assert model["provenance"]["model"] == "vyos/vyos-1x"
     assert model["provenance"]["revision"] == "879ddc3b32f6bc39e50c897b29afe77f919a80dd"
-    assert model["provenance"]["index_row_count"] == 8944
+    assert model["provenance"]["index_row_count"] == 8876
 
 
 def test_choices_extracted_only_for_unambiguous_literal_alternatives(tmp_path):
@@ -96,7 +96,7 @@ def test_choices_extracted_only_for_unambiguous_literal_alternatives(tmp_path):
             choices(child) for child in node.get("children", {}).values()
         )
 
-    assert choices(payload["trie"]) == 574
+    assert choices(payload["trie"]) == 571
 
 
 def test_nd_type_name_matches_the_correct_ip_family():

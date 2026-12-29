@@ -36,6 +36,9 @@ gateway/trial-1.json|af5a2424f41dcbb83803ed2ec82fd1b9437bbff1030b0cdd5792bb3bfbd
 gateway/trial-2.json|462edc0b09e2c2cc5f99f4287e27af860b2fa5bc171ae58393e569d464a225e1|current-plan|7|3|0|0|6|1|0|0|1|
 gateway/trial-3.json|d8da9274496ca75f40463ecb62a9b968b7d77a48ded763f3eb430eada89df46f|current-plan|9|8|0|0|8|1|0|0|1|
 gtsm/trial-1.json|ba99454aab51fbdeb4fa02769b21172d2411c694dbadf09359bcb2f154670d4e|current-plan|3|0|0|0|3|0|0|0|0|
+interconnect/trial-1.json|864c2ee222c8f79c1b1af1529dbf3815010f8fb64a13a27b8750514f77a9493a|current-plan|0|0|1|0|0|0|0|0|0|
+interconnect/trial-2.json|2cff288324e96639975a5f5f3a8a40da8d3b15c1af51aa4b2f8003ddb46d7d67|current-plan|0|0|0|1|0|0|0|0|0|
+interconnect/trial-3.json|a3dab9471e0e8a6f15d6ad9c30ae578b4371add697f1f32e5ae9b65894ecc0f2|current-plan|0|0|0|1|0|0|0|0|0|
 isis/trial-1.json|1aa382ed07ddb9e9decc823a0ae95d0281334a22596cdfbd235446655b5d18e5|current-plan|2|0|0|0|1|0|0|1|1|isis-peer-link
 isis/trial-2.json|85ff6862143cef6ab5642271e655a6cf41d70d7774e65ffe6d9e769bd6142727|current-plan|2|0|0|0|1|0|0|1|1|isis-peer-link
 link/trial-1.json|a7536b3376d7b38d618f399f52edc63b8b38bbe2f58a131c35371f7dee3201cf|current-plan|3|3|0|0|2|1|0|0|0|
@@ -69,6 +72,7 @@ rip-filters/partner-a.json|da05c175171f6749547372c44a925fcbbf6f64ac519681e01829c
 rip-filters/partner-b-attempt-1.json|957f7fddf2082dbc2d51cc0816537ef800f603216e930470c45ac0dd19d5ad4d|current-plan|8|0|0|0|6|2|0|0|7|
 rip-filters/partner-b-attempt-2.json|737c3cbc246c90ef44fa89d68d2ee0369e1b680bd58288c779c94c42463a8c58|current-plan|8|0|0|0|6|2|0|0|7|
 rip-filters/partner-c-attempt-1.json|d26e10cf3934ce82c6e556e4ca7d34baa5052c6a348a513333c271d3a6737b43|current-plan|6|0|0|0|4|2|0|0|5|
+rip-filters/partner-d.json|77ab82c0005de9f9fb9f09ef6b235c48705ff5e8559faedfe51891130ed7d82a|current-plan|6|0|0|0|4|2|0|0|5|
 rip-filters/trial-1.json|7f315848eba014d6c95dab4d7f47cf0216cf97fa6871932a689b19cbc77f25ad|current-plan|8|1|0|0|7|1|0|0|5|
 rip-filters/trial-2.json|baff9cd2105a4856679d54629e41277d70cccc6eb305e2d193381fdf9138b769|current-plan|9|0|0|0|8|1|0|0|5|
 rip-filters/window-b-config.json|c596c640d098bcfca8a071be4bdf9960638023beb86103e9c4c1fa4083a00ea2|current-plan|8|0|0|0|6|2|0|0|7|

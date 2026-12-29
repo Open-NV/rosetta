@@ -11,7 +11,7 @@
 | [iosxr](iosxr.csv) | [Upstream](https://github.com/YangModels/yang/tree/2827d0dae8946b7e3248cd4fc1db63e672229215/vendor/cisco/xr/2421) | 577 | 804 | 50,049 | MODULE_NOT_FOUND × 1 |
 | [eos](eos.csv) | [Upstream](https://github.com/aristanetworks/yang/tree/86a18e7a72a3250c9052a4c7be641b27906e3a30/EOS-4.35.0F) | 1 | 114 | 1,257 | None reported |
 | [sonic](sonic.csv) | [Upstream](https://github.com/sonic-net/sonic-buildimage/tree/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models) | 144 | 249 | 1,841 | MODULE_NOT_FOUND × 5 |
-| [vyos](vyos.csv) | [Upstream](https://github.com/vyos/vyos-1x/tree/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions) | 123 | 159 | 8,944 | None reported |
+| [vyos](vyos.csv) | [Upstream](https://github.com/vyos/vyos-1x/tree/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions) | 122 | 158 | 8,876 | None reported |
 
 The published index filters named non-Ethernet access technologies and obsolete aggregation modes before computing branch digests and building the VyOS path checker. Shared modules remain available for Ethernet references, logical interfaces, management and routing, including RIP. Unconstrained values, dynamic names and generic paths can still refer to other media. The diagnostics describe the original schema load.
 

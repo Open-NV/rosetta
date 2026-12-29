@@ -2919,10 +2919,46 @@
     }
   },
   "iosxr-dhcp-snooping-bridge-domain": {
-    "native_sha256": "948a5d2212fd455d6eaa5cab7a73d5b48a2e5e9f660ffb1202f6c98f9cf36349",
-    "statements": 11,
-    "syntax_sha256": "00cbde037c44a4c2a8e1fa2ca8c8f4e288f22b816b3edeb4db6f1f2dbbfdec0d",
-    "typed": null
+    "native_sha256": "da8345be3a1aa5567511b37b6bedc43a76fc7fe14e3015a58b35f45a142ab9c9",
+    "statements": 12,
+    "syntax_sha256": "7dc7966e395b7eb6ec728c8daaa3ab7b0a379ae0600d4fe4725610c1c8674249",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-snoop": {
+          "bridge-group": [
+            {
+              "bridge-domain": [
+                {
+                  "attachment-circuit": [
+                    {
+                      "interface": "HundredGigE0/0/0/0",
+                      "snoop-profile": "LAB-UNTRUSTED"
+                    },
+                    {
+                      "interface": "HundredGigE0/0/0/1",
+                      "snoop-profile": "LAB-TRUSTED"
+                    }
+                  ],
+                  "name": "LAB-BD",
+                  "snoop-profile": "LAB-UNTRUSTED"
+                }
+              ],
+              "name": "LAB-BG"
+            }
+          ],
+          "profile": "iosxr",
+          "snoop-profile": [
+            {
+              "name": "LAB-UNTRUSTED"
+            },
+            {
+              "name": "LAB-TRUSTED",
+              "trusted": true
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-dhcpv4-daps-service-profile-26": {
     "native_sha256": "7a5d4d66b69bf445f5704116afe17d927c8a01f0976b51e9ffdd2962b524424b",
@@ -7362,6 +7398,55 @@
             }
           ],
           "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-ncs540-ikev2-global-policy": {
+    "native_sha256": "b3dea90146b6d4f3b0c68035178c11a9e3f07c20574a930ce9f9d1c4c8111c82",
+    "statements": 9,
+    "syntax_sha256": "7d43661bdc2595258d96f6b4763c393dc027b7beb53ac7503f3e7aa97c0fe9c9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-ike": {
+          "ikev2-policy": [
+            {
+              "fvrf": "any",
+              "local-address": "198.51.100.1",
+              "name": "LAB-IKE-POLICY",
+              "proposal": [
+                "LAB-IKE-PROP"
+              ]
+            }
+          ],
+          "ikev2-proposal": [
+            {
+              "dh-group": [
+                20
+              ],
+              "encryption": [
+                "aes-cbc-256"
+              ],
+              "integrity": [
+                "sha-256"
+              ],
+              "name": "LAB-IKE-PROP",
+              "prf": [
+                "sha-256"
+              ]
+            }
+          ],
+          "profile": "iosxr",
+          "transform-set": [
+            {
+              "mode": "tunnel",
+              "name": "LAB-ESP",
+              "transform": [
+                "esp-256-aes",
+                "esp-hmac-sha-256"
+              ]
+            }
+          ]
         }
       }
     }

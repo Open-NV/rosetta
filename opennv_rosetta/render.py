@@ -43,6 +43,7 @@ from . import (
     managed_switching,
     management,
     nat44,
+    nbar,
     neighbor_discovery,
     netconf,
     nxos_fabric,
@@ -428,6 +429,8 @@ def _cli(
         lines.extend(pbr.interface_lines(os, cfg))
         if row["name"] in label_ports:
             lines.append(" mpls bgp forwarding" if os == "iosxe_sdwan" else " mpls ip")
+        if nbar.KEY in cfg:
+            lines.extend(" " + command for command in nbar.lines(os, row["name"], cfg))
         if "ipv4-icmp" in cfg:
             lines.extend(" " + command for command in icmp.lines(os, row["name"], cfg))
         if "urpf" in cfg:
@@ -927,6 +930,7 @@ def translate(platform, candidate):
         raise ConfigError("Unknown platform")
     device = validate(candidate)[ROOT]
     nxos_fabric.require_profile(platform, device)
+    nbar.validate_device(platform, device.get("interfaces", {}).get("interface", []))
     system_config = device.get("system", {}).get("config", {})
     _check_ntp_target(platform, system_config)
     if (

@@ -1,0 +1,40 @@
+{
+  "guest_version": "VyOS 2026.12.24-0014-rolling",
+  "phase": "ipoe",
+  "prerequisites": [
+    "eth0"
+  ],
+  "iso_filename": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_url": "https://github.com/vyos/vyos-nightly-build/releases/download/2026.12.24-0014-rolling/vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "minisign_verified": true,
+  "capture_time_utc": "2026-12-29T03:27:39.372904+00:00",
+  "guest_type": "VyOS rolling live ISO under qemu-system-x86_64 TCG",
+  "guest_resources": {
+    "vcpus": 1,
+    "memory_mib": 2048
+  },
+  "container_limits": {
+    "memory_gib": 3,
+    "cpus": 1,
+    "network": "none"
+  },
+  "qemu_network": "internal hub only; no host uplink",
+  "persistence": "Live ISO only; configuration was not installed or saved across reboot",
+  "commit_readback_confirmed": true,
+  "readback_command": "show configuration commands",
+  "readback_statement_count": 11,
+  "candidate_statement_count": 12,
+  "known_default_omissions": [],
+  "raw_transcript_removed_after_sanitization": true,
+  "candidate_sha256": "c1dbd1204eae9b7238b29fffa41a12c59dd244e02c76d9a62d8dcc372a873d42",
+  "readback_scope": "Ethernet and exact local IPoE pool, gateway, interface and authorized subscriber settings",
+  "traffic_generated": false,
+  "dhcp_discover_sent": false,
+  "session_asserted": false,
+  "subscriber_forwarding_asserted": false,
+  "known_defaults_may_be_omitted": true,
+  "mac_parent_represented_by_children": true,
+  "interface_presence_read_back": true,
+  "bare_ethernet_parent_replaced_by_address": true
+}

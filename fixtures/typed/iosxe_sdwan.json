@@ -4497,6 +4497,47 @@
     }
   },
   {
+    "id": "utd-unified-declared-0",
+    "native": "utd engine standard unified-policy\n policy BRANCH\n  threat-inspection profile SITE-IPS\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "utd-threat-inspection": {
+          "profile": "iosxe_sdwan",
+          "unified-policy": [
+            {
+              "policy-name": "BRANCH",
+              "threat-inspection-profile": "SITE-IPS"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "utd-unified-declared-1",
+    "native": "utd engine standard unified-policy\n threat-inspection profile SITE-IPS\n  threat protection\n  policy security\n policy BRANCH\n  threat-inspection profile SITE-IPS\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "utd-threat-inspection": {
+          "profile": "iosxe_sdwan",
+          "unified-policy": [
+            {
+              "policy-name": "BRANCH",
+              "threat-inspection-profile": "SITE-IPS"
+            }
+          ],
+          "inspection-profile": [
+            {
+              "name": "SITE-IPS",
+              "mode": "protection",
+              "policy": "security"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "bgp-process-min-hold-0",
     "native": "router bgp 64512\n timers bgp 30 90 0\n",
     "expected": {

@@ -244,6 +244,39 @@ PHASES: dict[str, dict[str, Any]] = {
             "set service dns forwarding ",
         ),
     },
+    "webproxy": {
+        "candidate": "webproxy.set",
+        "raw": "webproxy.raw.txt",
+        "fixture": None,
+        "start": "ROSETTA_WEBPROXY_READBACK_START",
+        "end": "ROSETTA_WEBPROXY_READBACK_END",
+        "count": 4,
+        "sha256": "b4aa6d783d4c77181d2ec28cc0a3b41d667be843c2a6cc566223fc8ac46e56eb",
+        "strict_prefixes": (
+            "set interfaces ethernet eth0 ",
+            "set service webproxy ",
+        ),
+    },
+    "ipoe": {
+        "candidate": "ipoe.set",
+        "raw": "ipoe.raw.txt",
+        "fixture": None,
+        "start": "ROSETTA_IPOE_READBACK_START",
+        "end": "ROSETTA_IPOE_READBACK_END",
+        "count": 12,
+        "sha256": "c1dbd1204eae9b7238b29fffa41a12c59dd244e02c76d9a62d8dcc372a873d42",
+        "strict_prefixes": (
+            "set interfaces ethernet eth0 ",
+            "set service ipoe-server ",
+        ),
+        "optional_readback": (
+            "set service ipoe-server authentication mode local",
+            "set service ipoe-server interface eth0 mode l2",
+            "set service ipoe-server interface eth0 network shared",
+            "set service ipoe-server interface eth0 start-session dhcp",
+        ),
+        "readback_aliases": ("set service ipoe-server interface eth0",),
+    },
     "mgmt": {
         "candidate": "mgmt.set",
         "raw": "mgmt.raw.txt",
@@ -575,6 +608,9 @@ def main() -> int:
     if not fixture_path.is_file() or candidate_path.read_bytes() != fixture_path.read_bytes():
         print("The private candidate differs from the literal phase fixture.", file=sys.stderr)
         return 1
+    if spec.get("sha256") and hashlib.sha256(candidate_path.read_bytes()).hexdigest() != spec["sha256"]:
+        print("The private candidate differs from its reviewed digest.", file=sys.stderr)
+        return 1
     raw_path.chmod(0o600)
     source = re.sub(
         r"\x1b\[[0-?]*[ -/]*[@-~]", "", raw_path.read_text(encoding="utf-8", errors="replace")
@@ -611,8 +647,16 @@ def main() -> int:
         if queries != [spec["query"]]:
             print("The bounded readback query did not match the plan.", file=sys.stderr)
             return 1
+    optional_readback = {normalize(line) for line in spec.get("optional_readback", ())}
+    readback_aliases = {normalize(line) for line in spec.get("readback_aliases", ())}
     allowed = {normalize(line): line for line in expected}
-    if len(expected) != spec["count"] or len(allowed) != len(expected) or () in allowed:
+    allowed.update({normalize(line): line for line in spec.get("readback_aliases", ())})
+    if (
+        len(expected) != spec["count"]
+        or len(allowed) != len(expected) + len(readback_aliases)
+        or () in allowed
+        or not optional_readback <= set(allowed)
+    ):
         print("The literal phase allowlist or statement count is invalid.", file=sys.stderr)
         return 1
     # An ISO can declare a bare loopback or generate a MAC. Exclude only
@@ -629,6 +673,8 @@ def main() -> int:
         "pbr",
         "fabric",
         "edge-services",
+        "webproxy",
+        "ipoe",
         "mgmt",
         "v3links",
         "monitoring",
@@ -687,6 +733,8 @@ def main() -> int:
                 "containerlog": ("set", "container"),
                 "monitoring": ("set", "service", "monitoring"),
                 "conntrack": ("set", "system", "conntrack"),
+                "webproxy": ("set", "service", "webproxy"),
+                "ipoe": ("set", "service", "ipoe-server"),
             }.get(phase)
             if scoped_prefix and (
                 line.strip().startswith(" ".join(scoped_prefix) + " ")
@@ -713,6 +761,8 @@ def main() -> int:
                     "pbr",
                     "fabric",
                     "edge-services",
+                    "webproxy",
+                    "ipoe",
                     "mgmt",
                     "v3links",
                     *EDGE_PHASES,
@@ -771,13 +821,39 @@ def main() -> int:
     # A populated VyOS node replaces its bare boot declaration. Require
     # both exact candidate addresses and the complete scoped readback first.
     bare_eth0 = ("set", "interfaces", "ethernet", "eth0")
+    required_readback = set(allowed) - optional_readback - readback_aliases
     populated = (
-        phase in {"segment", "pbr", "fabric", "edge-services", "mgmt", "v3links", *EDGE_PHASES}
+        phase in {"segment", "pbr", "fabric", "edge-services", "webproxy", "mgmt", "v3links", *EDGE_PHASES}
         and bare_eth0 in boot_defaults
-        and observed.keys() == allowed.keys()
+        and required_readback <= observed.keys()
+        and observed.keys() <= allowed.keys()
         and sum(tokens[:5] == (*bare_eth0, "address") for tokens in observed)
         == (2 if phase in {"pbr", "mgmt", "bgppolicy", "transit"} else 1)
     )
+    if phase == "ipoe":
+        # A populated MAC entry may appear only as its child statements.
+        # Require every child of this one synthetic key, including both rates.
+        parent = normalize("set service ipoe-server authentication interface eth0 mac 02:00:00:00:00:10")
+        children = {tokens for tokens in required_readback if tokens[:-2] == parent or tokens[:-3] == parent}
+        if parent not in required_readback or len(children) != 3:
+            print("IPoE candidate is missing its fixed subscriber or rate pair.", file=sys.stderr)
+            return 1
+        implicit_mac = parent not in observed and children <= observed.keys()
+        if implicit_mac:
+            required_readback.remove(parent)
+        if not required_readback <= observed.keys():
+            missing = [
+                str(i) for i, line in enumerate(expected, 1)
+                if normalize(line) in required_readback - observed.keys()
+            ]
+            print("IPoE missing required candidate lines " + ",".join(missing), file=sys.stderr)
+            return 1
+        populated = (
+            bare_eth0 in boot_defaults
+            and required_readback <= observed.keys()
+            and observed.keys() <= allowed.keys()
+            and sum(tokens[:5] == (*bare_eth0, "address") for tokens in observed) == 1
+        )
     if populated:
         boot_defaults.remove(bare_eth0)
     bare_lo = ("set", "interfaces", "loopback", "lo")
@@ -791,12 +867,21 @@ def main() -> int:
     if boot_defaults:
         print("The boot interface identity changed.", file=sys.stderr)
         return 1
-    if len(observed) != spec["count"]:
+    if not required_readback <= observed.keys() or observed.keys() - allowed.keys():
         print(
-            f"Configuration readback is missing {spec['count'] - len(observed)} expected statements.",
+            "Configuration readback is missing a required statement.",
             file=sys.stderr,
         )
         return 1
+    if phase == "ipoe":
+        interface_defaults = {
+            normalize(line)
+            for line in spec["optional_readback"]
+            if "interface eth0 " in line
+        }
+        if not (readback_aliases | interface_defaults) & observed.keys():
+            print("IPoE interface presence is missing from the running configuration.", file=sys.stderr)
+            return 1
 
     if phase == "mgmt":
         try:
@@ -824,7 +909,11 @@ def main() -> int:
     write_private(capture_dir / "candidate.set", "\n".join(expected) + "\n")
     write_private(
         capture_dir / "running-readback.set",
-        "\n".join(observed[normalize(line)] for line in expected) + "\n",
+        "\n".join(
+            [observed[normalize(line)] for line in expected if normalize(line) in observed]
+            + [observed[token] for token in readback_aliases if token in observed]
+        )
+        + "\n",
     )
     write_private(capture_dir / "vyos-iso.sha256", f"{ISO_SHA256}  /inputs/{ISO_NAME}\n")
     write_private(
@@ -838,7 +927,7 @@ def main() -> int:
             ["eth0", "eth1"]
             if phase == "access"
             else ["eth0"]
-            if phase in {"segment", "pbr", "fabric", "edge-services", "mgmt", *EDGE_PHASES}
+            if phase in {"segment", "pbr", "fabric", "edge-services", "webproxy", "ipoe", "mgmt", *EDGE_PHASES}
             else ["eth0", "lo"]
             if phase in {"ospfv3", "igp", "multicast", "discovery", "wan", "links", "v3links"}
             else []
@@ -855,7 +944,11 @@ def main() -> int:
         "persistence": "Live ISO only; configuration was not installed or saved across reboot",
         "commit_readback_confirmed": True,
         "readback_command": spec.get("query", "show configuration commands"),
-        "readback_statement_count": spec["count"],
+        "readback_statement_count": len(observed),
+        "candidate_statement_count": spec["count"],
+        "known_default_omissions": [
+            line for line in spec.get("optional_readback", ()) if normalize(line) not in observed
+        ],
         "raw_transcript_removed_after_sanitization": True,
     }
     if phase in EDGE_PHASES and phase not in {"rings", "offload"}:
@@ -1044,6 +1137,37 @@ def main() -> int:
                 else after["current"] == {"rx": 128, "tx": 128},
                 "physical_nic_tested": False,
                 "traffic_generated": False,
+            }
+        )
+    if phase == "webproxy":
+        provenance.update(
+            {
+                "candidate_sha256": hashlib.sha256(candidate_path.read_bytes()).hexdigest(),
+                "readback_scope": "exact Ethernet listener address and bounded webproxy listener/domain statements",
+                "traffic_generated": False,
+                "proxy_behavior_asserted": False,
+                "tls_interception_enabled": False,
+                "forwarding_asserted": False,
+                "bare_ethernet_parent_replaced_by_addresses": populated,
+            }
+        )
+    if phase == "ipoe":
+        provenance.update(
+            {
+                "candidate_sha256": hashlib.sha256(candidate_path.read_bytes()).hexdigest(),
+                "readback_scope": "Ethernet and exact local IPoE pool, gateway, interface and authorized subscriber settings",
+                "traffic_generated": False,
+                "dhcp_discover_sent": False,
+                "session_asserted": False,
+                "subscriber_forwarding_asserted": False,
+                "known_defaults_may_be_omitted": True,
+                "mac_parent_represented_by_children": implicit_mac,
+                "interface_presence_read_back": bool((readback_aliases | {
+                    normalize(line)
+                    for line in spec["optional_readback"]
+                    if "interface eth0 " in line
+                }) & observed.keys()),
+                "bare_ethernet_parent_replaced_by_address": populated,
             }
         )
     if phase == "segment":

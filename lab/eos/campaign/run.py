@@ -348,6 +348,8 @@ MODES = {
     "flowspec-af": r"\(config-router-bgp-af(?:-flow-spec(?:-ipv[46])?)?\)#",
     "fabric-bgp": r"\(config-router-bgp\)#",
     "fabric-af": r"\(config-router-bgp-af\)#",
+    "fabric-dci-vrf": r"\(config-router-bgp-vrf-LAB-DCI\)#",
+    "fabric-dci-vrf-af": r"\(config-router-bgp-vrf-LAB-DCI-af\)#",
     "fabric-mac": r"\(config-macvrf-120\)#",
     "fabric-es": r"\(config-evpn-es\)#",
     "rip": r"\(config-router-rip\)#",
@@ -524,6 +526,34 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         cases = [c for c in cases if c["id"] != "https-client-certificate-shutdown"]
         validate_cases(cases)
         return case_set_id, cases, markers
+    if case_set_id == "eos-interconnect-dci-v3":
+        # Separate the IPv4 local target from the VRF-wide one. Keep the
+        # readback hierarchy strict even if this image normalizes targets.
+        _, cases, markers = get_case_set("eos-interconnect-dci-v2")
+        case = cases[0]
+        case["assumption"] += " Use a distinct IPv4 local target for import and export."
+        for step in case["steps"]:
+            if step["mode"] == "fabric-dci-vrf-af":
+                step["command"] = step["command"].replace("evpn 64512:1000", "evpn 64512:2000")
+        case["expected"] = [
+            line.replace("evpn 64512:1000", "evpn 64512:2000") for line in case["expected"]
+        ]
+        validate_cases(cases)
+        return case_set_id, cases, markers
+    if case_set_id == "eos-interconnect-dci-v2":
+        # Wait for the private routing process before selecting BGP. Keep
+        # trial 1 replayable, including the prompt mismatch it encountered.
+        _, cases, markers = get_case_set("eos-interconnect-dci-v1")
+        case = cases[0]
+        case["assumption"] += (
+            " Enable global routing before entering BGP in the isolated namespace."
+        )
+        case["steps"].insert(
+            1, {"command": "ip routing", "mode": "global", "retries": 6, "retry_delay": 15}
+        )
+        case["expected"].insert(0, "ip routing")
+        validate_cases(cases)
+        return case_set_id, cases, markers
     if case_set_id == "eos-fabric-canonical-v1":
         _, cases, markers = get_case_set("eos-fabric-v1")
         # Keep the original input commands and strict readback ancestry.
@@ -562,7 +592,7 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         return DEFAULT_CASE_SET_ID, CASES, ()
     if case_set_id == "eos-routing-native-v1":
         manifest_path = ROUTING_CASE_SET_PATH
-    elif case_set_id in {"eos-rip-partner-a-v1", "eos-rip-partner-b-v1"}:
+    elif case_set_id in {"eos-rip-partner-a-v1", "eos-rip-partner-b-v1", "eos-rip-partner-d-v1"}:
         manifest_path = SWITCH_CASE_SET_PATH.with_name(case_set_id.removeprefix("eos-") + ".json")
     elif case_set_id in {"eos-gateway-v1", "eos-gateway-v2", "eos-gateway-v3", "eos-isis-peer-v1"}:
         manifest_path = SWITCH_CASE_SET_PATH.with_name(case_set_id[4:] + ".json")
@@ -658,6 +688,8 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = SWITCH_CASE_SET_PATH.with_name("access-v1.json")
     elif case_set_id == "eos-mirror-security-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("mirror-security-v1.json")
+    elif case_set_id == "eos-interconnect-dci-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("interconnect-v1.json")
     elif case_set_id == "eos-mac-aging-v1":
         manifest_path = MAC_AGING_CASE_SET_PATH
     else:
@@ -1082,6 +1114,9 @@ def run_campaign(
             "eos-l2-services-v1",
             "eos-switch-targets-v1",
             "eos-mac-aging-v1",
+            "eos-interconnect-dci-v1",
+            "eos-interconnect-dci-v2",
+            "eos-interconnect-dci-v3",
             "eos-link-v1",
             "eos-link-retry-v1",
             "eos-link-storm-v1",
@@ -1174,9 +1209,23 @@ def run_campaign(
                 raise
 
             if per_case:
-                result["readback"], result["missing"] = filter_readback(
-                    cli.command("show running-config", "exec", retries=0), case["expected"]
-                )
+                config = cli.command("show running-config", "exec", retries=0)
+                if case_set_id == "eos-interconnect-dci-v3":
+                    # Counts only. Understand formatting differences without
+                    # recording unrelated CLI output or relaxing the manifest.
+                    paths = [
+                        p
+                        for p, _ in _scoped_lines(config.splitlines())
+                        if p[:2] == ("router bgp 64512", "vrf LAB-DCI")
+                        and p[-1].startswith("route-target ")
+                    ]
+                    print(
+                        "DCI target lines at VRF, IPv4 and other scopes:",
+                        sum(len(p) == 3 for p in paths),
+                        sum(len(p) == 4 and p[2] == "address-family ipv4" for p in paths),
+                        sum(len(p) > 3 and p[2] != "address-family ipv4" for p in paths),
+                    )
+                result["readback"], result["missing"] = filter_readback(config, case["expected"])
 
         if not per_case:
             running = cli.command("show running-config", "exec", retries=0)

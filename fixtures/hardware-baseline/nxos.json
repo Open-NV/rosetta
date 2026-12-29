@@ -839,7 +839,48 @@
     "native_sha256": "de91c3b322d5f03d985bd4bdf7c9cd44fa29254cc719a337723c5c9c095be5a8",
     "statements": 14,
     "syntax_sha256": "655c5d40f0e337d8256be530aa680fe2a87a30eddb36ccfeac3f466d780f3e5d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "nx-te": {
+          "mpls-te-enabled": true,
+          "ospf-te": [
+            {
+              "area": 0,
+              "process": "100",
+              "router-id": "Loopback0"
+            }
+          ],
+          "profile": "nxos",
+          "te-dynamic-tunnel": [
+            {
+              "bandwidth": 250,
+              "destination": "192.0.2.2",
+              "enabled": true,
+              "id": 100,
+              "path-option": [
+                {
+                  "preference": 10
+                }
+              ],
+              "unnumbered": "Loopback0"
+            }
+          ],
+          "te-interface": [
+            {
+              "bandwidth": 1000,
+              "interface": "Ethernet2/1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "ospf"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-n7k-vpls-static-pseudowire": {
     "native_sha256": "90d14219bac211b434dff3e3206c932840b6dfaf74bee323324d060a06465b3d",

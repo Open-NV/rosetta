@@ -223,6 +223,10 @@ _EXCLUDED_MEDIA = re.compile(
 def in_ethernet_scope(source: str, path: str) -> bool:
     if _EXCLUDED_MEDIA.search(source) or _EXCLUDED_MEDIA.search(path):
         return False
+    # VyOS L2TP remote access carries PPP sessions. Preserve the distinct
+    # Ethernet pseudowire interface definitions for L2TPv3.
+    if source == "vpn_l2tp.xml.in" or path.startswith("vpn/l2tp/"):
+        return False
     # The IOS XE interface alternatives are case-sensitive. Preserve console
     # control, certificate serial numbers and unrelated uses of "async".
     if source in {"Cisco-IOS-XE-serial.yang", "Cisco-IOS-XR-ciscosonetmib-cfg.yang"}:

@@ -459,3 +459,29 @@ To replay the archived results and the simulated error paths offline, run the fo
 ```sh
 python -m pytest -q tests/opennv/test_c8000v_tuning.py
 ```
+
+## Dual-stack FlexVPN address pools
+
+Run the isolated phase using a fresh cache directory and the verified disk
+described above. It uses the [fixed candidate](flex.cfg) and checks for
+existing local pools and authorization policies before changing the guest.
+
+```sh
+bash lab/c8000v/run.sh build && bash lab/c8000v/run.sh flex
+```
+
+[Trial 1](../../fixtures/captures/iosxe/c8000v-flex/trial-1.json) on
+autonomous 17.18.5 matched both global address pool declarations. The IKEv2
+authorization policy was rejected as invalid input. The next two inputs
+therefore ran in global configuration and cannot qualify the policy submode.
+Check the image, available feature set and AAA prerequisites independently.
+The result establishes neither a cause nor a general exclusion. There was no
+client, address allocation, tunnel, packet forwarding or restart test.
+
+```sh
+python -m pytest -q tests/opennv/test_c8000v_flex.py
+```
+
+The replay verifies the input vector, original runner digests and each
+command’s outcome. The public [evidence](../../fixtures/captures/iosxe/c8000v-flex/readback.txt)
+retains only the fixed list and per-line results.

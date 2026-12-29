@@ -955,8 +955,8 @@
     "id": "iosxr-dhcp-snooping-bridge-domain",
     "feature": "dhcp-snooping",
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-dhcp-overview/dhcp-snooping.html",
-    "assumption": "Cisco 8000 IOS XR DHCP snooping needs trusted and untrusted profiles on supported Layer 2 bridge ports. Confirm release and bind trusted service ports only after reviewing topology.",
-    "native": "dhcp ipv4\n profile LAB-UNTRUSTED snoop\n profile LAB-TRUSTED snoop\nl2vpn\n bridge group LAB-BG\n  bridge-domain LAB-BD\n   dhcp ipv4 snoop profile LAB-UNTRUSTED\n   interface HundredGigE0/0/0/0\n    dhcp ipv4 snoop profile LAB-UNTRUSTED\n   interface HundredGigE0/0/0/1\n    dhcp ipv4 snoop profile LAB-TRUSTED"
+    "assumption": "Cisco 8000 IOS XR 24.4.1 on select variants. The original server profile lacked the explicit trusted child. Its name alone leaves the port untrusted. Verify server direction and Layer 2 transport on each Ethernet port before deployment.",
+    "native": "dhcp ipv4\n profile LAB-UNTRUSTED snoop\n profile LAB-TRUSTED snoop\n  trusted\nl2vpn\n bridge group LAB-BG\n  bridge-domain LAB-BD\n   dhcp ipv4 snoop profile LAB-UNTRUSTED\n   interface HundredGigE0/0/0/0\n    dhcp ipv4 snoop profile LAB-UNTRUSTED\n   interface HundredGigE0/0/0/1\n    dhcp ipv4 snoop profile LAB-TRUSTED"
   },
   {
     "id": "iosxr-ipv6-neighbor-discovery-ra",
@@ -3029,5 +3029,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/bng/configuration/guide/b-bng-cg-asr9000-26xx/establishing-subscriber-sessions.html",
     "assumption": "Dual-stack Ethernet subscriber accounting uses a 60-minute interval with a one-second delay. Loopback20, the AAA method list, and DHCP matching require separate validation.",
     "native": "dynamic-template\n type ipsubscriber PARTNER\n  accounting aaa list default type session periodic-interval 60 dual-stack-delay 1\n  ipv4 unnumbered Loopback20\n  ipv6 enable\n  ipv6 verify unicast source reachable-via rx\n !\n!\n"
+  },
+  {
+    "id": "iosxr-ncs540-ikev2-global-policy",
+    "feature": "ipsec-and-ike",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/system-security/26xx/b-system-security-cg-26xx-ncs540/m-ipsec-ncs540.html",
+    "assumption": "Non-secret global IKEv2 proposal/policy and tunnel-mode ESP transform subset documented for NCS 540. Target IOS XR 26.3.1+ N540-ACC-SYS or listed N540 PID. Management-plane IPv4 and tunnel mode only. Keyring secret, IKEv2 profile, IPsec profile, peer, and attachment are external prerequisites.",
+    "native": "ikev2 proposal LAB-IKE-PROP prf sha-256\nikev2 proposal LAB-IKE-PROP dh-group 20\nikev2 proposal LAB-IKE-PROP integrity sha-256\nikev2 proposal LAB-IKE-PROP encryption aes-cbc-256\nikev2 policy LAB-IKE-POLICY match address local 198.51.100.1\nikev2 policy LAB-IKE-POLICY match fvrf any\nikev2 policy LAB-IKE-POLICY proposal LAB-IKE-PROP\nipsec transform-set LAB-ESP mode tunnel\nipsec transform-set LAB-ESP transform esp-256-aes esp-hmac-sha-256\n"
   }
 ]

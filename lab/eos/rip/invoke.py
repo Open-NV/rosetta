@@ -28,9 +28,9 @@ PEER = "192.0.2.102"
 def targets(mode):
     if mode is None:
         return LOCAL, REMOTE
-    if mode not in ("a", "b", "c"):
+    if mode not in ("a", "b", "c", "d"):
         raise peer.CheckError("invalid RIP trial")
-    return FILTERED_EOS_PREFIXES["b" if mode == "c" else mode], FILTERED_PREFIXES[
+    return FILTERED_EOS_PREFIXES["b" if mode in ("c", "d") else mode], FILTERED_PREFIXES[
         0 if mode == "a" else 1
     ]
 
@@ -156,7 +156,7 @@ def run(cid, root, mode=None):
         raise peer.CheckError("partner route already present")
     worker = Path(__file__).with_name("peer_worker.py").read_text()
     checks = {"before": initial}
-    worker_mode = "b" if mode == "c" else mode
+    worker_mode = "b" if mode in ("c", "d") else mode
     with subprocess.Popen(
         peer.peer_command(cid, worker) + ([worker_mode] if worker_mode else []),
         stdin=subprocess.PIPE,
@@ -214,7 +214,7 @@ def run(cid, root, mode=None):
 
 
 def main():
-    if len(sys.argv) not in (3, 4) or (len(sys.argv) == 4 and sys.argv[3] not in ("a", "b", "c")):
+    if len(sys.argv) not in (3, 4) or (len(sys.argv) == 4 and sys.argv[3] not in ("a", "b", "c", "d")):
         return 2
     os.umask(0o077)
     try:

@@ -242,7 +242,7 @@ Example links open the first case in each group. Vector includes independent exp
 | MACsec policy | P | [local-readback 378](#source-378) | [Path](../schema/search.md#match-sonic-macsec-policy) | [Vector 1](../../fixtures/typed/sonic.json#L3) · [Strict 7](../../fixtures/research/sonic.json#L87) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
 | MACsec forwarding | H | — | — | [Plan 1](../../fixtures/hardware/sonic.json#L57) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
 | IPsec and IKE | ? | — | — | — | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
-| Remote access | - | — | — | — | L2TP, SSL, user pools, split routing, accounting and policy |
+| Remote access | - | — | — | — | IKEv2, TLS VPNs, user pools, split routing, accounting and policy |
 | WireGuard | ? | — | — | — | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
 | OpenVPN and SSTP | - | — | — | — | Client/server, pool, PKI references, transport and tunnel options |
 | TrustSec | - | — | — | — | SGT classification, exchange, inline tagging, SGACL and counters |

@@ -4,15 +4,15 @@
 
 Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
 
-Of 208 feature families, **141** have primary examples, **137** have strict offline cases and **90** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **142** have primary examples, **140** have strict offline cases and **92** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | V | 99 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 40 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| P | 41 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 4 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | N | 3 | The cited platform source expressly limits support. Check the exact vendor distribution and release. |
-| ? | 17 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 16 | Unresolved applicability or lab path. Do not assume support. |
 | - | 45 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -238,11 +238,11 @@ Example links open the first case in each group. Vector includes independent exp
 | ACL bindings | V | — | — | [Strict 2](../../fixtures/research/vyos.json#L1095) | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | P | — | — | [Strict 1](../../fixtures/research/vyos.json#L878) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | V | [local-readback 630](#source-630) · [local-readback 644](#source-644) · [local-software-forwarding 645](#source-645) | [Path](../schema/search.md#match-vyos-firewall) | [Strict 1](../../fixtures/research/vyos.json#L66) | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
-| Threat and content policy | P | — | — | [Inspect 1](../../fixtures/research/vyos.json#L885) | IDS/IPS, URL filtering, app classification, update feeds and inspection |
+| Threat and content policy | P | [local-readback 887](#source-887) | — | [Vector 2](../../fixtures/typed/vyos.json#L3778) · [Strict 1](../../fixtures/research/vyos.json#L885) | IDS/IPS, URL filtering, app classification, update feeds and inspection |
 | MACsec policy | V | [local-incomplete 348](#source-348) · [local-incomplete 349](#source-349) · [local-incomplete 350](#source-350) · [local-incomplete 351](#source-351) · [local-incomplete 354](#source-354) · [local-incomplete 364](#source-364) · [local-incomplete 365](#source-365) · [local-incomplete 366](#source-366) · [local-commit 367](#source-367) · [local-commit 608](#source-608) | [Path](../schema/search.md#match-vyos-macsec-policy) | [Vector 9](../../fixtures/typed/vyos.json#L155) · [Strict 3](../../fixtures/research/vyos.json#L87) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
 | MACsec forwarding | P | [local-incomplete 348](#source-348) · [local-incomplete 349](#source-349) · [local-incomplete 350](#source-350) · [local-incomplete 351](#source-351) · [local-incomplete 354](#source-354) · [local-incomplete 364](#source-364) · [local-incomplete 365](#source-365) · [local-incomplete 366](#source-366) · [local-software-forwarding 368](#source-368) · [local-incomplete 606](#source-606) · [local-software-forwarding 609](#source-609) | — | [Strict 1](../../fixtures/research/vyos.json#L1193) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
 | IPsec and IKE | V | [local-readback 633](#source-633) | [Path](../schema/search.md#match-vyos-ipsec-and-ike) | [Strict 3](../../fixtures/research/vyos.json#L584) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
-| Remote access | V | — | [Path](../schema/search.md#match-vyos-remote-access) | [Inspect 2](../../fixtures/research/vyos.json#L962) | L2TP, SSL, user pools, split routing, accounting and policy |
+| Remote access | V | — | [Path](../schema/search.md#match-vyos-remote-access) | [Vector 2](../../fixtures/typed/vyos.json#L3829) · [Strict 2](../../fixtures/research/vyos.json#L962) | IKEv2, TLS VPNs, user pools, split routing, accounting and policy |
 | WireGuard | V | [documented 837](#source-837) | [Path](../schema/search.md#match-vyos-wireguard) | [Strict 12](../../fixtures/research/vyos.json#L136) | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
 | OpenVPN and SSTP | V | [documented 838](#source-838) | [Path](../schema/search.md#match-vyos-openvpn-and-sstp) | [Strict 8](../../fixtures/research/vyos.json#L598) | Client/server, pool, PKI references, transport and tunnel options |
 | TrustSec | - | — | — | — | SGT classification, exchange, inline tagging, SGACL and counters |
@@ -251,7 +251,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| BNG and service policies | ? | — | [Path](../schema/search.md#match-vyos-bng-and-service-policies) | — | Dynamic templates, IPoE, DHCP sessions, subscriber QoS and accounting |
+| BNG and service policies | P | [documented 882](#source-882) · [local-incomplete 888](#source-888) · [local-readback 890](#source-890) | [Path](../schema/search.md#match-vyos-bng-and-service-policies) | [Vector 4](../../fixtures/typed/vyos.json#L3620) · [Strict 1](../../fixtures/research/vyos.json#L2775) | Dynamic templates, IPoE, DHCP sessions, subscriber QoS and accounting |
 
 ## QoS
 
@@ -1052,3 +1052,27 @@ Adding a reserved image reference and disabling the definition passed the image 
 **local-readback** · [VyOS 2026.12.24-0014 rolling disabled definition on a guest-only bridge](../../fixtures/captures/vyos/containerbridge/trial-1.json)
 
 The log driver matched on a disabled definition with a guest-only bridge and reserved image reference. The guest warned that no image was present. No workload was started or logs collected.
+
+### Source 882
+
+**documented** · [VyOS rolling IPoE server](https://docs.vyos.io/en/rolling/configuration/service/ipoe-server.html)
+
+Local authentication by MAC and interface, DHCP session start on shared Ethernet, IPv4 client ranges or a subnet, fixed leases and paired traffic limits. Subscriber behavior and accounting require independent tests.
+
+### Source 887
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 webproxy](../../fixtures/captures/vyos/webproxy/provenance.json)
+
+Four statements retained after commit. Isolated Ethernet listener on port 3128, transparent mode disabled and one blocked domain. Listener key quoting changed. No HTTP, filtering, interception or persistence test.
+
+### Source 888
+
+**local-incomplete** · [VyOS rolling 2026.12.24-0014 IPoE trial 1](../../fixtures/captures/vyos/ipoe/trial-1.json)
+
+The boot interface guard failed after the commit attempt. The guard also depended on all required statements being present. The cause is unconfirmed. No verified readback or session.
+
+### Source 890
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 IPoE trial 2](../../fixtures/captures/vyos/ipoe/provenance.json)
+
+Eleven returned statements represent the twelve committed inputs. The client address and both rate limits retain the MAC parent. No DHCP client, subscriber session, accounting or traffic test.

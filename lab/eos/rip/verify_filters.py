@@ -17,7 +17,7 @@ def _require(ok):
 
 
 def verify(config_path: Path, exchange_path: Path, mode: str):
-    _require(mode in ("a", "b", "c"))
+    _require(mode in ("a", "b", "c", "d"))
     rows = validate_report(config_path)
     _require(len(rows) == (8 if mode == "b" else 6))
     _require(all(status == "passed" for _, status, *_ in rows))

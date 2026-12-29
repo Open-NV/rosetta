@@ -38,6 +38,7 @@ The runner checks all planned configuration lines in a single final snapshot bef
 | Run | Policy attached | Guest selected | Peer observed live | Result |
 | --- | --- | --- | --- | --- |
 | [A](../../../fixtures/captures/eos/rip-filters/exchange-a.json) | Global only | 203.0.113.0/25 | 198.51.100.1/32 | Matched |
+| [D](../../../fixtures/captures/eos/rip-filters/exchange-d.json) | Global only, reversed permits | 203.0.113.128/25 | 198.51.100.2/32 | Matched |
 | [B](../../../fixtures/captures/eos/rip-filters/window-b-samples.json) | Global plus Ethernet1 | 203.0.113.0/25 | 198.51.100.1/32 | Expected the opposite pair |
 | [C](../../../fixtures/captures/eos/rip-filters/window-c-samples.json) | Ethernet1 only | Both /25s | Both /32s | Expected only 203.0.113.128/25 and 198.51.100.2/32 |
 
@@ -46,3 +47,14 @@ Plan C removes both global bindings and their definitions from B. The [three sto
 Use `bash lab/eos/run.sh rip-partner-c` for the interface-only strict check. To repeat the longer observation runs use `bash lab/eos/run.sh rip-window-b` and then `bash lab/eos/run.sh rip-window-c`. These runs return a failure when the policy check fails. The [sampler](window.py) waits 15 seconds after peer preparation. It checks the routing table after each of five announcements about six seconds apart. It requires a unique next hop through Ethernet1 for each selected /25, records all observed live test exports with elapsed milliseconds, and checks that both partner routes disappear after withdrawal. The [B configuration](../../../fixtures/captures/eos/rip-filters/window-b-config.json) and [C configuration](../../../fixtures/captures/eos/rip-filters/window-c-config.json) each have a digest in their respective observation record.
 
 In each vector a `1` denotes presence. Import bits map to the two /25s in ascending order. Export bits map to the two /32s in ascending order. Both longer trials expected `01` in each direction. B returned `10` in all five route samples and both live advertisements. C returned `11` throughout. These are bounded observations from a virtual build. The cause and applicability to physical EOS remain open.
+
+### Reversing the global permits
+
+Run `bash lab/eos/run.sh rip-partner-d` in a fresh guest for [plan D](../campaign/rip-partner-d-v1.json).
+The [six configuration groups](../../../fixtures/captures/eos/rip-filters/partner-d.json)
+matched in the final snapshot. With both local routes connected and both partner
+routes offered, the guest selected only the second /25. The peer saw only the
+second /32 in two updates separated by at least five seconds. Withdrawal
+restored the original table. This result shows that reversing the global
+permits changes the exchange on this build. The interface-specific failures
+in B and C remain open. There was no forwarding or IPv6 test.

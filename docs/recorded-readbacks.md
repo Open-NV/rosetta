@@ -12,6 +12,17 @@ The [audit](../tools/readback_audit.py) uses only the public fixture tree. It ha
 
 The [Catalyst BGP timer trial](../fixtures/captures/iosxe/c8000v-tuning/trial-1.json) stores per-command matches separately from full native readback pairs. Its [dedicated tests](../tests/opennv/test_c8000v_tuning.py) require both the original synthetic input and independent outcome markers. It contributes no reconstructed device snapshot to the pair audit.
 
+The [Catalyst FlexVPN trial](../fixtures/captures/iosxe/c8000v-flex/trial-1.json)
+uses the same per-command format as the BGP timer trial. The [dedicated tests](../tests/opennv/test_c8000v_flex.py)
+preserve both matching address pools, the rejected policy header and the two
+out-of-context inputs. A completed capture can contain a rejection.
+
+The [VyOS proxy](../fixtures/captures/vyos/webproxy/) and
+[IPoE](../fixtures/captures/vyos/ipoe/) records preserve the fixed input,
+actual scoped lines, image signature evidence and commit provenance.
+[Regression checks](../tests/opennv/test_access_boundaries.py) compare
+both typed models, including the implicit MAC parent with all three children.
+
 ## Scope
 
 The audit discovers EOS, autonomous IOS XE and VyOS `running-readback` files paired with actual inputs. Some VyOS inputs live under the corresponding lab phase. A planned file without a confirmed input, such as [Catalyst trial 11](../fixtures/captures/iosxe/c8000v-trial-11/), cannot identify which lines the guest received. These cases stay outside this comparison. The audit also checks paired `expected_config` and `sanitized_readback_config` objects from SONiC. It compares only the recorded fields. Other packet, topology, controller, rejection and boot evidence is covered by the [lab ledger](../lab/README.md).
@@ -42,11 +53,16 @@ The [per-trial ledger](../inventory/eos-campaigns.psv) pins each report digest, 
 
 | Recorded result | Checks | What to investigate |
 |---|---:|---|
-| Selected lines matched | 389 | Confirm dependencies and behavior before using any setting. |
+| Selected lines matched | 395 | Confirm dependencies and behavior before using any setting. |
 | CLI rejected a command | 53 | Check image, interface type, mode and release prerequisites. |
-| Unexpected prompt | 44 | Verify the runner recognized the right mode before interpreting acceptance. |
-| Expected lines missing after accepted commands | 32 | Inspect scope, defaults, syntax normalization and active state. |
+| Unexpected prompt | 45 | Verify the runner recognized the right mode before interpreting acceptance. |
+| Expected lines missing after accepted commands | 34 | Inspect scope, defaults, syntax normalization and active state. |
 
-The second comparison covers 389 matches. Of those, 277 were identical, 85 had equivalent typed models and 27 lacked a complete standalone comparison. Of the matched cases, 191 passed all offline checks. The results cover 518 attempts in 85 reports, including repeat attempts.
+The second comparison covers 395 matches. Of those, 281 were identical, 87 had equivalent typed models and 27 lacked a complete standalone comparison. Of the matched cases, 196 passed all offline checks. The results cover 527 attempts in 89 reports, including repeat attempts.
 
 The 27 incomplete fragments come from VXLAN flooding, BMP and IS-IS, private VLANs and segment routing. Keep parent configuration and referenced objects together when reviewing those features. The [full private VLAN readback](../fixtures/captures/eos/pvlan/combined-readback.cfg) and [combined BMP and IS-IS example](nexus-isis.md) illustrate the difference between an individual setting and a larger configuration. Never fill a missing statement with an expectation from a different trial.
+
+[EVPN interconnect](eos-interconnect.md) accounts for one unexpected
+prompt and two missing IPv4 route-target hierarchies. All three original
+reports remain in the ledger. CLI acceptance alone cannot establish that
+the requested route policy was retained.

@@ -4404,6 +4404,106 @@
       }
     }
   },
+  "vyos-ikev2-client-and-server-certificates": {
+    "native_sha256": "527cc16a8917abde176c33512cfe891e8b727d68b56fbf000dc11c6e2dd6bef1",
+    "statements": 26,
+    "syntax_sha256": "047f0740a71d3be7f5b233ea6c569f40befbb85163cb572ad4294d5c7ad0e6fa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "vyos-edge-services": {
+          "ipsec-remote-access": {
+            "connection": [
+              {
+                "ca-certificate": [
+                  "lab-ca"
+                ],
+                "certificate": "lab-server",
+                "client-mode": "x509",
+                "esp-group": "RA-ESP",
+                "ike-group": "RA-IKE",
+                "local-address": "192.0.2.1",
+                "local-id": "vpn.example.invalid",
+                "name": "RA",
+                "pool": [
+                  "RA-POOL-V4",
+                  "RA-POOL-V6"
+                ],
+                "server-mode": "x509"
+              }
+            ],
+            "pool": [
+              {
+                "family": "ipv4",
+                "name": "RA-POOL-V4",
+                "name-server": [
+                  "192.0.2.53"
+                ],
+                "prefix": "198.51.100.0/24"
+              },
+              {
+                "family": "ipv6",
+                "name": "RA-POOL-V6",
+                "name-server": [
+                  "2001:db8::53"
+                ],
+                "prefix": "2001:db8:100::/64"
+              }
+            ]
+          },
+          "profile": "vyos"
+        },
+        "vyos-ipsec": {
+          "esp-group": [
+            {
+              "lifetime": 3600,
+              "mode": "tunnel",
+              "name": "RA-ESP",
+              "pfs": "dh-group14",
+              "proposal": [
+                {
+                  "encryption": "aes256",
+                  "hash": "sha256",
+                  "number": 10
+                }
+              ]
+            }
+          ],
+          "ike-group": [
+            {
+              "key-exchange": "ikev2",
+              "lifetime": 7200,
+              "name": "RA-IKE",
+              "proposal": [
+                {
+                  "dh-group": "14",
+                  "encryption": "aes256",
+                  "hash": "sha256",
+                  "number": 10,
+                  "prf": "prfsha256"
+                }
+              ]
+            }
+          ],
+          "profile": "vyos",
+          "site-to-site-peer": [],
+          "vti-interface": []
+        }
+      }
+    }
+  },
   "vyos-ip6gretap-dual-stack-inner-addresses": {
     "native_sha256": "8aa0926858d7505dc4afc47a878e2fd5cee44f85dc095deee4a43e9becdfad87",
     "statements": 5,
@@ -4492,6 +4592,63 @@
               "name": "tun44"
             }
           ]
+        }
+      }
+    }
+  },
+  "vyos-ipoe-local-shared-ethernet": {
+    "native_sha256": "c1dbd1204eae9b7238b29fffa41a12c59dd244e02c76d9a62d8dcc372a873d42",
+    "statements": 12,
+    "syntax_sha256": "690d6e00c86eb63e2016d2380d7a9489a169e9a5f5428cd1323e1046a21b9872",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "vyos-ipoe": {
+          "authentication-mode": "local",
+          "client-ip-pool": [
+            {
+              "name": "IPOE-LAB",
+              "range": [
+                "192.0.2.100-192.0.2.199"
+              ]
+            }
+          ],
+          "default-pool": "IPOE-LAB",
+          "gateway-address": [
+            "192.0.2.1/24"
+          ],
+          "interface": [
+            {
+              "mode": "l2",
+              "name": "eth0",
+              "network": "shared",
+              "start-session": "dhcp"
+            }
+          ],
+          "ipoe-client": [
+            {
+              "interface": "eth0",
+              "ip-address": "192.0.2.50",
+              "mac": "02:00:00:00:00:10",
+              "rate-limit": {
+                "download": 50000,
+                "upload": 10000
+              }
+            }
+          ],
+          "profile": "vyos"
         }
       }
     }
@@ -6191,12 +6348,6 @@
     "syntax_sha256": "77b11c2cab7e9fe65abda5e8afaa44688cdbbd45534d63f81e90b2bf9e423673",
     "typed": null
   },
-  "vyos-more-remote-pool": {
-    "native_sha256": "96fc82a6ffc2d45d60bab60e7289d70121bd8d81ef80df5b49078ebeafe4d279",
-    "statements": 4,
-    "syntax_sha256": "9b75ef936ce133f671fb3e84bb971c31556b4f8fbb18c3670cc5d9a94629851f",
-    "typed": null
-  },
   "vyos-more-rest-api-strict": {
     "native_sha256": "31f23fe93af0872abbada349e72d66ab13493bdad22987f589ec5fdb9a8cd691",
     "statements": 1,
@@ -6350,7 +6501,25 @@
     "native_sha256": "87cff0fb6d5056be39a3497e99c1d5f9704b81f079d9a283ace74e0f280c749b",
     "statements": 3,
     "syntax_sha256": "d7af52c28564864075c4c6fa32bca85bcb922997cf2f0a8320e48314f103640a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-edge-services": {
+          "profile": "vyos",
+          "webproxy": {
+            "default-port": 3128,
+            "domain-block": [
+              "example.invalid"
+            ],
+            "listen-address": [
+              {
+                "address": "192.0.2.1"
+              }
+            ],
+            "reply-block-mime": []
+          }
+        }
+      }
+    }
   },
   "vyos-mpls-forwarding-ttl-profile": {
     "native_sha256": "c644657155b88e51f76e7bb3927262b5671828c9f059abb584f494d0538a1017",
@@ -9533,7 +9702,58 @@
     "native_sha256": "431a8f82008780e8270534212d9a19e012a8cca0ed9376a2f05941d4e46a2c9a",
     "statements": 12,
     "syntax_sha256": "009f50c59e9cf7b7428889e16065b0b3d1dd97e31ddb50a846ce27af3436eb94",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "vyos-edge-services": {
+          "ipsec-remote-access": {
+            "connection": [
+              {
+                "ca-certificate": [
+                  "lab-ca"
+                ],
+                "certificate": "lab-server",
+                "esp-group": "RA-ESP",
+                "ike-group": "RA-IKE",
+                "local-address": "192.0.2.1",
+                "local-id": "192.0.2.1",
+                "name": "RA",
+                "pool": [
+                  "RA-POOL-V4",
+                  "RA-POOL-V6"
+                ],
+                "server-mode": "x509"
+              }
+            ],
+            "pool": [
+              {
+                "family": "ipv4",
+                "name": "RA-POOL-V4",
+                "prefix": "198.51.100.0/24"
+              },
+              {
+                "family": "ipv6",
+                "name": "RA-POOL-V6",
+                "prefix": "2001:db8:100::/64"
+              }
+            ]
+          },
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-resource-conntrack-capacity": {
     "native_sha256": "8498c526dd46b314343c35a35dc54fd32e06dacdd97b49193f98ded74f11639a",

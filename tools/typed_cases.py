@@ -1623,6 +1623,557 @@ def fabric_vectors(platform, case):
             )
 
 
+def eos_interconnect_vectors(case):
+    """Model a second tenant and a four-byte ASN independently of the renderer."""
+    yield case(
+        "eosmvpn-four-byte-asn",
+        """mpls rsvp
+   p2mp
+!
+router traffic-engineering
+   rsvp
+      tree SITE-MVPN-TREE dynamic
+      tunnel profile SITE-MVPN-P2MP p2mp
+         tree SITE-MVPN-TREE
+!
+router bgp 4200000001
+   neighbor 192.0.2.8 remote-as 4200000001
+   neighbor 192.0.2.8 update-source Loopback0
+   neighbor 192.0.2.8 send-community extended
+   address-family mvpn-ipv4
+      neighbor 192.0.2.8 activate
+      neighbor default encapsulation mpls protocol rsvp p2mp
+   !
+   address-family vpn-ipv4
+      neighbor 192.0.2.8 activate
+   !
+   vrf SITE-MVPN
+      rd 4200000001:100
+      route-target import vpn-ipv4 4200000001:100
+      route-target export vpn-ipv4 4200000001:100
+      network 203.0.113.0/25
+      mvpn-ipv4
+         rsvp p2mp tunnel profile SITE-MVPN-P2MP""",
+        **{
+            "eos-interconnect": {
+                "profile": "eos",
+                "vpn-multicast": {
+                    "bgp-as": 4200000001,
+                    "peer": [
+                        {
+                            "address": "192.0.2.8",
+                            "remote-as": 4200000001,
+                            "update-source": "Loopback0",
+                            "send-community-extended": True,
+                            "mvpn-active": True,
+                            "vpn-ipv4-active": True,
+                        }
+                    ],
+                    "tree": "SITE-MVPN-TREE",
+                    "tunnel-profile": "SITE-MVPN-P2MP",
+                    "vrf": {
+                        "name": "SITE-MVPN",
+                        "rd": "4200000001:100",
+                        "route-target-import": ["4200000001:100"],
+                        "route-target-export": ["4200000001:100"],
+                        "network": ["203.0.113.0/25"],
+                        "tunnel-profile": "SITE-MVPN-P2MP",
+                    },
+                },
+            }
+        },
+    )
+    yield case(
+        "eosdci-four-byte-asn",
+        """router bgp 4200000001
+   address-family evpn
+      neighbor SITE_LOCAL_LEAFS activate
+      neighbor SITE_REMOTE_GW domain remote
+      domain identifier 4200000001:1
+      domain identifier 4200000002:1 remote
+   !
+   vrf SITE-DCI
+      rd 192.0.2.1:10
+      rd evpn domain remote 192.0.2.8:1010
+      route-target import evpn domain all 4200000001:1000
+      route-target export evpn domain all 4200000001:1000
+      address-family ipv4
+         route-target import evpn 4200000001:1000
+         route-target export evpn 4200000001:1000
+         route-target import evpn domain remote 4200000002:1000
+         route-target export evpn domain remote 4200000002:1000""",
+        **{
+            "eos-interconnect": {
+                "profile": "eos",
+                "evpn-dci": {
+                    "bgp-as": 4200000001,
+                    "domain-identifier": [
+                        {"value": "4200000001:1", "remote": False},
+                        {"value": "4200000002:1", "remote": True},
+                    ],
+                    "dci-neighbor": [
+                        {"name": "SITE_LOCAL_LEAFS", "activate": True},
+                        {"name": "SITE_REMOTE_GW", "domain": "remote"},
+                    ],
+                    "dci-vrf": [
+                        {
+                            "name": "SITE-DCI",
+                            "rd": "192.0.2.1:10",
+                            "remote-rd": "192.0.2.8:1010",
+                            "dci-route-target": [
+                                {
+                                    "context": "vrf",
+                                    "direction": "import",
+                                    "domain": "all",
+                                    "value": "4200000001:1000",
+                                },
+                                {
+                                    "context": "vrf",
+                                    "direction": "export",
+                                    "domain": "all",
+                                    "value": "4200000001:1000",
+                                },
+                                {
+                                    "context": "ipv4",
+                                    "direction": "import",
+                                    "domain": "local",
+                                    "value": "4200000001:1000",
+                                },
+                                {
+                                    "context": "ipv4",
+                                    "direction": "export",
+                                    "domain": "local",
+                                    "value": "4200000001:1000",
+                                },
+                                {
+                                    "context": "ipv4",
+                                    "direction": "import",
+                                    "domain": "remote",
+                                    "value": "4200000002:1000",
+                                },
+                                {
+                                    "context": "ipv4",
+                                    "direction": "export",
+                                    "domain": "remote",
+                                    "value": "4200000002:1000",
+                                },
+                            ],
+                        }
+                    ],
+                },
+            }
+        },
+    )
+
+
+def vyos_subscriber_vectors(case):
+    """Exercise distinct address sources, independent client limits and pool shapes."""
+    for variant in ("client-subnet", "fixed", "multi-range", "dynamic-prefix"):
+        service = "set service ipoe-server"
+        iface = {"name": "eth0", "mode": "l2", "network": "shared", "start-session": "dhcp"}
+        client = {"interface": "eth0", "mac": "02:00:00:00:00:10"}
+        expected = {
+            "profile": "vyos",
+            "authentication-mode": "local",
+            "interface": [iface],
+            "ipoe-client": [client],
+        }
+        lines = [
+            "authentication mode local",
+            "interface eth0 mode l2",
+            "interface eth0 network shared",
+            "interface eth0 start-session dhcp",
+        ]
+        if variant == "client-subnet":
+            lines.append("interface eth0 client-subnet 192.0.2.0/24")
+            iface["client-subnet"] = "192.0.2.0/24"
+        else:
+            ranges = {
+                "fixed": ["192.0.2.100-192.0.2.199"],
+                "multi-range": ["192.0.2.100-192.0.2.110", "192.0.2.120-192.0.2.150"],
+                "dynamic-prefix": ["192.0.2.128/26"],
+            }[variant]
+            expected["client-ip-pool"] = [{"name": "IPOE-LAB", "range": ranges}]
+            expected["default-pool"] = "IPOE-LAB"
+            expected["gateway-address"] = ["192.0.2.1/24"]
+            lines.extend(f"client-ip-pool IPOE-LAB range {item}" for item in ranges)
+            lines.extend(["default-pool IPOE-LAB", "gateway-address 192.0.2.1/24"])
+        base = "authentication interface eth0 mac 02:00:00:00:00:10"
+        if variant == "dynamic-prefix":
+            lines.append(base)
+        else:
+            lines.append(base + " ip-address 192.0.2.50")
+            client["ip-address"] = "192.0.2.50"
+        if variant in {"fixed", "multi-range"}:
+            lines.extend([base + " rate-limit download 50000", base + " rate-limit upload 10000"])
+            client["rate-limit"] = {"download": 50000, "upload": 10000}
+        if variant == "multi-range":
+            lines.append(
+                "authentication interface eth0 mac 02:00:00:00:00:12 ip-address 192.0.2.51"
+            )
+            expected["ipoe-client"].append(
+                {
+                    "interface": "eth0",
+                    "mac": "02:00:00:00:00:12",
+                    "ip-address": "192.0.2.51",
+                }
+            )
+        yield case(
+            "ipoe-local-" + variant,
+            "\n".join(f"{service} {line}" for line in lines),
+            **{"vyos-ipoe": expected},
+        )
+
+
+def access_service_vectors(platform, case):
+    """Exercise pool families, bridge trust, reservations and guest declarations."""
+    if platform in {"ios", "iosxe"}:
+        for index, state in enumerate((True, False)):
+            name = f"GigabitEthernet0/{index + 2}"
+            command = "ip nbar protocol-discovery" if state else "no ip nbar protocol-discovery"
+            yield case(
+                "nbar-enable" if state else "nbar-disable",
+                f"interface {name}\n {command}",
+                interfaces={
+                    "interface": [
+                        {"name": name, "config": {"name": name, "nbar-protocol-discovery": state}}
+                    ]
+                },
+            )
+    if platform == "iosxr":
+        for label, dh, hashes, sizes in (
+            ("single", [19], ["sha-384"], [192]),
+            ("ordered", [20, 19], ["sha-256", "sha-384"], [256, 128]),
+        ):
+            algorithm = [f"aes-cbc-{size}" for size in sizes]
+            group = ",".join(map(str, dh))
+            digest = ",".join(hashes)
+            suite = ",".join(algorithm)
+            native = (
+                f"ikev2 proposal SITE-A prf {digest}\n"
+                f"ikev2 proposal SITE-A dh-group {group}\n"
+                f"ikev2 proposal SITE-A integrity {digest}\n"
+                f"ikev2 proposal SITE-A encryption {suite}\n"
+                "ikev2 policy LOCAL match address local 192.0.2.9\n"
+                "ikev2 policy LOCAL match fvrf any\n"
+                "ikev2 policy LOCAL proposal SITE-A\n"
+                "ipsec transform-set OUTER mode tunnel\n"
+                "ipsec transform-set OUTER transform esp-256-aes esp-hmac-sha-256"
+            )
+            expected = {
+                "profile": "iosxr",
+                "ikev2-proposal": [
+                    {
+                        "name": "SITE-A",
+                        "prf": hashes,
+                        "dh-group": dh,
+                        "integrity": hashes,
+                        "encryption": algorithm,
+                    },
+                ],
+                "ikev2-policy": [
+                    {
+                        "name": "LOCAL",
+                        "local-address": "192.0.2.9",
+                        "fvrf": "any",
+                        "proposal": ["SITE-A"],
+                    },
+                ],
+                "transform-set": [
+                    {
+                        "name": "OUTER",
+                        "mode": "tunnel",
+                        "transform": ["esp-256-aes", "esp-hmac-sha-256"],
+                    },
+                ],
+            }
+            yield case("xri-ncs540-" + label, native, **{"xr-ike": expected})
+    if platform == "eos":
+        yield from eos_interconnect_vectors(case)
+    if platform == "vyos":
+        yield from vyos_subscriber_vectors(case)
+        for port, transparent in ((3128, False), (8080, True)):
+            lines = [
+                "set service webproxy listen-address 192.0.2.5 port " + str(port),
+                "set service webproxy domain-block lab.example.invalid",
+                "set service webproxy reply-block-mime application/pdf",
+            ]
+            listener = {"address": "192.0.2.5", "port": port}
+            if not transparent:
+                lines.append("set service webproxy listen-address 192.0.2.5 disable-transparent")
+                listener["disable-transparent"] = True
+            proxy = {
+                "listen-address": [listener],
+                "domain-block": ["lab.example.invalid"],
+                "reply-block-mime": ["application/pdf"],
+            }
+            yield case(
+                f"webproxy-listener-{port}",
+                "\n".join(lines),
+                **{"vyos-edge-services": {"profile": "vyos", "webproxy": proxy}},
+            )
+        for version, prefix, server in (
+            (4, "198.51.100.0/25", "192.0.2.53"),
+            (6, "2001:db8:100::/64", "2001:db8::53"),
+        ):
+            label = f"CLIENT-{version}"
+            root = "set vpn ipsec remote-access"
+            connection = root + " connection SITE"
+            lines = [
+                f"{root} pool {label} prefix '{prefix}'",
+                f"{root} pool {label} name-server '{server}'",
+                f"{connection} authentication client-mode 'x509'",
+                f"{connection} authentication local-id 'vpn.example.invalid'",
+                f"{connection} authentication server-mode 'x509'",
+                f"{connection} authentication x509 ca-certificate 'lab-root'",
+                f"{connection} authentication x509 certificate 'lab-endpoint'",
+                f"{connection} esp-group 'REMOTE-ESP'",
+                f"{connection} ike-group 'REMOTE-IKE'",
+                f"{connection} local-address '192.0.2.10'",
+                f"{connection} pool '{label}'",
+            ]
+            data = {
+                "pool": [
+                    {
+                        "name": label,
+                        "family": f"ipv{version}",
+                        "prefix": prefix,
+                        "name-server": [server],
+                    }
+                ],
+                "connection": [
+                    {
+                        "name": "SITE",
+                        "local-id": "vpn.example.invalid",
+                        "local-address": "192.0.2.10",
+                        "client-mode": "x509",
+                        "server-mode": "x509",
+                        "ca-certificate": ["lab-root"],
+                        "certificate": "lab-endpoint",
+                        "esp-group": "REMOTE-ESP",
+                        "ike-group": "REMOTE-IKE",
+                        "pool": [label],
+                    }
+                ],
+            }
+            yield case(
+                f"x509vpn-ipv{version}",
+                "\n".join(lines),
+                **{"vyos-edge-services": {"profile": platform, "ipsec-remote-access": data}},
+            )
+    if platform == "iosxe":
+        for mode in ("protection", "detection"):
+            for policy in ("balanced", "connectivity", "security"):
+                body = (
+                    f"utd engine standard\n threat-inspection\n  threat {mode}\n  policy {policy}"
+                )
+                data = {"profile": platform, "threat-inspection": {"mode": mode, "policy": policy}}
+                yield case(f"utd-{mode}-{policy}", body, **{"utd-threat-inspection": data})
+    if platform == "iosxe_sdwan":
+        for defined in (False, True):
+            data = {
+                "profile": platform,
+                "unified-policy": [
+                    {"policy-name": "BRANCH", "threat-inspection-profile": "SITE-IPS"}
+                ],
+            }
+            lines = ["utd engine standard unified-policy"]
+            if defined:
+                lines.extend(
+                    (
+                        " threat-inspection profile SITE-IPS",
+                        "  threat protection",
+                        "  policy security",
+                    )
+                )
+                data["inspection-profile"] = [
+                    {"name": "SITE-IPS", "mode": "protection", "policy": "security"}
+                ]
+            lines.extend((" policy BRANCH", "  threat-inspection profile SITE-IPS"))
+            yield case(
+                f"utd-unified-declared-{int(defined)}",
+                "\n".join(lines),
+                **{"utd-threat-inspection": data},
+            )
+    if platform in {"ios", "iosxe"}:
+        for mode in ("ipv4", "ipv6-host", "dual", "split"):
+            pools = []
+            bindings = []
+            lines = []
+            if mode != "ipv6-host":
+                pools.append(
+                    {
+                        "name": "LAB-RA",
+                        "family": "ipv4",
+                        "start": "192.0.2.65",
+                        "end": "192.0.2.110",
+                    }
+                )
+                lines.append("ip local pool LAB-RA 192.0.2.65 192.0.2.110")
+                bindings.append({"name": "LAB-REMOTE", "ipv4-pool": "LAB-RA"})
+            if mode != "ipv4":
+                prefix, length = (
+                    ("2001:db8:400::/56", 64) if mode == "dual" else ("2001:db8:400::/124", 128)
+                )
+                pools.append(
+                    {
+                        "name": "LAB-V6",
+                        "family": "ipv6",
+                        "prefix": prefix,
+                        "assigned-prefix-length": length,
+                    }
+                )
+                lines.append(f"ipv6 local pool LAB-V6 {prefix} {length}")
+                if mode == "dual":
+                    bindings[0]["ipv6-pool"] = "LAB-V6"
+                else:
+                    bindings.append({"name": "LAB-REMOTE6", "ipv6-pool": "LAB-V6"})
+            if mode != "ipv6-host":
+                lines.extend(("crypto ikev2 authorization policy LAB-REMOTE", " pool LAB-RA"))
+            if mode in {"ipv6-host", "split"}:
+                lines.append("crypto ikev2 authorization policy LAB-REMOTE6")
+            if mode != "ipv4":
+                lines.append(" ipv6 pool LAB-V6")
+            yield case(
+                "flexpool-" + mode,
+                "\n".join(lines),
+                flexvpn={"profile": platform, "pool": pools, "authorization-policy": bindings},
+            )
+    if platform == "iosxr":
+        for count, configured in ((1, False), (1, True), (2, True)):
+            lines = []
+            addresses = []
+            bridge = []
+            for index in range(count):
+                client = f"GigabitEthernet0/0/0/{index}"
+                server = f"HundredGigE0/0/0/{index + 5}"
+                for port in (client, server):
+                    if configured:
+                        lines.append(f"interface {port} l2transport")
+                        addresses.append(
+                            {"name": port, "config": {"name": port, "xr-l2transport": True}}
+                        )
+                bridge.append(
+                    {
+                        "name": f"USERS-{index}",
+                        "snoop-profile": "CLIENT",
+                        "attachment-circuit": [
+                            {"interface": client, "snoop-profile": "CLIENT"},
+                            {"interface": server, "snoop-profile": "SERVICE"},
+                        ],
+                    }
+                )
+            lines.extend(
+                (
+                    "dhcp ipv4",
+                    " profile CLIENT snoop",
+                    " profile SERVICE snoop",
+                    "  trusted",
+                    "l2vpn",
+                    " bridge group CAMPUS",
+                )
+            )
+            for index in range(count):
+                lines.extend(
+                    (
+                        f"  bridge-domain USERS-{index}",
+                        "   dhcp ipv4 snoop profile CLIENT",
+                        f"   interface GigabitEthernet0/0/0/{index}",
+                        "    dhcp ipv4 snoop profile CLIENT",
+                        f"   interface HundredGigE0/0/0/{index + 5}",
+                        "    dhcp ipv4 snoop profile SERVICE",
+                    )
+                )
+            data = {
+                "xr-snoop": {
+                    "profile": platform,
+                    "snoop-profile": [{"name": "CLIENT"}, {"name": "SERVICE", "trusted": True}],
+                    "bridge-group": [{"name": "CAMPUS", "bridge-domain": bridge}],
+                }
+            }
+            if configured:
+                data["interfaces"] = {"interface": addresses}
+            yield case(
+                f"dhcptrust-domains-{count}-ports-{len(addresses)}", "\n".join(lines), **data
+            )
+    if platform == "nxos":
+        for number, bandwidth, preferences, autoroute, enabled in (
+            (0, None, [1000], False, False),
+            (101, 5000, [10, 20], True, True),
+            (65503, 250, [1], False, True),
+        ):
+            lines = [
+                "feature mpls traffic-engineering",
+                f"interface tunnel-te {number}",
+                " ip unnumbered loopback 7",
+                " destination 198.51.100.7",
+            ]
+            if bandwidth is not None:
+                lines.append(f" bandwidth {bandwidth}")
+            lines.extend(f" path-option {preference} dynamic" for preference in preferences)
+            if autoroute:
+                lines.append(" autoroute announce")
+            lines.append(" no shutdown" if enabled else " shutdown")
+            tunnel = {
+                "id": number,
+                "unnumbered": "Loopback7",
+                "destination": "198.51.100.7",
+                **({"bandwidth": bandwidth} if bandwidth is not None else {}),
+                "path-option": [{"preference": value} for value in preferences],
+                **({"autoroute-announce": True} if autoroute else {}),
+                "enabled": enabled,
+            }
+            typed = {
+                "profile": "nxos",
+                "mpls-te-enabled": True,
+                "ospf-te": [],
+                "te-interface": [],
+                "te-dynamic-tunnel": [tunnel],
+            }
+            yield case(f"n7kte-dynamic-{number}", "\n".join(lines), **{"nx-te": typed})
+    if platform == "eos":
+        for name, path, memory in (
+            ("LAB-MONITOR", "flash:lab-monitor.qcow2", "536870912"),
+            ("LAB-TOOLS", "file:/mnt/flash/tools.img", "4294967296"),
+        ):
+            yield case(
+                "hosting-kvm-" + name.lower(),
+                f"virtual-machine {name}\n   disk-image {path} image-format qcow2\n   memory-size {memory}",
+                **{
+                    "eos-packages": {
+                        "profile": "eos",
+                        "virtual-machine": [
+                            {
+                                "name": name,
+                                "disk-image": path,
+                                "image-format": "qcow2",
+                                "memory-size": memory,
+                            },
+                        ],
+                    }
+                },
+            )
+        for with_description in (False, True):
+            url = "https://repo.example.invalid:8443/eos/approved/"
+            desc = ' description "Site extensions"' if with_description else ""
+            yield case(
+                f"eosrepo-port-{int(with_description)}",
+                f"management package repository lab-ext{desc} type url {url}",
+                **{
+                    "eos-packages": {
+                        "profile": "eos",
+                        "repository": [
+                            {
+                                "name": "lab-ext",
+                                "url": url,
+                                **({"description": "Site extensions"} if with_description else {}),
+                            },
+                        ],
+                    }
+                },
+            )
+
+
 def platform_service_vectors(platform, case):
     """Independent expectations for command omission, references and profile ownership."""
 
@@ -4247,6 +4798,7 @@ def vectors(platform):
     yield from routing_platform_vectors(platform, case)
     yield from extension_vectors(platform, port, case)
     yield from platform_service_vectors(platform, case)
+    yield from access_service_vectors(platform, case)
     yield from global_bgp_vectors(platform, case)
     yield from ethernet_access_vectors(platform, case)
     if platform == "iosxr":

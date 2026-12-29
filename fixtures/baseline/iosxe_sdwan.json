@@ -2224,7 +2224,18 @@
     "native_sha256": "0a6ac717a73cc6ee81e19c1f69a48c650167e53f80fd663a34afe34393948692",
     "statements": 2,
     "syntax_sha256": "34e825420dda7952752d90deeed1c6bc4f418e076007cd7be3bce36ddf49d0d9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "utd-threat-inspection": {
+          "inspection-profile": [
+            {
+              "name": "LAB-BRANCH"
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
   },
   "iosxe-sdwan-ipv6-hash-ip-and-ports": {
     "native_sha256": "5df5f7492935469f62b4d1da85e2f2cb924b7a201a073a3e089c1f035a318f69",

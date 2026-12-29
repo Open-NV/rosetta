@@ -1,0 +1,214 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-interconnect-dci-v2",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "evpn-dci-multidomain-vrf",
+      "expected_readback": [
+        "ip routing",
+        "vrf instance LAB-DCI",
+        "router bgp 64512",
+        "   neighbor LAB_REMOTE_GW peer group",
+        "   address-family evpn",
+        "      neighbor LAB_REMOTE_GW domain remote",
+        "      domain identifier 64512:1",
+        "      domain identifier 64513:1 remote",
+        "   vrf LAB-DCI",
+        "      rd 192.0.2.1:10",
+        "      rd evpn domain remote 192.0.2.2:1010",
+        "      route-target import evpn domain all 64512:1000",
+        "      route-target export evpn domain all 64512:1000",
+        "      address-family ipv4",
+        "         route-target import evpn 64512:1000",
+        "         route-target export evpn 64512:1000",
+        "         route-target import evpn domain remote 64513:1000",
+        "         route-target export evpn domain remote 64513:1000"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip routing",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "vrf instance LAB-DCI",
+          "mode": "vrf",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "neighbor LAB_REMOTE_GW peer group",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "address-family evpn",
+          "mode": "fabric-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "neighbor LAB_REMOTE_GW domain remote",
+          "mode": "fabric-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 8,
+          "command": "domain identifier 64512:1",
+          "mode": "fabric-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 9,
+          "command": "domain identifier 64513:1 remote",
+          "mode": "fabric-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 10,
+          "command": "exit",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 11,
+          "command": "vrf LAB-DCI",
+          "mode": "fabric-dci-vrf",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 12,
+          "command": "rd 192.0.2.1:10",
+          "mode": "fabric-dci-vrf",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 13,
+          "command": "rd evpn domain remote 192.0.2.2:1010",
+          "mode": "fabric-dci-vrf",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 14,
+          "command": "route-target import evpn domain all 64512:1000",
+          "mode": "fabric-dci-vrf",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 15,
+          "command": "route-target export evpn domain all 64512:1000",
+          "mode": "fabric-dci-vrf",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 16,
+          "command": "address-family ipv4",
+          "mode": "fabric-dci-vrf-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 17,
+          "command": "route-target import evpn 64512:1000",
+          "mode": "fabric-dci-vrf-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 18,
+          "command": "route-target export evpn 64512:1000",
+          "mode": "fabric-dci-vrf-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 19,
+          "command": "route-target import evpn domain remote 64513:1000",
+          "mode": "fabric-dci-vrf-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 20,
+          "command": "route-target export evpn domain remote 64513:1000",
+          "mode": "fabric-dci-vrf-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 21,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "vrf instance LAB-DCI",
+        "ip routing",
+        "router bgp 64512",
+        "   neighbor LAB_REMOTE_GW peer group",
+        "   address-family evpn",
+        "      neighbor LAB_REMOTE_GW domain remote",
+        "      domain identifier 64512:1",
+        "      domain identifier 64513:1 remote",
+        "   vrf LAB-DCI",
+        "      rd 192.0.2.1:10",
+        "      rd evpn domain remote 192.0.2.2:1010",
+        "      route-target import evpn domain all 64512:1000",
+        "      route-target export evpn domain all 64512:1000"
+      ],
+      "missing": [
+        "      address-family ipv4",
+        "         route-target import evpn 64512:1000",
+        "         route-target export evpn 64512:1000",
+        "         route-target import evpn domain remote 64513:1000",
+        "         route-target export evpn domain remote 64513:1000"
+      ],
+      "status": "readback_mismatch"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-29T03:28:55.605877+00:00"
+}

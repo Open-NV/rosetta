@@ -13,6 +13,17 @@ from opennv_rosetta import PLATFORMS
 BASE = Path(__file__).resolve().parents[1]
 
 VECTOR_FEATURE = {
+    "webproxy": "Threat and content policy",
+    "x509vpn": "Remote access",
+    "xri": "IPsec and IKE",
+    "nbar": "Threat and content policy",
+    "eosmvpn": "VPN multicast",
+    "eosdci": "DC interconnect",
+    "utd": "Threat and content policy",
+    "flexpool": "Remote access",
+    "dhcptrust": "DHCP snooping",
+    "n7kte": "RSVP-TE",
+    "eosrepo": "EOS extensions",
     "lisp": "LISP and fabric access",
     "licensing": "Licensing",
     "hosting": "Application hosting",

@@ -959,11 +959,11 @@
     "native": "set vrf name mgmt table 101\nset interfaces ethernet eth3 vrf mgmt\nset interfaces ethernet eth3 address 192.0.2.12/24\nset service ssh vrf mgmt\n"
   },
   {
-    "id": "vyos-more-remote-pool",
+    "id": "vyos-ikev2-client-and-server-certificates",
     "feature": "remote-access",
-    "source": "https://docs.vyos.io/en/rolling/configuration/vpn/l2tp.html",
-    "assumption": "L2TP client pool and gateway only. Authentication, IPsec protection, firewall, policy and return routing are deliberately omitted. This cannot be used as a complete server configuration.",
-    "native": "set vpn l2tp remote-access client-ip-pool LAB-USERS range 192.0.2.20-192.0.2.60\nset vpn l2tp remote-access default-pool LAB-USERS\nset vpn l2tp remote-access outside-address 198.51.100.12\nset vpn l2tp remote-access gateway-address 192.0.2.1\n"
+    "source": "https://docs.vyos.io/en/rolling/configuration/vpn/ipsec/remoteaccess_ipsec.html",
+    "assumption": "Pinned rolling VyOS syntax with an Ethernet uplink, IKEv2 and ESP proposals, X.509 authentication on both sides, and IPv4 and IPv6 DNS and address pools. Supply the named CA and gateway certificate objects securely outside this fixture. Validate identities, reachability, authorization, client settings and selectors in an isolated lab.",
+    "native": "set interfaces ethernet eth0 address '192.0.2.1/24'\nset vpn ipsec ike-group RA-IKE key-exchange 'ikev2'\nset vpn ipsec ike-group RA-IKE lifetime '7200'\nset vpn ipsec ike-group RA-IKE proposal 10 encryption 'aes256'\nset vpn ipsec ike-group RA-IKE proposal 10 hash 'sha256'\nset vpn ipsec ike-group RA-IKE proposal 10 prf 'prfsha256'\nset vpn ipsec ike-group RA-IKE proposal 10 dh-group '14'\nset vpn ipsec esp-group RA-ESP mode 'tunnel'\nset vpn ipsec esp-group RA-ESP lifetime '3600'\nset vpn ipsec esp-group RA-ESP pfs 'dh-group14'\nset vpn ipsec esp-group RA-ESP proposal 10 encryption 'aes256'\nset vpn ipsec esp-group RA-ESP proposal 10 hash 'sha256'\nset vpn ipsec remote-access pool RA-POOL-V4 prefix '198.51.100.0/24'\nset vpn ipsec remote-access pool RA-POOL-V4 name-server '192.0.2.53'\nset vpn ipsec remote-access pool RA-POOL-V6 prefix '2001:db8:100::/64'\nset vpn ipsec remote-access pool RA-POOL-V6 name-server '2001:db8::53'\nset vpn ipsec remote-access connection RA authentication local-id 'vpn.example.invalid'\nset vpn ipsec remote-access connection RA authentication server-mode 'x509'\nset vpn ipsec remote-access connection RA authentication client-mode 'x509'\nset vpn ipsec remote-access connection RA authentication x509 ca-certificate 'lab-ca'\nset vpn ipsec remote-access connection RA authentication x509 certificate 'lab-server'\nset vpn ipsec remote-access connection RA esp-group 'RA-ESP'\nset vpn ipsec remote-access connection RA ike-group 'RA-IKE'\nset vpn ipsec remote-access connection RA local-address '192.0.2.1'\nset vpn ipsec remote-access connection RA pool 'RA-POOL-V4'\nset vpn ipsec remote-access connection RA pool 'RA-POOL-V6'\n"
   },
   {
     "id": "vyos-more-node-exporter",
@@ -2770,5 +2770,12 @@
     "source": "https://docs.vyos.io/en/1.6/configuration/policy/route-map.html",
     "assumption": "VyOS route-map transition with an explicit successor. Resolve LAB-V4 and check the selected routes on the target FRR version.",
     "native": "set policy route-map LAB-STEP rule 10 action permit\nset policy route-map LAB-STEP rule 10 match ip address prefix-list LAB-V4\nset policy route-map LAB-STEP rule 10 set local-preference 190\nset policy route-map LAB-STEP rule 10 on-match goto 30\nset policy route-map LAB-STEP rule 20 action deny\nset policy route-map LAB-STEP rule 30 action permit\n"
+  },
+  {
+    "id": "vyos-ipoe-local-shared-ethernet",
+    "feature": "bng-and-service-policies",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/ipoe-server.html",
+    "assumption": "Rolling VyOS with a shared Ethernet segment and locally authorized client. The fixed address is outside the dynamic pool. Verify subscriber identity, gateway, DHCP leases, accounting and both traffic limits independently.",
+    "native": "set interfaces ethernet eth0 address '192.0.2.1/24'\nset service ipoe-server authentication mode 'local'\nset service ipoe-server client-ip-pool IPOE-LAB range '192.0.2.100-192.0.2.199'\nset service ipoe-server default-pool 'IPOE-LAB'\nset service ipoe-server gateway-address '192.0.2.1/24'\nset service ipoe-server interface eth0 mode 'l2'\nset service ipoe-server interface eth0 network 'shared'\nset service ipoe-server interface eth0 start-session 'dhcp'\nset service ipoe-server authentication interface eth0 mac '02:00:00:00:00:10'\nset service ipoe-server authentication interface eth0 mac '02:00:00:00:00:10' ip-address '192.0.2.50'\nset service ipoe-server authentication interface eth0 mac '02:00:00:00:00:10' rate-limit download '50000'\nset service ipoe-server authentication interface eth0 mac '02:00:00:00:00:10' rate-limit upload '10000'\n"
   }
 ]

@@ -43,6 +43,7 @@ from . import (
     managed_switching,
     management,
     nat44,
+    nbar,
     neighbor_discovery,
     netconf,
     ospf,
@@ -650,6 +651,8 @@ class Projection:
     def cli(self, s):
         line = s.command
         os = self.platform
+        if nbar.consume(os, s, self.interfaces):
+            return True
         if ipoe.consume(os, s, self.interfaces):
             return True
         if (s.parents or (line,))[0] == "archive":
@@ -1731,14 +1734,22 @@ def parse(platform, text):
     )
     if "ios-te" in extensions:
         extensions["ios-te"].prepare(statements)
+    if "flexvpn" in extensions:
+        extensions["flexvpn"].prepare(statements)
     if "flow-export" in extensions:
         extensions["flow-export"].prepare(statements)
     if "xr-nat64" in extensions:
         extensions["xr-nat64"].prepare(statements)
+    if "xr-snoop" in extensions:
+        extensions["xr-snoop"].prepare(statements)
     if "xr-services" in extensions:
         extensions["xr-services"].prepare(statements)
     if "private-vlan" in extensions:
         extensions["private-vlan"].prepare(statements)
+    if "eos-interconnect" in extensions:
+        extensions["eos-interconnect"].prepare(statements)
+    if "nx-te" in extensions:
+        extensions["nx-te"].prepare(statements)
     if "nxos-segment" in extensions:
         extensions["nxos-segment"].prepare(statements)
     if platform == "sonic":

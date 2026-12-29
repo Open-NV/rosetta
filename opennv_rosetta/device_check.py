@@ -158,6 +158,8 @@ def _check(profile, text, implicit_vrfs):
             )
         ):
             issues.add("bgp-link-state-export-and-collector-review-required")
+    if "xr-ike" in device:
+        issues.add("iosxr-ncs540-management-ipsec-peer-identity-and-policy-review-required")
     if "xr-ipoe" in device:
         issues.add("iosxr-ipoe-access-policy-dhcp-and-aaa-review-required")
     if "nxos-otv" in device:
@@ -169,6 +171,8 @@ def _check(profile, text, implicit_vrfs):
         issues.add("n7k-fabricpath-module-vdc-license-and-feature-set-review-required")
     if any("nxos-fcoe-vsan" in vlan["config"] for vlan in device.get("vlans", {}).get("vlan", [])):
         issues.add("n5k-fcoe-vsan-vlan-and-hardware-review-required")
+    if any("nbar-protocol-discovery" in port for port in port_configs):
+        issues.add("nbar-platform-protocol-pack-and-interface-load-review-required")
     if any("ip-subscriber" in port for port in port_configs):
         issues.add("ipoe-subscriber-dhcp-aaa-and-service-policy-review-required")
     if any(
@@ -211,6 +215,26 @@ def _check(profile, text, implicit_vrfs):
         or device.get("lisp-itr", {}).get("profile") == "nxos"
     ):
         issues.add("n7k-lisp-line-card-epld-license-and-release-review-required")
+    if utd := device.get("utd-threat-inspection"):
+        issues.add("utd-engine-subscription-signatures-and-traffic-path-review-required")
+        if utd["profile"] == "iosxe_sdwan":
+            issues.add("utd-manager-template-and-binding-review-required")
+    if interconnect := device.get("eos-interconnect"):
+        if "vpn-multicast" in interconnect:
+            issues.add("eos-mvpn-rsvp-underlay-and-replication-review-required")
+        if "evpn-dci" in interconnect:
+            issues.add("eos-dci-domain-isolation-and-route-target-review-required")
+    if packages := device.get("eos-packages"):
+        if packages.get("repository"):
+            issues.add("eos-extension-repository-source-trust-review-required")
+        if packages.get("virtual-machine"):
+            issues.add("eos-kvm-platform-image-and-capacity-review-required")
+    if "flexvpn" in device:
+        issues.add("flexvpn-pool-allocation-identity-and-routing-review-required")
+    if "xr-snoop" in device:
+        issues.add("xr-dhcp-snoop-trust-direction-and-platform-review-required")
+    if "nx-te" in device:
+        issues.add("n7k-rsvp-te-line-card-igp-and-reservations-review-required")
     if "lisp-itr" in device:
         issues.add("lisp-itr-map-resolver-and-underlay-review-required")
     if licensing := device.get("cisco-licensing"):
@@ -545,6 +569,15 @@ def _check(profile, text, implicit_vrfs):
             issues.add("vyos-nat-policy-interaction-review-required")
     if mgmt := device.get("vyos-management"):
         issues.update(vyos_management.issues(mgmt, device))
+    if "vyos-ipoe" in device:
+        issues.add("vyos-ipoe-address-allocation-client-identity-and-shaping-review-required")
+    if edge := device.get("vyos-edge-services"):
+        if "webproxy" in edge:
+            issues.add("vyos-webproxy-listener-acl-and-content-review-required")
+        if remote := edge.get("ipsec-remote-access"):
+            issues.add("vyos-remote-access-pki-policy-and-routing-review-required")
+            if any("client-mode" not in row for row in remote["connection"]):
+                issues.add("vyos-remote-access-client-authentication-unspecified")
     if ipsec := device.get("vyos-ipsec"):
         issues.update(vyos_ipsec.issues(ipsec, device))
     if profile == "vyos":

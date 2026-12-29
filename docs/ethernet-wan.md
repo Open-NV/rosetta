@@ -19,9 +19,14 @@ The [matrix](../inventory/matrix.csv) lists each example under **Ethernet WAN** 
 | [SONiC](../fixtures/captures/sonic/campaigns/sonic-wan-6/) | Six CONFIG_DB comparisons covered routed and tagged addresses, admin state and partner VRFs. A long-name subinterface takes its tag from the suffix. Address rows remain separate from base attributes. |
 | [VyOS](../fixtures/research/vyos.json) | [Eleven committed commands](../fixtures/captures/vyos/wan/) matched on Ethernet and VLAN 410, including independent IPv4 RIP and RIPng timers. Use the actual interface names and confirm that the parent allows the additional tag overhead. |
 
-For broadband Ethernet access, the IOS and autonomous XE cases use DHCP initiation of an IP subscriber session. XR uses a dual-stack IPoE template. These examples assume a matching subscriber policy, AAA and reachable DHCP services. See the [IOS XE subscriber guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m_isg-acess-ip-sess-0.html) and [XR subscriber examples](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/bng/configuration/guide/b-bng-cg-asr9000-26xx.pdf#page=570).
+For broadband Ethernet access, the IOS and autonomous XE cases use DHCP initiation of an IP subscriber session. XR uses a dual-stack IPoE template. The [VyOS IPoE example](vyos-ipoe.md) binds a local MAC identity to a shared Ethernet port and keeps its fixed address outside the dynamic range. These examples assume a matching subscriber policy, AAA and reachable DHCP services. See the [IOS XE subscriber guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m_isg-acess-ip-sess-0.html) and [XR subscriber examples](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/bng/configuration/guide/b-bng-cg-asr9000-26xx.pdf#page=570).
 
 ## Partner route exchange
+
+On cEOSarm-lab 4.35.8M, [two global RIPv2 filter trials](../lab/eos/rip/README.md#reversing-the-global-permits)
+selected opposite routes in both directions and withdrew them correctly. The same
+build did not enforce the expected Ethernet1 overrides. Do not approve a partner
+handoff from route-map readback alone.
 
 The [RIP model](rip.md) retains the process, interface, VRF, address family, passive settings and supported filter bindings. The paired synthetic extranet cases use documentation addresses. Each side names the shared Ethernet network and a separate connected local network. Both use version 2, disable automatic summarization, set interfaces passive by default and activate updates on the partner link.
 

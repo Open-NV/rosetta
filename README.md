@@ -13,6 +13,8 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 
 ## Coverage
 
+For subscriber and security settings, see [FlexVPN pools](docs/flexvpn.md), [XR DHCP snooping](docs/xr-snoop.md), [NCS 540 IKEv2 policies](docs/xr-ike.md), [VyOS IPoE](docs/vyos-ipoe.md), [VyOS proxy and IKEv2](docs/vyos-edge-services.md), [IOS and IOS XE protocol discovery](docs/nbar.md) and [IOS XE threat inspection](docs/utd-policy.md). [Nexus 7000 traffic engineering](docs/nx-te.md), [EOS VPN multicast and EVPN interconnect](docs/eos-interconnect.md) and [EOS package repositories and guest declarations](docs/eos-packages.md) have separate platform requirements.
+
 Review [BGP timers and graceful restart](docs/bgp-process.md), [IS-IS paths and Ethernet adjacency](docs/nexus-isis.md) and [VRRP tracking behavior](docs/eos-tracking.md) for platform-specific examples and lab limits.
 
 [Deployment qualification gaps](inventory/qualification.md) shows missing examples, native-only cases, typed coverage, actual readbacks and negative evidence separately.
@@ -161,7 +163,7 @@ Review [BGP timers and graceful restart](docs/bgp-process.md), [IS-IS paths and 
 - [Cisco and EOS IPsec policy](docs/ipsec-policy.md) and [VyOS VPNs](docs/vyos-ipsec.md) cover selected IKEv2 proposals, policy references, selectors and tunnel configuration without key material.
 - [SONiC VXLAN and EVPN](docs/sonic-vxlan.md) covers tunnel, VLAN, VNI, NVO and VRF mapping.
 - [SONiC path checker](docs/sonic-paths.md) compares CONFIG_DB table and field names with a pinned model extract.
-- [VyOS path checker](docs/vyos-paths.md) checks 8,944 in-scope paths and argument counts, including 574 paths with explicit literal choices. The [VyOS lab](lab/vyos/README-extra.md) records why this matters for ICMPv6 filters.
+- [VyOS path checker](docs/vyos-paths.md) checks 8,876 in-scope paths and argument counts, including 571 paths with explicit literal choices. The [VyOS lab](lab/vyos/README-extra.md) records why this matters for ICMPv6 filters.
 - [Chassis redundancy and power](docs/redundancy.md) covers supervisor and module controls, StackWise Virtual ports, IOS XR mLACP pairs and managed XE firewall HA pairs.
 - [First-hop redundancy](docs/first-hop.md) documents the HSRP, VRRP and GLBP profiles, timer units and outstanding failover checks.
 - [SONiC readback differences](docs/sonic-readbacks.md) separate exact CONFIG_DB comparisons from typed model equivalence.

@@ -1,0 +1,9 @@
+# Nexus 7000 RSVP-TE typed subset
+
+`nx_te` models the Nexus 7000 NX-OS 8.x MPLS TE feature enable and headend tunnel configuration using a Loopback source, IPv4 destination, optional fixed bandwidth, one or more dynamic path options, optional `autoroute announce`, and explicit shutdown state. Dynamic preferences use Cisco's documented 1–1000 range. The projection rejects explicit paths, `protect`, `lockdown`, path bandwidth and attributes, auto-bandwidth, tunnel priority, tunnel-to-tunnel references, and non-Loopback sources.
+
+Cisco documents `feature mpls traffic-engineering`, OSPF or IS-IS TE configuration, Ethernet TE link configuration, and tunnel commands including `ip unnumbered`, `destination`, `bandwidth`, `path-option ... dynamic`, `autoroute announce`, and shutdown state in the [Nexus 7000 MPLS Configuration Guide, Configuring Basic MPLS TE](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/mpls/config/cisco_mpls_config_guide_8x/mp_te_basic.html). Tunnel bandwidth is in kbps. The tunnel number is 0–65503 and dynamic path preference is 1–1000. This projection owns OSPF TE area/router-ID settings, Ethernet TE enable/bandwidth settings, the MPLS TE feature toggle, and tunnel interfaces. Non-TE OSPF and Ethernet settings continue through their own projections.
+
+The modeled values describe configuration, not operational RSVP signaling, path calculation, admission, reservation, or forwarding. Deployment checks need a licensed multi-node Nexus 7000 lab with a compatible TE-capable IGP and interfaces. Check tunnel status, RSVP state, and traffic path as separate evidence.
+
+Supported research variants cover a single dynamic path with optional fixed bandwidth, multiple dynamic preferences for fallback, optional autoroute announce, and shutdown state. The [hardware fixture](../fixtures/hardware/nxos.json) uses Ethernet links. Verify the loopback address and routed links in the complete configuration.

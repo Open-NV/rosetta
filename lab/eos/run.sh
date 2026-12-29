@@ -27,6 +27,7 @@ Commands:
   rip-partner-a check global RIPv2 filters in both directions
   rip-window-b, rip-window-c sample competing or interface-only RIP policies
   rip-partner-c check interface-only RIPv2 filters
+  rip-partner-d check reversed global-only RIPv2 filters (order-bias control)
   rip-partner-b check Ethernet1 RIPv2 filter precedence in both directions
   isis-peer check a Level 2 Ethernet adjacency and hold time expiry
   rip-peer check isolated RIPv2 advertisement, learning and withdrawal
@@ -69,6 +70,9 @@ Commands:
   campaign-multicast run PIM, IGMP, MSDP and multicast routing readbacks
   campaign-targets check snooping and static MAC entries with explicit trunk mode
   campaign-switch run separate DHCP snooping, DAI, DHCPv6 relay and static FDB cases
+  campaign-interconnect-distinct use a separate IPv4 local route target in isolation
+  campaign-interconnect-routing wait for isolated routing before the same EVPN checks
+  campaign-interconnect check EVPN interconnect VRF and domain settings without peers
   campaign-mac-aging check dynamic MAC aging values and static unicast drop readback
   peer     run routing mode with one isolated local BGP speaker and withdrawal
   policy-continue check BGP route-map next and numbered jumps with a single isolated peer
@@ -215,7 +219,7 @@ run_configuration() {
     run_bounded 600 "$window_dir/session.log" python3 "$SCRIPT_DIR/rip/window.py" "$cid" "$window_dir" "${mode##*-}" || return $?
     return 0
   fi
-  if [[ "$mode" == 'rip-partner-a' || "$mode" == 'rip-partner-b' || "$mode" == 'rip-partner-c' ]]; then
+  if [[ "$mode" == 'rip-partner-a' || "$mode" == 'rip-partner-b' || "$mode" == 'rip-partner-c' || "$mode" == 'rip-partner-d' ]]; then
     local partner_dir="$CAPTURE_DIR/$mode"
     mkdir -p "$partner_dir"
     chmod 700 "$partner_dir"
@@ -310,6 +314,24 @@ run_configuration() {
     local campaign_log="$CACHE_ROOT/gateway-3-session.log"
     run_bounded 600 "$campaign_log" python3 "$SCRIPT_DIR/campaign/run.py" "$cid" eos-gateway-v3 || return $?
     echo 'EOS VRRP tracking object readbacks matched.'
+    return 0
+  fi
+  if [[ "$mode" == 'campaign-interconnect-distinct' ]]; then
+    local campaign_log="$CACHE_ROOT/interconnect-distinct-session.log"
+    run_bounded 600 "$campaign_log" python3 "$SCRIPT_DIR/campaign/run.py" "$cid" eos-interconnect-dci-v3 || return $?
+    echo 'EOS EVPN DCI configuration readback matched with distinct route targets.'
+    return 0
+  fi
+  if [[ "$mode" == 'campaign-interconnect-routing' ]]; then
+    local campaign_log="$CACHE_ROOT/interconnect-routing-session.log"
+    run_bounded 600 "$campaign_log" python3 "$SCRIPT_DIR/campaign/run.py" "$cid" eos-interconnect-dci-v2 || return $?
+    echo 'EOS EVPN DCI configuration readback matched after enabling routing.'
+    return 0
+  fi
+  if [[ "$mode" == 'campaign-interconnect' ]]; then
+    local campaign_log="$CACHE_ROOT/interconnect-session.log"
+    run_bounded 600 "$campaign_log" python3 "$SCRIPT_DIR/campaign/run.py" "$cid" eos-interconnect-dci-v1 || return $?
+    echo 'EOS EVPN DCI configuration readback matched.'
     return 0
   fi
   if [[ "$mode" == 'campaign-mac-aging' ]]; then
@@ -421,7 +443,7 @@ run_configuration() {
 
 start_container() {
   local mode="${1:-baseline}"
-  [[ "$mode" == 'baseline' || "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'campaign-routing' || "$mode" == 'campaign-gateway' || "$mode" == 'campaign-gateway-2' || "$mode" == 'campaign-gateway-3' || "$mode" == 'campaign-mac-aging' || "$mode" == 'campaign-multicast' || "$mode" == 'campaign-services' || "$mode" == 'campaign-compat' || "$mode" == 'campaign-wan' || "$mode" == 'campaign-stp' || "$mode" == 'campaign-mlag' || "$mode" == 'campaign-copp' || "$mode" == 'campaign-gtsm' || "$mode" == 'campaign-counters' || "$mode" == 'campaign-link' || "$mode" == 'campaign-link-retry' || "$mode" == 'campaign-link-storm' || "$mode" == 'campaign-pbr' || "$mode" == 'campaign-pbr-numbered' || "$mode" == 'campaign-access' || "$mode" == 'campaign-fabric' || "$mode" == 'campaign-management-retry' || "$mode" == 'campaign-management' || "$mode" == 'campaign-pvlan' || "$mode" == 'campaign-servers' || "$mode" == 'qinq' || "$mode" == 'campaign-rip-filters' || "$mode" == 'campaign-aaa' || "$mode" == 'campaign-ospfv3' || "$mode" == 'campaign-flowspec' || "$mode" == 'campaign-queues' || "$mode" == 'campaign-segment' || "$mode" == 'campaign-carrier' || "$mode" == 'campaign-dhcpv6' || "$mode" == 'campaign-fabric-canonical' || "$mode" == 'campaign-mirror-security' || "$mode" == 'campaign-mirror-routing' || "$mode" == 'campaign-span-compact' || "$mode" == 'campaign-https-disabled' || "$mode" == 'vrrp' || "$mode" == 'isis-peer' || "$mode" == 'rip-peer' || "$mode" == 'rip-partner-a' || "$mode" == 'rip-partner-b' || "$mode" == 'rip-partner-c' || "$mode" == 'rip-window-b' || "$mode" == 'rip-window-c' || "$mode" == 'campaign-switch' || "$mode" == 'campaign-targets' || "$mode" == 'policy-continue' || "$mode" == 'policy' || "$mode" == 'ipv6-policy' ]] || {
+  [[ "$mode" == 'baseline' || "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'campaign-routing' || "$mode" == 'campaign-gateway' || "$mode" == 'campaign-gateway-2' || "$mode" == 'campaign-gateway-3' || "$mode" == 'campaign-interconnect' || "$mode" == 'campaign-interconnect-routing' || "$mode" == 'campaign-interconnect-distinct' || "$mode" == 'campaign-mac-aging' || "$mode" == 'campaign-multicast' || "$mode" == 'campaign-services' || "$mode" == 'campaign-compat' || "$mode" == 'campaign-wan' || "$mode" == 'campaign-stp' || "$mode" == 'campaign-mlag' || "$mode" == 'campaign-copp' || "$mode" == 'campaign-gtsm' || "$mode" == 'campaign-counters' || "$mode" == 'campaign-link' || "$mode" == 'campaign-link-retry' || "$mode" == 'campaign-link-storm' || "$mode" == 'campaign-pbr' || "$mode" == 'campaign-pbr-numbered' || "$mode" == 'campaign-access' || "$mode" == 'campaign-fabric' || "$mode" == 'campaign-management-retry' || "$mode" == 'campaign-management' || "$mode" == 'campaign-pvlan' || "$mode" == 'campaign-servers' || "$mode" == 'qinq' || "$mode" == 'campaign-rip-filters' || "$mode" == 'campaign-aaa' || "$mode" == 'campaign-ospfv3' || "$mode" == 'campaign-flowspec' || "$mode" == 'campaign-queues' || "$mode" == 'campaign-segment' || "$mode" == 'campaign-carrier' || "$mode" == 'campaign-dhcpv6' || "$mode" == 'campaign-fabric-canonical' || "$mode" == 'campaign-mirror-security' || "$mode" == 'campaign-mirror-routing' || "$mode" == 'campaign-span-compact' || "$mode" == 'campaign-https-disabled' || "$mode" == 'vrrp' || "$mode" == 'isis-peer' || "$mode" == 'rip-peer' || "$mode" == 'rip-partner-a' || "$mode" == 'rip-partner-b' || "$mode" == 'rip-partner-c' || "$mode" == 'rip-partner-d' || "$mode" == 'rip-window-b' || "$mode" == 'rip-window-c' || "$mode" == 'campaign-switch' || "$mode" == 'campaign-targets' || "$mode" == 'policy-continue' || "$mode" == 'policy' || "$mode" == 'ipv6-policy' ]] || {
     echo 'Unknown cEOS run mode.' >&2; exit 2;
   }
   need_cmd docker
@@ -444,7 +466,7 @@ start_container() {
   chmod 700 "$CACHE_ROOT" "$CAPTURE_DIR"
   local -a device_args=()
   local init_script='mount -t cgroup2 -o nsdelegate none /sys/fs/cgroup || exit 1; exec /sbin/init "$@"'
-  if [[ "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'campaign-routing' || "$mode" == 'campaign-multicast' || "$mode" == 'campaign-services' || "$mode" == 'campaign-compat' || "$mode" == 'campaign-wan' || "$mode" == 'campaign-stp' || "$mode" == 'campaign-mlag' || "$mode" == 'campaign-copp' || "$mode" == 'campaign-gtsm' || "$mode" == 'campaign-gateway' || "$mode" == 'campaign-gateway-2' || "$mode" == 'campaign-gateway-3' || "$mode" == 'campaign-mac-aging' || "$mode" == 'campaign-counters' || "$mode" == 'campaign-link' || "$mode" == 'campaign-link-retry' || "$mode" == 'campaign-link-storm' || "$mode" == 'campaign-pbr' || "$mode" == 'campaign-pbr-numbered' || "$mode" == 'campaign-access' || "$mode" == 'campaign-fabric' || "$mode" == 'campaign-management-retry' || "$mode" == 'campaign-management' || "$mode" == 'campaign-pvlan' || "$mode" == 'campaign-servers' || "$mode" == 'qinq' || "$mode" == 'campaign-rip-filters' || "$mode" == 'campaign-aaa' || "$mode" == 'campaign-ospfv3' || "$mode" == 'campaign-flowspec' || "$mode" == 'campaign-queues' || "$mode" == 'campaign-segment' || "$mode" == 'campaign-carrier' || "$mode" == 'campaign-dhcpv6' || "$mode" == 'campaign-fabric-canonical' || "$mode" == 'campaign-mirror-security' || "$mode" == 'campaign-mirror-routing' || "$mode" == 'campaign-span-compact' || "$mode" == 'campaign-https-disabled' || "$mode" == 'vrrp' || "$mode" == 'isis-peer' || "$mode" == 'rip-peer' || "$mode" == 'rip-partner-a' || "$mode" == 'rip-partner-b' || "$mode" == 'rip-partner-c' || "$mode" == 'rip-window-b' || "$mode" == 'rip-window-c' || "$mode" == 'campaign-switch' || "$mode" == 'campaign-targets' || "$mode" == 'policy-continue' || "$mode" == 'policy' || "$mode" == 'ipv6-policy' ]]; then
+  if [[ "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'campaign-routing' || "$mode" == 'campaign-multicast' || "$mode" == 'campaign-services' || "$mode" == 'campaign-compat' || "$mode" == 'campaign-wan' || "$mode" == 'campaign-stp' || "$mode" == 'campaign-mlag' || "$mode" == 'campaign-copp' || "$mode" == 'campaign-gtsm' || "$mode" == 'campaign-gateway' || "$mode" == 'campaign-gateway-2' || "$mode" == 'campaign-gateway-3' || "$mode" == 'campaign-interconnect' || "$mode" == 'campaign-interconnect-routing' || "$mode" == 'campaign-interconnect-distinct' || "$mode" == 'campaign-mac-aging' || "$mode" == 'campaign-counters' || "$mode" == 'campaign-link' || "$mode" == 'campaign-link-retry' || "$mode" == 'campaign-link-storm' || "$mode" == 'campaign-pbr' || "$mode" == 'campaign-pbr-numbered' || "$mode" == 'campaign-access' || "$mode" == 'campaign-fabric' || "$mode" == 'campaign-management-retry' || "$mode" == 'campaign-management' || "$mode" == 'campaign-pvlan' || "$mode" == 'campaign-servers' || "$mode" == 'qinq' || "$mode" == 'campaign-rip-filters' || "$mode" == 'campaign-aaa' || "$mode" == 'campaign-ospfv3' || "$mode" == 'campaign-flowspec' || "$mode" == 'campaign-queues' || "$mode" == 'campaign-segment' || "$mode" == 'campaign-carrier' || "$mode" == 'campaign-dhcpv6' || "$mode" == 'campaign-fabric-canonical' || "$mode" == 'campaign-mirror-security' || "$mode" == 'campaign-mirror-routing' || "$mode" == 'campaign-span-compact' || "$mode" == 'campaign-https-disabled' || "$mode" == 'vrrp' || "$mode" == 'isis-peer' || "$mode" == 'rip-peer' || "$mode" == 'rip-partner-a' || "$mode" == 'rip-partner-b' || "$mode" == 'rip-partner-c' || "$mode" == 'rip-partner-d' || "$mode" == 'rip-window-b' || "$mode" == 'rip-window-c' || "$mode" == 'campaign-switch' || "$mode" == 'campaign-targets' || "$mode" == 'policy-continue' || "$mode" == 'policy' || "$mode" == 'ipv6-policy' ]]; then
     device_args+=(--device=/dev/net/tun:/dev/net/tun:rw)
     # Only the private guest network namespace needs IP stack sysctls.
     # Keep the enclosing /proc/sys mount read-only and fail on setup errors.
@@ -549,7 +571,7 @@ exec /sbin/init "$@"'
       fi
       exit 1
     fi
-    if [[ "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'campaign-routing' || "$mode" == 'campaign-gateway' || "$mode" == 'campaign-gateway-2' || "$mode" == 'campaign-gateway-3' || "$mode" == 'campaign-mac-aging' || "$mode" == 'campaign-multicast' || "$mode" == 'campaign-services' || "$mode" == 'campaign-compat' || "$mode" == 'campaign-wan' || "$mode" == 'campaign-stp' || "$mode" == 'campaign-mlag' || "$mode" == 'campaign-copp' || "$mode" == 'campaign-gtsm' || "$mode" == 'campaign-counters' || "$mode" == 'campaign-link' || "$mode" == 'campaign-link-retry' || "$mode" == 'campaign-link-storm' || "$mode" == 'campaign-pbr' || "$mode" == 'campaign-pbr-numbered' || "$mode" == 'campaign-access' || "$mode" == 'campaign-fabric' || "$mode" == 'campaign-management-retry' || "$mode" == 'campaign-management' || "$mode" == 'campaign-pvlan' || "$mode" == 'campaign-servers' || "$mode" == 'qinq' || "$mode" == 'campaign-rip-filters' || "$mode" == 'campaign-aaa' || "$mode" == 'campaign-ospfv3' || "$mode" == 'campaign-flowspec' || "$mode" == 'campaign-queues' || "$mode" == 'campaign-segment' || "$mode" == 'campaign-carrier' || "$mode" == 'campaign-dhcpv6' || "$mode" == 'campaign-fabric-canonical' || "$mode" == 'campaign-mirror-security' || "$mode" == 'campaign-mirror-routing' || "$mode" == 'campaign-span-compact' || "$mode" == 'campaign-https-disabled' || "$mode" == 'vrrp' || "$mode" == 'isis-peer' || "$mode" == 'rip-peer' || "$mode" == 'rip-partner-a' || "$mode" == 'rip-partner-b' || "$mode" == 'rip-partner-c' || "$mode" == 'rip-window-b' || "$mode" == 'rip-window-c' || "$mode" == 'campaign-switch' || "$mode" == 'campaign-targets' || "$mode" == 'policy-continue' || "$mode" == 'policy' || "$mode" == 'ipv6-policy' ]]; then
+    if [[ "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'campaign-routing' || "$mode" == 'campaign-gateway' || "$mode" == 'campaign-gateway-2' || "$mode" == 'campaign-gateway-3' || "$mode" == 'campaign-interconnect' || "$mode" == 'campaign-interconnect-routing' || "$mode" == 'campaign-interconnect-distinct' || "$mode" == 'campaign-mac-aging' || "$mode" == 'campaign-multicast' || "$mode" == 'campaign-services' || "$mode" == 'campaign-compat' || "$mode" == 'campaign-wan' || "$mode" == 'campaign-stp' || "$mode" == 'campaign-mlag' || "$mode" == 'campaign-copp' || "$mode" == 'campaign-gtsm' || "$mode" == 'campaign-counters' || "$mode" == 'campaign-link' || "$mode" == 'campaign-link-retry' || "$mode" == 'campaign-link-storm' || "$mode" == 'campaign-pbr' || "$mode" == 'campaign-pbr-numbered' || "$mode" == 'campaign-access' || "$mode" == 'campaign-fabric' || "$mode" == 'campaign-management-retry' || "$mode" == 'campaign-management' || "$mode" == 'campaign-pvlan' || "$mode" == 'campaign-servers' || "$mode" == 'qinq' || "$mode" == 'campaign-rip-filters' || "$mode" == 'campaign-aaa' || "$mode" == 'campaign-ospfv3' || "$mode" == 'campaign-flowspec' || "$mode" == 'campaign-queues' || "$mode" == 'campaign-segment' || "$mode" == 'campaign-carrier' || "$mode" == 'campaign-dhcpv6' || "$mode" == 'campaign-fabric-canonical' || "$mode" == 'campaign-mirror-security' || "$mode" == 'campaign-mirror-routing' || "$mode" == 'campaign-span-compact' || "$mode" == 'campaign-https-disabled' || "$mode" == 'vrrp' || "$mode" == 'isis-peer' || "$mode" == 'rip-peer' || "$mode" == 'rip-partner-a' || "$mode" == 'rip-partner-b' || "$mode" == 'rip-partner-c' || "$mode" == 'rip-partner-d' || "$mode" == 'rip-window-b' || "$mode" == 'rip-window-c' || "$mode" == 'campaign-switch' || "$mode" == 'campaign-targets' || "$mode" == 'policy-continue' || "$mode" == 'policy' || "$mode" == 'ipv6-policy' ]]; then
       if run_bounded 25 /dev/null docker exec "$OWNED_CID" Cli -p 15 -c 'show version' >/dev/null 2>&1; then
         ready=1
         break
@@ -613,7 +635,7 @@ case "$command_name" in
   vrrp) start_container vrrp ;;
   isis-peer) start_container isis-peer ;;
   rip-peer) start_container rip-peer ;;
-  rip-partner-a|rip-partner-b|rip-partner-c|rip-window-b|rip-window-c) start_container "$1" ;;
+  rip-partner-a|rip-partner-b|rip-partner-c|rip-partner-d|rip-window-b|rip-window-c) start_container "$1" ;;
   campaign-stp) start_container campaign-stp ;;
   campaign-mlag) start_container campaign-mlag ;;
   campaign-gateway-3) start_container campaign-gateway-3 ;;
@@ -631,6 +653,9 @@ case "$command_name" in
   campaign-multicast) start_container campaign-multicast ;;
   campaign-targets) start_container campaign-targets ;;
   campaign-switch) start_container campaign-switch ;;
+  campaign-interconnect-distinct) start_container campaign-interconnect-distinct ;;
+  campaign-interconnect-routing) start_container campaign-interconnect-routing ;;
+  campaign-interconnect) start_container campaign-interconnect ;;
   campaign-mac-aging) start_container campaign-mac-aging ;;
   status)
     need_cmd docker

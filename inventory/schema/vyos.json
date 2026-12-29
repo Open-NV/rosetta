@@ -1,8 +1,8 @@
 {
   "platform": "vyos",
   "source": "https://github.com/vyos/vyos-1x/tree/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions",
-  "branches": 159,
-  "paths": 8944,
-  "source_files_contributing": 123,
+  "branches": 158,
+  "paths": 8876,
+  "source_files_contributing": 122,
   "pyang_error_counts": {}
 }

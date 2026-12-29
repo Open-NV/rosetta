@@ -133,6 +133,77 @@ def check_references(
                 ref("vyos-wireguard-external-preshared-key", wg_peers, False)
     vyos_offload.references(device, interface_names | {link["name"] for link in wg_interfaces}, ref)
     cli_interfaces = {name.casefold() for name in interface_names}
+    for index, port in enumerate(device.get("vyos-ipoe", {}).get("interface", []), 1):
+        ref("vyos-ipoe-interface", index, port["name"] in interface_names)
+    if ike := device.get("xr-ike"):
+        local4 = {
+            addr.partition("/")[0]
+            for port in interfaces
+            for addr in port["config"].get("address", [])
+        }
+        for index, policy in enumerate(ike["ikev2-policy"], 1):
+            ref("xr-ike-local-address", index, policy["local-address"] in local4)
+    if interconnect := device.get("eos-interconnect"):
+        if mvpn := interconnect.get("vpn-multicast"):
+            ref("eos-mvpn-vrf", 1, mvpn["vrf"]["name"] in vrfs)
+            for index, peer in enumerate(mvpn["peer"], 1):
+                ref("eos-mvpn-update-source", index, peer["update-source"] in interface_names)
+        if dci := interconnect.get("evpn-dci"):
+            for index, tenant in enumerate(dci["dci-vrf"], 1):
+                ref("eos-dci-vrf", index, tenant["name"] in vrfs)
+            for index, neighbor in enumerate(dci["dci-neighbor"], 1):
+                ref(
+                    "eos-dci-external-bgp-neighbor-or-group",
+                    index,
+                    neighbor.get("peer-group") is True,
+                )
+    if edge := device.get("vyos-edge-services"):
+        local = {
+            address.partition("/")[0]
+            for item in interfaces
+            for address in item["config"].get("address", [])
+        }
+        for index, listener in enumerate(edge.get("webproxy", {}).get("listen-address", []), 1):
+            ref("vyos-webproxy-local-address", index, listener["address"] in local)
+        ipsec_groups = device.get("vyos-ipsec", {})
+        ikev2 = {
+            item["name"]
+            for item in ipsec_groups.get("ike-group", [])
+            if item.get("key-exchange") == "ikev2"
+        }
+        esp = {item["name"] for item in ipsec_groups.get("esp-group", [])}
+        for index, connection in enumerate(
+            edge.get("ipsec-remote-access", {}).get("connection", []), 1
+        ):
+            ref("vyos-remote-access-local-address", index, connection["local-address"] in local)
+            ref("vyos-remote-access-ikev2-group", index, connection["ike-group"] in ikev2)
+            ref("vyos-remote-access-esp-group", index, connection["esp-group"] in esp)
+            ref("vyos-remote-access-external-ca", index, False)
+            ref("vyos-remote-access-external-certificate", index, False)
+    if utd := device.get("utd-threat-inspection"):
+        definitions = {row["name"] for row in utd.get("inspection-profile", [])}
+        for index, policy in enumerate(utd.get("unified-policy", []), 1):
+            ref("utd-inspection-profile", index, policy["threat-inspection-profile"] in definitions)
+    if te := device.get("nx-te"):
+        # The TE feature and tunnel statements don't define their source loopbacks.
+        numbered = {
+            row["name"].casefold()
+            for row in interfaces
+            if any(":" not in addr for addr in row["config"].get("address", []))
+        }
+        routed = {row["name"].casefold() for row in interfaces if row["config"].get("routed")}
+        for index, link in enumerate(te["te-interface"], 1):
+            ref("nx-te-routed-ethernet", index, link["interface"].casefold() in routed & numbered)
+        for index, process in enumerate(te["ospf-te"], 1):
+            ref("nx-te-router-id-loopback", index, process["router-id"].casefold() in numbered)
+        for index, tunnel in enumerate(te["te-dynamic-tunnel"], 1):
+            ref(
+                "nx-te-unnumbered-loopback",
+                index,
+                tunnel["unnumbered"].casefold() in numbered,
+            )
+            ref("nx-te-underlay-igp", index, bool(te["ospf-te"]))
+            ref("nx-te-reservable-ethernet", index, bool(te["te-interface"]))
     for index, template in enumerate(device.get("xr-ipoe", {}).get("template", []), 1):
         if "ipv4-unnumbered" in template:
             ref("xr-ipoe-loopback", index, template["ipv4-unnumbered"].casefold() in cli_interfaces)
@@ -956,6 +1027,19 @@ def check_references(
         if name.startswith("Bundle-Ether") and "." in name:
             ref("xr-bundle-subinterface-parent", index, name.split(".")[0] in interface_names)
     xr_interfaces = {row["name"]: row["config"] for row in interfaces}
+    snooped = device.get("xr-snoop", {}).get("bridge-group", [])
+    ports = (
+        entry["interface"]
+        for group in snooped
+        for domain in group["bridge-domain"]
+        for entry in domain["attachment-circuit"]
+    )
+    for index, name in enumerate(ports, 1):
+        ref(
+            "xr-snoop-ethernet-l2transport",
+            index,
+            xr_interfaces.get(name, {}).get("xr-l2transport") is True,
+        )
     xr_domains = {
         (row["group"], row["name"])
         for row in xr_services.get("ethernet-service", [])

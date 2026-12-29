@@ -2,7 +2,7 @@
 
 proc tuning_status {value} {
     global capture
-    set path [file join [file dirname $capture] c8000v-tuning-status.txt]
+    set path [file join [file dirname $capture] c8000v-$::mode-status.txt]
     set part "$path.part"
     set handle [open $part w]
     puts $handle $value
@@ -12,7 +12,7 @@ proc tuning_status {value} {
 
 proc tuning_query {phase expected} {
     global readback_timeout_seconds timeout terms_prompt_pattern
-    set_stage_timeout "BGP tuning readback" $readback_timeout_seconds "full running-config $phase scan"
+    set_stage_timeout "$::label readback" $readback_timeout_seconds "full running-config $phase scan"
     set command_echo "show running-config"
     set echo_count 0
     set header_seen 0
@@ -20,11 +20,11 @@ proc tuning_query {phase expected} {
     set response_error 0
     set hostname_seen 0
     set banner_delimiter ""
-    set process_count 0
-    set in_candidate_process 0
+    set existing 0
+    set in_scope 0
     array set count {}
     foreach line $expected { set count($line) 0 }
-    puts stderr "C8000V stage: scanning full running-config for BGP $phase result"
+    puts stderr "C8000V stage: scanning full running-config for $::label $phase result"
     send -- "$command_echo\r"
     expect {
         -nocase -re $terms_prompt_pattern { set response_error 1 }
@@ -60,41 +60,55 @@ proc tuning_query {phase expected} {
                 exp_continue -continue_timer
             }
             if {!$header_seen} {
-                if {[regexp {^[ \t]*(hostname([ \t]|$)|router bgp([ \t]|$)|end$)} $line]} {
+                if {[regexp {^[ \t]*(hostname([ \t]|$)|router bgp([ \t]|$)|(ip|ipv6) local pool |crypto ikev2 authorization policy |end$)} $line]} {
                     set response_error 1
                 }
                 exp_continue -continue_timer
             }
             if {$line eq "end"} {
                 set ended 1
-                set in_candidate_process 0
+                set in_scope 0
                 exp_continue -continue_timer
             }
             if {$ended} { set response_error 1; exp_continue -continue_timer }
             if {[regexp {^hostname([ \t]|$)} $line]} {
                 if {$hostname_seen || $line ne "hostname ROSETTA-C8000V"} { set response_error 1 }
                 set hostname_seen 1
-                set in_candidate_process 0
+                set in_scope 0
                 exp_continue -continue_timer
             }
-            if {[regexp {^router bgp ([0-9]+)$} $line]} {
-                incr process_count
-                set in_candidate_process [expr {$line eq "router bgp 64512"}]
-                if {$phase eq "post" && $in_candidate_process} {
-                    set process_line "router bgp 64512"
-                    incr count($process_line)
+            if {$::mode eq "flex"} {
+                if {[regexp {^(ip|ipv6) local pool( |$)} $line]} {
+                    set existing 1
+                    set in_scope 0
+                    # Only hexadecimal digits in this exact IPv6 prefix may change case.
+                    if {$line eq "ipv6 local pool LAB-V6 2001:DB8:400::/56 64"} {
+                        set line [lindex $expected 1]
+                    }
+                    if {[info exists count($line)]} { incr count($line) }
+                    exp_continue -continue_timer
                 }
+                if {[regexp {^crypto ikev2 authorization policy( |$)} $line]} {
+                    set existing 1
+                    set in_scope [expr {$line eq [lindex $expected 2]}]
+                    if {$in_scope} { incr count($line) }
+                    exp_continue -continue_timer
+                }
+            } elseif {[regexp {^router bgp ([0-9]+)$} $line]} {
+                set existing 1
+                set in_scope [expr {$line eq [lindex $expected 0]}]
+                if {$in_scope} { incr count($line) }
                 exp_continue -continue_timer
             }
             if {$line eq "!"} {
-                set in_candidate_process 0
+                set in_scope 0
                 exp_continue -continue_timer
             }
-            if {$phase eq "post" && $in_candidate_process && [info exists count($line)]} {
+            if {$phase eq "post" && $in_scope && [string index $line 0] eq " " && [info exists count($line)]} {
                 incr count($line)
             }
             if {[string index $line 0] ne " " && [string index $line 0] ne "\t"} {
-                set in_candidate_process 0
+                set in_scope 0
             }
             exp_continue -continue_timer
         }
@@ -103,11 +117,11 @@ proc tuning_query {phase expected} {
         eof { return [list error [lrepeat [llength $expected] unavailable]] }
     }
     if {$response_error || $echo_count != 1 || !$header_seen || !$ended || !$hostname_seen || $banner_delimiter ne ""} {
-        puts stderr "C8000V stage: BGP query framing rejected (echo=$echo_count header=$header_seen hostname=$hostname_seen end=$ended error=$response_error)"
+        puts stderr "C8000V stage: $::label query framing rejected (echo=$echo_count header=$header_seen hostname=$hostname_seen end=$ended error=$response_error)"
         return [list error [lrepeat [llength $expected] unavailable]]
     }
     if {$phase eq "pre"} {
-        return [list [expr {$process_count == 0 ? "clean" : "preexisting"}] {}]
+        return [list [expr {!$existing ? "clean" : "preexisting"}] {}]
     }
     set result {}
     foreach line $expected {
@@ -125,14 +139,14 @@ proc tuning_query {phase expected} {
 proc tuning_preflight {expected} {
     lassign [tuning_query pre $expected] state ignored
     if {$state ne "clean"} {
-        tuning_status [expr {$state eq "preexisting" ? "preexisting-bgp" : "preflight-error"}]
+        tuning_status [expr {$state eq "preexisting" ? $::preexisting : "preflight-error"}]
         exit 1
     }
 }
 
 proc tuning_command {command index} {
     global command_timeout_seconds timeout terms_prompt_pattern
-    set_stage_timeout "BGP tuning command" $command_timeout_seconds "fixed command $index"
+    set_stage_timeout "$::label command" $command_timeout_seconds "fixed command $index"
     send -- "$command\r"
     expect {
         -nocase -re $terms_prompt_pattern { exit 2 }
@@ -172,7 +186,7 @@ proc tuning_command {command index} {
 
 proc tuning_readback {expected} {
     global readback_timeout_seconds timeout terms_prompt_pattern
-    set_stage_timeout "BGP tuning readback" $readback_timeout_seconds "filtered router process"
+    set_stage_timeout "$::label readback" $readback_timeout_seconds "scoped running configuration"
     array set count {}
     foreach line $expected { set count($line) 0 }
     lassign [tuning_query post $expected] state result
@@ -180,25 +194,44 @@ proc tuning_readback {expected} {
     return $result
 }
 
-proc tuning_readback_run {} {
+proc tuning_readback_run {plan} {
+    set ::mode $plan
     global capture command_timeout_seconds timeout sent_commands
-    set status_path [file join [file dirname $capture] c8000v-tuning-status.txt]
+    set status_path [file join [file dirname $capture] c8000v-$::mode-status.txt]
     file delete -force -- $status_path "$status_path.part" $capture "$capture.part"
     set directory [file dirname [info script]]
-    set handle [open [file join $directory bgp-tuning.cfg] r]
+    if {$plan eq "flex"} {
+        set ::label "FlexVPN pools"
+        set ::preexisting preexisting-pool-or-policy
+        set file flex.cfg
+        set expected {
+            "ip local pool LAB-RA 192.0.2.65 192.0.2.110"
+            "ipv6 local pool LAB-V6 2001:db8:400::/56 64"
+            "crypto ikev2 authorization policy LAB-REMOTE"
+            " pool LAB-RA"
+            " ipv6 pool LAB-V6"
+        }
+    } elseif {$plan eq "tuning"} {
+        set ::label "BGP tuning"
+        set ::preexisting preexisting-bgp
+        set file bgp-tuning.cfg
+        set expected {
+            "router bgp 64512"
+            " bgp router-id 192.0.2.201"
+            " timers bgp 30 90 45"
+            " bgp graceful-restart"
+            " bgp graceful-restart restart-time 130"
+            " bgp graceful-restart stalepath-time 350"
+            " neighbor 192.0.2.11 remote-as 64513"
+            " neighbor 192.0.2.11 timers 15 45"
+        }
+    } else {
+        exit 2
+    }
+    set handle [open [file join $directory $file] r]
     set fixed [read $handle 4097]
     close $handle
-    set expected {
-        "router bgp 64512"
-        " bgp router-id 192.0.2.201"
-        " timers bgp 30 90 45"
-        " bgp graceful-restart"
-        " bgp graceful-restart restart-time 130"
-        " bgp graceful-restart stalepath-time 350"
-        " neighbor 192.0.2.11 remote-as 64513"
-        " neighbor 192.0.2.11 timers 15 45"
-    }
-    if {[string trimright $fixed "\n"] ne [join $expected "\n"]} {
+    if {$fixed ne "[join $expected \n]\n"} {
         tuning_status "candidate-not-fixed"
         exit 1
     }
@@ -212,14 +245,14 @@ proc tuning_readback_run {} {
         incr index
         set status [tuning_command [string trim $candidate] $index]
         lappend acceptance $status
-        puts stderr "C8000V stage: BGP tuning command $index $status"
+        puts stderr "C8000V stage: $::label command $index $status"
     }
-    checked_command "end" {ROSETTA-C8000V# *$} "finish BGP tuning commands"
+    checked_command "end" {ROSETTA-C8000V# *$} "finish $::label commands"
     checked_command "terminal length 0" {ROSETTA-C8000V# *$} "disable pagination for tuning readback"
     set readbacks [tuning_readback $expected]
 
     set output [open "$capture.part" w]
-    puts $output "Synthetic IOS XE BGP tuning candidate:"
+    puts $output "Synthetic IOS XE $::label candidate:"
     foreach line $expected { puts $output $line }
     puts $output "Individual command acceptance results:"
     for {set i 0} {$i < [llength $acceptance]} {incr i} {
@@ -232,5 +265,5 @@ proc tuning_readback_run {} {
     close $output
     file rename -force -- "$capture.part" $capture
     tuning_status complete
-    puts stderr "C8000V stage: BGP tuning command and readback outcomes captured"
+    puts stderr "C8000V stage: $::label command and readback outcomes captured"
 }

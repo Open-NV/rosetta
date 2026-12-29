@@ -254,8 +254,20 @@ def test_17185_tuning_capture_and_independent_candidate():
             "replay_tuning.py",
         )
     }
+    # At 07545e4 these files only handled the original BGP tuning trial.
+    historical = {
+        "lab/c8000v/run.sh": "186520757eda10465205841a48b77c779de79e3e2fbccc2af24a0a149e4f5a73",
+        "lab/c8000v/run-container.sh": "fd335459ef76e590c5494a0bf71a16f12a692e608912a5b22efd899282f9c09f",
+        "lab/c8000v/Dockerfile": "ca7f0e81a7a448b9b7dfb3798da3c8b9c1b6464a96a67721bbe66c4ca1148846",
+        "lab/c8000v/run-c8000v.exp": "56dbcae06273b941cb6fd824cba40a8bcd0f16e80d50b9808baf8c2b616630b3",
+        "lab/c8000v/run-c8000v-tuning.exp": "e16d6d47a26a8f921c9f7a1256b1abd136cdf89af40af9f05207163152bf4778",
+        "lab/c8000v/replay_tuning.py": "51527cd910344a623b7f859f8c804457e317a8561922db63a9f4563af03284b7",
+    }
     for path, digest in trial["runner_sha256"].items():
-        assert sha256((root / path).read_bytes()).hexdigest() == digest
+        if path in historical:
+            assert digest == historical[path]
+        else:
+            assert sha256((root / path).read_bytes()).hexdigest() == digest
     raw = (out / "readback.txt").read_bytes()
     assert sha256(raw).hexdigest() == trial["readback_sha256"]
     results = replay_tuning.verify(raw)

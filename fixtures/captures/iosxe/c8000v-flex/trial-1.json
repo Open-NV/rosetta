@@ -1,0 +1,53 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "started_utc": "2026-12-29T02:46:16Z",
+  "finished_utc": "2026-12-29T03:10:56Z",
+  "candidate": "lab/c8000v/flex.cfg",
+  "candidate_lines": 5,
+  "vector_id": "flexpool-dual",
+  "status": "complete",
+  "baseline": "no local IPv4 pool, local IPv6 pool or IKEv2 authorization policy before the candidate",
+  "command_results": [
+    "accepted",
+    "accepted",
+    "rejected-invalid-input",
+    "rejected-invalid-input",
+    "rejected-invalid-input"
+  ],
+  "readback_results": [
+    "matched",
+    "matched",
+    "not-present",
+    "not-present",
+    "not-present"
+  ],
+  "readback_verified": false,
+  "peer_tested": false,
+  "forwarding_tested": false,
+  "persistence_tested": false,
+  "restart_tested": false,
+  "runner_sha256": {
+    "lab/c8000v/run.sh": "c399c3eb93065b10647f14be2396a42974466d2f8597ec620c4c17d7f011dab5",
+    "lab/c8000v/run-container.sh": "13108bf6607439bdcc44a8728d4887631bebe428f23ab84884d476a4fa66b686",
+    "lab/c8000v/Dockerfile": "901857b04c0ee18a2faed691cd818fecc6b17a63f5bba306642a61a90c424076",
+    "lab/c8000v/run-c8000v.exp": "ed544d8e9264679b096df446316caefd2bbb592beaf62e7465bb2185b3a7384b",
+    "lab/c8000v/run-c8000v-tuning.exp": "409b16fcb87694c3a3101570b9be8b049dc018d86ba6c641b4536932f39974da",
+    "lab/c8000v/run-c8000v-full-readback.exp": "888cad6570635f1a6e673f390fb298da81f7f6b2bb55e538a65307613ee3b54a",
+    "lab/c8000v/flex.cfg": "dbe5bccf49d6ebae651a473f76dbd572cc0ab3506431677d96902cd72b01d8d6",
+    "lab/c8000v/replay_tuning.py": "9acba89dbbf5d9e995e7a1bbac48a35d62c736d68a2229988f929b6c4b18957a"
+  },
+  "readback_sha256": "5936c41203690b5653a23372c894833ea67e372262cad3811c600cb3962afc99",
+  "evidence": "local-rejection",
+  "scope": "Two global pool declarations matched. The policy header was rejected. The subsequent inputs were rejected outside the intended submode, so the trial cannot determine whether these bindings are valid inside a policy. Only the fixed inputs and per-line outcomes were retained. No unfiltered running configuration or peer negotiation was collected."
+}

@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 208 feature families, **167** have primary examples, **150** have strict offline cases and **25** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **167** have primary examples, **152** have strict offline cases and **25** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -238,11 +238,11 @@ Example links open the first case in each group. Vector includes independent exp
 | ACL bindings | P | — | [Path](../schema/search.md#match-iosxe-acl-bindings) | [Vector 4](../../fixtures/typed/iosxe.json#L148) · [Strict 1](../../fixtures/research/iosxe.json#L927) | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | P | — | [Path](../schema/search.md#match-iosxe-control-plane-policing) | [Strict 1](../../fixtures/research/iosxe.json#L612) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | V | — | [Path](../schema/search.md#match-iosxe-firewall) | [Strict 6](../../fixtures/research/iosxe.json#L423) · [Inspect 1](../../fixtures/research/iosxe.json#L430) | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
-| Threat and content policy | P | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L1270) | IDS/IPS, URL filtering, app classification, update feeds and inspection |
+| Threat and content policy | P | — | — | [Vector 8](../../fixtures/typed/iosxe.json#L4698) · [Strict 1](../../fixtures/research/iosxe.json#L1270) | IDS/IPS, URL filtering, app classification, update feeds and inspection |
 | MACsec policy | P | — | [Path](../schema/search.md#match-iosxe-macsec-policy) | [Vector 9](../../fixtures/typed/iosxe.json#L397) · [Strict 2](../../fixtures/research/iosxe.json#L199) · [Inspect 1](../../fixtures/research/iosxe.json#L66) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
 | MACsec forwarding | H | — | — | [Plan 2](../../fixtures/hardware/iosxe.json#L57) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
 | IPsec and IKE | V | [local-rejection 638](#source-638) | [Path](../schema/search.md#match-iosxe-ipsec-and-ike) | [Strict 2](../../fixtures/research/iosxe.json#L437) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
-| Remote access | P | — | — | [Inspect 2](../../fixtures/research/iosxe.json#L1396) | L2TP, SSL, user pools, split routing, accounting and policy |
+| Remote access | P | [local-rejection 883](#source-883) | — | [Vector 4](../../fixtures/typed/iosxe.json#L4826) · [Strict 1](../../fixtures/research/iosxe.json#L1396) · [Inspect 1](../../fixtures/research/iosxe.json#L1599) | IKEv2, TLS VPNs, user pools, split routing, accounting and policy |
 | WireGuard | - | — | — | — | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
 | OpenVPN and SSTP | - | — | — | — | Client/server, pool, PKI references, transport and tunnel options |
 | TrustSec | H | — | [Path](../schema/search.md#match-iosxe-trustsec) | [Plan 2](../../fixtures/hardware/iosxe.json#L102) | SGT classification, exchange, inline tagging, SGACL and counters |
@@ -251,7 +251,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| BNG and service policies | P | — | — | [Vector 2](../../fixtures/typed/iosxe.json#L4927) · [Strict 1](../../fixtures/research/iosxe.json#L1592) | Dynamic templates, IPoE, DHCP sessions, subscriber QoS and accounting |
+| BNG and service policies | P | — | — | [Vector 2](../../fixtures/typed/iosxe.json#L5172) · [Strict 1](../../fixtures/research/iosxe.json#L1592) | Dynamic templates, IPoE, DHCP sessions, subscriber QoS and accounting |
 
 ## QoS
 
@@ -632,3 +632,9 @@ All ten lines matched in the global BGP process including TTL security, uncondit
 **local-readback** · [Catalyst 8000V 17.18.5 process tuning trial 1](../../fixtures/captures/iosxe/c8000v-tuning/trial-1.json)
 
 All eight commands accepted and matched once in AS 64512, including 30/90/45 process timers, explicit graceful restart with 130/350 timers and a 15/45 peer override. No peer, restart, persistence or forwarding test.
+
+### Source 883
+
+**local-rejection** · [Catalyst 8000V 17.18.5 dual-stack FlexVPN pool trial 1](../../fixtures/captures/iosxe/c8000v-flex/trial-1.json)
+
+Both IPv4 and IPv6 pools matched. IKEv2 authorization policy header rejected. The next two commands ran outside the intended submode. No test of client allocation, negotiation, persistence or forwarding.

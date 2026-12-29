@@ -15,7 +15,7 @@ BASE = Path(__file__).parents[2]
 INVENTORY = BASE / "inventory"
 FIXTURES = BASE / "fixtures"
 OUT_OF_SCOPE = re.compile(
-    r"pppoe|pagp|frame[ _-]?relay|\b(?:atm|hdlc|adsl|vdsl|dsl|ppp|cellular|wi-fi|isdn|sonet)\b"
+    r"vpn(?:/| )l2tp(?:/| )remote-access|pppoe|pagp|frame[ _-]?relay|\b(?:atm|hdlc|adsl|vdsl|dsl|ppp|cellular|wi-fi|isdn|sonet)\b"
     r"|\b(?:serial|atm|cellular|dialer|bri|pos|dot11radio)[0-9]|\bchannel-group \S+ mode (?:auto|desirable)\b",
     re.I,
 )
@@ -173,6 +173,7 @@ def test_published_schema_indexes_and_vyos_trie_stay_in_scope():
 @pytest.mark.parametrize(
     "source,path",
     [
+        ("vpn_l2tp.xml.in", "vpn/l2tp/remote-access/default-pool"),
         ("Cisco-IOS-XE-frame-relay.yang", "native/interface/group"),
         ("Cisco-IOS-XE-atm.yang", "native/interface/other"),
         ("Cisco-IOS-XR-um-pppoe-cfg.yang", "interfaces/interface-preconfigure/key"),
@@ -212,6 +213,7 @@ def test_filter_retains_management_and_ethernet_paths(source, path):
     [
         "set interfaces pppoe pppoe0 address 192.0.2.1/24",
         "delete interfaces pppoe",
+        "set vpn l2tp remote-access default-pool CLIENTS",
         "delete service pppoe-server",
         "set service config-sync section interfaces pppoe",
         "set service snmp mib interface wwan",

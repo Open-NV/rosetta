@@ -1,0 +1,23 @@
+{
+  "phase": "ipoe",
+  "started_utc": "2026-12-29T03:17:45Z",
+  "finished_utc": "2026-12-29T03:22:02Z",
+  "input_sha256": {
+    "lab/vyos/run.sh": "f40382f7b4edcb3ed67a8a098465ffec76aef394d3a9d8380c55807f057ac126",
+    "lab/vyos/run-container.py": "a9a92c14e0721e392d7f36a6d52529f3a2acabe68b45561560bb18c820bd7cb6",
+    "lab/vyos/run-container.sh": "bfbe081764db57fff6112f57778f80629a7ba3a37b8106e7621cdb9ecddf11ff",
+    "lab/vyos/run-vyos-config.exp": "79239d4de503338a147e9def7f17b75ee53ca1ad430c6fb8bd1c6ab0535aa17c",
+    "lab/vyos/sanitize-config-capture.py": "8d38ef92802405e4f22c02f4deb73a8b566a358e743a11d057c072046ba42e8c",
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/vyos/ipoe/candidate.set": "c1dbd1204eae9b7238b29fffa41a12c59dd244e02c76d9a62d8dcc372a873d42"
+  },
+  "guest_version": "VyOS 2026.12.24-0014-rolling",
+  "evidence": "local-incomplete",
+  "stage": "post-commit sanitizer",
+  "diagnostic": "The boot interface identity changed.",
+  "scope": "The first sanitizer also emitted this diagnostic when an expected statement was absent and a bare interface had become populated. The cause is inconclusive. The unsanitized transcript was discarded.",
+  "runner_exit": 1,
+  "guest_removed": true,
+  "readback_verified": false,
+  "traffic_generated": false
+}

@@ -307,6 +307,10 @@ LAB_OBJECTIVES = {
         "On the exact SONiC release, validate supported native control-plane configuration "
         "and persistence, label allocation, forwarding and withdrawal with peer traffic"
     ),
+    ("vyos", "BNG and service policies"): (
+        "Check IPoE local authentication, DHCP starts, gateway and pool on Ethernet. "
+        "Verify fixed and dynamic leases, unknown MACs, accounting and bidirectional shaping"
+    ),
     ("vyos", "Ethernet WAN"): (
         "Check both ends of the Ethernet handoff for matching VLANs, VRF isolation, IPv4 and "
         "IPv6 reachability, path MTU and recovery after a link interruption"
@@ -397,7 +401,53 @@ def classify(row, hardware):
     return grade, strict_plan, observations, gaps
 
 
-def build(csv_data, operations=None):
+def unresolved_paths(rows, hints):
+    """Keep schema matches separate from both applicability and device evidence."""
+    probes = {
+        (
+            "iosxr",
+            "VTP and DTP",
+        ): "Distinguish transport marking from a local domain or trunk negotiation.",
+        (
+            "iosxr",
+            "LISP and fabric access",
+        ): "Check endpoint configuration independently of BGP redistribution.",
+        (
+            "vyos",
+            "PTP and SyncE",
+        ): "Check the clock role and physical synchronization separately from NTP transport.",
+    }
+    matches = []
+    for row in rows:
+        key = row["platform"], row["feature"]
+        if row["lab_plan"] != "?" or key not in hints:
+            continue
+        anchor, hint = hints[key]
+        if key[0] == "iosxe_sdwan":
+            check = "Verify qualified CLI, Manager preview and the onboarded device on the same release."
+        else:
+            check = probes.get(key, "Confirm the native command and target release before testing.")
+        matches.append(
+            f"| {key[0]} | [{key[1]}](schema/search.md#match-{anchor}) | `{hint['path']}` | {check} |"
+        )
+    if not matches:
+        return []
+    return [
+        "## Schema matches with unresolved applicability",
+        "",
+        f"{len(matches)} unresolved pairs have a [pinned search result](schema/feature-paths.csv). "
+        "A related path can refer to a different function or an unavailable shared feature. "
+        "The original lab plans and evidence grades remain unchanged. "
+        "See [coverage limits](../docs/non-native-coverage.md) for examples.",
+        "",
+        "| Platform | Feature and source | Matched path | Next check |",
+        "|---|---|---|---|",
+        *matches,
+        "",
+    ]
+
+
+def build(csv_data, operations=None, hints=None):
     operations = operations or {}
     fields = [
         "platform",
@@ -505,6 +555,7 @@ def build(csv_data, operations=None):
             "",
             "Local columns overlap each other and the example counts. A local syntax check exercises the packaged CLI parser only and leaves native device support open. An incomplete lab attempt records a reached step or timeout and contributes no readback. A local commit alone leaves readback open. Software forwarding covers measured traffic on a virtual link and leaves hardware validation open. A configuration readback may be limited to a database row. A control-plane check may cover just one peer and family. Negative history retains mismatches and rejections even after later trials succeed. Evidence lines point to the original records. A readback from one example and a typed result from another cannot be combined into an end-to-end claim.",
             "",
+            *unresolved_paths(rows, hints or {}),
             "## Before using a target configuration",
             "",
             "1. Identify model, line card, release, license, controller version and role. Review every relevant unknown, exclusion and recorded failure.",

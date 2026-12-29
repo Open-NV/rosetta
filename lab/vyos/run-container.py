@@ -57,6 +57,8 @@ def main() -> int:
         "pbr",
         "fabric",
         "edge-services",
+        "webproxy",
+        "ipoe",
         "mgmt",
         "nat64",
         "cgnat",
@@ -126,6 +128,8 @@ def main() -> int:
             "pbr",
             "fabric",
             "edge-services",
+            "webproxy",
+            "ipoe",
             "mgmt",
             "nat64",
             "cgnat",
@@ -234,6 +238,10 @@ def main() -> int:
                 candidate = Path(__file__).parent / "pbr/candidate.set"
             elif config_phase == "edge-services":
                 candidate = Path(__file__).parent / "edge-services/candidate.set"
+            elif config_phase == "webproxy":
+                candidate = Path(__file__).parent / "webproxy/candidate.set"
+            elif config_phase == "ipoe":
+                candidate = Path(__file__).parent / "ipoe/candidate.set"
             elif config_phase in {
                 "updates",
                 "reststrict",

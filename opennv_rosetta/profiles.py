@@ -20,6 +20,8 @@ from . import (
     edge_queues,
     eos_boot,
     eos_counters,
+    eos_interconnect,
+    eos_packages,
     eos_ptp,
     eos_segment,
     eos_synce,
@@ -28,6 +30,7 @@ from . import (
     ethernet_breakout,
     ethernet_oam,
     ethernet_services,
+    flexvpn,
     flow_export,
     flowspec,
     ios_cgn,
@@ -46,6 +49,7 @@ from . import (
     mpls,
     multicast,
     multichassis,
+    nx_te,
     nxos_fex,
     nxos_l2vpn,
     nxos_otv,
@@ -80,10 +84,13 @@ from . import (
     stackwise_ports,
     telemetry,
     trust_profiles,
+    utd_policy,
     vyos_bgp_policy,
     vyos_bridge_filter,
     vyos_eapol,
+    vyos_edge_services,
     vyos_firewall_base,
+    vyos_ipoe,
     vyos_ipsec,
     vyos_management,
     vyos_monitoring,
@@ -101,6 +108,7 @@ from . import (
     xr_config_groups,
     xr_evpn,
     xr_iccp,
+    xr_ike,
     xr_ipoe,
     xr_mab,
     xr_mirror,
@@ -109,6 +117,7 @@ from . import (
     xr_reactions,
     xr_segment,
     xr_services,
+    xr_snoop,
     xr_storm,
     xr_te,
     xr_trustsec,
@@ -119,6 +128,7 @@ from .model import ConfigError
 FEATURES = {
     "resource-controls": resource_controls,
     "rmon": rmon,
+    "eos-interconnect": eos_interconnect,
     "eos-counters": eos_counters,
     "cisco-zones": zones,
     "ios-cgn": ios_cgn,
@@ -131,6 +141,7 @@ FEATURES = {
     "cisco-licensing": cisco_licensing,
     "vyos-platform": vyos_platform,
     "eos-boot": eos_boot,
+    "eos-packages": eos_packages,
     "chassis-control": chassis_control,
     "stackwise-ports": stackwise_ports,
     "iox": iox,
@@ -141,12 +152,16 @@ FEATURES = {
     "xr-iccp": xr_iccp,
     "cisco-l2vpn": cisco_l2vpn,
     "trust-profiles": trust_profiles,
+    "utd-threat-inspection": utd_policy,
+    "flexvpn": flexvpn,
     "ipsec": ipsec_policy,
+    "nx-te": nx_te,
     "ios-te": ios_te,
     "mirroring": mirroring,
     "sdwan-l2vpn": sdwan_l2vpn,
     "rpki": rpki,
     "cisco-dhcp": cisco_dhcp,
+    "xr-snoop": xr_snoop,
     "dhcp-scopes": dhcp_scopes,
     "dns": dns,
     "cisco-nve": cisco_nve,
@@ -202,6 +217,8 @@ FEATURES = {
     "nxos-l2vpn": nxos_l2vpn,
     "nxos-segment": nxos_segment,
     "vyos-bridge-filter": vyos_bridge_filter,
+    "vyos-edge-services": vyos_edge_services,
+    "vyos-ipoe": vyos_ipoe,
     "vyos-ipsec": vyos_ipsec,
     "nxos-fex": nxos_fex,
     "nxos-otv": nxos_otv,
@@ -220,6 +237,7 @@ FEATURES = {
     "vyos-vpn": vyos_vpn,
     "xr-evpn": xr_evpn,
     "xr-mab": xr_mab,
+    "xr-ike": xr_ike,
     "xr-ipoe": xr_ipoe,
     "xr-mirroring": xr_mirror,
     "xr-mstp": xr_mstp,
@@ -242,6 +260,10 @@ def projections(platform):
 
 def validate(device):
     eos_segment.validate_device(device)
+    if "eos-interconnect" in device and (
+        "bgp" in device.get("routing", {}) or "flowspec" in device
+    ):
+        raise ConfigError("EOS interconnect requires exclusive ownership of the BGP stanza")
     for key, module in FEATURES.items():
         if key in device:
             if key == "flowspec":
@@ -289,7 +311,7 @@ def validate(device):
             elif key in {"mpls", "nxos-l2vpn", "nxos-segment"}:
                 module.validate(device[key])
                 module.validate_device(device)
-            elif key in {"ios-te", "cisco-l2vpn"}:
+            elif key in {"ios-te", "nx-te", "cisco-l2vpn", "flexvpn", "xr-snoop"}:
                 module.validate(device[key])
                 module.validate_device(device[key], device)
             elif key == "vyos-bgp-policy":
@@ -404,6 +426,15 @@ def render(profile, device, native):
             root = lines.index("dhcp ipv4\n")
             lines[root : root + 1] = server
             native = "".join(lines)
+            continue
+        if key == "xr-snoop" and "dhcp ipv4" in native.splitlines():
+            # Keep snoop, relay and server profiles in one XR DHCPv4 parent.
+            profiles, bindings = module.render(profile, data).split("\nl2vpn\n")
+            lines = native.splitlines(keepends=True)
+            if lines.count("dhcp ipv4\n") != 1:
+                raise ConfigError("Ambiguous XR DHCPv4 parent")
+            lines[lines.index("dhcp ipv4\n")] = profiles + "\n"
+            native = "".join(lines) + "l2vpn\n" + bindings
             continue
         if key == "dhcp-scopes" and profile == "eos" and "dhcp server" in native.splitlines():
             # Both address families share one server parent. Keep global

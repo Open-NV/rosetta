@@ -256,7 +256,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | MACsec policy | P | P | C | P | P | P | P | V | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
 | MACsec forwarding | H | H | H | H | H | H | H | P | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
 | IPsec and IKE | V | V | C | X | P | P | ? | V | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
-| Remote access | P | P | C | - | ? | - | - | V | L2TP, SSL, user pools, split routing, accounting and policy |
+| Remote access | P | P | C | - | ? | - | - | V | IKEv2, TLS VPNs, user pools, split routing, accounting and policy |
 | WireGuard | - | - | - | - | - | - | ? | V | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
 | OpenVPN and SSTP | - | - | - | - | - | - | - | V | Client/server, pool, PKI references, transport and tunnel options |
 | TrustSec | H | H | C | H | H | ? | - | - | SGT classification, exchange, inline tagging, SGACL and counters |
@@ -265,7 +265,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 
 | Feature | IOS | XE | XE SD-WAN | NX-OS | XR | EOS | SONiC | VyOS | Variations to check |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| BNG and service policies | P | P | ? | ? | P | ? | - | ? | Dynamic templates, IPoE, DHCP sessions, subscriber QoS and accounting |
+| BNG and service policies | P | P | ? | ? | P | ? | - | P | Dynamic templates, IPoE, DHCP sessions, subscriber QoS and accounting |
 
 ## QoS
 

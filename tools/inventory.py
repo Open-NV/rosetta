@@ -126,11 +126,11 @@ def generate():
     yield INV / "matrix.csv", csv_data
     ops = operation_index()
     yield INV / "operations.md", operation_guide(ops)
-    gaps, summary_md = qualification(csv_data, ops)
+    hints = references({row["feature"]: row for row in rows}, PLATFORMS)
+    gaps, summary_md = qualification(csv_data, ops, hints)
     yield INV / "gaps.csv", gaps
     yield INV / "unresolved-references.csv", unresolved_examples()
     yield INV / "qualification.md", summary_md
-    hints = references({row["feature"]: row for row in rows}, PLATFORMS)
     yield INV / "schema/search.md", guide(rows, PLATFORMS)
     yield from profiles(csv_data, rows, REFERENCES, LEGEND, hints)
     yield INV / "hardware.md", hardware_plan()

@@ -34,6 +34,15 @@ These facts describe one local campaign. They are not software support statement
 
 ## Confirmed local observations
 
+VyOS 2026.12.24-0014 committed the [proxy listener and block list](vyos/webproxy/)
+and [local Ethernet IPoE settings](vyos/ipoe/) in separate boots. The
+readbacks differed in spelling and parent-node expansion. Neither run sent
+application traffic or started a subscriber session.
+
+The [autonomous FlexVPN trial](c8000v/README.md#dual-stack-flexvpn-address-pools)
+matched both address pools and rejected the IKEv2 authorization policy on
+17.18.5. The two bindings could not be tested in their intended submode.
+
 [SONiC VS dual-ToR](sonic/README.md#dual-tor-link-probes) matched all ten probe and cable configurations in CONFIG_DB. Heartbeats, link state changes and packet flow still need a peer topology.
 
 [Catalyst stateful NAT64](c8000v/README.md#stateful-nat64-readback) produced ten new scoped matches on the first trial. The permit entry remained unresolved. Two later attempts stopped during configuration and earned no readback credit.
@@ -103,6 +112,7 @@ Run a single command on an idle lab host. Wait for cleanup of `opennv-rosetta-la
 | `lab/vyos/run.sh wan` | [VyOS WAN and RIP](../fixtures/captures/vyos/wan/) matched 11 committed statements across Ethernet, VLAN 410, IPv4 RIP and RIPng. |
 | `lab/vyos/run.sh discovery` | [VyOS rolling](../fixtures/captures/vyos/discovery/) matched 11 Ethernet, LLDP, CDP and PIMv6 statements after commit. |
 | `lab/vyos/run.sh multicast` | [VyOS rolling](../fixtures/captures/vyos/multicast/) compared initial and final configuration around a commit for both address families and IPv4 RIP. The original timer failure is retained separately. |
+| `lab/eos/run.sh campaign-interconnect`, `campaign-interconnect-routing`, `campaign-interconnect-distinct` | [EVPN DCI](../docs/eos-interconnect.md) stopped at the BGP prompt in the first trial. Two fresh routing trials both missed the IPv4 target hierarchy. No BGP session or traffic. |
 | `lab/eos/run.sh campaign-multicast` | [Six cEOS cases](../fixtures/captures/eos/multicast/) checked nested protocol, interface and VLAN settings. |
 | `lab/eos/run.sh campaign-segment` | [IS-IS, TI-LFA, RSVP, SRv6 and BGP-LS](../docs/eos-segment.md) compares 12 scoped configuration cases. |
 | `lab/eos/run.sh campaign-services` | [RIP, QoS and management](../fixtures/captures/eos/services/) includes the unsupported RIP passive form and an older PIM alias. |

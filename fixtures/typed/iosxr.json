@@ -3372,6 +3372,293 @@
     }
   },
   {
+    "id": "xri-ncs540-single",
+    "native": "ikev2 proposal SITE-A prf sha-384\nikev2 proposal SITE-A dh-group 19\nikev2 proposal SITE-A integrity sha-384\nikev2 proposal SITE-A encryption aes-cbc-192\nikev2 policy LOCAL match address local 192.0.2.9\nikev2 policy LOCAL match fvrf any\nikev2 policy LOCAL proposal SITE-A\nipsec transform-set OUTER mode tunnel\nipsec transform-set OUTER transform esp-256-aes esp-hmac-sha-256\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "xr-ike": {
+          "profile": "iosxr",
+          "ikev2-proposal": [
+            {
+              "name": "SITE-A",
+              "prf": [
+                "sha-384"
+              ],
+              "dh-group": [
+                19
+              ],
+              "integrity": [
+                "sha-384"
+              ],
+              "encryption": [
+                "aes-cbc-192"
+              ]
+            }
+          ],
+          "ikev2-policy": [
+            {
+              "name": "LOCAL",
+              "local-address": "192.0.2.9",
+              "fvrf": "any",
+              "proposal": [
+                "SITE-A"
+              ]
+            }
+          ],
+          "transform-set": [
+            {
+              "name": "OUTER",
+              "mode": "tunnel",
+              "transform": [
+                "esp-256-aes",
+                "esp-hmac-sha-256"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "xri-ncs540-ordered",
+    "native": "ikev2 proposal SITE-A prf sha-256,sha-384\nikev2 proposal SITE-A dh-group 20,19\nikev2 proposal SITE-A integrity sha-256,sha-384\nikev2 proposal SITE-A encryption aes-cbc-256,aes-cbc-128\nikev2 policy LOCAL match address local 192.0.2.9\nikev2 policy LOCAL match fvrf any\nikev2 policy LOCAL proposal SITE-A\nipsec transform-set OUTER mode tunnel\nipsec transform-set OUTER transform esp-256-aes esp-hmac-sha-256\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "xr-ike": {
+          "profile": "iosxr",
+          "ikev2-proposal": [
+            {
+              "name": "SITE-A",
+              "prf": [
+                "sha-256",
+                "sha-384"
+              ],
+              "dh-group": [
+                20,
+                19
+              ],
+              "integrity": [
+                "sha-256",
+                "sha-384"
+              ],
+              "encryption": [
+                "aes-cbc-256",
+                "aes-cbc-128"
+              ]
+            }
+          ],
+          "ikev2-policy": [
+            {
+              "name": "LOCAL",
+              "local-address": "192.0.2.9",
+              "fvrf": "any",
+              "proposal": [
+                "SITE-A"
+              ]
+            }
+          ],
+          "transform-set": [
+            {
+              "name": "OUTER",
+              "mode": "tunnel",
+              "transform": [
+                "esp-256-aes",
+                "esp-hmac-sha-256"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcptrust-domains-1-ports-0",
+    "native": "dhcp ipv4\n profile CLIENT snoop\n profile SERVICE snoop\n  trusted\nl2vpn\n bridge group CAMPUS\n  bridge-domain USERS-0\n   dhcp ipv4 snoop profile CLIENT\n   interface GigabitEthernet0/0/0/0\n    dhcp ipv4 snoop profile CLIENT\n   interface HundredGigE0/0/0/5\n    dhcp ipv4 snoop profile SERVICE\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "xr-snoop": {
+          "profile": "iosxr",
+          "snoop-profile": [
+            {
+              "name": "CLIENT"
+            },
+            {
+              "name": "SERVICE",
+              "trusted": true
+            }
+          ],
+          "bridge-group": [
+            {
+              "name": "CAMPUS",
+              "bridge-domain": [
+                {
+                  "name": "USERS-0",
+                  "snoop-profile": "CLIENT",
+                  "attachment-circuit": [
+                    {
+                      "interface": "GigabitEthernet0/0/0/0",
+                      "snoop-profile": "CLIENT"
+                    },
+                    {
+                      "interface": "HundredGigE0/0/0/5",
+                      "snoop-profile": "SERVICE"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcptrust-domains-1-ports-2",
+    "native": "interface GigabitEthernet0/0/0/0 l2transport\ninterface HundredGigE0/0/0/5 l2transport\ndhcp ipv4\n profile CLIENT snoop\n profile SERVICE snoop\n  trusted\nl2vpn\n bridge group CAMPUS\n  bridge-domain USERS-0\n   dhcp ipv4 snoop profile CLIENT\n   interface GigabitEthernet0/0/0/0\n    dhcp ipv4 snoop profile CLIENT\n   interface HundredGigE0/0/0/5\n    dhcp ipv4 snoop profile SERVICE\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "xr-snoop": {
+          "profile": "iosxr",
+          "snoop-profile": [
+            {
+              "name": "CLIENT"
+            },
+            {
+              "name": "SERVICE",
+              "trusted": true
+            }
+          ],
+          "bridge-group": [
+            {
+              "name": "CAMPUS",
+              "bridge-domain": [
+                {
+                  "name": "USERS-0",
+                  "snoop-profile": "CLIENT",
+                  "attachment-circuit": [
+                    {
+                      "interface": "GigabitEthernet0/0/0/0",
+                      "snoop-profile": "CLIENT"
+                    },
+                    {
+                      "interface": "HundredGigE0/0/0/5",
+                      "snoop-profile": "SERVICE"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/0/0/0",
+              "config": {
+                "name": "GigabitEthernet0/0/0/0",
+                "xr-l2transport": true
+              }
+            },
+            {
+              "name": "HundredGigE0/0/0/5",
+              "config": {
+                "name": "HundredGigE0/0/0/5",
+                "xr-l2transport": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcptrust-domains-2-ports-4",
+    "native": "interface GigabitEthernet0/0/0/0 l2transport\ninterface HundredGigE0/0/0/5 l2transport\ninterface GigabitEthernet0/0/0/1 l2transport\ninterface HundredGigE0/0/0/6 l2transport\ndhcp ipv4\n profile CLIENT snoop\n profile SERVICE snoop\n  trusted\nl2vpn\n bridge group CAMPUS\n  bridge-domain USERS-0\n   dhcp ipv4 snoop profile CLIENT\n   interface GigabitEthernet0/0/0/0\n    dhcp ipv4 snoop profile CLIENT\n   interface HundredGigE0/0/0/5\n    dhcp ipv4 snoop profile SERVICE\n  bridge-domain USERS-1\n   dhcp ipv4 snoop profile CLIENT\n   interface GigabitEthernet0/0/0/1\n    dhcp ipv4 snoop profile CLIENT\n   interface HundredGigE0/0/0/6\n    dhcp ipv4 snoop profile SERVICE\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "xr-snoop": {
+          "profile": "iosxr",
+          "snoop-profile": [
+            {
+              "name": "CLIENT"
+            },
+            {
+              "name": "SERVICE",
+              "trusted": true
+            }
+          ],
+          "bridge-group": [
+            {
+              "name": "CAMPUS",
+              "bridge-domain": [
+                {
+                  "name": "USERS-0",
+                  "snoop-profile": "CLIENT",
+                  "attachment-circuit": [
+                    {
+                      "interface": "GigabitEthernet0/0/0/0",
+                      "snoop-profile": "CLIENT"
+                    },
+                    {
+                      "interface": "HundredGigE0/0/0/5",
+                      "snoop-profile": "SERVICE"
+                    }
+                  ]
+                },
+                {
+                  "name": "USERS-1",
+                  "snoop-profile": "CLIENT",
+                  "attachment-circuit": [
+                    {
+                      "interface": "GigabitEthernet0/0/0/1",
+                      "snoop-profile": "CLIENT"
+                    },
+                    {
+                      "interface": "HundredGigE0/0/0/6",
+                      "snoop-profile": "SERVICE"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/0/0/0",
+              "config": {
+                "name": "GigabitEthernet0/0/0/0",
+                "xr-l2transport": true
+              }
+            },
+            {
+              "name": "HundredGigE0/0/0/5",
+              "config": {
+                "name": "HundredGigE0/0/0/5",
+                "xr-l2transport": true
+              }
+            },
+            {
+              "name": "GigabitEthernet0/0/0/1",
+              "config": {
+                "name": "GigabitEthernet0/0/0/1",
+                "xr-l2transport": true
+              }
+            },
+            {
+              "name": "HundredGigE0/0/0/6",
+              "config": {
+                "name": "HundredGigE0/0/0/6",
+                "xr-l2transport": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "stitching-ipv4-import",
     "native": "vrf DCI\n address-family ipv4 unicast\n  import route-target\n   64512:170\n   64512:171 stitching\n",
     "expected": {

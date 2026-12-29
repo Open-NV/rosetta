@@ -22,6 +22,7 @@ BASE = {
 REMOTE = route("RIP", "Ethernet1", nexthopAddr="192.0.2.102")
 TRIALS = [
     ("a", "203.0.113.0/25", "203.0.113.128/25", "198.51.100.1/32"),
+    ("d", "203.0.113.128/25", "203.0.113.0/25", "198.51.100.2/32"),
     ("b", "203.0.113.128/25", "203.0.113.0/25", "198.51.100.2/32"),
 ]
 
@@ -30,7 +31,7 @@ TRIALS = [
 def test_partner_plan_and_directions(mode, permit, deny, local):
     assert invoke.targets(mode) == (local, permit)
     _, cases, _ = get_case_set(f"eos-rip-partner-{mode}-v1")
-    assert len(cases) == (6 if mode == "a" else 8)
+    assert len(cases) == (8 if mode == "b" else 6)
     body = "\n".join(line for c in cases for line in c["expected"]) + "\n"
     for case in cases:
         assert filter_readback(body, case["expected"]) == (case["expected"], [])
@@ -48,7 +49,7 @@ def test_partner_plan_and_directions(mode, permit, deny, local):
     assert process["distribute-route-map-in"] == "EOS-RIP-G-IN"
     assert process["distribute-route-map-out"] == "EOS-RIP-G-OUT"
     assert ("rip-interface" in process) == (mode == "b")
-    selected = process if mode == "a" else process["rip-interface"][0]
+    selected = process["rip-interface"][0] if mode == "b" else process
     if mode == "b":
         assert selected["name"] == "Ethernet1"
     filters = {f["name"]: f["rule"] for f in root["routing-policy"]["prefix-list"]}
@@ -105,7 +106,7 @@ def test_invalid_mode_never_opens_a_session():
         invoke.run(None, None, "unknown")
 
 
-@pytest.mark.parametrize("mode,permit,deny,local", TRIALS[:1])
+@pytest.mark.parametrize("mode,permit,deny,local", TRIALS[:2])
 def test_published_config_and_peer_evidence_are_linked(tmp_path, mode, permit, deny, local):
     import json
     from pathlib import Path

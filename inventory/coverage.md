@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [215](../fixtures/typed/ios.json) | [314](../fixtures/research/ios.json) | 299 | 0 | 144 |
-| iosxe | [234](../fixtures/typed/iosxe.json) | [389](../fixtures/research/iosxe.json) | 357 | 0 | 158 |
-| iosxe_sdwan | [235](../fixtures/typed/iosxe_sdwan.json) | [217](../fixtures/research/iosxe_sdwan.json) | 203 | 0 | 93 |
-| nxos | [209](../fixtures/typed/nxos.json) | [336](../fixtures/research/nxos.json) | 304 | 0 | 143 |
-| iosxr | [156](../fixtures/typed/iosxr.json) | [433](../fixtures/research/iosxr.json) | 348 | 51 | 138 |
-| eos | [178](../fixtures/typed/eos.json) | [313](../fixtures/research/eos.json) | 283 | 0 | 151 |
+| ios | [221](../fixtures/typed/ios.json) | [314](../fixtures/research/ios.json) | 299 | 0 | 144 |
+| iosxe | [246](../fixtures/typed/iosxe.json) | [389](../fixtures/research/iosxe.json) | 359 | 0 | 158 |
+| iosxe_sdwan | [237](../fixtures/typed/iosxe_sdwan.json) | [217](../fixtures/research/iosxe_sdwan.json) | 204 | 0 | 93 |
+| nxos | [212](../fixtures/typed/nxos.json) | [336](../fixtures/research/nxos.json) | 304 | 0 | 143 |
+| iosxr | [161](../fixtures/typed/iosxr.json) | [434](../fixtures/research/iosxr.json) | 350 | 51 | 138 |
+| eos | [184](../fixtures/typed/eos.json) | [313](../fixtures/research/eos.json) | 288 | 0 | 151 |
 | sonic | [123](../fixtures/typed/sonic.json) | [388](../fixtures/research/sonic.json) | 385 | 0 | 172 |
-| vyos | [159](../fixtures/typed/vyos.json) | [396](../fixtures/research/vyos.json) | 381 | 0 | 164 |
+| vyos | [167](../fixtures/typed/vyos.json) | [397](../fixtures/research/vyos.json) | 385 | 0 | 165 |
 
 ## ios
 
@@ -224,7 +224,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-ethernet-wan-dot1q-routed-handoff | ethernet-wan | Typed | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/lanswitch/configuration/15-2s/lsw-vlan-cfg-rtg.html) |
 | ios-rip-ethernet-extranet | rip-and-ripng | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html) |
 | ios-ipoe-dhcp-isg-subscriber | bng-and-service-policies | Typed | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/isg/configuration/15-2s/isg-acess-ip-sess.html) |
-| ios-remote-access-flexvpn-ipv4-ethernet | remote-access | Inspect only | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/sec_conn_ike2vpn/configuration/15-mt/sec-cfg-flex-serv.html) |
+| ios-remote-access-flexvpn-ipv4-ethernet | remote-access | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_ike2vpn/configuration/15-mt/sec-flex-vpn-15-mt-book/sec-cfg-flex-serv.html) |
 | ios-rip-partner-key-reference | rip-and-ripng | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_rip/command/reference/irr_book/irr_rip.html) |
 | ios-rip-ethernet-metrics | rip-and-ripng | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_rip/command/reference/irr_book/irr_rip.html) |
 | ios-rip-ethernet-timers | rip-and-ripng | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_rip/command/reference/irr_book/irr_rip.html) |
@@ -519,7 +519,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-nd-reachability-and-retries | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=719) |
 | iosxe-sip-target-voip | voice-and-sip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/voice/cube/ios-xe/config/ios-xe-book.pdf#page=103) |
 | iosxe-host-app-management | application-hosting | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/command/179/b_179_programmability_cr.pdf#page=25) |
-| iosxe-ips-protection-security | threat-and-content-policy | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_utd/configuration/xe-17/sec-data-utd-xe-17-book.pdf#page=51) |
+| iosxe-ips-protection-security | threat-and-content-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_utd/configuration/xe-17/sec-data-utd-xe-17-book.pdf#page=51) |
 | iosxe-autoinstall-tftp-option | zero-touch-provisioning | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/configuration/xe-16-6/fundamentals-xe-16-6-book.pdf#page=59) |
 | iosxe-smart-license-offline-transport | licensing | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-17/217046-configure-smart-licensing-using-policy-o.pdf#page=15) |
 | iosxe-stackwise-virtual-domain | multichassis-aggregation | Typed | [Source](https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9000/nb-06-cat-9k-stack-wp-cte-en.html) |
@@ -537,7 +537,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-bgp-limit-ipv6-restart | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_irg-max-prefix.html) |
 | iosxe-bgp-rr-ipv6-client | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1143) |
 | iosxe-prefix-limit-default-af | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
-| iosxe-flexvpn-authorization-pool | remote-access | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-flex-serv-0.html) |
+| iosxe-flexvpn-authorization-pool | remote-access | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-flex-serv-0.html) |
 | iosxe-bgp-vrf-prefix-limit-restart | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-max-prefix.html) |
 | iosxe-bgp-ipv6-af-limit-warning-only | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-max-prefix.html) |
 | iosxe-bgp-ipv4-af-ibgp-reflection-policy | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
@@ -820,7 +820,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-confirm-5 | failure-and-upgrade-behavior | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html#ariaid-title22) |
 | iosxe-sdwan-confirm-20 | failure-and-upgrade-behavior | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html#ariaid-title22) |
 | iosxe-sdwan-confirm-60 | failure-and-upgrade-behavior | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html#ariaid-title22) |
-| iosxe-sdwan-ips-unified | threat-and-content-policy | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-utd-commands.html#ariaid-title7) |
+| iosxe-sdwan-ips-unified | threat-and-content-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-utd-commands.html#ariaid-title7) |
 | iosxe-sdwan-zone-pair-prerequisites | firewall | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-zone-based-firewall-commands.html#GUID-4D174448-FE96-4F77-885D-4173E5244C64__GUID-4EA90724-2FCF-4ADE-B471-B762A87154F0) |
 | iosxe-sdwan-switch-trunk | trunk-vlans | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html#GUID-BFCCE54B-BC36-40C0-92AB-C3321364A008__GUID-FCCB6F48-5B64-4738-AA01-CFCF2B78B0DF) |
 | iosxe-sdwan-service-loopback | loopback | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html#GUID-0D6BDFCD-3FBB-4D26-A274-C1221F8592DF__GUID-200AC4FB-35A8-4565-A515-5B532C39CD38) |
@@ -1431,7 +1431,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-storm-control-broadcast | storm-control | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/traffic-storm-control.html) |
 | iosxr-cdp-interface-enable | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/configuration-guide/system-management-configuration-guide-for-cisco-8000-series-routers-cisco-ios-xr-releases/cisco-discovery-protocol/enabling-cdp-sf.html) |
 | iosxr-iccp-multichassis-bundle | multichassis-aggregation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-26xx/configuring-link-bundling.html) |
-| iosxr-dhcp-snooping-bridge-domain | dhcp-snooping | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-dhcp-overview/dhcp-snooping.html) |
+| iosxr-dhcp-snooping-bridge-domain | dhcp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-dhcp-overview/dhcp-snooping.html) |
 | iosxr-ipv6-neighbor-discovery-ra | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-ipv4-and-ipv6-addressing/how-to-implement-network-stack-ipv4-and-ipv6.html) |
 | iosxr-dhcpv4-server-profile | dhcp-server | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-26xx/implementing-the-dynamic-host-configuration-protocol.html) |
 | iosxr-dhcpv4-relay-profile | dhcp-relay | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-dhcp-overview/configure-and-enable-the-dhcp-relay-agent.html) |
@@ -1728,6 +1728,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-bng-ipoe-ipv4-template | bng-and-service-policies | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/bng/configuration/guide/b-bng-cg-asr9000-26xx/establishing-subscriber-sessions.html) |
 | iosxr-bng-ipoe-ipv6-template | bng-and-service-policies | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/bng/configuration/guide/b-bng-cg-asr9000-26xx/establishing-subscriber-sessions.html) |
 | iosxr-bng-ipoe-dual-accounting | bng-and-service-policies | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/bng/configuration/guide/b-bng-cg-asr9000-26xx/establishing-subscriber-sessions.html) |
+| iosxr-ncs540-ikev2-global-policy | ipsec-and-ike | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/system-security/26xx/b-system-security-cg-26xx-ncs540/m-ipsec-ncs540.html) |
 
 ## eos
 
@@ -1899,10 +1900,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-vpls-address-family | vpls | Typed | [Source](https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=3786) |
 | eos-ipfix-sampled-tracker | netflow-and-ipfix | Typed | [Source](https://www.arista.com/en/um-eos/eos-sampled-flow-tracking) |
 | eos-ipfix-hardware-tracker | netflow-and-ipfix | Typed | [Source](https://www.arista.com/en/um-eos/eos-sampled-flow-tracking) |
-| eos-mvpn-rsvp-p2mp | vpn-multicast | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-configuring-rsvp-te-p2mp-tunnels) |
-| eos-dci-multidomain-vrf | dc-interconnect | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-configuring-evpn) |
+| eos-mvpn-rsvp-p2mp | vpn-multicast | Typed | [Source](https://www.arista.com/en/um-eos/eos-configuring-rsvp-te-p2mp-tunnels) |
+| eos-dci-multidomain-vrf | dc-interconnect | Typed | [Source](https://www.arista.com/en/um-eos/eos-configuring-evpn) |
 | eos-file-systems-crash-nfs | file-services | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
-| eos-guest-kvm-definition | application-hosting | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-command-line-interface-cli) |
+| eos-guest-kvm-definition | application-hosting | Typed | [Source](https://www.arista.com/en/um-eos/eos-command-line-interface-cli) |
 | eos-select-boot-image | boot-and-upgrade | Typed | [Source](https://www.arista.com/en/um-eos/eos-switch-booting-commands) |
 | eos-bgp-max-routes-absolute-warning | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bgp-max-routes-warning-only | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
@@ -1923,8 +1924,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-multicast-msdp | msdp-and-anycast-rp | Typed | [Source](https://www.arista.com/en/um-eos/eos-multicast-source-discovery-protocol-msdp) |
 | eos-rip-explicit-timers | rip-and-ripng | Typed | [Source](https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip) |
 | eos-pim-shared-rp-groups | pim | Typed | [Source](https://www.arista.com/en/um-eos/eos-protocol-independent-multicast) |
-| eos-extension-repository-url | eos-extensions | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
-| eos-extension-repository-described | eos-extensions | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-extension-repository-url | eos-extensions | Typed | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-extension-repository-described | eos-extensions | Typed | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
 | eos-wan-routed-physical-31 | ethernet-wan | Typed | [Source](https://www.arista.com/en/um-eos/eos-ethernet-ports) |
 | eos-wan-dot1q-subinterface-31 | ethernet-wan | Typed | [Source](https://www.arista.com/en/um-eos/eos-ethernet-ports) |
 | eos-tracking-object-line-protocol | object-tracking | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
@@ -2570,7 +2571,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-more-gre-keyed | gre-and-ip-tunnels | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/tunnel.html) |
 | vyos-more-bridge-mac-filter | mac-acls | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/bridge.html) |
 | vyos-more-control-plane-limit | control-plane-policing | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html) |
-| vyos-more-webproxy-safe-domain | threat-and-content-policy | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/webproxy.html) |
+| vyos-more-webproxy-safe-domain | threat-and-content-policy | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/webproxy.html) |
 | vyos-more-ssh-listen-port | ssh | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/ssh.html) |
 | vyos-more-qos-priority-match | classification | Inspect only | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/qos.xml.in) |
 | vyos-more-qos-mark-dscp | marking-and-trust | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html) |
@@ -2581,7 +2582,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-more-ip-no-forwarding | global-ipv4-routing | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/ip.html) |
 | vyos-more-ipv6-no-forwarding | global-ipv6-unicast-routing | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/ipv6.html) |
 | vyos-more-vrf-admin-ssh | management-vrf | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/vrf/) |
-| vyos-more-remote-pool | remote-access | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/vpn/l2tp.html) |
+| vyos-ikev2-client-and-server-certificates | remote-access | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/vpn/ipsec/remoteaccess_ipsec.html) |
 | vyos-more-node-exporter | telemetry | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/monitoring.html) |
 | vyos-more-icmp-module | active-probes | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/monitoring.html) |
 | vyos-more-timer-entry | event-automation | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/task-scheduler.html) |
@@ -2647,7 +2648,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-private-vlan-local-proxy-arp-vif | private-vlan | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
 | vyos-wan-routed-physical-31 | ethernet-wan | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
 | vyos-wan-dot1q-vif-31 | ethernet-wan | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
-| vyos-remote-access-ikev2-x509-ethernet | remote-access | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/vpn/ipsec/remoteaccess_ipsec.html) |
+| vyos-remote-access-ikev2-x509-ethernet | remote-access | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/vpn/ipsec/remoteaccess_ipsec.html) |
 | vyos-recovery-reload | failure-and-upgrade-behavior | Typed | [Source](https://docs.vyos.io/en/rolling/cli.html) |
 | vyos-recovery-reboot | failure-and-upgrade-behavior | Typed | [Source](https://docs.vyos.io/en/rolling/cli.html) |
 | vyos-recovery-software-watchdog | failure-and-upgrade-behavior | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/watchdog.html) |
@@ -2840,3 +2841,4 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-container-log-mixed | application-hosting | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/container/index.html) |
 | vyos-policy-step-next | route-map | Typed | [Source](https://docs.vyos.io/en/1.6/configuration/policy/route-map.html) |
 | vyos-policy-step-goto | route-map | Typed | [Source](https://docs.vyos.io/en/1.6/configuration/policy/route-map.html) |
+| vyos-ipoe-local-shared-ethernet | bng-and-service-policies | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/ipoe-server.html) |

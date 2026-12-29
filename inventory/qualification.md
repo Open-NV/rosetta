@@ -8,21 +8,57 @@ Each count is a platform and feature pair. The working set excludes only the N a
 
 | Profile | Working set | Unresolved | Missing example | Native only | Typed example | Local readback | Control plane | Software forwarding | Negative history |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [ios](platforms/ios.md) | 173 | 22 | 22 | 5 | 146 | 0 | 0 | 0 | 0 |
-| [iosxe](platforms/iosxe.md) | 178 | 11 | 11 | 3 | 164 | 25 | 0 | 0 | 11 |
-| [iosxe_sdwan](platforms/iosxe_sdwan.md) | 194 | 42 | 49 | 7 | 138 | 0 | 0 | 0 | 0 |
-| [nxos](platforms/nxos.md) | 173 | 13 | 14 | 4 | 155 | 0 | 0 | 0 | 0 |
-| [iosxr](platforms/iosxr.md) | 171 | 16 | 18 | 6 | 147 | 0 | 0 | 0 | 0 |
-| [eos](platforms/eos.md) | 170 | 16 | 18 | 7 | 145 | 85 | 10 | 3 | 42 |
+| [ios](platforms/ios.md) | 173 | 22 | 22 | 3 | 148 | 0 | 0 | 0 | 0 |
+| [iosxe](platforms/iosxe.md) | 178 | 11 | 11 | 1 | 166 | 25 | 0 | 0 | 12 |
+| [iosxe_sdwan](platforms/iosxe_sdwan.md) | 194 | 42 | 49 | 6 | 139 | 0 | 0 | 0 | 0 |
+| [nxos](platforms/nxos.md) | 173 | 13 | 14 | 3 | 156 | 0 | 0 | 0 | 0 |
+| [iosxr](platforms/iosxr.md) | 171 | 16 | 18 | 4 | 149 | 0 | 0 | 0 | 0 |
+| [eos](platforms/eos.md) | 170 | 16 | 18 | 3 | 149 | 85 | 10 | 3 | 43 |
 | [sonic](platforms/sonic.md) | 167 | 42 | 49 | 0 | 118 | 110 | 3 | 0 | 9 |
-| [vyos](platforms/vyos.md) | 160 | 17 | 19 | 2 | 139 | 90 | 8 | 14 | 9 |
-| Total | 1386 | 179 | 200 | 34 | 1152 | 310 | 21 | 17 | 71 |
+| [vyos](platforms/vyos.md) | 160 | 16 | 18 | 0 | 142 | 92 | 8 | 14 | 9 |
+| Total | 1386 | 178 | 199 | 20 | 1167 | 312 | 21 | 17 | 73 |
 
 Missing, native only and typed example partition the working set. The CSV indexes [SONiC PAC setup commands](../docs/sonic-pac.md), [SONiC host files](../docs/sonic-host.md), [IOS XR ZTP host files](../docs/iosxr-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.
 
 The supplemental CSV columns point to [standalone Controller policy files](../docs/controller-policy.md), [Manager preview examples](../fixtures/manager/), [Cyber Vision profiles and bindings](../docs/cybervision.md), [Dell Enterprise SONiC case IDs](../fixtures/distribution/sonic-dell.json) and FRR files for [RIP](../docs/frr-rip.md), [OSPFv3, IS-IS and PBR](../docs/frr-split.md) or [experimental IS-IS SR-MPLS](../lab/sonic/segment/). These files include negative cases. Their presence alone gives no readback credit. The [RIP partners](../lab/sonic/rip/partner/) and [OSPFv3 and IS-IS endpoints](../lab/sonic/split/interior/) used the packaged daemons directly. Their readbacks and route checks leave native SONiC integration open. The local-reachability filter records endpoint replies separately from transit forwarding. It adds no forwarding credit. Use the linked tests to check the expected outcome.
 
 Local columns overlap each other and the example counts. A local syntax check exercises the packaged CLI parser only and leaves native device support open. An incomplete lab attempt records a reached step or timeout and contributes no readback. A local commit alone leaves readback open. Software forwarding covers measured traffic on a virtual link and leaves hardware validation open. A configuration readback may be limited to a database row. A control-plane check may cover just one peer and family. Negative history retains mismatches and rejections even after later trials succeed. Evidence lines point to the original records. A readback from one example and a typed result from another cannot be combined into an end-to-end claim.
+
+## Schema matches with unresolved applicability
+
+29 unresolved pairs have a [pinned search result](schema/feature-paths.csv). A related path can refer to a different function or an unavailable shared feature. The original lab plans and evidence grades remain unchanged. See [coverage limits](../docs/non-native-coverage.md) for examples.
+
+| Platform | Feature and source | Matched path | Next check |
+|---|---|---|---|
+| iosxe_sdwan | [Ethernet pause](schema/search.md#match-iosxe_sdwan-ethernet-pause) | `native/interface/Ethernet/flowcontrol/send` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
+| iosxe_sdwan | [Link detection](schema/search.md#match-iosxe_sdwan-link-detection) | `native/track/tracked-object/carrier-delay` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
+| iosxe_sdwan | [VTP and DTP](schema/search.md#match-iosxe_sdwan-vtp-and-dtp) | `native/vtp/file` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
+| iosxe_sdwan | [Private VLAN](schema/search.md#match-iosxe_sdwan-private-vlan) | `native/interface/Vlan/private-vlan/mapping` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
+| iosxe_sdwan | [Storm control](schema/search.md#match-iosxe_sdwan-storm-control) | `native/interface/SM/storm-control/action/trap` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
+| iosxe_sdwan | [DHCP snooping](schema/search.md#match-iosxe_sdwan-dhcp-snooping) | `native/ip/dhcp/snooping` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
+| iosxe_sdwan | [ARP inspection and IP source guard](schema/search.md#match-iosxe_sdwan-arp-inspection-and-ip-source-guard) | `native/ip/arp/inspection/vlan` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
+| iosxe_sdwan | [Global IPv4 routing](schema/search.md#match-iosxe_sdwan-global-ipv4-routing) | `native/ip/routing/protocol/purge/interface` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
+| iosxe_sdwan | [FHRP GLBP](schema/search.md#match-iosxe_sdwan-fhrp-glbp) | `native/interface/Vlan/glbp/range/name` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
+| iosxe_sdwan | [Carrier-grade NAT](schema/search.md#match-iosxe_sdwan-carrier-grade-nat) | `native/ip/nat/settings/mode/cgn` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
+| iosxe_sdwan | [IS-IS](schema/search.md#match-iosxe_sdwan-is-is) | `native/router/isis/vrf` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
+| iosxe_sdwan | [IGP fast reroute](schema/search.md#match-iosxe_sdwan-igp-fast-reroute) | `native/router/ospf/fast-reroute/keep-all-paths` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
+| iosxe_sdwan | [Route reflection](schema/search.md#match-iosxe_sdwan-route-reflection) | `native/router/bgp/bgp/cluster-id` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
+| iosxe_sdwan | [RPKI](schema/search.md#match-iosxe_sdwan-rpki) | `native/route-map/route-map-seq/match/rpki/valid` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
+| iosxe_sdwan | [FlowSpec](schema/search.md#match-iosxe_sdwan-flowspec) | `native/route-map/route-map-seq/match/ip/flowspec/src-pfx/access-list` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
+| iosxe_sdwan | [Snooping](schema/search.md#match-iosxe_sdwan-snooping) | `native/ip/igmp/snooping/l2-entry-limit` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
+| iosxe_sdwan | [LDP](schema/search.md#match-iosxe_sdwan-ldp) | `native/mpls/ldp/enable2/nsr` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
+| iosxe_sdwan | [RSVP-TE](schema/search.md#match-iosxe_sdwan-rsvp-te) | `native/ip/rsvp/authentication/type` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
+| iosxe_sdwan | [SR-MPLS](schema/search.md#match-iosxe_sdwan-sr-mpls) | `native/segment-routing/mpls/shutdown` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
+| iosxe_sdwan | [SR policy and PCEP](schema/search.md#match-iosxe_sdwan-sr-policy-and-pcep) | `native/segment-routing/traffic-eng/policy/name` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
+| iosxe_sdwan | [DMVPN and NHRP](schema/search.md#match-iosxe_sdwan-dmvpn-and-nhrp) | `native/nhrp/G-Ach/type` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
+| iosxe_sdwan | [VXLAN](schema/search.md#match-iosxe_sdwan-vxlan) | `native/vxlan/gpe-tunnel-udp-port` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
+| iosxe_sdwan | [EVPN](schema/search.md#match-iosxe_sdwan-evpn) | `native/l2vpn/evpn_cont/evpn/replication-type/p2mp` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
+| iosxe_sdwan | [EVPN multihoming](schema/search.md#match-iosxe_sdwan-evpn-multihoming) | `native/interface/HundredGigE/evpn/ethernet-segment/es-value` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
+| iosxe_sdwan | [OTV](schema/search.md#match-iosxe_sdwan-otv) | `native/otv/site-identifier` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
+| iosxe_sdwan | [MAC ACLs](schema/search.md#match-iosxe_sdwan-mac-acls) | `native/mac/access-list/extended/id` | Verify qualified CLI, Manager preview and the onboarded device on the same release. |
+| iosxr | [VTP and DTP](schema/search.md#match-iosxr-vtp-and-dtp) | `interfaces/interface/l2transport/l2protocol/vtp/experimental/mpls-experimental-bits` | Distinguish transport marking from a local domain or trunk negotiation. |
+| iosxr | [LISP and fabric access](schema/search.md#match-iosxr-lisp-and-fabric-access) | `router/bgp/as/address-families/address-family/redistribute/lisp/metric` | Check endpoint configuration independently of BGP redistribution. |
+| vyos | [PTP and SyncE](schema/search.md#match-vyos-ptp-and-synce) | `service/ntp/ptp/port` | Check the clock role and physical synchronization separately from NTP transport. |
 
 ## Before using a target configuration
 

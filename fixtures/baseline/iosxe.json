@@ -4010,7 +4010,27 @@
     "native_sha256": "dc363d2d8e1c0f236b64edbcd13a6464e11c74e10c09a7f204836b18a3989b0a",
     "statements": 3,
     "syntax_sha256": "12817d5d7f56d6399780540b381770bfd11090249445c38619f83beba851134e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "flexvpn": {
+          "authorization-policy": [
+            {
+              "ipv4-pool": "LAB-RA",
+              "name": "LAB-REMOTE"
+            }
+          ],
+          "pool": [
+            {
+              "end": "192.0.2.110",
+              "family": "ipv4",
+              "name": "LAB-RA",
+              "start": "192.0.2.65"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-flowspec-af-typed": {
     "native_sha256": "8a29c9dada812706c12c0d4cc0b4202b19b76bae274840ff5134a7da6f516ba7",
@@ -4553,7 +4573,17 @@
     "native_sha256": "0ccae490bb64174a5e12ad251747e7ef7460b54acdb26633a04dcd1e3196cfcd",
     "statements": 4,
     "syntax_sha256": "536de4409ab99c9238fbef13c0661c3d92ca528aacfd1998a5d861e4c1655a91",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "utd-threat-inspection": {
+          "profile": "iosxe",
+          "threat-inspection": {
+            "mode": "protection",
+            "policy": "security"
+          }
+        }
+      }
+    }
   },
   "iosxe-ipsec-ikev2-profile": {
     "native_sha256": "ecd933d0ca01914e4fcf8b4ad5e4457c18cecf7d83e4ee34e813514c4687d4a6",

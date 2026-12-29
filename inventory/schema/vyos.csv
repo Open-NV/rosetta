@@ -141,7 +141,6 @@ system_time-zone.xml.in,system/time-zone,1,system/time-zone,3866dc1e7441835f6f67
 system_update-check.xml.in,system/update-check,2,system/update-check/auto-check,0073bf14a4fb8ffe522ca4f87bccb4a6d6224e90c5e6e8266b45d1c6749a367a
 system_watchdog.xml.in,system/watchdog,4,system/watchdog/module,c11edcc9acaf42002403ce00de296208ffb2a2585dab0899f5314b83216bd87a
 vpn_ipsec.xml.in,vpn/ipsec,135,vpn/ipsec/authentication/ppk/{key}/id,903c13ae0d643277205e0c941c102c395079d1e1c01393e748b95b9107268308
-vpn_l2tp.xml.in,vpn/l2tp,68,vpn/l2tp/remote-access/authentication/local-users/username/{key}/disable,588c29db98216d510f882b4212d9ed3ff33001d39c72e1a60f23ff86b889e1c7
 vpn_openconnect.xml.in,vpn/openconnect,41,vpn/openconnect/accounting/mode/radius,174fc24854ebe13a40d32bd65b87cc99855f7347e73fd6c29b7faceebb6879e5
 vpn_sstp.xml.in,vpn/sstp,60,vpn/sstp/authentication/local-users/username/{key}/disable,06df64ae8268a8acde9bbd640cde06365d6d9842cf27b63914fabad9f269bfbd
 vpp.xml.in,vpp/acl,19,vpp/acl/ip/interface/{key}/input/acl-tag/{key}/tag-name,7dbc6aaf77053cebc4ef02fc50cb12a87b24b796de113eb69af19d7f7d605532

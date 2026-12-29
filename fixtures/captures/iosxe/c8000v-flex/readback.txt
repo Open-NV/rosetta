@@ -1,0 +1,18 @@
+Synthetic IOS XE FlexVPN pools candidate:
+ip local pool LAB-RA 192.0.2.65 192.0.2.110
+ipv6 local pool LAB-V6 2001:db8:400::/56 64
+crypto ikev2 authorization policy LAB-REMOTE
+ pool LAB-RA
+ ipv6 pool LAB-V6
+Individual command acceptance results:
+command 1 accepted
+command 2 accepted
+command 3 rejected-invalid-input
+command 4 rejected-invalid-input
+command 5 rejected-invalid-input
+Individual canonical readback results:
+readback 1 matched
+readback 2 matched
+readback 3 not-present
+readback 4 not-present
+readback 5 not-present

@@ -698,7 +698,21 @@
     "native_sha256": "dc69aae00c0313bc3447403fe653c8d90692caf81951246fd3fdcc165b4d22eb",
     "statements": 2,
     "syntax_sha256": "86421594b37d88e22c046c9ce3215652c9c4f634ea02b73f058916ec6a5f6bee",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/2",
+                "nbar-protocol-discovery": true
+              },
+              "name": "GigabitEthernet0/2"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-poe-auto-policing": {
     "native_sha256": "e3a9c1534d3001839dca666e6be08a4c965c9e04398d40a4d8fc595251ca0192",

@@ -3617,6 +3617,297 @@
     }
   },
   {
+    "id": "ipoe-local-client-subnet",
+    "native": "set service ipoe-server authentication mode local\nset service ipoe-server interface eth0 mode l2\nset service ipoe-server interface eth0 network shared\nset service ipoe-server interface eth0 start-session dhcp\nset service ipoe-server interface eth0 client-subnet 192.0.2.0/24\nset service ipoe-server authentication interface eth0 mac 02:00:00:00:00:10 ip-address 192.0.2.50\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-ipoe": {
+          "profile": "vyos",
+          "authentication-mode": "local",
+          "interface": [
+            {
+              "name": "eth0",
+              "mode": "l2",
+              "network": "shared",
+              "start-session": "dhcp",
+              "client-subnet": "192.0.2.0/24"
+            }
+          ],
+          "ipoe-client": [
+            {
+              "interface": "eth0",
+              "mac": "02:00:00:00:00:10",
+              "ip-address": "192.0.2.50"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ipoe-local-fixed",
+    "native": "set service ipoe-server authentication mode local\nset service ipoe-server interface eth0 mode l2\nset service ipoe-server interface eth0 network shared\nset service ipoe-server interface eth0 start-session dhcp\nset service ipoe-server client-ip-pool IPOE-LAB range 192.0.2.100-192.0.2.199\nset service ipoe-server default-pool IPOE-LAB\nset service ipoe-server gateway-address 192.0.2.1/24\nset service ipoe-server authentication interface eth0 mac 02:00:00:00:00:10 ip-address 192.0.2.50\nset service ipoe-server authentication interface eth0 mac 02:00:00:00:00:10 rate-limit download 50000\nset service ipoe-server authentication interface eth0 mac 02:00:00:00:00:10 rate-limit upload 10000\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-ipoe": {
+          "profile": "vyos",
+          "authentication-mode": "local",
+          "interface": [
+            {
+              "name": "eth0",
+              "mode": "l2",
+              "network": "shared",
+              "start-session": "dhcp"
+            }
+          ],
+          "ipoe-client": [
+            {
+              "interface": "eth0",
+              "mac": "02:00:00:00:00:10",
+              "ip-address": "192.0.2.50",
+              "rate-limit": {
+                "download": 50000,
+                "upload": 10000
+              }
+            }
+          ],
+          "client-ip-pool": [
+            {
+              "name": "IPOE-LAB",
+              "range": [
+                "192.0.2.100-192.0.2.199"
+              ]
+            }
+          ],
+          "default-pool": "IPOE-LAB",
+          "gateway-address": [
+            "192.0.2.1/24"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ipoe-local-multi-range",
+    "native": "set service ipoe-server authentication mode local\nset service ipoe-server interface eth0 mode l2\nset service ipoe-server interface eth0 network shared\nset service ipoe-server interface eth0 start-session dhcp\nset service ipoe-server client-ip-pool IPOE-LAB range 192.0.2.100-192.0.2.110\nset service ipoe-server client-ip-pool IPOE-LAB range 192.0.2.120-192.0.2.150\nset service ipoe-server default-pool IPOE-LAB\nset service ipoe-server gateway-address 192.0.2.1/24\nset service ipoe-server authentication interface eth0 mac 02:00:00:00:00:10 ip-address 192.0.2.50\nset service ipoe-server authentication interface eth0 mac 02:00:00:00:00:10 rate-limit download 50000\nset service ipoe-server authentication interface eth0 mac 02:00:00:00:00:10 rate-limit upload 10000\nset service ipoe-server authentication interface eth0 mac 02:00:00:00:00:12 ip-address 192.0.2.51\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-ipoe": {
+          "profile": "vyos",
+          "authentication-mode": "local",
+          "interface": [
+            {
+              "name": "eth0",
+              "mode": "l2",
+              "network": "shared",
+              "start-session": "dhcp"
+            }
+          ],
+          "ipoe-client": [
+            {
+              "interface": "eth0",
+              "mac": "02:00:00:00:00:10",
+              "ip-address": "192.0.2.50",
+              "rate-limit": {
+                "download": 50000,
+                "upload": 10000
+              }
+            },
+            {
+              "interface": "eth0",
+              "mac": "02:00:00:00:00:12",
+              "ip-address": "192.0.2.51"
+            }
+          ],
+          "client-ip-pool": [
+            {
+              "name": "IPOE-LAB",
+              "range": [
+                "192.0.2.100-192.0.2.110",
+                "192.0.2.120-192.0.2.150"
+              ]
+            }
+          ],
+          "default-pool": "IPOE-LAB",
+          "gateway-address": [
+            "192.0.2.1/24"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ipoe-local-dynamic-prefix",
+    "native": "set service ipoe-server authentication mode local\nset service ipoe-server interface eth0 mode l2\nset service ipoe-server interface eth0 network shared\nset service ipoe-server interface eth0 start-session dhcp\nset service ipoe-server client-ip-pool IPOE-LAB range 192.0.2.128/26\nset service ipoe-server default-pool IPOE-LAB\nset service ipoe-server gateway-address 192.0.2.1/24\nset service ipoe-server authentication interface eth0 mac 02:00:00:00:00:10\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-ipoe": {
+          "profile": "vyos",
+          "authentication-mode": "local",
+          "interface": [
+            {
+              "name": "eth0",
+              "mode": "l2",
+              "network": "shared",
+              "start-session": "dhcp"
+            }
+          ],
+          "ipoe-client": [
+            {
+              "interface": "eth0",
+              "mac": "02:00:00:00:00:10"
+            }
+          ],
+          "client-ip-pool": [
+            {
+              "name": "IPOE-LAB",
+              "range": [
+                "192.0.2.128/26"
+              ]
+            }
+          ],
+          "default-pool": "IPOE-LAB",
+          "gateway-address": [
+            "192.0.2.1/24"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "webproxy-listener-3128",
+    "native": "set service webproxy listen-address 192.0.2.5 port 3128\nset service webproxy domain-block lab.example.invalid\nset service webproxy reply-block-mime application/pdf\nset service webproxy listen-address 192.0.2.5 disable-transparent\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-edge-services": {
+          "profile": "vyos",
+          "webproxy": {
+            "listen-address": [
+              {
+                "address": "192.0.2.5",
+                "port": 3128,
+                "disable-transparent": true
+              }
+            ],
+            "domain-block": [
+              "lab.example.invalid"
+            ],
+            "reply-block-mime": [
+              "application/pdf"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "webproxy-listener-8080",
+    "native": "set service webproxy listen-address 192.0.2.5 port 8080\nset service webproxy domain-block lab.example.invalid\nset service webproxy reply-block-mime application/pdf\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-edge-services": {
+          "profile": "vyos",
+          "webproxy": {
+            "listen-address": [
+              {
+                "address": "192.0.2.5",
+                "port": 8080
+              }
+            ],
+            "domain-block": [
+              "lab.example.invalid"
+            ],
+            "reply-block-mime": [
+              "application/pdf"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "x509vpn-ipv4",
+    "native": "set vpn ipsec remote-access pool CLIENT-4 prefix '198.51.100.0/25'\nset vpn ipsec remote-access pool CLIENT-4 name-server '192.0.2.53'\nset vpn ipsec remote-access connection SITE authentication client-mode 'x509'\nset vpn ipsec remote-access connection SITE authentication local-id 'vpn.example.invalid'\nset vpn ipsec remote-access connection SITE authentication server-mode 'x509'\nset vpn ipsec remote-access connection SITE authentication x509 ca-certificate 'lab-root'\nset vpn ipsec remote-access connection SITE authentication x509 certificate 'lab-endpoint'\nset vpn ipsec remote-access connection SITE esp-group 'REMOTE-ESP'\nset vpn ipsec remote-access connection SITE ike-group 'REMOTE-IKE'\nset vpn ipsec remote-access connection SITE local-address '192.0.2.10'\nset vpn ipsec remote-access connection SITE pool 'CLIENT-4'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-edge-services": {
+          "profile": "vyos",
+          "ipsec-remote-access": {
+            "pool": [
+              {
+                "name": "CLIENT-4",
+                "family": "ipv4",
+                "prefix": "198.51.100.0/25",
+                "name-server": [
+                  "192.0.2.53"
+                ]
+              }
+            ],
+            "connection": [
+              {
+                "name": "SITE",
+                "local-id": "vpn.example.invalid",
+                "local-address": "192.0.2.10",
+                "client-mode": "x509",
+                "server-mode": "x509",
+                "ca-certificate": [
+                  "lab-root"
+                ],
+                "certificate": "lab-endpoint",
+                "esp-group": "REMOTE-ESP",
+                "ike-group": "REMOTE-IKE",
+                "pool": [
+                  "CLIENT-4"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "x509vpn-ipv6",
+    "native": "set vpn ipsec remote-access pool CLIENT-6 prefix '2001:db8:100::/64'\nset vpn ipsec remote-access pool CLIENT-6 name-server '2001:db8::53'\nset vpn ipsec remote-access connection SITE authentication client-mode 'x509'\nset vpn ipsec remote-access connection SITE authentication local-id 'vpn.example.invalid'\nset vpn ipsec remote-access connection SITE authentication server-mode 'x509'\nset vpn ipsec remote-access connection SITE authentication x509 ca-certificate 'lab-root'\nset vpn ipsec remote-access connection SITE authentication x509 certificate 'lab-endpoint'\nset vpn ipsec remote-access connection SITE esp-group 'REMOTE-ESP'\nset vpn ipsec remote-access connection SITE ike-group 'REMOTE-IKE'\nset vpn ipsec remote-access connection SITE local-address '192.0.2.10'\nset vpn ipsec remote-access connection SITE pool 'CLIENT-6'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vyos-edge-services": {
+          "profile": "vyos",
+          "ipsec-remote-access": {
+            "pool": [
+              {
+                "name": "CLIENT-6",
+                "family": "ipv6",
+                "prefix": "2001:db8:100::/64",
+                "name-server": [
+                  "2001:db8::53"
+                ]
+              }
+            ],
+            "connection": [
+              {
+                "name": "SITE",
+                "local-id": "vpn.example.invalid",
+                "local-address": "192.0.2.10",
+                "client-mode": "x509",
+                "server-mode": "x509",
+                "ca-certificate": [
+                  "lab-root"
+                ],
+                "certificate": "lab-endpoint",
+                "esp-group": "REMOTE-ESP",
+                "ike-group": "REMOTE-IKE",
+                "pool": [
+                  "CLIENT-6"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "macsec-template-mka",
     "native": "set interfaces macsec macsec5 source-interface eth5\nset interfaces macsec macsec5 security cipher gcm-aes-128\nset interfaces macsec macsec5 security encrypt\nset interfaces macsec macsec5 security mka cak '${LAB_CAK_128_HEX}'\nset interfaces macsec macsec5 security mka ckn '${LAB_CKN_64_HEX}'\nset interfaces macsec macsec5 security mka priority 8\n",
     "expected": {

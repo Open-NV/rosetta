@@ -221,3 +221,31 @@ def test_sonic_rip_objective_separates_standalone_frr_from_native_evidence():
     assert "native SONiC CONFIG_DB or CLI integration" in objective
     assert "persistence" in objective
     assert lab_objective("eos", "Unmapped feature", "V") == PLANS["V"]
+
+
+def test_unknown_path_candidates_match_schema_without_claiming_support():
+    with (BASE / "inventory/schema/feature-paths.csv").open() as stream:
+        paths = {(r["platform"], r["feature"]): r["path"] for r in csv.DictReader(stream)}
+    with (BASE / "inventory/gaps.csv").open() as stream:
+        rows = list(csv.DictReader(stream))
+    expected = {
+        (r["platform"], r["feature"]): paths[(r["platform"], r["feature"])]
+        for r in rows
+        if r["lab_plan"] == "?" and (r["platform"], r["feature"]) in paths
+    }
+    document = (BASE / "inventory/qualification.md").read_text()
+    section = document.split("## Schema matches with unresolved applicability")[1].split("## ")[0]
+    guide = (BASE / "inventory/schema/search.md").read_text()
+    found = {}
+    for line in section.splitlines():
+        if "](schema/search.md#match-" in line:
+            _, platform, link, path, check, _ = line.split("|")
+            feature, anchor = link.strip()[1:-1].split("](schema/search.md#")
+            assert f'<a id="{anchor}"></a>{feature}' in guide
+            assert check.strip()
+            key = platform.strip(), feature
+            assert key not in found
+            found[key] = path.strip().strip("`")
+    assert found == expected
+    assert ("vyos", "BNG and service policies") not in found
+    assert ("iosxe_sdwan", "IGP fast reroute") in found

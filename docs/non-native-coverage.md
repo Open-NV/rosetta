@@ -78,6 +78,12 @@ For exact offline replay, obtain the linked module at the pinned Git commit. Run
 python tools/verify_xr_agent_schema.py /path/to/Cisco-IOS-XR-man-restconf-cfg.yang
 ```
 
+## Similar commands that need separate qualification
+
+- On the Catalyst 9500, the [IOS XE 17.17 external connectivity guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/vxlan/b_1717_bgp_evpn_vxlan_9500_cg/configuring_evpn_vxlan_external_connectivity.html) covers the border VTEP handoff to an external network. Cisco also describes [multi-fabric EVPN multisite in NDFC](https://www.cisco.com/c/en/us/td/docs/dcn/ndfc/1212/configuration/fabric-controller/cisco-ndfc-fabric-controller-configuration-guide-1212/lan-fabrics.pdf#page=154). Before classifying IOS XE DC interconnect support, identify a matching Catalyst role, native configuration and release with the required split-horizon and VNI behavior. A controller diagram alone leaves those checks open.
+- On Nexus 9000, the [NX-OS 9.3 command reference](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/command/reference/config/b_N9K_Config_Commands_93x/b_N9K_Config_Commands_93x_chapter_0110.html) places `fast-reroute` under traffic engineering and MPLS tunnel contexts. For IGP repair, look for an OSPF or IS-IS local repair command, the protected adjacency and an installed alternate. Test the failover separately.
+- For managed IOS XE, the [schema leads](../inventory/qualification.md#schema-matches-with-unresolved-applicability) come from a shared native model. Require a supported Manager workflow, rendered preview and actual readback at the same release. Inspect the associated feature and device template as well as the device CLI.
+
 ## Interpreting unresolved coverage
 
 An unknown cell stays in the [qualification backlog](../inventory/gaps.csv). The linked source in the evidence ledger identifies what was checked. Missing commands in one release, schema or container cannot establish a product-wide exclusion.

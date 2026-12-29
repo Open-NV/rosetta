@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab.
 
-Of 208 feature families, **145** have primary examples, **113** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **145** have primary examples, **114** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -125,7 +125,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Global IPv4 routing | ? | [caveat 860](#source-860) | [Path](../schema/search.md#match-iosxe_sdwan-global-ipv4-routing) | — | Enable, disable, omission, default VRF, route retention and hardware prerequisites |
-| Global IPv6 unicast routing | C | [documented 185](#source-185) · [documented 859](#source-859) | [Path](../schema/search.md#match-iosxe_sdwan-global-ipv6-unicast-routing) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L4878) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L1200) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L480) | Independent activation, route removal, resource template and router advertisements |
+| Global IPv6 unicast routing | C | [documented 185](#source-185) · [documented 859](#source-859) | [Path](../schema/search.md#match-iosxe_sdwan-global-ipv6-unicast-routing) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L4919) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L1200) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L480) | Independent activation, route removal, resource template and router advertisements |
 | IPv4 addressing | C | [documented 147](#source-147) | [Path](../schema/search.md#match-iosxe_sdwan-ipv4-addressing) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L3290) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | C | — | [Path](../schema/search.md#match-iosxe_sdwan-ipv6-addressing) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L3353) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | C | [documented 154](#source-154) | [Path](../schema/search.md#match-iosxe_sdwan-neighbor-discovery) | [Strict 4](../../fixtures/research/iosxe_sdwan.json#L1291) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L462) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
@@ -173,7 +173,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Instance and AS | C | [documented 113](#source-113) | [Path](../schema/search.md#match-iosxe_sdwan-instance-and-as) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L498) | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
 | Neighbors | C | [documented 112](#source-112) | [Path](../schema/search.md#match-iosxe_sdwan-neighbors) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L3643) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L395) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L45) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
-| Templates | C | [documented 862](#source-862) | [Path](../schema/search.md#match-iosxe_sdwan-templates) | [Vector 6](../../fixtures/typed/iosxe_sdwan.json#L4685) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L864) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L731) | Peer groups, session/policy templates, inheritance order and overrides |
+| Templates | C | [documented 862](#source-862) | [Path](../schema/search.md#match-iosxe_sdwan-templates) | [Vector 6](../../fixtures/typed/iosxe_sdwan.json#L4726) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L864) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L731) | Peer groups, session/policy templates, inheritance order and overrides |
 | Address families | C | [documented 111](#source-111) | [Path](../schema/search.md#match-iosxe_sdwan-address-families) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L402) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
 | Session protection | C | [documented 114](#source-114) | — | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L3741) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L525) | TTL security, multihop, password reference, update source and allowed AS |
 | Timers and restart | C | [documented 115](#source-115) | [Path](../schema/search.md#match-iosxe_sdwan-timers-and-restart) | [Vector 8](../../fixtures/typed/iosxe_sdwan.json#L3715) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L1508) · [Plan 2](../../fixtures/hardware/iosxe_sdwan.json#L507) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
@@ -237,11 +237,11 @@ Example links open the first case in each group. Vector includes independent exp
 | ACL bindings | C | [documented 194](#source-194) | [Path](../schema/search.md#match-iosxe_sdwan-acl-bindings) | [Vector 4](../../fixtures/typed/iosxe_sdwan.json#L148) | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | C | [documented 182](#source-182) | [Path](../schema/search.md#match-iosxe_sdwan-control-plane-policing) | [Plan 6](../../fixtures/hardware/iosxe_sdwan.json#L597) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | C | [documented 207](#source-207) | [Path](../schema/search.md#match-iosxe_sdwan-firewall) | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L626) | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
-| Threat and content policy | C | [documented 203](#source-203) | — | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L619) | IDS/IPS, URL filtering, app classification, update feeds and inspection |
+| Threat and content policy | C | [documented 203](#source-203) | — | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L4500) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L619) | IDS/IPS, URL filtering, app classification, update feeds and inspection |
 | MACsec policy | C | [caveat 53](#source-53) · [caveat 779](#source-779) | [Path](../schema/search.md#match-iosxe_sdwan-macsec-policy) | [Plan 7](../../fixtures/hardware/iosxe_sdwan.json#L57) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
 | MACsec forwarding | H | [caveat 53](#source-53) · [caveat 779](#source-779) | — | [Plan 5](../../fixtures/hardware/iosxe_sdwan.json#L66) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
 | IPsec and IKE | C | [documented 126](#source-126) | [Path](../schema/search.md#match-iosxe_sdwan-ipsec-and-ike) | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L507) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
-| Remote access | C | — | — | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L745) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L738) | L2TP, SSL, user pools, split routing, accounting and policy |
+| Remote access | C | — | — | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L745) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L738) | IKEv2, TLS VPNs, user pools, split routing, accounting and policy |
 | WireGuard | - | — | — | — | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
 | OpenVPN and SSTP | - | — | — | — | Client/server, pool, PKI references, transport and tunnel options |
 | TrustSec | C | [documented 123](#source-123) | [Path](../schema/search.md#match-iosxe_sdwan-trustsec) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L493) · [Plan 5](../../fixtures/hardware/iosxe_sdwan.json#L1128) | SGT classification, exchange, inline tagging, SGACL and counters |

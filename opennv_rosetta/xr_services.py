@@ -63,7 +63,7 @@ def lines(efp):
     return result
 
 
-def validate_cfm(rows, oam, services=None, storms=None):
+def validate_cfm(rows, oam, services=None, storms=None, snooping=None):
     local = {item["name"] for item in oam.get("oam-port", []) if oam.get("profile") == "iosxr"}
     bound = {
         item["interface"]
@@ -83,7 +83,15 @@ def validate_cfm(rows, oam, services=None, storms=None):
                 key = (group["name"], domain["name"])
                 require(name not in storm_ports and services_by_port.get(name, key) == key)
                 storm_ports.add(name)
+                services_by_port[name] = key
     bound.update(storm_ports)
+    for group in (snooping or {}).get("bridge-group", []):
+        for domain in group["bridge-domain"]:
+            key = (group["name"], domain["name"])
+            for item in domain["attachment-circuit"]:
+                name = item["interface"]
+                require(services_by_port.get(name, key) == key)
+                bound.add(name)
     physical = set()
     parents = {row["name"].rsplit(".", 1)[0] for row in rows if "." in row["name"]}
     for row in rows:

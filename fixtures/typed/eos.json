@@ -4224,6 +4224,198 @@
     }
   },
   {
+    "id": "eosmvpn-four-byte-asn",
+    "native": "mpls rsvp\n   p2mp\n!\nrouter traffic-engineering\n   rsvp\n      tree SITE-MVPN-TREE dynamic\n      tunnel profile SITE-MVPN-P2MP p2mp\n         tree SITE-MVPN-TREE\n!\nrouter bgp 4200000001\n   neighbor 192.0.2.8 remote-as 4200000001\n   neighbor 192.0.2.8 update-source Loopback0\n   neighbor 192.0.2.8 send-community extended\n   address-family mvpn-ipv4\n      neighbor 192.0.2.8 activate\n      neighbor default encapsulation mpls protocol rsvp p2mp\n   !\n   address-family vpn-ipv4\n      neighbor 192.0.2.8 activate\n   !\n   vrf SITE-MVPN\n      rd 4200000001:100\n      route-target import vpn-ipv4 4200000001:100\n      route-target export vpn-ipv4 4200000001:100\n      network 203.0.113.0/25\n      mvpn-ipv4\n         rsvp p2mp tunnel profile SITE-MVPN-P2MP\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-interconnect": {
+          "profile": "eos",
+          "vpn-multicast": {
+            "bgp-as": 4200000001,
+            "peer": [
+              {
+                "address": "192.0.2.8",
+                "remote-as": 4200000001,
+                "update-source": "Loopback0",
+                "send-community-extended": true,
+                "mvpn-active": true,
+                "vpn-ipv4-active": true
+              }
+            ],
+            "tree": "SITE-MVPN-TREE",
+            "tunnel-profile": "SITE-MVPN-P2MP",
+            "vrf": {
+              "name": "SITE-MVPN",
+              "rd": "4200000001:100",
+              "route-target-import": [
+                "4200000001:100"
+              ],
+              "route-target-export": [
+                "4200000001:100"
+              ],
+              "network": [
+                "203.0.113.0/25"
+              ],
+              "tunnel-profile": "SITE-MVPN-P2MP"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "eosdci-four-byte-asn",
+    "native": "router bgp 4200000001\n   address-family evpn\n      neighbor SITE_LOCAL_LEAFS activate\n      neighbor SITE_REMOTE_GW domain remote\n      domain identifier 4200000001:1\n      domain identifier 4200000002:1 remote\n   !\n   vrf SITE-DCI\n      rd 192.0.2.1:10\n      rd evpn domain remote 192.0.2.8:1010\n      route-target import evpn domain all 4200000001:1000\n      route-target export evpn domain all 4200000001:1000\n      address-family ipv4\n         route-target import evpn 4200000001:1000\n         route-target export evpn 4200000001:1000\n         route-target import evpn domain remote 4200000002:1000\n         route-target export evpn domain remote 4200000002:1000\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-interconnect": {
+          "profile": "eos",
+          "evpn-dci": {
+            "bgp-as": 4200000001,
+            "domain-identifier": [
+              {
+                "value": "4200000001:1",
+                "remote": false
+              },
+              {
+                "value": "4200000002:1",
+                "remote": true
+              }
+            ],
+            "dci-neighbor": [
+              {
+                "name": "SITE_LOCAL_LEAFS",
+                "activate": true
+              },
+              {
+                "name": "SITE_REMOTE_GW",
+                "domain": "remote"
+              }
+            ],
+            "dci-vrf": [
+              {
+                "name": "SITE-DCI",
+                "rd": "192.0.2.1:10",
+                "remote-rd": "192.0.2.8:1010",
+                "dci-route-target": [
+                  {
+                    "context": "vrf",
+                    "direction": "import",
+                    "domain": "all",
+                    "value": "4200000001:1000"
+                  },
+                  {
+                    "context": "vrf",
+                    "direction": "export",
+                    "domain": "all",
+                    "value": "4200000001:1000"
+                  },
+                  {
+                    "context": "ipv4",
+                    "direction": "import",
+                    "domain": "local",
+                    "value": "4200000001:1000"
+                  },
+                  {
+                    "context": "ipv4",
+                    "direction": "export",
+                    "domain": "local",
+                    "value": "4200000001:1000"
+                  },
+                  {
+                    "context": "ipv4",
+                    "direction": "import",
+                    "domain": "remote",
+                    "value": "4200000002:1000"
+                  },
+                  {
+                    "context": "ipv4",
+                    "direction": "export",
+                    "domain": "remote",
+                    "value": "4200000002:1000"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "hosting-kvm-lab-monitor",
+    "native": "virtual-machine LAB-MONITOR\n   disk-image flash:lab-monitor.qcow2 image-format qcow2\n   memory-size 536870912\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-packages": {
+          "profile": "eos",
+          "virtual-machine": [
+            {
+              "name": "LAB-MONITOR",
+              "disk-image": "flash:lab-monitor.qcow2",
+              "image-format": "qcow2",
+              "memory-size": "536870912"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "hosting-kvm-lab-tools",
+    "native": "virtual-machine LAB-TOOLS\n   disk-image file:/mnt/flash/tools.img image-format qcow2\n   memory-size 4294967296\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-packages": {
+          "profile": "eos",
+          "virtual-machine": [
+            {
+              "name": "LAB-TOOLS",
+              "disk-image": "file:/mnt/flash/tools.img",
+              "image-format": "qcow2",
+              "memory-size": "4294967296"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "eosrepo-port-0",
+    "native": "management package repository lab-ext type url https://repo.example.invalid:8443/eos/approved/\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-packages": {
+          "profile": "eos",
+          "repository": [
+            {
+              "name": "lab-ext",
+              "url": "https://repo.example.invalid:8443/eos/approved/"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "eosrepo-port-1",
+    "native": "management package repository lab-ext description \"Site extensions\" type url https://repo.example.invalid:8443/eos/approved/\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "eos-packages": {
+          "profile": "eos",
+          "repository": [
+            {
+              "name": "lab-ext",
+              "url": "https://repo.example.invalid:8443/eos/approved/",
+              "description": "Site extensions"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "gtsm-zero",
     "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64513\n neighbor 192.0.2.2 ttl maximum-hops 0\n",
     "expected": {

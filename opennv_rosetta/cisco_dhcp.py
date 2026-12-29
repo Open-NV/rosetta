@@ -108,7 +108,7 @@ class Projection:
             raise ConfigError("Unsupported Cisco DHCP profile")
         self.profile = platform
         self.config = {"profile": platform}
-        self.relay_only = False
+        self.external_profile = False
         self._declared_pools = set()
         self._pools_by_name = {}
         self._xr_profiles_by_name = {}
@@ -230,17 +230,17 @@ class Projection:
                     raise ConfigError("Duplicate IOS XR DHCPv4 context")
                 self.config["enabled"] = True
                 return True
-            # IOS XR uses one `dhcp ipv4` root for server and relay profiles.
-            # Leave relay branches to the dedicated relay projection.
-            if parents == ("dhcp ipv4",) and re.fullmatch(r"profile \S+ relay", line):
-                self.relay_only = True
+            # IOS XR uses one `dhcp ipv4` root for server, relay and snoop profiles.
+            # Snoop and relay profiles have dedicated projections.
+            if parents == ("dhcp ipv4",) and re.fullmatch(r"profile \S+ (?:relay|snoop)", line):
+                self.external_profile = True
                 return False
             if (
                 len(parents) == 2
                 and parents[0] == "dhcp ipv4"
                 and re.fullmatch(r"profile \S+ relay", parents[1])
             ):
-                self.relay_only = True
+                self.external_profile = True
                 return False
             if parents == ("dhcp ipv4",) and (m := re.fullmatch(r"profile (\S+) server", line)):
                 name = _name(m[1])
@@ -327,11 +327,10 @@ class Projection:
     def data(self):
         if (
             self.profile == "iosxr"
-            and self.relay_only
+            and self.external_profile
             and not (self.config.get("server-profile") or self.config.get("daps-pool"))
         ):
-            # The shared root may contain only DHCP relay profiles, which are
-            # owned by dhcp_relay rather than this DHCP server projection.
+            # No explicit server configuration on this shared DHCPv4 root.
             return None
         return self.config if len(self.config) > 1 else None
 

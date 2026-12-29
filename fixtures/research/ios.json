@@ -1437,7 +1437,7 @@
   {
     "id": "ios-remote-access-flexvpn-ipv4-ethernet",
     "feature": "remote-access",
-    "source": "https://www.cisco.com/en/US/docs/ios-xml/ios/sec_conn_ike2vpn/configuration/15-mt/sec-cfg-flex-serv.html",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_ike2vpn/configuration/15-mt/sec-flex-vpn-15-mt-book/sec-cfg-flex-serv.html",
     "assumption": "FlexVPN over Ethernet with certificate references and a separate address pool. Requires an approved IPsec transform set, AAA policy, trusted certificates and client identity restrictions. Verify platform support and routing to the client address pool.",
     "native": "aaa new-model\n!\naaa authorization network RA-AUTHZ local\n!\ncrypto pki certificate map RA-CERTMAP 1\n subject-name co lab-client\n!\ncrypto ikev2 authorization policy RA-AUTH\n pool RA-POOL\n!\ncrypto ikev2 profile RA-IKE\n match certificate RA-CERTMAP\n authentication local rsa-sig\n authentication remote rsa-sig\n pki trustpoint RA-TP\n aaa authorization group cert list RA-AUTHZ RA-AUTH\n virtual-template 10\n!\ncrypto ipsec profile RA-IPSEC\n set transform-set RA-TS\n set ikev2-profile RA-IKE\n!\ninterface Ethernet0/0\n ip address 192.0.2.1 255.255.255.252\n no shutdown\n!\ninterface Virtual-Template10 type tunnel\n ip unnumbered Ethernet0/0\n tunnel mode ipsec ipv4\n tunnel protection ipsec profile RA-IPSEC\n!\nip local pool RA-POOL 198.51.100.10 198.51.100.50\n"
   },

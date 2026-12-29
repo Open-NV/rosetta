@@ -2641,7 +2641,81 @@
     "native_sha256": "57abe56919f702be585a40bad460e8ba27e2e1d2654afc86caea0a707f8b19f4",
     "statements": 16,
     "syntax_sha256": "ddb176c1dc6bf55d7ba0f57fdca6b0748456891c6283e5bb1af5ff4eec9f812f",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-interconnect": {
+          "evpn-dci": {
+            "bgp-as": 64512,
+            "dci-neighbor": [
+              {
+                "activate": true,
+                "name": "LAB_LOCAL_LEAFS"
+              },
+              {
+                "domain": "remote",
+                "name": "LAB_REMOTE_GW"
+              }
+            ],
+            "dci-vrf": [
+              {
+                "dci-route-target": [
+                  {
+                    "context": "vrf",
+                    "direction": "import",
+                    "domain": "all",
+                    "value": "64512:1000"
+                  },
+                  {
+                    "context": "vrf",
+                    "direction": "export",
+                    "domain": "all",
+                    "value": "64512:1000"
+                  },
+                  {
+                    "context": "ipv4",
+                    "direction": "import",
+                    "domain": "local",
+                    "value": "64512:1000"
+                  },
+                  {
+                    "context": "ipv4",
+                    "direction": "export",
+                    "domain": "local",
+                    "value": "64512:1000"
+                  },
+                  {
+                    "context": "ipv4",
+                    "direction": "import",
+                    "domain": "remote",
+                    "value": "64513:1000"
+                  },
+                  {
+                    "context": "ipv4",
+                    "direction": "export",
+                    "domain": "remote",
+                    "value": "64513:1000"
+                  }
+                ],
+                "name": "LAB-DCI",
+                "rd": "192.0.2.1:10",
+                "remote-rd": "192.0.2.2:1010"
+              }
+            ],
+            "domain-identifier": [
+              {
+                "remote": false,
+                "value": "64512:1"
+              },
+              {
+                "remote": true,
+                "value": "64513:1"
+              }
+            ]
+          },
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-dhcp-server-global-domain": {
     "native_sha256": "0c288a8c7fdd11cf2e7abf7fc7885b7b3f241a75e62c1e8963221c4dd3123dc3",
@@ -3335,13 +3409,38 @@
     "native_sha256": "53342a6fb151a7b35008216ac0f85a83bcc6ca0778156798741add4d9c2c5511",
     "statements": 1,
     "syntax_sha256": "98987ec28dff3025d9008860a08a0ab3ac69bcc428de1678a36389107c887209",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-packages": {
+          "profile": "eos",
+          "repository": [
+            {
+              "description": "Synthetic lab source",
+              "name": "lab-tools",
+              "url": "https://repo.example.invalid/eos/tools/"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-extension-repository-url": {
     "native_sha256": "e901d434c62aaf3918ea5864ec6e1e4af10ebcee81785eeafe486ccc6dc9b71e",
     "statements": 1,
     "syntax_sha256": "0b36e8e18cd24261a8e38e3fcd6ad081eae32ffde6949531505c5e70a4b4c02b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-packages": {
+          "profile": "eos",
+          "repository": [
+            {
+              "name": "lab-ext",
+              "url": "https://repo.example.invalid/eos/extensions/"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-file-systems-crash-nfs": {
     "native_sha256": "61bc5819251dfb2e0c1a9bedeaa023227f9352d8ed6d2769ef7f5cc5ec0e64f5",
@@ -3525,7 +3624,21 @@
     "native_sha256": "519edda85b3f157cf2f842f005e35c0d46498b2fdc0e46893c59f576f3b76df0",
     "statements": 3,
     "syntax_sha256": "c99d8c6c51c1eff94c9d27ee46a385f7b985bd34e3b1b00981a2479df64565ad",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-packages": {
+          "profile": "eos",
+          "virtual-machine": [
+            {
+              "disk-image": "flash:lab-monitor.qcow2",
+              "image-format": "qcow2",
+              "memory-size": "536870912",
+              "name": "LAB-MONITOR"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-https-client-certificate-request": {
     "native_sha256": "d01e0a7d334ed19ed60dbef2f839761cf8109ed132e352e76a63ed8b8e5cc0ad",
@@ -5425,7 +5538,42 @@
     "native_sha256": "cabb5a4671149bc557a34a571d8d8cff2ac680f8788b38437a333722e167d72b",
     "statements": 23,
     "syntax_sha256": "80ef698ee28bab43cd2dd71f4e3c0975d46ec1dc9c5a2459ea554502720b64ac",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-interconnect": {
+          "profile": "eos",
+          "vpn-multicast": {
+            "bgp-as": 64512,
+            "peer": [
+              {
+                "address": "192.0.2.2",
+                "mvpn-active": true,
+                "remote-as": 64512,
+                "send-community-extended": true,
+                "update-source": "Loopback0",
+                "vpn-ipv4-active": true
+              }
+            ],
+            "tree": "LAB-MVPN-TREE",
+            "tunnel-profile": "LAB-MVPN-P2MP",
+            "vrf": {
+              "name": "LAB-MVPN",
+              "network": [
+                "198.51.100.0/24"
+              ],
+              "rd": "64512:100",
+              "route-target-export": [
+                "64512:100"
+              ],
+              "route-target-import": [
+                "64512:100"
+              ],
+              "tunnel-profile": "LAB-MVPN-P2MP"
+            }
+          }
+        }
+      }
+    }
   },
   "eos-nd-advertisement-window": {
     "native_sha256": "fdcc1a4d613a3497c10a723e5d7388394e4e40024c28903efc90b547a5afc649",

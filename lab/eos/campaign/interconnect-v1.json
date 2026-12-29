@@ -1,0 +1,121 @@
+{
+  "case_set_id": "eos-interconnect-dci-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "router bgp",
+    "LAB_REMOTE_GW",
+    "LAB-DCI",
+    "64512:1",
+    "64513:1",
+    "192.0.2.1:10",
+    "192.0.2.2:1010"
+  ],
+  "cases": [
+    {
+      "id": "evpn-dci-multidomain-vrf",
+      "source": "https://www.arista.com/en/um-eos/eos-configuring-evpn#dci-gateway-with-a-layer-3-evpn-overlay-and-multi-domain-vrf",
+      "assumption": "One multi-domain VRF and an empty BGP peer group on cEOSarm-lab 4.35.8M with Docker network mode none. No neighbor address, remote AS, activation, interface, route or traffic. Test only command acceptance and scoped configuration retention.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "vrf instance LAB-DCI",
+          "mode": "vrf"
+        },
+        {
+          "command": "exit",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor LAB_REMOTE_GW peer group",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "address-family evpn",
+          "mode": "fabric-af"
+        },
+        {
+          "command": "neighbor LAB_REMOTE_GW domain remote",
+          "mode": "fabric-af"
+        },
+        {
+          "command": "domain identifier 64512:1",
+          "mode": "fabric-af"
+        },
+        {
+          "command": "domain identifier 64513:1 remote",
+          "mode": "fabric-af"
+        },
+        {
+          "command": "exit",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "vrf LAB-DCI",
+          "mode": "fabric-dci-vrf"
+        },
+        {
+          "command": "rd 192.0.2.1:10",
+          "mode": "fabric-dci-vrf"
+        },
+        {
+          "command": "rd evpn domain remote 192.0.2.2:1010",
+          "mode": "fabric-dci-vrf"
+        },
+        {
+          "command": "route-target import evpn domain all 64512:1000",
+          "mode": "fabric-dci-vrf"
+        },
+        {
+          "command": "route-target export evpn domain all 64512:1000",
+          "mode": "fabric-dci-vrf"
+        },
+        {
+          "command": "address-family ipv4",
+          "mode": "fabric-dci-vrf-af"
+        },
+        {
+          "command": "route-target import evpn 64512:1000",
+          "mode": "fabric-dci-vrf-af"
+        },
+        {
+          "command": "route-target export evpn 64512:1000",
+          "mode": "fabric-dci-vrf-af"
+        },
+        {
+          "command": "route-target import evpn domain remote 64513:1000",
+          "mode": "fabric-dci-vrf-af"
+        },
+        {
+          "command": "route-target export evpn domain remote 64513:1000",
+          "mode": "fabric-dci-vrf-af"
+        }
+      ],
+      "expected": [
+        "vrf instance LAB-DCI",
+        "router bgp 64512",
+        "   neighbor LAB_REMOTE_GW peer group",
+        "   address-family evpn",
+        "      neighbor LAB_REMOTE_GW domain remote",
+        "      domain identifier 64512:1",
+        "      domain identifier 64513:1 remote",
+        "   vrf LAB-DCI",
+        "      rd 192.0.2.1:10",
+        "      rd evpn domain remote 192.0.2.2:1010",
+        "      route-target import evpn domain all 64512:1000",
+        "      route-target export evpn domain all 64512:1000",
+        "      address-family ipv4",
+        "         route-target import evpn 64512:1000",
+        "         route-target export evpn 64512:1000",
+        "         route-target import evpn domain remote 64513:1000",
+        "         route-target export evpn domain remote 64513:1000"
+      ]
+    }
+  ]
+}

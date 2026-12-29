@@ -1,4 +1,4 @@
-"""Strict verifier for sanitized IOS XE BGP process-tuning observations."""
+"""Strict verifier for sanitized IOS XE BGP tuning and FlexVPN pool observations."""
 
 from __future__ import annotations
 
@@ -21,6 +21,14 @@ EXPECTED = [
     " neighbor 192.0.2.11 remote-as 64513",
     " neighbor 192.0.2.11 timers 15 45",
 ]
+FLEX_EXPECTED = [
+    "ip local pool LAB-RA 192.0.2.65 192.0.2.110",
+    "ipv6 local pool LAB-V6 2001:db8:400::/56 64",
+    "crypto ikev2 authorization policy LAB-REMOTE",
+    " pool LAB-RA",
+    " ipv6 pool LAB-V6",
+]
+FLEX_HEADER = "Synthetic IOS XE FlexVPN pools candidate:"
 COMMAND_STATES = {
     "accepted",
     "rejected-invalid-input",
@@ -31,55 +39,62 @@ COMMAND_STATES = {
 READBACK_STATES = {"matched", "not-present", "duplicate", "unavailable"}
 
 
-def _fixed_candidate() -> list[str]:
+def _fixed_candidate(source: Path, expected: list[str]) -> list[str]:
     try:
-        lines = SOURCE.read_text(encoding="ascii").splitlines()
+        raw = source.read_bytes()
     except OSError:
-        raise ConfigError("BGP tuning candidate is absent") from None
-    if lines != EXPECTED:
-        raise ConfigError("Fixed BGP tuning candidate changed")
-    return lines
+        raise ConfigError("Fixed candidate is absent") from None
+    if raw != ("\n".join(expected) + "\n").encode("ascii"):
+        raise ConfigError("Fixed candidate changed")
+    return expected
 
 
 def verify_status(raw: bytes) -> str:
     if raw == b"complete\n":
         return "complete"
-    raise ConfigError("Invalid BGP tuning result status")
+    raise ConfigError("Invalid fixed candidate result status")
 
 
-def verify(capture: bytes) -> dict[str, list[str]]:
+def verify(capture: bytes, *, mode: str = "tuning") -> dict[str, list[str]]:
     """Validate the complete allowlisted artifact without raw console content."""
-    expected = _fixed_candidate()
+    if mode == "flex":
+        header = FLEX_HEADER
+        expected = _fixed_candidate(SOURCE.with_name("flex.cfg"), FLEX_EXPECTED)
+    elif mode == "tuning":
+        header = HEADER
+        expected = _fixed_candidate(SOURCE, EXPECTED)
+    else:
+        raise ConfigError("Unknown IOS XE candidate")
     if (
         not capture.isascii()
         or len(capture) > 4096
         or not capture.endswith(b"\n")
         or any(byte < 32 and byte not in (9, 10) or byte == 127 for byte in capture)
     ):
-        raise ConfigError("Unexpected BGP tuning capture encoding or size")
+        raise ConfigError("Unexpected fixed candidate capture encoding or size")
     lines = capture.decode("ascii").splitlines()
     candidate_end = 1 + len(expected)
     result_end = candidate_end + 1 + len(expected)
     readback_end = result_end + 1 + len(expected)
     if (
         len(lines) != readback_end
-        or lines[0] != HEADER
+        or lines[0] != header
         or lines[1:candidate_end] != expected
         or lines[candidate_end] != COMMAND_RESULTS
         or lines[result_end] != READBACK_RESULTS
     ):
-        raise ConfigError("Unexpected BGP tuning artifact structure")
+        raise ConfigError("Unexpected fixed candidate artifact structure")
     commands = []
     for index, line in enumerate(lines[candidate_end + 1 : result_end], start=1):
         match = re.fullmatch(rf"command {index} ([a-z-]+)", line)
         if not match or match[1] not in COMMAND_STATES:
-            raise ConfigError("Invalid BGP tuning command result")
+            raise ConfigError("Invalid fixed candidate command result")
         commands.append(match[1])
     readbacks = []
     for index, line in enumerate(lines[result_end + 1 : readback_end], start=1):
         match = re.fullmatch(rf"readback {index} ([a-z-]+)", line)
         if not match or match[1] not in READBACK_STATES:
-            raise ConfigError("Invalid BGP tuning readback result")
+            raise ConfigError("Invalid fixed candidate readback result")
         readbacks.append(match[1])
     return {"commands": commands, "readbacks": readbacks}
 
@@ -89,17 +104,18 @@ if __name__ == "__main__":
     import sys
 
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mode", choices=("tuning", "flex"), default="tuning")
     parser.add_argument("capture", type=Path)
     parser.add_argument("--status", type=Path, required=True)
     args = parser.parse_args()
     try:
         status = verify_status(args.status.read_bytes())
-        evidence = verify(args.capture.read_bytes())
+        evidence = verify(args.capture.read_bytes(), mode=args.mode)
     except (OSError, ConfigError, ValueError):
-        print("Absent or invalid IOS XE BGP tuning artifact.", file=sys.stderr)
+        print("Absent or invalid IOS XE fixed candidate artifact.", file=sys.stderr)
         raise SystemExit(1) from None
     print(
-        f"Verified BGP tuning trial: {status}; "
-        f"{sum(value == 'accepted' for value in evidence['commands'])}/{len(EXPECTED)} commands accepted; "
-        f"{sum(value == 'matched' for value in evidence['readbacks'])}/{len(EXPECTED)} canonical settings matched."
+        f"Verified {args.mode} trial: {status}; "
+        f"{sum(value == 'accepted' for value in evidence['commands'])}/{len(evidence['commands'])} commands accepted; "
+        f"{sum(value == 'matched' for value in evidence['readbacks'])}/{len(evidence['commands'])} canonical settings matched."
     )

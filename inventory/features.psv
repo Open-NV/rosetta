@@ -161,11 +161,11 @@ Security|Threat and content policy|IDS/IPS, URL filtering, app classification, u
 Security|MACsec policy|MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay|P|P|C|P|P|P|P|V
 Security|MACsec forwarding|Key rollover, peer fallback, encrypted packet counters, replay drops and line rate|H|H|H|H|H|H|H|P
 Security|IPsec and IKE|v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey|V|V|C|X|P|P|?|V
-Security|Remote access|L2TP, SSL, user pools, split routing, accounting and policy|P|P|C|-|?|-|-|V
+Security|Remote access|IKEv2, TLS VPNs, user pools, split routing, accounting and policy|P|P|C|-|?|-|-|V
 Security|WireGuard|Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive|-|-|-|-|-|-|?|V
 Security|OpenVPN and SSTP|Client/server, pool, PKI references, transport and tunnel options|-|-|-|-|-|-|-|V
 Security|TrustSec|SGT classification, exchange, inline tagging, SGACL and counters|H|H|C|H|H|?|-|-
-Access|BNG and service policies|Dynamic templates, IPoE, DHCP sessions, subscriber QoS and accounting|P|P|?|?|P|?|-|?
+Access|BNG and service policies|Dynamic templates, IPoE, DHCP sessions, subscriber QoS and accounting|P|P|?|?|P|?|-|P
 QoS|Classification|Class maps, match-any/all, ACL, DSCP, CoS, precedence, traffic class and metadata|P|P|C|P|P|P|P|V
 QoS|Marking and trust|DSCP rewrite, CoS, MPLS EXP, maps, trust boundary and tunnel propagation|P|P|C|P|P|P|P|V
 QoS|Policing|Single/two rate, burst, units, color actions, counters and service hierarchy|P|P|C|P|P|P|P|V

@@ -881,7 +881,7 @@ vyos-more-nat-subscriber-limit|Carrier-grade NAT
 vyos-more-ip-no-forwarding|Global IPv4 routing
 vyos-more-ipv6-no-forwarding|Global IPv6 unicast routing
 vyos-more-vrf-admin-ssh|Management VRF
-vyos-more-remote-pool|Remote access
+vyos-ikev2-client-and-server-certificates|Remote access
 vyos-more-node-exporter|Telemetry
 vyos-more-icmp-module|Active probes
 vyos-more-timer-entry|Event automation
@@ -2785,3 +2785,5 @@ iosxr-bng-ipoe-ipv6-template|BNG and service policies
 iosxr-bng-ipoe-dual-accounting|BNG and service policies
 nxos-otv-multicast-data-range|OTV
 nxos-otv-edit-then-prune|OTV
+vyos-ipoe-local-shared-ethernet|BNG and service policies
+iosxr-ncs540-ikev2-global-policy|IPsec and IKE

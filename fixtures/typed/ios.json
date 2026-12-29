@@ -4150,6 +4150,161 @@
     }
   },
   {
+    "id": "nbar-enable",
+    "native": "interface GigabitEthernet0/2\n ip nbar protocol-discovery\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/2",
+              "config": {
+                "name": "GigabitEthernet0/2",
+                "nbar-protocol-discovery": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "nbar-disable",
+    "native": "interface GigabitEthernet0/3\n no ip nbar protocol-discovery\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/3",
+              "config": {
+                "name": "GigabitEthernet0/3",
+                "nbar-protocol-discovery": false
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "flexpool-ipv4",
+    "native": "ip local pool LAB-RA 192.0.2.65 192.0.2.110\ncrypto ikev2 authorization policy LAB-REMOTE\n pool LAB-RA\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "flexvpn": {
+          "profile": "ios",
+          "pool": [
+            {
+              "name": "LAB-RA",
+              "family": "ipv4",
+              "start": "192.0.2.65",
+              "end": "192.0.2.110"
+            }
+          ],
+          "authorization-policy": [
+            {
+              "name": "LAB-REMOTE",
+              "ipv4-pool": "LAB-RA"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "flexpool-ipv6-host",
+    "native": "ipv6 local pool LAB-V6 2001:db8:400::/124 128\ncrypto ikev2 authorization policy LAB-REMOTE6\n ipv6 pool LAB-V6\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "flexvpn": {
+          "profile": "ios",
+          "pool": [
+            {
+              "name": "LAB-V6",
+              "family": "ipv6",
+              "prefix": "2001:db8:400::/124",
+              "assigned-prefix-length": 128
+            }
+          ],
+          "authorization-policy": [
+            {
+              "name": "LAB-REMOTE6",
+              "ipv6-pool": "LAB-V6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "flexpool-dual",
+    "native": "ip local pool LAB-RA 192.0.2.65 192.0.2.110\nipv6 local pool LAB-V6 2001:db8:400::/56 64\ncrypto ikev2 authorization policy LAB-REMOTE\n pool LAB-RA\n ipv6 pool LAB-V6\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "flexvpn": {
+          "profile": "ios",
+          "pool": [
+            {
+              "name": "LAB-RA",
+              "family": "ipv4",
+              "start": "192.0.2.65",
+              "end": "192.0.2.110"
+            },
+            {
+              "name": "LAB-V6",
+              "family": "ipv6",
+              "prefix": "2001:db8:400::/56",
+              "assigned-prefix-length": 64
+            }
+          ],
+          "authorization-policy": [
+            {
+              "name": "LAB-REMOTE",
+              "ipv4-pool": "LAB-RA",
+              "ipv6-pool": "LAB-V6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "flexpool-split",
+    "native": "ip local pool LAB-RA 192.0.2.65 192.0.2.110\nipv6 local pool LAB-V6 2001:db8:400::/124 128\ncrypto ikev2 authorization policy LAB-REMOTE\n pool LAB-RA\ncrypto ikev2 authorization policy LAB-REMOTE6\n ipv6 pool LAB-V6\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "flexvpn": {
+          "profile": "ios",
+          "pool": [
+            {
+              "name": "LAB-RA",
+              "family": "ipv4",
+              "start": "192.0.2.65",
+              "end": "192.0.2.110"
+            },
+            {
+              "name": "LAB-V6",
+              "family": "ipv6",
+              "prefix": "2001:db8:400::/124",
+              "assigned-prefix-length": 128
+            }
+          ],
+          "authorization-policy": [
+            {
+              "name": "LAB-REMOTE",
+              "ipv4-pool": "LAB-RA"
+            },
+            {
+              "name": "LAB-REMOTE6",
+              "ipv6-pool": "LAB-V6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "origination-neighbor-default",
     "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64513\n neighbor 192.0.2.2 default-originate\n",
     "expected": {

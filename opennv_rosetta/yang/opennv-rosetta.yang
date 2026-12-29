@@ -16,6 +16,14 @@ module opennv-rosetta {
        Add explicit MAC aging scopes and VLAN-scoped unicast discard entries.
        Represent native next-statement and explicit sequence control in
        route maps, including the extended EOS sequence range.
+       Add IOS and IOS XE FlexVPN pool bindings, XR DHCPv4 snooping,
+       Nexus 7000 dynamic RSVP-TE and EOS repository and KVM declarations.
+       Model managed and autonomous XE inspection policy, VyOS webproxy
+       listeners, remote-access address pools with certificate references,
+       and local IPv4 IPoE on shared Ethernet interfaces.
+       Represent interface NBAR discovery, EOS RSVP-P2MP multicast
+       VPNs and EVPN interconnect with local and remote route targets.
+       Add IOS XR NCS 540 IKEv2 proposals, policies and tunnel transforms.
        Keep centralized Controller policies in opennv-sdwan-controller.";
   }
   revision 2026-12-28 {
@@ -3142,6 +3150,85 @@ module opennv-rosetta {
         leaf mac-aging-time { type uint16 { range "300..30000"; } }
         leaf-list static-mac-drop { type string { pattern '[0-9a-f]{4}(\.[0-9a-f]{4}){2}'; } }
         must "routed-interface or flooding or mtu or shutdown or mac-learning-disabled or mac-aging-time or static-mac-drop";
+      }
+    }
+    container xr-ike {
+      presence "Explicit IOS XR NCS 540 IKEv2/IPsec policy declarations.";
+      leaf profile { type enumeration { enum iosxr; } mandatory true; }
+      list ikev2-proposal {
+        key name;
+        leaf name { type string { length "1..64"; } }
+        leaf-list prf {
+          type enumeration { enum sha-1; enum sha-256; enum sha-384; enum sha-512; }
+          min-elements 1; ordered-by user;
+        }
+        leaf-list dh-group { type uint8 { range "19..21"; } min-elements 1; ordered-by user; }
+        leaf-list integrity {
+          type enumeration { enum sha-1; enum sha-256; enum sha-384; enum sha-512; }
+          min-elements 1; ordered-by user;
+        }
+        leaf-list encryption {
+          type enumeration { enum aes-cbc-128; enum aes-cbc-192; enum aes-cbc-256; }
+          min-elements 1; ordered-by user;
+        }
+      }
+      list ikev2-policy {
+        key name;
+        leaf name { type string { length "1..64"; } }
+        leaf local-address { type ip-literal; mandatory true; }
+        leaf fvrf { type enumeration { enum any; } mandatory true; }
+        leaf-list proposal {
+          type leafref { path "../../ikev2-proposal/name"; }
+          min-elements 1; ordered-by user;
+        }
+      }
+      list transform-set {
+        key name;
+        leaf name { type string { length "1..64"; } }
+        leaf mode { type enumeration { enum tunnel; } mandatory true; }
+        leaf-list transform {
+          type enumeration {
+            enum esp-192-aes; enum esp-256-aes;
+            enum esp-hmac-sha1; enum esp-hmac-sha-256;
+            enum esp-hmac-sha-384; enum esp-hmac-sha-512;
+          }
+          min-elements 2; max-elements 2; ordered-by user;
+        }
+      }
+      must "ikev2-proposal and ikev2-policy and transform-set";
+    }
+    container xr-snoop {
+      presence "Explicit IOS XR DHCPv4 snooping roles and physical bridge ports.";
+      leaf profile { type enumeration { enum iosxr; } mandatory true; }
+      list snoop-profile {
+        key name;
+        min-elements 1;
+        leaf name { type string { length "1..64"; } }
+        leaf trusted { type boolean; must ". = 'true'"; }
+      }
+      list bridge-group {
+        key name;
+        min-elements 1;
+        leaf name { type string { length "1..64"; } }
+        list bridge-domain {
+          key name;
+          min-elements 1;
+          leaf name { type string { length "1..64"; } }
+          leaf snoop-profile {
+            type leafref { path "../../../snoop-profile/name"; }
+            mandatory true;
+            must "not(../../../snoop-profile[name = current()]/trusted)";
+          }
+          list attachment-circuit {
+            key interface;
+            min-elements 1;
+            leaf interface { type string { length "1..128"; } }
+            leaf snoop-profile {
+              type leafref { path "../../../../snoop-profile/name"; }
+              mandatory true;
+            }
+          }
+        }
       }
     }
     container xr-storm {
@@ -6758,6 +6845,10 @@ module opennv-rosetta {
             leaf name { type identifier; mandatory true; }
           }
           leaf routed { type boolean; }
+          leaf nbar-protocol-discovery {
+            type boolean;
+            description "Explicit application discovery on routed IOS or autonomous XE Ethernet.";
+          }
           container ipv4-icmp {
             presence "Explicit IPv4 ICMP generation settings on a physical routed Ethernet port.";
             leaf profile {
@@ -8598,6 +8689,284 @@ module opennv-rosetta {
         type boolean;
         mandatory true;
         must ". = 'true'";
+      }
+    }
+    container vyos-ipoe {
+      presence "Local IPv4 IPoE on shared Ethernet, initiated by DHCP.";
+      must "default-pool or not(interface[not(client-subnet)])";
+      leaf profile { type enumeration { enum vyos; } mandatory true; }
+      leaf authentication-mode { type enumeration { enum local; } mandatory true; }
+      list interface {
+        key name;
+        min-elements 1;
+        leaf name { type string { pattern 'eth(0|[1-9][0-9]{0,3})'; } }
+        leaf mode { type enumeration { enum l2; } mandatory true; }
+        leaf network { type enumeration { enum shared; } mandatory true; }
+        leaf start-session { type enumeration { enum dhcp; } mandatory true; }
+        leaf client-subnet { type string { pattern '[0-9]{1,3}(\.[0-9]{1,3}){3}/[0-9]{1,2}'; } }
+      }
+      list client-ip-pool {
+        key name;
+        must "../default-pool";
+        leaf name { type string { pattern '[A-Za-z0-9][A-Za-z0-9_.-]{0,63}'; } }
+        leaf-list range {
+          type string {
+            pattern '[0-9]{1,3}(\.[0-9]{1,3}){3}(/[0-9]{1,2}|-[0-9]{1,3}(\.[0-9]{1,3}){3})';
+          }
+          min-elements 1;
+        }
+      }
+      leaf default-pool { type leafref { path "../client-ip-pool/name"; } }
+      leaf-list gateway-address { type string { pattern '[0-9]{1,3}(\.[0-9]{1,3}){3}/[0-9]{1,2}'; } }
+      list ipoe-client {
+        key "interface mac";
+        min-elements 1;
+        leaf interface { type leafref { path "../../interface/name"; } }
+        leaf mac { type string { pattern '[0-9a-f]{2}(:[0-9a-f]{2}){5}'; } }
+        leaf ip-address { type string { pattern '[0-9]{1,3}(\.[0-9]{1,3}){3}'; } }
+        container rate-limit {
+          presence "Shape the individual subscriber in both directions.";
+          leaf download { type uint32 { range "1..max"; } units "kbit/s"; mandatory true; }
+          leaf upload { type uint32 { range "1..max"; } units "kbit/s"; mandatory true; }
+        }
+      }
+    }
+    container vyos-edge-services {
+      presence "Explicit VyOS webproxy or IKEv2 remote-access settings.";
+      leaf profile { type enumeration { enum vyos; } mandatory true; }
+      container webproxy {
+        presence "Explicit HTTP proxy policy.";
+        leaf default-port { type uint16 { range "1..65535"; } }
+        list listen-address {
+          key address;
+          leaf address { type ip-literal; }
+          leaf port { type uint16 { range "1..65535"; } }
+          leaf disable-transparent { type boolean; must ". = 'true'"; }
+        }
+        leaf-list domain-block { type string { length "1..253"; } ordered-by user; }
+        leaf-list reply-block-mime { type string { length "3..127"; } ordered-by user; }
+      }
+      container ipsec-remote-access {
+        presence "Certificate-based IKEv2 access service.";
+        list pool {
+          min-elements 1;
+          key name;
+          leaf name { type string { length "1..64"; } }
+          leaf family { type enumeration { enum ipv4; enum ipv6; } mandatory true; }
+          leaf prefix { type prefix; mandatory true; }
+          leaf-list name-server { type ip-literal; ordered-by user; }
+        }
+        list connection {
+          min-elements 1;
+          key name;
+          leaf name { type string { length "1..64"; } }
+          leaf local-address { type ip-literal; mandatory true; }
+          leaf local-id { type string { length "1..253"; } mandatory true; }
+          leaf client-mode { type enumeration { enum x509; } }
+          leaf server-mode { type enumeration { enum x509; } mandatory true; }
+          leaf-list ca-certificate { type string { length "1..64"; } min-elements 1; ordered-by user; }
+          leaf certificate { type string { length "1..64"; } mandatory true; }
+          leaf ike-group { type string { length "1..64"; } mandatory true; }
+          leaf esp-group { type string { length "1..64"; } mandatory true; }
+          leaf-list pool { type leafref { path "../../pool/name"; } min-elements 1; ordered-by user; }
+        }
+      }
+      must "webproxy or ipsec-remote-access";
+    }
+    container utd-threat-inspection {
+      presence "Autonomous UTD engine settings or managed security profiles and bindings.";
+      leaf profile { type enumeration { enum iosxe; enum iosxe_sdwan; } mandatory true; }
+      must "threat-inspection or inspection-profile or unified-policy";
+      container threat-inspection {
+        when "../profile = 'iosxe'";
+        presence "Explicit autonomous mode and signature policy.";
+        leaf mode { type enumeration { enum detection; enum protection; } mandatory true; }
+        leaf policy {
+          type enumeration { enum balanced; enum connectivity; enum security; }
+          mandatory true;
+        }
+      }
+      list inspection-profile {
+        when "../profile = 'iosxe_sdwan'";
+        key name;
+        leaf name { type string { length "1..64"; } }
+        must "(mode and policy) or (not(mode) and not(policy))";
+        leaf mode { type enumeration { enum protection; } }
+        leaf policy { type enumeration { enum security; } }
+      }
+      list unified-policy {
+        when "../profile = 'iosxe_sdwan'";
+        key policy-name;
+        leaf policy-name { type string { length "1..64"; } }
+        leaf threat-inspection-profile { type string { length "1..64"; } mandatory true; }
+      }
+    }
+    container eos-interconnect {
+      presence "One EOS RSVP-P2MP or multi-domain EVPN BGP fragment.";
+      leaf profile { type enumeration { enum eos; } mandatory true; }
+      choice address-family {
+        mandatory true;
+        container vpn-multicast {
+          presence "MVPN with a dynamic RSVP-P2MP tree and one tenant.";
+          leaf bgp-as { type uint32 { range "1..max"; } mandatory true; }
+          leaf tree { type identifier; mandatory true; }
+          leaf tunnel-profile { type identifier; mandatory true; }
+          list peer {
+            key address;
+            min-elements 1;
+            leaf address { type ip-literal; }
+            leaf remote-as { type uint32 { range "1..max"; } mandatory true; }
+            leaf update-source { type enumeration { enum Loopback0; } mandatory true; }
+            leaf send-community-extended { type boolean; mandatory true; must ". = 'true'"; }
+            leaf mvpn-active { type boolean; mandatory true; must ". = 'true'"; }
+            leaf vpn-ipv4-active { type boolean; mandatory true; must ". = 'true'"; }
+          }
+          container vrf {
+            leaf name { type identifier; mandatory true; }
+            leaf rd { type identifier; mandatory true; }
+            leaf-list route-target-import { type identifier; min-elements 1; }
+            leaf-list route-target-export { type identifier; min-elements 1; }
+            leaf-list network { type string { length "7..18"; } min-elements 1; }
+            leaf tunnel-profile { type leafref { path "../../tunnel-profile"; } mandatory true; }
+          }
+        }
+        container evpn-dci {
+          presence "Layer 3 EVPN interconnect with explicit local and remote domains.";
+          leaf bgp-as { type uint32 { range "1..max"; } mandatory true; }
+          list domain-identifier {
+            key value;
+            min-elements 2;
+            leaf value { type identifier; }
+            leaf remote { type boolean; mandatory true; }
+          }
+          list dci-neighbor {
+            key name;
+            min-elements 1;
+            must "activate or domain";
+            leaf peer-group { type boolean; must ". = 'true'"; }
+            leaf name { type identifier; }
+            leaf activate { type boolean; must ". = 'true'"; }
+            leaf domain { type enumeration { enum remote; } }
+          }
+          list dci-vrf {
+            key name;
+            min-elements 1;
+            leaf name { type identifier; }
+            leaf rd { type identifier; mandatory true; }
+            leaf remote-rd { type identifier; mandatory true; }
+            list dci-route-target {
+              key "context direction domain";
+              min-elements 6;
+              max-elements 6;
+              must "(context = 'vrf') = (domain = 'all')";
+              leaf context { type enumeration { enum vrf; enum ipv4; } }
+              leaf direction { type enumeration { enum import; enum export; } }
+              leaf domain { type enumeration { enum all; enum local; enum remote; } }
+              leaf value { type identifier; mandatory true; }
+            }
+          }
+        }
+      }
+    }
+    container eos-packages {
+      presence "Offline EOS package-repository and non-activated KVM declaration subset.";
+      must "profile = 'eos'";
+      must "repository or virtual-machine";
+      leaf profile { type enumeration { enum eos; } mandatory true; }
+      list repository {
+        key name;
+        leaf name { type string { pattern '[A-Za-z0-9][A-Za-z0-9_.-]{0,63}'; } }
+        leaf url {
+          type string {
+            length "9..2048";
+            pattern 'https://[A-Za-z0-9][A-Za-z0-9.-]*(:[0-9]{1,5})?(/[A-Za-z0-9._~/-]*)?';
+          }
+          mandatory true;
+          must "not(contains(., '/..'))";
+        }
+        leaf description { type string { length "1..240"; } }
+      }
+      list virtual-machine {
+        key name;
+        leaf name { type string { pattern '[A-Za-z0-9][A-Za-z0-9_.-]{0,63}'; } }
+        leaf disk-image {
+          type string {
+            pattern '(flash|file):/?[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)*[.](qcow2|img)';
+          }
+          mandatory true;
+          must "not(contains(., '/..')) and not(contains(., ':..'))";
+        }
+        leaf image-format { type enumeration { enum qcow2; } mandatory true; }
+        leaf memory-size { type uint64 { range "1..1099511627776"; } mandatory true; }
+      }
+    }
+    container nx-te {
+      presence "Nexus 7000 NX-OS MPLS traffic engineering RSVP-TE subset.";
+      must "mpls-te-enabled = 'true'";
+      leaf profile { type enumeration { enum nxos; } mandatory true; }
+      leaf mpls-te-enabled { type boolean; mandatory true; }
+      list ospf-te {
+        key process;
+        max-elements 1;
+        leaf process { type string { pattern '[A-Za-z0-9_.-]{1,20}'; } }
+        leaf area { type uint32; mandatory true; }
+        leaf router-id { type string { pattern 'Loopback[0-9]{1,4}'; } mandatory true; }
+      }
+      list te-interface {
+        key interface;
+        leaf interface { type string { pattern 'Ethernet[0-9]{1,3}(/[0-9]{1,3}){1,2}'; } }
+        leaf bandwidth { type uint32 { range "1..10000000"; } mandatory true; }
+      }
+      list te-dynamic-tunnel {
+        key id;
+        leaf id { type uint16 { range "0..65503"; } }
+        leaf unnumbered { type string { pattern 'Loopback[0-9]{1,4}'; } mandatory true; }
+        leaf destination { type string { pattern '[0-9]{1,3}(\.[0-9]{1,3}){3}'; } mandatory true; }
+        leaf bandwidth { type uint32 { range "1..4294967295"; } }
+        list path-option {
+          key preference;
+          min-elements 1;
+          leaf preference { type uint16 { range "1..1000"; } }
+        }
+        leaf autoroute-announce { type boolean; must ". = 'true'"; }
+        leaf enabled { type boolean; mandatory true; }
+      }
+    }
+    container flexvpn {
+      presence "Local pools for IOS or autonomous IOS XE IKEv2 authorization.";
+      leaf profile { type enumeration { enum ios; enum iosxe; } mandatory true; }
+      list pool {
+        key name;
+        min-elements 1;
+        leaf name { type string { pattern '[A-Za-z][A-Za-z0-9_.-]{0,62}'; } }
+        leaf family { type enumeration { enum ipv4; enum ipv6; } mandatory true; }
+        choice addresses {
+          mandatory true;
+          case range-v4 {
+            when "family = 'ipv4'";
+            leaf start { type ip-literal; mandatory true; }
+            leaf end { type ip-literal; mandatory true; }
+          }
+          case subnet-v6 {
+            when "family = 'ipv6'";
+            leaf prefix { type string { length "4..43"; } mandatory true; }
+            leaf assigned-prefix-length { type uint8 { range "0..128"; } mandatory true; }
+          }
+        }
+      }
+      list authorization-policy {
+        key name;
+        min-elements 1;
+        must "ipv4-pool or ipv6-pool";
+        leaf name { type string { pattern '[A-Za-z][A-Za-z0-9_.-]{0,62}'; } }
+        leaf ipv4-pool {
+          type leafref { path "../../pool/name"; }
+          must "../../pool[name = current()]/family = 'ipv4'";
+        }
+        leaf ipv6-pool {
+          type leafref { path "../../pool/name"; }
+          must "../../pool[name = current()]/family = 'ipv6'";
+        }
       }
     }
     container lisp-itr {

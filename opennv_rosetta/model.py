@@ -259,6 +259,7 @@ def validate(candidate):
         managed_nat,
         nat44,
         nat64_checks,
+        nbar,
         neighbor_discovery,
         ospfv3,
         redistribution,
@@ -302,6 +303,9 @@ def validate(candidate):
     managed_lan.validate(device.get(managed_lan.KEY, {}))
     managed_lan.validate_interfaces(device.get("interfaces", {}).get("interface", []))
     ipoe.validate_device(device.get("interfaces", {}).get("interface", []))
+    # The interface model is target-neutral. Rendering checks the actual profile.
+    for port in device.get("interfaces", {}).get("interface", []):
+        nbar.validate_shape(port["name"], port["config"])
     isis.validate(
         device.get("routing", {}).get("isis-process", []),
         nxos_feature="isis" in system.get("nxos-feature", []),
@@ -333,6 +337,7 @@ def validate(candidate):
         device.get("ethernet-oam", {}),
         device.get("xr-services", {}),
         device.get("xr-storm", {}),
+        device.get("xr-snoop", {}),
     )
     xr_services.validate_interfaces(
         device.get("interfaces", {}).get("interface", []), device.get("xr-services", {})
@@ -568,6 +573,7 @@ def validate(candidate):
             or "ospfv2" in cfg
             or "ios-ospf-lfa" in cfg
             or "ios-nat64-interface" in cfg
+            or "nbar-protocol-discovery" in cfg
             or "ipv4-icmp" in cfg
             or "zone-member" in cfg
             or "ospfv3" in cfg
@@ -732,6 +738,16 @@ def validate(candidate):
 
 
 KEYS = {
+    "connection": ("name",),
+    "pool": ("name",),
+    "inspection-profile": ("name",),
+    "unified-policy": ("policy-name",),
+    "te-dynamic-tunnel": ("id",),
+    "ospf-te": ("process",),
+    "snoop-profile": ("name",),
+    "authorization-policy": ("name",),
+    "repository": ("name",),
+    "virtual-machine": ("name",),
     "xr-group-definition": ("name",),
     "xr-group-interface": ("name",),
     "vyos-qos-class": ("id",),
@@ -761,6 +777,8 @@ KEYS = {
     "session-family": ("vrf", "address", "family"),
     "network-origin": ("vrf", "family", "prefix"),
     "aggregate-origin": ("vrf", "family", "prefix"),
+    "ikev2-proposal": ("name",),
+    "ikev2-policy": ("name",),
     "ike-proposal": ("name",),
     "ike-policy": ("name",),
     "ike-profile": ("name",),
@@ -801,6 +819,8 @@ KEYS = {
     "qos-policy-class": ("name",),
     "qos-action": ("kind",),
     "dscp-entry": ("value",),
+    "client-ip-pool": ("name",),
+    "ipoe-client": ("interface", "mac"),
     "vyos-ring-buffer": ("interface",),
     "container": ("name",),
     "lisp-address-family": ("afi",),
@@ -1024,6 +1044,10 @@ KEYS = {
     "peer-group-limit": ("name",),
     "neighbor-afi-safi": ("profile", "name"),
     "vrf-afi-safi": ("profile", "vrf", "name"),
+    "domain-identifier": ("value",),
+    "dci-neighbor": ("name",),
+    "dci-vrf": ("name",),
+    "dci-route-target": ("context", "direction", "domain"),
     "peer": ("address",),
     "nvgre-endpoint": ("name",),
     "eos-prefix-sid": ("kind", "prefix"),
