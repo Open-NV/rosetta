@@ -3262,3 +3262,9 @@ vyos-largecomm-field-bounds|BGP large communities
 eos-largecomm-peer-large|BGP large communities
 eos-largecomm-peer-large-additive|BGP large communities
 eos-largecomm-peer-large-disabled|BGP large communities
+sonic-bgp-large-community-ipv4-large|BGP large communities
+sonic-bgp-large-community-ipv4-all|BGP large communities
+sonic-bgp-large-community-ipv4-standard|BGP large communities
+sonic-bgp-large-community-ipv6-large|BGP large communities
+sonic-bgp-large-community-ipv6-all|BGP large communities
+sonic-bgp-large-community-ipv6-standard|BGP large communities

@@ -12,7 +12,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos | [230](../fixtures/typed/nxos.json) | [389](../fixtures/research/nxos.json) | 360 | 0 | 146 |
 | iosxr | [179](../fixtures/typed/iosxr.json) | [486](../fixtures/research/iosxr.json) | 409 | 52 | 140 |
 | eos | [206](../fixtures/typed/eos.json) | [401](../fixtures/research/eos.json) | 380 | 0 | 156 |
-| sonic | [123](../fixtures/typed/sonic.json) | [483](../fixtures/research/sonic.json) | 480 | 0 | 179 |
+| sonic | [123](../fixtures/typed/sonic.json) | [489](../fixtures/research/sonic.json) | 486 | 0 | 180 |
 | vyos | [183](../fixtures/typed/vyos.json) | [460](../fixtures/research/vyos.json) | 449 | 0 | 168 |
 
 ## ios
@@ -2852,6 +2852,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-bgp-prefix-limit-threshold-restart-enforced | prefix-limits | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
 | sonic-bgp-prefix-limit-threshold-warning-only | prefix-limits | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
 | sonic-bgp-prefix-limit-explicit-false-no-restart | prefix-limits | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
+| sonic-bgp-large-community-ipv4-large | bgp-large-community-send | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
+| sonic-bgp-large-community-ipv4-all | bgp-large-community-send | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
+| sonic-bgp-large-community-ipv4-standard | bgp-large-community-send | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
+| sonic-bgp-large-community-ipv6-large | bgp-large-community-send | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
+| sonic-bgp-large-community-ipv6-all | bgp-large-community-send | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
+| sonic-bgp-large-community-ipv6-standard | bgp-large-community-send | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
 
 ## vyos
 
@@ -3316,4 +3322,4 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-pref64-ordinary-prefix | pref64 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/router-advert.html) |
 | vyos-largecomm-policy | bgp-large-communities | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/policy/route-map.html) |
 | vyos-largecomm-interleaved | bgp-large-communities | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/policy/large-community-list.html) |
-| vyos-largecomm-field-bounds | bgp-large-communities | Typed | [Source](https://raw.githubusercontent.com/vyos/vyos-1x/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/validators/bgp-large-community) |
+| vyos-largecomm-field-bounds | bgp-large-communities | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/validators/bgp-large-community) |

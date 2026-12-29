@@ -1369,7 +1369,7 @@ sonic,Routing,IGP fast reroute,?,missing,,,,applicability / example / typed cove
 sonic,Routing,Redistribution,V,typed fragment,,local-readback,310,deployment qualification,Run isolated image checks on the target release,,,,,,,,
 sonic,Routing,Prefix sets,V,typed fragment,,local-readback,68 69 70 71 634,deployment qualification,Run isolated image checks on the target release,,,,,,,,
 sonic,Routing,Community sets,V,typed fragment,,local-readback,243,deployment qualification,Run isolated image checks on the target release,,,,,,,,
-sonic,Routing,BGP large communities,P,missing,,local-readback,1054 1055 1056,example / typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,
+sonic,Routing,BGP large communities,P,typed fragment,,local-readback,1054 1055 1056,deployment qualification,Compare neighbor-family send_community in CONFIG_DB with FRR state and a peer UPDATE. Check type 32 separately from standard or extended communities.,,,,,,,,
 sonic,Routing,AS path lists,V,typed fragment,,local-readback,244,deployment qualification,Run isolated image checks on the target release,,,,,,,,
 sonic,Routing,Route maps,V,typed fragment,,local-readback,72 73 74 75 996 1003,deployment qualification,Run isolated image checks on the target release,,,,,,,,
 sonic,Routing,Routing Policy Language,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,"Verify upstream package, configuration ownership and persistence on the pinned image. Single image test if supported. Verify a native route-policy language with named sets, explicit disposition and call semantics. Check unresolved references separately.",,,,,,,,

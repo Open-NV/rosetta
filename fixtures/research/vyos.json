@@ -3215,7 +3215,7 @@
   {
     "id": "vyos-largecomm-field-bounds",
     "feature": "bgp-large-communities",
-    "source": "https://raw.githubusercontent.com/vyos/vyos-1x/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/validators/bgp-large-community",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/validators/bgp-large-community",
     "assumption": "The upstream field validator allows 32-bit local data including zero. Confirm target release compatibility and reserved administrator policy.",
     "native": "set policy route-map LIMITS rule 30 action permit\nset policy route-map LIMITS rule 30 set large-community replace '4200000001:0:4294967295'\n"
   }

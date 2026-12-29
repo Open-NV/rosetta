@@ -351,6 +351,10 @@ LAB_OBJECTIVES = {
         "On the target image, check IPv4 and IPv6 ping and trace behavior, source selection, "
         "hop limits, filtering and actual packet responses"
     ),
+    ("sonic", "BGP large communities"): (
+        "Compare neighbor-family send_community in CONFIG_DB with FRR state and a peer UPDATE. "
+        "Check type 32 separately from standard or extended communities."
+    ),
     ("sonic", "IS-IS"): (
         "Verify native SONiC configuration delivery and persistence before testing NET, "
         "levels, adjacency, learned routes, withdrawal and restoration between peers"

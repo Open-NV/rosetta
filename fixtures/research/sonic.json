@@ -3379,5 +3379,47 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
     "assumption": "Community SONiC VS synthetic IPv4 AF. Distinguish explicit false from an omitted warning flag without manufacturing a restart interval. Database storage alone cannot confirm peer behavior or forwarding.",
     "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.88\": {\n      \"asn\": \"64513\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.88|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"max_prefix_limit\": \"900\",\n      \"max_prefix_warning_only\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-large-community-ipv4-large",
+    "feature": "bgp-large-community-send",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "Pinned SONiC BGP common YANG send_community enum value large on an explicit ipv4_unicast neighbor AF. CONFIG_DB storage and scalar shape only; no BGP session, attribute advertisement or peer receipt is exercised.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64520\",\n      \"router_id\": \"192.0.2.210\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|198.51.100.210\": {\n      \"asn\": \"64521\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|198.51.100.210|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"send_community\": \"large\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-large-community-ipv4-all",
+    "feature": "bgp-large-community-send",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "Pinned SONiC BGP common YANG send_community enum value all on an explicit ipv4_unicast neighbor AF. CONFIG_DB storage and scalar shape only; no BGP session, attribute advertisement or peer receipt is exercised.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64520\",\n      \"router_id\": \"192.0.2.210\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|198.51.100.211\": {\n      \"asn\": \"64521\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|198.51.100.211|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"send_community\": \"all\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-large-community-ipv4-standard",
+    "feature": "bgp-large-community-send",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "Pinned SONiC BGP common YANG send_community enum value standard on an explicit ipv4_unicast neighbor AF. CONFIG_DB storage and scalar shape only; no BGP session, attribute advertisement or peer receipt is exercised.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64520\",\n      \"router_id\": \"192.0.2.210\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|198.51.100.212\": {\n      \"asn\": \"64521\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|198.51.100.212|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"send_community\": \"standard\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-large-community-ipv6-large",
+    "feature": "bgp-large-community-send",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "Pinned SONiC BGP common YANG send_community enum value large on an explicit ipv6_unicast neighbor AF. CONFIG_DB storage and scalar shape only; no BGP session, attribute advertisement or peer receipt is exercised.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64520\",\n      \"router_id\": \"192.0.2.210\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|2001:db8:feed:1::10\": {\n      \"asn\": \"64521\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|2001:db8:feed:1::10|ipv6_unicast\": {\n      \"admin_status\": \"up\",\n      \"send_community\": \"large\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-large-community-ipv6-all",
+    "feature": "bgp-large-community-send",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "Pinned SONiC BGP common YANG send_community enum value all on an explicit ipv6_unicast neighbor AF. CONFIG_DB storage and scalar shape only; no BGP session, attribute advertisement or peer receipt is exercised.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64520\",\n      \"router_id\": \"192.0.2.210\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|2001:db8:feed:1::11\": {\n      \"asn\": \"64521\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|2001:db8:feed:1::11|ipv6_unicast\": {\n      \"admin_status\": \"up\",\n      \"send_community\": \"all\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-large-community-ipv6-standard",
+    "feature": "bgp-large-community-send",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "Pinned SONiC BGP common YANG send_community enum value standard on an explicit ipv6_unicast neighbor AF. CONFIG_DB storage and scalar shape only; no BGP session, attribute advertisement or peer receipt is exercised.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64520\",\n      \"router_id\": \"192.0.2.210\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|2001:db8:feed:1::12\": {\n      \"asn\": \"64521\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|2001:db8:feed:1::12|ipv6_unicast\": {\n      \"admin_status\": \"up\",\n      \"send_community\": \"standard\"\n    }\n  }\n}\n"
   }
 ]
