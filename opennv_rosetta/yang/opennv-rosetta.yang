@@ -32,6 +32,10 @@ module opennv-rosetta {
        Add IOS XR NCS 540 IKEv2 proposals, policies and tunnel transforms.
        Represent Catalyst, Nexus and EOS Ethernet aggregation controls,
        including member priorities, minimum links and failure policy.
+       Preserve source-specific route-map metrics, relative operations,
+       VyOS round-trip time and five-component EIGRP metrics. Represent
+       IOS XR MED literals, offsets and symbolic values separately.
+       Preserve SONiC actions on statements in declared policy sets.
        Keep centralized Controller policies in opennv-sdwan-controller.";
   }
   revision 2026-12-28 {
@@ -326,6 +330,21 @@ module opennv-rosetta {
     leaf ge { type uint8 { range "0..128"; } }
     leaf le { type uint8 { range "0..128"; } }
     leaf eq { type uint8 { range "0..128"; } }
+  }
+  grouping sonic-policy-actions {
+    container sonic-actions {
+      presence "Explicit SONiC route-map set actions.";
+      leaf profile {
+        type enumeration { enum sonic; }
+        mandatory true;
+      }
+      leaf med { type uint32; }
+      leaf-list community-inline {
+        type string { pattern '[0-9]{1,5}:[0-9]{1,5}'; }
+        ordered-by user;
+      }
+      must "med or community-inline";
+    }
   }
   grouping policy-actions {
     leaf local-preference { type uint32; }
@@ -2793,6 +2812,9 @@ module opennv-rosetta {
         leaf match-protocol {
           type enumeration { enum bgp; enum connected; enum ospf; enum ospf3; enum static; }
         }
+        leaf local-preference { type uint32; }
+        uses sonic-policy-actions;
+        must "action = 'permit' or not(local-preference or sonic-actions)";
       }
       list redistribution {
         key "vrf source-protocol destination-protocol address-family";
@@ -5922,19 +5944,58 @@ module opennv-rosetta {
           leaf match-ipv6-prefix-list { type identifier; }
           leaf match-community { type identifier; }
           leaf match-as-path { type identifier; }
-          container sonic-actions {
-            presence "Explicit SONiC route-map set actions.";
+          container set-metric {
+            presence "A native route-map set metric action.";
+            must "../action = 'permit' and not(../pbr or ../sonic-actions)";
             leaf profile {
-              type enumeration { enum sonic; }
+              type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; enum eos; enum vyos; }
               mandatory true;
             }
-            leaf med { type uint32; }
-            leaf-list community-inline {
-              type string { pattern '[0-9]{1,5}:[0-9]{1,5}'; }
-              ordered-by user;
+            choice kind {
+              mandatory true;
+              case scalar {
+                leaf operation {
+                  type enumeration { enum replace; enum increase; enum decrease; }
+                  mandatory true;
+                  must "../profile != 'iosxe_sdwan' or . = 'replace'";
+                }
+                choice operand {
+                  mandatory true;
+                  leaf value {
+                    type uint32;
+                    must "../profile != 'eos' or . > 0";
+                    must "../profile != 'ios' or . <= 294967295";
+                    description "Amount, never the inferred result of applying this action.";
+                  }
+                  leaf rtt {
+                    type boolean;
+                    must ". = 'true' and ../profile = 'vyos'";
+                    description "VyOS round-trip time operand, including signed adjustments.";
+                  }
+                }
+              }
+              container eigrp {
+                presence "All five components in native order.";
+                must "../profile = 'ios' or ../profile = 'iosxe' or ../profile = 'nxos'";
+                leaf bandwidth-kbps { type uint32; mandatory true; units "kilobits per second"; }
+                leaf delay-tens-us { type uint32; mandatory true; units "tens of microseconds"; }
+                leaf reliability { type uint8; mandatory true; }
+                leaf loading {
+                  type uint8;
+                  mandatory true;
+                  must "../../profile = 'ios' or . > 0";
+                }
+                leaf mtu {
+                  type uint32;
+                  units "bytes";
+                  mandatory true;
+                  must "../../profile = 'ios' or . > 0";
+                  must "../../profile != 'nxos' or . <= 16777215";
+                }
+              }
             }
-            must "med or community-inline";
           }
+          uses sonic-policy-actions;
           leaf nxos-match-rpki {
             type enumeration { enum valid; enum invalid; enum not-found; }
             description "NX-OS inbound BGP origin validation match. Never infer a state.";
@@ -5948,11 +6009,26 @@ module opennv-rosetta {
           action and pass for a named prefix set with an explicit drop otherwise.";
         leaf drop-all {
           type boolean;
-          must ". = 'true' and not(../prefix-set-ref or ../add-community or ../local-preference)";
+          must ". = 'true' and not(../prefix-set-ref or ../add-community or ../local-preference or ../set-med)";
           description "Unconditional drop with no match or attribute changes.";
         }
         leaf name { type identifier; }
         leaf prefix-set-ref { type identifier; }
+        container set-med {
+          presence "Set the IOS XR BGP multi-exit discriminator.";
+          choice expression {
+            mandatory true;
+            leaf value { type uint32; }
+            leaf increase { type uint32; }
+            leaf decrease { type uint32; }
+            leaf source {
+              type enumeration { enum igp-cost; enum max-reachable; }
+              description
+                "IGP cost requires outbound BGP. Preserve max-reachable
+                 separately from a numeric maximum.";
+            }
+          }
+        }
         uses policy-actions;
       }
       list prefix-list {

@@ -2564,6 +2564,211 @@
       }
     }
   },
+  "sonic-declared-med-75": {
+    "native_sha256": "2743eb3085b349764c041e9af54b8b28a11294922d9a9e29f3eb56558f3b07c8",
+    "statements": 2,
+    "syntax_sha256": "6d5a57718cd48c81597dc017e98f3f5c5bbb8ab70dcf94dd96462c09e60303a5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-redistribution": {
+          "profile": "sonic",
+          "route-map-set": [
+            {
+              "name": "LAB-EXPORT"
+            }
+          ],
+          "route-map-statement": [
+            {
+              "action": "permit",
+              "name": "LAB-EXPORT",
+              "sequence": 10,
+              "sonic-actions": {
+                "med": 75,
+                "profile": "sonic"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-declared-med-community": {
+    "native_sha256": "12cd10cf943c03e86533dca610f1f3c1c53de4448e49131dfa8b358b2fe35b5a",
+    "statements": 2,
+    "syntax_sha256": "c71d9182873815910ccf7917165be507e11bfeffa53bce0425994138346a0b1e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-redistribution": {
+          "profile": "sonic",
+          "route-map-set": [
+            {
+              "name": "LAB-EXPORT"
+            }
+          ],
+          "route-map-statement": [
+            {
+              "action": "permit",
+              "name": "LAB-EXPORT",
+              "sequence": 10,
+              "sonic-actions": {
+                "community-inline": [
+                  "64512:1",
+                  "64512:2"
+                ],
+                "med": 75,
+                "profile": "sonic"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-declared-med-ebgp": {
+    "native_sha256": "689e7f0b55b987a0e6aa02d45d6eeea757149c4243071224ef9e7730e731d2fd",
+    "statements": 5,
+    "syntax_sha256": "015e6eada64a3f3891898375702ebf6b0835137a2cb61d2da165f245fd169563",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "sonic-bgp": {
+          "profile": "sonic",
+          "scoped-session": [
+            {
+              "address": "192.0.2.2",
+              "remote-as": 64513,
+              "vrf": "default"
+            }
+          ],
+          "session-family": [
+            {
+              "address": "192.0.2.2",
+              "admin-status": "up",
+              "family": "ipv4-unicast",
+              "route-map-out": "LAB-EXPORT",
+              "vrf": "default"
+            }
+          ]
+        },
+        "sonic-redistribution": {
+          "profile": "sonic",
+          "route-map-set": [
+            {
+              "name": "LAB-EXPORT"
+            }
+          ],
+          "route-map-statement": [
+            {
+              "action": "permit",
+              "local-preference": 150,
+              "name": "LAB-EXPORT",
+              "sequence": 10,
+              "sonic-actions": {
+                "community-inline": [
+                  "64512:1",
+                  "64512:2"
+                ],
+                "med": 75,
+                "profile": "sonic"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-declared-med-preference": {
+    "native_sha256": "4e75325f149b6a278e643f4905cb396685f51ecc63206a53438ac2104d4ee6ea",
+    "statements": 2,
+    "syntax_sha256": "38a9045b11d62ca2f90792c0010b0fbd85171e9ca393321a8c12fa9859e83521",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-redistribution": {
+          "profile": "sonic",
+          "route-map-set": [
+            {
+              "name": "LAB-EXPORT"
+            }
+          ],
+          "route-map-statement": [
+            {
+              "action": "permit",
+              "local-preference": 150,
+              "name": "LAB-EXPORT",
+              "sequence": 10,
+              "sonic-actions": {
+                "med": 75,
+                "profile": "sonic"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-declared-med-upper": {
+    "native_sha256": "e3fb92bcd7aa4be2c38afa6a6f5d0979ff0869ab821237b055374c6b950424c8",
+    "statements": 2,
+    "syntax_sha256": "9b4ada8f87dd448e0cb4261aef3109bcf88d7159b564c1634b71fb17fdba9ac5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-redistribution": {
+          "profile": "sonic",
+          "route-map-set": [
+            {
+              "name": "LAB-EXPORT"
+            }
+          ],
+          "route-map-statement": [
+            {
+              "action": "permit",
+              "name": "LAB-EXPORT",
+              "sequence": 10,
+              "sonic-actions": {
+                "med": 4294967295,
+                "profile": "sonic"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-declared-med-zero": {
+    "native_sha256": "c6dc216aaf484d09b569e49aefb24e1348f79554d45e12c1c306800f74e842e9",
+    "statements": 2,
+    "syntax_sha256": "81ed22fdf6eafc99cb3f2ddca85207b504840b9697c6edad07de95d0bb7a721b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-redistribution": {
+          "profile": "sonic",
+          "route-map-set": [
+            {
+              "name": "LAB-EXPORT"
+            }
+          ],
+          "route-map-statement": [
+            {
+              "action": "permit",
+              "name": "LAB-EXPORT",
+              "sequence": 10,
+              "sonic-actions": {
+                "med": 0,
+                "profile": "sonic"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-dhcp-relay": {
     "native_sha256": "6c42a5ce5afe552bf5d3e5b1cf9749057f7fafc6d48dbcd437ff925510df2aba",
     "statements": 1,

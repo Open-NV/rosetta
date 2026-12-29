@@ -28,21 +28,29 @@ ATTACHMENTS = (
 )
 
 
-def steps(base):
+def maps(med=False):
+    if not med:
+        return MAPS
+    # The original export filter continues from 10 to 20. Only the
+    # surviving prefix reaches permit 30 and receives the new MED.
+    return {**MAPS, "route-map LAB-EOS-OUT permit 30": (OUT_BOTH, "set metric 75")}
+
+
+def steps(base, med=False):
     start = next(i for i, (cmd, _) in enumerate(base) if cmd.startswith("ip prefix-list "))
     end = base.index(("router bgp 64512", "bgp"))
     policy = [(cmd, "global") for cmd in PREFIXES]
-    for header, children in MAPS.items():
+    for header, children in maps(med).items():
         policy.append((header, "route-map"))
         policy.extend((child, "route-map") for child in children)
         policy.append(("exit", "global"))
     return base[:start] + policy + base[end:]
 
 
-def selected_config(running):
+def selected_config(running, med=False):
     """Only return exact, scoped, unique policy lines for this disposable guest."""
     wanted = [(None, line) for line in PREFIXES]
-    for header, children in MAPS.items():
+    for header, children in maps(med).items():
         wanted.append((None, header))
         wanted.extend((header, child) for child in children)
     bgp = "router bgp 64512"

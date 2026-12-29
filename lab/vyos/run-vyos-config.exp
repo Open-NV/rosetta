@@ -28,7 +28,7 @@ if {$phase eq "policy"} {
     set raw_file "$work/bgpcontrols.raw.txt"
     set readback_start "ROSETTA_BGPCONTROLS_READBACK_START"
     set readback_end "ROSETTA_BGPCONTROLS_READBACK_END"
-} elseif {$phase in {webproxy ipoe updates reststrict restauth containerlog containeridle containerbridge ntpptp offload transit v3links rings segment igp multicast discovery wan links bridgevlans relayedge relaydual bgpedge access pbr fabric edge-services mgmt nat64 cgnat filter ipsec bgppolicy monitoring conntrack}} {
+} elseif {$phase in {webproxy ipoe updates reststrict restauth containerlog containeridle containerbridge ntpptp offload transit v3links rings segment igp multicast discovery wan links bridgevlans relayedge relaydual bgpedge access pbr metric fabric edge-services mgmt nat64 cgnat filter ipsec bgppolicy monitoring conntrack}} {
     set candidate_file "$work/$phase.set"
     set raw_file "$work/$phase.raw.txt"
     set readback_start "ROSETTA_[string toupper $phase]_READBACK_START"
@@ -58,6 +58,22 @@ proc issue {command prompt} {
         -re $prompt { return }
         timeout { puts stderr "TIMED OUT waiting for a VyOS prompt"; exit 124 }
         eof { puts stderr "QEMU exited during the VyOS session"; exit 1 }
+    }
+}
+
+proc try_metric {command prompt} {
+    send -- "$command\r"
+    expect {
+        -re {(?i)(invalid (command|value)|value validation failed|set failed|configuration path .*not valid|error:)} {
+            expect {
+                -re $prompt { return 0 }
+                timeout { puts stderr "TIMED OUT recovering from a rejected metric variant"; exit 124 }
+                eof { puts stderr "QEMU exited after a rejected metric variant"; exit 1 }
+            }
+        }
+        -re $prompt { return 1 }
+        timeout { puts stderr "TIMED OUT waiting for a metric variant result"; exit 124 }
+        eof { puts stderr "QEMU exited during a metric variant"; exit 1 }
     }
 }
 
@@ -107,7 +123,7 @@ set cfg_prompt {vyos@[^\r\n]+# *$}
 issue "set terminal length 0" $op_prompt
 if {$phase eq "relaydual"} { issue "stty cols 180" $op_prompt }
 log_file -a -noappend $raw_file
-if {$phase in {webproxy ipoe updates reststrict restauth containerlog containeridle containerbridge ntpptp offload transit v3links rings segment igp multicast discovery wan links bond evpnbond bridgevlans relayedge relaydual bgpedge access pbr fabric edge-services mgmt nat64 cgnat filter ipsec bgppolicy monitoring conntrack}} {
+if {$phase in {webproxy ipoe updates reststrict restauth containerlog containeridle containerbridge ntpptp offload transit v3links rings segment igp multicast discovery wan links bond evpnbond bridgevlans relayedge relaydual bgpedge access pbr metric fabric edge-services mgmt nat64 cgnat filter ipsec bgppolicy monitoring conntrack}} {
     send_log "\nROSETTA_[string toupper $phase]_INITIAL_START\n"
     issue "show configuration commands" $op_prompt
     send_log "\nROSETTA_[string toupper $phase]_INITIAL_END\n"
@@ -126,9 +142,41 @@ if {$phase eq "rings"} {
 }
 issue "configure" $cfg_prompt
 set source_file [open $candidate_file r]
-while {[gets $source_file command] >= 0} {
-    if {[string trim $command] eq ""} { continue }
-    issue $command $cfg_prompt
+if {$phase eq "metric"} {
+    set metric_names {
+        LAB-METRIC-ABS-0 LAB-METRIC-ABS-75 LAB-METRIC-ABS-MAX
+        LAB-METRIC-INC-10 LAB-METRIC-DEC-10 LAB-METRIC-RTT
+        LAB-METRIC-INC-RTT LAB-METRIC-DEC-RTT
+    }
+    set variant_index 0
+    while {[gets $source_file metric_command] >= 0} {
+        if {[string trim $metric_command] eq ""} { continue }
+        if {[gets $source_file action_command] < 0} {
+            puts stderr "Incomplete fixed metric variant in scratch candidate."
+            exit 1
+        }
+        incr variant_index
+        if {$variant_index > [llength $metric_names]} {
+            puts stderr "Too many fixed metric variants in scratch candidate."
+            exit 1
+        }
+        set variant_name [lindex $metric_names [expr {$variant_index - 1}]]
+        if {[try_metric $metric_command $cfg_prompt]} {
+            issue $action_command $cfg_prompt
+            send_log "\nROSETTA_METRIC_VARIANT_ACCEPTED:$variant_index:$variant_name\n"
+        } else {
+            send_log "\nROSETTA_METRIC_VARIANT_REJECTED:$variant_index:$variant_name\n"
+        }
+    }
+    if {$variant_index != [llength $metric_names]} {
+        puts stderr "Fixed metric candidate did not contain all eight variants."
+        exit 1
+    }
+} else {
+    while {[gets $source_file command] >= 0} {
+        if {[string trim $command] eq ""} { continue }
+        issue $command $cfg_prompt
+    }
 }
 close $source_file
 if {$phase eq "restauth"} {

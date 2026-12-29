@@ -262,7 +262,7 @@
     "id": "cedge-set-metric-extension",
     "feature": "route-map",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html",
-    "assumption": "Cisco IOS XE Catalyst SD-WAN route-map extension outside the current parser subset. Set metric changes the route metric or BGP MED according to its application context.",
+    "assumption": "Catalyst SD-WAN qualified CLI scalar metric. LAB-V4 is external here. Review the service VPN, Manager delivery and intended routing protocol before use.",
     "native": "route-map LAB-CE-MED permit 10\n match ip address prefix-list LAB-V4\n set metric 70\n"
   },
   {
@@ -1545,5 +1545,19 @@
     "native": "interface GigabitEthernet1\n description TRANSPORT-WAN\n ip address dhcp\n no shutdown\n",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
     "assumption": "Catalyst SD-WAN CLI template for the Ethernet transport interface, qualified IPv4 client form from 17.2.1v. Manager preview, attachment and lease negotiation are untested."
+  },
+  {
+    "id": "iosxe-sdwan-policy-metric-absolute",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html",
+    "assumption": "Qualified CLI template example for an explicit scalar. Review Manager preview and device readback in the intended service VPN.",
+    "native": "route-map LAB-METRIC permit 10\n set metric 5\n"
+  },
+  {
+    "id": "iosxe-sdwan-policy-metric-filtered",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html",
+    "assumption": "Self-contained match and metric for a service-side policy. Check template ownership, Manager delivery and the protocol using this map.",
+    "native": "ip prefix-list LAB-V4 seq 10 permit 198.51.100.0/24\nroute-map LAB-CE-MED permit 10\n match ip address prefix-list LAB-V4\n set metric 70\nroute-map LAB-CE-MED deny 100\n"
   }
 ]

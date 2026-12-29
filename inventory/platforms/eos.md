@@ -164,7 +164,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Prefix sets | V | [local-rejection 212](#source-212) · [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 352](#source-352) · [local-control-plane 353](#source-353) · [local-control-plane 640](#source-640) · [local-control-plane 641](#source-641) · [local-readback 767](#source-767) · [local-control-plane 869](#source-869) · [local-readback 884](#source-884) | [Path](../schema/search.md#match-eos-prefix-sets) | [Vector 7](../../fixtures/typed/eos.json#L907) · [Strict 4](../../fixtures/research/eos.json#L220) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
 | Community sets | V | [local-rejection 304](#source-304) · [local-readback 307](#source-307) | [Path](../schema/search.md#match-eos-community-sets) | [Strict 1](../../fixtures/research/eos.json#L871) | Standard, expanded, extended, large, regex, exact and additive |
 | AS path lists | V | [local-mismatch 305](#source-305) · [local-readback 307](#source-307) | [Path](../schema/search.md#match-eos-as-path-lists) | [Strict 1](../../fixtures/research/eos.json#L878) | Regex, AS sets, dotted notation, private AS and ordering |
-| Route maps | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 307](#source-307) · [local-readback 352](#source-352) · [local-control-plane 353](#source-353) · [local-control-plane 640](#source-640) · [local-control-plane 641](#source-641) · [local-control-plane 869](#source-869) | — | [Vector 9](../../fixtures/typed/eos.json#L693) · [Strict 5](../../fixtures/research/eos.json#L248) · [Inspect 1](../../fixtures/research/eos.json#L59) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
+| Route maps | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 307](#source-307) · [local-readback 352](#source-352) · [local-control-plane 353](#source-353) · [local-control-plane 640](#source-640) · [local-control-plane 641](#source-641) · [local-control-plane 869](#source-869) · [documented 994](#source-994) | — | [Vector 9](../../fixtures/typed/eos.json#L693) · [Strict 10](../../fixtures/research/eos.json#L248) · [Inspect 1](../../fixtures/research/eos.json#L59) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
 | Routing Policy Language | ? | [caveat 919](#source-919) | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
 
 ## BGP
@@ -1555,3 +1555,9 @@ With minimum two and review interval zero the bundle went down on losing one mem
 **local-software-forwarding** · [cEOSarm 4.35.8M LACP threshold trial 1 transit](../../fixtures/captures/eos/lacp/threshold-1.json)
 
 Far-to-bond replies were three, zero and three across baseline, loss and recovery. The far gateway returned all nine replies. The two settings were changed together.
+
+### Source 994
+
+**documented** · [EOS ACLs and route maps](https://www.arista.com/en/um-eos/eos-acls-and-route-maps)
+
+The reference describes a positive scalar and separate plus and minus tokens. Verify accepted spelling and the advertised MED.

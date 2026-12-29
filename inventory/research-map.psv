@@ -3101,3 +3101,56 @@ sonic-lacp-one-of-two|LACP
 sonic-lacp-two-of-two|Port aggregation
 sonic-lacp-two-of-three|LACP
 sonic-lacp-tagged-route|Static routes
+iosxe-policy-metric-dual-stack|Route maps
+iosxe-policy-metric-absolute|Route maps
+iosxe-policy-metric-upper|Route maps
+iosxe-policy-metric-zero|Route maps
+iosxe-policy-metric-increase|Route maps
+iosxe-policy-metric-decrease|Route maps
+iosxe-policy-metric-eigrp|Route maps
+iosxe-policy-metric-eigrp-jumbo|Route maps
+ios-policy-metric-absolute|Route maps
+ios-policy-metric-upper|Route maps
+ios-policy-metric-zero|Route maps
+ios-policy-metric-increase|Route maps
+ios-policy-metric-decrease|Route maps
+ios-policy-metric-eigrp|Route maps
+ios-policy-metric-eigrp-jumbo|Route maps
+nxos-policy-metric-absolute|Route maps
+nxos-policy-metric-upper|Route maps
+nxos-policy-metric-zero|Route maps
+nxos-policy-metric-increase|Route maps
+nxos-policy-metric-decrease|Route maps
+nxos-policy-metric-eigrp|Route maps
+nxos-policy-metric-eigrp-jumbo|Route maps
+nxos-policy-metric-eigrp-redistribution|Route maps
+iosxe-sdwan-policy-metric-absolute|Route maps
+iosxe-sdwan-policy-metric-filtered|Route maps
+eos-policy-metric-three-clauses|Route maps
+eos-policy-metric-minimum|Route maps
+eos-policy-metric-maximum|Route maps
+eos-policy-metric-increase|Route maps
+eos-policy-metric-decrease|Route maps
+vyos-policy-metric-zero|Route maps
+vyos-policy-metric-scalar|Route maps
+vyos-policy-metric-maximum|Route maps
+vyos-policy-metric-increase|Route maps
+vyos-policy-metric-decrease|Route maps
+vyos-policy-metric-rtt|Route maps
+vyos-policy-metric-increase-rtt|Route maps
+vyos-policy-metric-decrease-rtt|Route maps
+iosxr-rpl-med-zero|Routing Policy Language
+iosxr-rpl-med-absolute|Routing Policy Language
+iosxr-rpl-med-maximum|Routing Policy Language
+iosxr-rpl-med-max-reachable|Routing Policy Language
+iosxr-rpl-med-increase|Routing Policy Language
+iosxr-rpl-med-decrease|Routing Policy Language
+iosxr-rpl-med-igp-cost|Routing Policy Language
+iosxr-rpl-med-egress|Routing Policy Language
+iosxr-rpl-med-destination|Routing Policy Language
+sonic-declared-med-75|Route maps
+sonic-declared-med-zero|Route maps
+sonic-declared-med-upper|Route maps
+sonic-declared-med-preference|Route maps
+sonic-declared-med-community|Route maps
+sonic-declared-med-ebgp|Route maps

@@ -3,7 +3,7 @@
 import re
 from dataclasses import dataclass, field
 
-from . import bgp_filters, pbr
+from . import bgp_filters, pbr, route_metric, sonic_policy_actions
 from .bgp_filters import community
 from .model import ConfigError
 from .policy import LIST_PLATFORMS, decimal, store
@@ -13,6 +13,9 @@ MATCH = {"ip": "match-ipv4-prefix-list", "ipv6": "match-ipv6-prefix-list"}
 
 
 def action(row, command, xr):
+    if xr and command.startswith("set med "):
+        store(row, "set-med", route_metric.parse_xr(command.removeprefix("set med ")))
+        return True
     if m := re.fullmatch(r"set local-preference ([0-9]+)", command):
         store(row, "local-preference", decimal(m[1], 4294967295))
         return True
@@ -81,7 +84,16 @@ def _validate_flow(statements, target=None):
         raise ConfigError("Duplicate or empty route-map sequence list")
     highest = max(indices)
     source = target
+    vector = None
     for row in statements:
+        if "set-metric" in row:
+            metric = row["set-metric"]
+            source = route_metric.validate(metric, source)
+            if row.get("action") != "permit":
+                raise ConfigError("Deny with a metric is outside this profile")
+            if vector is not None and vector != ("eigrp" in metric):
+                raise ConfigError("Mixed scalar and EIGRP metric forms in one route map")
+            vector = "eigrp" in metric
         if "on-match" not in row:
             continue
         flow = row["on-match"]
@@ -105,9 +117,9 @@ def _validate_flow(statements, target=None):
             raise ConfigError("Expected exactly one route-map continuation target")
     if source is not None and highest > _limit(source):
         raise ConfigError("Route-map sequence exceeds the profile range")
-    if any("on-match" in row for row in statements):
+    if vector is not None or any("on-match" in row for row in statements):
         if any("pbr" in row or "sonic-actions" in row for row in statements):
-            raise ConfigError("Route-map continuation requires a routing policy")
+            raise ConfigError("Route-map continuation or metric requires a routing policy")
         if source != "nxos" and any("nxos-match-rpki" in row for row in statements):
             raise ConfigError("NX-OS RPKI clauses cannot mix with another route-map profile")
 
@@ -132,27 +144,7 @@ def validate_maps(policy):
             if "sonic-actions" in row:
                 if row.keys() - {"sequence", "action", "local-preference", "sonic-actions"}:
                     raise ConfigError("Cannot mix SONiC set actions with other route-map dialects")
-                actions = row["sonic-actions"]
-                if not isinstance(actions, dict) or actions.get("profile") != "sonic":
-                    raise ConfigError("SONiC route-map actions require the SONiC profile")
-                if set(actions) - {"profile", "med", "community-inline"} or len(actions) == 1:
-                    raise ConfigError("Unsupported or empty SONiC route-map actions")
-                if "med" in actions and (
-                    type(actions["med"]) is not int or not 0 <= actions["med"] <= 4294967295
-                ):
-                    raise ConfigError("Route-map MED is outside the supported range")
-                if "community-inline" in actions:
-                    values = actions["community-inline"]
-                    if not isinstance(values, list) or not values:
-                        raise ConfigError(
-                            "Inline SONiC communities must be a nonempty ordered list"
-                        )
-                    for value in values:
-                        if not isinstance(value, str):
-                            raise ConfigError("Invalid inline SONiC community")
-                        community(value)
-                    if len(set(values)) != len(values):
-                        raise ConfigError("Duplicate inline SONiC community")
+                sonic_policy_actions.validate(row)
             if row["action"] == "deny" and (
                 {"add-community", "local-preference"}.intersection(row) or "sonic-actions" in row
             ):
@@ -164,6 +156,8 @@ def validate_maps(policy):
             raise ConfigError("An unconditional drop cannot carry actions or match conditions")
         if "add-community" in row:
             community(row["add-community"])
+        if "set-med" in row:
+            route_metric.render_xr(row["set-med"])
 
 
 @dataclass
@@ -224,6 +218,13 @@ class RouteMaps:
             return True
         if len(s.parents) == 1 and (header := re.fullmatch(CLAUSE, s.parents[0])):
             row = self.statement(header[1], header[3], platform)
+            if s.command.startswith("set metric "):
+                store(
+                    row,
+                    "set-metric",
+                    route_metric.parse(platform, s.command.removeprefix("set metric ")),
+                )
+                return True
             if platform in CONTINUE_CLI and (
                 m := re.fullmatch(r"continue(?: ([0-9]+))?", s.command)
             ):
@@ -261,6 +262,8 @@ class RouteMaps:
                         store(row, "action", disposition)
                     case ("match", ("ip" | "ipv6") as af, "address", "prefix-list", value):
                         store(row, MATCH[af], value)
+                    case ("set", "metric", value):
+                        store(row, "set-metric", route_metric.parse("vyos", value))
                     case ("set", "local-preference", value):
                         store(row, "local-preference", decimal(value, 4294967295))
                     case ("set", "community", "add", value):
@@ -282,7 +285,7 @@ class RouteMaps:
             or "route_operation" not in fields
         ):
             return False
-        if set(fields) - {"route_operation", "set_local_pref", "set_med", "set_community_inline"}:
+        if set(fields) - {"route_operation"} - sonic_policy_actions.NATIVE:
             return False
         if not isinstance(fields["route_operation"], str) or fields["route_operation"] not in {
             "permit",
@@ -291,22 +294,7 @@ class RouteMaps:
             raise ConfigError("Invalid SONiC route-map operation")
         row = self.statement(name, number)
         store(row, "action", fields["route_operation"])
-        if "set_local_pref" in fields:
-            store(row, "local-preference", decimal(fields["set_local_pref"], 4294967295))
-        if "set_med" in fields or "set_community_inline" in fields:
-            actions = {"profile": "sonic"}
-            if "set_med" in fields:
-                actions["med"] = decimal(fields["set_med"], 4294967295)
-            if "set_community_inline" in fields:
-                values = fields["set_community_inline"]
-                if (
-                    not isinstance(values, list)
-                    or not values
-                    or any(not isinstance(value, str) for value in values)
-                ):
-                    raise ConfigError("Expected nonempty SONiC inline community list")
-                actions["community-inline"] = [community(value) for value in values]
-            store(row, "sonic-actions", actions)
+        sonic_policy_actions.consume(row, fields)
         return True
 
     def data(self):
@@ -340,6 +328,8 @@ def render(platform, policy, db=None):
             lines.append(indent + f"set local-preference {row['local-preference']}")
         if "add-community" in row:
             lines.append(indent + f"set community ({row['add-community']}) additive")
+        if "set-med" in row:
+            lines.append(indent + "set med " + route_metric.render_xr(row["set-med"]))
         lines.append(indent + "pass")
         if ref:
             lines.extend([" else", "  drop", " endif"])
@@ -352,16 +342,7 @@ def render(platform, policy, db=None):
                 if set(row) - {"sequence", "action", "local-preference", "sonic-actions"}:
                     raise ConfigError("Unsupported SONiC route map attributes")
                 fields = {"route_operation": row["action"]}
-                if "local-preference" in row:
-                    fields["set_local_pref"] = str(row["local-preference"])
-                if "sonic-actions" in row:
-                    actions = row["sonic-actions"]
-                    if actions["profile"] != "sonic":
-                        raise ConfigError("SONiC route map action profile mismatch")
-                    if "med" in actions:
-                        fields["set_med"] = str(actions["med"])
-                    if "community-inline" in actions:
-                        fields["set_community_inline"] = list(actions["community-inline"])
+                fields.update(sonic_policy_actions.render(row))
                 store(db.setdefault("ROUTE_MAP", {}), f"{name}|{index}", fields)
                 continue
             if platform != "sonic" and "sonic-actions" in row:
@@ -396,6 +377,10 @@ def render(platform, policy, db=None):
                     else f"set community {comm} additive"
                 )
                 lines.append(body + cmd)
+            if "set-metric" in row:
+                lines.append(
+                    body + "set metric " + route_metric.render(platform, row["set-metric"])
+                )
             if flow := row.get("on-match"):
                 if platform == "vyos":
                     suffix = "next" if "next" in flow else f"goto {flow['goto']}"

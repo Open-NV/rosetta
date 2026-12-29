@@ -1,0 +1,16 @@
+set policy route-map LAB-METRIC-ABS-0 rule 10 set metric 0
+set policy route-map LAB-METRIC-ABS-0 rule 10 action permit
+set policy route-map LAB-METRIC-ABS-75 rule 10 set metric 75
+set policy route-map LAB-METRIC-ABS-75 rule 10 action permit
+set policy route-map LAB-METRIC-ABS-MAX rule 10 set metric 4294967295
+set policy route-map LAB-METRIC-ABS-MAX rule 10 action permit
+set policy route-map LAB-METRIC-INC-10 rule 10 set metric +10
+set policy route-map LAB-METRIC-INC-10 rule 10 action permit
+set policy route-map LAB-METRIC-DEC-10 rule 10 set metric -10
+set policy route-map LAB-METRIC-DEC-10 rule 10 action permit
+set policy route-map LAB-METRIC-RTT rule 10 set metric rtt
+set policy route-map LAB-METRIC-RTT rule 10 action permit
+set policy route-map LAB-METRIC-INC-RTT rule 10 set metric +rtt
+set policy route-map LAB-METRIC-INC-RTT rule 10 action permit
+set policy route-map LAB-METRIC-DEC-RTT rule 10 set metric -rtt
+set policy route-map LAB-METRIC-DEC-RTT rule 10 action permit

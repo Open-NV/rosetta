@@ -3064,5 +3064,61 @@
     "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bonding.xml.in#L110-L143",
     "assumption": "Vary inner flows independently of the outer tunnel. Check encapsulation and fragment support on the target kernel. Explicit minimum 16 on 16 synthetic Ethernet members. A compatible LACP peer is assumed. Only the syntax and offline model are checked.",
     "native": "set interfaces bonding bond10 mode 802.3ad\nset interfaces bonding bond10 lacp-rate fast\nset interfaces bonding bond10 hash-policy encap3+4\nset interfaces bonding bond10 min-links 16\nset interfaces bonding bond10 member interface eth1\nset interfaces bonding bond10 member interface eth2\nset interfaces bonding bond10 member interface eth3\nset interfaces bonding bond10 member interface eth4\nset interfaces bonding bond10 member interface eth5\nset interfaces bonding bond10 member interface eth6\nset interfaces bonding bond10 member interface eth7\nset interfaces bonding bond10 member interface eth8\nset interfaces bonding bond10 member interface eth9\nset interfaces bonding bond10 member interface eth10\nset interfaces bonding bond10 member interface eth11\nset interfaces bonding bond10 member interface eth12\nset interfaces bonding bond10 member interface eth13\nset interfaces bonding bond10 member interface eth14\nset interfaces bonding bond10 member interface eth15\nset interfaces bonding bond10 member interface eth16\n"
+  },
+  {
+    "id": "vyos-policy-metric-zero",
+    "feature": "route-map",
+    "source": "https://docs.vyos.io/en/rolling/configuration/policy/route-map.html",
+    "assumption": "One independent VyOS rule. The metric value precedes the permit action in the submitted candidate. Verify commit, FRR rendering and BGP MED behavior separately.",
+    "native": "set policy route-map LAB-METRIC-ABS-0 rule 10 set metric 0\nset policy route-map LAB-METRIC-ABS-0 rule 10 action permit\n"
+  },
+  {
+    "id": "vyos-policy-metric-scalar",
+    "feature": "route-map",
+    "source": "https://docs.vyos.io/en/rolling/configuration/policy/route-map.html",
+    "assumption": "One independent VyOS rule. The metric value precedes the permit action in the submitted candidate. Verify commit, FRR rendering and BGP MED behavior separately.",
+    "native": "set policy route-map LAB-METRIC-ABS-75 rule 10 set metric 75\nset policy route-map LAB-METRIC-ABS-75 rule 10 action permit\n"
+  },
+  {
+    "id": "vyos-policy-metric-maximum",
+    "feature": "route-map",
+    "source": "https://docs.vyos.io/en/rolling/configuration/policy/route-map.html",
+    "assumption": "One independent VyOS rule. The metric value precedes the permit action in the submitted candidate. Verify commit, FRR rendering and BGP MED behavior separately.",
+    "native": "set policy route-map LAB-METRIC-ABS-MAX rule 10 set metric 4294967295\nset policy route-map LAB-METRIC-ABS-MAX rule 10 action permit\n"
+  },
+  {
+    "id": "vyos-policy-metric-increase",
+    "feature": "route-map",
+    "source": "https://docs.vyos.io/en/rolling/configuration/policy/route-map.html",
+    "assumption": "One independent VyOS rule. The metric value precedes the permit action in the submitted candidate. Verify commit, FRR rendering and BGP MED behavior separately.",
+    "native": "set policy route-map LAB-METRIC-INC-10 rule 10 set metric +10\nset policy route-map LAB-METRIC-INC-10 rule 10 action permit\n"
+  },
+  {
+    "id": "vyos-policy-metric-decrease",
+    "feature": "route-map",
+    "source": "https://docs.vyos.io/en/rolling/configuration/policy/route-map.html",
+    "assumption": "One independent VyOS rule. The metric value precedes the permit action in the submitted candidate. Verify commit, FRR rendering and BGP MED behavior separately.",
+    "native": "set policy route-map LAB-METRIC-DEC-10 rule 10 set metric -10\nset policy route-map LAB-METRIC-DEC-10 rule 10 action permit\n"
+  },
+  {
+    "id": "vyos-policy-metric-rtt",
+    "feature": "route-map",
+    "source": "https://docs.vyos.io/en/rolling/configuration/policy/route-map.html",
+    "assumption": "One independent VyOS rule. The metric value precedes the permit action in the submitted candidate. Verify commit, FRR rendering and BGP MED behavior separately.",
+    "native": "set policy route-map LAB-METRIC-RTT rule 10 set metric rtt\nset policy route-map LAB-METRIC-RTT rule 10 action permit\n"
+  },
+  {
+    "id": "vyos-policy-metric-increase-rtt",
+    "feature": "route-map",
+    "source": "https://docs.vyos.io/en/rolling/configuration/policy/route-map.html",
+    "assumption": "One independent VyOS rule. The metric value precedes the permit action in the submitted candidate. Verify commit, FRR rendering and BGP MED behavior separately.",
+    "native": "set policy route-map LAB-METRIC-INC-RTT rule 10 set metric +rtt\nset policy route-map LAB-METRIC-INC-RTT rule 10 action permit\n"
+  },
+  {
+    "id": "vyos-policy-metric-decrease-rtt",
+    "feature": "route-map",
+    "source": "https://docs.vyos.io/en/rolling/configuration/policy/route-map.html",
+    "assumption": "One independent VyOS rule. The metric value precedes the permit action in the submitted candidate. Verify commit, FRR rendering and BGP MED behavior separately.",
+    "native": "set policy route-map LAB-METRIC-DEC-RTT rule 10 set metric -rtt\nset policy route-map LAB-METRIC-DEC-RTT rule 10 action permit\n"
   }
 ]

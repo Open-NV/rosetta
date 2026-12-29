@@ -165,7 +165,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Prefix sets | V | [local-readback 68](#source-68) · [local-readback 69](#source-69) · [local-readback 70](#source-70) · [local-readback 71](#source-71) · [local-readback 634](#source-634) | [Path](../schema/search.md#match-sonic-prefix-sets) | [Vector 7](../../fixtures/typed/sonic.json#L855) · [Strict 7](../../fixtures/research/sonic.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
 | Community sets | V | [local-readback 243](#source-243) | [Path](../schema/search.md#match-sonic-community-sets) | [Strict 1](../../fixtures/research/sonic.json#L500) | Standard, expanded, extended, large, regex, exact and additive |
 | AS path lists | V | [local-readback 244](#source-244) | [Path](../schema/search.md#match-sonic-as-path-lists) | [Strict 1](../../fixtures/research/sonic.json#L507) | Regex, AS sets, dotted notation, private AS and ordering |
-| Route maps | V | [local-readback 72](#source-72) · [local-readback 73](#source-73) · [local-readback 74](#source-74) · [local-readback 75](#source-75) | [Path](../schema/search.md#match-sonic-route-maps) | [Vector 3](../../fixtures/typed/sonic.json#L790) · [Strict 8](../../fixtures/research/sonic.json#L241) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
+| Route maps | V | [local-readback 72](#source-72) · [local-readback 73](#source-73) · [local-readback 74](#source-74) · [local-readback 75](#source-75) · [documented 996](#source-996) | [Path](../schema/search.md#match-sonic-route-maps) | [Vector 3](../../fixtures/typed/sonic.json#L790) · [Strict 14](../../fixtures/research/sonic.json#L241) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
 | Routing Policy Language | ? | — | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
 
 ## BGP
@@ -2222,3 +2222,9 @@ Four isolated CONFIG_DB writes and readbacks matched submitted values and types,
 **local-readback** · [SONiC VS master.1318746-cbd805516 tagged PortChannel route](../../fixtures/captures/sonic/campaigns/sonic-lacp-4/sonic-lacp-tagged-route.json)
 
 The route through PortChannel24.345, tagged subinterface, parent, two members and port definitions matched as stored CONFIG_DB rows. Route installation and traffic remain unverified.
+
+### Source 996
+
+**documented** · [Community SONiC route map schema 07b0b1a0](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang)
+
+Named sets and statements with MED, local preference and inline community fields. Check both CONFIG_DB storage and application by the routing daemon.

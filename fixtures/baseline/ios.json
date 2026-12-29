@@ -7876,6 +7876,205 @@
       }
     }
   },
+  "ios-policy-metric-absolute": {
+    "native_sha256": "8fab6b4afa028f8160fcad3f1f620dad091a85b72dce537ddfaf6e14186f7650",
+    "statements": 2,
+    "syntax_sha256": "89904b41b44f59446575a47ae06febeea363819a2bce8a6ef087d7ca32313b4b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "replace",
+                    "profile": "ios",
+                    "value": 75
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-policy-metric-decrease": {
+    "native_sha256": "462d543aa9782fd3d785fd077ece640ab15a6405534397b68ec9a3470725095b",
+    "statements": 2,
+    "syntax_sha256": "55ea9da3cb3938c492e15bbfefa456c4990b9ec0875776932371d5a5bfd55b12",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "decrease",
+                    "profile": "ios",
+                    "value": 10
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-policy-metric-eigrp": {
+    "native_sha256": "fe64afc83bea2fc325decb00e054c5d9ec09b4d1d678dc9cb17b17259cf9e60a",
+    "statements": 2,
+    "syntax_sha256": "fd94254dd9551a32530b8bd886fadd5a138ade91eb82612fed258d6f12cec5a6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "eigrp": {
+                      "bandwidth-kbps": 20000,
+                      "delay-tens-us": 10,
+                      "loading": 1,
+                      "mtu": 1500,
+                      "reliability": 255
+                    },
+                    "profile": "ios"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-policy-metric-eigrp-jumbo": {
+    "native_sha256": "d89d1b1711ff3b4661174643be5f27acc0aec09d7c6b1000a8565301274a8d67",
+    "statements": 2,
+    "syntax_sha256": "67d59d368a98f6de7524ebaf6b7d79ddf611a1daed0a980d1aec47a548d5c599",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "eigrp": {
+                      "bandwidth-kbps": 100000,
+                      "delay-tens-us": 45,
+                      "loading": 5,
+                      "mtu": 9000,
+                      "reliability": 255
+                    },
+                    "profile": "ios"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-policy-metric-increase": {
+    "native_sha256": "1db34d8cc772c3d4f13d3e1c393e9aabb9d58221a3fcd08a8dde849c0093d7b3",
+    "statements": 2,
+    "syntax_sha256": "3f504cfe317e894e26bc255311d50f7cf4094fe5c116df966a42bc99bd07a0e2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "increase",
+                    "profile": "ios",
+                    "value": 10
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-policy-metric-upper": {
+    "native_sha256": "f2006c901dd1260acac9cb451cef954d16b338002e853aea209fbab20ae98226",
+    "statements": 2,
+    "syntax_sha256": "9bf3da9aecbc86e7a71adb4364713b88b44f010c1f910052bfb4863ea3ff3942",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "replace",
+                    "profile": "ios",
+                    "value": 294967295
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-policy-metric-zero": {
+    "native_sha256": "17c1ff9989a405c6dbc68ad64f623a980eaa4ebb2541c9c081c56e8081f94231",
+    "statements": 2,
+    "syntax_sha256": "a7f71edd98dc0069ea6909bf56333c7e0a4cee75c985bb4da06ef2fed5cf51dd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "replace",
+                    "profile": "ios",
+                    "value": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-port-aggregation": {
     "native_sha256": "4f15a160f6011e650b1de4681cf78e74fcbedf9b71f42d2be9ce24fc59a34e18",
     "statements": 8,
@@ -9133,7 +9332,60 @@
     "native_sha256": "66a0b917d2c96269328a5ba03eab72363a89879d42e7ceb1e568c12042842384",
     "statements": 6,
     "syntax_sha256": "608af03546dfdfdca0f76ddf801f90707044250f0c0b6b00a51bb1126b61a4c5",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "10",
+              "igp-redistribution": {
+                "profile": "ios",
+                "source-protocol": [
+                  {
+                    "protocol": "static",
+                    "route-map": "LAB-REDIST",
+                    "subnets": true
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "implicit-sequence-profile": "ios",
+              "name": "LAB-STATIC",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 1
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB-REDIST",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "LAB-STATIC",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "replace",
+                    "profile": "ios",
+                    "value": 20
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-routed-port": {
     "native_sha256": "13e58a34898297fbd7c4af9a41ad3d2f6593152bfe2ca10eb5765d5063137613",

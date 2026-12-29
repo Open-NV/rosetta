@@ -270,6 +270,7 @@ iosxe_sdwan,typed,grouplimit-timed,bgp-external-peer-group,1
 iosxe_sdwan,typed,grouplimit-timed,bgp-external-peer-group,2
 iosxe_sdwan,typed,grouplimit-restart-max,bgp-external-peer-group,1
 iosxe_sdwan,typed,grouplimit-restart-max,bgp-external-peer-group,2
+iosxe_sdwan,research,cedge-set-metric-extension,route-map-prefix-list,1
 iosxe_sdwan,research,cedge-v4-add-community,route-map-prefix-list,1
 iosxe_sdwan,research,cedge-v4-local-preference,route-map-prefix-list,1
 iosxe_sdwan,research,cedge-v6-deny-list,route-map-prefix-list,1
@@ -587,6 +588,7 @@ iosxr,research,iosxr-bng-ipoe-ipv6-template,xr-ipoe-subscriber-accounting-list,1
 iosxr,research,iosxr-bvi-irb-bridge-domain,xr-l2vpn-attachment-interface,1
 iosxr,research,iosxr-cisco8000-bootz-vrf-interface,xr-bootz-interface,1
 iosxr,research,iosxr-cisco8000-bootz-vrf-interface,xr-bootz-vrf,1
+iosxr,research,iosxr-destination-set-med-extension,route-policy-prefix-set,1
 iosxr,research,iosxr-dhcp-daps-default-router-exclusion,dhcp-server-vrf,1
 iosxr,research,iosxr-dhcp-server-profile-lease,dhcp-server-vrf,1
 iosxr,research,iosxr-dhcp-snooping-bridge-domain,xr-snoop-ethernet-l2transport,1

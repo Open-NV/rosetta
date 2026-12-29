@@ -43,6 +43,8 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 
 ## Coverage
 
+[Compare BGP export metrics on all eight profiles](docs/route-metrics.md). The [device examples](fixtures/devices/route-metrics/README.md) include route filters, direction, named dependencies and drift checks. The SONiC example is an unfiltered CONFIG_DB test for an isolated lab.
+
 [Autonomous IOS XE route tracking](docs/tracked-static-routes.md#catalyst-8000v-readback) matched all 13 lines on Catalyst 8000V. The probe was unscheduled. [Paired partner inputs](fixtures/devices/wan-tracking/README.md) exercise the separate offline models for VRFs and managed XE.
 
 For [Supermicro Enterprise Advanced SONiC](docs/sonic-supermicro.md), the inventory includes 32 IGMP snooping command sets with independent YANG expectations. The vendor parser preserves VLAN scope, explicit resets, multicast groups and timer units. These examples have offline coverage only.

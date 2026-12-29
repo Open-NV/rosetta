@@ -2483,5 +2483,54 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_layer2_etherchanl_2960_2960s_cg.html",
     "assumption": "Expand a contiguous Ethernet range and retain the membership, priority and rate on each interface. Inspect the expanded ports before applying the template.",
     "native": "lacp system-priority 4096\ninterface Port-channel12\n description partner bundle 12\n port-channel min-links 2\n!\ninterface range Gi 1/0/2 - 4\n channel-group 12 mode active\n lacp port-priority 8000\n lacp rate fast\n"
+  },
+  {
+    "id": "ios-policy-metric-absolute",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp4.html",
+    "assumption": "Absolute scalar on a permit clause. Destination protocol and release determine which values take effect.",
+    "native": "route-map LAB-METRIC permit 10\n set metric 75\n"
+  },
+  {
+    "id": "ios-policy-metric-upper",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp4.html",
+    "assumption": "Upper bound in the selected source. Check the target CLI and attached routing protocol before use.",
+    "native": "route-map LAB-METRIC permit 10\n set metric 294967295\n"
+  },
+  {
+    "id": "ios-policy-metric-zero",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp4.html",
+    "assumption": "An explicit zero is distinct from an omitted metric. Check the protocol-specific result.",
+    "native": "route-map LAB-METRIC permit 10\n set metric 0\n"
+  },
+  {
+    "id": "ios-policy-metric-increase",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/49111-route-map-bestp.html",
+    "assumption": "Signed numeric change for a BGP policy. Verify the peer direction and observed MED. Do not use signed changes for EIGRP redistribution.",
+    "native": "route-map LAB-METRIC permit 10\n set metric +10\n"
+  },
+  {
+    "id": "ios-policy-metric-decrease",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/49111-route-map-bestp.html",
+    "assumption": "Signed numeric change for a BGP policy. Verify the peer direction and observed MED. Do not use signed changes for EIGRP redistribution.",
+    "native": "route-map LAB-METRIC permit 10\n set metric -10\n"
+  },
+  {
+    "id": "ios-policy-metric-eigrp",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/command/ire-cr-book/ire-s1.html",
+    "assumption": "Bandwidth in kilobits per second, delay in tens of microseconds, reliability, loading and MTU. No scalar metric or computed cost is implied.",
+    "native": "route-map LAB-METRIC permit 10\n set metric 20000 10 255 1 1500\n"
+  },
+  {
+    "id": "ios-policy-metric-eigrp-jumbo",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/command/ire-cr-book/ire-s1.html",
+    "assumption": "Redistribution vector for a separate synthetic link with greater delay and an explicit jumbo MTU. Verify the entire path MTU.",
+    "native": "route-map LAB-METRIC permit 10\n set metric 100000 45 255 5 9000\n"
   }
 ]

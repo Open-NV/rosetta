@@ -22,6 +22,7 @@ DENIED_OUT = "198.51.100.128/25"
 peer_invoke.WORKER_EVENTS = set(peer_invoke.WORKER_EVENTS) | {
     "peer_prefixes_sent",
     "export_policy_verified",
+    "export_med_75_verified",
 }
 
 
@@ -67,7 +68,9 @@ def save_evidence(fields: dict[str, object]) -> Path:
             "ROSETTA_CACHE_DIR",
             str(Path.home() / "Library" / "Caches" / "opennv-rosetta" / "eos"),
         )
-    ) / ("policy-continue" if fields.get("inbound_rechecked_after_export") else "policy")
+    )
+    mode = "policy-continue" if fields.get("inbound_rechecked_after_export") else "policy"
+    root = root / ("policy-med" if "exported_med" in fields else mode)
     root.mkdir(parents=True, exist_ok=True)
     root.chmod(0o700)
     now = dt.datetime.now(dt.timezone.utc)
@@ -95,19 +98,22 @@ def save_evidence(fields: dict[str, object]) -> Path:
     return path
 
 
-def worker_source() -> str:
+def worker_source(med: bool = False) -> str:
     codec = (PEER_DIR / "peer_worker.py").read_text(encoding="utf-8")
     codec = codec.split('\nif __name__ == "__main__":', 1)[0]
     policy = Path(__file__).with_name("peer_worker.py").read_text(encoding="utf-8")
+    if med:
+        codec += "\n" + Path(__file__).with_name("med_wire.py").read_text(encoding="utf-8")
+        codec += "\nCHECK_EXPORT_MED = True\n"
     return codec + "\n" + policy
 
 
-def run(cid: str, continuation: bool = False) -> int:
+def run(cid: str, continuation: bool = False, med: bool = False) -> int:
     peer_invoke.verify_container(cid)
     proc: subprocess.Popen[bytes] | None = None
     try:
         proc = subprocess.Popen(
-            peer_invoke.peer_command(cid, worker_source()),
+            peer_invoke.peer_command(cid, worker_source(med)),
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
@@ -132,7 +138,7 @@ def run(cid: str, continuation: bool = False) -> int:
         peer_invoke.control(proc, "CHECK_INBOUND")
         peer_invoke.next_event(events, "export_policy_verified", 15)
 
-        if continuation:
+        if continuation or med:
             stable = query(cid, ALLOWED_IN)
             selected, denied = accepted_and_denied(stable)
             if not selected or denied or not local_exports_selected(stable):
@@ -151,12 +157,15 @@ def run(cid: str, continuation: bool = False) -> int:
             raise PolicyError("inbound accepted prefix remained after withdrawal")
 
         peer_invoke.control(proc, "FINISH")
+        if med:
+            peer_invoke.next_event(events, "export_med_75_verified", 5)
         peer_invoke.next_event(events, "completed", 5)
         if proc.wait(timeout=5) != 0:
             raise PolicyError("peer worker did not exit cleanly")
         saved = save_evidence(
             {
-                **({"inbound_rechecked_after_export": True} if continuation else {}),
+                **({"inbound_rechecked_after_export": True} if continuation or med else {}),
+                **({"exported_med": 75} if med else {}),
                 "inbound_allowed_selected_via_peer": True,
                 "inbound_denied_absent": True,
                 "both_export_candidates_selected_locally": True,
@@ -189,11 +198,19 @@ def run(cid: str, continuation: bool = False) -> int:
 
 
 def main() -> int:
-    if len(sys.argv) not in (2, 3) or sys.argv[2:] not in ([], ["policy"], ["policy-continue"]):
-        print("Usage: invoke.py OWNED_CONTAINER_ID [policy|policy-continue]", file=sys.stderr)
+    if len(sys.argv) not in (2, 3) or sys.argv[2:] not in (
+        [],
+        ["policy"],
+        ["policy-continue"],
+        ["policy-med"],
+    ):
+        print(
+            "Usage: invoke.py OWNED_CONTAINER_ID [policy|policy-continue|policy-med]",
+            file=sys.stderr,
+        )
         return 2
     try:
-        return run(sys.argv[1], sys.argv[2:] == ["policy-continue"])
+        return run(sys.argv[1], sys.argv[2:] == ["policy-continue"], sys.argv[2:] == ["policy-med"])
     except (PolicyError, peer_invoke.CheckError, OSError, subprocess.SubprocessError) as exc:
         detail = (
             str(exc)

@@ -272,3 +272,7 @@ python -m pytest -q tests/opennv/test_eos_wired_auth.py tests/opennv/test_eos_ca
 ```
 
 The six cases check one host, multiple independently authenticated hosts, periodic reauthentication with a fixed or server-defined interval, and ordinary or concurrent MAC authentication. They deliberately exclude the earlier explicit access-mode assertion. The earlier discrepancy remains in the campaign ledger. The isolated guest has no external supplicant or RADIUS service. Check client admission, forwarding and timeout behavior in a separate authorized lab.
+
+## Unattached route metrics
+
+`bash lab/eos/run.sh campaign-route-metric` uses the [fixed metric plan](route-metric-v1.json). It checks three permit sequences in a fresh guest and keeps the selected readback separate from the [eBGP peer trial](../policy/README.md#exported-med-after-continuation). A successful configuration check establishes no route outcome.

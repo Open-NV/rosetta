@@ -300,6 +300,9 @@ def _check(profile, text, implicit_vrfs):
         "sonic-actions" in statement
         for policy in device.get("routing-policy", {}).get("route-map", [])
         for statement in policy["statement"]
+    ) or any(
+        {"local-preference", "sonic-actions"}.intersection(statement)
+        for statement in device.get("sonic-redistribution", {}).get("route-map-statement", [])
     ):
         issues.add("sonic-route-map-attachment-and-advertisement-review-required")
     if system.get("ntp-ptp"):
@@ -898,6 +901,16 @@ def _check(profile, text, implicit_vrfs):
         for row in group["statement"]
     ):
         issues.add("route-map-continuation-and-set-order-review-required")
+    if any("set-med" in row for row in device.get("routing-policy", {}).get("route-policy", [])):
+        issues.add("iosxr-bgp-med-and-attachment-review-required")
+    if any(
+        "set-metric" in row
+        for group in device.get("routing-policy", {}).get("route-map", [])
+        for row in group["statement"]
+    ):
+        issues.add("route-map-metric-and-attachment-review-required")
+        if profile == "iosxe_sdwan":
+            issues.add("sdwan-route-map-manager-delivery-review-required")
     if (
         "pbr-policy" in device
         or any("pbr-attachment" in cfg for cfg in port_configs)

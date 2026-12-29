@@ -2588,5 +2588,61 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/interfaces/config/cisco_nexus7000_interfaces_config_guide_8x/config-port-channels.html",
     "assumption": "Nexus 7000 from 8.4(1) describes up to 32 members for this control. The synthetic input supplies only the logical declaration. Verify physical limits and member selection separately.",
     "native": "feature lacp\ninterface port-channel5\n lacp min-links 1\n lacp max-bundle 32\n"
+  },
+  {
+    "id": "nxos-policy-metric-absolute",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/unicast/configuration/guide/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x_chapter_0100000.html",
+    "assumption": "Absolute scalar on a permit clause. Destination protocol and release determine which values take effect.",
+    "native": "route-map LAB-METRIC permit 10\n set metric 75\n"
+  },
+  {
+    "id": "nxos-policy-metric-upper",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/unicast/configuration/guide/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x_chapter_0100000.html",
+    "assumption": "Upper bound in the selected source. Check the target CLI and attached routing protocol before use.",
+    "native": "route-map LAB-METRIC permit 10\n set metric 4294967295\n"
+  },
+  {
+    "id": "nxos-policy-metric-zero",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/unicast/configuration/guide/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x_chapter_0100000.html",
+    "assumption": "An explicit zero is distinct from an omitted metric. Check the protocol-specific result.",
+    "native": "route-map LAB-METRIC permit 10\n set metric 0\n"
+  },
+  {
+    "id": "nxos-policy-metric-increase",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/unicast/configuration/guide/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x_chapter_0100000.html",
+    "assumption": "Signed numeric change for a BGP policy. Verify the peer direction and observed MED. Do not use signed changes for EIGRP redistribution.",
+    "native": "route-map LAB-METRIC permit 10\n set metric +10\n"
+  },
+  {
+    "id": "nxos-policy-metric-decrease",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/unicast/configuration/guide/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x_chapter_0100000.html",
+    "assumption": "Signed numeric change for a BGP policy. Verify the peer direction and observed MED. Do not use signed changes for EIGRP redistribution.",
+    "native": "route-map LAB-METRIC permit 10\n set metric -10\n"
+  },
+  {
+    "id": "nxos-policy-metric-eigrp",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/unicast/configuration/guide/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x_chapter_0100000.html",
+    "assumption": "Bandwidth in kilobits per second, delay in tens of microseconds, reliability, loading and MTU. No scalar metric or computed cost is implied.",
+    "native": "route-map LAB-METRIC permit 10\n set metric 50000 8 250 2 1500\n"
+  },
+  {
+    "id": "nxos-policy-metric-eigrp-jumbo",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/unicast/configuration/guide/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x_chapter_0100000.html",
+    "assumption": "Redistribution vector for a separate synthetic link with greater delay and an explicit jumbo MTU. Verify the entire path MTU.",
+    "native": "route-map LAB-METRIC permit 10\n set metric 100000 45 255 5 9000\n"
+  },
+  {
+    "id": "nxos-policy-metric-eigrp-redistribution",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/unicast/configuration/guide/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x_chapter_0100000.html",
+    "assumption": "Associate the five-component policy with static redistribution in the Nexus EIGRP IPv4 family. Verify feature state, topology and imported prefixes on the target release.",
+    "native": "route-map LAB-METRIC permit 10\n set metric 50000 8 250 2 1500\nrouter eigrp LAB\n address-family ipv4 unicast\n  redistribute static route-map LAB-METRIC\n"
   }
 ]

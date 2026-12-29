@@ -262,7 +262,7 @@
     "id": "iosxr-destination-set-med-extension",
     "feature": "routing-policy-language",
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=154",
-    "assumption": "Cisco IOS XR 7.11.x. Destination match and set med are valid routing-policy constructs, with set med outside this parser's current modeled subset.",
+    "assumption": "Cisco IOS XR 7.11.x. Destination matches refer to the externally defined LAB-V4 set. Review BGP attachment and the explicit fallback drop.",
     "native": "route-policy LAB-MED\n if destination in LAB-V4 then\n  set med 70\n  pass\n else\n  drop\n endif\nend-policy\n"
   },
   {
@@ -3260,5 +3260,68 @@
     "native": "interface BVI101\n ipv6 address dhcp\n",
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/25xx/b-ip-addresses-cg-25xx-ncs540/implementing-dhcp.html",
     "assumption": "NCS 540 IOS XR 25.x BVI scope. Verify the release, bridge domain membership, active ports and lease handling before use."
+  },
+  {
+    "id": "iosxr-rpl-med-zero",
+    "feature": "routing-policy-language",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/cumulative/command/reference/b-routing-cr-cisco8000/m-rpl-commands-1.html",
+    "assumption": "An explicit zero is distinct from omitting the set action.",
+    "native": "route-policy LAB-MED\n set med 0\n pass\nend-policy\n"
+  },
+  {
+    "id": "iosxr-rpl-med-absolute",
+    "feature": "routing-policy-language",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/cumulative/command/reference/b-routing-cr-cisco8000/m-rpl-commands-1.html",
+    "assumption": "Explicit BGP MED, followed by pass in this unconditional policy.",
+    "native": "route-policy LAB-MED\n set med 156\n pass\nend-policy\n"
+  },
+  {
+    "id": "iosxr-rpl-med-maximum",
+    "feature": "routing-policy-language",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/cumulative/command/reference/b-routing-cr-cisco8000/m-rpl-commands-1.html",
+    "assumption": "The numeric maximum can have reachability implications. Keep it distinct from max-reachable.",
+    "native": "route-policy LAB-MED\n set med 4294967295\n pass\nend-policy\n"
+  },
+  {
+    "id": "iosxr-rpl-med-max-reachable",
+    "feature": "routing-policy-language",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/cumulative/command/reference/b-routing-cr-cisco8000/m-rpl-commands-1.html",
+    "assumption": "Preserve the keyword. Do not render it as the literal maximum.",
+    "native": "route-policy LAB-MED\n set med max-reachable\n pass\nend-policy\n"
+  },
+  {
+    "id": "iosxr-rpl-med-increase",
+    "feature": "routing-policy-language",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/cumulative/command/reference/b-routing-cr-cisco8000/m-rpl-commands-1.html",
+    "assumption": "Increase the existing BGP MED by an explicit offset. Verify overflow behavior on the exact image.",
+    "native": "route-policy LAB-MED\n set med + 10\n pass\nend-policy\n"
+  },
+  {
+    "id": "iosxr-rpl-med-decrease",
+    "feature": "routing-policy-language",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/cumulative/command/reference/b-routing-cr-cisco8000/m-rpl-commands-1.html",
+    "assumption": "Decrease the existing BGP MED by an explicit offset. Verify underflow behavior on the exact image.",
+    "native": "route-policy LAB-MED\n set med - 10\n pass\nend-policy\n"
+  },
+  {
+    "id": "iosxr-rpl-med-igp-cost",
+    "feature": "routing-policy-language",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/cumulative/command/reference/b-routing-cr-cisco8000/m-rpl-commands-1.html",
+    "assumption": "Use only on outbound BGP. This isolated policy needs attachment and next-hop resolution review.",
+    "native": "route-policy LAB-MED\n set med igp-cost\n pass\nend-policy\n"
+  },
+  {
+    "id": "iosxr-rpl-med-egress",
+    "feature": "routing-policy-language",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/cumulative/command/reference/b-routing-cr-cisco8000/m-rpl-commands-1.html",
+    "assumption": "Outbound IPv4 peer example with explicit IGP-derived MED. Confirm recursion and the advertised value at the peer.",
+    "native": "route-policy LAB-MED\n set med igp-cost\n pass\nend-policy\nrouter bgp 64512\n neighbor 192.0.2.2\n  remote-as 64513\n  address-family ipv4 unicast\n   route-policy LAB-MED out\n"
+  },
+  {
+    "id": "iosxr-rpl-med-destination",
+    "feature": "routing-policy-language",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/cumulative/command/reference/b-routing-cr-cisco8000/m-rpl-commands-1.html",
+    "assumption": "Combined actions apply only on a prefix-set match. The unmatched branch explicitly drops.",
+    "native": "prefix-set LAB-V4\n 198.51.100.0/24 ge 26 le 30\nend-set\nroute-policy LAB-MED\n if destination in LAB-V4 then\n  set local-preference 150\n  set community (64512:70) additive\n  set med 70\n  pass\n else\n  drop\n endif\nend-policy\n"
   }
 ]

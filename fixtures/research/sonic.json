@@ -3274,5 +3274,47 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-portchannel.yang",
     "assumption": "Supply the physical ports missing from sonic-linked-static-tagged-uplink. Use 2 distinct Ethernet members with minimum 1. The target port layout, LACP state and actual hardware capacity still require verification.",
     "native": "{\n  \"STATIC_ROUTE\": {\n    \"203.0.113.64/26\": {\n      \"nexthop\": \"192.0.2.145\",\n      \"ifname\": \"PortChannel24.345\",\n      \"distance\": \"12\",\n      \"tag\": \"345\"\n    }\n  },\n  \"PORTCHANNEL\": {\n    \"PortChannel24\": {\n      \"admin_status\": \"up\",\n      \"min_links\": \"1\"\n    }\n  },\n  \"VLAN_SUB_INTERFACE\": {\n    \"PortChannel24.345\": {\n      \"admin_status\": \"up\"\n    },\n    \"PortChannel24.345|192.0.2.146/30\": {}\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    },\n    \"Ethernet4\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"PORTCHANNEL_MEMBER\": {\n    \"PortChannel24|Ethernet0\": {},\n    \"PortChannel24|Ethernet4\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-declared-med-75",
+    "feature": "route-map",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang",
+    "assumption": "Declared policy set and a single unattached permit statement. Check numeric strings, optional actions and any list order separately from daemon behavior.",
+    "native": "{\n  \"ROUTE_MAP_SET\": {\n    \"LAB-EXPORT\": {\n      \"name\": \"LAB-EXPORT\"\n    }\n  },\n  \"ROUTE_MAP\": {\n    \"LAB-EXPORT|10\": {\n      \"route_operation\": \"permit\",\n      \"set_med\": \"75\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-declared-med-zero",
+    "feature": "route-map",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang",
+    "assumption": "Declared policy set and a single unattached permit statement. Check numeric strings, optional actions and any list order separately from daemon behavior.",
+    "native": "{\n  \"ROUTE_MAP_SET\": {\n    \"LAB-EXPORT\": {\n      \"name\": \"LAB-EXPORT\"\n    }\n  },\n  \"ROUTE_MAP\": {\n    \"LAB-EXPORT|10\": {\n      \"route_operation\": \"permit\",\n      \"set_med\": \"0\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-declared-med-upper",
+    "feature": "route-map",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang",
+    "assumption": "Declared policy set and a single unattached permit statement. Check numeric strings, optional actions and any list order separately from daemon behavior.",
+    "native": "{\n  \"ROUTE_MAP_SET\": {\n    \"LAB-EXPORT\": {\n      \"name\": \"LAB-EXPORT\"\n    }\n  },\n  \"ROUTE_MAP\": {\n    \"LAB-EXPORT|10\": {\n      \"route_operation\": \"permit\",\n      \"set_med\": \"4294967295\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-declared-med-preference",
+    "feature": "route-map",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang",
+    "assumption": "Declared policy set and a single unattached permit statement. Check numeric strings, optional actions and any list order separately from daemon behavior.",
+    "native": "{\n  \"ROUTE_MAP_SET\": {\n    \"LAB-EXPORT\": {\n      \"name\": \"LAB-EXPORT\"\n    }\n  },\n  \"ROUTE_MAP\": {\n    \"LAB-EXPORT|10\": {\n      \"route_operation\": \"permit\",\n      \"set_med\": \"75\",\n      \"set_local_pref\": \"150\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-declared-med-community",
+    "feature": "route-map",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang",
+    "assumption": "Declared policy set and a single unattached permit statement. Check numeric strings, optional actions and any list order separately from daemon behavior.",
+    "native": "{\n  \"ROUTE_MAP_SET\": {\n    \"LAB-EXPORT\": {\n      \"name\": \"LAB-EXPORT\"\n    }\n  },\n  \"ROUTE_MAP\": {\n    \"LAB-EXPORT|10\": {\n      \"route_operation\": \"permit\",\n      \"set_med\": \"75\",\n      \"set_community_inline\": [\n        \"64512:1\",\n        \"64512:2\"\n      ]\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-declared-med-ebgp",
+    "feature": "route-map",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang",
+    "assumption": "Declared eBGP export policy with a list-valued attachment. The permit statement has no prefix match. Isolated CONFIG_DB readback only. Do not apply this unfiltered example on a peer.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.2\": {\n      \"asn\": \"64513\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.2|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"route_map_out\": [\n        \"LAB-EXPORT\"\n      ]\n    }\n  },\n  \"ROUTE_MAP_SET\": {\n    \"LAB-EXPORT\": {\n      \"name\": \"LAB-EXPORT\"\n    }\n  },\n  \"ROUTE_MAP\": {\n    \"LAB-EXPORT|10\": {\n      \"route_operation\": \"permit\",\n      \"set_med\": \"75\",\n      \"set_local_pref\": \"150\",\n      \"set_community_inline\": [\n        \"64512:1\",\n        \"64512:2\"\n      ]\n    }\n  }\n}\n"
   }
 ]

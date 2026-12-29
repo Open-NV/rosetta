@@ -7585,6 +7585,159 @@
       }
     }
   },
+  "eos-policy-metric-decrease": {
+    "native_sha256": "042f92aaace284ed788c8e29c8605a2f790366059409a3991afc23e59b1b8927",
+    "statements": 2,
+    "syntax_sha256": "ed4217516c3806b5b8bc37d687760c8418ff59145ccc94689249f1905dba398c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "decrease",
+                    "profile": "eos",
+                    "value": 10
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-policy-metric-increase": {
+    "native_sha256": "d40d1f02a63d4b295b9e1590e5da3c21eb67bce9f6c6a12a76af9ea48d598153",
+    "statements": 2,
+    "syntax_sha256": "4770028c496ba3f318beff56f7fbb7fe242e3c3fd292c0f968282e67e3835804",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "increase",
+                    "profile": "eos",
+                    "value": 10
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-policy-metric-maximum": {
+    "native_sha256": "f2f0e6637b9f454e5eb7469bdf8acb9dd13653d86d5f83a64329aef1aa36c54c",
+    "statements": 2,
+    "syntax_sha256": "6109e06f52f8ace1ac9d326ddceae53316f321a3acdb813c56f0a735ab809eb0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "replace",
+                    "profile": "eos",
+                    "value": 4294967295
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-policy-metric-minimum": {
+    "native_sha256": "02ac04e4193531a2763f9d0a1e13118f731284a8c672e1a4c7040c662e45bd62",
+    "statements": 2,
+    "syntax_sha256": "d4a50fd955e2c559a3fa27b143728fec29f3948afd719e8cfed15eba4c490ac8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "replace",
+                    "profile": "eos",
+                    "value": 1
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-policy-metric-three-clauses": {
+    "native_sha256": "ec1bb7132b6081f5bf15174e44343d925dcebb899b8aa2c491d3a0757c432000",
+    "statements": 6,
+    "syntax_sha256": "5a114105f6758d88fa416fc33a151a750de63e19f25f90d50bc3c4a8feafdb1e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "EOS-ROUTE-METRIC-LAB",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "replace",
+                    "profile": "eos",
+                    "value": 75
+                  }
+                },
+                {
+                  "action": "permit",
+                  "sequence": 20,
+                  "set-metric": {
+                    "operation": "increase",
+                    "profile": "eos",
+                    "value": 10
+                  }
+                },
+                {
+                  "action": "permit",
+                  "sequence": 30,
+                  "set-metric": {
+                    "operation": "decrease",
+                    "profile": "eos",
+                    "value": 10
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-port-channel-lacp": {
     "native_sha256": "882be17f1122dcea627e656b01152a9b096bd00eeca083aac32b0cc05e9cedbd",
     "statements": 8,

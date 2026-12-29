@@ -6,6 +6,16 @@ POLICY_ALLOWED_OUT = "198.51.100.0/25"
 POLICY_DENIED_OUT = "198.51.100.128/25"
 
 
+def policy_update(payload):
+    withdrawn, announced = parse_update(payload)
+    if announced and globals().get("CHECK_EXPORT_MED"):
+        try:
+            require_export_med(payload, 75)
+        except ValueError as exc:
+            raise BgpError("outbound BGP MED did not match the pinned policy") from exc
+    return withdrawn, announced
+
+
 def make_update_many(prefixes):
     attrs = b"".join(
         (
@@ -44,7 +54,7 @@ def remember_updates(sock, routes, ever_announced, timeout):
             continue
         if kind != 2:
             raise BgpError("unexpected message while checking policy routes")
-        withdrawn, announced = parse_update(payload)
+        withdrawn, announced = policy_update(payload)
         routes.difference_update(withdrawn)
         routes.update(announced)
         ever_announced.update(announced)
@@ -62,7 +72,7 @@ def wait_policy_control(sock, expected, routes, ever_announced, timeout):
         if sock in ready:
             kind, payload = recv_message(sock)
             if kind == 2:
-                withdrawn, announced = parse_update(payload)
+                withdrawn, announced = policy_update(payload)
                 routes.difference_update(withdrawn)
                 routes.update(announced)
                 ever_announced.update(announced)
@@ -118,6 +128,8 @@ def run_policy_peer():
         wait_policy_control(conn, "FINISH", eos_routes, eos_announced, 20)
         if not exact_export_set(eos_routes, eos_announced):
             raise BgpError("outbound BGP update violated the exact allowlist")
+        if globals().get("CHECK_EXPORT_MED"):
+            event("export_med_75_verified")
         event("completed")
         return 0
 

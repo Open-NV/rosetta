@@ -9881,6 +9881,338 @@
       }
     }
   },
+  "iosxe-policy-metric-absolute": {
+    "native_sha256": "8fab6b4afa028f8160fcad3f1f620dad091a85b72dce537ddfaf6e14186f7650",
+    "statements": 2,
+    "syntax_sha256": "89904b41b44f59446575a47ae06febeea363819a2bce8a6ef087d7ca32313b4b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "replace",
+                    "profile": "iosxe",
+                    "value": 75
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-policy-metric-decrease": {
+    "native_sha256": "462d543aa9782fd3d785fd077ece640ab15a6405534397b68ec9a3470725095b",
+    "statements": 2,
+    "syntax_sha256": "55ea9da3cb3938c492e15bbfefa456c4990b9ec0875776932371d5a5bfd55b12",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "decrease",
+                    "profile": "iosxe",
+                    "value": 10
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-policy-metric-dual-stack": {
+    "native_sha256": "f199d7a72001186b9539701271eb497f52a1599e74fa26b4fa868c30b3504b24",
+    "statements": 18,
+    "syntax_sha256": "c0dff1bdf600e108e44179e2c9a6eca1534d318ba5499aec3d1393ef3333ecf1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "deny",
+                  "member": [
+                    "_64514_"
+                  ],
+                  "position": 1
+                },
+                {
+                  "action": "permit",
+                  "member": [
+                    ".*"
+                  ],
+                  "position": 2
+                }
+              ],
+              "kind": "as-path",
+              "name": "20",
+              "profile": "iosxe"
+            },
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "425984001"
+                  ],
+                  "position": 1
+                },
+                {
+                  "action": "deny",
+                  "member": [
+                    "internet"
+                  ],
+                  "position": 2
+                }
+              ],
+              "kind": "community",
+              "name": "20",
+              "profile": "iosxe"
+            }
+          ],
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-V4",
+              "rule": [
+                {
+                  "action": "permit",
+                  "ge": 26,
+                  "le": 30,
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "le": 32,
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 20
+                }
+              ]
+            },
+            {
+              "family": "ipv6",
+              "name": "LAB-V6",
+              "rule": [
+                {
+                  "action": "permit",
+                  "ge": 56,
+                  "le": 64,
+                  "prefix": "2001:db8:1200::/48",
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "le": 128,
+                  "prefix": "2001:db8:1200::/48",
+                  "sequence": 20
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "local-preference": 180,
+                  "match-as-path": "20",
+                  "match-community": "20",
+                  "match-ipv4-prefix-list": "LAB-V4",
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "sequence": 100
+                }
+              ]
+            },
+            {
+              "name": "LAB-V6-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv6-prefix-list": "LAB-V6",
+                  "sequence": 20,
+                  "set-metric": {
+                    "operation": "replace",
+                    "profile": "iosxe",
+                    "value": 75
+                  }
+                },
+                {
+                  "action": "deny",
+                  "sequence": 100
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-policy-metric-eigrp": {
+    "native_sha256": "c7895d396d69cefb961b8049ca979ea254d52e435eea7c5e73e3bad2eb6060a3",
+    "statements": 2,
+    "syntax_sha256": "43b6a69df28ace358def28563ba9e8bec09ad12c34067615629a315b6c2bdf9f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "eigrp": {
+                      "bandwidth-kbps": 10000,
+                      "delay-tens-us": 12,
+                      "loading": 1,
+                      "mtu": 1500,
+                      "reliability": 255
+                    },
+                    "profile": "iosxe"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-policy-metric-eigrp-jumbo": {
+    "native_sha256": "d89d1b1711ff3b4661174643be5f27acc0aec09d7c6b1000a8565301274a8d67",
+    "statements": 2,
+    "syntax_sha256": "67d59d368a98f6de7524ebaf6b7d79ddf611a1daed0a980d1aec47a548d5c599",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "eigrp": {
+                      "bandwidth-kbps": 100000,
+                      "delay-tens-us": 45,
+                      "loading": 5,
+                      "mtu": 9000,
+                      "reliability": 255
+                    },
+                    "profile": "iosxe"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-policy-metric-increase": {
+    "native_sha256": "1db34d8cc772c3d4f13d3e1c393e9aabb9d58221a3fcd08a8dde849c0093d7b3",
+    "statements": 2,
+    "syntax_sha256": "3f504cfe317e894e26bc255311d50f7cf4094fe5c116df966a42bc99bd07a0e2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "increase",
+                    "profile": "iosxe",
+                    "value": 10
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-policy-metric-upper": {
+    "native_sha256": "f2f0e6637b9f454e5eb7469bdf8acb9dd13653d86d5f83a64329aef1aa36c54c",
+    "statements": 2,
+    "syntax_sha256": "6109e06f52f8ace1ac9d326ddceae53316f321a3acdb813c56f0a735ab809eb0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "replace",
+                    "profile": "iosxe",
+                    "value": 4294967295
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-policy-metric-zero": {
+    "native_sha256": "17c1ff9989a405c6dbc68ad64f623a980eaa4ebb2541c9c081c56e8081f94231",
+    "statements": 2,
+    "syntax_sha256": "a7f71edd98dc0069ea6909bf56333c7e0a4cee75c985bb4da06ef2fed5cf51dd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "replace",
+                    "profile": "iosxe",
+                    "value": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-port-security-sticky": {
     "native_sha256": "c3da7e7b8bbbf33fddff710f03c11995b10f71f7536c21d8d9bbe6f312f8e28a",
     "statements": 6,

@@ -1,0 +1,32 @@
+{
+  "BGP_GLOBALS": {
+    "default": {
+      "local_asn": "64512",
+      "router_id": "192.0.2.1"
+    }
+  },
+  "BGP_NEIGHBOR": {
+    "default|192.0.2.2": {
+      "asn": "64513"
+    }
+  },
+  "BGP_NEIGHBOR_AF": {
+    "default|192.0.2.2|ipv4_unicast": {
+      "admin_status": "up",
+      "route_map_out": [
+        "LAB-EXPORT"
+      ]
+    }
+  },
+  "ROUTE_MAP_SET": {
+    "LAB-EXPORT": {
+      "name": "LAB-EXPORT"
+    }
+  },
+  "ROUTE_MAP": {
+    "LAB-EXPORT|10": {
+      "route_operation": "permit",
+      "set_med": "75"
+    }
+  }
+}

@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [226](../fixtures/typed/ios.json) | [355](../fixtures/research/ios.json) | 341 | 0 | 148 |
-| iosxe | [255](../fixtures/typed/iosxe.json) | [435](../fixtures/research/iosxe.json) | 410 | 0 | 161 |
-| iosxe_sdwan | [252](../fixtures/typed/iosxe_sdwan.json) | [221](../fixtures/research/iosxe_sdwan.json) | 209 | 0 | 95 |
-| nxos | [224](../fixtures/typed/nxos.json) | [370](../fixtures/research/nxos.json) | 340 | 0 | 145 |
-| iosxr | [173](../fixtures/typed/iosxr.json) | [466](../fixtures/research/iosxr.json) | 388 | 52 | 139 |
-| eos | [201](../fixtures/typed/eos.json) | [349](../fixtures/research/eos.json) | 327 | 0 | 153 |
-| sonic | [123](../fixtures/typed/sonic.json) | [468](../fixtures/research/sonic.json) | 465 | 0 | 179 |
-| vyos | [178](../fixtures/typed/vyos.json) | [438](../fixtures/research/vyos.json) | 427 | 0 | 166 |
+| ios | [226](../fixtures/typed/ios.json) | [362](../fixtures/research/ios.json) | 349 | 0 | 148 |
+| iosxe | [255](../fixtures/typed/iosxe.json) | [443](../fixtures/research/iosxe.json) | 418 | 0 | 161 |
+| iosxe_sdwan | [252](../fixtures/typed/iosxe_sdwan.json) | [223](../fixtures/research/iosxe_sdwan.json) | 212 | 0 | 95 |
+| nxos | [224](../fixtures/typed/nxos.json) | [378](../fixtures/research/nxos.json) | 348 | 0 | 145 |
+| iosxr | [173](../fixtures/typed/iosxr.json) | [475](../fixtures/research/iosxr.json) | 398 | 52 | 139 |
+| eos | [201](../fixtures/typed/eos.json) | [354](../fixtures/research/eos.json) | 332 | 0 | 153 |
+| sonic | [123](../fixtures/typed/sonic.json) | [474](../fixtures/research/sonic.json) | 471 | 0 | 179 |
+| vyos | [178](../fixtures/typed/vyos.json) | [446](../fixtures/research/vyos.json) | 435 | 0 | 166 |
 
 ## ios
 
@@ -101,7 +101,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-ospf-passive | ospf-areas | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/15-sy/iri-15-sy-book/iri-ip-prot-indep.pdf#page=20) |
 | ios-eigrp-variance | ecmp-and-hashing | Typed | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_eigrp/configuration/15-1s/config-eigrp.html) |
 | ios-isis | is-is | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_isis/configuration/15-mt/irs-15-mt-book.pdf) |
-| ios-route-redistribution | redistribution | Inspect only | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_ospf/configuration/15-0s/iro-cfg.html) |
+| ios-route-redistribution | redistribution | Typed | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_ospf/configuration/15-0s/iro-cfg.html) |
 | ios-bfd | bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html) |
 | ios-bgp-as | instance-and-as | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168) |
 | ios-bgp-neighbor | neighbors | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168) |
@@ -374,6 +374,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-lacp-aggregate-elsewhere | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_layer2_etherchanl_2960_2960s_cg.html) |
 | ios-lacp-normal-rate | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_layer2_etherchanl_2960_2960s_cg.html) |
 | ios-lacp-three-port-range | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_layer2_etherchanl_2960_2960s_cg.html) |
+| ios-policy-metric-absolute | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp4.html) |
+| ios-policy-metric-upper | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp4.html) |
+| ios-policy-metric-zero | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp4.html) |
+| ios-policy-metric-increase | route-map | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/49111-route-map-bestp.html) |
+| ios-policy-metric-decrease | route-map | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/49111-route-map-bestp.html) |
+| ios-policy-metric-eigrp | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/command/ire-cr-book/ire-s1.html) |
+| ios-policy-metric-eigrp-jumbo | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/command/ire-cr-book/ire-s1.html) |
 
 ## iosxe
 
@@ -814,6 +821,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-lacp-three-port-range | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-10/configuration_guide/lyr2/b_1710_lyr2_9300_cg/configuring_etherchannels.html) |
 | iosxe-lacp-hot-standby | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-10/configuration_guide/lyr2/b_1710_lyr2_9300_cg/configuring_etherchannels.html) |
 | iosxe-lacp-higher-channel | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=988) |
+| iosxe-policy-metric-dual-stack | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iri-ip-prot-indep-0.html) |
+| iosxe-policy-metric-absolute | route-map | Typed | [Source](https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/17181/Cisco-IOS-XE-route-map.yang) |
+| iosxe-policy-metric-upper | route-map | Typed | [Source](https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/17181/Cisco-IOS-XE-route-map.yang) |
+| iosxe-policy-metric-zero | route-map | Typed | [Source](https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/17181/Cisco-IOS-XE-route-map.yang) |
+| iosxe-policy-metric-increase | route-map | Typed | [Source](https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/17181/Cisco-IOS-XE-route-map.yang) |
+| iosxe-policy-metric-decrease | route-map | Typed | [Source](https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/17181/Cisco-IOS-XE-route-map.yang) |
+| iosxe-policy-metric-eigrp | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_eigrp-route-map.html) |
+| iosxe-policy-metric-eigrp-jumbo | route-map | Typed | [Source](https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/17181/Cisco-IOS-XE-route-map.yang) |
 
 ## iosxe_sdwan
 
@@ -856,7 +871,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | cedge-v4-local-preference | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html) |
 | cedge-v4-add-community | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html) |
 | cedge-v6-deny-list | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html) |
-| cedge-set-metric-extension | route-map | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html) |
+| cedge-set-metric-extension | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html) |
 | cedge-acl-standard-sources | acl-standard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-acl-commands.html) |
 | cedge-acl-standard-negative | acl-standard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-acl-commands.html) |
 | cedge-acl-extended-tcp-web | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-acl-commands.html) |
@@ -1040,6 +1055,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-edge-vrf-202-track-number | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
 | iosxe-sdwan-address-client-v4 | ipv4-addressing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html) |
 | iosxe-sdwan-address-client-v4-wan | ipv4-addressing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html) |
+| iosxe-sdwan-policy-metric-absolute | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html) |
+| iosxe-sdwan-policy-metric-filtered | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html) |
 
 ## nxos
 
@@ -1415,6 +1432,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-lacp-edge-individual | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_port_channels_93x.html) |
 | nxos-lacp-feature-missing | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_port_channels_93x.html) |
 | nxos-lacp-n7k-extended-maximum | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/interfaces/config/cisco_nexus7000_interfaces_config_guide_8x/config-port-channels.html) |
+| nxos-policy-metric-absolute | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/unicast/configuration/guide/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x_chapter_0100000.html) |
+| nxos-policy-metric-upper | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/unicast/configuration/guide/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x_chapter_0100000.html) |
+| nxos-policy-metric-zero | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/unicast/configuration/guide/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x_chapter_0100000.html) |
+| nxos-policy-metric-increase | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/unicast/configuration/guide/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x_chapter_0100000.html) |
+| nxos-policy-metric-decrease | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/unicast/configuration/guide/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x_chapter_0100000.html) |
+| nxos-policy-metric-eigrp | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/unicast/configuration/guide/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x_chapter_0100000.html) |
+| nxos-policy-metric-eigrp-jumbo | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/unicast/configuration/guide/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x_chapter_0100000.html) |
+| nxos-policy-metric-eigrp-redistribution | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/unicast/configuration/guide/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x_chapter_0100000.html) |
 
 ## iosxr
 
@@ -1457,7 +1482,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-v4-destination-local-preference | routing-policy-language | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=154) |
 | iosxr-v6-destination-community | routing-policy-language | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=154) |
 | iosxr-unconditional-local-preference | routing-policy-language | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=154) |
-| iosxr-destination-set-med-extension | routing-policy-language | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=154) |
+| iosxr-destination-set-med-extension | routing-policy-language | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=154) |
 | iosxr-acl-standard-source-wildcard | acl-standard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-711x/Implementing-access-lists-and-prefix-lists.html) |
 | iosxr-acl-standard-numbered-order | acl-standard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-711x/Implementing-access-lists-and-prefix-lists.html) |
 | iosxr-acl-extended-tcp-port | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-711x/Implementing-access-lists-and-prefix-lists.html) |
@@ -1886,6 +1911,15 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-address-client-dual-management | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/optical/ncs1010/system-setup-install/system-setup-software-install-guide.pdf#page=128) |
 | iosxr-address-client-v4-bvi | ipv4-addressing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/25xx/b-ip-addresses-cg-25xx-ncs540/implementing-dhcp.html) |
 | iosxr-address-client-v6-bvi | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/25xx/b-ip-addresses-cg-25xx-ncs540/implementing-dhcp.html) |
+| iosxr-rpl-med-zero | routing-policy-language | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/cumulative/command/reference/b-routing-cr-cisco8000/m-rpl-commands-1.html) |
+| iosxr-rpl-med-absolute | routing-policy-language | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/cumulative/command/reference/b-routing-cr-cisco8000/m-rpl-commands-1.html) |
+| iosxr-rpl-med-maximum | routing-policy-language | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/cumulative/command/reference/b-routing-cr-cisco8000/m-rpl-commands-1.html) |
+| iosxr-rpl-med-max-reachable | routing-policy-language | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/cumulative/command/reference/b-routing-cr-cisco8000/m-rpl-commands-1.html) |
+| iosxr-rpl-med-increase | routing-policy-language | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/cumulative/command/reference/b-routing-cr-cisco8000/m-rpl-commands-1.html) |
+| iosxr-rpl-med-decrease | routing-policy-language | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/cumulative/command/reference/b-routing-cr-cisco8000/m-rpl-commands-1.html) |
+| iosxr-rpl-med-igp-cost | routing-policy-language | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/cumulative/command/reference/b-routing-cr-cisco8000/m-rpl-commands-1.html) |
+| iosxr-rpl-med-egress | routing-policy-language | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/cumulative/command/reference/b-routing-cr-cisco8000/m-rpl-commands-1.html) |
+| iosxr-rpl-med-destination | routing-policy-language | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/cumulative/command/reference/b-routing-cr-cisco8000/m-rpl-commands-1.html) |
 
 ## eos
 
@@ -2240,6 +2274,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-lacp-immediate-review | lacp-port-channel | Typed | [Source](https://www.arista.com/en/um-eos/eos-port-channels-and-lacp) |
 | eos-lacp-minimum-two-routed-bundle | lacp-port-channel | Typed | [Source](https://www.arista.com/en/um-eos/eos-port-channels-and-lacp) |
 | eos-lacp-minimum-topology | lacp-port-channel | Typed | [Source](https://www.arista.com/en/um-eos/eos-port-channels-and-lacp) |
+| eos-policy-metric-three-clauses | route-map | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
+| eos-policy-metric-minimum | route-map | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
+| eos-policy-metric-maximum | route-map | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
+| eos-policy-metric-increase | route-map | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
+| eos-policy-metric-decrease | route-map | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 
 ## sonic
 
@@ -2713,6 +2752,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-lacp-two-of-two | lacp-port-channel | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-portchannel.yang) |
 | sonic-lacp-two-of-three | lacp-port-channel | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-portchannel.yang) |
 | sonic-lacp-tagged-route | static-routes | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-portchannel.yang) |
+| sonic-declared-med-75 | route-map | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang) |
+| sonic-declared-med-zero | route-map | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang) |
+| sonic-declared-med-upper | route-map | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang) |
+| sonic-declared-med-preference | route-map | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang) |
+| sonic-declared-med-community | route-map | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang) |
+| sonic-declared-med-ebgp | route-map | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang) |
 
 ## vyos
 
@@ -3156,3 +3201,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-lacp-encap2-3-fast | bond-lacp | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bonding.xml.in#L110-L143) |
 | vyos-lacp-encap3-4-slow | bond-lacp | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bonding.xml.in#L110-L143) |
 | vyos-lacp-encap3-4-fast | bond-lacp | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_bonding.xml.in#L110-L143) |
+| vyos-policy-metric-zero | route-map | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/policy/route-map.html) |
+| vyos-policy-metric-scalar | route-map | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/policy/route-map.html) |
+| vyos-policy-metric-maximum | route-map | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/policy/route-map.html) |
+| vyos-policy-metric-increase | route-map | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/policy/route-map.html) |
+| vyos-policy-metric-decrease | route-map | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/policy/route-map.html) |
+| vyos-policy-metric-rtt | route-map | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/policy/route-map.html) |
+| vyos-policy-metric-increase-rtt | route-map | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/policy/route-map.html) |
+| vyos-policy-metric-decrease-rtt | route-map | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/policy/route-map.html) |

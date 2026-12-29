@@ -6,6 +6,7 @@ import json
 import re
 from collections.abc import Mapping
 
+from . import sonic_policy_actions
 from .model import ConfigError
 from .native import Statement
 
@@ -138,7 +139,11 @@ class Projection:
                 return False
             name = _name(name)
             sequence = _uint(sequence_text, 1, 65535)
-            _fields(fields, {"route_operation", "match_protocol"}, {"route_operation"})
+            _fields(
+                fields,
+                {"route_operation", "match_protocol"} | sonic_policy_actions.NATIVE,
+                {"route_operation"},
+            )
             action = fields["route_operation"]
             if not isinstance(action, str) or action not in {"permit", "deny"}:
                 _fail()
@@ -148,6 +153,7 @@ class Projection:
                 if not isinstance(protocol, str) or protocol not in _PROTOCOLS:
                     _fail()
                 row["match-protocol"] = protocol
+            sonic_policy_actions.consume(row, fields)
             _insert(
                 self.config.setdefault("route-map-statement", []),
                 ("name", "sequence"),
@@ -208,7 +214,14 @@ def validate(data):
     seen = set()
     rule_names = set()
     for row in data.get("route-map-statement", []):
-        if not isinstance(row, dict) or set(row) - {"name", "sequence", "action", "match-protocol"}:
+        if not isinstance(row, dict) or set(row) - {
+            "name",
+            "sequence",
+            "action",
+            "match-protocol",
+            "sonic-actions",
+            "local-preference",
+        }:
             _fail()
         name = _name(row.get("name"))
         sequence = row.get("sequence")
@@ -221,6 +234,10 @@ def validate(data):
         rule_names.add(name)
         if not isinstance(row.get("action"), str) or row["action"] not in {"permit", "deny"}:
             _fail()
+        if {"local-preference", "sonic-actions"}.intersection(row):
+            if name not in set_names:
+                _fail()
+            sonic_policy_actions.validate(row)
         if "match-protocol" in row:
             if (
                 not isinstance(row["match-protocol"], str)
@@ -273,6 +290,7 @@ def config_db(data):
             f"{row['name']}|{row['sequence']}": {
                 **{"route_operation": row["action"]},
                 **({"match_protocol": row["match-protocol"]} if "match-protocol" in row else {}),
+                **sonic_policy_actions.render(row),
             }
             for row in data["route-map-statement"]
         }

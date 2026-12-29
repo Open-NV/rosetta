@@ -535,3 +535,11 @@ Run the archived test without starting a VM.
 ```sh
 python3 -m pytest -q tests/opennv/test_c8000v_track_evidence.py
 ```
+
+## Dual-stack policy readback
+
+Run `bash lab/c8000v/run.sh policy` with the other lab guests stopped. The [fixed candidate](policy.cfg) creates two prefix lists, an ordered AS-path ACL, a numbered standard community list and two unattached route maps. It introduces no peer, prefix advertisement, permanent configuration write or traffic generator.
+
+The [collector](run-c8000v-policy.exp) first checks for existing definitions in the selected namespaces. It checks each command prompt, stops applying statements after a rejection and scans the running configuration under the expected router hostname. The export records only fixed command results, observation indices and an allowlisted IPv6 spelling. It discards unrelated running text. The [replay checker](replay_policy.py) requires one copy of every expected row, the correct parent for each child and the declared order of both unsequenced filters. A completed collection can still have a nonzero result.
+
+[The regression inputs](../../tests/opennv/test_route_metric_plans.py) check both prefix-length intervals and both route-map actions. [The metric guide](../../docs/route-metrics.md) lists the separate controls needed for route advertisement and forwarding.

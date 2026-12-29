@@ -1,0 +1,9 @@
+set policy prefix-list LAB-EXPORT rule 10 action permit
+set policy prefix-list LAB-EXPORT rule 10 prefix 198.51.100.0/24
+set policy route-map LAB-EXPORT rule 10 action permit
+set policy route-map LAB-EXPORT rule 10 match ip address prefix-list LAB-EXPORT
+set policy route-map LAB-EXPORT rule 10 set metric 75
+set policy route-map LAB-EXPORT rule 100 action deny
+set protocols bgp system-as 64512
+set protocols bgp neighbor 192.0.2.2 remote-as 64513
+set protocols bgp neighbor 192.0.2.2 address-family ipv4-unicast route-map export LAB-EXPORT

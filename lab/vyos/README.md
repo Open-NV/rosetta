@@ -64,6 +64,8 @@ The fresh run used the signature-verified `2026.12.24-0014-rolling` ISO. Sanitiz
 
 Run `./lab/vyos/run.sh pbr` for the isolated dual-stack PBR candidate. It adds documentation-only addresses to `eth0`, applies separate IPv4 and IPv6 source-prefix rules selecting table 100 or `main`, and attaches both policies to `eth0`. It creates no route table, next hop, second interface, external connection, or traffic. The exact pinned-path candidate and synthetic console/readback checks are documented in [the PBR mode](pbr/README.md). Sanitized run output is kept under `.lab-cache/vyos-pbr`; no live run is claimed here.
 
+Run `./lab/vyos/run.sh metric` for the fixed eight-variant route-map metric campaign. Each variant is an unattached route map. If the CLI rejects a metric, the runner skips its permit command and continues with the remaining variants. See [the metric mode](metric/README.md) for the exact plan, strict readback scope, and preflight command. Readback does not assert routing or RTT behavior.
+
 ## VXLAN and EVPN readback campaign
 
 Run `./lab/vyos/run.sh fabric` for a fixed VXLAN/EVPN configuration readback. The plan assigns a documentation-prefix address to the isolated `eth0` underlay, sets generic BGP system ASN, configures one external-control-plane VXLAN SVD with VLAN 110 mapped to VNI 10110, and adds a matching BGP EVPN VNI with an explicit RD and import/export route target. It also enables advertise-all-VNI and head-end replication. No BGP peer is configured, no route exchange or overlay forwarding is asserted, and the candidate is not installed across reboot. The mode performs the pinned-path and typed projection preflight before launching the guest, then sanitizes only the exact 11-command readback into a private local capture directory.

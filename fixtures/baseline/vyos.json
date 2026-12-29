@@ -9657,6 +9657,222 @@
       }
     }
   },
+  "vyos-policy-metric-decrease": {
+    "native_sha256": "7463d930677276f070d94420ef3659c4052f0fbfdab15f2021cb0baf3019ccba",
+    "statements": 2,
+    "syntax_sha256": "a638f6fdfe08119d90b88effcc836867ae22483c9ce6d9778fcc84397187d9e4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC-DEC-10",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "decrease",
+                    "profile": "vyos",
+                    "value": 10
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-policy-metric-decrease-rtt": {
+    "native_sha256": "9012f290b78fe023055641b3f5eb2c5eaae7e70d3a814e10122421c761f6dc64",
+    "statements": 2,
+    "syntax_sha256": "7d80b003d12f3ddd84631239f252b12a559e412dc4a4c1e8ef360be3936d0d5e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC-DEC-RTT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "decrease",
+                    "profile": "vyos",
+                    "rtt": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-policy-metric-increase": {
+    "native_sha256": "a0b55306acea7eba9cd95589b1c4237ccb7e72bf598c3d2f5a394c0838a9beee",
+    "statements": 2,
+    "syntax_sha256": "9cdebf30d853975e8ff79b80a26206eec43afe7022ee18ae90cfdad675392ea3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC-INC-10",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "increase",
+                    "profile": "vyos",
+                    "value": 10
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-policy-metric-increase-rtt": {
+    "native_sha256": "6eb230578e5bd910b0445ac42a4e7e3a2b321cc3269c495c35a1fb21a4c79b78",
+    "statements": 2,
+    "syntax_sha256": "5ad8f35d992649dd22112b6b7598cd02e8d8469c9e2e8106dd86b5f55cdde21f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC-INC-RTT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "increase",
+                    "profile": "vyos",
+                    "rtt": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-policy-metric-maximum": {
+    "native_sha256": "ba68d2015378fc27c3682fef044f04758e783feac84964df282ac7e841d491a2",
+    "statements": 2,
+    "syntax_sha256": "94d5634991222cb5ccdfed61352dd9860b652f1cfd60371c031c6a1b5cb845b6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC-ABS-MAX",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "replace",
+                    "profile": "vyos",
+                    "value": 4294967295
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-policy-metric-rtt": {
+    "native_sha256": "65420cbfdf5ec904239078cbf6d79b8effd07de32cb7a46f77bc524873194112",
+    "statements": 2,
+    "syntax_sha256": "ad964133a11c61e367c59663f5b0ce5e440889fb6b0e1a77b0528fd3dc11be75",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC-RTT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "replace",
+                    "profile": "vyos",
+                    "rtt": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-policy-metric-scalar": {
+    "native_sha256": "8fd9c0d57585f1497851b6ef819bb6796badb0f3f3ece79f0fd4c694aee77410",
+    "statements": 2,
+    "syntax_sha256": "46c3dcf1a6ee8941c69fa3c37646d690cedf0867f981915675b27a57067544f8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC-ABS-75",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "replace",
+                    "profile": "vyos",
+                    "value": 75
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-policy-metric-zero": {
+    "native_sha256": "138199e7d53ac73e9e5208b14c1c7e7be537e910291275daceac997290518333",
+    "statements": 2,
+    "syntax_sha256": "106eda695c230ecf6dfeb159c49ef10460cecee3a998bc3528e633d60d9659be",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC-ABS-0",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "replace",
+                    "profile": "vyos",
+                    "value": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-policy-route": {
     "native_sha256": "ac887a487ce632cd5f082e31595e8efb0c08a580479a515471a6a0a2940601ce",
     "statements": 3,

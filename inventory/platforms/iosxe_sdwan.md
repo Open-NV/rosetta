@@ -164,7 +164,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Prefix sets | C | [documented 186](#source-186) | [Path](../schema/search.md#match-iosxe_sdwan-prefix-sets) | [Vector 7](../../fixtures/typed/iosxe_sdwan.json#L2436) · [Strict 6](../../fixtures/research/iosxe_sdwan.json#L52) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
 | Community sets | C | [documented 158](#source-158) | [Path](../schema/search.md#match-iosxe_sdwan-community-sets) | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L535) | Standard, expanded, extended, large, regex, exact and additive |
 | AS path lists | C | [documented 176](#source-176) | [Path](../schema/search.md#match-iosxe_sdwan-as-path-lists) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L556) | Regex, AS sets, dotted notation, private AS and ordering |
-| Route maps | C | [documented 187](#source-187) | [Path](../schema/search.md#match-iosxe_sdwan-route-maps) | [Vector 7](../../fixtures/typed/iosxe_sdwan.json#L2280) · [Strict 3](../../fixtures/research/iosxe_sdwan.json#L241) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L262) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
+| Route maps | C | [documented 187](#source-187) · [documented 991](#source-991) | [Path](../schema/search.md#match-iosxe_sdwan-route-maps) | [Vector 7](../../fixtures/typed/iosxe_sdwan.json#L2280) · [Strict 6](../../fixtures/research/iosxe_sdwan.json#L241) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
 | Routing Policy Language | - | — | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
 
 ## BGP
@@ -1225,3 +1225,9 @@ The data sheet identifies SD-WAN module support from 20.11, VTP client, server a
 **caveat** · [Catalyst SD-WAN qualified LAN switching CLI](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-lan-switching.html)
 
 This chapter qualifies specific spanning-tree commands. Its scope leaves these other commands unresolved. Check Manager preview and device readback for the selected NIM, release and port mode.
+
+### Source 991
+
+**documented** · [Catalyst SD-WAN qualified route-map CLI](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html)
+
+Scalar set metric example. Managed delivery and the customer service VPN need a Controller and enrolled cEdge.

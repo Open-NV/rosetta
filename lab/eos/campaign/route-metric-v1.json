@@ -1,0 +1,33 @@
+{
+  "case_set_id": "eos-route-metric-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "route-map EOS-ROUTE-METRIC-LAB"
+  ],
+  "cases": [
+    {
+      "id": "scalar-and-relative-route-metrics",
+      "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+      "assumption": "Offline-validated configuration readback only. Three unattached permit clauses use synthetic sequence numbers and the documented scalar, additive, and subtractive metric spellings. No route map is bound to a protocol and no route or metric behavior is claimed.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "route-map EOS-ROUTE-METRIC-LAB permit 10", "mode": "route-map"},
+        {"command": "set metric 75", "mode": "route-map"},
+        {"command": "exit", "mode": "global"},
+        {"command": "route-map EOS-ROUTE-METRIC-LAB permit 20", "mode": "route-map"},
+        {"command": "set metric + 10", "mode": "route-map"},
+        {"command": "exit", "mode": "global"},
+        {"command": "route-map EOS-ROUTE-METRIC-LAB permit 30", "mode": "route-map"},
+        {"command": "set metric - 10", "mode": "route-map"}
+      ],
+      "expected": [
+        "route-map EOS-ROUTE-METRIC-LAB permit 10",
+        "   set metric 75",
+        "route-map EOS-ROUTE-METRIC-LAB permit 20",
+        "   set metric + 10",
+        "route-map EOS-ROUTE-METRIC-LAB permit 30",
+        "   set metric - 10"
+      ]
+    }
+  ]
+}

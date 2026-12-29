@@ -291,6 +291,7 @@ def validate(candidate):
     from .management import validate as validate_management
     from .policy import validate_policy
     from .route_map import validate_maps, validate_origin_use
+    from .route_metric import validate_bindings as validate_metric_bindings
     from .switching import allowed_vlans, validate_tunnel
 
     if "local-access" in device:
@@ -495,6 +496,7 @@ def validate(candidate):
     validate_policy(device.get("routing-policy", {}))
     validate_maps(device.get("routing-policy", {}))
     validate_origin_use(device)
+    validate_metric_bindings(device)
     pbr.validate_bindings(device)
     tables = set()
     for row in device.get("network-instances", {}).get("network-instance", []):
@@ -1213,6 +1215,11 @@ def merge(candidate, running):
         if member == "config-archive" and old != new:
             raise ConfigError("Review configuration history changes separately")
         if member == "route-policy" and isinstance(old, list):
+            existing = {item["name"]: item for item in old}
+            for item in new:
+                prior = existing.get(item["name"])
+                if prior and item != prior and ("set-med" in item or "set-med" in prior):
+                    raise ConfigError("Review an IOS XR MED policy as a unit")
             before = {item["name"]: item.get("drop-all") for item in old}
             if any(
                 item["name"] in before and item.get("drop-all") != before[item["name"]]
@@ -1307,6 +1314,12 @@ def merge(candidate, running):
                     and any("on-match" in row for row in prior["statement"] + group["statement"])
                 ):
                     raise ConfigError("Review changes to route-map control flow as a unit")
+                if (
+                    prior
+                    and prior != group
+                    and any("set-metric" in row for row in prior["statement"] + group["statement"])
+                ):
+                    raise ConfigError("Review replacement of metric policies as a unit")
                 if (
                     prior
                     and prior != group

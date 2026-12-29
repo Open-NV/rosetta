@@ -161,11 +161,11 @@ Example links open the first case in each group. Vector includes independent exp
 | OSPF convergence | V | — | — | [Strict 1](../../fixtures/research/iosxe.json#L185) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
 | IS-IS | V | — | [Path](../schema/search.md#match-iosxe-is-is) | [Strict 1](../../fixtures/research/iosxe.json#L717) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | P | [local-incomplete 708](#source-708) · [local-rejection 710](#source-710) | [Path](../schema/search.md#match-iosxe-igp-fast-reroute) | [Strict 3](../../fixtures/research/iosxe.json#L724) | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
-| Redistribution | V | — | [Path](../schema/search.md#match-iosxe-redistribution) | [Vector 2](../../fixtures/typed/iosxe.json#L3544) · [Strict 2](../../fixtures/research/iosxe.json#L1753) · [Inspect 1](../../fixtures/research/iosxe.json#L731) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
+| Redistribution | V | [caveat 990](#source-990) | [Path](../schema/search.md#match-iosxe-redistribution) | [Vector 2](../../fixtures/typed/iosxe.json#L3544) · [Strict 2](../../fixtures/research/iosxe.json#L1753) · [Inspect 1](../../fixtures/research/iosxe.json#L731) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | [local-readback 504](#source-504) | [Path](../schema/search.md#match-iosxe-prefix-sets) | [Vector 7](../../fixtures/typed/iosxe.json#L1142) · [Strict 4](../../fixtures/research/iosxe.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
 | Community sets | V | — | [Path](../schema/search.md#match-iosxe-community-sets) | [Strict 2](../../fixtures/research/iosxe.json#L969) | Standard, expanded, extended, large, regex, exact and additive |
 | AS path lists | V | — | [Path](../schema/search.md#match-iosxe-as-path-lists) | [Strict 2](../../fixtures/research/iosxe.json#L983) | Regex, AS sets, dotted notation, private AS and ordering |
-| Route maps | V | — | [Path](../schema/search.md#match-iosxe-route-maps) | [Vector 9](../../fixtures/typed/iosxe.json#L928) · [Strict 6](../../fixtures/research/iosxe.json#L192) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
+| Route maps | V | [documented 989](#source-989) · [caveat 990](#source-990) | [Path](../schema/search.md#match-iosxe-route-maps) | [Vector 9](../../fixtures/typed/iosxe.json#L928) · [Strict 14](../../fixtures/research/iosxe.json#L192) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
 | Routing Policy Language | - | — | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
 
 ## BGP
@@ -704,3 +704,15 @@ Reauthentication supports up to 1073741823 seconds from 17.5.1. Check downgrade 
 **documented** · [Catalyst 9300 IOS XE 17.10 Ethernet aggregation](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-10/configuration_guide/lyr2/b_1710_lyr2_9300_cg/configuring_etherchannels.html)
 
 Autonomous Catalyst member selection, active-link ceiling and minimum. Hardware limits vary by group number. Other XE families can use different syntax.
+
+### Source 989
+
+**documented** · [IOS XE 17.18.1 native routing policy model](https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/17181/Cisco-IOS-XE-route-map.yang)
+
+Absolute uint32 or signed change. The route-map model constrains vector loading and MTU to positive values.
+
+### Source 990
+
+**caveat** · [IOS XE EIGRP redistribution caution](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_eigrp-route-map.html)
+
+A signed change can lose its sign under EIGRP redistribution. Verify attachment and effective cost independently.

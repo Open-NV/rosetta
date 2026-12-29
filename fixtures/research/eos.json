@@ -2441,5 +2441,40 @@
     "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
     "assumption": "Change the minimum-link setting and global timer together. Compare the routed port-channel against the otherwise identical two-member lab topology. A failed member is a controlled administrative change on the Linux endpoint.",
     "native": "ip routing\nlacp system-priority 24576\nport-channel min-links review interval 0\ninterface Port-Channel17\n   no switchport\n   ip address 192.0.2.105/30\n   port-channel min-links 2\n!\ninterface Ethernet2\n   channel-group 17 mode active\n   lacp port-priority 4096\n   lacp timer fast\n!\ninterface Ethernet3\n   channel-group 17 mode active\n   lacp port-priority 8192\n   lacp timer fast\n!\ninterface Ethernet4\n   no switchport\n   ip address 198.51.100.1/30\n"
+  },
+  {
+    "id": "eos-policy-metric-three-clauses",
+    "feature": "route-map",
+    "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+    "assumption": "Unattached cEOS campaign. Verify each set command under its own permit sequence. No route advertisement or arithmetic is inferred.",
+    "native": "route-map EOS-ROUTE-METRIC-LAB permit 10\n   set metric 75\nroute-map EOS-ROUTE-METRIC-LAB permit 20\n   set metric + 10\nroute-map EOS-ROUTE-METRIC-LAB permit 30\n   set metric - 10\n"
+  },
+  {
+    "id": "eos-policy-metric-minimum",
+    "feature": "route-map",
+    "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+    "assumption": "EOS set clause with a positive amount. The sign is a separate CLI token. Confirm accepted spelling and arithmetic on the selected release.",
+    "native": "route-map LAB-METRIC permit 10\n set metric 1\n"
+  },
+  {
+    "id": "eos-policy-metric-maximum",
+    "feature": "route-map",
+    "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+    "assumption": "EOS set clause with a positive amount. The sign is a separate CLI token. Confirm accepted spelling and arithmetic on the selected release.",
+    "native": "route-map LAB-METRIC permit 10\n set metric 4294967295\n"
+  },
+  {
+    "id": "eos-policy-metric-increase",
+    "feature": "route-map",
+    "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+    "assumption": "EOS set clause with a positive amount. The sign is a separate CLI token. Confirm accepted spelling and arithmetic on the selected release.",
+    "native": "route-map LAB-METRIC permit 10\n set metric + 10\n"
+  },
+  {
+    "id": "eos-policy-metric-decrease",
+    "feature": "route-map",
+    "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+    "assumption": "EOS set clause with a positive amount. The sign is a separate CLI token. Confirm accepted spelling and arithmetic on the selected release.",
+    "native": "route-map LAB-METRIC permit 10\n set metric - 10\n"
   }
 ]

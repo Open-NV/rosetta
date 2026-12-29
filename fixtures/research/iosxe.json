@@ -3043,5 +3043,61 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=988",
     "assumption": "Exercise the four-link minimum documented for channel numbers above 128 on the Catalyst 9300. Validate the number of supported channels and physical links on the deployed switch.",
     "native": "lacp system-priority 4096\ninterface Port-channel129\n description partner bundle 129\n port-channel min-links 4\n!\ninterface GigabitEthernet1/0/1\n channel-group 129 mode active\n lacp port-priority 100\n lacp rate fast\n!\ninterface GigabitEthernet1/0/2\n channel-group 129 mode active\n lacp port-priority 200\n lacp rate fast\n!\ninterface GigabitEthernet1/0/3\n channel-group 129 mode active\n lacp port-priority 300\n lacp rate fast\n!\ninterface GigabitEthernet1/0/4\n channel-group 129 mode active\n lacp port-priority 400\n lacp rate fast\n!\n"
+  },
+  {
+    "id": "iosxe-policy-metric-dual-stack",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iri-ip-prot-indep-0.html",
+    "assumption": "Autonomous Catalyst 8000V trial input. Compare both prefix lengths, ordered AS path and community rules and the IPv6 metric in their correct permit clauses. The two maps are unattached. See docs/route-metrics.md for additional sources and trial scope.",
+    "native": "ip prefix-list LAB-V4 seq 10 permit 198.51.100.0/24 ge 26 le 30\nip prefix-list LAB-V4 seq 20 deny 198.51.100.0/24 le 32\nipv6 prefix-list LAB-V6 seq 10 permit 2001:db8:1200::/48 ge 56 le 64\nipv6 prefix-list LAB-V6 seq 20 deny 2001:db8:1200::/48 le 128\nip as-path access-list 20 deny _64514_\nip as-path access-list 20 permit .*\nip community-list 20 permit 425984001\nip community-list 20 deny internet\nroute-map LAB-IN permit 10\n match ip address prefix-list LAB-V4\n match as-path 20\n match community 20\n set local-preference 180\nroute-map LAB-IN deny 100\nroute-map LAB-V6-IN permit 20\n match ipv6 address prefix-list LAB-V6\n set metric 75\nroute-map LAB-V6-IN deny 100\n"
+  },
+  {
+    "id": "iosxe-policy-metric-absolute",
+    "feature": "route-map",
+    "source": "https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/17181/Cisco-IOS-XE-route-map.yang",
+    "assumption": "Absolute scalar on a permit clause. Destination protocol and release determine which values take effect.",
+    "native": "route-map LAB-METRIC permit 10\n set metric 75\n"
+  },
+  {
+    "id": "iosxe-policy-metric-upper",
+    "feature": "route-map",
+    "source": "https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/17181/Cisco-IOS-XE-route-map.yang",
+    "assumption": "Upper bound in the selected source. Check the target CLI and attached routing protocol before use.",
+    "native": "route-map LAB-METRIC permit 10\n set metric 4294967295\n"
+  },
+  {
+    "id": "iosxe-policy-metric-zero",
+    "feature": "route-map",
+    "source": "https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/17181/Cisco-IOS-XE-route-map.yang",
+    "assumption": "An explicit zero is distinct from an omitted metric. Check the protocol-specific result.",
+    "native": "route-map LAB-METRIC permit 10\n set metric 0\n"
+  },
+  {
+    "id": "iosxe-policy-metric-increase",
+    "feature": "route-map",
+    "source": "https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/17181/Cisco-IOS-XE-route-map.yang",
+    "assumption": "Signed numeric change for a BGP policy. Verify the peer direction and observed MED. Do not use signed changes for EIGRP redistribution.",
+    "native": "route-map LAB-METRIC permit 10\n set metric +10\n"
+  },
+  {
+    "id": "iosxe-policy-metric-decrease",
+    "feature": "route-map",
+    "source": "https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/17181/Cisco-IOS-XE-route-map.yang",
+    "assumption": "Signed numeric change for a BGP policy. Verify the peer direction and observed MED. Do not use signed changes for EIGRP redistribution.",
+    "native": "route-map LAB-METRIC permit 10\n set metric -10\n"
+  },
+  {
+    "id": "iosxe-policy-metric-eigrp",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_eigrp-route-map.html",
+    "assumption": "Bandwidth in kilobits per second, delay in tens of microseconds, reliability, loading and MTU. No scalar metric or computed cost is implied.",
+    "native": "route-map LAB-METRIC permit 10\n set metric 10000 12 255 1 1500\n"
+  },
+  {
+    "id": "iosxe-policy-metric-eigrp-jumbo",
+    "feature": "route-map",
+    "source": "https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/17181/Cisco-IOS-XE-route-map.yang",
+    "assumption": "Redistribution vector for a separate synthetic link with greater delay and an explicit jumbo MTU. Verify the entire path MTU.",
+    "native": "route-map LAB-METRIC permit 10\n set metric 100000 45 255 5 9000\n"
   }
 ]

@@ -8027,6 +8027,256 @@
       }
     }
   },
+  "nxos-policy-metric-absolute": {
+    "native_sha256": "8fab6b4afa028f8160fcad3f1f620dad091a85b72dce537ddfaf6e14186f7650",
+    "statements": 2,
+    "syntax_sha256": "89904b41b44f59446575a47ae06febeea363819a2bce8a6ef087d7ca32313b4b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "replace",
+                    "profile": "nxos",
+                    "value": 75
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-policy-metric-decrease": {
+    "native_sha256": "462d543aa9782fd3d785fd077ece640ab15a6405534397b68ec9a3470725095b",
+    "statements": 2,
+    "syntax_sha256": "55ea9da3cb3938c492e15bbfefa456c4990b9ec0875776932371d5a5bfd55b12",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "decrease",
+                    "profile": "nxos",
+                    "value": 10
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-policy-metric-eigrp": {
+    "native_sha256": "208e6c21530eaa2ff28fb4ef06165e23906242d40d7d88f5e8073c74c7c16ffa",
+    "statements": 2,
+    "syntax_sha256": "fb18e86e76856635a65abef17779670376a54580d000ee80dd04f3e1f2ac33cb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "eigrp": {
+                      "bandwidth-kbps": 50000,
+                      "delay-tens-us": 8,
+                      "loading": 2,
+                      "mtu": 1500,
+                      "reliability": 250
+                    },
+                    "profile": "nxos"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-policy-metric-eigrp-jumbo": {
+    "native_sha256": "d89d1b1711ff3b4661174643be5f27acc0aec09d7c6b1000a8565301274a8d67",
+    "statements": 2,
+    "syntax_sha256": "67d59d368a98f6de7524ebaf6b7d79ddf611a1daed0a980d1aec47a548d5c599",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "eigrp": {
+                      "bandwidth-kbps": 100000,
+                      "delay-tens-us": 45,
+                      "loading": 5,
+                      "mtu": 9000,
+                      "reliability": 255
+                    },
+                    "profile": "nxos"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-policy-metric-eigrp-redistribution": {
+    "native_sha256": "84fb1c13a30a5f8ca744b30ffacaac673d9d6f52dfdc5f400879118f673cac3b",
+    "statements": 5,
+    "syntax_sha256": "6790bc7ef4a5ea2dcec8022091f92d7075c3011987cd33e73e0826515e04fa6d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "eigrp-process": [
+            {
+              "eigrp-family": [
+                {
+                  "config": {
+                    "redistribute-static-map": "LAB-METRIC"
+                  },
+                  "family": "ipv4",
+                  "unicast": true,
+                  "vrf": "default"
+                }
+              ],
+              "id": "LAB",
+              "profile": "nxos",
+              "syntax": "nxos"
+            }
+          ]
+        },
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "eigrp": {
+                      "bandwidth-kbps": 50000,
+                      "delay-tens-us": 8,
+                      "loading": 2,
+                      "mtu": 1500,
+                      "reliability": 250
+                    },
+                    "profile": "nxos"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-policy-metric-increase": {
+    "native_sha256": "1db34d8cc772c3d4f13d3e1c393e9aabb9d58221a3fcd08a8dde849c0093d7b3",
+    "statements": 2,
+    "syntax_sha256": "3f504cfe317e894e26bc255311d50f7cf4094fe5c116df966a42bc99bd07a0e2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "increase",
+                    "profile": "nxos",
+                    "value": 10
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-policy-metric-upper": {
+    "native_sha256": "f2f0e6637b9f454e5eb7469bdf8acb9dd13653d86d5f83a64329aef1aa36c54c",
+    "statements": 2,
+    "syntax_sha256": "6109e06f52f8ace1ac9d326ddceae53316f321a3acdb813c56f0a735ab809eb0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "replace",
+                    "profile": "nxos",
+                    "value": 4294967295
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-policy-metric-zero": {
+    "native_sha256": "17c1ff9989a405c6dbc68ad64f623a980eaa4ebb2541c9c081c56e8081f94231",
+    "statements": 2,
+    "syntax_sha256": "a7f71edd98dc0069ea6909bf56333c7e0a4cee75c985bb4da06ef2fed5cf51dd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "replace",
+                    "profile": "nxos",
+                    "value": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-port-security": {
     "native_sha256": "5ccddacf6a2a96018221773d48d41590445af79efe91b8187a2b7ccc2dee1276",
     "statements": 6,

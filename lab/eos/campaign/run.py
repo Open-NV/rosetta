@@ -32,6 +32,7 @@ DHCP_CLIENT_CASE_SET_PATH = Path(__file__).with_name("dhcp-client-v1.json")
 SWITCH_CASE_SET_PATH = Path(__file__).with_name("switch-cases-v1.json")
 DHCPV6_CASE_SET_PATH = Path(__file__).with_name("dhcpv6-v1.json")
 MAC_AGING_CASE_SET_PATH = Path(__file__).with_name("mac-aging-v1.json")
+ROUTE_METRIC_CASE_SET_PATH = Path(__file__).with_name("route-metric-v1.json")
 
 
 def _steps(*items: tuple[str, str]) -> list[dict[str, str]]:
@@ -720,6 +721,8 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = SWITCH_CASE_SET_PATH.with_name("interconnect-v1.json")
     elif case_set_id == "eos-mac-aging-v1":
         manifest_path = MAC_AGING_CASE_SET_PATH
+    elif case_set_id == "eos-route-metric-v1":
+        manifest_path = ROUTE_METRIC_CASE_SET_PATH
     else:
         raise ValueError("unknown fixed EOS campaign case set")
     try:
@@ -854,12 +857,18 @@ def filter_readback(config: str, expected: list[str]) -> tuple[list[str], list[s
             raise ValueError("Expected individually scoped lines")
         actual = []
         seen = set()
+        strict_metric = expected[0] == "route-map EOS-ROUTE-METRIC-LAB permit 10"
+        extra_metric = False
         for path, _ in _scoped_lines(config.splitlines()):
             if path in seen:
                 raise CampaignError("Ambiguous scoped readback")
             if path in scoped:
                 seen.add(path)
                 actual.append(scoped.pop(path))
+            elif strict_metric and path[0].startswith("route-map EOS-ROUTE-METRIC-LAB "):
+                extra_metric = True
+        if extra_metric and not scoped:
+            raise CampaignError("Additional commands in the fixed metric map")
         return actual, list(scoped.values())
 
     allowed = expected_scopes(expected)

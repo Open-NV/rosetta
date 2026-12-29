@@ -61,6 +61,7 @@ def main() -> int:
         "lacp",
         "access",
         "pbr",
+        "metric",
         "fabric",
         "edge-services",
         "webproxy",
@@ -142,6 +143,7 @@ def main() -> int:
             "bgpedge",
             "access",
             "pbr",
+            "metric",
             "fabric",
             "edge-services",
             "webproxy",
@@ -264,6 +266,8 @@ def main() -> int:
                 candidate = Path(__file__).parent / "access/candidate.set"
             elif config_phase == "pbr":
                 candidate = Path(__file__).parent / "pbr/candidate.set"
+            elif config_phase == "metric":
+                candidate = Path(__file__).parent / "metric/candidate.set"
             elif config_phase == "edge-services":
                 candidate = Path(__file__).parent / "edge-services/candidate.set"
             elif config_phase == "webproxy":
@@ -391,6 +395,15 @@ def main() -> int:
                     [
                         sys.executable,
                         str(Path(__file__).parent / config_phase / "validate.py"),
+                        str(scratch_file),
+                    ],
+                    check=True,
+                )
+            elif config_phase == "metric":
+                subprocess.run(
+                    [
+                        sys.executable,
+                        str(Path(__file__).parent / "metric/validate.py"),
                         str(scratch_file),
                     ],
                     check=True,
@@ -547,6 +560,13 @@ def main() -> int:
                 sanitize_command = [
                     sys.executable,
                     str(Path(__file__).parent / "bgpedge/sanitize.py"),
+                    str(scratch_dir),
+                    str(capture_dir),
+                ]
+            elif config_phase == "metric":
+                sanitize_command = [
+                    sys.executable,
+                    str(Path(__file__).parent / "metric/sanitize.py"),
                     str(scratch_dir),
                     str(capture_dir),
                 ]

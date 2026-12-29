@@ -162,11 +162,11 @@ Example links open the first case in each group. Vector includes independent exp
 | OSPF convergence | V | — | — | [Strict 1](../../fixtures/research/ios.json#L94) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
 | IS-IS | V | [documented 4](#source-4) · [excluded 11](#source-11) | — | [Strict 1](../../fixtures/research/ios.json#L570) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | P | [caveat 412](#source-412) | — | [Vector 10](../../fixtures/typed/ios.json#L3077) · [Strict 6](../../fixtures/research/ios.json#L1340) | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
-| Redistribution | V | — | — | [Vector 2](../../fixtures/typed/ios.json#L3295) · [Strict 2](../../fixtures/research/ios.json#L1515) · [Inspect 1](../../fixtures/research/ios.json#L577) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
+| Redistribution | V | [documented 988](#source-988) | — | [Vector 2](../../fixtures/typed/ios.json#L3295) · [Strict 3](../../fixtures/research/ios.json#L577) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | — | — | [Vector 7](../../fixtures/typed/ios.json#L918) · [Strict 7](../../fixtures/research/ios.json#L73) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
 | Community sets | V | — | — | [Strict 1](../../fixtures/research/ios.json#L990) | Standard, expanded, extended, large, regex, exact and additive |
 | AS path lists | V | — | — | [Strict 1](../../fixtures/research/ios.json#L997) | Regex, AS sets, dotted notation, private AS and ordering |
-| Route maps | V | — | — | [Vector 9](../../fixtures/typed/ios.json#L704) · [Strict 6](../../fixtures/research/ios.json#L24) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
+| Route maps | V | [documented 987](#source-987) · [documented 988](#source-988) | — | [Vector 9](../../fixtures/typed/ios.json#L704) · [Strict 13](../../fixtures/research/ios.json#L24) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
 | Routing Policy Language | - | — | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
 
 ## BGP
@@ -483,3 +483,15 @@ Default RADIUS authentication and network authorization. Accounting lists can se
 **documented** · [Catalyst 2960 IOS 15.2(2)E Ethernet aggregation](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_layer2_etherchanl_2960_2960s_cg.html)
 
 Member priority and rate, system priority and port-channel minimum. Confirm the switch model and the virtual image separately.
+
+### Source 987
+
+**documented** · [IOS BGP route-map command reference](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp4.html)
+
+Conservative scalar bound of 294967295 from the IOS reference. Check the release and destination protocol before using offsets.
+
+### Source 988
+
+**documented** · [IOS EIGRP redistribution controls](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/command/ire-cr-book/ire-s1.html)
+
+Five metric components with an unsigned delay. IOS CLI and XE native model have different loading and MTU minima.

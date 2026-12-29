@@ -166,7 +166,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Community sets | V | — | [Path](../schema/search.md#match-iosxr-community-sets) | [Strict 1](../../fixtures/research/iosxr.json#L1060) | Standard, expanded, extended, large, regex, exact and additive |
 | AS path lists | V | — | [Path](../schema/search.md#match-iosxr-as-path-lists) | [Strict 1](../../fixtures/research/iosxr.json#L1067) | Regex, AS sets, dotted notation, private AS and ordering |
 | Route maps | - | — | — | — | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
-| Routing Policy Language | V | — | [Path](../schema/search.md#match-iosxr-routing-policy-language) | [Vector 6](../../fixtures/typed/iosxr.json#L903) · [Strict 4](../../fixtures/research/iosxr.json#L24) · [Candidate 2](../../fixtures/research/iosxr.json#L157) · [Inspect 1](../../fixtures/research/iosxr.json#L262) | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
+| Routing Policy Language | V | [documented 993](#source-993) | [Path](../schema/search.md#match-iosxr-routing-policy-language) | [Vector 6](../../fixtures/typed/iosxr.json#L903) · [Strict 14](../../fixtures/research/iosxr.json#L24) · [Candidate 2](../../fixtures/research/iosxr.json#L157) | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
 
 ## BGP
 
@@ -494,3 +494,9 @@ IPv4 tunnel mode for locally sourced management traffic. Confirm hardware PID, m
 **caveat** · [ASR 9000 IOS XR 7.9.x Ethernet features](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/lxvpn/configuration/guide/b-l2vpn-cg-asr9000-79x/ethernet-features.html)
 
 Bridge domain membership and attachment circuit split horizon leave primary, isolated and community VLAN configuration unverified.
+
+### Source 993
+
+**documented** · [Cisco 8000 routing policy actions](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/cumulative/command/reference/b-routing-cr-cisco8000/m-rpl-commands-1.html)
+
+Absolute MED, signed offsets, outbound IGP cost and max-reachable. Preserve numeric maximum separately and confirm next-hop resolution.

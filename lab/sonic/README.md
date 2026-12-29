@@ -310,3 +310,31 @@ python lab/sonic/compare_campaign.py "$plan"
 ```
 
 Offline replay uses `python -m pytest -q tests/opennv/test_sonic_pfcwd.py tests/opennv/test_sonic_capture.py`.
+
+## Route-map MED and policy actions
+
+The [six-case fixed campaign](campaign-route-map-actions-6.json) uses a
+separate CONFIG_DB input for each MED boundary and policy action. It checks
+the canonical string values `75`, `0`, and `4294967295`, local preference
+`150`, an ordered inline community list, and a combined eBGP export-policy
+case. Every input declares `ROUTE_MAP_SET` and a matching
+`ROUTE_MAP` statement. The row shape follows the pinned
+[SONiC route-map YANG model](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang).
+The eBGP example uses the documented CONFIG_DB tables and fields described
+in the [SONiC FRR management interface design](https://github.com/sonic-net/SONiC/blob/master/doc/mgmt/SONiC_Design_Doc_Unified_FRR_Mgmt_Interface.md).
+These cases check stored CONFIG_DB rows and values only. Policy application,
+route advertisement and peer behavior require separate runtime checks.
+
+After the pinned image is prepared and the lab is idle, run the campaign and
+compare its isolated readbacks with the archived cases.
+
+```sh
+bash lab/sonic/run.sh campaign lab/sonic/campaign-route-map-actions-6.json
+python3 lab/sonic/compare_campaign.py lab/sonic/campaign-route-map-actions-6.json
+```
+
+Run the static checks before booting a guest.
+
+```sh
+.venv/bin/python -m pytest -q tests/opennv/test_sonic_metric_runner.py
+```

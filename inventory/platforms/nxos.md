@@ -166,7 +166,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Prefix sets | V | — | — | [Vector 7](../../fixtures/typed/nxos.json#L1032) · [Strict 4](../../fixtures/research/nxos.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
 | Community sets | V | — | — | [Strict 2](../../fixtures/research/nxos.json#L1221) | Standard, expanded, extended, large, regex, exact and additive |
 | AS path lists | V | — | — | [Strict 2](../../fixtures/research/nxos.json#L1235) | Regex, AS sets, dotted notation, private AS and ordering |
-| Route maps | V | — | — | [Vector 8](../../fixtures/typed/nxos.json#L847) · [Strict 4](../../fixtures/research/nxos.json#L241) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
+| Route maps | V | [documented 992](#source-992) | — | [Vector 8](../../fixtures/typed/nxos.json#L847) · [Strict 12](../../fixtures/research/nxos.json#L241) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
 | Routing Policy Language | - | — | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
 
 ## BGP
@@ -531,3 +531,9 @@ Queue class declarations describe system classes. Confirm active queue mode and 
 **documented** · [Nexus 9000 NX-OS 10.7 Ethernet aggregation](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_port_channels_93x.html)
 
 Member priorities, fast negotiation, minimum active links, active-link ceiling and individual suspension. Verify chassis and module limits.
+
+### Source 992
+
+**documented** · [Nexus 9000 NX-OS 9.3 route maps](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/unicast/configuration/guide/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x_chapter_0100000.html)
+
+Scalar, signed metric and vector fields with an MTU ceiling of 16777215. Check redistribution and peer behavior on the target release.

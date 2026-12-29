@@ -441,7 +441,29 @@
     "native_sha256": "6c44941230fc93b8065d17ebf9333d361f153becd254935f4e7486c682dfc087",
     "statements": 3,
     "syntax_sha256": "1ad84a587c4048f9120309653d56f92c191ad05e4c46546f8afbb818049c0f7d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-CE-MED",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "LAB-V4",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "replace",
+                    "profile": "iosxe_sdwan",
+                    "value": 70
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "cedge-v4-add-community": {
     "native_sha256": "b1c6e84b3309af439b5d21f66fc1549b8568f65b3c02ad47e3ee1c05c1a8e2f1",
@@ -4116,6 +4138,78 @@
             {
               "ca-check-strict": true,
               "name": "LAB-ISSUER"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-policy-metric-absolute": {
+    "native_sha256": "d1b953cb148c2ce70abc11215fdea9ba602110860deb72c82d6db9fd6aeea274",
+    "statements": 2,
+    "syntax_sha256": "8fad061c636f6124b521717fef482d58007ca26a71b004915b6d587ba45a9bb2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-METRIC",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "replace",
+                    "profile": "iosxe_sdwan",
+                    "value": 5
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-policy-metric-filtered": {
+    "native_sha256": "d58c6abd5cdb1f6735365126f3825eba49d01a2a9e7d4789d9efec3047c51234",
+    "statements": 5,
+    "syntax_sha256": "203ea9683f384d1a4bb06f511736fa6c915d5a0bf69d13a9c08b13fdb75b31d7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-V4",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB-CE-MED",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "LAB-V4",
+                  "sequence": 10,
+                  "set-metric": {
+                    "operation": "replace",
+                    "profile": "iosxe_sdwan",
+                    "value": 70
+                  }
+                },
+                {
+                  "action": "deny",
+                  "sequence": 100
+                }
+              ]
             }
           ]
         }

@@ -3008,7 +3008,21 @@
     "native_sha256": "a6a58677ad25090be3d8ba04b71b60899bc98bdbd88d0c4a0a0294f038fb6794",
     "statements": 8,
     "syntax_sha256": "ad1229763a2be893e6c8495ee1acdbb9604d4dbeb909efa44e5cbe543da9f18c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-policy": [
+            {
+              "name": "LAB-MED",
+              "prefix-set-ref": "LAB-V4",
+              "set-med": {
+                "value": 70
+              }
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-dhcp-daps-default-router-exclusion": {
     "native_sha256": "0480cdf53d2b3958694c76861dddb1bfc74b80a4f2bad6a06f0dd1a955334dbd",
@@ -13693,6 +13707,218 @@
             }
           ],
           "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-rpl-med-absolute": {
+    "native_sha256": "0c71f0a2a946e581e10ba40b11717159a7cc95b86ac9236445ae55a1619cd4be",
+    "statements": 4,
+    "syntax_sha256": "7ace3079fa123ceb61fa8b9a2d1afe908fbe82509f4d023e52542ed8f3bf0b5c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-policy": [
+            {
+              "name": "LAB-MED",
+              "set-med": {
+                "value": 156
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-rpl-med-decrease": {
+    "native_sha256": "892090267f54de538beac043b2c424cd9e5fc8eb405796813a888eca7d426e9d",
+    "statements": 4,
+    "syntax_sha256": "06907a67f2f15dbc0646808b93333df302defdf2b138f73aa2116e91fdb78609",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-policy": [
+            {
+              "name": "LAB-MED",
+              "set-med": {
+                "decrease": 10
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-rpl-med-destination": {
+    "native_sha256": "d5072eaa16c6e80f0092c4dd9b44b00d8499e096d1258166d92274f2d5097dbd",
+    "statements": 13,
+    "syntax_sha256": "9bdcea9f2411f245da23118e60496f8e04dd7b04e473d1dd1d8d48006f9ac8fd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "LAB-V4",
+              "prefix-entry": [
+                {
+                  "ge": 26,
+                  "le": 30,
+                  "position": 1,
+                  "prefix": "198.51.100.0/24"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "add-community": "64512:70",
+              "local-preference": 150,
+              "name": "LAB-MED",
+              "prefix-set-ref": "LAB-V4",
+              "set-med": {
+                "value": 70
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-rpl-med-egress": {
+    "native_sha256": "9f3f4a8b636372c844e5d1e3598f1ffe1b3ab33c10711bcecf70522559af7331",
+    "statements": 9,
+    "syntax_sha256": "54894cdf10321be5645e5f11e0590eb69bb08936c6f54977d6ff468f1bdba87f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "route-policy-out": "LAB-MED"
+                    },
+                    "name": "ipv4-unicast",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "route-policy": [
+            {
+              "name": "LAB-MED",
+              "set-med": {
+                "source": "igp-cost"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-rpl-med-igp-cost": {
+    "native_sha256": "7ce741efda9b0322a5b7fd213139999258c8ca268d3042dd29d46e5e3d6fa297",
+    "statements": 4,
+    "syntax_sha256": "c87b1ba4a467fbd03cdc4d91579c577483c780e86e9fbc1203cb14e9c6ad21de",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-policy": [
+            {
+              "name": "LAB-MED",
+              "set-med": {
+                "source": "igp-cost"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-rpl-med-increase": {
+    "native_sha256": "dbf6fd869ff2fb535fbd02db29cde37c99f4cefb588be375adab8764f3fadff0",
+    "statements": 4,
+    "syntax_sha256": "c80e824e1cb9b40db85294238dd64af955d8b7722ab7351799bae56209948bb9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-policy": [
+            {
+              "name": "LAB-MED",
+              "set-med": {
+                "increase": 10
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-rpl-med-max-reachable": {
+    "native_sha256": "edd91e2bfb69bc3a67540a3eaeb83578bc28fb10f4d3ef68b707dd8ce9279116",
+    "statements": 4,
+    "syntax_sha256": "005e0460648167f274697d10301f2a143bf7b16c571fbf986f01ae1be125f11a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-policy": [
+            {
+              "name": "LAB-MED",
+              "set-med": {
+                "source": "max-reachable"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-rpl-med-maximum": {
+    "native_sha256": "b00ad3f55a07328e279a511715e8b47e1d8fc4aa724f693ce58d20aef1b7a095",
+    "statements": 4,
+    "syntax_sha256": "ef20da9c26a4db01b34695454afdec01aeec92aea3df8afc8300eb6b2cf320e6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-policy": [
+            {
+              "name": "LAB-MED",
+              "set-med": {
+                "value": 4294967295
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-rpl-med-zero": {
+    "native_sha256": "a0c60a749418dd7333857b7545eed543541e33228ba27cbf9ac645ec15462053",
+    "statements": 4,
+    "syntax_sha256": "6ff171599d7099611f96d7ac116980975021a5a8ee0e0bfa6aaec598ef815836",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-policy": [
+            {
+              "name": "LAB-MED",
+              "set-med": {
+                "value": 0
+              }
+            }
+          ]
         }
       }
     }

@@ -40,3 +40,11 @@ Run `bash lab/eos/run.sh policy-continue` with the image and ownership checks fr
 The first attempt stopped before the peer exchange because the depth check compared the entire CLI line including trailing whitespace. A fresh cEOSarm 4.35.8M guest passed the revised comparison, peer exchange, second inbound check after export, and withdrawal. The [stored readback](../../../fixtures/captures/eos/policy-continue/continuation.cfg) contains only the policy and neighbor subset. The [peer result](../../../fixtures/captures/eos/policy-continue/readback.json) contains the exact prefix decisions. No assertions cover convergence time, path attributes, persistence, or packet forwarding.
 
 Replay the retained configuration and status locally with `python -m pytest -q tests/opennv/test_eos_policy_continue.py`.
+
+## Exported MED after continuation
+
+Run `bash lab/eos/run.sh policy-med` with all other lab guests stopped. This mode adds one command to the existing continuation test. In the outbound map, permit 10 continues evaluation, deny 20 filters the second prefix and permit 30 sets MED 75 for the survivor. The configuration check requires the action within that last clause and verifies both attachment directions.
+
+The [synthetic peer](peer_worker.py) uses a [MED decoder](med_wire.py) on every IPv4 announcement. Its verification event requires the allowed export to have appeared with a single four-byte MED of 75. Missing, duplicate, malformed or different values stop the run. End-of-RIB and plain withdrawals carry no announcements. The original inbound selection, export set, stability and withdrawal checks still apply.
+
+The private capture holds a filtered `med.cfg`, submitted commands and fixed outcome fields. The peer checks IPv4 eBGP within a private guest namespace. See the [metric guide](../../../docs/route-metrics.md) for other profiles and command forms.
