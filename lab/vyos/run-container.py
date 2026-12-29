@@ -44,6 +44,7 @@ def main() -> int:
         "bond",
         "evpnbond",
         "bridgevlans",
+        "relayedge",
         "bgpedge",
         "macsec",
         "macsec-recovery",
@@ -129,6 +130,7 @@ def main() -> int:
             "bond",
             "evpnbond",
             "bridgevlans",
+            "relayedge",
             "bgpedge",
             "access",
             "pbr",
@@ -242,6 +244,8 @@ def main() -> int:
                 candidate = Path(__file__).parent / "evpnbond/candidate.set"
             elif config_phase == "bridgevlans":
                 candidate = Path(__file__).parent / "bridgevlans/candidate.set"
+            elif config_phase == "relayedge":
+                candidate = Path(__file__).parent / "relayedge/candidate.set"
             elif config_phase == "bgpedge":
                 candidate = Path(__file__).parent / "bgpedge/candidate.set"
             elif config_phase == "access":
@@ -319,6 +323,15 @@ def main() -> int:
                     [
                         sys.executable,
                         str(Path(__file__).parent / "bridgevlans/preflight.py"),
+                        str(candidate),
+                    ],
+                    check=True,
+                )
+            elif config_phase == "relayedge":
+                subprocess.run(
+                    [
+                        sys.executable,
+                        str(Path(__file__).parent / "relayedge/preflight.py"),
                         str(candidate),
                     ],
                     check=True,
@@ -492,6 +505,13 @@ def main() -> int:
                 sanitize_command = [
                     sys.executable,
                     str(Path(__file__).parent / "bridgevlans/sanitize.py"),
+                    str(scratch_dir),
+                    str(capture_dir),
+                ]
+            elif config_phase == "relayedge":
+                sanitize_command = [
+                    sys.executable,
+                    str(Path(__file__).parent / "relayedge/sanitize.py"),
                     str(scratch_dir),
                     str(capture_dir),
                 ]

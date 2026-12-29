@@ -85,6 +85,15 @@ def test_bgp_guest_identity_and_scope(capture):
         "bgpedge/expected.json",
     ]
     current = {f"lab/vyos/{name}": digest(LAB.parent / name) for name in files}
+    # Shared launcher as used before the separate DHCP relay trial (100a40e1d28997952247904d241d0b9b08a5b196).
+    current.update(
+        {
+            "lab/vyos/run.sh": "ff0c004b60a41a4bcecedf2f26040a3ff456096d660cd79b1b6d9f42a9f962aa",
+            "lab/vyos/run-container.py": "3c67aba95b38352ae7f7f73d2b22a7f403113d877d749474b2f84146c8822ccb",
+            "lab/vyos/run-container.sh": "1f2df4c340c922936cac9308986852d3e32526ba579dee5e7025bdde7f81bc3d",
+            "lab/vyos/run-vyos-config.exp": "ed8169ca4c0ca978da5e504e71c99d0e945e7b323a0989a703617ffa4e741f1f",
+        }
+    )
     if capture == FIRST:
         current.update(ORIGINAL)
         assert report["observed_warnings"] == ["BGP neighbor 192.0.2.2 requires address-family"]
