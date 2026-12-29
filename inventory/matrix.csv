@@ -441,7 +441,7 @@ iosxe_sdwan,System,Event automation,C,cEdge qualified CLI guide (documented),128
 iosxe_sdwan,System,Zero-touch provisioning,C,Catalyst SD-WAN onboarding (documented) / Controller-mode onboarding 17.2.1r and later (caveat) / Catalyst SD-WAN privileged EXEC diagnostics (documented),559 584 743,,,,,
 iosxe_sdwan,System,Licensing,C,cEdge qualified CLI guide (documented),196,licensing-transport-off licensing-transport-smart,iosxe-sdwan-smart-license-offline-transport,,,iosxe-sdwan-slp-transport-cslu iosxe-sdwan-system-transport
 iosxe_sdwan,API,NETCONF,C,,,,iosxe-sdwan-netconf-method-list,,,
-iosxe_sdwan,API,RESTCONF,P,Catalyst SD-WAN qualified CLI 17.2.1v (caveat) / C8500 IOS XE 26.2.x release notes (caveat) / Unified SRST 12.8 on managed IOS XE (documented),490 557 651,,,,,
+iosxe_sdwan,API,RESTCONF,P,Catalyst SD-WAN qualified CLI 17.2.1v (caveat) / C8500 IOS XE 26.2.x release notes (caveat) / Unified SRST 12.8 on managed IOS XE (documented) / Catalyst SD-WAN Manager 26.x CLI templates (caveat),490 557 651 1105,,,,,
 iosxe_sdwan,API,gNMI and OpenConfig,?,Catalyst SD-WAN Manager and cEdge management channel (caveat),635,,,,,
 iosxe_sdwan,API,Vendor APIs,C,Catalyst SD-WAN Manager API 26.1 (documented),295,,,,,
 iosxe_sdwan,API,Telemetry,C,Catalyst SD-WAN Cloud OnRamp for SaaS (documented),503,,iosxe-sdwan-telemetry-cxp-visibility iosxe-sdwan-telemetry-saas-visibility,,,
@@ -861,7 +861,7 @@ iosxr,System,Event automation,P,,,eventreg-health eventreg-link-down eventreg-mo
 iosxr,System,Zero-touch provisioning,P,Cisco 8000 IOS XR 24.3.1 and 24.4.1 (caveat),790,,iosxr-bootz-hostname iosxr-bootz-ipv6 iosxr-bootz-management-vrf-and-server iosxr-bootz-server-inert-readback iosxr-cisco8000-bootz-server iosxr-cisco8000-bootz-vrf-interface,,,
 iosxr,System,Licensing,P,,,licensing-transport-cslu licensing-transport-smart,iosxr-licensing-disconnected iosxr-slp-transport-cslu iosxr-slp-transport-smart,,,
 iosxr,API,NETCONF,V,,,,iosxr-netconf-ssh-agent,,,
-iosxr,API,RESTCONF,P,NCS 5500 IOS XR 7.11.x System Security Guide (caveat) / NCS 5500 IOS XR 25.1.x–25.4.x (platform-limit) / NCS 560 IOS XR 25.1.x–25.4.x (platform-limit) / NCS 540 IOS XR 24.1.x–24.4.x (platform-limit) / IOS XR 24.2.1 vendor YANG (caveat) / NCS 5500 IOS XR 26.x (platform-limit),495 585 586 587 590 699,,,,,
+iosxr,API,RESTCONF,P,NCS 5500 IOS XR 7.11.x System Security Guide (caveat) / NCS 5500 IOS XR 25.1.x–25.4.x (caveat) / NCS 560 IOS XR 25.1.x–25.4.x (caveat) / NCS 540 IOS XR 24.1.x–24.4.x (caveat) / IOS XR 24.2.1 vendor YANG (caveat) / NCS 5500 IOS XR 26.x (caveat) / DevNet IOS XR Always On sandbox (platform-limit),495 585 586 587 590 699 1104,,,,,
 iosxr,API,gNMI and OpenConfig,V,,,,iosxr-gnmi-grpc-agent,,,
 iosxr,API,Vendor APIs,V,,,,iosxr-grpc-certificate-dedicated-port iosxr-grpc-certificate-port-zero iosxr-grpc-explicit-version-control iosxr-grpc-mutual-dedicated-port iosxr-vendor-api-grpc-mtls,,,
 iosxr,API,Telemetry,V,,,,iosxr-telemetry-destination iosxr-telemetry-sensor-cpu,,iosxr-telemetry-event-driven iosxr-telemetry-subscription,

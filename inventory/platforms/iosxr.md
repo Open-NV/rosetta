@@ -52,7 +52,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | NETCONF | V | — | [Path](../schema/search.md#match-iosxr-netconf) | [Strict 1](../../fixtures/research/iosxr.json#L836) | Capabilities, candidate, edit-config, locks, error handling and rollback |
-| RESTCONF | P | [caveat 495](#source-495) · [platform-limit 585](#source-585) · [platform-limit 586](#source-586) · [platform-limit 587](#source-587) · [caveat 590](#source-590) · [platform-limit 699](#source-699) | [Path](../schema/search.md#match-iosxr-restconf) | — | Data paths, media types, PATCH, DELETE and errors |
+| RESTCONF | P | [caveat 495](#source-495) · [caveat 585](#source-585) · [caveat 586](#source-586) · [caveat 587](#source-587) · [caveat 590](#source-590) · [caveat 699](#source-699) · [platform-limit 1104](#source-1104) | [Path](../schema/search.md#match-iosxr-restconf) | — | Data paths, media types, PATCH, DELETE and errors |
 | gNMI and OpenConfig | V | — | [Path](../schema/search.md#match-iosxr-gnmi-and-openconfig) | [Strict 1](../../fixtures/research/iosxr.json#L843) | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | V | — | — | [Strict 5](../../fixtures/research/iosxr.json#L1270) | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
 | Telemetry | V | — | [Path](../schema/search.md#match-iosxr-telemetry) | [Strict 2](../../fixtures/research/iosxr.json#L73) · [Inspect 2](../../fixtures/research/iosxr.json#L87) | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
@@ -363,7 +363,7 @@ IOS XR ASR 9000 L2VPN point-to-point Ethernet service where a VLAN-matched EFP i
 
 **caveat** · [NCS 5500 IOS XR 7.11.x System Security Guide](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/security/711x/configuration/guide/b-system-security-cg-ncs5500-711x/configuring-aaa-services.html)
 
-Cisco lists RESTCONF as a future capability in this NCS 5500 guide. Verify support separately for other platforms and later releases.
+The AAA section lists RESTCONF as future work. Require separate evidence of an inbound device service on this target. An outbound bootstrap client cannot establish listener support.
 
 ### Source 577
 
@@ -379,27 +379,27 @@ MSTP has region and interface configuration. Check support on the chosen virtual
 
 ### Source 585
 
-**platform-limit** · [NCS 5500 IOS XR 25.1.x–25.4.x](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/security/25xx/configuration/guide/b-system-security-cg-ncs5500-25xx.pdf#page=72)
+**caveat** · [NCS 5500 IOS XR 25.1.x–25.4.x](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/security/25xx/configuration/guide/b-system-security-cg-ncs5500-25xx.pdf#page=72)
 
-The AAA guide identifies device-side RESTCONF as future work. An outbound bootstrap client does not demonstrate an inbound RESTCONF endpoint. Recheck other releases and product families.
+The AAA section lists RESTCONF as future work. Require separate evidence of an inbound device service on this target. An outbound bootstrap client cannot establish listener support.
 
 ### Source 586
 
-**platform-limit** · [NCS 560 IOS XR 25.1.x–25.4.x](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/system-security/25xx/b-system-security-cg-25xx-ncs560.pdf#page=85)
+**caveat** · [NCS 560 IOS XR 25.1.x–25.4.x](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/system-security/25xx/b-system-security-cg-25xx-ncs560.pdf#page=85)
 
-The AAA guide identifies device-side RESTCONF as future work. An outbound bootstrap client does not demonstrate an inbound RESTCONF endpoint. Recheck other releases and product families.
+The AAA section lists RESTCONF as future work. Require separate evidence of an inbound device service on this target. An outbound bootstrap client cannot establish listener support.
 
 ### Source 587
 
-**platform-limit** · [NCS 540 IOS XR 24.1.x–24.4.x](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/system-security/24xx/b-system-security-cg-24xx-ncs540/configuring-aaa-services.html)
+**caveat** · [NCS 540 IOS XR 24.1.x–24.4.x](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/system-security/24xx/b-system-security-cg-24xx-ncs540/configuring-aaa-services.html)
 
-The AAA guide identifies device-side RESTCONF as future work. An outbound bootstrap client does not demonstrate an inbound RESTCONF endpoint. Recheck other releases and product families.
+The AAA section lists RESTCONF as future work. Require separate evidence of an inbound device service on this target. An outbound bootstrap client cannot establish listener support.
 
 ### Source 590
 
 **caveat** · [IOS XR 24.2.1 vendor YANG](https://github.com/YangModels/yang/blob/2827d0dae8946b7e3248cd4fc1db63e672229215/vendor/cisco/xr/2421/Cisco-IOS-XR-man-restconf-cfg.yang)
 
-The pinned module defines a RESTCONF agent with enable and request limits. YANG presence cannot demonstrate a working device service. Respect the explicit exclusions for specific NCS guides.
+The pinned module defines a RESTCONF agent with enable and request limits. A schema alone cannot demonstrate a working device service on a given release.
 
 ### Source 647
 
@@ -421,9 +421,9 @@ GLBP is explicitly unsupported on ASR 9000. Applicability remains open for other
 
 ### Source 699
 
-**platform-limit** · [NCS 5500 IOS XR 26.x](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/security/26xx/configuration/guide/b-system-security-cg-ncs5500-26xx.pdf#page=72)
+**caveat** · [NCS 5500 IOS XR 26.x](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/security/26xx/configuration/guide/b-system-security-cg-ncs5500-26xx.pdf#page=72)
 
-The security guide describes inbound RESTCONF as future work. The schema and outbound bootstrap client have separate checks.
+The AAA section lists RESTCONF as future work. Require separate evidence of an inbound device service on this target. An outbound bootstrap client cannot establish listener support.
 
 ### Source 700
 
@@ -508,3 +508,9 @@ Absolute MED, signed offsets, outbound IGP cost and max-reachable. Preserve nume
 **documented** · [NCS 5500 IOS XR 26.x](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/26xx/configuration/guide/b-bgp-cg-ncs5500-26xx/implementing-bgp.html)
 
 RPL large-community sets and inline expressions. Verify set contents, control flow, peer type and transmission on the target release.
+
+### Source 1104
+
+**platform-limit** · [DevNet IOS XR Always On sandbox](https://developer.cisco.com/docs/sandbox/getting-started/)
+
+The sandbox guide says RESTCONF is unavailable. Its NETCONF and gNMI examples can test other protocols. Scope this limit to the documented lab.

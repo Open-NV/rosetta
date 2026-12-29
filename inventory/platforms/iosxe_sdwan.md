@@ -51,7 +51,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | NETCONF | C | — | — | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L724) | Capabilities, candidate, edit-config, locks, error handling and rollback |
-| RESTCONF | P | [caveat 490](#source-490) · [caveat 557](#source-557) · [documented 651](#source-651) | [Path](../schema/search.md#match-iosxe_sdwan-restconf) | — | Data paths, media types, PATCH, DELETE and errors |
+| RESTCONF | P | [caveat 490](#source-490) · [caveat 557](#source-557) · [documented 651](#source-651) · [caveat 1105](#source-1105) | [Path](../schema/search.md#match-iosxe_sdwan-restconf) | — | Data paths, media types, PATCH, DELETE and errors |
 | gNMI and OpenConfig | ? | [caveat 635](#source-635) | — | — | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | C | [documented 295](#source-295) | — | — | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
 | Telemetry | C | [documented 503](#source-503) | — | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L969) | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
@@ -1251,3 +1251,9 @@ Ordinary multiplier and polling, transport color liveness and dampening use sepa
 **caveat** · [Catalyst SD-WAN IOS XE 17.x enhanced measurements](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/m-enhanced-application-aware-routing.html)
 
 Confirm peer support, Manager version, CLI template, enhanced intervals and release-specific local queue accounting before rollout.
+
+### Source 1105
+
+**caveat** · [Catalyst SD-WAN Manager 26.x CLI templates](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/cc-device-mgmt/ctrl-comp-device-mgmt/cli-templates-for-cisco-ios-xe-catalyst-sd-wan-devices.html)
+
+Device templates require qualified CLI. Verify an explicit listener command for the exact managed image and test a read-only request to the enrolled router before claiming device access.

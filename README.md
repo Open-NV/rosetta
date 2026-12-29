@@ -55,6 +55,10 @@ to find the exact configuration. Record the tested release, SKU, result,
 sanitized evidence reference, rollback check and date only after testing.
 Keep completed registers and private lab details outside the public checkout.
 
+[Check a private register](docs/field-results.md) with the same filters after a lab
+run or fixture update. The checker flags stale inputs, missing cases, unsuccessful
+tests and unverified rollbacks. It leaves the public inventory unchanged.
+
 ## Ethernet scope
 
 Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including routed ports, tags, bundles and services carried over Ethernet. A virtual port can exercise configuration and selected software behavior. Confirm physical media, MTU, link failure and forwarding on the intended platform. Management console settings are separate from network connectivity. Imported standards and raw vendor schema extracts keep their original definitions for reference.
