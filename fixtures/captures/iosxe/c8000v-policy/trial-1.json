@@ -1,0 +1,136 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "started_utc": "2026-12-29T11:51:01Z",
+  "finished_utc": "2026-12-29T12:14:48Z",
+  "candidate": "lab/c8000v/policy.cfg",
+  "candidate_lines": 18,
+  "status": "complete",
+  "baseline": "No matching LAB-V4, LAB-V6, AS path 20, community 20, LAB-IN or LAB-V6-IN definitions observed in the scoped preflight.",
+  "command_results": [
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted"
+  ],
+  "readback_scope": "complete",
+  "observed": [
+    {
+      "line": 7,
+      "spelling": "exact"
+    },
+    {
+      "line": 8,
+      "spelling": "exact"
+    },
+    {
+      "line": 5,
+      "spelling": "exact"
+    },
+    {
+      "line": 6,
+      "spelling": "exact"
+    },
+    {
+      "line": 1,
+      "spelling": "exact"
+    },
+    {
+      "line": 2,
+      "spelling": "exact"
+    },
+    {
+      "line": 3,
+      "spelling": "uppercase"
+    },
+    {
+      "line": 4,
+      "spelling": "uppercase"
+    },
+    {
+      "line": 15,
+      "spelling": "exact"
+    },
+    {
+      "line": 16,
+      "spelling": "exact"
+    },
+    {
+      "line": 17,
+      "spelling": "exact"
+    },
+    {
+      "line": 18,
+      "spelling": "exact"
+    },
+    {
+      "line": 9,
+      "spelling": "exact"
+    },
+    {
+      "line": 10,
+      "spelling": "exact"
+    },
+    {
+      "line": 11,
+      "spelling": "exact"
+    },
+    {
+      "line": 12,
+      "spelling": "exact"
+    },
+    {
+      "line": 13,
+      "spelling": "exact"
+    },
+    {
+      "line": 14,
+      "spelling": "exact"
+    }
+  ],
+  "readback_verified": true,
+  "policy_attached": false,
+  "peer_tested": false,
+  "route_selection_tested": false,
+  "forwarding_tested": false,
+  "persistence_tested": false,
+  "restart_tested": false,
+  "runner_revision": "a9cd94a254df4cc805e4fecf6e8b3339a765ad5a",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "8e9b42f2a97f8204f97f7c38313a116ee8d5930e9eb6a6a46a109a5e1cd9fdda",
+    "lab/c8000v/policy.cfg": "f199d7a72001186b9539701271eb497f52a1599e74fa26b4fa868c30b3504b24",
+    "lab/c8000v/run.sh": "3b6433a19720f5e89b5136d5f7612e3b638aeb41b33ccf9ef32d2da0500aa7e1",
+    "lab/c8000v/run-container.sh": "246b92aa66ab6e1fd81e39ff1240717b183f11c8654fb1900558c533f7b87370",
+    "lab/c8000v/run-c8000v.exp": "d066cd61db2fec790b5d71ee9c4290390888784f1256c59b50640282f1da4c45",
+    "lab/c8000v/run-c8000v-full-readback.exp": "888cad6570635f1a6e673f390fb298da81f7f6b2bb55e538a65307613ee3b54a",
+    "lab/c8000v/run-c8000v-policy.exp": "cd20f9bb8b48cb705fcecd87cf973709d151377feed2e42acafd7c5635cf83e2",
+    "lab/c8000v/replay_policy.py": "ebdb2f0190a0dd5b0fdd9ad0ceeb71396d92aba962113740e6325d46578f8416"
+  },
+  "readback_sha256": "23d76428d83bc2a75e877f8a86f2aec0785f0c1a55ecab722e521bd18db71b1d",
+  "evidence": "readback.txt",
+  "scope": "Unattached autonomous IOS XE policy statements in a clean snapshot. The indices refer to the fixed input and record the observed order within the selected scope. No raw console text retained in this record."
+}

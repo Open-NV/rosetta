@@ -165,7 +165,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Prefix sets | V | [local-readback 208](#source-208) · [local-readback 309](#source-309) · [local-readback 646](#source-646) · [local-readback 774](#source-774) | [Path](../schema/search.md#match-vyos-prefix-sets) | [Vector 7](../../fixtures/typed/vyos.json#L770) · [Strict 4](../../fixtures/research/vyos.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
 | Community sets | V | [local-readback 309](#source-309) | [Path](../schema/search.md#match-vyos-community-sets) | [Strict 1](../../fixtures/research/vyos.json#L843) | Standard, expanded, extended, large, regex, exact and additive |
 | AS path lists | V | [local-readback 309](#source-309) | [Path](../schema/search.md#match-vyos-as-path-lists) | [Strict 1](../../fixtures/research/vyos.json#L850) | Regex, AS sets, dotted notation, private AS and ordering |
-| Route maps | V | [local-readback 208](#source-208) · [local-readback 309](#source-309) · [local-readback 646](#source-646) · [documented 995](#source-995) | [Path](../schema/search.md#match-vyos-route-maps) | [Vector 9](../../fixtures/typed/vyos.json#L556) · [Strict 14](../../fixtures/research/vyos.json#L59) · [Inspect 1](../../fixtures/research/vyos.json#L262) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
+| Route maps | V | [local-readback 208](#source-208) · [local-readback 309](#source-309) · [local-readback 646](#source-646) · [documented 995](#source-995) · [local-readback 1004](#source-1004) | [Path](../schema/search.md#match-vyos-route-maps) | [Vector 9](../../fixtures/typed/vyos.json#L556) · [Strict 14](../../fixtures/research/vyos.json#L59) · [Inspect 1](../../fixtures/research/vyos.json#L262) | Sequence, match groups, set actions, next and numbered continuation, call, permit and deny |
 | Routing Policy Language | - | — | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
 
 ## BGP
@@ -1262,3 +1262,9 @@ Three of three replies in each direction with both links, each surviving member 
 **documented** · [VyOS rolling route map policy](https://docs.vyos.io/en/rolling/configuration/policy/route-map.html)
 
 Numeric metrics, signed changes and round-trip time operands. Check image validation, commit and FRR behavior separately.
+
+### Source 1004
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 route metric trial 1](../../fixtures/captures/vyos/metric/trial-1.json)
+
+Eight clauses committed. All 16 canonical statements returned in device order with equivalent typed models. No peer, traffic or restart test.

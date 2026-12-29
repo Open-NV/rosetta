@@ -11,7 +11,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe_sdwan | [252](../fixtures/typed/iosxe_sdwan.json) | [223](../fixtures/research/iosxe_sdwan.json) | 212 | 0 | 95 |
 | nxos | [224](../fixtures/typed/nxos.json) | [378](../fixtures/research/nxos.json) | 348 | 0 | 145 |
 | iosxr | [173](../fixtures/typed/iosxr.json) | [475](../fixtures/research/iosxr.json) | 398 | 52 | 139 |
-| eos | [201](../fixtures/typed/eos.json) | [354](../fixtures/research/eos.json) | 332 | 0 | 153 |
+| eos | [201](../fixtures/typed/eos.json) | [355](../fixtures/research/eos.json) | 333 | 0 | 153 |
 | sonic | [123](../fixtures/typed/sonic.json) | [474](../fixtures/research/sonic.json) | 471 | 0 | 179 |
 | vyos | [178](../fixtures/typed/vyos.json) | [446](../fixtures/research/vyos.json) | 435 | 0 | 166 |
 
@@ -2279,6 +2279,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-policy-metric-maximum | route-map | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 | eos-policy-metric-increase | route-map | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 | eos-policy-metric-decrease | route-map | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
+| eos-policy-metric-zero | route-map | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 
 ## sonic
 

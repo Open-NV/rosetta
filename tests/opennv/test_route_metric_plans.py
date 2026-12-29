@@ -37,11 +37,19 @@ def test_policy_inputs_are_the_reviewed_native_cases():
         "".join(vyos["vyos-policy-metric-" + name] for name in variants)
         == (BASE / "lab/vyos/metric/candidate.set").read_text()
     )
-    plan = json.loads((BASE / "lab/eos/campaign/route-metric-v1.json").read_text())
-    assert (
-        "\n".join(plan["cases"][0]["expected"]) + "\n"
-        == research("eos")["eos-policy-metric-three-clauses"]
-    )
+    plan = json.loads((BASE / "lab/eos/campaign/route-metric-v2.json").read_text())
+    examples = research("eos")
+    for index, variant in (
+        (0, "increase"),
+        (1, "decrease"),
+        (3, "minimum"),
+        (4, "maximum"),
+        (5, "zero"),
+    ):
+        assert (
+            "\n".join(plan["cases"][index]["expected"]) + "\n"
+            == examples["eos-policy-metric-" + variant]
+        )
 
 
 def test_catalyst_policy_has_ordered_filters_and_distinct_permit_actions():

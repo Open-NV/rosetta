@@ -1,0 +1,42 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-route-map-actions-6",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 6,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-declared-med-75",
+      "status": "passed",
+      "input_sha256": "2743eb3085b349764c041e9af54b8b28a11294922d9a9e29f3eb56558f3b07c8"
+    },
+    {
+      "case_id": "sonic-declared-med-zero",
+      "status": "passed",
+      "input_sha256": "c6dc216aaf484d09b569e49aefb24e1348f79554d45e12c1c306800f74e842e9"
+    },
+    {
+      "case_id": "sonic-declared-med-upper",
+      "status": "passed",
+      "input_sha256": "e3fb92bcd7aa4be2c38afa6a6f5d0979ff0869ab821237b055374c6b950424c8"
+    },
+    {
+      "case_id": "sonic-declared-med-preference",
+      "status": "passed",
+      "input_sha256": "4e75325f149b6a278e643f4905cb396685f51ecc63206a53438ac2104d4ee6ea"
+    },
+    {
+      "case_id": "sonic-declared-med-community",
+      "status": "passed",
+      "input_sha256": "12cd10cf943c03e86533dca610f1f3c1c53de4448e49131dfa8b358b2fe35b5a"
+    },
+    {
+      "case_id": "sonic-declared-med-ebgp",
+      "status": "passed",
+      "input_sha256": "689e7f0b55b987a0e6aa02d45d6eeea757149c4243071224ef9e7730e731d2fd"
+    }
+  ]
+}

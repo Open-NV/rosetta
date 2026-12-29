@@ -43,7 +43,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 
 ## Coverage
 
-[Compare BGP export metrics on all eight profiles](docs/route-metrics.md). The [device examples](fixtures/devices/route-metrics/README.md) include route filters, direction, named dependencies and drift checks. The SONiC example is an unfiltered CONFIG_DB test for an isolated lab.
+[Compare BGP export metrics on all eight profiles](docs/route-metrics.md). The [device examples](fixtures/devices/route-metrics/README.md) include route filters, direction, named dependencies and drift checks. The SONiC example is an unfiltered CONFIG_DB test for an isolated lab. A [cEOS peer received MED 75](docs/route-metrics.md#eos-syntax-and-peer-observation) after outbound continuation. Both ambiguous signed inputs remain visible beside the five matching forms.
 
 [Autonomous IOS XE route tracking](docs/tracked-static-routes.md#catalyst-8000v-readback) matched all 13 lines on Catalyst 8000V. The probe was unscheduled. [Paired partner inputs](fixtures/devices/wan-tracking/README.md) exercise the separate offline models for VRFs and managed XE.
 

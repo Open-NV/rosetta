@@ -1,5 +1,7 @@
 # Replaying stored configuration evidence
 
+[Route metric trials](route-metrics.md) include [18 independent Catalyst policy observations](../fixtures/captures/iosxe/c8000v-policy/trial-1.json), [both cEOS sign tests](../fixtures/captures/eos/route-metric/), [a separate BGP exchange](../fixtures/captures/eos/policy-med/exchange.json), [eight committed VyOS metric forms](../fixtures/captures/vyos/metric/trial-1.json) and [declared SONiC map sets](../fixtures/captures/sonic/campaigns/sonic-route-map-actions-6/manifest.json). Only records with complete candidate and readback files enter the paired audit. Replay the scoped observations with `python3 -m pytest -q tests/opennv/test_c8000v_policy_evidence.py tests/opennv/test_metric_lab_results.py`.
+
 Run from the repository root after installing Rosetta.
 
 ```sh
@@ -78,12 +80,12 @@ The [per-trial ledger](../inventory/eos-campaigns.psv) pins each report digest, 
 
 | Recorded result | Checks | What to investigate |
 |---|---:|---|
-| Selected lines matched | 444 | Confirm dependencies and behavior before using any setting. |
-| CLI rejected a command | 54 | Check image, interface type, mode and release prerequisites. |
+| Selected lines matched | 471 | Confirm dependencies and behavior before using any setting. |
+| CLI rejected a command | 56 | Check image, interface type, mode and release prerequisites. |
 | Unexpected prompt | 45 | Verify the runner recognized the right mode before interpreting acceptance. |
 | Expected lines missing after accepted commands | 39 | Inspect scope, defaults, syntax normalization and active state. |
 
-The second comparison covers 444 matches. Of those, 322 were identical, 91 had equivalent typed models and 31 lacked a complete standalone comparison. Of the matched cases, 237 passed all offline checks. The results cover 582 attempts in 98 reports, including repeat attempts.
+The second comparison covers 471 matches. Of those, 331 were identical, 109 had equivalent typed models and 31 lacked a complete standalone comparison. Of the matched cases, 241 passed all offline checks. The results cover 611 attempts in 105 reports, including repeat attempts.
 
 The 31 incomplete fragments come from VXLAN flooding, BMP and IS-IS, private VLANs and segment routing. Keep parent configuration and referenced objects together when reviewing those features. The [full private VLAN readback](../fixtures/captures/eos/pvlan/combined-readback.cfg) and [combined multi-topology IS-IS trial](../fixtures/captures/eos/isis-mt/combined-scoped.cfg) illustrate the difference between an individual setting and a larger configuration. Never fill a missing statement with an expectation from a different trial.
 

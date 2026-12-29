@@ -723,6 +723,8 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = MAC_AGING_CASE_SET_PATH
     elif case_set_id == "eos-route-metric-v1":
         manifest_path = ROUTE_METRIC_CASE_SET_PATH
+    elif case_set_id == "eos-route-metric-v2":
+        manifest_path = ROUTE_METRIC_CASE_SET_PATH.with_name("route-metric-v2.json")
     else:
         raise ValueError("unknown fixed EOS campaign case set")
     try:
@@ -857,7 +859,8 @@ def filter_readback(config: str, expected: list[str]) -> tuple[list[str], list[s
             raise ValueError("Expected individually scoped lines")
         actual = []
         seen = set()
-        strict_metric = expected[0] == "route-map EOS-ROUTE-METRIC-LAB permit 10"
+        strict_metric = expected[0].startswith(("route-map EOS-ROUTE-METRIC-LAB ", "route-map EOS-MED-"))
+        metric_header = " ".join(expected[0].split()[:2]) + " "
         extra_metric = False
         for path, _ in _scoped_lines(config.splitlines()):
             if path in seen:
@@ -865,7 +868,7 @@ def filter_readback(config: str, expected: list[str]) -> tuple[list[str], list[s
             if path in scoped:
                 seen.add(path)
                 actual.append(scoped.pop(path))
-            elif strict_metric and path[0].startswith("route-map EOS-ROUTE-METRIC-LAB "):
+            elif strict_metric and path[0].startswith(metric_header):
                 extra_metric = True
         if extra_metric and not scoped:
             raise CampaignError("Additional commands in the fixed metric map")

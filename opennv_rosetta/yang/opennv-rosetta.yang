@@ -5963,7 +5963,7 @@ module opennv-rosetta {
                   mandatory true;
                   leaf value {
                     type uint32;
-                    must "../profile != 'eos' or . > 0";
+                    must "../profile != 'eos' or ../operation = 'replace' or . > 0";
                     must "../profile != 'ios' or . <= 294967295";
                     description "Amount, never the inferred result of applying this action.";
                   }

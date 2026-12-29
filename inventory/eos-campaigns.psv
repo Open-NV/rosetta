@@ -88,6 +88,8 @@ rip-filters/trial-1.json|7f315848eba014d6c95dab4d7f47cf0216cf97fa6871932a689b19c
 rip-filters/trial-2.json|baff9cd2105a4856679d54629e41277d70cccc6eb305e2d193381fdf9138b769|current-plan|9|0|0|0|8|1|0|0|5|
 rip-filters/window-b-config.json|c596c640d098bcfca8a071be4bdf9960638023beb86103e9c4c1fa4083a00ea2|current-plan|8|0|0|0|6|2|0|0|7|
 rip-filters/window-c-config.json|fe5c5f872e3b9c4c94e83a17cc7decf7f390885459dfc05670b7d12865a97cd9|current-plan|6|0|0|0|4|2|0|0|5|
+route-metric/trial-1.json|970ac75db37f275258e2d93bed43346c715d4e1c40c5638999a02023b8fec967|current-plan|0|1|0|0|0|0|0|0|0|
+route-metric/trial-2.json|be3758b66fcc91bca50af876a2a9de4e25a88070ca26459894cc84535d4e6eaa|current-plan|5|1|0|0|5|0|0|0|0|
 routed-vrf/trial-1.json|6388a12d5097281d6f9a3dd150823532511e0db41e1b8c8142066327749e8a74|current-plan|2|0|0|0|0|2|0|0|1|
 routing-features/trial-1.json|d4ae41a312528a0a0f742a13ad50da9071cf9d0f688c92a3ffbaf634524a3738|current-plan|2|0|1|0|1|1|0|0|1|
 routing-features/trial-2.json|9f2bbf846c1fe27886dfeae6c55e14d28492be099604897d96bf28121ebe23fc|current-plan|2|1|0|0|1|1|0|0|1|

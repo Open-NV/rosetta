@@ -47,7 +47,11 @@ def validate(metric, target=None):
         ):
             raise ConfigError("Unsupported route-map metric operation")
         if set(metric) == {"profile", "operation", "value"}:
-            _check(metric["value"], int(profile == "eos"), 294967295 if profile == "ios" else MAX)
+            _check(
+                metric["value"],
+                int(profile == "eos" and op != "replace"),
+                294967295 if profile == "ios" else MAX,
+            )
         elif not (
             set(metric) == {"profile", "operation", "rtt"}
             and profile == "vyos"
@@ -64,8 +68,7 @@ def parse(profile, text):
             key: decimal(value, MAX) for key, value in zip(COMPONENTS, text.split(), strict=True)
         }
     else:
-        syntax = r"(?:([+-]) )?([0-9]+)" if profile == "eos" else r"([+-])?([0-9]+|rtt)"
-        if not (m := re.fullmatch(syntax, text)):
+        if not (m := re.fullmatch(r"([+-])?([0-9]+|rtt)", text)):
             raise ConfigError("Unsupported route-map metric expression")
         result["operation"] = {"+": "increase", "-": "decrease", None: "replace"}[m[1]]
         if m[2] == "rtt":
@@ -81,8 +84,6 @@ def render(profile, metric):
     if "eigrp" in metric:
         return " ".join(str(metric["eigrp"][key]) for key in COMPONENTS)
     sign = SIGNS[metric["operation"]]
-    if sign and profile == "eos":
-        sign += " "
     return sign + ("rtt" if "rtt" in metric else str(metric["value"]))
 
 

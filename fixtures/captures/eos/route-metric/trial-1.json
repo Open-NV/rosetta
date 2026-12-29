@@ -1,0 +1,110 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-route-metric-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "scalar-and-relative-route-metrics",
+      "expected_readback": [
+        "route-map EOS-ROUTE-METRIC-LAB permit 10",
+        "   set metric 75",
+        "route-map EOS-ROUTE-METRIC-LAB permit 20",
+        "   set metric + 10",
+        "route-map EOS-ROUTE-METRIC-LAB permit 30",
+        "   set metric - 10"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "route-map EOS-ROUTE-METRIC-LAB permit 10",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "set metric 75",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "route-map EOS-ROUTE-METRIC-LAB permit 20",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "set metric + 10",
+          "mode": "route-map",
+          "status": "cli_rejected",
+          "attempts": 1,
+          "cli_reason": "ambiguous_command"
+        },
+        {
+          "index": 6,
+          "command": "exit",
+          "mode": "global",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 7,
+          "command": "route-map EOS-ROUTE-METRIC-LAB permit 30",
+          "mode": "route-map",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 8,
+          "command": "set metric - 10",
+          "mode": "route-map",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 9,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [
+        "route-map EOS-ROUTE-METRIC-LAB permit 10",
+        "   set metric 75",
+        "route-map EOS-ROUTE-METRIC-LAB permit 20"
+      ],
+      "missing": [
+        "   set metric + 10",
+        "route-map EOS-ROUTE-METRIC-LAB permit 30",
+        "   set metric - 10"
+      ],
+      "failed_command_index": 5,
+      "failed_command": "set metric + 10",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-29T12:15:28.258465+00:00"
+}

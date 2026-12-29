@@ -1,0 +1,29 @@
+{
+  "platform": "eos",
+  "release": "4.35.8M",
+  "image": "cEOSarm-lab-4.35.8M.tar.xz",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "runner_revision": "0da12a978dde6d9fa99ca702ee44dce054f7fc53",
+  "runner_sha256": {
+    "lab/eos/run.sh": "30311c4097fd31cc516997c29ae881513e88d126bd26466a401e326b098287d6",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/peer/invoke.py": "d2d5db1df3683302cb44de09cef3c57d6d284b6306ac20088e18d96d6fb7d3d4",
+    "lab/eos/peer/peer_worker.py": "983fc5c5e73638d844e593eb200b4fef72a80ab47b149205c4e75093d0662c10",
+    "lab/eos/peer/prepare.py": "31b70d5cd78d872070d31af94ed338aec1f40b5fd20251117d10973d051b8962",
+    "lab/eos/policy/session.py": "9c284e15c4fbdb319e757c6016f8391764405e7b40344bd616c483d6b3b697bf",
+    "lab/eos/policy/invoke.py": "965569f98f6a385a7269663666a26727d163e3850fe660965cf2961ecac6be22",
+    "lab/eos/policy/peer_worker.py": "f1b087fe3c621a5c20a2146988fbc4b20445688e4229e2da94668f60f5c6e3dc",
+    "lab/eos/policy/continue_policy.py": "2e4685cdd6e81ad9cc33a4e6171a4547ef1db1ed1ebadc05522274055db608fe",
+    "lab/eos/policy/med_wire.py": "c2a9a426468a42252fb117acbaf37b5551328e7752fd63ba880465c19756f21a"
+  },
+  "started_utc": "2026-12-29T12:15:39Z",
+  "finished_utc": "2026-12-29T12:16:54Z",
+  "artifacts": {
+    "candidate.txt": "83409a756b39afda37eab5c4e6aa78302b811f004594a9c6471b97f79184a78a",
+    "exchange.json": "ff247d13fed5df8aa221c2be0396e1c9c4eea9137f41805d0de7b827901b3b44",
+    "med.cfg": "e6cd6264f7266610a98bb5b7f7b565f1c21dc7b40ee9e26a792698791b247556"
+  },
+  "scope": "One isolated cEOS instance and synthetic peer namespace, IPv4 BGP export and withdrawal. No frame forwarding, convergence timing or reboot.",
+  "forwarding_tested": false,
+  "persistence_tested": false
+}

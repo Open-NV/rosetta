@@ -276,3 +276,5 @@ The six cases check one host, multiple independently authenticated hosts, period
 ## Unattached route metrics
 
 `bash lab/eos/run.sh campaign-route-metric` uses the [fixed metric plan](route-metric-v1.json). It checks three permit sequences in a fresh guest and keeps the selected readback separate from the [eBGP peer trial](../policy/README.md#exported-med-after-continuation). A successful configuration check establishes no route outcome.
+
+For the independent retry use `bash lab/eos/run.sh campaign-route-metric-2`. The [six inputs](route-metric-v2.json) have separate permit clauses. A CLI rejection in one case leaves the other probes available. The [first](../../../fixtures/captures/eos/route-metric/trial-1.json) and [second](../../../fixtures/captures/eos/route-metric/trial-2.json) reports both contain an intentional regression case for review. On 4.35.8M, use joined signs. The runner reports a nonzero result if any input fails.

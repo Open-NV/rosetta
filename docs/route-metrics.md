@@ -11,7 +11,7 @@ Start with the [eight device examples](../fixtures/devices/route-metrics/README.
 | [Managed IOS XE](../fixtures/research/iosxe_sdwan.json) | `set metric 5` inside a qualified CLI route map | The [qualified command guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html) gives an absolute example. Rosetta accepts an unsigned 32-bit representation, pending Manager preview, deployment and cEdge readback. Signed changes and vectors are outside this profile. |
 | [NX-OS](../fixtures/research/nxos.json) | `set metric +10`, `set metric -10`, absolute and vector forms | The [Nexus route-map guide](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/unicast/configuration/guide/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-93x_chapter_0100000.html) documents zero through 4294967295 and separate EIGRP component ranges. |
 | [IOS XR](../fixtures/research/iosxr.json) | `set med 75`, `+ 10`, `- 10`, `igp-cost`, `max-reachable` | [Cisco 8000 RPL](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/cumulative/command/reference/b-routing-cr-cisco8000/m-rpl-commands-1.html) specifies 32-bit values. The keyword `max-reachable` carries reachability semantics. A numeric maximum remains a different input. An IGP-cost policy requires an outbound BGP attachment. Parameter references and arbitrary control flow remain outside this subset. |
-| [EOS](../fixtures/research/eos.json) | `set metric 75`, `set metric + 10`, `set metric - 10` | The [EOS set command](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) documents positive amounts up to 4294967295 and separate sign tokens. |
+| [EOS](../fixtures/research/eos.json) | `set metric 75`, `set metric +10`, `set metric -10` | The [EOS set command](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) lists positive amounts through 4294967295. On cEOSarm 4.35.8M the CLI required a joined sign and also accepted absolute zero. See the recorded exceptions below. |
 | [SONiC](../fixtures/research/sonic.json) | `set_med` as a decimal string in `ROUTE_MAP` | Preserve the [CONFIG_DB field types](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang), ordered inline communities, `set_local_pref` and explicit set membership. The BGP example requires the named set and a statement. |
 | [VyOS](../fixtures/research/vyos.json) | `set metric 0`, `+10`, `-10`, `rtt`, `+rtt`, `-rtt` | The [route-map reference](https://docs.vyos.io/en/rolling/configuration/policy/route-map.html) lists these forms. The model bounds numeric magnitudes to 32 bits and preserves the RTT operand. Verify the particular rolling image and generated FRR policy. |
 
@@ -32,3 +32,34 @@ python3 -m pytest -q tests/opennv/test_route_metric.py tests/opennv/test_xr_rpl_
 ```
 
 The [inventory](../inventory/qualification.md) counts each family once per platform. One working spelling leaves other releases, directions and combinations open.
+
+## Autonomous IOS XE readback
+
+[Trial 1 on Catalyst 8000V 17.18.5](../fixtures/captures/iosxe/c8000v-policy/trial-1.json) accepted all 18 [candidate commands](../lab/c8000v/policy.cfg). The [recorded observation order](../fixtures/captures/iosxe/c8000v-policy/readback.txt) placed community rules before the AS-path ACL, capitalized the IPv6 network and printed the IPv6 map first. Both first-match filter orders and all permit and deny boundaries were intact. The [replay test](../tests/opennv/test_c8000v_policy_evidence.py) checks those differences and rejects swapped ACL rows, misplaced actions and incomplete captures.
+
+The input uses [IPv4 and IPv6 prefix and community lists](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=1565) and [AS-path filtering](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=974). The Catalyst switch reference supplied adjacent syntax. This observation covers only the autonomous virtual router. Neither policy was attached.
+
+## EOS syntax and peer observation
+
+In [trial 1](../fixtures/captures/eos/route-metric/trial-1.json) cEOSarm 4.35.8M kept `set metric 75` and reported `set metric + 10` as ambiguous. The runner skipped the following minus clause. [Trial 2](../fixtures/captures/eos/route-metric/trial-2.json) put each form in a separate map.
+
+| Operand | CLI and selected running configuration |
+| --- | --- |
+| `+10`, `-10` | Both joined forms matched. |
+| `- 10` | The separated sign was ambiguous. |
+| `1`, `4294967295` | Both documented boundaries matched. |
+| `0` | Explicit absolute zero matched on this release. |
+
+Run `bash lab/eos/run.sh campaign-route-metric-2` to repeat the six probes. Both archived campaigns exit with a mismatch because they contain the original ambiguous inputs. Production parsing rejects both spaced forms. Signed zero and arithmetic at overflow remain unqualified.
+
+A [separate trial](../fixtures/captures/eos/policy-med/trial-1.json) verified the outbound permit after continuation. The [runner](../lab/eos/policy/session.py) records the [input commands](../fixtures/captures/eos/policy-med/candidate.txt) separately from the [scoped output of `show running-config`](../fixtures/captures/eos/policy-med/med.cfg). The [isolated peer](../fixtures/captures/eos/policy-med/exchange.json) received exactly 198.51.100.0/25 with MED 75. The adjacent /25 stayed absent. The router accepted one inbound prefix, filtered the other and removed the accepted route on withdrawal. No packets were forwarded through this setup.
+
+## SONiC declared policy sets
+
+[Six stored observations](../fixtures/captures/sonic/campaigns/sonic-route-map-actions-6/manifest.json) on the VS image `master.1318746-cbd805516` matched every supplied CONFIG_DB field. One test includes [the neighbor and the named policy](../fixtures/captures/sonic/campaigns/sonic-route-map-actions-6/sonic-declared-med-ebgp.json) with both inline communities, local preference and MED. No session was established. Verify the daemon's generated configuration and UPDATE before relying on an advertisement.
+
+## VyOS committed metric forms
+
+The [signed rolling image trial](../fixtures/captures/vyos/metric/trial-1.json) used release `2026.12.24-0014`. All eight route maps committed together. The [candidate](../lab/vyos/metric/candidate.set) and the [device output](../fixtures/captures/vyos/metric/running-readback.set) have the same 16 statements after normalizing quotes and whitespace. The device changed their order. Rosetta reports `equivalent-model`.
+
+The test covers absolute 0, 75 and 4294967295, signed +10 and -10, and the three forms `rtt`, `+rtt` and `-rtt`. No map was attached to a peer. The experiment leaves route selection, arithmetic, advertisement and restart persistence open.

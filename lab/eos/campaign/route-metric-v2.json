@@ -1,0 +1,147 @@
+{
+  "case_set_id": "eos-route-metric-v2",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "route-map EOS-MED-"
+  ],
+  "cases": [
+    {
+      "id": "metric-plus",
+      "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+      "assumption": "Independent, unattached permit. Check literal CLI tokenization and exact readback on this release. Zero is a deliberate probe below the documented minimum. No routing effect is implied.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "route-map EOS-MED-PLUS permit 10",
+          "mode": "route-map"
+        },
+        {
+          "command": "set metric +10",
+          "mode": "route-map"
+        }
+      ],
+      "expected": [
+        "route-map EOS-MED-PLUS permit 10",
+        "   set metric +10"
+      ]
+    },
+    {
+      "id": "metric-minus",
+      "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+      "assumption": "Independent, unattached permit. Check literal CLI tokenization and exact readback on this release. Zero is a deliberate probe below the documented minimum. No routing effect is implied.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "route-map EOS-MED-MINUS permit 10",
+          "mode": "route-map"
+        },
+        {
+          "command": "set metric -10",
+          "mode": "route-map"
+        }
+      ],
+      "expected": [
+        "route-map EOS-MED-MINUS permit 10",
+        "   set metric -10"
+      ]
+    },
+    {
+      "id": "metric-spaced",
+      "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+      "assumption": "Independent, unattached permit. Check literal CLI tokenization and exact readback on this release. Zero is a deliberate probe below the documented minimum. No routing effect is implied.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "route-map EOS-MED-SPACED permit 10",
+          "mode": "route-map"
+        },
+        {
+          "command": "set metric - 10",
+          "mode": "route-map"
+        }
+      ],
+      "expected": [
+        "route-map EOS-MED-SPACED permit 10",
+        "   set metric - 10"
+      ]
+    },
+    {
+      "id": "metric-low",
+      "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+      "assumption": "Independent, unattached permit. Check literal CLI tokenization and exact readback on this release. Zero is a deliberate probe below the documented minimum. No routing effect is implied.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "route-map EOS-MED-LOW permit 10",
+          "mode": "route-map"
+        },
+        {
+          "command": "set metric 1",
+          "mode": "route-map"
+        }
+      ],
+      "expected": [
+        "route-map EOS-MED-LOW permit 10",
+        "   set metric 1"
+      ]
+    },
+    {
+      "id": "metric-high",
+      "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+      "assumption": "Independent, unattached permit. Check literal CLI tokenization and exact readback on this release. Zero is a deliberate probe below the documented minimum. No routing effect is implied.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "route-map EOS-MED-HIGH permit 10",
+          "mode": "route-map"
+        },
+        {
+          "command": "set metric 4294967295",
+          "mode": "route-map"
+        }
+      ],
+      "expected": [
+        "route-map EOS-MED-HIGH permit 10",
+        "   set metric 4294967295"
+      ]
+    },
+    {
+      "id": "metric-zero",
+      "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+      "assumption": "Independent, unattached permit. Check literal CLI tokenization and exact readback on this release. Zero is a deliberate probe below the documented minimum. No routing effect is implied.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "route-map EOS-MED-ZERO permit 10",
+          "mode": "route-map"
+        },
+        {
+          "command": "set metric 0",
+          "mode": "route-map"
+        }
+      ],
+      "expected": [
+        "route-map EOS-MED-ZERO permit 10",
+        "   set metric 0"
+      ]
+    }
+  ]
+}

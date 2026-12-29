@@ -56,7 +56,7 @@ def assert_action(profile, operand, expected):
 @pytest.mark.parametrize("profile", PROFILES)
 @pytest.mark.parametrize("edge", ("minimum", "maximum", "sample"))
 def test_absolute_metric(profile, edge):
-    minimum = 1 if profile == "eos" else 0
+    minimum = 0
     maximum = 294967295 if profile == "ios" else MAX
     value = {"minimum": minimum, "maximum": maximum, "sample": 75}[edge]
     assert_action(profile, str(value), {"operation": "replace", "value": value})
@@ -65,7 +65,7 @@ def test_absolute_metric(profile, edge):
 @pytest.mark.parametrize("profile", ("ios", "iosxe", "nxos", "eos", "vyos"))
 @pytest.mark.parametrize(("sign", "op"), (("+", "increase"), ("-", "decrease")))
 def test_signed_operand_and_comparison(profile, sign, op):
-    text = sign + (" " if profile == "eos" else "") + "75"
+    text = sign + "75"
     assert_action(profile, text, {"operation": op, "value": 75})
     assert (
         check_device(profile, policy(profile, text), readback=policy(profile, "75")).comparison
@@ -131,9 +131,10 @@ def test_incomplete_overflow_and_malformed_operands(profile, bad):
         ("nxos", "1 1 1 1 16777216"),
         ("nxos", "1 1 0 0 1"),
         ("nxos", "1 1 0 1 0"),
-        ("eos", "0"),
-        ("eos", "+ 0"),
-        ("eos", "+10"),
+        ("eos", "+0"),
+        ("eos", "-0"),
+        ("eos", "+ 10"),
+        ("eos", "- 10"),
         ("eos", "1 2 3 4 5"),
         ("vyos", "'+ 10'"),
         ("vyos", "'1 2 3 4 5'"),

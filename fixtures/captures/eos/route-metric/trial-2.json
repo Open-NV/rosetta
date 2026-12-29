@@ -1,0 +1,280 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-route-metric-v2",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "metric-plus",
+      "expected_readback": [
+        "route-map EOS-MED-PLUS permit 10",
+        "   set metric +10"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "route-map EOS-MED-PLUS permit 10",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "set metric +10",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "route-map EOS-MED-PLUS permit 10",
+        "   set metric +10"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "metric-minus",
+      "expected_readback": [
+        "route-map EOS-MED-MINUS permit 10",
+        "   set metric -10"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "route-map EOS-MED-MINUS permit 10",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "set metric -10",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "route-map EOS-MED-MINUS permit 10",
+        "   set metric -10"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "metric-spaced",
+      "expected_readback": [
+        "route-map EOS-MED-SPACED permit 10",
+        "   set metric - 10"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "route-map EOS-MED-SPACED permit 10",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "set metric - 10",
+          "mode": "route-map",
+          "status": "cli_rejected",
+          "attempts": 1,
+          "cli_reason": "ambiguous_command"
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [
+        "route-map EOS-MED-SPACED permit 10"
+      ],
+      "missing": [
+        "   set metric - 10"
+      ],
+      "failed_command_index": 2,
+      "failed_command": "set metric - 10",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    },
+    {
+      "id": "metric-low",
+      "expected_readback": [
+        "route-map EOS-MED-LOW permit 10",
+        "   set metric 1"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "route-map EOS-MED-LOW permit 10",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "set metric 1",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "route-map EOS-MED-LOW permit 10",
+        "   set metric 1"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "metric-high",
+      "expected_readback": [
+        "route-map EOS-MED-HIGH permit 10",
+        "   set metric 4294967295"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "route-map EOS-MED-HIGH permit 10",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "set metric 4294967295",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "route-map EOS-MED-HIGH permit 10",
+        "   set metric 4294967295"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "metric-zero",
+      "expected_readback": [
+        "route-map EOS-MED-ZERO permit 10",
+        "   set metric 0"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "route-map EOS-MED-ZERO permit 10",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "set metric 0",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "route-map EOS-MED-ZERO permit 10",
+        "   set metric 0"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-29T12:18:20.297115+00:00"
+}

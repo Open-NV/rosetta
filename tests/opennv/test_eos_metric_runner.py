@@ -67,7 +67,7 @@ def test_readback_requires_exact_metric_command_under_each_permit_sequence():
 
 def test_case_set_selection_and_preflight_are_fixed_to_the_campaign_objects():
     with pytest.raises(ValueError, match="unknown fixed"):
-        get_case_set("eos-route-metric-v2")
+        get_case_set("eos-route-metric-unknown")
 
     _, _, markers = get_case_set(CASE_SET)
     assert markers == ("route-map EOS-ROUTE-METRIC-LAB",)
@@ -78,7 +78,9 @@ def test_case_set_selection_and_preflight_are_fixed_to_the_campaign_objects():
 def test_shell_exposes_only_the_opt_in_metric_campaign():
     runner = (ROOT / "lab/eos/run.sh").read_text(encoding="utf-8")
     assert "campaign-route-metric) start_container campaign-route-metric ;;" in runner
-    assert '"$cid" eos-route-metric-v1' in runner
+    assert "plan=eos-route-metric-v1" in runner
+    assert "plan=eos-route-metric-v2" in runner
+    assert '"$cid" "$plan"' in runner
 
 
 def test_opt_in_modes_are_enabled_everywhere_their_reference_modes_are():

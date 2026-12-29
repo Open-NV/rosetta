@@ -2446,35 +2446,42 @@
     "id": "eos-policy-metric-three-clauses",
     "feature": "route-map",
     "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
-    "assumption": "Unattached cEOS campaign. Verify each set command under its own permit sequence. No route advertisement or arithmetic is inferred.",
-    "native": "route-map EOS-ROUTE-METRIC-LAB permit 10\n   set metric 75\nroute-map EOS-ROUTE-METRIC-LAB permit 20\n   set metric + 10\nroute-map EOS-ROUTE-METRIC-LAB permit 30\n   set metric - 10\n"
+    "assumption": "Combined offline example using the joined signs observed in isolated tests. See the first cEOS trial for the original spaced forms. This three-clause variant itself was not applied.",
+    "native": "route-map EOS-ROUTE-METRIC-LAB permit 10\n   set metric 75\nroute-map EOS-ROUTE-METRIC-LAB permit 20\n   set metric +10\nroute-map EOS-ROUTE-METRIC-LAB permit 30\n   set metric -10\n"
   },
   {
     "id": "eos-policy-metric-minimum",
     "feature": "route-map",
     "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
-    "assumption": "EOS set clause with a positive amount. The sign is a separate CLI token. Confirm accepted spelling and arithmetic on the selected release.",
-    "native": "route-map LAB-METRIC permit 10\n set metric 1\n"
+    "assumption": "Matched the scoped cEOSarm 4.35.8M configuration in trial 2. Both signs are joined to their magnitude. Explicit zero was accepted. Check arithmetic on the actual peer separately.",
+    "native": "route-map EOS-MED-LOW permit 10\n   set metric 1\n"
   },
   {
     "id": "eos-policy-metric-maximum",
     "feature": "route-map",
     "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
-    "assumption": "EOS set clause with a positive amount. The sign is a separate CLI token. Confirm accepted spelling and arithmetic on the selected release.",
-    "native": "route-map LAB-METRIC permit 10\n set metric 4294967295\n"
+    "assumption": "Matched the scoped cEOSarm 4.35.8M configuration in trial 2. Both signs are joined to their magnitude. Explicit zero was accepted. Check arithmetic on the actual peer separately.",
+    "native": "route-map EOS-MED-HIGH permit 10\n   set metric 4294967295\n"
   },
   {
     "id": "eos-policy-metric-increase",
     "feature": "route-map",
     "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
-    "assumption": "EOS set clause with a positive amount. The sign is a separate CLI token. Confirm accepted spelling and arithmetic on the selected release.",
-    "native": "route-map LAB-METRIC permit 10\n set metric + 10\n"
+    "assumption": "Matched the scoped cEOSarm 4.35.8M configuration in trial 2. Both signs are joined to their magnitude. Explicit zero was accepted. Check arithmetic on the actual peer separately.",
+    "native": "route-map EOS-MED-PLUS permit 10\n   set metric +10\n"
   },
   {
     "id": "eos-policy-metric-decrease",
     "feature": "route-map",
     "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
-    "assumption": "EOS set clause with a positive amount. The sign is a separate CLI token. Confirm accepted spelling and arithmetic on the selected release.",
-    "native": "route-map LAB-METRIC permit 10\n set metric - 10\n"
+    "assumption": "Matched the scoped cEOSarm 4.35.8M configuration in trial 2. Both signs are joined to their magnitude. Explicit zero was accepted. Check arithmetic on the actual peer separately.",
+    "native": "route-map EOS-MED-MINUS permit 10\n   set metric -10\n"
+  },
+  {
+    "id": "eos-policy-metric-zero",
+    "feature": "route-map",
+    "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+    "assumption": "Matched the scoped cEOSarm 4.35.8M configuration in trial 2. Both signs are joined to their magnitude. Explicit zero was accepted. Check arithmetic on the actual peer separately.",
+    "native": "route-map EOS-MED-ZERO permit 10\n   set metric 0\n"
   }
 ]
