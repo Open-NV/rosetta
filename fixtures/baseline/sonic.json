@@ -7640,6 +7640,1415 @@
       }
     }
   },
+  "sonic-linked-default-bare": {
+    "native_sha256": "b38988ca3123b78a0b7f3c35f99c94cd44463ad89b476c4961bf393bc587e72a",
+    "statements": 4,
+    "syntax_sha256": "b369d6fef97f1ea9d7a5b6a7024a23203be42dd04df758aab0f60dc89bbf54e5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.52/31"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet52"
+              },
+              "name": "Ethernet52"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.53",
+              "prefix": "203.0.113.128/25",
+              "sonic-options": {
+                "blackhole": false,
+                "distance": 140,
+                "tag": 88
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-linked-dhcp-relay": {
+    "native_sha256": "dc660e6cb8cec5c50ff9ad01372a1976b38a6ac54ead7002f3af71dc0afd98d1",
+    "statements": 4,
+    "syntax_sha256": "fd193c4e20c5bf956fe4e395cb86f4dd72698769b9bbdda8ef343c8239dca22b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "relay": [
+            {
+              "family": "ipv4",
+              "interface": "Vlan120",
+              "kind": "dhcpv4-relay",
+              "profile": "sonic",
+              "servers": [
+                "192.0.2.53"
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "Vlan120"
+              },
+              "name": "Vlan120"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-linked-ecmp6-reverse": {
+    "native_sha256": "8a02cf40444f8988d296bcb67197b395291357d9bebff2edbb83407bed881287",
+    "statements": 7,
+    "syntax_sha256": "118e2c77507884b87e919f26e80270c4eeb7d120301b43388a7bb51f5ad68563",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet8"
+              },
+              "name": "Ethernet8"
+            },
+            {
+              "config": {
+                "address": [
+                  "2001:db8:2::1/64"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet12"
+              },
+              "name": "Ethernet12"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "2001:db8:2::2",
+              "outgoing-interface": "Ethernet12",
+              "prefix": "2001:db8:50::/48",
+              "sonic-options": {
+                "bfd": false,
+                "distance": 15,
+                "tag": 4294967295
+              }
+            },
+            {
+              "next-hop": "2001:db8:1::2",
+              "outgoing-interface": "Ethernet8",
+              "prefix": "2001:db8:50::/48",
+              "sonic-options": {
+                "bfd": false,
+                "distance": 15,
+                "tag": 0
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-linked-more-qos-dot1p-port-map": {
+    "native_sha256": "b7db5cbd9c54b81065238168925949a421320142f341a51d7117fd4375276d84",
+    "statements": 3,
+    "syntax_sha256": "fcfb226da1dc9c1a36053551a0d13a0599af82fa6f899f2b341ee3ba8be3f6a0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        },
+        "sonic-qos": {
+          "qos-binding": [
+            {
+              "dot1p-to-tc": "LAB_DOT1P",
+              "port": "Ethernet4"
+            }
+          ],
+          "qos-map": [
+            {
+              "kind": "dot1p-to-tc",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 5,
+                  "output": 5
+                }
+              ],
+              "name": "LAB_DOT1P"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-linked-more-qos-port-classifier-map": {
+    "native_sha256": "42a833841c77453276b4d0f872a5d8db0968c4879d88a09466b056d0dd0367ed",
+    "statements": 4,
+    "syntax_sha256": "e96e521cf0eaa2b55d9c46c09a45de21eb98119f500387ef3a21721f95cf887c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-qos": {
+          "qos-binding": [
+            {
+              "dscp-to-tc": "LAB_DSCP",
+              "port": "Ethernet0",
+              "tc-to-queue": "LAB_TC_QUEUE"
+            }
+          ],
+          "qos-map": [
+            {
+              "kind": "dscp-to-tc",
+              "map-entry": [
+                {
+                  "input": 46,
+                  "output": 5
+                }
+              ],
+              "name": "LAB_DSCP"
+            },
+            {
+              "kind": "tc-to-queue",
+              "map-entry": [
+                {
+                  "input": 5,
+                  "output": 5
+                }
+              ],
+              "name": "LAB_TC_QUEUE"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-linked-more-qos-port-marking-map": {
+    "native_sha256": "e738fdbbe89f713c4a090c05700011c1ac9a698d52a7a7912c123ea235281fe5",
+    "statements": 3,
+    "syntax_sha256": "98c3bf0a4511611b38f762fdae9bbb443fae4373aa8bcadcdc917a62772428cb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "sonic-qos": {
+          "qos-binding": [
+            {
+              "port": "Ethernet0",
+              "tc-to-dscp": "LAB_TC_DSCP"
+            }
+          ],
+          "qos-map": [
+            {
+              "kind": "tc-to-dscp",
+              "map-entry": [
+                {
+                  "input": 5,
+                  "output": 46
+                }
+              ],
+              "name": "LAB_TC_DSCP"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-linked-slot-both-forward": {
+    "native_sha256": "5e1b52c0f1ffbe182255810c95984fc8378f462b0f623f0b155f7a16de19abcf",
+    "statements": 9,
+    "syntax_sha256": "b143838f90a6a8c0678e231af4de389788e283ec9b5d1e928a827389c9d9fe2e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.34/30"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet32",
+                "vrf": "VrfLAB"
+              },
+              "name": "Ethernet32"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.38/30"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet36",
+                "vrf": "VrfGREEN"
+              },
+              "name": "Ethernet36"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "VrfLAB"
+              },
+              "name": "VrfLAB"
+            },
+            {
+              "config": {
+                "name": "VrfGREEN"
+              },
+              "name": "VrfGREEN"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "next-hop": "192.0.2.33",
+              "outgoing-interface": "Ethernet32",
+              "prefix": "198.51.100.0/24",
+              "sonic-options": {
+                "distance": 20,
+                "next-hop-vrf": "",
+                "tag": 55
+              },
+              "vrf": "VrfLAB"
+            },
+            {
+              "next-hop": "192.0.2.37",
+              "outgoing-interface": "",
+              "prefix": "198.51.100.0/24",
+              "sonic-options": {
+                "distance": 20,
+                "next-hop-vrf": "VrfGREEN",
+                "tag": 56
+              },
+              "vrf": "VrfLAB"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-linked-slot-both-reverse": {
+    "native_sha256": "e441a0906eb00e932b0acb7661b22491deafc90ef7a395dca06d6875ea53ffff",
+    "statements": 9,
+    "syntax_sha256": "a8042155c38a28eec8f4f49711679d70fce402aeaab7054bd271dd5d22a18915",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.34/30"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet32",
+                "vrf": "VrfLAB"
+              },
+              "name": "Ethernet32"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.38/30"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet36",
+                "vrf": "VrfGREEN"
+              },
+              "name": "Ethernet36"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "VrfLAB"
+              },
+              "name": "VrfLAB"
+            },
+            {
+              "config": {
+                "name": "VrfGREEN"
+              },
+              "name": "VrfGREEN"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "next-hop": "192.0.2.37",
+              "outgoing-interface": "",
+              "prefix": "198.51.100.0/24",
+              "sonic-options": {
+                "distance": 20,
+                "next-hop-vrf": "VrfGREEN",
+                "tag": 56
+              },
+              "vrf": "VrfLAB"
+            },
+            {
+              "next-hop": "192.0.2.33",
+              "outgoing-interface": "Ethernet32",
+              "prefix": "198.51.100.0/24",
+              "sonic-options": {
+                "distance": 20,
+                "next-hop-vrf": "",
+                "tag": 55
+              },
+              "vrf": "VrfLAB"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-linked-slot-lookup-forward": {
+    "native_sha256": "1b77bfee752718eb4830c81fd51926fa41c56c1d21abe60ec06c4b1b844be958",
+    "statements": 9,
+    "syntax_sha256": "956df6e7eafe0a60be89d1c44545cf2ac8e1faa4abd10a42faaa0382cef2c519",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.34/30"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet32",
+                "vrf": "VrfLAB"
+              },
+              "name": "Ethernet32"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.38/30"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet36",
+                "vrf": "VrfGREEN"
+              },
+              "name": "Ethernet36"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "VrfLAB"
+              },
+              "name": "VrfLAB"
+            },
+            {
+              "config": {
+                "name": "VrfGREEN"
+              },
+              "name": "VrfGREEN"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "next-hop": "192.0.2.33",
+              "outgoing-interface": "Ethernet32",
+              "prefix": "198.51.100.0/24",
+              "sonic-options": {
+                "distance": 20,
+                "next-hop-vrf": "",
+                "tag": 55
+              },
+              "vrf": "VrfLAB"
+            },
+            {
+              "next-hop": "192.0.2.37",
+              "outgoing-interface": "Ethernet36",
+              "prefix": "198.51.100.0/24",
+              "sonic-options": {
+                "distance": 20,
+                "next-hop-vrf": "VrfGREEN",
+                "tag": 56
+              },
+              "vrf": "VrfLAB"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-linked-slot-lookup-reverse": {
+    "native_sha256": "6404bd87c0e0f2f474a2d5518c519bb3058eb8d3d7615817822a96da9ef18b13",
+    "statements": 9,
+    "syntax_sha256": "1d4dfd6f7739f60915474af20d48ecffa0d549b54c1037d857a668693ac25fba",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.34/30"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet32",
+                "vrf": "VrfLAB"
+              },
+              "name": "Ethernet32"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.38/30"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet36",
+                "vrf": "VrfGREEN"
+              },
+              "name": "Ethernet36"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "VrfLAB"
+              },
+              "name": "VrfLAB"
+            },
+            {
+              "config": {
+                "name": "VrfGREEN"
+              },
+              "name": "VrfGREEN"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "next-hop": "192.0.2.37",
+              "outgoing-interface": "Ethernet36",
+              "prefix": "198.51.100.0/24",
+              "sonic-options": {
+                "distance": 20,
+                "next-hop-vrf": "VrfGREEN",
+                "tag": 56
+              },
+              "vrf": "VrfLAB"
+            },
+            {
+              "next-hop": "192.0.2.33",
+              "outgoing-interface": "Ethernet32",
+              "prefix": "198.51.100.0/24",
+              "sonic-options": {
+                "distance": 20,
+                "next-hop-vrf": "",
+                "tag": 55
+              },
+              "vrf": "VrfLAB"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-linked-slot-port-forward": {
+    "native_sha256": "fc38fe648339ac17ca33dc01cdb8d98a2117f697bd8480ed4fa35e871b18c3f3",
+    "statements": 10,
+    "syntax_sha256": "86ff33d666ba1a15a2b8c964fc0678abea901b252a9373f81e721aeb9095e5b2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.34/30"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet32",
+                "vrf": "VrfBLUE"
+              },
+              "name": "Ethernet32"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.38/30"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet36",
+                "vrf": "VrfGREEN"
+              },
+              "name": "Ethernet36"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "VrfLAB"
+              },
+              "name": "VrfLAB"
+            },
+            {
+              "config": {
+                "name": "VrfBLUE"
+              },
+              "name": "VrfBLUE"
+            },
+            {
+              "config": {
+                "name": "VrfGREEN"
+              },
+              "name": "VrfGREEN"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "next-hop": "192.0.2.33",
+              "outgoing-interface": "Ethernet32",
+              "prefix": "198.51.100.0/24",
+              "sonic-options": {
+                "distance": 20,
+                "next-hop-vrf": "VrfBLUE",
+                "tag": 55
+              },
+              "vrf": "VrfLAB"
+            },
+            {
+              "next-hop": "192.0.2.37",
+              "outgoing-interface": "",
+              "prefix": "198.51.100.0/24",
+              "sonic-options": {
+                "distance": 20,
+                "next-hop-vrf": "VrfGREEN",
+                "tag": 56
+              },
+              "vrf": "VrfLAB"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-linked-slot-port-reverse": {
+    "native_sha256": "1f66c9c9bf43783029ca3d810378e18861053b7897deef6082550491866de5c8",
+    "statements": 10,
+    "syntax_sha256": "27a4b20421407e52bf989b512a63c4cead031639a5b1a0cd7e6f3acbec1bff80",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.34/30"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet32",
+                "vrf": "VrfBLUE"
+              },
+              "name": "Ethernet32"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.38/30"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet36",
+                "vrf": "VrfGREEN"
+              },
+              "name": "Ethernet36"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "VrfLAB"
+              },
+              "name": "VrfLAB"
+            },
+            {
+              "config": {
+                "name": "VrfBLUE"
+              },
+              "name": "VrfBLUE"
+            },
+            {
+              "config": {
+                "name": "VrfGREEN"
+              },
+              "name": "VrfGREEN"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "next-hop": "192.0.2.37",
+              "outgoing-interface": "",
+              "prefix": "198.51.100.0/24",
+              "sonic-options": {
+                "distance": 20,
+                "next-hop-vrf": "VrfGREEN",
+                "tag": 56
+              },
+              "vrf": "VrfLAB"
+            },
+            {
+              "next-hop": "192.0.2.33",
+              "outgoing-interface": "Ethernet32",
+              "prefix": "198.51.100.0/24",
+              "sonic-options": {
+                "distance": 20,
+                "next-hop-vrf": "VrfBLUE",
+                "tag": 55
+              },
+              "vrf": "VrfLAB"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-linked-static-ecmp4": {
+    "native_sha256": "2ba1d36f252ce0e1a5a7ff7c1c60d15e7683972aea861afb5a4a377a9ea60645",
+    "statements": 7,
+    "syntax_sha256": "787b9f17a790c280e978d47b6c6cb93264b3f85c5b02873336fdb445f1da1c2c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet0"
+              },
+              "name": "Ethernet0"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.5/30"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.2",
+              "outgoing-interface": "Ethernet0",
+              "prefix": "203.0.113.0/24",
+              "sonic-options": {
+                "advertise": false,
+                "bfd": true,
+                "distance": 10,
+                "tag": 10
+              }
+            },
+            {
+              "next-hop": "192.0.2.6",
+              "outgoing-interface": "Ethernet4",
+              "prefix": "203.0.113.0/24",
+              "sonic-options": {
+                "advertise": false,
+                "bfd": true,
+                "distance": 10,
+                "tag": 20
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-linked-static-ecmp6": {
+    "native_sha256": "efae33dd948ba9d0f766fb1d1ad5c5c4365056594b264491e671b08d0421eaef",
+    "statements": 7,
+    "syntax_sha256": "7fb06ac60d6a51d91c7c791b992440711e5e7cc1944e8dadf72e116af541eedd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet8"
+              },
+              "name": "Ethernet8"
+            },
+            {
+              "config": {
+                "address": [
+                  "2001:db8:2::1/64"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet12"
+              },
+              "name": "Ethernet12"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "2001:db8:1::2",
+              "outgoing-interface": "Ethernet8",
+              "prefix": "2001:db8:50::/48",
+              "sonic-options": {
+                "bfd": false,
+                "distance": 15,
+                "tag": 0
+              }
+            },
+            {
+              "next-hop": "2001:db8:2::2",
+              "outgoing-interface": "Ethernet12",
+              "prefix": "2001:db8:50::/48",
+              "sonic-options": {
+                "bfd": false,
+                "distance": 15,
+                "tag": 4294967295
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-linked-static-floating": {
+    "native_sha256": "f1a6e811e874e71b0bf06fa0914de7d878b1f8103792ebba43071c45bf09774b",
+    "statements": 7,
+    "syntax_sha256": "e9c38c3a3e03fd246eab808a50a2fc5f06602e7a50a148db51e44788d55e58a2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.9/30"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet8"
+              },
+              "name": "Ethernet8"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.13/30"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet12"
+              },
+              "name": "Ethernet12"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.10",
+              "prefix": "198.51.100.0/25",
+              "sonic-options": {
+                "advertise": false,
+                "distance": 5
+              }
+            },
+            {
+              "next-hop": "192.0.2.14",
+              "prefix": "198.51.100.0/25",
+              "sonic-options": {
+                "advertise": false,
+                "distance": 240
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-linked-static-route": {
+    "native_sha256": "8d58cd8d5cd2a2a05446b007869b01ce8daba8c872e7731a4fe6085e3bc3eb18",
+    "statements": 4,
+    "syntax_sha256": "4eaa1a74dd8aa489018214e9c474f4f1fff1b361a05df38ad8aab5ab7ba6d621",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.2/30"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet8"
+              },
+              "name": "Ethernet8"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "198.51.100.1",
+              "outgoing-interface": "Ethernet8",
+              "prefix": "192.0.2.0/24"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-linked-static-route-bfd-v4": {
+    "native_sha256": "3896f788a46023f06df7c819de0715fc611bf89b18ea82e1c9c415c9fc27596c",
+    "statements": 4,
+    "syntax_sha256": "997c820328c306ae09d034936c50659625c749f2acf6bebe6fcf1120c8aea5d3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet8"
+              },
+              "name": "Ethernet8"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.2",
+              "outgoing-interface": "Ethernet8",
+              "prefix": "198.51.100.0/24",
+              "sonic-options": {
+                "bfd": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-linked-static-route-bfd-v6": {
+    "native_sha256": "0b35fc06c9443cc518408602f3952204feb478796211f952415c7d2da59de358",
+    "statements": 4,
+    "syntax_sha256": "140594cc995d738acba67393c68f45864e76d7f856b3d37bd022fd04792701a5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:8::1/64"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet8"
+              },
+              "name": "Ethernet8"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "2001:db8:8::2",
+              "outgoing-interface": "Ethernet8",
+              "prefix": "2001:db8:100::/48",
+              "sonic-options": {
+                "bfd": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-linked-static-svi-bfd": {
+    "native_sha256": "8fd8c9191f28230697a6635982fa79a0720054dad6515e9679c4f9eb320ea8a4",
+    "statements": 4,
+    "syntax_sha256": "d9b95611ab7355b2801d06a1cd7b783795d815f91b50c625e072b47eacb68ef5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.6/30"
+                ],
+                "name": "Vlan205"
+              },
+              "name": "Vlan205"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.5",
+              "outgoing-interface": "Vlan205",
+              "prefix": "198.51.100.8/32",
+              "sonic-options": {
+                "bfd": true,
+                "distance": 90
+              }
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 205
+              },
+              "vlan-id": 205
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-linked-static-tagged-uplink": {
+    "native_sha256": "96adeb5246ffe53a228089b418b620e78d8915e0fea806d7a00f9a8f3e446a4a",
+    "statements": 4,
+    "syntax_sha256": "b0f84f217e0550af39051a1fbd3e7a9e14f7936887553a4212e7eda9d24bd857",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "min-links": 1,
+                "name": "PortChannel24"
+              },
+              "name": "PortChannel24"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.146/30"
+                ],
+                "enabled": true,
+                "name": "PortChannel24.345"
+              },
+              "name": "PortChannel24.345"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.145",
+              "outgoing-interface": "PortChannel24.345",
+              "prefix": "203.0.113.64/26",
+              "sonic-options": {
+                "distance": 12,
+                "tag": 345
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-linked-static-vrf-ecmp": {
+    "native_sha256": "9c972641e55a5f2cc3f0452ce8972123f0d1675172a6850e62b5c22450cbc5be",
+    "statements": 10,
+    "syntax_sha256": "9d70644063f3bffd8b1f335773b2537530d293f50ae3c0c5083edba81956fb80",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.34/30"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet32",
+                "vrf": "VrfBLUE"
+              },
+              "name": "Ethernet32"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.38/30"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet36",
+                "vrf": "VrfGREEN"
+              },
+              "name": "Ethernet36"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "VrfLAB"
+              },
+              "name": "VrfLAB"
+            },
+            {
+              "config": {
+                "name": "VrfBLUE"
+              },
+              "name": "VrfBLUE"
+            },
+            {
+              "config": {
+                "name": "VrfGREEN"
+              },
+              "name": "VrfGREEN"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "next-hop": "192.0.2.33",
+              "outgoing-interface": "Ethernet32",
+              "prefix": "198.51.100.0/24",
+              "sonic-options": {
+                "distance": 20,
+                "next-hop-vrf": "VrfBLUE",
+                "tag": 55
+              },
+              "vrf": "VrfLAB"
+            },
+            {
+              "next-hop": "192.0.2.37",
+              "outgoing-interface": "Ethernet36",
+              "prefix": "198.51.100.0/24",
+              "sonic-options": {
+                "distance": 20,
+                "next-hop-vrf": "VrfGREEN",
+                "tag": 56
+              },
+              "vrf": "VrfLAB"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-linked-static-vrf-leak": {
+    "native_sha256": "217e1c32b34d54497e9e8cbcc02ae532ccdadc82bc644963aa6c6cf3dea3355c",
+    "statements": 6,
+    "syntax_sha256": "e388657d3899ed66776e3150e1f655fde8e09440bafc00d02220cb0ce739e780",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.18/31"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet16",
+                "vrf": "VrfBLUE"
+              },
+              "name": "Ethernet16"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "VrfLAB"
+              },
+              "name": "VrfLAB"
+            },
+            {
+              "config": {
+                "name": "VrfBLUE"
+              },
+              "name": "VrfBLUE"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "next-hop": "192.0.2.19",
+              "outgoing-interface": "Ethernet16",
+              "prefix": "198.51.100.128/25",
+              "sonic-options": {
+                "advertise": false,
+                "next-hop-vrf": "VrfBLUE",
+                "tag": 421
+              },
+              "vrf": "VrfLAB"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-linked-static-vrf6": {
+    "native_sha256": "ec92fbf8c9ed838edc30e79ba4c72edce3c35d41ed59288f9fac1cff98808903",
+    "statements": 5,
+    "syntax_sha256": "a768f9531bb81a404c6b51c986c6010b1015fc0f0b48bdbc31fe4c18042530fe",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:8::1/64"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet8",
+                "vrf": "VrfBLUE"
+              },
+              "name": "Ethernet8"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "VrfBLUE"
+              },
+              "name": "VrfBLUE"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "next-hop": "2001:db8:8::2",
+              "outgoing-interface": "Ethernet8",
+              "prefix": "2001:db8:90::/48",
+              "sonic-options": {
+                "distance": 20,
+                "tag": 64000
+              },
+              "vrf": "VrfBLUE"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-linked-vrf-ecmp-reverse": {
+    "native_sha256": "1273db3d61a7746d4af8d1b263b50e0d36656096fc7465e55db9ac168dca468d",
+    "statements": 10,
+    "syntax_sha256": "d87b5b08da243cf57bde38a6b14273ac9cb9aa67dbbe05d92d048341a3695f76",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.34/30"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet32",
+                "vrf": "VrfBLUE"
+              },
+              "name": "Ethernet32"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.38/30"
+                ],
+                "enabled": true,
+                "mtu": 9100,
+                "name": "Ethernet36",
+                "vrf": "VrfGREEN"
+              },
+              "name": "Ethernet36"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "VrfLAB"
+              },
+              "name": "VrfLAB"
+            },
+            {
+              "config": {
+                "name": "VrfBLUE"
+              },
+              "name": "VrfBLUE"
+            },
+            {
+              "config": {
+                "name": "VrfGREEN"
+              },
+              "name": "VrfGREEN"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "next-hop": "192.0.2.37",
+              "outgoing-interface": "Ethernet36",
+              "prefix": "198.51.100.0/24",
+              "sonic-options": {
+                "distance": 20,
+                "next-hop-vrf": "VrfGREEN",
+                "tag": 56
+              },
+              "vrf": "VrfLAB"
+            },
+            {
+              "next-hop": "192.0.2.33",
+              "outgoing-interface": "Ethernet32",
+              "prefix": "198.51.100.0/24",
+              "sonic-options": {
+                "distance": 20,
+                "next-hop-vrf": "VrfBLUE",
+                "tag": 55
+              },
+              "vrf": "VrfLAB"
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-local-auth-order": {
     "native_sha256": "a31cc0cc165a4ac982deb9627423fe9f6d6d434c29fd959b63430b4b1603c79d",
     "statements": 1,

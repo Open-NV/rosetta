@@ -2980,3 +2980,27 @@ nxos-fabric-two-priorities|Lossless Ethernet
 nxos-fabric-queue-wred-1|Buffers and WRED
 nxos-fabric-queue-wred-2|Buffers and WRED
 nxos-fabric-queue-shaping|Shaping and scheduling
+sonic-linked-static-vrf-ecmp|VRF and route leaking
+sonic-linked-vrf-ecmp-reverse|VRF and route leaking
+sonic-linked-static-vrf-leak|VRF and route leaking
+sonic-linked-static-vrf6|Static routes
+sonic-linked-default-bare|Static routes
+sonic-linked-static-route|Static routes
+sonic-linked-static-route-bfd-v4|BFD
+sonic-linked-static-route-bfd-v6|BFD
+sonic-linked-static-ecmp4|Static routes
+sonic-linked-static-ecmp6|Static routes
+sonic-linked-ecmp6-reverse|Static routes
+sonic-linked-static-svi-bfd|BFD
+sonic-linked-static-tagged-uplink|Static routes
+sonic-linked-dhcp-relay|DHCP relay
+sonic-linked-more-qos-dot1p-port-map|Classification
+sonic-linked-more-qos-port-marking-map|Marking and trust
+sonic-linked-more-qos-port-classifier-map|Classification
+sonic-linked-static-floating|Static routes
+sonic-linked-slot-port-forward|VRF and route leaking
+sonic-linked-slot-port-reverse|VRF and route leaking
+sonic-linked-slot-lookup-forward|VRF and route leaking
+sonic-linked-slot-lookup-reverse|VRF and route leaking
+sonic-linked-slot-both-forward|VRF and route leaking
+sonic-linked-slot-both-reverse|VRF and route leaking

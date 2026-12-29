@@ -204,7 +204,7 @@ Review [tracked static routes on IOS and IOS XE](docs/tracked-static-routes.md),
 - [SONiC OSPFv2, PIM and IGMP](docs/sonic-frr.md) covers the FRR management tables and separate template checks.
 - [VyOS cloud-init](docs/vyos-cloud.md) preserves ordered provisioning commands and validates their paths offline.
 - [SONiC host files](docs/sonic-host.md) cover RADIUS privilege mappings, in-band provisioning and Linux forwarding settings in separate formats.
-- [SONiC static routes](docs/sonic-routes.md) covers positional next hops, VRF lookups, tags, distances, BFD and advertisement flags.
+- [SONiC static routes](docs/sonic-routes.md) covers positional next hops, empty ECMP slots, VRF lookups, tags, distances, BFD and advertisement flags. The [24 saved readbacks](fixtures/captures/sonic/campaigns/sonic-linked-24/manifest.json) include routes with their interface and VRF definitions, DHCP relay and port QoS.
 - [Ethernet fabric qualification](docs/fabric.md) covers EVPN neighbor families, Ethernet segments, VXLAN mappings, anycast gateways and guest readbacks.
 - [SONiC BGP](docs/sonic-bgp.md) covers scoped sessions, peer groups, policy declarations, origination, listen ranges and reference checks.
 - [SONiC operational controls](docs/sonic-operational-controls.md) covers policing groups, route thresholds, warm restart, provisioning mode and SRv6 locators.

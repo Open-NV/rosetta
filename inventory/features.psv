@@ -97,7 +97,7 @@ Routing|Static routes|v4/v6, default, recursive, discard, distance, tag, name, t
 Routing|Policy-based routing|Source, destination, marks, next-hop groups, tracking and local traffic|V|V|C|P|P|P|P|V
 Routing|ECMP and hashing|Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys|P|P|C|P|P|P|P|P
 Routing|BFD|Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles and protocol binding|X|V|C|P|V|V|P|V
-Routing|RIP and RIPng|Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offsets, timers and managed RIPng service VPNs and summaries|V|V|C|P|V|V|?|V
+Routing|RIP and RIPng|Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offsets, timers and, on managed IOS XE cEdge only, RIPng service VPNs and summaries|V|V|C|P|V|V|?|V
 Routing|EIGRP|Classic/named, AS, stub, variance, metrics, passive, summary and authentication|V|V|C|V|P|?|?|-
 Routing|OSPFv2|Process, router ID, network wildcard, interface mode, area ID and passive defaults|T|T|C|V|V|V|V|V
 Routing|OSPFv3|IPv4 and IPv6 families, instances, areas, link cost, network type, timers, priority, inheritance, passive, MTU, BFD and IPsec authentication|V|V|C|V|V|V|P|V

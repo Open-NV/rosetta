@@ -46,6 +46,8 @@ def check_references(
     instances = device.get("network-instances", {}).get("network-instance", [])
     routing = device.get("routing", {})
     vrfs = {row["config"]["name"] for row in instances} | set(implicit_vrfs)
+    if device.get("sonic-management", {}).get("management-vrf", {}).get("enabled") is True:
+        vrfs.add("mgmt")
     if any(row.get("profile") == "nxos" for row in routing.get("vrf-static-route", [])):
         # NX-OS provides the management VRF intrinsically; it need not be
         # redeclared in a fragment for its scoped route to resolve.
@@ -656,6 +658,24 @@ def check_references(
             ref("pbr-interface", index, name in interface_names)
     tracks = {row["id"] for row in device.get("active-probes", {}).get("track", [])}
     tracks.update(row["id"] for row in system.get("interface-track", []))
+    # SONiC ifname and nexthop-vrf are positional ECMP columns. Check
+    # every path in its own list even when the destination VRF resolves.
+    interface_vrfs = {i["name"]: i["config"].get("vrf") for i in interfaces}
+    for kind in ("static-route", "vrf-static-route"):
+        for index, path in enumerate(routing.get(kind, []), 1):
+            lookup = path.get("sonic-options", {}).get("next-hop-vrf")
+            if lookup:
+                ref(f"{kind}-next-hop-vrf", index, lookup in vrfs)
+            if path.get("outgoing-interface"):
+                port = path["outgoing-interface"]
+                ref(f"{kind}-interface", index, port in interface_names)
+                # Missing interface VRF data on a fragment does not identify a
+                # conflict. Compare only when both table names are explicit.
+                table = lookup or path.get("vrf")
+                declared = interface_vrfs.get(port)
+                if declared is not None and table is not None:
+                    ref(f"{kind}-interface-vrf", index, declared == table)
+
     for index, route in enumerate(routing.get("static-route", []), 1):
         if "track" in route:
             ref("static-route-track", index, route["track"] in tracks)

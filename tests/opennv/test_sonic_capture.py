@@ -219,7 +219,9 @@ POLICY_CONTROLS = json.loads((ROOT / "lab/sonic/campaign-policy-controls-18.json
 PFCWD = json.loads((ROOT / "lab/sonic/campaign-pfcwd-9.json").read_text())
 ETHERNET = json.loads((ROOT / "lab/sonic/campaign-ethernet-22.json").read_text())
 FABRIC_VARIANTS = json.loads((ROOT / "lab/sonic/campaign-fabric-30.json").read_text())
+LINKED = json.loads((ROOT / "lab/sonic/campaign-linked-24.json").read_text())
 CAMPAIGNS = [
+    (LINKED, 24, 0),
     (FABRIC_VARIANTS, 30, 0),
     (ETHERNET, 22, 0),
     (PFCWD, 9, 0),
@@ -345,6 +347,7 @@ def test_sonic_campaign_pins_exact_observed_values(plan, key):
             PFCWD,
             ETHERNET,
             FABRIC_VARIANTS,
+            LINKED,
         )
         for key in plan["source_fixture_ids"]
     ],
@@ -372,8 +375,8 @@ def test_all_database_campaigns_are_accounted_for_without_double_counting():
         for manifest in CAPTURES.rglob("manifest.json")
         for case in json.loads(manifest.read_text())["cases"]
     ]
-    assert len(results) == len({row["case_id"] for row in results}) == 418
-    assert sum(row["status"] == "passed" for row in results) == 414
+    assert len(results) == len({row["case_id"] for row in results}) == 442
+    assert sum(row["status"] == "passed" for row in results) == 438
     assert {row["case_id"] for row in results if row["status"] == "failed"} == set(OBSERVED_TYPES)
 
 
@@ -450,3 +453,49 @@ def test_scoped_fields_never_silently_accept_containers_or_scalar_type_drift(key
                     with pytest.raises(ConfigError):
                         parse("sonic", json.dumps(native))
                 fields[name] = value
+
+
+@pytest.mark.parametrize("case_id", LINKED["source_fixture_ids"])
+def test_linked_route_and_service_dependencies_and_release_reviews(case_id):
+    from opennv_rosetta import check_device
+
+    folder = CAPTURES / "campaigns" / LINKED["campaign_id"]
+    case = json.loads((folder / (case_id + ".json")).read_text())
+    native = case["sanitized_readback_config"]
+    report = check_device("sonic", json.dumps(native)).candidate
+    assert report.round_trip and not report.unresolved
+    if case_id.startswith("sonic-linked-slot-"):
+        assert report.issues == ("sonic-static-route-empty-path-slot-review-required",)
+    elif case_id == "sonic-linked-more-qos-port-classifier-map":
+        assert report.issues == ("sonic-qos-egress-queue-capability-review-required",)
+    else:
+        assert not report.issues
+
+
+@pytest.mark.parametrize("variant", ["port", "lookup", "both"])
+def test_each_observed_slot_stays_attached_to_its_original_path(variant):
+    from opennv_rosetta import ROOT as model_root
+    from opennv_rosetta import parse
+
+    folder = CAPTURES / "campaigns" / LINKED["campaign_id"]
+
+    def paths(direction):
+        record = json.loads((folder / f"sonic-linked-slot-{variant}-{direction}.json").read_text())
+        data = record["sanitized_readback_config"]
+        rows = parse("sonic", json.dumps(data))[model_root]["routing"]["vrf-static-route"]
+        return [
+            (
+                row["next-hop"],
+                row["outgoing-interface"],
+                row["sonic-options"]["next-hop-vrf"],
+                row["sonic-options"]["tag"],
+            )
+            for row in rows
+        ]
+
+    expected = [
+        ("192.0.2.33", "Ethernet32", "VrfBLUE" if variant == "port" else "", 55),
+        ("192.0.2.37", "Ethernet36" if variant == "lookup" else "", "VrfGREEN", 56),
+    ]
+    assert paths("forward") == expected
+    assert paths("reverse") == expected[::-1]

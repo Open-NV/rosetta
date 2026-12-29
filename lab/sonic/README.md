@@ -4,6 +4,8 @@ This runner tests synthetic CONFIG_DB fixtures against the official SONiC VS ima
 
 ## Priority maps, scheduling and VXLAN
 
+The [24-case linked configuration run](campaign-linked-24.json) covers static routes and their dependencies, empty ECMP positions, relay and QoS references. See the [saved results, limits and replay commands](../../docs/sonic-routes.md#saved-sonic-vs-trial).
+
 The [30-case fabric run](campaign-fabric-30.json) covers global and local port bindings, mask presence, scheduler rates, two tunnels, L3 VNIs and VLAN string encodings. See [replay commands and limits](../../docs/sonic-fabric-variants.md) and the [capture manifest](../../fixtures/captures/sonic/campaigns/sonic-fabric-30/manifest.json).
 
 ## Ethernet and multihop eBGP

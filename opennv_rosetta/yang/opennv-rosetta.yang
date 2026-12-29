@@ -249,14 +249,23 @@ module opennv-rosetta {
       }
     }
   }
+  typedef sonic-path-slot {
+    type union {
+      type identifier;
+      type string { length "0"; }
+    }
+    description
+      "An explicit blank in a multi-hop CONFIG_DB list retains its position.
+       Omission indicates that the entire optional column is absent.";
+  }
   grouping static-path {
-    leaf outgoing-interface { type identifier; }
+    leaf outgoing-interface { type sonic-path-slot; }
     container sonic-options {
       presence "Explicit CONFIG_DB attributes";
       description "BFD and advertise must agree on all paths of one prefix.";
       leaf distance { type uint8; }
       leaf tag { type uint32; }
-      leaf next-hop-vrf { type identifier; }
+      leaf next-hop-vrf { type sonic-path-slot; }
       leaf blackhole { type boolean; }
       leaf bfd { type boolean; }
       leaf advertise { type boolean; }

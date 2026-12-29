@@ -114,7 +114,10 @@ def test_per_hop_columns_must_be_aligned(field):
         "distance": "1",
         "blackhole": "false",
     }[field]
-    for bad in (value, value + ",", "," + value, ",".join([value] * 3)):
+    bad_values = [value, ",".join([value] * 3), value + ",,", ",," + value]
+    if field not in {"ifname", "nexthop-vrf"}:
+        bad_values.extend([value + ",", "," + value])
+    for bad in bad_values:
         with pytest.raises(ConfigError):
             candidate({"nexthop": TWO, field: bad})
 
@@ -161,3 +164,73 @@ def test_bfd_and_discard_do_not_mix():
             candidate({"nexthop": "0.0.0.0", "blackhole": "true", **attrs})
     model = candidate({"nexthop": "::", "blackhole": "true"}, "2001:db8::/32")
     assert parse("sonic", translate("sonic", model)) == model
+
+
+@pytest.mark.parametrize("key", [PREFIX, "VrfLAB|" + PREFIX, "default|" + PREFIX])
+@pytest.mark.parametrize(
+    "ports,lookups",
+    [
+        (",Ethernet16,Ethernet24", "VrfRED,,VrfBLUE"),
+        ("Ethernet8,,Ethernet24", ",VrfRED,"),
+        ("Ethernet8,Ethernet16,", ",,VrfBLUE"),
+        (",,", ",,"),
+    ],
+)
+def test_empty_slots_keep_path_identity_through_reorder(key, ports, lookups):
+    fields = {
+        "nexthop": TWO + ",192.0.2.25",
+        "ifname": ports,
+        "nexthop-vrf": lookups,
+        "tag": "71,72,73",
+    }
+    model = candidate(fields, key)
+    kind = "vrf-static-route" if "|" in key else "static-route"
+    rows = model[ROOT]["routing"][kind]
+    assert [row["outgoing-interface"] for row in rows] == ports.split(",")
+    assert [row["sonic-options"]["next-hop-vrf"] for row in rows] == lookups.split(",")
+    rows.reverse()
+    expected = {name: ",".join(reversed(values.split(","))) for name, values in fields.items()}
+    assert json.loads(translate("sonic", model))["STATIC_ROUTE"][key] == expected
+    assert parse("sonic", translate("sonic", model)) == model
+    with pytest.raises(ConfigError):
+        translate("iosxe", model)
+
+
+def test_partial_slot_merge_preserves_empty_position():
+    data = candidate(
+        {"nexthop": TWO, "ifname": ",Ethernet16", "nexthop-vrf": "VrfBLUE,", "tag": "0,20"}
+    )
+    edit = candidate({"nexthop": NH, "tag": "80"})
+    merged = merge(edit, data)
+    result = json.loads(translate("sonic", merged))["STATIC_ROUTE"][PREFIX]
+    assert result == {
+        "nexthop": TWO,
+        "ifname": ",Ethernet16",
+        "nexthop-vrf": "VrfBLUE,",
+        "tag": "0,80",
+    }
+    assert json.loads(translate("sonic", data))["STATIC_ROUTE"][PREFIX]["tag"] == "0,20"
+
+
+@pytest.mark.parametrize("name", ["ifname", "nexthop-vrf"])
+def test_slot_needs_multiple_hops_and_is_sonic_specific(name):
+    with pytest.raises(ConfigError):
+        candidate({"nexthop": NH, name: ""})
+    model = candidate({"nexthop": TWO, name: ","})
+    with pytest.raises(ConfigError):
+        translate("iosxe", model)
+    model[ROOT]["routing"]["static-route"].pop()
+    with pytest.raises(ConfigError):
+        validate(model)
+
+
+def test_empty_path_does_not_supply_an_egress_for_bfd_or_an_unspecified_hop():
+    for fields in [
+        {"nexthop": TWO, "ifname": ",Ethernet16", "bfd": "true"},
+        {"nexthop": "0.0.0.0," + NH, "ifname": ",Ethernet16"},
+        {"nexthop": "0.0.0.0," + NH, "ifname": PORTS, "blackhole": "true,false"},
+    ]:
+        with pytest.raises(ConfigError):
+            candidate(fields)
+    fields = {"nexthop": "0.0.0.0," + NH, "ifname": ",Ethernet16", "blackhole": "true,false"}
+    assert json.loads(translate("sonic", candidate(fields)))["STATIC_ROUTE"][PREFIX] == fields

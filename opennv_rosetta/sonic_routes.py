@@ -45,8 +45,13 @@ def parse_row(key, fields):
         raise ConfigError("Use canonical SONiC route prefixes")
     columns = {field: fields[field].split(",") for field in PER_PATH & fields.keys()}
     size = len(columns["nexthop"])
-    if any(len(values) != size or "" in values for values in columns.values()):
-        raise ConfigError("Expected one explicit value per SONiC next hop")
+    # Empty slots in these two lists retain their position. In particular,
+    # an empty lookup VRF means to use the destination table for that path.
+    if any(
+        len(values) != size or (field not in {"ifname", "nexthop-vrf"} and "" in values)
+        for field, values in columns.items()
+    ):
+        raise ConfigError("Expected one value per SONiC next hop")
     flags = {key: _flag(fields[key]) for key in fields.keys() & PER_ROUTE}
     rows = []
     for index, hop in enumerate(columns["nexthop"]):
@@ -54,7 +59,8 @@ def parse_row(key, fields):
         if sep:
             route["vrf"] = vrf
         if "ifname" in columns:
-            route["outgoing-interface"] = _interface(columns["ifname"][index])
+            port = columns["ifname"][index]
+            route["outgoing-interface"] = _interface(port) if port else ""
         options = flags.copy()
         for field in ("distance", "tag"):
             if field in columns:
@@ -63,7 +69,8 @@ def parse_row(key, fields):
                     raise ConfigError("Expected an unsigned SONiC route attribute")
                 options[field] = int(value)
         if "nexthop-vrf" in columns:
-            options["next-hop-vrf"] = _vrf(columns["nexthop-vrf"][index])
+            lookup = columns["nexthop-vrf"][index]
+            options["next-hop-vrf"] = _vrf(lookup) if lookup else ""
         if "blackhole" in columns:
             options["blackhole"] = _flag(columns["blackhole"][index])
         if options:
@@ -93,28 +100,32 @@ def _check(rows):
             raise ConfigError("SONiC BFD and advertisement are route-wide")
         if ("outgoing-interface" in row) != ("outgoing-interface" in sample):
             raise ConfigError("Each next hop requires matching interface cardinality")
-        if "outgoing-interface" in row:
+        if row.get("outgoing-interface"):
             _interface(row["outgoing-interface"])
-        if "next-hop-vrf" in opts:
+        if opts.get("next-hop-vrf"):
             _vrf(opts["next-hop-vrf"])
+        if len(rows) == 1 and (
+            row.get("outgoing-interface") == "" or opts.get("next-hop-vrf") == ""
+        ):
+            raise ConfigError("An empty path slot needs a multipath route")
         if row["next-hop"] in SPECIAL_HOPS:
             raise ConfigError("Use the SONiC discard flag with an explicit IP placeholder")
         unspecified = ip_address(row["next-hop"]).is_unspecified
         if opts.get("blackhole"):
-            if not unspecified or "outgoing-interface" in row or "next-hop-vrf" in opts:
+            if not unspecified or row.get("outgoing-interface") or opts.get("next-hop-vrf"):
                 raise ConfigError("Discard paths require a zero placeholder and no egress")
-        elif unspecified and "outgoing-interface" not in row:
+        elif unspecified and not row.get("outgoing-interface"):
             raise ConfigError("Unspecified next hop requires an interface or discard flag")
         if "bfd" in opts and "vrf" in row:
             raise ConfigError("BFD is outside the pinned VRF-keyed route schema")
-        if opts.get("bfd") and (unspecified or "outgoing-interface" not in row):
+        if opts.get("bfd") and (unspecified or not row.get("outgoing-interface")):
             raise ConfigError("SONiC BFD needs a peer address and egress interface")
 
 
 def validate(routing, *, sonic=False):
     groups = _groups(routing)
     for (vrf, prefix), rows in groups.items():
-        if sonic or any("sonic-options" in row for row in rows):
+        if sonic or any("sonic-options" in row or "outgoing-interface" in row for row in rows):
             if (
                 vrf in (None, "default")
                 and (("default" if vrf is None else None), prefix) in groups

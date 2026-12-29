@@ -1,0 +1,87 @@
+{
+  "schema": "opennv-rosetta-sonic-configdb-capture/v1",
+  "case_id": "sonic-linked-ecmp6-reverse",
+  "status": "passed",
+  "input_sha256": "402a449549bc38bbba219659e2a84a5fb3ed1ae89b104c119bf15765d5bb0db9",
+  "artifact": {
+    "endpoint": "https://sonic-build.azurewebsites.net/api/sonic/artifacts?branchName=master&platform=vs&target=target/docker-sonic-vs.gz",
+    "branch": "master",
+    "target": "docker-sonic-vs.gz",
+    "sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+    "image_tag": "docker-sonic-vs:latest",
+    "platform_notice": "linux/amd64 image run under linux/arm64 host emulation",
+    "build_label": "master.1318746-cbd805516",
+    "config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934"
+  },
+  "provenance": {
+    "source_repository": "sonic-net/sonic-buildimage",
+    "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+    "db_config_source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/platform/vs/docker-sonic-vs/database_config.json",
+    "database": "CONFIG_DB",
+    "redis_database_id": 4,
+    "redis_socket": "/var/run/redis/redis.sock",
+    "isolated_container": {
+      "network": "none",
+      "cpus": 1,
+      "memory_bytes": 3221225472
+    },
+    "campaign_id": "sonic-linked-24",
+    "source_fixture_id": "sonic-linked-ecmp6-reverse",
+    "normalization": "JSON parser types preserved; no coercion"
+  },
+  "expected_config": {
+    "STATIC_ROUTE": {
+      "2001:db8:50::/48": {
+        "nexthop": "2001:db8:2::2,2001:db8:1::2",
+        "ifname": "Ethernet12,Ethernet8",
+        "distance": "15,15",
+        "tag": "4294967295,0",
+        "bfd": "false"
+      }
+    },
+    "PORT": {
+      "Ethernet8": {
+        "admin_status": "up",
+        "mtu": "9100"
+      },
+      "Ethernet12": {
+        "admin_status": "up",
+        "mtu": "9100"
+      }
+    },
+    "INTERFACE": {
+      "Ethernet8": {},
+      "Ethernet8|2001:db8:1::1/64": {},
+      "Ethernet12": {},
+      "Ethernet12|2001:db8:2::1/64": {}
+    }
+  },
+  "sanitized_readback_config": {
+    "STATIC_ROUTE": {
+      "2001:db8:50::/48": {
+        "nexthop": "2001:db8:2::2,2001:db8:1::2",
+        "ifname": "Ethernet12,Ethernet8",
+        "distance": "15,15",
+        "tag": "4294967295,0",
+        "bfd": "false"
+      }
+    },
+    "PORT": {
+      "Ethernet8": {
+        "admin_status": "up",
+        "mtu": "9100"
+      },
+      "Ethernet12": {
+        "admin_status": "up",
+        "mtu": "9100"
+      }
+    },
+    "INTERFACE": {
+      "Ethernet8": {},
+      "Ethernet8|2001:db8:1::1/64": {},
+      "Ethernet12": {},
+      "Ethernet12|2001:db8:2::1/64": {}
+    }
+  },
+  "issues": []
+}

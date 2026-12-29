@@ -167,7 +167,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Policy-based routing | V | V | C | P | P | P | P | V | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | P | C | P | P | P | P | P | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | X | V | C | P | V | V | P | V | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles and protocol binding |
-| RIP and RIPng | V | V | C | P | V | V | ? | V | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offsets, timers and managed RIPng service VPNs and summaries |
+| RIP and RIPng | V | V | C | P | V | V | ? | V | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offsets, timers and, on managed IOS XE cEdge only, RIPng service VPNs and summaries |
 | EIGRP | V | V | C | V | P | ? | ? | - | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | T | T | C | V | V | V | V | V | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | V | V | C | V | V | V | P | V | IPv4 and IPv6 families, instances, areas, link cost, network type, timers, priority, inheritance, passive, MTU, BFD and IPsec authentication |

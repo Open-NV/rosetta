@@ -1252,6 +1252,13 @@ def _check(profile, text, implicit_vrfs):
         if not vyos_paths.validate(text).valid or not vyos_paths.validate(rendered).valid:
             issues.add("vyos-unverified-path")
     if profile == "sonic":
+        if any(
+            row.get("outgoing-interface") == ""
+            or row.get("sonic-options", {}).get("next-hop-vrf") == ""
+            for kind in ("static-route", "vrf-static-route")
+            for row in device.get("routing", {}).get(kind, [])
+        ):
+            issues.add("sonic-static-route-empty-path-slot-review-required")
         if "sonic-mac" in device:
             issues.add("sonic-mac-acl-distribution-and-hardware-review-required")
         if access := device.get("sonic-access"):

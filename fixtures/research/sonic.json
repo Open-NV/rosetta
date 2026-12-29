@@ -3078,5 +3078,173 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vxlan.yang",
     "assumption": "The YANG mapname key is an independent string and need not encode its VLAN or VNI. the mandatory VLAN leaf and tunnel reference carry those relationships.",
     "native": "{\n  \"VLAN\": {\"Vlan402\": {\"vlanid\": \"402\"}},\n  \"VXLAN_TUNNEL\": {\"vtepBlue\": {\"src_ip\": \"2001:db8:402::1\", \"dst_ip\": \"2001:db8:402::2\", \"ttl_mode\": \"uniform\"}},\n  \"VXLAN_TUNNEL_MAP\": {\"vtepBlue|tenant-blue\": {\"vlan\": \"Vlan402\", \"vni\": \"40200\"}},\n  \"VXLAN_EVPN_NVO\": {\"tenantNvo\": {\"source_vtep\": \"vtepBlue\"}}\n}"
+  },
+  {
+    "id": "sonic-linked-static-vrf-ecmp",
+    "feature": "vrf-and-route-leaking",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "Companion to sonic-static-vrf-ecmp. Each path resolves in a different lookup table. Check next hop resolution and the selected egress in both tables independently.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"VrfLAB|198.51.100.0/24\": {\n      \"nexthop\": \"192.0.2.33,192.0.2.37\",\n      \"ifname\": \"Ethernet32,Ethernet36\",\n      \"distance\": \"20,20\",\n      \"tag\": \"55,56\",\n      \"nexthop-vrf\": \"VrfBLUE,VrfGREEN\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet32\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    },\n    \"Ethernet36\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"VRF\": {\n    \"VrfLAB\": {},\n    \"VrfBLUE\": {},\n    \"VrfGREEN\": {}\n  },\n  \"INTERFACE\": {\n    \"Ethernet32\": {\n      \"vrf_name\": \"VrfBLUE\"\n    },\n    \"Ethernet32|192.0.2.34/30\": {},\n    \"Ethernet36\": {\n      \"vrf_name\": \"VrfGREEN\"\n    },\n    \"Ethernet36|192.0.2.38/30\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-linked-vrf-ecmp-reverse",
+    "feature": "vrf-and-route-leaking",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "Companion to sonic-static-vrf-ecmp. All per-path lists change order together. A table readback cannot establish load sharing or forwarding.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"VrfLAB|198.51.100.0/24\": {\n      \"nexthop\": \"192.0.2.37,192.0.2.33\",\n      \"ifname\": \"Ethernet36,Ethernet32\",\n      \"distance\": \"20,20\",\n      \"tag\": \"56,55\",\n      \"nexthop-vrf\": \"VrfGREEN,VrfBLUE\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet32\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    },\n    \"Ethernet36\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"VRF\": {\n    \"VrfLAB\": {},\n    \"VrfBLUE\": {},\n    \"VrfGREEN\": {}\n  },\n  \"INTERFACE\": {\n    \"Ethernet32\": {\n      \"vrf_name\": \"VrfBLUE\"\n    },\n    \"Ethernet32|192.0.2.34/30\": {},\n    \"Ethernet36\": {\n      \"vrf_name\": \"VrfGREEN\"\n    },\n    \"Ethernet36|192.0.2.38/30\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-linked-static-vrf-leak",
+    "feature": "vrf-and-route-leaking",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "Companion to sonic-static-vrf-leak. The explicit lookup uses the peer VRF on a /31 Ethernet link. Check the leak policy and adjacency on the target image.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"VrfLAB|198.51.100.128/25\": {\n      \"nexthop\": \"192.0.2.19\",\n      \"ifname\": \"Ethernet16\",\n      \"nexthop-vrf\": \"VrfBLUE\",\n      \"tag\": \"421\",\n      \"advertise\": \"false\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet16\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"VRF\": {\n    \"VrfLAB\": {},\n    \"VrfBLUE\": {}\n  },\n  \"INTERFACE\": {\n    \"Ethernet16\": {\n      \"vrf_name\": \"VrfBLUE\"\n    },\n    \"Ethernet16|192.0.2.18/31\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-linked-static-vrf6",
+    "feature": "static-routes",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "Companion to sonic-static-vrf6. The uplink and route share one VRF. IPv6 neighbor discovery and forwarding still need a peer.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"VrfBLUE|2001:db8:90::/48\": {\n      \"nexthop\": \"2001:db8:8::2\",\n      \"ifname\": \"Ethernet8\",\n      \"distance\": \"20\",\n      \"tag\": \"64000\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet8\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"VRF\": {\n    \"VrfBLUE\": {}\n  },\n  \"INTERFACE\": {\n    \"Ethernet8\": {\n      \"vrf_name\": \"VrfBLUE\"\n    },\n    \"Ethernet8|2001:db8:8::1/64\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-linked-default-bare",
+    "feature": "static-routes",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "Companion to sonic-static-explicit-default. The documented bare route key selects the default table without declaring a VRF named default. The explicit spelling remains a separate fragment.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"203.0.113.128/25\": {\n      \"nexthop\": \"192.0.2.53\",\n      \"distance\": \"140\",\n      \"tag\": \"88\",\n      \"blackhole\": \"false\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet52\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"INTERFACE\": {\n    \"Ethernet52\": {},\n    \"Ethernet52|192.0.2.52/31\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-linked-static-route",
+    "feature": "static-route",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md",
+    "assumption": "Companion to sonic-static-route. Explicit Ethernet egress and a peer subnet. Verify neighbor resolution before testing forwarding.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"192.0.2.0/24\": {\n      \"nexthop\": \"198.51.100.1\",\n      \"ifname\": \"Ethernet8\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet8\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"INTERFACE\": {\n    \"Ethernet8\": {},\n    \"Ethernet8|198.51.100.2/30\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-linked-static-route-bfd-v4",
+    "feature": "bfd",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "Companion to sonic-static-route-bfd-v4. Explicit uplink with a BFD request. Check session formation, route withdrawal and recovery on a compatible build.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"198.51.100.0/24\": {\n      \"nexthop\": \"192.0.2.2\",\n      \"ifname\": \"Ethernet8\",\n      \"bfd\": \"true\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet8\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"INTERFACE\": {\n    \"Ethernet8\": {},\n    \"Ethernet8|192.0.2.1/30\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-linked-static-route-bfd-v6",
+    "feature": "bfd",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "Companion to sonic-static-route-bfd-v6. Explicit uplink with a BFD request. Check session formation, route withdrawal and recovery on a compatible build.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"2001:db8:100::/48\": {\n      \"nexthop\": \"2001:db8:8::2\",\n      \"ifname\": \"Ethernet8\",\n      \"bfd\": \"true\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet8\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"INTERFACE\": {\n    \"Ethernet8\": {},\n    \"Ethernet8|2001:db8:8::1/64\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-linked-static-ecmp4",
+    "feature": "static-routes",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "Companion to sonic-static-ecmp4. Two directly connected next hops with separate tags and BFD enabled. Look for per-path resolution and withdrawal.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"203.0.113.0/24\": {\n      \"nexthop\": \"192.0.2.2,192.0.2.6\",\n      \"ifname\": \"Ethernet0,Ethernet4\",\n      \"distance\": \"10,10\",\n      \"tag\": \"10,20\",\n      \"bfd\": \"true\",\n      \"advertise\": \"false\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    },\n    \"Ethernet4\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"INTERFACE\": {\n    \"Ethernet0\": {},\n    \"Ethernet0|192.0.2.1/30\": {},\n    \"Ethernet4\": {},\n    \"Ethernet4|192.0.2.5/30\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-linked-static-ecmp6",
+    "feature": "static-routes",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "Companion to sonic-static-ecmp6. Two independently addressed ports and both tag endpoints. Validate the per-path tags and explicit false BFD field on the target.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"2001:db8:50::/48\": {\n      \"nexthop\": \"2001:db8:1::2,2001:db8:2::2\",\n      \"ifname\": \"Ethernet8,Ethernet12\",\n      \"distance\": \"15,15\",\n      \"tag\": \"0,4294967295\",\n      \"bfd\": \"false\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet8\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    },\n    \"Ethernet12\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"INTERFACE\": {\n    \"Ethernet8\": {},\n    \"Ethernet8|2001:db8:1::1/64\": {},\n    \"Ethernet12\": {},\n    \"Ethernet12|2001:db8:2::1/64\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-linked-ecmp6-reverse",
+    "feature": "static-routes",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "Companion to sonic-static-ecmp6. Reverse the IPv6 path order without detaching tags from their corresponding egress. Check both forwarding entries.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"2001:db8:50::/48\": {\n      \"nexthop\": \"2001:db8:2::2,2001:db8:1::2\",\n      \"ifname\": \"Ethernet12,Ethernet8\",\n      \"distance\": \"15,15\",\n      \"tag\": \"4294967295,0\",\n      \"bfd\": \"false\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet8\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    },\n    \"Ethernet12\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"INTERFACE\": {\n    \"Ethernet8\": {},\n    \"Ethernet8|2001:db8:1::1/64\": {},\n    \"Ethernet12\": {},\n    \"Ethernet12|2001:db8:2::1/64\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-linked-static-svi-bfd",
+    "feature": "bfd",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "Companion to sonic-static-svi-bfd. An SVI and routed address are present. VLAN membership, liveness, BFD and packet forwarding are outside this input.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"198.51.100.8/32\": {\n      \"nexthop\": \"192.0.2.5\",\n      \"ifname\": \"Vlan205\",\n      \"bfd\": \"true\",\n      \"distance\": \"90\"\n    }\n  },\n  \"VLAN\": {\n    \"Vlan205\": {\n      \"vlanid\": \"205\"\n    }\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan205\": {},\n    \"Vlan205|192.0.2.6/30\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-linked-static-tagged-uplink",
+    "feature": "static-routes",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "Companion to sonic-static-tagged-uplink. A tagged bundle carries the peer subnet. Verify physical members and LACP before assuming a viable next hop.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"203.0.113.64/26\": {\n      \"nexthop\": \"192.0.2.145\",\n      \"ifname\": \"PortChannel24.345\",\n      \"distance\": \"12\",\n      \"tag\": \"345\"\n    }\n  },\n  \"PORTCHANNEL\": {\n    \"PortChannel24\": {\n      \"admin_status\": \"up\",\n      \"min_links\": \"1\"\n    }\n  },\n  \"VLAN_SUB_INTERFACE\": {\n    \"PortChannel24.345\": {\n      \"admin_status\": \"up\"\n    },\n    \"PortChannel24.345|192.0.2.146/30\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-linked-dhcp-relay",
+    "feature": "dhcpv4-relay",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/yang-models/sonic-dhcpv4-relay.yang",
+    "assumption": "Companion to sonic-dhcp-relay. The relay references an addressed VLAN interface. This database test omits client membership, server reachability and packet exchange.",
+    "native": "{\n  \"DHCPV4_RELAY\": {\n    \"Vlan120\": {\n      \"dhcpv4_servers\": \"192.0.2.53\"\n    }\n  },\n  \"VLAN\": {\n    \"Vlan120\": {\n      \"vlanid\": \"120\"\n    }\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan120\": {},\n    \"Vlan120|192.0.2.1/24\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-linked-more-qos-dot1p-port-map",
+    "feature": "classification",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang",
+    "assumption": "Companion to sonic-more-qos-dot1p-port-map. The named physical port now has an explicit administrative state and MTU. Inspect queue availability and packet markings on the intended ASIC.",
+    "native": "{\n  \"DOT1P_TO_TC_MAP\": {\n    \"LAB_DOT1P\": {\n      \"0\": \"0\",\n      \"5\": \"5\"\n    }\n  },\n  \"PORT_QOS_MAP\": {\n    \"Ethernet4\": {\n      \"dot1p_to_tc_map\": \"LAB_DOT1P\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet4\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-linked-more-qos-port-marking-map",
+    "feature": "marking-and-trust",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang",
+    "assumption": "Companion to sonic-more-qos-port-marking-map. The named physical port now has an explicit administrative state and MTU. Inspect queue availability and packet markings on the intended ASIC.",
+    "native": "{\n  \"PORT_QOS_MAP\": {\n    \"Ethernet0\": {\n      \"tc_to_dscp_map\": \"LAB_TC_DSCP\"\n    }\n  },\n  \"TC_TO_DSCP_MAP\": {\n    \"LAB_TC_DSCP\": {\n      \"5\": \"46\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-linked-more-qos-port-classifier-map",
+    "feature": "classification",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang",
+    "assumption": "Companion to sonic-more-qos-port-classifier-map. The named physical port now has an explicit administrative state and MTU. Inspect queue availability and packet markings on the intended ASIC.",
+    "native": "{\n  \"DSCP_TO_TC_MAP\": {\n    \"LAB_DSCP\": {\n      \"46\": \"5\"\n    }\n  },\n  \"PORT_QOS_MAP\": {\n    \"Ethernet0\": {\n      \"dscp_to_tc_map\": \"LAB_DSCP\",\n      \"tc_to_queue_map\": \"LAB_TC_QUEUE\"\n    }\n  },\n  \"TC_TO_QUEUE_MAP\": {\n    \"LAB_TC_QUEUE\": {\n      \"5\": \"5\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-linked-static-floating",
+    "feature": "static-routes",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "Companion to sonic-static-floating. Provide two connected networks without adding an ifname column. Confirm that the target prefers the lower distance and correctly switches on failure.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"198.51.100.0/25\": {\n      \"nexthop\": \"192.0.2.10,192.0.2.14\",\n      \"distance\": \"5,240\",\n      \"advertise\": \"false\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet8\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    },\n    \"Ethernet12\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"INTERFACE\": {\n    \"Ethernet8\": {},\n    \"Ethernet8|192.0.2.9/30\": {},\n    \"Ethernet12\": {},\n    \"Ethernet12|192.0.2.13/30\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-linked-slot-port-forward",
+    "feature": "vrf-and-route-leaking",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "Companion to sonic-static-vrf-ecmp. Preserve every path position when an interface or lookup VRF slot is blank. Empty lookup selects the route table. Check actual recursive lookup and ECMP membership on the target release.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"VrfLAB|198.51.100.0/24\": {\n      \"nexthop\": \"192.0.2.33,192.0.2.37\",\n      \"ifname\": \"Ethernet32,\",\n      \"distance\": \"20,20\",\n      \"tag\": \"55,56\",\n      \"nexthop-vrf\": \"VrfBLUE,VrfGREEN\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet32\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    },\n    \"Ethernet36\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"VRF\": {\n    \"VrfLAB\": {},\n    \"VrfBLUE\": {},\n    \"VrfGREEN\": {}\n  },\n  \"INTERFACE\": {\n    \"Ethernet32\": {\n      \"vrf_name\": \"VrfBLUE\"\n    },\n    \"Ethernet32|192.0.2.34/30\": {},\n    \"Ethernet36\": {\n      \"vrf_name\": \"VrfGREEN\"\n    },\n    \"Ethernet36|192.0.2.38/30\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-linked-slot-port-reverse",
+    "feature": "vrf-and-route-leaking",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "Companion to sonic-static-vrf-ecmp. Preserve every path position when an interface or lookup VRF slot is blank. Empty lookup selects the route table. Check actual recursive lookup and ECMP membership on the target release.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"VrfLAB|198.51.100.0/24\": {\n      \"nexthop\": \"192.0.2.37,192.0.2.33\",\n      \"ifname\": \",Ethernet32\",\n      \"distance\": \"20,20\",\n      \"tag\": \"56,55\",\n      \"nexthop-vrf\": \"VrfGREEN,VrfBLUE\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet32\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    },\n    \"Ethernet36\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"VRF\": {\n    \"VrfLAB\": {},\n    \"VrfBLUE\": {},\n    \"VrfGREEN\": {}\n  },\n  \"INTERFACE\": {\n    \"Ethernet32\": {\n      \"vrf_name\": \"VrfBLUE\"\n    },\n    \"Ethernet32|192.0.2.34/30\": {},\n    \"Ethernet36\": {\n      \"vrf_name\": \"VrfGREEN\"\n    },\n    \"Ethernet36|192.0.2.38/30\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-linked-slot-lookup-forward",
+    "feature": "vrf-and-route-leaking",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "Companion to sonic-static-vrf-ecmp. Preserve every path position when an interface or lookup VRF slot is blank. Empty lookup selects the route table. Check actual recursive lookup and ECMP membership on the target release.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"VrfLAB|198.51.100.0/24\": {\n      \"nexthop\": \"192.0.2.33,192.0.2.37\",\n      \"ifname\": \"Ethernet32,Ethernet36\",\n      \"distance\": \"20,20\",\n      \"tag\": \"55,56\",\n      \"nexthop-vrf\": \",VrfGREEN\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet32\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    },\n    \"Ethernet36\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"VRF\": {\n    \"VrfLAB\": {},\n    \"VrfGREEN\": {}\n  },\n  \"INTERFACE\": {\n    \"Ethernet32\": {\n      \"vrf_name\": \"VrfLAB\"\n    },\n    \"Ethernet32|192.0.2.34/30\": {},\n    \"Ethernet36\": {\n      \"vrf_name\": \"VrfGREEN\"\n    },\n    \"Ethernet36|192.0.2.38/30\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-linked-slot-lookup-reverse",
+    "feature": "vrf-and-route-leaking",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "Companion to sonic-static-vrf-ecmp. Preserve every path position when an interface or lookup VRF slot is blank. Empty lookup selects the route table. Check actual recursive lookup and ECMP membership on the target release.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"VrfLAB|198.51.100.0/24\": {\n      \"nexthop\": \"192.0.2.37,192.0.2.33\",\n      \"ifname\": \"Ethernet36,Ethernet32\",\n      \"distance\": \"20,20\",\n      \"tag\": \"56,55\",\n      \"nexthop-vrf\": \"VrfGREEN,\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet32\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    },\n    \"Ethernet36\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"VRF\": {\n    \"VrfLAB\": {},\n    \"VrfGREEN\": {}\n  },\n  \"INTERFACE\": {\n    \"Ethernet32\": {\n      \"vrf_name\": \"VrfLAB\"\n    },\n    \"Ethernet32|192.0.2.34/30\": {},\n    \"Ethernet36\": {\n      \"vrf_name\": \"VrfGREEN\"\n    },\n    \"Ethernet36|192.0.2.38/30\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-linked-slot-both-forward",
+    "feature": "vrf-and-route-leaking",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "Companion to sonic-static-vrf-ecmp. Preserve every path position when an interface or lookup VRF slot is blank. Empty lookup selects the route table. Check actual recursive lookup and ECMP membership on the target release.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"VrfLAB|198.51.100.0/24\": {\n      \"nexthop\": \"192.0.2.33,192.0.2.37\",\n      \"ifname\": \"Ethernet32,\",\n      \"distance\": \"20,20\",\n      \"tag\": \"55,56\",\n      \"nexthop-vrf\": \",VrfGREEN\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet32\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    },\n    \"Ethernet36\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"VRF\": {\n    \"VrfLAB\": {},\n    \"VrfGREEN\": {}\n  },\n  \"INTERFACE\": {\n    \"Ethernet32\": {\n      \"vrf_name\": \"VrfLAB\"\n    },\n    \"Ethernet32|192.0.2.34/30\": {},\n    \"Ethernet36\": {\n      \"vrf_name\": \"VrfGREEN\"\n    },\n    \"Ethernet36|192.0.2.38/30\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-linked-slot-both-reverse",
+    "feature": "vrf-and-route-leaking",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "Companion to sonic-static-vrf-ecmp. Preserve every path position when an interface or lookup VRF slot is blank. Empty lookup selects the route table. Check actual recursive lookup and ECMP membership on the target release.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"VrfLAB|198.51.100.0/24\": {\n      \"nexthop\": \"192.0.2.37,192.0.2.33\",\n      \"ifname\": \",Ethernet32\",\n      \"distance\": \"20,20\",\n      \"tag\": \"56,55\",\n      \"nexthop-vrf\": \"VrfGREEN,\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet32\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    },\n    \"Ethernet36\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\"\n    }\n  },\n  \"VRF\": {\n    \"VrfLAB\": {},\n    \"VrfGREEN\": {}\n  },\n  \"INTERFACE\": {\n    \"Ethernet32\": {\n      \"vrf_name\": \"VrfLAB\"\n    },\n    \"Ethernet32|192.0.2.34/30\": {},\n    \"Ethernet36\": {\n      \"vrf_name\": \"VrfGREEN\"\n    },\n    \"Ethernet36|192.0.2.38/30\": {}\n  }\n}"
   }
 ]

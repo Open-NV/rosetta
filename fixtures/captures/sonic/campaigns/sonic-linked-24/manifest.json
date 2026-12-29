@@ -1,0 +1,132 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-linked-24",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 24,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-linked-static-vrf-ecmp",
+      "status": "passed",
+      "input_sha256": "1359e046a25c3d233589009baf2c0853d6e387c82daf2e09c96ea3375415cdc0"
+    },
+    {
+      "case_id": "sonic-linked-vrf-ecmp-reverse",
+      "status": "passed",
+      "input_sha256": "48651eb78395258bd0c79c3dbe2d95abf9ea23993f9c50f4a949f6dca1dc0bda"
+    },
+    {
+      "case_id": "sonic-linked-static-vrf-leak",
+      "status": "passed",
+      "input_sha256": "693ed72887d7a636893ac6166b9a3da0998bf830328778f52d5b803dc8ca97b3"
+    },
+    {
+      "case_id": "sonic-linked-static-vrf6",
+      "status": "passed",
+      "input_sha256": "90851514897c86f976a3a8bf37bab8ed7e7ba3c5d22c32f83caf13347325bace"
+    },
+    {
+      "case_id": "sonic-linked-default-bare",
+      "status": "passed",
+      "input_sha256": "be0bd05676a3b4e6a7e777a08be9fc6d2f968253fcbebcf58a6179abc854a1ee"
+    },
+    {
+      "case_id": "sonic-linked-static-route",
+      "status": "passed",
+      "input_sha256": "21a96045c0c580854f6a38c346e2b3ef3c58af8e321229768c41f6f353a75dba"
+    },
+    {
+      "case_id": "sonic-linked-static-route-bfd-v4",
+      "status": "passed",
+      "input_sha256": "185b0a7f03cc0a374c8508c263bea1d31ba9281ee98a1289d8ab622ebc88c527"
+    },
+    {
+      "case_id": "sonic-linked-static-route-bfd-v6",
+      "status": "passed",
+      "input_sha256": "2a8f7bdc961f563770540eb53226c37d07c96bfc5359c6fa578e5885c326d9f3"
+    },
+    {
+      "case_id": "sonic-linked-static-ecmp4",
+      "status": "passed",
+      "input_sha256": "01c6d5b1525082165533d5beb968c8be77d7d9a9c27e2cdeb259274312f17ec4"
+    },
+    {
+      "case_id": "sonic-linked-static-ecmp6",
+      "status": "passed",
+      "input_sha256": "84d709aa63a27e2d87909097c40247f761ce17d10e1b4d32710d6e2e75ab11c8"
+    },
+    {
+      "case_id": "sonic-linked-ecmp6-reverse",
+      "status": "passed",
+      "input_sha256": "402a449549bc38bbba219659e2a84a5fb3ed1ae89b104c119bf15765d5bb0db9"
+    },
+    {
+      "case_id": "sonic-linked-static-svi-bfd",
+      "status": "passed",
+      "input_sha256": "50075ada5d2f86dcc07f4a8fad0f79e8d249e988f1a5889696739dd88f3f7797"
+    },
+    {
+      "case_id": "sonic-linked-static-tagged-uplink",
+      "status": "passed",
+      "input_sha256": "12f3d406ede6b2bf0f01e60cd729bf1a6def741cea340510df40f63da75bae8c"
+    },
+    {
+      "case_id": "sonic-linked-dhcp-relay",
+      "status": "passed",
+      "input_sha256": "61c060b867bde7d8d8db2491ddedbc635b651e8bce59571e16d952c7993d7d92"
+    },
+    {
+      "case_id": "sonic-linked-more-qos-dot1p-port-map",
+      "status": "passed",
+      "input_sha256": "29c62f321418bd67f38de857bd4e2a542a9929c95c4cc9e1976115d098bcae25"
+    },
+    {
+      "case_id": "sonic-linked-more-qos-port-marking-map",
+      "status": "passed",
+      "input_sha256": "41b71e438545cd73914ba2f6eaa008ed411ed44cf689f696da4934c6cb0da590"
+    },
+    {
+      "case_id": "sonic-linked-more-qos-port-classifier-map",
+      "status": "passed",
+      "input_sha256": "462fc6a7224219c32fb3be4ebd9bfbf3c18d72e33a809e2976b33b31b88dbabe"
+    },
+    {
+      "case_id": "sonic-linked-static-floating",
+      "status": "passed",
+      "input_sha256": "19f46637ffcfe810e5303a55579669e2780116387be1a3261d7dd2c7479608b9"
+    },
+    {
+      "case_id": "sonic-linked-slot-port-forward",
+      "status": "passed",
+      "input_sha256": "cd5df6133a0e46d2c18163d7533b76e6bfc46839e4da419d9b45243eb99c4ff6"
+    },
+    {
+      "case_id": "sonic-linked-slot-port-reverse",
+      "status": "passed",
+      "input_sha256": "d599022f34c439330ce0772feb956e3c79e791e66f7d97a8ef20d1cfd050fb2e"
+    },
+    {
+      "case_id": "sonic-linked-slot-lookup-forward",
+      "status": "passed",
+      "input_sha256": "7d4d20de7fc1d527bd50d285216a89dcbc47cb8c97c948ff0d6d61b00a7850d9"
+    },
+    {
+      "case_id": "sonic-linked-slot-lookup-reverse",
+      "status": "passed",
+      "input_sha256": "ab2404d59c9f64076be4981de6d9b0a245cc52eb680bb5f2d885d8785263102b"
+    },
+    {
+      "case_id": "sonic-linked-slot-both-forward",
+      "status": "passed",
+      "input_sha256": "84221f87b8fb226948c0ae4c2db1d61f620632fb7221dbe7a1a5e33f6d209bdf"
+    },
+    {
+      "case_id": "sonic-linked-slot-both-reverse",
+      "status": "passed",
+      "input_sha256": "c2894a26e342f154077e4c3da9c3fc3274da66221c19b431ab8cde039a6f5c0f"
+    }
+  ]
+}

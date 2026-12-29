@@ -5,12 +5,37 @@ Rosetta accepts the bare prefix and `VRF|prefix` keys in the [pinned STATIC_ROUT
 | CONFIG_DB | Candidate | Scope |
 |---|---|---|
 | `nexthop` | `next-hop` | One unique address per path, in the same IP family as the prefix |
-| `ifname` | `outgoing-interface` | One interface per path when supplied |
+| `ifname` | `outgoing-interface` | One position per path when supplied |
 | `distance`, `tag` | `sonic-options` leaves | Unsigned 8-bit distance and 32-bit tag, per path |
 | `nexthop-vrf` | `sonic-options/next-hop-vrf` | Per-path routing table lookup |
 | `blackhole` | `sonic-options/blackhole` | Per path, requires the zero address and no egress or lookup VRF in this profile |
 | `bfd`, `advertise` | `sonic-options` flags | One value per destination, replicated across its paths and checked for agreement |
 
-The bare prefix model supports BFD with a peer address and an egress interface. The pinned explicit VRF list omits BFD. Booleans in CONFIG_DB are lower-case strings. Rosetta preserves an explicit false value separately from omission. It retains next-hop order and keeps the other fields attached to that address during keyed edits. It rejects incomplete columns, empty slots, repeated next-hop addresses and extra fields. The pinned model permits additional representations that this profile does not translate.
+The bare prefix model supports BFD with a peer address and an egress interface. The pinned explicit VRF list omits BFD. Booleans in CONFIG_DB are lower-case strings. Rosetta preserves an explicit false value separately from omission. It retains next-hop order and keeps the other fields attached to that address during keyed edits. It rejects incomplete columns, repeated next-hop addresses and extra fields. The pinned model permits additional representations that this profile does not translate.
 
 For example, the dual-stack [research cases](../fixtures/research/sonic.json) include two equal-cost paths, unequal preferences, a tagged uplink, and a VRF lookup. The [regression tests](../tests/opennv/test_sonic_routes.py) cover positional identity and invalid combinations. A Redis readback only confirms database contents. Review every lookup against the routing table, interface ownership and forwarding entries, then check actual path distribution, withdrawal, BFD loss and discard counters in isolation. Keep route advertisement disabled unless a reviewed export policy permits it.
+
+## Empty positions and dependency checks
+
+An ECMP path can leave its egress interface or lookup VRF blank while the next path supplies one. In `Ethernet32,` the second path has no named egress. In `,VrfGREEN` the first path uses the destination routing table. Removing either comma would shift or lose the association. Rosetta preserves the empty string in the corresponding row, checks the count of every supplied column, and requests release review. It still rejects a wholly empty field, missing addresses or numeric values, and BFD without an egress and peer on every path. The native `null` interface and abbreviated subinterface spellings are outside this profile.
+
+The optional closed-world check examines each explicit egress, destination VRF and next-hop VRF. It also flags a mismatch between a declared interface VRF and the selected lookup table when both are explicit. An enabled management VRF defines `mgmt`. Supply `implicit_vrfs=("default",)` to `check_references` when the target provides the default table. Rosetta preserves the distinction between a bare route and a route keyed with `default|`. An interface definition establishes a name. Check address reachability, membership and state separately.
+
+## Saved SONiC VS trial
+
+The [24-case plan](../lab/sonic/campaign-linked-24.json) combines 20 routes, a DHCP relay SVI and three port QoS examples with their local references. The [capture manifest](../fixtures/captures/sonic/campaigns/sonic-linked-24/manifest.json) records the results on `master.1318746-cbd805516`. All 24 CONFIG_DB readbacks matched the submitted values and types. Six cases exercise empty slots with the order reversed in each pair. Other cases include VRF leaking, IPv6, BFD enabled or explicitly disabled, a VLAN interface, a tagged PortChannel and unequal distances. The earlier fragments remain available to exercise missing dependencies.
+
+The test compared database contents. It did not measure route installation, ECMP distribution, timers, relay delivery or physical queues. Keep the six empty-slot cases under release review and check the classifier's egress queues on the target ASIC.
+
+Replay the saved readbacks and negative cases offline.
+
+```sh
+.venv/bin/python -m pytest -q tests/opennv/test_sonic_routes.py tests/opennv/test_sonic_route_references.py tests/opennv/test_sonic_capture.py
+```
+
+For a fresh trial, follow the [lab preparation steps](../lab/sonic/README.md) with no other network OS running. Use an empty private campaign directory. Wait for the runner to remove its guest before exporting a separate copy for comparison.
+
+```sh
+bash lab/sonic/run.sh campaign lab/sonic/campaign-linked-24.json
+bash lab/sonic/run.sh export-campaign lab/sonic/campaign-linked-24.json "$(mktemp -d)/sonic-linked-replay"
+```
