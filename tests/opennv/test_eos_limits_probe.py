@@ -208,3 +208,28 @@ def test_log_samples_keep_only_pinned_peer_limit_codes():
         + "unrelated private output\n"
     )
     assert lab.peer_log_counts(output) == {"BGP-4-MAXROUTESLIMIT": 2, "BGP-4-RECEIVED": 1}
+
+
+def test_isolated_cli_campaign_uses_unique_peer_scopes_and_units():
+    from lab.eos.campaign.run import filter_readback, get_case_set, initial_config_conflict
+
+    _, cases, markers = get_case_set("eos-prefix-limits-v1")
+    assert len(cases) == 12
+    assert initial_config_conflict("router bgp 64511\n", markers)
+    seen = set()
+    config = "router bgp 64512\n"
+    for case in cases:
+        commands = [s["command"] for s in case["steps"]]
+        assert commands[:2] == ["configure", "router bgp 64512"]
+        peer = commands[2].split()[1]
+        assert peer not in seen
+        seen.add(peer)
+        assert commands[3].startswith("neighbor " + peer + " maximum-routes ")
+        assert case["expected"] == [commands[1], "   " + commands[2], "   " + commands[3]]
+        config += "\n".join(case["expected"][1:]) + "\n"
+    for case in cases:
+        expected = case["expected"]
+        match, missing = filter_readback(config, expected)
+        assert not missing and match == expected
+        changed = config.replace(expected[-1] + "\n", "")
+        assert filter_readback(changed, expected)[1] == [expected[-1]]

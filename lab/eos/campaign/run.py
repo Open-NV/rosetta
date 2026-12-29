@@ -723,6 +723,8 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = MAC_AGING_CASE_SET_PATH
     elif case_set_id == "eos-route-metric-v1":
         manifest_path = ROUTE_METRIC_CASE_SET_PATH
+    elif case_set_id == "eos-prefix-limits-v1":
+        manifest_path = Path(__file__).with_name("prefix-limits-v1.json")
     elif case_set_id == "eos-route-metric-v2":
         manifest_path = ROUTE_METRIC_CASE_SET_PATH.with_name("route-metric-v2.json")
     else:

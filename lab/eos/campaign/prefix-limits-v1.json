@@ -1,0 +1,345 @@
+{
+  "case_set_id": "eos-prefix-limits-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "router bgp "
+  ],
+  "cases": [
+    {
+      "id": "routes-zero-count",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Check whether EOS retains an explicit zero warning count. Isolated configuration check only. No route exchange.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.61 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.61 maximum-routes 1500 warning-limit 0",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.61 remote-as 64513",
+        "   neighbor 192.0.2.61 maximum-routes 1500 warning-limit 0"
+      ]
+    },
+    {
+      "id": "routes-percentage-first",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "First positive warning percentage on an IPv4 peer. Isolated configuration check only. No route exchange.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.62 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.62 maximum-routes 500 warning-limit 1 percent",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.62 remote-as 64513",
+        "   neighbor 192.0.2.62 maximum-routes 500 warning-limit 1 percent"
+      ]
+    },
+    {
+      "id": "routes-percentage-intermediate",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Compare the explicit percentage unit to the count syntax. Isolated configuration check only. No route exchange.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.63 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.63 maximum-routes 10000 warning-limit 80 percent",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.63 remote-as 64513",
+        "   neighbor 192.0.2.63 maximum-routes 10000 warning-limit 80 percent"
+      ]
+    },
+    {
+      "id": "routes-percentage-at-cap",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Upper warning percentage boundary. Inspect exact spelling. Isolated configuration check only. No route exchange.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.64 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.64 maximum-routes 2000 warning-limit 100 percent",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.64 remote-as 64513",
+        "   neighbor 192.0.2.64 maximum-routes 2000 warning-limit 100 percent"
+      ]
+    },
+    {
+      "id": "routes-count-at-cap",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Same numerical threshold as the ceiling in absolute mode. Isolated configuration check only. No route exchange.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.65 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.65 maximum-routes 100 warning-limit 100",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.65 remote-as 64513",
+        "   neighbor 192.0.2.65 maximum-routes 100 warning-limit 100"
+      ]
+    },
+    {
+      "id": "routes-count-before-cap",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "One route between the early warning and the ceiling. Isolated configuration check only. No route exchange.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.66 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.66 maximum-routes 101 warning-limit 100",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.66 remote-as 64513",
+        "   neighbor 192.0.2.66 maximum-routes 101 warning-limit 100"
+      ]
+    },
+    {
+      "id": "routes-unlimited-internal",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Check zero on an internal peer while no traffic flows. Isolated configuration check only. No route exchange.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.67 remote-as 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.67 maximum-routes 0",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.67 remote-as 64512",
+        "   neighbor 192.0.2.67 maximum-routes 0"
+      ]
+    },
+    {
+      "id": "routes-ceiling-internal",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Documented maximum. Record a command only and never generate this many routes. Isolated configuration check only. No route exchange.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.68 remote-as 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.68 maximum-routes 4294967294",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.68 remote-as 64512",
+        "   neighbor 192.0.2.68 maximum-routes 4294967294"
+      ]
+    },
+    {
+      "id": "routes-ipv6-external-only",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "IPv6 transport with a warning-only action. No AF activation or session. Isolated configuration check only. No route exchange.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 2001:db8:110::69 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 2001:db8:110::69 maximum-routes 10000 warning-only",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 2001:db8:110::69 remote-as 64513",
+        "   neighbor 2001:db8:110::69 maximum-routes 10000 warning-only"
+      ]
+    },
+    {
+      "id": "routes-ipv6-internal-percent",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "IPv6 transport with an iBGP AS and a percentage. Isolated configuration check only. No route exchange.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 2001:db8:110::70 remote-as 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 2001:db8:110::70 maximum-routes 15000 warning-limit 65 percent",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 2001:db8:110::70 remote-as 64512",
+        "   neighbor 2001:db8:110::70 maximum-routes 15000 warning-limit 65 percent"
+      ]
+    },
+    {
+      "id": "routes-percentage-zero",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Probe whether the zero warning setting is also accepted in percentage syntax. Isolated configuration check only. No route exchange.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.71 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.71 maximum-routes 800 warning-limit 0 percent",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.71 remote-as 64513",
+        "   neighbor 192.0.2.71 maximum-routes 800 warning-limit 0 percent"
+      ]
+    },
+    {
+      "id": "routes-combined-warning",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Probe whether EOS accepts both alert and non-reset behavior in one command. The current profile requires one action. Isolated configuration check only. No route exchange.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.72 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.72 maximum-routes 800 warning-limit 600 warning-only",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.72 remote-as 64513",
+        "   neighbor 192.0.2.72 maximum-routes 800 warning-limit 600 warning-only"
+      ]
+    }
+  ]
+}
