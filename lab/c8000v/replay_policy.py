@@ -9,6 +9,7 @@ from pathlib import Path
 
 SOURCE = Path(__file__).with_name("policy.cfg")
 DIGEST = "f199d7a72001186b9539701271eb497f52a1599e74fa26b4fa868c30b3504b24"
+LARGE_DIGEST = "a18d695a9a0bb13bf1529566541450a4fefff2155556a3b532271b5ee60e9347"
 REJECT = frozenset(
     {
         "rejected-invalid-input",
@@ -21,18 +22,19 @@ REJECT = frozenset(
 # The two ordered ACLs must not change first-match behavior. Sequence labels
 # establish the order for prefix lists and route maps independently.
 ORDERED = ((5, 6), (7, 8))
-PARENT = {10: 9, 11: 9, 12: 9, 13: 9, 16: 15, 17: 15}
 
 
-def candidate() -> list[str]:
-    raw = SOURCE.read_bytes()
-    if sha256(raw).hexdigest() != DIGEST:
+def candidate(mode="policy") -> list[str]:
+    if mode not in {"policy", "largecomm"}:
+        raise ValueError("unknown policy mode")
+    raw = SOURCE.with_name(mode + ".cfg").read_bytes()
+    if sha256(raw).hexdigest() != (DIGEST if mode == "policy" else LARGE_DIGEST):
         raise ValueError("policy candidate changed")
     return raw.decode("ascii").splitlines()
 
 
-def verify(capture: bytes) -> dict:
-    source = candidate()
+def verify(capture: bytes, mode="policy") -> dict:
+    source = candidate(mode)
     if (
         not 0 < len(capture) <= 4096
         or not capture.endswith(b"\n")
@@ -41,7 +43,7 @@ def verify(capture: bytes) -> dict:
         raise ValueError("invalid policy capture bytes")
     rows = capture.decode("ascii").splitlines()
     n = len(source)
-    if not n + 2 <= len(rows) <= 3 * n + 2 or rows[0] != "policy-v1":
+    if not n + 2 <= len(rows) <= 3 * n + 2 or rows[0] != mode + "-v1":
         raise ValueError("invalid policy capture layout")
     commands = []
     halted = False
@@ -62,7 +64,7 @@ def verify(capture: bytes) -> dict:
         if (
             not match
             or int(match[1]) > n
-            or (match[2] == "uppercase" and match[1] not in {"3", "4"})
+            or (match[2] == "uppercase" and (mode != "policy" or match[1] not in {"3", "4"}))
         ):
             raise ValueError("invalid policy observation")
         projection.append((int(match[1]), match[2]))
@@ -71,26 +73,35 @@ def verify(capture: bytes) -> dict:
     return {"commands": commands, "observed": projection, "scope": rows[-1].split()[1]}
 
 
-def matched(data: dict) -> bool:
-    n = len(candidate())
+def matched(data: dict, mode="policy") -> bool:
+    source = candidate(mode)
+    n = len(source)
     ids = [i for i, _ in data["observed"]]
     if data["scope"] != "complete" or data["commands"] != ["accepted"] * n:
         return False
     if sorted(ids) != list(range(1, n + 1)):
         return False
+    parents = {}
+    parent = None
+    for i, line in enumerate(source, 1):
+        if line.startswith(" "):
+            parents[i] = parent
+        else:
+            parent = i
     parent = None
     for i in ids:
-        if i not in PARENT:
+        if i not in parents:
             parent = i
-        elif parent != PARENT[i]:
+        elif parent != parents[i]:
             return False
-    return all(ids.index(a) < ids.index(b) for a, b in ORDERED)
+    pairs = ORDERED if mode == "policy" else ((1, 2),)
+    return all(ids.index(a) < ids.index(b) for a, b in pairs)
 
 
-def selected_config(data: dict) -> str:
-    if not matched(data):
+def selected_config(data: dict, mode="policy") -> str:
+    if not matched(data, mode):
         raise ValueError("no complete policy observation")
-    source = candidate()
+    source = candidate(mode)
     return "".join(
         (source[i - 1] if style == "exact" else source[i - 1].replace("db8", "DB8")) + "\n"
         for i, style in data["observed"]
@@ -98,11 +109,12 @@ def selected_config(data: dict) -> str:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in {2, 3}:
         sys.exit(2)
     try:
-        data = verify(Path(sys.argv[1]).read_bytes())
+        mode = sys.argv[2] if len(sys.argv) == 3 else "policy"
+        data = verify(Path(sys.argv[1]).read_bytes(), mode)
     except (OSError, ValueError):
         sys.exit("Invalid or unavailable policy evidence.")
-    print("C8000V policy results verified. Selected statements matched:", matched(data))
-    sys.exit(0 if matched(data) else 1)
+    print("C8000V policy results verified. Selected statements matched:", matched(data, mode))
+    sys.exit(0 if matched(data, mode) else 1)

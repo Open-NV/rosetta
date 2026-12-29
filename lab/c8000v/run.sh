@@ -33,6 +33,7 @@ Commands:
   limits   compare per-neighbor BGP prefix-limit actions on autonomous XE
   limitdefaults compare implicit and explicit BGP prefix-limit defaults on autonomous XE
   tuning   test autonomous BGP process timers and graceful-restart controls
+  largecomm  read back unattached BGP large-community filters and route maps
   policy   test isolated IPv4 and IPv6 routing filters and route maps
   track    read back unscheduled IP SLA, track object and static routes
   nat64-numbered  test the same plan with an explicitly numbered IPv6 permit entry
@@ -187,9 +188,9 @@ start_container() {
   elif [[ "$readback_mode" == 'bgp' ]]; then
     rm -f "$CAPTURE_DIR/c8000v-bgp-status.txt"
     readback_env=(-e ROSETTA_C8000V_READBACK=bgp)
-  elif [[ "$readback_mode" == 'policy' ]]; then
-    rm -f "$CAPTURE_DIR/c8000v-policy-status.txt"
-    readback_env=(-e ROSETTA_C8000V_READBACK=policy)
+  elif [[ "$readback_mode" == 'policy' || "$readback_mode" == 'largecomm' ]]; then
+    rm -f "$CAPTURE_DIR/c8000v-$readback_mode-status.txt"
+    readback_env=(-e ROSETTA_C8000V_READBACK="$readback_mode")
   elif [[ "$readback_mode" == 'track' ]]; then
     rm -f "$CAPTURE_DIR/c8000v-track-status.txt"
     readback_env=(-e ROSETTA_C8000V_READBACK=track)
@@ -317,16 +318,16 @@ PY
       return 1
     fi
   fi
-  if [[ "$readback_mode" == 'policy' ]]; then
+  if [[ "$readback_mode" == 'policy' || "$readback_mode" == 'largecomm' ]]; then
     [[ "$start_status" == 0 ]] || return "$start_status"
-    local policy_status="$CAPTURE_DIR/c8000v-policy-status.txt"
+    local policy_status="$CAPTURE_DIR/c8000v-$readback_mode-status.txt"
     local policy_capture="$CAPTURE_DIR/c8000v-readback-verified.txt"
-    docker cp "$OWNED_CID:/captures/c8000v-policy-status.txt" "$policy_status" >/dev/null || return 1
+    docker cp "$OWNED_CID:/captures/c8000v-$readback_mode-status.txt" "$policy_status" >/dev/null || return 1
     chmod 600 "$policy_status"
     [[ "$(cat "$policy_status")" == complete ]] || return 1
     docker cp "$OWNED_CID:/captures/c8000v-readback-verified.txt" "$policy_capture" >/dev/null || return 1
     chmod 600 "$policy_capture"
-    python3 "$SCRIPT_DIR/replay_policy.py" "$policy_capture"
+    python3 "$SCRIPT_DIR/replay_policy.py" "$policy_capture" "$readback_mode"
     return $?
   fi
   if [[ "$readback_mode" == 'track' ]]; then
@@ -472,6 +473,7 @@ case "$command_name" in
   limitdefaults) start_container limitdefaults ;;
   tuning) start_container tuning ;;
   policy) start_container policy ;;
+  largecomm) start_container largecomm ;;
   track) start_container track ;;
   flex) start_container flex ;;
   hosting) start_container hosting ;;

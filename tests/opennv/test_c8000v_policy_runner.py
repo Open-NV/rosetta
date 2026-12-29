@@ -57,7 +57,7 @@ while True:
             print("#")
         print("!")
         if show == 1 and scenario == "preexisting":
-            print("ip prefix-list LAB-V4 seq 10 permit 203.0.113.0/24")
+            print(commands[0])
         elif show > 1:
             selected = list(accepted)
             if scenario in {"success", "noisy-banner", "banner-injection"}:
@@ -73,7 +73,7 @@ while True:
                 if line.startswith("route-map "):
                     route = True
                     print(line)
-                elif line.startswith(("ip prefix-list ", "ipv6 prefix-list ", "ip as-path access-list ", "ip community-list ")):
+                elif line.startswith(("ip prefix-list ", "ipv6 prefix-list ", "ip as-path access-list ", "ip community-list ", "ip large-community-list ")):
                     route = False
                     print(line)
                 elif route and line.lstrip().startswith(("match ", "set ")):
@@ -105,7 +105,7 @@ while True:
 """
 
 
-def run_console(tmp_path: Path, scenario: str):
+def run_console(tmp_path: Path, scenario: str, mode="policy"):
     fake = tmp_path / "qemu-system-x86_64"
     fake.write_text(CONSOLE, encoding="ascii")
     fake.chmod(0o700)
@@ -115,10 +115,10 @@ def run_console(tmp_path: Path, scenario: str):
         env={
             **os.environ,
             "PATH": str(tmp_path) + os.pathsep + os.environ["PATH"],
-            "ROSETTA_C8000V_READBACK": "policy",
+            "ROSETTA_C8000V_READBACK": mode,
             "ROSETTA_C8000V_SETTLE": "0",
             "POLICY_SCENARIO": scenario,
-            "POLICY_FILE": str(POLICY),
+            "POLICY_FILE": str(POLICY.with_name(mode + ".cfg")),
         },
         capture_output=True,
         text=True,
@@ -184,3 +184,33 @@ def test_policy_runner_uses_only_the_fixed_policy_candidate():
     assert len(candidate) == 18
     assert candidate[8] == "route-map LAB-IN permit 10"
     assert candidate[10] == " match as-path 20"
+
+
+@pytest.mark.skipif(not shutil.which("expect"), reason="requires Tcl Expect")
+@pytest.mark.parametrize("scenario", ["success", "preexisting", "reject-command"])
+def test_large_readback(tmp_path, scenario):
+    mode = "largecomm"
+    result, capture = run_console(tmp_path, scenario, mode)
+    if scenario == "preexisting":
+        assert result.returncode == 1 and not capture.exists()
+        return
+    assert result.returncode == 0, result.stderr
+    raw = capture.read_bytes()
+    with pytest.raises(ValueError):
+        replay_policy.verify(raw)
+    evidence = replay_policy.verify(raw, mode)
+    if scenario == "reject-command":
+        assert (
+            evidence["commands"][10:] == ["rejected-invalid-input"] + ["skipped-after-failure"] * 7
+        )
+        assert not replay_policy.matched(evidence, mode)
+        return
+    assert replay_policy.selected_config(evidence, mode).splitlines() == replay_policy.candidate(
+        mode
+    )
+    with pytest.raises(ValueError):
+        replay_policy.verify(raw.replace(b"observed 3 exact", b"observed 3 uppercase"), mode)
+    for i, j in ((0, 1), (6, 9), (11, 12)):
+        rows = evidence["observed"].copy()
+        rows[i], rows[j] = rows[j], rows[i]
+        assert not replay_policy.matched({**evidence, "observed": rows}, mode)

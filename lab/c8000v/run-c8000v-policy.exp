@@ -1,6 +1,6 @@
 # Fixed, unattached filters on a disposable autonomous router.
 # No CLI input or running text is copied to the evidence files.
-proc policy_scan {before expected} {
+proc policy_scan {before expected scope} {
     global timeout terms_prompt_pattern readback_timeout_seconds
     set_stage_timeout "policy readback" $readback_timeout_seconds "running-config scan"
     set echo 0
@@ -62,7 +62,7 @@ proc policy_scan {before expected} {
             }
             if {![regexp {^[ \t]} $line]} {
                 set parent ""
-                if {![regexp {^(ip prefix-list LAB-V4|ipv6 prefix-list LAB-V6|ip as-path access-list 20|ip community-list 20|route-map LAB-(IN|V6-IN))([ \t]|$)} $line]} {
+                if {![regexp $scope $line]} {
                     exp_continue -continue_timer
                 }
             } elseif {$parent ne ""} {
@@ -112,37 +112,66 @@ proc policy_command {line index target} {
     }
 }
 
-proc policy_run {} {
+proc policy_run {{mode policy}} {
     global capture
-    set expected {
-        {ip prefix-list LAB-V4 seq 10 permit 198.51.100.0/24 ge 26 le 30}
-        {ip prefix-list LAB-V4 seq 20 deny 198.51.100.0/24 le 32}
-        {ipv6 prefix-list LAB-V6 seq 10 permit 2001:db8:1200::/48 ge 56 le 64}
-        {ipv6 prefix-list LAB-V6 seq 20 deny 2001:db8:1200::/48 le 128}
-        {ip as-path access-list 20 deny _64514_}
-        {ip as-path access-list 20 permit .*}
-        {ip community-list 20 permit 425984001}
-        {ip community-list 20 deny internet}
-        {route-map LAB-IN permit 10}
-        { match ip address prefix-list LAB-V4}
-        { match as-path 20}
-        { match community 20}
-        { set local-preference 180}
-        {route-map LAB-IN deny 100}
-        {route-map LAB-V6-IN permit 20}
-        { match ipv6 address prefix-list LAB-V6}
-        { set metric 75}
-        {route-map LAB-V6-IN deny 100}
+    if {$mode eq "largecomm"} {
+        set filename largecomm.cfg
+        set scope {^(ip large-community-list (20|120|standard LAB-LC|expanded LAB-RX)|route-map LAB-LARGE)([ \t]|$)}
+        set expected {
+            {ip large-community-list 20 permit 4200000001:10:7}
+            {ip large-community-list 20 deny 4200000001:20:8}
+            {ip large-community-list standard LAB-LC permit 64512:30:1 64512:30:2}
+            {ip large-community-list expanded LAB-RX permit ^64512:40:.*$}
+            {ip large-community-list 120 deny ^64512:50:.*$}
+            {route-map LAB-LARGE permit 10}
+            { match large-community 20}
+            { set large-community 4200000001:10:7 additive}
+            {route-map LAB-LARGE permit 20}
+            { match large-community LAB-LC exact-match}
+            { set large-community 64512:30:1 64512:30:2}
+            {route-map LAB-LARGE permit 30}
+            { match large-community LAB-RX}
+            { set large-community none}
+            {route-map LAB-LARGE permit 40}
+            { set large-community 64512:50:1 64512:50:2 additive}
+            {route-map LAB-LARGE permit 50}
+            { set largecomm-list 20 delete}
+        }
+    } elseif {$mode eq "policy"} {
+        set filename policy.cfg
+        set scope {^(ip prefix-list LAB-V4|ipv6 prefix-list LAB-V6|ip as-path access-list 20|ip community-list 20|route-map LAB-(IN|V6-IN))([ \t]|$)}
+        set expected {
+            {ip prefix-list LAB-V4 seq 10 permit 198.51.100.0/24 ge 26 le 30}
+            {ip prefix-list LAB-V4 seq 20 deny 198.51.100.0/24 le 32}
+            {ipv6 prefix-list LAB-V6 seq 10 permit 2001:db8:1200::/48 ge 56 le 64}
+            {ipv6 prefix-list LAB-V6 seq 20 deny 2001:db8:1200::/48 le 128}
+            {ip as-path access-list 20 deny _64514_}
+            {ip as-path access-list 20 permit .*}
+            {ip community-list 20 permit 425984001}
+            {ip community-list 20 deny internet}
+            {route-map LAB-IN permit 10}
+            { match ip address prefix-list LAB-V4}
+            { match as-path 20}
+            { match community 20}
+            { set local-preference 180}
+            {route-map LAB-IN deny 100}
+            {route-map LAB-V6-IN permit 20}
+            { match ipv6 address prefix-list LAB-V6}
+            { set metric 75}
+            {route-map LAB-V6-IN deny 100}
+        }
+    } else {
+        exit 1
     }
-    set src [open [file join [file dirname [info script]] policy.cfg] rb]
+    set src [open [file join [file dirname [info script]] $filename] rb]
     set raw [read $src 2049]
     close $src
     if {$raw ne "[join $expected \n]\n"} { exit 1 }
-    set status [file join [file dirname $capture] c8000v-policy-status.txt]
+    set status [file join [file dirname $capture] c8000v-$mode-status.txt]
     file delete -force -- $status "$status.part" $capture "$capture.part"
     checked_command "end" {ROSETTA-C8000V# *$} "leave setup before policy preflight"
     checked_command "terminal length 0" {ROSETTA-C8000V# *$} "disable pagination before policy preflight"
-    lassign [policy_scan 1 $expected] initial ignored
+    lassign [policy_scan 1 $expected $scope] initial ignored
     if {$initial ne "complete"} { puts stderr "C8000V stage: policy preflight $initial"; exit 1 }
     checked_command "configure terminal" {ROSETTA-C8000V\(config\)# *$} "enter policy configuration"
     set index 0
@@ -166,9 +195,9 @@ proc policy_run {} {
         if {$result ne "accepted"} { set halted 1 }
     }
     checked_command "end" {ROSETTA-C8000V# *$} "finish policy configuration"
-    lassign [policy_scan 0 $expected] state observed
+    lassign [policy_scan 0 $expected $scope] state observed
     set stream [open "$capture.part" w]
-    puts $stream "policy-v1"
+    puts $stream "$mode-v1"
     set index 0
     foreach result $commands { puts $stream "command [incr index] $result" }
     foreach seen $observed { puts $stream "observed [join $seen]" }

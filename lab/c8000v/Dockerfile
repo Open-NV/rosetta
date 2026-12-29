@@ -17,7 +17,7 @@ COPY ospfv3.cfg run-c8000v-ospfv3.exp replay_ospfv3.py /lab/
 COPY bgp.cfg run-c8000v-bgp.exp replay_bgp.py /lab/
 COPY bgp-tuning.cfg bgp-limits.cfg bgp-limitdefaults.cfg flex.cfg hosting.cfg track.cfg run-c8000v-tuning.exp replay_tuning.py /lab/
 COPY run-c8000v-track.exp replay_track.py /lab/
-COPY policy.cfg run-c8000v-policy.exp /lab/
+COPY policy.cfg largecomm.cfg run-c8000v-policy.exp /lab/
 COPY nat64.cfg nat64-numbered.cfg nat64-pool-variant.cfg run-c8000v-nat64.exp /lab/
 COPY aaa.cfg aaa-new-model.cfg run-c8000v-aaa.exp replay_aaa.py /lab/
 COPY run-c8000v-full-readback.exp /lab/run-c8000v-full-readback.exp
