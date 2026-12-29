@@ -17,6 +17,7 @@ pytestmark = pytest.mark.skipif(not shutil.which("expect"), reason="requires Tcl
 
 CONSOLE = r"""#!/usr/bin/env python3
 import os
+import time
 from pathlib import Path
 
 case = os.environ["URPF_CONSOLE_CASE"]
@@ -52,8 +53,11 @@ for key in ("gi1-present", "gi2-present"):
         start = commands.index(name)
         end = commands.index("exit", start) + 1
         commands = commands[:start + 1] + commands[end:]
+# Each reply below already ends with its own prompt. Reprinting the prompt
+# before input() can let Expect consume a stale prompt as the next response.
+print(state, end="", flush=True)
 for command in commands:
-    assert prompt(state) == command, (state, command)
+    assert input() == command, (state, command)
     if reject.get(case) == command:
         rejected.add(command)
         print("% Invalid input detected at '^' marker.")
@@ -69,12 +73,12 @@ for command in commands:
         state = "ROSETTA-C8000V#"
     print(state, end="", flush=True)
 
-assert prompt(state) == "end"
+assert input() == "end"
 state = "ROSETTA-C8000V#"
 print(state, end="", flush=True)
-assert prompt("ROSETTA-C8000V#") == "terminal length 0"
+assert input() == "terminal length 0"
 print(state, end="", flush=True)
-assert prompt("ROSETTA-C8000V#") == "terminal width 512"
+assert input() == "terminal width 512"
 print(state, end="", flush=True)
 
 first="show running-config | section ^ipv6 access-list ROSETTA-"
@@ -101,7 +105,7 @@ else:
         assert input()==first
         print("% Invalid input detected at '^' marker.")
         print(state,end="",flush=True)
-    assert prompt("ROSETTA-C8000V#") == "show running-config"
+    assert input() == "show running-config"
     if case == "repaint":
         print("console ready")
         print("\x1b[2Kshow running-config")
@@ -187,7 +191,9 @@ sections = {
     ],
 }
 for query, lines in sections.items():
-    assert prompt("ROSETTA-C8000V#") == query
+    if case == "delayed-query":
+        time.sleep(0.02)
+    assert input() == query
     if (query.endswith("GigabitEthernet1$") and "interface GigabitEthernet1" in rejected) or (query.endswith("GigabitEthernet2$") and "interface GigabitEthernet2" in rejected):
         print("ROSETTA-C8000V#", end="", flush=True)
         continue
@@ -231,6 +237,7 @@ def run_console(tmp_path: Path, case: str):
         "plain-ace",
         "ansi-whitespace",
         "banner-echo",
+        "delayed-query",
         "v6-acl-defined",
     ],
 )
@@ -245,6 +252,8 @@ def test_acl_reader_accepts_only_one_ace_in_the_exact_framed_parent(tmp_path, ca
         assert outcomes["v6-acl-defined"] == "confirmed"
         assert body[0] == replay_urpf.READBACK_ORDER[0]
         assert body[1] in {replay_urpf.READBACK_ORDER[1], replay_urpf.SEQUENCED}
+    assert body.count("interface GigabitEthernet1") == 1
+    assert body.count("interface GigabitEthernet2") == 1
     assert "never-export" not in result.stdout + result.stderr + capture.read_text()
 
 
