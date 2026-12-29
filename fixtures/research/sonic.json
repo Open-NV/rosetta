@@ -3505,5 +3505,47 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang#L145-L159",
     "assumption": "Pinned community SONiC schema. Contrast a routed physical port and SVI in VrfTenant. The SVI uses a different proxy setting from the physical port. The VS database trial cannot prove ARP responses, neighbor updates, reachability or persistence.",
     "native": "{\n  \"PORT\": {\n    \"Ethernet8\": {\n      \"admin_status\": \"up\",\n      \"description\": \"LAB-EXTRANET\"\n    }\n  },\n  \"VLAN\": {\n    \"Vlan214\": {\n      \"vlanid\": \"214\"\n    }\n  },\n  \"VRF\": {\n    \"VrfTenant\": {\n      \"vni\": \"50214\"\n    }\n  },\n  \"INTERFACE\": {\n    \"Ethernet8\": {\n      \"vrf_name\": \"VrfTenant\",\n      \"proxy_arp\": \"disabled\"\n    },\n    \"Ethernet8|198.51.100.1/24\": {}\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan214\": {\n      \"vrf_name\": \"VrfTenant\",\n      \"proxy_arp\": \"enabled\",\n      \"grat_arp\": \"disabled\"\n    },\n    \"Vlan214|192.0.2.1/24\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-ra-mtu-interface-min",
+    "feature": "ipv6-ra-mtu",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ipv6-nd-common.yang#L779-L790",
+    "assumption": "Synthetic INTERFACE case at the upstream nd_mtu lower bound. A valid CONFIG_DB/YANG shape does not show that the platform emits this RA option or that hosts accept the advertised value. Validate behavior on a target with an IPv6 RA receiver.",
+    "native": "{\n  \"INTERFACE\": {\n    \"Ethernet40\": {\n      \"nd_mtu\": \"1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-ra-mtu-vlan-combined",
+    "feature": "ipv6-ra-mtu",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ipv6-nd-common.yang#L779-L790",
+    "assumption": "Synthetic routed VLAN with nd_mtu and the separately modeled interval and O flag. Confirm the RA packet contents on a live target. The nd_mtu option is an advertised option and does not set VLAN or port MTU.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan240\": {\n      \"vlanid\": \"240\"\n    }\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan240\": {\n      \"nd_mtu\": \"1500\",\n      \"nd_ra_interval\": \"60\",\n      \"nd_other_config_flag\": \"false\"\n    },\n    \"Vlan240|2001:db8:240::1/64\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-ra-mtu-portchannel-vrf",
+    "feature": "ipv6-ra-mtu",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ipv6-nd-common.yang#L779-L790",
+    "assumption": "Synthetic PortChannel L3 interface in a declared VRF. Validate RA transmission and the PortChannel implementation on the chosen image. This case does not claim that all platforms expose identical RA behavior.",
+    "native": "{\n  \"VRF\": {\n    \"VrfRA\": {}\n  },\n  \"PORTCHANNEL_INTERFACE\": {\n    \"PortChannel40\": {\n      \"vrf_name\": \"VrfRA\",\n      \"nd_mtu\": \"9000\"\n    },\n    \"PortChannel40|2001:db8:40::1/64\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-ra-mtu-subinterface-max",
+    "feature": "ipv6-ra-mtu",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ipv6-nd-common.yang#L779-L790",
+    "assumption": "Synthetic VLAN subinterface case at the upstream nd_mtu upper bound. Check that this interface type is implemented and emits the advertised value on the target. The schema range is not a platform capability claim.",
+    "native": "{\n  \"VLAN_SUB_INTERFACE\": {\n    \"Ethernet40.240\": {\n      \"nd_mtu\": \"65535\"\n    },\n    \"Ethernet40.240|2001:db8:240::1/64\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-ra-mtu-vlan-interval-omitted",
+    "feature": "ipv6-ra-mtu",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ipv6-nd-common.yang#L779-L790",
+    "assumption": "A VLAN interface has an explicit RA interval but omits nd_mtu. This preserves omission and does not infer an effective MTU or a default RA option.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan241\": {\n      \"vlanid\": \"241\"\n    }\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan241\": {\n      \"nd_ra_interval\": \"75\"\n    },\n    \"Vlan241|2001:db8:241::1/64\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-ra-mtu-interface-distinct-from-port-mtu",
+    "feature": "ipv6-ra-mtu",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ipv6-nd-common.yang#L779-L790",
+    "assumption": "CONFIG_DB carries local port mtu in PORT and a distinct advertised nd_mtu in INTERFACE. This typed case checks field ownership and round trip only. Effective packet forwarding and host behavior need separate observation.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet41\": {\n      \"mtu\": \"9000\"\n    }\n  },\n  \"INTERFACE\": {\n    \"Ethernet41\": {\n      \"nd_mtu\": \"1500\"\n    }\n  }\n}\n"
   }
 ]
