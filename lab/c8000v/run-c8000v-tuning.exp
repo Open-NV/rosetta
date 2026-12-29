@@ -270,6 +270,32 @@ proc hosting_command {command index target} {
     }
 }
 
+# A delayed system message can run into the next command echo on a serial
+# console. Request one new prompt before the delayed query. Never treat a
+# prompt, command output or a new login as an asynchronous system message.
+proc tuning_refresh_prompt {} {
+    global timeout terms_prompt_pattern command_timeout_seconds
+    set_stage_timeout "threshold prompt" $command_timeout_seconds "fresh privileged prompt"
+    set boundary 0
+    send -- "\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { return 0 }
+        -nocase -re {username:|password:|--more--|press any key|% invalid input|% error} { return 0 }
+        -re {^([^\r\n]*)[\r\n]+} {
+            if {[catch {full_clean_line $expect_out(1,string)} line]} { return 0 }
+            if {$line ne "" && ![regexp {^([^#>\r\n]{0,72}: )?%[A-Z0-9_]+-[0-7]-[A-Z0-9_]+: } $line]} {
+                return 0
+            }
+            set boundary 1
+            exp_continue -continue_timer
+        }
+        -re {^ROSETTA-C8000V#[ \t]*(\x1b\[[0-9;]*m)*$} { return $boundary }
+        -re {^[^\r\n]*[>#][ \t]*$} { return 0 }
+        timeout { return 0 }
+        eof { return 0 }
+    }
+}
+
 proc tuning_readback {expected} {
     global readback_timeout_seconds timeout terms_prompt_pattern
     set_stage_timeout "$::label readback" $readback_timeout_seconds "scoped running configuration"
@@ -459,7 +485,13 @@ proc tuning_readback_run {plan} {
                 puts stderr "C8000V stage: waiting 30 seconds for independent threshold readback"
                 after 30000
             }
-            set readbacks [tuning_readback $expected]
+            if {[tuning_refresh_prompt]} {
+                puts stderr "C8000V stage: confirmed fresh privileged prompt before delayed threshold scan"
+                set readbacks [tuning_readback $expected]
+            } else {
+                puts stderr "C8000V stage: delayed threshold prompt unconfirmed, no second query"
+                set readbacks [lrepeat [llength $expected] unavailable]
+            }
         }
     }
     tuning_write_results $capture $expected $acceptance $readbacks

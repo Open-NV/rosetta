@@ -157,6 +157,15 @@ while True:
         print("!")
         print("end")
         state = "ROSETTA-C8000V#"
+    elif command == "" and show_count == 2 and os.environ.get("ROSETTA_C8000V_READBACK") == "limitdefaults":
+        if case == "pending-log":
+            print("*Dec 29 12:30:00.123: %SYS-5-CONFIG_I: PRIVATE-CANARY")
+        if case == "wrong-prompt":
+            state = "ROSETTA-C8000V(config)#"
+        if case == "unexpected-line":
+            print("router bgp 64512")
+        if case == "login":
+            state = "Username:"
     elif command == "router bgp 64512":
         index += 1
         if case == "wrong-context":
@@ -390,6 +399,10 @@ def test_prefix_limit_runner_confirms_context_and_counts_global_commands(tmp_pat
         "success",
         "canonical-defaults",
         "delayed-neighbors",
+        "pending-log",
+        "wrong-prompt",
+        "unexpected-line",
+        "login",
         "omitted-default",
         "conflict-default",
         "repeat-default",
@@ -427,6 +440,13 @@ def test_prefix_limitdefaults_classifies_only_exact_scoped_canonical_lines(tmp_p
     initial = replay_tuning.verify(initial_bytes, mode="limitdefaults")
     assert b"PRIVATE-CANARY" not in initial_bytes
     assert initial["commands"] == evidence["commands"]
+    assert "PRIVATE-CANARY" not in result.stdout + result.stderr
+    if scenario in {"wrong-prompt", "unexpected-line", "login"}:
+        assert result.stderr.count("post result") == 1
+        assert "no second query" in result.stderr
+        assert set(evidence["readbacks"]) == {"unavailable"}
+        assert "unavailable" not in initial["readbacks"]
+        return
     if scenario == "delayed-neighbors":
         assert initial["readbacks"] == ["matched"] * 2 + ["not-present"] * 10
         assert "not-present" not in evidence["readbacks"]
