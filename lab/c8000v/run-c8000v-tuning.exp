@@ -122,6 +122,10 @@ proc tuning_query {phase expected} {
                 set in_scope 0
                 exp_continue -continue_timer
             }
+            if {$::mode eq "limits" && $in_scope && [regexp {^ address-family } $line]} {
+                # This candidate contains only global statements. Never count a nested line.
+                set in_scope 0
+            }
             if {$phase eq "post" && $in_scope && [string index $line 0] eq " " && [info exists count($line)]} {
                 incr count($line)
             }
@@ -267,6 +271,32 @@ proc tuning_readback_run {plan} {
             " pool LAB-RA"
             " ipv6 pool LAB-V6"
         }
+    } elseif {$plan eq "limits"} {
+        set ::label "BGP prefix limits"
+        set ::preexisting preexisting-bgp
+        set file bgp-limits.cfg
+        set expected {
+            "router bgp 64512"
+            " bgp router-id 192.0.2.201"
+            " neighbor 192.0.2.11 remote-as 64513"
+            " neighbor 192.0.2.11 maximum-prefix 100"
+            " neighbor 192.0.2.12 remote-as 64513"
+            " neighbor 192.0.2.12 maximum-prefix 110 70"
+            " neighbor 192.0.2.13 remote-as 64513"
+            " neighbor 192.0.2.13 maximum-prefix 120 warning-only"
+            " neighbor 192.0.2.14 remote-as 64513"
+            " neighbor 192.0.2.14 maximum-prefix 130 85 warning-only"
+            " neighbor 192.0.2.15 remote-as 64513"
+            " neighbor 192.0.2.15 maximum-prefix 140 restart 8"
+            " neighbor 192.0.2.16 remote-as 64513"
+            " neighbor 192.0.2.16 maximum-prefix 150 65 restart 9"
+            " neighbor 192.0.2.17 remote-as 64513"
+            " neighbor 192.0.2.17 maximum-prefix 160 discard-extra"
+            " neighbor 192.0.2.18 remote-as 64513"
+            " neighbor 192.0.2.18 maximum-prefix 170 80 discard-extra"
+            " neighbor 192.0.2.19 remote-as 64513"
+            " neighbor 192.0.2.19 maximum-prefix 180 75"
+        }
     } elseif {$plan eq "tuning"} {
         set ::label "BGP tuning"
         set ::preexisting preexisting-bgp
@@ -321,7 +351,17 @@ proc tuning_readback_run {plan} {
         set index 0
         foreach candidate $expected {
             incr index
-            set status [tuning_command [string trim $candidate] $index]
+            if {$plan eq "limits"} {
+                # Only permit these commands at the confirmed router prompt.
+                set status [hosting_command [string trim $candidate] $index config-router]
+                if {[string match "unconfirmed-*" $status] ||
+                    ($status ne "accepted" && ![string match "* maximum-prefix *" $candidate])} {
+                    tuning_status "unconfirmed-bgp-context"
+                    exit 1
+                }
+            } else {
+                set status [tuning_command [string trim $candidate] $index]
+            }
             lappend acceptance $status
             puts stderr "C8000V stage: $::label command $index $status"
         }

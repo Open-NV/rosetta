@@ -85,6 +85,8 @@ candidate = [
     "neighbor 192.0.2.11 remote-as 64513",
     "neighbor 192.0.2.11 timers 15 45",
 ]
+if os.environ.get("ROSETTA_C8000V_READBACK") == "limits":
+    candidate = os.environ["LIMITS_PLAN"].splitlines()
 accepted = []
 index = 0
 show_count = 0
@@ -120,6 +122,12 @@ while True:
             print(" neighbor 192.0.2.99 remote-as 64500")
         elif show_count > 1:
             for line in accepted:
+                if case == "submode" and " maximum-prefix " in line:
+                    print(" address-family ipv4")
+                if case == "omitted" and " maximum-prefix 110 " in line:
+                    continue
+                if case == "duplicate" and " maximum-prefix 110 " in line:
+                    print(" " + line)
                 if case == "default-difference" and line == "bgp graceful-restart":
                     continue
                 print(line if line == "router bgp 64512" else " " + line)
@@ -130,6 +138,8 @@ while True:
         state = "ROSETTA-C8000V#"
     elif command == "router bgp 64512":
         index += 1
+        if case == "wrong-context":
+            continue
         if case == "reject-timer" and index == 3:
             print("% Invalid input detected")
         else:
@@ -137,7 +147,7 @@ while True:
             state = "ROSETTA-C8000V(config-router)#"
     elif command in candidate:
         index += 1
-        if case == "reject-timer" and index == 3:
+        if (case == "reject-timer" and index == 3) or (case == "reject-discard" and "discard-extra" in command):
             print("% Invalid input detected")
         else:
             accepted.append(command)
@@ -283,3 +293,71 @@ def test_17185_tuning_capture_and_independent_candidate():
         offline.round_trip
         and "bgp-global-session-timers-and-restart-review-required" in offline.issues
     )
+
+
+@pytest.mark.parametrize(
+    "scenario",
+    [
+        "success",
+        "wrong-context",
+        "preexisting",
+        "reject-discard",
+        "secret",
+        "duplicate",
+        "omitted",
+        "submode",
+    ],
+)
+def test_prefix_limit_runner_confirms_context_and_counts_global_commands(tmp_path, scenario):
+    if not shutil.which("expect"):
+        pytest.skip("requires Tcl Expect")
+    emulator = tmp_path / "qemu-system-x86_64"
+    emulator.write_text(CONSOLE, encoding="utf-8")
+    emulator.chmod(0o700)
+    capture = tmp_path / "readback.txt"
+    candidate = replay_tuning.LIMITS_EXPECTED
+    result = subprocess.run(
+        ["expect", "-f", str(RUNNER), "dummy.qcow2", str(capture)],
+        env={
+            **os.environ,
+            "PATH": str(tmp_path) + os.pathsep + os.environ["PATH"],
+            "ROSETTA_C8000V_READBACK": "limits",
+            "ROSETTA_C8000V_SETTLE": "0",
+            "LIMITS_PLAN": "\n".join(s.strip() for s in candidate),
+            "TUNING_CASE": scenario,
+        },
+        capture_output=True,
+        text=True,
+        timeout=12,
+    )
+    status = (tmp_path / "c8000v-limits-status.txt").read_text().strip()
+    if scenario in {"wrong-context", "preexisting"}:
+        assert result.returncode != 0 and not capture.exists()
+        assert status == (
+            "preexisting-bgp" if scenario == "preexisting" else "unconfirmed-bgp-context"
+        )
+        return
+    assert status == "complete" and result.returncode == 0, result.stderr
+    artifact_bytes = capture.read_bytes()
+    evidence = replay_tuning.verify(artifact_bytes, mode="limits")
+    assert b"PRIVATE-CANARY" not in artifact_bytes
+    for i, line in enumerate(candidate):
+        rejected = scenario == "reject-discard" and "discard-extra" in line
+        assert evidence["commands"][i] == ("rejected-invalid-input" if rejected else "accepted")
+        missing = (
+            rejected or (scenario == "omitted" and i == 5) or (scenario == "submode" and i >= 3)
+        )
+        expected = (
+            "not-present"
+            if missing
+            else "duplicate"
+            if scenario == "duplicate" and i == 5
+            else "matched"
+        )
+        assert evidence["readbacks"][i] == expected
+    for bad in (
+        artifact_bytes.replace(b"command 1 accepted", b"command 1 rejected-invalid-input"),
+        artifact_bytes + b"extra\n",
+    ):
+        with pytest.raises(ConfigError):
+            replay_tuning.verify(bad, mode="limits")

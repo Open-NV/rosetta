@@ -21,6 +21,29 @@ EXPECTED = [
     " neighbor 192.0.2.11 remote-as 64513",
     " neighbor 192.0.2.11 timers 15 45",
 ]
+LIMITS_HEADER = "Synthetic IOS XE BGP prefix limits candidate:"
+LIMITS_EXPECTED = [
+    "router bgp 64512",
+    " bgp router-id 192.0.2.201",
+    " neighbor 192.0.2.11 remote-as 64513",
+    " neighbor 192.0.2.11 maximum-prefix 100",
+    " neighbor 192.0.2.12 remote-as 64513",
+    " neighbor 192.0.2.12 maximum-prefix 110 70",
+    " neighbor 192.0.2.13 remote-as 64513",
+    " neighbor 192.0.2.13 maximum-prefix 120 warning-only",
+    " neighbor 192.0.2.14 remote-as 64513",
+    " neighbor 192.0.2.14 maximum-prefix 130 85 warning-only",
+    " neighbor 192.0.2.15 remote-as 64513",
+    " neighbor 192.0.2.15 maximum-prefix 140 restart 8",
+    " neighbor 192.0.2.16 remote-as 64513",
+    " neighbor 192.0.2.16 maximum-prefix 150 65 restart 9",
+    " neighbor 192.0.2.17 remote-as 64513",
+    " neighbor 192.0.2.17 maximum-prefix 160 discard-extra",
+    " neighbor 192.0.2.18 remote-as 64513",
+    " neighbor 192.0.2.18 maximum-prefix 170 80 discard-extra",
+    " neighbor 192.0.2.19 remote-as 64513",
+    " neighbor 192.0.2.19 maximum-prefix 180 75",
+]
 FLEX_EXPECTED = [
     "ip local pool LAB-RA 192.0.2.65 192.0.2.110",
     "ipv6 local pool LAB-V6 2001:db8:400::/56 64",
@@ -63,7 +86,10 @@ def verify_status(raw: bytes) -> str:
 
 def verify(capture: bytes, *, mode: str = "tuning") -> dict[str, list[str]]:
     """Validate the complete allowlisted artifact without raw console content."""
-    if mode == "flex":
+    if mode == "limits":
+        header = LIMITS_HEADER
+        expected = _fixed_candidate(SOURCE.with_name("bgp-limits.cfg"), LIMITS_EXPECTED)
+    elif mode == "flex":
         header = FLEX_HEADER
         expected = _fixed_candidate(SOURCE.with_name("flex.cfg"), FLEX_EXPECTED)
     elif mode == "hosting":
@@ -97,6 +123,8 @@ def verify(capture: bytes, *, mode: str = "tuning") -> dict[str, list[str]]:
     for index, line in enumerate(lines[candidate_end + 1 : result_end], start=1):
         match = re.fullmatch(rf"command {index} ([a-z-]+)", line)
         allowed = HOSTING_STATES if mode == "hosting" else COMMAND_STATES
+        if mode == "limits" and " maximum-prefix " not in expected[index - 1]:
+            allowed = {"accepted"}
         if mode == "hosting" and index == 2 and commands[0] != "accepted":
             allowed = {
                 "skipped-parent-rejected"
@@ -120,7 +148,7 @@ if __name__ == "__main__":
     import sys
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode", choices=("tuning", "flex", "hosting"), default="tuning")
+    parser.add_argument("--mode", choices=("tuning", "flex", "hosting", "limits"), default="tuning")
     parser.add_argument("capture", type=Path)
     parser.add_argument("--status", type=Path, required=True)
     args = parser.parse_args()
