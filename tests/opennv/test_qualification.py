@@ -1,4 +1,5 @@
 import csv
+import json
 from pathlib import Path
 
 from tools.qualification import (
@@ -7,7 +8,9 @@ from tools.qualification import (
     PLATFORM_CHECK,
     TARGETS,
     VENUES,
+    build,
     classify,
+    distribution_cases,
     lab_objective,
 )
 
@@ -98,7 +101,6 @@ def test_supplemental_cases_are_discoverable_with_independent_evidence_boundarie
     with (BASE / "inventory/gaps.csv").open() as stream:
         rows = list(csv.DictReader(stream))
     manager = set()
-    dell = set()
     frr = set()
     for row in rows:
         if row["manager_examples"]:
@@ -106,9 +108,6 @@ def test_supplemental_cases_are_discoverable_with_independent_evidence_boundarie
             manager.update(row["manager_examples"].split())
             if row["feature"] == "SPAN and ERSPAN":
                 assert row["primary_case"] == "missing"
-        if row["distribution_case_ids"]:
-            assert row["platform"] == "sonic"
-            dell.update((row["feature"], key) for key in row["distribution_case_ids"].split())
         if row["frr_file_examples"]:
             assert row["platform"] == "sonic" and row["primary_case"] == "missing"
             if row["feature"] == "SR-MPLS":
@@ -141,10 +140,13 @@ def test_supplemental_cases_are_discoverable_with_independent_evidence_boundarie
     assert manager == {
         p.relative_to(BASE).as_posix() for p in (BASE / "fixtures").glob("manager*/*.json")
     }
-    assert dell == {
-        (r["feature"], r["id"])
-        for r in json.loads((BASE / "fixtures/distribution/sonic-dell.json").read_text())
+    distribution = {
+        (row["feature"], case_id)
+        for row in rows
+        if row["platform"] == "sonic"
+        for case_id in row["distribution_case_ids"].split()
     }
+    assert distribution == {(r["feature"], r["id"]) for r in distribution_cases()}
     assert frr == {
         "lab/sonic/rip/cases.json",
         "lab/sonic/rip/dual-stack-partner.cfg",
@@ -163,6 +165,39 @@ def test_supplemental_cases_are_discoverable_with_independent_evidence_boundarie
         r["feature"] for r in rows if "lab/sonic/split/cases.json" in r["frr_file_examples"].split()
     } == {c["feature"] for c in json.loads((BASE / "lab/sonic/split/cases.json").read_text())}
     assert all((BASE / p).is_file() for p in manager | frr)
+
+
+def test_distribution_supplements_cover_all_vendor_files_without_changing_primary_grades():
+    files = sorted((BASE / "fixtures/distribution").glob("sonic-*.json"))
+    assert {path.stem for path in files} >= {"sonic-dell", "sonic-supermicro"}
+    fixture_cases = distribution_cases()
+    assert {case["vendor"] for case in fixture_cases} >= {"dell", "supermicro"}
+    assert len({case["id"] for case in fixture_cases}) == len(fixture_cases)
+
+    with (BASE / "inventory/matrix.csv").open(encoding="utf-8") as stream:
+        matrix_rows = list(csv.DictReader(stream))
+    csv_data, _ = build((BASE / "inventory/matrix.csv").read_text(encoding="utf-8"))
+    rows = {(row["platform"], row["feature"]): row for row in csv.DictReader(csv_data.splitlines())}
+    by_feature = {}
+    for case in fixture_cases:
+        by_feature.setdefault(case["feature"], set()).add(case["id"])
+
+    hardware = {
+        platform: json.loads((BASE / f"fixtures/hardware-baseline/{platform}.json").read_text())
+        for platform in {row["platform"] for row in matrix_rows}
+    }
+    for row in matrix_rows:
+        key = row["platform"], row["feature"]
+        report = rows[key]
+        assert (
+            report["primary_case"]
+            == classify(
+                row,
+                hardware[row["platform"]],
+            )[0]
+        )
+        expected = by_feature.get(row["feature"], set()) if row["platform"] == "sonic" else set()
+        assert set(report["distribution_case_ids"].split()) == expected
 
 
 def test_managed_feature_applicability_keeps_a_documented_scope():

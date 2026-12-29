@@ -193,7 +193,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | IGMP and MLD | P | [local-readback 338](#source-338) · [local-readback 339](#source-339) · [local-readback 340](#source-340) | — | [Strict 3](../../fixtures/research/sonic.json#L1172) | Version, source filters, joins, querier, timers, last member and groups |
-| Snooping | ? | [caveat 705](#source-705) | — | — | VLAN overrides, static router ports, fast leave, querier and flooding |
+| Snooping | ? | [caveat 705](#source-705) · [caveat 947](#source-947) | — | — | VLAN overrides, static router ports, fast leave, querier and flooding |
 | PIM | P | [local-readback 335](#source-335) · [local-readback 336](#source-336) · [local-readback 337](#source-337) | — | [Strict 3](../../fixtures/research/sonic.json#L1151) | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
 | MSDP and anycast RP | ? | — | — | — | Peers, mesh groups, SA filtering, RP fallback and source address |
 | VPN multicast | ? | — | — | — | MDT, mVPN, ingress replication, P-tunnels and selective forwarding |
@@ -2174,3 +2174,9 @@ Byte and packet meter port profiles and their referenced SCHEDULER entries match
 **local-readback** · [SONiC VS master.1318746-cbd805516 VXLAN tunnel pairs](../../fixtures/captures/sonic/campaigns/sonic-fabric-30/manifest.json)
 
 Ten overlay cases retained the supplied keys and types, including two tunnels, source VTEP selection, distinct VRFs, VNI bounds and both VLAN spellings. No BGP exchange, tunnel establishment or forwarding was exercised.
+
+### Source 947
+
+**caveat** · [Supermicro Enterprise Advanced SONiC CLI guide revision 1.0](https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm)
+
+Vendor VLAN IGMP snooping edits include a querier, fast leave, timers, multicast router ports and static groups. This reference does not establish the image release, hardware SKU, MLD syntax, community CONFIG_DB support or packet behavior.

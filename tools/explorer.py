@@ -15,12 +15,14 @@ if __package__:
     from .inventory import BASE, HEADINGS, INV, LEGEND, PLATFORMS, read_features
     from .operations import index as operation_index
     from .qualification import build as qualification_build
+    from .qualification import distribution_cases
 else:
     from case_review import GROUPS, key
     from case_review import examples as read_examples
     from evidence import matrix
     from operations import index as operation_index
     from qualification import build as qualification_build
+    from qualification import distribution_cases
 
     from inventory import BASE, HEADINGS, INV, LEGEND, PLATFORMS, read_features
 
@@ -38,6 +40,9 @@ def payload():
     with (INV / "virtual-evidence.psv").open() as stream:
         sources = dict(enumerate(csv.DictReader(stream, delimiter="|"), start=2))
     cases = read_examples()
+    distribution = {}
+    for case in distribution_cases():
+        distribution.setdefault(case["feature"], []).append(case)
     with (INV / "case-review.csv").open() as stream:
         reviewed = {key(r): r for r in csv.DictReader(stream)}
     entries = []
@@ -93,9 +98,14 @@ def payload():
                 "controller_files": qualification["controller_files"].split(),
                 "macsec_variants": qualification["macsec_variant_ids"].split(),
                 "distribution_cases": qualification["distribution_case_ids"].split(),
+                "distribution_examples": distribution.get(row["feature"], [])
+                if p == "sonic"
+                else [],
                 "frr_files": qualification["frr_file_examples"].split(),
             }
         )
+    if set(distribution) - set(variants):
+        raise ValueError("Unmapped distribution feature")
     if cases or reviewed:
         raise ValueError("Unmapped inventory examples")
     return {

@@ -1,0 +1,917 @@
+[
+  {
+    "id": "sonic-supermicro-igmp-enable-vlan",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic VLAN 200 example from the documented Enterprise Advanced SONiC CLI. The manual documents `interface Vlan 200` followed by `ip igmp snooping`. The VLAN and ports must already exist.",
+    "native": "interface Vlan 200\n ip igmp snooping",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "In a matching vendor image, confirm the command is accepted and appears in the running configuration. In a lab, verify multicast forwarding is limited to interested VLAN members and confirm unknown multicast behavior separately.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 200,
+            "command": [
+              {
+                "position": 1,
+                "operation": "set",
+                "kind": "snooping"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-disable-vlan",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic VLAN 200 example. The manual documents `no ip igmp snooping` to disable snooping on a VLAN. Use this as a standalone removal action. VLAN 200 must exist.",
+    "native": "interface Vlan 200\n no ip igmp snooping",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "In a matching vendor image, confirm the command is accepted and snooping is disabled for VLAN 200 in the running configuration. Validate the resulting multicast flooding or forwarding behavior in a lab.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 200,
+            "command": [
+              {
+                "position": 1,
+                "operation": "remove",
+                "kind": "snooping"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-querier-enable",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic VLAN 200 example. The manual documents enabling the VLAN querier with `ip igmp snooping querier` and says querier is disabled by default. VLAN 200 must exist.",
+    "native": "interface Vlan 200\n ip igmp snooping querier",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "In a matching vendor image, verify the VLAN querier setting in the running configuration. In a lab VLAN with no other querier, confirm query packets are emitted and hosts can join a test multicast group.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 200,
+            "command": [
+              {
+                "position": 1,
+                "operation": "set",
+                "kind": "querier"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-querier-disable",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic VLAN 200 example. The manual documents `no ip igmp snooping querier`. This removes only the querier setting and does not disable snooping. VLAN 200 must exist.",
+    "native": "interface Vlan 200\n no ip igmp snooping querier",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "In a matching vendor image, confirm only querier configuration is removed while IGMP snooping remains enabled. In a lab, confirm another multicast router can provide queries.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 200,
+            "command": [
+              {
+                "position": 1,
+                "operation": "remove",
+                "kind": "querier"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-fast-leave-enable",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic VLAN 200 example. The manual documents `ip igmp snooping fast-leave` and states fast leave is disabled by default. Apply only where a VLAN port represents one receiver. Shared downstream segments can drop traffic for remaining receivers after a leave. VLAN 200 must exist.",
+    "native": "interface Vlan 200\n ip igmp snooping fast-leave",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "In a matching vendor image, confirm fast-leave is configured for VLAN 200. In a lab with a single receiver on the tested port, verify group membership removal after a leave. do not infer correct behavior on shared receiver segments.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 200,
+            "command": [
+              {
+                "position": 1,
+                "operation": "set",
+                "kind": "fast-leave"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-fast-leave-disable",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic VLAN 200 example. The manual documents `no ip igmp snooping fast-leave` to remove fast-leave configuration. This does not disable VLAN snooping. VLAN 200 must exist.",
+    "native": "interface Vlan 200\n no ip igmp snooping fast-leave",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "In a matching vendor image, confirm fast-leave is removed and snooping remains enabled for VLAN 200. Validate leave processing with a lab receiver.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 200,
+            "command": [
+              {
+                "position": 1,
+                "operation": "remove",
+                "kind": "fast-leave"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-version-1",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic VLAN 200 example. The documented snooping version parameter accepts 1..3, with default 2. This sets the VLAN snooping version. Confirm host and querier compatibility before use. VLAN 200 must exist.",
+    "native": "interface Vlan 200\n ip igmp snooping version 1",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "In a matching vendor image, confirm VLAN 200 is configured for IGMP version 1. Validate joins and query interoperability with version-compatible lab hosts and querier.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 200,
+            "command": [
+              {
+                "position": 1,
+                "operation": "set",
+                "kind": "version",
+                "version": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-version-2-default",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic VLAN 200 example. The manual documents version 2 as the default and accepts version values 1..3. This explicit command configures that documented default. VLAN 200 must exist.",
+    "native": "interface Vlan 200\n ip igmp snooping version 2",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "In a matching vendor image, confirm VLAN 200 is configured for IGMP version 2 and validate membership reports with a lab host.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 200,
+            "command": [
+              {
+                "position": 1,
+                "operation": "set",
+                "kind": "version",
+                "version": 2
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-version-3",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic VLAN 200 example. The manual documents snooping version values 1..3 and gives version 3 as an example. Confirm host and querier compatibility before use. VLAN 200 must exist.",
+    "native": "interface Vlan 200\n ip igmp snooping version 3",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "In a matching vendor image, confirm VLAN 200 is configured for IGMP version 3. Validate source-specific membership reports with compatible lab hosts and querier.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 200,
+            "command": [
+              {
+                "position": 1,
+                "operation": "set",
+                "kind": "version",
+                "version": 3
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-version-reset",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic VLAN 200 example. The manual documents `no ip igmp snooping version` to reset a non-default snooping version to version 2. This removes only the version override. VLAN 200 must exist.",
+    "native": "interface Vlan 200\n no ip igmp snooping version",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "In a matching vendor image, confirm the version override is removed and default version 2 applies. Confirm snooping remains enabled if it was enabled before the reset.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 200,
+            "command": [
+              {
+                "position": 1,
+                "operation": "remove",
+                "kind": "version"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-query-interval-min",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic VLAN 200 boundary case. The manual gives query interval range 1..18000 seconds and default 125 seconds. It does not explicitly state the unit in the parameter row, so this fixture follows the manual example text. VLAN 200 must exist.",
+    "native": "interface Vlan 200\n ip igmp snooping query-interval 1",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "In a matching vendor image, confirm the boundary value is accepted. In a lab, measure query interval and ensure the short interval is appropriate for the VLAN.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 200,
+            "command": [
+              {
+                "position": 1,
+                "operation": "set",
+                "kind": "query-interval",
+                "query-interval-s": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-query-interval-default",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic VLAN 200 example. The manual documents query interval default 125 seconds and gives range 1..18000 seconds. VLAN 200 must exist.",
+    "native": "interface Vlan 200\n ip igmp snooping query-interval 125",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "In a matching vendor image, confirm the configured interval and verify query cadence in a lab. Compare with the manual's documented 125-second default.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 200,
+            "command": [
+              {
+                "position": 1,
+                "operation": "set",
+                "kind": "query-interval",
+                "query-interval-s": 125
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-query-interval-max",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic VLAN 200 boundary case. The manual gives query interval range 1..18000 seconds and default 125 seconds. It does not explicitly state the unit in the parameter row, so this fixture follows the manual example text. VLAN 200 must exist.",
+    "native": "interface Vlan 200\n ip igmp snooping query-interval 18000",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "In a matching vendor image, confirm the boundary value is accepted. In a lab, measure query cadence and assess membership aging behavior at this interval.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 200,
+            "command": [
+              {
+                "position": 1,
+                "operation": "set",
+                "kind": "query-interval",
+                "query-interval-s": 18000
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-query-interval-reset",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic VLAN 200 example. The manual documents `no ip igmp snooping query-interval` to remove a non-default interval and restore 125 seconds. This removes only the interval override. VLAN 200 must exist.",
+    "native": "interface Vlan 200\n no ip igmp snooping query-interval",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "In a matching vendor image, confirm the query interval override is removed and default 125 seconds applies. Confirm other VLAN snooping settings remain intact.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 200,
+            "command": [
+              {
+                "position": 1,
+                "operation": "remove",
+                "kind": "query-interval"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-last-member-interval-min",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic VLAN 200 boundary case. The manual gives last-member query interval range 100..25500 ms and default 1000 ms. VLAN 200 must exist.",
+    "native": "interface Vlan 200\n ip igmp snooping last-member-query-interval 100",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "In a matching vendor image, confirm the minimum value is accepted. In a lab, validate leave processing and query timing with a compatible receiver.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 200,
+            "command": [
+              {
+                "position": 1,
+                "operation": "set",
+                "kind": "last-member-query-interval",
+                "last-member-interval-ms": 100
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-last-member-interval-default",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic VLAN 200 example. The manual gives last-member query interval default 1000 ms and range 100..25500 ms. VLAN 200 must exist.",
+    "native": "interface Vlan 200\n ip igmp snooping last-member-query-interval 1000",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "In a matching vendor image, confirm the configured 1000 ms interval. Validate leave behavior and query timing in a lab.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 200,
+            "command": [
+              {
+                "position": 1,
+                "operation": "set",
+                "kind": "last-member-query-interval",
+                "last-member-interval-ms": 1000
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-last-member-interval-max",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic VLAN 200 boundary case. The manual gives last-member query interval range 100..25500 ms and default 1000 ms. VLAN 200 must exist.",
+    "native": "interface Vlan 200\n ip igmp snooping last-member-query-interval 25500",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "In a matching vendor image, confirm the maximum value is accepted. In a lab, validate the resulting leave and membership aging behavior.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 200,
+            "command": [
+              {
+                "position": 1,
+                "operation": "set",
+                "kind": "last-member-query-interval",
+                "last-member-interval-ms": 25500
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-last-member-interval-reset",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic VLAN 200 example. The manual documents `no ip igmp snooping last-member-query-interval` to remove a non-default interval and restore 1000 ms. This removes only the interval override. VLAN 200 must exist.",
+    "native": "interface Vlan 200\n no ip igmp snooping last-member-query-interval",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "In a matching vendor image, confirm the interval override is removed and the 1000 ms default applies. Confirm other VLAN snooping settings remain intact.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 200,
+            "command": [
+              {
+                "position": 1,
+                "operation": "remove",
+                "kind": "last-member-query-interval"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-response-time-min",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic VLAN 200 boundary case. The manual gives query maximum response time range 1..25 seconds and default 10 seconds. VLAN 200 must exist.",
+    "native": "interface Vlan 200\n ip igmp snooping query-max-response-time 1",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "In a matching vendor image, confirm the minimum value is accepted. In a lab, inspect query response timing and ensure hosts can respond within the configured interval.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 200,
+            "command": [
+              {
+                "position": 1,
+                "operation": "set",
+                "kind": "query-max-response-time",
+                "max-response-s": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-response-time-default",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic VLAN 200 example. The manual gives query maximum response time default 10 seconds and range 1..25 seconds. VLAN 200 must exist.",
+    "native": "interface Vlan 200\n ip igmp snooping query-max-response-time 10",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "In a matching vendor image, confirm the configured 10 second response interval. Validate responses from a lab host and compare with the manual's documented default.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 200,
+            "command": [
+              {
+                "position": 1,
+                "operation": "set",
+                "kind": "query-max-response-time",
+                "max-response-s": 10
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-response-time-max",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic VLAN 200 boundary case. The manual gives query maximum response time range 1..25 seconds and default 10 seconds. VLAN 200 must exist.",
+    "native": "interface Vlan 200\n ip igmp snooping query-max-response-time 25",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "In a matching vendor image, confirm the maximum value is accepted. In a lab, validate response timing and membership aging with compatible hosts.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 200,
+            "command": [
+              {
+                "position": 1,
+                "operation": "set",
+                "kind": "query-max-response-time",
+                "max-response-s": 25
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-response-time-reset",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic VLAN 200 example. The manual documents `no ip igmp snooping query-max-response-time` to remove a non-default response time and restore 10 seconds. This removes only the response time override. VLAN 200 must exist.",
+    "native": "interface Vlan 200\n no ip igmp snooping query-max-response-time",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "In a matching vendor image, confirm the response time override is removed and default 10 seconds applies. Confirm other VLAN snooping settings remain intact.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 200,
+            "command": [
+              {
+                "position": 1,
+                "operation": "remove",
+                "kind": "query-max-response-time"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-mrouter-ethernet-add",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic VLAN 200 example. The manual shows a static multicast-router port using `mrouter interface Ethernet4`. Ethernet4 must be a valid VLAN member and connect toward a multicast router.",
+    "native": "interface Vlan 200\n ip igmp snooping mrouter interface Ethernet4",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "In a matching vendor image, confirm Ethernet4 is configured as a static mrouter port for VLAN 200. In a lab, verify multicast router traffic reaches VLAN members.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 200,
+            "command": [
+              {
+                "position": 1,
+                "operation": "set",
+                "kind": "mrouter",
+                "interface": "Ethernet4"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-mrouter-ethernet-remove",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic VLAN 200 example. The manual documents `no ip igmp snooping mrouter interface Ethernet4` to remove that static mrouter association. Ethernet4 must be a valid VLAN member.",
+    "native": "interface Vlan 200\n no ip igmp snooping mrouter interface Ethernet4",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "In a matching vendor image, confirm the static mrouter association for Ethernet4 is removed from VLAN 200. Check remaining multicast router discovery in a lab.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 200,
+            "command": [
+              {
+                "position": 1,
+                "operation": "remove",
+                "kind": "mrouter",
+                "interface": "Ethernet4"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-static-group-portchannel-add",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic VLAN 200 example. The manual documents a static group address with a PortChannel interface. Group 233.252.0.1 is a documentation-range example. PortChannel2 must exist and be a VLAN member.",
+    "native": "interface Vlan 200\n ip igmp snooping static-group 233.252.0.1 interface PortChannel2",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "In a matching vendor image, confirm the static group association is configured for VLAN 200 and PortChannel2. In a lab, verify traffic for the test group is forwarded on the intended member link(s).",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 200,
+            "command": [
+              {
+                "position": 1,
+                "operation": "set",
+                "kind": "static-group",
+                "group": "233.252.0.1",
+                "interface": "PortChannel2"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-static-group-portchannel-remove",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic VLAN 200 example. The manual documents the static-group removal syntax. This variant removes 233.252.0.1 from PortChannel2. PortChannel2 must exist.",
+    "native": "interface Vlan 200\n no ip igmp snooping static-group 233.252.0.1 interface PortChannel2",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "In a matching vendor image, confirm only the static association for group 233.252.0.1 on PortChannel2 is removed from VLAN 200. Validate dynamic memberships separately in a lab.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 200,
+            "command": [
+              {
+                "position": 1,
+                "operation": "remove",
+                "kind": "static-group",
+                "group": "233.252.0.1",
+                "interface": "PortChannel2"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-static-group-ethernet-add",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic VLAN 201 example using the manual's documented Ethernet interface form for static mrouter configuration and its static-group syntax. Group 233.252.0.2 is a documentation-range example. Ethernet8 must exist and be a VLAN member. Confirm static-group accepts physical Ethernet ports on the target image because the guide's static-group example uses PortChannel2.",
+    "native": "interface Vlan 201\n ip igmp snooping static-group 233.252.0.2 interface Ethernet8",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "First confirm the target image accepts an Ethernet interface for static-group. If accepted, verify the association for VLAN 201 and test forwarding in a lab. otherwise treat this synthetic case as unsupported and retain the documented PortChannel form only.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 201,
+            "command": [
+              {
+                "position": 1,
+                "operation": "set",
+                "kind": "static-group",
+                "group": "233.252.0.2",
+                "interface": "Ethernet8"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-static-group-ethernet-remove",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic VLAN 201 removal paired with the Ethernet static-group case. The manual documents static-group removal with a matching no command, but its example uses PortChannel2. Verify physical Ethernet support on the target image before relying on this case. Ethernet8 must exist.",
+    "native": "interface Vlan 201\n no ip igmp snooping static-group 233.252.0.2 interface Ethernet8",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "Only pair with the Ethernet add case if the target image accepts Ethernet static-group members. Confirm the matching association is removed and unrelated VLAN 201 settings remain.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 201,
+            "command": [
+              {
+                "position": 1,
+                "operation": "remove",
+                "kind": "static-group",
+                "group": "233.252.0.2",
+                "interface": "Ethernet8"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-multiple-vlans",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Synthetic multi-VLAN case using two separate documented interface stanzas. VLANs 200 and 201 must exist. One snooping command is present per VLAN. No global setting is inferred.",
+    "native": "interface Vlan 200\n ip igmp snooping\ninterface Vlan 201\n ip igmp snooping querier",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "In a matching vendor image, confirm snooping is enabled on VLAN 200 and snooping with querier is configured on VLAN 201. Validate each VLAN independently in a lab.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 200,
+            "command": [
+              {
+                "position": 1,
+                "operation": "set",
+                "kind": "snooping"
+              }
+            ]
+          },
+          {
+            "id": 201,
+            "command": [
+              {
+                "position": 1,
+                "operation": "set",
+                "kind": "querier"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-querier-timers",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Combine documented settings on an existing test VLAN. The query and response timers use seconds. The last-member timer uses milliseconds.",
+    "native": "interface Vlan 310\n ip igmp snooping\n ip igmp snooping querier\n ip igmp snooping version 3\n ip igmp snooping query-interval 60\n ip igmp snooping query-max-response-time 8\n ip igmp snooping last-member-query-interval 500",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "Inspect the elected querier and capture general and last-member queries. Compare actual timers and receiver aging after a leave.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 310,
+            "command": [
+              {
+                "position": 1,
+                "operation": "set",
+                "kind": "snooping"
+              },
+              {
+                "position": 2,
+                "operation": "set",
+                "kind": "querier"
+              },
+              {
+                "position": 3,
+                "operation": "set",
+                "kind": "version",
+                "version": 3
+              },
+              {
+                "position": 4,
+                "operation": "set",
+                "kind": "query-interval",
+                "query-interval-s": 60
+              },
+              {
+                "position": 5,
+                "operation": "set",
+                "kind": "query-max-response-time",
+                "max-response-s": 8
+              },
+              {
+                "position": 6,
+                "operation": "set",
+                "kind": "last-member-query-interval",
+                "last-member-interval-ms": 500
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-shared-port",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Assume a router on Ethernet12 and two groups on a shared downstream aggregate. Confirm the aggregate and VLAN membership before testing.",
+    "native": "interface Vlan 311\n ip igmp snooping\n ip igmp snooping mrouter interface Ethernet12\n ip igmp snooping static-group 239.192.0.10 interface PortChannel12\n ip igmp snooping static-group 239.192.0.11 interface PortChannel12",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "Send each group separately. Compare the router, aggregate and nonmember ports and repeat after removing only the first group.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 311,
+            "command": [
+              {
+                "position": 1,
+                "operation": "set",
+                "kind": "snooping"
+              },
+              {
+                "position": 2,
+                "operation": "set",
+                "kind": "mrouter",
+                "interface": "Ethernet12"
+              },
+              {
+                "position": 3,
+                "operation": "set",
+                "kind": "static-group",
+                "group": "239.192.0.10",
+                "interface": "PortChannel12"
+              },
+              {
+                "position": 4,
+                "operation": "set",
+                "kind": "static-group",
+                "group": "239.192.0.11",
+                "interface": "PortChannel12"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sonic-supermicro-igmp-remove-one-group",
+    "feature": "Snooping",
+    "source": "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm",
+    "assumption": "Incremental removal for the shared-port scenario. The other group and multicast router entry should remain.",
+    "native": "interface Vlan 311\n no ip igmp snooping static-group 239.192.0.10 interface PortChannel12",
+    "scope": "Supermicro Enterprise Advanced SONiC CLI, manual revision 1.0 (November 11, 2025). Image release and switch SKU are unspecified. Community CONFIG_DB applicability is unverified.",
+    "verification": "Read the remaining entries, verify the second group still reaches the aggregate and compare behavior after all dynamic memberships expire.",
+    "expected": {
+      "opennv-sonic-snooping:igmp-snooping": {
+        "profile": "supermicro-enterprise-advanced",
+        "vlan": [
+          {
+            "id": 311,
+            "command": [
+              {
+                "position": 1,
+                "operation": "remove",
+                "kind": "static-group",
+                "group": "239.192.0.10",
+                "interface": "PortChannel12"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+]

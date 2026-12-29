@@ -1,0 +1,66 @@
+module opennv-sonic-snooping {
+  yang-version 1.1;
+  namespace "urn:opennv:sonic-snooping";
+  prefix oss;
+  organization "OpenNV";
+  description
+    "Offline, ordered VLAN IGMP snooping edits for Supermicro Enterprise
+     Advanced SONiC. This is a distribution CLI model. It does not describe
+     upstream SONiC CONFIG_DB or imply operational support.";
+  revision 2026-12-29 {
+    description "Selected commands from CLI Reference Guide revision 1.0.";
+    reference "https://www.supermicro.com/en/support/manuals/product/network/enterprise-advanced-sonic-cli-reference-guide/Content/cli-reference/commands-i-j.htm";
+  }
+
+  container igmp-snooping {
+    leaf profile {
+      type enumeration { enum supermicro-enterprise-advanced; }
+      mandatory true;
+    }
+    list vlan {
+      key "id";
+      ordered-by user;
+      min-elements 1;
+      leaf id { type uint16 { range "1..4094"; } }
+      list command {
+        key "position";
+        ordered-by user;
+        min-elements 1;
+        description
+          "One command per setting or membership. Explicit no forms are
+           removal requests, distinct from an absent setting.";
+        leaf position { type uint32 { range "1..max"; } }
+        leaf operation { type enumeration { enum set; enum remove; } mandatory true; }
+        leaf kind {
+          type enumeration {
+            enum snooping;
+            enum querier;
+            enum fast-leave;
+            enum query-interval;
+            enum last-member-query-interval;
+            enum query-max-response-time;
+            enum version;
+            enum mrouter;
+            enum static-group;
+          }
+          mandatory true;
+        }
+        leaf query-interval-s { type uint16 { range "1..18000"; } units seconds; }
+        leaf last-member-interval-ms { type uint16 { range "100..25500"; } units milliseconds; }
+        leaf max-response-s { type uint8 { range "1..25"; } units seconds; }
+        leaf version { type uint8 { range "1..3"; } }
+        leaf interface {
+          type string { pattern '(Ethernet(0|[1-9][0-9]{0,4})|PortChannel[1-9][0-9]{0,4})'; }
+          description "Local subset. Check port availability on the target platform.";
+        }
+        leaf group { type string; description "IPv4 multicast address."; }
+        must "(operation = 'set' and kind = 'query-interval') = boolean(query-interval-s)";
+        must "(operation = 'set' and kind = 'last-member-query-interval') = boolean(last-member-interval-ms)";
+        must "(operation = 'set' and kind = 'query-max-response-time') = boolean(max-response-s)";
+        must "(operation = 'set' and kind = 'version') = boolean(version)";
+        must "(kind = 'static-group' or kind = 'mrouter') = boolean(interface)";
+        must "(kind = 'static-group') = boolean(group)";
+      }
+    }
+  }
+}

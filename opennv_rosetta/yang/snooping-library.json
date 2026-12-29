@@ -1,0 +1,12 @@
+{
+  "ietf-yang-library:modules-state": {
+    "module-set-id": "opennv-sonic-snooping-2026-12-29",
+    "module": [
+      {
+        "name": "opennv-sonic-snooping",
+        "revision": "2026-12-29",
+        "conformance-type": "implement"
+      }
+    ]
+  }
+}

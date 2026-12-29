@@ -1375,7 +1375,7 @@ sonic,BGP,BGP monitoring,V,SONiC VS 70edc086 CONFIG_DB (local-readback) / Docker
 sonic,BGP,FlowSpec,?,,,,,,,
 sonic,BGP,Link state,?,,,,,,,
 sonic,Multicast,IGMP and MLD,P,SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback),338 339 340,,sonic-frr-igmp-disable sonic-frr-igmp-v2 sonic-frr-igmp-v3,,,
-sonic,Multicast,Snooping,?,IGMP and MLD snooping development (caveat),705,,,,,
+sonic,Multicast,Snooping,?,IGMP and MLD snooping development (caveat) / Supermicro Enterprise Advanced SONiC CLI guide revision 1.0 (caveat),705 947,,,,,
 sonic,Multicast,PIM,P,SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback),335 336 337,,sonic-frr-pim-ecmp sonic-frr-pim-sm sonic-frr-pim-ssm,,,
 sonic,Multicast,MSDP and anycast RP,?,,,,,,,
 sonic,Multicast,VPN multicast,?,,,,,,,

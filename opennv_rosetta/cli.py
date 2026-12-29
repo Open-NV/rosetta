@@ -34,6 +34,8 @@ def main():
         "audit",
         "audit-preview",
         "audit-controller",
+        "parse-supermicro-igmp",
+        "translate-supermicro-igmp",
         "validate",
         "merge",
         "check-sonic-ospf",
@@ -149,6 +151,19 @@ def main():
                 raise ConfigError("Oversized MACsec template")
             print(json.dumps(audit_template(args.template_id, native.decode("ascii")), indent=2))
             return
+        if args.action in {"parse-supermicro-igmp", "translate-supermicro-igmp"}:
+            from . import sonic_snooping
+
+            with args.input.open("rb") as stream:
+                payload = stream.read(8388609)
+            if len(payload) > 8388608:
+                raise ConfigError("Oversized SONiC snooping input")
+            text = payload.decode("ascii")
+            if args.action == "parse-supermicro-igmp":
+                print(json.dumps(sonic_snooping.parse(text), indent=2))
+            else:
+                sys.stdout.write(sonic_snooping.render(decode_json(text)))
+            return
         text = args.input.read_bytes().decode()
         if args.action == "audit-controller":
             from .controller import audit as audit_controller
@@ -261,6 +276,8 @@ def main():
             cli.error("Cannot read or validate a placeholder-only MACsec template")
         if args.action == "audit-operation":
             cli.error("Cannot read or validate the offline declaration")
+        if args.action in {"parse-supermicro-igmp", "translate-supermicro-igmp"}:
+            cli.error("Cannot read or validate a Supermicro IGMP snooping input")
         if args.action == "audit-controller":
             cli.error("Cannot read or validate a Controller policy input")
         if args.action in {

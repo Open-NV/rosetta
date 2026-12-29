@@ -1,8 +1,12 @@
-# Dell Enterprise SONiC distribution examples
+# SONiC distribution CLI examples
+
+The offline inventory separates vendor CLI examples from upstream CONFIG_DB. For VLAN IGMP snooping, see the [Supermicro profile](sonic-supermicro.md). The Dell examples below cover DHCP snooping and PTP.
+
+## Dell Enterprise SONiC
 
 The fixture file [sonic-dell.json](../fixtures/distribution/sonic-dell.json) stores commands documented for Dell Enterprise SONiC. Its `native` strings are distribution CLI snippets. They are not upstream SONiC CONFIG_DB objects and are not inputs to the community CONFIG_DB parser or renderer.
 
-## DHCP snooping
+### DHCP snooping
 
 The IPv4 and IPv6 examples enable snooping globally, enable it on synthetic VLAN 100, and mark synthetic physical port Eth1/1 as trusted. Treat that port as the server-facing port. Client-facing ports remain untrusted by default. The VLAN must exist before the per-VLAN command can take effect.
 
@@ -12,7 +16,7 @@ The IPv6 case is for stateful DHCPv6 service. The article says DHCPv6 snooping w
 
 Verify with `show ip dhcp snooping` or `show ipv6 dhcp snooping`. Validate dynamic bindings in a controlled lab with a known client and server.
 
-## PTP
+### PTP
 
 The L2 PTP case configures a boundary clock with the default IEEE 1588 profile and L2 multicast on two synthetic physical Ethernet ports. Dell's [Enterprise SONiC PTP guide](https://infohub.delltechnologies.com/en-us/l/enterprise-sonic-distribution-by-dell-technologies-networking-use-case-guidebook/precision-time-protocol-ptp-3/2/) describes a single PTP clock, physical-port-only operation, a maximum of 40 PTP ports, and transport restrictions. Dell's [Enterprise SONiC 4.5.0 PTP overview](https://www.dell.com/en-us/infohub/articles/achieve-synchronization-with-dell-enterprise-sonic-precision-time-protocol-ptp) identifies that release as introducing PTPv2.
 
@@ -22,6 +26,6 @@ Use `show ptp` and `show ptp clock` for read-only inspection. Actual synchroniza
 
 The [IPv4 multicast example](https://bbpimassetsp-aza7efghcfa8c2dh.a03.azurefd.net/resources/EN_NET_Manual_EMS1G48-S_Rev1_2512_30887.pdf#page=136) uses a routed source port. The fixture sets a documentation address and leaves interface mode before selecting the source. A routed port with an address may select its own source IP. Verify the effective source, active grandmaster, multicast reachability and timestamp accuracy on the intended hardware. Neither example establishes SyncE support.
 
-## Test boundary
+### Dell test boundary
 
 The focused tests verify fixture shape, exact synthetic command families, source domains, and distribution scope wording. They do not parse these strings as community SONiC, validate them against a Dell CLI, execute commands, or establish hardware support beyond the cited documentation. No VM or switch test is represented by these fixtures.

@@ -97,3 +97,56 @@ def test_example_reviews_do_not_promote_siblings():
     html = render(data)
     for choice in ("mixed", "special", "references", "review", "all-pass", "no-readback"):
         assert f'value="{choice}"' in html
+
+
+def test_distribution_cli_pane_keeps_vendor_examples_out_of_primary_evidence():
+    data = payload()
+    source = Path(__file__).resolve().parents[2] / "fixtures/distribution"
+    fixtures = {
+        case["id"]: (path.stem.removeprefix("sonic-"), case)
+        for path in sorted(source.glob("sonic-*.json"))
+        for case in json.loads(path.read_text(encoding="utf-8"))
+    }
+    for row in data["rows"]:
+        if row["p"] != "sonic":
+            assert not row["distribution_examples"]
+            continue
+        examples = row["distribution_examples"]
+        assert {case["id"] for case in examples} == set(row["distribution_cases"])
+        assert all(case["id"] in fixtures for case in examples)
+        for case in examples:
+            vendor, original = fixtures[case["id"]]
+            assert case == {"vendor": vendor, **original}
+            assert case["id"] not in {primary["id"] for primary in row["examples"]}
+
+    html = render(data)
+    encoded = html.partition('type="application/json">')[2].partition("</script>")[0]
+    assert json.loads(encoded)["rows"] == data["rows"]
+    assert "Vendor-specific CLI supplements" in html
+    assert (
+        "do not count as upstream SONiC CONFIG_DB cases, device readbacks, or support qualification"
+        in html
+    )
+
+
+def test_distribution_vendor_native_text_is_inert_and_script_safe():
+    hostile = {
+        "rows": [
+            {
+                "distribution_examples": [
+                    {
+                        "vendor": "<script>bad()</script>",
+                        "id": "x",
+                        "source": "https://example.invalid/",
+                        "scope": "</script><script>bad()</script>",
+                        "verification": "verify",
+                        "assumption": "assume",
+                        "native": "native",
+                    }
+                ]
+            }
+        ]
+    }
+    html = render(hostile)
+    assert "<script>bad()</script>" not in html
+    assert "innerHTML" not in html

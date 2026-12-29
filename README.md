@@ -45,6 +45,8 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 
 [Autonomous IOS XE route tracking](docs/tracked-static-routes.md#catalyst-8000v-readback) matched all 13 lines on Catalyst 8000V. The probe was unscheduled. [Paired partner inputs](fixtures/devices/wan-tracking/README.md) exercise the separate offline models for VRFs and managed XE.
 
+For [Supermicro Enterprise Advanced SONiC](docs/sonic-supermicro.md), the inventory includes 32 IGMP snooping command sets with independent YANG expectations. The vendor parser preserves VLAN scope, explicit resets, multicast groups and timer units. These examples have offline coverage only.
+
 The [SONiC fabric trials](docs/sonic-fabric-variants.md) preserved all 30 CONFIG_DB inputs, including priority maps, empty masks, scheduler bindings and VXLAN tunnel selection. The [Nexus QoS profiles](docs/nxos-queue-classes.md) cover queue classification, network policy, PFC and system attachments. Physical pause, buffer capacity and ASIC scheduling remain open.
 
 The [SONiC Ethernet and eBGP trials](docs/sonic-ethernet-variants.md) cover 22 CONFIG_DB inputs, from priority-tagged VLAN membership to dual-stack addressing. The [VyOS bridge lab](lab/vyos/bridgevlans/README.md) checks tagged and untagged members and gateway addresses. The [cEOS lab](docs/eos-access-edge.md) tests neighbor discovery timers, a GRE tunnel and SNMP metadata.

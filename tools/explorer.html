@@ -120,7 +120,7 @@ function matches(r){
   const grade=byId("evidence").value;
   if(scope && r.p!==scope || plan && r.plan!==plan) return false;
   if(!matchesOffline(r.examples,byId("offline").value)) return false;
-  if(query && ![r.domain,r.feature,data.variants[r.feature],r.lab_objective,...r.operations,...r.distribution_cases,...r.examples.flatMap(c=>[c.id,...c.issues,...c.missing])].join(" ").toLowerCase().includes(query)) return false;
+  if(query && ![r.domain,r.feature,data.variants[r.feature],r.lab_objective,...r.operations,...r.distribution_cases,...r.distribution_examples.flatMap(c=>[c.vendor,c.id,c.source,c.scope,c.verification,c.assumption,c.native]),...r.examples.flatMap(c=>[c.id,...c.issues,...c.missing])].join(" ").toLowerCase().includes(query)) return false;
   if(["typed","missing","native-only"].includes(grade)) return r.coverage===grade;
   if(grade==="no-readback") return !!r.coverage && !records(r).some(x=>x.evidence==="local-readback");
   if(grade==="research") return r.examples.some(c=>c.source);
@@ -193,13 +193,27 @@ function openRow(host,r){
       add(section,"pre",JSON.stringify(ex.expected,null,2));
     }
   }
+  if(r.distribution_examples.length){
+    add(body,"h3","Vendor-specific CLI supplements");
+    add(body,"p","Separate vendor-native examples. These do not count as upstream SONiC CONFIG_DB cases, device readbacks, or support qualification.","secondary");
+    for(const ex of r.distribution_examples){
+      const section=add(body,"details");
+      add(section,"summary",ex.vendor+" · "+ex.id);
+      for(const key of ["scope","assumption","verification"]) add(section,"p",key[0].toUpperCase()+key.slice(1)+" · "+ex[key]);
+      source(section,ex.source);
+      add(section,"pre",ex.native);
+      if(ex.expected){
+        add(section,"strong","Expected distribution model");
+        add(section,"pre",JSON.stringify(ex.expected,null,2));
+      }
+    }
+  }
   references(body,"Operational examples",r.operations);
   references(body,"Host files",r.host_files);
   references(body,"Setup CLI examples",r.setup_cli);
   references(body,"Manager examples",r.manager_files);
   references(body,"Controller policy files",r.controller_files);
   references(body,"MACsec policy case IDs (fixtures/macsec-variants/variants.json)",r.macsec_variants);
-  references(body,"Distribution case IDs",r.distribution_cases);
   references(body,"FRR and partner files",r.frr_files);
 }
 let page=0;
