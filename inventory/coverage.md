@@ -11,9 +11,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe_sdwan | [271](../fixtures/typed/iosxe_sdwan.json) | [227](../fixtures/research/iosxe_sdwan.json) | 216 | 0 | 95 |
 | nxos | [236](../fixtures/typed/nxos.json) | [389](../fixtures/research/nxos.json) | 360 | 0 | 146 |
 | iosxr | [185](../fixtures/typed/iosxr.json) | [486](../fixtures/research/iosxr.json) | 409 | 52 | 140 |
-| eos | [212](../fixtures/typed/eos.json) | [401](../fixtures/research/eos.json) | 380 | 0 | 156 |
-| sonic | [135](../fixtures/typed/sonic.json) | [501](../fixtures/research/sonic.json) | 498 | 0 | 180 |
-| vyos | [249](../fixtures/typed/vyos.json) | [493](../fixtures/research/vyos.json) | 482 | 0 | 172 |
+| eos | [212](../fixtures/typed/eos.json) | [434](../fixtures/research/eos.json) | 413 | 0 | 156 |
+| sonic | [135](../fixtures/typed/sonic.json) | [507](../fixtures/research/sonic.json) | 504 | 0 | 181 |
+| vyos | [249](../fixtures/typed/vyos.json) | [535](../fixtures/research/vyos.json) | 524 | 0 | 172 |
 
 ## ios
 
@@ -2063,8 +2063,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-vxlan-dci | dc-interconnect | Typed | [Source](https://www.arista.com/en/um-eos/eos-vxlan-configuration) |
 | eos-gre-tunnel | gre-and-ip-tunnels | Typed | [Source](https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=2149) |
 | eos-eapi-https | vendor-apis | Typed | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
-| eos-gnmi-enable | gnmi-and-openconfig | Typed | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
-| eos-gnmi-telemetry | telemetry | Typed | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-gnmi-enable | gnmi-and-openconfig | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-gnmi-telemetry | telemetry | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
 | eos-mac-acl | mac-acls | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 | eos-mac-acl-binding | acl-bindings | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 | eos-copp-lldp | control-plane-policing | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-traffic-management) |
@@ -2386,6 +2386,39 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-largecomm-peer-large | bgp-large-communities | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-largecomm-peer-large-additive | bgp-large-communities | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-largecomm-peer-large-disabled | bgp-large-communities | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-gnmi-named-only | gnmi-and-openconfig | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-gnmi-isolated-scope | gnmi-and-openconfig | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-gnmi-scoped-port | gnmi-and-openconfig | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-gnmi-changed-port | gnmi-and-openconfig | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-gnmi-access-list | gnmi-and-openconfig | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-gnmi-external-acl | gnmi-and-openconfig | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-gnmi-external-ssl | gnmi-and-openconfig | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-gnmi-scoped-ssl | gnmi-and-openconfig | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-gnmi-bare-default | gnmi-and-openconfig | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-gnmi-default-port | gnmi-and-openconfig | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-gnmi-authorize | gnmi-and-openconfig | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-gnmi-transport-shutdown | gnmi-and-openconfig | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-gnmi-transport-resume | gnmi-and-openconfig | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-gnmi-parallel | gnmi-and-openconfig | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-gnmi-separate-vrfs | gnmi-and-openconfig | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-gnmi-capture-named | gnmi-and-openconfig | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-gnmi-capture-changed | gnmi-and-openconfig | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-gnmi-capture-additional | gnmi-and-openconfig | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-gnmi-capture-access | gnmi-and-openconfig | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-gnmi-capture-parallel | gnmi-and-openconfig | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-gnmi-capture-profiles | gnmi-and-openconfig | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/openconfig/) |
+| eos-restconf-named-only | restconf | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/restconf/) |
+| eos-restconf-isolated-scope | restconf | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/restconf/) |
+| eos-restconf-scoped-port | restconf | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/restconf/) |
+| eos-restconf-changed-port | restconf | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/restconf/) |
+| eos-restconf-access-list | restconf | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/restconf/) |
+| eos-restconf-external-acl | restconf | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/restconf/) |
+| eos-restconf-external-ssl | restconf | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/restconf/) |
+| eos-restconf-scoped-ssl | restconf | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/restconf/) |
+| eos-netconf-named-only | netconf | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/netconf/) |
+| eos-netconf-isolated-scope | netconf | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/netconf/) |
+| eos-netconf-scoped-port | netconf | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/netconf/) |
+| eos-netconf-changed-port | netconf | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/netconf/) |
 
 ## sonic
 
@@ -2892,6 +2925,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-arp-svi-disabled-disabled | neighbor-discovery | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang#L145-L159) |
 | sonic-arp-scoped-enabled | neighbor-discovery | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang#L145-L159) |
 | sonic-arp-scoped-disabled | neighbor-discovery | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang#L145-L159) |
+| sonic-ra-mtu-interface-min | ipv6-ra-mtu | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ipv6-nd-common.yang#L114-L121) |
+| sonic-ra-mtu-vlan-combined | ipv6-ra-mtu | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ipv6-nd-common.yang#L114-L121) |
+| sonic-ra-mtu-portchannel-vrf | ipv6-ra-mtu | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ipv6-nd-common.yang#L114-L121) |
+| sonic-ra-mtu-subinterface-max | ipv6-ra-mtu | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ipv6-nd-common.yang#L114-L121) |
+| sonic-ra-mtu-vlan-interval-omitted | ipv6-ra-mtu | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ipv6-nd-common.yang#L114-L121) |
+| sonic-ra-mtu-interface-distinct-from-port-mtu | ipv6-ra-mtu | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ipv6-nd-common.yang#L114-L121) |
 
 ## vyos
 
@@ -3390,3 +3429,45 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-bridge-firewall-tcp-udp-inbound | bridge-firewall | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/bridge.html) |
 | vyos-bridge-firewall-tcp-udp-outbound | bridge-firewall | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/bridge.html) |
 | vyos-bridge-firewall-ethernet-pair | bridge-firewall | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/bridge.html) |
+| vyos-flow-ipfix-ipv6 | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-flow-multicollector-sources | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-flow-timeouts-sampling | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-flow-default-version-port | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-flow-sampling-lower-bound | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-flow-engine-id | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-flow-max-flows | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-flow-egress | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-flow-vrf | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-flow-combined-engine-v5-pair | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-flow-combined-engine-v9-u32 | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-flow-combined-max-egress | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-flow-combined-vrf | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-flow-combined-ipv6-source | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-observability-netflow-v9-ipv4 | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-export-v5-ipv4-port-1025 | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-export-v5-ipv4-port-2055 | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-export-v5-ipv4-port-4739 | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-export-v5-ipv4-port-65535 | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-export-v9-ipv4-port-1025 | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-export-v9-ipv6-port-1025 | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-export-v9-ipv4-port-2055 | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-export-v9-ipv6-port-2055 | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-export-v9-ipv4-port-4739 | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-export-v9-ipv6-port-4739 | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-export-v9-ipv4-port-65535 | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-export-v9-ipv6-port-65535 | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-export-v10-ipv4-port-1025 | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-export-v10-ipv6-port-1025 | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-export-v10-ipv4-port-2055 | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-export-v10-ipv6-port-2055 | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-export-v10-ipv4-port-4739 | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-export-v10-ipv6-port-4739 | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-export-v10-ipv4-port-65535 | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-export-v10-ipv6-port-65535 | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-observability-combined-netflow-v9 | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-observability-combined-dual-ipfix | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-banner-prelogin-single-line | banners | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/login.html) |
+| vyos-banner-postlogin-single-line | banners | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/login.html) |
+| vyos-banner-distinct-stages | banners | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/login.html) |
+| vyos-observability-clock-timezone | clock | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/time-zone.html) |
+| vyos-observability-bmp-ipv4-ipv6-views | bgp-monitoring | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |

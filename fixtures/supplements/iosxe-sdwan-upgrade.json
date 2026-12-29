@@ -1,0 +1,14 @@
+{
+  "profile": "managed-iosxe-catalyst-sdwan-20.18-workflow",
+  "device_mode": "controller",
+  "platform_family": "c8000v",
+  "device_id": "edge-doc-01",
+  "manager_release": "20.18.1",
+  "device_release": "17.9.1a",
+  "image_release": "17.12.5",
+  "image_platform_family": "c8000v",
+  "image_repository": "local",
+  "action": "download-and-upgrade",
+  "schedule": "now",
+  "tloc_extension": false
+}

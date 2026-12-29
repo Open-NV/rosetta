@@ -1,0 +1,65 @@
+module opennv-sdwan-upgrade {
+  yang-version 1.1;
+  namespace "urn:opennv:sdwan-upgrade";
+  prefix osu;
+  organization "OpenNV";
+  description
+    "Offline plan for the documented Cisco Catalyst SD-WAN Manager device
+     software upgrade workflow. This is not a Cisco API request model and
+     does not authorize or execute an upgrade.";
+  revision 2026-12-29 {
+    description "Add a bounded managed IOS XE C8000V workflow plan.";
+    reference
+      "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book/sw-upgrade-workflow.html
+       https://developer.cisco.com/docs/sdwan/find-supported-platform-family/
+       https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/install-upgrade-17-2-later.html";
+  }
+
+  container sdwan-upgrade {
+    container workflow {
+      leaf profile { type enumeration { enum managed-iosxe-catalyst-sdwan-20.18-workflow; } mandatory true; }
+      leaf device-mode { type enumeration { enum controller; } mandatory true; }
+      leaf platform-family { type enumeration { enum c8000v; } mandatory true; }
+      leaf device-id { type string { length "1..63"; pattern '[a-zA-Z][a-zA-Z0-9_.-]*'; } mandatory true; }
+      leaf manager-release { type string { pattern '20[.]18[.]([1-9]|[1-9][0-9])'; } mandatory true; }
+      leaf device-release { type string { pattern '17[.]((8[.]([1-9]|[1-9][0-9])a?)|(9|1[0-8])[.]([1-9]|[1-9][0-9])a?)'; } mandatory true; }
+      leaf image-release { type string { pattern '17[.]((8[.]([1-9]|[1-9][0-9])a?)|(9|1[0-8])[.]([1-9]|[1-9][0-9])a?)'; } mandatory true; }
+      leaf image-platform-family { type enumeration { enum c8000v; } mandatory true; }
+      leaf image-repository { type enumeration { enum local; enum remote-added; } mandatory true; }
+      leaf action { type enumeration { enum download-only; enum download-and-upgrade; } mandatory true; }
+      leaf schedule { type enumeration { enum now; enum later; } mandatory true; }
+      leaf tloc-extension { type boolean; mandatory true; }
+      must "device-release != '17.8.1' and device-release != '17.9.1'" {
+        error-message "The documented admission and schedule floors require the exact a-suffixed release";
+      }
+      must "image-release != '17.8.1' and image-release != '17.9.1'" {
+        error-message "The exact documented 17.8.1a and 17.9.1a floors require the a suffix";
+      }
+      must "not(schedule = 'later') or not(starts-with(device-release, '17.8.'))" {
+        error-message "Scheduled upgrade is documented from IOS XE SD-WAN 17.9.1a";
+      }
+      must "schedule != 'later' or action = 'download-and-upgrade'" {
+        error-message "The 20.18.1 workflow schedules Download and Upgrade";
+      }
+      must "action != 'download-and-upgrade' or
+        number(substring-before(substring-after(image-release, '17.'), '.')) >
+          number(substring-before(substring-after(device-release, '17.'), '.')) or
+        (number(substring-before(substring-after(image-release, '17.'), '.')) =
+          number(substring-before(substring-after(device-release, '17.'), '.')) and
+         number(substring-after(substring-after(translate(image-release, 'a', ''), '17.'), '.')) >
+          number(substring-after(substring-after(translate(device-release, 'a', ''), '17.'), '.')))" {
+        error-message "The local upgrade plan requires a strictly newer target; Cisco downgrade behavior is not modeled";
+      }
+      must "not(tloc-extension = 'true' and action = 'download-and-upgrade' and
+        number(substring-before(substring-after(device-release, '17.'), '.')) <= 9 and
+        ((number(substring-before(substring-after(image-release, '17.'), '.')) = 12 and
+          number(substring-after(substring-after(translate(image-release, 'a', ''), '17.'), '.')) >= 1 and
+          number(substring-after(substring-after(translate(image-release, 'a', ''), '17.'), '.')) <= 4) or
+         (number(substring-before(substring-after(image-release, '17.'), '.')) = 15 and
+          number(substring-after(substring-after(translate(image-release, 'a', ''), '17.'), '.')) >= 1 and
+          number(substring-after(substring-after(translate(image-release, 'a', ''), '17.'), '.')) <= 2)))" {
+        error-message "Cisco documents the TLOC-extension restriction for these upgrade targets";
+      }
+    }
+  }
+}

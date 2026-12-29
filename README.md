@@ -61,6 +61,11 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 
 ## Coverage
 
+- [Ethernet port modes](docs/ethernet-port-modes.md) connects the EOS speed choices and Nexus FEC modes to physical verification steps.
+- [EOS management transport tests](docs/eos-management-transports.md) distinguish stored settings from status reported by the server.
+- [VyOS flow exports and banners](lab/vyos/observability/README.md) and [SONiC advertised MTU](docs/sonic-icmp.md) include isolated readback tests.
+- [Managed C8000V upgrade planning](docs/managed-upgrade.md) checks an offline plan against a limited set of workflow rules.
+
 [Compare BGP large-community policies](docs/bgp-large-communities.md) across the eight profiles. The [five export examples](fixtures/devices/large-communities/README.md) use the same prefix, two large communities and a final deny. The [three cEOS peer tests](docs/bgp-large-communities.md#observed-exports-on-ceosarm-4358m) exercised replacement, addition and suppression on a separately originated route.
 
 [IPv6 PREF64 advertisements](docs/pref64.md) cover EOS, Catalyst hardware examples and VyOS. The [managed IOS XE BFD examples](docs/sdwan-bfd.md) distinguish transport liveness, ordinary and enhanced application measurements and SLA recovery.

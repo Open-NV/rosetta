@@ -26,6 +26,15 @@ bash lab/sonic/run.sh campaign lab/sonic/campaign-arp-12.json
 python3 lab/sonic/compare_campaign.py lab/sonic/campaign-arp-12.json
 ```
 
+The [advertised IPv6 MTU campaign](campaign-ra-mtu-6.json) checks six
+database projections. Run it in a fresh private capture directory with no
+other guest active. Confirm removal of the container before starting another.
+
+```sh
+bash lab/sonic/run.sh campaign lab/sonic/campaign-ra-mtu-6.json
+python3 lab/sonic/compare_campaign.py lab/sonic/campaign-ra-mtu-6.json
+```
+
 ## Ethernet and multihop eBGP
 
 The [fixed manifest](campaign-ethernet-22.json) selects 22 synthetic inputs by ID. Review the [field assertions and boundaries](../../docs/sonic-ethernet-variants.md) and [observed results](../../fixtures/captures/sonic/campaigns/sonic-ethernet-22/manifest.json). Reproduce locally from the repository root after following the image setup below. Export to a new directory to preserve historical evidence.

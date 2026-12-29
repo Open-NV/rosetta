@@ -117,7 +117,14 @@ def validate(cfg):
     for host in cfg.get("name-server", []):
         if ip(host) != host:
             raise ConfigError("Noncanonical DNS resolver")
-    for key in ("snmp-contact", "snmp-location", "login-banner", "motd-banner", "pre-login-banner"):
+    for key in (
+        "snmp-contact",
+        "snmp-location",
+        "login-banner",
+        "motd-banner",
+        "pre-login-banner",
+        "post-login-banner",
+    ):
         if key in cfg:
             text_value(cfg[key])
     for row in cfg.get("log-server", []):
@@ -364,6 +371,8 @@ def vyos(cfg, fields):
             append_unique(cfg, "lldp-interface", value)
         case ("set", "system", "login", "banner", "pre-login", value):
             store(cfg, "pre-login-banner", text_value(value))
+        case ("set", "system", "login", "banner", "post-login", value):
+            store(cfg, "post-login-banner", text_value(value))
         case ("set", "system", "syslog", "remote", host, "facility", "all", "level", level):
             if level not in {"emerg", "alert", "crit", "err", "warning", "notice", "info", "debug"}:
                 return False
@@ -489,6 +498,8 @@ def lines(platform, cfg):
         out.extend("set service lldp interface " + name for name in cfg.get("lldp-interface", []))
         if value := cfg.get("pre-login-banner"):
             out.append("set system login banner pre-login " + shlex.quote(value))
+        if value := cfg.get("post-login-banner"):
+            out.append("set system login banner post-login " + shlex.quote(value))
     for kind in ("motd", "login"):
         if value := cfg.get(kind + "-banner"):
             if platform == "iosxe_sdwan":

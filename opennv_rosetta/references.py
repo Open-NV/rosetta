@@ -513,6 +513,33 @@ def check_references(
         for key in ("monitor", "sampler", "tracker"):
             if key in entry.get("attachment", {}):
                 ref("flow-interface-" + key, index, entry["attachment"][key] in flow_names[key])
+    if flows.get("profile") == "vyos":
+        if "vrf" in flows:
+            ref("flow-export-vrf", 1, flows["vrf"] in vrfs)
+        local_flow_interfaces = {
+            row["name"]
+            for row in interfaces
+            if "vrf" not in flows or row["config"].get("vrf") == flows["vrf"]
+        }
+        local_flow_addresses = {
+            str(ip_interface(prefix).ip)
+            for row in interfaces
+            if row["name"] in local_flow_interfaces
+            for prefix in row["config"].get("address", [])
+            if "/" in prefix
+        }
+        for index, entry in enumerate(flows.get("flow-collector", []), 1):
+            if "source-interface" in entry:
+                source = entry["source-interface"]
+                ref("flow-collector-source", index, source in interface_names)
+                if source in interface_names and "vrf" in flows:
+                    ref("flow-collector-source-vrf", index, source in local_flow_interfaces)
+            if "source-address" in entry:
+                ref(
+                    "flow-collector-local-address",
+                    index,
+                    entry["source-address"] in local_flow_addresses,
+                )
     for index, entry in enumerate(flows.get("flow-exporter", []), 1):
         if "source-interface" in entry:
             ref("flow-exporter-source", index, entry["source-interface"] in interface_names)
@@ -706,6 +733,20 @@ def check_references(
                     ref("pbr-svi-feature", index, "interface-vlan" in nxos_features)
     if vrf := device.get("management-apis", {}).get("eos-netconf-ssh", {}).get("vrf"):
         ref("netconf-ssh-vrf", 1, vrf in vrfs or vrf == "default")
+    https = device.get("management-apis", {}).get("eos-restconf-https")
+    for label, transports in (
+        ("eos-gnmi", device.get("telemetry", {}).get("eos-gnmi", {}).get("grpc-transport", [])),
+        ("eos-restconf", [https] if https else []),
+    ):
+        for index, transport in enumerate(transports, 1):
+            if vrf := transport.get("vrf"):
+                ref(label + "-vrf", index, vrf in vrfs or vrf == "default")
+            if acl := transport.get("ip-access-group"):
+                row = acl_rows.get(("eos", "ipv4", acl))
+                ref(label + "-standard-acl", index, row is not None and row["type"] == "standard")
+            if "ssl-profile" in transport:
+                # A name alone cannot establish an installed EOS SSL profile.
+                ref(label + "-ssl-profile", index, False)
     if vrf := device.get("management-apis", {}).get("xr-netconf-vrf"):
         ref("netconf-ssh-vrf", 1, vrf in vrfs)
     if "ios-netconf" in system:

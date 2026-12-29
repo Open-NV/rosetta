@@ -163,6 +163,10 @@ PLANS = {
 # Files in this index never provide primary configuration or image credit.
 SUPPLEMENT_FILES = {
     ("iosxe", "SPAN and ERSPAN"): ("fixtures/supplements/iosxe-smx-span.json",),
+    ("iosxe_sdwan", "Boot and upgrade"): (
+        "fixtures/supplements/iosxe-sdwan-upgrade.json",
+        "docs/managed-upgrade.md",
+    ),
     ("ios", "Packet capture"): (
         "fixtures/operational/cisco-ethernet-capture-ios.txt",
         "fixtures/operational/cisco-ethernet-capture-ios.json",

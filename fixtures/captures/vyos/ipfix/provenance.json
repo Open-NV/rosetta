@@ -1,0 +1,28 @@
+{
+  "platform": "vyos",
+  "command": "bash lab/vyos/run.sh ipfix",
+  "runner_revision": "bc1e1d41e7a3c2dabbe171af57cdfcf047e6597a",
+  "runner_sha256": {
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/vyos/run.sh": "2258a8018e275d940bb12831e012c2911c9cc8eb836b0e4bc826ece331f4b86e",
+    "lab/vyos/run-container.sh": "420b6242db5eb15bd20e9dcb53f0c407dece3ba7e884d9386626f0634353da27",
+    "lab/vyos/run-container.py": "783a4bcefd280f214b7c50e18ab6069343ddf92eb4e079c9b7e5c56497f72b73",
+    "lab/vyos/macsec/run.exp": "ffe20d6c770b0733ae188bb5eaa20dc98d04c7b246eb6692d13bcfe74125c6a6",
+    "lab/vyos/validate-extra.py": "f0f3934714789756881e0792928563a9d733f22ebcce235ddda118211836ae48",
+    "lab/vyos/forwarding/probe.py": "cd2e537abe58ef8adad406b5abdab78edf601f7f67a9cef4a80764e4f5df380a",
+    "lab/vyos/observability/bundle.py": "1945382edcbb550c378f9b79c343137970807ce750efcc8d447577cb0ce1b154",
+    "lab/vyos/observability/probe.py": "2b85d7fc5e302e18d8def20c02232a466e6780657cb5c4addf7863ff1d0b9d7b",
+    "lab/vyos/observability/report.py": "2bb47d1fabd29f11d1957c49ac2558207387d9fd6e74cb26068f3342bf4dee88",
+    "lab/vyos/observability/ipfix.py": "22b3b267c776e2935740448d85f85d07ae65ce8c467ae624bdbd45241b0da0ba",
+    "lab/vyos/observability/ipfix.set": "9d2f83ec4719b12eaf3e2913f2f4514072858ef4f82b039da030e8a94b38c28b"
+  },
+  "artifact_sha256": {
+    "trial.json": "18348b2c0243634e24435c964a20f5a32ba2ca11cedc4b252b7a3dfd117d00d4",
+    "running-readback.set": "30b883f1edd7c9e7fd5533a95084efa8f456c6f187c3a7b9e80b9feb8b36fb9f",
+    "candidate.set": "9d2f83ec4719b12eaf3e2913f2f4514072858ef4f82b039da030e8a94b38c28b"
+  },
+  "started_utc": "2026-12-29T20:20:53Z",
+  "finished_utc": "2026-12-29T20:25:30Z",
+  "scope": "One signed VyOS live ISO, four guest-only Ethernet NICs. The set and commit succeeded. The exported lines are the eleven exact scoped token sequences reconstructed in input order with the observed quote positions.",
+  "limitations": "This tests the selected configuration only. No IPFIX packets, login session behavior, persistence or timezone behavior was tested. Both Ethernet interfaces exist in the guest topology, outside the fragment."
+}

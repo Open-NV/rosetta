@@ -1083,6 +1083,121 @@
       }
     }
   },
+  "nxos-n9k-fec-auto-25g": {
+    "native_sha256": "51beeb8b8592e02e3efeab07aba51257747735eedc0f914657fc8a6a3f1356ee",
+    "statements": 2,
+    "syntax_sha256": "c22c5923c0ef8a27cf4dad86a70c7a180c2127ea2294b5d8bd397738f82b22f9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "fec": "auto",
+                  "profile": "nxos"
+                },
+                "name": "Ethernet1/1"
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-n9k-fec-fc-fec-25g": {
+    "native_sha256": "fefa4d1d2de7bce6d22dd71aa86b66eb10eb582719cd4114925c8d2b07582d4f",
+    "statements": 2,
+    "syntax_sha256": "2a7e679d8af978b96c77b03036197e3e11bd932e1cf5c2e9371be974bf32c260",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "fec": "fc-fec",
+                  "profile": "nxos"
+                },
+                "name": "Ethernet1/1"
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-n9k-fec-off-25g": {
+    "native_sha256": "45e1159cd9da0c1f471cdaa38e6d409fe81cedc0c7466197ac62f8ae64d9d8a9",
+    "statements": 2,
+    "syntax_sha256": "9f192ee4d44038c9f50fe28e496b15cc0fdc06f4accd2c4d4a203645381ea83d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "fec": "off",
+                  "profile": "nxos"
+                },
+                "name": "Ethernet1/1"
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-n9k-fec-rs-cons16-25g": {
+    "native_sha256": "bb42cb6964642ee59b6ca4e34b7e5544ebc95ea8f3733d3af99fb493fbdb96cd",
+    "statements": 2,
+    "syntax_sha256": "5b564a406ca5e53250cc2b3bc1a959a66263a3f6eed4f37d2913112dbfc41090",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "fec": "rs-cons16",
+                  "profile": "nxos"
+                },
+                "name": "Ethernet1/1"
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-n9k-fec-rs-fec-100g": {
+    "native_sha256": "2b00d575c301904d28a4a83f0ad56c1a1cd0d9f1488ee61542beebf561d46b6a",
+    "statements": 2,
+    "syntax_sha256": "76d4f8ea4e8d5e4af8c75a051941bd7bd72fb74c33d0f81550930e4c2f389296",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "fec": "rs-fec",
+                  "profile": "nxos"
+                },
+                "name": "Ethernet1/49"
+              },
+              "name": "Ethernet1/49"
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-n9k-fex-multiple-port-channel-associations": {
     "native_sha256": "4c7a60b2d7c6dab0b5160e6ef62352d18d834337e28ef1f768c74c2df5b7c650",
     "statements": 12,

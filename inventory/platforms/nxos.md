@@ -80,7 +80,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Administrative state | V | — | [Path](../schema/search.md#match-nxos-administrative-state) | [Vector 2](../../fixtures/typed/nxos.json#L1800) | Shutdown, no shutdown, disable, absence, inherited defaults |
 | Frame size | P | — | [Path](../schema/search.md#match-nxos-frame-size) | [Vector 3](../../fixtures/typed/nxos.json#L1686) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
 | Port speed and duplex | H | — | [Path](../schema/search.md#match-nxos-port-speed-and-duplex) | [Plan 2](../../fixtures/hardware/nxos.json#L102) | Autonegotiation, advertise sets, forced mode and partner mismatch |
-| Optics and PHY | H | — | — | [Plan 1](../../fixtures/hardware/nxos.json#L48) | Media type, DOM, laser controls, FEC, polarity and signal loss |
+| Optics and PHY | H | — | — | [Plan 6](../../fixtures/hardware/nxos.json#L48) | Media type, DOM, laser controls, FEC, polarity and signal loss |
 | Ethernet pause | H | — | — | [Plan 1](../../fixtures/hardware/nxos.json#L84) | Transmit and receive control, advertisement, peer response and pause counters |
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |

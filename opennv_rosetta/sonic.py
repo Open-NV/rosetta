@@ -71,9 +71,21 @@ def vlan_sub_interface_config(key, fields):
             cfg["enabled"] = enabled(value)
         elif field == "vrf_name" and isinstance(value, str):
             cfg["vrf"] = vrf_name(value)
+        elif field == "nd_mtu":
+            cfg.setdefault("sonic-ra", {"profile": "sonic"})["nd-mtu"] = ra_mtu(value)
         else:
             raise ConfigError("Unsupported SONiC VLAN subinterface field")
     return cfg
+
+
+def ra_mtu(value):
+    """Decode CONFIG_DB's decimal string for the IPv6 RA MTU option."""
+    if not isinstance(value, str) or not re.fullmatch(r"[1-9][0-9]{0,4}", value):
+        raise ConfigError("Invalid SONiC RA MTU")
+    number = int(value)
+    if number > 65535:
+        raise ConfigError("Invalid SONiC RA MTU")
+    return number
 
 
 def port_config(table, key, fields):
@@ -146,27 +158,38 @@ def vlan_member(key, fields):
 
 
 def validate_ra(name, ra):
-    if not re.fullmatch(r"Vlan[1-9][0-9]{0,3}", name) or int(name[4:]) > 4094:
-        raise ConfigError("SONiC router advertisements require a VLAN interface")
+    table = interface_table(name)
+    if table == "LOOPBACK_INTERFACE":
+        raise ConfigError("SONiC router advertisements do not support loopbacks")
     if (
         not isinstance(ra, dict)
         or ra.get("profile") != "sonic"
-        or set(ra) - {"profile", "interval-s", "other-configuration"}
+        or set(ra) - {"profile", "interval-s", "other-configuration", "nd-mtu"}
         or len(ra) == 1
     ):
         raise ConfigError("Invalid SONiC RA configuration")
+    if table != "VLAN_INTERFACE" and set(ra) & {"interval-s", "other-configuration"}:
+        raise ConfigError("SONiC RA interval and O flag require a VLAN interface")
     if "interval-s" in ra and (
         type(ra["interval-s"]) is not int or not 1 <= ra["interval-s"] <= 1800
     ):
         raise ConfigError("Invalid SONiC RA interval")
     if "other-configuration" in ra and type(ra["other-configuration"]) is not bool:
         raise ConfigError("Invalid SONiC RA O flag")
+    if "nd-mtu" in ra and (type(ra["nd-mtu"]) is not int or not 1 <= ra["nd-mtu"] <= 65535):
+        raise ConfigError("Invalid SONiC RA MTU")
 
 
 def write_interface(result, row):
     name, cfg = row["name"], row["config"]
     table = interface_table(name)
-    if table == "VLAN_SUB_INTERFACE" and set(cfg) - {"name", "address", "enabled", "vrf"}:
+    if table == "VLAN_SUB_INTERFACE" and set(cfg) - {
+        "name",
+        "address",
+        "enabled",
+        "vrf",
+        "sonic-ra",
+    }:
         raise ConfigError("Unsupported SONiC VLAN subinterface attribute")
     if "sonic-ra" in cfg:
         validate_ra(name, cfg["sonic-ra"])
@@ -224,6 +247,7 @@ def write_interface(result, row):
         "sonic-mpls-enabled",
         "sonic-proxy-arp",
         "sonic-grat-arp",
+        "sonic-ra",
     } & cfg.keys() or table not in {
         "INTERFACE",
         "PORTCHANNEL_INTERFACE",
@@ -245,5 +269,7 @@ def write_interface(result, row):
                 entries[name]["nd_ra_interval"] = str(ra["interval-s"])
             if "other-configuration" in ra:
                 entries[name]["nd_other_config_flag"] = str(ra["other-configuration"]).lower()
+            if "nd-mtu" in ra:
+                entries[name]["nd_mtu"] = str(ra["nd-mtu"])
         for addr in cfg.get("address", []):
             entries[f"{name}|{addr}"] = {}

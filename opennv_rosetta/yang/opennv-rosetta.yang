@@ -1701,6 +1701,8 @@ module opennv-rosetta {
     }
     container flow-export {
       presence "Typed flow-export candidate";
+      must "profile != 'vyos' or count(flow-interface) > 0";
+      must "profile != 'vyos' or count(flow-collector) > 0";
       leaf profile {
         type enumeration {
           enum ios;
@@ -1763,7 +1765,10 @@ module opennv-rosetta {
       leaf mode { type enumeration { enum sampled; enum hardware; } }
       leaf enabled { type boolean; }
       leaf sample-rate { type uint32; }
-      leaf version { type uint8; }
+      leaf version {
+        type uint8;
+        must ". = '5' or . = '9' or . = '10'";
+      }
       list flow-tracker {
         key flow-name;
         leaf flow-name { type string; }
@@ -1788,7 +1793,41 @@ module opennv-rosetta {
       list flow-collector {
         key flow-address;
         leaf flow-address { type ip-literal; }
-        leaf port { type uint16; mandatory true; }
+        leaf port { type uint16 { range "1025..65535"; } }
+        leaf source-address { type ip-literal; }
+        leaf source-interface {
+          type string { length "1..15"; pattern '[A-Za-z0-9_.:-]+'; }
+        }
+        must "not(source-address and source-interface)";
+      }
+      leaf enable-egress {
+        type boolean;
+        must "../profile = 'vyos' and . = 'true'";
+      }
+      leaf engine-id {
+        type string {
+          pattern "(0|[1-9][0-9]{0,9})|([0-9]|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5]):([0-9]|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])";
+        }
+        must "../profile = 'vyos'";
+        must "(../version = '5' and ((contains(., ':')) or (number(.) <= 255))) or ((not(../version) or ../version = '9' or ../version = '10') and not(contains(., ':')) and number(.) <= 4294967295)";
+        description "VyOS NetFlow engine ID. The pinned CLI accepts 0..255 or two 0..255 components for v5, and one uint32 for v9/IPFIX.";
+      }
+      leaf max-flows {
+        type uint32;
+        must "../profile = 'vyos'";
+      }
+      leaf active-timeout {
+        type uint32 { range "0..2147483647"; }
+        must "../profile = 'vyos'";
+      }
+      leaf inactive-timeout {
+        type uint32 { range "0..2147483647"; }
+        must "../profile = 'vyos'";
+      }
+      leaf sampling-rate { type uint32; must "../profile = 'vyos'"; }
+      leaf vrf {
+        type string { length "1..15"; pattern '[A-Za-z0-9_-]+'; }
+        must "../profile = 'vyos'";
       }
     }
     container telemetry {
@@ -1800,7 +1839,11 @@ module opennv-rosetta {
       leaf model-driven { type boolean; }
       leaf explicit-commit { type boolean; must "../profile = 'iosxr'"; }
       leaf telemetry-enabled { type boolean; }
-      leaf eos-gnmi-enabled { type boolean; }
+      leaf eos-gnmi-enabled {
+        type boolean;
+        must "../profile = 'eos' and . = 'true'";
+        description "Historical name for the gNMI context marker. No runtime status is inferred.";
+      }
       container gnmi {
         presence "gNMI or gRPC agent configuration";
         leaf port { type uint16; must "../../profile = 'iosxr'"; }
@@ -1881,8 +1924,32 @@ module opennv-rosetta {
       }
       container eos-gnmi {
         presence "Arista EOS gNMI management API";
-        leaf enabled { type boolean; }
-        leaf transport { type enumeration { enum grpc-default; } }
+        must "../profile = 'eos' and ../eos-gnmi-enabled = 'true'";
+        must "enabled or transport or grpc-transport";
+        leaf enabled {
+          type boolean;
+          must ". = 'true'";
+          description "Explicit API-level no shutdown only. Requires release review.";
+        }
+        leaf transport {
+          type enumeration { enum grpc-default; }
+          must "not(../grpc-transport)";
+          description "A single default gRPC transport without options.";
+        }
+        list grpc-transport {
+          key name;
+          ordered-by user;
+          leaf name { type identifier; }
+          leaf port { type uint16 { range "1..65535"; } }
+          leaf vrf { type identifier; }
+          leaf ip-access-group { type identifier; }
+          leaf ssl-profile { type identifier; }
+          leaf authorization-requests { type boolean; must ". = 'true'"; }
+          leaf shutdown {
+            type boolean;
+            description "True for shutdown, false for explicit no shutdown. Absence makes no assertion.";
+          }
+        }
       }
     }
     container vyos-vpn {
@@ -5459,6 +5526,9 @@ module opennv-rosetta {
       }
       container eos-restconf-https {
         presence "Named EOS HTTPS transport inside RESTCONF management mode.";
+        leaf vrf { type identifier; }
+        leaf ip-access-group { type identifier; }
+        leaf ssl-profile { type identifier; }
         leaf name { type identifier; mandatory true; }
         leaf port { type uint16 { range "1..65535"; } }
       }
@@ -6532,6 +6602,13 @@ module opennv-rosetta {
         leaf login-banner { type string { length "1..2048"; } }
         leaf motd-banner { type string { length "1..2048"; } }
         leaf pre-login-banner { type string { length "1..2048"; } }
+        leaf post-login-banner {
+          type string { length "1..2048"; }
+          description
+            "VyOS message shown after successful authentication. Literal
+             backslash-n multiline encoding is not modeled; safe single-line
+             values only are rendered by the offline VyOS CLI adapter.";
+        }
         container time-zone {
           presence "Named time zone or explicit UTC offset.";
           leaf name { type identifier; mandatory true; }
@@ -7268,17 +7345,84 @@ module opennv-rosetta {
             leaf other-configuration { type boolean; }
           }
           container sonic-ra {
-            presence "SONiC VLAN_INTERFACE router-advertisement options are present.";
-            description "SONiC VLAN_INTERFACE router-advertisement options.";
+            presence "SONiC IPv6 router-advertisement options are present.";
+            description "SONiC IPv6 router-advertisement options. nd-mtu is the MTU option carried in an RA, not a local interface MTU.";
             leaf profile { type enumeration { enum sonic; } mandatory true; }
             leaf interval-s { type uint16 { range "1..1800"; } units seconds; }
             leaf other-configuration { type boolean; }
+            leaf nd-mtu { type uint32 { range "1..65535"; } units octets; }
           }
           leaf vrf { type identifier; }
           container ethernet {
             presence "Explicit physical Ethernet link controls on this profile.";
             leaf profile { type cli-profile; mandatory true; }
             leaf speed-mbps { type uint32 { range "1..1600000"; } units "Mbit/s"; }
+            leaf eos-speed-mode {
+              type enumeration {
+                enum "10mfull";
+                enum "10mhalf";
+                enum "auto 10mfull";
+                enum "auto 10mhalf";
+                enum "100mfull";
+                enum "100mhalf";
+                enum "auto 100mfull";
+                enum "auto 100mhalf";
+                enum "sfp-1000baset auto 100full";
+                enum "1g";
+                enum "auto 1g";
+                enum "auto 1gfull";
+                enum "auto 2.5g";
+                enum "auto 2.5gfull";
+                enum "auto 5g";
+                enum "auto 5gfull";
+                enum "10g";
+                enum "auto 10g";
+                enum "auto 10gfull";
+                enum "25g";
+                enum "auto 25g";
+                enum "auto 25gfull";
+                enum "forced 25gfull";
+                enum "40g";
+                enum "40g-4";
+                enum "auto 40g-4";
+                enum "50g";
+                enum "50g-1";
+                enum "50g-2";
+                enum "auto 50g-1";
+                enum "auto 50g-2";
+                enum "auto 50gfull";
+                enum "forced 50gfull";
+                enum "100g";
+                enum "100g-1";
+                enum "100g-2";
+                enum "100g-4";
+                enum "auto 100g-1";
+                enum "auto 100g-2";
+                enum "auto 100g-4";
+                enum "200g";
+                enum "200g-1";
+                enum "200g-2";
+                enum "200g-4";
+                enum "auto 200g-1";
+                enum "auto 200g-2";
+                enum "auto 200g-4";
+                enum "400g";
+                enum "400g-2";
+                enum "400g-4";
+                enum "400g-8";
+                enum "auto 400g-2";
+                enum "auto 400g-4";
+                enum "auto 400g-8";
+                enum "800g-4";
+                enum "800g-8";
+                enum "auto 800g-4";
+                enum "auto 800g-8";
+                enum "1.6t-8";
+                enum "auto 1.6t-8";
+              }
+              must "../profile = 'eos' and ../speed-mbps";
+              description "Exact EOS interface speed choice, including any lane count. No optical or negotiation outcome is inferred.";
+            }
             leaf speed-auto { type boolean; must ". = 'true'"; }
             container poe {
               presence "Explicit port power configuration.";
@@ -7303,7 +7447,20 @@ module opennv-rosetta {
             leaf duplex { type enumeration { enum auto; enum full; enum half; } }
             leaf autonegotiation { type boolean; }
             leaf port-settings { type boolean; must ". = 'true'"; description "Catalyst combined syntax."; }
-            leaf fec { type enumeration { enum open; enum standard; enum rs-ieee; } }
+            leaf fec {
+              type enumeration {
+                enum open;
+                enum standard;
+                enum rs-ieee;
+                enum rs-cons16;
+                enum rs-fec;
+                enum fc-fec;
+                enum auto;
+                enum off;
+              }
+              must "(../profile = 'eos' and . = 'open') or (../profile = 'iosxr' and . = 'standard') or (../profile = 'nxos' and . != 'open' and . != 'standard')";
+              description "Explicit interface FEC request. Verify the operational mode on both physical endpoints.";
+            }
             leaf receive-pause { type boolean; }
             leaf send-pause { type boolean; }
             leaf disable-flow-control { type boolean; must ". = 'true'"; }

@@ -1,0 +1,468 @@
+{
+  "plan_sha256": "a0cb0e652962c876a6265331debb141e959d9fa6135ca50c02e4ccc932ecdad2",
+  "phases": {
+    "access": {
+      "results": [
+        [
+          "prompt",
+          1
+        ],
+        [
+          "prompt",
+          2
+        ],
+        [
+          "prompt",
+          2
+        ],
+        [
+          "prompt",
+          3
+        ],
+        [
+          "prompt",
+          3
+        ],
+        [
+          "prompt",
+          3
+        ],
+        [
+          "prompt",
+          3
+        ],
+        [
+          "prompt",
+          3
+        ],
+        [
+          "prompt",
+          3
+        ],
+        [
+          "prompt",
+          3
+        ],
+        [
+          "prompt",
+          3
+        ],
+        [
+          "prompt",
+          3
+        ]
+      ],
+      "immediate": {
+        "indices": [
+          0,
+          4,
+          5,
+          7,
+          6,
+          8,
+          9,
+          10,
+          11,
+          13,
+          12,
+          14,
+          15,
+          17,
+          16,
+          18,
+          1,
+          2,
+          3
+        ],
+        "unexpected": 0,
+        "duplicates": 0,
+        "status": {
+          "management api gnmi": {
+            "enabled": "no",
+            "servers": []
+          },
+          "management api netconf": {
+            "enabled": "yes",
+            "servers": [
+              [
+                10830,
+                "LAB-API"
+              ]
+            ]
+          },
+          "management api restconf": {
+            "enabled": "no",
+            "servers": []
+          }
+        }
+      },
+      "repeat": {
+        "indices": [
+          0,
+          4,
+          5,
+          7,
+          6,
+          8,
+          9,
+          10,
+          11,
+          13,
+          12,
+          14,
+          15,
+          17,
+          16,
+          18,
+          1,
+          2,
+          3
+        ],
+        "unexpected": 0,
+        "duplicates": 0,
+        "status": {
+          "management api gnmi": {
+            "enabled": "yes",
+            "servers": [
+              [
+                16030,
+                "LAB-API"
+              ]
+            ]
+          },
+          "management api netconf": {
+            "enabled": "yes",
+            "servers": [
+              [
+                10830,
+                "LAB-API"
+              ]
+            ]
+          },
+          "management api restconf": {
+            "enabled": "no",
+            "servers": []
+          }
+        }
+      }
+    },
+    "parallel": {
+      "results": [
+        [
+          "diagnostic",
+          1
+        ],
+        [
+          "diagnostic",
+          1
+        ],
+        [
+          "prompt",
+          3
+        ]
+      ],
+      "immediate": {
+        "indices": [
+          0,
+          4,
+          5,
+          23,
+          7,
+          6,
+          8,
+          9,
+          10,
+          11,
+          13,
+          12,
+          14,
+          15,
+          17,
+          16,
+          18,
+          1,
+          2,
+          3
+        ],
+        "unexpected": 0,
+        "duplicates": 0,
+        "status": {
+          "management api gnmi": {
+            "enabled": "no",
+            "servers": []
+          },
+          "management api netconf": {
+            "enabled": "yes",
+            "servers": [
+              [
+                10830,
+                "LAB-API"
+              ]
+            ]
+          },
+          "management api restconf": {
+            "enabled": "no",
+            "servers": []
+          }
+        }
+      },
+      "repeat": {
+        "indices": [
+          0,
+          4,
+          5,
+          23,
+          7,
+          6,
+          8,
+          9,
+          10,
+          11,
+          13,
+          12,
+          14,
+          15,
+          17,
+          16,
+          18,
+          1,
+          2,
+          3
+        ],
+        "unexpected": 0,
+        "duplicates": 0,
+        "status": {
+          "management api gnmi": {
+            "enabled": "no",
+            "servers": []
+          },
+          "management api netconf": {
+            "enabled": "yes",
+            "servers": [
+              [
+                10830,
+                "LAB-API"
+              ]
+            ]
+          },
+          "management api restconf": {
+            "enabled": "no",
+            "servers": []
+          }
+        }
+      }
+    },
+    "resumed": {
+      "results": [
+        [
+          "prompt",
+          3
+        ]
+      ],
+      "immediate": {
+        "indices": [
+          0,
+          4,
+          5,
+          7,
+          6,
+          8,
+          9,
+          10,
+          11,
+          13,
+          12,
+          14,
+          15,
+          17,
+          16,
+          18,
+          1,
+          2,
+          3
+        ],
+        "unexpected": 0,
+        "duplicates": 0,
+        "status": {
+          "management api gnmi": {
+            "enabled": "yes",
+            "servers": [
+              [
+                16030,
+                "LAB-API"
+              ]
+            ]
+          },
+          "management api netconf": {
+            "enabled": "yes",
+            "servers": [
+              [
+                10830,
+                "LAB-API"
+              ]
+            ]
+          },
+          "management api restconf": {
+            "enabled": "no",
+            "servers": []
+          }
+        }
+      },
+      "repeat": {
+        "indices": [
+          0,
+          4,
+          5,
+          7,
+          6,
+          8,
+          9,
+          10,
+          11,
+          13,
+          12,
+          14,
+          15,
+          17,
+          16,
+          18,
+          1,
+          2,
+          3
+        ],
+        "unexpected": 0,
+        "duplicates": 0,
+        "status": {
+          "management api gnmi": {
+            "enabled": "yes",
+            "servers": [
+              [
+                16030,
+                "LAB-API"
+              ]
+            ]
+          },
+          "management api netconf": {
+            "enabled": "yes",
+            "servers": [
+              [
+                10830,
+                "LAB-API"
+              ]
+            ]
+          },
+          "management api restconf": {
+            "enabled": "no",
+            "servers": []
+          }
+        }
+      }
+    },
+    "profiles": {
+      "results": [
+        [
+          "prompt",
+          3
+        ],
+        [
+          "prompt",
+          3
+        ]
+      ],
+      "immediate": {
+        "indices": [
+          0,
+          4,
+          5,
+          26,
+          7,
+          6,
+          8,
+          9,
+          10,
+          11,
+          13,
+          12,
+          14,
+          15,
+          25,
+          17,
+          16,
+          18,
+          1,
+          2,
+          3
+        ],
+        "unexpected": 0,
+        "duplicates": 0,
+        "status": {
+          "management api gnmi": {
+            "enabled": "no",
+            "servers": []
+          },
+          "management api netconf": {
+            "enabled": "yes",
+            "servers": [
+              [
+                10830,
+                "LAB-API"
+              ]
+            ]
+          },
+          "management api restconf": {
+            "enabled": "no",
+            "servers": []
+          }
+        }
+      },
+      "repeat": {
+        "indices": [
+          0,
+          4,
+          5,
+          26,
+          7,
+          6,
+          8,
+          9,
+          10,
+          11,
+          13,
+          12,
+          14,
+          15,
+          25,
+          17,
+          16,
+          18,
+          1,
+          2,
+          3
+        ],
+        "unexpected": 0,
+        "duplicates": 0,
+        "status": {
+          "management api gnmi": {
+            "enabled": "no",
+            "servers": []
+          },
+          "management api netconf": {
+            "enabled": "yes",
+            "servers": [
+              [
+                10830,
+                "LAB-API"
+              ]
+            ]
+          },
+          "management api restconf": {
+            "enabled": "no",
+            "servers": []
+          }
+        }
+      }
+    }
+  },
+  "preflight": true,
+  "complete": true
+}

@@ -4643,6 +4643,617 @@
       }
     }
   },
+  "eos-gnmi-access-list": {
+    "native_sha256": "36e6282a6c80ed5d3a1c0cbd398de8c55e0166fc31a17ed4a40199891bc86633",
+    "statements": 6,
+    "syntax_sha256": "92a229c02286921f500edc5f33f9d5189b2ef00a2b8ebe4d46be08ca382a2eef",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "192.0.2.0/24"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "position": 2,
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-OPS",
+              "platform": "eos",
+              "type": "standard"
+            }
+          ]
+        },
+        "telemetry": {
+          "eos-gnmi": {
+            "grpc-transport": [
+              {
+                "ip-access-group": "LAB-OPS",
+                "name": "LABRPC"
+              }
+            ]
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-gnmi-authorize": {
+    "native_sha256": "add4832d53b4a53d1a049d2d7f66e19b18a841eed0789e00199c601983accd83",
+    "statements": 3,
+    "syntax_sha256": "d47f005accaa067fd3dd6ac190b9db67b73b929286c52fafdb8f0472dbc4b251",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "eos-gnmi": {
+            "grpc-transport": [
+              {
+                "authorization-requests": true,
+                "name": "LABRPC"
+              }
+            ]
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-gnmi-bare-default": {
+    "native_sha256": "b9cf420ff44eb0bee8284d69c5b6e4eaa89c4bf7823887653916f27c52ff11a1",
+    "statements": 2,
+    "syntax_sha256": "d4fa0aefd20c1e2e6c2564a715be92ee4a54605fa34f5ad6b623053abfec89a3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "eos-gnmi": {
+            "transport": "grpc-default"
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-gnmi-capture-access": {
+    "native_sha256": "979acb4c48933214ab7c9cbb46318307de3801535348012649d4bd9d6ea10dcd",
+    "statements": 19,
+    "syntax_sha256": "04d48b4b0a97a978fa8171709f3f47706c6b9947b580c00e048308b27af0e998",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "192.0.2.0/24"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "position": 2,
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-OPS",
+              "platform": "eos",
+              "type": "standard"
+            }
+          ]
+        },
+        "management-apis": {
+          "eos-netconf-context": true,
+          "eos-netconf-ssh": {
+            "name": "LABSSH",
+            "port": 10830,
+            "vrf": "LAB-API"
+          },
+          "eos-restconf-context": true,
+          "eos-restconf-https": {
+            "ip-access-group": "LAB-OPS",
+            "name": "LABHTTPS",
+            "port": 16020,
+            "vrf": "LAB-API"
+          },
+          "profile": "eos"
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "LAB-API"
+              },
+              "name": "LAB-API"
+            }
+          ]
+        },
+        "telemetry": {
+          "eos-gnmi": {
+            "grpc-transport": [
+              {
+                "authorization-requests": true,
+                "ip-access-group": "LAB-OPS",
+                "name": "LABRPC",
+                "port": 16030,
+                "vrf": "LAB-API"
+              }
+            ]
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-gnmi-capture-additional": {
+    "native_sha256": "c6ad3438fed560d73569fe0a450af3a7358cf2c47c2eeab76ff730aac5fd99a5",
+    "statements": 20,
+    "syntax_sha256": "9a764ea669bbe35721e2d9f9e1f3b687a8f816801f28f2e5b4efa1c445d0a80a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "192.0.2.0/24"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "position": 2,
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-OPS",
+              "platform": "eos",
+              "type": "standard"
+            }
+          ]
+        },
+        "management-apis": {
+          "eos-netconf-context": true,
+          "eos-netconf-ssh": {
+            "name": "LABSSH",
+            "port": 10830,
+            "vrf": "LAB-API"
+          },
+          "eos-restconf-context": true,
+          "eos-restconf-https": {
+            "name": "LABHTTPS",
+            "port": 16020,
+            "vrf": "LAB-API"
+          },
+          "profile": "eos"
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "LAB-API"
+              },
+              "name": "LAB-API"
+            }
+          ]
+        },
+        "telemetry": {
+          "eos-gnmi": {
+            "grpc-transport": [
+              {
+                "authorization-requests": true,
+                "ip-access-group": "LAB-OPS",
+                "name": "LABRPC",
+                "port": 16030,
+                "vrf": "LAB-API"
+              },
+              {
+                "name": "default",
+                "port": 16032
+              }
+            ]
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-gnmi-capture-changed": {
+    "native_sha256": "57775139c21445c7f574f624154bfcea848e3ceae0a13de080f0f9814a431baf",
+    "statements": 18,
+    "syntax_sha256": "a60d4e8d40f8607aacc835390226e5225ce9754814dea9c14df33eb9f87ac5db",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "192.0.2.0/24"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "position": 2,
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-OPS",
+              "platform": "eos",
+              "type": "standard"
+            }
+          ]
+        },
+        "management-apis": {
+          "eos-netconf-context": true,
+          "eos-netconf-ssh": {
+            "name": "LABSSH",
+            "port": 10831,
+            "vrf": "LAB-API"
+          },
+          "eos-restconf-context": true,
+          "eos-restconf-https": {
+            "name": "LABHTTPS",
+            "port": 16021,
+            "vrf": "LAB-API"
+          },
+          "profile": "eos"
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "LAB-API"
+              },
+              "name": "LAB-API"
+            }
+          ]
+        },
+        "telemetry": {
+          "eos-gnmi": {
+            "grpc-transport": [
+              {
+                "authorization-requests": true,
+                "ip-access-group": "LAB-OPS",
+                "name": "LABRPC",
+                "port": 16031,
+                "vrf": "LAB-API"
+              }
+            ]
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-gnmi-capture-named": {
+    "native_sha256": "73df212e49dec3acb09f2f2f83da3a4725e3ccd6c94d11600b848c6678899883",
+    "statements": 18,
+    "syntax_sha256": "12ecfd2afc87852230d6f59f1d5d151db81b985eb2e441a83d407b13896cdbc2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "192.0.2.0/24"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "position": 2,
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-OPS",
+              "platform": "eos",
+              "type": "standard"
+            }
+          ]
+        },
+        "management-apis": {
+          "eos-netconf-context": true,
+          "eos-netconf-ssh": {
+            "name": "LABSSH",
+            "port": 10830,
+            "vrf": "LAB-API"
+          },
+          "eos-restconf-context": true,
+          "eos-restconf-https": {
+            "name": "LABHTTPS",
+            "port": 16020,
+            "vrf": "LAB-API"
+          },
+          "profile": "eos"
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "LAB-API"
+              },
+              "name": "LAB-API"
+            }
+          ]
+        },
+        "telemetry": {
+          "eos-gnmi": {
+            "grpc-transport": [
+              {
+                "authorization-requests": true,
+                "ip-access-group": "LAB-OPS",
+                "name": "LABRPC",
+                "port": 16030,
+                "vrf": "LAB-API"
+              }
+            ]
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-gnmi-capture-parallel": {
+    "native_sha256": "c941d3575964e667b6c9f635876084d55af80799f674ccf193aec4cb3239de8a",
+    "statements": 20,
+    "syntax_sha256": "4676affa3beda3b212d27aac41376ed32b6de3bad8fcd75ceff8b3a13339f287",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "192.0.2.0/24"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "position": 2,
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-OPS",
+              "platform": "eos",
+              "type": "standard"
+            }
+          ]
+        },
+        "management-apis": {
+          "eos-netconf-context": true,
+          "eos-netconf-ssh": {
+            "name": "LABSSH",
+            "port": 10830,
+            "vrf": "LAB-API"
+          },
+          "eos-restconf-context": true,
+          "eos-restconf-https": {
+            "ip-access-group": "LAB-OPS",
+            "name": "LABHTTPS",
+            "port": 16020,
+            "vrf": "LAB-API"
+          },
+          "profile": "eos"
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "LAB-API"
+              },
+              "name": "LAB-API"
+            }
+          ]
+        },
+        "telemetry": {
+          "eos-gnmi": {
+            "grpc-transport": [
+              {
+                "authorization-requests": true,
+                "ip-access-group": "LAB-OPS",
+                "name": "LABRPC",
+                "port": 16030,
+                "shutdown": true,
+                "vrf": "LAB-API"
+              }
+            ]
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-gnmi-capture-profiles": {
+    "native_sha256": "19e555cdb330dedfb3f407c96a48cd3d3c17fb1d218e87ce9c710461672480d0",
+    "statements": 21,
+    "syntax_sha256": "2d49bcbf7c95d0b39e607ec56017a35a179a46977873d28f48a7a1cdad742989",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "192.0.2.0/24"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "position": 2,
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-OPS",
+              "platform": "eos",
+              "type": "standard"
+            }
+          ]
+        },
+        "management-apis": {
+          "eos-netconf-context": true,
+          "eos-netconf-ssh": {
+            "name": "LABSSH",
+            "port": 10830,
+            "vrf": "LAB-API"
+          },
+          "eos-restconf-context": true,
+          "eos-restconf-https": {
+            "ip-access-group": "LAB-OPS",
+            "name": "LABHTTPS",
+            "port": 16020,
+            "ssl-profile": "LAB-TLS",
+            "vrf": "LAB-API"
+          },
+          "profile": "eos"
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "LAB-API"
+              },
+              "name": "LAB-API"
+            }
+          ]
+        },
+        "telemetry": {
+          "eos-gnmi": {
+            "grpc-transport": [
+              {
+                "authorization-requests": true,
+                "ip-access-group": "LAB-OPS",
+                "name": "LABRPC",
+                "port": 16030,
+                "ssl-profile": "LAB-TLS",
+                "vrf": "LAB-API"
+              }
+            ]
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-gnmi-changed-port": {
+    "native_sha256": "a2e6244843baff693ed7b89c95cb0dd474511e2620d585512e99a592967d3d3f",
+    "statements": 5,
+    "syntax_sha256": "ebf476b5b52ed558f177655c109d29c161f67741955bb859a20a8ba451ec0f2a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "LAB-API"
+              },
+              "name": "LAB-API"
+            }
+          ]
+        },
+        "telemetry": {
+          "eos-gnmi": {
+            "grpc-transport": [
+              {
+                "name": "LABRPC",
+                "port": 16031,
+                "vrf": "LAB-API"
+              }
+            ]
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-gnmi-default-port": {
+    "native_sha256": "5009b4c749b9da81984db017cb5a8a19fe4f954f8021d1e929b55ca8f4ba51a0",
+    "statements": 3,
+    "syntax_sha256": "f4e2187cbdaafc901e00f821df6af0b0d4830c79131557b98eb5cdbf0fd0134a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "eos-gnmi": {
+            "grpc-transport": [
+              {
+                "name": "default",
+                "port": 16032
+              }
+            ]
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
   "eos-gnmi-enable": {
     "native_sha256": "9c67744518faf100c18520eb6720169a8172ffa474dc0cb84ccf36027fa0b382",
     "statements": 2,
@@ -4652,6 +5263,274 @@
         "telemetry": {
           "eos-gnmi": {
             "enabled": true
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-gnmi-external-acl": {
+    "native_sha256": "1b3256a2709206e295c6b3205d4f1e594f3340648680998dd8d40d71e9963f56",
+    "statements": 3,
+    "syntax_sha256": "d38e4dcc3cc03b43f7b0188b7ce6ac30a504f3d4a265ced206dc66a2de1fad46",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "eos-gnmi": {
+            "grpc-transport": [
+              {
+                "ip-access-group": "EXTERNAL",
+                "name": "LABRPC"
+              }
+            ]
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-gnmi-external-ssl": {
+    "native_sha256": "0c1a605fc4388de5844f1c93c835c61e3c253a12acb69a59fdf7a6af5c1d382b",
+    "statements": 3,
+    "syntax_sha256": "f73d5e9fee1111e9ac5e85a55b775d02b28337aa566a6f9c52e5553e9ca11541",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "eos-gnmi": {
+            "grpc-transport": [
+              {
+                "name": "LABRPC",
+                "ssl-profile": "LAB-TLS"
+              }
+            ]
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-gnmi-isolated-scope": {
+    "native_sha256": "d02a6e61fe0c24f5a3df6a15d48a5ccb545d24204d2367ab952fade865701352",
+    "statements": 4,
+    "syntax_sha256": "938add45b6fdc5c8c99cf80b624682aaca64839a29f134edee8b69b4c6462d16",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "LAB-API"
+              },
+              "name": "LAB-API"
+            }
+          ]
+        },
+        "telemetry": {
+          "eos-gnmi": {
+            "grpc-transport": [
+              {
+                "name": "LABRPC",
+                "vrf": "LAB-API"
+              }
+            ]
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-gnmi-named-only": {
+    "native_sha256": "9f7308ec9ce8fa1cdda780a87753d5aa9b4249e1b08229ef80d52ec84d0c2492",
+    "statements": 2,
+    "syntax_sha256": "f3cba9ec93bdc54583a8114e2d6dc4bb22b119eb121d25fd1d629a72cc0e7335",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "eos-gnmi": {
+            "grpc-transport": [
+              {
+                "name": "LABRPC"
+              }
+            ]
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-gnmi-parallel": {
+    "native_sha256": "f83de5a852bcf0a413c16e92455dc925bdd7f51848fe3bb22653a8e1f95fd17b",
+    "statements": 7,
+    "syntax_sha256": "b91740de8b95f399a5e48ae8e207550961a92e3a436f4c2e33e827a6a18df9c3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "LAB-API"
+              },
+              "name": "LAB-API"
+            }
+          ]
+        },
+        "telemetry": {
+          "eos-gnmi": {
+            "grpc-transport": [
+              {
+                "name": "LABRPC",
+                "port": 16030,
+                "vrf": "LAB-API"
+              },
+              {
+                "name": "default",
+                "port": 16032
+              }
+            ]
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-gnmi-scoped-port": {
+    "native_sha256": "6bb84d89ce224ce6d474830bef89496c5166daeb0cae5cb253b90863f0bf8aef",
+    "statements": 5,
+    "syntax_sha256": "c01e423e269239c54363222b84403459b8eddffd6779da952c88ce8027a78e82",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "LAB-API"
+              },
+              "name": "LAB-API"
+            }
+          ]
+        },
+        "telemetry": {
+          "eos-gnmi": {
+            "grpc-transport": [
+              {
+                "name": "LABRPC",
+                "port": 16030,
+                "vrf": "LAB-API"
+              }
+            ]
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-gnmi-scoped-ssl": {
+    "native_sha256": "50a38eb1cb8c394696427480e11dc62563f81eec65c6aae1eb62615a9004091a",
+    "statements": 10,
+    "syntax_sha256": "2ac868f83e588ab03a90b1b46fd7814113a8662768456c0fa3e5f532ba57f4a9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "192.0.2.0/24"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "position": 2,
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-OPS",
+              "platform": "eos",
+              "type": "standard"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "LAB-API"
+              },
+              "name": "LAB-API"
+            }
+          ]
+        },
+        "telemetry": {
+          "eos-gnmi": {
+            "grpc-transport": [
+              {
+                "ip-access-group": "LAB-OPS",
+                "name": "LABRPC",
+                "port": 16030,
+                "ssl-profile": "LAB-TLS",
+                "vrf": "LAB-API"
+              }
+            ]
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-gnmi-separate-vrfs": {
+    "native_sha256": "3bac99884d0e82ebe8ef931f82fbb59e656943f2dfd1f41959370e9b8976aca1",
+    "statements": 11,
+    "syntax_sha256": "2d37b2c7ef2faedf25e5081ee1bb9bf1a71c449b161a798bab2aeefd670597bd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "LAB-API"
+              },
+              "name": "LAB-API"
+            },
+            {
+              "config": {
+                "name": "OPS"
+              },
+              "name": "OPS"
+            }
+          ]
+        },
+        "telemetry": {
+          "eos-gnmi": {
+            "grpc-transport": [
+              {
+                "authorization-requests": true,
+                "name": "LABRPC",
+                "port": 16030,
+                "vrf": "LAB-API"
+              },
+              {
+                "name": "DR",
+                "port": 16031,
+                "shutdown": true,
+                "vrf": "OPS"
+              }
+            ]
           },
           "eos-gnmi-enabled": true,
           "profile": "eos"
@@ -4669,6 +5548,50 @@
           "eos-gnmi": {
             "enabled": true,
             "transport": "grpc-default"
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-gnmi-transport-resume": {
+    "native_sha256": "e191c9f8f43d1dd3eb711070b472483c775a90af9b2a011c8a4121a87cee5a56",
+    "statements": 4,
+    "syntax_sha256": "4dc68decdb085ff57d08da9fc9874707d98c1a1c486f218dffa8211589d1ff94",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "eos-gnmi": {
+            "grpc-transport": [
+              {
+                "name": "LABRPC",
+                "port": 16030,
+                "shutdown": false
+              }
+            ]
+          },
+          "eos-gnmi-enabled": true,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-gnmi-transport-shutdown": {
+    "native_sha256": "b42f9683545a16a84cfd811630db7622a261c0e05a122a25bb02f5d4802842fe",
+    "statements": 4,
+    "syntax_sha256": "906124614021ee277d69c9ded2aa28dbb6e17ac9d8628c582bd81729997f9921",
+    "typed": {
+      "opennv-rosetta:device": {
+        "telemetry": {
+          "eos-gnmi": {
+            "grpc-transport": [
+              {
+                "name": "LABRPC",
+                "port": 16030,
+                "shutdown": true
+              }
+            ]
           },
           "eos-gnmi-enabled": true,
           "profile": "eos"
@@ -8629,6 +9552,34 @@
       }
     }
   },
+  "eos-netconf-changed-port": {
+    "native_sha256": "55d773e55e8b5f7d504b17ef6f2f03eed89879850a446c8487eb7388dac74026",
+    "statements": 5,
+    "syntax_sha256": "5d4c9f4b6c3868ae21e372e1456a29334f6601981fd28c815a4766b3fe7e60ef",
+    "typed": {
+      "opennv-rosetta:device": {
+        "management-apis": {
+          "eos-netconf-context": true,
+          "eos-netconf-ssh": {
+            "name": "LABSSH",
+            "port": 10831,
+            "vrf": "LAB-API"
+          },
+          "profile": "eos"
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "LAB-API"
+              },
+              "name": "LAB-API"
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-netconf-explicit-port": {
     "native_sha256": "6f1d84d437e02928c6d1ca1fc300ea226043897ef89d1f57f698940005d40ecb",
     "statements": 3,
@@ -8646,6 +9597,33 @@
       }
     }
   },
+  "eos-netconf-isolated-scope": {
+    "native_sha256": "20bd8c4ec3661750ddc9675b672385780f02467eb97b383481b525f9224d737a",
+    "statements": 4,
+    "syntax_sha256": "e8546b17773d8a19f4e4b71aaf726d7e29998b8ca2a55415c4eace1da17bfe6e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "management-apis": {
+          "eos-netconf-context": true,
+          "eos-netconf-ssh": {
+            "name": "LABSSH",
+            "vrf": "LAB-API"
+          },
+          "profile": "eos"
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "LAB-API"
+              },
+              "name": "LAB-API"
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-netconf-management-enable": {
     "native_sha256": "c76be8c2d17ed30c8289b3cd8256ac8e9be5988dc95fe230b563868334beacba",
     "statements": 1,
@@ -8655,6 +9633,50 @@
         "management-apis": {
           "eos-netconf-context": true,
           "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-netconf-named-only": {
+    "native_sha256": "869405fc7d0a9a482fcc2e0b0458814258009dbfd5c014e5be843ce36bb49395",
+    "statements": 2,
+    "syntax_sha256": "92989f1984ecb9096c2e4d060b51bf363b47f9762fc877a5b4db2b06c11824c0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "management-apis": {
+          "eos-netconf-context": true,
+          "eos-netconf-ssh": {
+            "name": "LABSSH"
+          },
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-netconf-scoped-port": {
+    "native_sha256": "7706248005b6579fbce264523c0bf90084ab092db182c07409a7122925cf812f",
+    "statements": 5,
+    "syntax_sha256": "6a4f5c2ad13a45d5b9b15776eb2796fd662493724d7e42d99527219051801b0d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "management-apis": {
+          "eos-netconf-context": true,
+          "eos-netconf-ssh": {
+            "name": "LABSSH",
+            "port": 10830,
+            "vrf": "LAB-API"
+          },
+          "profile": "eos"
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "LAB-API"
+              },
+              "name": "LAB-API"
+            }
+          ]
         }
       }
     }
@@ -10956,6 +11978,79 @@
       }
     }
   },
+  "eos-restconf-access-list": {
+    "native_sha256": "5ca939de088ced5591836fc17115f40595dcde3db2698d416192380ee9005210",
+    "statements": 6,
+    "syntax_sha256": "fa06f9c9bf95a6c5357b336c338bed039360f573e26111dd343b732fc5aea53c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "192.0.2.0/24"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "position": 2,
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-OPS",
+              "platform": "eos",
+              "type": "standard"
+            }
+          ]
+        },
+        "management-apis": {
+          "eos-restconf-context": true,
+          "eos-restconf-https": {
+            "ip-access-group": "LAB-OPS",
+            "name": "LABHTTPS"
+          },
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-restconf-changed-port": {
+    "native_sha256": "e792b87500029d72d49653d1f9b69ba2110d267e244d1f4c7ce832ae1289b660",
+    "statements": 5,
+    "syntax_sha256": "284edeb45a996052a6c386d9f16ea30e76b660aa7ea0dd1dc7cee8ce06b35e57",
+    "typed": {
+      "opennv-rosetta:device": {
+        "management-apis": {
+          "eos-restconf-context": true,
+          "eos-restconf-https": {
+            "name": "LABHTTPS",
+            "port": 16021,
+            "vrf": "LAB-API"
+          },
+          "profile": "eos"
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "LAB-API"
+              },
+              "name": "LAB-API"
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-restconf-explicit-port": {
     "native_sha256": "5c6327a73fa74b5cafe2d57af7d2d2611ae030eeb3310bce67379db070c52ef6",
     "statements": 3,
@@ -10973,6 +12068,67 @@
       }
     }
   },
+  "eos-restconf-external-acl": {
+    "native_sha256": "a2f4c2a0f7d123c9d885ece1563aafd40666adec63bba19a0a1c335c552147b0",
+    "statements": 3,
+    "syntax_sha256": "02cd96228cdde4b3e4b8888ab62e17056b7fbca5e30cf087a4d6acf18d39b7a6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "management-apis": {
+          "eos-restconf-context": true,
+          "eos-restconf-https": {
+            "ip-access-group": "EXTERNAL",
+            "name": "LABHTTPS"
+          },
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-restconf-external-ssl": {
+    "native_sha256": "67ac977c8e94add20164da563d1db8ca2e7646ba9f0d0242eacafe4ac2a35984",
+    "statements": 3,
+    "syntax_sha256": "0fa5fc1944602fccb22842659c10d955c424f862cb4b387bd153ead9afd24aae",
+    "typed": {
+      "opennv-rosetta:device": {
+        "management-apis": {
+          "eos-restconf-context": true,
+          "eos-restconf-https": {
+            "name": "LABHTTPS",
+            "ssl-profile": "LAB-TLS"
+          },
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-restconf-isolated-scope": {
+    "native_sha256": "a8ddaa8cec88a3f71a214c46bcb879a518642ec59eb8f5d1ec7794a27279ced4",
+    "statements": 4,
+    "syntax_sha256": "0ba7530e8754f2249dcb4f83734a7c7d2d82543fb7af68532586223fd277923b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "management-apis": {
+          "eos-restconf-context": true,
+          "eos-restconf-https": {
+            "name": "LABHTTPS",
+            "vrf": "LAB-API"
+          },
+          "profile": "eos"
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "LAB-API"
+              },
+              "name": "LAB-API"
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-restconf-management-enable": {
     "native_sha256": "4cd27e2334724c147ed98d47536fecd82233a2f8376e6ee1a720301b6c6d7de9",
     "statements": 1,
@@ -10982,6 +12138,108 @@
         "management-apis": {
           "eos-restconf-context": true,
           "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-restconf-named-only": {
+    "native_sha256": "2f58c39842648fb5fc657439820dca158744c4af203f40e40321c9e44d023581",
+    "statements": 2,
+    "syntax_sha256": "87f8304bdb0e6fb7452f6cb671c26584bb9818d9ab64896502396243d9a1e906",
+    "typed": {
+      "opennv-rosetta:device": {
+        "management-apis": {
+          "eos-restconf-context": true,
+          "eos-restconf-https": {
+            "name": "LABHTTPS"
+          },
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-restconf-scoped-port": {
+    "native_sha256": "6e0856c535af92cea80e5978560fa0e2cceba4bade79dd559c752ce88d6d1d4b",
+    "statements": 5,
+    "syntax_sha256": "a4469ff8dfad61a5c621d440019649cf3caaba700216aaf785ee2d61e7495fb4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "management-apis": {
+          "eos-restconf-context": true,
+          "eos-restconf-https": {
+            "name": "LABHTTPS",
+            "port": 16020,
+            "vrf": "LAB-API"
+          },
+          "profile": "eos"
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "LAB-API"
+              },
+              "name": "LAB-API"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-restconf-scoped-ssl": {
+    "native_sha256": "c8869bd9c684c29262de06532442a9ef1b41e28f3ebe4e465b2081fe77cf3645",
+    "statements": 10,
+    "syntax_sha256": "2d2dff183a6c0a5c758a51be642c702a150c89f280811b141ac36fe693edd9b7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "192.0.2.0/24"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "position": 2,
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-OPS",
+              "platform": "eos",
+              "type": "standard"
+            }
+          ]
+        },
+        "management-apis": {
+          "eos-restconf-context": true,
+          "eos-restconf-https": {
+            "ip-access-group": "LAB-OPS",
+            "name": "LABHTTPS",
+            "port": 16020,
+            "ssl-profile": "LAB-TLS",
+            "vrf": "LAB-API"
+          },
+          "profile": "eos"
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "LAB-API"
+              },
+              "name": "LAB-API"
+            }
+          ]
         }
       }
     }

@@ -176,7 +176,14 @@ def test_hardware_or_controller_case(platform, case):
         "docs.vyos.io",
         "github.com",
         "community.cisco.com",
+        "avd.arista.com",
     }
+    if source.hostname == "avd.arista.com":
+        assert platform == "eos" and case["feature"] == "Port speed and duplex"
+        assert (
+            case["source"]
+            == "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html"
+        )
     assert not source.username and not source.password
     for field in ("assumption", "scope", "verification"):
         assert len(case[field].strip()) > 25

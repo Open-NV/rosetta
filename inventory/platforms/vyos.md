@@ -4,7 +4,7 @@
 
 Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
 
-Of 210 feature families, **144** have primary examples, **142** have strict offline cases and **108** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **144** have primary examples, **142** have strict offline cases and **112** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -27,8 +27,8 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Hostname | V | [local-readback 22](#source-22) · [local-readback 208](#source-208) · [local-readback 615](#source-615) · [local-readback 625](#source-625) | [Path](../schema/search.md#match-vyos-hostname) | [Vector 3](../../fixtures/typed/vyos.json#L1047) | Short name, FQDN, case, escaped labels, replace and default |
 | Domain and resolver | V | [local-readback 208](#source-208) | [Path](../schema/search.md#match-vyos-domain-and-resolver) | [Vector 2](../../fixtures/typed/vyos.json#L1086) · [Strict 1](../../fixtures/research/vyos.json#L318) | Domain suffix, search order, VRF, v4/v6, source interface |
-| Banners | V | — | [Path](../schema/search.md#match-vyos-banners) | [Strict 1](../../fixtures/research/vyos.json#L339) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
-| Clock | V | — | [Path](../schema/search.md#match-vyos-clock) | [Strict 1](../../fixtures/research/vyos.json#L325) | Time zone, DST recurrence, UTC offset and local logging |
+| Banners | V | [local-readback 1102](#source-1102) · [local-readback 1103](#source-1103) | [Path](../schema/search.md#match-vyos-banners) | [Strict 4](../../fixtures/research/vyos.json#L339) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
+| Clock | V | [local-readback 1102](#source-1102) · [local-readback 1103](#source-1103) | [Path](../schema/search.md#match-vyos-clock) | [Strict 2](../../fixtures/research/vyos.json#L325) | Time zone, DST recurrence, UTC offset and local logging |
 | NTP | V | [local-readback 22](#source-22) · [local-readback 208](#source-208) · [documented 839](#source-839) · [local-readback 844](#source-844) | [Path](../schema/search.md#match-vyos-ntp) | [Vector 3](../../fixtures/typed/vyos.json#L1171) · [Strict 6](../../fixtures/research/vyos.json#L164) | Server, peer, prefer, polling, version, source VRF and authentication |
 | PTP and SyncE | ? | [platform-limit 823](#source-823) · [platform-limit 895](#source-895) | [Path](../schema/search.md#match-vyos-ptp-and-synce) | — | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
 | Management VRF | V | [local-readback 625](#source-625) · [local-readback 626](#source-626) · [local-control-plane 627](#source-627) | — | [Strict 1](../../fixtures/research/vyos.json#L955) | Out-of-band address, IPv6, gateway, source selection and leakage |
@@ -63,7 +63,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Syslog | V | [local-readback 210](#source-210) | [Path](../schema/search.md#match-vyos-syslog) | [Strict 2](../../fixtures/research/vyos.json#L185) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
 | SNMP | V | — | [Path](../schema/search.md#match-vyos-snmp) | [Vector 2](../../fixtures/typed/vyos.json#L1117) · [Strict 1](../../fixtures/research/vyos.json#L360) · [Inspect 1](../../fixtures/research/vyos.json#L171) | v2c/v3, views, groups, contexts, trap targets, informs and source |
-| NetFlow and IPFIX | V | — | [Path](../schema/search.md#match-vyos-netflow-and-ipfix) | [Strict 2](../../fixtures/research/vyos.json#L647) | Records, exporters, caches, sampling, templates and direction |
+| NetFlow and IPFIX | V | [local-readback 1102](#source-1102) · [local-readback 1103](#source-1103) | [Path](../schema/search.md#match-vyos-netflow-and-ipfix) | [Strict 39](../../fixtures/research/vyos.json#L647) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | V | [local-readback 529](#source-529) | [Path](../schema/search.md#match-vyos-sflow) | [Strict 2](../../fixtures/research/vyos.json#L1151) | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | P | — | [Path](../schema/search.md#match-vyos-span-and-erspan) | [Strict 2](../../fixtures/research/vyos.json#L1039) | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | V | — | — | — | Embedded capture, direction, circular buffer, ACL and export |
@@ -186,7 +186,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Path selection | V | [local-readback 924](#source-924) · [local-readback 926](#source-926) | [Path](../schema/search.md#match-vyos-path-selection) | [Strict 2](../../fixtures/research/vyos.json#L430) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
 | Route reflection | V | [local-readback 369](#source-369) | [Path](../schema/search.md#match-vyos-route-reflection) | [Strict 3](../../fixtures/research/vyos.json#L437) | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | V | [local-readback 574](#source-574) · [local-readback 582](#source-582) | [Path](../schema/search.md#match-vyos-rpki) | [Vector 1](../../fixtures/typed/vyos.json#L2043) · [Strict 3](../../fixtures/research/vyos.json#L444) | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
-| BGP monitoring | V | — | [Path](../schema/search.md#match-vyos-bgp-monitoring) | [Strict 6](../../fixtures/research/vyos.json#L451) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
+| BGP monitoring | V | [local-readback 1102](#source-1102) | [Path](../schema/search.md#match-vyos-bgp-monitoring) | [Strict 7](../../fixtures/research/vyos.json#L451) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
 | FlowSpec | P | [documented 219](#source-219) · [local-commit 738](#source-738) · [local-readback 739](#source-739) | — | [Strict 2](../../fixtures/research/vyos.json#L1067) | Match components, address families, validation, actions and TCAM distribution |
 | Link state | P | [documented 219](#source-219) | — | [Strict 5](../../fixtures/research/vyos.json#L1074) | BGP-LS, topology export, traffic engineering attributes and policy |
 
@@ -1390,3 +1390,15 @@ All 27 statements matched the saved model, including two bridge members and four
 **local-software-forwarding** · [VyOS rolling 2026.12.24-0014 bridge transit](../../fixtures/captures/vyos/bridgepolicy/trial.json)
 
 On two isolated Ethernet segments, both allowed datagrams and four controls arrived. Neither denied datagram arrived. Each of four static rules counted one packet. No dynamic bindings or offload tested.
+
+### Source 1102
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 scoped services](../../fixtures/captures/vyos/observability/provenance.json)
+
+All six committed lines matched. A pre-login banner, Etc/UTC, NetFlow v9 on eth0 with an IPv4 collector and the FRR BMP flag were observed. No export, login, clock, target or peer behavior checked.
+
+### Source 1103
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 dual-stack IPFIX](../../fixtures/captures/vyos/ipfix/provenance.json)
+
+All eleven committed lines matched. Separate login stages, UTC, two monitored ports, IPv4 and IPv6 collectors with different UDP ports, version 10, active and inactive timeouts and sampling survived readback. No flow delivery, login or timekeeping checks.

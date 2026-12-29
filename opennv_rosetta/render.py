@@ -1115,6 +1115,10 @@ def translate(platform, candidate):
         for row in device.get("interfaces", {}).get("interface", [])
     ):
         raise ConfigError("SONiC ARP controls require the SONiC renderer")
+    if platform != "sonic" and any(
+        "sonic-ra" in row["config"] for row in device.get("interfaces", {}).get("interface", [])
+    ):
+        raise ConfigError("SONiC router-advertisement options require the SONiC renderer")
     if "sonic-mirroring" in device and platform != "sonic":
         raise ConfigError("Mirror sessions require the SONiC renderer")
     if "sd-wan" in device and platform != "iosxe_sdwan":

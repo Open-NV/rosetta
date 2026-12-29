@@ -56,6 +56,12 @@ lines. Neither trial demonstrated a lease.
 
 The [interface-only](../fixtures/captures/vyos/urpf/) and [global override](../fixtures/captures/vyos/rpfpolicy/) runs each have four named policy snapshots. The paired audit compares each snapshot to its own complete input. The [UDP results](urpf.md#global-and-interface-precedence) and [bridge counters](vyos-bridge-filter.md#measured-bridge-forwarding) have separate replay tests. The [SONiC ARP campaign](sonic-proxy-arp.md#isolated-database-readback) adds twelve projected database pairs. The [autonomous XE trial](urpf.md#catalyst-virtual-readback) uses filtered sections with its own replay verifier. That capture cannot serve as a complete running configuration.
 
+The [EOS API probes](eos-management-transports.md) use a separate scoped
+format with two reads per phase. Their tests retain service status separately
+from configuration and include CLI diagnostics. The [VyOS observations](../lab/vyos/observability/README.md)
+export the matched token sequences in input order. The [SONiC RA MTU cases](sonic-icmp.md)
+compare projected CONFIG_DB fields and scalar types.
+
 ## Scope
 
 The audit discovers EOS, autonomous IOS XE and VyOS `running-readback` files paired with actual inputs. Some VyOS inputs live under the corresponding lab phase. A planned file without a confirmed input, such as [Catalyst trial 11](../fixtures/captures/iosxe/c8000v-trial-11/), cannot identify which lines the guest received. These cases stay outside this comparison. The audit also checks paired `expected_config` and `sanitized_readback_config` objects from SONiC. It compares only the recorded fields. Other packet, topology, controller, rejection and boot evidence is covered by the [lab ledger](../lab/README.md).

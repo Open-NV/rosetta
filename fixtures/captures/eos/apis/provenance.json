@@ -1,0 +1,30 @@
+{
+  "platform": "eos",
+  "image": "cEOSarm-lab-4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "local_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "runner_revision": "089f2dfbf4e93ff600bf63cd60dd02d330e35378",
+  "runner_sha256": {
+    "lab/eos/run.sh": "0882e743e5c13ac22524b6d5dd5b6b76cf99ba4334276e78fa1ce5bc7b02bdb1",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "7e76cacbbf2b9d5e5d29c63b9fd6a4c842273be6cead91f93fd403c5a4bd76f5",
+    "lab/eos/apis/probe.py": "9935f5aa71eb902f655a570d6486f27632820aff5e3c6b2fa64f6d476cdde078",
+    "lab/eos/apis/named.txt": "00fce009f395e937920285bd4083339db94085730e44dff108936228bfb9ad19",
+    "lab/eos/apis/changed.txt": "7acf7c6289cbeb07d6af4e91dbb5edaa6ebc4544070f499f1ce51243155a9906",
+    "lab/eos/apis/restored.txt": "1a165536bca7bbceebce1620077f767ad752601999b05027f84af62741df346e",
+    "lab/eos/apis/additional.txt": "e75d9e773c63c150d8fc6754a1bd70eaa46178b2e720bce5f58a76dd1f69a738"
+  },
+  "artifact_sha256": {
+    "observations.json": "7fe02fd71a94f371b7ba52a8d39e8afae0f2d095d6627a6febe301f8ec500142",
+    "named.cfg": "73df212e49dec3acb09f2f2f83da3a4725e3ccd6c94d11600b848c6678899883",
+    "changed.cfg": "57775139c21445c7f574f624154bfcea848e3ceae0a13de080f0f9814a431baf",
+    "restored.cfg": "73df212e49dec3acb09f2f2f83da3a4725e3ccd6c94d11600b848c6678899883",
+    "additional.cfg": "c6ad3438fed560d73569fe0a450af3a7358cf2c47c2eeab76ff730aac5fd99a5"
+  },
+  "started_utc": "2026-12-29T20:07:39Z",
+  "finished_utc": "2026-12-29T20:09:39Z",
+  "command": "bash lab/eos/run.sh apis",
+  "scope": "One network-isolated cEOS guest. Only predeclared command paths from show running-config are reconstructed with normalized indentation. Each phase has two reads. Status fields are bounded extracts of separate show management api queries.",
+  "results": "Named listeners and port changes persisted across both reads per phase and restoration matched. The additional default gRPC transport appeared. A subsequent gNMI no shutdown returned a diagnostic and did not appear. The probe does not retain diagnostic text.",
+  "limitations": "Status changed between some reads. No enabled RESTCONF server observed. Multiple gNMI servers in the last phase lack a single unambiguous enabled state. No client requests, authorization enforcement, certificates, restart persistence or forwarding checks."
+}

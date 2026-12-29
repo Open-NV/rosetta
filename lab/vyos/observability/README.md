@@ -1,6 +1,6 @@
 # VyOS observability configuration readback
 
-This isolated lab mode performs one commit and a scoped `show configuration
+Each run performs one isolated commit and a scoped `show configuration
 commands` readback on the signed rolling ISO. The six candidate lines cover a
 synthetic pre-login banner, UTC system timezone, NetFlow v9 on `eth0` with a
 TEST-NET collector, and the FRR BMP enable flag. It does not configure a BMP
@@ -15,14 +15,14 @@ configured. The standalone candidate includes only the enable flag.
 
 The [VyOS banner guide](https://docs.vyos.io/en/rolling/configuration/system/login.html)
 documents pre-login and post-login banners and literal `\n` for multiline
-text. The typed profile currently covers only single-line pre-login text. The
+text. The typed profile preserves separate single-line pre-login and post-login text. Escaped multiline text remains outside its scope. The
 [timezone guide](https://docs.vyos.io/en/rolling/configuration/system/time-zone.html)
 documents IANA region/location names such as `Etc/UTC`.
 
 The [flow accounting guide](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html)
-documents NetFlow versions 5, 9, and 10/IPFIX; IPv4 and IPv6 collectors;
-source address/interface; active and inactive timeout; sampling; egress
-accounting; engine ID; max flows; and VRF. Current typed coverage in this
+documents NetFlow versions 5 and 9, IPFIX version 10, IPv4 and IPv6 collectors,
+source selection, active and inactive timers, sampling, egress accounting,
+engine ID, flow limits and VRF selection. Current typed coverage in this
 candidate is NetFlow v9, one interface, and one IPv4 collector. The [FRR
 guide](https://docs.vyos.io/en/rolling/configuration/system/frr.html) and
 [BGP guide](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html)
@@ -43,4 +43,32 @@ root.
 PYTHONPATH=. .venv/bin/python lab/vyos/validate-extra.py lab/vyos/observability/candidate.set
 ```
 
-No live guest or network operation is performed by that command.
+The offline command starts no guest.
+
+## Replaying the two commits
+
+The [v9 report](../../../fixtures/captures/vyos/observability/trial.json)
+and [IPFIX report](../../../fixtures/captures/vyos/ipfix/trial.json) come
+from separate boots. The [second input](ipfix.set) keeps both banner stages,
+two Ethernet interfaces, separate IPv4 and IPv6 collectors with different
+ports, two timers and a sampling rate. The [readback](../../../fixtures/captures/vyos/ipfix/running-readback.set)
+matched all eleven input lines after normalizing order and quoting. Receipt
+of templates and flow records remains unverified. The interfaces are part
+of the guest topology. The standalone fragments leave their declarations
+unresolved by design.
+
+Run the following commands from the repository root with the verified
+[VyOS image and prerequisites](../README.md). Finish cleanup of the first
+guest before starting the second. Both runs use private cache directories.
+
+~~~sh
+bash lab/vyos/run.sh observability
+bash lab/vyos/run.sh ipfix
+~~~
+
+The [source checks](../../../tests/opennv/test_vyos_flow_references.py)
+require a configured source address to be local. When the exporter selects
+a VRF, the source interface or local address must belong to that VRF.
+The CLI schema accepts destination ports 1025 through 65535. An omitted
+port remains absent from the model. Supplying both source selectors for one
+collector is rejected.

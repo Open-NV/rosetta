@@ -53,12 +53,56 @@ def _address(value):
         _fail()
 
 
+def _ip_literal(value):
+    if not isinstance(value, str) or "%" in value:
+        _fail()
+    try:
+        return str(ipaddress.ip_address(value))
+    except ValueError:
+        _fail()
+
+
 def _collector_address(value):
     address = _address(value)
     parsed = ipaddress.ip_address(address)
     if parsed.is_multicast or parsed.is_unspecified or parsed.is_loopback:
         _fail()
     return address
+
+
+def _collector_literal(value):
+    address = ipaddress.ip_address(value)
+    return not (address.is_multicast or address.is_unspecified or address.is_loopback)
+
+
+def _unicast_literal(value):
+    address = ipaddress.ip_address(value)
+    if address.is_multicast or address.is_unspecified:
+        return False
+    return not (address.version == 4 and address.is_reserved)
+
+
+VRF_NAME = re.compile(r"[A-Za-z0-9_-]{1,15}")
+VRF_INTERFACE_PREFIX = re.compile(
+    r"^(?:bond|br|dum|eth|lan|eno|ens|enp|enx|gnv|ipoe|l2tp|l2tpeth|vtun|ppp|peth|tun|vti|vxlan|wg|wlan|wwan|\d)\d*(?:\.\d+)?(?:v.+)?",
+)
+
+
+def _vyos_vrf(value):
+    if (
+        not isinstance(value, str)
+        or not VRF_NAME.fullmatch(value)
+        or value == "lo"
+        or VRF_INTERFACE_PREFIX.match(value)
+    ):
+        _fail()
+    return value
+
+
+def _vyos_interface(value):
+    if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9_.:-]{1,15}", value):
+        _fail()
+    return value
 
 
 def _iface(value):
@@ -99,6 +143,7 @@ class Projection:
         self.profile = profile
         self.config = {"profile": profile}
         self._xr_mode = None
+        self._bare_collectors = set()
 
     def prepare(self, statements):
         """Select XR NetFlow map syntax before sFlow consumes shared map headers."""
@@ -406,26 +451,56 @@ class Projection:
 
         if p == "vyos" and statement.fields:
             fields = statement.fields
+            if fields == ("set", "system", "flow-accounting", "enable-egress"):
+                _put(self.config, "enable-egress", True)
+                return True
+            if len(fields) == 5 and fields[:4] == ("set", "system", "flow-accounting", "vrf"):
+                _put(self.config, "vrf", _vyos_vrf(fields[4]))
+                return True
             if fields[:4] != ("set", "system", "flow-accounting", "netflow"):
                 return False
             tail = fields[4:]
             if len(tail) == 2 and tail[0] == "interface":
                 rows = self.config.setdefault("flow-interface", [])
-                name = _iface(tail[1])
+                name = _vyos_interface(tail[1])
                 if any(row["flow-name"] == name for row in rows):
                     _fail()
                 rows.append({"flow-name": name})
-            elif len(tail) == 2 and tail[0] == "version" and tail[1] in {"5", "9"}:
+            elif len(tail) == 2 and tail[0] == "version" and tail[1] in {"5", "9", "10"}:
                 _put(self.config, "version", int(tail[1]))
-            elif len(tail) == 4 and tail[0] == "server" and tail[2] == "port":
+            elif len(tail) == 2 and tail[0] in {"active-timeout", "inactive-timeout"}:
+                _put(self.config, tail[0], _uint(tail[1], 0, 2147483647))
+            elif len(tail) == 2 and tail[0] == "sampling-rate":
+                _put(self.config, "sampling-rate", _uint(tail[1], 0, 4294967295))
+            elif len(tail) == 2 and tail[0] == "max-flows":
+                _put(self.config, "max-flows", _uint(tail[1], 0, 4294967295))
+            elif len(tail) == 2 and tail[0] == "engine-id":
+                _put(self.config, "engine-id", tail[1])
+            elif len(tail) >= 2 and tail[0] == "server":
+                address = _ip_literal(tail[1])
                 rows = self.config.setdefault("flow-collector", [])
-                row = {
-                    "flow-address": _collector_address(tail[1]),
-                    "port": _uint(tail[3], 1, 65535),
-                }
-                if row["flow-address"] in [item["flow-address"] for item in rows]:
+                row = _find(rows, "flow-address", address)
+                if not _collector_literal(address):
                     _fail()
-                rows.append(row)
+                if len(tail) == 2:
+                    if address in self._bare_collectors or set(row) != {"flow-address"}:
+                        _fail()
+                    self._bare_collectors.add(address)
+                elif address in self._bare_collectors:
+                    _fail()
+                elif len(tail) == 4 and tail[2] == "port":
+                    _put(row, "port", _uint(tail[3], 1025, 65535))
+                elif len(tail) == 4 and tail[2] == "source-address":
+                    source = _ip_literal(tail[3])
+                    if ipaddress.ip_address(source).version != ipaddress.ip_address(
+                        address
+                    ).version or not _unicast_literal(source):
+                        _fail()
+                    _put(row, "source-address", source)
+                elif len(tail) == 4 and tail[2] == "source-interface":
+                    _put(row, "source-interface", _vyos_interface(tail[3]))
+                else:
+                    _fail()
             else:
                 _fail()
             return True
@@ -447,7 +522,19 @@ def validate(data):
         "iosxr": common | {"flow-exporter", "flow-sampler", "flow-monitor", "flow-interface"},
         "eos": common
         | {"mode", "sample-rate", "flow-tracker", "flow-exporter", "flow-interface", "enabled"},
-        "vyos": common | {"version", "flow-interface", "flow-collector"},
+        "vyos": common
+        | {
+            "version",
+            "flow-interface",
+            "flow-collector",
+            "active-timeout",
+            "inactive-timeout",
+            "sampling-rate",
+            "max-flows",
+            "engine-id",
+            "enable-egress",
+            "vrf",
+        },
     }[p]
     if set(data) - allowed:
         _fail()
@@ -586,7 +673,7 @@ def validate(data):
     for row in interfaces:
         if not isinstance(row, dict) or "flow-name" not in row or row["flow-name"] in names:
             _fail()
-        _iface(row["flow-name"])
+        _vyos_interface(row["flow-name"]) if p == "vyos" else _iface(row["flow-name"])
         names.add(row["flow-name"])
         if set(row) - {"flow-name", "direction", "attachment"}:
             _fail()
@@ -650,19 +737,76 @@ def validate(data):
         if "sample-rate" in data:
             _leaf_uint(data["sample-rate"], 1, 4294967295)
     if p == "vyos":
-        if data.get("version") not in {5, 9}:
+        if "version" in data and (
+            type(data["version"]) is not int or data["version"] not in {5, 9, 10}
+        ):
             _fail()
+        for key in ("active-timeout", "inactive-timeout"):
+            if key in data:
+                _leaf_uint(data[key], 0, 2147483647)
+        if "sampling-rate" in data:
+            _leaf_uint(data["sampling-rate"], 0, 4294967295)
+        if "max-flows" in data:
+            _leaf_uint(data["max-flows"], 0, 4294967295)
+        if "enable-egress" in data and data["enable-egress"] is not True:
+            _fail()
+        if "vrf" in data:
+            _vyos_vrf(data["vrf"])
+        if "engine-id" in data:
+            engine_id = data["engine-id"]
+            version = data.get("version", 9)
+            if not isinstance(engine_id, str):
+                _fail()
+            if version == 5:
+                if re.fullmatch(r"(?:0|[1-9][0-9]{0,2})", engine_id):
+                    _leaf_uint(int(engine_id), 0, 255)
+                elif m := re.fullmatch(r"(0|[1-9][0-9]{0,2}):(0|[1-9][0-9]{0,2})", engine_id):
+                    _leaf_uint(int(m[1]), 0, 255)
+                    _leaf_uint(int(m[2]), 0, 255)
+                else:
+                    _fail()
+            elif re.fullmatch(r"0|[1-9][0-9]{0,9}", engine_id):
+                _leaf_uint(int(engine_id), 0, 4294967295)
+            else:
+                _fail()
         collectors = data.get("flow-collector", [])
         if not isinstance(collectors, list) or not collectors:
             _fail()
+        collector_addresses = set()
         for row in collectors:
+            address = (
+                _ip_literal(row["flow-address"])
+                if isinstance(row, dict) and "flow-address" in row
+                else None
+            )
             if (
                 not isinstance(row, dict)
-                or set(row) != {"flow-address", "port"}
-                or _collector_address(row["flow-address"]) != row["flow-address"]
+                or "flow-address" not in row
+                or set(row) - {"flow-address", "port", "source-address", "source-interface"}
+                or address is None
+                or not _collector_literal(address)
+                or address != row["flow-address"]
+                or address in collector_addresses
+                or {"source-address", "source-interface"} <= set(row)
             ):
                 _fail()
-            _leaf_uint(row["port"], 1, 65535)
+            collector_addresses.add(address)
+            if "port" in row:
+                _leaf_uint(row["port"], 1025, 65535)
+            if "source-address" in row:
+                source = _ip_literal(row["source-address"])
+                if (
+                    source != row["source-address"]
+                    or ipaddress.ip_address(source).version
+                    != ipaddress.ip_address(row["flow-address"]).version
+                    or not _unicast_literal(source)
+                ):
+                    _fail()
+            if "source-interface" in row:
+                _vyos_interface(row["source-interface"])
+        interfaces = data.get("flow-interface", [])
+        if not isinstance(interfaces, list) or not interfaces:
+            _fail()
     for row in data.get("flow-sampler", []):
         if not isinstance(row, dict) or set(row) != {"flow-name", "numerator", "denominator"}:
             _fail()
@@ -809,11 +953,29 @@ def render(profile, data):
         if data.get("enabled"):
             lines.append(" no shutdown")
     elif profile == "vyos":
-        lines.append(f"set system flow-accounting netflow version {data['version']}")
+        if data.get("enable-egress"):
+            lines.append("set system flow-accounting enable-egress")
+        if "version" in data:
+            lines.append(f"set system flow-accounting netflow version {data['version']}")
+        if "engine-id" in data:
+            lines.append(f"set system flow-accounting netflow engine-id {data['engine-id']}")
+        if "max-flows" in data:
+            lines.append(f"set system flow-accounting netflow max-flows {data['max-flows']}")
         for row in data["flow-collector"]:
-            lines.append(
-                f"set system flow-accounting netflow server {row['flow-address']} port {row['port']}"
-            )
+            base = f"set system flow-accounting netflow server {row['flow-address']}"
+            if "port" in row:
+                lines.append(base + f" port {row['port']}")
+            elif len(row) == 1:
+                lines.append(base)
+            if "source-address" in row:
+                lines.append(base + f" source-address {row['source-address']}")
+            if "source-interface" in row:
+                lines.append(base + f" source-interface {row['source-interface']}")
+        for key in ("active-timeout", "inactive-timeout", "sampling-rate"):
+            if key in data:
+                lines.append(f"set system flow-accounting netflow {key} {data[key]}")
         for row in data.get("flow-interface", []):
             lines.append(f"set system flow-accounting netflow interface {row['flow-name']}")
+        if "vrf" in data:
+            lines.append(f"set system flow-accounting vrf {data['vrf']}")
     return "".join(line + "\n" for line in lines)

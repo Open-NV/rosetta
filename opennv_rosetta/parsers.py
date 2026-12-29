@@ -1805,14 +1805,21 @@ class Projection:
                 and table == "VLAN_INTERFACE"
                 and fields
                 and set(fields)
-                & {"nd_ra_interval", "nd_other_config_flag", "proxy_arp", "grat_arp"}
+                & {"nd_ra_interval", "nd_other_config_flag", "nd_mtu", "proxy_arp", "grat_arp"}
                 and set(fields)
-                <= {"nd_ra_interval", "nd_other_config_flag", "proxy_arp", "grat_arp", "vrf_name"}
+                <= {
+                    "nd_ra_interval",
+                    "nd_other_config_flag",
+                    "nd_mtu",
+                    "proxy_arp",
+                    "grat_arp",
+                    "vrf_name",
+                }
             ):
                 cfg = self.interface(name)
                 if "vrf_name" in fields:
                     assign(cfg, "vrf", sonic.vrf_name(fields["vrf_name"]))
-                if {"nd_ra_interval", "nd_other_config_flag"} & fields.keys():
+                if {"nd_ra_interval", "nd_other_config_flag", "nd_mtu"} & fields.keys():
                     ra = cfg.setdefault("sonic-ra", {"profile": "sonic"})
                     if "nd_ra_interval" in fields:
                         raw = fields["nd_ra_interval"]
@@ -1827,13 +1834,15 @@ class Projection:
                         if value not in {"true", "false"}:
                             raise ConfigError("Invalid SONiC RA O flag")
                         assign(ra, "other-configuration", value == "true")
+                    if "nd_mtu" in fields:
+                        assign(ra, "nd-mtu", sonic.ra_mtu(fields["nd_mtu"]))
                 if "proxy_arp" in fields:
                     assign(cfg, "sonic-proxy-arp", fields["proxy_arp"])
                 if "grat_arp" in fields:
                     assign(cfg, "sonic-grat-arp", fields["grat_arp"])
-            elif not sep and table == "INTERFACE" and set(fields) & {"mpls", "proxy_arp"}:
+            elif not sep and table == "INTERFACE" and set(fields) & {"mpls", "proxy_arp", "nd_mtu"}:
                 if (
-                    set(fields) - {"mpls", "vrf_name", "proxy_arp"}
+                    set(fields) - {"mpls", "vrf_name", "proxy_arp", "nd_mtu"}
                     or ("mpls" in fields and fields["mpls"] not in {"enable", "disable"})
                     or (
                         "proxy_arp" in fields and fields["proxy_arp"] not in {"enabled", "disabled"}
@@ -1847,6 +1856,23 @@ class Projection:
                     assign(cfg, "sonic-proxy-arp", fields["proxy_arp"])
                 if "vrf_name" in fields:
                     assign(cfg, "vrf", sonic.vrf_name(fields["vrf_name"]))
+                if "nd_mtu" in fields:
+                    assign(
+                        cfg.setdefault("sonic-ra", {"profile": "sonic"}),
+                        "nd-mtu",
+                        sonic.ra_mtu(fields["nd_mtu"]),
+                    )
+            elif not sep and table == "PORTCHANNEL_INTERFACE" and "nd_mtu" in fields:
+                if set(fields) - {"nd_mtu", "vrf_name"}:
+                    return False
+                cfg = self.interface(name)
+                if "vrf_name" in fields:
+                    assign(cfg, "vrf", sonic.vrf_name(fields["vrf_name"]))
+                assign(
+                    cfg.setdefault("sonic-ra", {"profile": "sonic"}),
+                    "nd-mtu",
+                    sonic.ra_mtu(fields["nd_mtu"]),
+                )
             elif not sep and set(fields) == {"vrf_name"}:
                 assign(self.interface(name), "vrf", fields["vrf_name"])
             elif not sep and not fields:

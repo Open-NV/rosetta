@@ -811,6 +811,49 @@
       }
     }
   },
+  "vyos-banner-distinct-stages": {
+    "native_sha256": "cd0e6a508d970e4be7b5b318545ef047712a69d2eb28b28561cd00a0c42034cd",
+    "statements": 2,
+    "syntax_sha256": "6a8cce54ed780cf6d09e74afbaedfa0fe770288e65b634d014fa0f66c3bf1dd6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "post-login-banner": "Session opened.",
+            "pre-login-banner": "Restricted lab."
+          }
+        }
+      }
+    }
+  },
+  "vyos-banner-postlogin-single-line": {
+    "native_sha256": "098b124ebd89c17a609662cbba6f9e6de9d743b22b7a5eb667d526adc4fb451b",
+    "statements": 1,
+    "syntax_sha256": "8f5ef20524b6bed9dcb66b5cd43c5675c060477a395a2013cfe35dd2a15242e3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "post-login-banner": "Authorized lab configuration only."
+          }
+        }
+      }
+    }
+  },
+  "vyos-banner-prelogin-single-line": {
+    "native_sha256": "4ed29c11b515183077af8b1407a380251a5bdba07540a93a78ab1528bb29694a",
+    "statements": 1,
+    "syntax_sha256": "c973b11bf2c44dd2bc2963f3569fd3ea3ddc302c0e8daea208ee52e64b5c334f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "pre-login-banner": "Authorized lab configuration only."
+          }
+        }
+      }
+    }
+  },
   "vyos-bfd": {
     "native_sha256": "e0c9afc6bbdfb726059531702d68df5e315210d686f39cde6c885fd9d5ad46f6",
     "statements": 3,
@@ -4916,6 +4959,486 @@
       }
     }
   },
+  "vyos-export-v10-ipv4-port-1025": {
+    "native_sha256": "6f5b7bee01d7a16f7552c8319dc93a78da1033595aa27857db853c55309c1ff4",
+    "statements": 3,
+    "syntax_sha256": "ca6b3cb380e671862664375720f55e6ad62cd01c8b017c52eb114e83e5c1f94a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.242",
+              "port": 1025
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth1"
+            }
+          ],
+          "profile": "vyos",
+          "version": 10
+        }
+      }
+    }
+  },
+  "vyos-export-v10-ipv4-port-2055": {
+    "native_sha256": "3652031b67a3d86d9ba847133928e4f80a370f101ccb7bda88586f0fb9b7427d",
+    "statements": 3,
+    "syntax_sha256": "39e7f83b09f212074f455af342b100e30a68a68594c1cf562cd9d391a814b457",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.242",
+              "port": 2055
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth1"
+            }
+          ],
+          "profile": "vyos",
+          "version": 10
+        }
+      }
+    }
+  },
+  "vyos-export-v10-ipv4-port-4739": {
+    "native_sha256": "bd18970fa615f9aee4fec9a8cdb785321699c9dedbecf0d2ec1947e7589de92c",
+    "statements": 3,
+    "syntax_sha256": "cb63b0ec68c7671a8e66b72aa6b28b3a36e33753f2cc61e3f0e8a4aeafb0a0f4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.242",
+              "port": 4739
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth1"
+            }
+          ],
+          "profile": "vyos",
+          "version": 10
+        }
+      }
+    }
+  },
+  "vyos-export-v10-ipv4-port-65535": {
+    "native_sha256": "007a902f4652b8b298924c0e76a597946589d923ce972c3bc06e52ac46592cfd",
+    "statements": 3,
+    "syntax_sha256": "8deada50c763125dd0f4c7fe11415c6029834c280b5cb41017420ac8d3be50f5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.242",
+              "port": 65535
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth1"
+            }
+          ],
+          "profile": "vyos",
+          "version": 10
+        }
+      }
+    }
+  },
+  "vyos-export-v10-ipv6-port-1025": {
+    "native_sha256": "06298957f625dd3328bcb59e9265d02209a047a61cc1ec0202dd08173b5d5ccd",
+    "statements": 3,
+    "syntax_sha256": "392901f5fb44aea6886f53405a8807c1bd1411faaad66910d54c678bc7a3b6d9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "2001:db8:200::24",
+              "port": 1025
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth1"
+            }
+          ],
+          "profile": "vyos",
+          "version": 10
+        }
+      }
+    }
+  },
+  "vyos-export-v10-ipv6-port-2055": {
+    "native_sha256": "b6466276ef26312f2ce50433dbd1513983b610ea43785688bc2c717cfd311d70",
+    "statements": 3,
+    "syntax_sha256": "b2eb1a50372ea1ebb7391dbf42e8f29f880491fc7c35e1f5908fb744887bbd41",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "2001:db8:200::24",
+              "port": 2055
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth1"
+            }
+          ],
+          "profile": "vyos",
+          "version": 10
+        }
+      }
+    }
+  },
+  "vyos-export-v10-ipv6-port-4739": {
+    "native_sha256": "5eb5a14a076c6ecc7ac9d108b15796289609873b9ef6ea313496b59fde67f9a2",
+    "statements": 3,
+    "syntax_sha256": "6de0979f3ab9b789e233f41d9b0fe2945435ab39cc236ef2007dd45850f2158e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "2001:db8:200::24",
+              "port": 4739
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth1"
+            }
+          ],
+          "profile": "vyos",
+          "version": 10
+        }
+      }
+    }
+  },
+  "vyos-export-v10-ipv6-port-65535": {
+    "native_sha256": "9a54cfb38c8480ae81a13c0fe6d6906fe7d0e2475b05a774accd0dab08fc90db",
+    "statements": 3,
+    "syntax_sha256": "aea9ccb8e3f4708d05ddb73bab200ea4f3896921353e116bceaf8e9adaf90436",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "2001:db8:200::24",
+              "port": 65535
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth1"
+            }
+          ],
+          "profile": "vyos",
+          "version": 10
+        }
+      }
+    }
+  },
+  "vyos-export-v5-ipv4-port-1025": {
+    "native_sha256": "e89354f8a7f4dda1050dabcdc6c97be5cae8d8f6a0dd2043ffe86583e57b71dc",
+    "statements": 3,
+    "syntax_sha256": "00524f120a9d0a77a479b70e5be66860cf2dc56fa4e12af952b73078207c4b77",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.242",
+              "port": 1025
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth1"
+            }
+          ],
+          "profile": "vyos",
+          "version": 5
+        }
+      }
+    }
+  },
+  "vyos-export-v5-ipv4-port-2055": {
+    "native_sha256": "8418b2069486c8cfc6515ba60879c3d423186c6684f01564d747d3cccba9ff63",
+    "statements": 3,
+    "syntax_sha256": "ee0e259678fc6db1595b0ab37e3a9e8e2e851b57f164d3d8c34d972219836002",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.242",
+              "port": 2055
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth1"
+            }
+          ],
+          "profile": "vyos",
+          "version": 5
+        }
+      }
+    }
+  },
+  "vyos-export-v5-ipv4-port-4739": {
+    "native_sha256": "e82e506066226f073c2e6c45cc394abaf30dac697d940fc5e65b77baa5eeed5d",
+    "statements": 3,
+    "syntax_sha256": "47ed3cb1c29d327647ecb6357d027813cdc37ff2c3f9ac3c4b698148ff106e97",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.242",
+              "port": 4739
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth1"
+            }
+          ],
+          "profile": "vyos",
+          "version": 5
+        }
+      }
+    }
+  },
+  "vyos-export-v5-ipv4-port-65535": {
+    "native_sha256": "7be90ce0de92b804a46263f16a291167cf70f9e45ad3f89e8aeaf674fe99f2b7",
+    "statements": 3,
+    "syntax_sha256": "1db618f80866e8f7583c4e1b8555e2a9c32268987000671b987ff89e6e225b66",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.242",
+              "port": 65535
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth1"
+            }
+          ],
+          "profile": "vyos",
+          "version": 5
+        }
+      }
+    }
+  },
+  "vyos-export-v9-ipv4-port-1025": {
+    "native_sha256": "3c017aad462cd8c2b298070a3e0d262e77f16c419b65d05ebc0a159bb76f0e4c",
+    "statements": 3,
+    "syntax_sha256": "bd19a5dc274a9973fe0c15e5f4d45b0cf8001381fb207e62094b129a74ea7879",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.242",
+              "port": 1025
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth1"
+            }
+          ],
+          "profile": "vyos",
+          "version": 9
+        }
+      }
+    }
+  },
+  "vyos-export-v9-ipv4-port-2055": {
+    "native_sha256": "8bfd8ae949b881148ed326306541d5bd225040711c8e5da7c26cc2e4e587d9a0",
+    "statements": 3,
+    "syntax_sha256": "cc77762208946250b886e2666b4112a51d6b3678647a884ef8d0a6451cc6e133",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.242",
+              "port": 2055
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth1"
+            }
+          ],
+          "profile": "vyos",
+          "version": 9
+        }
+      }
+    }
+  },
+  "vyos-export-v9-ipv4-port-4739": {
+    "native_sha256": "772a1381f7684a13661de4f51d377550217db22c7c5d95f39eab177a9d15c5e6",
+    "statements": 3,
+    "syntax_sha256": "fd88702772c8f2a21a33710ff7622b0a88574fd966522c89b4ff41bceb863d00",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.242",
+              "port": 4739
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth1"
+            }
+          ],
+          "profile": "vyos",
+          "version": 9
+        }
+      }
+    }
+  },
+  "vyos-export-v9-ipv4-port-65535": {
+    "native_sha256": "226e673629801e4dad6c055421bf2b90271d969b7d857b19e2fbe737aff2391f",
+    "statements": 3,
+    "syntax_sha256": "ad7503c294b5c437f8566843611b4e1c6b9b2291896fb12497f0a72601ab2380",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.242",
+              "port": 65535
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth1"
+            }
+          ],
+          "profile": "vyos",
+          "version": 9
+        }
+      }
+    }
+  },
+  "vyos-export-v9-ipv6-port-1025": {
+    "native_sha256": "1f07e79a4994bd9874ccc422a79f25433d06216482cf632b197bf10410cd0711",
+    "statements": 3,
+    "syntax_sha256": "96246aa1ca30de56f0d9d9819d4145decafa846b6a213b0add991185561311d3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "2001:db8:200::24",
+              "port": 1025
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth1"
+            }
+          ],
+          "profile": "vyos",
+          "version": 9
+        }
+      }
+    }
+  },
+  "vyos-export-v9-ipv6-port-2055": {
+    "native_sha256": "70d77db4df8f07236799cfe85dd55bd201cb0927e29459627f94e25d5787eea5",
+    "statements": 3,
+    "syntax_sha256": "bd6452599c9235fbafdcd2520c0894a17124496d4352003b5eb9c5801ee424d0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "2001:db8:200::24",
+              "port": 2055
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth1"
+            }
+          ],
+          "profile": "vyos",
+          "version": 9
+        }
+      }
+    }
+  },
+  "vyos-export-v9-ipv6-port-4739": {
+    "native_sha256": "422c14c50748baa243e8d8ec27af90236ae7bd6a023d7c55b93902fa39abd8bb",
+    "statements": 3,
+    "syntax_sha256": "d19a02728f801768c40205d0273a1d6754b689d76584cb45c03bc61a514f091e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "2001:db8:200::24",
+              "port": 4739
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth1"
+            }
+          ],
+          "profile": "vyos",
+          "version": 9
+        }
+      }
+    }
+  },
+  "vyos-export-v9-ipv6-port-65535": {
+    "native_sha256": "994535d7d7151ab9d9003a0d9c5e1b94f424041a47445808e04870e03482e37d",
+    "statements": 3,
+    "syntax_sha256": "bc648def868d38b0f9d67d86055b2ab9a92c01858d1eea2ca7eaebd98166c3f8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "2001:db8:200::24",
+              "port": 65535
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth1"
+            }
+          ],
+          "profile": "vyos",
+          "version": 9
+        }
+      }
+    }
+  },
   "vyos-firewall-input": {
     "native_sha256": "a7c986d273341f98969ff53fb4ade3c0cce0b9dd03b8904efb6af25d01a57613",
     "statements": 5,
@@ -5299,6 +5822,351 @@
             }
           ],
           "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-flow-combined-engine-v5-pair": {
+    "native_sha256": "85002db8748bf36e13fd89b1f8d04d389bb1f6c3a3ab4ef1d68c190ba5cd587d",
+    "statements": 4,
+    "syntax_sha256": "a2c6cfd6fc1f9f425b5ef4b6fd9e918b3ed3ec97a4981b7292f1364b7d984e19",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "engine-id": "1:2",
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.10",
+              "port": 4739
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth0"
+            }
+          ],
+          "profile": "vyos",
+          "version": 5
+        }
+      }
+    }
+  },
+  "vyos-flow-combined-engine-v9-u32": {
+    "native_sha256": "f706072f47c3df46033b3878147771cc38d51a57056066b8663625a6a9de2402",
+    "statements": 4,
+    "syntax_sha256": "db15f7dea8c4146a742217c3be7a74697f13703d4e5c4d4e13663c94781caa12",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "engine-id": "4294967295",
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.10",
+              "port": 4739
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth0"
+            }
+          ],
+          "profile": "vyos",
+          "version": 9
+        }
+      }
+    }
+  },
+  "vyos-flow-combined-ipv6-source": {
+    "native_sha256": "fe8b28b53b6905987bc5ab36cb6e397b99f923d2a0e48798bdb93079d70c2d7f",
+    "statements": 4,
+    "syntax_sha256": "071434c436987d29f19774e157ea53ba8c3ca10a0e873837de0a61ebf85859d0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "2001:db8:100::10",
+              "port": 4739,
+              "source-address": "2001:db8:100::1"
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth0"
+            }
+          ],
+          "profile": "vyos",
+          "version": 10
+        }
+      }
+    }
+  },
+  "vyos-flow-combined-max-egress": {
+    "native_sha256": "2ccec84a681da64be8b593a45653b2d73fdb36c103626aea41f5e69c0e52eeb9",
+    "statements": 4,
+    "syntax_sha256": "d3ba20f1a79ec5b9f7675329708a40c7a7580afbca107c5b272cd147939cec35",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "enable-egress": true,
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.10",
+              "port": 4739
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth0"
+            }
+          ],
+          "max-flows": 2000000,
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-flow-combined-vrf": {
+    "native_sha256": "21c2dedf3317e67c60e95c8e8f999857cc09d5da94de5e2b9f9ce594dd4633aa",
+    "statements": 3,
+    "syntax_sha256": "91d7d3beae4b1faccc38a29f738d17818324941f1298df42e27534b6c7c61592",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.10",
+              "port": 4739
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth0"
+            }
+          ],
+          "profile": "vyos",
+          "vrf": "mgmt"
+        }
+      }
+    }
+  },
+  "vyos-flow-default-version-port": {
+    "native_sha256": "2ab9590db98091fdecaf3ae97c9c6e5943b1844906dd0170354a20776c3ac21f",
+    "statements": 2,
+    "syntax_sha256": "c515eabe46aa28f5a18a822821c86636cdf227982728a08cf303d9ddc2004c74",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.10"
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth0"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-flow-egress": {
+    "native_sha256": "effc1d5a3dc736e85ea5fd992e628ef79df62ebc07e837cb752f208adc4435db",
+    "statements": 3,
+    "syntax_sha256": "9b01545931e8a4c8ad4673058d215ec5ff844da0edf4f80da9745e4bfabce61e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "enable-egress": true,
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.10"
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth0"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-flow-engine-id": {
+    "native_sha256": "b8f10b7244066ff210484bac2b35aa3a24df1d0a572aa2e8bc6a4bacd6c6aec2",
+    "statements": 4,
+    "syntax_sha256": "dcb4c7dddc99869d2fca169e26e4b1da36e0c6fb4d1ff9eda3965cb72120dcdc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "engine-id": "4294967295",
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.10"
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth0"
+            }
+          ],
+          "profile": "vyos",
+          "version": 10
+        }
+      }
+    }
+  },
+  "vyos-flow-ipfix-ipv6": {
+    "native_sha256": "491041947aec9d854b7544ee8405e4631d8458b4a88a26ccc354b695e9e2c408",
+    "statements": 3,
+    "syntax_sha256": "94ebbab46691bb76986e343b3f92999768dcebc19e507614d2510ba2d19699a9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "2001:db8:100::10",
+              "port": 4739
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth0"
+            }
+          ],
+          "profile": "vyos",
+          "version": 10
+        }
+      }
+    }
+  },
+  "vyos-flow-max-flows": {
+    "native_sha256": "2853550f857fc0ad4113fc181ca9a06c578fc96eaf9e9319132c3cd60ceb8bf7",
+    "statements": 3,
+    "syntax_sha256": "8e080cad282258313cf0b71f140cf4ba20a946e8770b88a7d137a8bb3047a2fb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.10"
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth0"
+            }
+          ],
+          "max-flows": 2000000,
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-flow-multicollector-sources": {
+    "native_sha256": "8f433ef03f6c91a8489a198216d1bd3f0e73c5015dfc0d506e17ca7933ad54a1",
+    "statements": 6,
+    "syntax_sha256": "d0e927f57dacc5510658590333e363d0a2fc2c97d12628f51b2f4d34edd0f966",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.10",
+              "port": 4739,
+              "source-address": "192.0.2.1"
+            },
+            {
+              "flow-address": "2001:db8:100::10",
+              "source-interface": "eth1"
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth0"
+            },
+            {
+              "flow-name": "eth1"
+            }
+          ],
+          "profile": "vyos",
+          "version": 9
+        }
+      }
+    }
+  },
+  "vyos-flow-sampling-lower-bound": {
+    "native_sha256": "e8b4bc48c49c004f72e2aac9f915d2a7570a38cda81af06a342dab202ac92788",
+    "statements": 3,
+    "syntax_sha256": "46e1027850c38f0e07d21219f1fd4c5f9d6ec08cd1cddec5cb366d97b322eb57",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.10"
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth0"
+            }
+          ],
+          "profile": "vyos",
+          "sampling-rate": 0
+        }
+      }
+    }
+  },
+  "vyos-flow-timeouts-sampling": {
+    "native_sha256": "f68e50003fd83b780cd838ce00e9390618b9fbf77cacc434b5319f73f38a8a8e",
+    "statements": 6,
+    "syntax_sha256": "8b689b1d62af651f26b0a081b94ac7765faad5e4393d3a3d67912de634d01a89",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "active-timeout": 1800,
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.10",
+              "port": 4739
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth0"
+            }
+          ],
+          "inactive-timeout": 15,
+          "profile": "vyos",
+          "sampling-rate": 1000,
+          "version": 10
+        }
+      }
+    }
+  },
+  "vyos-flow-vrf": {
+    "native_sha256": "99ae56fb4794d15e44aaaa8946bcac179c2925a0d9997e23e89652985cd8a01f",
+    "statements": 3,
+    "syntax_sha256": "a152e0d98016122862f95469b6ac466eaea9417cec08d600006c963c333cdf61",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.10"
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth0"
+            }
+          ],
+          "profile": "vyos",
+          "vrf": "mgmt"
         }
       }
     }
@@ -9287,6 +10155,159 @@
           "config": {
             "ntp-ptp": true
           }
+        }
+      }
+    }
+  },
+  "vyos-observability-bmp-ipv4-ipv6-views": {
+    "native_sha256": "cbed8d02df065776767f2df2415eec3787b08a349e5b188c0c48c2f73d630a07",
+    "statements": 5,
+    "syntax_sha256": "8290a88b0a4d4063d7d8d1ba912d7d974cc424664f7a6ec3127063657ddff98b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bmp": {
+            "bmp-target": [
+              {
+                "address": "192.0.2.240",
+                "monitor": [
+                  {
+                    "family": "ipv4-unicast",
+                    "stage": "post-policy"
+                  },
+                  {
+                    "family": "ipv6-unicast",
+                    "stage": "local-rib"
+                  }
+                ],
+                "name": "LAB",
+                "port": 5000
+              }
+            ],
+            "frr-enabled": true,
+            "profile": "vyos"
+          }
+        }
+      }
+    }
+  },
+  "vyos-observability-clock-timezone": {
+    "native_sha256": "ac2a4fe09a3b42c59e9d4e928218af511fdc19d6f25f66cb449b6bf382cb303f",
+    "statements": 1,
+    "syntax_sha256": "5658972d2d7547c2abad1553da6c9c6f4a49522fba118d190e5c68b505538f61",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "time-zone": {
+              "name": "Etc/UTC"
+            }
+          }
+        }
+      }
+    }
+  },
+  "vyos-observability-combined-dual-ipfix": {
+    "native_sha256": "9d2f83ec4719b12eaf3e2913f2f4514072858ef4f82b039da030e8a94b38c28b",
+    "statements": 11,
+    "syntax_sha256": "dca259ac3a9a0d92927e65a92de06ac3ae9ea76b18be2bc995823c0fc5ed993d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "active-timeout": 1800,
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.240",
+              "port": 4739
+            },
+            {
+              "flow-address": "2001:db8:100::10",
+              "port": 4740
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth0"
+            },
+            {
+              "flow-name": "eth1"
+            }
+          ],
+          "inactive-timeout": 15,
+          "profile": "vyos",
+          "sampling-rate": 1000,
+          "version": 10
+        },
+        "system": {
+          "config": {
+            "post-login-banner": "Test session established.",
+            "pre-login-banner": "Isolated observation lab.",
+            "time-zone": {
+              "name": "Etc/UTC"
+            }
+          }
+        }
+      }
+    }
+  },
+  "vyos-observability-combined-netflow-v9": {
+    "native_sha256": "61c0878a44da91b344cd896421672023c9a4dbd8d7cd32dc44aa0dbc76afb2f7",
+    "statements": 6,
+    "syntax_sha256": "c22b9d8d2fc0e9c7c23e81eaa103c09733ec0a770f19ff8b9c1f219d55d961fc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.240",
+              "port": 4739
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth0"
+            }
+          ],
+          "profile": "vyos",
+          "version": 9
+        },
+        "routing": {
+          "bmp": {
+            "frr-enabled": true,
+            "profile": "vyos"
+          }
+        },
+        "system": {
+          "config": {
+            "pre-login-banner": "Authorized lab configuration only.",
+            "time-zone": {
+              "name": "Etc/UTC"
+            }
+          }
+        }
+      }
+    }
+  },
+  "vyos-observability-netflow-v9-ipv4": {
+    "native_sha256": "3e79e90a818abfa101ba47644bfe8c821a24b1fef0d93b38cf50d9a87004f1b6",
+    "statements": 3,
+    "syntax_sha256": "17b768bf46f75a90eab2e13925838771383635b016ca6f2771a5f113030cf246",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.240",
+              "port": 4739
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth0"
+            }
+          ],
+          "profile": "vyos",
+          "version": 9
         }
       }
     }

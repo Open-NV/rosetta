@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 210 feature families, **154** have primary examples, **138** have strict offline cases and **106** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **154** have primary examples, **138** have strict offline cases and **109** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -50,11 +50,11 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| NETCONF | V | — | — | [Strict 3](../../fixtures/research/eos.json#L682) | Capabilities, candidate, edit-config, locks, error handling and rollback |
-| RESTCONF | V | — | — | [Strict 2](../../fixtures/research/eos.json#L689) · [Inspect 1](../../fixtures/research/eos.json#L997) | Data paths, media types, PATCH, DELETE and errors |
-| gNMI and OpenConfig | V | — | — | [Strict 1](../../fixtures/research/eos.json#L549) | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
+| NETCONF | V | [local-readback 1097](#source-1097) · [local-rejection 1100](#source-1100) | — | [Strict 7](../../fixtures/research/eos.json#L682) | Capabilities, candidate, edit-config, locks, error handling and rollback |
+| RESTCONF | V | [local-readback 1097](#source-1097) · [local-readback 1099](#source-1099) · [local-rejection 1100](#source-1100) | — | [Strict 10](../../fixtures/research/eos.json#L689) · [Inspect 1](../../fixtures/research/eos.json#L997) | Data paths, media types, PATCH, DELETE and errors |
+| gNMI and OpenConfig | V | [local-readback 1097](#source-1097) · [local-rejection 1098](#source-1098) · [local-readback 1099](#source-1099) | — | [Strict 22](../../fixtures/research/eos.json#L549) | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | V | [local-readback 624](#source-624) | — | [Strict 1](../../fixtures/research/eos.json#L542) | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
-| Telemetry | V | — | — | [Strict 1](../../fixtures/research/eos.json#L556) | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
+| Telemetry | V | [local-rejection 1098](#source-1098) | — | [Strict 1](../../fixtures/research/eos.json#L556) | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
 
 ## Visibility
 
@@ -77,7 +77,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Ethernet identity | V | [local-readback 904](#source-904) | [Path](../schema/search.md#match-eos-ethernet-identity) | [Vector 3](../../fixtures/typed/eos.json#L1567) | Aliases, slot/port/lane, description, subinterface naming and ranges |
 | Administrative state | V | [local-mismatch 313](#source-313) · [local-readback 904](#source-904) | [Path](../schema/search.md#match-eos-administrative-state) | [Vector 2](../../fixtures/typed/eos.json#L1624) | Shutdown, no shutdown, disable, absence, inherited defaults |
 | Frame size | P | — | [Path](../schema/search.md#match-eos-frame-size) | [Vector 3](../../fixtures/typed/eos.json#L1510) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
-| Port speed and duplex | H | [local-rejection 510](#source-510) · [local-readback 518](#source-518) | [Path](../schema/search.md#match-eos-port-speed-and-duplex) | [Plan 2](../../fixtures/hardware/eos.json#L84) | Autonegotiation, advertise sets, forced mode and partner mismatch |
+| Port speed and duplex | H | [local-rejection 510](#source-510) · [local-readback 518](#source-518) | [Path](../schema/search.md#match-eos-port-speed-and-duplex) | [Plan 82](../../fixtures/hardware/eos.json#L84) | Autonegotiation, advertise sets, forced mode and partner mismatch |
 | Optics and PHY | H | — | [Path](../schema/search.md#match-eos-optics-and-phy) | [Plan 1](../../fixtures/hardware/eos.json#L48) | Media type, DOM, laser controls, FEC, polarity and signal loss |
 | Ethernet pause | H | [local-readback 508](#source-508) | — | [Plan 2](../../fixtures/hardware/eos.json#L66) | Transmit and receive control, advertisement, peer response and pause counters |
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
@@ -1815,3 +1815,27 @@ The dotted administrator 10.10 returned as 655370. The mixed values entered as d
 **local-mismatch** · [cEOSarm 4.35.8M submission order controls](../../fixtures/captures/eos/largecomm-decimal/trial-1.json)
 
 Both mixed-order inputs were accepted. Neither matched the decimal values in submission order. The sorted alternatives were independent checks.
+
+### Source 1097
+
+**local-readback** · [cEOSarm 4.35.8M scoped transports](../../fixtures/captures/eos/apis/provenance.json)
+
+Two reads per phase confirmed named transports, VRFs, changed ports and restoration. A second gRPC transport appeared alongside the original. Status changed between reads. RESTCONF reported disabled. No client requests.
+
+### Source 1098
+
+**local-rejection** · [cEOSarm 4.35.8M API-level gNMI resume](../../fixtures/captures/eos/apis/provenance.json)
+
+API-level no shutdown returned a diagnostic and was absent from readback. Child scope was checked separately. No generalization to other versions.
+
+### Source 1099
+
+**local-readback** · [cEOSarm 4.35.8M transport controls](../../fixtures/captures/eos/bindings/provenance.json)
+
+Both transports retained the standard ACL and later an undefined SSL profile reference. Both then reported disabled. Named gRPC shutdown stopped the reported server and transport-level no shutdown restored the prior lines. No TLS, client or ACL behavior checks.
+
+### Source 1100
+
+**local-rejection** · [cEOSarm 4.35.8M second SSH and HTTPS transports](../../fixtures/captures/eos/bindings/provenance.json)
+
+Secondary transport names returned diagnostics before their port commands. Neither appeared under its service during two reads. This does not establish a limit for every release or topology.

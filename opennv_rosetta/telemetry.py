@@ -20,6 +20,14 @@ _IFACE = re.compile(
 )
 
 
+_EOS_OPTIONS = {
+    "port ": "port",
+    "vrf ": "vrf",
+    "ip access-group ": "ip-access-group",
+    "ssl profile ": "ssl-profile",
+}
+
+
 def _sensor_path(source, value):
     if source == "DME":
         if (
@@ -105,7 +113,6 @@ class Projection:
         self.xr_sensor = {}
         self.xr_subscription = {}
         self.nx_mode = False
-        self.eos_gnmi = False
 
     def consume(self, statement: Statement) -> bool:
         if not isinstance(statement, Statement):
@@ -345,28 +352,62 @@ class Projection:
             return False
 
         if profile == "eos":
-            if not parents and line == "management api gnmi":
+            header = "management api gnmi"
+            if not parents and line == header:
                 _put(self.config, "eos-gnmi-enabled", True)
-                self.eos_gnmi = True
-                self.pending_xr = True
                 return True
-            if parents == ("management api gnmi",):
+            if parents and parents[0] == header:
                 gnmi = self.config.setdefault("eos-gnmi", {})
-                if line == "no shutdown":
-                    _put(gnmi, "enabled", True)
+                if len(parents) == 1:
+                    if line == "no shutdown":
+                        _put(gnmi, "enabled", True)
+                        return True
+                    if line.startswith("transport grpc "):
+                        _new(gnmi.setdefault("grpc-transport", []), "name", _name(line[15:]))
+                        return True
+                    _fail()
+                rows = gnmi.get("grpc-transport")
+                if (
+                    len(parents) != 2
+                    or not rows
+                    or parents[1] != "transport grpc " + rows[-1]["name"]
+                ):
+                    _fail()
+                row = rows[-1]
+                for prefix, key in _EOS_OPTIONS.items():
+                    if line.startswith(prefix):
+                        value = line[len(prefix) :]
+                        _put(row, key, _uint(value, 1, 65535) if key == "port" else _name(value))
+                        return True
+                if line in {"shutdown", "no shutdown"}:
+                    _put(row, "shutdown", line == "shutdown")
                     return True
-                if line == "transport grpc default":
-                    _put(gnmi, "transport", "grpc-default")
+                if line == "authorization requests":
+                    _put(row, "authorization-requests", True)
                     return True
                 _fail()
         return False
 
     def data(self):
+        # Keep the original unqualified default form lossless for existing models.
+        api = self.config.get("eos-gnmi", {})
+        if api.get("grpc-transport") == [{"name": "default"}]:
+            return {
+                **self.config,
+                "eos-gnmi": {
+                    **{k: v for k, v in api.items() if k != "grpc-transport"},
+                    "transport": "grpc-default",
+                },
+            }
         return None if set(self.config) == {"profile"} else self.config
 
 
 def validate(data):
-    if not isinstance(data, dict) or "profile" not in data or data["profile"] not in PROFILES:
+    if (
+        not isinstance(data, dict)
+        or not isinstance(data.get("profile"), str)
+        or data["profile"] not in PROFILES
+    ):
         _fail()
     p = data["profile"]
     allowed = {
@@ -625,12 +666,43 @@ def validate(data):
         if (
             data.get("eos-gnmi-enabled") is not True
             or not isinstance(gnmi, dict)
-            or gnmi.get("enabled") is not True
-            or set(gnmi) - {"enabled", "transport"}
+            or not gnmi
+            or ("enabled" in gnmi and gnmi["enabled"] is not True)
+            or set(gnmi) - {"enabled", "transport", "grpc-transport"}
         ):
             _fail()
-        if "transport" in gnmi and gnmi["transport"] != "grpc-default":
+        if "transport" in gnmi and (
+            gnmi["transport"] != "grpc-default" or "grpc-transport" in gnmi
+        ):
             _fail()
+        if "grpc-transport" in gnmi:
+            rows = gnmi["grpc-transport"]
+            if not isinstance(rows, list) or not rows or rows == [{"name": "default"}]:
+                _fail()
+            seen = set()
+            for row in rows:
+                if not isinstance(row, dict) or set(row) - {
+                    "name",
+                    "authorization-requests",
+                    "shutdown",
+                    *_EOS_OPTIONS.values(),
+                }:
+                    _fail()
+                name = _name(row.get("name"))
+                if name in seen:
+                    _fail()
+                seen.add(name)
+                if "shutdown" in row and type(row["shutdown"]) is not bool:
+                    _fail()
+                if "authorization-requests" in row and row["authorization-requests"] is not True:
+                    _fail()
+                if "port" in row and (
+                    type(row["port"]) is not int or not 1 <= row["port"] <= 65535
+                ):
+                    _fail()
+                for key in ("vrf", "ip-access-group", "ssl-profile"):
+                    if key in row:
+                        _name(row[key])
 
 
 def render(profile, data):
@@ -735,5 +807,15 @@ def render(profile, data):
         out.append("management api gnmi\n")
         if "transport" in data["eos-gnmi"]:
             out.append("   transport grpc default\n")
-        out.append("   no shutdown\n")
+        for row in data["eos-gnmi"].get("grpc-transport", []):
+            out.append(f"   transport grpc {row['name']}\n")
+            if "shutdown" in row:
+                out.append("      shutdown\n" if row["shutdown"] else "      no shutdown\n")
+            for prefix, key in _EOS_OPTIONS.items():
+                if key in row:
+                    out.append(f"      {prefix}{row[key]}\n")
+            if row.get("authorization-requests"):
+                out.append("      authorization requests\n")
+        if data["eos-gnmi"].get("enabled"):
+            out.append("   no shutdown\n")
     return "".join(out)

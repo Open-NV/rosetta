@@ -40,6 +40,7 @@ def main():
         "translate-asternos-urpf",
         "parse-cisco-epc",
         "translate-cisco-epc",
+        "check-sdwan-upgrade",
         "validate",
         "merge",
         "check-sonic-ospf",
@@ -207,6 +208,21 @@ def main():
                 render_program = epc.render_classic_ios_plan if classic else epc.render_capture_plan
                 sys.stdout.write("\n".join(render_program(flat)) + "\n")
             return
+        if args.action == "check-sdwan-upgrade":
+            from . import sdwan_upgrade
+
+            with args.input.open("rb") as stream:
+                payload = stream.read(16385)
+            if len(payload) > 16384:
+                raise ConfigError("Oversized offline SD-WAN upgrade plan")
+            value = decode_json(payload.decode("ascii"))
+            plan = (
+                sdwan_upgrade.yang_to_model(value)
+                if isinstance(value, dict) and sdwan_upgrade.ROOT in value
+                else sdwan_upgrade.render_plan(value)
+            )
+            print(json.dumps({"offline_plan_valid": True, "plan": plan}, indent=2))
+            return
         if args.action in {"parse-asternos-urpf", "translate-asternos-urpf"}:
             from . import sonic_asternos_urpf
 
@@ -351,6 +367,8 @@ def main():
             cli.error("Cannot read or validate an AsterNOS uRPF input")
         if args.action in {"parse-cisco-epc", "translate-cisco-epc"}:
             cli.error("Cannot read or validate a bounded Cisco EPC example")
+        if args.action == "check-sdwan-upgrade":
+            cli.error("Cannot read or validate an offline SD-WAN upgrade plan")
         if args.action == "audit-controller":
             cli.error("Cannot read or validate a Controller policy input")
         if args.action in {

@@ -1,4 +1,5 @@
 import json
+import shlex
 
 import pytest
 
@@ -22,6 +23,30 @@ def test_banner_literal_is_not_a_command(platform):
     native = translate(platform, doc)
     assert parse(platform, native) == doc
     assert len(inspect(platform, native).statements) == 1
+
+
+def test_vyos_pre_and_post_login_banners_are_distinct_single_line_values():
+    native = (
+        "set system login banner pre-login 'Before authentication'\n"
+        "set system login banner post-login 'After authentication notice'"
+    )
+    doc = parse("vyos", native)
+    cfg = doc[ROOT]["system"]["config"]
+    assert cfg["pre-login-banner"] == "Before authentication"
+    assert cfg["post-login-banner"] == "After authentication notice"
+    rendered = translate("vyos", doc)
+    assert rendered == native + "\n"
+    assert parse("vyos", rendered) == doc
+
+
+@pytest.mark.parametrize("value", ["after\nauthentication", r"after\nauthentication"])
+def test_vyos_post_login_banner_defers_multiline_and_rejects_line_injection(value):
+    candidate = {ROOT: {"system": {"config": {"post-login-banner": value}}}}
+    with pytest.raises(ConfigError):
+        validate(candidate)
+    native = "set system login banner post-login " + shlex.quote(value)
+    with pytest.raises(ConfigError):
+        parse("vyos", native)
 
 
 @pytest.mark.parametrize(

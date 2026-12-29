@@ -10,6 +10,13 @@ PROFILES = {"eos", "nxos", "iosxr", "iosxe_sdwan"}
 _NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,31}")
 
 
+def _binding_fields(api):
+    fields = {"vrf": "vrf "}
+    if api == "restconf":
+        fields.update({"ip-access-group": "ip access-group ", "ssl-profile": "ssl profile "})
+    return fields
+
+
 class Projection:
     def __init__(self, profile):
         self.profile = profile
@@ -46,14 +53,14 @@ class Projection:
                     ) and "port" not in transport:
                         transport["port"] = int(m[1])
                         return True
-                    if (
-                        api == "netconf"
-                        and line.startswith("vrf ")
-                        and "vrf" not in transport
-                        and _NAME.fullmatch(line[4:])
-                    ):
-                        transport["vrf"] = line[4:]
-                        return True
+                    for key, prefix in _binding_fields(api).items():
+                        if (
+                            key not in transport
+                            and line.startswith(prefix)
+                            and _NAME.fullmatch(line[len(prefix) :])
+                        ):
+                            transport[key] = line[len(prefix) :]
+                            return True
                 raise ConfigError("Unverified or duplicate EOS management API child")
         elif self.profile == "nxos":
             if not parents and line in {"feature netconf", "feature restconf"}:
@@ -146,7 +153,7 @@ def validate(data):
             if key not in data:
                 continue
             row = data[key]
-            fields = {"name", "port", "vrf"} if api == "netconf" else {"name", "port"}
+            fields = {"name", "port", *_binding_fields(api)}
             if (
                 context not in data
                 or not isinstance(row, dict)
@@ -157,10 +164,11 @@ def validate(data):
                 raise ConfigError("Invalid EOS transport binding")
             if "port" in row and (type(row["port"]) is not int or not 1 <= row["port"] <= 65535):
                 raise ConfigError("Invalid EOS transport port")
-            if "vrf" in row and (
-                not isinstance(row["vrf"], str) or not _NAME.fullmatch(row["vrf"])
-            ):
-                raise ConfigError("Invalid EOS transport VRF")
+            for field in _binding_fields(api):
+                if field in row and (
+                    not isinstance(row[field], str) or not _NAME.fullmatch(row[field])
+                ):
+                    raise ConfigError("Invalid EOS transport binding name")
     elif profile == "nxos":
         if "nxapi-https-port" in data and (
             type(data["nxapi-https-port"]) is not int or not 1 <= data["nxapi-https-port"] <= 65535
@@ -199,9 +207,9 @@ def render(profile, data):
                 out.append(f"management api {api}")
                 if row := data.get(f"eos-{api}-{protocol}"):
                     out.append(f"   transport {protocol} {row['name']}")
-                    for field in ("vrf", "port"):
+                    for field, prefix in {**_binding_fields(api), "port": "port "}.items():
                         if field in row:
-                            out.append(f"      {field} {row[field]}")
+                            out.append(f"      {prefix}{row[field]}")
     elif profile == "nxos":
         if data.get("netconf-enabled"):
             out.append("feature netconf")

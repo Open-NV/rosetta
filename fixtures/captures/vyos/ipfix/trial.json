@@ -1,0 +1,18 @@
+{
+  "iso": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "minisign_verified": true,
+  "probe_sha256": "12fef3f07c8409ed2ee71bb06407c61b4a6a1e985de76de4aaa806da3f32d774",
+  "last_step": "complete",
+  "exit_code": 0,
+  "scope": [
+    "pre-login banner",
+    "post-login banner",
+    "time-zone",
+    "flow-accounting"
+  ],
+  "readback": "running-readback.set",
+  "readback_sha256": "30b883f1edd7c9e7fd5533a95084efa8f456c6f187c3a7b9e80b9feb8b36fb9f",
+  "status": "matched",
+  "capture_time_utc": "2026-12-29T20:25:30.227482+00:00"
+}

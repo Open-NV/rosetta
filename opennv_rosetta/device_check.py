@@ -579,8 +579,10 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             issues.add("sonic-mclag-peer-and-dual-active-review-required")
     if profile == "sonic" and "fdb-sync-mode" in device.get("sonic-switching", {}):
         issues.add("sonic-fdb-sync-transport-review-required")
-    if any("sonic-ra" in cfg for cfg in port_configs):
+    if any("sonic-ra" in cfg and cfg["name"].startswith("Vlan") for cfg in port_configs):
         issues.add("sonic-vlan-router-advertisement-review-required")
+    if any("nd-mtu" in cfg.get("sonic-ra", {}) for cfg in port_configs):
+        issues.add("sonic-ra-mtu-advertisement-and-host-behavior-review-required")
     if any({"sonic-proxy-arp", "sonic-grat-arp"} & cfg.keys() for cfg in port_configs):
         issues.add("sonic-arp-control-behavior-review-required")
     if "sonic-bgp" in device:
@@ -800,6 +802,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         issues.add("clock-hardware-profile-and-lock-review-required")
     if telemetry := device.get("telemetry"):
         issues.add("telemetry-transport-authentication-and-access-review-required")
+        if profile == "eos" and telemetry.get("eos-gnmi", {}).get("enabled"):
+            issues.add("eos-gnmi-api-no-shutdown-release-review-required")
         if profile == "iosxr" and (agent := telemetry.get("gnmi")):
             issues.add("iosxr-grpc-certificate-trust-and-authorization-review-required")
             if not agent.get("port"):

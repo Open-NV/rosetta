@@ -548,15 +548,15 @@
   {
     "id": "eos-gnmi-enable",
     "feature": "gnmi-and-openconfig",
-    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
-    "assumption": "EOS gNMI API configuration-mode example. Provider, transport, authentication, TLS trust, and model support vary by EOS version. This snippet does not configure credentials or certificates.",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "Historical syntax retained for import. In an isolated cEOSarm 4.35.8M trial an API-level no shutdown returned a diagnostic and was absent from readback. Check the release and use transport-level controls where supported.",
     "native": "management api gnmi\n   no shutdown\n"
   },
   {
     "id": "eos-gnmi-telemetry",
     "feature": "telemetry",
-    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
-    "assumption": "EOS gNMI service is a transport for telemetry and configuration, not a complete subscription definition. Validate negotiated OpenConfig paths and supported models against the target image.",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "Historical syntax retained for import. In an isolated cEOSarm 4.35.8M trial an API-level no shutdown returned a diagnostic and was absent from readback. Check the release and use transport-level controls where supported.",
     "native": "management api gnmi\n   transport grpc default\n   no shutdown\n"
   },
   {
@@ -997,7 +997,7 @@
     "id": "eos-restconf-vrf-context",
     "feature": "restconf",
     "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
-    "assumption": "Unverified placement of a direct VRF child. This stays as a rejected example. The Open Management example includes a named HTTPS transport and SSL profile, and its indentation needs device review.",
+    "assumption": "A direct VRF child stays rejected. The cEOSarm 4.35.8M readback places the VRF under a named transport instead.",
     "native": "management api restconf\n   vrf MGMT-LAB\n"
   },
   {
@@ -2805,5 +2805,236 @@
     "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
     "assumption": "One synthetic Ethernet eBGP link. Seed the permitted prefix with 64512:120:99 on origination. Select only standard communities. Require the route to arrive without type 32.",
     "native": "hostname ROSETTA-EOS-BGP-POLICY\nip routing\ninterface Loopback101\n   description LAB-ROSETTA-BGP-POLICY-ROUTER-ID\n   ip address 192.0.2.10/32\ninterface Ethernet1\n   description LAB-ROSETTA-BGP-POLICY-PEER-LINK\n   no switchport\n   ip address 192.0.2.101/30\nip route 198.51.100.0/25 Null0\nip route 198.51.100.128/25 Null0\nip prefix-list LAB-PEER-IN seq 10 permit 203.0.113.0/25\nip prefix-list LAB-EOS-OUT seq 10 permit 198.51.100.0/25\nroute-map LAB-PEER-IN permit 10\n   match ip address prefix-list LAB-PEER-IN\nroute-map LAB-EOS-OUT permit 10\n   match ip address prefix-list LAB-EOS-OUT\n   set large-community 64512:120:1 4200000001:4294967295:4294967294\nroute-map LAB-EOS-SEED permit 10\n   set large-community 64512:120:99\nrouter bgp 64512\n   router-id 192.0.2.101\n   neighbor 192.0.2.102 remote-as 64513\n   neighbor 192.0.2.102 route-map LAB-PEER-IN in\n   neighbor 192.0.2.102 route-map LAB-EOS-OUT out\n   neighbor 192.0.2.102 send-community standard\n   address-family ipv4\n      neighbor 192.0.2.102 activate\n      network 198.51.100.0/25 route-map LAB-EOS-SEED\n      network 198.51.100.128/25\n"
+  },
+  {
+    "id": "eos-gnmi-named-only",
+    "feature": "gnmi-and-openconfig",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "Named transport with omitted settings. Do not assume a port, VRF, or enabled state from the header.",
+    "native": "management api gnmi\n   transport grpc LABRPC\n"
+  },
+  {
+    "id": "eos-gnmi-isolated-scope",
+    "feature": "gnmi-and-openconfig",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "Resolve the named VRF in the same fragment. Deliberately omit an explicit port to preserve the difference between implicit and explicit settings.",
+    "native": "vrf instance LAB-API\nmanagement api gnmi\n   transport grpc LABRPC\n      vrf LAB-API\n"
+  },
+  {
+    "id": "eos-gnmi-scoped-port",
+    "feature": "gnmi-and-openconfig",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "Explicit listener options. The cEOSarm 4.35.8M trial confirms configuration placement only. Verify operational status, authentication, access controls and negotiated capabilities separately.",
+    "native": "vrf instance LAB-API\nmanagement api gnmi\n   transport grpc LABRPC\n      port 16030\n      vrf LAB-API\n"
+  },
+  {
+    "id": "eos-gnmi-changed-port",
+    "feature": "gnmi-and-openconfig",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "Explicit listener options. The cEOSarm 4.35.8M trial confirms configuration placement only. Verify operational status, authentication, access controls and negotiated capabilities separately.",
+    "native": "vrf instance LAB-API\nmanagement api gnmi\n   transport grpc LABRPC\n      vrf LAB-API\n      port 16031\n"
+  },
+  {
+    "id": "eos-gnmi-access-list",
+    "feature": "gnmi-and-openconfig",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "Reference a standard IPv4 list at transport scope. A local list definition does not establish packet filtering.",
+    "native": "ip access-list standard LAB-OPS\n   10 permit 192.0.2.0/24\n   20 deny any\nmanagement api gnmi\n   transport grpc LABRPC\n      ip access-group LAB-OPS\n"
+  },
+  {
+    "id": "eos-gnmi-external-acl",
+    "feature": "gnmi-and-openconfig",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "Expected unresolved standard IPv4 ACL in a standalone fragment. Do not infer management exposure from this reference alone.",
+    "native": "management api gnmi\n   transport grpc LABRPC\n      ip access-group EXTERNAL\n"
+  },
+  {
+    "id": "eos-gnmi-external-ssl",
+    "feature": "gnmi-and-openconfig",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "Only an SSL profile name. The cEOSarm 4.35.8M trial with an undefined profile retained the reference while the service reported disabled.",
+    "native": "management api gnmi\n   transport grpc LABRPC\n      ssl profile LAB-TLS\n"
+  },
+  {
+    "id": "eos-gnmi-scoped-ssl",
+    "feature": "gnmi-and-openconfig",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "Review the external SSL profile, certificate chain and authorization independently. This partial configuration carries no keys or certificates.",
+    "native": "vrf instance LAB-API\nip access-list standard LAB-OPS\n   10 permit 192.0.2.0/24\n   20 deny any\nmanagement api gnmi\n   transport grpc LABRPC\n      ssl profile LAB-TLS\n      port 16030\n      vrf LAB-API\n      ip access-group LAB-OPS\n"
+  },
+  {
+    "id": "eos-gnmi-bare-default",
+    "feature": "gnmi-and-openconfig",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "One default gRPC transport, with no explicit enable or disable command.",
+    "native": "management api gnmi\n   transport grpc default\n"
+  },
+  {
+    "id": "eos-gnmi-default-port",
+    "feature": "gnmi-and-openconfig",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "Explicit listener options. The cEOSarm 4.35.8M trial confirms configuration placement only. Verify operational status, authentication, access controls and negotiated capabilities separately.",
+    "native": "management api gnmi\n   transport grpc default\n      port 16032\n"
+  },
+  {
+    "id": "eos-gnmi-authorize",
+    "feature": "gnmi-and-openconfig",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "Per-request authorization switch only. Verify AAA policy and the supported RPCs separately.",
+    "native": "management api gnmi\n   transport grpc LABRPC\n      authorization requests\n"
+  },
+  {
+    "id": "eos-gnmi-transport-shutdown",
+    "feature": "gnmi-and-openconfig",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "Explicit transport command. On cEOSarm 4.35.8M, resuming the transport removed its shutdown line and did not add an explicit no shutdown to readback.",
+    "native": "management api gnmi\n   transport grpc LABRPC\n      shutdown\n      port 16030\n"
+  },
+  {
+    "id": "eos-gnmi-transport-resume",
+    "feature": "gnmi-and-openconfig",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "Explicit transport command. On cEOSarm 4.35.8M, resuming the transport removed its shutdown line and did not add an explicit no shutdown to readback.",
+    "native": "management api gnmi\n   transport grpc LABRPC\n      no shutdown\n      port 16030\n"
+  },
+  {
+    "id": "eos-gnmi-parallel",
+    "feature": "gnmi-and-openconfig",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "Two named gRPC transports with independent listener scopes. A single API-level enabled flag is insufficient to represent both.",
+    "native": "vrf instance LAB-API\nmanagement api gnmi\n   transport grpc LABRPC\n      port 16030\n      vrf LAB-API\n   transport grpc default\n      port 16032\n"
+  },
+  {
+    "id": "eos-gnmi-separate-vrfs",
+    "feature": "gnmi-and-openconfig",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "Independent scope and shutdown settings on two named transports. The second VRF combination is a synthetic variation to check option ownership.",
+    "native": "vrf instance LAB-API\nvrf instance OPS\nmanagement api gnmi\n   transport grpc LABRPC\n      port 16030\n      vrf LAB-API\n      authorization requests\n   transport grpc DR\n      port 16031\n      vrf OPS\n      shutdown\n"
+  },
+  {
+    "id": "eos-gnmi-capture-named",
+    "feature": "gnmi-and-openconfig",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "Scoped cEOSarm 4.35.8M readback in fixtures/captures/eos/apis. Check each service status separately. Omitted lines and references cannot establish exposure, trust or RPC access.",
+    "native": "vrf instance LAB-API\nmanagement api gnmi\n   transport grpc LABRPC\n      port 16030\n      vrf LAB-API\n      ip access-group LAB-OPS\n      authorization requests\nmanagement api netconf\n   transport ssh LABSSH\n      port 10830\n      vrf LAB-API\nmanagement api restconf\n   transport https LABHTTPS\n      port 16020\n      vrf LAB-API\nip access-list standard LAB-OPS\n   10 permit 192.0.2.0/24\n   20 deny any\n"
+  },
+  {
+    "id": "eos-gnmi-capture-changed",
+    "feature": "gnmi-and-openconfig",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "Scoped cEOSarm 4.35.8M readback in fixtures/captures/eos/apis. Check each service status separately. Omitted lines and references cannot establish exposure, trust or RPC access.",
+    "native": "vrf instance LAB-API\nmanagement api gnmi\n   transport grpc LABRPC\n      port 16031\n      vrf LAB-API\n      ip access-group LAB-OPS\n      authorization requests\nmanagement api netconf\n   transport ssh LABSSH\n      port 10831\n      vrf LAB-API\nmanagement api restconf\n   transport https LABHTTPS\n      port 16021\n      vrf LAB-API\nip access-list standard LAB-OPS\n   10 permit 192.0.2.0/24\n   20 deny any\n"
+  },
+  {
+    "id": "eos-gnmi-capture-additional",
+    "feature": "gnmi-and-openconfig",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "Scoped cEOSarm 4.35.8M readback in fixtures/captures/eos/apis. Check each service status separately. Omitted lines and references cannot establish exposure, trust or RPC access.",
+    "native": "vrf instance LAB-API\nmanagement api gnmi\n   transport grpc LABRPC\n      port 16030\n      vrf LAB-API\n      ip access-group LAB-OPS\n      authorization requests\n   transport grpc default\n      port 16032\nmanagement api netconf\n   transport ssh LABSSH\n      port 10830\n      vrf LAB-API\nmanagement api restconf\n   transport https LABHTTPS\n      port 16020\n      vrf LAB-API\nip access-list standard LAB-OPS\n   10 permit 192.0.2.0/24\n   20 deny any\n"
+  },
+  {
+    "id": "eos-gnmi-capture-access",
+    "feature": "gnmi-and-openconfig",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "Scoped cEOSarm 4.35.8M readback in fixtures/captures/eos/bindings. Check each service status separately. Omitted lines and references cannot establish exposure, trust or RPC access.",
+    "native": "vrf instance LAB-API\nmanagement api gnmi\n   transport grpc LABRPC\n      port 16030\n      vrf LAB-API\n      ip access-group LAB-OPS\n      authorization requests\nmanagement api netconf\n   transport ssh LABSSH\n      port 10830\n      vrf LAB-API\nmanagement api restconf\n   transport https LABHTTPS\n      port 16020\n      vrf LAB-API\n      ip access-group LAB-OPS\nip access-list standard LAB-OPS\n   10 permit 192.0.2.0/24\n   20 deny any\n"
+  },
+  {
+    "id": "eos-gnmi-capture-parallel",
+    "feature": "gnmi-and-openconfig",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "Scoped cEOSarm 4.35.8M readback in fixtures/captures/eos/bindings. Check each service status separately. Omitted lines and references cannot establish exposure, trust or RPC access.",
+    "native": "vrf instance LAB-API\nmanagement api gnmi\n   transport grpc LABRPC\n      shutdown\n      port 16030\n      vrf LAB-API\n      ip access-group LAB-OPS\n      authorization requests\nmanagement api netconf\n   transport ssh LABSSH\n      port 10830\n      vrf LAB-API\nmanagement api restconf\n   transport https LABHTTPS\n      port 16020\n      vrf LAB-API\n      ip access-group LAB-OPS\nip access-list standard LAB-OPS\n   10 permit 192.0.2.0/24\n   20 deny any\n"
+  },
+  {
+    "id": "eos-gnmi-capture-profiles",
+    "feature": "gnmi-and-openconfig",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/openconfig/",
+    "assumption": "Scoped cEOSarm 4.35.8M readback in fixtures/captures/eos/bindings. Check each service status separately. Omitted lines and references cannot establish exposure, trust or RPC access.",
+    "native": "vrf instance LAB-API\nmanagement api gnmi\n   transport grpc LABRPC\n      ssl profile LAB-TLS\n      port 16030\n      vrf LAB-API\n      ip access-group LAB-OPS\n      authorization requests\nmanagement api netconf\n   transport ssh LABSSH\n      port 10830\n      vrf LAB-API\nmanagement api restconf\n   transport https LABHTTPS\n      ssl profile LAB-TLS\n      port 16020\n      vrf LAB-API\n      ip access-group LAB-OPS\nip access-list standard LAB-OPS\n   10 permit 192.0.2.0/24\n   20 deny any\n"
+  },
+  {
+    "id": "eos-restconf-named-only",
+    "feature": "restconf",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/restconf/",
+    "assumption": "Named transport with omitted settings. Do not assume a port, VRF, or enabled state from the header.",
+    "native": "management api restconf\n   transport https LABHTTPS\n"
+  },
+  {
+    "id": "eos-restconf-isolated-scope",
+    "feature": "restconf",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/restconf/",
+    "assumption": "Resolve the named VRF in the same fragment. Deliberately omit an explicit port to preserve the difference between implicit and explicit settings.",
+    "native": "vrf instance LAB-API\nmanagement api restconf\n   transport https LABHTTPS\n      vrf LAB-API\n"
+  },
+  {
+    "id": "eos-restconf-scoped-port",
+    "feature": "restconf",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/restconf/",
+    "assumption": "Explicit listener options. The cEOSarm 4.35.8M trial confirms configuration placement only. Verify operational status, authentication, access controls and negotiated capabilities separately.",
+    "native": "vrf instance LAB-API\nmanagement api restconf\n   transport https LABHTTPS\n      port 16020\n      vrf LAB-API\n"
+  },
+  {
+    "id": "eos-restconf-changed-port",
+    "feature": "restconf",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/restconf/",
+    "assumption": "Explicit listener options. The cEOSarm 4.35.8M trial confirms configuration placement only. Verify operational status, authentication, access controls and negotiated capabilities separately.",
+    "native": "vrf instance LAB-API\nmanagement api restconf\n   transport https LABHTTPS\n      vrf LAB-API\n      port 16021\n"
+  },
+  {
+    "id": "eos-restconf-access-list",
+    "feature": "restconf",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/restconf/",
+    "assumption": "Reference a standard IPv4 list at transport scope. A local list definition does not establish packet filtering.",
+    "native": "ip access-list standard LAB-OPS\n   10 permit 192.0.2.0/24\n   20 deny any\nmanagement api restconf\n   transport https LABHTTPS\n      ip access-group LAB-OPS\n"
+  },
+  {
+    "id": "eos-restconf-external-acl",
+    "feature": "restconf",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/restconf/",
+    "assumption": "Expected unresolved standard IPv4 ACL in a standalone fragment. Do not infer management exposure from this reference alone.",
+    "native": "management api restconf\n   transport https LABHTTPS\n      ip access-group EXTERNAL\n"
+  },
+  {
+    "id": "eos-restconf-external-ssl",
+    "feature": "restconf",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/restconf/",
+    "assumption": "Only an SSL profile name. The cEOSarm 4.35.8M trial with an undefined profile retained the reference while the service reported disabled.",
+    "native": "management api restconf\n   transport https LABHTTPS\n      ssl profile LAB-TLS\n"
+  },
+  {
+    "id": "eos-restconf-scoped-ssl",
+    "feature": "restconf",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/restconf/",
+    "assumption": "Review the external SSL profile, certificate chain and authorization independently. This partial configuration carries no keys or certificates.",
+    "native": "vrf instance LAB-API\nip access-list standard LAB-OPS\n   10 permit 192.0.2.0/24\n   20 deny any\nmanagement api restconf\n   transport https LABHTTPS\n      ssl profile LAB-TLS\n      port 16020\n      vrf LAB-API\n      ip access-group LAB-OPS\n"
+  },
+  {
+    "id": "eos-netconf-named-only",
+    "feature": "netconf",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/netconf/",
+    "assumption": "Named transport with omitted settings. Do not assume a port, VRF, or enabled state from the header.",
+    "native": "management api netconf\n   transport ssh LABSSH\n"
+  },
+  {
+    "id": "eos-netconf-isolated-scope",
+    "feature": "netconf",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/netconf/",
+    "assumption": "Resolve the named VRF in the same fragment. Deliberately omit an explicit port to preserve the difference between implicit and explicit settings.",
+    "native": "vrf instance LAB-API\nmanagement api netconf\n   transport ssh LABSSH\n      vrf LAB-API\n"
+  },
+  {
+    "id": "eos-netconf-scoped-port",
+    "feature": "netconf",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/netconf/",
+    "assumption": "Explicit listener options. The cEOSarm 4.35.8M trial confirms configuration placement only. Verify operational status, authentication, access controls and negotiated capabilities separately.",
+    "native": "vrf instance LAB-API\nmanagement api netconf\n   transport ssh LABSSH\n      port 10830\n      vrf LAB-API\n"
+  },
+  {
+    "id": "eos-netconf-changed-port",
+    "feature": "netconf",
+    "source": "https://aristanetworks.github.io/openmgmt/configuration/netconf/",
+    "assumption": "Explicit listener options. The cEOSarm 4.35.8M trial confirms configuration placement only. Verify operational status, authentication, access controls and negotiated capabilities separately.",
+    "native": "vrf instance LAB-API\nmanagement api netconf\n   transport ssh LABSSH\n      vrf LAB-API\n      port 10831\n"
   }
 ]

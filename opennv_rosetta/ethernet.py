@@ -12,7 +12,34 @@ SPEEDS = {
     "vyos": {10, 100, 1000, 2500, 5000, 10000, 25000, 40000, 50000, 100000},
 }
 EOS_SPEED = {"10": 10, "100": 100, "1000": 1000, "10000": 10000, "40g": 40000, "100g": 100000}
-FEC = {"nxos": "fec rs-ieee", "iosxr": "fec standard", "eos": "error-correction encoding open"}
+# Exact EOS interface spellings from Arista AVD 6.1. Older full/half
+# commands keep their existing projection. A rate alone cannot restore
+# lane widths or the original advertised mode.
+_EOS_BY_RATE = {
+    10: ("10mfull", "10mhalf", "auto 10mfull", "auto 10mhalf"),
+    100: ("100mfull", "100mhalf", "auto 100mfull", "auto 100mhalf", "sfp-1000baset auto 100full"),
+    1000: ("1g", "auto 1g", "auto 1gfull"),
+    2500: ("auto 2.5g", "auto 2.5gfull"),
+    5000: ("auto 5g", "auto 5gfull"),
+    10000: ("10g", "auto 10g", "auto 10gfull"),
+    25000: ("25g", "auto 25g", "auto 25gfull", "forced 25gfull"),
+    40000: ("40g", "40g-4", "auto 40g-4"),
+    50000: ("50g", "50g-1", "50g-2", "auto 50g-1", "auto 50g-2", "auto 50gfull", "forced 50gfull"),
+    100000: ("100g", "100g-1", "100g-2", "100g-4", "auto 100g-1", "auto 100g-2", "auto 100g-4"),
+    200000: ("200g", "200g-1", "200g-2", "200g-4", "auto 200g-1", "auto 200g-2", "auto 200g-4"),
+    400000: ("400g", "400g-2", "400g-4", "400g-8", "auto 400g-2", "auto 400g-4", "auto 400g-8"),
+    800000: ("800g-4", "800g-8", "auto 800g-4", "auto 800g-8"),
+    1600000: ("1.6t-8", "auto 1.6t-8"),
+}
+EOS_SPEED_MODE = {mode: rate for rate, modes in _EOS_BY_RATE.items() for mode in modes}
+FEC = {
+    "nxos": {
+        value: f"fec {value}"
+        for value in ("auto", "fc-fec", "off", "rs-cons16", "rs-fec", "rs-ieee")
+    },
+    "iosxr": {"standard": "fec standard"},
+    "eos": {"open": "error-correction encoding open"},
+}
 PORTS = {
     "vyos": r"eth[0-9]+",
     "nxos": r"Ethernet[0-9]+(?:/[0-9]+){1,2}",
@@ -92,7 +119,7 @@ def global_lines(system):
 
 
 def _decode(profile, cmd):
-    if cmd == FEC.get(profile):
+    if cmd in FEC.get(profile, {}).values():
         return {"fec": cmd.split()[-1]}
     if profile in SPEEDS and (m := re.fullmatch(r"speed (auto|[1-9][0-9]{1,5})", cmd)):
         if m[1] == "auto" and profile != "iosxr":
@@ -134,6 +161,17 @@ def _decode(profile, cmd):
     if profile in {"iosxe", "iosxe_sdwan"} and cmd in {"negotiation auto", "no negotiation auto"}:
         return {"autonegotiation": cmd == "negotiation auto"}
     if profile == "eos":
+        if cmd == "speed auto":
+            return {"speed-auto": True}
+        if cmd.startswith("speed ") and (mode := cmd[6:]) in EOS_SPEED_MODE:
+            result = {"speed-mbps": EOS_SPEED_MODE[mode], "eos-speed-mode": mode}
+            if mode.startswith(("auto ", "sfp-1000baset auto ")):
+                result["autonegotiation"] = True
+            elif mode.startswith("forced "):
+                result["autonegotiation"] = False
+            if mode.endswith(("full", "half")):
+                result["duplex"] = mode[-4:]
+            return result
         if m := re.fullmatch(
             r"speed (?:(forced|auto) )?(10|100|1000|10000|40g|100g)(full|half)", cmd
         ):
@@ -237,7 +275,11 @@ def lines(settings):
     speed = settings.get("speed-mbps")
     auto = settings.get("autonegotiation")
     duplex = settings.get("duplex")
-    if profile == "eos" and speed:
+    if profile == "eos" and "eos-speed-mode" in settings:
+        mode = settings["eos-speed-mode"]
+        _require(isinstance(mode, str) and mode in EOS_SPEED_MODE and speed == EOS_SPEED_MODE[mode])
+        output.append("speed " + mode)
+    elif profile == "eos" and speed:
         suffix = next((key for key, rate in EOS_SPEED.items() if rate == speed), None)
         _require(suffix and duplex in {"full", "half"})
         choice = "" if auto is None else "auto " if auto else "forced "
@@ -261,8 +303,9 @@ def lines(settings):
             if auto is not None:
                 output.append(("" if auto else "no ") + "negotiation auto")
     if "fec" in settings:
-        _require(profile in FEC)
-        output.append(FEC[profile])
+        value = settings["fec"]
+        _require(isinstance(value, str) and value in FEC.get(profile, {}))
+        output.append(FEC[profile][value])
     for direction in ("receive", "send"):
         key = direction + "-pause"
         if key in settings:

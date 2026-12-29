@@ -457,5 +457,725 @@
     "native": "sync-e\n network option 1\nexit\ninterface Ethernet1\n description Primary reference\n sync-e\n  priority 1\ninterface Ethernet2\n sync-e\n  priority 255\ninterface Ethernet3\n sync-e\n  priority disabled\n",
     "scope": "EOS 4.37.0F on three SyncE-capable Ethernet ports with independent timing sources.",
     "verification": "Use show sync-e and show sync-e selection for operational state. Confirm frequency lock, quality level, source selection, and failover using compatible physical timing peers on the target hardware."
+  },
+  {
+    "id": "eos-avd-speed-1-6t-8",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed 1.6t-8\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact 1.6t-8 choice. Check EOS release and port capabilities first. Confirm this connector supports 8 lanes for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-100full",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium.",
+    "native": "interface Ethernet1\n speed 100full\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact 100full choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-100g",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium.",
+    "native": "interface Ethernet1/1\n speed 100g\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact 100g choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-100g-1",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed 100g-1\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact 100g-1 choice. Check EOS release and port capabilities first. Confirm this connector supports 1 lane for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-100g-2",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed 100g-2\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact 100g-2 choice. Check EOS release and port capabilities first. Confirm this connector supports 2 lanes for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-100g-4",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed 100g-4\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact 100g-4 choice. Check EOS release and port capabilities first. Confirm this connector supports 4 lanes for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-100half",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium. Only test on a PHY supporting half duplex.",
+    "native": "interface Ethernet1\n speed 100half\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact 100half choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-100mfull",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium.",
+    "native": "interface Ethernet1\n speed 100mfull\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact 100mfull choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-100mhalf",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium. Only test on a PHY supporting half duplex.",
+    "native": "interface Ethernet1\n speed 100mhalf\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact 100mhalf choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-10full",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium.",
+    "native": "interface Ethernet1\n speed 10full\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact 10full choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-10g",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium.",
+    "native": "interface Ethernet1/1\n speed 10g\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact 10g choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-10half",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium. Only test on a PHY supporting half duplex.",
+    "native": "interface Ethernet1\n speed 10half\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact 10half choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-10mfull",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium.",
+    "native": "interface Ethernet1\n speed 10mfull\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact 10mfull choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-10mhalf",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium. Only test on a PHY supporting half duplex.",
+    "native": "interface Ethernet1\n speed 10mhalf\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact 10mhalf choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-1g",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium.",
+    "native": "interface Ethernet1\n speed 1g\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact 1g choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-200g",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium.",
+    "native": "interface Ethernet1/1\n speed 200g\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact 200g choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-200g-1",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed 200g-1\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact 200g-1 choice. Check EOS release and port capabilities first. Confirm this connector supports 1 lane for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-200g-2",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed 200g-2\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact 200g-2 choice. Check EOS release and port capabilities first. Confirm this connector supports 2 lanes for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-200g-4",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed 200g-4\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact 200g-4 choice. Check EOS release and port capabilities first. Confirm this connector supports 4 lanes for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-25g",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium.",
+    "native": "interface Ethernet1/1\n speed 25g\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact 25g choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-400g",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium.",
+    "native": "interface Ethernet1/1\n speed 400g\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact 400g choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-400g-2",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed 400g-2\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact 400g-2 choice. Check EOS release and port capabilities first. Confirm this connector supports 2 lanes for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-400g-4",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed 400g-4\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact 400g-4 choice. Check EOS release and port capabilities first. Confirm this connector supports 4 lanes for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-400g-8",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed 400g-8\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact 400g-8 choice. Check EOS release and port capabilities first. Confirm this connector supports 8 lanes for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-40g",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium.",
+    "native": "interface Ethernet1/1\n speed 40g\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact 40g choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-40g-4",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed 40g-4\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact 40g-4 choice. Check EOS release and port capabilities first. Confirm this connector supports 4 lanes for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-50g",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium.",
+    "native": "interface Ethernet1/1\n speed 50g\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact 50g choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-50g-1",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed 50g-1\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact 50g-1 choice. Check EOS release and port capabilities first. Confirm this connector supports 1 lane for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-50g-2",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed 50g-2\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact 50g-2 choice. Check EOS release and port capabilities first. Confirm this connector supports 2 lanes for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-800g-4",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed 800g-4\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact 800g-4 choice. Check EOS release and port capabilities first. Confirm this connector supports 4 lanes for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-800g-8",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Keep the rate spelling intact. Confirm the actual negotiation state for this medium. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed 800g-8\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact 800g-8 choice. Check EOS release and port capabilities first. Confirm this connector supports 8 lanes for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command.",
+    "native": "interface Ethernet1\n speed auto\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact auto choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-1-6t-8",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed auto 1.6t-8\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact auto 1.6t-8 choice. Check EOS release and port capabilities first. Confirm this connector supports 8 lanes for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-10000full",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command.",
+    "native": "interface Ethernet1/1\n speed auto 10000full\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact auto 10000full choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-1000full",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command.",
+    "native": "interface Ethernet1\n speed auto 1000full\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact auto 1000full choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-100full",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command.",
+    "native": "interface Ethernet1\n speed auto 100full\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact auto 100full choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-100g-1",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed auto 100g-1\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact auto 100g-1 choice. Check EOS release and port capabilities first. Confirm this connector supports 1 lane for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-100g-2",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed auto 100g-2\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact auto 100g-2 choice. Check EOS release and port capabilities first. Confirm this connector supports 2 lanes for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-100g-4",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed auto 100g-4\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact auto 100g-4 choice. Check EOS release and port capabilities first. Confirm this connector supports 4 lanes for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-100gfull",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command.",
+    "native": "interface Ethernet1/1\n speed auto 100gfull\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact auto 100gfull choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-100half",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command. Only test on a PHY supporting half duplex.",
+    "native": "interface Ethernet1\n speed auto 100half\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact auto 100half choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-100mfull",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command.",
+    "native": "interface Ethernet1\n speed auto 100mfull\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact auto 100mfull choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-100mhalf",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command. Only test on a PHY supporting half duplex.",
+    "native": "interface Ethernet1\n speed auto 100mhalf\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact auto 100mhalf choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-10full",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command.",
+    "native": "interface Ethernet1\n speed auto 10full\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact auto 10full choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-10g",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command.",
+    "native": "interface Ethernet1/1\n speed auto 10g\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact auto 10g choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-10gfull",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command.",
+    "native": "interface Ethernet1/1\n speed auto 10gfull\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact auto 10gfull choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-10half",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command. Only test on a PHY supporting half duplex.",
+    "native": "interface Ethernet1\n speed auto 10half\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact auto 10half choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-10mfull",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command.",
+    "native": "interface Ethernet1\n speed auto 10mfull\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact auto 10mfull choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-10mhalf",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command. Only test on a PHY supporting half duplex.",
+    "native": "interface Ethernet1\n speed auto 10mhalf\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact auto 10mhalf choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-1g",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command.",
+    "native": "interface Ethernet1\n speed auto 1g\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact auto 1g choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-1gfull",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command.",
+    "native": "interface Ethernet1\n speed auto 1gfull\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact auto 1gfull choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-2-5g",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command.",
+    "native": "interface Ethernet1\n speed auto 2.5g\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact auto 2.5g choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-2-5gfull",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command.",
+    "native": "interface Ethernet1\n speed auto 2.5gfull\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact auto 2.5gfull choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-200g-1",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed auto 200g-1\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact auto 200g-1 choice. Check EOS release and port capabilities first. Confirm this connector supports 1 lane for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-200g-2",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed auto 200g-2\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact auto 200g-2 choice. Check EOS release and port capabilities first. Confirm this connector supports 2 lanes for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-200g-4",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed auto 200g-4\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact auto 200g-4 choice. Check EOS release and port capabilities first. Confirm this connector supports 4 lanes for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-25g",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command.",
+    "native": "interface Ethernet1/1\n speed auto 25g\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact auto 25g choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-25gfull",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command.",
+    "native": "interface Ethernet1/1\n speed auto 25gfull\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact auto 25gfull choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-400g-2",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed auto 400g-2\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact auto 400g-2 choice. Check EOS release and port capabilities first. Confirm this connector supports 2 lanes for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-400g-4",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed auto 400g-4\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact auto 400g-4 choice. Check EOS release and port capabilities first. Confirm this connector supports 4 lanes for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-400g-8",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed auto 400g-8\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact auto 400g-8 choice. Check EOS release and port capabilities first. Confirm this connector supports 8 lanes for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-40g-4",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed auto 40g-4\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact auto 40g-4 choice. Check EOS release and port capabilities first. Confirm this connector supports 4 lanes for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-50g-1",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed auto 50g-1\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact auto 50g-1 choice. Check EOS release and port capabilities first. Confirm this connector supports 1 lane for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-50g-2",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed auto 50g-2\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact auto 50g-2 choice. Check EOS release and port capabilities first. Confirm this connector supports 2 lanes for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-50gfull",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command.",
+    "native": "interface Ethernet1/1\n speed auto 50gfull\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact auto 50gfull choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-5g",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command.",
+    "native": "interface Ethernet1\n speed auto 5g\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact auto 5g choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-5gfull",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command.",
+    "native": "interface Ethernet1\n speed auto 5gfull\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact auto 5gfull choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-800g-4",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed auto 800g-4\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact auto 800g-4 choice. Check EOS release and port capabilities first. Confirm this connector supports 4 lanes for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-auto-800g-8",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command. Check other lanes in the same speed group for impact.",
+    "native": "interface Ethernet1/1\n speed auto 800g-8\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact auto 800g-8 choice. Check EOS release and port capabilities first. Confirm this connector supports 8 lanes for the selected rate.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Inspect show interfaces Ethernet1/1 interactions for inactive or limited sibling ports. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-forced-10000full",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Match fixed peer settings before testing. Check the port for restrictions on forced operation.",
+    "native": "interface Ethernet1/1\n speed forced 10000full\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact forced 10000full choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-forced-1000full",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Match fixed peer settings before testing. Check the port for restrictions on forced operation.",
+    "native": "interface Ethernet1\n speed forced 1000full\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact forced 1000full choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-forced-1000half",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Match fixed peer settings before testing. Check the port for restrictions on forced operation. Only test on a PHY supporting half duplex.",
+    "native": "interface Ethernet1\n speed forced 1000half\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact forced 1000half choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-forced-100full",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Match fixed peer settings before testing. Check the port for restrictions on forced operation.",
+    "native": "interface Ethernet1\n speed forced 100full\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact forced 100full choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-forced-100gfull",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Match fixed peer settings before testing. Check the port for restrictions on forced operation.",
+    "native": "interface Ethernet1/1\n speed forced 100gfull\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact forced 100gfull choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-forced-100half",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Match fixed peer settings before testing. Check the port for restrictions on forced operation. Only test on a PHY supporting half duplex.",
+    "native": "interface Ethernet1\n speed forced 100half\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact forced 100half choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-forced-10full",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Match fixed peer settings before testing. Check the port for restrictions on forced operation.",
+    "native": "interface Ethernet1\n speed forced 10full\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact forced 10full choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-forced-10half",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Match fixed peer settings before testing. Check the port for restrictions on forced operation. Only test on a PHY supporting half duplex.",
+    "native": "interface Ethernet1\n speed forced 10half\n",
+    "scope": "EOS lab port with a compatible copper medium exposing the exact forced 10half choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-forced-25gfull",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Match fixed peer settings before testing. Check the port for restrictions on forced operation.",
+    "native": "interface Ethernet1/1\n speed forced 25gfull\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact forced 25gfull choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-forced-50gfull",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Match fixed peer settings before testing. Check the port for restrictions on forced operation.",
+    "native": "interface Ethernet1/1\n speed forced 50gfull\n",
+    "scope": "EOS lab port with a compatible transceiver and peer exposing the exact forced 50gfull choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1/1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
+  },
+  {
+    "id": "eos-avd-speed-sfp-1000baset-auto-100full",
+    "feature": "Port speed and duplex",
+    "source": "https://avd.arista.com/6.1/ansible_collections/arista/avd/roles/eos_cli_config_gen/docs/data-models.html",
+    "assumption": "The AVD 6.1 interface model lists this spelling. Verify the advertised modes and the common mode the peer selects. No speed is inferred from an unrestricted auto command.",
+    "native": "interface Ethernet1\n speed sfp-1000baset auto 100full\n",
+    "scope": "EOS lab port with a compatible copper PHY and SFP module exposing the exact sfp-1000baset auto 100full choice. Check EOS release and port capabilities first.",
+    "verification": "Check show interfaces Ethernet1 hardware before changing the isolated port. Compare the retained command, link status, duplex, error counters and operational rate on both ends, then restore the prior settings."
   }
 ]

@@ -13939,6 +13939,190 @@
       }
     }
   },
+  "sonic-ra-mtu-interface-distinct-from-port-mtu": {
+    "native_sha256": "cff370fa4a69d22835008a6345b78a6a192fa5ce5b85b479a22d9a81aa06ce65",
+    "statements": 2,
+    "syntax_sha256": "a36197ef93e7ce18f232a6c448bdc7f0bde157af9c5a709cbd8ddb6770821a1c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mtu": 9000,
+                "name": "Ethernet41",
+                "sonic-ra": {
+                  "nd-mtu": 1500,
+                  "profile": "sonic"
+                }
+              },
+              "name": "Ethernet41"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-ra-mtu-interface-min": {
+    "native_sha256": "1d8b21df8d7bfb69565e5f592632b58754dff77cbf9bed994e516901f456a4cb",
+    "statements": 1,
+    "syntax_sha256": "977eddc0ab4ab4ad555986a5ff2f884c81ef28ab83c4a6d46ccac89b2c14d369",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet40",
+                "sonic-ra": {
+                  "nd-mtu": 1,
+                  "profile": "sonic"
+                }
+              },
+              "name": "Ethernet40"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-ra-mtu-portchannel-vrf": {
+    "native_sha256": "5ad46770c4e7df71110850b63eee9af193d0ba05b487f19cbe63c63e1c73fbde",
+    "statements": 3,
+    "syntax_sha256": "a4a91c30637fa428dbadd7c78dfd1aaf230064f4e8a309b053bef7d1c1bda6c3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:40::1/64"
+                ],
+                "name": "PortChannel40",
+                "sonic-ra": {
+                  "nd-mtu": 9000,
+                  "profile": "sonic"
+                },
+                "vrf": "VrfRA"
+              },
+              "name": "PortChannel40"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "VrfRA"
+              },
+              "name": "VrfRA"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-ra-mtu-subinterface-max": {
+    "native_sha256": "c03226bd8c9708d4d8708df333156d338fd95fc0ab09bbd364c03cdad6838e8d",
+    "statements": 2,
+    "syntax_sha256": "360fe37752eb5ec530daa3f803cc2a476d1a8e99cb901dc506aaa32f443ab784",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:240::1/64"
+                ],
+                "name": "Ethernet40.240",
+                "sonic-ra": {
+                  "nd-mtu": 65535,
+                  "profile": "sonic"
+                }
+              },
+              "name": "Ethernet40.240"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-ra-mtu-vlan-combined": {
+    "native_sha256": "8e0ce854a2e69204b38e1bf3c47f5e92b67d6be781a5cbbe8aac7363921a7bb7",
+    "statements": 3,
+    "syntax_sha256": "a59cd36a0c6098b88fec8a61bca1ad47eca33dc44e506ce778cc1c37f179f764",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:240::1/64"
+                ],
+                "name": "Vlan240",
+                "sonic-ra": {
+                  "interval-s": 60,
+                  "nd-mtu": 1500,
+                  "other-configuration": false,
+                  "profile": "sonic"
+                }
+              },
+              "name": "Vlan240"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 240
+              },
+              "vlan-id": 240
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-ra-mtu-vlan-interval-omitted": {
+    "native_sha256": "c1f348a55bf848a6186437ecb200ec07b93cc875d753aa5cd8355b3136da7576",
+    "statements": 3,
+    "syntax_sha256": "2116d945f75256a5b83a7414edafd5fdf0be2c3b8bd6bd1e187dae0d6f1b1ad0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:241::1/64"
+                ],
+                "name": "Vlan241",
+                "sonic-ra": {
+                  "interval-s": 75,
+                  "profile": "sonic"
+                }
+              },
+              "name": "Vlan241"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 241
+              },
+              "vlan-id": 241
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-radius-timeout": {
     "native_sha256": "ed46e2d86aa68b81093e62f9cc58e3b9d6a798c6eae7a49c3202d3de1d30640b",
     "statements": 1,

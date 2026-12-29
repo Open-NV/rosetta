@@ -3335,3 +3335,84 @@ sonic-arp-svi-disabled-disabled|Neighbor discovery
 sonic-arp-scoped-enabled|Neighbor discovery
 sonic-arp-scoped-disabled|Neighbor discovery
 vyos-bridge-firewall-ethernet-pair|Firewall
+eos-gnmi-named-only|gNMI and OpenConfig
+eos-gnmi-isolated-scope|gNMI and OpenConfig
+eos-gnmi-scoped-port|gNMI and OpenConfig
+eos-gnmi-changed-port|gNMI and OpenConfig
+eos-gnmi-access-list|gNMI and OpenConfig
+eos-gnmi-external-acl|gNMI and OpenConfig
+eos-gnmi-external-ssl|gNMI and OpenConfig
+eos-gnmi-scoped-ssl|gNMI and OpenConfig
+eos-gnmi-bare-default|gNMI and OpenConfig
+eos-gnmi-default-port|gNMI and OpenConfig
+eos-gnmi-authorize|gNMI and OpenConfig
+eos-gnmi-transport-shutdown|gNMI and OpenConfig
+eos-gnmi-transport-resume|gNMI and OpenConfig
+eos-gnmi-parallel|gNMI and OpenConfig
+eos-gnmi-separate-vrfs|gNMI and OpenConfig
+eos-gnmi-capture-named|gNMI and OpenConfig
+eos-gnmi-capture-changed|gNMI and OpenConfig
+eos-gnmi-capture-additional|gNMI and OpenConfig
+eos-gnmi-capture-access|gNMI and OpenConfig
+eos-gnmi-capture-parallel|gNMI and OpenConfig
+eos-gnmi-capture-profiles|gNMI and OpenConfig
+eos-restconf-named-only|RESTCONF
+eos-restconf-isolated-scope|RESTCONF
+eos-restconf-scoped-port|RESTCONF
+eos-restconf-changed-port|RESTCONF
+eos-restconf-access-list|RESTCONF
+eos-restconf-external-acl|RESTCONF
+eos-restconf-external-ssl|RESTCONF
+eos-restconf-scoped-ssl|RESTCONF
+eos-netconf-named-only|NETCONF
+eos-netconf-isolated-scope|NETCONF
+eos-netconf-scoped-port|NETCONF
+eos-netconf-changed-port|NETCONF
+sonic-ra-mtu-interface-min|Neighbor discovery
+sonic-ra-mtu-vlan-combined|Neighbor discovery
+sonic-ra-mtu-portchannel-vrf|Neighbor discovery
+sonic-ra-mtu-subinterface-max|Neighbor discovery
+sonic-ra-mtu-vlan-interval-omitted|Neighbor discovery
+sonic-ra-mtu-interface-distinct-from-port-mtu|Neighbor discovery
+vyos-flow-ipfix-ipv6|NetFlow and IPFIX
+vyos-flow-multicollector-sources|NetFlow and IPFIX
+vyos-flow-timeouts-sampling|NetFlow and IPFIX
+vyos-flow-default-version-port|NetFlow and IPFIX
+vyos-flow-sampling-lower-bound|NetFlow and IPFIX
+vyos-flow-engine-id|NetFlow and IPFIX
+vyos-flow-max-flows|NetFlow and IPFIX
+vyos-flow-egress|NetFlow and IPFIX
+vyos-flow-vrf|NetFlow and IPFIX
+vyos-flow-combined-engine-v5-pair|NetFlow and IPFIX
+vyos-flow-combined-engine-v9-u32|NetFlow and IPFIX
+vyos-flow-combined-max-egress|NetFlow and IPFIX
+vyos-flow-combined-vrf|NetFlow and IPFIX
+vyos-flow-combined-ipv6-source|NetFlow and IPFIX
+vyos-observability-netflow-v9-ipv4|NetFlow and IPFIX
+vyos-export-v5-ipv4-port-1025|NetFlow and IPFIX
+vyos-export-v5-ipv4-port-2055|NetFlow and IPFIX
+vyos-export-v5-ipv4-port-4739|NetFlow and IPFIX
+vyos-export-v5-ipv4-port-65535|NetFlow and IPFIX
+vyos-export-v9-ipv4-port-1025|NetFlow and IPFIX
+vyos-export-v9-ipv6-port-1025|NetFlow and IPFIX
+vyos-export-v9-ipv4-port-2055|NetFlow and IPFIX
+vyos-export-v9-ipv6-port-2055|NetFlow and IPFIX
+vyos-export-v9-ipv4-port-4739|NetFlow and IPFIX
+vyos-export-v9-ipv6-port-4739|NetFlow and IPFIX
+vyos-export-v9-ipv4-port-65535|NetFlow and IPFIX
+vyos-export-v9-ipv6-port-65535|NetFlow and IPFIX
+vyos-export-v10-ipv4-port-1025|NetFlow and IPFIX
+vyos-export-v10-ipv6-port-1025|NetFlow and IPFIX
+vyos-export-v10-ipv4-port-2055|NetFlow and IPFIX
+vyos-export-v10-ipv6-port-2055|NetFlow and IPFIX
+vyos-export-v10-ipv4-port-4739|NetFlow and IPFIX
+vyos-export-v10-ipv6-port-4739|NetFlow and IPFIX
+vyos-export-v10-ipv4-port-65535|NetFlow and IPFIX
+vyos-export-v10-ipv6-port-65535|NetFlow and IPFIX
+vyos-observability-combined-netflow-v9|NetFlow and IPFIX
+vyos-observability-combined-dual-ipfix|NetFlow and IPFIX
+vyos-banner-prelogin-single-line|Banners
+vyos-banner-postlogin-single-line|Banners
+vyos-banner-distinct-stages|Banners
+vyos-observability-clock-timezone|Clock
+vyos-observability-bmp-ipv4-ipv6-views|BGP monitoring

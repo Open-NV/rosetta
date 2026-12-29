@@ -3449,5 +3449,299 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/firewall/bridge.html",
     "assumption": "Two image-provided Ethernet bridge members with fixed MACs, exact ingress and five-tuple port controls. The default accepts other traffic. Check counters separately from destination delivery.",
     "native": "set interfaces bridge br70 member interface eth0\nset interfaces bridge br70 member interface eth1\nset firewall bridge forward filter default-action accept\nset firewall bridge forward filter rule 10 action accept\nset firewall bridge forward filter rule 10 source mac-address 02:00:00:70:02:02\nset firewall bridge forward filter rule 10 inbound-interface name eth0\nset firewall bridge forward filter rule 10 protocol udp\nset firewall bridge forward filter rule 10 source port 41000\nset firewall bridge forward filter rule 10 destination port 42000\nset firewall bridge forward filter rule 20 action drop\nset firewall bridge forward filter rule 20 source mac-address 02:00:00:70:02:02\nset firewall bridge forward filter rule 20 inbound-interface name eth0\nset firewall bridge forward filter rule 20 protocol udp\nset firewall bridge forward filter rule 20 source port 41001\nset firewall bridge forward filter rule 20 destination port 42001\nset firewall bridge forward filter rule 30 action accept\nset firewall bridge forward filter rule 30 source mac-address 02:00:00:70:03:03\nset firewall bridge forward filter rule 30 inbound-interface name eth1\nset firewall bridge forward filter rule 30 protocol udp\nset firewall bridge forward filter rule 30 source port 43000\nset firewall bridge forward filter rule 30 destination port 44000\nset firewall bridge forward filter rule 40 action drop\nset firewall bridge forward filter rule 40 source mac-address 02:00:00:70:03:03\nset firewall bridge forward filter rule 40 inbound-interface name eth1\nset firewall bridge forward filter rule 40 protocol udp\nset firewall bridge forward filter rule 40 source port 43001\nset firewall bridge forward filter rule 40 destination port 44001\n"
+  },
+  {
+    "id": "vyos-flow-ipfix-ipv6",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "IPv6 collector with explicit IPFIX protocol and UDP port, in the pinned rolling schema.",
+    "native": "set system flow-accounting netflow interface eth0\nset system flow-accounting netflow server 2001:db8:100::10 port 4739\nset system flow-accounting netflow version 10\n"
+  },
+  {
+    "id": "vyos-flow-multicollector-sources",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Separate IPv4 and IPv6 collectors. Each uses only one source selector. Addresses are documentation-only and are not verified as assigned.",
+    "native": "set system flow-accounting netflow interface eth0\nset system flow-accounting netflow interface eth1\nset system flow-accounting netflow server 192.0.2.10 port 4739\nset system flow-accounting netflow server 192.0.2.10 source-address 192.0.2.1\nset system flow-accounting netflow server 2001:db8:100::10 source-interface eth1\nset system flow-accounting netflow version 9\n"
+  },
+  {
+    "id": "vyos-flow-timeouts-sampling",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Documented active and inactive timer examples plus a sampling-rate example. No traffic is generated.",
+    "native": "set system flow-accounting netflow interface eth0\nset system flow-accounting netflow server 192.0.2.10 port 4739\nset system flow-accounting netflow version 10\nset system flow-accounting netflow active-timeout 1800\nset system flow-accounting netflow inactive-timeout 15\nset system flow-accounting netflow sampling-rate 1000\n"
+  },
+  {
+    "id": "vyos-flow-default-version-port",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Leave the protocol version and port implicit. Keep defaults out of the rendered fragment.",
+    "native": "set system flow-accounting netflow interface eth0\nset system flow-accounting netflow server 192.0.2.10\n"
+  },
+  {
+    "id": "vyos-flow-sampling-lower-bound",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Schema accepts sampling-rate zero. No runtime sampling behavior is inferred.",
+    "native": "set system flow-accounting netflow interface eth0\nset system flow-accounting netflow server 192.0.2.10\nset system flow-accounting netflow sampling-rate 0\n"
+  },
+  {
+    "id": "vyos-flow-engine-id",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "The engine identifier depends on the protocol version. Keep its spelling separate from addresses and collector ports.",
+    "native": "set system flow-accounting netflow interface eth0\nset system flow-accounting netflow server 192.0.2.10\nset system flow-accounting netflow version 10\nset system flow-accounting netflow engine-id 4294967295\n"
+  },
+  {
+    "id": "vyos-flow-max-flows",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Maximum flow table size. Check resource capacity separately before using this count.",
+    "native": "set system flow-accounting netflow interface eth0\nset system flow-accounting netflow server 192.0.2.10\nset system flow-accounting netflow max-flows 2000000\n"
+  },
+  {
+    "id": "vyos-flow-egress",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Explicit egress accounting. Verify resource cost and avoid double counting traffic in both directions.",
+    "native": "set system flow-accounting netflow interface eth0\nset system flow-accounting netflow server 192.0.2.10\nset system flow-accounting enable-egress\n"
+  },
+  {
+    "id": "vyos-flow-vrf",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Unresolved VRF names are expected for this fragment. Check the assigned interfaces and routing context before use.",
+    "native": "set system flow-accounting netflow interface eth0\nset system flow-accounting netflow server 192.0.2.10\nset system flow-accounting vrf mgmt\n"
+  },
+  {
+    "id": "vyos-flow-combined-engine-v5-pair",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "NetFlow v5 accepts the schema-defined octet pair engine identifier.",
+    "native": "set system flow-accounting netflow interface eth0\nset system flow-accounting netflow server 192.0.2.10 port 4739\nset system flow-accounting netflow version 5\nset system flow-accounting netflow engine-id 1:2\n"
+  },
+  {
+    "id": "vyos-flow-combined-engine-v9-u32",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "NetFlow v9 engine identifier at the pinned unsigned 32-bit maximum.",
+    "native": "set system flow-accounting netflow interface eth0\nset system flow-accounting netflow server 192.0.2.10 port 4739\nset system flow-accounting netflow version 9\nset system flow-accounting netflow engine-id 4294967295\n"
+  },
+  {
+    "id": "vyos-flow-combined-max-egress",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Explicit egress accounting. Verify resource cost and avoid double counting traffic in both directions.",
+    "native": "set system flow-accounting netflow interface eth0\nset system flow-accounting netflow server 192.0.2.10 port 4739\nset system flow-accounting netflow max-flows 2000000\nset system flow-accounting enable-egress\n"
+  },
+  {
+    "id": "vyos-flow-combined-vrf",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Unresolved VRF names are expected for this fragment. Check the assigned interfaces and routing context before use.",
+    "native": "set system flow-accounting netflow interface eth0\nset system flow-accounting netflow server 192.0.2.10 port 4739\nset system flow-accounting vrf mgmt\n"
+  },
+  {
+    "id": "vyos-flow-combined-ipv6-source",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "IPv6 source and collector have matching families. Address assignment is not inferred.",
+    "native": "set system flow-accounting netflow interface eth0\nset system flow-accounting netflow server 2001:db8:100::10 port 4739\nset system flow-accounting netflow server 2001:db8:100::10 source-address 2001:db8:100::1\nset system flow-accounting netflow version 10\n"
+  },
+  {
+    "id": "vyos-observability-netflow-v9-ipv4",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "The IPv4 collector uses a documentation address. Check receipt of flow data in a separate experiment.",
+    "native": "set system flow-accounting netflow interface eth0\nset system flow-accounting netflow server 192.0.2.240 port 4739\nset system flow-accounting netflow version 9\n"
+  },
+  {
+    "id": "vyos-export-v5-ipv4-port-1025",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Explicit UDP port in the pinned schema range. Check version, collector address family, template handling and wire behavior on the intended release.",
+    "native": "set system flow-accounting netflow interface eth1\nset system flow-accounting netflow version 5\nset system flow-accounting netflow server 192.0.2.242 port 1025\n"
+  },
+  {
+    "id": "vyos-export-v5-ipv4-port-2055",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Explicit UDP port in the pinned schema range. Check version, collector address family, template handling and wire behavior on the intended release.",
+    "native": "set system flow-accounting netflow interface eth1\nset system flow-accounting netflow version 5\nset system flow-accounting netflow server 192.0.2.242 port 2055\n"
+  },
+  {
+    "id": "vyos-export-v5-ipv4-port-4739",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Explicit UDP port in the pinned schema range. Check version, collector address family, template handling and wire behavior on the intended release.",
+    "native": "set system flow-accounting netflow interface eth1\nset system flow-accounting netflow version 5\nset system flow-accounting netflow server 192.0.2.242 port 4739\n"
+  },
+  {
+    "id": "vyos-export-v5-ipv4-port-65535",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Explicit UDP port in the pinned schema range. Check version, collector address family, template handling and wire behavior on the intended release.",
+    "native": "set system flow-accounting netflow interface eth1\nset system flow-accounting netflow version 5\nset system flow-accounting netflow server 192.0.2.242 port 65535\n"
+  },
+  {
+    "id": "vyos-export-v9-ipv4-port-1025",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Explicit UDP port in the pinned schema range. Check version, collector address family, template handling and wire behavior on the intended release.",
+    "native": "set system flow-accounting netflow interface eth1\nset system flow-accounting netflow version 9\nset system flow-accounting netflow server 192.0.2.242 port 1025\n"
+  },
+  {
+    "id": "vyos-export-v9-ipv6-port-1025",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Explicit UDP port in the pinned schema range. Check version, collector address family, template handling and wire behavior on the intended release.",
+    "native": "set system flow-accounting netflow interface eth1\nset system flow-accounting netflow version 9\nset system flow-accounting netflow server 2001:db8:200::24 port 1025\n"
+  },
+  {
+    "id": "vyos-export-v9-ipv4-port-2055",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Explicit UDP port in the pinned schema range. Check version, collector address family, template handling and wire behavior on the intended release.",
+    "native": "set system flow-accounting netflow interface eth1\nset system flow-accounting netflow version 9\nset system flow-accounting netflow server 192.0.2.242 port 2055\n"
+  },
+  {
+    "id": "vyos-export-v9-ipv6-port-2055",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Explicit UDP port in the pinned schema range. Check version, collector address family, template handling and wire behavior on the intended release.",
+    "native": "set system flow-accounting netflow interface eth1\nset system flow-accounting netflow version 9\nset system flow-accounting netflow server 2001:db8:200::24 port 2055\n"
+  },
+  {
+    "id": "vyos-export-v9-ipv4-port-4739",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Explicit UDP port in the pinned schema range. Check version, collector address family, template handling and wire behavior on the intended release.",
+    "native": "set system flow-accounting netflow interface eth1\nset system flow-accounting netflow version 9\nset system flow-accounting netflow server 192.0.2.242 port 4739\n"
+  },
+  {
+    "id": "vyos-export-v9-ipv6-port-4739",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Explicit UDP port in the pinned schema range. Check version, collector address family, template handling and wire behavior on the intended release.",
+    "native": "set system flow-accounting netflow interface eth1\nset system flow-accounting netflow version 9\nset system flow-accounting netflow server 2001:db8:200::24 port 4739\n"
+  },
+  {
+    "id": "vyos-export-v9-ipv4-port-65535",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Explicit UDP port in the pinned schema range. Check version, collector address family, template handling and wire behavior on the intended release.",
+    "native": "set system flow-accounting netflow interface eth1\nset system flow-accounting netflow version 9\nset system flow-accounting netflow server 192.0.2.242 port 65535\n"
+  },
+  {
+    "id": "vyos-export-v9-ipv6-port-65535",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Explicit UDP port in the pinned schema range. Check version, collector address family, template handling and wire behavior on the intended release.",
+    "native": "set system flow-accounting netflow interface eth1\nset system flow-accounting netflow version 9\nset system flow-accounting netflow server 2001:db8:200::24 port 65535\n"
+  },
+  {
+    "id": "vyos-export-v10-ipv4-port-1025",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Explicit UDP port in the pinned schema range. Check version, collector address family, template handling and wire behavior on the intended release.",
+    "native": "set system flow-accounting netflow interface eth1\nset system flow-accounting netflow version 10\nset system flow-accounting netflow server 192.0.2.242 port 1025\n"
+  },
+  {
+    "id": "vyos-export-v10-ipv6-port-1025",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Explicit UDP port in the pinned schema range. Check version, collector address family, template handling and wire behavior on the intended release.",
+    "native": "set system flow-accounting netflow interface eth1\nset system flow-accounting netflow version 10\nset system flow-accounting netflow server 2001:db8:200::24 port 1025\n"
+  },
+  {
+    "id": "vyos-export-v10-ipv4-port-2055",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Explicit UDP port in the pinned schema range. Check version, collector address family, template handling and wire behavior on the intended release.",
+    "native": "set system flow-accounting netflow interface eth1\nset system flow-accounting netflow version 10\nset system flow-accounting netflow server 192.0.2.242 port 2055\n"
+  },
+  {
+    "id": "vyos-export-v10-ipv6-port-2055",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Explicit UDP port in the pinned schema range. Check version, collector address family, template handling and wire behavior on the intended release.",
+    "native": "set system flow-accounting netflow interface eth1\nset system flow-accounting netflow version 10\nset system flow-accounting netflow server 2001:db8:200::24 port 2055\n"
+  },
+  {
+    "id": "vyos-export-v10-ipv4-port-4739",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Explicit UDP port in the pinned schema range. Check version, collector address family, template handling and wire behavior on the intended release.",
+    "native": "set system flow-accounting netflow interface eth1\nset system flow-accounting netflow version 10\nset system flow-accounting netflow server 192.0.2.242 port 4739\n"
+  },
+  {
+    "id": "vyos-export-v10-ipv6-port-4739",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Explicit UDP port in the pinned schema range. Check version, collector address family, template handling and wire behavior on the intended release.",
+    "native": "set system flow-accounting netflow interface eth1\nset system flow-accounting netflow version 10\nset system flow-accounting netflow server 2001:db8:200::24 port 4739\n"
+  },
+  {
+    "id": "vyos-export-v10-ipv4-port-65535",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Explicit UDP port in the pinned schema range. Check version, collector address family, template handling and wire behavior on the intended release.",
+    "native": "set system flow-accounting netflow interface eth1\nset system flow-accounting netflow version 10\nset system flow-accounting netflow server 192.0.2.242 port 65535\n"
+  },
+  {
+    "id": "vyos-export-v10-ipv6-port-65535",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Explicit UDP port in the pinned schema range. Check version, collector address family, template handling and wire behavior on the intended release.",
+    "native": "set system flow-accounting netflow interface eth1\nset system flow-accounting netflow version 10\nset system flow-accounting netflow server 2001:db8:200::24 port 65535\n"
+  },
+  {
+    "id": "vyos-observability-combined-netflow-v9",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Combined input to the isolated guest. Interfaces come from the lab topology. See the trial for exact results. No collector receipt or post-login behavior inferred.",
+    "native": "set system login banner pre-login 'Authorized lab configuration only.'\nset system time-zone Etc/UTC\nset system flow-accounting netflow interface eth0\nset system flow-accounting netflow server 192.0.2.240 port 4739\nset system flow-accounting netflow version 9\nset system frr bmp\n"
+  },
+  {
+    "id": "vyos-observability-combined-dual-ipfix",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Combined input to the isolated guest. Interfaces come from the lab topology. See the trial for exact results. No collector receipt or post-login behavior inferred.",
+    "native": "set system login banner pre-login 'Isolated observation lab.'\nset system login banner post-login 'Test session established.'\nset system time-zone Etc/UTC\nset system flow-accounting netflow interface eth0\nset system flow-accounting netflow interface eth1\nset system flow-accounting netflow server 192.0.2.240 port 4739\nset system flow-accounting netflow server 2001:db8:100::10 port 4740\nset system flow-accounting netflow version 10\nset system flow-accounting netflow active-timeout 1800\nset system flow-accounting netflow inactive-timeout 15\nset system flow-accounting netflow sampling-rate 1000\n"
+  },
+  {
+    "id": "vyos-banner-prelogin-single-line",
+    "feature": "banners",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/login.html",
+    "assumption": "Single-line synthetic pre-login banner shown before username and password prompts. No real device identity, contact, or policy text.",
+    "native": "set system login banner pre-login 'Authorized lab configuration only.'\n"
+  },
+  {
+    "id": "vyos-banner-postlogin-single-line",
+    "feature": "banners",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/login.html",
+    "assumption": "Single-line synthetic post-login banner shown after successful authentication. Kept as an independent value from pre-login.",
+    "native": "set system login banner post-login 'Authorized lab configuration only.'\n"
+  },
+  {
+    "id": "vyos-banner-distinct-stages",
+    "feature": "banners",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/login.html",
+    "assumption": "Separate pre-login and post-login text. The two stages need independent session checks.",
+    "native": "set system login banner pre-login 'Restricted lab.'\nset system login banner post-login 'Session opened.'\n"
+  },
+  {
+    "id": "vyos-observability-clock-timezone",
+    "feature": "clock",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/time-zone.html",
+    "assumption": "Etc/UTC is a synthetic system timezone name. The model preserves the name and does not verify zoneinfo presence or clock synchronization.",
+    "native": "set system time-zone Etc/UTC\n"
+  },
+  {
+    "id": "vyos-observability-bmp-ipv4-ipv6-views",
+    "feature": "bgp-monitoring",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "BMP config contains two named views with TEST-NET collector address. Official docs require committing system frr bmp and then rebooting or restarting FRR before adding BMP targets. Do not include this target in the single-commit candidate or perform collector operations.",
+    "native": "set system frr bmp\nset protocols bgp bmp target LAB address 192.0.2.240\nset protocols bgp bmp target LAB port 5000\nset protocols bgp bmp target LAB monitor ipv4-unicast post-policy\nset protocols bgp bmp target LAB monitor ipv6-unicast local-rib\n"
   }
 ]

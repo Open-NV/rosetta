@@ -1,0 +1,26 @@
+{
+  "platform": "vyos",
+  "command": "bash lab/vyos/run.sh observability",
+  "runner_revision": "c901962b7d090a383637082040d89c1773f276dc",
+  "runner_sha256": {
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/vyos/run.sh": "1ecc38a0e30691d85a77488b4bf854f38c484c7db107775ddf0d0697dde5bf78",
+    "lab/vyos/run-container.sh": "9fc326d5a36897caf1f1dc135d9a180f87444f6326b1fbbbd1820d3c75f6feb0",
+    "lab/vyos/run-container.py": "cdbca4615311ca1021459809acb7101472508e13e07b33377eab4c46c00847bd",
+    "lab/vyos/macsec/run.exp": "2c8a58012f8bbd12e2dcbeac0f9e1834aa2849a04d5b5ee7e6f325f0efd69bf6",
+    "lab/vyos/validate-extra.py": "f0f3934714789756881e0792928563a9d733f22ebcce235ddda118211836ae48",
+    "lab/vyos/forwarding/probe.py": "cd2e537abe58ef8adad406b5abdab78edf601f7f67a9cef4a80764e4f5df380a",
+    "lab/vyos/observability/bundle.py": "57cd20006961734c2fe4026a165d0779aefe34406341678cfa31575f2331ec6b",
+    "lab/vyos/observability/probe.py": "c126690130d38f59f84227fd84239b3fe2e07cffbc0b33f280855b40ef72e573",
+    "lab/vyos/observability/report.py": "ecfcdf51b5b0cad10baafc6b3a31d0c72bd88f28c2203799fc51c82f0ae5a6da",
+    "lab/vyos/observability/candidate.set": "61c0878a44da91b344cd896421672023c9a4dbd8d7cd32dc44aa0dbc76afb2f7"
+  },
+  "artifact_sha256": {
+    "trial.json": "566a93e3524ff4fbe103467014f36e9e7fa80bd595d3640a2781b2c858010aef",
+    "running-readback.set": "21e77803cd7a5c444b4eb1a6adcd603cbd81164b270eec39e2f5609fd063149a"
+  },
+  "started_utc": "2026-12-29T20:13:59Z",
+  "finished_utc": "2026-12-29T20:18:54Z",
+  "scope": "One signed VyOS live ISO, four guest-only Ethernet NICs. The set and commit succeeded. The exported lines are the six exact scoped token sequences reconstructed in input order with the observed quote positions.",
+  "limitations": "This tests the selected configuration only. No BMP collector, NetFlow packets, login session behavior, persistence, FRR restart or timezone behavior was tested. The Ethernet interface exists in the guest topology, outside the fragment."
+}
