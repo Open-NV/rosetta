@@ -19,6 +19,8 @@ A prefix limit needs a neighbor, a direction, a routing instance and, on several
 
 ## Changing the policy
 
+[Eight combined examples](../fixtures/devices/prefix-limits/) pair an inbound limit with an outbound export policy. [Mutations](../tests/opennv/test_bgp_limit_policy_bindings.py) check five receive limits, a one-prefix drift and a missing outbound policy independently for each profile.
+
 The [YANG peer controls](../opennv_rosetta/yang/opennv-rosetta.yang) and [native implementation](../opennv_rosetta/bgp_controls.py) record the originating profile. A discard spelling belongs to its own operating system. The explicit `discard-excess` setting requests a review of release compatibility and recovery. The modeled subset accepts one overflow action and leaves combined or ambiguous actions for investigation.
 
 A new CLI maximum replaces the previous line including any omitted inline warning, restart or discard options. A separate neighbor command, a weight, a different AF or the opposite direction stays independent. SONiC stores these properties in separate database fields. A partial database change can therefore retain other fields. Check the merged model for conflicts.
