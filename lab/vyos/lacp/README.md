@@ -22,6 +22,8 @@ The second boot used the same image, candidate and byte-identical guest test bun
 
 ## Simulated carrier changes
 
+Trials 3 and 4 used the [carrier-enabled Dockerfile](Dockerfile). The launcher now selects that exact file only for `lacp`, keeping the shared Dockerfile used by older labs unchanged.
+
 The [administrative-shutdown revision](https://github.com/Open-NV/rosetta/tree/b48de511b2aeb9c5ad7ad5195c782485b8451bfa/lab/vyos/lacp) preserves the original worker used in trials 1 and 2. The next revision keeps the same eight input commands and explicit link settings. Its [controller](carrier.tcl) uses QEMU's [set_link command](https://www.qemu.org/docs/master/interop/qemu-qmp-ref.html#command-QMP-net.set_link) through private pipes inside the container. It lowers carrier on both virtual adapters in one pair, then raises both before moving to the other pair. The guest's administrative configuration stays unchanged.
 
 Each transition requires both QEMU acknowledgments, the expected carrier state at both ends, and a fresh reciprocal LACP check around the traffic samples. The monitor accepts only the four transitions in order. A request, an acknowledgment or an incomplete sample cannot certify the next phase. The 320-second worker budget bounds the entire sequence. Timeout or interruption can leave partial evidence. Only allowlisted markers, counts and hashes reach the reports. No console logs, live interface identities or images belong in source control.

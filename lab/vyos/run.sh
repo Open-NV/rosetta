@@ -270,5 +270,9 @@ if [ ! -s "$cache_dir/$iso_name.minisig" ]; then
     mv "$cache_dir/$iso_name.minisig.part" "$cache_dir/$iso_name.minisig"
 fi
 
-docker build --tag "$image_name" "$(dirname -- "$0")"
+if [ "${1:-basic}" = lacp ]; then
+    docker build --tag "$image_name" --file "$(dirname -- "$0")/lacp/Dockerfile" "$(dirname -- "$0")"
+else
+    docker build --tag "$image_name" "$(dirname -- "$0")"
+fi
 "$launcher_python" "$(dirname -- "$0")/run-container.py" "$cache_dir" "$capture_dir" "$image_name" "$container_name" "${1:-basic}"

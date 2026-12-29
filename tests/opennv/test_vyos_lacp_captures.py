@@ -100,3 +100,14 @@ def test_simulated_carrier_observations():
     assert sum(saved["metrics"].values()) == 30
     assert saved["status"] == "pass" and saved["reason"] is None
     assert "diagnostic" not in saved
+
+
+def test_carrier_build_preserves_the_recorded_lab_and_shared_recipe():
+    recipe = (LAB / "Dockerfile").read_bytes()
+    assert (
+        sha256(recipe).hexdigest()
+        == "bf9687a4ae4f2443286364e3f728b10f89972603337dbdd806430d1d1a317c16"
+    )
+    step = b"COPY lacp/carrier.tcl /lab/lacp/carrier.tcl\n"
+    assert recipe.count(step) == 1
+    assert recipe.replace(step, b"") == (LAB.parent / "Dockerfile").read_bytes()

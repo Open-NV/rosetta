@@ -128,3 +128,37 @@ print(os.environ["FINAL"])
         *(OK[:2] if expected == "fail carrier" else OK),
         expected,
     ]
+
+
+@pytest.mark.parametrize("phase", ["basic", "failover", "lacp"])
+def test_build_is_scoped_to_the_requested_trial(tmp_path, phase):
+    root = tmp_path / "source with spaces"
+    lab = root / "lab/vyos"
+    lab.mkdir(parents=True)
+    script = lab / "run.sh"
+    script.write_bytes((ROOT / "run.sh").read_bytes())
+    cache = tmp_path / "Library/Caches/opennv-rosetta"
+    cache.mkdir(parents=True)
+    for suffix in ("", ".minisig"):
+        (cache / ("vyos-2026.12.24-0014-rolling-generic-amd64.iso" + suffix)).write_text("stub")
+    bindir = root / ".venv/bin"
+    bindir.mkdir(parents=True)
+    for name, program in {
+        "docker": 'case "$1" in ps) exit 0 ;; build) printf "%s\\n" "$@" > "$HOME/args" ;; *) exit 1 ;; esac',
+        "python": "exit 0",
+        "python3": "exit 0",
+        "curl": "exit 1",
+    }.items():
+        command = bindir / name
+        command.write_text("#!/bin/sh\n" + program + "\n")
+        command.chmod(0o700)
+    subprocess.run(
+        ["/bin/sh", str(script), phase],
+        env={"HOME": str(tmp_path), "PATH": str(bindir) + os.pathsep + os.defpath},
+        check=True,
+        timeout=5,
+    )
+    args = ["build", "--tag", "opennv-rosetta-vyos-lab:local"]
+    if phase == "lacp":
+        args += ["--file", str(lab / "lacp/Dockerfile")]
+    assert (tmp_path / "args").read_text().splitlines() == [*args, str(lab)]
