@@ -444,7 +444,7 @@
     "id": "iosxr-mpls-rsvp-interface-bandwidth",
     "feature": "rsvp-te",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-mpls-te.html",
-    "assumption": "IOS XR ASR 9000 26.x RSVP/TE interface syntax. 100 Mbps is a lab value. Requires RSVP enabled on the interface and an engineered bandwidth plan. Verify platform-specific syntax and reservable bandwidth.",
+    "assumption": "ASR 9000 XR 26.x unsuffixed RSVP total bandwidth of 100 kbps. See the ASR 9000 command reference linked in docs/xr-rsvp.md. Verify engineered capacity and reservation policy.",
     "native": "rsvp\n interface TenGigE0/0/0/1\n  bandwidth 100\n !\n!\n"
   },
   {
@@ -465,7 +465,7 @@
     "id": "iosxr-mpls-te-link-bandwidth",
     "feature": "rsvp-te",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-mpls-te.html",
-    "assumption": "IOS XR ASR 9000 26.x. Synthetic RSVP bandwidth reservation on a core link. Requires RSVP protocol and suitable interface hardware. Verify that the reservation does not exceed engineered reservable bandwidth.",
+    "assumption": "ASR 9000 XR 26.x unsuffixed RSVP total bandwidth of 1000 kbps. See the ASR 9000 command reference linked in docs/xr-rsvp.md. Verify engineered capacity and reservation policy.",
     "native": "rsvp\n interface TenGigE0/0/0/2\n  bandwidth 1000\n !\n!\n"
   },
   {
@@ -3400,5 +3400,61 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/26xx/configuration/guide/b-bgp-cg-ncs5500-26xx/implementing-bgp.html",
     "assumption": "Unconditional removal uses delete all. Check addresses with no existing large-community attribute and with other community types.",
     "native": "route-policy CLEAR\n delete large-community all\n pass\nend-policy\n"
+  },
+  {
+    "id": "iosxr-rsvp-bandwidth-prestandard-flow-subpool",
+    "feature": "rsvp-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-rsvp.html",
+    "assumption": "ASR 9000 IOS XR 26.1.x through 26.4.x RSVP total, max-flow, and sub-pool form. Values are synthetic Kbps examples.",
+    "native": "rsvp\n interface TenGigE0/0/0/2\n  bandwidth 1000 100 sub-pool 150\n"
+  },
+  {
+    "id": "iosxr-rsvp-bandwidth-rdm",
+    "feature": "rsvp-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-mpls-te.html",
+    "assumption": "ASR 9000 IOS XR 26.x RDM bandwidth example with total and maximum-flow values.",
+    "native": "rsvp\n interface TenGigE0/0/0/3\n  bandwidth rdm 7500 1000\n"
+  },
+  {
+    "id": "iosxr-rsvp-bandwidth-rdm-bc1",
+    "feature": "rsvp-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-mpls-te.html",
+    "assumption": "ASR 9000 IOS XR 26.x RDM bandwidth pool example. Numeric values are synthetic.",
+    "native": "rsvp\n interface TenGigE0/0/0/4\n  bandwidth rdm 100 150 bc1 50\n"
+  },
+  {
+    "id": "iosxr-rsvp-bandwidth-mam-bc-pools",
+    "feature": "rsvp-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-mpls-te.html",
+    "assumption": "ASR 9000 IOS XR 26.x MAM max-reservable and bc0/bc1 pool form. Values are synthetic.",
+    "native": "rsvp\n interface TenGigE0/0/0/5\n  bandwidth mam max-reservable-bw 400 bc0 300 bc1 200\n"
+  },
+  {
+    "id": "iosxr-rsvp-bandwidth-mam-flow",
+    "feature": "rsvp-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-mpls-te.html",
+    "assumption": "ASR 9000 IOS XR 26.x MAM total and maximum-flow form. Values are synthetic.",
+    "native": "rsvp\n interface TenGigE0/0/0/6\n  bandwidth mam 7500 1000\n"
+  },
+  {
+    "id": "iosxr-rsvp-mixed-ethernet-reservations",
+    "feature": "rsvp-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/mpls/command/reference/b-mpls-cr-asr9000/rsvp-infrastructure-commands.html",
+    "assumption": "Two independent Ethernet links with Kbps totals. Verify capacity and DS-TE settings on the selected ASR 9000 release.",
+    "native": "rsvp\n interface TenGigE0/0/0/0\n  bandwidth 2000\n !\n interface TenGigE0/0/0/3\n  bandwidth 8000 1000 sub-pool 2000\n !\n!\n"
+  },
+  {
+    "id": "iosxr-rsvp-mam-numeric-bc",
+    "feature": "rsvp-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/mpls/command/reference/b-mpls-cr-asr9000/rsvp-infrastructure-commands.html",
+    "assumption": "MAM with a total, maximum per flow and numeric class constraints. The class budgets are synthetic and require TE review.",
+    "native": "rsvp\n interface TenGigE0/0/0/6\n  bandwidth mam 9000 500 bc0 6500 bc1 2500\n"
+  },
+  {
+    "id": "iosxr-rsvp-mam-only-total",
+    "feature": "rsvp-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/mpls/command/reference/b-mpls-cr-asr9000/rsvp-infrastructure-commands.html",
+    "assumption": "MAM total-only syntax. No default per-flow or class constraints are inferred.",
+    "native": "rsvp\n interface TenGigE0/0/0/7\n  bandwidth mam 1200\n"
   }
 ]

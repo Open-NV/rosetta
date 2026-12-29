@@ -8,7 +8,9 @@ module opennv-rosetta {
      identify resources. Omitted configuration is unspecified.";
   revision 2026-12-29 {
     description
-      "Add EOS IS-IS multi-topology and per-family costs, IOS XR SR-MPLS
+      "Add multicast FDB outputs, link-status events, NX-OS fallback DNS
+       and log facilities, and IOS XR RSVP bandwidth in kilobits per second.
+       Add EOS IS-IS multi-topology and per-family costs, IOS XR SR-MPLS
        local blocks, prefix and adjacency SIDs and mapping policies, Cisco startup
        provisioning and guest networking declarations. Add explicit IOS XR
        and EOS event registrations, EOS NFS directory references and
@@ -4702,9 +4704,35 @@ module opennv-rosetta {
         leaf seconds { type uint32 { range "0 | 10..1000000"; } units seconds; mandatory true; }
       }
     }
+    container interface-logging {
+      presence "Explicit link-status events.";
+      leaf profile { type cli-profile; mandatory true; }
+      must "global-event or interface";
+      must "profile = 'eos' or not(global-event[mode = 'global'] or global-event[state = 'default'])";
+      must "profile = 'nxos' or not(global-event[mode = 'enable'])";
+      must "profile = 'nxos' or profile = 'eos' or not(interface[link-status = 'default'])";
+      must "profile = 'ios' or profile = 'iosxe' or not(global-event[mode = 'boot'])";
+      list global-event {
+        key "mode";
+        leaf mode { type enumeration { enum default; enum boot; enum global; enum enable; } }
+        leaf state {
+          type enumeration { enum enabled; enum disabled; enum default; }
+          mandatory true;
+        }
+      }
+      list interface {
+        key "name";
+        leaf name { type identifier; }
+        leaf link-status {
+          type enumeration { enum enabled; enum disabled; enum default; }
+          mandatory true;
+          description "Explicit notification setting or inheritance from a global control.";
+        }
+      }
+    }
     container static-fdb {
-      presence "Explicit static unicast forwarding database entries.";
-      description "VLAN-scoped unicast MACs mapped to a Layer 2 target or a drop action.";
+      presence "Explicit static forwarding database entries.";
+      description "VLAN-scoped unicast forwarding, discard and multicast replication.";
       leaf profile { type cli-profile; mandatory true; }
       list entry {
         key "vlan mac-address";
@@ -4712,9 +4740,17 @@ module opennv-rosetta {
         leaf mac-address {
           type string { pattern '[0-9a-f]{4}([.][0-9a-f]{4}){2}'; }
         }
+        must "mac-address != '0000.0000.0000' and mac-address != 'ffff.ffff.ffff'";
+        must "boolean(multicast-interface) = contains('13579bdf', substring(mac-address, 2, 1))";
         choice destination {
           mandatory true;
           leaf interface { type identifier; }
+          leaf-list multicast-interface {
+            type identifier;
+            min-elements 1;
+            max-elements 4096;
+            description "Unordered set of modeled Layer 2 destinations for a group MAC.";
+          }
           leaf drop { type boolean; must ". = 'true'"; }
         }
       }
@@ -6535,6 +6571,26 @@ module opennv-rosetta {
         leaf-list ntp-source-interfaces { type identifier; ordered-by user; }
         leaf domain-name { type string { length "1..253"; } }
         leaf-list name-server { type ip-literal; ordered-by user; }
+        list nxos-name-server {
+          key "vrf";
+          ordered-by user;
+          must "not(../name-server)";
+          must "count(../nxos-name-server/address) <= 6";
+          description
+            "NX-OS ip name-server entries with a fallback reachability VRF.
+             Unscoped entries remain in the common name-server leaf-list.";
+          leaf vrf {
+            type identifier;
+            description "VRF selected by the NX-OS use-vrf keyword.";
+          }
+          leaf-list address {
+            type ip-literal;
+            min-elements 1;
+            max-elements 6;
+            ordered-by user;
+            description "Ordered DNS server addresses configured in this VRF row.";
+          }
+        }
         leaf snmp-contact { type string { length "1..240"; } }
         leaf snmp-location { type string { length "1..240"; } }
         leaf ssh-version { type uint8 { range "2"; } }
@@ -6647,6 +6703,33 @@ module opennv-rosetta {
           leaf port { type uint16 { range "1..65535"; } }
           leaf vrf { type identifier; }
           leaf severity { type uint8 { range "0..7"; } }
+          leaf facility {
+            type enumeration {
+              enum auth;
+              enum authpriv;
+              enum cron;
+              enum daemon;
+              enum ftp;
+              enum kernel;
+              enum local0;
+              enum local1;
+              enum local2;
+              enum local3;
+              enum local4;
+              enum local5;
+              enum local6;
+              enum local7;
+              enum lpr;
+              enum mail;
+              enum news;
+              enum syslog;
+              enum user;
+              enum uucp;
+            }
+            description
+              "NX-OS remote syslog facility. Omission leaves the device default in
+               effect. The documented default is local7.";
+          }
           leaf sonic-severity {
             type enumeration {
               enum none; enum debug; enum info; enum notice;
@@ -8839,6 +8922,29 @@ module opennv-rosetta {
         leaf process { type identifier; }
         leaf area { type uint32; }
         leaf interface { type string { pattern '[A-Za-z][A-Za-z0-9./_-]{0,63}'; } }
+      }
+    }
+    container xr-rsvp {
+      presence "Typed IOS XR ASR 9000 RSVP interface bandwidth forms.";
+      leaf profile { type enumeration { enum iosxr; } mandatory true; }
+      list rsvp-interface {
+        key "interface";
+        leaf interface {
+          type string {
+            pattern '((GigabitEthernet|TenGigE|HundredGigE)[0-9]+(/[0-9]+){2,3}([.][0-9]+)?|Bundle-Ether[0-9]+)';
+          }
+        }
+        leaf mode {
+          type enumeration { enum total; enum prestandard; enum rdm; enum mam; }
+          mandatory true;
+        }
+        leaf total-kbps { type uint32; }
+        leaf max-flow-kbps { type uint32; }
+        leaf sub-pool-kbps { type uint32; }
+        leaf bc0-kbps { type uint32; }
+        leaf bc1-kbps { type uint32; }
+        leaf max-reservable-kbps { type uint32; }
+        must "(mode = 'total' and total-kbps and not(max-flow-kbps or sub-pool-kbps or bc0-kbps or bc1-kbps or max-reservable-kbps)) or (mode = 'prestandard' and total-kbps and max-flow-kbps and sub-pool-kbps and not(bc0-kbps or bc1-kbps or max-reservable-kbps)) or (mode = 'rdm' and total-kbps and max-flow-kbps and not(sub-pool-kbps or bc0-kbps or max-reservable-kbps)) or (mode = 'mam' and ((total-kbps and not(max-reservable-kbps or sub-pool-kbps) and ((not(max-flow-kbps or bc0-kbps or bc1-kbps)) or (max-flow-kbps and not(bc0-kbps or bc1-kbps)) or (max-flow-kbps and bc0-kbps and bc1-kbps))) or (max-reservable-kbps and bc0-kbps and bc1-kbps and not(total-kbps or max-flow-kbps or sub-pool-kbps))))";
       }
     }
     container routing {

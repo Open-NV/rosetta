@@ -1024,8 +1024,8 @@
   {
     "id": "nxos-dns-name-server-management-vrf",
     "feature": "domain-and-resolver",
-    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_layer_3_virtualization.html",
-    "assumption": "NX-OS DNS client resolver in management VRF. This is name resolution for the device, not a DNS proxy service.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html",
+    "assumption": "Global NX-OS resolver with management as fallback for reaching the server. This command alone does not establish a client in VRF context.",
     "native": "ip name-server 192.0.2.53 use-vrf management\nip domain-name lab.example"
   },
   {
@@ -2721,5 +2721,89 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_route_policy_manager.html",
     "assumption": "Separate replacement from clearing, with no implicit fall-through or assumption of EVPN AF availability before 10.6(2)F.",
     "native": "ip large-community-list standard SERVICE seq 10 permit 4200000001:200:1\nroute-map EXTRANET permit 10\n match large-community SERVICE\n set large-community 64512:200:20 64512:200:21\nroute-map EXTRANET permit 30\n set large-community none\n"
+  },
+  {
+    "id": "nxos-interface-link-status-enabled",
+    "feature": "syslog",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_l_cmds.pdf",
+    "assumption": "NX-OS 10.6 Ethernet port override enables link-status messages.",
+    "native": "interface Ethernet1/1\n logging event port link-status\n"
+  },
+  {
+    "id": "nxos-interface-link-status-default",
+    "feature": "syslog",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_l_cmds.pdf",
+    "assumption": "NX-OS port level default explicitly inherits the global setting.",
+    "native": "interface Ethernet1/2\n logging event port link-status default\n"
+  },
+  {
+    "id": "nxos-interface-link-status-disabled",
+    "feature": "syslog",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_l_cmds.pdf",
+    "assumption": "NX-OS port level no form removes the interface override.",
+    "native": "interface Ethernet1/3\n no logging event port link-status\n"
+  },
+  {
+    "id": "nxos-global-link-status-enable-default",
+    "feature": "syslog",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_l_cmds.pdf",
+    "assumption": "NX-OS global enable overrides port setting while global default restores inheritance.",
+    "native": "logging event link-status enable\nlogging event link-status default\n"
+  },
+  {
+    "id": "nxos-resolver-ordered-dual-stack",
+    "feature": "domain-and-resolver",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html",
+    "assumption": "Preserve configured DNS preference across IPv4 and IPv6 servers. Check both routes and behavior on timeout.",
+    "native": "ip name-server 192.0.2.54 2001:db8::54 use-vrf management\n"
+  },
+  {
+    "id": "nxos-resolver-two-fallbacks",
+    "feature": "domain-and-resolver",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html",
+    "assumption": "Separate fallback routes for two ordered DNS address sets. Verify both VRFs exist and that the release retains both rows.",
+    "native": "ip name-server 192.0.2.52 use-vrf management\nip name-server 2001:db8:1::53 use-vrf BLUE\n"
+  },
+  {
+    "id": "nxos-resolver-six-servers",
+    "feature": "domain-and-resolver",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html",
+    "assumption": "Six name servers in two consecutive inputs with the same fallback VRF. Retain preference order when producing a single command.",
+    "native": "ip name-server 192.0.2.10 192.0.2.11 192.0.2.12 use-vrf OPS\nip name-server 192.0.2.13 192.0.2.14 192.0.2.15 use-vrf OPS\n"
+  },
+  {
+    "id": "nxos-logging-server-defaults-elided",
+    "feature": "syslog",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-configuring-system-message-logging-10x.html",
+    "assumption": "NX-OS 10.3(2)F and later can elide defaults. Preserve the bare host. Verify inherited port, severity, facility and VRF on the device.",
+    "native": "logging server 192.0.2.43\n"
+  },
+  {
+    "id": "nxos-logging-server-dual-stack",
+    "feature": "syslog",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-configuring-system-message-logging-10x.html",
+    "assumption": "Severity boundaries and an explicit IPv6 fallback path for logging. Check severity and collector reachability.",
+    "native": "logging server 192.0.2.41 0\nlogging server 2001:db8::42 7 use-vrf management\n"
+  },
+  {
+    "id": "nxos-logging-server-local-facility",
+    "feature": "syslog",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/troubleshooting/cisco-n9000-series-nx-os-troubleshooting-guide-release-10-7-x/troubleshooting-fundamentals-and-methodology/symptoms.html",
+    "assumption": "Severity and explicit local facility without a configured VRF. Collector classification is an independent test.",
+    "native": "logging server 192.0.2.45 5 facility local2\n"
+  },
+  {
+    "id": "nxos-logging-server-vrf-facility-order",
+    "feature": "syslog",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-configuring-system-message-logging-10x.html",
+    "assumption": "Alternate option order. The formatter places facility first. Verify this combined form and delivery on the selected release.",
+    "native": "logging server 2001:db8:20::47 4 use-vrf management facility local4\n"
+  },
+  {
+    "id": "nxos-static-nexus-short-mac",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-layer-2-switching.html",
+    "assumption": "Nexus 9000 shorthand hexadecimal groups expand to four digits each. Check static FDB support and vPC consistency.",
+    "native": "vlan 314\ninterface Ethernet1/2\n switchport\n switchport mode access\n switchport access vlan 314\n!\nmac address-table static 1.1.1 vlan 314 interface ethernet 1/2\n"
   }
 ]

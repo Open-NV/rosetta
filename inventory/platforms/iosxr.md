@@ -206,7 +206,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | MPLS forwarding | V | — | [Path](../schema/search.md#match-iosxr-mpls-forwarding) | [Strict 1](../../fixtures/research/iosxr.json#L430) | Label range, MTU, TTL, explicit/implicit null and forwarding state |
 | LDP | V | — | [Path](../schema/search.md#match-iosxr-ldp) | [Strict 5](../../fixtures/research/iosxr.json#L395) | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
-| RSVP-TE | V | — | [Path](../schema/search.md#match-iosxr-rsvp-te) | [Strict 10](../../fixtures/research/iosxr.json#L437) · [Inspect 3](../../fixtures/research/iosxr.json#L444) | Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities |
+| RSVP-TE | V | — | [Path](../schema/search.md#match-iosxr-rsvp-te) | [Strict 20](../../fixtures/research/iosxr.json#L437) · [Inspect 1](../../fixtures/research/iosxr.json#L458) | Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities |
 | L2VPN | T | [vendor-pass 21](#source-21) | [Path](../schema/search.md#match-iosxr-l2vpn) | [Strict 5](../../fixtures/research/iosxr.json#L472) | xconnect, pseudowire class, control word, redundancy and VPWS |
 | VPLS | V | — | — | [Strict 7](../../fixtures/research/iosxr.json#L486) · [Inspect 1](../../fixtures/research/iosxr.json#L493) | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
 | L3VPN | T | [vendor-pass 21](#source-21) | — | [Vector 4](../../fixtures/typed/iosxr.json#L2370) · [Strict 31](../../fixtures/research/iosxr.json#L507) · [Inspect 2](../../fixtures/research/iosxr.json#L500) | VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export |

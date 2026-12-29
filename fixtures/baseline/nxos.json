@@ -2776,7 +2776,23 @@
     "native_sha256": "8e42f30d3e44b1ded874460f90960ee3d75a7f1d670b8c6e429fd59a1e62794f",
     "statements": 2,
     "syntax_sha256": "b3a4d2fe4ea91c0473d37855733449699d0998b192fcf6f23d5bb3153c395b12",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "domain-name": "lab.example",
+            "nxos-name-server": [
+              {
+                "address": [
+                  "192.0.2.53"
+                ],
+                "vrf": "management"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-dot1x-authenticator": {
     "native_sha256": "37db0e8bd00288c01eb8250f7cf96ce83c29e8dbc0a223631530eecc3f0dc842",
@@ -4477,6 +4493,29 @@
       }
     }
   },
+  "nxos-global-link-status-enable-default": {
+    "native_sha256": "416d0360368f7957b971e164da7b0d6ecbaf93cb5cbd9e336251594e0f76e354",
+    "statements": 2,
+    "syntax_sha256": "18b7a72dc0d7004c6bd3b6b4a27eb85d3dd331ef31b9ed961b98f2728c29d43d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [
+            {
+              "mode": "enable",
+              "state": "enabled"
+            },
+            {
+              "mode": "default",
+              "state": "enabled"
+            }
+          ],
+          "interface": [],
+          "profile": "nxos"
+        }
+      }
+    }
+  },
   "nxos-gnmi-openconfig": {
     "native_sha256": "b27aad38b9af1e7a5f859ccae49286d4beaddbc1258776d209b8302d7c3c413a",
     "statements": 2,
@@ -4722,6 +4761,93 @@
               "pim"
             ]
           }
+        }
+      }
+    }
+  },
+  "nxos-interface-link-status-default": {
+    "native_sha256": "95b5779a6afdf0c18092fa4cb3f90ab0f31f9fc6cfeae551cb1d278051533d9b",
+    "statements": 2,
+    "syntax_sha256": "68b30ca486e7e39310418a1f5a65ef771554e6f25cc4d2aee6fb4e9602879638",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [],
+          "interface": [
+            {
+              "link-status": "default",
+              "name": "Ethernet1/2"
+            }
+          ],
+          "profile": "nxos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/2"
+              },
+              "name": "Ethernet1/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-interface-link-status-disabled": {
+    "native_sha256": "f927d0147d0f5529ec8ff6af6e77603063b9c253228dcc61799e126bd55f6721",
+    "statements": 2,
+    "syntax_sha256": "8bc02183bb25f77b8a3fe11a0cbd8209ceb83a93491c34a4b732a27e9c99d196",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [],
+          "interface": [
+            {
+              "link-status": "disabled",
+              "name": "Ethernet1/3"
+            }
+          ],
+          "profile": "nxos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/3"
+              },
+              "name": "Ethernet1/3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-interface-link-status-enabled": {
+    "native_sha256": "631b84054fbcf18f38eaeee88f63a8587e8b591940ba137e28a60d81a4daa0da",
+    "statements": 2,
+    "syntax_sha256": "e56581e4cbd78de3bf7a37af423aee9a14f1fad52341607d9a65e1595d182e2c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [],
+          "interface": [
+            {
+              "link-status": "enabled",
+              "name": "Ethernet1/1"
+            }
+          ],
+          "profile": "nxos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/1"
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
         }
       }
     }
@@ -6322,6 +6448,89 @@
           "profile": "nxos",
           "router-id": "loopback0",
           "router-id-force": true
+        }
+      }
+    }
+  },
+  "nxos-logging-server-defaults-elided": {
+    "native_sha256": "8c6c2e58fecec21d351a314f458ffb68c159e7c2908cc9116175b0514a342a3b",
+    "statements": 1,
+    "syntax_sha256": "f6330a4a5f1c134fbbf6a142024be75c1ddb74a067903d80740e178912e7b346",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "log-server": [
+              {
+                "address": "192.0.2.43"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-logging-server-dual-stack": {
+    "native_sha256": "98f00be803fcab12c4d9fa941dac513d2831675799b7ea03c33ea932a5f3cbf8",
+    "statements": 2,
+    "syntax_sha256": "85252e0f6cd318761248aebeab9491da7052db94e0e1c2654942eeda341c9f50",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "log-server": [
+              {
+                "address": "192.0.2.41",
+                "severity": 0
+              },
+              {
+                "address": "2001:db8::42",
+                "severity": 7,
+                "vrf": "management"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-logging-server-local-facility": {
+    "native_sha256": "9a2612406bbae8f79c6ff2ea11d854d990ea88e6e2a7b92db309f57bed9e8957",
+    "statements": 1,
+    "syntax_sha256": "7b73322d9074541e8a3f6d9818efbbc1383a8e712114f728ece88994549d3730",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "log-server": [
+              {
+                "address": "192.0.2.45",
+                "facility": "local2",
+                "severity": 5
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-logging-server-vrf-facility-order": {
+    "native_sha256": "f05c851ffd5b9400377b3f9d38f5e35610b9aced4e3cf1ff0d02e6bd69f07449",
+    "statements": 1,
+    "syntax_sha256": "ad9b960f5be65e74162d5f82c22a57d8d7ad5aba8477b0cc3923045708515c88",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "log-server": [
+              {
+                "address": "2001:db8:20::47",
+                "facility": "local4",
+                "severity": 4,
+                "vrf": "management"
+              }
+            ]
+          }
         }
       }
     }
@@ -9728,6 +9937,81 @@
       }
     }
   },
+  "nxos-resolver-ordered-dual-stack": {
+    "native_sha256": "69b4206c35716cbc5a4f28dafaf0ce62d7e68d7c9a1565bd1e9b55d0938ab78f",
+    "statements": 1,
+    "syntax_sha256": "35d0a14d4e1b1d4382606e66c509f2689d546c4c9fba474a7bbca945cf9df7f5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-name-server": [
+              {
+                "address": [
+                  "192.0.2.54",
+                  "2001:db8::54"
+                ],
+                "vrf": "management"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-resolver-six-servers": {
+    "native_sha256": "87d2f7d4653566a81bba09ac7c9aadcb3c1d51e417575b53f9ace2bc62043206",
+    "statements": 2,
+    "syntax_sha256": "d5eff950d540cd10f99437951f251a162370189a2666d7e12ddfb6643e8499ff",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-name-server": [
+              {
+                "address": [
+                  "192.0.2.10",
+                  "192.0.2.11",
+                  "192.0.2.12",
+                  "192.0.2.13",
+                  "192.0.2.14",
+                  "192.0.2.15"
+                ],
+                "vrf": "OPS"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-resolver-two-fallbacks": {
+    "native_sha256": "0f561c4861be95b9c42f12a694bce13e055e965debbc8b84eb4ff15ebaebbe98",
+    "statements": 2,
+    "syntax_sha256": "da7008b8907f872351aac136675d261aea203f5c429f5674c85ea6d9cc04e7b9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-name-server": [
+              {
+                "address": [
+                  "192.0.2.52"
+                ],
+                "vrf": "management"
+              },
+              {
+                "address": [
+                  "2001:db8:1::53"
+                ],
+                "vrf": "BLUE"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "nxos-restconf-agent": {
     "native_sha256": "eea327d95a1a7238fe61f3c2e94d5b6141286aabff11f2910d07f31eec9396bf",
     "statements": 2,
@@ -12333,6 +12617,48 @@
     "syntax_sha256": "94eb54526f002556c74435c69f977abe83080fc6e4134fb5ef16f2159a22699a",
     "typed": null
   },
+  "nxos-static-nexus-short-mac": {
+    "native_sha256": "103a4a7de010550664019a9d21a15e2560385d268293e479119afa3ec720a2d0",
+    "statements": 6,
+    "syntax_sha256": "463e42cae5d9499ac8b478678d86cdba25789415d5315577244c332a989f043f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 314,
+                "mode": "access",
+                "name": "Ethernet1/2",
+                "routed": false
+              },
+              "name": "Ethernet1/2"
+            }
+          ]
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "interface": "Ethernet1/2",
+              "mac-address": "0001.0001.0001",
+              "vlan": 314
+            }
+          ],
+          "profile": "nxos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 314
+              },
+              "vlan-id": 314
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-storm-control-broadcast": {
     "native_sha256": "636b1c52d5ae8152facdc58cc519150416b0442baffbeb794cc0e86a454711fe",
     "statements": 3,
@@ -12387,7 +12713,22 @@
     "native_sha256": "793053d923beb8108e9e546c93fdb4e52b8592c0758de4684dbe224fe9937622",
     "statements": 1,
     "syntax_sha256": "cd5c6f7d411b54912ff64e12c82a830fbd621079391e85e1fd5af93bcba2cd92",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "log-server": [
+              {
+                "address": "192.0.2.70",
+                "facility": "local1",
+                "severity": 6,
+                "vrf": "management"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-system-banner": {
     "native_sha256": "9c7603abb892f61c92030fd869347d1ea6825cfbfd8457e15de23c3461e1f654",

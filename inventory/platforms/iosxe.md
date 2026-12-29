@@ -61,7 +61,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Syslog | V | — | [Path](../schema/search.md#match-iosxe-syslog) | [Vector 3](../../fixtures/typed/iosxe.json#L1953) · [Strict 2](../../fixtures/research/iosxe.json#L157) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
+| Syslog | V | — | [Path](../schema/search.md#match-iosxe-syslog) | [Vector 3](../../fixtures/typed/iosxe.json#L1953) · [Strict 4](../../fixtures/research/iosxe.json#L157) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
 | SNMP | V | — | [Path](../schema/search.md#match-iosxe-snmp) | [Vector 2](../../fixtures/typed/iosxe.json#L1799) · [Strict 2](../../fixtures/research/iosxe.json#L346) · [Inspect 1](../../fixtures/research/iosxe.json#L150) | v2c/v3, views, groups, contexts, trap targets, informs and source |
 | NetFlow and IPFIX | P | — | [Path](../schema/search.md#match-iosxe-netflow-and-ipfix) | [Strict 5](../../fixtures/research/iosxe.json#L73) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | ? | [caveat 1033](#source-1033) | — | — | Collectors, polling, agent ID, ingress/egress and sample rates |
@@ -105,7 +105,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SVI and IRB | P | — | [Path](../schema/search.md#match-iosxe-svi-and-irb) | [Strict 1](../../fixtures/research/iosxe.json#L164) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | P | — | [Path](../schema/search.md#match-iosxe-vtp-and-dtp) | [Strict 8](../../fixtures/research/iosxe.json#L528) | Version, domain, pruning, server/client/transparent and negotiation |
 | Private VLAN | P | — | [Path](../schema/search.md#match-iosxe-private-vlan) | [Strict 2](../../fixtures/research/iosxe.json#L542) | Isolated, community, promiscuous, associations and trunk mapping |
-| Bridging and FDB | P | — | [Path](../schema/search.md#match-iosxe-bridging-and-fdb) | [Vector 3](../../fixtures/typed/iosxe.json#L4006) · [Strict 3](../../fixtures/research/iosxe.json#L1515) · [Inspect 1](../../fixtures/research/iosxe.json#L1074) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast |
+| Bridging and FDB | P | — | [Path](../schema/search.md#match-iosxe-bridging-and-fdb) | [Vector 3](../../fixtures/typed/iosxe.json#L4006) · [Strict 5](../../fixtures/research/iosxe.json#L1515) · [Inspect 1](../../fixtures/research/iosxe.json#L1074) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast |
 | STP | P | — | [Path](../schema/search.md#match-iosxe-stp) | [Strict 3](../../fixtures/research/iosxe.json#L563) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | P | — | [Path](../schema/search.md#match-iosxe-stp-edge-protection) | [Vector 1](../../fixtures/typed/iosxe.json#L2928) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | P | [documented 896](#source-896) | [Path](../schema/search.md#match-iosxe-storm-control) | [Strict 1](../../fixtures/research/iosxe.json#L556) · [Plan 3](../../fixtures/hardware/iosxe.json#L345) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |

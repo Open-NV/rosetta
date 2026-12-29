@@ -961,6 +961,11 @@ def translate(platform, candidate):
     nxos_fabric.require_profile(platform, device)
     nbar.validate_device(platform, device.get("interfaces", {}).get("interface", []))
     system_config = device.get("system", {}).get("config", {})
+    if platform != "nxos" and (
+        "nxos-name-server" in system_config
+        or any(row.keys() & {"severity", "facility"} for row in system_config.get("log-server", []))
+    ):
+        raise ConfigError("NX-OS scoped DNS and syslog facilities require NX-OS")
     if platform != "eos" and management.EOS_BANNERS & system_config.keys():
         raise ConfigError("EOS editor text requires an EOS target")
     _check_ntp_target(platform, system_config)

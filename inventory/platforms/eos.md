@@ -60,7 +60,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Syslog | V | [local-rejection 907](#source-907) · [local-readback 908](#source-908) · [local-mismatch 909](#source-909) · [local-readback 910](#source-910) · [local-mismatch 911](#source-911) · [local-readback 912](#source-912) | — | [Vector 8](../../fixtures/typed/eos.json#L4531) · [Strict 2](../../fixtures/research/eos.json#L185) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
+| Syslog | V | [local-rejection 907](#source-907) · [local-readback 908](#source-908) · [local-mismatch 909](#source-909) · [local-readback 910](#source-910) · [local-mismatch 911](#source-911) · [local-readback 912](#source-912) · [local-readback 1119](#source-1119) · [local-readback 1120](#source-1120) | — | [Vector 8](../../fixtures/typed/eos.json#L4531) · [Strict 7](../../fixtures/research/eos.json#L185) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
 | SNMP | V | [local-readback 922](#source-922) | — | [Vector 2](../../fixtures/typed/eos.json#L1316) · [Strict 1](../../fixtures/research/eos.json#L353) | v2c/v3, views, groups, contexts, trap targets, informs and source |
 | NetFlow and IPFIX | P | — | — | [Strict 2](../../fixtures/research/eos.json#L1151) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | P | [local-readback 525](#source-525) | [Path](../schema/search.md#match-eos-sflow) | [Vector 3](../../fixtures/typed/eos.json#L3975) · [Strict 1](../../fixtures/research/eos.json#L192) | Collectors, polling, agent ID, ingress/egress and sample rates |
@@ -104,7 +104,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SVI and IRB | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 786](#source-786) | — | [Strict 2](../../fixtures/research/eos.json#L17) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | - | — | — | — | Version, domain, pruning, server/client/transparent and negotiation |
 | Private VLAN | P | [local-readback 614](#source-614) | — | [Strict 5](../../fixtures/research/eos.json#L724) | Isolated, community, promiscuous, associations and trunk mapping |
-| Bridging and FDB | V | [local-mismatch 394](#source-394) · [local-readback 396](#source-396) · [local-readback 868](#source-868) | — | [Vector 3](../../fixtures/typed/eos.json#L3807) · [Strict 4](../../fixtures/research/eos.json#L913) · [Inspect 1](../../fixtures/research/eos.json#L731) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast |
+| Bridging and FDB | V | [local-mismatch 394](#source-394) · [local-readback 396](#source-396) · [local-readback 868](#source-868) · [local-mismatch 1114](#source-1114) · [local-readback 1115](#source-1115) · [local-software-forwarding 1116](#source-1116) · [local-mismatch 1117](#source-1117) · [local-software-forwarding 1118](#source-1118) | — | [Vector 3](../../fixtures/typed/eos.json#L3807) · [Strict 13](../../fixtures/research/eos.json#L913) · [Inspect 1](../../fixtures/research/eos.json#L731) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast |
 | STP | V | [local-readback 499](#source-499) · [local-readback 786](#source-786) | [Path](../schema/search.md#match-eos-stp) | [Strict 1](../../fixtures/research/eos.json#L164) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | V | [local-readback 499](#source-499) | [Path](../schema/search.md#match-eos-stp-edge-protection) | [Strict 1](../../fixtures/research/eos.json#L738) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | P | [local-rejection 523](#source-523) | — | [Strict 2](../../fixtures/research/eos.json#L703) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
@@ -1863,3 +1863,45 @@ The global primary example and five nested spellings each returned Invalid input
 **local-rejection** · [cEOSarm 4.35.8M package declaration](../../fixtures/captures/eos/declarations/observations.json)
 
 One global and two nested spellings returned diagnostics. No package declaration appeared on either read. This observation is limited to these inputs and this build.
+
+### Source 1114
+
+**local-mismatch** · [cEOSarm 4.35.8M static MAC trial 1](../../fixtures/captures/eos/fdb/trial-1.json)
+
+Initial flood control failed on both samples. The selector missed compact VLAN and port forms. Retain the observed additive behavior but exclude this trial from positive forwarding evidence.
+
+### Source 1115
+
+**local-readback** · [cEOSarm 4.35.8M static MAC trial 2](../../fixtures/captures/eos/fdb/trial-2.json)
+
+Two reads per state include compressed Ethernet lists, a port-channel range and separate Ethernet and port-channel lines for one group. No active port-channel members.
+
+### Source 1116
+
+**local-software-forwarding** · [cEOSarm 4.35.8M static MAC trial 2](../../fixtures/captures/eos/fdb/trial-2.json)
+
+Single-switch Ethernet delivery, unicast drop, additive multicast and removal. Four frames per target twice per state. The different-VLAN receiver got zero. No bundle throughput or ASIC claim.
+
+### Source 1117
+
+**local-mismatch** · [cEOSarm 4.35.8M static MAC trial 3](../../fixtures/captures/eos/fdb/trial-3.json)
+
+Two mapped group addresses were absent from selected running configuration and multicast table. Experimental Ethernet frames flooded despite requested restrictions. This does not test actual IPv4 or IPv6 packets.
+
+### Source 1118
+
+**local-software-forwarding** · [cEOSarm 4.35.8M static MAC trial 3](../../fixtures/captures/eos/fdb/trial-3.json)
+
+An ordinary group changed from Et3 and Et5 to all three, then back to two after removal and reinsertion. Two independent snapshots and receiver counts per state. The unknown-group control still flooded in VLAN 314.
+
+### Source 1119
+
+**local-readback** · [cEOSarm 4.35.8M link event trial 2](../../fixtures/captures/eos/fdb/trial-2.json)
+
+Positive and negative Ethernet7 link-status overrides and global disable read back twice. Global enable was implicit. No collector or link-failure test.
+
+### Source 1120
+
+**local-readback** · [cEOSarm 4.35.8M link event trial 3](../../fixtures/captures/eos/fdb/trial-3.json)
+
+Explicit reset removed global and Ethernet7 controls on successive changes. Confirmed by two reads each. Delivery and physical failure behavior were outside the trial.

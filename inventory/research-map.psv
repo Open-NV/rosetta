@@ -3444,3 +3444,45 @@ vyos-qos-fair-queue-pinned-boundaries|Shaping and scheduling
 eos-event-handler-link-delay|Event automation
 eos-event-handler-link-replace|Event automation
 eos-banner-editor-hostname|Banners
+ios-interface-link-status-disabled|Syslog
+ios-global-link-status-boot-default|Syslog
+ios-static-group-access|Bridging and FDB
+ios-static-group-pair|Bridging and FDB
+iosxe-interface-link-status-enabled|Syslog
+iosxe-interface-link-status-disabled|Syslog
+iosxe-static-group-physical-pair|Bridging and FDB
+iosxe-static-group-mixed-ports|Bridging and FDB
+iosxr-rsvp-bandwidth-prestandard-flow-subpool|RSVP-TE
+iosxr-rsvp-bandwidth-rdm|RSVP-TE
+iosxr-rsvp-bandwidth-rdm-bc1|RSVP-TE
+iosxr-rsvp-bandwidth-mam-bc-pools|RSVP-TE
+iosxr-rsvp-bandwidth-mam-flow|RSVP-TE
+iosxr-rsvp-mixed-ethernet-reservations|RSVP-TE
+iosxr-rsvp-mam-numeric-bc|RSVP-TE
+iosxr-rsvp-mam-only-total|RSVP-TE
+nxos-interface-link-status-enabled|Syslog
+nxos-interface-link-status-default|Syslog
+nxos-interface-link-status-disabled|Syslog
+nxos-global-link-status-enable-default|Syslog
+nxos-resolver-ordered-dual-stack|Domain and resolver
+nxos-resolver-two-fallbacks|Domain and resolver
+nxos-resolver-six-servers|Domain and resolver
+nxos-logging-server-defaults-elided|Syslog
+nxos-logging-server-dual-stack|Syslog
+nxos-logging-server-local-facility|Syslog
+nxos-logging-server-vrf-facility-order|Syslog
+nxos-static-nexus-short-mac|Bridging and FDB
+eos-interface-link-status-enabled|Syslog
+eos-interface-link-status-disabled|Syslog
+eos-global-link-status-enabled|Syslog
+eos-global-link-status-disabled|Syslog
+eos-global-link-status-default|Syslog
+eos-static-group-separated|Bridging and FDB
+eos-static-group-range|Bridging and FDB
+eos-static-group-list|Bridging and FDB
+eos-static-group-compact|Bridging and FDB
+eos-static-group-single|Bridging and FDB
+eos-group-readback-aggregate|Bridging and FDB
+eos-group-readback-combined|Bridging and FDB
+eos-group-readback-separated|Bridging and FDB
+eos-group-readback-mixed|Bridging and FDB

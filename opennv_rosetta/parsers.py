@@ -1978,6 +1978,8 @@ def parse(platform, text, *, mirror_platform: str | None = None):
         extensions["xr-nat64"].prepare(statements)
     if "xr-snoop" in extensions:
         extensions["xr-snoop"].prepare(statements)
+    if "xr-rsvp" in extensions:
+        extensions["xr-rsvp"].prepare(statements)
     if "xr-services" in extensions:
         extensions["xr-services"].prepare(statements)
     if "private-vlan" in extensions:

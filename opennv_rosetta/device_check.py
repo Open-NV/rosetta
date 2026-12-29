@@ -276,6 +276,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         issues.add("eos-bmp-station-connectivity-and-export-review-required")
     if "xr-te" in device:
         issues.add("xr-te-reservation-topology-and-repair-review-required")
+    if "xr-rsvp" in device:
+        issues.add("xr-rsvp-bandwidth-capacity-and-topology-review-required")
     if profile == "vyos":
         routing = device.get("routing", {})
         if any(r.get("vyos-distribute-link-state") for r in routing.get("isis-process", [])) or any(
@@ -335,6 +337,14 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
     ):
         issues.add("ios-te-reservations-labels-and-forwarding-review-required")
     system = device.get("system", {}).get("config", {})
+    if "nxos-name-server" in system:
+        issues.add("nxos-dns-fallback-vrf-and-order-review-required")
+    if profile == "nxos" and any(
+        "facility" in row or "vrf" in row for row in system.get("log-server", [])
+    ):
+        issues.add("nxos-syslog-facility-and-reachability-review-required")
+    if "interface-logging" in device:
+        issues.add("link-status-defaults-and-event-delivery-review-required")
     if "otv" in system.get("nxos-feature", []):
         issues.add("nxos-otv-feature-and-hardware-review-required")
     issues.update(nat64_checks.review(device))
@@ -1294,10 +1304,12 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             issues.add("mac-aging-disabled")
     if any(entry.get("drop") for entry in device.get("static-fdb", {}).get("entry", [])):
         issues.add("static-mac-drop-traffic-impact-review-required")
-    if profile == "eos" and "static-fdb" in device:
-        ports = {
-            entry["interface"] for entry in device["static-fdb"]["entry"] if "interface" in entry
-        }
+    fdb = device.get("static-fdb", {}).get("entry", [])
+    groups = {name for entry in fdb for name in entry.get("multicast-interface", [])}
+    if groups:
+        issues.add("static-multicast-replication-and-snooping-review-required")
+    if profile == "eos" and fdb:
+        ports = groups | {entry["interface"] for entry in fdb if "interface" in entry}
         for row in device.get("interfaces", {}).get("interface", []):
             cfg = row["config"]
             if row["name"] in ports and (cfg.get("routed") is not False or "mode" not in cfg):

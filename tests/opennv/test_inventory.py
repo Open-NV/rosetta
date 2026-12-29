@@ -35,6 +35,7 @@ def test_research_regression(platform, case):
         "developer.cisco.com",
         "netascode.cisco.com",
         "anta.arista.com",
+        "community.cisco.com",
         "www.findbugzero.com",
     }
     assert not source.username and not source.password
@@ -43,6 +44,13 @@ def test_research_regression(platform, case):
         assert (
             case["source"]
             == "https://netascode.cisco.com/docs/data_models/iosxr/interface/loopback/"
+        )
+    if source.hostname == "community.cisco.com":
+        assert platform == "ios" and case["id"] == "ios-static-group-pair"
+        assert "Community Catalyst 3550" in case["assumption"]
+        assert case["source"] == (
+            "https://community.cisco.com/t5/other-network-architecture-subjects/"
+            "3550-switch-multicast/m-p/304394/highlight/true"
         )
     if source.hostname == "anta.arista.com":
         assert platform == "eos" and case["id"] == "eos-management-vrf-http-api"

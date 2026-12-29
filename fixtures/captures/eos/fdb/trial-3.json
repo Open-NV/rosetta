@@ -1,0 +1,1458 @@
+{
+  "plan_sha256": "6ed20a21c9dd12365eeb54d9f1e644b1f04e6b4630aaa3fbb9d9132b47f09683",
+  "worker_sha256": "3d2aab18a2edeb30af3153147ce22821288f0a18b2de9c5b3142fb82330a03bb",
+  "complete": true,
+  "phases": {
+    "baseline": {
+      "commands": [
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          4
+        ],
+        [
+          "accepted",
+          4
+        ],
+        [
+          "accepted",
+          4
+        ],
+        [
+          "accepted",
+          4
+        ],
+        [
+          "accepted",
+          4
+        ],
+        [
+          "accepted",
+          4
+        ],
+        [
+          "accepted",
+          4
+        ]
+      ],
+      "first": {
+        "lines": [
+          "vlan 314-315",
+          "interface Port-Channel21",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315"
+        ],
+        "unexpected": 0
+      },
+      "first_residue": {
+        "extra": 0,
+        "mapped_lines": 0,
+        "snooping_lines": 0,
+        "multicast_lines": 0
+      },
+      "first_table": {
+        "0300.0000.0314": {
+          "matches": 0,
+          "ports": []
+        },
+        "0100.5e40.0301": {
+          "matches": 0,
+          "ports": []
+        },
+        "3333.ff00.0314": {
+          "matches": 0,
+          "ports": []
+        }
+      },
+      "first_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "multicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv4-mapped": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv6-mapped": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      },
+      "repeat": {
+        "lines": [
+          "vlan 314-315",
+          "interface Port-Channel21",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315"
+        ],
+        "unexpected": 0
+      },
+      "repeat_residue": {
+        "extra": 0,
+        "mapped_lines": 0,
+        "snooping_lines": 0,
+        "multicast_lines": 0
+      },
+      "repeat_table": {
+        "0300.0000.0314": {
+          "matches": 0,
+          "ports": []
+        },
+        "0100.5e40.0301": {
+          "matches": 0,
+          "ports": []
+        },
+        "3333.ff00.0314": {
+          "matches": 0,
+          "ports": []
+        }
+      },
+      "repeat_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "multicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv4-mapped": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv6-mapped": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      }
+    },
+    "ipv4-mapped": {
+      "commands": [
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          2
+        ]
+      ],
+      "first": {
+        "lines": [
+          "no logging event link-status global",
+          "vlan 314-315",
+          "interface Port-Channel21",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315",
+          "interface Ethernet7",
+          "   logging event link-status"
+        ],
+        "unexpected": 0
+      },
+      "first_residue": {
+        "extra": 0,
+        "mapped_lines": 0,
+        "snooping_lines": 0,
+        "multicast_lines": 0
+      },
+      "first_table": {
+        "0300.0000.0314": {
+          "matches": 0,
+          "ports": []
+        },
+        "0100.5e40.0301": {
+          "matches": 0,
+          "ports": []
+        },
+        "3333.ff00.0314": {
+          "matches": 0,
+          "ports": []
+        }
+      },
+      "first_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "multicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv4-mapped": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv6-mapped": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      },
+      "repeat": {
+        "lines": [
+          "no logging event link-status global",
+          "vlan 314-315",
+          "interface Port-Channel21",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315",
+          "interface Ethernet7",
+          "   logging event link-status"
+        ],
+        "unexpected": 0
+      },
+      "repeat_residue": {
+        "extra": 0,
+        "mapped_lines": 0,
+        "snooping_lines": 0,
+        "multicast_lines": 0
+      },
+      "repeat_table": {
+        "0300.0000.0314": {
+          "matches": 0,
+          "ports": []
+        },
+        "0100.5e40.0301": {
+          "matches": 0,
+          "ports": []
+        },
+        "3333.ff00.0314": {
+          "matches": 0,
+          "ports": []
+        }
+      },
+      "repeat_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "multicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv4-mapped": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv6-mapped": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      }
+    },
+    "ipv6-mapped": {
+      "commands": [
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          2
+        ]
+      ],
+      "first": {
+        "lines": [
+          "vlan 314-315",
+          "interface Port-Channel21",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315",
+          "interface Ethernet7",
+          "   no logging event link-status"
+        ],
+        "unexpected": 0
+      },
+      "first_residue": {
+        "extra": 0,
+        "mapped_lines": 0,
+        "snooping_lines": 0,
+        "multicast_lines": 0
+      },
+      "first_table": {
+        "0300.0000.0314": {
+          "matches": 0,
+          "ports": []
+        },
+        "0100.5e40.0301": {
+          "matches": 0,
+          "ports": []
+        },
+        "3333.ff00.0314": {
+          "matches": 0,
+          "ports": []
+        }
+      },
+      "first_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "multicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv4-mapped": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv6-mapped": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      },
+      "repeat": {
+        "lines": [
+          "vlan 314-315",
+          "interface Port-Channel21",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315",
+          "interface Ethernet7",
+          "   no logging event link-status"
+        ],
+        "unexpected": 0
+      },
+      "repeat_residue": {
+        "extra": 0,
+        "mapped_lines": 0,
+        "snooping_lines": 0,
+        "multicast_lines": 0
+      },
+      "repeat_table": {
+        "0300.0000.0314": {
+          "matches": 0,
+          "ports": []
+        },
+        "0100.5e40.0301": {
+          "matches": 0,
+          "ports": []
+        },
+        "3333.ff00.0314": {
+          "matches": 0,
+          "ports": []
+        }
+      },
+      "repeat_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "multicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv4-mapped": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv6-mapped": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      }
+    },
+    "ordinary": {
+      "commands": [
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          2
+        ]
+      ],
+      "first": {
+        "lines": [
+          "vlan 314-315",
+          "interface Port-Channel21",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315",
+          "mac address-table static 0300.0000.0314 vlan 314 interface Et3,5"
+        ],
+        "unexpected": 0
+      },
+      "first_residue": {
+        "extra": 0,
+        "mapped_lines": 0,
+        "snooping_lines": 0,
+        "multicast_lines": 0
+      },
+      "first_table": {
+        "0300.0000.0314": {
+          "matches": 1,
+          "ports": [
+            "Et3",
+            "Et5"
+          ]
+        },
+        "0100.5e40.0301": {
+          "matches": 0,
+          "ports": []
+        },
+        "3333.ff00.0314": {
+          "matches": 0,
+          "ports": []
+        }
+      },
+      "first_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "multicast": [
+            4,
+            0,
+            4,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv4-mapped": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv6-mapped": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      },
+      "repeat": {
+        "lines": [
+          "vlan 314-315",
+          "interface Port-Channel21",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315",
+          "mac address-table static 0300.0000.0314 vlan 314 interface Et3,5"
+        ],
+        "unexpected": 0
+      },
+      "repeat_residue": {
+        "extra": 0,
+        "mapped_lines": 0,
+        "snooping_lines": 0,
+        "multicast_lines": 0
+      },
+      "repeat_table": {
+        "0300.0000.0314": {
+          "matches": 1,
+          "ports": [
+            "Et3",
+            "Et5"
+          ]
+        },
+        "0100.5e40.0301": {
+          "matches": 0,
+          "ports": []
+        },
+        "3333.ff00.0314": {
+          "matches": 0,
+          "ports": []
+        }
+      },
+      "repeat_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "multicast": [
+            4,
+            0,
+            4,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv4-mapped": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv6-mapped": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      }
+    },
+    "extra": {
+      "commands": [
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          1
+        ]
+      ],
+      "first": {
+        "lines": [
+          "vlan 314-315",
+          "interface Port-Channel21",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315",
+          "mac address-table static 0200.0000.0314 vlan 314 interface Ethernet5",
+          "mac address-table static 0300.0000.0314 vlan 314 interface Et3-5"
+        ],
+        "unexpected": 0
+      },
+      "first_residue": {
+        "extra": 0,
+        "mapped_lines": 0,
+        "snooping_lines": 0,
+        "multicast_lines": 0
+      },
+      "first_table": {
+        "0300.0000.0314": {
+          "matches": 1,
+          "ports": [
+            "Et3",
+            "Et4",
+            "Et5"
+          ]
+        },
+        "0100.5e40.0301": {
+          "matches": 0,
+          "ports": []
+        },
+        "3333.ff00.0314": {
+          "matches": 0,
+          "ports": []
+        }
+      },
+      "first_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            0,
+            0,
+            4,
+            0
+          ],
+          "multicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv4-mapped": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv6-mapped": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      },
+      "repeat": {
+        "lines": [
+          "vlan 314-315",
+          "interface Port-Channel21",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315",
+          "mac address-table static 0200.0000.0314 vlan 314 interface Ethernet5",
+          "mac address-table static 0300.0000.0314 vlan 314 interface Et3-5"
+        ],
+        "unexpected": 0
+      },
+      "repeat_residue": {
+        "extra": 0,
+        "mapped_lines": 0,
+        "snooping_lines": 0,
+        "multicast_lines": 0
+      },
+      "repeat_table": {
+        "0300.0000.0314": {
+          "matches": 1,
+          "ports": [
+            "Et3",
+            "Et4",
+            "Et5"
+          ]
+        },
+        "0100.5e40.0301": {
+          "matches": 0,
+          "ports": []
+        },
+        "3333.ff00.0314": {
+          "matches": 0,
+          "ports": []
+        }
+      },
+      "repeat_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            0,
+            0,
+            4,
+            0
+          ],
+          "multicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv4-mapped": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv6-mapped": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      }
+    },
+    "fresh": {
+      "commands": [
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          1
+        ]
+      ],
+      "first": {
+        "lines": [
+          "vlan 314-315",
+          "interface Port-Channel21",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315",
+          "mac address-table static 0200.0000.0314 vlan 314 drop",
+          "mac address-table static 0300.0000.0314 vlan 314 interface Et3,5"
+        ],
+        "unexpected": 0
+      },
+      "first_residue": {
+        "extra": 0,
+        "mapped_lines": 0,
+        "snooping_lines": 0,
+        "multicast_lines": 0
+      },
+      "first_table": {
+        "0300.0000.0314": {
+          "matches": 1,
+          "ports": [
+            "Et3",
+            "Et5"
+          ]
+        },
+        "0100.5e40.0301": {
+          "matches": 0,
+          "ports": []
+        },
+        "3333.ff00.0314": {
+          "matches": 0,
+          "ports": []
+        }
+      },
+      "first_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multicast": [
+            4,
+            0,
+            4,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv4-mapped": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv6-mapped": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      },
+      "repeat": {
+        "lines": [
+          "vlan 314-315",
+          "interface Port-Channel21",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315",
+          "mac address-table static 0200.0000.0314 vlan 314 drop",
+          "mac address-table static 0300.0000.0314 vlan 314 interface Et3,5"
+        ],
+        "unexpected": 0
+      },
+      "repeat_residue": {
+        "extra": 0,
+        "mapped_lines": 0,
+        "snooping_lines": 0,
+        "multicast_lines": 0
+      },
+      "repeat_table": {
+        "0300.0000.0314": {
+          "matches": 1,
+          "ports": [
+            "Et3",
+            "Et5"
+          ]
+        },
+        "0100.5e40.0301": {
+          "matches": 0,
+          "ports": []
+        },
+        "3333.ff00.0314": {
+          "matches": 0,
+          "ports": []
+        }
+      },
+      "repeat_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multicast": [
+            4,
+            0,
+            4,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv4-mapped": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv6-mapped": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      }
+    },
+    "fresh-ip": {
+      "commands": [
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          1
+        ]
+      ],
+      "first": {
+        "lines": [
+          "vlan 314-315",
+          "interface Port-Channel21",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315",
+          "mac address-table static 0200.0000.0314 vlan 314 drop",
+          "mac address-table static 0300.0000.0314 vlan 314 interface Et3,5"
+        ],
+        "unexpected": 0
+      },
+      "first_residue": {
+        "extra": 0,
+        "mapped_lines": 0,
+        "snooping_lines": 0,
+        "multicast_lines": 0
+      },
+      "first_table": {
+        "0300.0000.0314": {
+          "matches": 1,
+          "ports": [
+            "Et3",
+            "Et5"
+          ]
+        },
+        "0100.5e40.0301": {
+          "matches": 0,
+          "ports": []
+        },
+        "3333.ff00.0314": {
+          "matches": 0,
+          "ports": []
+        }
+      },
+      "first_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multicast": [
+            4,
+            0,
+            4,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv4-mapped": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv6-mapped": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      },
+      "repeat": {
+        "lines": [
+          "vlan 314-315",
+          "interface Port-Channel21",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315",
+          "mac address-table static 0200.0000.0314 vlan 314 drop",
+          "mac address-table static 0300.0000.0314 vlan 314 interface Et3,5"
+        ],
+        "unexpected": 0
+      },
+      "repeat_residue": {
+        "extra": 0,
+        "mapped_lines": 0,
+        "snooping_lines": 0,
+        "multicast_lines": 0
+      },
+      "repeat_table": {
+        "0300.0000.0314": {
+          "matches": 1,
+          "ports": [
+            "Et3",
+            "Et5"
+          ]
+        },
+        "0100.5e40.0301": {
+          "matches": 0,
+          "ports": []
+        },
+        "3333.ff00.0314": {
+          "matches": 0,
+          "ports": []
+        }
+      },
+      "repeat_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multicast": [
+            4,
+            0,
+            4,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv4-mapped": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv6-mapped": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      }
+    },
+    "removed": {
+      "commands": [
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          1
+        ]
+      ],
+      "first": {
+        "lines": [
+          "vlan 314-315",
+          "interface Port-Channel21",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315"
+        ],
+        "unexpected": 0
+      },
+      "first_residue": {
+        "extra": 0,
+        "mapped_lines": 0,
+        "snooping_lines": 0,
+        "multicast_lines": 0
+      },
+      "first_table": {
+        "0300.0000.0314": {
+          "matches": 0,
+          "ports": []
+        },
+        "0100.5e40.0301": {
+          "matches": 0,
+          "ports": []
+        },
+        "3333.ff00.0314": {
+          "matches": 0,
+          "ports": []
+        }
+      },
+      "first_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "multicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv4-mapped": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv6-mapped": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      },
+      "repeat": {
+        "lines": [
+          "vlan 314-315",
+          "interface Port-Channel21",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport trunk allowed vlan 314-315",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315"
+        ],
+        "unexpected": 0
+      },
+      "repeat_residue": {
+        "extra": 0,
+        "mapped_lines": 0,
+        "snooping_lines": 0,
+        "multicast_lines": 0
+      },
+      "repeat_table": {
+        "0300.0000.0314": {
+          "matches": 0,
+          "ports": []
+        },
+        "0100.5e40.0301": {
+          "matches": 0,
+          "ports": []
+        },
+        "3333.ff00.0314": {
+          "matches": 0,
+          "ports": []
+        }
+      },
+      "repeat_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "multicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv4-mapped": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "ipv6-mapped": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "preflight": true
+}

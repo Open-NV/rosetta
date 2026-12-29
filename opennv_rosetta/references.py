@@ -1588,6 +1588,12 @@ def check_references(
         device.get("system", {}).get("config", {}).get("scoped-resolver", []), start=1
     ):
         ref("resolver-vrf", index, row["vrf"] in vrfs)
+    resolver_cfg = device.get("system", {}).get("config", {})
+    for index, row in enumerate(resolver_cfg.get("nxos-name-server", []), 1):
+        ref("nxos-dns-fallback-vrf", index, row["vrf"] in vrfs | {"default", "management"})
+    for index, row in enumerate(resolver_cfg.get("log-server", []), 1):
+        if "severity" in row and "vrf" in row:
+            ref("nxos-log-server-vrf", index, row["vrf"] in vrfs | {"default", "management"})
 
     console = device.get("console", {})
     for index, row in enumerate(console.get("line", []), start=1):

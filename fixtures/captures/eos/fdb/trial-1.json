@@ -1,0 +1,902 @@
+{
+  "plan_sha256": "7bc3dfe94c20b9e88ba89563556f56b65319221191c135aa9770cdc7787690c3",
+  "worker_sha256": "8af83051239eea254f7f136948827a65a81c2e05899b5b817ce0158ca854fc5c",
+  "complete": true,
+  "phases": {
+    "baseline": {
+      "commands": [
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          4
+        ],
+        [
+          "accepted",
+          4
+        ],
+        [
+          "accepted",
+          4
+        ],
+        [
+          "accepted",
+          4
+        ],
+        [
+          "accepted",
+          4
+        ],
+        [
+          "accepted",
+          4
+        ],
+        [
+          "accepted",
+          4
+        ]
+      ],
+      "first": {
+        "lines": [
+          "interface Port-Channel21",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315"
+        ],
+        "unexpected": 2
+      },
+      "first_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multicast": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "control": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "repeat": {
+        "lines": [
+          "interface Port-Channel21",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315"
+        ],
+        "unexpected": 2
+      },
+      "repeat_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multicast": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "control": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "one": {
+      "commands": [
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          2
+        ]
+      ],
+      "first": {
+        "lines": [
+          "interface Port-Channel21",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315",
+          "interface Ethernet7",
+          "   logging event link-status",
+          "mac address-table static 0200.0000.0314 vlan 314 interface Ethernet4",
+          "mac address-table static 0300.0000.0314 vlan 314 interface Ethernet3"
+        ],
+        "unexpected": 2
+      },
+      "first_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            0,
+            4,
+            0,
+            0
+          ],
+          "multicast": [
+            4,
+            0,
+            0,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      },
+      "repeat": {
+        "lines": [
+          "interface Port-Channel21",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315",
+          "interface Ethernet7",
+          "   logging event link-status",
+          "mac address-table static 0200.0000.0314 vlan 314 interface Ethernet4",
+          "mac address-table static 0300.0000.0314 vlan 314 interface Ethernet3"
+        ],
+        "unexpected": 2
+      },
+      "repeat_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            0,
+            4,
+            0,
+            0
+          ],
+          "multicast": [
+            4,
+            0,
+            0,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      }
+    },
+    "separated": {
+      "commands": [
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          2
+        ]
+      ],
+      "first": {
+        "lines": [
+          "no logging event link-status global",
+          "interface Port-Channel21",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315",
+          "interface Ethernet7",
+          "   no logging event link-status",
+          "mac address-table static 0200.0000.0314 vlan 314 drop"
+        ],
+        "unexpected": 3
+      },
+      "first_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multicast": [
+            4,
+            0,
+            4,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      },
+      "repeat": {
+        "lines": [
+          "no logging event link-status global",
+          "interface Port-Channel21",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315",
+          "interface Ethernet7",
+          "   no logging event link-status",
+          "mac address-table static 0200.0000.0314 vlan 314 drop"
+        ],
+        "unexpected": 3
+      },
+      "repeat_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multicast": [
+            4,
+            0,
+            4,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      }
+    },
+    "range": {
+      "commands": [
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          1
+        ]
+      ],
+      "first": {
+        "lines": [
+          "no logging event link-status global",
+          "interface Port-Channel21",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315",
+          "interface Ethernet7",
+          "   no logging event link-status",
+          "mac address-table static 0200.0000.0314 vlan 314 drop"
+        ],
+        "unexpected": 3
+      },
+      "first_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      },
+      "repeat": {
+        "lines": [
+          "no logging event link-status global",
+          "interface Port-Channel21",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315",
+          "interface Ethernet7",
+          "   no logging event link-status",
+          "mac address-table static 0200.0000.0314 vlan 314 drop"
+        ],
+        "unexpected": 3
+      },
+      "repeat_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      }
+    },
+    "list": {
+      "commands": [
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          1
+        ]
+      ],
+      "first": {
+        "lines": [
+          "no logging event link-status global",
+          "interface Port-Channel21",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315",
+          "interface Ethernet7",
+          "   no logging event link-status",
+          "mac address-table static 0200.0000.0314 vlan 314 interface Ethernet5"
+        ],
+        "unexpected": 3
+      },
+      "first_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            0,
+            0,
+            4,
+            0
+          ],
+          "multicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      },
+      "repeat": {
+        "lines": [
+          "no logging event link-status global",
+          "interface Port-Channel21",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315",
+          "interface Ethernet7",
+          "   no logging event link-status",
+          "mac address-table static 0200.0000.0314 vlan 314 interface Ethernet5"
+        ],
+        "unexpected": 3
+      },
+      "repeat_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            0,
+            0,
+            4,
+            0
+          ],
+          "multicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      }
+    },
+    "compact": {
+      "commands": [
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          1
+        ]
+      ],
+      "first": {
+        "lines": [
+          "no logging event link-status global",
+          "interface Port-Channel21",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315",
+          "interface Ethernet7",
+          "   no logging event link-status",
+          "mac address-table static 0200.0000.0314 vlan 314 interface Ethernet5"
+        ],
+        "unexpected": 3
+      },
+      "first_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            0,
+            0,
+            4,
+            0
+          ],
+          "multicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      },
+      "repeat": {
+        "lines": [
+          "no logging event link-status global",
+          "interface Port-Channel21",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315",
+          "interface Ethernet7",
+          "   no logging event link-status",
+          "mac address-table static 0200.0000.0314 vlan 314 interface Ethernet5"
+        ],
+        "unexpected": 3
+      },
+      "repeat_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            0,
+            0,
+            4,
+            0
+          ],
+          "multicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      }
+    },
+    "mixed": {
+      "commands": [
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          1
+        ]
+      ],
+      "first": {
+        "lines": [
+          "no logging event link-status global",
+          "interface Port-Channel21",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315",
+          "interface Ethernet7",
+          "   no logging event link-status",
+          "mac address-table static 0200.0000.0314 vlan 314 interface Ethernet5"
+        ],
+        "unexpected": 3
+      },
+      "first_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            0,
+            0,
+            4,
+            0
+          ],
+          "multicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      },
+      "repeat": {
+        "lines": [
+          "no logging event link-status global",
+          "interface Port-Channel21",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315",
+          "interface Ethernet7",
+          "   no logging event link-status",
+          "mac address-table static 0200.0000.0314 vlan 314 interface Ethernet5"
+        ],
+        "unexpected": 3
+      },
+      "repeat_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            0,
+            0,
+            4,
+            0
+          ],
+          "multicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      }
+    },
+    "removed": {
+      "commands": [
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          1
+        ],
+        [
+          "accepted",
+          1
+        ]
+      ],
+      "first": {
+        "lines": [
+          "no logging event link-status global",
+          "interface Port-Channel21",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315",
+          "interface Ethernet7",
+          "   no logging event link-status"
+        ],
+        "unexpected": 2
+      },
+      "first_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "multicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      },
+      "repeat": {
+        "lines": [
+          "no logging event link-status global",
+          "interface Port-Channel21",
+          "   switchport mode trunk",
+          "interface Port-Channel22",
+          "   switchport mode trunk",
+          "interface Ethernet2",
+          "   switchport access vlan 314",
+          "interface Ethernet3",
+          "   switchport access vlan 314",
+          "interface Ethernet4",
+          "   switchport access vlan 314",
+          "interface Ethernet5",
+          "   switchport access vlan 314",
+          "interface Ethernet6",
+          "   switchport access vlan 315",
+          "interface Ethernet7",
+          "   no logging event link-status"
+        ],
+        "unexpected": 2
+      },
+      "repeat_frames": {
+        "sent_per_target": 4,
+        "unexpected": 0,
+        "received": {
+          "unicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "multicast": [
+            4,
+            4,
+            4,
+            0
+          ],
+          "control": [
+            4,
+            4,
+            4,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "preflight": true
+}

@@ -62,7 +62,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Syslog | V | [documented 2](#source-2) | — | [Vector 3](../../fixtures/typed/ios.json#L1707) · [Strict 3](../../fixtures/research/ios.json#L129) · [Inspect 1](../../fixtures/research/ios.json#L199) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
+| Syslog | V | [documented 2](#source-2) | — | [Vector 3](../../fixtures/typed/ios.json#L1707) · [Strict 6](../../fixtures/research/ios.json#L129) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
 | SNMP | V | [documented 2](#source-2) | — | [Vector 2](../../fixtures/typed/ios.json#L1553) · [Strict 2](../../fixtures/research/ios.json#L136) · [Inspect 1](../../fixtures/research/ios.json#L808) | v2c/v3, views, groups, contexts, trap targets, informs and source |
 | NetFlow and IPFIX | P | [documented 3](#source-3) | — | [Strict 5](../../fixtures/research/ios.json#L164) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | H | [caveat 427](#source-427) | — | [Strict 2](../../fixtures/research/ios.json#L1389) | Collectors, polling, agent ID, ingress/egress and sample rates |
@@ -106,7 +106,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SVI and IRB | T | [vendor-pass 10](#source-10) | — | [Strict 2](../../fixtures/research/ios.json#L45) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | V | — | — | [Strict 7](../../fixtures/research/ios.json#L430) | Version, domain, pruning, server/client/transparent and negotiation |
 | Private VLAN | X | [excluded 11](#source-11) | — | [Strict 1](../../fixtures/research/ios.json#L437) · [Plan 1](../../fixtures/hardware/ios.json#L84) | Isolated, community, promiscuous, associations and trunk mapping |
-| Bridging and FDB | P | — | — | [Vector 4](../../fixtures/typed/ios.json#L3611) · [Strict 3](../../fixtures/research/ios.json#L1312) · [Inspect 1](../../fixtures/research/ios.json#L948) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast |
+| Bridging and FDB | P | — | — | [Vector 4](../../fixtures/typed/ios.json#L3611) · [Strict 5](../../fixtures/research/ios.json#L1312) · [Inspect 1](../../fixtures/research/ios.json#L948) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast |
 | STP | T | [excluded 9](#source-9) · [vendor-pass 10](#source-10) | — | [Strict 3](../../fixtures/research/ios.json#L444) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | V | — | — | [Vector 1](../../fixtures/typed/ios.json#L2618) · [Inspect 1](../../fixtures/research/ios.json#L451) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | P | — | — | [Strict 1](../../fixtures/research/ios.json#L458) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |

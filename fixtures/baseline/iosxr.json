@@ -10556,7 +10556,20 @@
     "native_sha256": "84056c769732289f148c4c36e07c6f09adc310fc00ebe0fa34f4a5b1fb72b659",
     "statements": 3,
     "syntax_sha256": "5583c987b055d3b357c8e1271ecb6af519a4bc463d03c552ba2fbce023ee4df0",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-rsvp": {
+          "profile": "iosxr",
+          "rsvp-interface": [
+            {
+              "interface": "TenGigE0/0/0/1",
+              "mode": "total",
+              "total-kbps": 100
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-mpls-te-interface": {
     "native_sha256": "9dd01c5aab24266c88f795024dc4743476591a6040dce788eb3d5c196f76fa6d",
@@ -10582,7 +10595,20 @@
     "native_sha256": "ff152d26dd2c6bb4996ef5834d758b1d0a2a8ba07fbae5b3979079f04c7c98d5",
     "statements": 3,
     "syntax_sha256": "21440c6f39cc3d47b97e604cfe8ff1a7338ac82e03add1c6fce39082e8ce8322",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-rsvp": {
+          "profile": "iosxr",
+          "rsvp-interface": [
+            {
+              "interface": "TenGigE0/0/0/2",
+              "mode": "total",
+              "total-kbps": 1000
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-mpls-te-link-enable": {
     "native_sha256": "a58108e3c25c434609ab8cfebff04fef008663f18357eaf4134d95fcc02d15a2",
@@ -14340,6 +14366,109 @@
       }
     }
   },
+  "iosxr-rsvp-bandwidth-mam-bc-pools": {
+    "native_sha256": "8177065f41e44a3edf6bf142c023d0f6726653c1711baf603344207d3b0c7221",
+    "statements": 3,
+    "syntax_sha256": "4a0219e6427dbc25d79444fa588d89f1303a149cf24d0448cabe84999153a733",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-rsvp": {
+          "profile": "iosxr",
+          "rsvp-interface": [
+            {
+              "bc0-kbps": 300,
+              "bc1-kbps": 200,
+              "interface": "TenGigE0/0/0/5",
+              "max-reservable-kbps": 400,
+              "mode": "mam"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-rsvp-bandwidth-mam-flow": {
+    "native_sha256": "b51f2a2b49944751c8741cdcea0da7642032122efc7a4b466f013d1b87507606",
+    "statements": 3,
+    "syntax_sha256": "34ec9790f3e1660bc25fdbd55e54a9e6bcf99a4afcbab0ebbe641258a34aa5e4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-rsvp": {
+          "profile": "iosxr",
+          "rsvp-interface": [
+            {
+              "interface": "TenGigE0/0/0/6",
+              "max-flow-kbps": 1000,
+              "mode": "mam",
+              "total-kbps": 7500
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-rsvp-bandwidth-prestandard-flow-subpool": {
+    "native_sha256": "fc904858c88d529a50a729ed3453cd0e3a665933b6b637cae4ed0e5a6975e38d",
+    "statements": 3,
+    "syntax_sha256": "828a3df17b814b39106314773fdaf4e59b2434b0d0ac3d3166396d340c6bf43b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-rsvp": {
+          "profile": "iosxr",
+          "rsvp-interface": [
+            {
+              "interface": "TenGigE0/0/0/2",
+              "max-flow-kbps": 100,
+              "mode": "prestandard",
+              "sub-pool-kbps": 150,
+              "total-kbps": 1000
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-rsvp-bandwidth-rdm": {
+    "native_sha256": "4b640a4cd8a95de60478228434845c29e446584490c4eb8053b9d872947e15bd",
+    "statements": 3,
+    "syntax_sha256": "5c93cfa9f3f19d9c2114138a65e45b29f8fe5e280bc32a0c8f42440e29aeab0a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-rsvp": {
+          "profile": "iosxr",
+          "rsvp-interface": [
+            {
+              "interface": "TenGigE0/0/0/3",
+              "max-flow-kbps": 1000,
+              "mode": "rdm",
+              "total-kbps": 7500
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-rsvp-bandwidth-rdm-bc1": {
+    "native_sha256": "3e7e32c66eb92e6c80cdb489ee86a73235379d525810868e3bac945dcbe4773c",
+    "statements": 3,
+    "syntax_sha256": "6f3f5310faaf93b02f2d5d53b7fbf4f791c09bad20e5620d57f0735525e89a89",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-rsvp": {
+          "profile": "iosxr",
+          "rsvp-interface": [
+            {
+              "bc1-kbps": 50,
+              "interface": "TenGigE0/0/0/4",
+              "max-flow-kbps": 150,
+              "mode": "rdm",
+              "total-kbps": 100
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-rsvp-core-a": {
     "native_sha256": "63f9a66d1d2443863e27b445b343230ea8b3fad2f71a00c62a49f896ba77ac17",
     "statements": 3,
@@ -14405,6 +14534,73 @@
           ],
           "rsvp-tunnel": [],
           "te-interface": []
+        }
+      }
+    }
+  },
+  "iosxr-rsvp-mam-numeric-bc": {
+    "native_sha256": "e6c088d9b52a457649d3c45357cec9199e93172105c651075977bec40a679c2b",
+    "statements": 3,
+    "syntax_sha256": "be4e75a8a2c1572efb5c2de1d49f04a0ef109f0cb3a22ec6015fb8e6e2ad82c3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-rsvp": {
+          "profile": "iosxr",
+          "rsvp-interface": [
+            {
+              "bc0-kbps": 6500,
+              "bc1-kbps": 2500,
+              "interface": "TenGigE0/0/0/6",
+              "max-flow-kbps": 500,
+              "mode": "mam",
+              "total-kbps": 9000
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-rsvp-mam-only-total": {
+    "native_sha256": "6f35b9b3bdfad1b94fb48c154de1c04764863a786fe674c7a4e9cebdda0b392d",
+    "statements": 3,
+    "syntax_sha256": "45360d9c708642bfe028a4b44ddbfc113614dd64a542aed4564492e1a2fd277e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-rsvp": {
+          "profile": "iosxr",
+          "rsvp-interface": [
+            {
+              "interface": "TenGigE0/0/0/7",
+              "mode": "mam",
+              "total-kbps": 1200
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-rsvp-mixed-ethernet-reservations": {
+    "native_sha256": "91fc68b630efa268f88004f012a48e1f97aec87b45d92cb89bb6beb808a9233e",
+    "statements": 5,
+    "syntax_sha256": "c492565f7e20b46f01a1f161e1a81bf0f954760206b191f387ed21341ad0ed2d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-rsvp": {
+          "profile": "iosxr",
+          "rsvp-interface": [
+            {
+              "interface": "TenGigE0/0/0/0",
+              "mode": "total",
+              "total-kbps": 2000
+            },
+            {
+              "interface": "TenGigE0/0/0/3",
+              "max-flow-kbps": 1000,
+              "mode": "prestandard",
+              "sub-pool-kbps": 2000,
+              "total-kbps": 8000
+            }
+          ]
         }
       }
     }

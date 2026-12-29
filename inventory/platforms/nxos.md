@@ -27,7 +27,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Hostname | V | — | [Path](../schema/search.md#match-nxos-hostname) | [Vector 3](../../fixtures/typed/nxos.json#L1441) | Short name, FQDN, case, escaped labels, replace and default |
-| Domain and resolver | V | — | — | [Vector 2](../../fixtures/typed/nxos.json#L1480) · [Strict 1](../../fixtures/research/nxos.json#L318) · [Inspect 1](../../fixtures/research/nxos.json#L1025) | Domain suffix, search order, VRF, v4/v6, source interface |
+| Domain and resolver | V | — | — | [Vector 2](../../fixtures/typed/nxos.json#L1480) · [Strict 5](../../fixtures/research/nxos.json#L318) | Domain suffix, search order, VRF, v4/v6, source interface |
 | Banners | V | — | — | [Vector 2](../../fixtures/typed/nxos.json#L1537) · [Strict 1](../../fixtures/research/nxos.json#L325) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
 | Clock | V | — | [Path](../schema/search.md#match-nxos-clock) | [Strict 1](../../fixtures/research/nxos.json#L332) | Time zone, DST recurrence, UTC offset and local logging |
 | NTP | V | — | — | [Vector 6](../../fixtures/typed/nxos.json#L1563) · [Strict 1](../../fixtures/research/nxos.json#L115) | Server, peer, prefer, polling, version, source VRF and authentication |
@@ -62,7 +62,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Syslog | V | — | [Path](../schema/search.md#match-nxos-syslog) | [Strict 2](../../fixtures/research/nxos.json#L122) · [Inspect 1](../../fixtures/research/nxos.json#L1032) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
+| Syslog | V | — | [Path](../schema/search.md#match-nxos-syslog) | [Strict 11](../../fixtures/research/nxos.json#L122) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
 | SNMP | V | — | [Path](../schema/search.md#match-nxos-snmp) | [Vector 2](../../fixtures/typed/nxos.json#L1511) · [Strict 1](../../fixtures/research/nxos.json#L339) · [Inspect 2](../../fixtures/research/nxos.json#L101) | v2c/v3, views, groups, contexts, trap targets, informs and source |
 | NetFlow and IPFIX | P | — | [Path](../schema/search.md#match-nxos-netflow-and-ipfix) | [Strict 3](../../fixtures/research/nxos.json#L759) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | P | — | [Path](../schema/search.md#match-nxos-sflow) | [Strict 1](../../fixtures/research/nxos.json#L773) | Collectors, polling, agent ID, ingress/egress and sample rates |
@@ -106,7 +106,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SVI and IRB | T | [vendor-pass 14](#source-14) · [documented 17](#source-17) | — | [Strict 2](../../fixtures/research/nxos.json#L3) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | P | [documented 296](#source-296) · [platform-limit 297](#source-297) | [Path](../schema/search.md#match-nxos-vtp-and-dtp) | [Strict 4](../../fixtures/research/nxos.json#L822) | Version, domain, pruning, server/client/transparent and negotiation |
 | Private VLAN | P | — | [Path](../schema/search.md#match-nxos-private-vlan) | [Strict 1](../../fixtures/research/nxos.json#L829) | Isolated, community, promiscuous, associations and trunk mapping |
-| Bridging and FDB | V | — | — | [Vector 3](../../fixtures/typed/nxos.json#L3690) · [Strict 4](../../fixtures/research/nxos.json#L1571) · [Inspect 1](../../fixtures/research/nxos.json#L836) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast |
+| Bridging and FDB | V | — | — | [Vector 3](../../fixtures/typed/nxos.json#L3690) · [Strict 5](../../fixtures/research/nxos.json#L1571) · [Inspect 1](../../fixtures/research/nxos.json#L836) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast |
 | STP | T | [vendor-pass 14](#source-14) · [documented 16](#source-16) | [Path](../schema/search.md#match-nxos-stp) | [Strict 5](../../fixtures/research/nxos.json#L1207) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | V | — | [Path](../schema/search.md#match-nxos-stp-edge-protection) | [Vector 1](../../fixtures/typed/nxos.json#L2407) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | P | — | — | [Strict 1](../../fixtures/research/nxos.json#L843) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |

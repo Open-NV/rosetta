@@ -188,7 +188,8 @@ Review [tracked static routes on IOS and IOS XE](docs/tracked-static-routes.md),
 - [EOS banner editing](docs/eos-banners.md), [link triggers](docs/event-registration.md) and [package repository syntax](docs/eos-packages.md) include isolated readbacks and diagnostics.
 - [VyOS Ethernet QoS](lab/vyos/qos/README.md) covers MAC and DSCP matches, CAKE and fair queues with guest readbacks.
 - [Active probes](docs/active-probes.md) and [EOS tracking](docs/eos-tracking.md) distinguish a declaration from an operating probe or client.
-- [Static MAC entries](docs/static-fdb.md) cover forwarding and discard. [MAC aging](docs/mac-aging.md) covers explicit global, VLAN and routed timers.
+- [Ethernet link notifications](docs/interface-logging.md), [Nexus resolver fallback and syslog](docs/nexus-mgmt-vrf.md) and [XR RSVP bandwidth](docs/xr-rsvp.md) document the release assumptions behind the examples.
+- [Static MAC entries](docs/static-fdb.md) cover unicast forwarding, discard and multicast output sets. The [cEOS Ethernet tests](lab/eos/fdb/README.md) show additive changes and two mapped group exceptions. [MAC aging](docs/mac-aging.md) covers explicit global, VLAN and routed timers.
 - [DHCPv6 relay and server pools](docs/dhcpv6.md) covers all eight relay profiles, selected Cisco server bindings, and [EOS global and subnet DNS readbacks](lab/eos/campaign-dhcpv6.md).
 - [IPv6 eBGP on EOS](lab/eos/ipv6/README.md) checks permitted and denied prefixes in both directions and explicit withdrawals. [VyOS BGP policy](docs/vyos-bgp-policy.md) covers family-specific filters and session settings.
 - The [VyOS forwarding test](lab/vyos/forwarding/README.md) checks UDP filtering, established replies and DSCP rewriting over two isolated Ethernet segments.

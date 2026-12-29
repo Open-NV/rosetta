@@ -3127,5 +3127,103 @@
     "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
     "assumption": "EOS may expand the hostname when displaying a banner. Store the expression exactly. No login-time display check.",
     "native": "banner login\nWelcome to $(hostname)\nUse requires authorization.\nEOF\n"
+  },
+  {
+    "id": "eos-interface-link-status-enabled",
+    "feature": "syslog",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+    "assumption": "Ethernet7 override read back twice in cEOSarm 4.35.8M FDB trial 2. See lab/eos/fdb for the exact commands. No physical event delivery was measured.",
+    "native": "interface Ethernet7\n logging event link-status\n"
+  },
+  {
+    "id": "eos-interface-link-status-disabled",
+    "feature": "syslog",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+    "assumption": "Ethernet7 override read back twice in cEOSarm 4.35.8M FDB trial 2. See lab/eos/fdb for the exact commands. No physical event delivery was measured.",
+    "native": "interface Ethernet7\n no logging event link-status\n"
+  },
+  {
+    "id": "eos-global-link-status-enabled",
+    "feature": "syslog",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+    "assumption": "EOS documents and the cEOS trial accepted the global link-status command.",
+    "native": "logging event link-status global\n"
+  },
+  {
+    "id": "eos-global-link-status-disabled",
+    "feature": "syslog",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+    "assumption": "EOS no form disables the global link-status event.",
+    "native": "no logging event link-status global\n"
+  },
+  {
+    "id": "eos-global-link-status-default",
+    "feature": "syslog",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+    "assumption": "Explicit reset form investigated in cEOSarm 4.35.8M FDB trial 3. Treat omission on readback separately from an explicit disable.",
+    "native": "default logging event link-status global\n"
+  },
+  {
+    "id": "eos-static-group-separated",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Fresh VLAN and complete output set. Compare cEOSarm 4.35.8M FDB trials 2 and 3 in lab/eos/fdb. An existing multicast entry can retain additional ports.",
+    "native": "vlan 314\ninterface Ethernet3\n switchport\n switchport mode access\n switchport access vlan 314\n!\ninterface Ethernet5\n switchport\n switchport mode access\n switchport access vlan 314\n!\nmac address-table static 0300.0000.0314 vlan 314 interface ethernet 3 ethernet 5\n"
+  },
+  {
+    "id": "eos-static-group-range",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Fresh VLAN and complete output set. Compare cEOSarm 4.35.8M FDB trials 2 and 3 in lab/eos/fdb. An existing multicast entry can retain additional ports.",
+    "native": "vlan 314\ninterface Ethernet3\n switchport\n switchport mode access\n switchport access vlan 314\n!\ninterface Ethernet4\n switchport\n switchport mode access\n switchport access vlan 314\n!\ninterface Ethernet5\n switchport\n switchport mode access\n switchport access vlan 314\n!\nmac address-table static 0300.0000.0314 vlan 314 interface ethernet 3-5\n"
+  },
+  {
+    "id": "eos-static-group-list",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Fresh VLAN and complete output set. Compare cEOSarm 4.35.8M FDB trials 2 and 3 in lab/eos/fdb. An existing multicast entry can retain additional ports.",
+    "native": "vlan 314\ninterface Ethernet3\n switchport\n switchport mode access\n switchport access vlan 314\n!\ninterface Ethernet5\n switchport\n switchport mode access\n switchport access vlan 314\n!\nmac address-table static 0300.0000.0314 vlan 314 interface Et3,5\n"
+  },
+  {
+    "id": "eos-static-group-compact",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Fresh VLAN and complete output set. Compare cEOSarm 4.35.8M FDB trials 2 and 3 in lab/eos/fdb. An existing multicast entry can retain additional ports.",
+    "native": "vlan 314\ninterface Ethernet4\n switchport\n switchport mode access\n switchport access vlan 314\n!\ninterface Ethernet5\n switchport\n switchport mode access\n switchport access vlan 314\n!\nmac address-table static 0300.0000.0314 vlan 314 interface Ethernet5 Ethernet4\n"
+  },
+  {
+    "id": "eos-static-group-single",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Fresh VLAN and complete output set. Compare cEOSarm 4.35.8M FDB trials 2 and 3 in lab/eos/fdb. An existing multicast entry can retain additional ports.",
+    "native": "vlan 314\ninterface Ethernet4\n switchport\n switchport mode access\n switchport access vlan 314\n!\nmac address-table static 0300.0000.0314 vlan 314 interface Ethernet4\n"
+  },
+  {
+    "id": "eos-group-readback-aggregate",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Selected cEOSarm 4.35.8M FDB trial 2 lines, phase aggregate. No active bundle members. Mapped group commands did not appear in this selection. Check the actual port state separately.",
+    "native": "no logging event link-status global\nvlan 314-315\ninterface Port-Channel21\n   switchport trunk allowed vlan 314-315\n   switchport mode trunk\ninterface Port-Channel22\n   switchport trunk allowed vlan 314-315\n   switchport mode trunk\ninterface Ethernet2\n   switchport access vlan 314\ninterface Ethernet3\n   switchport access vlan 314\ninterface Ethernet4\n   switchport access vlan 314\ninterface Ethernet5\n   switchport access vlan 314\ninterface Ethernet6\n   switchport access vlan 315\ninterface Ethernet7\n   no logging event link-status\nmac address-table static 0200.0000.0314 vlan 314 interface Ethernet5\nmac address-table static 0300.0000.0314 vlan 314 interface Po21-22\n"
+  },
+  {
+    "id": "eos-group-readback-combined",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Selected cEOSarm 4.35.8M FDB trial 2 lines, phase combined. No active bundle members. Mapped group commands did not appear in this selection. Check the actual port state separately.",
+    "native": "no logging event link-status global\nvlan 314-315\ninterface Port-Channel21\n   switchport trunk allowed vlan 314-315\n   switchport mode trunk\ninterface Port-Channel22\n   switchport trunk allowed vlan 314-315\n   switchport mode trunk\ninterface Ethernet2\n   switchport access vlan 314\ninterface Ethernet3\n   switchport access vlan 314\ninterface Ethernet4\n   switchport access vlan 314\ninterface Ethernet5\n   switchport access vlan 314\ninterface Ethernet6\n   switchport access vlan 315\ninterface Ethernet7\n   no logging event link-status\nmac address-table static 0200.0000.0314 vlan 314 interface Ethernet5\nmac address-table static 0300.0000.0314 vlan 314 interface Et3\nmac address-table static 0300.0000.0314 vlan 314 interface Po21\n"
+  },
+  {
+    "id": "eos-group-readback-separated",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Selected cEOSarm 4.35.8M FDB trial 2 lines, phase separated. No active bundle members. Mapped group commands did not appear in this selection. Check the actual port state separately.",
+    "native": "no logging event link-status global\nvlan 314-315\ninterface Port-Channel21\n   switchport trunk allowed vlan 314-315\n   switchport mode trunk\ninterface Port-Channel22\n   switchport trunk allowed vlan 314-315\n   switchport mode trunk\ninterface Ethernet2\n   switchport access vlan 314\ninterface Ethernet3\n   switchport access vlan 314\ninterface Ethernet4\n   switchport access vlan 314\ninterface Ethernet5\n   switchport access vlan 314\ninterface Ethernet6\n   switchport access vlan 315\ninterface Ethernet7\n   no logging event link-status\nmac address-table static 0200.0000.0314 vlan 314 drop\nmac address-table static 0300.0000.0314 vlan 314 interface Et3,5\n"
+  },
+  {
+    "id": "eos-group-readback-mixed",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Selected cEOSarm 4.35.8M FDB trial 2 lines, phase mixed. No active bundle members. Mapped group commands did not appear in this selection. Check the actual port state separately.",
+    "native": "no logging event link-status global\nvlan 314-315\ninterface Port-Channel21\n   switchport trunk allowed vlan 314-315\n   switchport mode trunk\ninterface Port-Channel22\n   switchport trunk allowed vlan 314-315\n   switchport mode trunk\ninterface Ethernet2\n   switchport access vlan 314\ninterface Ethernet3\n   switchport access vlan 314\ninterface Ethernet4\n   switchport access vlan 314\ninterface Ethernet5\n   switchport access vlan 314\ninterface Ethernet6\n   switchport access vlan 315\ninterface Ethernet7\n   no logging event link-status\nmac address-table static 0200.0000.0314 vlan 314 interface Ethernet5\nmac address-table static 0300.0000.0314 vlan 314 interface Et3-5\n"
   }
 ]

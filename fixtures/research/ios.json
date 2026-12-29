@@ -2672,5 +2672,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_09.html",
     "assumption": "Classic IOS diagnostic-only form. Verify the source-address exception is intended and review the additional trust before deployment.",
     "native": "interface GigabitEthernet1\n ipv6 address 2001:db8:1::1/64\n ipv6 verify unicast source reachable-via any allow-self-ping\n"
+  },
+  {
+    "id": "ios-interface-link-status-disabled",
+    "feature": "syslog",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/command/reference/cf_book/cf_l1.html",
+    "assumption": "Explicit interface level no form on an IOS Ethernet port.",
+    "native": "interface GigabitEthernet0/1\n no logging event link-status\n"
+  },
+  {
+    "id": "ios-global-link-status-boot-default",
+    "feature": "syslog",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/command/reference/cf_book/cf_l1.html",
+    "assumption": "Global IOS controls retain the default and boot timing modes independently.",
+    "native": "logging event link-status default\nno logging event link-status boot\n"
+  },
+  {
+    "id": "ios-static-group-access",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/command/reference/cr2960/cli1.html",
+    "assumption": "Catalyst IOS multicast MAC for one access port. Verify snooping and VLAN state on the switch.",
+    "native": "vlan 314\ninterface GigabitEthernet0/3\n switchport\n switchport mode access\n switchport access vlan 314\n!\nmac address-table static 0100.5e40.0301 vlan 314 interface gigabitethernet 0/3\n"
+  },
+  {
+    "id": "ios-static-group-pair",
+    "feature": "bridging-and-fdb",
+    "source": "https://community.cisco.com/t5/other-network-architecture-subjects/3550-switch-multicast/m-p/304394/highlight/true",
+    "assumption": "Community Catalyst 3550 spelling with two physical outputs. Rosetta normalizes the hyphenated keyword to the current IOS command form. Verify CLI spelling and multicast behavior per release.",
+    "native": "vlan 314\ninterface FastEthernet0/4\n switchport\n switchport mode access\n switchport access vlan 314\n!\ninterface FastEthernet0/6\n switchport\n switchport mode access\n switchport access vlan 314\n!\nmac-address-table static 0100.5e40.0401 vlan 314 interface FastEthernet0/4 FastEthernet0/6\n"
   }
 ]

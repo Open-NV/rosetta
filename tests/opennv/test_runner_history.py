@@ -19,9 +19,9 @@ def test_registered_trials_and_nested_phase_hashes():
     checks = list(history.inputs(history.manifests()))
     assert (
         hashlib.sha256(history.INDEX.read_bytes()).hexdigest()
-        == "c2d8e993b9d1020915718ef025f23f321c1ca51d7352e9b0d993ace1ba5c86ce"
+        == "b7697865eb04e0a70e25b3f2c098fdf85e10fa6278624f4373c69a2eb95a0f5e"
     )
-    assert len(checks) >= 298 and len({record for record, *_ in checks}) >= 35
+    assert len(checks) >= 316 and len({record for record, *_ in checks}) >= 38
     assert sum(row[0] == "sonic/largecomm/provenance.json" for row in checks) == 9
     assert sum(row[0] == "eos/declarations/repositories.json" for row in checks) == 5
 

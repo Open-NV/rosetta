@@ -4844,6 +4844,63 @@
       }
     }
   },
+  "eos-global-link-status-default": {
+    "native_sha256": "8ac5347d858685c905c76e4e9a4458a2d7c328f6352a541d3d15bbbfa88a8170",
+    "statements": 1,
+    "syntax_sha256": "b565e87766ca57a439ed9636308a593a9af9f91fea6d5a0715045374b1824db6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [
+            {
+              "mode": "global",
+              "state": "default"
+            }
+          ],
+          "interface": [],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-global-link-status-disabled": {
+    "native_sha256": "2ff93f22b6063f2d1b4af564733d83fb7ac247cd4222a26827f4cf02703877ed",
+    "statements": 1,
+    "syntax_sha256": "03552d679f57b8f1598ebed159d2b1ee40d1ea0ee0c588e753bb6623487251b7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [
+            {
+              "mode": "global",
+              "state": "disabled"
+            }
+          ],
+          "interface": [],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-global-link-status-enabled": {
+    "native_sha256": "b28f24cd37237e5669b8e8ea62ec3a2ecee0328e406699f82e419862c0d4c739",
+    "statements": 1,
+    "syntax_sha256": "97ba6aad30abb254bcd4ca5c2c50dbbd8b54acd8d0499ef1e63b45188c6b0aae",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [
+            {
+              "mode": "global",
+              "state": "enabled"
+            }
+          ],
+          "interface": [],
+          "profile": "eos"
+        }
+      }
+    }
+  },
   "eos-gnmi-access-list": {
     "native_sha256": "36e6282a6c80ed5d3a1c0cbd398de8c55e0166fc31a17ed4a40199891bc86633",
     "statements": 6,
@@ -5828,6 +5885,483 @@
       }
     }
   },
+  "eos-group-readback-aggregate": {
+    "native_sha256": "360c6d984960814334ee1500f8cf4dbd370f7dc8be5a991915e914746162ba51",
+    "statements": 22,
+    "syntax_sha256": "4a4b326e0745cd5498626114a1717d4bf970b9a443a3d547522f1dd53f446b6a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [
+            {
+              "mode": "global",
+              "state": "disabled"
+            }
+          ],
+          "interface": [
+            {
+              "link-status": "disabled",
+              "name": "Ethernet7"
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel21",
+                "trunk-allowed": "314-315"
+              },
+              "name": "Port-Channel21"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel22",
+                "trunk-allowed": "314-315"
+              },
+              "name": "Port-Channel22"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet5"
+              },
+              "name": "Ethernet5"
+            },
+            {
+              "config": {
+                "access-vlan": 315,
+                "name": "Ethernet6"
+              },
+              "name": "Ethernet6"
+            },
+            {
+              "config": {
+                "name": "Ethernet7"
+              },
+              "name": "Ethernet7"
+            }
+          ]
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "interface": "Ethernet5",
+              "mac-address": "0200.0000.0314",
+              "vlan": 314
+            },
+            {
+              "mac-address": "0300.0000.0314",
+              "multicast-interface": [
+                "Port-Channel21",
+                "Port-Channel22"
+              ],
+              "vlan": 314
+            }
+          ],
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 314
+              },
+              "vlan-id": 314
+            },
+            {
+              "config": {
+                "vlan-id": 315
+              },
+              "vlan-id": 315
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-group-readback-combined": {
+    "native_sha256": "5310d1fe4b1caeaaddffcdd909548847c668b0d28a10ee67a36d71b20bede8b3",
+    "statements": 23,
+    "syntax_sha256": "6d9f3d2acb19fa9535f2305abe37ed44500d077deb6f7d6b9e0fbdca10a906e3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [
+            {
+              "mode": "global",
+              "state": "disabled"
+            }
+          ],
+          "interface": [
+            {
+              "link-status": "disabled",
+              "name": "Ethernet7"
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel21",
+                "trunk-allowed": "314-315"
+              },
+              "name": "Port-Channel21"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel22",
+                "trunk-allowed": "314-315"
+              },
+              "name": "Port-Channel22"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet5"
+              },
+              "name": "Ethernet5"
+            },
+            {
+              "config": {
+                "access-vlan": 315,
+                "name": "Ethernet6"
+              },
+              "name": "Ethernet6"
+            },
+            {
+              "config": {
+                "name": "Ethernet7"
+              },
+              "name": "Ethernet7"
+            }
+          ]
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "interface": "Ethernet5",
+              "mac-address": "0200.0000.0314",
+              "vlan": 314
+            },
+            {
+              "mac-address": "0300.0000.0314",
+              "multicast-interface": [
+                "Ethernet3",
+                "Port-Channel21"
+              ],
+              "vlan": 314
+            }
+          ],
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 314
+              },
+              "vlan-id": 314
+            },
+            {
+              "config": {
+                "vlan-id": 315
+              },
+              "vlan-id": 315
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-group-readback-mixed": {
+    "native_sha256": "032242dd49b018fb1852f570ac921f43e7dc49c5f1ff135fd37f7560dab4e73e",
+    "statements": 22,
+    "syntax_sha256": "0cbc03a578d0eb8c1cd14c58176c325ccff493f944dfb51bbded1b498254a5a8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [
+            {
+              "mode": "global",
+              "state": "disabled"
+            }
+          ],
+          "interface": [
+            {
+              "link-status": "disabled",
+              "name": "Ethernet7"
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel21",
+                "trunk-allowed": "314-315"
+              },
+              "name": "Port-Channel21"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel22",
+                "trunk-allowed": "314-315"
+              },
+              "name": "Port-Channel22"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet5"
+              },
+              "name": "Ethernet5"
+            },
+            {
+              "config": {
+                "access-vlan": 315,
+                "name": "Ethernet6"
+              },
+              "name": "Ethernet6"
+            },
+            {
+              "config": {
+                "name": "Ethernet7"
+              },
+              "name": "Ethernet7"
+            }
+          ]
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "interface": "Ethernet5",
+              "mac-address": "0200.0000.0314",
+              "vlan": 314
+            },
+            {
+              "mac-address": "0300.0000.0314",
+              "multicast-interface": [
+                "Ethernet3",
+                "Ethernet4",
+                "Ethernet5"
+              ],
+              "vlan": 314
+            }
+          ],
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 314
+              },
+              "vlan-id": 314
+            },
+            {
+              "config": {
+                "vlan-id": 315
+              },
+              "vlan-id": 315
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-group-readback-separated": {
+    "native_sha256": "ebac8da391170ce9caa5e4245c736aecceadc97a81fdeab57acb477f8db0b50b",
+    "statements": 22,
+    "syntax_sha256": "e3e59e10e0ec8904f71a4b85e8003de121e22654bcc3825a76b165ff2de90b07",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [
+            {
+              "mode": "global",
+              "state": "disabled"
+            }
+          ],
+          "interface": [
+            {
+              "link-status": "disabled",
+              "name": "Ethernet7"
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel21",
+                "trunk-allowed": "314-315"
+              },
+              "name": "Port-Channel21"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel22",
+                "trunk-allowed": "314-315"
+              },
+              "name": "Port-Channel22"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "name": "Ethernet5"
+              },
+              "name": "Ethernet5"
+            },
+            {
+              "config": {
+                "access-vlan": 315,
+                "name": "Ethernet6"
+              },
+              "name": "Ethernet6"
+            },
+            {
+              "config": {
+                "name": "Ethernet7"
+              },
+              "name": "Ethernet7"
+            }
+          ]
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "drop": true,
+              "mac-address": "0200.0000.0314",
+              "vlan": 314
+            },
+            {
+              "mac-address": "0300.0000.0314",
+              "multicast-interface": [
+                "Ethernet3",
+                "Ethernet5"
+              ],
+              "vlan": 314
+            }
+          ],
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 314
+              },
+              "vlan-id": 314
+            },
+            {
+              "config": {
+                "vlan-id": 315
+              },
+              "vlan-id": 315
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-guest-kvm-definition": {
     "native_sha256": "519edda85b3f157cf2f842f005e35c0d46498b2fdc0e46893c59f576f3b76df0",
     "statements": 3,
@@ -5910,6 +6444,64 @@
             {
               "enabled": true,
               "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-interface-link-status-disabled": {
+    "native_sha256": "aed786f2c914013eb5ccb96fdbac87952adf29801a9fddb8291fc66398ce753a",
+    "statements": 2,
+    "syntax_sha256": "1b3bcaa7cd8e4e1d5e2ef8d40dea7ead0dfd140fe855c2172cd4e28654443cb5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [],
+          "interface": [
+            {
+              "link-status": "disabled",
+              "name": "Ethernet7"
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet7"
+              },
+              "name": "Ethernet7"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-interface-link-status-enabled": {
+    "native_sha256": "42c4115f7b6ff7af5ac07b083958193d085ee6b62a49ed72494ce5117c32266c",
+    "statements": 2,
+    "syntax_sha256": "5bce223adb6fe7aac6e61bcae51234394e54388c280ed43ef383cedf4dc6b942",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [],
+          "interface": [
+            {
+              "link-status": "enabled",
+              "name": "Ethernet7"
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet7"
+              },
+              "name": "Ethernet7"
             }
           ]
         }
@@ -13545,6 +14137,276 @@
                 "vlan-id": 130
               },
               "vlan-id": 130
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-static-group-compact": {
+    "native_sha256": "a1c99fff7c543c30f749fccc9a89fc0add556564f42c71382ffaade1a0fdf836",
+    "statements": 10,
+    "syntax_sha256": "8e5b13e37bc3b8ffe32d45f419b0f2081aad431f470ca326bc1561a38be4a0d6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 314,
+                "mode": "access",
+                "name": "Ethernet4",
+                "routed": false
+              },
+              "name": "Ethernet4"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "mode": "access",
+                "name": "Ethernet5",
+                "routed": false
+              },
+              "name": "Ethernet5"
+            }
+          ]
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "mac-address": "0300.0000.0314",
+              "multicast-interface": [
+                "Ethernet4",
+                "Ethernet5"
+              ],
+              "vlan": 314
+            }
+          ],
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 314
+              },
+              "vlan-id": 314
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-static-group-list": {
+    "native_sha256": "32bb74d5ad48351807e4ef40da5ffc511869ed6b80c69f20e644f20c753ba549",
+    "statements": 10,
+    "syntax_sha256": "1dbd3ab88c8621e3bb6deff3e6c825c26984f5686606d7313e475d4148bd6609",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 314,
+                "mode": "access",
+                "name": "Ethernet3",
+                "routed": false
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "mode": "access",
+                "name": "Ethernet5",
+                "routed": false
+              },
+              "name": "Ethernet5"
+            }
+          ]
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "mac-address": "0300.0000.0314",
+              "multicast-interface": [
+                "Ethernet3",
+                "Ethernet5"
+              ],
+              "vlan": 314
+            }
+          ],
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 314
+              },
+              "vlan-id": 314
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-static-group-range": {
+    "native_sha256": "44147b045406609ebcf93d873e4318cfe04d67618c4d79ddbf9f6c54a375d933",
+    "statements": 14,
+    "syntax_sha256": "09f91b0afbe2cac2bd6949540657e7b1b1c1934f359564d87753e04c628c6846",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 314,
+                "mode": "access",
+                "name": "Ethernet3",
+                "routed": false
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "mode": "access",
+                "name": "Ethernet4",
+                "routed": false
+              },
+              "name": "Ethernet4"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "mode": "access",
+                "name": "Ethernet5",
+                "routed": false
+              },
+              "name": "Ethernet5"
+            }
+          ]
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "mac-address": "0300.0000.0314",
+              "multicast-interface": [
+                "Ethernet3",
+                "Ethernet4",
+                "Ethernet5"
+              ],
+              "vlan": 314
+            }
+          ],
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 314
+              },
+              "vlan-id": 314
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-static-group-separated": {
+    "native_sha256": "c820b537e0611be99cf508821e6d6170fc274685ef3f887db20d7e1a46f85400",
+    "statements": 10,
+    "syntax_sha256": "376eb657c92c703114f04733706ab0b20fa635709f72cb14b0739a72d93b539c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 314,
+                "mode": "access",
+                "name": "Ethernet3",
+                "routed": false
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "mode": "access",
+                "name": "Ethernet5",
+                "routed": false
+              },
+              "name": "Ethernet5"
+            }
+          ]
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "mac-address": "0300.0000.0314",
+              "multicast-interface": [
+                "Ethernet3",
+                "Ethernet5"
+              ],
+              "vlan": 314
+            }
+          ],
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 314
+              },
+              "vlan-id": 314
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-static-group-single": {
+    "native_sha256": "ac89b38d5836439e56f0ba34476e8da5936ec98343f5daa676cfe41392c4b462",
+    "statements": 6,
+    "syntax_sha256": "e2130357eaa68387386a4165f7363e3129bfc74756003a1eab5e78a4162927d7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 314,
+                "mode": "access",
+                "name": "Ethernet4",
+                "routed": false
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "mac-address": "0300.0000.0314",
+              "multicast-interface": [
+                "Ethernet4"
+              ],
+              "vlan": 314
+            }
+          ],
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 314
+              },
+              "vlan-id": 314
             }
           ]
         }

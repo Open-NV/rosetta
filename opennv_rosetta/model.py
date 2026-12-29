@@ -1035,6 +1035,7 @@ KEYS = {
     "vrrp-group": ("name",),
     "lldp-port": ("name",),
     "scoped-resolver": ("vrf", "address"),
+    "nxos-name-server": ("vrf",),
     "log-server": ("address",),
     "access-list": ("name",),
     "sonic-table-type": ("name",),
@@ -1332,6 +1333,8 @@ def merge(candidate, running):
             )
         if member == "mac-aging" and old != new:
             raise ConfigError("Review replacement of MAC aging timers separately")
+        if member == "nxos-name-server" and old != new:
+            raise ConfigError("Replace NX-OS name servers as a complete ordered list")
         if member == "static-fdb" and old != new:
             raise ConfigError("Review static forwarding changes as a unit")
         if member == "l2-protection" and old != new:

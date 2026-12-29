@@ -38,6 +38,7 @@ from . import (
     flexvpn,
     flow_export,
     flowspec,
+    interface_logging,
     ios_cgn,
     ios_nat64,
     ios_te,
@@ -120,6 +121,7 @@ from . import (
     xr_mstp,
     xr_nat64,
     xr_reactions,
+    xr_rsvp,
     xr_segment,
     xr_services,
     xr_snoop,
@@ -254,8 +256,10 @@ FEATURES = {
     "xr-services": xr_services,
     "xr-segment": xr_segment,
     "xr-storm": xr_storm,
+    "xr-rsvp": xr_rsvp,
     "xr-te": xr_te,
     "multi-chassis": multichassis,
+    "interface-logging": interface_logging,
     "ipv6-first-hop-security": ipv6_fhs,
 }
 
@@ -269,6 +273,8 @@ def projections(platform):
 
 
 def validate(device):
+    if "xr-rsvp" in device and device.get("xr-te", {}).get("rsvp"):
+        raise ConfigError("Do not combine two owners of the XR RSVP interface hierarchy")
     eos_segment.validate_device(device)
     if "eos-interconnect" in device and (
         "bgp" in device.get("routing", {}) or "flowspec" in device
@@ -353,6 +359,7 @@ EMBEDDED = (
     "eos-l2-forwarding",
     "nxos-fex",
     "eos-segment",
+    "interface-logging",
     "ipv6-first-hop-security",
     "rpki",
     "ethernet-oam",

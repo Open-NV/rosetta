@@ -524,6 +524,8 @@ nxos,research,nxos-queue-wred-pair,qos-policy-class-map,1
 nxos,research,nxos-queue-wred-pair,qos-policy-class-map,2
 nxos,research,nxos-relay6-egress,dhcpv6-outgoing-interface,1
 nxos,research,nxos-relay6-vrf,dhcpv6-server-vrf,1
+nxos,research,nxos-resolver-six-servers,nxos-dns-fallback-vrf,1
+nxos,research,nxos-resolver-two-fallbacks,nxos-dns-fallback-vrf,2
 nxos,research,nxos-rip-redistribution-filter,rip-nxos-feature,1
 nxos,research,nxos-rip-redistribution-filter,rip-route-map,1
 nxos,research,nxos-rmon-interface-counter-alarm,rmon-rising-event,1

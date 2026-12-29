@@ -32,6 +32,10 @@ The routing-mode investigation is motivated by an [EOS zero-interface BGP report
 
 The cEOS kind documentation identifies `Cli -p 15` as the privileged CLI form. Its node implementation uses `Cli -p 15 -c wr` for saving configuration. The runner never invokes `wr`. [Containerlab cEOS management](https://containerlab.dev/manual/kinds/ceos/) · [Containerlab cEOS save command](https://containerlab.dev/cmd/save/)
 
+## Static MAC forwarding
+
+The [static MAC lab](fdb/README.md) includes repeat configuration reads, single-switch frame counts, multicast additions and removal, and explicit link logging overrides.
+
 ## Commands
 
 ```sh

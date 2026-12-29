@@ -3,7 +3,7 @@
 import re
 import shlex
 
-from . import sonic_resolver
+from . import nexus_mgmt_vrf, sonic_resolver
 from .model import ConfigError, ip, text_value
 from .policy import decimal, store
 from .switching import expand
@@ -42,6 +42,21 @@ SEVERITIES = (
     "informational",
     "debugging",
 )
+NXOS_FACILITIES = {
+    "auth",
+    "authpriv",
+    "cron",
+    "daemon",
+    "ftp",
+    "kernel",
+    *(f"local{index}" for index in range(8)),
+    "lpr",
+    "mail",
+    "news",
+    "syslog",
+    "user",
+    "uucp",
+}
 
 
 def append_unique(cfg, field, value):
@@ -151,8 +166,27 @@ def validate(cfg):
     for row in cfg.get("log-server", []):
         if ip(row["address"]) != row["address"]:
             raise ConfigError("Noncanonical log target")
+        if "vrf" in row and (
+            not isinstance(row["vrf"], str)
+            or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,31}", row["vrf"])
+            or row["vrf"].lower() == "all"
+        ):
+            raise ConfigError("Invalid syslog VRF")
+        if "severity" in row and (
+            type(row["severity"]) is not int or not 0 <= row["severity"] <= 7
+        ):
+            raise ConfigError("Invalid syslog severity")
         if ("transport" in row) != ("port" in row):
             raise ConfigError("Syslog port and transport must be supplied together")
+        if "severity" in row and row.keys() - {"address", "severity", "facility", "vrf"}:
+            raise ConfigError("Unexpected syslog fields with severity")
+        if "facility" in row and (
+            "severity" not in row
+            or not isinstance(row["facility"], str)
+            or row["facility"] not in NXOS_FACILITIES
+        ):
+            raise ConfigError("Invalid NX-OS syslog facility")
+    nexus_mgmt_vrf.validate(cfg)
     _validate_vyos_recovery(cfg)
 
 
@@ -191,12 +225,17 @@ def _validate_vyos_recovery(cfg):
 
 
 def log_target(cfg, host, **attrs):
-    append_unique(cfg, "log-server", {"address": ip(host), **attrs})
+    address = ip(host)
+    if any(row["address"] == address for row in cfg.get("log-server", [])):
+        raise ConfigError("Duplicate logging server")
+    append_unique(cfg, "log-server", {"address": address, **attrs})
 
 
 def cli(platform, cfg, line):
     global_cdp = CDP_GLOBAL.get(platform, "cdp run")
-    if platform in CDP and line in (global_cdp, "no " + global_cdp):
+    if platform == "nxos" and nexus_mgmt_vrf.consume(cfg, line):
+        pass
+    elif platform in CDP and line in (global_cdp, "no " + global_cdp):
         store(cfg, "cdp-enabled", not line.startswith("no "))
     elif platform in CDP_TIMERS and (
         m := re.fullmatch(r"cdp (timer|holdtime) (0|[1-9][0-9]*)", line)
@@ -329,10 +368,32 @@ def cli(platform, cfg, line):
         store(cfg, "log-buffer", {"size": decimal(m[1], 4294967295), "severity": m[2]})
     elif platform == "iosxr" and (m := re.fullmatch(r"logging (?:host )?(\S+) vrf (\S+)", line)):
         log_target(cfg, m[1], vrf=m[2])
-    elif platform == "nxos" and (
-        m := re.fullmatch(r"logging server (\S+) ([0-7]) use-vrf (\S+)", line)
-    ):
-        log_target(cfg, m[1], severity=int(m[2]), vrf=m[3])
+    elif platform == "nxos" and line.startswith("logging server "):
+        if len(cfg.get("log-server", [])) >= 8:
+            raise ConfigError("NX-OS supports up to eight logging servers")
+        words = line.split()
+        if len(words) == 3:
+            log_target(cfg, words[2])
+            return True
+        if len(words) < 4 or not re.fullmatch(r"[0-7]", words[3]):
+            return False
+        attrs = {"severity": int(words[3])}
+        index = 4
+        while index < len(words):
+            if words[index] == "use-vrf" and index + 1 < len(words) and "vrf" not in attrs:
+                attrs["vrf"] = words[index + 1]
+                index += 2
+            elif (
+                words[index] == "facility"
+                and index + 1 < len(words)
+                and "facility" not in attrs
+                and words[index + 1] in NXOS_FACILITIES
+            ):
+                attrs["facility"] = words[index + 1]
+                index += 2
+            else:
+                return False
+        log_target(cfg, words[2], **attrs)
     elif platform == "nxos" and line == "logging origin-id hostname":
         store(cfg, "log-origin-hostname", True)
     elif platform == "iosxe_sdwan" and (m := re.fullmatch(r"banner (motd|login) (.+)", line)):
@@ -406,6 +467,8 @@ def vyos(cfg, fields):
 def lines(platform, cfg):
     out = []
     vy = platform == "vyos"
+    if "nxos-name-server" in cfg and platform != "nxos":
+        raise ConfigError("NX-OS scoped DNS name servers require NX-OS")
     _validate_vyos_recovery(cfg)
     recovery_fields = {"vyos-commit-confirm-action", "vyos-commit-revisions", "vyos-watchdog"}
     if not vy and cfg.keys() & recovery_fields:
@@ -458,6 +521,8 @@ def lines(platform, cfg):
     for addr in cfg.get("name-server", []):
         start = "set system" if vy else "domain" if platform == "iosxr" else "ip"
         out.append(f"{start} name-server {addr}")
+    if platform == "nxos":
+        out.extend(nexus_mgmt_vrf.render(cfg))
     for key in ("contact", "location"):
         if value := cfg.get("snmp-" + key):
             out.append(
@@ -540,8 +605,16 @@ def lines(platform, cfg):
                 out.append(f"banner {kind} {marker}{value}{marker}")
             else:
                 raise ConfigError("No equivalent banner stage")
+    if platform == "nxos" and len(cfg.get("log-server", [])) > 8:
+        raise ConfigError("NX-OS supports up to eight logging servers")
     for row in cfg.get("log-server", []):
         host = row["address"]
+        if platform == "nxos" and row.keys() - {"address", "severity", "vrf", "facility"}:
+            raise ConfigError("Unsupported NX-OS syslog fields")
+        if platform != "nxos" and "facility" in row:
+            raise ConfigError("NX-OS syslog facility requires NX-OS")
+        if platform in IOS and row.keys() & {"severity", "vrf"}:
+            raise ConfigError("NX-OS syslog fields cannot render on IOS")
         if platform in IOS:
             suffix = (
                 f" transport {row['transport']} port {row['port']}" if "transport" in row else ""
@@ -551,8 +624,15 @@ def lines(platform, cfg):
             out.append(f"logging host {host}")
         elif platform == "iosxr" and "vrf" in row:
             out.append(f"logging {host} vrf {row['vrf']}")
-        elif platform == "nxos" and {"vrf", "severity"} <= row.keys():
-            out.append(f"logging server {host} {row['severity']} use-vrf {row['vrf']}")
+        elif platform == "nxos" and set(row) == {"address"}:
+            out.append(f"logging server {host}")
+        elif platform == "nxos" and "severity" in row:
+            option = f"logging server {host} {row['severity']}"
+            if "facility" in row:
+                option += f" facility {row['facility']}"
+            if "vrf" in row:
+                option += f" use-vrf {row['vrf']}"
+            out.append(option)
         elif vy and "all-facilities-level" in row:
             out.append(
                 f"set system syslog remote {host} facility all level {row['all-facilities-level']}"

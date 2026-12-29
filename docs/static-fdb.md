@@ -1,6 +1,6 @@
 # Static FDB entries
 
-The typed `static-fdb` subset models an explicit static unicast destination MAC, one existing VLAN, and either one existing Layer 2 access or trunk interface or an explicit drop action for IOS, IOS XE, NX-OS, and EOS. It uses Cisco dotted hexadecimal MAC notation and stores the canonical lowercase form.
+The unicast part of the typed `static-fdb` subset models an explicit static unicast destination MAC, one existing VLAN, and either one existing Layer 2 access or trunk interface or an explicit drop action for IOS, IOS XE, NX-OS, and EOS. It uses Cisco dotted hexadecimal MAC notation and stores the canonical lowercase form.
 
 A candidate must define the VLAN. A forwarding entry also needs a modeled interface. A complete port declaration needs `switchport`, explicit mode and matching access or allowed trunk membership. A drop entry has no forwarding interface and rejects multicast, broadcast, and zero MAC addresses. The subset also rejects routed interfaces, addresses/VRFs, port-channel members, duplicate `(VLAN, MAC)` entries, and other destinations. To target an EtherChannel, model and name the port-channel interface itself with its explicit Layer 2 membership.
 
@@ -24,6 +24,44 @@ explicit routed state, an address, an incompatible VLAN or a channel
 member. The full-device gate reports `eos-fdb-port-state-unverified`
 until both layer and mode are explicit. Exact selected lines cannot
 establish operational mode.
+
+## Static multicast
+
+A group entry keeps a sorted, unique set of interface names in the
+`multicast-interface` leaf-list. Each port must have matching membership in
+the declared VLAN. A group cannot use the unicast interface field or a drop
+action. The low bit of the first octet distinguishes a group. Broadcast,
+the 01:80:c2:00:00:00 through 0f link-local block and 01:00:5e:00:00:xx are
+excluded. Expansion stops at 4,096 outputs, a software safety bound.
+Verify the actual replication limit, snooping policy, available resources
+and topology. The device review gate always flags group replication.
+
+The [Catalyst 9300 IOS XE 17.18 guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sys_mgmt/b_1718_sys_mgmt_9300_cg/administering_the_device.html#id_1828) describes multiple
+interfaces for multicast. For IOS, compare the 2960 command reference below
+and the [Catalyst 3550 example](https://community.cisco.com/t5/other-network-architecture-subjects/3550-switch-multicast/m-p/304394/highlight/true) with two physical ports.
+The [physical and aggregate example](https://community.cisco.com/t5/switching/multicast-mac-address-table-empty/td-p/2200524) comes from a troubleshooting
+discussion. It motivates a regression fixture and does not establish
+hardware support. IOS accepts a hyphenated keyword for group input in
+this projection. Output uses the current spaced command. Confirm syntax on
+the exact release. Nexus unicast input also accepts abbreviated dotted
+hexadecimal groups such as `1.1.1` in the Nexus guide. Each group is
+left-padded to four digits. NX-OS multicast stays outside this projection.
+
+The [isolated EOS observations](../lab/eos/fdb/README.md) explain why
+multiple lines for the same group can combine. For instance, `Et3` and
+`Po21` on separate lines form a single destination set. Overlapping entries
+are rejected. Reapplying a smaller output set may leave the old ports
+active. Check the existing table and plan a complete replacement with a
+rollback and traffic checks. An empty aggregate can establish the saved
+port selection only. A port-channel with an explicit allowed list and trunk
+mode can omit `switchport` on EOS group readback. That omission still
+requires a port-state review.
+
+The tested cEOS image did not establish persistent forwarding for the two
+IP-mapped group addresses. As a conservative limit, this EOS projection
+excludes the entire IPv4-mapped 01:00:5e:00:00:00/25 and IPv6-mapped
+33:33:00:00:00:00/16 ranges. The tests cover two addresses only. They do
+not establish what every address or EOS release will do.
 
 ## Vendor references
 

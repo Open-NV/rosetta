@@ -5632,6 +5632,64 @@
       }
     }
   },
+  "iosxe-interface-link-status-disabled": {
+    "native_sha256": "14fa3bb24b0df303c150eff7a6c8a0fa7aa3aae7e48ab89c20970680f9c8e189",
+    "statements": 2,
+    "syntax_sha256": "a6b9d408cae072827dd314b5fe5c35e4555935c595fd473c8942485bf404a3e3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [],
+          "interface": [
+            {
+              "link-status": "disabled",
+              "name": "GigabitEthernet1/0/2"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/2"
+              },
+              "name": "GigabitEthernet1/0/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-interface-link-status-enabled": {
+    "native_sha256": "7850de3fef99e326cb1cd059ed92b62a3dd836cb505397755257ef33888e429e",
+    "statements": 2,
+    "syntax_sha256": "bf084af25e3c0758e89eed3fd05664c1528289a208260bc4edf2e38c1bbd388a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [],
+          "interface": [
+            {
+              "link-status": "enabled",
+              "name": "GigabitEthernet1/0/1"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/1"
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-iox-service-enable": {
     "native_sha256": "c15b2847e52e93b13728c73e395df1425cc9a17231d483a8711f5a26023dc502",
     "statements": 1,
@@ -13774,6 +13832,114 @@
                 "vlan-id": 130
               },
               "vlan-id": 130
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-static-group-mixed-ports": {
+    "native_sha256": "200faee4982fff6ec2abe50c15f92209f079d609bfce43cfafac53b19f6f6f78",
+    "statements": 10,
+    "syntax_sha256": "609128e394ac476aacf2cd6f66f08225536955895b336fecf7be9c9bbc913f11",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 314,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/7",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/7"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "mode": "access",
+                "name": "Port-channel21",
+                "routed": false
+              },
+              "name": "Port-channel21"
+            }
+          ]
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "mac-address": "0300.0000.0314",
+              "multicast-interface": [
+                "GigabitEthernet1/0/7",
+                "Port-channel21"
+              ],
+              "vlan": 314
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 314
+              },
+              "vlan-id": 314
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-static-group-physical-pair": {
+    "native_sha256": "5e35c3fff92702dd4c43976530f1b9f0ab9be1fd07efa25ddd03c7ac836ddc12",
+    "statements": 10,
+    "syntax_sha256": "65b250492e2132764299af7000361fde503f3e58d590e1fd8a3981b6b2020700",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 314,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/3",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/3"
+            },
+            {
+              "config": {
+                "access-vlan": 314,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/5",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/5"
+            }
+          ]
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "mac-address": "0100.5e40.0301",
+              "multicast-interface": [
+                "GigabitEthernet1/0/3",
+                "GigabitEthernet1/0/5"
+              ],
+              "vlan": 314
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 314
+              },
+              "vlan-id": 314
             }
           ]
         }

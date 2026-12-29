@@ -6,12 +6,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [243](../fixtures/typed/ios.json) | [382](../fixtures/research/ios.json) | 369 | 0 | 148 |
-| iosxe | [270](../fixtures/typed/iosxe.json) | [457](../fixtures/research/iosxe.json) | 432 | 0 | 162 |
+| ios | [243](../fixtures/typed/ios.json) | [386](../fixtures/research/ios.json) | 374 | 0 | 148 |
+| iosxe | [270](../fixtures/typed/iosxe.json) | [461](../fixtures/research/iosxe.json) | 436 | 0 | 162 |
 | iosxe_sdwan | [271](../fixtures/typed/iosxe_sdwan.json) | [227](../fixtures/research/iosxe_sdwan.json) | 216 | 0 | 95 |
-| nxos | [236](../fixtures/typed/nxos.json) | [389](../fixtures/research/nxos.json) | 360 | 0 | 146 |
-| iosxr | [185](../fixtures/typed/iosxr.json) | [486](../fixtures/research/iosxr.json) | 409 | 52 | 140 |
-| eos | [212](../fixtures/typed/eos.json) | [447](../fixtures/research/eos.json) | 426 | 0 | 156 |
+| nxos | [236](../fixtures/typed/nxos.json) | [401](../fixtures/research/nxos.json) | 374 | 0 | 146 |
+| iosxr | [185](../fixtures/typed/iosxr.json) | [494](../fixtures/research/iosxr.json) | 419 | 52 | 140 |
+| eos | [212](../fixtures/typed/eos.json) | [461](../fixtures/research/eos.json) | 440 | 0 | 156 |
 | sonic | [135](../fixtures/typed/sonic.json) | [519](../fixtures/research/sonic.json) | 516 | 0 | 181 |
 | vyos | [249](../fixtures/typed/vyos.json) | [538](../fixtures/research/vyos.json) | 527 | 0 | 172 |
 
@@ -47,7 +47,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-netflow-interface-attach | flow-telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/fnf/configuration_guide/b_fnf_1522e_2960x_cg.pdf#page=37) |
 | ios-dhcp-pool-option | services-dhcp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-s/dhcp-15-s-book.pdf#page=66) |
 | ios-archive-config | configuration-management | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_5_e/configuration_guide/b_1525e_consolidated_2960xr_cg/b_1525e_consolidated_2960xr_cg_chapter_01011100.pdf#page=25) |
-| ios-interface-logging | services-logging | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_smlsl_cg.html) |
+| ios-interface-logging | services-logging | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_smlsl_cg.html) |
 | ios-ip-sla-icmp | operations-ip-sla | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_2_e/configuration/guide/b_1522e_consolidated_3750x_3560X_cg.pdf#page=1662) |
 | ios-v4-sequenced-exact-and-default | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_ip___unicast_routing.html) |
 | ios-v4-ge-le-range | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_ip___unicast_routing.html) |
@@ -401,6 +401,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-reverse-path-validation-ipv6-any-exception | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_09.html) |
 | ios-reverse-path-validation-ipv6-any-default | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_09.html) |
 | ios-reverse-path-validation-ipv6-self-review | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_09.html) |
+| ios-interface-link-status-disabled | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/command/reference/cf_book/cf_l1.html) |
+| ios-global-link-status-boot-default | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/command/reference/cf_book/cf_l1.html) |
+| ios-static-group-access | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/command/reference/cr2960/cli1.html) |
+| ios-static-group-pair | bridging-and-fdb | Typed | [Source](https://community.cisco.com/t5/other-network-architecture-subjects/3550-switch-multicast/m-p/304394/highlight/true) |
 
 ## iosxe
 
@@ -863,6 +867,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-reverse-path-validation-ipv6-any-exception | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_urpf-acl-sup.html) |
 | iosxe-reverse-path-validation-ipv6-any-default | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_ip6-urpf-xe.html) |
 | iosxe-reverse-path-validation-isolated-dual-stack | reverse-path-validation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_urpf-acl-sup.html) |
+| iosxe-interface-link-status-enabled | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/system_management_commands.html) |
+| iosxe-interface-link-status-disabled | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/system_management_commands.html) |
+| iosxe-static-group-physical-pair | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sys_mgmt/b_1718_sys_mgmt_9300_cg/administering_the_device.html#id_1828) |
+| iosxe-static-group-mixed-ports | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sys_mgmt/b_1718_sys_mgmt_9300_cg/administering_the_device.html#id_1828) |
 
 ## iosxe_sdwan
 
@@ -1246,8 +1254,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-eigrp-passive-interface | eigrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-eigrp-93x.html) |
 | nxos-bfd-short-interface | bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-105x.pdf#page=181) |
 | nxos-ipv6-dhcp-relay-source | dhcpv6 | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
-| nxos-dns-name-server-management-vrf | domain-and-resolver | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_layer_3_virtualization.html) |
-| nxos-syslog-server-management-vrf | syslog | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/troubleshooting/cisco-n9000-series-nx-os-troubleshooting-guide-release-10-7-x/troubleshooting-fundamentals-and-methodology/symptoms.html) |
+| nxos-dns-name-server-management-vrf | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html) |
+| nxos-syslog-server-management-vrf | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/troubleshooting/cisco-n9000-series-nx-os-troubleshooting-guide-release-10-7-x/troubleshooting-fundamentals-and-methodology/symptoms.html) |
 | nxos-ip-route-management-vrf | management-vrf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/configuration/label-switching/cisco-nexus-9000-series-nx-os-label-switching-configuration-guide-103x/m-configuring-segment-routing.pdf#page=13) |
 | nxos-nat-static-map | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_static_and_dynamic_nat_translation_9x.html) |
 | nxos-ospf-maximum-paths | ecmp-and-hashing | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html) |
@@ -1489,6 +1497,18 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-largecomm-ordered-members | bgp-large-communities | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_route_policy_manager.html) |
 | nxos-largecomm-expanded-delete | bgp-large-communities | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_route_policy_manager.html) |
 | nxos-largecomm-replace-and-clear | bgp-large-communities | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_route_policy_manager.html) |
+| nxos-interface-link-status-enabled | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_l_cmds.pdf) |
+| nxos-interface-link-status-default | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_l_cmds.pdf) |
+| nxos-interface-link-status-disabled | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_l_cmds.pdf) |
+| nxos-global-link-status-enable-default | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_l_cmds.pdf) |
+| nxos-resolver-ordered-dual-stack | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html) |
+| nxos-resolver-two-fallbacks | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html) |
+| nxos-resolver-six-servers | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html) |
+| nxos-logging-server-defaults-elided | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-configuring-system-message-logging-10x.html) |
+| nxos-logging-server-dual-stack | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-configuring-system-message-logging-10x.html) |
+| nxos-logging-server-local-facility | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/troubleshooting/cisco-n9000-series-nx-os-troubleshooting-guide-release-10-7-x/troubleshooting-fundamentals-and-methodology/symptoms.html) |
+| nxos-logging-server-vrf-facility-order | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-configuring-system-message-logging-10x.html) |
+| nxos-static-nexus-short-mac | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-layer-2-switching.html) |
 
 ## iosxr
 
@@ -1557,10 +1577,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-mpls-ldp-interface-transport-address | ldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/mpls/25xx/configuration/guide/b-mpls-cg-cisco8000-25xx/implementing-mpls-ldp.html) |
 | iosxr-mpls-te-router-id | mpls-forwarding | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-mpls-te.html) |
 | iosxr-mpls-te-interface | rsvp-te | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-mpls-te.html) |
-| iosxr-mpls-rsvp-interface-bandwidth | rsvp-te | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-mpls-te.html) |
+| iosxr-mpls-rsvp-interface-bandwidth | rsvp-te | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-mpls-te.html) |
 | iosxr-mpls-te-numbered-tunnel-dynamic | rsvp-te | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-mpls-te.html) |
 | iosxr-mpls-te-named-tunnel-explicit | rsvp-te | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/mpls/command/reference/b-mpls-cr-8k/b-mpls-te-commands.html) |
-| iosxr-mpls-te-link-bandwidth | rsvp-te | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-mpls-te.html) |
+| iosxr-mpls-te-link-bandwidth | rsvp-te | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-mpls-te.html) |
 | iosxr-l2vpn-pseudowire-xconnect | l2vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/26xx/configuration/guide/b-l2vpn-cg-ncs5500-26xx/configure-point-to-point-layer-2-services.html) |
 | iosxr-l2vpn-xconnect-backup-pseudowire | l2vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/26xx/configuration/guide/b-l2vpn-cg-ncs5500-26xx/configure-point-to-point-layer-2-services.html) |
 | iosxr-l2vpn-bridge-domain-access-vfi | vpls | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/26xx/configuration/guide/b-l2vpn-cg-ncs5500-26xx/implementing-multipoint-layer-2-services.html) |
@@ -1980,6 +2000,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-largecomm-within | bgp-large-communities | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/26xx/configuration/guide/b-bgp-cg-ncs5500-26xx/implementing-bgp.html) |
 | iosxr-largecomm-delete-set | bgp-large-communities | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/b-ncs5500-routing-cli-reference_chapter_0101.html) |
 | iosxr-largecomm-clear | bgp-large-communities | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/26xx/configuration/guide/b-bgp-cg-ncs5500-26xx/implementing-bgp.html) |
+| iosxr-rsvp-bandwidth-prestandard-flow-subpool | rsvp-te | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-rsvp.html) |
+| iosxr-rsvp-bandwidth-rdm | rsvp-te | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-mpls-te.html) |
+| iosxr-rsvp-bandwidth-rdm-bc1 | rsvp-te | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-mpls-te.html) |
+| iosxr-rsvp-bandwidth-mam-bc-pools | rsvp-te | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-mpls-te.html) |
+| iosxr-rsvp-bandwidth-mam-flow | rsvp-te | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-mpls-te.html) |
+| iosxr-rsvp-mixed-ethernet-reservations | rsvp-te | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/mpls/command/reference/b-mpls-cr-asr9000/rsvp-infrastructure-commands.html) |
+| iosxr-rsvp-mam-numeric-bc | rsvp-te | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/mpls/command/reference/b-mpls-cr-asr9000/rsvp-infrastructure-commands.html) |
+| iosxr-rsvp-mam-only-total | rsvp-te | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/mpls/command/reference/b-mpls-cr-asr9000/rsvp-infrastructure-commands.html) |
 
 ## eos
 
@@ -2432,6 +2460,20 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-event-handler-link-delay | event-automation | Typed | [Source](https://www.arista.com/en/um-eos/eos-command-line-interface-cli) |
 | eos-event-handler-link-replace | event-automation | Typed | [Source](https://www.arista.com/en/um-eos/eos-command-line-interface-cli) |
 | eos-banner-editor-hostname | banners | Typed | [Source](https://www.arista.com/en/um-eos/eos-switch-administration-commands) |
+| eos-interface-link-status-enabled | syslog | Typed | [Source](https://www.arista.com/en/um-eos/eos-switch-administration-commands) |
+| eos-interface-link-status-disabled | syslog | Typed | [Source](https://www.arista.com/en/um-eos/eos-switch-administration-commands) |
+| eos-global-link-status-enabled | syslog | Typed | [Source](https://www.arista.com/en/um-eos/eos-switch-administration-commands) |
+| eos-global-link-status-disabled | syslog | Typed | [Source](https://www.arista.com/en/um-eos/eos-switch-administration-commands) |
+| eos-global-link-status-default | syslog | Typed | [Source](https://www.arista.com/en/um-eos/eos-switch-administration-commands) |
+| eos-static-group-separated | bridging-and-fdb | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-static-group-range | bridging-and-fdb | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-static-group-list | bridging-and-fdb | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-static-group-compact | bridging-and-fdb | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-static-group-single | bridging-and-fdb | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-group-readback-aggregate | bridging-and-fdb | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-group-readback-combined | bridging-and-fdb | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-group-readback-separated | bridging-and-fdb | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-group-readback-mixed | bridging-and-fdb | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
 
 ## sonic
 

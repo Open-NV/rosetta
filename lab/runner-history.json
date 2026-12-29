@@ -31,6 +31,42 @@
       "lab/eos/run.sh": "971e06d28754be3c70ccf1600d39506a992a0dbba088a0906bc778082d8c5b81"
     }
   },
+  "eos/fdb/trial-1.json": {
+    "capture_sha256": "9f88dd3ece1ed610a8354a615267c0a4b454b3f00578793cde519bab50fbf8f5",
+    "runner_revision": "6946597aac3e8971ed4c75bd0d2657afdb89f62d",
+    "runner_sha256": {
+      "lab/eos/apis/probe.py": "feaabd9d8d4095427d90a760f20123ced240d8c4244ff62b48019fbc74b2e675",
+      "lab/eos/campaign/run.py": "7e76cacbbf2b9d5e5d29c63b9fd6a4c842273be6cead91f93fd403c5a4bd76f5",
+      "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+      "lab/eos/fdb/frames.py": "8af83051239eea254f7f136948827a65a81c2e05899b5b817ce0158ca854fc5c",
+      "lab/eos/fdb/probe.py": "ba5f55d23ad74c64cd37abb3ccb3794ed12441011e2ca5180e767cf8a8ece37c",
+      "lab/eos/run.sh": "137cf2f906e137116e61b131c9ad578574a4de0f56ebec0699496d3b18cb85f6"
+    }
+  },
+  "eos/fdb/trial-2.json": {
+    "capture_sha256": "4825633d52fbe1ac0b9597c53d67d0cf2ad28c1bfab3ac94db20f1ad8fdbc2d1",
+    "runner_revision": "baa3cd564ce2f4155c518a8ed7819839810c2084",
+    "runner_sha256": {
+      "lab/eos/apis/probe.py": "feaabd9d8d4095427d90a760f20123ced240d8c4244ff62b48019fbc74b2e675",
+      "lab/eos/campaign/run.py": "7e76cacbbf2b9d5e5d29c63b9fd6a4c842273be6cead91f93fd403c5a4bd76f5",
+      "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+      "lab/eos/fdb/frames.py": "8af83051239eea254f7f136948827a65a81c2e05899b5b817ce0158ca854fc5c",
+      "lab/eos/fdb/probe.py": "24c14e77c8d2c135d0cddb98ec7fb77201c63be5e0b47e71fb9fcb929749794d",
+      "lab/eos/run.sh": "137cf2f906e137116e61b131c9ad578574a4de0f56ebec0699496d3b18cb85f6"
+    }
+  },
+  "eos/fdb/trial-3.json": {
+    "capture_sha256": "95263625de926d6abbb95f6eefb3401d17f5315ab52bde67f588a63c220ecac4",
+    "runner_revision": "971456136139407c88e0eb0100741659a2bd59d9",
+    "runner_sha256": {
+      "lab/eos/apis/probe.py": "feaabd9d8d4095427d90a760f20123ced240d8c4244ff62b48019fbc74b2e675",
+      "lab/eos/campaign/run.py": "7e76cacbbf2b9d5e5d29c63b9fd6a4c842273be6cead91f93fd403c5a4bd76f5",
+      "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+      "lab/eos/fdb/frames.py": "3d2aab18a2edeb30af3153147ce22821288f0a18b2de9c5b3142fb82330a03bb",
+      "lab/eos/fdb/probe.py": "b2839097263a3803266bc6cfe7e32c0d8f0a9ee475368f75836a468e3ab921ba",
+      "lab/eos/run.sh": "137cf2f906e137116e61b131c9ad578574a4de0f56ebec0699496d3b18cb85f6"
+    }
+  },
   "sonic/campaigns/sonic-igmp-12/manifest.json": {
     "capture_sha256": "b296044410fb8846ea395a36fd89b3d684a17d333d8d83110260691ce3dc0e89",
     "runner_revision": "ab5d11f5703f1d1cf5c7d9446a4689f60bb80efc",
