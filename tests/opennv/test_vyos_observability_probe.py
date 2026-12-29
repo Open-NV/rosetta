@@ -105,3 +105,31 @@ def test_failure_keeps_last_confirmed_step(stage):
     assert result["status"] == "incomplete" and result["reason"] == "readback"
     assert result["last_step"] == (["started"] + events)[stage]
     assert not files
+
+
+def test_ipfix_trial_has_its_own_identity_and_cannot_reuse_netflow_evidence():
+    plan = probe.IPFIX
+    assert plan == (bundle.ROOT / "ipfix.set").read_text("ascii")
+    assert len(plan.splitlines()) == 11
+    receipt = probe.encode_readback(plan.splitlines(), ipfix=True)
+    start = hashlib.sha256(bundle.archive(ipfix=True)).hexdigest()
+    other = hashlib.sha256(bundle.archive()).hexdigest()
+    assert start != other
+    progress = success(receipt).replace(other, start)
+    result, files = report.decode(progress, 0, ipfix=True)
+    assert result["scope"] == [
+        "pre-login banner",
+        "post-login banner",
+        "time-zone",
+        "flow-accounting",
+    ]
+    assert result["probe_sha256"] == start
+    assert files["running-readback.set"] == plan
+    with pytest.raises(ValueError):
+        report.decode(progress, 0)
+    with pytest.raises(ValueError):
+        report.decode(success(), 0, ipfix=True)
+    with pytest.raises(probe.Failed):
+        probe.encode_readback(plan.replace("4740", "4739").splitlines(), ipfix=True)
+    with pytest.raises(probe.Failed):
+        probe.encode_readback(plan.splitlines()[1:], ipfix=True)

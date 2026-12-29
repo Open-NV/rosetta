@@ -20,6 +20,18 @@ set system flow-accounting netflow server 192.0.2.240 port 4739
 set system flow-accounting netflow version 9
 set system frr bmp
 """
+IPFIX = """set system login banner pre-login 'Isolated observation lab.'
+set system login banner post-login 'Test session established.'
+set system time-zone Etc/UTC
+set system flow-accounting netflow interface eth0
+set system flow-accounting netflow interface eth1
+set system flow-accounting netflow server 192.0.2.240 port 4739
+set system flow-accounting netflow server 2001:db8:100::10 port 4740
+set system flow-accounting netflow version 10
+set system flow-accounting netflow active-timeout 1800
+set system flow-accounting netflow inactive-timeout 15
+set system flow-accounting netflow sampling-rate 1000
+"""
 FAILURES = {"preflight", "isolation", "configure", "commit", "show", "readback", "internal"}
 Failed = fixed.Failed
 run = fixed.run
@@ -51,9 +63,10 @@ def _tokens(line):
     return list(lexer)
 
 
-def encode_readback(lines):
+def encode_readback(lines, *, ipfix=False):
     """Return exact token quote positions for only the four tested scopes."""
-    expected = {tuple(shlex.split(line)): i for i, line in enumerate(CANDIDATE.splitlines())}
+    plan = IPFIX if ipfix else CANDIDATE
+    expected = {tuple(shlex.split(line)): i for i, line in enumerate(plan.splitlines())}
     seen = {}
     scopes = (
         "set system login banner ",
@@ -92,13 +105,13 @@ def encode_readback(lines):
     return ",".join(str(seen[n]) for n in range(len(expected)))
 
 
-def configure():
+def configure(ipfix):
     launch = ["sudo", "-n", "-u", "vyos", "-g", "vyattacfg", "/bin/vbash", "-s"]
     init = ["unset HISTFILE", "set +o history", "source /opt/vyatta/etc/functions/script-template"]
     script = [
         *init,
         "configure || exit 20",
-        *(line + " || exit 21" for line in CANDIDATE.splitlines()),
+        *(line + " || exit 21" for line in (IPFIX if ipfix else CANDIDATE).splitlines()),
         "printf '\\nROSETTA_SET_OK\\n'",
         "commit || exit 22",
         "printf '\\nROSETTA_COMMITTED\\n'",
@@ -117,16 +130,16 @@ def configure():
         ("\n".join(init + ["run show configuration commands"]) + "\n").encode("ascii"),
         40,
     )
-    return encode_readback(output.splitlines())
+    return encode_readback(output.splitlines(), ipfix=ipfix)
 
 
-def main():
+def main(*, ipfix=False):
     print("\nROSETTA_STARTED", flush=True)
     failure = None
     try:
         preflight()
         print("\nROSETTA_OBSERVABILITY preflight", flush=True)
-        mask = configure()
+        mask = configure(ipfix)
         print("\nROSETTA_OBSERVABILITY readback " + mask, flush=True)
     except Failed as exc:
         failure = str(exc) if str(exc) in FAILURES else "internal"

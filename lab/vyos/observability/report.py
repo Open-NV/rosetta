@@ -19,8 +19,8 @@ else:
 BOOT = {"sudo", "copy", "digest", "sudo_timeout", "copy_timeout", "digest_timeout"}
 
 
-def decode_mask(mask):
-    lines = probe.CANDIDATE.splitlines()
+def decode_mask(mask, *, ipfix=False):
+    lines = (probe.IPFIX if ipfix else probe.CANDIDATE).splitlines()
     fields = mask.split(",")
     if len(fields) != len(lines):
         raise ValueError("Missing readback lines")
@@ -36,12 +36,12 @@ def decode_mask(mask):
             )
         )
     rendered = "\n".join(output) + "\n"
-    if probe.encode_readback(rendered.splitlines()) != mask:
+    if probe.encode_readback(rendered.splitlines(), ipfix=ipfix) != mask:
         raise ValueError("Noncanonical quote mask")
     return rendered
 
 
-def decode(progress, code):
+def decode(progress, code, *, ipfix=False):
     if (
         not progress.isascii()
         or len(progress) > 4096
@@ -50,7 +50,7 @@ def decode(progress, code):
     ):
         raise ValueError("Invalid evidence envelope")
     rows = progress.splitlines()
-    digest = hashlib.sha256(bundle.archive()).hexdigest()
+    digest = hashlib.sha256(bundle.archive(ipfix=ipfix)).hexdigest()
     steps = ["start " + digest, "login", "shell", "verified", "started"]
     stage = 0
     while stage < len(steps) and rows and rows[0] == steps[stage]:
@@ -65,7 +65,9 @@ def decode(progress, code):
         "probe_sha256": digest,
         "last_step": steps[stage - 1].split()[0],
         "exit_code": code,
-        "scope": ["pre-login banner", "time-zone", "flow-accounting", "FRR BMP enable flag"],
+        "scope": ["pre-login banner", "post-login banner", "time-zone", "flow-accounting"]
+        if ipfix
+        else ["pre-login banner", "time-zone", "flow-accounting", "FRR BMP enable flag"],
     }
     files = {}
     markers = ("preflight", "set-ok", "committed")
@@ -87,7 +89,7 @@ def decode(progress, code):
             match = re.fullmatch(r"readback ([0-9,]{1,60})", rows.pop(0))
             if match is None:
                 raise ValueError("Invalid scoped readback")
-            text = decode_mask(match[1])
+            text = decode_mask(match[1], ipfix=ipfix)
             files["running-readback.set"] = text
             result["readback"] = "running-readback.set"
             result["readback_sha256"] = hashlib.sha256(text.encode("ascii")).hexdigest()
@@ -114,7 +116,11 @@ def decode(progress, code):
 
 def main():
     scratch, output = map(Path, sys.argv[1:3])
-    result, files = decode((scratch / "progress").read_text("ascii"), int(sys.argv[3]))
+    if sys.argv[4:] not in ([], ["ipfix"]):
+        raise SystemExit(2)
+    result, files = decode(
+        (scratch / "progress").read_text("ascii"), int(sys.argv[3]), ipfix=len(sys.argv) == 5
+    )
     result["capture_time_utc"] = datetime.now(timezone.utc).isoformat()
     for name, text in files.items():
         with (output / name).open("x", encoding="ascii") as stream:

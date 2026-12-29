@@ -90,6 +90,7 @@ def main() -> int:
         "bridgeaging",
         "bridgepolicy",
         "observability",
+        "ipfix",
         "rpfpolicy",
         "urpf",
         "rip",
@@ -127,6 +128,8 @@ def main() -> int:
         }
         else None
     )
+    if phase == "ipfix":
+        guest_probe = "observability"
     if phase == "pref64-wire":
         guest_probe = "pref64_wire"
     extra = phase == "extra"
@@ -265,6 +268,7 @@ def main() -> int:
                     sys.executable,
                     str(Path(__file__).parent / guest_probe / "bundle.py"),
                     str(scratch_dir / "probe.py"),
+                    *(["ipfix"] if phase_args == ["ipfix"] else []),
                 ],
                 check=True,
             )
@@ -541,6 +545,7 @@ def main() -> int:
                     str(scratch_dir),
                     str(capture_dir),
                     str(return_code),
+                    *(["ipfix"] if phase_args == ["ipfix"] else []),
                 ],
                 check=False,
             )
