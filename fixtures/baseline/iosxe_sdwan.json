@@ -702,6 +702,54 @@
       }
     }
   },
+  "iosxe-sdwan-address-client-v4": {
+    "native_sha256": "1261f089eff7834ff8de4118b2d6ccf3848f0d85d026fa6880165b902321a83f",
+    "statements": 2,
+    "syntax_sha256": "2dac6b848bc28e1d84606344cda9fc691c509c06e8e8207ec3310c53d8649014",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-address-client-v4-wan": {
+    "native_sha256": "2162ecb10be91a5bc0e247e294095b9e2e863646eba05cd015ed5bb52a219f47",
+    "statements": 4,
+    "syntax_sha256": "68722c18b4908057d2a00bdcf2d2e767d90b84a457b00d990220816b7a3f69df",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address-client": {
+                  "ipv4": true,
+                  "profile": "iosxe_sdwan"
+                },
+                "description": "TRANSPORT-WAN",
+                "enabled": true,
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-aspath-filter": {
     "native_sha256": "0ee166661bd8ecc0075b8fcc89b414df96b795edd173691d29d6941fc49c60bb",
     "statements": 3,
@@ -5997,54 +6045,6 @@
             },
             {
               "name": "LAB-OUTSIDE"
-            }
-          ]
-        }
-      }
-    }
-  },
-  "iosxe_sdwan-address-client-v4": {
-    "native_sha256": "1261f089eff7834ff8de4118b2d6ccf3848f0d85d026fa6880165b902321a83f",
-    "statements": 2,
-    "syntax_sha256": "2dac6b848bc28e1d84606344cda9fc691c509c06e8e8207ec3310c53d8649014",
-    "typed": {
-      "opennv-rosetta:device": {
-        "interfaces": {
-          "interface": [
-            {
-              "config": {
-                "address-client": {
-                  "ipv4": true,
-                  "profile": "iosxe_sdwan"
-                },
-                "name": "GigabitEthernet1"
-              },
-              "name": "GigabitEthernet1"
-            }
-          ]
-        }
-      }
-    }
-  },
-  "iosxe_sdwan-address-client-v4-wan": {
-    "native_sha256": "2162ecb10be91a5bc0e247e294095b9e2e863646eba05cd015ed5bb52a219f47",
-    "statements": 4,
-    "syntax_sha256": "68722c18b4908057d2a00bdcf2d2e767d90b84a457b00d990220816b7a3f69df",
-    "typed": {
-      "opennv-rosetta:device": {
-        "interfaces": {
-          "interface": [
-            {
-              "config": {
-                "address-client": {
-                  "ipv4": true,
-                  "profile": "iosxe_sdwan"
-                },
-                "description": "TRANSPORT-WAN",
-                "enabled": true,
-                "name": "GigabitEthernet1"
-              },
-              "name": "GigabitEthernet1"
             }
           ]
         }

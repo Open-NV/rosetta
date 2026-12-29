@@ -2903,8 +2903,8 @@ iosxe-address-client-v6|DHCPv6
 iosxe-address-client-v6-rapid|DHCPv6
 iosxe-address-client-dual|DHCPv6
 iosxe-address-client-dual-rapid|DHCPv6
-iosxe_sdwan-address-client-v4|IPv4 addressing
-iosxe_sdwan-address-client-v4-wan|IPv4 addressing
+iosxe-sdwan-address-client-v4|IPv4 addressing
+iosxe-sdwan-address-client-v4-wan|IPv4 addressing
 nxos-address-client-v4-ethernet|IPv4 addressing
 nxos-address-client-v6-ethernet|DHCPv6
 nxos-address-client-dual-ethernet|DHCPv6

@@ -492,7 +492,7 @@ iosxe_sdwan,Switching,ARP inspection and IP source guard,?,,,,,,,
 iosxe_sdwan,Switching,IPv6 first-hop security,?,,,,,,,
 iosxe_sdwan,IP,Global IPv4 routing,?,Catalyst SD-WAN global forwarding (caveat),860,,,,,
 iosxe_sdwan,IP,Global IPv6 unicast routing,C,cEdge qualified CLI guide (documented) / Catalyst SD-WAN 17.8.1a (documented),185 859,routing6-managed-0 routing6-managed-1,iosxe-sdwan-lan-ipv6-unicast-routing iosxe-sdwan-lan-ipv6-unicast-routing-disable,,,iosxe-sdwan-ip-ipv6
-iosxe_sdwan,IP,IPv4 addressing,C,cEdge qualified CLI guide (documented),147,address-24 address-31 address-32,iosxe_sdwan-address-client-v4 iosxe_sdwan-address-client-v4-wan,,,
+iosxe_sdwan,IP,IPv4 addressing,C,cEdge qualified CLI guide (documented),147,address-24 address-31 address-32,iosxe-sdwan-address-client-v4 iosxe-sdwan-address-client-v4-wan,,,
 iosxe_sdwan,IP,IPv6 addressing,C,,,address-127 address-64,,,,
 iosxe_sdwan,IP,Neighbor discovery,C,cEdge qualified CLI guide (documented),154,,iosxe-sdwan-lan-nd-flags iosxe-sdwan-lan-nd-prefix iosxe-sdwan-lan-nd-prefix-and-flags iosxe-sdwan-lan-nd-prefix-suppress,,,iosxe-sdwan-ip-nd
 iosxe_sdwan,IP,VRF and route leaking,C,cEdge qualified CLI guide (documented),205,vrf vrf-af-ipv4 vrf-af-ipv4-ipv6 vrf-af-ipv6 vrf-declaration,,,,

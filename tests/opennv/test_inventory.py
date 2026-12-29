@@ -203,3 +203,23 @@ def test_unique_hardware_objectives():
         for row in cases:
             assert row["id"] not in seen
             seen.add(row["id"])
+
+
+@pytest.mark.parametrize(
+    "name,problem",
+    [("iosxe_sdwan-address-client", "Invalid"), ("iosxe-sdwan-address-client", "Duplicate")],
+)
+def test_bad_ids_fail_before_replacing_any_baseline(tmp_path, monkeypatch, name, problem):
+    from tools import syntax_baseline
+
+    monkeypatch.setattr(syntax_baseline, "PLATFORMS", ("iosxe_sdwan",))
+    for collection, ident in (("research", "iosxe-sdwan-address-client"), ("hardware", name)):
+        folder = tmp_path / collection
+        folder.mkdir()
+        (folder / "iosxe_sdwan.json").write_text(
+            json.dumps([{"id": ident, "native": "hostname BRANCH"}])
+        )
+    with pytest.raises(ValueError, match=problem + " fixture ID"):
+        syntax_baseline.generate(tmp_path)
+    assert not (tmp_path / "baseline").exists()
+    assert not (tmp_path / "hardware-baseline").exists()

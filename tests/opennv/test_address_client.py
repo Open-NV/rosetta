@@ -13,7 +13,7 @@ CORPUS = Path(__file__).parents[2] / "fixtures/research"
 def cases():
     for profile in ["ios", "iosxe", "iosxe_sdwan", "nxos", "iosxr", "eos", "vyos"]:
         for row in json.loads((CORPUS / f"{profile}.json").read_bytes()):
-            if row["id"].startswith(f"{profile}-address-client-"):
+            if row["id"].startswith(profile.replace("_", "-") + "-address-client-"):
                 yield pytest.param(profile, row["native"], id=row["id"])
 
 

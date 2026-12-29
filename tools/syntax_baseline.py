@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from dataclasses import asdict
 from pathlib import Path
 
@@ -38,13 +39,31 @@ def fingerprint(platform, text):
     return result
 
 
-if __name__ == "__main__":
+def generate(base=BASE):
+    """Check all IDs before writing any baselines. Duplicate keys would erase cases."""
+    seen = set()
+    pending = {}
     for collection, target in (("research", "baseline"), ("hardware", "hardware-baseline")):
-        folder = BASE / target
-        folder.mkdir(exist_ok=True)
         for platform in PLATFORMS:
-            cases = json.loads((BASE / collection / f"{platform}.json").read_text())
-            records = {c["id"]: fingerprint(platform, c["native"]) for c in cases}
-            (folder / f"{platform}.json").write_text(
-                json.dumps(records, indent=2, sort_keys=True) + "\n"
-            )
+            source = base / collection / f"{platform}.json"
+            cases = json.loads(source.read_text())
+            for case in cases:
+                name = case.get("id")
+                if not isinstance(name, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name):
+                    raise ValueError(f"Invalid fixture ID in {source.name}")
+                if name in seen:
+                    raise ValueError(f"Duplicate fixture ID {name} in {source.name}")
+                seen.add(name)
+            pending[target, platform] = cases
+
+    for (target, platform), cases in pending.items():
+        folder = base / target
+        folder.mkdir(exist_ok=True)
+        records = {c["id"]: fingerprint(platform, c["native"]) for c in cases}
+        (folder / f"{platform}.json").write_text(
+            json.dumps(records, indent=2, sort_keys=True) + "\n"
+        )
+
+
+if __name__ == "__main__":
+    generate()
