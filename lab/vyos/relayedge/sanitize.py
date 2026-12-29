@@ -36,37 +36,32 @@ def write_private(path: Path, content: str) -> None:
     path.chmod(0o600)
 
 
-def baseline(lines: list[str]) -> list[tuple[str, ...]] | None:
-    """Validate only the two expected physical interfaces and retain them for comparison."""
+def baseline(
+    lines: list[str], *, addressed: frozenset[str] = frozenset()
+) -> list[tuple[str, ...]] | None:
+    """Compare defaults, allowing an empty parent to become an exact address child."""
     found: set[str] = set()
     commands = []
+    ethernet = ("set", "interfaces", "ethernet")
     for line in lines:
         if not line.strip().startswith("set "):
             continue
         item = tokens(line)
-        if not item or item[:3] == ("set", "service", "dhcp-relay"):
+        if not item or item[:3] in {
+            ("set", "service", name) for name in ("dhcp-relay", "dhcpv6-relay")
+        }:
             return None
-        if item[:3] == ("set", "interfaces", "ethernet"):
-            if item[3] not in {"eth0", "eth1"} or len(item) not in {4, 6}:
+        if item[:3] == ethernet:
+            if len(item) not in {4, 6} or item[3] not in {"eth0", "eth1"} or item[3] in found:
                 return None
-            if len(item) == 6:
-                if item[4] == "hw-id" and HW_ID.fullmatch(item[5]):
-                    pass
-                elif item[4] == "address" and item[5] in {
-                    "198.51.100.1/24",
-                    "192.0.2.1/24",
-                }:
-                    # Candidate addresses are scoped configuration, not baseline identity.
-                    continue
-                else:
-                    return None
-            if item[3] in found:
+            if len(item) == 6 and (item[4] != "hw-id" or not HW_ID.fullmatch(item[5])):
                 return None
             found.add(item[3])
-        if item[:3] == ("set", "interfaces", "ethernet") and len(item) == 6 and item[4] == "address":
-            continue
         commands.append(item)
-    return sorted(commands) if found == {"eth0", "eth1"} else None
+    # VyOS prints bare parents only while empty. Never infer a hardware ID.
+    for name in addressed - found:
+        commands.append((*ethernet, name))
+    return sorted(commands) if found | addressed == {"eth0", "eth1"} else None
 
 
 def fail(message: str) -> int:
@@ -98,7 +93,9 @@ def sanitize(scratch: Path, capture: Path) -> int:
     readback_start, readback_end = source.index(READBACK_START), source.index(READBACK_END)
     initial_show = source.find("show configuration commands", initial_start, initial_end)
     final_show = source.find("show configuration commands", readback_start, readback_end)
-    if not (initial_start < initial_show < initial_end < readback_start < final_show < readback_end):
+    if not (
+        initial_start < initial_show < initial_end < readback_start < final_show < readback_end
+    ):
         return fail("DHCP relay readbacks are incomplete or out of order.")
     if re.findall(r"(?m)^\s*Version:\s*(.*?)\s*$", source) != [VERSION]:
         return fail("The exact expected VyOS release was not captured.")
@@ -131,7 +128,12 @@ def sanitize(scratch: Path, capture: Path) -> int:
             readback.append(line.strip())
         else:
             defaults.append(line)
-    if baseline(defaults) != initial or observed != expected:
+    addressed = frozenset(
+        row[3]
+        for row in observed
+        if row[:3] == ("set", "interfaces", "ethernet") and row[4] == "address"
+    )
+    if observed != expected or baseline(defaults, addressed=addressed) != initial:
         return fail("Exact DHCP relay candidate or physical interface identity was not confirmed.")
 
     capture.mkdir(parents=True, exist_ok=True)

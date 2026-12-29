@@ -200,3 +200,41 @@ def test_relayedge_expect_fake_serial_and_sanitizer_handoff(tmp_path: Path, case
         assert (capture / "running-readback.set").read_text(encoding="ascii") == (
             candidate_path.read_text(encoding="ascii")
         )
+
+
+def test_relayedge_preserves_identity_when_children_replace_empty_parent_rows(tmp_path):
+    scratch, capture = tmp_path / "scratch", tmp_path / "capture"
+    scratch.mkdir()
+    candidate = (LAB / "candidate.set").read_text(encoding="ascii")
+    (scratch / "relayedge.set").write_text(candidate)
+    first, last = transcript(candidate).split(sanitize.READBACK_START)
+    for port, suffix in (("eth0", "10"), ("eth1", "11")):
+        bare = f"set interfaces ethernet {port}"
+        identity = f"{bare} hw-id 02:00:00:00:00:{suffix}"
+        first = first.replace(identity, bare)
+        last = last.replace(identity + "\n", "")
+    text = first + sanitize.READBACK_START + last
+    raw = scratch / "relayedge.raw.txt"
+    for bad in (
+        first.replace(sanitize.INITIAL_END, candidate.splitlines()[0] + "\n" + sanitize.INITIAL_END)
+        + sanitize.READBACK_START
+        + last,
+        text.replace("set interfaces ethernet eth1\n", "set interfaces ethernet\n", 1),
+        first + sanitize.READBACK_START + last.replace("192.0.2.1/24", "192.0.2.7/24"),
+        first
+        + sanitize.READBACK_START
+        + last.replace(
+            sanitize.READBACK_END, candidate.splitlines()[0] + "\n" + sanitize.READBACK_END
+        ),
+        first.replace("eth0\n", "eth0 hw-id 02:00:00:00:00:10\n") + sanitize.READBACK_START + last,
+        text.replace(
+            sanitize.READBACK_END, "set system host-name changed\n" + sanitize.READBACK_END
+        ),
+        transcript(candidate).replace("hw-id 02:00:00:00:00:10", "hw-id 02:00:00:00:00:99", 1),
+    ):
+        raw.write_text(bad)
+        assert sanitize.sanitize(scratch, capture) == 1
+        assert not capture.exists()
+    raw.write_text(text)
+    assert sanitize.sanitize(scratch, capture) == 0
+    assert (capture / "running-readback.set").read_text() == candidate

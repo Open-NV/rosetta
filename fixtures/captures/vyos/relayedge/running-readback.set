@@ -1,0 +1,6 @@
+set interfaces ethernet eth0 address '198.51.100.1/24'
+set interfaces ethernet eth1 address '192.0.2.1/24'
+set service dhcp-relay listen-interface 'eth1'
+set service dhcp-relay relay-options relay-agents-packets 'discard'
+set service dhcp-relay server '198.51.100.2'
+set service dhcp-relay upstream-interface 'eth0'

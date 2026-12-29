@@ -1,0 +1,46 @@
+{
+  "phase": "relayedge",
+  "guest_version": "VyOS 2026.12.24-0014-rolling",
+  "candidate_sha256": "ce2021782e73188fc5ea62dafd19bf2d632b61121a5da5da05af6fc8772e8a70",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "capture_time_utc": "2026-12-29T07:28:17.890261+00:00",
+  "readback_scope": "DHCPv4 relay listen/upstream interfaces, server and relay-agent packet policy",
+  "candidate_statement_count": 6,
+  "readback_statement_count": 6,
+  "commit_readback_confirmed": true,
+  "hardware_identity_exported": false,
+  "forwarding_asserted": false,
+  "traffic_generated": false,
+  "configuration_installed": false,
+  "raw_transcript_removed_after_sanitization": true,
+  "guest_type": "VyOS rolling live ISO under QEMU TCG",
+  "guest_resources": {
+    "vcpus": 1,
+    "memory_mib": 2048
+  },
+  "container_limits": {
+    "cpus": 1,
+    "network": "none",
+    "memory_gib": 3
+  },
+  "qemu_network": "two isolated internal hubs; no host uplink",
+  "minisign_verified": true,
+  "started_utc": "2026-12-29T07:24:02Z",
+  "finished_utc": "2026-12-29T07:28:27Z",
+  "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html",
+  "runner_revision": "c6fc05fbe466611ae6974053ea5a9d20d775a919",
+  "runner_sha256": {
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/vyos/run.sh": "05c37ab9063bce2a4ab289033a0f1c650a58ab8107e3d8ded30f2657e2c786c6",
+    "lab/vyos/run-container.py": "6d199675da087d384fbd9a59567eff0779e0d922168283fc97617d8c2a101fca",
+    "lab/vyos/run-container.sh": "f9cd32b45fa52bb1c44ba5d85ff0c06f950c8ca63057148cbe64ac35f972c317",
+    "lab/vyos/run-vyos-config.exp": "4804ec79fb02b8d732b4e79c8f68b89a60d34c4029bdbf6d8ac4f63719768bf6",
+    "lab/vyos/relayedge/candidate.set": "ce2021782e73188fc5ea62dafd19bf2d632b61121a5da5da05af6fc8772e8a70",
+    "lab/vyos/relayedge/sanitize.py": "b9f0beac58160bfe10e40c71399b809f38edf1732916d0b66620999bb110e106",
+    "lab/vyos/relayedge/preflight.py": "ad89593dc0f65af788cf87b7a5e609265f5e8b61e9f8929b223c008b00d13c5f"
+  },
+  "readback_sha256": "eef91e841e89baddf589944331d24a5df7fbd1f8be8cedc568d8ec13045f5d36",
+  "original_launcher_exit": 1,
+  "replay_sanitizer_sha256": "0b4ba62e7208ad688f2a8dae026dccca0ec0dd44a8ce0c3f669bc429977185c9",
+  "verification_note": "The launcher's first comparison expected empty Ethernet parent rows after commit. VyOS replaced both with the requested address children. The corrected sanitizer rechecked the same transcript offline and matched all six statements and all other defaults."
+}

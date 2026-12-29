@@ -13,7 +13,7 @@ command is deprecated and cannot be combined with the explicit role commands.
 The guide's example also configures addresses on both relay interfaces. The
 candidate follows these requirements using the fresh guest's two expected
 Ethernet ports. Its independent oracle and parser/render round trip are in
-`preflight.py`; `sanitize.py` is a bounded exporter for a future guest replay.
+`preflight.py`. The file `sanitize.py` is a bounded exporter for this guest replay.
 
 The harness accepts one exact fixed candidate, transcript size up to 1 MB,
 one exact release marker, ordered command echoes, initial and final
@@ -30,3 +30,13 @@ password at the hidden prompt. Both Ethernet interfaces connect only to
 isolated internal QEMU hubs. The runner checks the pinned candidate on
 the host, verifies the ISO with Minisign and SHA-256 in the container and
 compares the two scoped readbacks. A failed verification requires review.
+
+## Recorded run
+
+The [December 29 capture](../../../fixtures/captures/vyos/relayedge/provenance.json)
+contains six matched statements. The initial verifier returned 1 because two
+empty Ethernet parent lines disappeared once both ports had addresses.
+The corrected verifier replayed the same private transcript and accepted only
+the two exact address children in place of those empty lines. All other defaults
+had to match. The capture pins both the original runner and the revised
+verifier. It represents one guest boot.
