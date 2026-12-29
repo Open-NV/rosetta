@@ -92,7 +92,7 @@ Example links open the first case in each group. Vector includes independent exp
 | 802.1Q subinterfaces | C | [caveat 92](#source-92) | [Path](../schema/search.md#match-iosxe_sdwan-802-1q-subinterfaces) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L2603) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
 | QinQ and EVC | C | [documented 122](#source-122) | [Path](../schema/search.md#match-iosxe_sdwan-qinq-and-evc) | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L486) | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
 | Port aggregation | C | [documented 137](#source-137) | [Path](../schema/search.md#match-iosxe_sdwan-port-aggregation) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L521) | Static bundle, min-links, fallback, member inheritance, hashing |
-| LACP | C | [documented 141](#source-141) | [Path](../schema/search.md#match-iosxe_sdwan-lacp) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L372) | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
+| LACP | C | [documented 141](#source-141) | [Path](../schema/search.md#match-iosxe_sdwan-lacp) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L372) | Active and passive, member timers, system and port priorities, minimum links and review interval, maximum active members, standby, suspension and fallback |
 
 ## Switching
 

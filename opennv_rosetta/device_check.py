@@ -1040,6 +1040,20 @@ def _check(profile, text, implicit_vrfs):
         issues.add("vyos-qinq-tag-mtu-and-vrf-forwarding-review-required")
     if "vyos-bridge-filter" in device:
         issues.add("bridge-filter-attachment-and-traffic-review-required")
+    if "lacp" in system or any("lacp" in cfg for cfg in port_configs):
+        issues.add("lacp-peer-and-platform-review-required")
+        if "min-links-review-interval" in system.get("lacp", {}):
+            issues.add("lacp-global-review-timer-affects-all-bundles")
+        for cfg in port_configs:
+            controls = cfg.get("lacp", {})
+            if "min-links" in controls or "max-bundle" in controls:
+                issues.add("lacp-member-limits-and-failure-policy-review-required")
+            if controls.get("suspend-individual") is False or "fallback-mode" in controls:
+                issues.add("lacp-unbundled-forwarding-review-required")
+            if "fallback-timeout" in controls and "fallback-mode" not in controls:
+                issues.add("lacp-fallback-timeout-without-mode")
+            if controls.get("fallback-timeout", 30) < 30:
+                issues.add("lacp-short-fallback-timeout-review-required")
     if "dot1x" in system:
         issues.add("dot1x-aaa-and-access-policy-review-required")
         for config in port_configs:

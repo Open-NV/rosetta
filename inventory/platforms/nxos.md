@@ -93,8 +93,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Routed Ethernet | T | [vendor-pass 14](#source-14) | — | [Strict 1](../../fixtures/research/nxos.json#L185) | No switchport, unnumbered, v4/v6, VRF, secondary address |
 | 802.1Q subinterfaces | V | [documented 17](#source-17) · [documented 93](#source-93) | — | [Vector 3](../../fixtures/typed/nxos.json#L1199) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
 | QinQ and EVC | P | — | — | [Strict 4](../../fixtures/research/nxos.json#L815) | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
-| Port aggregation | T | [vendor-pass 14](#source-14) · [documented 16](#source-16) | — | [Vector 1](../../fixtures/typed/nxos.json#L2385) | Static bundle, min-links, fallback, member inheritance, hashing |
-| LACP | V | [documented 16](#source-16) | [Path](../schema/search.md#match-nxos-lacp) | [Vector 2](../../fixtures/typed/nxos.json#L2341) · [Strict 1](../../fixtures/research/nxos.json#L24) | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
+| Port aggregation | T | [vendor-pass 14](#source-14) · [documented 16](#source-16) · [documented 959](#source-959) | — | [Vector 1](../../fixtures/typed/nxos.json#L2385) | Static bundle, min-links, fallback, member inheritance, hashing |
+| LACP | V | [documented 16](#source-16) · [documented 959](#source-959) | [Path](../schema/search.md#match-nxos-lacp) | [Vector 2](../../fixtures/typed/nxos.json#L2341) · [Strict 12](../../fixtures/research/nxos.json#L24) | Active and passive, member timers, system and port priorities, minimum links and review interval, maximum active members, standby, suspension and fallback |
 
 ## Switching
 
@@ -525,3 +525,9 @@ Pause and receive-only PFC require compatible classes, interface activation and 
 **caveat** · [Nexus 9000 10.6(x) queue classes](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/qos/cisco-nexus-9000-series-nx-os-quality-of-service-configuration-guide-106x.pdf#page=40)
 
 Queue class declarations describe system classes. Confirm active queue mode and actual class-to-group mapping before interpreting WRED and scheduler settings. Creating custom queue classes is outside the documented MQC procedure.
+
+### Source 959
+
+**documented** · [Nexus 9000 NX-OS 10.7 Ethernet aggregation](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_port_channels_93x.html)
+
+Member priorities, fast negotiation, minimum active links, active-link ceiling and individual suspension. Verify chassis and module limits.

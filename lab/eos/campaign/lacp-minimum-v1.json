@@ -1,0 +1,160 @@
+{
+  "case_set_id": "eos-lacp-minimum-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "channel-group ",
+    "Port-Channel17",
+    "lacp system-priority",
+    "lacp port-priority",
+    "lacp timer",
+    "192.0.2.105/30",
+    "198.51.100.1/30",
+    "port-channel min-links"
+  ],
+  "cases": [
+    {
+      "id": "minimum-two-routed-bundle",
+      "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
+      "assumption": "Two eligible links and an explicit zero global review interval. Compare port-channel and transit behavior after disabling one endpoint of a two-member Linux bond. Do not infer a universal transition time.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip routing",
+          "mode": "global",
+          "retries": 6,
+          "retry_delay": 15
+        },
+        {
+          "command": "lacp system-priority 24576",
+          "mode": "global"
+        },
+        {
+          "command": "port-channel min-links review interval 0",
+          "mode": "global"
+        },
+        {
+          "command": "interface Port-Channel17",
+          "mode": "interface"
+        },
+        {
+          "command": "no switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "ip address 192.0.2.105/30",
+          "mode": "interface"
+        },
+        {
+          "command": "port-channel min-links 2",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "ip routing",
+        "lacp system-priority 24576",
+        "port-channel min-links review interval 0",
+        "interface Port-Channel17",
+        "   no switchport",
+        "   ip address 192.0.2.105/30",
+        "   port-channel min-links 2"
+      ]
+    },
+    {
+      "id": "first-active-member",
+      "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
+      "assumption": "Two active members in the same routed aggregate, with distinct port priorities and fast timeout requests. The separate routed Ethernet port goes only to a second Linux namespace inside the isolated guest. No physical equipment, throughput or timer guarantee.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet2",
+          "mode": "interface"
+        },
+        {
+          "command": "channel-group 17 mode active",
+          "mode": "interface"
+        },
+        {
+          "command": "lacp port-priority 4096",
+          "mode": "interface"
+        },
+        {
+          "command": "lacp timer fast",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet2",
+        "   channel-group 17 mode active",
+        "   lacp port-priority 4096",
+        "   lacp timer fast"
+      ]
+    },
+    {
+      "id": "second-active-member",
+      "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
+      "assumption": "Two active members in the same routed aggregate, with distinct port priorities and fast timeout requests. The separate routed Ethernet port goes only to a second Linux namespace inside the isolated guest. No physical equipment, throughput or timer guarantee.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet3",
+          "mode": "interface"
+        },
+        {
+          "command": "channel-group 17 mode active",
+          "mode": "interface"
+        },
+        {
+          "command": "lacp port-priority 8192",
+          "mode": "interface"
+        },
+        {
+          "command": "lacp timer fast",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet3",
+        "   channel-group 17 mode active",
+        "   lacp port-priority 8192",
+        "   lacp timer fast"
+      ]
+    },
+    {
+      "id": "separate-routed-link",
+      "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
+      "assumption": "Two active members in the same routed aggregate, with distinct port priorities and fast timeout requests. The separate routed Ethernet port goes only to a second Linux namespace inside the isolated guest. No physical equipment, throughput or timer guarantee.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet4",
+          "mode": "interface"
+        },
+        {
+          "command": "no switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "ip address 198.51.100.1/30",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet4",
+        "   no switchport",
+        "   ip address 198.51.100.1/30"
+      ]
+    }
+  ]
+}

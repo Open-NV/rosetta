@@ -107,7 +107,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | 802.1Q subinterfaces | T | T | C | V | V | V | V | V | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
 | QinQ and EVC | P | P | C | P | P | P | ? | V | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
 | Port aggregation | T | P | C | T | V | V | V | V | Static bundle, min-links, fallback, member inheritance, hashing |
-| LACP | V | P | C | V | V | V | V | V | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
+| LACP | V | P | C | V | V | V | V | V | Active and passive, member timers, system and port priorities, minimum links and review interval, maximum active members, standby, suspension and fallback |
 
 ## Switching
 

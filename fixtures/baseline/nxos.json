@@ -5161,6 +5161,548 @@
       }
     }
   },
+  "nxos-lacp-active-dual": {
+    "native_sha256": "7eda9420564c8336b65ddf823ac75e9bff5bbfd1377d160c1ae9862d25c0f2a2",
+    "statements": 12,
+    "syntax_sha256": "962bb41d0a52a19d9fd642cce634cd1e127c22c1213ca655e0bf98c3ac7ae876",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "partner bundle 12",
+                "name": "port-channel12"
+              },
+              "name": "port-channel12"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 1024,
+                  "profile": "nxos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet1/2"
+              },
+              "name": "Ethernet1/2"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 2048,
+                  "profile": "nxos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet1/3"
+              },
+              "name": "Ethernet1/3"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lacp": {
+              "profile": "nxos",
+              "system-priority": 4096
+            },
+            "nxos-feature": [
+              "lacp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-lacp-aggregate-elsewhere": {
+    "native_sha256": "d33efdcd2de90048523d9800f0e0042d25743699364fd68a4864a65aec8ac07f",
+    "statements": 5,
+    "syntax_sha256": "743a5805c8960fd5a1c6fde13cda4c64328b9591d3f372acaa2bde33c4a13166",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "passive"
+                },
+                "lacp": {
+                  "port-priority": 1,
+                  "profile": "nxos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet1/7"
+              },
+              "name": "Ethernet1/7"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "lacp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-lacp-edge-individual": {
+    "native_sha256": "59c01bd917b44c7963a2f09f34dc97d9f8310219c6e6072bf67203bd872f4473",
+    "statements": 9,
+    "syntax_sha256": "ac68d217eebdd631e491e6ec83e5a00933110ca3d5cab35f91840644e90d1ef2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "partner bundle 12",
+                "lacp": {
+                  "profile": "nxos",
+                  "suspend-individual": false
+                },
+                "name": "port-channel12"
+              },
+              "name": "port-channel12"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 1024,
+                  "profile": "nxos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet1/6"
+              },
+              "name": "Ethernet1/6"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lacp": {
+              "profile": "nxos",
+              "system-priority": 4096
+            },
+            "nxos-feature": [
+              "lacp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-lacp-edge-suspend": {
+    "native_sha256": "a53ad9329cbd5618edbd61e28337766d56a90598ea9f55359a8369abaf1114fe",
+    "statements": 9,
+    "syntax_sha256": "daf396cebc046b0259b0855f93bf8672bf656f26c8817c6c6b5df501c50e9744",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "partner bundle 12",
+                "lacp": {
+                  "profile": "nxos",
+                  "suspend-individual": true
+                },
+                "name": "port-channel12"
+              },
+              "name": "port-channel12"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 1024,
+                  "profile": "nxos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet1/6"
+              },
+              "name": "Ethernet1/6"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lacp": {
+              "profile": "nxos",
+              "system-priority": 4096
+            },
+            "nxos-feature": [
+              "lacp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-lacp-feature-missing": {
+    "native_sha256": "13ad2ce5076f2cfc3525257fb0b4cb20a6de833f084fc2fbb7bee01b202be4d5",
+    "statements": 7,
+    "syntax_sha256": "6b675158c87bf7b2b09b6ee8e24075883ba236341dbfd07203242c02b9924a7f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "partner bundle 12",
+                "name": "port-channel12"
+              },
+              "name": "port-channel12"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 1024,
+                  "profile": "nxos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet1/3"
+              },
+              "name": "Ethernet1/3"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lacp": {
+              "profile": "nxos",
+              "system-priority": 4096
+            }
+          }
+        }
+      }
+    }
+  },
+  "nxos-lacp-hot-standby": {
+    "native_sha256": "75751c98868a7106328772e62548c9b1493434f0fb38cc3a10001794aa900d5e",
+    "statements": 22,
+    "syntax_sha256": "6134d7e0eb53121365e7f78280057b31007e7403bfc83c169195cb10c92b1148",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "partner bundle 12",
+                "lacp": {
+                  "max-bundle": 3,
+                  "min-links": 2,
+                  "profile": "nxos"
+                },
+                "name": "port-channel12"
+              },
+              "name": "port-channel12"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 400,
+                  "profile": "nxos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet1/4"
+              },
+              "name": "Ethernet1/4"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 300,
+                  "profile": "nxos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet1/3"
+              },
+              "name": "Ethernet1/3"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 200,
+                  "profile": "nxos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet1/2"
+              },
+              "name": "Ethernet1/2"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 100,
+                  "profile": "nxos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet1/1"
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lacp": {
+              "profile": "nxos",
+              "system-priority": 4096
+            },
+            "nxos-feature": [
+              "lacp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-lacp-minimum-fragment": {
+    "native_sha256": "a85db1169002dc4b68c4c1f453520e0be7e68dea3f9e005c1597c3a5bb111ea6",
+    "statements": 9,
+    "syntax_sha256": "4801f528e79d7db496cfc343da77b22f8e2494f007cf5db21ce7a14d222f451e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "partner bundle 12",
+                "lacp": {
+                  "min-links": 2,
+                  "profile": "nxos"
+                },
+                "name": "port-channel12"
+              },
+              "name": "port-channel12"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 1024,
+                  "profile": "nxos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet1/4"
+              },
+              "name": "Ethernet1/4"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lacp": {
+              "profile": "nxos",
+              "system-priority": 4096
+            },
+            "nxos-feature": [
+              "lacp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-lacp-minimum-two": {
+    "native_sha256": "1c78e2b7ad67b426d77a809b48e90957ef645266f3988ceb7178d973c793d8b9",
+    "statements": 13,
+    "syntax_sha256": "650856e42344b478f006fbca2596039d0100d0f77ef5adc08f63b42994696b5e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "partner bundle 12",
+                "lacp": {
+                  "min-links": 2,
+                  "profile": "nxos"
+                },
+                "name": "port-channel12"
+              },
+              "name": "port-channel12"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 1024,
+                  "profile": "nxos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet1/4"
+              },
+              "name": "Ethernet1/4"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 2048,
+                  "profile": "nxos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet1/5"
+              },
+              "name": "Ethernet1/5"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lacp": {
+              "profile": "nxos",
+              "system-priority": 4096
+            },
+            "nxos-feature": [
+              "lacp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-lacp-n7k-extended-maximum": {
+    "native_sha256": "993ee2d89c03faca44a5a1099307eeb57095df2b9d0588de659e54fca07418f1",
+    "statements": 4,
+    "syntax_sha256": "d40ba123b3827079847c28f16658b0be12c847810e036d5f5f9d56b960349989",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lacp": {
+                  "max-bundle": 32,
+                  "min-links": 1,
+                  "profile": "nxos"
+                },
+                "name": "port-channel5"
+              },
+              "name": "port-channel5"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "lacp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-lacp-passive-dual": {
+    "native_sha256": "fdd63fd6cece21d749e9940b995124b4c984fb2b503f79620f2a378a223c25da",
+    "statements": 12,
+    "syntax_sha256": "2ee68ce7753888feb78305b026757130dfd68c11f0a1fc490db6e9636a418efa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "partner bundle 12",
+                "name": "port-channel12"
+              },
+              "name": "port-channel12"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "passive"
+                },
+                "lacp": {
+                  "port-priority": 1024,
+                  "profile": "nxos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet1/2"
+              },
+              "name": "Ethernet1/2"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "passive"
+                },
+                "lacp": {
+                  "port-priority": 2048,
+                  "profile": "nxos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet1/3"
+              },
+              "name": "Ethernet1/3"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lacp": {
+              "profile": "nxos",
+              "system-priority": 4096
+            },
+            "nxos-feature": [
+              "lacp"
+            ]
+          }
+        }
+      }
+    }
+  },
   "nxos-lacp-port-channel": {
     "native_sha256": "1e25a46463cb15c6b9527a3fd906deb2ed0c560894e86aee5810b93590460ba6",
     "statements": 7,
@@ -5187,6 +5729,36 @@
                 "trunk-allowed": "120,130"
               },
               "name": "port-channel7"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "lacp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-lacp-standalone-priority": {
+    "native_sha256": "ffef13d3d41d0c2d48c79679baef81057f2c0e3534cf407ee231d74364e81502",
+    "statements": 3,
+    "syntax_sha256": "cac7f3afc94e0fb68252097083a740e035f8806a335f09b05e53ce1582ae8936",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lacp": {
+                  "port-priority": 65535,
+                  "profile": "nxos"
+                },
+                "name": "Ethernet1/6"
+              },
+              "name": "Ethernet1/6"
             }
           ]
         },

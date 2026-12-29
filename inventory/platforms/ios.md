@@ -93,8 +93,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Routed Ethernet | T | [vendor-pass 10](#source-10) | — | [Strict 1](../../fixtures/research/ios.json#L507) | No switchport, unnumbered, v4/v6, VRF, secondary address |
 | 802.1Q subinterfaces | T | [vendor-pass 7](#source-7) · [documented 89](#source-89) | — | [Vector 4](../../fixtures/typed/ios.json#L1137) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
 | QinQ and EVC | P | — | — | [Strict 3](../../fixtures/research/ios.json#L1151) | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
-| Port aggregation | T | [vendor-pass 10](#source-10) | — | [Vector 1](../../fixtures/typed/ios.json#L2596) · [Strict 1](../../fixtures/research/ios.json#L493) | Static bundle, min-links, fallback, member inheritance, hashing |
-| LACP | V | — | — | [Vector 2](../../fixtures/typed/ios.json#L2552) · [Strict 2](../../fixtures/research/ios.json#L486) · [Inspect 1](../../fixtures/research/ios.json#L59) | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
+| Port aggregation | T | [vendor-pass 10](#source-10) · [documented 957](#source-957) | — | [Vector 1](../../fixtures/typed/ios.json#L2596) · [Strict 1](../../fixtures/research/ios.json#L493) | Static bundle, min-links, fallback, member inheritance, hashing |
+| LACP | V | [documented 957](#source-957) | — | [Vector 2](../../fixtures/typed/ios.json#L2552) · [Strict 10](../../fixtures/research/ios.json#L486) · [Inspect 1](../../fixtures/research/ios.json#L59) | Active and passive, member timers, system and port priorities, minimum links and review interval, maximum active members, standby, suspension and fallback |
 
 ## Switching
 
@@ -477,3 +477,9 @@ The IOSv exclusion is image-specific. The overlay command history starts with IO
 **documented** · [Catalyst 2960 IOS 15.0(2)SE](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/command/reference/cr2960/cli1.html)
 
 Default RADIUS authentication and network authorization. Accounting lists can select named groups. Validate switch access and RADIUS availability on an isolated port.
+
+### Source 957
+
+**documented** · [Catalyst 2960 IOS 15.2(2)E Ethernet aggregation](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_layer2_etherchanl_2960_2960s_cg.html)
+
+Member priority and rate, system priority and port-channel minimum. Confirm the switch model and the virtual image separately.

@@ -165,6 +165,7 @@ Review [tracked static routes on IOS and IOS XE](docs/tracked-static-routes.md),
 - [Recovery settings](docs/recovery.md) covers VyOS history, unconfirmed commits and watchdogs alongside switch hardware cases.
 - [EOS MLAG and NX-OS vPC pairs](docs/ethernet-pairs.md) explains the offline `check-pair` command and the two-sided Ethernet cases.
 - [EOS spanning tree](docs/eos-spanning-tree.md) covers MST priorities, port types and BPDU Guard.
+- [Ethernet LACP](docs/lacp.md) covers Catalyst, Nexus and EOS controls and a [two-member failover trial](lab/eos/lacp/README.md) with a Linux bond.
 - [IOS XR Ethernet bundles](docs/xr-bundles.md) and [VyOS bonding](docs/vyos-bonds.md) cover member links and thresholds.
 - [NX-OS management routes](docs/nxos-vrf-routes.md) covers IPv4 next hops inside the management VRF.
 - [Hardware profiles and capacity alerts](docs/resource-controls.md) cover SDM, egress TCAM budgets, XR classifier keys, routing scale, EOS slice alerts, QFP loads and VyOS connection limits.

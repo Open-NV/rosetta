@@ -50,6 +50,9 @@ ios,research,ios-gre,gre-source-interface,1
 ios,research,ios-igmp-snooping,snooping-vlan,1
 ios,research,ios-ip-sla-icmp,probe-source-interface,1
 ios,research,ios-ip-sla-track,probe-source-interface,1
+ios,research,ios-lacp-aggregate-elsewhere,lacp-port-channel,1
+ios,research,ios-lacp-minimum-fragment,lacp-minimum-members,1
+ios,research,ios-lacp-standalone-priority,lacp-member-channel-group,1
 ios,research,ios-ldp-router-id,ldp-router-id-interface,1
 ios,research,ios-mab-global-and-access,dot1x-default-authentication,1
 ios,research,ios-management-aaa-session-auth,aaa-new-model,1
@@ -154,6 +157,9 @@ iosxe,research,iosxe-igmp-snooping-querier-off,snooping-vlan,1
 iosxe,research,iosxe-igmp-snooping-two-vlans,snooping-vlan,1
 iosxe,research,iosxe-igmp-snooping-two-vlans,snooping-vlan,2
 iosxe,research,iosxe-ipsec-ikev2-profile,ipsec-external-ike-authentication-material,1
+iosxe,research,iosxe-lacp-aggregate-elsewhere,lacp-port-channel,1
+iosxe,research,iosxe-lacp-minimum-fragment,lacp-minimum-members,1
+iosxe,research,iosxe-lacp-standalone-priority,lacp-member-channel-group,1
 iosxe,research,iosxe-ldp-router-id,ldp-router-id-interface,1
 iosxe,research,iosxe-mab-global-and-access,dot1x-default-authentication,1
 iosxe,research,iosxe-macsec-physical-link,interface-macsec-policy,1
@@ -458,6 +464,12 @@ nxos,research,nxos-l2vpn-vpws-access-circuit,nx-l2vpn-evc-feature,1
 nxos,research,nxos-l2vpn-vpws-access-circuit,nx-l2vpn-feature,1
 nxos,research,nxos-l2vpn-vpws-access-circuit,nx-l2vpn-mpls-feature-set,1
 nxos,research,nxos-l2vpn-vpws-access-circuit,nx-l2vpn-xconnect-pseudowire,1
+nxos,research,nxos-lacp-aggregate-elsewhere,lacp-port-channel,1
+nxos,research,nxos-lacp-feature-missing,nxos-lacp-feature,1
+nxos,research,nxos-lacp-minimum-fragment,lacp-minimum-members,1
+nxos,research,nxos-lacp-n7k-extended-maximum,lacp-aggregate-members,1
+nxos,research,nxos-lacp-n7k-extended-maximum,lacp-minimum-members,1
+nxos,research,nxos-lacp-standalone-priority,lacp-member-channel-group,1
 nxos,research,nxos-ldp-router-id,ldp-router-id-interface,1
 nxos,research,nxos-macsec-interface,interface-macsec-policy,1
 nxos,research,nxos-macsec-port-channel-member,interface-macsec-policy,1
@@ -755,6 +767,13 @@ eos,research,eos-gre-tunnel,gre-source-interface,1
 eos,research,eos-igmp-snooping,snooping-vlan,1
 eos,research,eos-ipsec-ike-sa-policy-reference,eos-ipsec-external-authentication-material,1
 eos,research,eos-isis-redistribute-static,isis-process-route-map,1
+eos,research,eos-lacp-aggregate-elsewhere,lacp-port-channel,1
+eos,research,eos-lacp-first-active-member,lacp-port-channel,1
+eos,research,eos-lacp-minimum-fragment,lacp-minimum-members,1
+eos,research,eos-lacp-minimum-two-routed-bundle,lacp-aggregate-members,1
+eos,research,eos-lacp-minimum-two-routed-bundle,lacp-minimum-members,1
+eos,research,eos-lacp-second-active-member,lacp-port-channel,1
+eos,research,eos-lacp-standalone-priority,lacp-member-channel-group,1
 eos,research,eos-ldp-pseudowire,eos-pseudowire-endpoint,1
 eos,research,eos-management-vrf-http-api,eos-http-api-vrf,1
 eos,research,eos-mgmt-ssh-access-list,eos-ssh-ipv4-acl,1

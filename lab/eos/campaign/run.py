@@ -620,6 +620,10 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = SWITCH_CASE_SET_PATH.with_name("isis-mt-v1.json")
     elif case_set_id in {"eos-gateway-v1", "eos-gateway-v2", "eos-gateway-v3", "eos-isis-peer-v1"}:
         manifest_path = SWITCH_CASE_SET_PATH.with_name(case_set_id[4:] + ".json")
+    elif case_set_id == "eos-lacp-minimum-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("lacp-minimum-v1.json")
+    elif case_set_id == "eos-lacp-peer-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("lacp-peer-v1.json")
     elif case_set_id == "eos-rip-peer-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("rip-peer-v1.json")
     elif case_set_id == "eos-stp-v1":
@@ -791,6 +795,8 @@ def _global_statement(line: str) -> bool:
         "mpls ip",
     } or line.startswith(
         (
+            "lacp system-priority ",
+            "port-channel min-links review interval ",
             "hardware counter feature ip ",
             "ip routing vrf ",
             "ip prefix-list ",
@@ -1134,6 +1140,8 @@ def run_campaign(
             "eos-gateway-v2",
             "eos-gateway-v3",
             "eos-isis-peer-v1",
+            "eos-lacp-peer-v1",
+            "eos-lacp-minimum-v1",
             "eos-isis-mt-v1",
             "eos-ethernet-policy-v1",
             "eos-standard-acl-v1",

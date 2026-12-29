@@ -30,6 +30,8 @@ module opennv-rosetta {
        Represent interface NBAR discovery, EOS RSVP-P2MP multicast
        VPNs and EVPN interconnect with local and remote route targets.
        Add IOS XR NCS 540 IKEv2 proposals, policies and tunnel transforms.
+       Represent Catalyst, Nexus and EOS Ethernet aggregation controls,
+       including member priorities, minimum links and failure policy.
        Keep centralized Controller policies in opennv-sdwan-controller.";
   }
   revision 2026-12-28 {
@@ -6081,6 +6083,24 @@ module opennv-rosetta {
             mandatory true;
           }
         }
+        container lacp {
+          presence "Explicit LACP system controls for a switch profile.";
+          leaf profile {
+            type enumeration { enum ios; enum iosxe; enum nxos; enum eos; }
+            mandatory true;
+          }
+          leaf system-priority {
+            type uint16;
+            must "../profile = 'eos' or . > 0";
+          }
+          leaf min-links-review-interval {
+            type uint16 { range "0..600"; }
+            units seconds;
+            must "../profile = 'eos'";
+            description "Zero disables the timer for all port channels on EOS.";
+          }
+          must "system-priority or min-links-review-interval";
+        }
         container dot1x {
           presence "Explicit system-wide 802.1X authenticator enablement.";
           leaf profile {
@@ -7482,6 +7502,51 @@ module opennv-rosetta {
             must "not(../edge-port)";
           }
           leaf eos-bpdu-guard { type boolean; }
+          container lacp {
+            presence "Explicit port-channel or member controls. Membership is configured separately.";
+            leaf profile {
+              type enumeration { enum ios; enum iosxe; enum nxos; enum eos; }
+              mandatory true;
+            }
+            leaf port-priority { type uint16; must "../profile = 'eos' or . > 0"; }
+            leaf rate {
+              type enumeration { enum fast; enum normal; }
+              must "../profile != 'nxos' or . = 'fast'";
+            }
+            leaf min-links {
+              type uint16;
+              must "../profile = 'eos' or (../profile = 'nxos' and . >= 1 and . <= 32) or"
+                 + " ((../profile = 'ios' or ../profile = 'iosxe') and . >= 2 and . <= 8)";
+              must "../profile != 'iosxe' or number(substring(../../name, 13)) <= 128 or . <= 4";
+            }
+            leaf max-bundle {
+              type uint8 { range "1..32"; }
+              must "../profile = 'nxos' or (../profile = 'iosxe' and . <= 8)";
+              must "not(../min-links) or ../min-links < . or (../profile = 'nxos' and ../min-links = .)";
+            }
+            leaf suspend-individual { type boolean; must "../profile = 'nxos'"; }
+            leaf fallback-mode {
+              type enumeration { enum static; enum individual; }
+              must "../profile = 'eos'";
+            }
+            leaf fallback-timeout {
+              type uint16 { range "1..300"; }
+              units seconds;
+              must "../profile = 'eos'";
+            }
+            must "port-priority or rate or min-links or max-bundle or suspend-individual or fallback-mode or fallback-timeout";
+            must "not((port-priority or rate) and (min-links or max-bundle or suspend-individual or fallback-mode or fallback-timeout))";
+            must "not(../channel-group) or ((port-priority or rate) and ../channel-group/mode != 'on')";
+            must "(port-priority or rate) or"
+               + " (re-match(translate(../name, 'PORTCHANNEL', 'portchannel'), 'port-channel *[1-9][0-9]{0,4}')"
+               + " and number(substring(../name, 13)) <= 65535)";
+            must "not(port-priority or rate) or"
+               + " (profile = 'eos' and re-match(translate(../name, 'ETHRN', 'ethrn'), 'ethernet[0-9]+(/[0-9]+){0,2}')) or"
+               + " (profile = 'nxos' and re-match(translate(../name, 'ETHRN', 'ethrn'), 'ethernet[0-9]+/[0-9]+(/[0-9]+)?')) or"
+               + " ((profile = 'ios' or profile = 'iosxe') and"
+               + " re-match(translate(../name, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'),"
+               + " '(ethernet|fastethernet|gigabitethernet|tengigabitethernet|twentyfivegige|fortygigabitethernet|hundredgige|fa|gi|te|twe|fo|hu)[0-9]+(/[0-9]+){1,4}'))";
+          }
           container channel-group {
             presence "Explicit membership of an aggregate interface.";
             leaf id { type uint16 { range "1..65535"; } mandatory true; }

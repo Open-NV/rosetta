@@ -1,0 +1,65 @@
+{
+  "case_set_id": "eos-lacp-minimum-v1",
+  "config_sha256": "78b34f5e5b0d168889f6dad2e9855cfa0523523f3206d789c93e658888ab196b",
+  "worker_sha256": "5d2b997f4899d77b479c96a253ba414dfd50660520a381808178d331f3c2cf56",
+  "base_sha256": "1c1d872126574365a92827351192bff5d30bfe927ac0102949eddd2d4a1e0a44",
+  "captured_utc": "2026-12-29T10:24:01.621416+00:00",
+  "network_mode": "none",
+  "peer_namespaces": [
+    "rosetta-lacp",
+    "rosetta-far"
+  ],
+  "peer_bond": "802.3ad",
+  "min_links": 2,
+  "review_interval": 0,
+  "observations": [
+    {
+      "line_protocol": "up",
+      "actor_collecting_distributing": [
+        2,
+        3
+      ],
+      "partner_collecting_distributing": [
+        2,
+        3
+      ],
+      "linux_collecting_distributing": [
+        2,
+        3
+      ],
+      "phase": "both",
+      "far_to_bond": 3,
+      "far_to_gateway": 3
+    },
+    {
+      "line_protocol": "lowerLayerDown",
+      "link_status": "notconnect",
+      "peer_admin_up": [
+        3
+      ],
+      "phase": "loss-2",
+      "far_to_bond": 0,
+      "far_to_gateway": 3
+    },
+    {
+      "line_protocol": "up",
+      "actor_collecting_distributing": [
+        2,
+        3
+      ],
+      "partner_collecting_distributing": [
+        2,
+        3
+      ],
+      "linux_collecting_distributing": [
+        2,
+        3
+      ],
+      "phase": "restored",
+      "far_to_bond": 3,
+      "far_to_gateway": 3
+    }
+  ],
+  "pings_per_phase": 3,
+  "raw_cli_retained": false
+}

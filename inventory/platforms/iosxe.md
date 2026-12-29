@@ -92,8 +92,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Routed Ethernet | V | [local-readback 504](#source-504) · [local-readback 530](#source-530) · [local-readback 591](#source-591) · [local-readback 602](#source-602) · [local-readback 612](#source-612) · [local-incomplete 613](#source-613) · [local-readback 619](#source-619) · [local-readback 709](#source-709) | — | [Strict 1](../../fixtures/research/iosxe.json#L1067) | No switchport, unnumbered, v4/v6, VRF, secondary address |
 | 802.1Q subinterfaces | T | [vendor-pass 12](#source-12) · [caveat 13](#source-13) · [documented 90](#source-90) | [Path](../schema/search.md#match-iosxe-802-1q-subinterfaces) | [Vector 4](../../fixtures/typed/iosxe.json#L1361) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
 | QinQ and EVC | P | [documented 91](#source-91) | [Path](../schema/search.md#match-iosxe-qinq-and-evc) | [Vector 1](../../fixtures/typed/iosxe.json#L1449) · [Strict 4](../../fixtures/research/iosxe.json#L1921) | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
-| Port aggregation | P | — | [Path](../schema/search.md#match-iosxe-port-aggregation) | [Vector 1](../../fixtures/typed/iosxe.json#L2906) · [Strict 1](../../fixtures/research/iosxe.json#L1809) | Static bundle, min-links, fallback, member inheritance, hashing |
-| LACP | P | — | [Path](../schema/search.md#match-iosxe-lacp) | [Vector 2](../../fixtures/typed/iosxe.json#L2862) · [Strict 1](../../fixtures/research/iosxe.json#L1802) · [Inspect 1](../../fixtures/research/iosxe.json#L59) | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
+| Port aggregation | P | [documented 958](#source-958) | [Path](../schema/search.md#match-iosxe-port-aggregation) | [Vector 1](../../fixtures/typed/iosxe.json#L2906) · [Strict 1](../../fixtures/research/iosxe.json#L1809) | Static bundle, min-links, fallback, member inheritance, hashing |
+| LACP | P | [documented 958](#source-958) | [Path](../schema/search.md#match-iosxe-lacp) | [Vector 2](../../fixtures/typed/iosxe.json#L2862) · [Strict 11](../../fixtures/research/iosxe.json#L1802) · [Inspect 1](../../fixtures/research/iosxe.json#L59) | Active and passive, member timers, system and port priorities, minimum links and review interval, maximum active members, standby, suspension and fallback |
 
 ## Switching
 
@@ -698,3 +698,9 @@ The wired procedure specifies the default RADIUS selection. Confirm named list a
 **caveat** · [Catalyst 9300 IOS XE 17.8 command reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-8/command_reference/b_178_9300_cr/security_commands.html)
 
 Reauthentication supports up to 1073741823 seconds from 17.5.1. Check downgrade compatibility above the previous 65535 second limit.
+
+### Source 958
+
+**documented** · [Catalyst 9300 IOS XE 17.10 Ethernet aggregation](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-10/configuration_guide/lyr2/b_1710_lyr2_9300_cg/configuring_etherchannels.html)
+
+Autonomous Catalyst member selection, active-link ceiling and minimum. Hardware limits vary by group number. Other XE families can use different syntax.

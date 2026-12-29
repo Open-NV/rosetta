@@ -52,7 +52,7 @@ Interfaces|Routed Ethernet|No switchport, unnumbered, v4/v6, VRF, secondary addr
 Interfaces|802.1Q subinterfaces|Native, tagged, VLAN ID, TPID, parent MTU and VRF|T|T|C|V|V|V|V|V
 Interfaces|QinQ and EVC|Inner/outer tags, service instance, match ranges, rewrite, bridge domain|P|P|C|P|P|P|?|V
 Interfaces|Port aggregation|Static bundle, min-links, fallback, member inheritance, hashing|T|P|C|T|V|V|V|V
-Interfaces|LACP|Active/passive, fast/slow, priority, max bundle, suspend and bypass|V|P|C|V|V|V|V|V
+Interfaces|LACP|Active and passive, member timers, system and port priorities, minimum links and review interval, maximum active members, standby, suspension and fallback|V|P|C|V|V|V|V|V
 Switching|VLAN database|Single, list, range, name, suspension and reserved IDs|V|P|C|V|P|V|V|V
 Switching|Access VLAN|Untagged PVID, voice, auxiliary, access fallback and default VLAN|V|P|C|V|P|V|V|V
 Switching|Trunk VLANs|Native, allowed all/none, add/remove/except, disjoint ranges and tagging|V|P|C|V|P|V|V|V

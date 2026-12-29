@@ -5143,11 +5143,407 @@
       }
     }
   },
+  "ios-lacp-active-dual": {
+    "native_sha256": "3d55ca16871aa22c02069924b9b0f4a3af47c43e2a0e97269844c9a4b18663b2",
+    "statements": 11,
+    "syntax_sha256": "2189b22bac8ce98ccbaa468ee464a82258ec3c146b3fa2c5d39ae12b5d627494",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "partner bundle 12",
+                "name": "Port-channel12"
+              },
+              "name": "Port-channel12"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 1024,
+                  "profile": "ios",
+                  "rate": "fast"
+                },
+                "name": "GigabitEthernet1/0/2"
+              },
+              "name": "GigabitEthernet1/0/2"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 2048,
+                  "profile": "ios",
+                  "rate": "fast"
+                },
+                "name": "GigabitEthernet1/0/3"
+              },
+              "name": "GigabitEthernet1/0/3"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lacp": {
+              "profile": "ios",
+              "system-priority": 4096
+            }
+          }
+        }
+      }
+    }
+  },
+  "ios-lacp-aggregate-elsewhere": {
+    "native_sha256": "097f9fec3d10a1d14d346f93ae4e1e3fff49a5ef4b098706a301633213e7cf81",
+    "statements": 4,
+    "syntax_sha256": "37b86b3e5ce396c00c245f1a666bb6788b0074f8b9824410859bd93e399c1c76",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "passive"
+                },
+                "lacp": {
+                  "port-priority": 1,
+                  "profile": "ios",
+                  "rate": "fast"
+                },
+                "name": "GigabitEthernet1/0/7"
+              },
+              "name": "GigabitEthernet1/0/7"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-lacp-minimum-fragment": {
+    "native_sha256": "84e371c51c15c0007341f9c7436604714d58b4d6c594caa02a430aca2306717f",
+    "statements": 8,
+    "syntax_sha256": "3eb9e72b46f71aa387264b47068870124784e7b9a954df5f1aef4db79e022b40",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "partner bundle 12",
+                "lacp": {
+                  "min-links": 2,
+                  "profile": "ios"
+                },
+                "name": "Port-channel12"
+              },
+              "name": "Port-channel12"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 1024,
+                  "profile": "ios",
+                  "rate": "fast"
+                },
+                "name": "GigabitEthernet1/0/4"
+              },
+              "name": "GigabitEthernet1/0/4"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lacp": {
+              "profile": "ios",
+              "system-priority": 4096
+            }
+          }
+        }
+      }
+    }
+  },
+  "ios-lacp-minimum-two": {
+    "native_sha256": "554d2d12af7059929af6ca48d4fba7b3b5f96389938f7d7c259d754563c6014c",
+    "statements": 12,
+    "syntax_sha256": "ff5489e78231ad6d8b18d480885f49cfca89a546a2903fdecd1752569a885db8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "partner bundle 12",
+                "lacp": {
+                  "min-links": 2,
+                  "profile": "ios"
+                },
+                "name": "Port-channel12"
+              },
+              "name": "Port-channel12"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 1024,
+                  "profile": "ios",
+                  "rate": "fast"
+                },
+                "name": "GigabitEthernet1/0/4"
+              },
+              "name": "GigabitEthernet1/0/4"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 2048,
+                  "profile": "ios",
+                  "rate": "fast"
+                },
+                "name": "GigabitEthernet1/0/5"
+              },
+              "name": "GigabitEthernet1/0/5"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lacp": {
+              "profile": "ios",
+              "system-priority": 4096
+            }
+          }
+        }
+      }
+    }
+  },
+  "ios-lacp-normal-rate": {
+    "native_sha256": "aecfcf8959dbc524411b8ad867061006b77738223353fda2a1d40d6810585980",
+    "statements": 7,
+    "syntax_sha256": "b73dd2100a589d958c1e856a87caef0af2e4feef4972535885ba75ec135004bc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "partner bundle 12",
+                "name": "Port-channel12"
+              },
+              "name": "Port-channel12"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 65535,
+                  "profile": "ios",
+                  "rate": "normal"
+                },
+                "name": "GigabitEthernet1/0/8"
+              },
+              "name": "GigabitEthernet1/0/8"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lacp": {
+              "profile": "ios",
+              "system-priority": 4096
+            }
+          }
+        }
+      }
+    }
+  },
+  "ios-lacp-passive-dual": {
+    "native_sha256": "bc3bd6497f8083f8e85087fb523dd886f9cf181fcd63d7948e600a3f2c1100a3",
+    "statements": 11,
+    "syntax_sha256": "fe71426c5afa8f6a118f37207cbbfd974f08a20a4720664c476fdb929289225d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "partner bundle 12",
+                "name": "Port-channel12"
+              },
+              "name": "Port-channel12"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "passive"
+                },
+                "lacp": {
+                  "port-priority": 1024,
+                  "profile": "ios",
+                  "rate": "fast"
+                },
+                "name": "GigabitEthernet1/0/2"
+              },
+              "name": "GigabitEthernet1/0/2"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "passive"
+                },
+                "lacp": {
+                  "port-priority": 2048,
+                  "profile": "ios",
+                  "rate": "fast"
+                },
+                "name": "GigabitEthernet1/0/3"
+              },
+              "name": "GigabitEthernet1/0/3"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lacp": {
+              "profile": "ios",
+              "system-priority": 4096
+            }
+          }
+        }
+      }
+    }
+  },
   "ios-lacp-port-channel": {
     "native_sha256": "6a541f3f457fa4469d8703cc922e736fca068568611e8d76e9c456001062f220",
     "statements": 6,
     "syntax_sha256": "f9760ca5f034901e89b1aa5a02a1fe9c278184d767b00ffd598666b279c3ebaf",
     "typed": null
+  },
+  "ios-lacp-standalone-priority": {
+    "native_sha256": "e4f0015fb7ae984faa6d2c2a0da84b80407acb9bdde668bd9501682ebc96657b",
+    "statements": 2,
+    "syntax_sha256": "e2f365d9b9edcad040d3607f421ecd97fb2ca8c47e4e569b082a9863e84bf06f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lacp": {
+                  "port-priority": 65535,
+                  "profile": "ios"
+                },
+                "name": "GigabitEthernet1/0/6"
+              },
+              "name": "GigabitEthernet1/0/6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-lacp-three-port-range": {
+    "native_sha256": "1e9e4f577edd88144071c373ceb4cd4d9699c4003c78ebd093acc45042ab8f58",
+    "statements": 8,
+    "syntax_sha256": "6bee8cddba86e939ab4c509f10d031f6369e322dac03dd1086a063b7b9db7eaa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "partner bundle 12",
+                "lacp": {
+                  "min-links": 2,
+                  "profile": "ios"
+                },
+                "name": "Port-channel12"
+              },
+              "name": "Port-channel12"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 8000,
+                  "profile": "ios",
+                  "rate": "fast"
+                },
+                "name": "GigabitEthernet1/0/2"
+              },
+              "name": "GigabitEthernet1/0/2"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 8000,
+                  "profile": "ios",
+                  "rate": "fast"
+                },
+                "name": "GigabitEthernet1/0/3"
+              },
+              "name": "GigabitEthernet1/0/3"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 8000,
+                  "profile": "ios",
+                  "rate": "fast"
+                },
+                "name": "GigabitEthernet1/0/4"
+              },
+              "name": "GigabitEthernet1/0/4"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lacp": {
+              "profile": "ios",
+              "system-priority": 4096
+            }
+          }
+        }
+      }
+    }
   },
   "ios-ldp-router-id": {
     "native_sha256": "28f72fae98764d7306dcc801d956d586edaff7af536c3d52e57f0c856e179dc7",

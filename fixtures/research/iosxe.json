@@ -2973,5 +2973,75 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/command_reference/b_1717_9300_cr/security_commands.html",
     "assumption": "Exercise named server group selection in a default list. Verify this against the release and interface procedure, which explicitly shows group radius.",
     "native": "aaa new-model\nradius server RAD1\n address ipv4 192.0.2.61\n!\nradius server RAD2\n address ipv4 192.0.2.62\n!\naaa group server radius SITE-1\n server name RAD1\n!\naaa group server radius SITE-2\n server name RAD2\n!\naaa authentication dot1x default group SITE-2\naaa authorization network default group SITE-1\ndot1x system-auth-control\ninterface GigabitEthernet1/0/8\n switchport mode access\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication host-mode multi-auth\n authentication order mab dot1x\n authentication priority dot1x mab\n authentication periodic\n authentication timer reauthenticate server\n dot1x timeout quiet-period 30\n dot1x timeout tx-period 15\n dot1x max-reauth-req 4\n"
+  },
+  {
+    "id": "iosxe-lacp-active-dual",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-10/configuration_guide/lyr2/b_1710_lyr2_9300_cg/configuring_etherchannels.html",
+    "assumption": "Use active members with distinct priorities and fast timeout requests. Assume an active partner, matching speed and duplex. Verify real collecting and distributing state before counting either link.",
+    "native": "lacp system-priority 4096\ninterface Port-channel12\n description partner bundle 12\n!\ninterface GigabitEthernet1/0/2\n channel-group 12 mode active\n lacp port-priority 1024\n lacp rate fast\n!\ninterface GigabitEthernet1/0/3\n channel-group 12 mode active\n lacp port-priority 2048\n lacp rate fast\n!\n"
+  },
+  {
+    "id": "iosxe-lacp-passive-dual",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-10/configuration_guide/lyr2/b_1710_lyr2_9300_cg/configuring_etherchannels.html",
+    "assumption": "Use passive members with distinct priorities and fast timeout requests. Assume an active partner, matching speed and duplex. Verify real collecting and distributing state before counting either link.",
+    "native": "lacp system-priority 4096\ninterface Port-channel12\n description partner bundle 12\n!\ninterface GigabitEthernet1/0/2\n channel-group 12 mode passive\n lacp port-priority 1024\n lacp rate fast\n!\ninterface GigabitEthernet1/0/3\n channel-group 12 mode passive\n lacp port-priority 2048\n lacp rate fast\n!\n"
+  },
+  {
+    "id": "iosxe-lacp-minimum-two",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-10/configuration_guide/lyr2/b_1710_lyr2_9300_cg/configuring_etherchannels.html",
+    "assumption": "Require two eligible links. Verify the loss threshold, remote state and recovery on the chosen platform. An explicit member count cannot prove operational synchronization.",
+    "native": "lacp system-priority 4096\ninterface Port-channel12\n description partner bundle 12\n port-channel min-links 2\n!\ninterface GigabitEthernet1/0/4\n channel-group 12 mode active\n lacp port-priority 1024\n lacp rate fast\n!\ninterface GigabitEthernet1/0/5\n channel-group 12 mode active\n lacp port-priority 2048\n lacp rate fast\n!\n"
+  },
+  {
+    "id": "iosxe-lacp-minimum-fragment",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-10/configuration_guide/lyr2/b_1710_lyr2_9300_cg/configuring_etherchannels.html",
+    "assumption": "Deliberately omit the second member from the input. The port-channel threshold should remain unresolved until the remaining membership is supplied.",
+    "native": "lacp system-priority 4096\ninterface Port-channel12\n description partner bundle 12\n port-channel min-links 2\n!\ninterface GigabitEthernet1/0/4\n channel-group 12 mode active\n lacp port-priority 1024\n lacp rate fast\n!\n"
+  },
+  {
+    "id": "iosxe-lacp-standalone-priority",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-10/configuration_guide/lyr2/b_1710_lyr2_9300_cg/configuring_etherchannels.html",
+    "assumption": "Keep the physical port priority as a fragment. A missing channel group is a separate unresolved reference and does not imply automatic negotiation.",
+    "native": "interface GigabitEthernet1/0/6\n lacp port-priority 65535\n"
+  },
+  {
+    "id": "iosxe-lacp-aggregate-elsewhere",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-10/configuration_guide/lyr2/b_1710_lyr2_9300_cg/configuring_etherchannels.html",
+    "assumption": "Capture the member declaration without its logical interface. Resolve that aggregate from a complete configuration before deployment.",
+    "native": "interface GigabitEthernet1/0/7\n channel-group 12 mode passive\n lacp port-priority 1\n lacp rate fast\n!\n"
+  },
+  {
+    "id": "iosxe-lacp-normal-rate",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-10/configuration_guide/lyr2/b_1710_lyr2_9300_cg/configuring_etherchannels.html",
+    "assumption": "Explicitly request the normal timer and the highest numeric priority. A target may remove a default from its running configuration.",
+    "native": "lacp system-priority 4096\ninterface Port-channel12\n description partner bundle 12\n!\ninterface GigabitEthernet1/0/8\n channel-group 12 mode active\n lacp port-priority 65535\n lacp rate normal\n!\n"
+  },
+  {
+    "id": "iosxe-lacp-three-port-range",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-10/configuration_guide/lyr2/b_1710_lyr2_9300_cg/configuring_etherchannels.html",
+    "assumption": "Expand a contiguous Ethernet range and retain the membership, priority and rate on each interface. Inspect the expanded ports before applying the template.",
+    "native": "lacp system-priority 4096\ninterface Port-channel12\n description partner bundle 12\n port-channel min-links 2\n!\ninterface range Gi 1/0/2 - 4\n channel-group 12 mode active\n lacp port-priority 8000\n lacp rate fast\n"
+  },
+  {
+    "id": "iosxe-lacp-hot-standby",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-10/configuration_guide/lyr2/b_1710_lyr2_9300_cg/configuring_etherchannels.html",
+    "assumption": "Four members compete for three active positions. The minimum of two permits one more loss after promotion. Verify the controlling system and standby choice on the target.",
+    "native": "lacp system-priority 4096\ninterface Port-channel12\n description partner bundle 12\n port-channel min-links 2\n lacp max-bundle 3\n!\ninterface GigabitEthernet1/0/4\n channel-group 12 mode active\n lacp port-priority 400\n lacp rate fast\n!\ninterface GigabitEthernet1/0/3\n channel-group 12 mode active\n lacp port-priority 300\n lacp rate fast\n!\ninterface GigabitEthernet1/0/2\n channel-group 12 mode active\n lacp port-priority 200\n lacp rate fast\n!\ninterface GigabitEthernet1/0/1\n channel-group 12 mode active\n lacp port-priority 100\n lacp rate fast\n!\n"
+  },
+  {
+    "id": "iosxe-lacp-higher-channel",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=988",
+    "assumption": "Exercise the four-link minimum documented for channel numbers above 128 on the Catalyst 9300. Validate the number of supported channels and physical links on the deployed switch.",
+    "native": "lacp system-priority 4096\ninterface Port-channel129\n description partner bundle 129\n port-channel min-links 4\n!\ninterface GigabitEthernet1/0/1\n channel-group 129 mode active\n lacp port-priority 100\n lacp rate fast\n!\ninterface GigabitEthernet1/0/2\n channel-group 129 mode active\n lacp port-priority 200\n lacp rate fast\n!\ninterface GigabitEthernet1/0/3\n channel-group 129 mode active\n lacp port-priority 300\n lacp rate fast\n!\ninterface GigabitEthernet1/0/4\n channel-group 129 mode active\n lacp port-priority 400\n lacp rate fast\n!\n"
   }
 ]

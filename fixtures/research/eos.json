@@ -30,7 +30,7 @@
   {
     "id": "eos-port-channel-lacp",
     "feature": "lacp-port-channel",
-    "source": "https://www.arista.com/en/um-eos/eos-vlans",
+    "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
     "assumption": "EOS 4.x; member ports must be compatible and connected to a matching LACP peer.",
     "native": "interface Port-Channel10\n   description lab LACP bundle\n   switchport mode trunk\n   switchport trunk allowed vlan 120,130\ninterface Ethernet4\n   channel-group 10 mode active\ninterface Ethernet5\n   channel-group 10 mode active\n"
   },
@@ -2301,5 +2301,145 @@
     "source": "https://www.arista.com/en/um-eos/eos-control-plane-security",
     "assumption": "Use the lower documented idle timeout for individually authenticated hosts. This offline boundary assumes a working RADIUS policy and does not measure expiry.",
     "native": "dot1x system-auth-control\ninterface Ethernet8\n   dot1x pae authenticator\n   dot1x port-control auto\n   dot1x host-mode multi-host authenticated\n   dot1x timeout idle-host 10 seconds\n"
+  },
+  {
+    "id": "eos-lacp-active-dual",
+    "feature": "lacp-port-channel",
+    "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
+    "assumption": "Use active members with distinct priorities and fast timeout requests. Assume an active partner, matching speed and duplex. Verify real collecting and distributing state before counting either link.",
+    "native": "lacp system-priority 4096\ninterface Port-Channel12\n description partner bundle 12\n!\ninterface Ethernet2\n channel-group 12 mode active\n lacp port-priority 1024\n lacp timer fast\n!\ninterface Ethernet3\n channel-group 12 mode active\n lacp port-priority 2048\n lacp timer fast\n!\n"
+  },
+  {
+    "id": "eos-lacp-passive-dual",
+    "feature": "lacp-port-channel",
+    "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
+    "assumption": "Use passive members with distinct priorities and fast timeout requests. Assume an active partner, matching speed and duplex. Verify real collecting and distributing state before counting either link.",
+    "native": "lacp system-priority 4096\ninterface Port-Channel12\n description partner bundle 12\n!\ninterface Ethernet2\n channel-group 12 mode passive\n lacp port-priority 1024\n lacp timer fast\n!\ninterface Ethernet3\n channel-group 12 mode passive\n lacp port-priority 2048\n lacp timer fast\n!\n"
+  },
+  {
+    "id": "eos-lacp-minimum-two",
+    "feature": "lacp-port-channel",
+    "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
+    "assumption": "Require two eligible links. Verify the loss threshold, remote state and recovery on the chosen platform. An explicit member count cannot prove operational synchronization.",
+    "native": "lacp system-priority 4096\ninterface Port-Channel12\n description partner bundle 12\n port-channel min-links 2\n!\ninterface Ethernet4\n channel-group 12 mode active\n lacp port-priority 1024\n lacp timer fast\n!\ninterface Ethernet5\n channel-group 12 mode active\n lacp port-priority 2048\n lacp timer fast\n!\n"
+  },
+  {
+    "id": "eos-lacp-minimum-fragment",
+    "feature": "lacp-port-channel",
+    "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
+    "assumption": "Deliberately omit the second member from the input. The port-channel threshold should remain unresolved until the remaining membership is supplied.",
+    "native": "lacp system-priority 4096\ninterface Port-Channel12\n description partner bundle 12\n port-channel min-links 2\n!\ninterface Ethernet4\n channel-group 12 mode active\n lacp port-priority 1024\n lacp timer fast\n!\n"
+  },
+  {
+    "id": "eos-lacp-standalone-priority",
+    "feature": "lacp-port-channel",
+    "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
+    "assumption": "Keep the physical port priority as a fragment. A missing channel group is a separate unresolved reference and does not imply automatic negotiation.",
+    "native": "interface Ethernet6\n lacp port-priority 65535\n"
+  },
+  {
+    "id": "eos-lacp-aggregate-elsewhere",
+    "feature": "lacp-port-channel",
+    "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
+    "assumption": "Capture the member declaration without its logical interface. Resolve that aggregate from a complete configuration before deployment.",
+    "native": "interface Ethernet7\n channel-group 12 mode passive\n lacp port-priority 1\n lacp timer fast\n!\n"
+  },
+  {
+    "id": "eos-lacp-normal-rate",
+    "feature": "lacp-port-channel",
+    "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
+    "assumption": "Explicitly request the normal timer and the highest numeric priority. A target may remove a default from its running configuration.",
+    "native": "lacp system-priority 4096\ninterface Port-Channel12\n description partner bundle 12\n!\ninterface Ethernet8\n channel-group 12 mode active\n lacp port-priority 65535\n lacp timer normal\n!\n"
+  },
+  {
+    "id": "eos-lacp-three-port-range",
+    "feature": "lacp-port-channel",
+    "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
+    "assumption": "Expand a contiguous Ethernet range and retain the membership, priority and rate on each interface. Inspect the expanded ports before applying the template.",
+    "native": "lacp system-priority 4096\ninterface Port-Channel12\n description partner bundle 12\n port-channel min-links 2\n!\ninterface Ethernet2-4\n channel-group 12 mode active\n lacp port-priority 8000\n lacp timer fast\n"
+  },
+  {
+    "id": "eos-lacp-routed-lag",
+    "feature": "lacp-port-channel",
+    "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
+    "assumption": "Replay one selected block from the isolated cEOSarm 4.35.8M routed aggregation campaign. Its other ports and peer settings live in the full topology.",
+    "native": "ip routing\nlacp system-priority 24576\ninterface Port-Channel17\n   no switchport\n   ip address 192.0.2.105/30\n"
+  },
+  {
+    "id": "eos-lacp-first-active-member",
+    "feature": "lacp-port-channel",
+    "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
+    "assumption": "Replay one selected block from the isolated cEOSarm 4.35.8M routed aggregation campaign. Its other ports and peer settings live in the full topology.",
+    "native": "interface Ethernet2\n   channel-group 17 mode active\n   lacp port-priority 4096\n   lacp timer fast\n"
+  },
+  {
+    "id": "eos-lacp-second-active-member",
+    "feature": "lacp-port-channel",
+    "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
+    "assumption": "Replay one selected block from the isolated cEOSarm 4.35.8M routed aggregation campaign. Its other ports and peer settings live in the full topology.",
+    "native": "interface Ethernet3\n   channel-group 17 mode active\n   lacp port-priority 8192\n   lacp timer fast\n"
+  },
+  {
+    "id": "eos-lacp-separate-routed-link",
+    "feature": "lacp-port-channel",
+    "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
+    "assumption": "Replay one selected block from the isolated cEOSarm 4.35.8M routed aggregation campaign. Its other ports and peer settings live in the full topology.",
+    "native": "interface Ethernet4\n   no switchport\n   ip address 198.51.100.1/30\n"
+  },
+  {
+    "id": "eos-lacp-routed-topology",
+    "feature": "lacp-port-channel",
+    "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
+    "assumption": "The routed channel, two active Ethernet members and the third routed interface are one logical topology. The attached hosts are internal Linux namespaces and provide no hardware evidence.",
+    "native": "ip routing\nlacp system-priority 24576\ninterface Port-Channel17\n   no switchport\n   ip address 192.0.2.105/30\n!\ninterface Ethernet2\n   channel-group 17 mode active\n   lacp port-priority 4096\n   lacp timer fast\n!\ninterface Ethernet3\n   channel-group 17 mode active\n   lacp port-priority 8192\n   lacp timer fast\n!\ninterface Ethernet4\n   no switchport\n   ip address 198.51.100.1/30\n"
+  },
+  {
+    "id": "eos-lacp-individual-fallback",
+    "feature": "lacp-port-channel",
+    "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
+    "assumption": "Use individual fallback with a separate timeout. Check the unpartnered forwarding path and potential loops before enabling this on an edge device.",
+    "native": "lacp system-priority 4096\ninterface Port-Channel12\n description partner bundle 12\n port-channel lacp fallback individual\n port-channel lacp fallback timeout 100\n!\ninterface Ethernet5\n channel-group 12 mode active\n lacp port-priority 1024\n lacp timer fast\n!\ninterface Ethernet6\n channel-group 12 mode active\n lacp port-priority 2048\n lacp timer fast\n!\n"
+  },
+  {
+    "id": "eos-lacp-static-fallback",
+    "feature": "lacp-port-channel",
+    "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
+    "assumption": "Use static fallback with a separate timeout. Check the unpartnered forwarding path and potential loops before enabling this on an edge device.",
+    "native": "lacp system-priority 4096\ninterface Port-Channel12\n description partner bundle 12\n port-channel lacp fallback static\n port-channel lacp fallback timeout 100\n!\ninterface Ethernet5\n channel-group 12 mode active\n lacp port-priority 1024\n lacp timer fast\n!\ninterface Ethernet6\n channel-group 12 mode active\n lacp port-priority 2048\n lacp timer fast\n!\n"
+  },
+  {
+    "id": "eos-lacp-timeout-only",
+    "feature": "lacp-port-channel",
+    "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
+    "assumption": "A saved timeout can be inactive. Keep an explicit interval even without a fallback mode and require review before inferring any port admission behavior.",
+    "native": "lacp system-priority 4096\ninterface Port-Channel12\n description partner bundle 12\n port-channel lacp fallback timeout 20\n!\ninterface Ethernet4\n channel-group 12 mode active\n lacp port-priority 1024\n lacp timer fast\n!\n"
+  },
+  {
+    "id": "eos-lacp-zero-priority",
+    "feature": "lacp-port-channel",
+    "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
+    "assumption": "EOS accepts zero in both priority fields. Keep the lower numeric preference distinct from omission and check selection against the partner.",
+    "native": "lacp system-priority 0\ninterface Port-Channel12\n description partner bundle 12\n!\ninterface Ethernet6\n channel-group 12 mode active\n lacp port-priority 0\n lacp timer fast\n!\n"
+  },
+  {
+    "id": "eos-lacp-immediate-review",
+    "feature": "lacp-port-channel",
+    "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
+    "assumption": "Zero disables the review timer across the device. Verify both member eligibility and actual bundle state on the target release before changing this global control.",
+    "native": "port-channel min-links review interval 0\nlacp system-priority 4096\ninterface Port-Channel12\n description partner bundle 12\n port-channel min-links 2\n!\ninterface Ethernet2\n channel-group 12 mode active\n lacp port-priority 1024\n lacp timer fast\n!\ninterface Ethernet3\n channel-group 12 mode active\n lacp port-priority 1024\n lacp timer fast\n!\n"
+  },
+  {
+    "id": "eos-lacp-minimum-two-routed-bundle",
+    "feature": "lacp-port-channel",
+    "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
+    "assumption": "Two eligible links and an explicit zero global review interval. Compare port-channel and transit behavior after disabling one endpoint of a two-member Linux bond. Do not infer a universal transition time.",
+    "native": "ip routing\nlacp system-priority 24576\nport-channel min-links review interval 0\ninterface Port-Channel17\n   no switchport\n   ip address 192.0.2.105/30\n   port-channel min-links 2\n"
+  },
+  {
+    "id": "eos-lacp-minimum-topology",
+    "feature": "lacp-port-channel",
+    "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
+    "assumption": "Change the minimum-link setting and global timer together. Compare the routed port-channel against the otherwise identical two-member lab topology. A failed member is a controlled administrative change on the Linux endpoint.",
+    "native": "ip routing\nlacp system-priority 24576\nport-channel min-links review interval 0\ninterface Port-Channel17\n   no switchport\n   ip address 192.0.2.105/30\n   port-channel min-links 2\n!\ninterface Ethernet2\n   channel-group 17 mode active\n   lacp port-priority 4096\n   lacp timer fast\n!\ninterface Ethernet3\n   channel-group 17 mode active\n   lacp port-priority 8192\n   lacp timer fast\n!\ninterface Ethernet4\n   no switchport\n   ip address 198.51.100.1/30\n"
   }
 ]

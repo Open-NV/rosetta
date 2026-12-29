@@ -91,8 +91,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Routed Ethernet | V | [local-readback 88](#source-88) · [local-readback 311](#source-311) · [local-readback 477](#source-477) · [local-readback 661](#source-661) · [local-readback 665](#source-665) · [local-readback 929](#source-929) · [local-readback 932](#source-932) | — | [Strict 2](../../fixtures/research/eos.json#L24) | No switchport, unnumbered, v4/v6, VRF, secondary address |
 | 802.1Q subinterfaces | V | [documented 96](#source-96) · [local-readback 477](#source-477) | [Path](../schema/search.md#match-eos-802-1q-subinterfaces) | [Vector 3](../../fixtures/typed/eos.json#L1126) · [Strict 1](../../fixtures/research/eos.json#L206) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
 | QinQ and EVC | P | [local-readback 658](#source-658) · [local-rejection 659](#source-659) · [local-readback 666](#source-666) · [local-software-forwarding 667](#source-667) | — | [Strict 4](../../fixtures/research/eos.json#L1102) | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
-| Port aggregation | V | [local-readback 500](#source-500) | [Path](../schema/search.md#match-eos-port-aggregation) | [Vector 1](../../fixtures/typed/eos.json#L2152) | Static bundle, min-links, fallback, member inheritance, hashing |
-| LACP | V | [local-readback 904](#source-904) | [Path](../schema/search.md#match-eos-lacp) | [Vector 2](../../fixtures/typed/eos.json#L2108) · [Strict 1](../../fixtures/research/eos.json#L31) | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
+| Port aggregation | V | [local-readback 500](#source-500) · [documented 960](#source-960) · [local-readback 961](#source-961) · [local-readback 962](#source-962) · [local-readback 964](#source-964) · [local-control-plane 965](#source-965) · [local-software-forwarding 966](#source-966) · [local-readback 967](#source-967) · [local-control-plane 968](#source-968) · [local-software-forwarding 969](#source-969) | [Path](../schema/search.md#match-eos-port-aggregation) | [Vector 1](../../fixtures/typed/eos.json#L2152) · [Strict 1](../../fixtures/research/eos.json#L2432) | Static bundle, min-links, fallback, member inheritance, hashing |
+| LACP | V | [local-readback 904](#source-904) · [documented 960](#source-960) · [local-readback 961](#source-961) · [local-readback 962](#source-962) · [local-incomplete 963](#source-963) · [local-readback 964](#source-964) · [local-control-plane 965](#source-965) · [local-software-forwarding 966](#source-966) · [local-readback 967](#source-967) · [local-control-plane 968](#source-968) · [local-software-forwarding 969](#source-969) | [Path](../schema/search.md#match-eos-lacp) | [Vector 2](../../fixtures/typed/eos.json#L2108) · [Strict 20](../../fixtures/research/eos.json#L31) | Active and passive, member timers, system and port priorities, minimum links and review interval, maximum active members, standby, suspension and fallback |
 
 ## Switching
 
@@ -308,7 +308,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Device resource behavior | H | [caveat 814](#source-814) | — | [Plan 1](../../fixtures/hardware/eos.json#L147) | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
-| Failure and upgrade behavior | P | — | — | [Plan 1](../../fixtures/hardware/eos.json#L165) | Boot order, concurrent management, failover, restart, rollback and route convergence |
+| Failure and upgrade behavior | P | [local-software-forwarding 966](#source-966) · [local-software-forwarding 969](#source-969) | — | [Plan 1](../../fixtures/hardware/eos.json#L165) | Boot order, concurrent management, failover, restart, rollback and route convergence |
 
 ## Services
 
@@ -1495,3 +1495,63 @@ All four selected lines on Ethernet1 matched exactly, including routed mode and 
 **local-readback** · [cEOSarm-lab 4.35.8M wired authentication](../../fixtures/captures/eos/wired-auth/trial-1.json)
 
 Six separate port configurations retained all selected lines, including MAC authentication, host modes and local or server-directed reauthentication. No RADIUS peer, supplicant, session or admission test. The earlier explicit switchport mode mismatch remains open.
+
+### Source 960
+
+**documented** · [EOS 4.37.1F Ethernet aggregation](https://www.arista.com/en/um-eos/eos-port-channels-and-lacp)
+
+Member priorities and timer, minimum active links and review interval, static and individual fallback. Confirm port capacity on the target platform.
+
+### Source 961
+
+**local-readback** · [cEOSarm 4.35.8M LACP discovery](../../fixtures/captures/eos/lacp/trial-1.json)
+
+The routed port-channel and two Ethernet members matched the selected priority, active mode and fast timer lines. The far routed Ethernet port matched. Discovery only.
+
+### Source 962
+
+**local-readback** · [cEOSarm 4.35.8M LACP trial 2](../../fixtures/captures/eos/lacp/trial-2.json)
+
+The routed port-channel, both active Ethernet members and far Ethernet link matched before exercising member loss.
+
+### Source 963
+
+**local-incomplete** · [cEOSarm 4.35.8M LACP trial 2 interruption](../../fixtures/captures/eos/lacp/incomplete-2.json)
+
+The worker stopped at total loss because it expected a different aggregate line status. Four checkpoints were saved. Recovery was unobserved.
+
+### Source 964
+
+**local-readback** · [cEOSarm 4.35.8M LACP trial 3](../../fixtures/captures/eos/lacp/trial-3.json)
+
+The fresh guest retained the four selected command groups for the bundle, two members and far link before the six-stage test.
+
+### Source 965
+
+**local-control-plane** · [cEOSarm 4.35.8M LACP trial 3 negotiation](../../fixtures/captures/eos/lacp/failover-3.json)
+
+EOS and a Linux 802.3ad bond agreed on both selected members, each survivor, total loss and restoration. The aggregate reported lowerLayerDown on total loss.
+
+### Source 966
+
+**local-software-forwarding** · [cEOSarm 4.35.8M LACP trial 3 transit](../../fixtures/captures/eos/lacp/failover-3.json)
+
+Three replies in each direction at each of five operational checkpoints. With both members down there were zero of three transit replies while all three far gateway probes succeeded. No outage timing or physical throughput measurement.
+
+### Source 967
+
+**local-readback** · [cEOSarm 4.35.8M LACP threshold trial 1](../../fixtures/captures/eos/lacp/minimum-1.json)
+
+The device retained minimum links two and global review interval zero together with both active members and the separate routed link.
+
+### Source 968
+
+**local-control-plane** · [cEOSarm 4.35.8M LACP threshold trial 1 state](../../fixtures/captures/eos/lacp/threshold-1.json)
+
+With minimum two and review interval zero the bundle went down on losing one member. Both members collected and distributed before loss and after restoration.
+
+### Source 969
+
+**local-software-forwarding** · [cEOSarm 4.35.8M LACP threshold trial 1 transit](../../fixtures/captures/eos/lacp/threshold-1.json)
+
+Far-to-bond replies were three, zero and three across baseline, loss and recovery. The far gateway returned all nine replies. The two settings were changed together.

@@ -1,0 +1,114 @@
+{
+  "case_set_id": "eos-lacp-peer-v1",
+  "config_sha256": "6023051aadd543819738b993f3a22bbbd5eac9b97cc2249825aa0217a8278db4",
+  "worker_sha256": "1c1d872126574365a92827351192bff5d30bfe927ac0102949eddd2d4a1e0a44",
+  "captured_utc": "2026-12-29T10:22:27.477032+00:00",
+  "network_mode": "none",
+  "peer_namespaces": [
+    "rosetta-lacp",
+    "rosetta-far"
+  ],
+  "peer_bond": "802.3ad",
+  "actor_priority": 24576,
+  "member_priorities": [
+    4096,
+    8192
+  ],
+  "observations": [
+    {
+      "line_protocol": "up",
+      "actor_collecting_distributing": [
+        2,
+        3
+      ],
+      "partner_collecting_distributing": [
+        2,
+        3
+      ],
+      "linux_collecting_distributing": [
+        2,
+        3
+      ],
+      "phase": "both",
+      "far_to_bond": 3,
+      "bond_to_far": 3
+    },
+    {
+      "line_protocol": "up",
+      "actor_collecting_distributing": [
+        3
+      ],
+      "partner_collecting_distributing": [
+        3
+      ],
+      "linux_collecting_distributing": [
+        3
+      ],
+      "phase": "loss-2",
+      "far_to_bond": 3,
+      "bond_to_far": 3
+    },
+    {
+      "line_protocol": "up",
+      "actor_collecting_distributing": [
+        2,
+        3
+      ],
+      "partner_collecting_distributing": [
+        2,
+        3
+      ],
+      "linux_collecting_distributing": [
+        2,
+        3
+      ],
+      "phase": "rejoin-2",
+      "far_to_bond": 3,
+      "bond_to_far": 3
+    },
+    {
+      "line_protocol": "up",
+      "actor_collecting_distributing": [
+        2
+      ],
+      "partner_collecting_distributing": [
+        2
+      ],
+      "linux_collecting_distributing": [
+        2
+      ],
+      "phase": "loss-3",
+      "far_to_bond": 3,
+      "bond_to_far": 3
+    },
+    {
+      "line_protocol": "lowerLayerDown",
+      "actor_collecting_distributing": [],
+      "partner_collecting_distributing": [],
+      "linux_collecting_distributing": [],
+      "phase": "all-down",
+      "far_to_bond": 0,
+      "far_to_gateway": 3
+    },
+    {
+      "line_protocol": "up",
+      "actor_collecting_distributing": [
+        2,
+        3
+      ],
+      "partner_collecting_distributing": [
+        2,
+        3
+      ],
+      "linux_collecting_distributing": [
+        2,
+        3
+      ],
+      "phase": "restored",
+      "far_to_bond": 3,
+      "bond_to_far": 3
+    }
+  ],
+  "pings_per_direction": 3,
+  "raw_cli_retained": false
+}

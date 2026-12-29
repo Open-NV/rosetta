@@ -186,6 +186,7 @@ def validate(candidate):
         eos_tracking,
         ethernet,
         icmp,
+        lacp,
         managed_switching,
         pbr,
         port_security,
@@ -334,6 +335,7 @@ def validate(candidate):
     nat64_checks.validate_device(device)
     profiles.zones.validate_interfaces(device)
     dot1x.validate(system, device.get("interfaces", {}).get("interface", []))
+    lacp.validate_device(system, device.get("interfaces", {}).get("interface", []))
     xr_services.validate_cfm(
         device.get("interfaces", {}).get("interface", []),
         device.get("ethernet-oam", {}),

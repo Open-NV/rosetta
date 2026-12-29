@@ -2427,5 +2427,61 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/configuration/guide/scg2960/sw8021x.html",
     "assumption": "Two ports share RADIUS defaults but have different host modes, methods and reauthentication triggers. Verify that the single-host port cannot inherit MAB from its neighbor. Assumes IOS with named RADIUS server objects.",
     "native": "aaa new-model\nradius server RAD1\n address ipv4 192.0.2.61 auth-port 1812 acct-port 1813\n!\naaa authentication dot1x default group radius\naaa authorization network default group radius\naaa accounting dot1x default start-stop group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/9\n switchport mode access\n authentication port-control auto\n dot1x pae authenticator\n authentication host-mode single-host\n authentication periodic\n authentication timer reauthenticate 7200\n dot1x timeout tx-period 20\n!\ninterface GigabitEthernet1/0/8\n switchport mode access\n authentication port-control auto\n dot1x pae authenticator\n mab\n authentication host-mode multi-auth\n authentication order mab dot1x\n authentication priority dot1x mab\n authentication periodic\n authentication timer reauthenticate server\n dot1x timeout quiet-period 30\n dot1x timeout tx-period 15\n dot1x max-reauth-req 4\n"
+  },
+  {
+    "id": "ios-lacp-active-dual",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_layer2_etherchanl_2960_2960s_cg.html",
+    "assumption": "Use active members with distinct priorities and fast timeout requests. Assume an active partner, matching speed and duplex. Verify real collecting and distributing state before counting either link.",
+    "native": "lacp system-priority 4096\ninterface Port-channel12\n description partner bundle 12\n!\ninterface GigabitEthernet1/0/2\n channel-group 12 mode active\n lacp port-priority 1024\n lacp rate fast\n!\ninterface GigabitEthernet1/0/3\n channel-group 12 mode active\n lacp port-priority 2048\n lacp rate fast\n!\n"
+  },
+  {
+    "id": "ios-lacp-passive-dual",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_layer2_etherchanl_2960_2960s_cg.html",
+    "assumption": "Use passive members with distinct priorities and fast timeout requests. Assume an active partner, matching speed and duplex. Verify real collecting and distributing state before counting either link.",
+    "native": "lacp system-priority 4096\ninterface Port-channel12\n description partner bundle 12\n!\ninterface GigabitEthernet1/0/2\n channel-group 12 mode passive\n lacp port-priority 1024\n lacp rate fast\n!\ninterface GigabitEthernet1/0/3\n channel-group 12 mode passive\n lacp port-priority 2048\n lacp rate fast\n!\n"
+  },
+  {
+    "id": "ios-lacp-minimum-two",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_layer2_etherchanl_2960_2960s_cg.html",
+    "assumption": "Require two eligible links. Verify the loss threshold, remote state and recovery on the chosen platform. An explicit member count cannot prove operational synchronization.",
+    "native": "lacp system-priority 4096\ninterface Port-channel12\n description partner bundle 12\n port-channel min-links 2\n!\ninterface GigabitEthernet1/0/4\n channel-group 12 mode active\n lacp port-priority 1024\n lacp rate fast\n!\ninterface GigabitEthernet1/0/5\n channel-group 12 mode active\n lacp port-priority 2048\n lacp rate fast\n!\n"
+  },
+  {
+    "id": "ios-lacp-minimum-fragment",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_layer2_etherchanl_2960_2960s_cg.html",
+    "assumption": "Deliberately omit the second member from the input. The port-channel threshold should remain unresolved until the remaining membership is supplied.",
+    "native": "lacp system-priority 4096\ninterface Port-channel12\n description partner bundle 12\n port-channel min-links 2\n!\ninterface GigabitEthernet1/0/4\n channel-group 12 mode active\n lacp port-priority 1024\n lacp rate fast\n!\n"
+  },
+  {
+    "id": "ios-lacp-standalone-priority",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_layer2_etherchanl_2960_2960s_cg.html",
+    "assumption": "Keep the physical port priority as a fragment. A missing channel group is a separate unresolved reference and does not imply automatic negotiation.",
+    "native": "interface GigabitEthernet1/0/6\n lacp port-priority 65535\n"
+  },
+  {
+    "id": "ios-lacp-aggregate-elsewhere",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_layer2_etherchanl_2960_2960s_cg.html",
+    "assumption": "Capture the member declaration without its logical interface. Resolve that aggregate from a complete configuration before deployment.",
+    "native": "interface GigabitEthernet1/0/7\n channel-group 12 mode passive\n lacp port-priority 1\n lacp rate fast\n!\n"
+  },
+  {
+    "id": "ios-lacp-normal-rate",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_layer2_etherchanl_2960_2960s_cg.html",
+    "assumption": "Explicitly request the normal timer and the highest numeric priority. A target may remove a default from its running configuration.",
+    "native": "lacp system-priority 4096\ninterface Port-channel12\n description partner bundle 12\n!\ninterface GigabitEthernet1/0/8\n channel-group 12 mode active\n lacp port-priority 65535\n lacp rate normal\n!\n"
+  },
+  {
+    "id": "ios-lacp-three-port-range",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_layer2_etherchanl_2960_2960s_cg.html",
+    "assumption": "Expand a contiguous Ethernet range and retain the membership, priority and rate on each interface. Inspect the expanded ports before applying the template.",
+    "native": "lacp system-priority 4096\ninterface Port-channel12\n description partner bundle 12\n port-channel min-links 2\n!\ninterface range Gi 1/0/2 - 4\n channel-group 12 mode active\n lacp port-priority 8000\n lacp rate fast\n"
   }
 ]

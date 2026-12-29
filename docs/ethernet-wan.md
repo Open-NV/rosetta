@@ -194,7 +194,10 @@ to five selections and leave spaces around separators. The compact forms in
 negative tests. Do not use those spellings as deployment examples.
 
 The parser supports descriptions, shutdown state, selected switchport and VLAN
-commands, and channel-group membership. It rejects macros, overlapping blocks,
+commands, channel-group membership and selected [LACP member controls](lacp.md).
+IOS and autonomous XE ranges can carry `lacp rate` and port priority.
+EOS members use `lacp timer` and port priority. Aggregate minimums belong
+on the port-channel. The parser rejects macros, overlapping blocks,
 nested contexts and address assignment. To bound offline expansion the parser
 limits a selection to 512 ports per range command and 65,536 generated
 statements across the input. These are parser safeguards. Check actual

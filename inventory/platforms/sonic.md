@@ -93,7 +93,7 @@ Example links open the first case in each group. Vector includes independent exp
 | 802.1Q subinterfaces | V | [local-readback 33](#source-33) | [Path](../schema/search.md#match-sonic-802-1q-subinterfaces) | [Vector 4](../../fixtures/typed/sonic.json#L485) · [Strict 1](../../fixtures/research/sonic.json#L73) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
 | QinQ and EVC | ? | — | — | — | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
 | Port aggregation | V | [local-readback 29](#source-29) · [local-readback 38](#source-38) · [local-readback 676](#source-676) · [local-readback 677](#source-677) | [Path](../schema/search.md#match-sonic-port-aggregation) | [Vector 6](../../fixtures/typed/sonic.json#L443) · [Strict 2](../../fixtures/research/sonic.json#L45) | Static bundle, min-links, fallback, member inheritance, hashing |
-| LACP | V | [local-readback 25](#source-25) | — | [Strict 1](../../fixtures/research/sonic.json#L17) | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
+| LACP | V | [local-readback 25](#source-25) | — | [Strict 1](../../fixtures/research/sonic.json#L17) | Active and passive, member timers, system and port priorities, minimum links and review interval, maximum active members, standby, suspension and fallback |
 
 ## Switching
 

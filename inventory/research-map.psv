@@ -3037,3 +3037,52 @@ eos-wired-mac-based|802.1X and MAB
 eos-wired-mac-always|802.1X and MAB
 eos-wired-six-ports|802.1X and MAB
 eos-wired-idle-minimum|802.1X and MAB
+ios-lacp-active-dual|LACP
+ios-lacp-passive-dual|LACP
+ios-lacp-minimum-two|LACP
+ios-lacp-minimum-fragment|LACP
+ios-lacp-standalone-priority|LACP
+ios-lacp-aggregate-elsewhere|LACP
+ios-lacp-normal-rate|LACP
+ios-lacp-three-port-range|LACP
+iosxe-lacp-active-dual|LACP
+iosxe-lacp-passive-dual|LACP
+iosxe-lacp-minimum-two|LACP
+iosxe-lacp-minimum-fragment|LACP
+iosxe-lacp-standalone-priority|LACP
+iosxe-lacp-aggregate-elsewhere|LACP
+iosxe-lacp-normal-rate|LACP
+iosxe-lacp-three-port-range|LACP
+iosxe-lacp-hot-standby|LACP
+iosxe-lacp-higher-channel|LACP
+nxos-lacp-active-dual|LACP
+nxos-lacp-passive-dual|LACP
+nxos-lacp-minimum-two|LACP
+nxos-lacp-minimum-fragment|LACP
+nxos-lacp-standalone-priority|LACP
+nxos-lacp-aggregate-elsewhere|LACP
+nxos-lacp-hot-standby|LACP
+nxos-lacp-edge-suspend|LACP
+nxos-lacp-edge-individual|LACP
+nxos-lacp-feature-missing|LACP
+nxos-lacp-n7k-extended-maximum|LACP
+eos-lacp-active-dual|LACP
+eos-lacp-passive-dual|LACP
+eos-lacp-minimum-two|LACP
+eos-lacp-minimum-fragment|LACP
+eos-lacp-standalone-priority|LACP
+eos-lacp-aggregate-elsewhere|LACP
+eos-lacp-normal-rate|LACP
+eos-lacp-three-port-range|LACP
+eos-lacp-routed-lag|LACP
+eos-lacp-first-active-member|LACP
+eos-lacp-second-active-member|LACP
+eos-lacp-separate-routed-link|LACP
+eos-lacp-routed-topology|LACP
+eos-lacp-individual-fallback|LACP
+eos-lacp-static-fallback|LACP
+eos-lacp-timeout-only|LACP
+eos-lacp-zero-priority|LACP
+eos-lacp-immediate-review|LACP
+eos-lacp-minimum-two-routed-bundle|Port aggregation
+eos-lacp-minimum-topology|LACP

@@ -31,6 +31,7 @@ _INTERFACE = re.compile(rf"(?ai)^interface +({_NAME}) *((?:[0-9]+/){{1,3}}[0-9]+
 # authentication stanza, a nested service instance or a session operation.
 _CHILD = re.compile(
     r"(?:description .+|(?:no )?shutdown|channel-group [0-9]+ mode (?:active|passive|on)"
+    r"|lacp (?:rate|timer) (?:fast|normal)|lacp port-priority [0-9]{1,5}"
     r"|switchport mode (?:access|trunk)|switchport access vlan [0-9]+"
     r"|switchport trunk native vlan [0-9]+|switchport trunk allowed vlan [0-9,-]+)"
 )

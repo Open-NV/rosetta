@@ -37,6 +37,7 @@ from . import (
     irb,
     isis,
     l2_protection,
+    lacp,
     local_access,
     mac_acl,
     managed_lan,
@@ -171,6 +172,8 @@ def _cli(
     lines.extend(globals_)
     lines.extend(management.lines(os, system))
     lines.extend(managed_switching.global_lines(system))
+    if "lacp" in system:
+        lines.extend(lacp.global_lines(os, system))
     lines.extend(campus_switch.render(os, system, interfaces))
     mac_ports = {entry["interface"] for entry in (mac_filters or {}).get("mac-binding", [])}
     sample_ports = (
@@ -406,6 +409,8 @@ def _cli(
                 raise ConfigError("No link aggregation mapping for this target")
             keyword = "bundle id" if xr else "channel-group"
             lines.append(f" {keyword} {group['id']} mode {group['mode']}")
+        if "lacp" in cfg:
+            lines.extend(" " + cmd for cmd in lacp.lines(os, row["name"], cfg))
         if "vrf" in cfg:
             vrf = {
                 "ios": "ip vrf forwarding",

@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from ipaddress import IPv4Address, IPv4Interface, ip_interface
 from typing import Any
 
-from . import cisco_provisioning, sonic, vyos_offload, xr_sid
+from . import cisco_provisioning, lacp, sonic, vyos_offload, xr_sid
 from .model import ROOT, ConfigError
 from .model import validate as validate_model
 from .sdwan import is_service_vpn
@@ -1149,6 +1149,27 @@ def check_references(
     targets = (port for row in definitions for port in row["xr-group-interface"])
     for index, port in enumerate(targets, 1):
         ref("xr-group-interface", index, port["name"] in interface_names)
+    if "lacp" in system or any("lacp" in row["config"] for row in interfaces):
+        bundles = {lacp.aggregate_id(port) for port in interface_names}
+        members = lacp.dynamic_members(interfaces)
+        need_feature = system.get("lacp", {}).get("profile") == "nxos"
+        for index, entry in enumerate(interfaces, 1):
+            cfg = entry["config"]
+            if not (settings := cfg.get("lacp")):
+                continue
+            need_feature |= settings["profile"] == "nxos"
+            number = lacp.aggregate_id(entry["name"])
+            if number is None:
+                group = cfg.get("channel-group")
+                ref("lacp-member-channel-group", index, group is not None)
+                if group:
+                    ref("lacp-port-channel", index, group["id"] in bundles)
+            else:
+                ref("lacp-aggregate-members", index, members[number] > 0)
+                if threshold := settings.get("min-links"):
+                    ref("lacp-minimum-members", index, members[number] >= threshold)
+        if need_feature:
+            ref("nxos-lacp-feature", 1, "lacp" in system.get("nxos-feature", []))
     iccp = device.get("xr-iccp", {}).get("iccp-group", [])
     group_ids = {row["id"] for row in iccp}
     for index, row in enumerate(iccp, 1):

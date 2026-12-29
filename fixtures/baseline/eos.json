@@ -4964,6 +4964,978 @@
       }
     }
   },
+  "eos-lacp-active-dual": {
+    "native_sha256": "04313310547af76829bffd38b643775abc07d7e0912185718ee4dfa7ecd1407c",
+    "statements": 11,
+    "syntax_sha256": "8fa20d8e1c299885819d8e7d8b81ffd060d65d1b8173992470124ef6bd335b46",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "partner bundle 12",
+                "name": "Port-Channel12"
+              },
+              "name": "Port-Channel12"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 1024,
+                  "profile": "eos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 2048,
+                  "profile": "eos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lacp": {
+              "profile": "eos",
+              "system-priority": 4096
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-lacp-aggregate-elsewhere": {
+    "native_sha256": "561914d112b9b7daaae0c5280e1fa89ce2d558a8b3209aea80884a2555cd4b03",
+    "statements": 4,
+    "syntax_sha256": "813afac60ab7b4c927236b8ef8ac0e5b0ad95909a8d3cf42b91dff5f30eb9f34",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "passive"
+                },
+                "lacp": {
+                  "port-priority": 1,
+                  "profile": "eos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet7"
+              },
+              "name": "Ethernet7"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-lacp-first-active-member": {
+    "native_sha256": "84b55a757fc16a5f164cdb13270232eab2864ae417118aedaa9e3b88aabe6572",
+    "statements": 4,
+    "syntax_sha256": "705fd5930f295980689e01434fcba240a28dad88e60b6867ea63b04aa1dc032e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "channel-group": {
+                  "id": 17,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 4096,
+                  "profile": "eos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-lacp-immediate-review": {
+    "native_sha256": "ae3412309ffa01c4072304af82e64161dbf8d18209ca09df433e10c1df1e2c02",
+    "statements": 13,
+    "syntax_sha256": "2a3d53424a26a045b38000fe2587744d8bb95e3bc9e0310e7ca0716bbe99f955",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "partner bundle 12",
+                "lacp": {
+                  "min-links": 2,
+                  "profile": "eos"
+                },
+                "name": "Port-Channel12"
+              },
+              "name": "Port-Channel12"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 1024,
+                  "profile": "eos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 1024,
+                  "profile": "eos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lacp": {
+              "min-links-review-interval": 0,
+              "profile": "eos",
+              "system-priority": 4096
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-lacp-individual-fallback": {
+    "native_sha256": "e024df2656f4d1c2f6a1154da9507b4c9e18684b6d7e7b479d8db15467f70cdf",
+    "statements": 13,
+    "syntax_sha256": "dc1a6fa3a74d504ec49836b5925e866c60d84b7e0bc9a4bdf64e81b1f9178341",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "partner bundle 12",
+                "lacp": {
+                  "fallback-mode": "individual",
+                  "fallback-timeout": 100,
+                  "profile": "eos"
+                },
+                "name": "Port-Channel12"
+              },
+              "name": "Port-Channel12"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 1024,
+                  "profile": "eos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet5"
+              },
+              "name": "Ethernet5"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 2048,
+                  "profile": "eos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet6"
+              },
+              "name": "Ethernet6"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lacp": {
+              "profile": "eos",
+              "system-priority": 4096
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-lacp-minimum-fragment": {
+    "native_sha256": "677867e63efd511ed689893a09564842b9b6a6b0ea9222dddfa16fe492778767",
+    "statements": 8,
+    "syntax_sha256": "25b45d0d09076869122fec9ce1db53e7b0baf5ebf0767d511e135d97b9f032cf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "partner bundle 12",
+                "lacp": {
+                  "min-links": 2,
+                  "profile": "eos"
+                },
+                "name": "Port-Channel12"
+              },
+              "name": "Port-Channel12"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 1024,
+                  "profile": "eos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lacp": {
+              "profile": "eos",
+              "system-priority": 4096
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-lacp-minimum-topology": {
+    "native_sha256": "f4debfce94855701c0e5d878f258a06b972042f12a6bd0f54110edbeab090b61",
+    "statements": 18,
+    "syntax_sha256": "c4bf39dd5e7111723edeaa049e548b21b34d7ece82b3bc3bac0ddbe668ca78a5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.105/30"
+                ],
+                "lacp": {
+                  "min-links": 2,
+                  "profile": "eos"
+                },
+                "name": "Port-Channel17",
+                "routed": true
+              },
+              "name": "Port-Channel17"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 17,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 4096,
+                  "profile": "eos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 17,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 8192,
+                  "profile": "eos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "Ethernet4",
+                "routed": true
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true,
+            "lacp": {
+              "min-links-review-interval": 0,
+              "profile": "eos",
+              "system-priority": 24576
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-lacp-minimum-two": {
+    "native_sha256": "904d3ab76e5ee4e94250a47f07f9698a6ea1e78848efe024ee7bc5ef36b51f57",
+    "statements": 12,
+    "syntax_sha256": "5683f81d0447e7a763fa99bebd131edb6e481004ed2a38d13bf3decf668a993f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "partner bundle 12",
+                "lacp": {
+                  "min-links": 2,
+                  "profile": "eos"
+                },
+                "name": "Port-Channel12"
+              },
+              "name": "Port-Channel12"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 1024,
+                  "profile": "eos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 2048,
+                  "profile": "eos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet5"
+              },
+              "name": "Ethernet5"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lacp": {
+              "profile": "eos",
+              "system-priority": 4096
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-lacp-minimum-two-routed-bundle": {
+    "native_sha256": "5ffbb0df060a0dc5269af21f788080f88ed6b310282f8834daf52d3382b14bad",
+    "statements": 7,
+    "syntax_sha256": "4c5f16165bce3615566e4d686ca17a92ad21408ec586b050e0f2c47508548a7f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.105/30"
+                ],
+                "lacp": {
+                  "min-links": 2,
+                  "profile": "eos"
+                },
+                "name": "Port-Channel17",
+                "routed": true
+              },
+              "name": "Port-Channel17"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true,
+            "lacp": {
+              "min-links-review-interval": 0,
+              "profile": "eos",
+              "system-priority": 24576
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-lacp-normal-rate": {
+    "native_sha256": "15293266147c9da7e3cbc9328ca61c8dfc55f1c38a10ae82e4053da30a442dd7",
+    "statements": 7,
+    "syntax_sha256": "260d35787076fed525a9b4d72e6de4ed56bc9be8643d7d53d7e4bc5bd8ae25c8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "partner bundle 12",
+                "name": "Port-Channel12"
+              },
+              "name": "Port-Channel12"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 65535,
+                  "profile": "eos",
+                  "rate": "normal"
+                },
+                "name": "Ethernet8"
+              },
+              "name": "Ethernet8"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lacp": {
+              "profile": "eos",
+              "system-priority": 4096
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-lacp-passive-dual": {
+    "native_sha256": "d5b4b0e4d45c2666077ee4fc80314047531bbf4d34b44d26f10f57b2fc74a4ae",
+    "statements": 11,
+    "syntax_sha256": "c807459ffefa6140ae4d6f0d60aef7940b9b6e6549cc6dea9185a81614bf9266",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "partner bundle 12",
+                "name": "Port-Channel12"
+              },
+              "name": "Port-Channel12"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "passive"
+                },
+                "lacp": {
+                  "port-priority": 1024,
+                  "profile": "eos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "passive"
+                },
+                "lacp": {
+                  "port-priority": 2048,
+                  "profile": "eos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lacp": {
+              "profile": "eos",
+              "system-priority": 4096
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-lacp-routed-lag": {
+    "native_sha256": "412cf1d7984ca49de04cd3d5131617d815622b5e51da571f780709e584f60535",
+    "statements": 5,
+    "syntax_sha256": "a570c6a16759417aaf51f5759d59fea632eb4a9ed703c2725e82ce78cd7c67e5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.105/30"
+                ],
+                "name": "Port-Channel17",
+                "routed": true
+              },
+              "name": "Port-Channel17"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true,
+            "lacp": {
+              "profile": "eos",
+              "system-priority": 24576
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-lacp-routed-topology": {
+    "native_sha256": "20cdeed7009b297bd8090142cb9947123ec70b716f04779574d669a70dd0f90b",
+    "statements": 16,
+    "syntax_sha256": "db0d263653a4def8362f30f071fee3bb58ee9d9a01e57ee1c862ece83c3c0d5e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.105/30"
+                ],
+                "name": "Port-Channel17",
+                "routed": true
+              },
+              "name": "Port-Channel17"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 17,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 4096,
+                  "profile": "eos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 17,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 8192,
+                  "profile": "eos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "Ethernet4",
+                "routed": true
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true,
+            "lacp": {
+              "profile": "eos",
+              "system-priority": 24576
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-lacp-second-active-member": {
+    "native_sha256": "1a9143365133d5ab00d3f52dc31f1e14597635bfbd2dedc37ef8c45548036e6e",
+    "statements": 4,
+    "syntax_sha256": "3515eccb533b9aacc5d0ab2dc8729fed0f22b7658cfe2949bbec3575efd497a8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "channel-group": {
+                  "id": 17,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 8192,
+                  "profile": "eos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-lacp-separate-routed-link": {
+    "native_sha256": "957d00a77ad03c609af901f09038382a1ab4f6650851a173e3b1bbc366cb92fb",
+    "statements": 3,
+    "syntax_sha256": "ece85964ef52f35c93e3e98af9dc45b5dc857447abc56f3f5d3a6d94b9e90ba6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "Ethernet4",
+                "routed": true
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-lacp-standalone-priority": {
+    "native_sha256": "85cd0171120f99b8b162630628f43887060fd494e667e84b1ebdbacecb1d298c",
+    "statements": 2,
+    "syntax_sha256": "138d1d099993ca7db77a12bc34dd9cc7df1e3306084735d20b819ee36715ffba",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lacp": {
+                  "port-priority": 65535,
+                  "profile": "eos"
+                },
+                "name": "Ethernet6"
+              },
+              "name": "Ethernet6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-lacp-static-fallback": {
+    "native_sha256": "d0e981341a989aa8d5c75a8d737a2d6fc7c0bd25244db08c4e0d91447da19985",
+    "statements": 13,
+    "syntax_sha256": "f6a99f9d822f623ea2eaa74fb985ebbf8f6e62c18a7044658da35e5a7ceea5f5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "partner bundle 12",
+                "lacp": {
+                  "fallback-mode": "static",
+                  "fallback-timeout": 100,
+                  "profile": "eos"
+                },
+                "name": "Port-Channel12"
+              },
+              "name": "Port-Channel12"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 1024,
+                  "profile": "eos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet5"
+              },
+              "name": "Ethernet5"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 2048,
+                  "profile": "eos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet6"
+              },
+              "name": "Ethernet6"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lacp": {
+              "profile": "eos",
+              "system-priority": 4096
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-lacp-three-port-range": {
+    "native_sha256": "f7b4479ede9e59a4c32a4d96f0f158a59315cbed306adc7bdd4aad382c341de5",
+    "statements": 8,
+    "syntax_sha256": "419368d61023d1669745685e3f1221ebb0cdef7ee3171058c697d088d6c6e579",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "partner bundle 12",
+                "lacp": {
+                  "min-links": 2,
+                  "profile": "eos"
+                },
+                "name": "Port-Channel12"
+              },
+              "name": "Port-Channel12"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 8000,
+                  "profile": "eos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 8000,
+                  "profile": "eos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 8000,
+                  "profile": "eos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lacp": {
+              "profile": "eos",
+              "system-priority": 4096
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-lacp-timeout-only": {
+    "native_sha256": "bea8139f019c5604cbcf4dbc0bee26c957094edab5051c6ceaa5d09a5e8713bf",
+    "statements": 8,
+    "syntax_sha256": "8384d9a5982be88c3a816776fffb8bc17477888264617c0072df48e6dab39222",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "partner bundle 12",
+                "lacp": {
+                  "fallback-timeout": 20,
+                  "profile": "eos"
+                },
+                "name": "Port-Channel12"
+              },
+              "name": "Port-Channel12"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 1024,
+                  "profile": "eos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lacp": {
+              "profile": "eos",
+              "system-priority": 4096
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-lacp-zero-priority": {
+    "native_sha256": "f00eedced338a942c0242cfd49b64da371bc77f01c967e3bc8e8e6b87c230095",
+    "statements": 7,
+    "syntax_sha256": "170a0d004f07091c2c937718e45cb5d0b256c5e8c30c2148e92d15a868033fbf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "partner bundle 12",
+                "name": "Port-Channel12"
+              },
+              "name": "Port-Channel12"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "lacp": {
+                  "port-priority": 0,
+                  "profile": "eos",
+                  "rate": "fast"
+                },
+                "name": "Ethernet6"
+              },
+              "name": "Ethernet6"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lacp": {
+              "profile": "eos",
+              "system-priority": 0
+            }
+          }
+        }
+      }
+    }
+  },
   "eos-ldp-patch-port": {
     "native_sha256": "92ec8425e9e5fe92445cf74f609f903baaaca4df7168f1c578dddeea6a2e6022",
     "statements": 13,

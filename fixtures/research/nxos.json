@@ -2511,5 +2511,82 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/configuration-examples-for-queuing-and-scheduling.html",
     "assumption": "System-derived queue declarations are modeled for comparison. Verify eight-queue mode, QoS-group correspondence and bandwidth support. This is not a procedure to create queue classes.",
     "native": "class-map type queuing match-any c-out-8q-q2\n  match qos-group 2\nclass-map type queuing match-any c-out-8q-q3\n  match qos-group 3\npolicy-map type queuing LAB-RATES\n  class type queuing c-out-8q-q3\n    bandwidth percent 20\n    shape min 100 mbps max 500 mbps\n  class type queuing c-out-8q-q2\n    bandwidth percent 30\n    shape min 200 mbps max 1000 mbps"
+  },
+  {
+    "id": "nxos-lacp-active-dual",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_port_channels_93x.html",
+    "assumption": "Use active members with distinct priorities and fast timeout requests. Assume an active partner, matching speed and duplex. Verify real collecting and distributing state before counting either link.",
+    "native": "feature lacp\nlacp system-priority 4096\ninterface port-channel12\n description partner bundle 12\n!\ninterface Ethernet1/2\n channel-group 12 mode active\n lacp port-priority 1024\n lacp rate fast\n!\ninterface Ethernet1/3\n channel-group 12 mode active\n lacp port-priority 2048\n lacp rate fast\n!\n"
+  },
+  {
+    "id": "nxos-lacp-passive-dual",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_port_channels_93x.html",
+    "assumption": "Use passive members with distinct priorities and fast timeout requests. Assume an active partner, matching speed and duplex. Verify real collecting and distributing state before counting either link.",
+    "native": "feature lacp\nlacp system-priority 4096\ninterface port-channel12\n description partner bundle 12\n!\ninterface Ethernet1/2\n channel-group 12 mode passive\n lacp port-priority 1024\n lacp rate fast\n!\ninterface Ethernet1/3\n channel-group 12 mode passive\n lacp port-priority 2048\n lacp rate fast\n!\n"
+  },
+  {
+    "id": "nxos-lacp-minimum-two",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_port_channels_93x.html",
+    "assumption": "Require two eligible links. Verify the loss threshold, remote state and recovery on the chosen platform. An explicit member count cannot prove operational synchronization.",
+    "native": "feature lacp\nlacp system-priority 4096\ninterface port-channel12\n description partner bundle 12\n lacp min-links 2\n!\ninterface Ethernet1/4\n channel-group 12 mode active\n lacp port-priority 1024\n lacp rate fast\n!\ninterface Ethernet1/5\n channel-group 12 mode active\n lacp port-priority 2048\n lacp rate fast\n!\n"
+  },
+  {
+    "id": "nxos-lacp-minimum-fragment",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_port_channels_93x.html",
+    "assumption": "Deliberately omit the second member from the input. The port-channel threshold should remain unresolved until the remaining membership is supplied.",
+    "native": "feature lacp\nlacp system-priority 4096\ninterface port-channel12\n description partner bundle 12\n lacp min-links 2\n!\ninterface Ethernet1/4\n channel-group 12 mode active\n lacp port-priority 1024\n lacp rate fast\n!\n"
+  },
+  {
+    "id": "nxos-lacp-standalone-priority",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_port_channels_93x.html",
+    "assumption": "Keep the physical port priority as a fragment. A missing channel group is a separate unresolved reference and does not imply automatic negotiation.",
+    "native": "feature lacp\ninterface Ethernet1/6\n lacp port-priority 65535\n"
+  },
+  {
+    "id": "nxos-lacp-aggregate-elsewhere",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_port_channels_93x.html",
+    "assumption": "Capture the member declaration without its logical interface. Resolve that aggregate from a complete configuration before deployment.",
+    "native": "feature lacp\ninterface Ethernet1/7\n channel-group 12 mode passive\n lacp port-priority 1\n lacp rate fast\n!\n"
+  },
+  {
+    "id": "nxos-lacp-hot-standby",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_port_channels_93x.html",
+    "assumption": "Four members compete for three active positions. The minimum of two permits one more loss after promotion. Verify the controlling system and standby choice on the target.",
+    "native": "feature lacp\nlacp system-priority 4096\ninterface port-channel12\n description partner bundle 12\n lacp min-links 2\n lacp max-bundle 3\n!\ninterface Ethernet1/4\n channel-group 12 mode active\n lacp port-priority 400\n lacp rate fast\n!\ninterface Ethernet1/3\n channel-group 12 mode active\n lacp port-priority 300\n lacp rate fast\n!\ninterface Ethernet1/2\n channel-group 12 mode active\n lacp port-priority 200\n lacp rate fast\n!\ninterface Ethernet1/1\n channel-group 12 mode active\n lacp port-priority 100\n lacp rate fast\n!\n"
+  },
+  {
+    "id": "nxos-lacp-edge-suspend",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_port_channels_93x.html",
+    "assumption": "Retain explicit suspension for an unresponsive partner. A default command may be absent on readback. Check platform-specific behavior and peer-link restrictions.",
+    "native": "feature lacp\nlacp system-priority 4096\ninterface port-channel12\n description partner bundle 12\n lacp suspend-individual\n!\ninterface Ethernet1/6\n channel-group 12 mode active\n lacp port-priority 1024\n lacp rate fast\n!\n"
+  },
+  {
+    "id": "nxos-lacp-edge-individual",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_port_channels_93x.html",
+    "assumption": "Edge-only hypothesis allowing an unpartnered member to pass traffic. Check topology and the target ASIC first. This setting can introduce loops and is unsuitable for a peer link.",
+    "native": "feature lacp\nlacp system-priority 4096\ninterface port-channel12\n description partner bundle 12\n no lacp suspend-individual\n!\ninterface Ethernet1/6\n channel-group 12 mode active\n lacp port-priority 1024\n lacp rate fast\n!\n"
+  },
+  {
+    "id": "nxos-lacp-feature-missing",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_port_channels_93x.html",
+    "assumption": "Retain the standalone timer and membership but intentionally omit feature lacp. Confirm activation independently of the two port declarations.",
+    "native": "lacp system-priority 4096\ninterface port-channel12\n description partner bundle 12\n!\ninterface Ethernet1/3\n channel-group 12 mode active\n lacp port-priority 1024\n lacp rate fast\n!\n"
+  },
+  {
+    "id": "nxos-lacp-n7k-extended-maximum",
+    "feature": "lacp-port-channel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/interfaces/config/cisco_nexus7000_interfaces_config_guide_8x/config-port-channels.html",
+    "assumption": "Nexus 7000 from 8.4(1) describes up to 32 members for this control. The synthetic input supplies only the logical declaration. Verify physical limits and member selection separately.",
+    "native": "feature lacp\ninterface port-channel5\n lacp min-links 1\n lacp max-bundle 32\n"
   }
 ]

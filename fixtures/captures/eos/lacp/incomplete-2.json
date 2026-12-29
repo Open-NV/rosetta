@@ -1,0 +1,77 @@
+{
+  "config_sha256": "f4d905c766fd3eee41f4bc96bc7867d388d724b6ee732eb8a946b385ff45a76e",
+  "network_mode": "none",
+  "summary_source": "Selected checkpoint rows from the private runner log",
+  "observations": [
+    {
+      "actor_collecting_distributing": [
+        2,
+        3
+      ],
+      "bond_to_far": 3,
+      "far_to_bond": 3,
+      "line_protocol": "up",
+      "linux_collecting_distributing": [
+        2,
+        3
+      ],
+      "partner_collecting_distributing": [
+        2,
+        3
+      ],
+      "phase": "both"
+    },
+    {
+      "actor_collecting_distributing": [
+        3
+      ],
+      "bond_to_far": 3,
+      "far_to_bond": 3,
+      "line_protocol": "up",
+      "linux_collecting_distributing": [
+        3
+      ],
+      "partner_collecting_distributing": [
+        3
+      ],
+      "phase": "loss-2"
+    },
+    {
+      "actor_collecting_distributing": [
+        2,
+        3
+      ],
+      "bond_to_far": 3,
+      "far_to_bond": 3,
+      "line_protocol": "up",
+      "linux_collecting_distributing": [
+        2,
+        3
+      ],
+      "partner_collecting_distributing": [
+        2,
+        3
+      ],
+      "phase": "rejoin-2"
+    },
+    {
+      "actor_collecting_distributing": [
+        2
+      ],
+      "bond_to_far": 3,
+      "far_to_bond": 3,
+      "line_protocol": "up",
+      "linux_collecting_distributing": [
+        2
+      ],
+      "partner_collecting_distributing": [
+        2
+      ],
+      "phase": "loss-3"
+    }
+  ],
+  "stopped_at": "all-down",
+  "error": "unexpected aggregate line protocol",
+  "recovery_observed": false,
+  "raw_cli_retained": false
+}

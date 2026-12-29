@@ -6,12 +6,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [226](../fixtures/typed/ios.json) | [347](../fixtures/research/ios.json) | 333 | 0 | 147 |
-| iosxe | [255](../fixtures/typed/iosxe.json) | [425](../fixtures/research/iosxe.json) | 400 | 0 | 160 |
+| ios | [226](../fixtures/typed/ios.json) | [355](../fixtures/research/ios.json) | 341 | 0 | 148 |
+| iosxe | [255](../fixtures/typed/iosxe.json) | [435](../fixtures/research/iosxe.json) | 410 | 0 | 161 |
 | iosxe_sdwan | [252](../fixtures/typed/iosxe_sdwan.json) | [221](../fixtures/research/iosxe_sdwan.json) | 209 | 0 | 95 |
-| nxos | [224](../fixtures/typed/nxos.json) | [359](../fixtures/research/nxos.json) | 329 | 0 | 144 |
+| nxos | [224](../fixtures/typed/nxos.json) | [370](../fixtures/research/nxos.json) | 340 | 0 | 145 |
 | iosxr | [173](../fixtures/typed/iosxr.json) | [466](../fixtures/research/iosxr.json) | 388 | 52 | 139 |
-| eos | [201](../fixtures/typed/eos.json) | [329](../fixtures/research/eos.json) | 307 | 0 | 153 |
+| eos | [201](../fixtures/typed/eos.json) | [349](../fixtures/research/eos.json) | 327 | 0 | 153 |
 | sonic | [123](../fixtures/typed/sonic.json) | [464](../fixtures/research/sonic.json) | 461 | 0 | 178 |
 | vyos | [178](../fixtures/typed/vyos.json) | [427](../fixtures/research/vyos.json) | 416 | 0 | 166 |
 
@@ -366,6 +366,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-wired-multi-host | 802-1x-and-mab | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/configuration/guide/scg2960/sw8021x.html) |
 | ios-wired-timer-inactive | 802-1x-and-mab | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/security/a1/sec-a1-cr-book/sec-cr-a3.html) |
 | ios-wired-port-isolation | 802-1x-and-mab | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/configuration/guide/scg2960/sw8021x.html) |
+| ios-lacp-active-dual | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_layer2_etherchanl_2960_2960s_cg.html) |
+| ios-lacp-passive-dual | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_layer2_etherchanl_2960_2960s_cg.html) |
+| ios-lacp-minimum-two | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_layer2_etherchanl_2960_2960s_cg.html) |
+| ios-lacp-minimum-fragment | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_layer2_etherchanl_2960_2960s_cg.html) |
+| ios-lacp-standalone-priority | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_layer2_etherchanl_2960_2960s_cg.html) |
+| ios-lacp-aggregate-elsewhere | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_layer2_etherchanl_2960_2960s_cg.html) |
+| ios-lacp-normal-rate | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_layer2_etherchanl_2960_2960s_cg.html) |
+| ios-lacp-three-port-range | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_layer2_etherchanl_2960_2960s_cg.html) |
 
 ## iosxe
 
@@ -796,6 +804,16 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-wired-extended-interval | 802-1x-and-mab | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-8/command_reference/b_178_9300_cr/security_commands.html) |
 | iosxe-wired-named-only | 802-1x-and-mab | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/command_reference/b_1717_9300_cr/security_commands.html) |
 | iosxe-wired-default-named-group | 802-1x-and-mab | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/command_reference/b_1717_9300_cr/security_commands.html) |
+| iosxe-lacp-active-dual | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-10/configuration_guide/lyr2/b_1710_lyr2_9300_cg/configuring_etherchannels.html) |
+| iosxe-lacp-passive-dual | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-10/configuration_guide/lyr2/b_1710_lyr2_9300_cg/configuring_etherchannels.html) |
+| iosxe-lacp-minimum-two | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-10/configuration_guide/lyr2/b_1710_lyr2_9300_cg/configuring_etherchannels.html) |
+| iosxe-lacp-minimum-fragment | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-10/configuration_guide/lyr2/b_1710_lyr2_9300_cg/configuring_etherchannels.html) |
+| iosxe-lacp-standalone-priority | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-10/configuration_guide/lyr2/b_1710_lyr2_9300_cg/configuring_etherchannels.html) |
+| iosxe-lacp-aggregate-elsewhere | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-10/configuration_guide/lyr2/b_1710_lyr2_9300_cg/configuring_etherchannels.html) |
+| iosxe-lacp-normal-rate | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-10/configuration_guide/lyr2/b_1710_lyr2_9300_cg/configuring_etherchannels.html) |
+| iosxe-lacp-three-port-range | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-10/configuration_guide/lyr2/b_1710_lyr2_9300_cg/configuring_etherchannels.html) |
+| iosxe-lacp-hot-standby | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-10/configuration_guide/lyr2/b_1710_lyr2_9300_cg/configuring_etherchannels.html) |
+| iosxe-lacp-higher-channel | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=988) |
 
 ## iosxe_sdwan
 
@@ -1386,6 +1404,17 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-fabric-queue-wred-1 | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/configuration-examples-for-queuing-and-scheduling.html) |
 | nxos-fabric-queue-wred-2 | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/configuration-examples-for-queuing-and-scheduling.html) |
 | nxos-fabric-queue-shaping | shaping-and-scheduling | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/configuration-examples-for-queuing-and-scheduling.html) |
+| nxos-lacp-active-dual | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_port_channels_93x.html) |
+| nxos-lacp-passive-dual | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_port_channels_93x.html) |
+| nxos-lacp-minimum-two | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_port_channels_93x.html) |
+| nxos-lacp-minimum-fragment | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_port_channels_93x.html) |
+| nxos-lacp-standalone-priority | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_port_channels_93x.html) |
+| nxos-lacp-aggregate-elsewhere | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_port_channels_93x.html) |
+| nxos-lacp-hot-standby | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_port_channels_93x.html) |
+| nxos-lacp-edge-suspend | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_port_channels_93x.html) |
+| nxos-lacp-edge-individual | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_port_channels_93x.html) |
+| nxos-lacp-feature-missing | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_port_channels_93x.html) |
+| nxos-lacp-n7k-extended-maximum | lacp-port-channel | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/interfaces/config/cisco_nexus7000_interfaces_config_guide_8x/config-port-channels.html) |
 
 ## iosxr
 
@@ -1866,7 +1895,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-trunk-native-vlan | trunk-native-vlan | Typed | [Source](https://www.arista.com/en/um-eos/eos-vlans) |
 | eos-svi-ipv4 | svi-ipv4 | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
 | eos-routed-port | routed-port | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
-| eos-port-channel-lacp | lacp-port-channel | Typed | [Source](https://www.arista.com/en/um-eos/eos-vlans) |
+| eos-port-channel-lacp | lacp-port-channel | Typed | [Source](https://www.arista.com/en/um-eos/eos-port-channels-and-lacp) |
 | eos-mlag-peer-link | mlag-peer-link | Typed | [Source](https://www.arista.com/en/um-eos/eos-multi-chassis-link-aggregation) |
 | eos-bgp-ipv4-neighbor | bgp-ipv4 | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bgp-ipv6-neighbor | bgp-ipv6 | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
@@ -2191,6 +2220,26 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-wired-mac-always | 802-1x-and-mab | Typed | [Source](https://www.arista.com/en/um-eos/eos-control-plane-security) |
 | eos-wired-six-ports | 802-1x-and-mab | Typed | [Source](https://www.arista.com/en/um-eos/eos-control-plane-security) |
 | eos-wired-idle-minimum | 802-1x-and-mab | Typed | [Source](https://www.arista.com/en/um-eos/eos-control-plane-security) |
+| eos-lacp-active-dual | lacp-port-channel | Typed | [Source](https://www.arista.com/en/um-eos/eos-port-channels-and-lacp) |
+| eos-lacp-passive-dual | lacp-port-channel | Typed | [Source](https://www.arista.com/en/um-eos/eos-port-channels-and-lacp) |
+| eos-lacp-minimum-two | lacp-port-channel | Typed | [Source](https://www.arista.com/en/um-eos/eos-port-channels-and-lacp) |
+| eos-lacp-minimum-fragment | lacp-port-channel | Typed | [Source](https://www.arista.com/en/um-eos/eos-port-channels-and-lacp) |
+| eos-lacp-standalone-priority | lacp-port-channel | Typed | [Source](https://www.arista.com/en/um-eos/eos-port-channels-and-lacp) |
+| eos-lacp-aggregate-elsewhere | lacp-port-channel | Typed | [Source](https://www.arista.com/en/um-eos/eos-port-channels-and-lacp) |
+| eos-lacp-normal-rate | lacp-port-channel | Typed | [Source](https://www.arista.com/en/um-eos/eos-port-channels-and-lacp) |
+| eos-lacp-three-port-range | lacp-port-channel | Typed | [Source](https://www.arista.com/en/um-eos/eos-port-channels-and-lacp) |
+| eos-lacp-routed-lag | lacp-port-channel | Typed | [Source](https://www.arista.com/en/um-eos/eos-port-channels-and-lacp) |
+| eos-lacp-first-active-member | lacp-port-channel | Typed | [Source](https://www.arista.com/en/um-eos/eos-port-channels-and-lacp) |
+| eos-lacp-second-active-member | lacp-port-channel | Typed | [Source](https://www.arista.com/en/um-eos/eos-port-channels-and-lacp) |
+| eos-lacp-separate-routed-link | lacp-port-channel | Typed | [Source](https://www.arista.com/en/um-eos/eos-port-channels-and-lacp) |
+| eos-lacp-routed-topology | lacp-port-channel | Typed | [Source](https://www.arista.com/en/um-eos/eos-port-channels-and-lacp) |
+| eos-lacp-individual-fallback | lacp-port-channel | Typed | [Source](https://www.arista.com/en/um-eos/eos-port-channels-and-lacp) |
+| eos-lacp-static-fallback | lacp-port-channel | Typed | [Source](https://www.arista.com/en/um-eos/eos-port-channels-and-lacp) |
+| eos-lacp-timeout-only | lacp-port-channel | Typed | [Source](https://www.arista.com/en/um-eos/eos-port-channels-and-lacp) |
+| eos-lacp-zero-priority | lacp-port-channel | Typed | [Source](https://www.arista.com/en/um-eos/eos-port-channels-and-lacp) |
+| eos-lacp-immediate-review | lacp-port-channel | Typed | [Source](https://www.arista.com/en/um-eos/eos-port-channels-and-lacp) |
+| eos-lacp-minimum-two-routed-bundle | lacp-port-channel | Typed | [Source](https://www.arista.com/en/um-eos/eos-port-channels-and-lacp) |
+| eos-lacp-minimum-topology | lacp-port-channel | Typed | [Source](https://www.arista.com/en/um-eos/eos-port-channels-and-lacp) |
 
 ## sonic
 

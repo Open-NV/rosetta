@@ -38,6 +38,7 @@ from . import (
     irb,
     isis,
     l2_protection,
+    lacp,
     local_access,
     managed_lan,
     managed_nat,
@@ -708,6 +709,8 @@ class Projection:
             return True
         xr = os == "iosxr"
         legacy = os in {"ios", "iosxe", "iosxe_sdwan"}
+        if not s.parents and lacp.global_command(os, line, self.system):
+            return True
         if not s.parents and os in dot1x.PROFILES and dot1x.global_command(os, line, self.system):
             return True
         if not s.parents and os in icmp.PROFILES and icmp.global_command(os, line, self.system):
@@ -979,6 +982,8 @@ class Projection:
                 and not line.startswith("authentication linksec ")
                 and dot1x.consume(os, interface_name, line, cfg)
             ):
+                return True
+            if lacp.consume(os, interface_name, line, cfg):
                 return True
             if pbr.consume_interface(os, cfg, line):
                 return True
