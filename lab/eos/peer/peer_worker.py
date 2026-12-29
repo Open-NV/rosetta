@@ -200,7 +200,8 @@ def establish(sock: socket.socket) -> None:
         raise BgpError("unexpected BGP message before establishment")
 
 
-def run() -> int:
+def connect_peer() -> socket.socket:
+    """Connect only inside the fixed namespace, accepting the pinned router address."""
     listener = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     listener.settimeout(12)
@@ -220,10 +221,15 @@ def run() -> int:
     finally:
         listener.close()
 
-    with conn:
-        conn.settimeout(12)
-        if peer[0] != EOS_IP:
-            raise BgpError("BGP TCP connection did not come from the pinned EOS address")
+    if peer[0] != EOS_IP:
+        conn.close()
+        raise BgpError("BGP TCP connection did not come from the pinned EOS address")
+    conn.settimeout(12)
+    return conn
+
+
+def run() -> int:
+    with connect_peer() as conn:
         establish(conn)
         event("bgp_established")
         conn.sendall(make_update(LOCAL_PREFIX))
