@@ -1,0 +1,49 @@
+loop|-|mode|interface Loopback102|
+loop-ip|loop|leaf|ip address 198.51.100.102 255.255.255.255|
+loop-on|loop|leaf|no shutdown|
+ipv6|-|leaf|ipv6 unicast-routing|
+cef|-|leaf|ip cef|
+mpls-core|-|leaf|mpls ip|
+ldp-proto|-|leaf|mpls label protocol ldp|
+wan|-|mode|interface GigabitEthernet1|
+wan-ip|wan|leaf|ip address 192.0.2.1 255.255.255.0|
+wan-on|wan|leaf|no shutdown|
+wan-labels|wan|leaf|mpls ip|
+ldp-id|-|leaf|mpls ldp router-id Loopback102 force|mpls ldp router-id Loopback102
+vrf|-|mode|vrf definition PARTNER|
+vrf-rd|vrf|leaf|rd 64512:21|
+vrf-v4|vrf|mode|address-family ipv4|address-family ipv4 unicast
+v4-export|vrf-v4|leaf|route-target export 64512:120|
+v4-import|vrf-v4|leaf|route-target import 64512:121|
+vrf-v6|vrf|mode|address-family ipv6|address-family ipv6 unicast
+v6-export|vrf-v6|leaf|route-target export 64512:220|
+v6-import|vrf-v6|leaf|route-target import 64512:221|
+bgp|-|mode|router bgp 64512|
+bgp-id|bgp|leaf|bgp router-id 198.51.100.102|
+peer|bgp|leaf|neighbor 192.0.2.2 remote-as 64512|
+bmp-refresh|bgp|leaf|bmp initial-refresh delay 30|
+bmp|bgp|mode|bmp server 1|
+bmp-host|bmp|leaf|address 192.0.2.50 port-number 5000|
+bmp-stats|bmp|leaf|stats-reporting-period 30|
+bmp-start|bmp|leaf|initial-delay 20|
+bmp-retry|bmp|leaf|failure-retry-delay 40|
+bmp-flap|bmp|leaf|flapping-delay 120|
+bmp-on|bmp|leaf|activate|
+monitor|bgp|leaf|neighbor 192.0.2.2 bmp-activate server 1|
+vpn4|bgp|mode|address-family vpnv4 unicast|address-family vpnv4
+vpn4-peer|vpn4|leaf|neighbor 192.0.2.2 activate|
+vpn4-rt|vpn4|leaf|neighbor 192.0.2.2 send-community extended|
+vpn6|bgp|mode|address-family vpnv6 unicast|address-family vpnv6
+vpn6-peer|vpn6|leaf|neighbor 192.0.2.2 activate|
+vpn6-rt|vpn6|leaf|neighbor 192.0.2.2 send-community extended|
+ls|bgp|mode|address-family link-state link-state|
+ls-peer|ls|leaf|neighbor 192.0.2.2 activate|
+ospf|-|mode|router ospf 120|
+ospf-id|ospf|leaf|router-id 198.51.100.102|
+ospf-loop|ospf|leaf|network 198.51.100.102 0.0.0.0 area 0|
+ospf-export|ospf|leaf|distribute link-state instance-id 33 throttle 6|
+isis|-|mode|router isis LAB-CORE|
+net|isis|leaf|net 49.0001.0000.0000.0102.00|
+isis-type|isis|leaf|is-type level-1|
+isis-metric|isis|leaf|metric-style wide|
+isis-export|isis|leaf|distribute link-state level-1|

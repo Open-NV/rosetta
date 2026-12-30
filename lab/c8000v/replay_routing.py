@@ -8,25 +8,45 @@ from pathlib import Path
 PLAN = Path(__file__).with_name("routing.psv")
 PLAN_SHA256 = "fcb741f2c7c1104bdb8dbbd5d7c8ecc4511423ccb731e538264a78c10619b7a1"
 
+TRANSPORT = PLAN.with_name("transport.psv")
+TRANSPORT_SHA256 = "013b482b39f6fbc2b353a50dff794c74cb5135cadedd4cceb95057da0fb02f12"
+DIAGNOSTICS = {
+    "accepted": {"none"},
+    "rejected": {"invalid", "incomplete", "ambiguous", "unknown", "rejected"},
+    "error": {"diagnostic", "unchanged-mode"},
+    "skipped": {"parent"},
+}
 
-def plan():
-    data = PLAN.read_bytes()
-    if hashlib.sha256(data).hexdigest() != PLAN_SHA256:
+
+def plan(*, transport=False):
+    source, expected = (TRANSPORT, TRANSPORT_SHA256) if transport else (PLAN, PLAN_SHA256)
+    data = source.read_bytes()
+    if hashlib.sha256(data).hexdigest() != expected:
         raise ValueError("unrecognized routing plan")
     return [line.split("|") for line in data.decode("ascii").splitlines()]
 
 
-def replay(path):
+def replay(path, *, transport=False):
     data = Path(path).read_bytes()
-    steps = plan()
+    steps = plan(transport=transport)
     if not data.endswith(b"\n") or data.count(b"\n") != len(steps):
         raise ValueError("incomplete routing capture")
     seen = {}
     outcomes = {}
     for step, line in zip(steps, data[:-1].decode("ascii").split("\n"), strict=True):
         name, parent, _, command, alias = step
-        key, status, base, first, second = line.split("|")
-        if key != name or base != "absent":
+        key, status, base, first, second, *diagnostics = line.split("|")
+        if transport:
+            if len(diagnostics) != 1 or diagnostics[0] not in DIAGNOSTICS.get(status, ()):
+                raise ValueError("invalid transport diagnostic")
+        elif diagnostics:
+            raise ValueError("unexpected routing diagnostic")
+        allowed = {"absent"}
+        if transport and name == "wan":
+            allowed = {"input"}
+        elif transport and name in {"cef", "mpls-core", "ldp-proto", "ipv6"}:
+            allowed.add("input")
+        if key != name or base not in allowed:
             raise ValueError("unexpected order or nonempty baseline")
         valid = {"input", "absent"}
         if alias:
@@ -50,7 +70,13 @@ def replay(path):
             grade = status if first == "absent" else "conflict"
         elif first == "absent":
             grade = "unobserved"
-        elif parent != "-" and outcomes[parent]["observed"] is None:
+        elif base == first:
+            grade = "preexisting"
+        elif (
+            parent != "-"
+            and outcomes[parent]["observed"] is None
+            and not (transport and parent == "wan" and outcomes[parent]["grade"] == "preexisting")
+        ):
             grade = "unconfirmed-context"
         else:
             grade = first
@@ -58,6 +84,8 @@ def replay(path):
             "grade": grade,
             "observed": {"input": command, "alias": alias}.get(grade),
         }
+        if transport:
+            outcomes[name]["diagnostic"] = diagnostics[0]
     return outcomes
 
 

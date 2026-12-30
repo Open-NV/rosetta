@@ -15,7 +15,14 @@ rows = [line.rstrip("\n").split("|") for line in open(os.environ["PLAN"])]
 base = ["hostname ROSETTA-C8000V", "interface GigabitEthernet1", "interface GigabitEthernet2"]
 names = {"policy":"route-map","session":"router-stmp","peer-policy":"router-ptmp",
          "ipv4":"router-af","ipv6":"router-af"}
+transport = os.environ["ROSETTA_C8000V_READBACK"] == "transport"
+if transport:
+    names = {"wan":"if", "loop":"if", "vrf":"vrf-def", "vrf-v4":"vrf-def-af",
+             "vrf-v6":"vrf-def-af", "bmp":"router-bmpsrvr", "vpn4":"router-af",
+             "vpn6":"router-af", "ls":"router-af"}
+    base.append("ip cef")
 shown = {}
+depths = {"-": -1}
 parent = "-"
 reads = 0
 def prompt(s):
@@ -41,7 +48,8 @@ while True:
         reads += 1
         print("Current configuration : 4096 bytes")
         for line in base:
-            print(line)
+            if line not in shown.values():
+                print(line)
         print("banner motd ^C")
         print("NEVER-EXPORT")
         print("router bgp 64512")
@@ -55,6 +63,10 @@ while True:
                 continue
             if key == "client6" and scenario == "duplicate":
                 print(line.lower())
+            if key == "v4-import" and scenario == "wrong-af":
+                print(" address-family ipv6 multicast")
+            if key == "bmp-host" and scenario == "duplicate":
+                print(line)
             print(line)
         print("end")
     else:
@@ -62,10 +74,13 @@ while True:
         if key == "ipv6" and scenario == "no-transition":
             print("% Family unavailable")
             continue
-        if key == "peer-policy" and scenario == "reject":
+        if key in {"peer-policy", "bmp", "ldp-id"} and scenario == "reject":
             print("% Invalid input detected")
             continue
-        depth = 0 if ctx == "-" else 1 if ctx in {"bgp", "ospf", "policy"} else 2
+        if key == "ospf-export" and scenario == "reject":
+            print("% Incomplete command.")
+            continue
+        depth = depths[key] = depths[ctx] + 1
         shown[key] = " " * depth + (alias or cmd)
         if kind == "mode":
             parent = key
@@ -75,7 +90,7 @@ while True:
 """
 
 
-def run_console(tmp_path, scenario):
+def run_console(tmp_path, scenario, plan=routing.PLAN):
     mock = tmp_path / "qemu-system-x86_64"
     mock.write_text(STUB)
     mock.chmod(0o700)
@@ -87,8 +102,8 @@ def run_console(tmp_path, scenario):
             **os.environ,
             "PATH": str(tmp_path) + os.pathsep + os.environ["PATH"],
             "SCENARIO": scenario,
-            "PLAN": str(routing.PLAN),
-            "ROSETTA_C8000V_READBACK": "routing",
+            "PLAN": str(plan),
+            "ROSETTA_C8000V_READBACK": plan.stem,
             "ROSETTA_C8000V_SETTLE": "0",
         },
         capture_output=True,
@@ -152,3 +167,40 @@ def test_no_mode_transition_still_reads_other_families(tmp_path):
     assert observed["export"]["grade"] == "input"
     assert observed["paths"]["grade"] == "input"
     assert observed["v6-routing"]["grade"] == "input"
+
+
+@pytest.mark.parametrize("scenario", ["ok", "reject", "wrong-af", "duplicate", "baseline"])
+def test_transport(tmp_path, scenario):
+    result, path = run_console(tmp_path, scenario, routing.TRANSPORT)
+    if scenario in {"duplicate", "baseline"}:
+        assert result.returncode and not path.exists()
+        return
+    assert result.returncode == 0, result.stderr
+    observed = routing.replay(path, transport=True)
+    assert len(observed) == 49
+    assert observed["cef"]["grade"] == observed["wan"]["grade"] == "preexisting"
+    assert observed["wan-labels"]["observed"] == "mpls ip"
+    assert observed["vpn6-peer"]["observed"] == "neighbor 192.0.2.2 activate"
+    assert observed["v6-import"]["observed"] == "route-target import 64512:221"
+    assert "NEVER-EXPORT" not in path.read_text()
+    if scenario == "wrong-af":
+        assert observed["v4-import"]["grade"] == "unobserved"
+    elif scenario == "reject":
+        assert observed["ldp-id"]["diagnostic"] == "invalid"
+        assert observed["ospf-export"]["diagnostic"] == "incomplete"
+        assert observed["bmp"]["grade"] == "rejected"
+        assert observed["bmp-host"]["grade"] == "skipped"
+        assert observed["monitor"]["observed"]
+    else:
+        assert all(item["observed"] for k, item in observed.items() if k not in {"wan", "cef"})
+        original = path.read_text()
+        for old, new in [
+            ("|none", "|other"),
+            ("wan|accepted|input", "wan|accepted|absent"),
+            ("loop|accepted|absent", "loop|accepted|input"),
+            ("vpn4|accepted|absent|alias", "vpn4|accepted|absent|absent"),
+        ]:
+            assert old in original
+            path.write_text(original.replace(old, new, 1))
+            with pytest.raises(ValueError):
+                routing.replay(path, transport=True)

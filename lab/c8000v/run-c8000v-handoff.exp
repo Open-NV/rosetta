@@ -5,15 +5,25 @@ proc handoff_command {command id before after} {
     global timeout terms_prompt_pattern command_timeout_seconds
     set_stage_timeout "handoff command" $command_timeout_seconds $id
     set result accepted
+    set ::handoff_diagnostic none
     send -- "$command\r"
     expect {
         -nocase -re $terms_prompt_pattern { exit 2 }
         -nocase -re {(% *(invalid input|invalid command|incomplete command|ambiguous command|command rejected)|unknown command)} {
             set result rejected
+            set ::handoff_diagnostic rejected
+            foreach term {invalid incomplete ambiguous unknown} {
+                if {[string match -nocase "*$term*" $expect_out(0,string)]} {
+                    set ::handoff_diagnostic $term
+                }
+            }
             exp_continue -continue_timer
         }
         -nocase -re {% *(error|authorization|not authorized|failed|permission|inconsistent|cannot|not supported|unsupported)} {
-            if {$result ne "rejected"} { set result error }
+            if {$result ne "rejected"} {
+                set result error
+                set ::handoff_diagnostic diagnostic
+            }
             exp_continue -continue_timer
         }
         -re {ROSETTA-C8000V(\(config[-a-zA-Z0-9_]*\))?# *$} {

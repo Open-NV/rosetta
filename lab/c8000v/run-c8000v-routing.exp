@@ -77,6 +77,7 @@ proc routing_mode {id mode} {
         # An unchanged nested prompt is inconclusive even when no known
         # diagnostic matched. Never send children in the previous context.
         puts stderr "C8000V stage: routing $id no submode transition"
+        set ::handoff_diagnostic unchanged-mode
         return [list error $mode]
     }
     set after [string map [list "(" "\\(" ")" "\\)"] $prompt]
@@ -91,9 +92,11 @@ proc routing_match {selection id} {
     return absent
 }
 
-proc routing_run {} {
+proc routing_run {{plan routing}} {
     global capture te_allow kind ancestors cmds
-    set ids [routing_plan [file join [file dirname [info script]] routing.psv]]
+    if {$plan ni {routing transport}} { error "unknown routing plan" }
+    set ids [routing_plan [file join [file dirname [info script]] "$plan.psv"]]
+    set transport [expr {$plan eq "transport"}]
     foreach port {GigabitEthernet1 GigabitEthernet2} { set te_allow(|interface\ $port) 1 }
     set exec {ROSETTA-C8000V# *$}
     set global_prompt {ROSETTA-C8000V\(config\)# *$}
@@ -104,11 +107,13 @@ proc routing_run {} {
     set base [fixed_read baseline routing {}]
     if {"routing-scope" in $base} { error "existing route policy or BGP process" }
     foreach id $ids {
+        if {$transport && $id in {wan cef mpls-core ldp-proto ipv6}} { continue }
         if {[routing_match $base $id] ne "absent"} { error "existing routing declaration" }
     }
     set path "__exec__"
     foreach id $ids {
         set state($id) skipped
+        set diagnostic($id) parent
         set blocked 0
         foreach ancestor $ancestors($id) {
             if {$state($ancestor) ne "accepted"} { set blocked 1; break }
@@ -133,6 +138,7 @@ proc routing_run {} {
         } else {
             set state($id) [lindex [handoff_command $cmds($id) $id $mode $mode] 0]
         }
+        set diagnostic($id) $::handoff_diagnostic
         puts stderr "C8000V stage: routing $id $state($id)"
     }
     checked_command end $exec "close routing declarations"
@@ -142,8 +148,10 @@ proc routing_run {} {
     set second [fixed_read repeat routing {}]
     set output [open "$capture.part" {WRONLY CREAT EXCL} 0600]
     foreach id $ids {
-        puts $output [join [list $id $state($id) [routing_match $base $id] \
-            [routing_match $first $id] [routing_match $second $id]] "|"]
+        set row [list $id $state($id) [routing_match $base $id] \
+            [routing_match $first $id] [routing_match $second $id]]
+        if {$transport} { lappend row $diagnostic($id) }
+        puts $output [join $row "|"]
     }
     close $output
     file rename "$capture.part" $capture
