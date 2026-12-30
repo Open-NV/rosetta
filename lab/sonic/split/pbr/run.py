@@ -15,7 +15,7 @@ from lab.sonic.split.pbr import guest
 from opennv_rosetta.frr_split import parse_frr_split, render_frr_split
 
 LABEL = "opennv.rosetta.sonic.pbr"
-WORKER_SHA = "5b6aace01442ecb5861a5bd15d737c2ada12ab82424332817edddfc6a3f63f0c"
+WORKER_SHA = "0e78d2bc7adbf76870c79db14cabf9bf9a1a9ef6472fe4412248313ad3129bd6"
 BASE = Path(__file__).resolve().parent
 
 

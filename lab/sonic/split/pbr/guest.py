@@ -79,6 +79,13 @@ ERRORS = (
     "cannot",
     "can't",
     "deprecated",
+    "no configuration changes",
+    "commit complete",
+    "committed successfully",
+    "no changes",
+    "not available",
+    "already exists",
+    "not supported",
     "mgmtd",
     "zebra",
     "pbrd",
@@ -412,7 +419,9 @@ class Lab:
     def withdraw(self):
         path = Path("/tmp/withdraw.conf")
         path.write_text(WITHDRAW, encoding="ascii")
-        self.vty("-f", str(path))
+        # Select only the daemon that owns the interface policy. The checks
+        # after removal still use the combined vtysh running configuration.
+        self.vty("-d", "pbrd", "-f", str(path))
         time.sleep(0.5)
 
     def measure(self):
