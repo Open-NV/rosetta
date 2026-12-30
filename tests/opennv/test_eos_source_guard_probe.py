@@ -173,6 +173,10 @@ def test_live_order_and_reverse_cleanup(monkeypatch, fallback):
         if line.startswith("no "):
             state.remove({"line": line[3:], "context": context})
         else:
+            if line == probe.BRIDGING:
+                state.remove({"line": probe.SNOOP, "context": context})
+            elif line == probe.SNOOP and {"line": probe.BRIDGING, "context": context} in state:
+                state.remove({"line": probe.BRIDGING, "context": context})
             state.append({"line": line, "context": context})
         return {"status": "accepted"}
 
@@ -182,7 +186,9 @@ def test_live_order_and_reverse_cleanup(monkeypatch, fallback):
     report = probe.experiment(Cli(), {})
     assert report["complete"]
     add = [c[2] for c in probe.CASES]
-    withdraw = ["no " + c for c in reversed(add) if c != probe.IPSG]
+    withdraw = [
+        probe.SNOOP if c == probe.BRIDGING else "no " + c for c in reversed(add) if c != probe.IPSG
+    ]
     if fallback:
         add.insert(add.index(probe.BINDING), probe.BINDING)
     assert order == list(probe.PORT_PREREQS) + add + withdraw

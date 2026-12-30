@@ -48,7 +48,8 @@ WITHDRAW = {
     SNOOP: "no " + SNOOP,
     OPTION82: "no " + OPTION82,
     SNOOP_VLAN: "no " + SNOOP_VLAN,
-    BRIDGING: "no " + BRIDGING,
+    # The observed bridge mode replaces, rather than supplements, plain snooping.
+    BRIDGING: SNOOP,
     BINDING: "no " + BINDING,
     DAI_VLAN: "no " + DAI_VLAN,
     IPSG: "no " + IPSG,
@@ -279,6 +280,11 @@ def experiment(cli, report: dict) -> dict:
                     if len(matches) != 1:
                         raise CampaignError("Expected one binding entry")
                     row = matches[0]
+                if command == BRIDGING:
+                    plain = {"line": SNOOP, "context": GLOBAL}
+                    if plain not in expected:
+                        raise CampaignError("Missing plain snooping prerequisite")
+                    expected.remove(plain)
                 expected.append(row)
                 pending.append((item, row))
             obs["matches_expected"] = _same_selected(obs["immediate"]["selected"], expected)
@@ -293,10 +299,12 @@ def experiment(cli, report: dict) -> dict:
     # tested. Never issue a negation for a rejected command.
     for item, row in reversed(pending):
         withdrawal = _run_one(cli, WITHDRAW[row["line"]], row["context"])
-        item["withdrawal"] = withdrawal
+        item["withdrawal"] = {"command": WITHDRAW[row["line"]], **withdrawal}
         obs = _observe(cli)
         item["after_withdrawal"] = obs
         expected.remove(row)
+        if row["line"] == BRIDGING:
+            expected.append({"line": SNOOP, "context": GLOBAL})
         obs["matches_expected"] = _same_selected(obs["immediate"]["selected"], expected)
         if withdrawal["status"] != "accepted" or not obs["stable"] or not obs["matches_expected"]:
             raise CampaignError("Unexpected source-guard state after withdrawal")
