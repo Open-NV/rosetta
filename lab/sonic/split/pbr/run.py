@@ -15,7 +15,7 @@ from lab.sonic.split.pbr import guest
 from opennv_rosetta.frr_split import parse_frr_split, render_frr_split
 
 LABEL = "opennv.rosetta.sonic.pbr"
-WORKER_SHA = "7a21a7c21981517041d0aef5d5f2522eae6201213c21f081e49c898b94c6c40e"
+WORKER_SHA = "f8ed928e3e320e375d8fb8f9846066da205d6fd8a0e63263ac3d5d3a2e313240"
 BASE = Path(__file__).resolve().parent
 
 
@@ -38,6 +38,7 @@ def inputs():
     require(sha(source) == WORKER_SHA)
     cfg = (BASE / "policy.cfg").read_bytes().decode("ascii")
     require(cfg == guest.POLICY == render_frr_split(parse_frr_split(cfg)))
+    require((BASE / "withdraw.cfg").read_text(encoding="ascii") == guest.WITHDRAW)
     return ["-I", "-c", source]
 
 

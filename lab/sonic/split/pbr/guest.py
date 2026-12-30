@@ -49,6 +49,11 @@ interface Ethernet0
 !
 """
 
+WITHDRAW = """interface Ethernet0
+ no pbr-policy LAB-IN
+!
+"""
+
 
 def require(ok):
     if not ok:
@@ -339,16 +344,9 @@ class Lab:
         return scoped_readback(self.vty("-c", "show running-config"), True)
 
     def withdraw(self):
-        self.vty(
-            "-c",
-            "configure terminal",
-            "-c",
-            "interface Ethernet0",
-            "-c",
-            "no pbr-policy LAB-IN",
-            "-c",
-            "exit",
-        )
+        path = Path("/tmp/withdraw.conf")
+        path.write_text(WITHDRAW, encoding="ascii")
+        self.vty("-f", str(path))
         time.sleep(0.5)
 
     def measure(self):
