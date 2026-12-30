@@ -14,6 +14,43 @@ The CLI tree uses family and name as keys, a rule position for order and an opti
 | [IOS XR](../fixtures/research/iosxr.json) | Source-only IPv4 ACLs and explicit protocol matches share the same header. The [XR command reference](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/ip-addresses/b-ip-addresses-cr-ncs5500/access-list-commands.pdf#page=51) distinguishes these forms. Review commit boundaries separately. |
 | [EOS](../fixtures/research/eos.json) | IPv4 standard and extended lists use distinct headers. The [EOS guide](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) uses IPv6 access-group under an interface. Direction, logging and egress support depend on the target. |
 
+## IPv6 control messages and fragments
+
+A router can allow ping and still block the messages a host needs to learn
+that its packets are too large. Preserve the exact selector. A number, a
+number followed by a code and a name can express different conditions.
+Rosetta keeps named selectors in `icmp-type`, numeric values in
+`icmp-type-number` and the optional code in `icmp-code`. A missing code
+stays absent even when the device may supply a default. Explicit zero
+survives a round trip. Both numbers are unsigned bytes.
+
+| Source and examples | Additional forms covered by the offline checks |
+| --- | --- |
+| [IOS](../fixtures/research/ios.json) and [standalone IOS XE](../fixtures/research/iosxe.json) | Named ICMPv6 messages, numeric types with or without codes, separate fragment rules and input logging. See Cisco's [permit](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html) and [deny](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-d2.html) references. |
+| [IOS XR](../fixtures/research/iosxr.json) | Numeric ICMPv6 types and codes, fragment rules and input logging from the [ASR 9000 command reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/ip-addresses/command/reference/b-ip-addresses-cr-asr9000/b-ipaddr-cr-asr9k_chapter_01.html). Test the separate commit on the intended platform. |
+| [NX-OS](../fixtures/research/nxos.json) | The [Nexus 9000 grammar](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/7-x/command_references/configuration_commands/b_N9K_Config_Commands_703i4x/b_N9K_Config_Commands_703i4x_chapter_01110.html) supports numeric ICMPv6 selectors. Generic IPv6 fragment entries are separate. Selected neighbor and multicast keywords come from [NX-API examples](https://developer.cisco.com/docs/nx-api-cli-reference-for-the-cisco-nexus-9000-series-platform/access-list-commands/). Verify support on the specific card and release. |
+| [EOS](../fixtures/research/eos.json) | The [Arista example](https://www.arista.com/en/support/advisories-notices/security-advisory/1356-security-advisory-22?format=pdf&tmpl=component#page=3) uses `icmpv6` followed by addresses and a numeric message type. |
+
+For example, the first rule below selects type 2 with a specific code.
+The second selects type 3 without restricting the code.
+
+```text
+ipv6 access-list LAB-SIGNALS
+ permit icmp any 2001:db8:10::/64 2 0 sequence 10
+ permit icmp any 2001:db8:10::/64 3 sequence 20
+```
+
+A noninitial fragment may lack the transport header. Reject a port selector
+and `fragments` on the same rule. Keep `log-input` distinct from `log`.
+Rosetta rejects conflicting logging requests. It never adds a neighbor
+discovery exception or a final permit or deny on its own. These snippets
+are synthetic tests and can leave other traffic blocked if used as a policy.
+
+The [managed XE qualified CLI reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-acl-commands.html)
+shows a narrower IPv6 sequence example. The new standalone options remain
+unverified for Manager templates. The [selector tests](../tests/opennv/test_acl.py)
+keep platform boundaries explicit.
+
 ## SONiC and VyOS
 
 The packet-filters tree retains native table or chain semantics. A standard label in a SONiC or VyOS case describes a source-only example. It does not imply a Cisco-style list type.

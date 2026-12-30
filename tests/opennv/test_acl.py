@@ -183,3 +183,151 @@ def test_nxos_source_only_match_requires_protocol_and_destination():
     for ace in ("10 permit 198.51.100.0/24", "10 permit ip 198.51.100.0/24"):
         with pytest.raises(ConfigError):
             parse("nxos", f"ip access-list LAB-STANDARD\n  {ace}")
+
+
+@pytest.mark.parametrize("profile", ["ios", "iosxe"])
+def test_ipv6_icmp_message_names_remain_names(profile):
+    # Keep this list independent of the parser's keyword set.
+    names = (
+        "beyond-scope destination-unreachable echo-reply echo-request header hop-limit "
+        "mld-query mld-reduction mld-report nd-na nd-ns next-header no-admin no-route "
+        "packet-too-big parameter-option parameter-problem port-unreachable reassembly-timeout "
+        "renum-command renum-result renum-seq-number router-advertisement router-renumbering "
+        "router-solicitation time-exceeded unreachable dhaad-request dhaad-reply mpd-solicitation "
+        "mpd-advertisement"
+    ).split()
+    native = "ipv6 access-list V6\n" + "".join(
+        f" {action} icmp any any {name}\n" for name in names for action in ("permit", "deny")
+    )
+    model = parse(profile, native)
+    entries = model[ROOT]["access-lists"]["cli-acl"][0]["access-entry"]
+    assert [e["icmp-type"] for e in entries] == [name for name in names for _ in range(2)]
+    assert translate(profile, model) == native + "!\n"
+
+
+@pytest.mark.parametrize("profile", ["ios", "iosxe"])
+def test_ipv6_numeric_type_code_and_fragments(profile):
+    native = """ipv6 access-list V6
+ permit icmp any any 0 0 dscp 0 log-input sequence 10
+ deny icmp any any 255 255 sequence 20
+ permit icmp any any 2 sequence 30
+ deny udp any host 2001:db8::80 fragments log sequence 40
+ deny udp any host 2001:db8::80 range 5000 5100 sequence 50
+"""
+    model = parse(profile, native)
+    first, second, third, fragments, ports = model[ROOT]["access-lists"]["cli-acl"][0][
+        "access-entry"
+    ]
+    assert first["icmp-type-number"] == first["icmp-code"] == first["dscp"] == 0
+    assert first["log-input"] and "log" not in first
+    assert second["icmp-type-number"] == second["icmp-code"] == 255
+    assert third["icmp-type-number"] == 2 and "icmp-code" not in third
+    assert fragments["fragments"] and fragments["log"] and "log-input" not in fragments
+    assert "destination-port" not in fragments and "fragments" not in ports
+    assert translate(profile, model) == native + "!\n"
+    assert parse(profile, translate(profile, model)) == model
+
+
+@pytest.mark.parametrize(
+    "rule",
+    [
+        "icmp any any 0 0 0",
+        "icmp any any 256",
+        "icmp any any 1 256",
+        "icmp any any 01",
+        "icmp any any 1 -1",
+        "icmp any any nd-ns 0",
+        "icmp any any 2 echo",
+        "icmp any any 2 packet-too-big",
+        "icmp any any hop-limit 1",
+        "icmp any any no-route echo",
+        "icmp any any log-input log",
+        "icmp any any log-input log-input",
+        "udp any any packet-too-big",
+        "udp any any 128",
+        "udp any any eq 53 fragments",
+        "tcp any range 1024 2048 any fragments",
+        "ipv6 any any fragments fragments",
+    ],
+)
+def test_bad_ipv6_acl_selectors_fail_closed(rule):
+    with pytest.raises(ConfigError):
+        parse("iosxe", f"ipv6 access-list V6\n permit {rule}\n")
+
+
+@pytest.mark.parametrize("platform", ["iosxe_sdwan", "eos"])
+@pytest.mark.parametrize(
+    "rule",
+    [
+        "icmp any any 2 0",
+        "icmp any any packet-too-big",
+        "udp any any fragments",
+        "udp any any log-input",
+    ],
+)
+def test_cisco_ipv6_options_are_profile_bound(platform, rule):
+    with pytest.raises(ConfigError):
+        parse(platform, f"ipv6 access-list V6\n permit {rule}\n")
+    with pytest.raises(ConfigError):
+        parse("iosxe", f"ip access-list extended V4\n permit {rule}\n")
+
+
+@pytest.mark.parametrize(
+    "update",
+    [
+        {"icmp-code": 0},
+        {"icmp-type-number": 256},
+        {"icmp-type-number": 2, "icmp-code": 256},
+        {"icmp-type": "packet-too-big", "icmp-type-number": 2},
+        {"icmp-type": "2"},
+        {"icmp-type": "nd-ns", "icmp-code": 0},
+        {"log": True, "log-input": True},
+        {"icmp-type-number": 2, "icmp-code": -1},
+        {"icmp-type-number": 0, "protocol": "tcp"},
+    ],
+)
+def test_malformed_icmp_models_cannot_lose_a_field(update):
+    doc = parse("iosxe", "ipv6 access-list V6\n permit icmp any any\n")
+    doc[ROOT]["access-lists"]["cli-acl"][0]["access-entry"][0].update(update)
+    with pytest.raises(ConfigError):
+        translate("iosxe", doc)
+
+
+@pytest.mark.parametrize(
+    "platform,native",
+    [
+        ("iosxr", "10 permit icmp any any 2 0 log-input"),
+        ("iosxr", "20 deny udp any any fragments log"),
+        ("nxos", "10 permit icmp any any 3 0"),
+        ("nxos", "15 permit icmp any any mldv2"),
+        ("nxos", "20 deny ipv6 any any fragments"),
+        ("eos", "10 permit icmpv6 any any 135"),
+    ],
+)
+def test_profile_icmpv6_options(platform, native):
+    text = f"ipv6 access-list V6\n {native}\n"
+    parsed = parse(platform, text)
+    assert translate(platform, parsed) == text + "!\n"
+    with pytest.raises(ConfigError):
+        translate("iosxe", parsed)
+
+
+@pytest.mark.parametrize(
+    "platform,native",
+    [
+        ("iosxr", "10 permit icmp any any 256"),
+        ("iosxr", "10 permit icmp any any 1 256"),
+        ("iosxr", "10 deny udp any any eq 5000 fragments"),
+        ("iosxr", "10 permit icmp any any router-solicitation"),
+        ("nxos", "10 permit icmp any any 0 256"),
+        ("nxos", "10 permit icmp any any 3 0 fragments"),
+        ("nxos", "10 deny ipv6 any any log-input"),
+        ("nxos", "10 permit icmp any any packet-too-big"),
+        ("eos", "10 permit icmpv6 any any 256"),
+        ("eos", "10 permit icmpv6 any any 1 log-input"),
+        ("eos", "10 permit icmp any any 135"),
+    ],
+)
+def test_other_profiles_do_not_inherit_all_ios_options(platform, native):
+    with pytest.raises(ConfigError):
+        parse(platform, f"ipv6 access-list V6\n {native}\n")

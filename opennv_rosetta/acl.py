@@ -26,6 +26,53 @@ PROTOCOLS = {
 }
 
 
+# Additional names in the IOS IPv6 permit and deny command references.
+# Keep the original keyword even if the device also accepts a number.
+IOS_IPV6_MESSAGES = frozenset(
+    {
+        "beyond-scope",
+        "destination-unreachable",
+        "echo-request",
+        "header",
+        "hop-limit",
+        "mld-query",
+        "mld-reduction",
+        "mld-report",
+        "next-header",
+        "no-admin",
+        "no-route",
+        "packet-too-big",
+        "parameter-option",
+        "parameter-problem",
+        "port-unreachable",
+        "reassembly-timeout",
+        "renum-command",
+        "renum-result",
+        "renum-seq-number",
+        "router-advertisement",
+        "router-renumbering",
+        "router-solicitation",
+        "dhaad-request",
+        "dhaad-reply",
+        "mpd-solicitation",
+        "mpd-advertisement",
+    }
+)
+
+
+NX_IPV6_MESSAGES = frozenset(
+    {
+        "echo-request",
+        "mld-query",
+        "mld-reduction",
+        "mld-report",
+        "mldv2",
+        "router-advertisement",
+        "router-solicitation",
+    }
+)
+
+
 def pop(words):
     if not words:
         raise ConfigError("Incomplete access list entry")
@@ -120,9 +167,28 @@ def ace(platform, group, line):
         entry["destination"] = address(words, family, platform)
         if transport and (match := port_match(words)):
             entry["destination-port"] = match
+    ios6 = family == 6 and platform in {"ios", "iosxe"}
+    xr6 = family == 6 and platform == "iosxr"
+    nx6 = family == 6 and platform == "nxos"
+    eos6 = family == 6 and platform == "eos" and proto == "icmpv6"
+    if words and (eos6 or (proto == "icmp" and (ios6 or xr6 or nx6))):
+        if words[0].isdigit():
+            entry["icmp-type-number"] = decimal(pop(words), 255)
+            if not eos6 and words and words[0].isdigit():
+                entry["icmp-code"] = decimal(pop(words), 255)
+        elif (ios6 and words[0] in IOS_IPV6_MESSAGES) or (nx6 and words[0] in NX_IPV6_MESSAGES):
+            entry["icmp-type"] = pop(words)
     while words:
         flag = pop(words)
-        if flag == "log" or (flag == "established" and proto == "tcp"):
+        if flag == "log" or ((ios6 or xr6) and flag == "log-input"):
+            if "log" in entry or "log-input" in entry:
+                raise ConfigError("Repeated or conflicting access list logging")
+            entry[flag] = True
+        elif flag == "established" and proto == "tcp":
+            store(entry, flag, True)
+        elif (ios6 or xr6 or (nx6 and proto == "ipv6")) and flag == "fragments":
+            if "source-port" in entry or "destination-port" in entry:
+                raise ConfigError("Fragment matches cannot select a transport port")
             store(entry, flag, True)
         elif flag == "dscp" and extended:
             store(entry, flag, decimal(pop(words), 63))
@@ -134,6 +200,8 @@ def ace(platform, group, line):
             "nd-na",
             "nd-ns",
         }:
+            if "icmp-type-number" in entry:
+                raise ConfigError("Conflicting ICMP message selectors")
             if flag.startswith("nd-") and family != 6:
                 raise ConfigError("ND requires IPv6")
             store(entry, "icmp-type", flag)
@@ -254,12 +322,17 @@ def body(entry, platform, family):
                 parts.append(port_line(entry[key + "-port"]))
         if "icmp-type" in entry:
             parts.append(entry["icmp-type"])
+        if "icmp-type-number" in entry:
+            parts.append(str(entry["icmp-type-number"]))
+            if "icmp-code" in entry:
+                parts.append(str(entry["icmp-code"]))
         if entry.get("established"):
             parts.append("established")
         if "dscp" in entry:
             parts.extend(["dscp", str(entry["dscp"])])
-        if entry.get("log"):
-            parts.append("log")
+        for flag in ("fragments", "log", "log-input"):
+            if entry.get(flag):
+                parts.append(flag)
     if "sequence" in entry:
         if platform in IOS and family == "ipv6":
             if platform == "iosxe_sdwan":

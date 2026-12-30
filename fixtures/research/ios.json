@@ -3232,5 +3232,40 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_4_e/command/reference/CR_3750X/cli3.html",
     "assumption": "Catalyst 3750-X IOS 15.2(4)E. Test provisioning with separately modeled supervisor redundancy. Confirm platform defaults and standby readiness.",
     "native": "switch 1 provision ws-c3750x-48p\nswitch 2 provision ws-c3750x-48p\nredundancy\n mode sso\n!\n"
+  },
+  {
+    "id": "ios-acl-ipv6-icmp6-path-signals",
+    "feature": "acl-ipv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html",
+    "assumption": "Cisco IOS command reference only. Named control messages use a documentation prefix. Check the target spelling and actual path MTU behavior.",
+    "native": "ipv6 access-list EDGE-PATH\n permit icmp any 2001:db8:2::/64 packet-too-big sequence 10\n permit icmp any 2001:db8:2::/64 time-exceeded sequence 20\n permit icmp any 2001:db8:2::/64 parameter-problem sequence 30\n permit icmp any 2001:db8:2::/64 destination-unreachable sequence 40\n"
+  },
+  {
+    "id": "ios-acl-ipv6-icmp6-neighbors",
+    "feature": "acl-ipv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html",
+    "assumption": "Cisco IOS command reference only. Unnumbered neighbor and listener discovery rules. The host selectors illustrate syntax and do not define a complete IPv6 edge policy.",
+    "native": "ipv6 access-list EDGE-NEIGHBORS\n permit icmp fe80::/10 host ff02::1 router-advertisement\n permit icmp any host ff02::2 router-solicitation\n permit icmp any any nd-ns\n permit icmp any any nd-na\n permit icmp any any mld-query\n permit icmp any any mld-report\n"
+  },
+  {
+    "id": "ios-acl-ipv6-icmp6-numeric",
+    "feature": "acl-ipv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-d2.html",
+    "assumption": "Cisco IOS command reference only. Keep zero code distinct from omitted code. A device may rewrite numbers as names. Input logging support and cost depend on platform and release.",
+    "native": "ipv6 access-list EDGE-TYPES\n deny icmp host 2001:db8:1::20 any 128 0 log-input sequence 10\n deny icmp 2001:db8:1::/64 any 1 4 sequence 20\n deny icmp 2001:db8:2::/64 any 129 sequence 30\n"
+  },
+  {
+    "id": "ios-acl-ipv6-icmp6-messages",
+    "feature": "acl-ipv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-d2.html",
+    "assumption": "Cisco IOS command reference only. Test explicit names and log separately from log-input. These example denials are not a recommended operational policy.",
+    "native": "ipv6 access-list EDGE-ERRORS\n deny icmp any host 2001:db8::f echo-request log sequence 10\n deny icmp any host 2001:db8::f port-unreachable sequence 20\n deny icmp any host 2001:db8::f reassembly-timeout sequence 30\n deny icmp any host 2001:db8::f no-route sequence 40\n"
+  },
+  {
+    "id": "ios-acl-ipv6-fragment-range",
+    "feature": "acl-ipv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-d2.html",
+    "assumption": "Cisco IOS command reference only. The noninitial fragment rule is separate from the UDP destination range. Test fragment handling, logs and hardware limits on the target.",
+    "native": "ipv6 access-list EDGE-PORTS\n deny udp any host 2001:db8::80 fragments log-input sequence 5\n deny udp any host 2001:db8::80 range 5000 5100 sequence 10\n deny ipv6 2001:db8:2::/64 any fragments sequence 20\n"
   }
 ]

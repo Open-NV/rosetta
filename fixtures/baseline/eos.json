@@ -468,6 +468,139 @@
       }
     }
   },
+  "eos-acl-ipv6-icmp6-host": {
+    "native_sha256": "2b2283e12e942b284d97ed4d3caad695d9f3ddf764e7a2f522e5056a93db0d4e",
+    "statements": 4,
+    "syntax_sha256": "c72c1b09cb9317986245e8f16244b48bff0d31d971e94f52f96207a41471f2ae",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "2001:db8:10::1"
+                  },
+                  "icmp-type-number": 2,
+                  "position": 1,
+                  "protocol": "icmpv6",
+                  "sequence": 10,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type-number": 128,
+                  "position": 2,
+                  "protocol": "icmpv6",
+                  "sequence": 20,
+                  "source": {
+                    "host": "2001:db8:10::80"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type-number": 129,
+                  "position": 3,
+                  "protocol": "icmpv6",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE-TEST",
+              "platform": "eos",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-acl-ipv6-icmp6-neighbors": {
+    "native_sha256": "819a2c7e48f460a8b019a2bdd3e97ed94cb7434cd86c2cf7479c8509b58f2175",
+    "statements": 5,
+    "syntax_sha256": "82fbdee8bc1275a7916e8f904b40b71dd23ec60beb7f564fbba0ab50fc9660fc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "ff02::1"
+                  },
+                  "icmp-type-number": 134,
+                  "position": 1,
+                  "protocol": "icmpv6",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "fe80::/10"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "ff02::2"
+                  },
+                  "icmp-type-number": 133,
+                  "position": 2,
+                  "protocol": "icmpv6",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type-number": 135,
+                  "position": 3,
+                  "protocol": "icmpv6",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type-number": 136,
+                  "position": 4,
+                  "protocol": "icmpv6",
+                  "sequence": 40,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE-DISCOVERY",
+              "platform": "eos",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-acl-ipv6-prefix-icmpv6": {
     "native_sha256": "320db7dd763636048294527101354a8bc78d179d19ed543b676aa54dc83cf8eb",
     "statements": 5,

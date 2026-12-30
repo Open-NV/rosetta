@@ -113,6 +113,230 @@
       }
     }
   },
+  "nxos-acl-ipv6-fragment-range": {
+    "native_sha256": "357769293f433c1a2974ee8cd1e592f0ab9a46d9faaf0029a4096599e5447a6b",
+    "statements": 4,
+    "syntax_sha256": "b312641003d6e02e137390b39dc40439abd913bf56db6793a4f76772819e7b22",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "host": "2001:db8::80"
+                  },
+                  "fragments": true,
+                  "position": 1,
+                  "protocol": "ipv6",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "2001:db8:10::/64"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "host": "2001:db8::80"
+                  },
+                  "destination-port": {
+                    "first": 5000,
+                    "last": 5100,
+                    "operator": "range"
+                  },
+                  "position": 2,
+                  "protocol": "udp",
+                  "sequence": 20,
+                  "source": {
+                    "prefix": "2001:db8:10::/64"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ipv6",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE-DATAGRAMS",
+              "platform": "nxos",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-acl-ipv6-icmp6-neighbors": {
+    "native_sha256": "1aa6361e1e4fe850c09960bdfcdc6bba7140e67fdd5dea9c8e2aaadecc106098",
+    "statements": 7,
+    "syntax_sha256": "71d6f148b21c3b4bb2404c1b4c5369c2796e727860a3a93efc2339db4eea9e43",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "ff02::1"
+                  },
+                  "icmp-type": "router-advertisement",
+                  "position": 1,
+                  "protocol": "icmp",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "fe80::/10"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "ff02::2"
+                  },
+                  "icmp-type": "router-solicitation",
+                  "position": 2,
+                  "protocol": "icmp",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type": "nd-ns",
+                  "position": 3,
+                  "protocol": "icmp",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type": "nd-na",
+                  "position": 4,
+                  "protocol": "icmp",
+                  "sequence": 40,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type": "mldv2",
+                  "position": 5,
+                  "protocol": "icmp",
+                  "sequence": 50,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type": "echo-request",
+                  "position": 6,
+                  "protocol": "icmp",
+                  "sequence": 60,
+                  "source": {
+                    "host": "2001:db8:10::80"
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE-LOCAL",
+              "platform": "nxos",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-acl-ipv6-icmp6-numeric": {
+    "native_sha256": "c5abf38a9d2e2d5f2b798c57b571ea7c16701d02f94e5e912a94f19b0aac64c6",
+    "statements": 4,
+    "syntax_sha256": "cb3a157eadc89ef75e7fdde41ddedc78eb98f3d26e011aac335a2a3ea3907cfa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "prefix": "2001:db8:10::/64"
+                  },
+                  "icmp-code": 0,
+                  "icmp-type-number": 2,
+                  "position": 1,
+                  "protocol": "icmp",
+                  "sequence": 10,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "prefix": "2001:db8:10::/64"
+                  },
+                  "icmp-type-number": 3,
+                  "position": 2,
+                  "protocol": "icmp",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-code": 0,
+                  "icmp-type-number": 128,
+                  "position": 3,
+                  "protocol": "icmp",
+                  "sequence": 30,
+                  "source": {
+                    "host": "2001:db8:10::80"
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE-CONTROL",
+              "platform": "nxos",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-acl-ipv6-prefix-deny": {
     "native_sha256": "2bb9f9c76313f26f42759aa5cd884b773e0924c661a848b39a99d43e420cf125",
     "statements": 4,

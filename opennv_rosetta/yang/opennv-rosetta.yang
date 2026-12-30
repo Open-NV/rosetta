@@ -27,7 +27,9 @@ module opennv-rosetta {
        Preserve SONiC FEATURE startup policy, scope and ownership.
        Preserve Cisco and EOS SNMP view subtree selection and exclusions.
        Model explicit SSH authentication timeouts on autonomous IOS XE.
-       Allow separate VyOS IPsec pools with prefix or inclusive range allocation.";
+       Allow separate VyOS IPsec pools with prefix or inclusive range allocation.
+       Retain numeric ICMPv6 selectors, fragment selection and input
+       logging where the source CLI supports them.";
   }
   revision 2026-12-29 {
     description
@@ -6395,10 +6397,20 @@ module opennv-rosetta {
               container destination { presence "Destination selector."; uses endpoint; }
               container source-port { presence "Source port restriction."; uses layer-four; }
               container destination-port { presence "Destination port restriction."; uses layer-four; }
-              leaf log { type boolean; }
+              choice logging {
+                leaf log { type boolean; }
+                leaf log-input { type boolean; }
+              }
+              leaf fragments { type boolean; }
               leaf established { type boolean; }
               leaf dscp { type uint8 { range "0..63"; } }
-              leaf icmp-type { type identifier; }
+              choice icmp-selector {
+                leaf icmp-type { type identifier; }
+                case numeric {
+                  leaf icmp-type-number { type uint8; mandatory true; }
+                  leaf icmp-code { type uint8; }
+                }
+              }
             }
           }
         }

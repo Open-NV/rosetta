@@ -1105,6 +1105,374 @@
       }
     }
   },
+  "ios-acl-ipv6-fragment-range": {
+    "native_sha256": "e0af88c83388866b511a11da7349a1cf7115c864e4452c6798640a6891f07740",
+    "statements": 4,
+    "syntax_sha256": "b0845b95fbda943e21ecefd70e349e07e7267b408a4dba56dcb137632206e385",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "host": "2001:db8::80"
+                  },
+                  "fragments": true,
+                  "log-input": true,
+                  "position": 1,
+                  "protocol": "udp",
+                  "sequence": 5,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "host": "2001:db8::80"
+                  },
+                  "destination-port": {
+                    "first": 5000,
+                    "last": 5100,
+                    "operator": "range"
+                  },
+                  "position": 2,
+                  "protocol": "udp",
+                  "sequence": 10,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "fragments": true,
+                  "position": 3,
+                  "protocol": "ipv6",
+                  "sequence": 20,
+                  "source": {
+                    "prefix": "2001:db8:2::/64"
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE-PORTS",
+              "platform": "ios",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-acl-ipv6-icmp6-messages": {
+    "native_sha256": "dcac2896f341bfee95bd57bce472fd2c1c68764a3ab168c677d46a4b0e619064",
+    "statements": 5,
+    "syntax_sha256": "8b5e6bc4a1d57afc792a09f576e0c172135f05ba17ba1ded59963b6582bf0ad8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "host": "2001:db8::f"
+                  },
+                  "icmp-type": "echo-request",
+                  "log": true,
+                  "position": 1,
+                  "protocol": "icmp",
+                  "sequence": 10,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "host": "2001:db8::f"
+                  },
+                  "icmp-type": "port-unreachable",
+                  "position": 2,
+                  "protocol": "icmp",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "host": "2001:db8::f"
+                  },
+                  "icmp-type": "reassembly-timeout",
+                  "position": 3,
+                  "protocol": "icmp",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "host": "2001:db8::f"
+                  },
+                  "icmp-type": "no-route",
+                  "position": 4,
+                  "protocol": "icmp",
+                  "sequence": 40,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE-ERRORS",
+              "platform": "ios",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-acl-ipv6-icmp6-neighbors": {
+    "native_sha256": "3bb403401d5e0663bc3705eb886fc0742e84186610bf7cef013050849f9edb18",
+    "statements": 7,
+    "syntax_sha256": "291ffb34f670742ca037206fbd7034517570d311de30a70e5e225ca82c486dda",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "ff02::1"
+                  },
+                  "icmp-type": "router-advertisement",
+                  "position": 1,
+                  "protocol": "icmp",
+                  "source": {
+                    "prefix": "fe80::/10"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "ff02::2"
+                  },
+                  "icmp-type": "router-solicitation",
+                  "position": 2,
+                  "protocol": "icmp",
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type": "nd-ns",
+                  "position": 3,
+                  "protocol": "icmp",
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type": "nd-na",
+                  "position": 4,
+                  "protocol": "icmp",
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type": "mld-query",
+                  "position": 5,
+                  "protocol": "icmp",
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type": "mld-report",
+                  "position": 6,
+                  "protocol": "icmp",
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE-NEIGHBORS",
+              "platform": "ios",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-acl-ipv6-icmp6-numeric": {
+    "native_sha256": "f98e37900e1635762a327e90f8380b1dd713355aca18ff4db66f15a9c3d6058c",
+    "statements": 4,
+    "syntax_sha256": "e82fb49cab16ae788c3df85d591987c7555a99a17e3d6fc321865e7341255854",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-code": 0,
+                  "icmp-type-number": 128,
+                  "log-input": true,
+                  "position": 1,
+                  "protocol": "icmp",
+                  "sequence": 10,
+                  "source": {
+                    "host": "2001:db8:1::20"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-code": 4,
+                  "icmp-type-number": 1,
+                  "position": 2,
+                  "protocol": "icmp",
+                  "sequence": 20,
+                  "source": {
+                    "prefix": "2001:db8:1::/64"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type-number": 129,
+                  "position": 3,
+                  "protocol": "icmp",
+                  "sequence": 30,
+                  "source": {
+                    "prefix": "2001:db8:2::/64"
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE-TYPES",
+              "platform": "ios",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-acl-ipv6-icmp6-path-signals": {
+    "native_sha256": "d6eeaa832925d69fe1201c90e62d0ad90a140dab2c6af325705ec38b46038ffe",
+    "statements": 5,
+    "syntax_sha256": "5fedbdaa6eefd1d497bc2cd4f3c4805fb3077e7c8aa947970c2542cc4f465719",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "prefix": "2001:db8:2::/64"
+                  },
+                  "icmp-type": "packet-too-big",
+                  "position": 1,
+                  "protocol": "icmp",
+                  "sequence": 10,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "prefix": "2001:db8:2::/64"
+                  },
+                  "icmp-type": "time-exceeded",
+                  "position": 2,
+                  "protocol": "icmp",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "prefix": "2001:db8:2::/64"
+                  },
+                  "icmp-type": "parameter-problem",
+                  "position": 3,
+                  "protocol": "icmp",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "prefix": "2001:db8:2::/64"
+                  },
+                  "icmp-type": "destination-unreachable",
+                  "position": 4,
+                  "protocol": "icmp",
+                  "sequence": 40,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE-PATH",
+              "platform": "ios",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-acl-ipv6-prefix-deny": {
     "native_sha256": "9d5b218e5019d27a635fcc11b8dbc8f3cc01e52a38ea7571c680e6ada1575bd5",
     "statements": 4,

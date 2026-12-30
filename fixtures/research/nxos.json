@@ -3064,5 +3064,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ipsg.html",
     "assumption": "Nexus 9000 NX-OS 10.7(x). Only the listed trunk VLANs bypass source guard. Check TCAM allocation and all affected trunks.",
     "native": "feature dhcp\nvlan 231\n!\nvlan 232\n!\nvlan 239\n!\nip dhcp snooping\nip dhcp snooping vlan 239\nip dhcp snooping ipsg-excluded vlan 231-232\ninterface Ethernet1/1\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 231-232,239\n ip verify source dhcp-snooping-vlan\n!\n"
+  },
+  {
+    "id": "nxos-acl-ipv6-icmp6-numeric",
+    "feature": "acl-ipv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/7-x/command_references/configuration_commands/b_N9K_Config_Commands_703i4x/b_N9K_Config_Commands_703i4x_chapter_01110.html",
+    "assumption": "Nexus 9000 7.x command grammar. Check exact ICMPv6 code and type support in the target release and TCAM region.",
+    "native": "ipv6 access-list EDGE-CONTROL\n 10 permit icmp any 2001:db8:10::/64 2 0\n 20 permit icmp any 2001:db8:10::/64 3\n 30 deny icmp host 2001:db8:10::80 any 128 0\n"
+  },
+  {
+    "id": "nxos-acl-ipv6-icmp6-neighbors",
+    "feature": "acl-ipv6",
+    "source": "https://developer.cisco.com/docs/nx-api-cli-reference-for-the-cisco-nexus-9000-series-platform/access-list-commands/",
+    "assumption": "Names observed in Nexus 9000 NX-API control-plane list examples. This is a separate unbound user list. Check acceptance and hardware support independently.",
+    "native": "ipv6 access-list EDGE-LOCAL\n 10 permit icmp fe80::/10 host ff02::1 router-advertisement\n 20 permit icmp any host ff02::2 router-solicitation\n 30 permit icmp any any nd-ns\n 40 permit icmp any any nd-na\n 50 permit icmp any any mldv2\n 60 deny icmp host 2001:db8:10::80 any echo-request\n"
+  },
+  {
+    "id": "nxos-acl-ipv6-fragment-range",
+    "feature": "acl-ipv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/7-x/command_references/configuration_commands/b_N9K_Config_Commands_703i4x/b_N9K_Config_Commands_703i4x_chapter_01110.html",
+    "assumption": "Nexus 9000 generic IPv6 noninitial fragment selection. Check interface type and hardware fragment behavior separately from port bounds.",
+    "native": "ipv6 access-list EDGE-DATAGRAMS\n 10 deny ipv6 2001:db8:10::/64 host 2001:db8::80 fragments\n 20 deny udp 2001:db8:10::/64 host 2001:db8::80 range 5000 5100\n 30 permit ipv6 any any\n"
   }
 ]

@@ -3603,5 +3603,19 @@
     "native": "interface Bundle-Ether7\n description LAB-NNI\n!\ninterface Bundle-Ether7.4095 l2transport\n dot1q vlan 1 vlan 4094\n!\n",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=128",
     "assumption": "NCS 6000 IOS XR 7.0(x) attachment circuit only. Upper subinterface index and inner VLAN boundary. Verify line card support and tag handling. Confirm the local service binding and remote peer before use. Other XR families can require a different selector."
+  },
+  {
+    "id": "iosxr-acl-ipv6-icmp6-numeric",
+    "feature": "acl-ipv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/ip-addresses/command/reference/b-ip-addresses-cr-asr9000/b-ipaddr-cr-asr9k_chapter_01.html",
+    "assumption": "ASR 9000 IOS XR numeric ICMP type and optional code from the command reference. Check input logging and location support before commit.",
+    "native": "ipv6 access-list EDGE-CONTROL\n 10 permit icmp any 2001:db8:10::/64 2 0\n 20 permit icmp any 2001:db8:10::/64 3\n 30 deny icmp any host 2001:db8:10::1 1 4 log-input\n"
+  },
+  {
+    "id": "iosxr-acl-ipv6-fragment-range",
+    "feature": "acl-ipv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/ip-addresses/command/reference/b-ip-addresses-cr-asr9000/b-ipaddr-cr-asr9k_chapter_01.html",
+    "assumption": "ASR 9000 IOS XR fragment and transport selectors appear on separate entries. Candidate configuration only. Check hardware action and commit on a test router.",
+    "native": "ipv6 access-list EDGE-DATAGRAMS\n 10 deny udp any host 2001:db8::80 fragments log\n 20 deny udp any host 2001:db8::80 range 5000 5100\n 30 permit ipv6 any any\n"
   }
 ]

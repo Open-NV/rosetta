@@ -3757,5 +3757,19 @@
     "source": "https://www.arista.com/en/um-eos/eos-ipv4",
     "assumption": "Arista EOS 4.37.1F guide. The bridging mode supersedes plain snooping. Check Option 82 server support, relay behavior and actual packet handling.",
     "native": "vlan 231\n!\nip dhcp snooping bridging\nip dhcp snooping information option\nip dhcp snooping vlan 231\nip source binding 192.0.2.31 0200.0000.0031 vlan 231 interface Ethernet1\nip arp inspection vlan 231\ninterface Ethernet1\n switchport\n switchport mode access\n switchport access vlan 231\n ip verify source\n!\n"
+  },
+  {
+    "id": "eos-acl-ipv6-icmp6-neighbors",
+    "feature": "acl-ipv6",
+    "source": "https://www.arista.com/en/support/advisories-notices/security-advisory/1356-security-advisory-22?format=pdf&tmpl=component#page=3",
+    "assumption": "EOS named ACL using numeric ICMPv6 message types. This is an original example of the syntax in Arista's advisory. Confirm device spelling, scope and platform behavior.",
+    "native": "ipv6 access-list EDGE-DISCOVERY\n 10 permit icmpv6 fe80::/10 host ff02::1 134\n 20 permit icmpv6 any host ff02::2 133\n 30 permit icmpv6 any any 135\n 40 permit icmpv6 any any 136\n"
+  },
+  {
+    "id": "eos-acl-ipv6-icmp6-host",
+    "feature": "acl-ipv6",
+    "source": "https://www.arista.com/en/support/advisories-notices/security-advisory/1356-security-advisory-22?format=pdf&tmpl=component#page=3",
+    "assumption": "EOS explicit ICMPv6 message numbers with documentation addresses. Verify each type independently from implicit policies or control-plane filters.",
+    "native": "ipv6 access-list EDGE-TEST\n 10 permit icmpv6 any host 2001:db8:10::1 2\n 20 deny icmpv6 host 2001:db8:10::80 any 128\n 30 permit icmpv6 any any 129\n"
   }
 ]

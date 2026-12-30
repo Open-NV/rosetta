@@ -321,6 +321,133 @@
       }
     }
   },
+  "iosxr-acl-ipv6-fragment-range": {
+    "native_sha256": "2a1e6c3c99fe14075c223e665e84f6f4adeca71af98133e4c3c676e156c706f6",
+    "statements": 4,
+    "syntax_sha256": "262bb9f2a69cae9082a2921dfa0d04a9e00512fb89fa8f53d918ea80e31f60e8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "host": "2001:db8::80"
+                  },
+                  "fragments": true,
+                  "log": true,
+                  "position": 1,
+                  "protocol": "udp",
+                  "sequence": 10,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "host": "2001:db8::80"
+                  },
+                  "destination-port": {
+                    "first": 5000,
+                    "last": 5100,
+                    "operator": "range"
+                  },
+                  "position": 2,
+                  "protocol": "udp",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ipv6",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE-DATAGRAMS",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-acl-ipv6-icmp6-numeric": {
+    "native_sha256": "6b6778023333b59074afeadee6a91272d5859080ffef04deaf07158c1276b390",
+    "statements": 4,
+    "syntax_sha256": "47c4cee92dcc09ab4563ba653f568908be49d236eccf64940cdbce5a1338fcaa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "prefix": "2001:db8:10::/64"
+                  },
+                  "icmp-code": 0,
+                  "icmp-type-number": 2,
+                  "position": 1,
+                  "protocol": "icmp",
+                  "sequence": 10,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "prefix": "2001:db8:10::/64"
+                  },
+                  "icmp-type-number": 3,
+                  "position": 2,
+                  "protocol": "icmp",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "host": "2001:db8:10::1"
+                  },
+                  "icmp-code": 4,
+                  "icmp-type-number": 1,
+                  "log-input": true,
+                  "position": 3,
+                  "protocol": "icmp",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "EDGE-CONTROL",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-acl-ipv6-prefix-deny": {
     "native_sha256": "4e5ff7a538b8cc5ed3e39bb194b9197a3aa2e840690dfc69043384edcbe58c01",
     "statements": 4,
