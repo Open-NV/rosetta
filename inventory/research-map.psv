@@ -3804,3 +3804,27 @@ eos-snmp-view-system-child|SNMP
 eos-snmp-view-numeric-child|SNMP
 eos-snmp-view-exclusion-only|SNMP
 eos-snmp-view-two-subtrees|SNMP
+sonic-feature-start|Application hosting
+sonic-feature-stop|Application hosting
+sonic-feature-immutable|Application hosting
+sonic-feature-unavailable|Application hosting
+sonic-feature-restart|Application hosting
+sonic-feature-no-restart|Application hosting
+sonic-feature-delayed|Application hosting
+sonic-feature-immediate|Application hosting
+sonic-feature-local|Application hosting
+sonic-feature-kube|Application hosting
+sonic-feature-prestage|Application hosting
+sonic-feature-global|Application hosting
+sonic-feature-asic|Application hosting
+sonic-feature-mixed|Application hosting
+sonic-feature-dpu|Application hosting
+sonic-feature-no-dpu|Application hosting
+sonic-feature-json-true|Application hosting
+sonic-feature-json-false|Application hosting
+sonic-feature-memory-alert|Application hosting
+sonic-feature-readiness|Application hosting
+sonic-feature-log-capability|Application hosting
+sonic-feature-manifest|Application hosting
+sonic-feature-all-fields|Application hosting
+sonic-feature-multiple|Application hosting

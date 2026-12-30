@@ -7248,6 +7248,411 @@
       }
     }
   },
+  "sonic-feature-all-fields": {
+    "native_sha256": "007a91c0603df2e8a0a7917dc3f02d4418b301089c0722635697defbe30dc6fa",
+    "statements": 1,
+    "syntax_sha256": "6150507351ba4880512f5d6479ce3a162a622f1e0d648e9cbcffc8b78114d838",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "auto-restart": "enabled",
+            "check-up-status": "True",
+            "delayed": "true",
+            "has-global-scope": "true",
+            "has-per-asic-scope": "false",
+            "has-per-dpu-scope": "false",
+            "high-mem-alert": "enabled",
+            "name": "labext-aaaaaaaaaaaaaaaaaaaaaaaaa",
+            "set-owner": "local",
+            "state": "enabled",
+            "support-syslog-rate-limit": "False"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-feature-asic": {
+    "native_sha256": "ebe4e395b89ba6d9dfe4654915c5f7b14e99ca972d70aef967b11aecf6620d11",
+    "statements": 1,
+    "syntax_sha256": "6ad2a6d6d51eff9008ef893a6e40ae6fc29fed1a926dc8bca691a2eac12df55e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "has-global-scope": "False",
+            "has-per-asic-scope": "True",
+            "name": "labext"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-feature-delayed": {
+    "native_sha256": "aa44f21cdba77bba496c890695090772c33b015424a55682ccadf55fbe29531f",
+    "statements": 1,
+    "syntax_sha256": "cc7def1e601b70154cd64029df8efb534eff7c46f90169c50b63afdf3cc5d741",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "auto-restart": "enabled",
+            "delayed": "True",
+            "name": "labext",
+            "state": "enabled"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-feature-dpu": {
+    "native_sha256": "f9e3fa72f34b6cecef6ffd9c1d68c23286cf8ed7427e2b9461f0a36e07015a53",
+    "statements": 1,
+    "syntax_sha256": "389b3fa7d38343cbe0da1862ebca60a656c30523ea9b8629afcee4fdc428fb10",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "has-global-scope": "false",
+            "has-per-asic-scope": "false",
+            "has-per-dpu-scope": "true",
+            "name": "labext"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-feature-global": {
+    "native_sha256": "745eb2a6c75c8270306c0ce645fa947ab51afa1f3cdd2f2c8e08933764f96904",
+    "statements": 1,
+    "syntax_sha256": "89a3056b64bcb3fc9e57dc93ec3f5c376ac0ea9a5b5bacb590cfe03d56c963c6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "has-global-scope": "True",
+            "has-per-asic-scope": "False",
+            "name": "labext"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-feature-immediate": {
+    "native_sha256": "43c49f22069a52db0ebf3f48a49224b811d3fcd43e6635380bbcdb66f2256d28",
+    "statements": 1,
+    "syntax_sha256": "82034d07d36683f6d9a55de712408234a869aa2b57dbfca5793e6a78c7d65388",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "auto-restart": "enabled",
+            "delayed": "False",
+            "name": "labext",
+            "state": "enabled"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-feature-immutable": {
+    "native_sha256": "6c2d66195678912d9f030a35a3440361f1508b9fd930265e2a367af5fc86c02f",
+    "statements": 1,
+    "syntax_sha256": "fb88d46a61f9a4a3feda0596036d4709778c24aabeb0a2d7318cf85420fd1c8d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "auto-restart": "always_enabled",
+            "name": "labext",
+            "state": "always_enabled"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-feature-json-false": {
+    "native_sha256": "7248e1ec9f3cc97b1979e1486b6542c99dd849e9ce347863b5da885d1e038e54",
+    "statements": 1,
+    "syntax_sha256": "a127204e4285755bd97978aaeb2429b12a1141c9706165348c70ab916dae1c36",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "has-global-scope": false,
+            "has-per-asic-scope": "True",
+            "name": "labext"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-feature-json-true": {
+    "native_sha256": "422fe47bb08a64d9e806302435ffaae5dccc0d6d881e38d8e9896383f15aa98d",
+    "statements": 1,
+    "syntax_sha256": "d6045fbc4535fc2d5f4805d70212b9648d39d841288dba96eabc1650e8d87866",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "has-global-scope": true,
+            "has-per-asic-scope": "False",
+            "name": "labext"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-feature-kube": {
+    "native_sha256": "635110fcc3a18bd0e6487afb072307c8185fed6882188c8e501a840cf2ccf824",
+    "statements": 1,
+    "syntax_sha256": "e046085306fb6aa7b6f41f0ec55b301ecd7bdbe6f05ffae7494108a4dce59e16",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "name": "labext",
+            "set-owner": "kube"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-feature-local": {
+    "native_sha256": "638d4e2dd9d1751a006ddf8b9d6fb84b0bd02df16638460fc9e74c1fcd2aa968",
+    "statements": 1,
+    "syntax_sha256": "c5a44a362b9d5ef0651f21f3c28903aab77123532435f184112c406ef3cb5793",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "name": "labext",
+            "set-owner": "local"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-feature-log-capability": {
+    "native_sha256": "b90cb795a79516426bece43d44273340c09862938ec05ae01d9987081cee1272",
+    "statements": 1,
+    "syntax_sha256": "873c0eb70f110a0ca1393a4d71ba2be8f2b83c1667c1e3858e2f2cf12b27ded1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "check-up-status": "false",
+            "high-mem-alert": "disabled",
+            "name": "labext",
+            "support-syslog-rate-limit": "true"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-feature-manifest": {
+    "native_sha256": "60ea47dcd31cf24f1fc3165911ff3e5bab859a21003b3be40ba43cf90c4f6a74",
+    "statements": 1,
+    "syntax_sha256": "1a80e5cdafd489d6652283245976e2a73cf8aceebe192a7e07b5ea76bebfbcef",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "auto-restart": "enabled",
+            "check-up-status": "False",
+            "delayed": "False",
+            "has-global-scope": "True",
+            "has-per-asic-scope": "False",
+            "high-mem-alert": "disabled",
+            "name": "lab_relay",
+            "set-owner": "local",
+            "state": "enabled",
+            "support-syslog-rate-limit": "True"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-feature-memory-alert": {
+    "native_sha256": "6956c7dd021bef8c9f50a4f859fdb835b84a6559882b9db3fc1480906688a66d",
+    "statements": 1,
+    "syntax_sha256": "89d5b4ef342a1c72945420c3baeb67d43b63a2ab0b0ddee9e5d6416aa1098c69",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "high-mem-alert": "enabled",
+            "name": "labext"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-feature-mixed": {
+    "native_sha256": "e585600b874643e2d8889aa27d17d90e56d81640b0ba6dc607047a4f80bc4b2d",
+    "statements": 1,
+    "syntax_sha256": "deb8a604d70c80e812b4e15f2f25b7887f4aa528b6bbc26bc12ef7de3e8827f9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "has-global-scope": "True",
+            "has-per-asic-scope": "True",
+            "name": "labext"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-feature-multiple": {
+    "native_sha256": "15ec6d59d7207ce06a0e3d385c2a09596e3222c02c9c8ddb944770033ecda232",
+    "statements": 2,
+    "syntax_sha256": "e13a8b15b12a58f15be135acb1819879d4c010922d734ba8612dcf40c8d4b947",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "delayed": "false",
+            "name": "labext-one",
+            "set-owner": "local",
+            "state": "enabled"
+          },
+          {
+            "delayed": "true",
+            "name": "labext-two",
+            "set-owner": "kube",
+            "state": "disabled"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-feature-no-dpu": {
+    "native_sha256": "088b8185f25769bc6161c829aaf9c1dc5dcbb00c03eb1e1c7888b7c144ea0e87",
+    "statements": 1,
+    "syntax_sha256": "20d8c2bfdc269d6ab5b1789f4994f151cad135aab0ba955c5f4889238d04195c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "has-global-scope": "true",
+            "has-per-dpu-scope": "False",
+            "name": "labext"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-feature-no-restart": {
+    "native_sha256": "eaa43b8895fbd4a97c2c0b89b8e9813b8d3c5ae340950032f5ac4a30779b7dd8",
+    "statements": 1,
+    "syntax_sha256": "a7cc6d1b92f72954a00b1352dae090d46b8afd563ddc0a2bee307092bb4aa8e2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "auto-restart": "disabled",
+            "name": "labext",
+            "state": "enabled"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-feature-prestage": {
+    "native_sha256": "b6a233479fcfe16960f3a645826c7e40083cb6257d56c1f4170eac94cbef1645",
+    "statements": 1,
+    "syntax_sha256": "f73cb4f586e2f5c3ac708117bbf6915b6e33f8ba8ddfaa7e265ec7d32e2a8bf6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "auto-restart": "disabled",
+            "name": "labext",
+            "set-owner": "kube",
+            "state": "disabled"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-feature-readiness": {
+    "native_sha256": "f6f5cfae011626de3333401f0a802ff988b1fd15652c0deb80c4f908cf117660",
+    "statements": 1,
+    "syntax_sha256": "44bd62c446e995dcd57946411df39b8f1768fd7a36a18934b31b0994bb432d47",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "check-up-status": "true",
+            "name": "labext",
+            "support-syslog-rate-limit": "false"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-feature-restart": {
+    "native_sha256": "863f5e5d11f0318ea122f85fbe6671e1b89e738a7cd18a4558f82f16642b6a90",
+    "statements": 1,
+    "syntax_sha256": "144b16316326945255e637a9e86b0672d9cbfb5090bdcfdd90cc9c216107a128",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "auto-restart": "enabled",
+            "name": "labext"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-feature-start": {
+    "native_sha256": "b14c27519c1cb296c359c9ef408b098e6f25818b72f5497019b7434a531aca51",
+    "statements": 1,
+    "syntax_sha256": "ce862703230d33706e029ad7bb9cbfa1c71e7b8a418f16ba13d1ea9c21e82413",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "name": "labext",
+            "state": "enabled"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-feature-stop": {
+    "native_sha256": "29b91d6cc383bb2a053ba8a441f529cdbdc7a708fabf699f44929bef9e794b40",
+    "statements": 1,
+    "syntax_sha256": "79854b1574c5bc8a286c8e82242d2cb3a034a878148420461c55e310115d6865",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "name": "labext",
+            "state": "disabled"
+          }
+        ]
+      }
+    }
+  },
+  "sonic-feature-unavailable": {
+    "native_sha256": "a5a83cd4230cf5e655255b285d48778e95ace012268cb54b6ae92987a7281559",
+    "statements": 1,
+    "syntax_sha256": "f51506420be3b694d5aa3981e9b574d7d9d00024ac462cb4b7c6878396797e1b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-feature": [
+          {
+            "auto-restart": "enabled",
+            "name": "labext",
+            "state": "always_disabled"
+          }
+        ]
+      }
+    }
+  },
   "sonic-fg-ecmp": {
     "native_sha256": "29e59e1e3da0ab017846cb12003af6e5df9e21f936dec2ded3acf90d32fc89b7",
     "statements": 4,

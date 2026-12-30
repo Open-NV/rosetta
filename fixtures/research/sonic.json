@@ -3715,5 +3715,173 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vxlan.yang#L31-L122",
     "assumption": "Dotted NVO key with the original tunnel reference. Validation on one VS build cannot establish provisioning, installed state, remote VTEP reachability or hardware limits.",
     "native": "{\n  \"VLAN\": {\n    \"Vlan120\": {\n      \"vlanid\": \"120\"\n    }\n  },\n  \"VXLAN_TUNNEL\": {\n    \"vtep1\": {\n      \"src_ip\": \"192.0.2.20\"\n    }\n  },\n  \"VXLAN_TUNNEL_MAP\": {\n    \"vtep1|Vlan120\": {\n      \"vni\": \"10120\",\n      \"vlan\": \"Vlan120\"\n    }\n  },\n  \"VXLAN_EVPN_NVO\": {\n    \"nvo.1\": {\n      \"source_vtep\": \"vtep1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-feature-start",
+    "feature": "application-hosting",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/sonic-application-extension/sonic-application-extention-hld.md",
+    "assumption": "An installed application extension registers as a feature. Model only its requested administrative state. Fictional service names exercise CONFIG_DB only. Package installation, dependencies and runtime behavior remain unverified.",
+    "native": "{\n  \"FEATURE\": {\n    \"labext\": {\n      \"state\": \"enabled\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-feature-stop",
+    "feature": "application-hosting",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-feature.yang",
+    "assumption": "Explicitly disabled state leaves restart and scope policy unspecified. Fictional service names exercise CONFIG_DB only. Package installation, dependencies and runtime behavior remain unverified.",
+    "native": "{\n  \"FEATURE\": {\n    \"labext\": {\n      \"state\": \"disabled\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-feature-immutable",
+    "feature": "application-hosting",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/files/build_templates/init_cfg.json.j2",
+    "assumption": "Image-defined always-on service and automatic restart policy. This is a snapshot, not an operator toggle. Fictional service names exercise CONFIG_DB only. Package installation, dependencies and runtime behavior remain unverified.",
+    "native": "{\n  \"FEATURE\": {\n    \"labext\": {\n      \"state\": \"always_enabled\",\n      \"auto_restart\": \"always_enabled\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-feature-unavailable",
+    "feature": "application-hosting",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/files/build_templates/init_cfg.json.j2",
+    "assumption": "Preserve the template's platform-dependent always-off state without enabling a package. Fictional service names exercise CONFIG_DB only. Package installation, dependencies and runtime behavior remain unverified.",
+    "native": "{\n  \"FEATURE\": {\n    \"labext\": {\n      \"state\": \"always_disabled\",\n      \"auto_restart\": \"enabled\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-feature-restart",
+    "feature": "application-hosting",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-feature.yang",
+    "assumption": "Retain explicit restart after service failure without assuming an enabled service. Fictional service names exercise CONFIG_DB only. Package installation, dependencies and runtime behavior remain unverified.",
+    "native": "{\n  \"FEATURE\": {\n    \"labext\": {\n      \"auto_restart\": \"enabled\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-feature-no-restart",
+    "feature": "application-hosting",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-feature.yang",
+    "assumption": "An enabled extension can request no automatic restart after failure. Fictional service names exercise CONFIG_DB only. Package installation, dependencies and runtime behavior remain unverified.",
+    "native": "{\n  \"FEATURE\": {\n    \"labext\": {\n      \"state\": \"enabled\",\n      \"auto_restart\": \"disabled\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-feature-delayed",
+    "feature": "application-hosting",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/files/build_templates/init_cfg.json.j2",
+    "assumption": "Check the service timer and readiness dependencies before relying on delayed start. Fictional service names exercise CONFIG_DB only. Package installation, dependencies and runtime behavior remain unverified.",
+    "native": "{\n  \"FEATURE\": {\n    \"labext\": {\n      \"delayed\": \"True\",\n      \"state\": \"enabled\",\n      \"auto_restart\": \"enabled\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-feature-immediate",
+    "feature": "application-hosting",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/files/build_templates/init_cfg.json.j2",
+    "assumption": "A false delay flag does not establish ordering among system services. Fictional service names exercise CONFIG_DB only. Package installation, dependencies and runtime behavior remain unverified.",
+    "native": "{\n  \"FEATURE\": {\n    \"labext\": {\n      \"delayed\": \"False\",\n      \"state\": \"enabled\",\n      \"auto_restart\": \"enabled\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-feature-local",
+    "feature": "application-hosting",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/kubernetes/Kubernetes-support.md",
+    "assumption": "Local ownership requires an installed service and locally available image. Fictional service names exercise CONFIG_DB only. Package installation, dependencies and runtime behavior remain unverified.",
+    "native": "{\n  \"FEATURE\": {\n    \"labext\": {\n      \"set_owner\": \"local\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-feature-kube",
+    "feature": "application-hosting",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/kubernetes/Kubernetes-support.md",
+    "assumption": "An orchestrator ownership request is distinct from workload scheduling and fallback policy. Fictional service names exercise CONFIG_DB only. Package installation, dependencies and runtime behavior remain unverified.",
+    "native": "{\n  \"FEATURE\": {\n    \"labext\": {\n      \"set_owner\": \"kube\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-feature-prestage",
+    "feature": "application-hosting",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/kubernetes/Kubernetes-support.md",
+    "assumption": "Record external ownership with a deliberately disabled service. Confirm owner precedence on the target. Fictional service names exercise CONFIG_DB only. Package installation, dependencies and runtime behavior remain unverified.",
+    "native": "{\n  \"FEATURE\": {\n    \"labext\": {\n      \"state\": \"disabled\",\n      \"set_owner\": \"kube\",\n      \"auto_restart\": \"disabled\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-feature-global",
+    "feature": "application-hosting",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-config-engine/config_samples.py",
+    "assumption": "Retain title-case string flags for an intended singleton service. Fictional service names exercise CONFIG_DB only. Package installation, dependencies and runtime behavior remain unverified.",
+    "native": "{\n  \"FEATURE\": {\n    \"labext\": {\n      \"has_global_scope\": \"True\",\n      \"has_per_asic_scope\": \"False\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-feature-asic",
+    "feature": "application-hosting",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/files/build_templates/init_cfg.json.j2",
+    "assumption": "A per-ASIC template must exist on a multi-ASIC target. Fictional service names exercise CONFIG_DB only. Package installation, dependencies and runtime behavior remain unverified.",
+    "native": "{\n  \"FEATURE\": {\n    \"labext\": {\n      \"has_global_scope\": \"False\",\n      \"has_per_asic_scope\": \"True\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-feature-mixed",
+    "feature": "application-hosting",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/files/build_templates/init_cfg.json.j2",
+    "assumption": "A service with global and per-ASIC units needs independent dependency checks. Fictional service names exercise CONFIG_DB only. Package installation, dependencies and runtime behavior remain unverified.",
+    "native": "{\n  \"FEATURE\": {\n    \"labext\": {\n      \"has_global_scope\": \"True\",\n      \"has_per_asic_scope\": \"True\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-feature-dpu",
+    "feature": "application-hosting",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-feature.yang",
+    "assumption": "The pinned schema has a per-DPU flag. Actual DPU presence and service scope require a matching image. Fictional service names exercise CONFIG_DB only. Package installation, dependencies and runtime behavior remain unverified.",
+    "native": "{\n  \"FEATURE\": {\n    \"labext\": {\n      \"has_per_dpu_scope\": \"true\",\n      \"has_per_asic_scope\": \"false\",\n      \"has_global_scope\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-feature-no-dpu",
+    "feature": "application-hosting",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-feature.yang",
+    "assumption": "An explicit disabled per-DPU flag must not be inferred from absence. Fictional service names exercise CONFIG_DB only. Package installation, dependencies and runtime behavior remain unverified.",
+    "native": "{\n  \"FEATURE\": {\n    \"labext\": {\n      \"has_per_dpu_scope\": \"False\",\n      \"has_global_scope\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-feature-json-true",
+    "feature": "application-hosting",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/files/build_templates/init_cfg.json.j2",
+    "assumption": "The template can emit a JSON boolean for the global scope flag. Compare the database scalar type strictly. Fictional service names exercise CONFIG_DB only. Package installation, dependencies and runtime behavior remain unverified.",
+    "native": "{\n  \"FEATURE\": {\n    \"labext\": {\n      \"has_global_scope\": true,\n      \"has_per_asic_scope\": \"False\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-feature-json-false",
+    "feature": "application-hosting",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/files/build_templates/init_cfg.json.j2",
+    "assumption": "Compare the template's JSON false value with the exact value and type returned by CONFIG_DB. Fictional service names exercise CONFIG_DB only. Package installation, dependencies and runtime behavior remain unverified.",
+    "native": "{\n  \"FEATURE\": {\n    \"labext\": {\n      \"has_global_scope\": false,\n      \"has_per_asic_scope\": \"True\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-feature-memory-alert",
+    "feature": "application-hosting",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-feature.yang",
+    "assumption": "High memory alerting does not impose or measure a container memory limit. Fictional service names exercise CONFIG_DB only. Package installation, dependencies and runtime behavior remain unverified.",
+    "native": "{\n  \"FEATURE\": {\n    \"labext\": {\n      \"high_mem_alert\": \"enabled\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-feature-readiness",
+    "feature": "application-hosting",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-feature.yang",
+    "assumption": "Request readiness reporting. Verify that the package actually publishes the required application status. Fictional service names exercise CONFIG_DB only. Package installation, dependencies and runtime behavior remain unverified.",
+    "native": "{\n  \"FEATURE\": {\n    \"labext\": {\n      \"check_up_status\": \"true\",\n      \"support_syslog_rate_limit\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-feature-log-capability",
+    "feature": "application-hosting",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/files/build_templates/init_cfg.json.j2",
+    "assumption": "A syslog rate-limit capability flag does not supply a burst size or change logging policy. Fictional service names exercise CONFIG_DB only. Package installation, dependencies and runtime behavior remain unverified.",
+    "native": "{\n  \"FEATURE\": {\n    \"labext\": {\n      \"check_up_status\": \"false\",\n      \"support_syslog_rate_limit\": \"true\",\n      \"high_mem_alert\": \"disabled\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-feature-manifest",
+    "feature": "application-hosting",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-config-engine/config_samples.py",
+    "assumption": "Use the title-case string conventions from the generated DHCP extension example with a synthetic identifier. Fictional service names exercise CONFIG_DB only. Package installation, dependencies and runtime behavior remain unverified.",
+    "native": "{\n  \"FEATURE\": {\n    \"lab_relay\": {\n      \"auto_restart\": \"enabled\",\n      \"check_up_status\": \"False\",\n      \"delayed\": \"False\",\n      \"has_global_scope\": \"True\",\n      \"has_per_asic_scope\": \"False\",\n      \"high_mem_alert\": \"disabled\",\n      \"set_owner\": \"local\",\n      \"state\": \"enabled\",\n      \"support_syslog_rate_limit\": \"True\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-feature-all-fields",
+    "feature": "application-hosting",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-feature.yang",
+    "assumption": "Exercise all ten non-key leaves with a synthetic 32-character name at the schema boundary. Fictional service names exercise CONFIG_DB only. Package installation, dependencies and runtime behavior remain unverified.",
+    "native": "{\n  \"FEATURE\": {\n    \"labext-aaaaaaaaaaaaaaaaaaaaaaaaa\": {\n      \"state\": \"enabled\",\n      \"auto_restart\": \"enabled\",\n      \"delayed\": \"true\",\n      \"has_global_scope\": \"true\",\n      \"has_per_asic_scope\": \"false\",\n      \"has_per_dpu_scope\": \"false\",\n      \"high_mem_alert\": \"enabled\",\n      \"set_owner\": \"local\",\n      \"check_up_status\": \"True\",\n      \"support_syslog_rate_limit\": \"False\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-feature-multiple",
+    "feature": "application-hosting",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/kubernetes/Kubernetes-support.md",
+    "assumption": "Keep independent local and external ownership and dissimilar policies on two packages. Fictional service names exercise CONFIG_DB only. Package installation, dependencies and runtime behavior remain unverified.",
+    "native": "{\n  \"FEATURE\": {\n    \"labext-one\": {\n      \"set_owner\": \"local\",\n      \"state\": \"enabled\",\n      \"delayed\": \"false\"\n    },\n    \"labext-two\": {\n      \"set_owner\": \"kube\",\n      \"state\": \"disabled\",\n      \"delayed\": \"true\"\n    }\n  }\n}\n"
   }
 ]

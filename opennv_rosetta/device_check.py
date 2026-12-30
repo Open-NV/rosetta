@@ -16,6 +16,7 @@ from . import (
     nat64_checks,
     nxos_fex,
     resource_controls,
+    sonic_features,
     sonic_management,
     sonic_mux,
     sonic_ops,
@@ -912,6 +913,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         issues.update(vyos_firewall_base.issues(firewall))
     if services := device.get("sonic-management"):
         issues.update(sonic_management.issues(services))
+    if features := device.get("sonic-feature"):
+        issues.update(sonic_features.issues(features))
     if "sonic-techsupport" in device:
         issues.update(
             {

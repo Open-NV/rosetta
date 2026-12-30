@@ -61,6 +61,7 @@ from . import (
     sflow,
     sonic,
     sonic_buffers,
+    sonic_features,
     sonic_frr,
     sonic_macsec,
     sonic_mirror,
@@ -760,6 +761,7 @@ def _sonic(
     pfcwd,
     buffers,
     services,
+    feature_rows,
     techsupport,
     macsec_profiles,
     mirroring,
@@ -854,6 +856,8 @@ def _sonic(
         )
         result = sonic_vxlan.render(typed, result)
     result = sonic_services.render(sonic_services.from_candidate(services), result)
+    if feature_rows:
+        result["FEATURE"] = sonic_features.render(feature_rows)
     if techsupport:
         result = sonic_techsupport.render(techsupport, result)
     return json.dumps(result, indent=2, ensure_ascii=False) + "\n"
@@ -1135,6 +1139,8 @@ def translate(platform, candidate):
         raise ConfigError("SONiC buffer configuration requires the SONiC renderer")
     if platform != "sonic" and any("sonic-portchannel" in row["config"] for row in args[1]):
         raise ConfigError("Explicit SONiC aggregation properties need the SONiC renderer")
+    if "sonic-feature" in device and platform != "sonic":
+        raise ConfigError("Service startup policies require the SONiC target")
     if "sonic-techsupport" in device and platform != "sonic":
         raise ConfigError("Diagnostics controls require the SONiC target")
     if "sonic-macsec-profile" in device and platform != "sonic":
@@ -1197,6 +1203,7 @@ def translate(platform, candidate):
             device.get("sonic-pfc-watchdog", {}),
             device.get("sonic-buffers", {}),
             device.get("sonic-services", {}),
+            device.get("sonic-feature", []),
             device.get("sonic-techsupport", {}),
             device.get("sonic-macsec-profile", []),
             device.get("sonic-mirroring", {}),

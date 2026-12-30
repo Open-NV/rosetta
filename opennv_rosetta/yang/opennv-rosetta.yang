@@ -22,6 +22,7 @@ module opennv-rosetta {
        Retain managed IOS XE application redundancy and DHCP smart relay
        scope, Cisco privilege-specific command authorization and
        accounting, and EXEC, network, connection and system accounting.
+       Preserve SONiC FEATURE startup policy, scope and ownership.
        Preserve Cisco and EOS SNMP view subtree selection and exclusions.";
   }
   revision 2026-12-29 {
@@ -7281,6 +7282,37 @@ module opennv-rosetta {
           leaf-list priority { type uint8 { range "0..7"; } ordered-by user; }
         }
       }
+    }
+    list sonic-feature {
+      key name;
+      description
+        "SONiC FEATURE startup settings for an externally provisioned package.
+         Omission is unspecified. Retain flag spelling and scalar type.";
+      typedef service-flag {
+        type enumeration { enum true; enum false; enum True; enum False; }
+      }
+      must "state or auto-restart or delayed or has-global-scope or
+            has-per-asic-scope or has-per-dpu-scope or high-mem-alert or
+            set-owner or check-up-status or support-syslog-rate-limit";
+      leaf name {
+        type string { length "1..32"; pattern '[a-zA-Z0-9][a-zA-Z0-9_-]*'; }
+      }
+      leaf state {
+        type enumeration { enum enabled; enum disabled; enum always_enabled; enum always_disabled; }
+      }
+      leaf auto-restart {
+        type enumeration { enum enabled; enum disabled; enum always_enabled; }
+      }
+      leaf delayed { type service-flag; }
+      leaf has-global-scope {
+        type union { type service-flag; type boolean; }
+      }
+      leaf has-per-asic-scope { type service-flag; }
+      leaf has-per-dpu-scope { type service-flag; }
+      leaf high-mem-alert { type enumeration { enum enabled; enum disabled; } }
+      leaf set-owner { type enumeration { enum kube; enum local; } }
+      leaf check-up-status { type service-flag; }
+      leaf support-syslog-rate-limit { type service-flag; }
     }
     list sonic-macsec-profile {
       key name;

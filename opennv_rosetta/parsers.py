@@ -56,6 +56,7 @@ from . import (
     sdwan_bfd,
     sonic,
     sonic_buffers,
+    sonic_features,
     sonic_frr,
     sonic_macsec,
     sonic_mirror,
@@ -182,6 +183,7 @@ class Projection:
     nvgre: dict = field(default_factory=dict)
     sonic_vxlan_db: dict = field(default_factory=dict)
     sonic_services_db: dict = field(default_factory=dict)
+    sonic_feature_rows: list = field(default_factory=list)
     sonic_techsupport_db: dict = field(default_factory=dict)
     families: dict = field(default_factory=dict)
     vrf_families: dict = field(default_factory=dict)
@@ -692,6 +694,8 @@ class Projection:
             candidate = sonic_services.to_candidate(profile)
             if candidate:
                 device["sonic-services"] = candidate
+        if self.sonic_feature_rows:
+            device["sonic-feature"] = self.sonic_feature_rows
         if self.sonic_techsupport_db:
             device["sonic-techsupport"] = sonic_techsupport.parse_db(self.sonic_techsupport_db)
         if self.sonic_mirror_rows:
@@ -1730,6 +1734,9 @@ class Projection:
         fields = s.fields
         if not key:
             return False
+        if table == "FEATURE":
+            self.sonic_feature_rows.append(sonic_features.parse_row(key, fields))
+            return True
         if table in {"AUTO_TECHSUPPORT", "AUTO_TECHSUPPORT_FEATURE"}:
             if not all(isinstance(v, str) for v in fields.values()):
                 raise ConfigError("Expected string-valued SONiC techsupport fields")

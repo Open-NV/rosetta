@@ -280,6 +280,7 @@ def validate(candidate):
         ospfv3,
         redistribution,
         sonic,
+        sonic_features,
         sonic_frr,
         sonic_mirror,
         sonic_pfcwd,
@@ -392,6 +393,8 @@ def validate(candidate):
 
         sonic_buffers.validate(device["sonic-buffers"])
     sonic_services.from_candidate(device.get("sonic-services", {}))
+    if "sonic-feature" in device:
+        sonic_features.render(device["sonic-feature"])
     if "sonic-techsupport" in device:
         sonic_techsupport.from_candidate(device["sonic-techsupport"])
     if "sonic-mirroring" in device:
@@ -1188,6 +1191,7 @@ KEYS = {
     "prefix": ("prefix",),
     "vlan-priority": ("vlan-id",),
     "policer": ("name",),
+    "sonic-feature": ("name",),
     "sonic-macsec-profile": ("name",),
     "sonic-vrrp": ("interface", "family", "vrid"),
     "sonic-ospf-router": ("vrf",),
@@ -1294,6 +1298,8 @@ def merge(candidate, running):
             and old != new
         ):
             raise ConfigError("Review replacement of interface controls separately")
+        if member == "sonic-feature" and old != new:
+            raise ConfigError("Review SONiC service policy changes as a unit")
         if member == "sonic-techsupport" and old != new:
             raise ConfigError("Review diagnostic collection changes as a unit")
         if member == "sonic-macsec-profile" and old != new:
