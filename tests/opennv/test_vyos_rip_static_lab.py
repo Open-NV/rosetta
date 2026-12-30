@@ -220,3 +220,22 @@ print("ROSETTA_EXIT 0", flush=True)
     result, readbacks = report.evidence(tmp_path, 0)
     assert len(readbacks) == result["commits_confirmed"] == 2
     assert result["status"] == "pass"
+
+
+@pytest.mark.parametrize("index", [0, 1])
+def test_parent_omission_is_explicit_and_requires_both_children(index, monkeypatch):
+    monkeypatch.setattr(rip_probe, "EXPECTED", probe.CASE_EXPECTED[index])
+    lines = probe.CASE_CANDIDATES[index].splitlines()
+    lines.pop(2)
+    expected = "\n".join(lines) + "\n"
+    masks = probe._project(expected, [], rip_probe.encode_readback)
+    assert masks.split(",")[2] == "-"
+    assert report._decode(index, masks) == expected
+    for offset in range(len(lines)):
+        incomplete = "\n".join(lines[:offset] + lines[offset + 1 :]) + "\n"
+        with pytest.raises(rip_probe.Failed):
+            probe._project(incomplete, [], rip_probe.encode_readback)
+    with pytest.raises(ValueError):
+        report._decode(index, masks.replace(",-,", ",-,-,"))
+    with pytest.raises(ValueError):
+        report._decode(index, masks.replace(",-,", ",0,").replace(",0,", ",-,", 1))

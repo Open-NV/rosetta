@@ -511,7 +511,7 @@ if {$phase eq "nat44"} {
 if {$phase eq "rip-static"} {
     set readback_index 0
     expect {
-        -re {(^|\n)ROSETTA_RIP_STATIC_READBACK_(24|25) ([0-9,]{1,120})\r*\n} {
+        -re {(^|\n)ROSETTA_RIP_STATIC_READBACK_(24|25) ([0-9,-]{1,120})\r*\n} {
             set case_number $expect_out(2,string)
             set masks $expect_out(3,string)
             if {($readback_index == 0 && $case_number ne "24") ||

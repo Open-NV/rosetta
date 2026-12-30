@@ -19,6 +19,17 @@ CASE_IDS = (
 )
 
 
+def _decode(index, masks):
+    expected=probe.CASE_EXPECTED[index]
+    fields=masks.split(",")
+    if len(fields)!=len(expected):
+        raise ValueError("partial readback")
+    if fields[2]=="-":
+        expected=expected[:2]+expected[3:]
+        fields.pop(2)
+    return base_report.decode_readback(",".join(fields),profile=SimpleNamespace(EXPECTED=expected))
+
+
 def evidence(scratch: Path, code: int):
     packed = bundle.archive()
     if (scratch / "probe.py").read_bytes() != packed:
@@ -47,9 +58,7 @@ def evidence(scratch: Path, code: int):
             if not lines or not lines[0].startswith(f"readback {case_index} "):
                 break
             masks = lines.pop(0).split(" ", 2)[2]
-            readbacks.append(
-                base_report.decode_readback(masks, profile=SimpleNamespace(EXPECTED=probe.CASE_EXPECTED[case_index]))
-            )
+            readbacks.append(_decode(case_index,masks))
             last = f"readback-{case_index}"
     if code == 0:
         if last != "readback-1" or lines != ["pass"] or len(readbacks) != 2:
@@ -72,7 +81,8 @@ def evidence(scratch: Path, code: int):
         "container": {"cpus": 1, "memory_gib": 3, "network": "none"},
         "guest": {"vcpus": 1, "memory_mib": 2048, "emulation": "qemu-system-x86_64 TCG"},
         "topology": "One VyOS guest with six isolated Ethernet ports and an administratively disabled test interface in each case",
-        "readback_statements": sum(len(expected) for expected in probe.CASE_EXPECTED) if code == 0 else sum(len(part.splitlines()) for part in readbacks),
+        "readback_statements": sum(len(part.splitlines()) for part in readbacks),
+        "omitted_interface_parents": [CASE_IDS[i] for i,part in enumerate(readbacks) if len(part.splitlines())==10],
         "commits_confirmed": len(readbacks),
         "observations": {
             "both_static_route_map_cases_committed_and_read_back": True,

@@ -71,12 +71,36 @@ def preflight() -> list[tuple[str, ...]]:
     return initial
 
 
+def _project(source, initial, encode):
+    # A populated VyOS config node can lose its standalone "set" line.
+    # Encode that absence only for the known parent of both version leaves.
+    expected = base.EXPECTED
+    observed = base._all_set_lines(source)
+    parent = expected[2]
+    if parent in observed:
+        return encode(source, initial)
+    if not (parent[:4] == ("set", "protocols", "rip", "interface")
+        and expected[3] == parent + ("send", "version", "2")
+        and expected[4] == parent + ("receive", "version", "2")):
+        raise base.Failed("readback")
+    try:
+        base.EXPECTED = expected[:2] + expected[3:]
+        masks = encode(source, initial).split(",")
+        masks.insert(2, "-")
+        return ",".join(masks)
+    finally:
+        base.EXPECTED = expected
+
+
 def _apply(candidate: str, expected: list[tuple[str, ...]], initial: list[tuple[str, ...]]) -> str:
+    encode=base.encode_readback
     original = base.CANDIDATE, base.EXPECTED, base.EMPTY_PARENTS
     try:
         base.CANDIDATE, base.EXPECTED, base.EMPTY_PARENTS = candidate, expected, EMPTY_PARENTS
+        base.encode_readback = lambda source, baseline: _project(source,baseline,encode)
         return base.configure_and_readback(initial)
     finally:
+        base.encode_readback = encode
         base.CANDIDATE, base.EXPECTED, base.EMPTY_PARENTS = original
 
 
