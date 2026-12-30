@@ -212,3 +212,21 @@ def test_extra_redistribution_in_readback_stops_second_case_without_disclosure(t
     assert first["readback"]["status"] == "different"
     assert "UNEXPECTED" not in path.read_text()
     assert first["cleanup_verified"]
+
+
+def test_only_routing_readiness_can_retry(monkeypatch):
+    from lab.eos.rip import static_probe as runner
+
+    class Busy:
+        def command(self, command, mode):
+            raise ProbeError("unavailable_command")
+
+    pauses = []
+    monkeypatch.setattr(runner.time, "sleep", pauses.append)
+    for cmd, expected in (("ip routing", 6), ("no ip routing", 0), ("router rip", 0)):
+        pauses.clear()
+        rows = runner._run_steps(Busy(), [(cmd, "global")], runner.time.monotonic() + 150)
+        assert rows == [
+            {"index": 0, "status": "unavailable_command", "unavailable_retries": expected}
+        ]
+        assert pauses == [15] * expected

@@ -64,6 +64,8 @@ class CliAdapter:
                 return self.pty.command(command, mode, self.hostname)
             except RuntimeError as exc:
                 detail = str(exc)
+                if "unavailable command" in detail.lower():
+                    raise ProbeError("unavailable_command") from None
                 if "rejected a synthetic command" in detail:
                     raise ProbeError("cli_rejected") from None
                 if "unexpected prompt" in detail:
@@ -222,13 +224,26 @@ def _run_steps(cli: Any, steps: list[tuple[str, str]], deadline: float) -> list[
         if time.monotonic() >= deadline:
             results.append({"index": index, "status": "deadline_expired"})
             break
-        try:
-            cli.command(command, mode)
-        except Exception as exc:
-            status = exc.args[0] if isinstance(exc, ProbeError) else "session_error"
-            results.append({"index": index, "status": status})
+        # During startup EOS can present its CLI before routing is ready.
+        # Only retry this explicit readiness diagnostic on the setup command.
+        retries = 0
+        while True:
+            try:
+                cli.command(command, mode)
+                status = "accepted"
+            except Exception as exc:
+                status = exc.args[0] if isinstance(exc, ProbeError) else "session_error"
+            if (
+                (command, mode, status) != ("ip routing", "global", "unavailable_command")
+                or retries >= 6
+                or time.monotonic() + 15 >= deadline
+            ):
+                break
+            retries += 1
+            time.sleep(15)
+        results.append({"index": index, "status": status, "unavailable_retries": retries})
+        if status != "accepted":
             break
-        results.append({"index": index, "status": "accepted"})
     return results
 
 
