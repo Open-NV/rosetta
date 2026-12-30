@@ -1,0 +1,106 @@
+# The container checks the fixed plan digest before it starts the guest.
+# Each command has one expected privilege level. A rejected header prevents
+# its children from ever being sent in the enclosing configuration context.
+proc handoff_command {command id before after} {
+    global timeout terms_prompt_pattern command_timeout_seconds
+    set_stage_timeout "handoff command" $command_timeout_seconds $id
+    set result accepted
+    send -- "$command\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { exit 2 }
+        -nocase -re {(% *(invalid input|incomplete command|ambiguous command)|unknown command)} {
+            set result rejected
+            exp_continue -continue_timer
+        }
+        -nocase -re {% *(error|authorization|not authorized|failed|permission|inconsistent|cannot|not supported|unsupported)} {
+            if {$result ne "rejected"} { set result error }
+            exp_continue -continue_timer
+        }
+        -re {ROSETTA-C8000V(\(config[-a-zA-Z0-9_]*\))?# *$} {
+            set expected [expr {$result eq "accepted" ? $after : $before}]
+            set prompt $expect_out(0,string)
+            if {![regexp $expected $prompt]} {
+                puts stderr "C8000V stage: handoff unexpected context at $id"
+                exit 1
+            }
+            return [list $result [string trimright $prompt]]
+        }
+        timeout { puts stderr "C8000V stage: handoff command timeout $id"; exit 124 }
+        eof { qemu_failure "handoff command" }
+    }
+}
+
+proc handoff_run {} {
+    global capture te_allow
+    set f [open [file join [file dirname [info script]] handoff.psv] r]
+    set rows [split [string trimright [read $f] "\n"] "\n"]
+    close $f
+    if {[llength $rows] != 54} { exit 1 }
+    foreach row $rows {
+        if {[llength [split $row "|"]] != 4} { exit 1 }
+        lassign [split $row "|"] id parent command expected
+        if {$expected eq ""} { set expected $command }
+        if {![regexp {^[a-z0-9-]+$} $id] || [info exists keys($id)] ||
+            ![regexp {^[a-zA-Z0-9:. /-]+$} $command] ||
+            ![regexp {^[a-zA-Z0-9:. /-]+$} $expected] ||
+            [info exists te_allow($parent|$expected)]} { exit 1 }
+        if {$parent ne ""} {
+            if {![regexp {^(interface (GigabitEthernet[12]|Loopback0|Tunnel210)|router (isis LAB-CORE|eigrp 64512|ospf 10)|ip access-list (standard LAB-ACL-OPS|extended (LAB4|PARTNERS))|ipv6 access-list LAB6|route-map RELAY permit 10|archive)$} $parent]} { exit 1 }
+            set te_allow(|$parent) 1
+        }
+        set keys($id) "$parent|$expected"
+        set te_allow($parent|$expected) 1
+    }
+    set te_allow(|interface\ GigabitEthernet1) 1
+    set te_allow(|interface\ GigabitEthernet2) 1
+    set exec_mode {ROSETTA-C8000V# *$}
+    set config_mode {ROSETTA-C8000V\(config\)# *$}
+    set child_mode {ROSETTA-C8000V\(config[-a-zA-Z0-9_]+\)# *$}
+    checked_command end $exec_mode "leave handoff setup"
+    checked_command "terminal length 0" $exec_mode "disable pagination"
+    checked_command "terminal width 200" $exec_mode "avoid line wrapping"
+    eogre_settle 30 handoff
+    set baseline [fixed_read baseline handoff {}]
+    set current "__exec__"
+    foreach row $rows {
+        lassign [split $row "|"] id parent command expected
+        if {$current ne $parent} {
+            if {$current ne "__exec__"} { checked_command end $exec_mode "close handoff section" }
+            checked_command "configure terminal" $config_mode "enter handoff"
+            set mode $config_mode
+            set header accepted
+            if {$parent ne ""} {
+                lassign [handoff_command $parent "$id-header" $config_mode $child_mode] header prompt
+                if {$header eq "accepted"} {
+                    # Pin child commands to the exact prompt returned by this header.
+                    set mode [string map [list "(" "\\(" ")" "\\)"] $prompt]
+                    append mode { *$}
+                }
+            }
+            set current $parent
+        }
+        if {$header ne "accepted"} {
+            set result($id) "parent-$header"
+        } else {
+            set result($id) [lindex [handoff_command $command $id $mode $mode] 0]
+        }
+        puts stderr "C8000V stage: handoff $id $result($id)"
+    }
+    checked_command end $exec_mode "leave handoff"
+    eogre_settle 15 handoff
+    set first [fixed_read first handoff {}]
+    set second [fixed_read repeat handoff {}]
+    set out [open "$capture.part" {WRONLY CREAT EXCL} 0600]
+    foreach row $rows {
+        set id [lindex [split $row "|"] 0]
+        set key $keys($id)
+        set b [expr {$key in $baseline}]
+        set a [expr {$key in $first}]
+        set r [expr {$key in $second}]
+        if {!$b && ($a || $r) && $result($id) ne "accepted"} { exit 1 }
+        puts $out "$id|$result($id)|$b|$a|$r"
+    }
+    close $out
+    file rename "$capture.part" $capture
+    puts stderr "C8000V stage: handoff projection complete"
+}

@@ -25,10 +25,10 @@ proc eogre_command {command id} {
 
 # No configuration query is pending here. Consume startup notices while
 # waiting, so a delayed console burst cannot prefix the next readback.
-proc eogre_settle {seconds} {
+proc eogre_settle {seconds {label EoGRE}} {
     global timeout terms_prompt_pattern
     if {![info exists ::env(ROSETTA_C8000V_SETTLE)] || $::env(ROSETTA_C8000V_SETTLE) ne "1"} { return }
-    set_stage_timeout "EoGRE settle" $seconds "waiting for console"
+    set_stage_timeout "$label settle" $seconds "waiting for console"
     set notices 0
     expect {
         -nocase -re $terms_prompt_pattern { exit 2 }
@@ -37,13 +37,13 @@ proc eogre_settle {seconds} {
             if {$notices > 2048} { puts stderr "C8000V stage: excessive startup output"; exit 1 }
             exp_continue -continue_timer
         }
-        timeout { puts stderr "C8000V stage: EoGRE settled after $notices console lines" }
-        eof { qemu_failure "EoGRE settling" }
+        timeout { puts stderr "C8000V stage: $label settled after $notices console lines" }
+        eof { qemu_failure "$label settling" }
     }
     checked_command "terminal length 0" {ROSETTA-C8000V# *$} "confirm EXEC after settling"
 }
 
-proc eogre_scan {step} {
+proc fixed_scan {step label required} {
     global timeout terms_prompt_pattern readback_timeout_seconds
     global te_allow te_seen te_end te_banner te_parent
     array unset te_seen
@@ -51,7 +51,7 @@ proc eogre_scan {step} {
     set te_banner ""
     set te_parent ""
     set invalid ""
-    set_stage_timeout "EoGRE readback" $readback_timeout_seconds $step
+    set_stage_timeout "$label readback" $readback_timeout_seconds $step
     send -- "show running-config\r"
     expect {
         -nocase -re $terms_prompt_pattern { exit 2 }
@@ -61,17 +61,17 @@ proc eogre_scan {step} {
             if {$invalid ne ""} { exp_continue -continue_timer }
             regsub -all {\x1b\[[0-9;]*m} $expect_out(1,string) "" line
             if {[regexp -nocase -- {--more--|% *(invalid input|incomplete command|ambiguous command|error)|press any key} $line]} {
-                puts stderr "C8000V stage: EoGRE query failed"
+                puts stderr "C8000V stage: $label query failed"
                 exit 1
             }
-            if {[string trimright $line] eq " tunnel source 2001:DB8:1::18"} {
+            if {$label eq "EoGRE" && [string trimright $line] eq " tunnel source 2001:DB8:1::18"} {
                 set line " tunnel source 2001:db8:1::18"
             }
             if {[catch {te_line $line} reason]} {
                 switch -- $reason {
                     "control sequence" { set invalid control }
                     "data after end" { set invalid trailer }
-                    default { puts stderr "C8000V stage: EoGRE invalid response or duplicate"; exit 1 }
+                    default { puts stderr "C8000V stage: $label invalid response or duplicate"; exit 1 }
                 }
             }
             exp_continue -continue_timer
@@ -85,34 +85,38 @@ proc eogre_scan {step} {
                     if {![info exists te_seen(|interface\ $port)]} { set invalid anchor }
                 }
                 if {![string match "baseline-*" $step]} {
-                    foreach port {Loopback2 Loopback10 Loopback18 Tunnel120 Tunnel125 Tunnel126 Tunnel128 Tunnel133 Tunnel135} {
+                    foreach port $required {
                         if {![info exists te_seen(|interface\ $port)]} {
-                            puts stderr "C8000V stage: EoGRE $step missing $port"
+                            puts stderr "C8000V stage: $label $step missing $port"
                             set invalid parent
                         }
                     }
                 }
             }
         }
-        timeout { puts stderr "C8000V stage: EoGRE $step readback timeout"; exit 124 }
-        eof { qemu_failure "EoGRE readback" }
+        timeout { puts stderr "C8000V stage: $label $step readback timeout"; exit 124 }
+        eof { qemu_failure "$label readback" }
     }
     if {$invalid ne ""} {
-        puts stderr "C8000V stage: EoGRE $step discarded $invalid frame"
+        puts stderr "C8000V stage: $label $step discarded $invalid frame"
         return {}
     }
-    puts stderr "C8000V stage: EoGRE $step selected [array size te_seen] lines"
+    puts stderr "C8000V stage: $label $step selected [array size te_seen] lines"
     return [array names te_seen]
 }
 
-proc eogre_read {step} {
+proc fixed_read {step label required} {
     for {set i 1} {$i <= 3} {incr i} {
-        set selected [eogre_scan "$step-$i"]
+        set selected [fixed_scan "$step-$i" $label $required]
         if {[llength $selected]} { return $selected }
-        eogre_settle 3
+        eogre_settle 3 $label
     }
-    puts stderr "C8000V stage: EoGRE $step no complete frame"
+    puts stderr "C8000V stage: $label $step no complete frame"
     exit 1
+}
+
+proc eogre_read {step} {
+    return [fixed_read $step EoGRE {Loopback2 Loopback10 Loopback18 Tunnel120 Tunnel125 Tunnel126 Tunnel128 Tunnel133 Tunnel135}]
 }
 
 proc eogre_run {} {

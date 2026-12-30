@@ -1,0 +1,54 @@
+resolver||ip name-server 192.0.2.53|
+host||ip host app.lab.example.invalid 192.0.2.80|
+clock||clock timezone LAB 2 30|
+ntp||ntp server 192.0.2.123 prefer|
+syslog||logging trap errors|
+ssh||ip ssh version 2|
+discovery||lldp run|
+routing4||ip routing|
+routing6||ipv6 unicast-routing|
+icmp||ip icmp rate-limit unreachable 800|
+archive-path|archive|path bootflash:LAB-DAILY|
+archive-count|archive|maximum 7|
+std4|ip access-list standard LAB-ACL-OPS|10 permit 10.32.0.0 0.0.31.255|
+ext4|ip access-list extended LAB4|10 deny udp any host 192.0.2.80 range 5000 5100|
+ext6|ipv6 access-list LAB6|deny udp any host 2001:db8::80 range 5000 5100 sequence 10|deny udp any host 2001:DB8::80 range 5000 5100 sequence 10
+pbr-acl|ip access-list extended PARTNERS|10 permit ip 198.51.100.0 0.0.0.255 any|
+pbr-match|route-map RELAY permit 10|match ip address PARTNERS|
+pbr-next|route-map RELAY permit 10|set ip next-hop 192.0.2.9|
+loopback|interface Loopback0|ip address 198.51.100.12 255.255.255.255|
+multicast||ip multicast-routing|
+rp||ip pim rp-address 192.0.2.10|
+msdp-peer||ip msdp peer 192.0.2.102 connect-source Loopback0|
+msdp-id||ip msdp originator-id Loopback0|
+port4|interface GigabitEthernet1|ip address 192.0.2.2 255.255.255.0|
+port6|interface GigabitEthernet1|ipv6 address 2001:DB8:30::2/64|
+nd-interval|interface GigabitEthernet1|ipv6 nd ra interval 120 40|
+nd-life|interface GigabitEthernet1|ipv6 nd ra lifetime 600|
+helper|interface GigabitEthernet1|ip helper-address 192.0.2.53|
+vrrp|interface GigabitEthernet1|vrrp 1 ip 192.0.2.1|
+redirect|interface GigabitEthernet1|no ip redirects|
+pbr-binding|interface GigabitEthernet1|ip policy route-map RELAY|
+pim|interface GigabitEthernet1|ip pim sparse-mode|
+igmp-version|interface GigabitEthernet1|ip igmp version 3|
+igmp-interval|interface GigabitEthernet1|ip igmp query-interval 60|
+dhcp6|interface GigabitEthernet2|ipv6 address dhcp rapid-commit|
+eigrp-network|router eigrp 64512|network 198.51.100.0 0.0.0.255|
+eigrp-passive|router eigrp 64512|passive-interface default|
+ospf-id|router ospf 10|router-id 192.0.2.12|
+ospf-backbone|router ospf 10|network 198.51.100.0 0.0.0.255 area 0|
+ospf-branch|router ospf 10|network 203.0.113.0 0.0.0.255 area 10|
+ospf-stub|router ospf 10|area 10 stub no-summary|
+ospf-passive|router ospf 10|passive-interface default|
+ospf-spf|router ospf 10|timers throttle spf 50 200 5000|
+bfd|router ospf 10|bfd all-interfaces|
+redistribution|router ospf 10|redistribute static subnets|
+link-state|router ospf 10|distribute link-state|
+isis-net|router isis LAB-CORE|net 49.0001.0000.0000.0012.00|
+isis-metric|router isis LAB-CORE|metric-style wide|
+hub-ip|interface Tunnel210|ip address 10.50.0.1 255.255.255.0|
+hub-source|interface Tunnel210|tunnel source GigabitEthernet1|
+hub-mode|interface Tunnel210|tunnel mode gre multipoint|
+hub-network|interface Tunnel210|ip nhrp network-id 210|
+hub-map|interface Tunnel210|ip nhrp map multicast dynamic|
+hub-redirect|interface Tunnel210|ip nhrp redirect|
