@@ -1,0 +1,95 @@
+# Follow-up to the exact-match trial. Keep only fixed accounting/view
+# tokens. Count other scoped statements without exporting their content.
+rename te_line audit_base_line
+proc te_line {raw} {
+    global te_banner te_seen
+    set inside [expr {$te_banner ne ""}]
+    audit_base_line $raw
+    if {$inside || $te_banner ne ""} { return }
+    regsub -all {\x1b\[[0-9;]*m} $raw "" line
+    regsub {[ \t]+$} $line "" line
+    if {[regexp {^(aaa accounting (commands|exec) |snmp-server view )} $line]} {
+        if {[regexp {^aaa accounting (commands (1|5|15)|exec) LAB-(COMMANDS|BOTH|TAC|RAD|REVERSE|OFF|EXEC) (none|(start-stop|stop-only)( broadcast)?( group (tacacs\+|radius)){1,2})$} $line] ||
+            [regexp {^snmp-server view LAB-(SYS|OID|COLUMN|TABLE) (system|system\.[25]|sysObjectID|sysName|ifEntry\.\*\.1|[.]?1\.3\.6\.1\.2\.1\.(1(\.[25])?|2\.2\.1\.\*\.1)) (included|excluded)$} $line]} {
+            set key "selected|$line"
+        } else {
+            set key "unknown|[array size te_seen]"
+        }
+        if {[info exists te_seen($key)]} { error "duplicate selected line" }
+        set te_seen($key) 1
+    }
+}
+
+proc audit_send {cmd index} {
+    global timeout terms_prompt_pattern command_timeout_seconds
+    set_stage_timeout "audit" $command_timeout_seconds $index
+    set status prompt
+    send -- "$cmd\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { exit 2 }
+        -nocase -re {(% *(invalid input|invalid command|incomplete command|ambiguous command|command rejected)|unknown command)} {
+            set status rejected
+            exp_continue -continue_timer
+        }
+        -nocase -re {([^\r\n]*(not supported|not available|unsupported|not allowed|ignored|invalid |warning|% *error|% *failed|% *cannot|% *authorization)[^\r\n]*)[\r\n]} {
+            if {$status ne "rejected"} { set status diagnostic }
+            exp_continue -continue_timer
+        }
+        -re {ROSETTA-C8000V\(config\)# *$} { return $status }
+        -re {ROSETTA-C8000V(\(config[-a-zA-Z0-9_]*\))?# *$} { exit 1 }
+        timeout { exit 124 }
+        eof { qemu_failure "accounting and views" }
+    }
+}
+
+proc audit_run {} {
+    global capture te_allow
+    set fd [open [file join [file dirname [info script]] audit.cfg] r]
+    set commands [split [string trimright [read $fd] "\n"] "\n"]
+    close $fd
+    if {[llength $commands] != 18 || [lindex $commands 0] ne "aaa new-model"} { exit 1 }
+    foreach cmd [lrange $commands 1 end] {
+        if {![regexp {^aaa accounting (commands (1|5|15)|exec) LAB-(COMMANDS|BOTH|TAC|RAD|REVERSE|OFF|EXEC) (none|(start-stop|stop-only)( broadcast)?( group (tacacs\+|radius)){1,2})$} $cmd] &&
+            ![regexp {^snmp-server view LAB-(SYS|OID|COLUMN|TABLE) (system|system\.2|ifEntry\.\*\.1|1\.3\.6\.1\.2\.1\.(1(\.5)?|2\.2\.1\.\*\.1)) (included|excluded)$} $cmd]} { exit 1 }
+    }
+    set te_allow(|interface\ GigabitEthernet1) 1
+    set te_allow(|interface\ GigabitEthernet2) 1
+    set te_allow(|aaa\ new-model) 1
+    set exec_mode {ROSETTA-C8000V# *$}
+    checked_command end $exec_mode "leave audit setup"
+    checked_command "terminal length 0" $exec_mode "disable pagination"
+    checked_command "terminal width 200" $exec_mode "avoid wrapped audit lines"
+    eogre_settle 30 audit
+    set ports {GigabitEthernet1 GigabitEthernet2}
+    if {[llength [fixed_read baseline audit $ports]] != 3} { exit 1 }
+    checked_command "configure terminal" {ROSETTA-C8000V\(config\)# *$} "enter audit configuration"
+    set rows {}
+    set index 0
+    foreach cmd $commands {
+        incr index
+        set status [audit_send $cmd $index]
+        lappend rows "$index|$status"
+        puts stderr "C8000V stage: audit step $index $status"
+        if {$index == 1 && $status ne "prompt"} { exit 1 }
+    }
+    checked_command end $exec_mode "leave audit configuration"
+    foreach {label pause} {first 45 second 10} {
+        eogre_settle $pause audit
+        set selected [fixed_read $label audit $ports]
+        if {"|aaa new-model" ni $selected} { exit 1 }
+        lappend rows "$label|aaa new-model"
+        set unknown 0
+        foreach key [lsort $selected] {
+            if {[string match "unknown|*" $key]} { incr unknown }
+            if {[string match "selected|*" $key]} {
+                lappend rows "$label|[string range $key 9 end]"
+            }
+        }
+        lappend rows "$label|unclassified|$unknown"
+    }
+    set fd [open "$capture.part" {WRONLY CREAT EXCL} 0600]
+    puts $fd "ROSETTA-C8000V audit v1"
+    puts $fd [join $rows "\n"]
+    close $fd
+    file rename "$capture.part" $capture
+}

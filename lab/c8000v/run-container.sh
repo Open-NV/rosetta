@@ -150,6 +150,16 @@ if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = bfd ]; then
     exit 0
 fi
 
+if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = audit ]; then
+    target=/captures/c8000v-audit.psv
+    test ! -e "$target"
+    echo 'b604b0cfc70e263cf307c792cb72c2cdf21005a43ea03830dcc17bd4d862069d  /lab/audit.cfg' | sha256sum -c - >/dev/null
+    export ROSETTA_C8000V_SETTLE=1
+    timeout --signal=TERM --kill-after=30s 50m expect -f /lab/run-c8000v.exp "$image" "$target"
+    test -s "$target"
+    exit 0
+fi
+
 if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = accounting ]; then
     target=/captures/c8000v-accounting.psv
     test ! -e "$target"

@@ -26,6 +26,7 @@ COPY run-c8000v-track.exp replay_track.py /lab/
 COPY policy.cfg largecomm.cfg run-c8000v-policy.exp /lab/
 COPY nat64.cfg nat64-numbered.cfg nat64-pool-variant.cfg run-c8000v-nat64.exp /lab/
 COPY accounting.cfg run-c8000v-accounting.exp /lab/
+COPY audit.cfg run-c8000v-audit.exp /lab/
 COPY aaa.cfg aaa-new-model.cfg run-c8000v-aaa.exp replay_aaa.py /lab/
 COPY run-c8000v-full-readback.exp /lab/run-c8000v-full-readback.exp
 COPY fabric.cfg fabric-nve-probe.cfg run-c8000v-fabric.exp /lab/
