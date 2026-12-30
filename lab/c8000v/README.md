@@ -10,6 +10,22 @@ The default local image path is `~/Downloads/c8000v-universalk9_8G_serial.17.18.
 
 The host verifies the local image digest, streams it into the private container storage as a root-owned mode-0400 file, and verifies it again inside the container. QEMU opens the container copy read-only with snapshot mode so guest disk writes go to an ephemeral overlay and are discarded when the runner exits. Only after successful readback does the host copy the sanitized capture out to `~/Library/Caches/opennv-rosetta/c8000v/captures/` with private permissions. A stale capture is removed before every guest run. The host keeps the complete runner log private in the same cache and prints only explicit stage messages. No host file bind mounts are used.
 
+## Single-hop BFD and static route withdrawal
+
+Run `bash lab/c8000v/run.sh bfd-static` with a fresh private cache and
+the verified autonomous image. The [fixed input](bfd-static.cfg) uses two
+Ethernet interfaces. Only the runner's internal loopback connects the
+two QEMU sockets to the [peer](bfd_path.py). Do not publish console logs
+or private cache contents. Review the [trial and limits](../../docs/bfd.md#static-route-failover-on-catalyst-8000v)
+before drawing conclusions from the time series.
+
+From the repository root, replay a new private capture with
+`python -m lab.c8000v.replay_bfd_path "$ROSETTA_CACHE_DIR/captures"`.
+For the public recording, run
+`python -m pytest -q tests/opennv/test_static_bfd_recording.py`.
+The public files are named projection.txt and observations.json so the
+recording cannot be mistaken for a reusable guest cache.
+
 ## Ethernet virtual circuits
 
 After building the container, run one phase with an empty private

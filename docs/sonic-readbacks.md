@@ -66,7 +66,9 @@ passed.
 | [Proxy and gratuitous ARP](../fixtures/captures/sonic/campaigns/sonic-arp-12/manifest.json) | 12 of 12 | [Routed ports, SVIs and VRF assignments](sonic-proxy-arp.md) |
 | [IGMP query and join rows](../fixtures/captures/sonic/campaigns/sonic-igmp-12/manifest.json) | 12 of 12 | [Timer bounds and source-specific keys](sonic-frr.md) on Ethernet, aggregate and VLAN interfaces |
 | [IPv6 RA MTU](../fixtures/captures/sonic/campaigns/sonic-ra-mtu-6/manifest.json) | 6 of 6 | [Advertised values and omission](sonic-icmp.md) on four routed interface tables |
-| Total | 493 of 497 | Four distinct input cases with type changes |
+| [VXLAN map companions](../fixtures/captures/sonic/campaigns/sonic-vxlan-companions-4/manifest.json) | 4 of 4 | [Two numeric values failed YANG loading](sonic-vxlan.md#image-schema-and-storage-comparison) |
+| [VXLAN identifiers and boundaries](../fixtures/captures/sonic/campaigns/sonic-vxlan-boundaries-8/manifest.json) | 8 of 8 | [All eight passed model validation](sonic-vxlan.md#image-schema-and-storage-comparison) |
+| Total | 505 of 509 | Four distinct input cases with type changes |
 
 All manifests record the same SONiC VS build, `master.1318746-cbd805516`, and the same local image digest. The totals count each case ID once. A retry with different input types has its own ID. The suite compares each supplied row against an isolated CONFIG_DB write and read. It checks the serialized input digest, each observed field and its JSON type. The public projection omits unrelated rows. A matching port-channel reference, for instance, does not prove the port exists or that the switch can apply that queue map. This test covers database representation only. No MACsec profile, production configuration or key material was used.
 

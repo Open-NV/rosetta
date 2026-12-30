@@ -363,3 +363,28 @@ Run the static checks before booting a guest.
 The image retained all three selectors on both IPv4 and IPv6 peers in
 CONFIG_DB. The separate parser accepted two invalid values and rejected the
 selective deletion example. Neither test started a BGP session.
+
+## VXLAN schema and CONFIG_DB
+
+After verifying and loading the pinned VS artifact, run the packaged
+validator in a new disposable guest from the repository root. Supply a
+new private directory for the inputs and bounded results.
+
+```sh
+bash lab/sonic/run.sh vxlan-schema "$HOME/.rosetta-vxlan-validation"
+```
+
+The [case generator](vxlan_cases.py) checks the archive digest, image ID,
+fixture IDs and native data. The [worker](vxlan_schema.py) loads an
+independent SonicYang instance for each case, validates the tree, and
+checks every supplied field on reverse translation. It never writes
+the negative controls into CONFIG_DB. Treat a missing validator or a
+failed model load as an infrastructure issue.
+
+The [four companion inputs](campaign-vxlan-companions-4.json) and
+[eight boundary inputs](campaign-vxlan-boundaries-8.json) use the separate
+`campaign` and `export-campaign` commands with each plan path. Run each
+campaign in sequence and check cleanup before starting the next guest.
+The exporter expects a fresh output directory. Use a private second
+argument after the plan to compare with existing published observations.
+See the [results and limitations](../../docs/sonic-vxlan.md#image-schema-and-storage-comparison).

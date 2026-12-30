@@ -45,6 +45,48 @@ VTEP IP family consistency, duplicate VLAN/VNI targets, references, and VNI
 bounds. It does not prove that a platform supports the selected tunnel mode,
 that the underlay is reachable, or that BGP EVPN has exchanged routes.
 
+## Image schema and storage comparison
+
+On [VS master.1318746-cbd805516](../fixtures/captures/sonic/vxlan-schema/trial-1/provenance.json)
+the packaged SonicYang library loaded, validated and returned the supplied
+fields for 13 of 31 [fixed inputs](../lab/sonic/vxlan_cases.py). The other
+18 failed during loading. [All outcomes](../fixtures/captures/sonic/vxlan-schema/trial-1/observations.json)
+are recorded by ID. Two separate storage campaigns compared the supplied
+CONFIG_DB fields. No rejected input was submitted to an operational switch.
+
+| Input group | Packaged model | Separate CONFIG_DB comparison | Rosetta |
+|---|---|---|---|
+| Two historical maps missing the VLAN field and table | Rejected | Supplied fields matched in the earlier captures | Preserve as incomplete fragments |
+| Two complete maps with `120` | Rejected | Both matched | Round-trip and flag for release review |
+| Two complete maps with `Vlan120` | Accepted | Both matched | Round-trip |
+| Dotted names and a digit-leading tunnel | Accepted | All four matched | Round-trip |
+| Two other map labels | Accepted | Outside the storage runs | Round-trip |
+| VLANs 2 and 4094, VNIs 1 and 16777215 | Accepted | All matched | Round-trip |
+| Map without the VLAN table, with `Vlan120` supplied | Accepted | Outside the storage runs | Require matching VLAN context |
+| Fourteen other malformed or incomplete controls | Rejected | Outside the storage runs | Reject |
+
+The [VXLAN model](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vxlan.yang#L62-L117)
+uses a prefixed VLAN string and comments out the VLAN leaf reference.
+The [configuration examples](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/doc/Configuration.md#vxlan)
+show decimal strings. Rosetta keeps the original spelling. For this image
+use the prefixed form for candidate review. The map key is an independent
+name. A name like `Vlan120` cannot supply a missing VLAN field. The
+[VLAN model](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang#L239-L255)
+also checks the VLAN key against its ID. The standalone parser and merge
+helper reject contradictory IDs.
+
+The [four companions](../fixtures/captures/sonic/campaigns/sonic-vxlan-companions-4/manifest.json)
+and [eight boundary cases](../fixtures/captures/sonic/campaigns/sonic-vxlan-boundaries-8/manifest.json)
+are independent observations. The latter preserve a digit-leading tunnel,
+dotted tunnel, map and NVO names, plus numeric boundaries. This profile
+limits each name to 64 ASCII characters, with a letter or digit first and
+no empty dot-separated components. The local checks exclude embedded
+CONFIG_DB separators. Confirm platform reservations and actual VLAN/VNI
+programming before use. Neither experiment establishes reload persistence,
+a remote VTEP session, hardware support or packet forwarding.
+
+Replay with `python -m pytest -q tests/opennv/test_sonic_vxlan_recordings.py`.
+
 ## References
 
 - [Pinned SONiC VXLAN YANG](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vxlan.yang)

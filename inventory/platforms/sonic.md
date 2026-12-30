@@ -154,7 +154,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Policy-based routing | P | [caveat 561](#source-561) · [local-syntax 565](#source-565) · [local-incomplete 1274](#source-1274) · [local-incomplete 1275](#source-1275) · [local-incomplete 1276](#source-1276) · [local-incomplete 1277](#source-1277) · [local-readback 1278](#source-1278) · [local-software-forwarding 1279](#source-1279) | — | — | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | [local-readback 242](#source-242) · [local-readback 631](#source-631) | [Path](../schema/search.md#match-sonic-ecmp-and-hashing) | [Strict 5](../../fixtures/research/sonic.json#L493) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | P | [local-readback 310](#source-310) · [local-mismatch 409](#source-409) · [local-readback 632](#source-632) · [local-readback 948](#source-948) · [caveat 1032](#source-1032) | [Path](../schema/search.md#match-sonic-bfd) | [Strict 7](../../fixtures/research/sonic.json#L913) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles and protocol binding |
-| RIP and RIPng | ? | [caveat 485](#source-485) · [local-syntax 542](#source-542) · [local-readback 744](#source-744) · [local-control-plane 745](#source-745) · [local-readback 746](#source-746) · [local-control-plane 747](#source-747) · [caveat 1032](#source-1032) · [local-readback 1237](#source-1237) · [local-control-plane 1238](#source-1238) · [local-readback 1239](#source-1239) · [local-control-plane 1240](#source-1240) · [local-readback 1241](#source-1241) · [local-control-plane 1242](#source-1242) · [local-readback 1243](#source-1243) · [local-control-plane 1244](#source-1244) · [local-readback 1245](#source-1245) · [local-control-plane 1246](#source-1246) | — | — | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offsets, timers and, on managed IOS XE cEdge only, RIPng service VPNs and summaries |
+| RIP and RIPng | ? | [caveat 485](#source-485) · [local-syntax 542](#source-542) · [local-readback 744](#source-744) · [local-control-plane 745](#source-745) · [local-readback 746](#source-746) · [local-control-plane 747](#source-747) · [caveat 1032](#source-1032) · [local-readback 1237](#source-1237) · [local-control-plane 1238](#source-1238) · [local-readback 1239](#source-1239) · [local-control-plane 1240](#source-1240) · [local-readback 1241](#source-1241) · [local-control-plane 1242](#source-1242) · [local-readback 1243](#source-1243) · [local-control-plane 1244](#source-1244) · [local-readback 1245](#source-1245) · [local-control-plane 1246](#source-1246) · [caveat 1293](#source-1293) · [caveat 1295](#source-1295) · [caveat 1296](#source-1296) | — | — | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offsets, timers and, on managed IOS XE cEdge only, RIPng service VPNs and summaries |
 | EIGRP | ? | — | — | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | V | [local-readback 315](#source-315) · [local-readback 316](#source-316) · [local-readback 317](#source-317) · [local-readback 322](#source-322) · [local-readback 323](#source-323) · [local-readback 332](#source-332) · [local-readback 333](#source-333) · [local-mismatch 341](#source-341) · [local-readback 401](#source-401) · [local-readback 402](#source-402) · [local-readback 403](#source-403) · [local-readback 404](#source-404) · [local-readback 405](#source-405) · [local-readback 406](#source-406) · [local-readback 407](#source-407) · [local-readback 408](#source-408) · [local-mismatch 410](#source-410) | — | [Strict 15](../../fixtures/research/sonic.json#L1011) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | P | [caveat 561](#source-561) · [local-syntax 565](#source-565) · [local-syntax 748](#source-748) · [local-incomplete 750](#source-750) · [local-readback 751](#source-751) · [local-control-plane 752](#source-752) · [local-reachability 753](#source-753) | — | — | IPv4 and IPv6 families, instances, areas, link cost, network type, timers, priority, inheritance, passive, MTU, BFD and IPsec authentication |
@@ -221,8 +221,8 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | GRE and IP tunnels | P | [local-readback 248](#source-248) | — | [Strict 1](../../fixtures/research/sonic.json#L535) | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
 | DMVPN and NHRP | - | — | — | — | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
-| VXLAN | V | [local-readback 34](#source-34) · [local-readback 543](#source-543) · [local-readback 544](#source-544) · [local-readback 545](#source-545) · [local-readback 944](#source-944) | [Path](../schema/search.md#match-sonic-vxlan) | [Vector 2](../../fixtures/typed/sonic.json#L1843) · [Strict 8](../../fixtures/research/sonic.json#L1704) · [Inspect 1](../../fixtures/research/sonic.json#L80) | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
-| EVPN | P | [local-readback 48](#source-48) · [local-readback 546](#source-546) · [local-readback 547](#source-547) · [local-readback 548](#source-548) · [local-readback 944](#source-944) | [Path](../schema/search.md#match-sonic-evpn) | [Vector 2](../../fixtures/typed/sonic.json#L1917) · [Strict 6](../../fixtures/research/sonic.json#L1725) · [Inspect 1](../../fixtures/research/sonic.json#L185) | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
+| VXLAN | V | [local-readback 34](#source-34) · [local-readback 543](#source-543) · [local-readback 544](#source-544) · [local-readback 545](#source-545) · [local-readback 944](#source-944) · [local-syntax 1301](#source-1301) · [local-rejection 1302](#source-1302) · [local-readback 1303](#source-1303) · [local-readback 1304](#source-1304) | [Path](../schema/search.md#match-sonic-vxlan) | [Vector 2](../../fixtures/typed/sonic.json#L1843) · [Strict 15](../../fixtures/research/sonic.json#L1704) · [Inspect 1](../../fixtures/research/sonic.json#L80) | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
+| EVPN | P | [local-readback 48](#source-48) · [local-readback 546](#source-546) · [local-readback 547](#source-547) · [local-readback 548](#source-548) · [local-readback 944](#source-944) · [local-syntax 1301](#source-1301) · [local-rejection 1302](#source-1302) · [local-readback 1303](#source-1303) · [local-readback 1304](#source-1304) | [Path](../schema/search.md#match-sonic-evpn) | [Vector 2](../../fixtures/typed/sonic.json#L1917) · [Strict 11](../../fixtures/research/sonic.json#L1725) · [Inspect 1](../../fixtures/research/sonic.json#L185) | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
 | EVPN multihoming | P | [local-readback 246](#source-246) · [local-readback 554](#source-554) · [local-readback 555](#source-555) | [Path](../schema/search.md#match-sonic-evpn-multihoming) | [Strict 3](../../fixtures/research/sonic.json#L521) | ESI, DF election, aliasing, mass withdrawal and split horizon |
 | DC interconnect | ? | — | — | — | Multisite, border gateway, split horizon, VNI translation and storm control |
 | LISP and fabric access | - | — | — | — | EID, RLOC, map resolver/server, instance IDs and policy groups |
@@ -241,7 +241,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Control-plane policing | P | [local-readback 282](#source-282) · [local-readback 293](#source-293) · [local-readback 634](#source-634) | [Path](../schema/search.md#match-sonic-control-plane-policing) | [Strict 4](../../fixtures/research/sonic.json#L773) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | ? | — | — | — | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | - | — | — | — | IDS/IPS, URL filtering, app classification, update feeds and inspection |
-| MACsec policy | P | [local-readback 378](#source-378) | [Path](../schema/search.md#match-sonic-macsec-policy) | [Vector 1](../../fixtures/typed/sonic.json#L3) · [Strict 7](../../fixtures/research/sonic.json#L87) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
+| MACsec policy | P | [local-readback 378](#source-378) · [caveat 1294](#source-1294) | [Path](../schema/search.md#match-sonic-macsec-policy) | [Vector 1](../../fixtures/typed/sonic.json#L3) · [Strict 7](../../fixtures/research/sonic.json#L87) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
 | MACsec forwarding | H | — | — | [Plan 1](../../fixtures/hardware/sonic.json#L57) | Endpoint key rollover, peer fallback, encrypted packet counters, replay drops, line rate and separate tagged frame transit |
 | IPsec and IKE | ? | — | — | — | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
 | Remote access | - | — | — | — | IKEv2, TLS VPNs, user pools, split routing, accounting and policy |
@@ -2440,3 +2440,51 @@ The combined readback matched the attached policy and its removal via pbrd. Pack
 **local-software-forwarding** · [SONiC VS master.1318746-cbd805516 direct packaged FRR 10.7.1 PBR trial 5](../../fixtures/captures/sonic/split/pbr/trial-5/provenance.json)
 
 All 18 ICMP probes returned. Only 198.51.100.10 moved to Ethernet8 under policy and back to Ethernet4 after removal. The control stayed on Ethernet4. Isolated Linux paths only, no ASIC or CONFIG_DB.
+
+### Source 1293
+
+**caveat** · [D-Link DQS-5000-56ZS SONiC CLI v1.00](https://ftp.dlink.ru/pub/Switch/DQS-5000-56ZS/Description/DQS-5000-56ZS%20A1%20SONiC%20OS%20Command%20Line%20Interface%20%28CLI%29%20Manual_v1.0.pdf#page=172)
+
+Protocol queries on pages 172 and 175 and a route legend on page 170 cannot establish configured Ethernet neighbors or routing support on the selected build.
+
+### Source 1294
+
+**caveat** · [D-Link DQS-5000-56ZS SONiC CLI v1.00](https://ftp.dlink.ru/pub/Switch/DQS-5000-56ZS/Description/DQS-5000-56ZS%20A1%20SONiC%20OS%20Command%20Line%20Interface%20%28CLI%29%20Manual_v1.0.pdf#page=274)
+
+An example package list includes docker-macsec. Check port capability, configuration, MKA and encrypted frames independently.
+
+### Source 1295
+
+**caveat** · [AsterNOS Routing and Gateway CLI](https://docs.asternos.com/routing/command-line-reference/ip-unicast-routing/rip-configuration/)
+
+The vendor documents RIP on Ethernet. Confirm the exact software release and product. This CLI leaves community CONFIG_DB ownership open.
+
+### Source 1296
+
+**caveat** · [AsterNOS Routing and Gateway CLI](https://docs.asternos.com/routing/command-line-reference/ip-unicast-routing/ripng-configuration/)
+
+The vendor documents RIPng on Ethernet. Confirm the product, saved configuration and actual filtered prefix exchange on the target release.
+
+### Source 1301
+
+**local-syntax** · [SONiC VS master.1318746-cbd805516 packaged YANG](../../fixtures/captures/sonic/vxlan-schema/trial-1/provenance.json)
+
+The image validator retained all projected fields for 13 of 31 inputs. These include prefixed VLAN map entries, dot-separated identifiers, VNI bounds and a map without a matching VLAN table. Rosetta requires that table for deployment checks.
+
+### Source 1302
+
+**local-rejection** · [SONiC VS master.1318746-cbd805516 packaged YANG](../../fixtures/captures/sonic/vxlan-schema/trial-1/observations.json)
+
+The loader rejected 18 controls including both original fragments and both complete numeric VLAN spellings. These are schema results, independent of storage and orchestration.
+
+### Source 1303
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-vxlan-companions-4/manifest.json)
+
+Exact supplied fields for four complete tunnel and NVO variants, including both numeric spellings rejected by YANG. No peer, forwarding, reload or hardware test.
+
+### Source 1304
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-vxlan-boundaries-8/manifest.json)
+
+Eight exact projections including dotted keys, a digit-leading tunnel name and lower and upper VLAN and VNI boundaries. No orchestration, peer, forwarding, reload or hardware test.

@@ -104,7 +104,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SVI and IRB | V | [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 786](#source-786) | — | [Strict 2](../../fixtures/research/eos.json#L17) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | - | — | — | — | Version, domain, pruning, server/client/transparent and negotiation |
 | Private VLAN | P | [local-readback 614](#source-614) | — | [Strict 5](../../fixtures/research/eos.json#L773) | Isolated, community, promiscuous, associations and trunk mapping |
-| Bridging and FDB | V | [local-mismatch 394](#source-394) · [local-readback 396](#source-396) · [local-readback 868](#source-868) · [local-mismatch 1114](#source-1114) · [local-readback 1115](#source-1115) · [local-software-forwarding 1116](#source-1116) · [local-mismatch 1117](#source-1117) · [local-software-forwarding 1118](#source-1118) | — | [Vector 3](../../fixtures/typed/eos.json#L3820) · [Strict 13](../../fixtures/research/eos.json#L962) · [Inspect 1](../../fixtures/research/eos.json#L780) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast |
+| Bridging and FDB | V | [local-mismatch 394](#source-394) · [local-readback 396](#source-396) · [local-readback 868](#source-868) · [local-mismatch 1114](#source-1114) · [local-readback 1115](#source-1115) · [local-software-forwarding 1116](#source-1116) · [local-mismatch 1117](#source-1117) · [local-software-forwarding 1118](#source-1118) · [local-readback 1305](#source-1305) · [local-software-forwarding 1306](#source-1306) | — | [Vector 3](../../fixtures/typed/eos.json#L3820) · [Strict 16](../../fixtures/research/eos.json#L962) · [Inspect 1](../../fixtures/research/eos.json#L780) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast |
 | STP | V | [local-readback 499](#source-499) · [local-readback 786](#source-786) | [Path](../schema/search.md#match-eos-stp) | [Strict 1](../../fixtures/research/eos.json#L164) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | V | [local-readback 499](#source-499) | [Path](../schema/search.md#match-eos-stp-edge-protection) | [Strict 1](../../fixtures/research/eos.json#L787) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | P | [local-rejection 523](#source-523) | — | [Strict 2](../../fixtures/research/eos.json#L752) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
@@ -2061,3 +2061,15 @@ Interface and process passive both appeared as isis passive under Ethernet1. Cle
 **local-control-plane** · [cEOSarm-lab 4.35.8M IS-IS passive trial 6](../../fixtures/captures/eos/isis/passive/trial-6/provenance.json)
 
 Both 20-second passive windows suppressed hellos despite peer transmissions. Both interface resets recovered the Level 2 adjacency with stable Up samples over 11 seconds. No routing or forwarding claim.
+
+### Source 1305
+
+**local-readback** · [cEOSarm 4.35.8M static MAC port transitions](../../fixtures/captures/eos/fdb/context/trial-1/provenance.json)
+
+Two matching readbacks per stage for a static unicast entry on an access port, removal, move to a trunk and removal. MAC table destinations matched the selected configuration.
+
+### Source 1306
+
+**local-software-forwarding** · [cEOSarm 4.35.8M static MAC port transitions](../../fixtures/captures/eos/fdb/context/trial-1/provenance.json)
+
+Private Ethernet2 ingress. Two samples per stage. The pinned target reached only Ethernet3 untagged or Ethernet4 tagged VLAN 100. Both removals restored the flood set. No leakage to Ethernet5 in VLAN 101.

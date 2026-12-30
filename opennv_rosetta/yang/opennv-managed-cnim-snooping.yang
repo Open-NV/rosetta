@@ -1,0 +1,53 @@
+module opennv-managed-cnim-snooping {
+  yang-version 1.1;
+  namespace "urn:opennv:managed-cnim-snooping";
+  prefix mcsn;
+
+  organization "OpenNV Rosetta";
+  description
+    "Offline typed DHCP snooping candidate for a C8300 with a physical
+     C-NIM-8T in Layer 2 switch-port role. Manager template qualification is
+     unknown; this model is not a deployment authorization.";
+
+  revision 2026-12-29 {
+    description "Initial source-bounded, unqualified C-NIM candidate.";
+  }
+
+  container candidate {
+    presence "Offline candidate requiring managed-template qualification.";
+    leaf platform { type enumeration { enum C8300; } mandatory true; }
+    leaf module { type enumeration { enum C-NIM-8T; } mandatory true; }
+    leaf iosxe-minimum { type enumeration { enum "17.11.1a"; } mandatory true; }
+    leaf manager-minimum { type enumeration { enum "20.11.1"; } mandatory true; }
+    leaf template-status {
+      type enumeration { enum unqualified; }
+      mandatory true;
+      description "No managed-template support claim is made.";
+    }
+    leaf enabled {
+      type enumeration { enum enabled; }
+      mandatory true;
+      description "The standalone candidate represents the enabled state only.";
+    }
+    leaf-list vlans {
+      ordered-by user;
+      type string { pattern '[1-9][0-9]{0,3}'; }
+      must "number(.) <= 4094";
+      description "VLANs enabled by the documented ip dhcp snooping vlan form.";
+    }
+    list ports {
+      ordered-by user;
+      key port;
+      leaf port {
+        type string { pattern 'GigabitEthernet0/1/[0-7]'; }
+        description "Physical C-NIM-8T switch port offsets 0 through 7.";
+      }
+      leaf trust {
+        type enumeration { enum trusted; enum untrusted; }
+        mandatory true;
+        description "Maps to ip dhcp snooping trust or no ip dhcp snooping trust.";
+      }
+    }
+    must "vlans or ports";
+  }
+}

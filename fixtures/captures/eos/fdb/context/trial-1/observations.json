@@ -1,0 +1,675 @@
+{
+  "plan_sha256": "434b12fa3e012c20d84e92ff7d401e54de74ca07c6e51fb4098c2a3d8f779fef",
+  "worker_sha256": "529f2b8589e9cc09ff66bcee5bcddb1bf26b2acc5dbdd462c3e4b86f2f93e9af",
+  "complete": true,
+  "phases": {
+    "baseline": {
+      "commands": [
+        [
+          "accepted"
+        ]
+      ],
+      "first": {
+        "config": {
+          "lines": [
+            "vlan 100-101,999",
+            "interface Ethernet2",
+            "   switchport access vlan 100",
+            "interface Ethernet3",
+            "   switchport access vlan 100",
+            "interface Ethernet4",
+            "   switchport trunk native vlan 999",
+            "   switchport trunk allowed vlan 100,999",
+            "   switchport mode trunk",
+            "interface Ethernet5",
+            "   switchport access vlan 101"
+          ],
+          "unexpected": 0
+        },
+        "table": {
+          "matches": 0,
+          "ports": []
+        },
+        "frames": {
+          "sent_per_destination": 4,
+          "unexpected": 0,
+          "received": {
+            "target": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            },
+            "control": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            }
+          }
+        }
+      },
+      "repeat": {
+        "config": {
+          "lines": [
+            "vlan 100-101,999",
+            "interface Ethernet2",
+            "   switchport access vlan 100",
+            "interface Ethernet3",
+            "   switchport access vlan 100",
+            "interface Ethernet4",
+            "   switchport trunk native vlan 999",
+            "   switchport trunk allowed vlan 100,999",
+            "   switchport mode trunk",
+            "interface Ethernet5",
+            "   switchport access vlan 101"
+          ],
+          "unexpected": 0
+        },
+        "table": {
+          "matches": 0,
+          "ports": []
+        },
+        "frames": {
+          "sent_per_destination": 4,
+          "unexpected": 0,
+          "received": {
+            "target": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            },
+            "control": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "access-pinned": {
+      "commands": [
+        [
+          "accepted"
+        ]
+      ],
+      "first": {
+        "config": {
+          "lines": [
+            "vlan 100-101,999",
+            "interface Ethernet2",
+            "   switchport access vlan 100",
+            "interface Ethernet3",
+            "   switchport access vlan 100",
+            "interface Ethernet4",
+            "   switchport trunk native vlan 999",
+            "   switchport trunk allowed vlan 100,999",
+            "   switchport mode trunk",
+            "interface Ethernet5",
+            "   switchport access vlan 101",
+            "mac address-table static 0200.0000.0010 vlan 100 interface Ethernet3"
+          ],
+          "unexpected": 0
+        },
+        "table": {
+          "matches": 1,
+          "ports": [
+            "Ethernet3"
+          ]
+        },
+        "frames": {
+          "sent_per_destination": 4,
+          "unexpected": 0,
+          "received": {
+            "target": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            },
+            "control": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            }
+          }
+        }
+      },
+      "repeat": {
+        "config": {
+          "lines": [
+            "vlan 100-101,999",
+            "interface Ethernet2",
+            "   switchport access vlan 100",
+            "interface Ethernet3",
+            "   switchport access vlan 100",
+            "interface Ethernet4",
+            "   switchport trunk native vlan 999",
+            "   switchport trunk allowed vlan 100,999",
+            "   switchport mode trunk",
+            "interface Ethernet5",
+            "   switchport access vlan 101",
+            "mac address-table static 0200.0000.0010 vlan 100 interface Ethernet3"
+          ],
+          "unexpected": 0
+        },
+        "table": {
+          "matches": 1,
+          "ports": [
+            "Ethernet3"
+          ]
+        },
+        "frames": {
+          "sent_per_destination": 4,
+          "unexpected": 0,
+          "received": {
+            "target": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            },
+            "control": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "access-removed": {
+      "commands": [
+        [
+          "accepted"
+        ]
+      ],
+      "first": {
+        "config": {
+          "lines": [
+            "vlan 100-101,999",
+            "interface Ethernet2",
+            "   switchport access vlan 100",
+            "interface Ethernet3",
+            "   switchport access vlan 100",
+            "interface Ethernet4",
+            "   switchport trunk native vlan 999",
+            "   switchport trunk allowed vlan 100,999",
+            "   switchport mode trunk",
+            "interface Ethernet5",
+            "   switchport access vlan 101"
+          ],
+          "unexpected": 0
+        },
+        "table": {
+          "matches": 0,
+          "ports": []
+        },
+        "frames": {
+          "sent_per_destination": 4,
+          "unexpected": 0,
+          "received": {
+            "target": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            },
+            "control": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            }
+          }
+        }
+      },
+      "repeat": {
+        "config": {
+          "lines": [
+            "vlan 100-101,999",
+            "interface Ethernet2",
+            "   switchport access vlan 100",
+            "interface Ethernet3",
+            "   switchport access vlan 100",
+            "interface Ethernet4",
+            "   switchport trunk native vlan 999",
+            "   switchport trunk allowed vlan 100,999",
+            "   switchport mode trunk",
+            "interface Ethernet5",
+            "   switchport access vlan 101"
+          ],
+          "unexpected": 0
+        },
+        "table": {
+          "matches": 0,
+          "ports": []
+        },
+        "frames": {
+          "sent_per_destination": 4,
+          "unexpected": 0,
+          "received": {
+            "target": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            },
+            "control": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "trunk-pinned": {
+      "commands": [
+        [
+          "accepted"
+        ]
+      ],
+      "first": {
+        "config": {
+          "lines": [
+            "vlan 100-101,999",
+            "interface Ethernet2",
+            "   switchport access vlan 100",
+            "interface Ethernet3",
+            "   switchport access vlan 100",
+            "interface Ethernet4",
+            "   switchport trunk native vlan 999",
+            "   switchport trunk allowed vlan 100,999",
+            "   switchport mode trunk",
+            "interface Ethernet5",
+            "   switchport access vlan 101",
+            "mac address-table static 0200.0000.0010 vlan 100 interface Ethernet4"
+          ],
+          "unexpected": 0
+        },
+        "table": {
+          "matches": 1,
+          "ports": [
+            "Ethernet4"
+          ]
+        },
+        "frames": {
+          "sent_per_destination": 4,
+          "unexpected": 0,
+          "received": {
+            "target": {
+              "labsw3": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            },
+            "control": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            }
+          }
+        }
+      },
+      "repeat": {
+        "config": {
+          "lines": [
+            "vlan 100-101,999",
+            "interface Ethernet2",
+            "   switchport access vlan 100",
+            "interface Ethernet3",
+            "   switchport access vlan 100",
+            "interface Ethernet4",
+            "   switchport trunk native vlan 999",
+            "   switchport trunk allowed vlan 100,999",
+            "   switchport mode trunk",
+            "interface Ethernet5",
+            "   switchport access vlan 101",
+            "mac address-table static 0200.0000.0010 vlan 100 interface Ethernet4"
+          ],
+          "unexpected": 0
+        },
+        "table": {
+          "matches": 1,
+          "ports": [
+            "Ethernet4"
+          ]
+        },
+        "frames": {
+          "sent_per_destination": 4,
+          "unexpected": 0,
+          "received": {
+            "target": {
+              "labsw3": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            },
+            "control": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "trunk-removed": {
+      "commands": [
+        [
+          "accepted"
+        ]
+      ],
+      "first": {
+        "config": {
+          "lines": [
+            "vlan 100-101,999",
+            "interface Ethernet2",
+            "   switchport access vlan 100",
+            "interface Ethernet3",
+            "   switchport access vlan 100",
+            "interface Ethernet4",
+            "   switchport trunk native vlan 999",
+            "   switchport trunk allowed vlan 100,999",
+            "   switchport mode trunk",
+            "interface Ethernet5",
+            "   switchport access vlan 101"
+          ],
+          "unexpected": 0
+        },
+        "table": {
+          "matches": 0,
+          "ports": []
+        },
+        "frames": {
+          "sent_per_destination": 4,
+          "unexpected": 0,
+          "received": {
+            "target": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            },
+            "control": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            }
+          }
+        }
+      },
+      "repeat": {
+        "config": {
+          "lines": [
+            "vlan 100-101,999",
+            "interface Ethernet2",
+            "   switchport access vlan 100",
+            "interface Ethernet3",
+            "   switchport access vlan 100",
+            "interface Ethernet4",
+            "   switchport trunk native vlan 999",
+            "   switchport trunk allowed vlan 100,999",
+            "   switchport mode trunk",
+            "interface Ethernet5",
+            "   switchport access vlan 101"
+          ],
+          "unexpected": 0
+        },
+        "table": {
+          "matches": 0,
+          "ports": []
+        },
+        "frames": {
+          "sent_per_destination": 4,
+          "unexpected": 0,
+          "received": {
+            "target": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            },
+            "control": {
+              "labsw3": {
+                "untagged": 4,
+                "vlan100": 0,
+                "other_tagged": 0
+              },
+              "labsw4": {
+                "untagged": 0,
+                "vlan100": 4,
+                "other_tagged": 0
+              },
+              "labsw5": {
+                "untagged": 0,
+                "vlan100": 0,
+                "other_tagged": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "preflight": true
+}

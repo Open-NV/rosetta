@@ -25,6 +25,42 @@ member. The full-device gate reports `eos-fdb-port-state-unverified`
 until both layer and mode are explicit. Exact selected lines cannot
 establish operational mode.
 
+## Static unicast across access and trunk ports
+
+The [cEOSarm 4.35.8M recording](../fixtures/captures/eos/fdb/context/trial-1/observations.json)
+uses a single private switch. Ethernet2 is the untagged source. Ethernet3
+is in VLAN 100. Ethernet4 allows 100 and 999 with native VLAN 999.
+Ethernet5 is isolated in VLAN 101. Each of two samples per stage compares
+the selected running configuration and static MAC table, then sends four
+frames to the test MAC and four to a separate unknown destination.
+
+| Stage | Static table for 0200.0000.0010 | Target on Ethernet3 | Target on Ethernet4 |
+|---|---|---:|---:|
+| Starting state | Absent | 4 untagged | 4 tagged |
+| Pin to access | Ethernet3 | 4 untagged | 0 |
+| Remove access entry | Absent | 4 untagged | 4 tagged |
+| Pin to trunk | Ethernet4 | 0 | 4 tagged |
+| Remove trunk entry | Absent | 4 untagged | 4 tagged |
+
+Both samples matched the table above. Tagged copies carried VLAN 100.
+The unknown destination reached both VLAN 100 receivers in every sample.
+Neither destination reached Ethernet5. The probe reconstructs a tag
+stripped by Linux using [packet socket auxiliary data](https://man7.org/linux/man-pages/man7/packet.7.html)
+before comparing the bytes and sequence. No duplicates or unexpected copies
+were recorded. The [provenance](../fixtures/captures/eos/fdb/context/trial-1/provenance.json)
+identifies the image and exact scripts. Interface defaults remain omitted
+from the selected CLI text. The packet result applies to these virtual ports
+only. Physical forwarding, scale and persistence require separate checks.
+
+The [EOS input set](../fixtures/research/eos.json) retains the original
+command spelling on Ethernet3 and the alternative on Ethernet4. The
+[IOS](../fixtures/research/ios.json), [autonomous IOS XE](../fixtures/research/iosxe.json)
+and [NX-OS](../fixtures/research/nxos.json) companion pairs add access or
+trunk context around their own original command. These six Cisco examples
+passed offline checks. No Cisco switch was exercised by this EOS trial.
+See [Arista's static MAC reference](https://www.arista.com/en/um-eos/eos-data-transfer)
+for the configuration, removal and display commands.
+
 ## Static multicast
 
 A group entry keeps a sorted, unique set of interface names in the

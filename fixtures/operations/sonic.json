@@ -33,5 +33,19 @@
     "source": "https://github.com/sonic-net/SONiC/blob/master/doc/mgmt/sonic_stretch_management_vrf_design.md",
     "assumption": "Uses the standard SONiC/Linux traceroute utility and an RFC 5737 documentation address. The command sends probes. Do not execute as part of fixture validation. Exact options vary with installed traceroute implementation.",
     "native": "traceroute -m 5 192.0.2.1"
+  },
+  {
+    "id": "sonic-dlink-dqs5000-show-ipv4-protocol",
+    "feature": "RIP and RIPng",
+    "source": "https://ftp.dlink.ru/pub/Switch/DQS-5000-56ZS/Description/DQS-5000-56ZS%20A1%20SONiC%20OS%20Command%20Line%20Interface%20%28CLI%29%20Manual_v1.0.pdf#page=172",
+    "assumption": "D-Link DQS-5000-56ZS SONiC CLI guide v1.00. Check the protocol listing for IPv4 RIP. A label or empty entry cannot establish a configured process, update exchange or route installation.",
+    "native": "show ip protocol"
+  },
+  {
+    "id": "sonic-dlink-dqs5000-show-ipv6-protocol",
+    "feature": "RIP and RIPng",
+    "source": "https://ftp.dlink.ru/pub/Switch/DQS-5000-56ZS/Description/DQS-5000-56ZS%20A1%20SONiC%20OS%20Command%20Line%20Interface%20%28CLI%29%20Manual_v1.0.pdf#page=175",
+    "assumption": "D-Link DQS-5000-56ZS SONiC CLI guide v1.00. Check the protocol listing for RIPng. A label or empty entry cannot establish a configured process, update exchange or route installation.",
+    "native": "show ipv6 protocol"
   }
 ]

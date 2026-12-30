@@ -210,3 +210,31 @@ def test_research_inputs_match_the_guest_plan_and_preserve_the_original_mac():
         assert check.candidate.round_trip
         if phase != "baseline":
             assert check.candidate.issues == ("eos-fdb-port-state-unverified",)
+
+
+def test_recording_replays_both_samples_per_stage_and_preserves_omissions():
+    import json
+    from pathlib import Path
+
+    from opennv_rosetta import check_device
+
+    trial = Path(__file__).resolve().parents[2] / "fixtures/captures/eos/fdb/context/trial-1"
+    raw = (trial / "observations.json").read_bytes()
+    info = json.loads((trial / "provenance.json").read_bytes())
+    assert info["removed"] and info["exit_code"] == 0
+    assert info["artifact_sha256"] == {"observations.json": hashlib.sha256(raw).hexdigest()}
+    observed = validate_report(json.loads(raw), probe.WORKER)
+    for name, phase in observed["phases"].items():
+        for attempt in ("first", "repeat"):
+            state = phase[attempt]
+            lines = state["config"]["lines"]
+            assert lines[0] == "vlan 100-101,999"
+            assert "   switchport mode access" not in lines
+            assert "   switchport" not in lines
+            check = check_device("eos", "\n".join(lines) + "\n")
+            assert check.candidate.round_trip
+            assert check.candidate.issues == (
+                ("eos-fdb-port-state-unverified",) if name.endswith("-pinned") else ()
+            )
+            for destination in ("control", "target"):
+                assert not any(state["frames"]["received"][destination]["labsw5"].values())

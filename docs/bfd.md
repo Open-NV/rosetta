@@ -135,6 +135,51 @@ includes explicitly bound routes, a BFD peer without a matching port
 and address receives an additional review flag. A matching pair alone
 cannot establish a live session.
 
+## Static route failover on Catalyst 8000V
+
+[Trial 1](../fixtures/captures/iosxe/c8000v-bfd-static/trial-1/provenance.json)
+ran autonomous IOS XE 17.18.5 on two disconnected Ethernet segments. All
+14 [input commands](../lab/c8000v/bfd-static.cfg) were accepted. The
+[projection](../fixtures/captures/iosxe/c8000v-bfd-static/trial-1/projection.txt)
+records the baseline and two matching reads of the selected lines.
+Both interfaces initially showed shutdown. After activation, neither
+shutdown nor no shutdown appeared. Rosetta compares the other 12 lines
+and measures each path independently.
+
+The static BFD client at 192.0.2.1 guards the only route for 198.18.5.0/24
+and the preferred route for 198.51.100.0/24. The latter has a second
+next hop at 192.0.2.3 with distance 200. Both stations remain on the same
+Ethernet segment and respond to ARP and echo throughout. Each round sends
+four probes from the LAN, including one to each directly connected station.
+The peer stops sending BFD traffic during the interruption. Echo mode is
+disabled. The [saved counters](../fixtures/captures/iosxe/c8000v-bfd-static/trial-1/observations.json)
+count matching requests and replies with the expected hop decrement.
+
+| Window | Rounds | Each connected control | Protected only | Floating via primary | Floating via backup |
+|---|---:|---:|---:|---:|---:|
+| Before negotiation | 12 | 12 | 0 | 0 | 12 |
+| Negotiate | 20 | 20 | 15 | 15 | 5 |
+| Active | 16 | 16 | 16 | 16 | 0 |
+| Interrupt | 24 | 24 | 6 | 6 | 18 |
+| Withdrawn | 16 | 16 | 0 | 0 | 16 |
+| Restart | 20 | 20 | 19 | 19 | 1 |
+| Recovered | 16 | 16 | 16 | 16 | 0 |
+
+The router sent Down controls with the detection-time-expired diagnostic
+during the interruption. No protected-only request reached either station
+in the withdrawn window. Both direct controls returned on every round.
+This is evidence of the forwarding change and observed BFD states. The
+trial has no routing-table snapshot, persistence check, hardware timing
+measurement or managed cEdge coverage. Do not derive a convergence SLA
+from the transition counts under emulation.
+
+[IOS XE BFD guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irb-bi-fwd-det-0-1.html)
+and the [BFD state machine](https://www.rfc-editor.org/rfc/rfc5880.html)
+and [single-hop transport](https://www.rfc-editor.org/rfc/rfc5881.html)
+describe the configuration and protocol used here. See the
+[replay test](../tests/opennv/test_static_bfd_recording.py) for the exact
+checks and deliberately corrupted counts.
+
 ## IOS XR BFD on Ethernet bundles
 
 The [NCS 540 26.x example](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/26xx/b-routing-cg-26xx-ncs540/bfd-over-bundle.pdf#page=9) configures both address families on the main bundle. The [two synthetic endpoints](../fixtures/research/iosxr.json) have IDs `iosxr-bfd-dual-stack-bundle-peer-1` and `iosxr-bfd-dual-stack-bundle-peer-2`. Each points at the other end's IPv4 and IPv6 addresses. The bundle numbers are local.

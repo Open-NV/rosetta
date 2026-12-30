@@ -105,7 +105,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SVI and IRB | P | — | [Path](../schema/search.md#match-iosxe-svi-and-irb) | [Strict 1](../../fixtures/research/iosxe.json#L164) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | P | — | [Path](../schema/search.md#match-iosxe-vtp-and-dtp) | [Strict 8](../../fixtures/research/iosxe.json#L528) | Version, domain, pruning, server/client/transparent and negotiation |
 | Private VLAN | P | — | [Path](../schema/search.md#match-iosxe-private-vlan) | [Strict 2](../../fixtures/research/iosxe.json#L542) | Isolated, community, promiscuous, associations and trunk mapping |
-| Bridging and FDB | P | — | [Path](../schema/search.md#match-iosxe-bridging-and-fdb) | [Vector 3](../../fixtures/typed/iosxe.json#L4019) · [Strict 5](../../fixtures/research/iosxe.json#L1515) · [Inspect 1](../../fixtures/research/iosxe.json#L1074) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast |
+| Bridging and FDB | P | — | [Path](../schema/search.md#match-iosxe-bridging-and-fdb) | [Vector 3](../../fixtures/typed/iosxe.json#L4019) · [Strict 7](../../fixtures/research/iosxe.json#L1515) · [Inspect 1](../../fixtures/research/iosxe.json#L1074) | Bridge groups, STP domains, global and scoped MAC aging, static unicast forwarding and discard, unknown unicast |
 | STP | P | — | [Path](../schema/search.md#match-iosxe-stp) | [Strict 3](../../fixtures/research/iosxe.json#L563) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | P | [documented 1281](#source-1281) | [Path](../schema/search.md#match-iosxe-stp-edge-protection) | [Vector 1](../../fixtures/typed/iosxe.json#L2941) · [Strict 4](../../fixtures/research/iosxe.json#L3573) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | P | [documented 896](#source-896) | [Path](../schema/search.md#match-iosxe-storm-control) | [Strict 1](../../fixtures/research/iosxe.json#L556) · [Plan 3](../../fixtures/hardware/iosxe.json#L345) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
@@ -150,10 +150,10 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Static routes | V | [local-incomplete 221](#source-221) · [local-incomplete 306](#source-306) · [local-incomplete 370](#source-370) · [local-readback 383](#source-383) · [local-readback 927](#source-927) | [Path](../schema/search.md#match-iosxe-static-routes) | [Vector 9](../../fixtures/typed/iosxe.json#L2520) · [Strict 15](../../fixtures/research/iosxe.json#L178) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
+| Static routes | V | [local-incomplete 221](#source-221) · [local-incomplete 306](#source-306) · [local-incomplete 370](#source-370) · [local-readback 383](#source-383) · [local-readback 927](#source-927) · [local-readback 1298](#source-1298) · [local-control-plane 1299](#source-1299) · [local-software-forwarding 1300](#source-1300) | [Path](../schema/search.md#match-iosxe-static-routes) | [Vector 9](../../fixtures/typed/iosxe.json#L2520) · [Strict 15](../../fixtures/research/iosxe.json#L178) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
 | Policy-based routing | V | [local-mismatch 1151](#source-1151) · [local-readback 1191](#source-1191) · [local-mismatch 1192](#source-1192) | [Path](../schema/search.md#match-iosxe-policy-based-routing) | [Vector 3](../../fixtures/typed/iosxe.json#L3925) · [Strict 2](../../fixtures/research/iosxe.json#L45) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | — | — | [Strict 5](../../fixtures/research/iosxe.json#L682) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
-| BFD | V | [local-mismatch 1172](#source-1172) · [local-mismatch 1211](#source-1211) · [local-readback 1291](#source-1291) · [local-mismatch 1292](#source-1292) | [Path](../schema/search.md#match-iosxe-bfd) | [Strict 10](../../fixtures/research/iosxe.json#L689) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles and protocol binding |
+| BFD | V | [local-mismatch 1172](#source-1172) · [local-mismatch 1211](#source-1211) · [local-readback 1291](#source-1291) · [local-mismatch 1292](#source-1292) · [local-readback 1298](#source-1298) · [local-control-plane 1299](#source-1299) · [local-software-forwarding 1300](#source-1300) | [Path](../schema/search.md#match-iosxe-bfd) | [Strict 10](../../fixtures/research/iosxe.json#L689) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles and protocol binding |
 | RIP and RIPng | V | [local-incomplete 497](#source-497) · [local-readback 504](#source-504) · [local-readback 1271](#source-1271) · [local-control-plane 1272](#source-1272) · [local-software-forwarding 1273](#source-1273) | [Path](../schema/search.md#match-iosxe-rip-and-ripng) | [Vector 4](../../fixtures/typed/iosxe.json#L4264) · [Strict 6](../../fixtures/research/iosxe.json#L696) | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offsets, timers and, on managed IOS XE cEdge only, RIPng service VPNs and summaries |
 | EIGRP | V | [local-readback 1165](#source-1165) · [local-mismatch 1166](#source-1166) · [local-readback 1205](#source-1205) · [local-mismatch 1206](#source-1206) | [Path](../schema/search.md#match-iosxe-eigrp) | [Strict 4](../../fixtures/research/iosxe.json#L703) | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | T | [vendor-pass 12](#source-12) · [local-readback 709](#source-709) · [local-readback 1167](#source-1167) · [local-mismatch 1168](#source-1168) · [local-readback 1207](#source-1207) · [local-readback 1248](#source-1248) | [Path](../schema/search.md#match-iosxe-ospfv2) | [Vector 7](../../fixtures/typed/iosxe.json#L789) · [Strict 1](../../fixtures/research/iosxe.json#L17) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
@@ -1444,3 +1444,21 @@ Two reads retained GigabitEthernet1 timers 300/300/3 and no bfd echo, GigabitEth
 **local-mismatch** · [Catalyst 8000V 17.18.5 Ethernet BFD trial 1](../../fixtures/captures/iosxe/c8000v-bfd/trial-1/provenance.json)
 
 The CLI accepted bfd echo on GigabitEthernet2. Neither subsequent read contained that explicit command. Rosetta preserves the distinction between an omitted state and explicit enablement. No default inferred.
+
+### Source 1298
+
+**local-readback** · [Catalyst 8000V 17.18.5 Ethernet static BFD trial 1](../../fixtures/captures/iosxe/c8000v-bfd-static/trial-1/provenance.json)
+
+All 14 commands accepted. Two projections retained both port addresses, disabled redirects, BFD timer and echo settings, client binding and three routes. Activation commands omitted in both readings.
+
+### Source 1299
+
+**local-control-plane** · [Catalyst 8000V 17.18.5 Ethernet static BFD trial 1](../../fixtures/captures/iosxe/c8000v-bfd-static/trial-1/provenance.json)
+
+Single-hop peer exchanged Up controls, became silent and restarted. The router emitted Down with detection-expired diagnostics during silence. Withdrawal is inferred from Ethernet forwarding, without a routing table snapshot.
+
+### Source 1300
+
+**local-software-forwarding** · [Catalyst 8000V 17.18.5 Ethernet static BFD trial 1](../../fixtures/captures/iosxe/c8000v-bfd-static/trial-1/provenance.json)
+
+All 16 paired requests and replies used the primary path per destination in each stable Up phase. When withdrawn the floating prefix used the backup 16 of 16 times and the protected-only target had zero egress. Both connected controls returned in every round.

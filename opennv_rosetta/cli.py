@@ -44,12 +44,16 @@ def main():
         "translate-dell-ptp",
         "parse-asternos-urpf",
         "translate-asternos-urpf",
+        "parse-asternos-rip",
+        "translate-asternos-rip",
         "parse-cisco-epc",
         "translate-cisco-epc",
         "parse-vyos-monitor-traffic",
         "translate-vyos-monitor-traffic",
         "parse-cnim-storm",
         "translate-cnim-storm",
+        "parse-cnim-snooping",
+        "translate-cnim-snooping",
         "check-sdwan-upgrade",
         "validate",
         "merge",
@@ -77,6 +81,8 @@ def main():
             from .sonic_dhcp_snooping import PROFILES as SNOOPING_PROFILES
 
             cmd.add_argument("profile", choices=SNOOPING_PROFILES)
+        if name in {"parse-asternos-rip", "translate-asternos-rip"}:
+            cmd.add_argument("profile", choices=("asternos-routing-gateway",))
         if name in {"parse-asternos-urpf", "translate-asternos-urpf"}:
             cmd.add_argument(
                 "profile", choices=("asternos-enterprise-v5", "asternos-enterprise-v6")
@@ -225,27 +231,38 @@ def main():
                 render_program = epc.render_classic_ios_plan if classic else epc.render_capture_plan
                 sys.stdout.write("\n".join(render_program(flat)) + "\n")
             return
-        if args.action in {"parse-cnim-storm", "translate-cnim-storm"}:
-            from . import managed_cnim_storm
+        if args.action in {
+            "parse-cnim-storm",
+            "translate-cnim-storm",
+            "parse-cnim-snooping",
+            "translate-cnim-snooping",
+        }:
+            if args.action.endswith("-snooping"):
+                from . import managed_cnim_snooping as cnim
 
+                label = "DHCP snooping"
+            else:
+                from . import managed_cnim_storm as cnim
+
+                label = "storm-control"
+
+            limit = cnim.MAX_INPUT if args.action.endswith("-snooping") else 2048
             with args.input.open("rb") as stream:
-                payload = stream.read(2049)
-            if len(payload) > 2048:
-                raise ConfigError("Oversized C-NIM storm-control candidate")
+                payload = stream.read(limit + 1)
+            if len(payload) > limit:
+                raise ConfigError(f"Oversized C-NIM {label} candidate")
             text = payload.decode("ascii")
             try:
-                if args.action == "parse-cnim-storm":
-                    candidate = managed_cnim_storm.parse(text)
-                    print(json.dumps({managed_cnim_storm.ROOT: candidate}, indent=2))
+                if args.action.startswith("parse-"):
+                    candidate = cnim.parse(text)
+                    print(json.dumps({cnim.ROOT: candidate}, indent=2))
                 else:
                     value = decode_json(text)
-                    if not isinstance(value, dict) or set(value) != {managed_cnim_storm.ROOT}:
-                        raise managed_cnim_storm.CandidateError("invalid wrapper")
-                    sys.stdout.write(
-                        managed_cnim_storm.render_candidate(value[managed_cnim_storm.ROOT])
-                    )
-            except managed_cnim_storm.CandidateError:
-                raise ConfigError("Invalid C-NIM storm-control candidate") from None
+                    if not isinstance(value, dict) or set(value) != {cnim.ROOT}:
+                        raise cnim.CandidateError("invalid wrapper")
+                    sys.stdout.write(cnim.render_candidate(value[cnim.ROOT]))
+            except cnim.CandidateError:
+                raise ConfigError(f"Invalid C-NIM {label} candidate") from None
             return
         if args.action == "check-sdwan-upgrade":
             from . import sdwan_upgrade
@@ -320,27 +337,39 @@ def main():
                     raise ConfigError("Enterprise SONiC DHCP snooping profile mismatch")
                 sys.stdout.write(snooping.render(checked))
             return
-        if args.action in {"parse-asternos-urpf", "translate-asternos-urpf"}:
-            from . import sonic_asternos_urpf
+        if args.action in {
+            "parse-asternos-urpf",
+            "translate-asternos-urpf",
+            "parse-asternos-rip",
+            "translate-asternos-rip",
+        }:
+            if args.action.endswith("-rip"):
+                from . import sonic_asternos_rip as asternos
+
+                label = "RIP"
+            else:
+                from . import sonic_asternos_urpf as asternos
+
+                label = "uRPF"
 
             with args.input.open("rb") as stream:
                 payload = stream.read(65537)
             if len(payload) > 65536:
-                raise ConfigError("Oversized AsterNOS uRPF input")
+                raise ConfigError(f"Oversized AsterNOS {label} input")
             text = payload.decode("ascii")
-            if args.action == "parse-asternos-urpf":
+            if args.action.startswith("parse-"):
                 print(
                     json.dumps(
-                        sonic_asternos_urpf.parse(text, args.profile),
+                        asternos.parse(text, args.profile),
                         indent=2,
                     )
                 )
             else:
                 candidate = decode_json(text)
-                checked = sonic_asternos_urpf.validate(candidate)
-                if checked[sonic_asternos_urpf.ROOT]["profile"] != args.profile:
-                    raise ConfigError("AsterNOS uRPF CLI profile does not match model")
-                sys.stdout.write(sonic_asternos_urpf.render(checked))
+                checked = asternos.validate(candidate)
+                if checked[asternos.ROOT]["profile"] != args.profile:
+                    raise ConfigError(f"AsterNOS {label} CLI profile does not match model")
+                sys.stdout.write(asternos.render(checked))
             return
         text = args.input.read_bytes().decode()
         if args.action == "audit-controller":
@@ -473,6 +502,10 @@ def main():
             cli.error("Cannot read or validate an enterprise SONiC DHCP snooping input")
         if args.action in {"parse-asternos-urpf", "translate-asternos-urpf"}:
             cli.error("Cannot read or validate an AsterNOS uRPF input")
+        if args.action in {"parse-asternos-rip", "translate-asternos-rip"}:
+            cli.error("Cannot read or validate an AsterNOS RIP input")
+        if args.action in {"parse-cnim-snooping", "translate-cnim-snooping"}:
+            cli.error("Cannot read or validate a bounded C-NIM DHCP snooping candidate")
         if args.action in {"parse-cisco-epc", "translate-cisco-epc"}:
             cli.error("Cannot read or validate a bounded Cisco EPC example")
         if args.action in {"parse-cnim-storm", "translate-cnim-storm"}:

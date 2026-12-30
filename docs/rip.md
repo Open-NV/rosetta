@@ -110,7 +110,20 @@ The [D-Link DQS-5000-56ZS data sheet, page 3](https://www.dlink.com/en/-/media/p
 lists RIPv1, RIPv2 and RIPng under the SONiC OS image. It also lists BFD for
 RIP and RIPng. Record the exact switch firmware, management interface and
 saved configuration before using a vendor example as a native test.
+The [D-Link CLI Reference Guide v1.00](https://ftp.dlink.ru/pub/Switch/DQS-5000-56ZS/Description/DQS-5000-56ZS%20A1%20SONiC%20OS%20Command%20Line%20Interface%20%28CLI%29%20Manual_v1.0.pdf#page=172)
+includes protocol displays on pages 172 and 175. The isolated strings
+for RIP and RIPng on those pages and the route legend on page 170 give
+no configuration procedure. The [diagnostic examples](../fixtures/operations/sonic.json)
+record the two queries. Page 62 identifies an example image build.
+Confirm the build on the specific unit and capture the configuration
+and route exchange before assigning credit. The reviewed PDF has SHA-256
+`31c42b61e43273bf27730d948a89a75b05baf8ef096881a672c3ee7ebf05bd6f`.
 The community VS checks below cover a separate build.
+
+The [AsterNOS Routing & Gateway examples](sonic-asternos-rip.md) cover both
+families on Ethernet using the vendor CLI. Its command references do not
+establish the installed release, Enterprise switch support or persistence
+through a community CONFIG_DB reload.
 
 ### Community SONiC
 

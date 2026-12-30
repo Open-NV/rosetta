@@ -6,13 +6,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [244](../fixtures/typed/ios.json) | [402](../fixtures/research/ios.json) | 391 | 0 | 148 |
-| iosxe | [276](../fixtures/typed/iosxe.json) | [518](../fixtures/research/iosxe.json) | 495 | 0 | 166 |
+| ios | [244](../fixtures/typed/ios.json) | [404](../fixtures/research/ios.json) | 393 | 0 | 148 |
+| iosxe | [276](../fixtures/typed/iosxe.json) | [520](../fixtures/research/iosxe.json) | 497 | 0 | 166 |
 | iosxe_sdwan | [271](../fixtures/typed/iosxe_sdwan.json) | [238](../fixtures/research/iosxe_sdwan.json) | 227 | 0 | 95 |
-| nxos | [236](../fixtures/typed/nxos.json) | [418](../fixtures/research/nxos.json) | 391 | 0 | 146 |
+| nxos | [236](../fixtures/typed/nxos.json) | [420](../fixtures/research/nxos.json) | 393 | 0 | 146 |
 | iosxr | [185](../fixtures/typed/iosxr.json) | [515](../fixtures/research/iosxr.json) | 440 | 52 | 140 |
-| eos | [213](../fixtures/typed/eos.json) | [484](../fixtures/research/eos.json) | 463 | 0 | 159 |
-| sonic | [135](../fixtures/typed/sonic.json) | [519](../fixtures/research/sonic.json) | 516 | 0 | 181 |
+| eos | [213](../fixtures/typed/eos.json) | [487](../fixtures/research/eos.json) | 466 | 0 | 159 |
+| sonic | [135](../fixtures/typed/sonic.json) | [531](../fixtures/research/sonic.json) | 528 | 0 | 181 |
 | vyos | [249](../fixtures/typed/vyos.json) | [544](../fixtures/research/vyos.json) | 533 | 0 | 174 |
 
 ## ios
@@ -421,6 +421,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-ethernet-exit-floating | routing-static | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
 | ios-ethernet-exit-tracked-default | routing-static | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
 | ios-ethernet-exit-bfd-dual | bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bfd/configuration/15-mt/irb-15-mt-book.pdf#page=41) |
+| ios-static-fdb-fragment-access | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/command/reference/cr2960/cli1.html) |
+| ios-static-fdb-fragment-trunk | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/command/reference/cr2960/cli1.html) |
 
 ## iosxe
 
@@ -944,6 +946,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-ethernet-exit-floating | routing-static | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
 | iosxe-ethernet-exit-tracked-default | routing-static | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
 | iosxe-ethernet-exit-bfd-dual | bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irb-bi-fwd-det-0-1.html) |
+| iosxe-static-fdb-fragment-access | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/vlan/b_1712_vlan_9300_cg.pdf#page=64) |
+| iosxe-static-fdb-fragment-trunk | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/vlan/b_1712_vlan_9300_cg.pdf#page=64) |
 
 ## iosxe_sdwan
 
@@ -1610,6 +1614,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-dhcp-snooping-port-channel-lacp | security-dhcp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
 | nxos-dhcp-snooping-port-channel-static | security-dhcp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
 | nxos-dhcp-snooping-port-channel-access | security-dhcp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
+| nxos-static-fdb-fragment-access | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-106x.pdf#page=131) |
+| nxos-static-fdb-fragment-trunk | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-106x.pdf#page=131) |
 
 ## iosxr
 
@@ -2619,6 +2625,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-macsec-frame-transit-shared-profile | macsec-frame-transit | Typed | [Source](https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding) |
 | eos-macsec-frame-transit-separate-profiles | macsec-frame-transit | Typed | [Source](https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding) |
 | eos-macsec-frame-transit-vlan-pair | macsec-frame-transit | Typed | [Source](https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding) |
+| eos-static-fdb-context-baseline | bridging-and-fdb | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-static-fdb-context-access-pinned | bridging-and-fdb | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-static-fdb-context-trunk-pinned | bridging-and-fdb | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
 
 ## sonic
 
@@ -3143,6 +3152,18 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-igmp-join-vlan | igmp-and-mld | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py) |
 | sonic-igmp-join-two-sources | igmp-and-mld | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py) |
 | sonic-igmp-join-and-query | igmp-and-mld | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py) |
+| sonic-vxlan-tunnel-complete-prefixed | vxlan | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vxlan.yang#L62-L117) |
+| sonic-vxlan-tunnel-complete-numeric | vxlan | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/doc/Configuration.md#L3371-L3392) |
+| sonic-vxlan-evpn-vlan-complete-prefixed | evpn | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vxlan.yang#L62-L117) |
+| sonic-vxlan-evpn-vlan-complete-numeric | evpn | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/doc/Configuration.md#L3371-L3392) |
+| sonic-vxlan-vs-vni-1 | vxlan | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vxlan.yang#L60-L100) |
+| sonic-vxlan-vs-vni-16777215 | vxlan | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vxlan.yang#L60-L100) |
+| sonic-vxlan-vs-bridge-2 | vxlan | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang#L239-L255) |
+| sonic-vxlan-vs-bridge-4094 | vxlan | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vlan.yang#L239-L255) |
+| sonic-vxlan-vs-tunnel-vtep-1 | evpn | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vxlan.yang#L31-L122) |
+| sonic-vxlan-vs-tunnel-1vtep | evpn | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vxlan.yang#L31-L122) |
+| sonic-vxlan-vs-dotted-map | vxlan | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vxlan.yang#L31-L122) |
+| sonic-vxlan-vs-dotted-nvo | evpn | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vxlan.yang#L31-L122) |
 
 ## vyos
 

@@ -1,5 +1,10 @@
 # Replaying stored configuration evidence
 
+The [static BFD path trial](bfd.md#static-route-failover-on-catalyst-8000v)
+compares both CLI reads with control packets and Ethernet forwarding across
+seven windows. Replay it with
+`python -m pytest -q tests/opennv/test_static_bfd_recording.py`.
+
 The [Ethernet BFD trial](bfd.md#what-the-catalyst-8000v-returned) compares a
 baseline and two later readings. The positive echo command was accepted
 but absent from both later snapshots. Run the separate replay with
@@ -83,12 +88,23 @@ The [VyOS bridge lab](../lab/vyos/bridgevlans/README.md) preserves the device's 
 
 ## SONiC release boundaries
 
+The [VXLAN schema and storage comparison](sonic-vxlan.md#image-schema-and-storage-comparison)
+pairs 31 isolated validator trials with two storage campaigns. Two numeric
+VLAN values matched CONFIG_DB and failed model loading. The incomplete
+historical fragments below remain unchanged.
+
 - The [resolver model](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dns.yang) specifies a search list. The [virtual switch observation](../fixtures/captures/sonic/campaigns/sonic-access-36/sonic-more-dns-resolver-options.json) stored one scalar. Rosetta retains that distinction and flags it for review. Resolver options use bounded decimal strings. Confirm the configured nameserver and generated resolver file.
 - The [NTP model](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ntp.yang) permits pool and server associations. The [pool record](../fixtures/captures/sonic/campaigns/sonic-research-21/sonic-clock-ntp-pool.json) contains a reserved test name and a repeated address. Rosetta keeps explicit fields separate from defaults. Test resolution and time synchronization on a compatible release.
 - The [route-map model](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang) includes MED and inline community actions. The [MED](../fixtures/captures/sonic/campaigns/sonic-extra-20/sonic-route-map-set-med.json) and [community](../fixtures/captures/sonic/campaigns/sonic-extra-20/sonic-route-map-set-community.json) observations establish stored values. The typed actions stay SONiC-specific. Retain list order and verify policy attachment and actual exported attributes with a peer.
 - [PortChannel QoS](sonic-paths.md#strict-qos-translation) and the two [VXLAN](../fixtures/captures/sonic/sonic-vxlan-tunnel.json) [map observations](../fixtures/captures/sonic/sonic-vxlan-evpn-vlan.json) remain outside strict translation. The [capture image schema](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vxlan.yang) requires the VLAN field. A map key that resembles a VLAN name cannot provide that reference.
 
 ## cEOS campaign reports
+
+The [static Ethernet unicast trial](static-fdb.md#static-unicast-across-access-and-trunk-ports)
+includes two independent samples in each of five states. Its
+[offline replay](../tests/opennv/test_eos_fdb_transition.py) checks the
+static table, selected configuration and individual egress counts outside
+the generic campaign totals below.
 
 The [routed Ethernet and VPNv4 trial](eos-routed-vrf.md) matched both
 fragments. Their typed models matched even though the device reordered

@@ -1,0 +1,52 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-vxlan-boundaries-8",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 8,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-vxlan-vs-vni-1",
+      "status": "passed",
+      "input_sha256": "1fb81c794fc5e9fd1dd4191774cd60805fb088059ee08855886aff417d306cff"
+    },
+    {
+      "case_id": "sonic-vxlan-vs-vni-16777215",
+      "status": "passed",
+      "input_sha256": "92cedc99ac22d49cfcd285026bb80dfe76b410fc2ca81398240f31392b5fa0e3"
+    },
+    {
+      "case_id": "sonic-vxlan-vs-bridge-2",
+      "status": "passed",
+      "input_sha256": "2508801e16040f6080b2e014383560609ec93be1775ac848dae87dcc962c52d6"
+    },
+    {
+      "case_id": "sonic-vxlan-vs-bridge-4094",
+      "status": "passed",
+      "input_sha256": "40fd74bd233090a7e5277c7602dd2343d5a101017b8b2d1413c03c8fa3812125"
+    },
+    {
+      "case_id": "sonic-vxlan-vs-tunnel-vtep-1",
+      "status": "passed",
+      "input_sha256": "bbc765856d01247b6b7f718a8abf0688da110ae6fe72718ffbd0dde867ddb078"
+    },
+    {
+      "case_id": "sonic-vxlan-vs-tunnel-1vtep",
+      "status": "passed",
+      "input_sha256": "e900c0340b2a659ad4c97a0a3a07132eedeb9fad020d6dfeb01eea06d8d89a11"
+    },
+    {
+      "case_id": "sonic-vxlan-vs-dotted-map",
+      "status": "passed",
+      "input_sha256": "a969dc61ba0e6e62efd49e296e100976be3df0e2547cc920b0cebbee6e1a221c"
+    },
+    {
+      "case_id": "sonic-vxlan-vs-dotted-nvo",
+      "status": "passed",
+      "input_sha256": "ca6bcfdae0b03caf28057b70ad3130c182b5794d90d88f2c597d72b6e496351a"
+    }
+  ]
+}

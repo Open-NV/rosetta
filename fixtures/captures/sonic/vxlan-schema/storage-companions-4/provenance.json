@@ -1,0 +1,26 @@
+{
+  "platform": "sonic",
+  "campaign": "sonic-vxlan-companions-4",
+  "build_label": "master.1318746-cbd805516",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "started_utc": "2026-12-30T09:37:09Z",
+  "finished_utc": "2026-12-30T09:37:44Z",
+  "runner_revision": "bc2788fdd2263da48d152899c06ba4e2b36a9ef8",
+  "runner_sha256": {
+    "lab/sonic/run.sh": "a05cfcb64e1fea59310c35b1055301d1bb031a82ca7175573cb0d3ecb9443132",
+    "lab/sonic/verify_readback.py": "977566e9fa8481db86716d306493f811a855b82e32c05502a51c3bd8a6ba6f5e",
+    "lab/sonic/export_campaign.py": "49273abc865e4e5607838215e5f67534d09ec8ddbed503a8f503f45262a83a34",
+    "lab/sonic/campaign-vxlan-companions-4.json": "df6af24f652607ceaba212f3d767d408066081d22c7e37a7c4406ec1604b1b81"
+  },
+  "exit_code": 0,
+  "removed": true,
+  "capture_sha256": {
+    "manifest.json": "6defe8b8b8ab2d82ec5ec0af6d7ed446303f1d417f0bfc64d94d00e22bd123e7",
+    "sonic-vxlan-evpn-vlan-complete-numeric.json": "974991436cab4162c32a35da967a15eaeeb65d11a0c0449e1e59b2576e6e8f3d",
+    "sonic-vxlan-evpn-vlan-complete-prefixed.json": "ff63fbd3e8b849478c0d5a35a92968989e4bc7bed02e8e7feb87be3b44d102f7",
+    "sonic-vxlan-tunnel-complete-numeric.json": "bd89818b782fcc39c5aaa8ef68b04e9845479a415c468f06575c9d4416d3cbf2",
+    "sonic-vxlan-tunnel-complete-prefixed.json": "6fd890848673322cb284cd59b667610756d2fd0ba545f91128ad816de9326267"
+  },
+  "scope": "One disposable CONFIG_DB campaign. Exact comparison is limited to supplied values. No assertion about model validation, saved state, orchestration or forwarding."
+}

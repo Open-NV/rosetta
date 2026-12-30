@@ -1,0 +1,48 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "trial": 1,
+  "candidate": "lab/c8000v/bfd-static.cfg",
+  "started_utc": "2026-12-30T09:11:53Z",
+  "finished_utc": "2026-12-30T09:36:17Z",
+  "container_image_id": "sha256:8dfb7b3c2796db4a463bdd090ef405a9f61945f9f47a096e2568f6a2cbef8272",
+  "removed": true,
+  "runner_revision": "2e8e7edc49a22364d00223b2964d8960d0a01288",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "6e0bef0c88607b28bd5be389e0259ab0d59b2138d9aabd60d7533aba81c4b480",
+    "lab/c8000v/run.sh": "e994f436882ece9b4624c684167cb6127150f2f4bf214185bc37c62f313ea4c6",
+    "lab/c8000v/run-container.sh": "1a3b28ca2bcd5747c5f41a71020dcf6c83951a760f59d952ff1be8df313fc049",
+    "lab/c8000v/run-c8000v.exp": "5e6d74d4df707b7e62554d489d384eb974a0d250ed499dd06db7aa041100a6b7",
+    "lab/c8000v/run-c8000v-te.exp": "27b8fe8ba94e2405d3fdbac509cd9752f6da143a61fbb9687e4bc0c49f57c777",
+    "lab/c8000v/run-c8000v-eogre.exp": "db0b150bb067b627289a9920b441265f240ebf02f6e376ef1a2beee6ed15b36b",
+    "lab/c8000v/run-c8000v-handoff.exp": "cd263d92276057ecca2f168a61513b087a24724c5b8e9ff6fe3d3c751e3de63a",
+    "lab/c8000v/run-c8000v-bfd-static.exp": "31aedb7684ebc9996266d0e6a6e98365bd05836988f565720577c7c17c096897",
+    "lab/c8000v/bfd-static.cfg": "59973ad4c603a05d31b65566459b52346cbe8b47ba440013b68b92160060a75d",
+    "lab/c8000v/bfd_path.py": "61d42e66c8d40aa4fb86aa7ac67d033cabb2773b4f182ae441ed0c98fbe36746",
+    "lab/c8000v/bfd_wire.py": "3575831e0c2a0635fead40a0c5aba886e5dc8e96b57bd479b1625fb828a23584",
+    "lab/c8000v/rip_peer.py": "572a9cf3042158fb67b57e985491b496f85bb1e12f69ca11c06279bd5a9e4f3d",
+    "lab/c8000v/replay_bfd_path.py": "0e7643c500ecf269609420be79274040963b45dbb5df892d0a3c1b062593d3e4"
+  },
+  "exit_code": 0,
+  "status": "observed",
+  "accepted_commands": 14,
+  "configuration_match": true,
+  "peer_series_match": true,
+  "artifact_sha256": {
+    "projection.txt": "f06ef63b72c8eb1df063c9fd82ddece5845fde23d33e304bf5d239ff2510690c",
+    "observations.json": "d46cccf1959e3dfdf46a3bce1291cb22efff6eda2d81fe7650ce393ec1c923bb"
+  },
+  "managed_tested": false,
+  "persistence_tested": false,
+  "scope": "Autonomous IOS XE. Two private Ethernet links. Primary and alternate on one segment. Two connected echo controls, one protected route and one floating backup. Only the selected lines and observed counters are evidence. No hardware timing, offload, managed templates or on-device persistence checks."
+}

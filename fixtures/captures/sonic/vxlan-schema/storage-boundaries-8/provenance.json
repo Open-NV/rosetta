@@ -1,0 +1,30 @@
+{
+  "platform": "sonic",
+  "campaign": "sonic-vxlan-boundaries-8",
+  "build_label": "master.1318746-cbd805516",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "started_utc": "2026-12-30T09:38:14Z",
+  "finished_utc": "2026-12-30T09:39:10Z",
+  "runner_revision": "adb256f41687064e2d8598d5b864384938856a2f",
+  "runner_sha256": {
+    "lab/sonic/run.sh": "a05cfcb64e1fea59310c35b1055301d1bb031a82ca7175573cb0d3ecb9443132",
+    "lab/sonic/verify_readback.py": "977566e9fa8481db86716d306493f811a855b82e32c05502a51c3bd8a6ba6f5e",
+    "lab/sonic/export_campaign.py": "49273abc865e4e5607838215e5f67534d09ec8ddbed503a8f503f45262a83a34",
+    "lab/sonic/campaign-vxlan-boundaries-8.json": "1dcbb98236f9c8107c0bdefa207618bcc7c481cd84878092d9399ab96e3e70bc"
+  },
+  "exit_code": 0,
+  "removed": true,
+  "capture_sha256": {
+    "manifest.json": "6dc30c8772db996c680e0338c3a049538435f95e14eb84782563dc97bbf0acfe",
+    "sonic-vxlan-vs-bridge-2.json": "9929ea22ea6b350e76797f2d8bad8c5ccc8c867bffea451cae9981f7399d6635",
+    "sonic-vxlan-vs-bridge-4094.json": "b5939b640f80b2cbc5e42ed120d7c3a1a9f9b68e6618562afa7549bebea52b25",
+    "sonic-vxlan-vs-dotted-map.json": "befb0dc5c0fb00b0453647fa556c8f4814c2aa58f5dac8cc956748249d90cb72",
+    "sonic-vxlan-vs-dotted-nvo.json": "cd3acace1eb664125e388b603ae936ca393319061328418dee3c700f967ba12b",
+    "sonic-vxlan-vs-tunnel-1vtep.json": "452cf8574cd52e5e6c74396a1e168cc819f8645d157495ad357c63ae7c9226fc",
+    "sonic-vxlan-vs-tunnel-vtep-1.json": "814ff2788bf413f368d5327069c73ff49a6e5b161e9a0c6fbf6e4eb9aaad824e",
+    "sonic-vxlan-vs-vni-1.json": "5e53d796b66221edb092330d5740a0b1094310b618cdbde0703e0ea1907541a4",
+    "sonic-vxlan-vs-vni-16777215.json": "dfccc33e2498babd27a18af337d9d3167ada02dd282492b6b970fa9dc2567f52"
+  },
+  "scope": "One disposable CONFIG_DB campaign. Exact comparison is limited to supplied values. No assertion about model validation, saved state, orchestration or forwarding."
+}

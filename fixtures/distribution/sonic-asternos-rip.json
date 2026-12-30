@@ -1,0 +1,145 @@
+[
+  {
+    "id": "sonic-asternos-rip-ripv2-ethernet",
+    "feature": "RIP and RIPng",
+    "profile": "asternos-routing-gateway",
+    "source": "https://docs.asternos.com/routing/command-line-reference/ip-unicast-routing/rip-configuration/",
+    "scope": "AsterNOS Routing & Gateway command-reference form on documented Ethernet interface selector only. Exact release, SKU applicability, and switch behavior are unverified.",
+    "native": "router rip\n network ethernet 3\n version 2",
+    "expected": {
+      "opennv-sonic-asternos-rip:rip": {
+        "profile": "asternos-routing-gateway",
+        "ripv4": {
+          "network-interface": [
+            "Ethernet3"
+          ],
+          "version": 2
+        }
+      }
+    },
+    "assumption": "Ethernet3 is the manual's example interface identifier. No exact image or hardware was exercised.",
+    "verification": "On the exact target release and SKU, confirm command acceptance and `show ip rip status`. Test learned, advertised, and withdrawn routes through an Ethernet peer."
+  },
+  {
+    "id": "sonic-asternos-rip-ripv4-passive-timers",
+    "feature": "RIP and RIPng",
+    "profile": "asternos-routing-gateway",
+    "source": "https://docs.asternos.com/routing/command-line-reference/ip-unicast-routing/rip-configuration/",
+    "scope": "AsterNOS Routing & Gateway IPv4 RIP on documented Ethernet selector. Only explicitly documented passive and timer forms are represented. Release and SKU applicability are unverified.",
+    "native": "router rip\n network ethernet 3\n passive-interface ethernet 3\n timers basic 30 180 120",
+    "expected": {
+      "opennv-sonic-asternos-rip:rip": {
+        "profile": "asternos-routing-gateway",
+        "ripv4": {
+          "network-interface": [
+            "Ethernet3"
+          ],
+          "passive-interface": [
+            "Ethernet3"
+          ],
+          "timers": {
+            "update": 30,
+            "timeout": 180,
+            "garbage": 120
+          }
+        }
+      }
+    },
+    "assumption": "Timer values are the documented defaults used as an explicit example. The manual allows values 5 through 2147483647 seconds.",
+    "verification": "On the exact target, confirm passive mode still receives updates and suppresses unsolicited advertisements. Compare timers and withdrawal behavior with the peer."
+  },
+  {
+    "id": "sonic-asternos-rip-ripng-dual-stack-ethernet",
+    "feature": "RIP and RIPng",
+    "profile": "asternos-routing-gateway",
+    "source": "https://docs.asternos.com/routing/command-line-reference/ip-unicast-routing/ripng-configuration/",
+    "scope": "Separate documented IPv4 RIP and IPv6 RIPng processes selecting Ethernet3. No address-family, peer, or platform behavior is inferred.",
+    "native": "router rip\n network ethernet 3\n version 2\nrouter ripng\n network ethernet 3\n passive-interface ethernet 3",
+    "expected": {
+      "opennv-sonic-asternos-rip:rip": {
+        "profile": "asternos-routing-gateway",
+        "ripv4": {
+          "network-interface": [
+            "Ethernet3"
+          ],
+          "version": 2
+        },
+        "ripng": {
+          "network-interface": [
+            "Ethernet3"
+          ],
+          "passive-interface": [
+            "Ethernet3"
+          ]
+        }
+      }
+    },
+    "assumption": "The two command-reference stanzas are composed as separate protocol processes. No shared process or dual-stack control is assumed.",
+    "verification": "On the exact target, verify each process independently with `show ip rip status` and `show ipv6 ripng status`, then test IPv4 and IPv6 route exchange and withdrawal separately."
+  },
+  {
+    "id": "sonic-asternos-rip-ipv4-extranet-filters",
+    "feature": "RIP and RIPng",
+    "profile": "asternos-routing-gateway",
+    "source": "https://docs.asternos.com/routing/command-line-reference/ip-unicast-routing/rip-configuration/",
+    "scope": "AsterNOS Routing and Gateway offline Ethernet process, release and SKU unpinned.",
+    "native": "router rip\n network ethernet 16\n version 2\n distribute-list prefix Extranet4In in ethernet 16\n distribute-list prefix Extranet4Out out ethernet 16",
+    "expected": {
+      "opennv-sonic-asternos-rip:rip": {
+        "profile": "asternos-routing-gateway",
+        "ripv4": {
+          "network-interface": [
+            "Ethernet16"
+          ],
+          "version": 2,
+          "prefix-filter": [
+            {
+              "interface": "Ethernet16",
+              "direction": "in",
+              "name": "Extranet4In"
+            },
+            {
+              "interface": "Ethernet16",
+              "direction": "out",
+              "name": "Extranet4Out"
+            }
+          ]
+        }
+      }
+    },
+    "assumption": "The two case-sensitive prefix lists must already exist. Their contents are outside this process fragment.",
+    "verification": "Check the effective prefix lists and send one allowed and one forbidden prefix in each direction. Verify route installation, export, withdrawal and restoration with the intended partner."
+  },
+  {
+    "id": "sonic-asternos-rip-ipv6-extranet-filters",
+    "feature": "RIP and RIPng",
+    "profile": "asternos-routing-gateway",
+    "source": "https://docs.asternos.com/routing/command-line-reference/ip-unicast-routing/ripng-configuration/",
+    "scope": "AsterNOS Routing and Gateway offline Ethernet process, release and SKU unpinned.",
+    "native": "router ripng\n network ethernet 16\n ipv6 distribute-list prefix Extranet6In in ethernet 16\n ipv6 distribute-list prefix Extranet6Out out ethernet 16",
+    "expected": {
+      "opennv-sonic-asternos-rip:rip": {
+        "profile": "asternos-routing-gateway",
+        "ripng": {
+          "network-interface": [
+            "Ethernet16"
+          ],
+          "prefix-filter": [
+            {
+              "interface": "Ethernet16",
+              "direction": "in",
+              "name": "Extranet6In"
+            },
+            {
+              "interface": "Ethernet16",
+              "direction": "out",
+              "name": "Extranet6Out"
+            }
+          ]
+        }
+      }
+    },
+    "assumption": "Uses the explicit ipv6 keyword in the RIPng grammar. The example drops that keyword. Confirm syntax on the selected release. The two case-sensitive prefix lists must already exist. Their contents are outside this process fragment.",
+    "verification": "Check the effective prefix lists and send one allowed and one forbidden prefix in each direction. Verify route installation, export, withdrawal and restoration with the intended partner."
+  }
+]

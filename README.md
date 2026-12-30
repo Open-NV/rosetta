@@ -195,6 +195,8 @@ Review [tracked static routes on IOS and IOS XE](docs/tracked-static-routes.md),
 - [Service VPN integration example](fixtures/devices/managed/README.md) combines [route targets](docs/iosxe-sdwan-l3vpn.md), [multicast](docs/sdwan-multicast.md) and [prefix translation](docs/managed-iosxe-nat.md) on a synthetic managed Ethernet edge.
 - [Service VPN BGP redistribution](docs/managed-bgp-service.md), [static route tracking](docs/managed-tracker-variants.md) and [DHCPv6 server pools](docs/dhcpv6.md) describe the managed IOS XE constraints and unresolved references.
 - [C8000V SD-Routing scope](docs/xe-sd-routing-scope.md) separates a Manager-dependent TLS policy from standalone autonomous CLI support.
+- [AsterNOS Routing & Gateway RIP](docs/sonic-asternos-rip.md) covers a distribution CLI on Ethernet. Verify the product and release separately from community SONiC and its packaged FRR daemons.
+- [Managed C-NIM DHCP snooping](docs/managed-cnim-snooping.md) keeps switch module examples separate from Manager qualification and hardware testing.
 - [Managed C-NIM storm control](docs/managed-cnim-storm-control.md) has a separate candidate parser, YANG module and offline rejection cases. Manager eligibility and physical thresholds remain open.
 - [Managed IOS XE applicability](docs/managed-applicability.md) identifies seven release-specific controller and hardware test plans.
 - [MPLS and LDP](docs/mpls.md) covers forwarding commands, discovery, targeted neighbors and label distribution settings.

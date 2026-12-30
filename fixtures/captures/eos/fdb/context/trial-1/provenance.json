@@ -1,0 +1,25 @@
+{
+  "platform": "eos",
+  "version": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "trial": 1,
+  "started_utc": "2026-12-30T09:39:12Z",
+  "finished_utc": "2026-12-30T09:42:12Z",
+  "runner_revision": "bc2788fdd2263da48d152899c06ba4e2b36a9ef8",
+  "runner_sha256": {
+    "lab/eos/run.sh": "df3a5f59b71c3887a61e8f48151261a33778246f2793f64043ce719df8d626ec",
+    "lab/eos/fdb/context/probe.py": "5c626d782459301189fbf96221065cc966c76a1201f75372e48776ee2153a34b",
+    "lab/eos/fdb/context/frames.py": "529f2b8589e9cc09ff66bcee5bcddb1bf26b2acc5dbdd462c3e4b86f2f93e9af",
+    "lab/eos/fdb/context/verify_report.py": "dba218d951d149d928cc54f7ccc8668a3e681cc3f5ceb0e49b5d96f0cfb9b77d",
+    "lab/eos/apis/probe.py": "feaabd9d8d4095427d90a760f20123ced240d8c4244ff62b48019fbc74b2e675",
+    "lab/eos/campaign/run.py": "7e76cacbbf2b9d5e5d29c63b9fd6a4c842273be6cead91f93fd403c5a4bd76f5"
+  },
+  "removed": true,
+  "exit_code": 0,
+  "status": "observed",
+  "artifact_sha256": {
+    "observations.json": "35e5cd58914c271f381e50a754fc5be2ec318ca0b895e9ecb08454fca7470faf"
+  },
+  "scope": "One private cEOSarm switch. Two reads per stage, dedicated synthetic frames on Ethernet2 through Ethernet5. No persisted changes, physical switch silicon, transceiver or end-to-end throughput measurements."
+}

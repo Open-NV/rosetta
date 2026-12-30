@@ -1,0 +1,88 @@
+module opennv-sonic-asternos-rip {
+  yang-version 1.1;
+  namespace "urn:opennv:sonic-asternos-rip";
+  prefix oar;
+
+  organization "OpenNV";
+  description
+    "Offline representation of the AsterNOS Routing & Gateway RIP CLI
+     subset. This distribution-specific model does not describe community
+     SONiC CONFIG_DB or claim support for an exact image or hardware SKU.";
+
+  revision 2026-12-29 {
+    description "Model documented AsterNOS Routing & Gateway RIP CLI forms.";
+    reference
+      "https://docs.asternos.com/routing/command-line-reference/ip-unicast-routing/rip-configuration/
+       https://docs.asternos.com/routing/command-line-reference/ip-unicast-routing/ripng-configuration/";
+  }
+
+  container rip {
+    leaf profile {
+      type enumeration { enum asternos-routing-gateway; }
+      mandatory true;
+      description
+        "The vendor documentation track does not expose a pinned software
+         release or establish applicability to a specific switch SKU.";
+    }
+
+    container ripv4 {
+      presence "An IPv4 RIP process is configured.";
+      uses process-config;
+      leaf version {
+        type uint8 { range "1..2"; }
+        description "Preserve an explicitly configured IPv4 RIP version.";
+      }
+    }
+
+    container ripng {
+      presence "An IPv6 RIPng process is configured.";
+      uses process-config;
+    }
+
+    must "ripv4 or ripng" {
+      error-message "At least one documented RIP process is required";
+    }
+  }
+
+  grouping process-config {
+    leaf-list network-interface {
+      ordered-by user;
+      min-elements 1;
+      description
+        "The documented network selector can name Ethernet, VLAN, or LAG;
+         this offline subset intentionally admits Ethernet only.";
+      type string { pattern 'Ethernet([1-9]|1[0-6])'; }
+    }
+
+    leaf-list passive-interface {
+      ordered-by user;
+      description "Documented Ethernet passive-interface selector.";
+      type leafref { path "../network-interface"; }
+    }
+
+    list prefix-filter {
+      key "interface direction";
+      ordered-by user;
+      max-elements 32;
+      description
+        "A named prefix-list binding. Validate the referenced list independently.";
+      leaf interface {
+        type leafref { path "../../network-interface"; }
+      }
+      leaf direction {
+        type enumeration { enum in; enum out; }
+      }
+      leaf name {
+        type string { pattern '[A-Za-z][A-Za-z0-9_-]{0,62}'; }
+        mandatory true;
+      }
+    }
+
+    container timers {
+      presence "Explicit RIP timer settings are configured.";
+      leaf update { type uint32 { range "5..2147483647"; } mandatory true; }
+      leaf timeout { type uint32 { range "5..2147483647"; } mandatory true; }
+      leaf garbage { type uint32 { range "5..2147483647"; } mandatory true; }
+    }
+  }
+}

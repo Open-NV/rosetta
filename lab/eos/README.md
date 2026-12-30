@@ -106,3 +106,20 @@ Run `bash lab/eos/run.sh campaign-mlag` with no other guest running. The [fixed 
 ### Campaign provenance
 
 The [AAA record](../../fixtures/captures/eos/aaa/provenance.json) and [MLAG record](../../fixtures/captures/eos/mlag/provenance.json) link each observation time and report digest to its fixed plan and verified archive. The launcher used an existing local image tag. Archive verification alone cannot attest the bytes in the running guest. These trials only measured the documented CLI and readback projections.
+
+## Access and trunk MAC transitions
+
+Run `bash lab/eos/run.sh fdb-context` with the verified cEOSarm image
+and a new private cache. The [fixed plan](fdb/context/probe.py) uses
+closed veth pairs on Ethernet2 through Ethernet5, with 70 seconds for
+the starting state to settle. It preserves both readbacks and synthetic
+frame counts for each state before running the offline validator.
+The [recorded results](../../docs/static-fdb.md#static-unicast-across-access-and-trunk-ports)
+include two removals and an independent unknown destination.
+
+From the repository root, replay the public recording without Docker.
+
+```sh
+python lab/eos/fdb/context/verify_report.py fixtures/captures/eos/fdb/context/trial-1/observations.json
+python -m pytest -q tests/opennv/test_eos_fdb_transition.py
+```

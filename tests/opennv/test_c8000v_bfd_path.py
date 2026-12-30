@@ -85,8 +85,11 @@ def _router_control_frame(payload):
     udp = struct.pack("!HHHH", 53001, 3784, 8 + len(payload), 0) + payload
     pseudo = GATEWAY[PARTNER] + HOST[PARTNER] + struct.pack("!HH", 17, len(udp))
     udp = udp[:6] + struct.pack("!H", checksum(pseudo + udp) or 0xFFFF) + udp[8:]
-    return MAC[PARTNER] + ROUTER + RIP_IPV4 + datagram(
-        GATEWAY[PARTNER], HOST[PARTNER], 17, udp, 255, 0x1020
+    return (
+        MAC[PARTNER]
+        + ROUTER
+        + RIP_IPV4
+        + datagram(GATEWAY[PARTNER], HOST[PARTNER], 17, udp, 255, 0x1020)
     )
 
 
@@ -239,4 +242,6 @@ def test_forwarding_return_mismatch_is_rejected_on_both_paths():
     relay.pending[echo(destination, serial, ttl=63)] = (row, "floating", serial)
     relay.ingest(PARTNER, _forwarded_frame(destination, serial, MAC[PARTNER]), row)
     with pytest.raises(ValueError, match="unexpected-return"):
-        relay.ingest(LAN, MAC[LAN] + LAN_ROUTER + IPV4 + echo(destination, serial, reply=True, ttl=64), row)
+        relay.ingest(
+            LAN, MAC[LAN] + LAN_ROUTER + IPV4 + echo(destination, serial, reply=True, ttl=64), row
+        )
