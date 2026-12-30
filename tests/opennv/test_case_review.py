@@ -31,13 +31,18 @@ def test_all_primary_example_results_are_current():
                 )
             else:
                 assert row["collection"] == (
-                    "hardware" if row["special_handling"] == "XR administration" else "research"
+                    "hardware"
+                    if row["special_handling"] in {"XR administration", "Stack election"}
+                    else "research"
                 )
         if row["special_handling"] == "XR transaction":
             assert row["platform"] == "iosxr"
         assert len(row["native_sha256"]) == 64
         assert row["fixture"].endswith(f"/{row['collection']}/{row['platform']}.json")
     assert all((True, m, f) in groups for m in (False, True) for f in (False, True))
+    assert {
+        (r["platform"], r["id"]) for r in rows if r["special_handling"] == "Stack election"
+    } == {("ios", "ios-3750x-stack-priority"), ("iosxe", "iosxe-c9300-stackwise-priority")}
     assert any(r["special_handling"] == "XR transaction" for r in rows)
     admin = [r for r in rows if r["special_handling"] == "XR administration"]
     assert len(admin) >= 8

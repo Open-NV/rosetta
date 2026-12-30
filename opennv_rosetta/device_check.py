@@ -788,6 +788,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
                 issues.add("sdwan-transport-service-denial-release-review-required")
     if "iosxr-nsr-disabled" in device.get("routing", {}).get("bgp", {}).get("config", {}):
         issues.add("iosxr-bgp-nsr-state-synchronization-review-required")
+    if "stack-members" in device:
+        issues.add("stack-members-sku-ring-and-interface-map-review-required")
     if chassis := device.get("chassis-control"):
         issues.add("chassis-hardware-and-redundancy-review-required")
         if chassis.keys() & {"supply-redundancy", "module-power"}:

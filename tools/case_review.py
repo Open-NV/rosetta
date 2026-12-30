@@ -9,7 +9,7 @@ import io
 import json
 from collections import Counter
 
-from opennv_rosetta import check_device, parse_xr_session, render_xr_session
+from opennv_rosetta import check_device, parse_xr_session, render_xr_session, stack_election
 from opennv_rosetta.capture_plan import parse_capture_plan, render_capture_plan
 from opennv_rosetta.change_marker import parse_change_marker, render_change_marker
 from opennv_rosetta.controller import audit as audit_controller
@@ -28,6 +28,10 @@ GROUPS = {
     "candidate_only_research": ("research", "XR candidate"),
     "inspect_only_research": ("research", "Inspection only"),
     "hardware_or_controller_cases": ("hardware", "Hardware or controller"),
+}
+STACK_ELECTION = {
+    ("ios", "ios-3750x-stack-priority"): "catalyst-3750x",
+    ("iosxe", "iosxe-c9300-stackwise-priority"): "catalyst-9300",
 }
 CENTRAL_POLICIES = {
     "iosxe-sdwan-controller-aar-policy",
@@ -78,6 +82,13 @@ def key(row):
 def check_special(platform, field, case):
     """Test separate artifacts without granting a device pass."""
     native = case["native"]
+    if field == "hardware_or_controller_cases" and (
+        family := STACK_ELECTION.get((platform, case["id"]))
+    ):
+        plan = stack_election.parse(platform, family, native)
+        if stack_election.render(plan) != native.removesuffix("\n") + "\n":
+            raise ValueError("Stack priority action changed")
+        return "Stack election"
     if platform == "iosxe_sdwan" and case["id"] in CENTRAL_POLICIES:
         if not audit_controller(native)["round_trip"]:
             raise ValueError("Controller policy changed")
@@ -262,7 +273,7 @@ def report(matrix, rows):
         "",
         "An offline pass requires a stable native → model → native → model round trip with no review flags or unresolved references. Each input is checked in isolation. A complete device may supply missing objects. The CSV records only issue and dependency types. Locate the original text by fixture path and ID, then compare its UTF-8 SHA-256 digest.",
         "",
-        "Separate artifacts have their own replay check. [Controller policies](../docs/controller-policy.md) use a separate YANG model. Audit site, list and external tag dependencies before activation. IOS XR transactions preserve an explicit commit boundary. IOS XR administration commands stay outside the router and transaction parsers. Cisco and Arista MACsec templates preserve approved placeholders and block deployment. EOS session openers, NX-OS checkpoint commands and Cisco packet capture setup are checked separately. Ordinary device input checks reject these artifacts by design. Other untyped inputs include partial examples, deliberate negative controls and unsupported syntax.",
+        "Separate artifacts have their own replay check. [Catalyst stack elections](../docs/stack-members.md) retain the command mode and selected family. [Controller policies](../docs/controller-policy.md) use a separate YANG model. Audit site, list and external tag dependencies before activation. IOS XR transactions preserve an explicit commit boundary. IOS XR administration commands stay outside the router and transaction parsers. Cisco and Arista MACsec templates preserve approved placeholders and block deployment. EOS session openers, NX-OS checkpoint commands and Cisco packet capture setup are checked separately. Ordinary device input checks reject these artifacts by design. Other untyped inputs include partial examples, deliberate negative controls and unsupported syntax.",
         "",
         "Mixed round trips means some examples for a feature round-trip as ordinary device input and others do not. Missing examples include unresolved applicability. Neither column establishes device support. Use the feature matrix for lab planning and read each capture for the exact commands, image and limits. An image observation never transfers to all examples in a family.",
         "",

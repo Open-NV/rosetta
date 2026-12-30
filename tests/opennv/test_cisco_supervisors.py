@@ -103,7 +103,7 @@ def test_stackwise_virtual_domain_requires_integer_range(value):
         ("iosxe", "switch 2 priority 14\n"),
     ],
 )
-def test_supervisor_commands_reject_wrong_platform_or_exec_only_priority(platform, source):
+def test_supervisor_commands_reject_wrong_platform_or_separate_stack_election(platform, source):
     with pytest.raises(ConfigError):
         parse(platform, source)
 

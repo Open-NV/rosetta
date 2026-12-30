@@ -6,8 +6,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [244](../fixtures/typed/ios.json) | [449](../fixtures/research/ios.json) | 440 | 0 | 153 |
-| iosxe | [276](../fixtures/typed/iosxe.json) | [565](../fixtures/research/iosxe.json) | 542 | 0 | 171 |
+| ios | [244](../fixtures/typed/ios.json) | [462](../fixtures/research/ios.json) | 453 | 0 | 154 |
+| iosxe | [276](../fixtures/typed/iosxe.json) | [583](../fixtures/research/iosxe.json) | 560 | 0 | 172 |
 | iosxe_sdwan | [271](../fixtures/typed/iosxe_sdwan.json) | [264](../fixtures/research/iosxe_sdwan.json) | 254 | 0 | 97 |
 | nxos | [236](../fixtures/typed/nxos.json) | [438](../fixtures/research/nxos.json) | 411 | 0 | 148 |
 | iosxr | [185](../fixtures/typed/iosxr.json) | [515](../fixtures/research/iosxr.json) | 440 | 52 | 140 |
@@ -468,6 +468,19 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-arp-host-filter-ipsg | arp-host-filter | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_dynamic_arp_inspection.html) |
 | ios-arp-host-filter-sparse | arp-host-filter | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_dynamic_arp_inspection.html) |
 | ios-arp-host-filter-mixed | arp-host-filter | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_dynamic_arp_inspection.html) |
+| ios-stack-members-ws-c3750x-12s | stack-members | Typed | [Source](https://www.cisco.com/c/dam/en/us/td/docs/solutions/Enterprise/Borderless_Networks/Smart_Business_Architecture/February2012/SBA_Ent_BN_LANConfigurationGuide-February2012.pdf#page=27) |
+| ios-stack-members-ws-c3750x-24p | stack-members | Typed | [Source](https://community.cisco.com/t5/switching/ntp-config-on-ws3750-x/m-p/5356650) |
+| ios-stack-members-ws-c3750x-24s | stack-members | Typed | [Source](https://www.cisco.com/c/dam/en/us/td/docs/solutions/Enterprise/Borderless_Networks/Smart_Business_Architecture/February2012/SBA_Mid_BN_FoundationConfigurationFilesGuide-February2012.pdf#page=9) |
+| ios-stack-members-ws-c3750x-48p | stack-members | Typed | [Source](https://www.cisco.com/c/dam/en/us/td/docs/solutions/Enterprise/Borderless_Networks/Smart_Business_Architecture/February2012/SBA_Ent_BN_LANConfigurationGuide-February2012.pdf#page=16) |
+| ios-stack-members-pair | stack-members | Typed | [Source](https://www.cisco.com/c/dam/en/us/td/docs/solutions/Enterprise/Borderless_Networks/Smart_Business_Architecture/February2012/SBA_Ent_BN_LANConfigurationGuide-February2012.pdf#page=16) |
+| ios-stack-members-mixed | stack-members | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_4_e/command/reference/CR_3750X/cli3.html) |
+| ios-stack-members-capitalization | stack-members | Typed | [Source](https://www.cisco.com/c/dam/en/us/td/docs/solutions/Enterprise/Borderless_Networks/Smart_Business_Architecture/February2012/SBA_Ent_BN_LANConfigurationGuide-February2012.pdf#page=16) |
+| ios-stack-members-sparse | stack-members | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_4_e/command/reference/CR_3750X/cli3.html) |
+| ios-stack-members-full | stack-members | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swstack.html) |
+| ios-stack-members-access-pair | stack-members | Typed | [Source](https://www.cisco.com/c/dam/en/us/td/docs/solutions/Enterprise/Borderless_Networks/Smart_Business_Architecture/February2012/SBA_Ent_BN_LANConfigurationGuide-February2012.pdf#page=16) |
+| ios-stack-members-access-boundary | stack-members | Typed | [Source](https://community.cisco.com/t5/switching/ntp-config-on-ws3750-x/m-p/5356650) |
+| ios-stack-members-mixed-downlinks | stack-members | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_4_e/command/reference/CR_3750X/cli3.html) |
+| ios-stack-members-sso | stack-members | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_4_e/command/reference/CR_3750X/cli3.html) |
 
 ## iosxe
 
@@ -1038,6 +1051,24 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-arp-host-filter-ipsg | arp-host-filter | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg/configuring_dynamic_arp_inspection.html) |
 | iosxe-arp-host-filter-sparse | arp-host-filter | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg/configuring_dynamic_arp_inspection.html) |
 | iosxe-arp-host-filter-mixed | arp-host-filter | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg/configuring_dynamic_arp_inspection.html) |
+| iosxe-stack-members-c9300-24s | stack-members | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/system_management_commands.html) |
+| iosxe-stack-members-c9300-24u | stack-members | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/system_management_commands.html) |
+| iosxe-stack-members-c9300-24ux | stack-members | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/system_management_commands.html) |
+| iosxe-stack-members-c9300-48h | stack-members | Typed | [Source](https://www.cisco.com/c/en/us/solutions/collateral/enterprise-networks/molex-smart-building-solution-ig.pdf#page=30) |
+| iosxe-stack-members-c9300-48p | stack-members | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/system_management_commands.html) |
+| iosxe-stack-members-c9300-48s | stack-members | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/system_management_commands.html) |
+| iosxe-stack-members-c9300-48t | stack-members | Typed | [Source](https://community.cisco.com/t5/switching/9300-48t-stack-conversion-questions/m-p/5366694) |
+| iosxe-stack-members-c9300-48un | stack-members | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/system_management_commands.html) |
+| iosxe-stack-members-c9300-48uxm | stack-members | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/system_management_commands.html) |
+| iosxe-stack-members-pair | stack-members | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/system_management_commands.html) |
+| iosxe-stack-members-mixed | stack-members | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/stack_manager_and_high_availability_commands.html) |
+| iosxe-stack-members-capitalization | stack-members | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/system_management_commands.html) |
+| iosxe-stack-members-sparse | stack-members | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/stack_manager_and_high_availability_commands.html) |
+| iosxe-stack-members-full | stack-members | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/217684-verify-and-troubleshoot-stackwise-on-cat.html) |
+| iosxe-stack-members-access-pair | stack-members | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/system_management_commands.html) |
+| iosxe-stack-members-access-boundary | stack-members | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/system_management_commands.html) |
+| iosxe-stack-members-mixed-downlinks | stack-members | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/stack_manager_and_high_availability_commands.html) |
+| iosxe-stack-members-sso | stack-members | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/stack_manager_and_high_availability_commands.html) |
 
 ## iosxe_sdwan
 

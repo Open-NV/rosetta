@@ -18576,6 +18576,473 @@
     "syntax_sha256": "ab70b81481da4847e2f1253121344cddb58e3cfee8b3318a73b3068c58a8eedf",
     "typed": null
   },
+  "iosxe-stack-members-access-boundary": {
+    "native_sha256": "8faaae6abb3cfaf8f53ed3d4cba6dc9728a9b649b8235263113e63fd2c7e42e0",
+    "statements": 6,
+    "syntax_sha256": "e27bf396ae92ab2c688bd6ddfafb2ada6215787459c40820a643bfcc3bd290e7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "GigabitEthernet8/0/24",
+                "routed": false
+              },
+              "name": "GigabitEthernet8/0/24"
+            }
+          ]
+        },
+        "stack-members": {
+          "profile": "iosxe",
+          "stack-member": [
+            {
+              "model": "c9300-24u",
+              "number": 8
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-stack-members-access-pair": {
+    "native_sha256": "421b8ce7dd04c27b98ffb774a7daf15708dd2844b10828c88737e2dc36873ff0",
+    "statements": 11,
+    "syntax_sha256": "39527ff2414a1029544e47150510ff6230e5011a5aaf5fd76741f28e63d20495",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/1",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/1"
+            },
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "GigabitEthernet2/0/48",
+                "routed": false
+              },
+              "name": "GigabitEthernet2/0/48"
+            }
+          ]
+        },
+        "stack-members": {
+          "profile": "iosxe",
+          "stack-member": [
+            {
+              "model": "c9300-48p",
+              "number": 1
+            },
+            {
+              "model": "c9300-48p",
+              "number": 2
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-stack-members-c9300-24s": {
+    "native_sha256": "797e9fdb9a6770502e4bf06fe2b8e619fce68b8bce7432c18cb16da09e280e35",
+    "statements": 1,
+    "syntax_sha256": "c31b41906b016f93acca89c15f282ead199a2fc4854138eb4c3a0eb842d0dfdf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "stack-members": {
+          "profile": "iosxe",
+          "stack-member": [
+            {
+              "model": "c9300-24s",
+              "number": 1
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-stack-members-c9300-24u": {
+    "native_sha256": "8917cb2a8acb2f98493d439d2115857d4a61b4516009595d7c01c2e8a67c7e7d",
+    "statements": 1,
+    "syntax_sha256": "872cccf7d11f5678b0d7eecbaf65f9c4076f2e1ee2d52197c36da0f25550bcdd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "stack-members": {
+          "profile": "iosxe",
+          "stack-member": [
+            {
+              "model": "c9300-24u",
+              "number": 2
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-stack-members-c9300-24ux": {
+    "native_sha256": "14643f8f8c05fd53aaa74216771cfb009296808507339103ca70a1171a3a0899",
+    "statements": 1,
+    "syntax_sha256": "9cbb78bdc6fd5cde2ecf4d95959341fad134a36a0d060a86e22090b28a96239f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "stack-members": {
+          "profile": "iosxe",
+          "stack-member": [
+            {
+              "model": "c9300-24ux",
+              "number": 3
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-stack-members-c9300-48h": {
+    "native_sha256": "590b4076ebe55af2dc0654bee054dceb3f20a55f7ee1b5a72d275b30c6e863ea",
+    "statements": 1,
+    "syntax_sha256": "fd041bcf858cfdbe004eb3e771beac23b422efa28f1deb9758d86da6fb1eeeda",
+    "typed": {
+      "opennv-rosetta:device": {
+        "stack-members": {
+          "profile": "iosxe",
+          "stack-member": [
+            {
+              "model": "c9300-48h",
+              "number": 4
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-stack-members-c9300-48p": {
+    "native_sha256": "1147264ff6b7cf9a62a4ad76538dadde04c89a19fd0495bbeafe39174cca815d",
+    "statements": 1,
+    "syntax_sha256": "d0ae690ddd65615e65bdd852b74765d80ef644d6362054b4a687cbf4dca85d69",
+    "typed": {
+      "opennv-rosetta:device": {
+        "stack-members": {
+          "profile": "iosxe",
+          "stack-member": [
+            {
+              "model": "c9300-48p",
+              "number": 5
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-stack-members-c9300-48s": {
+    "native_sha256": "500091d568a3159aac910cd971aba9b2c7b3c1c2163bb3d0b02bd82c07135e01",
+    "statements": 1,
+    "syntax_sha256": "285b83eb6e7fc4e59ff413b22140ee262c3d7addc20495030f388397cdb07f23",
+    "typed": {
+      "opennv-rosetta:device": {
+        "stack-members": {
+          "profile": "iosxe",
+          "stack-member": [
+            {
+              "model": "c9300-48s",
+              "number": 6
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-stack-members-c9300-48t": {
+    "native_sha256": "87a88654175e49e468231cc43550eeed8f0930d6f719b82bb064827ec6853f63",
+    "statements": 1,
+    "syntax_sha256": "358f73631cbf1e5a0be7dd62c0237bfd3d3c3ca2a7bb465372f360c228819695",
+    "typed": {
+      "opennv-rosetta:device": {
+        "stack-members": {
+          "profile": "iosxe",
+          "stack-member": [
+            {
+              "model": "c9300-48t",
+              "number": 7
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-stack-members-c9300-48un": {
+    "native_sha256": "a5bec05635d59e2b9a7d58cee34d382a4e6f8fa6340794b0715429e046f4fb00",
+    "statements": 1,
+    "syntax_sha256": "4637d2be128474c2861878d2b65ea0586968a22db4f6371f0fe703d5660a7868",
+    "typed": {
+      "opennv-rosetta:device": {
+        "stack-members": {
+          "profile": "iosxe",
+          "stack-member": [
+            {
+              "model": "c9300-48un",
+              "number": 8
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-stack-members-c9300-48uxm": {
+    "native_sha256": "9500da6802b51a4513ab62efe4252fe915d0a4d57689fac3ab4a91304a58e694",
+    "statements": 1,
+    "syntax_sha256": "d3816664cab89fda44e16eb5f14de310b86b2b752bf9ba332bfe610c06ef6cd0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "stack-members": {
+          "profile": "iosxe",
+          "stack-member": [
+            {
+              "model": "c9300-48uxm",
+              "number": 1
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-stack-members-capitalization": {
+    "native_sha256": "7ee81929003d6a1a51b78d8a729228578f0e3d941146f6bf984046b75585e65c",
+    "statements": 1,
+    "syntax_sha256": "6c2bd17ecc9ce35078817ddbf7d80a2fec818ba7f29d6ca7c957d84fd59de08f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "stack-members": {
+          "profile": "iosxe",
+          "stack-member": [
+            {
+              "model": "c9300-48p",
+              "number": 2
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-stack-members-full": {
+    "native_sha256": "b8053b9ce8b6b159d4e23b727a7307376a366181c3fa50656dd5012bcfb6e27f",
+    "statements": 8,
+    "syntax_sha256": "263181822a8c48cf62b9d62e9a220bc04019b9e827137e7a63252e1a68cfaef0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "stack-members": {
+          "profile": "iosxe",
+          "stack-member": [
+            {
+              "model": "c9300-48p",
+              "number": 1
+            },
+            {
+              "model": "c9300-48p",
+              "number": 2
+            },
+            {
+              "model": "c9300-48p",
+              "number": 3
+            },
+            {
+              "model": "c9300-48p",
+              "number": 4
+            },
+            {
+              "model": "c9300-48p",
+              "number": 5
+            },
+            {
+              "model": "c9300-48p",
+              "number": 6
+            },
+            {
+              "model": "c9300-48p",
+              "number": 7
+            },
+            {
+              "model": "c9300-48p",
+              "number": 8
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-stack-members-mixed": {
+    "native_sha256": "02e673dd6cba555a5ea0ce98e7b9318701dc22f84faea6f9e8d5daa4361af5ef",
+    "statements": 2,
+    "syntax_sha256": "d5dcc8ae419dd617fc95a84f4bc9ce5a30b28663fa12f09f6b6681b8ee65c951",
+    "typed": {
+      "opennv-rosetta:device": {
+        "stack-members": {
+          "profile": "iosxe",
+          "stack-member": [
+            {
+              "model": "c9300-24u",
+              "number": 1
+            },
+            {
+              "model": "c9300-48p",
+              "number": 2
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-stack-members-mixed-downlinks": {
+    "native_sha256": "a5b320d7e987d326c30b693f4d72581fc9847692f53d7f60a8e8a63fc0a90574",
+    "statements": 11,
+    "syntax_sha256": "5b4e876a3b79e0b539af5c89a90be750ab841b1aaf525dc203768bc978908624",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/24",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/24"
+            },
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "GigabitEthernet2/0/48",
+                "routed": false
+              },
+              "name": "GigabitEthernet2/0/48"
+            }
+          ]
+        },
+        "stack-members": {
+          "profile": "iosxe",
+          "stack-member": [
+            {
+              "model": "c9300-24u",
+              "number": 1
+            },
+            {
+              "model": "c9300-48p",
+              "number": 2
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-stack-members-pair": {
+    "native_sha256": "5c654273c2f2445449ded7dee431373c9c7b774eab9e84d637d010d0f3dd0cf5",
+    "statements": 2,
+    "syntax_sha256": "52afe6afd5bdd421a62acea9b5fd61318b67ff92ca9c196512a8f6d58624919f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "stack-members": {
+          "profile": "iosxe",
+          "stack-member": [
+            {
+              "model": "c9300-48p",
+              "number": 1
+            },
+            {
+              "model": "c9300-48p",
+              "number": 2
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-stack-members-sparse": {
+    "native_sha256": "88135857ef6a5efa4a597ce3d4b1e2f5a5e2ba183bc469aa8f3506f5ad748259",
+    "statements": 2,
+    "syntax_sha256": "8fa9216a4e38156a80fe77e669f34eebf89c718ac18e917dd68b72327f044a10",
+    "typed": {
+      "opennv-rosetta:device": {
+        "stack-members": {
+          "profile": "iosxe",
+          "stack-member": [
+            {
+              "model": "c9300-24u",
+              "number": 2
+            },
+            {
+              "model": "c9300-48p",
+              "number": 8
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-stack-members-sso": {
+    "native_sha256": "0835241edb33964cbcab8bda3049cee77fdcc94849f4b6329c679f40c295de0d",
+    "statements": 4,
+    "syntax_sha256": "6d616992de6812f845754244ba5e71e2d31760f95baeb97348bcb6b15b5426b8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "profile": "iosxe",
+          "supervisor-mode": "sso"
+        },
+        "stack-members": {
+          "profile": "iosxe",
+          "stack-member": [
+            {
+              "model": "c9300-48p",
+              "number": 1
+            },
+            {
+              "model": "c9300-48p",
+              "number": 2
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-stackwise-virtual-domain": {
     "native_sha256": "74ed3ab7405385ab9486eb007624b7576b4e307a148e0c1a325f34722cccf0be",
     "statements": 2,

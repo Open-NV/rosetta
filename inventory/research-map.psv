@@ -3906,3 +3906,34 @@ eos-dhcp-snooping-bridging-range|DHCP snooping
 eos-dhcp-snooping-bridging-sparse|DHCP snooping
 eos-dhcp-snooping-bridging-bound|DHCP snooping
 eos-dhcp-snooping-bridging-inspection|DHCP snooping
+ios-stack-members-ws-c3750x-12s|Chassis and stacking
+ios-stack-members-ws-c3750x-24p|Chassis and stacking
+ios-stack-members-ws-c3750x-24s|Chassis and stacking
+ios-stack-members-ws-c3750x-48p|Chassis and stacking
+ios-stack-members-pair|Chassis and stacking
+ios-stack-members-mixed|Chassis and stacking
+ios-stack-members-capitalization|Chassis and stacking
+ios-stack-members-sparse|Chassis and stacking
+ios-stack-members-full|Chassis and stacking
+ios-stack-members-access-pair|Chassis and stacking
+ios-stack-members-access-boundary|Chassis and stacking
+ios-stack-members-mixed-downlinks|Chassis and stacking
+ios-stack-members-sso|Chassis and stacking
+iosxe-stack-members-c9300-24s|Chassis and stacking
+iosxe-stack-members-c9300-24u|Chassis and stacking
+iosxe-stack-members-c9300-24ux|Chassis and stacking
+iosxe-stack-members-c9300-48h|Chassis and stacking
+iosxe-stack-members-c9300-48p|Chassis and stacking
+iosxe-stack-members-c9300-48s|Chassis and stacking
+iosxe-stack-members-c9300-48t|Chassis and stacking
+iosxe-stack-members-c9300-48un|Chassis and stacking
+iosxe-stack-members-c9300-48uxm|Chassis and stacking
+iosxe-stack-members-pair|Chassis and stacking
+iosxe-stack-members-mixed|Chassis and stacking
+iosxe-stack-members-capitalization|Chassis and stacking
+iosxe-stack-members-sparse|Chassis and stacking
+iosxe-stack-members-full|Chassis and stacking
+iosxe-stack-members-access-pair|Chassis and stacking
+iosxe-stack-members-access-boundary|Chassis and stacking
+iosxe-stack-members-mixed-downlinks|Chassis and stacking
+iosxe-stack-members-sso|Chassis and stacking

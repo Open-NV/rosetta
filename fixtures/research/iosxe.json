@@ -3953,5 +3953,131 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg/configuring_dynamic_arp_inspection.html",
     "assumption": "Catalyst 9500 autonomous IOS XE 17.17. Only the second VLAN uses DHCP fallback. Verify independent filter behavior on each VLAN.",
     "native": "vlan 231\n!\nvlan 232\n!\nip dhcp snooping\nip dhcp snooping vlan 232\narp access-list CLIENTS\n permit ip host 192.0.2.31 mac host 0200.0000.0031\n!\nip arp inspection filter CLIENTS vlan 231 static\narp access-list DYNAMIC\n permit ip host 192.0.2.31 mac host 0200.0000.0031\n permit ip host 192.0.2.32 mac host 02aa.0000.0032\n!\nip arp inspection filter DYNAMIC vlan 232\nip arp inspection vlan 231-232\n"
+  },
+  {
+    "id": "iosxe-stack-members-c9300-24s",
+    "feature": "stack-members",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/system_management_commands.html",
+    "assumption": "Catalyst 9300 modular uplink IOS XE 17.x. Only the model spelling is taken from the example. Confirm exact product ID, software and license compatibility. A reserved slot may be empty.",
+    "native": "switch 1 provision c9300-24s\n"
+  },
+  {
+    "id": "iosxe-stack-members-c9300-24u",
+    "feature": "stack-members",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/system_management_commands.html",
+    "assumption": "Catalyst 9300 modular uplink IOS XE 17.x. Only the model spelling is taken from the example. Confirm exact product ID, software and license compatibility. A reserved slot may be empty.",
+    "native": "switch 2 provision c9300-24u\n"
+  },
+  {
+    "id": "iosxe-stack-members-c9300-24ux",
+    "feature": "stack-members",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/system_management_commands.html",
+    "assumption": "Catalyst 9300 modular uplink IOS XE 17.x. Only the model spelling is taken from the example. Confirm exact product ID, software and license compatibility. A reserved slot may be empty.",
+    "native": "switch 3 provision c9300-24ux\n"
+  },
+  {
+    "id": "iosxe-stack-members-c9300-48h",
+    "feature": "stack-members",
+    "source": "https://www.cisco.com/c/en/us/solutions/collateral/enterprise-networks/molex-smart-building-solution-ig.pdf#page=30",
+    "assumption": "Catalyst 9300 modular uplink IOS XE 17.x. Only the model spelling is taken from the example. Confirm exact product ID, software and license compatibility. A reserved slot may be empty.",
+    "native": "switch 4 provision c9300-48h\n"
+  },
+  {
+    "id": "iosxe-stack-members-c9300-48p",
+    "feature": "stack-members",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/system_management_commands.html",
+    "assumption": "Catalyst 9300 modular uplink IOS XE 17.x. Only the model spelling is taken from the example. Confirm exact product ID, software and license compatibility. A reserved slot may be empty.",
+    "native": "switch 5 provision c9300-48p\n"
+  },
+  {
+    "id": "iosxe-stack-members-c9300-48s",
+    "feature": "stack-members",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/system_management_commands.html",
+    "assumption": "Catalyst 9300 modular uplink IOS XE 17.x. Only the model spelling is taken from the example. Confirm exact product ID, software and license compatibility. A reserved slot may be empty.",
+    "native": "switch 6 provision c9300-48s\n"
+  },
+  {
+    "id": "iosxe-stack-members-c9300-48t",
+    "feature": "stack-members",
+    "source": "https://community.cisco.com/t5/switching/9300-48t-stack-conversion-questions/m-p/5366694",
+    "assumption": "Catalyst 9300 modular uplink IOS XE 17.x. Only the model spelling is taken from the example. Confirm exact product ID, software and license compatibility. A reserved slot may be empty.",
+    "native": "switch 7 provision c9300-48t\n"
+  },
+  {
+    "id": "iosxe-stack-members-c9300-48un",
+    "feature": "stack-members",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/system_management_commands.html",
+    "assumption": "Catalyst 9300 modular uplink IOS XE 17.x. Only the model spelling is taken from the example. Confirm exact product ID, software and license compatibility. A reserved slot may be empty.",
+    "native": "switch 8 provision c9300-48un\n"
+  },
+  {
+    "id": "iosxe-stack-members-c9300-48uxm",
+    "feature": "stack-members",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/system_management_commands.html",
+    "assumption": "Catalyst 9300 modular uplink IOS XE 17.x. Only the model spelling is taken from the example. Confirm exact product ID, software and license compatibility. A reserved slot may be empty.",
+    "native": "switch 1 provision c9300-48uxm\n"
+  },
+  {
+    "id": "iosxe-stack-members-pair",
+    "feature": "stack-members",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/system_management_commands.html",
+    "assumption": "Catalyst 9300 modular uplink IOS XE 17.x. Two matching slots. Confirm real serial numbers and both directions of the ring.",
+    "native": "switch 1 provision c9300-48p\nswitch 2 provision c9300-48p\n"
+  },
+  {
+    "id": "iosxe-stack-members-mixed",
+    "feature": "stack-members",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/stack_manager_and_high_availability_commands.html",
+    "assumption": "Catalyst 9300 modular uplink IOS XE 17.x. Normalize slot order while keeping the exact models. Verify mixed hardware support, release, licenses and power budget.",
+    "native": "switch 2 provision c9300-48p\nswitch 1 provision c9300-24u\n"
+  },
+  {
+    "id": "iosxe-stack-members-capitalization",
+    "feature": "stack-members",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/system_management_commands.html",
+    "assumption": "Catalyst 9300 modular uplink IOS XE 17.x. Normalize a model in uppercase. Verify canonical output on the release.",
+    "native": "switch 2 provision C9300-48P\n"
+  },
+  {
+    "id": "iosxe-stack-members-sparse",
+    "feature": "stack-members",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/stack_manager_and_high_availability_commands.html",
+    "assumption": "Catalyst 9300 modular uplink IOS XE 17.x. A sparse pair is a partial inventory. No intent to delete other slots is inferred.",
+    "native": "switch 8 provision c9300-48p\nswitch 2 provision c9300-24u\n"
+  },
+  {
+    "id": "iosxe-stack-members-full",
+    "feature": "stack-members",
+    "source": "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/217684-verify-and-troubleshoot-stackwise-on-cat.html",
+    "assumption": "Catalyst 9300 modular uplink IOS XE 17.x. Use the documented member limit as a parser boundary. Check ring bandwidth and cabling separately.",
+    "native": "switch 8 provision c9300-48p\nswitch 7 provision c9300-48p\nswitch 6 provision c9300-48p\nswitch 5 provision c9300-48p\nswitch 4 provision c9300-48p\nswitch 3 provision c9300-48p\nswitch 2 provision c9300-48p\nswitch 1 provision c9300-48p\n"
+  },
+  {
+    "id": "iosxe-stack-members-access-pair",
+    "feature": "stack-members",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/system_management_commands.html",
+    "assumption": "Catalyst 9300 modular uplink IOS XE 17.x. Only explicit downlinks are shown. Verify module zero port numbering and VLAN presence.",
+    "native": "switch 1 provision c9300-48p\nswitch 2 provision c9300-48p\nvlan 231\n!\ninterface GigabitEthernet1/0/1\n switchport\n switchport mode access\n switchport access vlan 231\n!\ninterface GigabitEthernet2/0/48\n switchport\n switchport mode access\n switchport access vlan 231\n!\n"
+  },
+  {
+    "id": "iosxe-stack-members-access-boundary",
+    "feature": "stack-members",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/system_management_commands.html",
+    "assumption": "Catalyst 9300 modular uplink IOS XE 17.x. The final copper port of this provisioned model uses the highest slot. No member discovery is implied.",
+    "native": "switch 8 provision c9300-24u\nvlan 231\n!\ninterface GigabitEthernet8/0/24\n switchport\n switchport mode access\n switchport access vlan 231\n!\n"
+  },
+  {
+    "id": "iosxe-stack-members-mixed-downlinks",
+    "feature": "stack-members",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/stack_manager_and_high_availability_commands.html",
+    "assumption": "Catalyst 9300 modular uplink IOS XE 17.x. Confirm port mapping on both chassis before attaching policy.",
+    "native": "switch 1 provision c9300-24u\nswitch 2 provision c9300-48p\nvlan 231\n!\ninterface GigabitEthernet1/0/24\n switchport\n switchport mode access\n switchport access vlan 231\n!\ninterface GigabitEthernet2/0/48\n switchport\n switchport mode access\n switchport access vlan 231\n!\n"
+  },
+  {
+    "id": "iosxe-stack-members-sso",
+    "feature": "stack-members",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/stack_manager_and_high_availability_commands.html",
+    "assumption": "Catalyst 9300 modular uplink IOS XE 17.x. Test provisioning with separately modeled supervisor redundancy. Confirm platform defaults and standby readiness.",
+    "native": "switch 1 provision c9300-48p\nswitch 2 provision c9300-48p\nredundancy\n mode sso\n!\n"
   }
 ]

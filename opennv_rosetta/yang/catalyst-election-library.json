@@ -1,0 +1,12 @@
+{
+  "ietf-yang-library:modules-state": {
+    "module-set-id": "opennv-catalyst-election-2026-12-30",
+    "module": [
+      {
+        "name": "opennv-catalyst-election",
+        "revision": "2026-12-30",
+        "conformance-type": "implement"
+      }
+    ]
+  }
+}

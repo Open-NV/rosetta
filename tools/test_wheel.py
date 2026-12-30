@@ -194,6 +194,14 @@ def check_separate_artifacts():
                 ), identifier
             elif group == "Controller policy":
                 assert profile == "iosxe_sdwan" and audit_controller(native)["round_trip"]
+            elif group == "Stack election":
+                from opennv_rosetta import stack_election
+                from opennv_rosetta.stack_audit import audit
+
+                family = {"ios": "catalyst-3750x", "iosxe": "catalyst-9300"}[profile]
+                result = audit(profile, family, native)
+                assert result["comparison"] == "unobserved" and result["requires_hardware_review"]
+                assert stack_election.render(result["plan"]) == native.removesuffix("\n") + "\n"
             elif group == "XR administration":
                 assert profile == "iosxr"
                 assert (

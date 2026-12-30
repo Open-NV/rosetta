@@ -1214,6 +1214,7 @@ KEYS = {
     "qos-map": ("kind", "name"),
     "map-entry": ("input",),
     "qos-binding": ("port",),
+    "stack-member": ("number",),
     "member": ("vlan-id", "interface"),
     "static-peer": ("name",),
     "neighbor": ("address",),

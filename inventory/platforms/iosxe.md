@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 210 feature families, **170** have primary examples, **154** have strict offline cases and **65** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **170** have primary examples, **155** have strict offline cases and **65** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -85,7 +85,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | H | — | [Path](../schema/search.md#match-iosxe-breakout-and-lanes) | [Plan 4](../../fixtures/hardware/iosxe.json#L30) | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | H | — | [Path](../schema/search.md#match-iosxe-poe) | [Plan 4](../../fixtures/hardware/iosxe.json#L12) | Inline power, class, policing, negotiation and fault recovery |
-| Chassis and stacking | H | [caveat 782](#source-782) | [Path](../schema/search.md#match-iosxe-chassis-and-stacking) | [Plan 5](../../fixtures/hardware/iosxe.json#L39) | Stack member IDs, priorities, virtual chassis, SVL and dual-active detection, VDC, slot power and module provisioning |
+| Chassis and stacking | H | [caveat 782](#source-782) | [Path](../schema/search.md#match-iosxe-chassis-and-stacking) | [Strict 18](../../fixtures/research/iosxe.json#L3958) · [Plan 5](../../fixtures/hardware/iosxe.json#L39) | Stack member IDs, priorities, virtual chassis, SVL and dual-active detection, VDC, slot power and module provisioning |
 | Link detection | P | — | [Path](../schema/search.md#match-iosxe-link-detection) | [Strict 1](../../fixtures/research/iosxe.json#L647) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | V | [local-incomplete 221](#source-221) · [local-incomplete 306](#source-306) · [local-incomplete 370](#source-370) · [local-readback 383](#source-383) · [local-readback 530](#source-530) · [local-readback 591](#source-591) · [local-readback 709](#source-709) · [local-readback 1152](#source-1152) · [local-readback 1193](#source-1193) | [Path](../schema/search.md#match-iosxe-loopback) | [Strict 1](../../fixtures/research/iosxe.json#L962) | Numbered, host routes, secondary addresses, VRF, source use |
 | Ethernet WAN | V | [documented 435](#source-435) · [documented 436](#source-436) · [local-incomplete 497](#source-497) · [local-readback 504](#source-504) · [local-readback 530](#source-530) · [local-readback 591](#source-591) · [documented 1257](#source-1257) · [documented 1258](#source-1258) · [local-readback 1267](#source-1267) · [local-readback 1270](#source-1270) · [local-readback 1271](#source-1271) · [local-control-plane 1272](#source-1272) · [local-software-forwarding 1273](#source-1273) | [Path](../schema/search.md#match-iosxe-ethernet-wan) | [Strict 7](../../fixtures/research/iosxe.json#L1571) | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |

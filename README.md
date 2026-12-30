@@ -279,6 +279,7 @@ Review [tracked static routes on IOS and IOS XE](docs/tracked-static-routes.md),
 - [SONiC VXLAN and EVPN](docs/sonic-vxlan.md) covers tunnel, VLAN, VNI, NVO and VRF mapping.
 - [SONiC path checker](docs/sonic-paths.md) compares CONFIG_DB table and field names with a pinned model extract.
 - [VyOS path checker](docs/vyos-paths.md) checks 8,876 in-scope paths and argument counts, including 571 paths with explicit literal choices. The [VyOS lab](lab/vyos/README-extra.md) records why this matters for ICMPv6 filters.
+- [Physical Catalyst stacks](docs/stack-members.md) covers member reservations and separate election audits for the 3750-X and 9300.
 - [Chassis redundancy and power](docs/redundancy.md) covers supervisor and module controls, StackWise Virtual ports, IOS XR mLACP pairs and managed XE firewall HA pairs.
 - [First-hop redundancy](docs/first-hop.md) documents the HSRP, VRRP and GLBP profiles, timer units and outstanding failover checks.
 - [SONiC readback differences](docs/sonic-readbacks.md) separate exact CONFIG_DB comparisons from typed model equivalence.

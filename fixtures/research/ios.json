@@ -3141,5 +3141,96 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_dynamic_arp_inspection.html",
     "assumption": "Catalyst 3750-X IOS 15.2(3)E. Only the second VLAN uses DHCP fallback. Verify independent filter behavior on each VLAN.",
     "native": "vlan 231\n!\nvlan 232\n!\nip dhcp snooping\nip dhcp snooping vlan 232\narp access-list CLIENTS\n permit ip host 192.0.2.31 mac host 0200.0000.0031\n!\nip arp inspection filter CLIENTS vlan 231 static\narp access-list DYNAMIC\n permit ip host 192.0.2.31 mac host 0200.0000.0031\n permit ip host 192.0.2.32 mac host 02aa.0000.0032\n!\nip arp inspection filter DYNAMIC vlan 232\nip arp inspection vlan 231-232\n"
+  },
+  {
+    "id": "ios-stack-members-ws-c3750x-12s",
+    "feature": "stack-members",
+    "source": "https://www.cisco.com/c/dam/en/us/td/docs/solutions/Enterprise/Borderless_Networks/Smart_Business_Architecture/February2012/SBA_Ent_BN_LANConfigurationGuide-February2012.pdf#page=27",
+    "assumption": "Catalyst 3750-X IOS 15.2(4)E. Only the model spelling is taken from the example. Confirm exact product ID, software and license compatibility. A reserved slot may be empty.",
+    "native": "switch 1 provision ws-c3750x-12s\n"
+  },
+  {
+    "id": "ios-stack-members-ws-c3750x-24p",
+    "feature": "stack-members",
+    "source": "https://community.cisco.com/t5/switching/ntp-config-on-ws3750-x/m-p/5356650",
+    "assumption": "Catalyst 3750-X IOS 15.2(4)E. Only the model spelling is taken from the example. Confirm exact product ID, software and license compatibility. A reserved slot may be empty.",
+    "native": "switch 2 provision ws-c3750x-24p\n"
+  },
+  {
+    "id": "ios-stack-members-ws-c3750x-24s",
+    "feature": "stack-members",
+    "source": "https://www.cisco.com/c/dam/en/us/td/docs/solutions/Enterprise/Borderless_Networks/Smart_Business_Architecture/February2012/SBA_Mid_BN_FoundationConfigurationFilesGuide-February2012.pdf#page=9",
+    "assumption": "Catalyst 3750-X IOS 15.2(4)E. Only the model spelling is taken from the example. Confirm exact product ID, software and license compatibility. A reserved slot may be empty.",
+    "native": "switch 3 provision ws-c3750x-24s\n"
+  },
+  {
+    "id": "ios-stack-members-ws-c3750x-48p",
+    "feature": "stack-members",
+    "source": "https://www.cisco.com/c/dam/en/us/td/docs/solutions/Enterprise/Borderless_Networks/Smart_Business_Architecture/February2012/SBA_Ent_BN_LANConfigurationGuide-February2012.pdf#page=16",
+    "assumption": "Catalyst 3750-X IOS 15.2(4)E. Only the model spelling is taken from the example. Confirm exact product ID, software and license compatibility. A reserved slot may be empty.",
+    "native": "switch 4 provision ws-c3750x-48p\n"
+  },
+  {
+    "id": "ios-stack-members-pair",
+    "feature": "stack-members",
+    "source": "https://www.cisco.com/c/dam/en/us/td/docs/solutions/Enterprise/Borderless_Networks/Smart_Business_Architecture/February2012/SBA_Ent_BN_LANConfigurationGuide-February2012.pdf#page=16",
+    "assumption": "Catalyst 3750-X IOS 15.2(4)E. Two matching slots. Confirm real serial numbers and both directions of the ring.",
+    "native": "switch 1 provision ws-c3750x-48p\nswitch 2 provision ws-c3750x-48p\n"
+  },
+  {
+    "id": "ios-stack-members-mixed",
+    "feature": "stack-members",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_4_e/command/reference/CR_3750X/cli3.html",
+    "assumption": "Catalyst 3750-X IOS 15.2(4)E. Normalize slot order while keeping the exact models. Verify mixed hardware support, release, licenses and power budget.",
+    "native": "switch 2 provision ws-c3750x-48p\nswitch 1 provision ws-c3750x-24p\n"
+  },
+  {
+    "id": "ios-stack-members-capitalization",
+    "feature": "stack-members",
+    "source": "https://www.cisco.com/c/dam/en/us/td/docs/solutions/Enterprise/Borderless_Networks/Smart_Business_Architecture/February2012/SBA_Ent_BN_LANConfigurationGuide-February2012.pdf#page=16",
+    "assumption": "Catalyst 3750-X IOS 15.2(4)E. Normalize a model in uppercase. Verify canonical output on the release.",
+    "native": "switch 2 provision WS-C3750X-48P\n"
+  },
+  {
+    "id": "ios-stack-members-sparse",
+    "feature": "stack-members",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_4_e/command/reference/CR_3750X/cli3.html",
+    "assumption": "Catalyst 3750-X IOS 15.2(4)E. A sparse pair is a partial inventory. No intent to delete other slots is inferred.",
+    "native": "switch 9 provision ws-c3750x-48p\nswitch 2 provision ws-c3750x-24p\n"
+  },
+  {
+    "id": "ios-stack-members-full",
+    "feature": "stack-members",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swstack.html",
+    "assumption": "Catalyst 3750-X IOS 15.2(4)E. Use the documented member limit as a parser boundary. Check ring bandwidth and cabling separately.",
+    "native": "switch 9 provision ws-c3750x-48p\nswitch 8 provision ws-c3750x-48p\nswitch 7 provision ws-c3750x-48p\nswitch 6 provision ws-c3750x-48p\nswitch 5 provision ws-c3750x-48p\nswitch 4 provision ws-c3750x-48p\nswitch 3 provision ws-c3750x-48p\nswitch 2 provision ws-c3750x-48p\nswitch 1 provision ws-c3750x-48p\n"
+  },
+  {
+    "id": "ios-stack-members-access-pair",
+    "feature": "stack-members",
+    "source": "https://www.cisco.com/c/dam/en/us/td/docs/solutions/Enterprise/Borderless_Networks/Smart_Business_Architecture/February2012/SBA_Ent_BN_LANConfigurationGuide-February2012.pdf#page=16",
+    "assumption": "Catalyst 3750-X IOS 15.2(4)E. Only explicit downlinks are shown. Verify module zero port numbering and VLAN presence.",
+    "native": "switch 1 provision ws-c3750x-48p\nswitch 2 provision ws-c3750x-48p\nvlan 231\n!\ninterface GigabitEthernet1/0/1\n switchport\n switchport mode access\n switchport access vlan 231\n!\ninterface GigabitEthernet2/0/48\n switchport\n switchport mode access\n switchport access vlan 231\n!\n"
+  },
+  {
+    "id": "ios-stack-members-access-boundary",
+    "feature": "stack-members",
+    "source": "https://community.cisco.com/t5/switching/ntp-config-on-ws3750-x/m-p/5356650",
+    "assumption": "Catalyst 3750-X IOS 15.2(4)E. The final copper port of this provisioned model uses the highest slot. No member discovery is implied.",
+    "native": "switch 9 provision ws-c3750x-24p\nvlan 231\n!\ninterface GigabitEthernet9/0/24\n switchport\n switchport mode access\n switchport access vlan 231\n!\n"
+  },
+  {
+    "id": "ios-stack-members-mixed-downlinks",
+    "feature": "stack-members",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_4_e/command/reference/CR_3750X/cli3.html",
+    "assumption": "Catalyst 3750-X IOS 15.2(4)E. Confirm port mapping on both chassis before attaching policy.",
+    "native": "switch 1 provision ws-c3750x-24p\nswitch 2 provision ws-c3750x-48p\nvlan 231\n!\ninterface GigabitEthernet1/0/24\n switchport\n switchport mode access\n switchport access vlan 231\n!\ninterface GigabitEthernet2/0/48\n switchport\n switchport mode access\n switchport access vlan 231\n!\n"
+  },
+  {
+    "id": "ios-stack-members-sso",
+    "feature": "stack-members",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_4_e/command/reference/CR_3750X/cli3.html",
+    "assumption": "Catalyst 3750-X IOS 15.2(4)E. Test provisioning with separately modeled supervisor redundancy. Confirm platform defaults and standby readiness.",
+    "native": "switch 1 provision ws-c3750x-48p\nswitch 2 provision ws-c3750x-48p\nredundancy\n mode sso\n!\n"
   }
 ]

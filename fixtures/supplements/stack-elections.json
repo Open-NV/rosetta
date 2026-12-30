@@ -1,0 +1,782 @@
+[
+  {
+    "id": "ios-election-minimum",
+    "profile": "ios",
+    "family": "catalyst-3750x",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_4_e/command/reference/CR_3750X/cli3.html",
+    "assumption": "A requested election preference cannot establish current leadership or the outcome of a future election.",
+    "native": "switch 1 priority 1\n",
+    "expected": {
+      "plan": {
+        "profile": "ios",
+        "family": "catalyst-3750x",
+        "mode": "global-configuration",
+        "member": [
+          {
+            "number": 1,
+            "priority": 1
+          }
+        ]
+      },
+      "comparison": "unobserved",
+      "requires_hardware_review": true
+    }
+  },
+  {
+    "id": "ios-election-maximum",
+    "profile": "ios",
+    "family": "catalyst-3750x",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_4_e/command/reference/CR_3750X/cli3.html",
+    "assumption": "A requested election preference cannot establish current leadership or the outcome of a future election.",
+    "native": "switch 9 priority 15\n",
+    "expected": {
+      "plan": {
+        "profile": "ios",
+        "family": "catalyst-3750x",
+        "mode": "global-configuration",
+        "member": [
+          {
+            "number": 9,
+            "priority": 15
+          }
+        ]
+      },
+      "comparison": "unobserved",
+      "requires_hardware_review": true
+    }
+  },
+  {
+    "id": "ios-election-secondary",
+    "profile": "ios",
+    "family": "catalyst-3750x",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_4_e/command/reference/CR_3750X/cli3.html",
+    "assumption": "A requested election preference cannot establish current leadership or the outcome of a future election.",
+    "native": "switch 2 priority 14\n",
+    "expected": {
+      "plan": {
+        "profile": "ios",
+        "family": "catalyst-3750x",
+        "mode": "global-configuration",
+        "member": [
+          {
+            "number": 2,
+            "priority": 14
+          }
+        ]
+      },
+      "comparison": "unobserved",
+      "requires_hardware_review": true
+    }
+  },
+  {
+    "id": "ios-election-pair",
+    "profile": "ios",
+    "family": "catalyst-3750x",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_4_e/command/reference/CR_3750X/cli3.html",
+    "assumption": "A requested election preference cannot establish current leadership or the outcome of a future election.",
+    "native": "switch 1 priority 15\nswitch 2 priority 14\n",
+    "expected": {
+      "plan": {
+        "profile": "ios",
+        "family": "catalyst-3750x",
+        "mode": "global-configuration",
+        "member": [
+          {
+            "number": 1,
+            "priority": 15
+          },
+          {
+            "number": 2,
+            "priority": 14
+          }
+        ]
+      },
+      "comparison": "unobserved",
+      "requires_hardware_review": true
+    }
+  },
+  {
+    "id": "ios-election-reverse",
+    "profile": "ios",
+    "family": "catalyst-3750x",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_4_e/command/reference/CR_3750X/cli3.html",
+    "assumption": "A requested election preference cannot establish current leadership or the outcome of a future election.",
+    "native": "switch 2 priority 14\nswitch 1 priority 15\n",
+    "expected": {
+      "plan": {
+        "profile": "ios",
+        "family": "catalyst-3750x",
+        "mode": "global-configuration",
+        "member": [
+          {
+            "number": 2,
+            "priority": 14
+          },
+          {
+            "number": 1,
+            "priority": 15
+          }
+        ]
+      },
+      "comparison": "unobserved",
+      "requires_hardware_review": true
+    }
+  },
+  {
+    "id": "ios-election-tie",
+    "profile": "ios",
+    "family": "catalyst-3750x",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_4_e/command/reference/CR_3750X/cli3.html",
+    "assumption": "A requested election preference cannot establish current leadership or the outcome of a future election.",
+    "native": "switch 1 priority 15\nswitch 2 priority 15\n",
+    "expected": {
+      "plan": {
+        "profile": "ios",
+        "family": "catalyst-3750x",
+        "mode": "global-configuration",
+        "member": [
+          {
+            "number": 1,
+            "priority": 15
+          },
+          {
+            "number": 2,
+            "priority": 15
+          }
+        ]
+      },
+      "comparison": "unobserved",
+      "requires_hardware_review": true
+    }
+  },
+  {
+    "id": "ios-election-full",
+    "profile": "ios",
+    "family": "catalyst-3750x",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_4_e/command/reference/CR_3750X/cli3.html",
+    "assumption": "A requested election preference cannot establish current leadership or the outcome of a future election.",
+    "native": "switch 1 priority 15\nswitch 2 priority 14\nswitch 3 priority 13\nswitch 4 priority 12\nswitch 5 priority 11\nswitch 6 priority 10\nswitch 7 priority 9\nswitch 8 priority 8\nswitch 9 priority 7\n",
+    "expected": {
+      "plan": {
+        "profile": "ios",
+        "family": "catalyst-3750x",
+        "mode": "global-configuration",
+        "member": [
+          {
+            "number": 1,
+            "priority": 15
+          },
+          {
+            "number": 2,
+            "priority": 14
+          },
+          {
+            "number": 3,
+            "priority": 13
+          },
+          {
+            "number": 4,
+            "priority": 12
+          },
+          {
+            "number": 5,
+            "priority": 11
+          },
+          {
+            "number": 6,
+            "priority": 10
+          },
+          {
+            "number": 7,
+            "priority": 9
+          },
+          {
+            "number": 8,
+            "priority": 8
+          },
+          {
+            "number": 9,
+            "priority": 7
+          }
+        ]
+      },
+      "comparison": "unobserved",
+      "requires_hardware_review": true
+    }
+  },
+  {
+    "id": "ios-readback-match",
+    "profile": "ios",
+    "family": "catalyst-3750x",
+    "source": "https://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Campus/Borderless_Campus_Network_1-0/Borderless_Campus_1-0_Design_Guide/BN_Campus_Technologies.html",
+    "assumption": "Synthetic show switch table excerpt. Compare only requested priorities. No real hardware identities or election outcome.",
+    "native": "switch 1 priority 15\nswitch 2 priority 14\n",
+    "readback": "Switch# Role Mac Address Priority Version State\n---------------------------------------------------------------\n*1 Master 0200.0000.0001 15 0 Ready\n2 Member 0200.0000.0002 14 0 Ready\n",
+    "expected": {
+      "plan": {
+        "profile": "ios",
+        "family": "catalyst-3750x",
+        "mode": "global-configuration",
+        "member": [
+          {
+            "number": 1,
+            "priority": 15
+          },
+          {
+            "number": 2,
+            "priority": 14
+          }
+        ]
+      },
+      "comparison": "matching-priorities",
+      "requires_hardware_review": true,
+      "members": [
+        {
+          "number": 1,
+          "observed": {
+            "priority": 15,
+            "role": "Master"
+          },
+          "matches": true
+        },
+        {
+          "number": 2,
+          "observed": {
+            "priority": 14,
+            "role": "Member"
+          },
+          "matches": true
+        }
+      ],
+      "additional_members": []
+    }
+  },
+  {
+    "id": "ios-readback-lower",
+    "profile": "ios",
+    "family": "catalyst-3750x",
+    "source": "https://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Campus/Borderless_Campus_Network_1-0/Borderless_Campus_1-0_Design_Guide/BN_Campus_Technologies.html",
+    "assumption": "Synthetic show switch table excerpt. Compare only requested priorities. No real hardware identities or election outcome.",
+    "native": "switch 1 priority 15\nswitch 2 priority 14\n",
+    "readback": "Switch# Role Mac Address Priority Version State\n---------------------------------------------------------------\n*1 Master 0200.0000.0001 15 0 Ready\n2 Member 0200.0000.0002 7 0 Ready\n",
+    "expected": {
+      "plan": {
+        "profile": "ios",
+        "family": "catalyst-3750x",
+        "mode": "global-configuration",
+        "member": [
+          {
+            "number": 1,
+            "priority": 15
+          },
+          {
+            "number": 2,
+            "priority": 14
+          }
+        ]
+      },
+      "comparison": "different",
+      "requires_hardware_review": true,
+      "members": [
+        {
+          "number": 1,
+          "observed": {
+            "priority": 15,
+            "role": "Master"
+          },
+          "matches": true
+        },
+        {
+          "number": 2,
+          "observed": {
+            "priority": 7,
+            "role": "Member"
+          },
+          "matches": false
+        }
+      ],
+      "additional_members": []
+    }
+  },
+  {
+    "id": "ios-readback-missing",
+    "profile": "ios",
+    "family": "catalyst-3750x",
+    "source": "https://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Campus/Borderless_Campus_Network_1-0/Borderless_Campus_1-0_Design_Guide/BN_Campus_Technologies.html",
+    "assumption": "Synthetic show switch table excerpt. Compare only requested priorities. No real hardware identities or election outcome.",
+    "native": "switch 1 priority 15\nswitch 2 priority 14\n",
+    "readback": "Switch# Role Mac Address Priority Version State\n---------------------------------------------------------------\n*1 Master 0200.0000.0001 15 0 Ready\n",
+    "expected": {
+      "plan": {
+        "profile": "ios",
+        "family": "catalyst-3750x",
+        "mode": "global-configuration",
+        "member": [
+          {
+            "number": 1,
+            "priority": 15
+          },
+          {
+            "number": 2,
+            "priority": 14
+          }
+        ]
+      },
+      "comparison": "different",
+      "requires_hardware_review": true,
+      "members": [
+        {
+          "number": 1,
+          "observed": {
+            "priority": 15,
+            "role": "Master"
+          },
+          "matches": true
+        },
+        {
+          "number": 2,
+          "observed": null,
+          "matches": false
+        }
+      ],
+      "additional_members": []
+    }
+  },
+  {
+    "id": "ios-readback-additional",
+    "profile": "ios",
+    "family": "catalyst-3750x",
+    "source": "https://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Campus/Borderless_Campus_Network_1-0/Borderless_Campus_1-0_Design_Guide/BN_Campus_Technologies.html",
+    "assumption": "Synthetic show switch table excerpt. Compare only requested priorities. No real hardware identities or election outcome.",
+    "native": "switch 1 priority 15\nswitch 2 priority 14\n",
+    "readback": "Switch# Role Mac Address Priority Version State\n---------------------------------------------------------------\n*1 Master 0200.0000.0001 15 0 Ready\n2 Member 0200.0000.0002 14 0 Ready\n3 Member 0200.0000.0003 7 0 Ready\n",
+    "expected": {
+      "plan": {
+        "profile": "ios",
+        "family": "catalyst-3750x",
+        "mode": "global-configuration",
+        "member": [
+          {
+            "number": 1,
+            "priority": 15
+          },
+          {
+            "number": 2,
+            "priority": 14
+          }
+        ]
+      },
+      "comparison": "matching-priorities",
+      "requires_hardware_review": true,
+      "members": [
+        {
+          "number": 1,
+          "observed": {
+            "priority": 15,
+            "role": "Master"
+          },
+          "matches": true
+        },
+        {
+          "number": 2,
+          "observed": {
+            "priority": 14,
+            "role": "Member"
+          },
+          "matches": true
+        }
+      ],
+      "additional_members": [
+        3
+      ]
+    }
+  },
+  {
+    "id": "iosxe-election-minimum",
+    "profile": "iosxe",
+    "family": "catalyst-9300",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/stack_manager_and_high_availability_commands.html",
+    "assumption": "A requested election preference cannot establish current leadership or the outcome of a future election.",
+    "native": "switch 1 priority 1\n",
+    "expected": {
+      "plan": {
+        "profile": "iosxe",
+        "family": "catalyst-9300",
+        "mode": "privileged-exec",
+        "member": [
+          {
+            "number": 1,
+            "priority": 1
+          }
+        ]
+      },
+      "comparison": "unobserved",
+      "requires_hardware_review": true
+    }
+  },
+  {
+    "id": "iosxe-election-maximum",
+    "profile": "iosxe",
+    "family": "catalyst-9300",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/stack_manager_and_high_availability_commands.html",
+    "assumption": "A requested election preference cannot establish current leadership or the outcome of a future election.",
+    "native": "switch 8 priority 15\n",
+    "expected": {
+      "plan": {
+        "profile": "iosxe",
+        "family": "catalyst-9300",
+        "mode": "privileged-exec",
+        "member": [
+          {
+            "number": 8,
+            "priority": 15
+          }
+        ]
+      },
+      "comparison": "unobserved",
+      "requires_hardware_review": true
+    }
+  },
+  {
+    "id": "iosxe-election-secondary",
+    "profile": "iosxe",
+    "family": "catalyst-9300",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/stack_manager_and_high_availability_commands.html",
+    "assumption": "A requested election preference cannot establish current leadership or the outcome of a future election.",
+    "native": "switch 2 priority 14\n",
+    "expected": {
+      "plan": {
+        "profile": "iosxe",
+        "family": "catalyst-9300",
+        "mode": "privileged-exec",
+        "member": [
+          {
+            "number": 2,
+            "priority": 14
+          }
+        ]
+      },
+      "comparison": "unobserved",
+      "requires_hardware_review": true
+    }
+  },
+  {
+    "id": "iosxe-election-pair",
+    "profile": "iosxe",
+    "family": "catalyst-9300",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/stack_manager_and_high_availability_commands.html",
+    "assumption": "A requested election preference cannot establish current leadership or the outcome of a future election.",
+    "native": "switch 1 priority 15\nswitch 2 priority 14\n",
+    "expected": {
+      "plan": {
+        "profile": "iosxe",
+        "family": "catalyst-9300",
+        "mode": "privileged-exec",
+        "member": [
+          {
+            "number": 1,
+            "priority": 15
+          },
+          {
+            "number": 2,
+            "priority": 14
+          }
+        ]
+      },
+      "comparison": "unobserved",
+      "requires_hardware_review": true
+    }
+  },
+  {
+    "id": "iosxe-election-reverse",
+    "profile": "iosxe",
+    "family": "catalyst-9300",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/stack_manager_and_high_availability_commands.html",
+    "assumption": "A requested election preference cannot establish current leadership or the outcome of a future election.",
+    "native": "switch 2 priority 14\nswitch 1 priority 15\n",
+    "expected": {
+      "plan": {
+        "profile": "iosxe",
+        "family": "catalyst-9300",
+        "mode": "privileged-exec",
+        "member": [
+          {
+            "number": 2,
+            "priority": 14
+          },
+          {
+            "number": 1,
+            "priority": 15
+          }
+        ]
+      },
+      "comparison": "unobserved",
+      "requires_hardware_review": true
+    }
+  },
+  {
+    "id": "iosxe-election-tie",
+    "profile": "iosxe",
+    "family": "catalyst-9300",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/stack_manager_and_high_availability_commands.html",
+    "assumption": "A requested election preference cannot establish current leadership or the outcome of a future election.",
+    "native": "switch 1 priority 15\nswitch 2 priority 15\n",
+    "expected": {
+      "plan": {
+        "profile": "iosxe",
+        "family": "catalyst-9300",
+        "mode": "privileged-exec",
+        "member": [
+          {
+            "number": 1,
+            "priority": 15
+          },
+          {
+            "number": 2,
+            "priority": 15
+          }
+        ]
+      },
+      "comparison": "unobserved",
+      "requires_hardware_review": true
+    }
+  },
+  {
+    "id": "iosxe-election-full",
+    "profile": "iosxe",
+    "family": "catalyst-9300",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/stack_manager_and_high_availability_commands.html",
+    "assumption": "A requested election preference cannot establish current leadership or the outcome of a future election.",
+    "native": "switch 1 priority 15\nswitch 2 priority 14\nswitch 3 priority 13\nswitch 4 priority 12\nswitch 5 priority 11\nswitch 6 priority 10\nswitch 7 priority 9\nswitch 8 priority 8\n",
+    "expected": {
+      "plan": {
+        "profile": "iosxe",
+        "family": "catalyst-9300",
+        "mode": "privileged-exec",
+        "member": [
+          {
+            "number": 1,
+            "priority": 15
+          },
+          {
+            "number": 2,
+            "priority": 14
+          },
+          {
+            "number": 3,
+            "priority": 13
+          },
+          {
+            "number": 4,
+            "priority": 12
+          },
+          {
+            "number": 5,
+            "priority": 11
+          },
+          {
+            "number": 6,
+            "priority": 10
+          },
+          {
+            "number": 7,
+            "priority": 9
+          },
+          {
+            "number": 8,
+            "priority": 8
+          }
+        ]
+      },
+      "comparison": "unobserved",
+      "requires_hardware_review": true
+    }
+  },
+  {
+    "id": "iosxe-readback-match",
+    "profile": "iosxe",
+    "family": "catalyst-9300",
+    "source": "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9300-series-switches/white-paper-c11-741468.html",
+    "assumption": "Synthetic show switch table excerpt. Compare only requested priorities. No real hardware identities or election outcome.",
+    "native": "switch 1 priority 15\nswitch 2 priority 14\n",
+    "readback": "Switch# Role Mac Address Priority Version State\n---------------------------------------------------------------\n*1 Active 0200.0000.0001 15 V01 Ready\n2 Standby 0200.0000.0002 14 V01 Ready\n",
+    "expected": {
+      "plan": {
+        "profile": "iosxe",
+        "family": "catalyst-9300",
+        "mode": "privileged-exec",
+        "member": [
+          {
+            "number": 1,
+            "priority": 15
+          },
+          {
+            "number": 2,
+            "priority": 14
+          }
+        ]
+      },
+      "comparison": "matching-priorities",
+      "requires_hardware_review": true,
+      "members": [
+        {
+          "number": 1,
+          "observed": {
+            "priority": 15,
+            "role": "Active"
+          },
+          "matches": true
+        },
+        {
+          "number": 2,
+          "observed": {
+            "priority": 14,
+            "role": "Standby"
+          },
+          "matches": true
+        }
+      ],
+      "additional_members": []
+    }
+  },
+  {
+    "id": "iosxe-readback-lower",
+    "profile": "iosxe",
+    "family": "catalyst-9300",
+    "source": "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9300-series-switches/white-paper-c11-741468.html",
+    "assumption": "Synthetic show switch table excerpt. Compare only requested priorities. No real hardware identities or election outcome.",
+    "native": "switch 1 priority 15\nswitch 2 priority 14\n",
+    "readback": "Switch# Role Mac Address Priority Version State\n---------------------------------------------------------------\n*1 Active 0200.0000.0001 15 V01 Ready\n2 Standby 0200.0000.0002 7 V01 Ready\n",
+    "expected": {
+      "plan": {
+        "profile": "iosxe",
+        "family": "catalyst-9300",
+        "mode": "privileged-exec",
+        "member": [
+          {
+            "number": 1,
+            "priority": 15
+          },
+          {
+            "number": 2,
+            "priority": 14
+          }
+        ]
+      },
+      "comparison": "different",
+      "requires_hardware_review": true,
+      "members": [
+        {
+          "number": 1,
+          "observed": {
+            "priority": 15,
+            "role": "Active"
+          },
+          "matches": true
+        },
+        {
+          "number": 2,
+          "observed": {
+            "priority": 7,
+            "role": "Standby"
+          },
+          "matches": false
+        }
+      ],
+      "additional_members": []
+    }
+  },
+  {
+    "id": "iosxe-readback-missing",
+    "profile": "iosxe",
+    "family": "catalyst-9300",
+    "source": "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9300-series-switches/white-paper-c11-741468.html",
+    "assumption": "Synthetic show switch table excerpt. Compare only requested priorities. No real hardware identities or election outcome.",
+    "native": "switch 1 priority 15\nswitch 2 priority 14\n",
+    "readback": "Switch# Role Mac Address Priority Version State\n---------------------------------------------------------------\n*1 Active 0200.0000.0001 15 V01 Ready\n",
+    "expected": {
+      "plan": {
+        "profile": "iosxe",
+        "family": "catalyst-9300",
+        "mode": "privileged-exec",
+        "member": [
+          {
+            "number": 1,
+            "priority": 15
+          },
+          {
+            "number": 2,
+            "priority": 14
+          }
+        ]
+      },
+      "comparison": "different",
+      "requires_hardware_review": true,
+      "members": [
+        {
+          "number": 1,
+          "observed": {
+            "priority": 15,
+            "role": "Active"
+          },
+          "matches": true
+        },
+        {
+          "number": 2,
+          "observed": null,
+          "matches": false
+        }
+      ],
+      "additional_members": []
+    }
+  },
+  {
+    "id": "iosxe-readback-additional",
+    "profile": "iosxe",
+    "family": "catalyst-9300",
+    "source": "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9300-series-switches/white-paper-c11-741468.html",
+    "assumption": "Synthetic show switch table excerpt. Compare only requested priorities. No real hardware identities or election outcome.",
+    "native": "switch 1 priority 15\nswitch 2 priority 14\n",
+    "readback": "Switch# Role Mac Address Priority Version State\n---------------------------------------------------------------\n*1 Active 0200.0000.0001 15 V01 Ready\n2 Standby 0200.0000.0002 14 V01 Ready\n3 Member 0200.0000.0003 7 V01 Ready\n",
+    "expected": {
+      "plan": {
+        "profile": "iosxe",
+        "family": "catalyst-9300",
+        "mode": "privileged-exec",
+        "member": [
+          {
+            "number": 1,
+            "priority": 15
+          },
+          {
+            "number": 2,
+            "priority": 14
+          }
+        ]
+      },
+      "comparison": "matching-priorities",
+      "requires_hardware_review": true,
+      "members": [
+        {
+          "number": 1,
+          "observed": {
+            "priority": 15,
+            "role": "Active"
+          },
+          "matches": true
+        },
+        {
+          "number": 2,
+          "observed": {
+            "priority": 14,
+            "role": "Standby"
+          },
+          "matches": true
+        }
+      ],
+      "additional_members": [
+        3
+      ]
+    }
+  }
+]

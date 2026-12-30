@@ -1,0 +1,27 @@
+module opennv-catalyst-election {
+  yang-version 1.1;
+  namespace "urn:opennv:catalyst-election";
+  prefix election;
+  organization "OpenNV";
+  description
+    "Offline intent for future StackWise elections. It is distinct
+     from configuration inventory and does not predict the active role.";
+  revision 2026-12-30 {
+    description "Model priority actions for Catalyst 3750-X and Catalyst 9300.";
+  }
+  container plan {
+    must "(family = 'catalyst-3750x' and profile = 'ios' and mode = 'global-configuration') or
+          (family = 'catalyst-9300' and profile = 'iosxe' and mode = 'privileged-exec')";
+    leaf profile { type enumeration { enum ios; enum iosxe; } mandatory true; }
+    leaf family { type enumeration { enum catalyst-3750x; enum catalyst-9300; } mandatory true; }
+    leaf mode { type enumeration { enum global-configuration; enum privileged-exec; } mandatory true; }
+    list member {
+      key number;
+      min-elements 1;
+      ordered-by user;
+      must "number <= 8 or ../family = 'catalyst-3750x'";
+      leaf number { type uint8 { range "1..9"; } }
+      leaf priority { type uint8 { range "1..15"; } mandatory true; }
+    }
+  }
+}

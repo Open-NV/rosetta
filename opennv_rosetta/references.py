@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 from dataclasses import dataclass
 from ipaddress import IPv4Address, IPv4Interface, ip_interface
@@ -312,6 +313,22 @@ def check_references(
                 index,
                 sub["source-interface"].casefold() in cli_interfaces,
             )
+    if inventory := device.get("stack-members"):
+        members = {m["number"]: m["model"] for m in inventory["stack-member"]}
+        for index, name in enumerate(sorted(interface_names), 1):
+            # Only physical member/slot/port names carry this reference.
+            # Fixed chassis ports such as Gi0/0 have no stack member ID.
+            match = re.fullmatch(
+                r"(?i)(?:[a-z]*Ethernet|Gi|Te|Fo|Twe|Hu|TenGigE|HundredGigE)([1-9][0-9]*)/([0-9]+)/([0-9]+)",
+                name,
+            )
+            if match:
+                member, slot, port = (int(n) for n in match.groups())
+                ref("stack-provisioned-member", index, member in members)
+                if member in members and slot == 0:
+                    ports = re.search(r"-(12|24|48)", members[member])
+                    if ports:
+                        ref("stack-downlink-port", index, 1 <= port <= int(ports[1]))
     if stack := device.get("stackwise-ports"):
         ref("stackwise-virtual-domain", 1, "stackwise-domain" in device.get("chassis-control", {}))
         for index, row in enumerate(stack["interface"], 1):

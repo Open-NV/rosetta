@@ -5229,6 +5229,29 @@ module opennv-rosetta {
       }
     }
 
+    container stack-members {
+      presence "Explicit persistent member provisioning for a physical Catalyst ring.";
+      description
+        "Reserved switch numbers and exact model tokens. An absent
+         member can be provisioned. Election priority is a separate
+         action, and present hardware cannot be inferred here.";
+      leaf profile {
+        type enumeration { enum ios; enum iosxe; }
+        mandatory true;
+      }
+      list stack-member {
+        key number;
+        min-elements 1;
+        must "number <= 8 or ../profile = 'ios'";
+        leaf number { type uint8 { range "1..9"; } }
+        leaf model {
+          type string {
+            pattern '(ws-c3750x|c9300)-[0-9a-z]+';
+          }
+          mandatory true;
+        }
+      }
+    }
     container stackwise-ports {
       presence "Explicit IOS XE StackWise Virtual port assignments.";
       leaf profile { type enumeration { enum iosxe; } mandatory true; }

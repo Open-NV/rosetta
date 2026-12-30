@@ -12942,6 +12942,387 @@
       }
     }
   },
+  "ios-stack-members-access-boundary": {
+    "native_sha256": "ea735c0675f263723dd45f9841154bf3bc5af8c6413665a379864d9d4ec1bca7",
+    "statements": 6,
+    "syntax_sha256": "c18fc77feadb460144152704226cc09e35c977f73b094ab3bfbab6cfef7a0341",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "GigabitEthernet9/0/24",
+                "routed": false
+              },
+              "name": "GigabitEthernet9/0/24"
+            }
+          ]
+        },
+        "stack-members": {
+          "profile": "ios",
+          "stack-member": [
+            {
+              "model": "ws-c3750x-24p",
+              "number": 9
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-stack-members-access-pair": {
+    "native_sha256": "46eb12df6ecc5f7428ac09b81b711997dfc596b8c0f63874c8dbe1e7a0676f0b",
+    "statements": 11,
+    "syntax_sha256": "bda2d5fae05e58554c613b53673b2201f4323dc85c7ef0780c65d742a9be1f75",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/1",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/1"
+            },
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "GigabitEthernet2/0/48",
+                "routed": false
+              },
+              "name": "GigabitEthernet2/0/48"
+            }
+          ]
+        },
+        "stack-members": {
+          "profile": "ios",
+          "stack-member": [
+            {
+              "model": "ws-c3750x-48p",
+              "number": 1
+            },
+            {
+              "model": "ws-c3750x-48p",
+              "number": 2
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-stack-members-capitalization": {
+    "native_sha256": "a7d356d9c13f8be93b533b0a691f48b381b8bb82869848525b9bc050adb54fa6",
+    "statements": 1,
+    "syntax_sha256": "d2f20ef0308a7899a76a5ce53fcd77f2851ef225cc7e4633ed83dfbbbb738a08",
+    "typed": {
+      "opennv-rosetta:device": {
+        "stack-members": {
+          "profile": "ios",
+          "stack-member": [
+            {
+              "model": "ws-c3750x-48p",
+              "number": 2
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-stack-members-full": {
+    "native_sha256": "ea24025715697ff44c1cf7db21789ca6b693f6ddabd4e6e47f1be93e3ae0dc4e",
+    "statements": 9,
+    "syntax_sha256": "d198c76158c65625773ddfed88c639b34b1809ceac3f2294f0fcafee74622367",
+    "typed": {
+      "opennv-rosetta:device": {
+        "stack-members": {
+          "profile": "ios",
+          "stack-member": [
+            {
+              "model": "ws-c3750x-48p",
+              "number": 1
+            },
+            {
+              "model": "ws-c3750x-48p",
+              "number": 2
+            },
+            {
+              "model": "ws-c3750x-48p",
+              "number": 3
+            },
+            {
+              "model": "ws-c3750x-48p",
+              "number": 4
+            },
+            {
+              "model": "ws-c3750x-48p",
+              "number": 5
+            },
+            {
+              "model": "ws-c3750x-48p",
+              "number": 6
+            },
+            {
+              "model": "ws-c3750x-48p",
+              "number": 7
+            },
+            {
+              "model": "ws-c3750x-48p",
+              "number": 8
+            },
+            {
+              "model": "ws-c3750x-48p",
+              "number": 9
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-stack-members-mixed": {
+    "native_sha256": "dd3ca2faa041b250aa0da4ff9af2ee5536dd250078cda4da07ff9d8a55b1aa9f",
+    "statements": 2,
+    "syntax_sha256": "019728a411219552894f5b9522967f8d45e0fb940891594d83c301f97fbb271c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "stack-members": {
+          "profile": "ios",
+          "stack-member": [
+            {
+              "model": "ws-c3750x-24p",
+              "number": 1
+            },
+            {
+              "model": "ws-c3750x-48p",
+              "number": 2
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-stack-members-mixed-downlinks": {
+    "native_sha256": "3572f85779f993eeed4aaef1600d5a0c5ec11d22e14a679467e420b7d5a2911f",
+    "statements": 11,
+    "syntax_sha256": "f4d81ed63d29f5b4b48e5c9280918e89d1fe3a6fe4724c21fef1893d2cb4ef3e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/24",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/24"
+            },
+            {
+              "config": {
+                "access-vlan": 231,
+                "mode": "access",
+                "name": "GigabitEthernet2/0/48",
+                "routed": false
+              },
+              "name": "GigabitEthernet2/0/48"
+            }
+          ]
+        },
+        "stack-members": {
+          "profile": "ios",
+          "stack-member": [
+            {
+              "model": "ws-c3750x-24p",
+              "number": 1
+            },
+            {
+              "model": "ws-c3750x-48p",
+              "number": 2
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 231
+              },
+              "vlan-id": 231
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-stack-members-pair": {
+    "native_sha256": "3c903525783fab084c09205659a16ab5fbfc600368c891505b19593709ea6086",
+    "statements": 2,
+    "syntax_sha256": "76dbaaab1a692a4f742869983e169c28af54e788d7c2585160a9a17f301e59b7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "stack-members": {
+          "profile": "ios",
+          "stack-member": [
+            {
+              "model": "ws-c3750x-48p",
+              "number": 1
+            },
+            {
+              "model": "ws-c3750x-48p",
+              "number": 2
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-stack-members-sparse": {
+    "native_sha256": "7d6b7d2f0845f9dc16fc63808db9e45ef43cc2facdaaf1a6e6ece34b578c4c04",
+    "statements": 2,
+    "syntax_sha256": "a5bb97c5f6537b069ef174ea3aa9203952f12864df5e2484aa6dd8d37426267d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "stack-members": {
+          "profile": "ios",
+          "stack-member": [
+            {
+              "model": "ws-c3750x-24p",
+              "number": 2
+            },
+            {
+              "model": "ws-c3750x-48p",
+              "number": 9
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-stack-members-sso": {
+    "native_sha256": "f1b5d76baa0057f1da21c7923e164598e3644d33ae92047e6017f9de264d73da",
+    "statements": 4,
+    "syntax_sha256": "2dd1662921b69d3d8fc6dbd08955aec69939cf9161ca4a4a86496b53b2180e43",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "profile": "ios",
+          "supervisor-mode": "sso"
+        },
+        "stack-members": {
+          "profile": "ios",
+          "stack-member": [
+            {
+              "model": "ws-c3750x-48p",
+              "number": 1
+            },
+            {
+              "model": "ws-c3750x-48p",
+              "number": 2
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-stack-members-ws-c3750x-12s": {
+    "native_sha256": "62a837185c2214daa12a0038e006d30fa20f955e29026c071e59edb89270739d",
+    "statements": 1,
+    "syntax_sha256": "e5b825916dc7e1f075591b4a4d0f9133368c37ef6575a179d4896bae2177b812",
+    "typed": {
+      "opennv-rosetta:device": {
+        "stack-members": {
+          "profile": "ios",
+          "stack-member": [
+            {
+              "model": "ws-c3750x-12s",
+              "number": 1
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-stack-members-ws-c3750x-24p": {
+    "native_sha256": "fc6f6537307ee75ca9d998ab0e6a80124320ab1e828a9b9435f8675fb544b382",
+    "statements": 1,
+    "syntax_sha256": "879e4488ef61190a03cc53829a0d4ebb5830b07314ac923f1cf50beac75cea91",
+    "typed": {
+      "opennv-rosetta:device": {
+        "stack-members": {
+          "profile": "ios",
+          "stack-member": [
+            {
+              "model": "ws-c3750x-24p",
+              "number": 2
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-stack-members-ws-c3750x-24s": {
+    "native_sha256": "40dd416ff3fc4fae9667f8d74a37f823160dc32519d480f43cbff42582977b99",
+    "statements": 1,
+    "syntax_sha256": "4058b5e51df11069e0f58109cc4e156062dabfe84bee96ae9dce961928dcaad7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "stack-members": {
+          "profile": "ios",
+          "stack-member": [
+            {
+              "model": "ws-c3750x-24s",
+              "number": 3
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-stack-members-ws-c3750x-48p": {
+    "native_sha256": "8d82cb08ad4f12e45d6370a238c665c6da9b6a395d868a98930410a2128413e9",
+    "statements": 1,
+    "syntax_sha256": "3e2d0ee8d59d06f420a54fa02f02feea6603587526339919e1c214879b07adb6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "stack-members": {
+          "profile": "ios",
+          "stack-member": [
+            {
+              "model": "ws-c3750x-48p",
+              "number": 4
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-static-bridge-fdb": {
     "native_sha256": "d9a203293b74d105b8af2852af785d56c8cec76d6b6a88002a7c9625cb1c81ff",
     "statements": 1,

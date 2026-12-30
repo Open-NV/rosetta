@@ -90,6 +90,7 @@ from . import (
     sonic_redistribution,
     sonic_storm,
     sonic_switching,
+    stack_members,
     stackwise_ports,
     telemetry,
     trust_profiles,
@@ -162,6 +163,7 @@ FEATURES = {
     "eos-boot": eos_boot,
     "eos-packages": eos_packages,
     "chassis-control": chassis_control,
+    "stack-members": stack_members,
     "stackwise-ports": stackwise_ports,
     "iox": iox,
     "lisp-itr": lisp_itr,
@@ -285,6 +287,12 @@ def projections(platform):
 def validate(device):
     if "xr-rsvp" in device and device.get("xr-te", {}).get("rsvp"):
         raise ConfigError("Do not combine two owners of the XR RSVP interface hierarchy")
+    if "stack-members" in device and (
+        "stackwise-ports" in device
+        or "ios-instant-access" in device
+        or device.get("chassis-control", {}).keys() & {"virtual-switch", "stackwise-domain"}
+    ):
+        raise ConfigError("Physical StackWise member provisioning conflicts with virtual switching")
     eos_segment.validate_device(device)
     if "eos-interconnect" in device and (
         "bgp" in device.get("routing", {}) or "flowspec" in device
@@ -445,7 +453,7 @@ def render(profile, device, native):
             # Declare named security zones and policies before attaching ports.
             native = module.render(profile, data) + native
             continue
-        if key == "chassis-control" and profile == "iosxe":
+        if key == "stack-members" or (key == "chassis-control" and profile == "iosxe"):
             native = module.render(profile, data) + native
             continue
         if key in {"sdwan-l2vpn", "cisco-l2vpn"}:

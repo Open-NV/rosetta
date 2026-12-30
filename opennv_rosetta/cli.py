@@ -20,7 +20,6 @@ from . import (
     translate,
     validate,
 )
-from .audit import audit
 from .cybervision import check_cybervision
 from .ethernet_pair import check_ethernet_pair
 from .extranet import check_extranet
@@ -132,6 +131,14 @@ def main():
     exchange.add_argument("agreement", type=Path)
     exchange.add_argument("input", type=Path, metavar="left")
     exchange.add_argument("peer", type=Path, metavar="right")
+    stack = commands.add_parser(
+        "audit-stack-priority",
+        help="Check a Catalyst stack election plan and optional show switch table offline",
+    )
+    stack.add_argument("platform", choices=("ios", "iosxe"))
+    stack.add_argument("family", choices=("catalyst-3750x", "catalyst-9300"))
+    stack.add_argument("input", type=Path)
+    stack.add_argument("--readback", type=Path, help="Header and rows from show switch")
     operation = commands.add_parser(
         "audit-operation", help="Check capture setup or a session/checkpoint command offline"
     )
@@ -192,6 +199,19 @@ def main():
     )
     args = cli.parse_args()
     try:
+        if args.action == "audit-stack-priority":
+            from .stack_audit import audit, read
+
+            result = audit(
+                args.platform,
+                args.family,
+                read(args.input),
+                read(args.readback) if args.readback else None,
+            )
+            print(json.dumps(result, indent=2))
+            if result["comparison"] == "different":
+                raise SystemExit(1)
+            return
         if args.action == "check-fleet":
             batch = check_fleet(args.input, require_all_profiles=args.require_all_profiles)
             print(json.dumps(asdict(batch), indent=2))
@@ -529,6 +549,8 @@ def main():
     except (ConfigError, OSError, UnicodeError) as exc:
         if args.action == "audit-macsec-template":
             cli.error("Cannot read or validate a placeholder-only MACsec template")
+        if args.action == "audit-stack-priority":
+            cli.error("Cannot validate the requested Catalyst stack plan or table")
         if args.action == "audit-operation":
             cli.error("Cannot read or validate the offline declaration")
         if args.action in {"parse-supermicro-igmp", "translate-supermicro-igmp"}:
