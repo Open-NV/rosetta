@@ -10,6 +10,24 @@ The default local image path is `~/Downloads/c8000v-universalk9_8G_serial.17.18.
 
 The host verifies the local image digest, streams it into the private container storage as a root-owned mode-0400 file, and verifies it again inside the container. QEMU opens the container copy read-only with snapshot mode so guest disk writes go to an ephemeral overlay and are discarded when the runner exits. Only after successful readback does the host copy the sanitized capture out to `~/Library/Caches/opennv-rosetta/c8000v/captures/` with private permissions. A stale capture is removed before every guest run. The host keeps the complete runner log private in the same cache and prints only explicit stage messages. No host file bind mounts are used.
 
+## Routing
+
+[Dual-stack BGP and OSPF export](../../docs/iosxe-routing.md) tests 31
+declarations under up to two parent commands. Use the local disk described
+above. Confirm no previous network OS is running before launching.
+
+```sh
+bash lab/c8000v/run.sh build
+export ROSETTA_CACHE_DIR="$(mktemp -d)"
+bash lab/c8000v/run.sh routing
+python3 lab/c8000v/replay_routing.py "$ROSETTA_CACHE_DIR/captures/c8000v-routing.psv"
+```
+
+The [plan](routing.psv) records a setting ID, its parent, mode or leaf, the
+input command and one optional readback spelling. Only the fourth field is
+sent as a setting. The [replay](replay_routing.py) checks the plan digest and
+observation order and withholds credit for incomplete or unstable results.
+
 ## Ethernet handoff
 
 The [handoff guide](../../docs/iosxe-handoff.md) maps the [fixed candidate](handoff.psv) to the [combined parser input](../../fixtures/devices/iosxe-handoff/candidate.cfg). Run `bash lab/c8000v/run.sh build` after a runner change. With a local licensed disk, an empty external `ROSETTA_CACHE_DIR` and no other network OS active, run `bash lab/c8000v/run.sh handoff` from the repository root. This uses the same single guest and private NICs as the tunnel experiment. The runner checks the plan hash before QEMU starts.

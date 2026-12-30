@@ -73,7 +73,12 @@ proc routing_mode {id mode} {
     set child {ROSETTA-C8000V\(config[-a-zA-Z0-9_]+\)# *$}
     lassign [handoff_command $cmds($id) $id $mode $child] status prompt
     if {$status ne "accepted"} { return [list $status $mode] }
-    if {[regexp $mode $prompt]} { error "routing header did not enter a submode" }
+    if {[regexp $mode $prompt]} {
+        # An unchanged nested prompt is inconclusive even when no known
+        # diagnostic matched. Never send children in the previous context.
+        puts stderr "C8000V stage: routing $id no submode transition"
+        return [list error $mode]
+    }
     set after [string map [list "(" "\\(" ")" "\\)"] $prompt]
     append after { *$}
     return [list $status $after]

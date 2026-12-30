@@ -101,7 +101,7 @@ rm -f /captures/c8000v-fabric-bgp-checkpoint.txt /captures/c8000v-fabric-base.tx
 if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = routing ]; then
     target=/captures/c8000v-routing.psv
     test ! -e "$target"
-    echo 'e10d62de1325b5d4e2f981cb2db6d83f3f187891ebde79760627b1ae8c9c8bea  /lab/routing.psv' | sha256sum -c - >/dev/null
+    echo 'fcb741f2c7c1104bdb8dbbd5d7c8ecc4511423ccb731e538264a78c10619b7a1  /lab/routing.psv' | sha256sum -c - >/dev/null
     export ROSETTA_C8000V_SETTLE=1
     timeout --signal=TERM --kill-after=30s 50m expect -f /lab/run-c8000v.exp "$image" "$target"
     test -s "$target"

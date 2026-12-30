@@ -59,6 +59,9 @@ while True:
         print("end")
     else:
         key, ctx, kind, _, alias = next(r for r in rows if (parent, cmd) == (r[1],r[3]))
+        if key == "ipv6" and scenario == "no-transition":
+            print("% Family unavailable")
+            continue
         if key == "peer-policy" and scenario == "reject":
             print("% Invalid input detected")
             continue
@@ -107,7 +110,7 @@ def test_routing(tmp_path, scenario):
     result, path = run_console(tmp_path, scenario)
     assert result.returncode == 0, result.stderr
     observed = routing.replay(path)
-    assert len(observed) == 30
+    assert len(observed) == 31
     assert observed["client6"]["observed"] == "neighbor 2001:DB8:100::2 remote-as 64512"
     assert observed["reflect"]["grade"] == "input"
     assert observed["reflect6"]["grade"] == "alias"
@@ -138,3 +141,14 @@ def test_replay_rejects_corruption(tmp_path):
             routing.replay(path)
     path.write_text(data.replace("paths6|accepted", "paths6|error"))
     assert routing.replay(path)["paths6"] == {"grade": "conflict", "observed": None}
+
+
+def test_no_mode_transition_still_reads_other_families(tmp_path):
+    result, path = run_console(tmp_path, "no-transition")
+    assert result.returncode == 0, result.stderr
+    observed = routing.replay(path)
+    assert observed["ipv6"]["grade"] == "error"
+    assert observed["paths6"]["grade"] == "skipped"
+    assert observed["export"]["grade"] == "input"
+    assert observed["paths"]["grade"] == "input"
+    assert observed["v6-routing"]["grade"] == "input"

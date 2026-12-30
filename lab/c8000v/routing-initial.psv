@@ -1,0 +1,30 @@
+filter|-|leaf|ip prefix-list LAB-IN seq 10 permit 198.51.100.0/24|
+policy|-|mode|route-map LAB-IN permit 10|
+match|policy|leaf|match ip address prefix-list LAB-IN|
+ospf|-|mode|router ospf 120|
+ospf-id|ospf|leaf|router-id 192.0.2.120|
+bgp|-|mode|router bgp 64512|
+bgp-id|bgp|leaf|bgp router-id 192.0.2.1|
+logs|bgp|leaf|bgp log-neighbor-changes|
+med|bgp|leaf|bgp bestpath med missing-as-worst|
+session|bgp|mode|template peer-session LAB-EBGP|
+as|session|leaf|remote-as 64513|
+peer-policy|bgp|mode|template peer-policy LAB-IN|
+inbound|peer-policy|leaf|route-map LAB-IN in|
+inherit|bgp|leaf|neighbor 192.0.2.3 inherit peer-session LAB-EBGP|
+client|bgp|leaf|neighbor 192.0.2.2 remote-as 64512|
+client6|bgp|leaf|neighbor 2001:db8:100::2 remote-as 64512|neighbor 2001:DB8:100::2 remote-as 64512
+ipv4|bgp|mode|address-family ipv4 unicast|address-family ipv4
+activate|ipv4|leaf|neighbor 192.0.2.2 activate|
+reflect|ipv4|leaf|neighbor 192.0.2.2 route-reflector-client|
+limit|ipv4|leaf|neighbor 192.0.2.2 maximum-prefix 100 80 warning-only|
+external|ipv4|leaf|neighbor 192.0.2.3 activate|
+policy-link|ipv4|leaf|neighbor 192.0.2.3 inherit peer-policy LAB-IN|neighbor 192.0.2.3 inherit peer-policy LAB-IN 1
+paths|ipv4|leaf|bgp additional-paths select best 2|
+export|ipv4|leaf|redistribute ospf 120 route-map LAB-IN|
+ipv6|bgp|mode|address-family ipv6 unicast|address-family ipv6
+activate6|ipv6|leaf|neighbor 2001:db8:100::2 activate|neighbor 2001:DB8:100::2 activate
+reflect6|ipv6|leaf|neighbor 2001:db8:100::2 route-reflector-client|neighbor 2001:DB8:100::2 route-reflector-client
+limit6|ipv6|leaf|neighbor 2001:db8:100::2 maximum-prefix 200 85 restart 9|neighbor 2001:DB8:100::2 maximum-prefix 200 85 restart 9
+community6|ipv6|leaf|neighbor 2001:db8:100::2 send-community both|neighbor 2001:DB8:100::2 send-community both
+paths6|ipv6|leaf|bgp additional-paths select best 3|

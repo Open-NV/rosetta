@@ -1,3 +1,4 @@
+v6-routing|-|leaf|ipv6 unicast-routing|
 filter|-|leaf|ip prefix-list LAB-IN seq 10 permit 198.51.100.0/24|
 policy|-|mode|route-map LAB-IN permit 10|
 match|policy|leaf|match ip address prefix-list LAB-IN|

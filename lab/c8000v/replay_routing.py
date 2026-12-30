@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 PLAN = Path(__file__).with_name("routing.psv")
-PLAN_SHA256 = "e10d62de1325b5d4e2f981cb2db6d83f3f187891ebde79760627b1ae8c9c8bea"
+PLAN_SHA256 = "fcb741f2c7c1104bdb8dbbd5d7c8ecc4511423ccb731e538264a78c10619b7a1"
 
 
 def plan():
