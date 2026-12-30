@@ -770,3 +770,12 @@ source prefix and a valid return-path control.
 ## EoGRE serial evidence
 
 The sixth trial matched 37 settings in both reads. The first trial had five unstable selections, and trials two through five stopped without a complete comparison. See the [selected per-interface comparisons](../../docs/iosxe-eogre.md#catalyst-8000v-171805-observations).
+
+## Detached AAA lists and view definitions
+
+Reserve the single lab slot and use a new private cache for each launch. Run `bash lab/c8000v/run.sh build` before the experiment. Each command below starts a separate disposable guest. Confirm removal before running another image.
+
+- `bash lab/c8000v/run.sh accounting` uses [19 fixed inputs](accounting.cfg), including explicit activation. No login list is attached. It saves the command status and exact presence bits in a zero-target baseline and two subsequent running configuration reads. The [first capture](../../fixtures/captures/iosxe/c8000v-accounting/trial-1/observations.json) retained 16 exact matches. The two matched configurations are projections in plan order.
+- `bash lab/c8000v/run.sh audit` runs the [follow-up](audit.cfg) with controls for RADIUS, TACACS+, disabled accounting and detached SNMP views. It retains only admitted lines in sorted order, counts unclassified statements within the selected scopes and records diagnostic categories without their messages.
+
+A return code of 3 flags a readback or diagnostic difference. Inspect the sanitized observations before assigning a cause. The guest has no connected collector or SNMP client. Never apply these examples to a live access path.

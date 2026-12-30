@@ -1,0 +1,135 @@
+[
+  {
+    "index": 1,
+    "input": "aaa new-model",
+    "status": "accepted",
+    "first": true,
+    "second": true
+  },
+  {
+    "index": 2,
+    "input": "aaa authentication login LAB-LOGIN group tacacs+ local",
+    "status": "accepted",
+    "first": true,
+    "second": true
+  },
+  {
+    "index": 3,
+    "input": "aaa authorization exec LAB-EXEC group tacacs+ local",
+    "status": "accepted",
+    "first": true,
+    "second": true
+  },
+  {
+    "index": 4,
+    "input": "aaa authorization commands 0 LAB-COMMANDS group tacacs+ local",
+    "status": "accepted",
+    "first": true,
+    "second": true
+  },
+  {
+    "index": 5,
+    "input": "aaa authorization commands 1 LAB-COMMANDS group tacacs+ if-authenticated",
+    "status": "accepted",
+    "first": true,
+    "second": true
+  },
+  {
+    "index": 6,
+    "input": "aaa authorization commands 5 LAB-COMMANDS group tacacs+",
+    "status": "accepted",
+    "first": true,
+    "second": true
+  },
+  {
+    "index": 7,
+    "input": "aaa authorization commands 15 LAB-COMMANDS group tacacs+ local",
+    "status": "accepted",
+    "first": true,
+    "second": true
+  },
+  {
+    "index": 8,
+    "input": "aaa accounting exec default start-stop group tacacs+",
+    "status": "accepted",
+    "first": true,
+    "second": true
+  },
+  {
+    "index": 9,
+    "input": "aaa accounting exec LAB-STOP stop-only group radius",
+    "status": "accepted",
+    "first": true,
+    "second": true
+  },
+  {
+    "index": 10,
+    "input": "aaa accounting exec LAB-ORDER start-stop group tacacs+ group radius",
+    "status": "accepted",
+    "first": true,
+    "second": true
+  },
+  {
+    "index": 11,
+    "input": "aaa accounting exec LAB-BOTH start-stop broadcast group tacacs+ group radius",
+    "status": "accepted",
+    "first": true,
+    "second": true
+  },
+  {
+    "index": 12,
+    "input": "aaa accounting commands 0 LAB-COMMANDS stop-only group tacacs+",
+    "status": "accepted",
+    "first": true,
+    "second": true
+  },
+  {
+    "index": 13,
+    "input": "aaa accounting commands 1 LAB-COMMANDS start-stop group tacacs+",
+    "status": "accepted",
+    "first": true,
+    "second": true
+  },
+  {
+    "index": 14,
+    "input": "aaa accounting commands 5 LAB-COMMANDS stop-only group radius",
+    "status": "accepted",
+    "first": false,
+    "second": false
+  },
+  {
+    "index": 15,
+    "input": "aaa accounting commands 15 LAB-COMMANDS start-stop group tacacs+ group radius",
+    "status": "accepted",
+    "first": false,
+    "second": false
+  },
+  {
+    "index": 16,
+    "input": "aaa accounting commands 15 LAB-BOTH start-stop broadcast group tacacs+ group radius",
+    "status": "accepted",
+    "first": false,
+    "second": false
+  },
+  {
+    "index": 17,
+    "input": "aaa accounting connection LAB-LINK start-stop group tacacs+",
+    "status": "accepted",
+    "first": true,
+    "second": true
+  },
+  {
+    "index": 18,
+    "input": "aaa accounting network LAB-NET stop-only group radius",
+    "status": "accepted",
+    "first": true,
+    "second": true
+  },
+  {
+    "index": 19,
+    "input": "aaa accounting system default start-stop group tacacs+",
+    "status": "accepted",
+    "first": true,
+    "second": true
+  }
+]

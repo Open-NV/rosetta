@@ -27,9 +27,7 @@ def cases(profile):
 
 
 MANAGED = {
-    key: value
-    for key, value in cases("iosxe_sdwan").items()
-    if key.startswith("iosxe-sdwan-ha-") and not key.endswith("-application-scope")
+    key: value for key, value in cases("iosxe_sdwan").items() if key.startswith("iosxe-sdwan-ha-")
 }
 
 
@@ -80,7 +78,7 @@ def test_ha_controller_and_synchronization_dependencies():
     "source",
     [
         "redundancy",
-        "redundancy\n application redundancy",
+        "redundancy\n application redundancy\n application redundancy",
         "redundancy\n application redundancy\n  group 1",
         "redundancy\n application redundancy\n  group 1\n   vpn 512",
         "redundancy\n application redundancy\n  group 1\n   vpn 65531",

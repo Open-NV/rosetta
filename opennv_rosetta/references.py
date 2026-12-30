@@ -1091,10 +1091,11 @@ def check_references(
     for index, instance in enumerate(device.get("xr-mstp", {}).get("xr-mstp-instance", []), 1):
         for port in instance["xr-mstp-port"]:
             ref("xr-mstp-interface", index, port["interface-name"] in interface_names)
-    for index, row in enumerate(aaa.get("method-list", []), 1):
+    methods = [*aaa.get("method-list", []), *aaa.get("command-method-list", [])]
+    for index, row in enumerate(methods, 1):
         if row["profile"] in {"ios", "iosxe"}:
             ref("aaa-new-model", index, aaa.get("enabled") is True)
-        for method in row["method"]:
+        for method in row.get("method", []):
             if method in xr_accounting_only and row["kind"] == "authentication-login":
                 ref("aaa-xr-radius-login-disabled", index, False)
             if method in {"group radius", "radius"}:

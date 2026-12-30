@@ -51,7 +51,7 @@ The [regression suite](../tests/opennv/test_xr_iccp.py) checks inconsistent sett
 
 ## Managed IOS XE firewall HA
 
-The [Cisco firewall HA guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-cisco-catalyst-sd-wan-firewall-high-availability.html) describes IOS XE Catalyst SD-WAN 17.15.1a and Manager 20.15.1. Rosetta follows its group examples, including group-level `path-optimization`. Verify command placement in the Manager preview for the target release. Use `check-sdwan-pair` for the separate L2VPN workflow.
+The [Cisco firewall HA guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-cisco-catalyst-sd-wan-firewall-high-availability.html) describes IOS XE Catalyst SD-WAN 17.15.1a and Manager 20.15.1. The [qualified parent commands](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-high-availability.html) `redundancy` and `application redundancy` can appear without a group. Rosetta records this scope with `application-enabled: true`, emits both exits in a Manager add-on and flags the missing groups for review. Pair qualification requires actual groups. Group rows remain subject to the strict checks below. Rosetta follows the documented group examples, including group-level `path-optimization`. Verify command placement in the Manager preview for the target release. Use `check-sdwan-pair` for the separate L2VPN workflow.
 
 ```sh
 rosetta check-pair iosxe_sdwan docs/examples/redundancy/iosxe_sdwan-left.cfg \

@@ -18,7 +18,11 @@ module opennv-rosetta {
        IOS XR ASR 9000 host. Retain the exit port of a fully specified
        IOS or autonomous IOS XE IPv4 Ethernet static route.
        Preserve VyOS IPv4 and IPv6 static BFD clients, per-path
-       overrides, interface paths and scoped discard behavior.";
+       overrides, interface paths and scoped discard behavior.
+       Retain managed IOS XE application redundancy and DHCP smart relay
+       scope, Cisco privilege-specific command authorization and
+       accounting, and EXEC, network, connection and system accounting.
+       Preserve Cisco and EOS SNMP view subtree selection and exclusions.";
   }
   revision 2026-12-29 {
     description
@@ -4609,6 +4613,27 @@ module opennv-rosetta {
         }
       }
     }
+    container snmp-views {
+      presence "View definitions without any community, user or group bindings.";
+      leaf profile {
+        type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum eos; }
+        mandatory true;
+      }
+      list view-rule {
+        key "name subtree";
+        must "../profile != 'iosxe_sdwan' or action = 'include'";
+        must "../profile != 'eos' or not(contains(subtree, '*'))";
+        ordered-by user;
+        min-elements 1;
+        max-elements 256;
+        leaf name { type string { length "1..32"; } }
+        leaf subtree {
+          type string { length "1..255"; }
+          description "Native OID spelling, including qualified wildcard arcs.";
+        }
+        leaf action { type enumeration { enum include; enum exclude; } mandatory true; }
+      }
+    }
     container snmp-notifications {
       presence "SNMP notification generation settings";
       leaf profile {
@@ -5106,7 +5131,12 @@ module opennv-rosetta {
     }
     container managed-ha {
       presence "Manager-owned application redundancy on supported IOS XE SD-WAN edges.";
-      must "group or rii";
+      must "group or rii or application-enabled";
+      leaf application-enabled {
+        type boolean;
+        must ". = 'true' and not(../group)";
+        description "An explicit application redundancy hierarchy without a configured group.";
+      }
       leaf profile { type enumeration { enum iosxe_sdwan; } mandatory true; }
       list group {
         key id;
@@ -5600,7 +5630,34 @@ module opennv-rosetta {
     }
 
     container aaa-servers {
-      description "AAA endpoints and ordered method lists for login, EXEC, wired authentication, network authorization and 802.1X accounting. Credentials and line bindings are excluded.";
+      description "AAA endpoints, ordered authentication, authorization and accounting methods. Credentials and line bindings are excluded.";
+      grouping accounting-settings {
+        leaf accounting-mode {
+          when "starts-with(../kind, 'accounting-')";
+          type enumeration { enum start-stop; enum stop-only; enum none; }
+          mandatory true;
+          must ". != 'none' or (../profile != 'iosxe_sdwan' and not(../broadcast))";
+          must "../kind != 'accounting-dot1x' or . = 'start-stop'";
+        }
+        leaf broadcast {
+          when "starts-with(../kind, 'accounting-') and (../profile = 'ios' or ../profile = 'iosxe')";
+          type boolean;
+          must ". = 'true'";
+          description "Send records to each group instead of using sequential fallback.";
+        }
+        leaf broadcast-logger {
+          when "../kind = 'accounting-commands' and ../profile = 'iosxe_sdwan'";
+          type boolean;
+          must ". = 'true' and ../accounting-mode = 'start-stop' and count(../method) = 2";
+          description "The managed broadcast logger keywords occur between two ordered groups.";
+        }
+        leaf implicit-default {
+          when "starts-with(../kind, 'accounting-') and ../profile = 'iosxe_sdwan' and ../name = 'default'";
+          type boolean;
+          must ". = 'true'";
+          description "The managed CLI omitted the default keyword.";
+        }
+      }
       leaf enabled {
         type boolean;
         must ". = 'true'";
@@ -5726,22 +5783,31 @@ module opennv-rosetta {
             enum authentication-dot1x;
             enum authorization-network;
             enum accounting-dot1x;
+            enum accounting-exec;
+            enum accounting-network;
+            enum accounting-system;
+            enum accounting-connection;
           }
           mandatory true;
         }
-        leaf accounting-mode {
-          when "../kind = 'accounting-dot1x'";
-          type enumeration { enum start-stop; }
-          mandatory true;
-        }
-        leaf broadcast {
-          when "../kind = 'accounting-dot1x'";
-          type boolean;
-          must ". = 'true'";
-          description "Send records to each group instead of using sequential fallback.";
-        }
+        uses accounting-settings;
+        must "not(starts-with(kind, 'accounting-')) or kind = 'accounting-dot1x' or profile = 'ios' or profile = 'iosxe' or profile = 'iosxe_sdwan'";
+        must "not(starts-with(kind, 'accounting-')) or (kind != 'accounting-system' and profile != 'iosxe_sdwan') or name = 'default'";
         leaf name { type identifier; mandatory true; }
-        leaf-list method { type string { length "1..80"; } min-elements 1; ordered-by user; }
+        must "(accounting-mode = 'none' and not(method)) or (not(accounting-mode = 'none') and method)";
+        leaf-list method { type string { length "1..80"; } ordered-by user; }
+      }
+      list command-method-list {
+        key "profile kind privilege-level name";
+        ordered-by user;
+        leaf profile { type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; } }
+        leaf kind { type enumeration { enum authorization-commands; enum accounting-commands; } }
+        leaf privilege-level { type uint8 { range "0..15"; } }
+        uses accounting-settings;
+        must "kind != 'accounting-commands' or profile != 'iosxe_sdwan' or name = 'default'";
+        leaf name { type identifier; mandatory true; }
+        must "(accounting-mode = 'none' and not(method)) or (not(accounting-mode = 'none') and method)";
+        leaf-list method { type string { length "1..80"; } ordered-by user; }
       }
       list server {
         key "protocol address";
@@ -6150,9 +6216,18 @@ module opennv-rosetta {
         leaf agent-relay-mode { type enumeration { enum forward; enum discard; enum append; enum replace; } }
       }
       container global {
-        presence "Global relay source-interface configuration.";
+        presence "Global relay source-interface or smart relay configuration.";
+        must "source-interface or smart-relay";
         leaf profile { type cli-profile; mandatory true; }
-        leaf source-interface { type string { length "1..64"; } mandatory true; }
+        leaf source-interface {
+          type string { length "1..64"; }
+          must "../profile = 'iosxe' or ../profile = 'nxos'";
+        }
+        leaf smart-relay {
+          type boolean;
+          must "../profile = 'iosxe_sdwan'";
+          description "Explicit global state for DHCPv4 relay gateway address selection.";
+        }
       }
     }
     container packet-filters {

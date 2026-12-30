@@ -86,7 +86,7 @@ def test_custom_group_must_be_defined_but_global_radius_is_supported():
     [
         "aaa authentication login default none\n",
         "aaa authentication login default group radius none\n",
-        "aaa accounting exec default start-stop group tacacs+\n",
+        "aaa accounting exec default start-only group tacacs+\n",
         "aaa authentication login default local\naaa authentication login default group radius\n",
         "aaa authentication login default group radius local local\n",
         "aaa authentication login default group radius group tacacs+ local group LAB group OTHER\n",
@@ -97,11 +97,11 @@ def test_unsupported_or_ambiguous_method_forms_fail_closed(native):
         parse("iosxe", native)
 
 
-def test_line_binding_and_command_authorization_are_outside_subset():
+def test_line_bindings_and_invalid_command_privilege_fail_closed():
     with pytest.raises(ConfigError):
         parse("iosxe", "line vty 0 4\n login authentication LAB\n")
     with pytest.raises(ConfigError):
-        parse("iosxe", "aaa authorization commands 15 LAB group tacacs+\n")
+        parse("iosxe", "aaa authorization commands 16 LAB group tacacs+\n")
 
 
 def test_activation_and_method_list_profile_are_preserved_and_validated():

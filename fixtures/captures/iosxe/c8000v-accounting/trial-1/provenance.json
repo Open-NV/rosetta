@@ -1,0 +1,44 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "trial": 1,
+  "candidate": "lab/c8000v/accounting.cfg",
+  "started_utc": "2026-12-30T12:23:04Z",
+  "finished_utc": "2026-12-30T12:45:14Z",
+  "container_image_id": "sha256:f018e74a470463bf51214454018b90d7a6a96245d3a6d12ea92e852608417262",
+  "removed": true,
+  "runner_revision": "01a46b7d9e30644629a8d63a450d0bd508248514",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "6b0b3c5d71997e7a8a4376fb3505670f77fc7e16728a8621caa908f6ea1de7f7",
+    "lab/c8000v/run.sh": "41e20251976b97e54adc8e050c9ef42a25cbd131bbd30657b2a475f3af7f8c22",
+    "lab/c8000v/run-container.sh": "2cef5c46b00dfb7dde9fbb7809c3abea355d54b437f9b6705439c93ce39df921",
+    "lab/c8000v/run-c8000v.exp": "abf886a65b79a33d1ccbeb2409ecfa94db91c39bba898773710a035d84edde78",
+    "lab/c8000v/run-c8000v-te.exp": "27b8fe8ba94e2405d3fdbac509cd9752f6da143a61fbb9687e4bc0c49f57c777",
+    "lab/c8000v/run-c8000v-eogre.exp": "db0b150bb067b627289a9920b441265f240ebf02f6e376ef1a2beee6ed15b36b",
+    "lab/c8000v/run-c8000v-handoff.exp": "cd263d92276057ecca2f168a61513b087a24724c5b8e9ff6fe3d3c751e3de63a",
+    "lab/c8000v/run-c8000v-accounting.exp": "90584864becde6a44c320bb008962670df75b44ce727815605e0b35ccf2bc88a",
+    "lab/c8000v/accounting.cfg": "b58f1e7e9a9d1a645bbadc70f465ef43b8ff7a902d826698a23630aae403bf1e",
+    "lab/c8000v/replay_accounting.py": "c8aba35d26f074327d60d23f2b420b265b6ad7ec4c19fa88098f618a52560e75"
+  },
+  "artifact_sha256": {
+    "observations.json": "25d4412da90dbb822ef99898ba4eb094266536b5112ca0e5d1bbdb976ebd16ae",
+    "matched-1.cfg": "8815a875c145208d3443febddeb2b125e3c529be321efa01cbc7011b8b23d0a6",
+    "matched-2.cfg": "8815a875c145208d3443febddeb2b125e3c529be321efa01cbc7011b8b23d0a6"
+  },
+  "projection_sha256": "37a955b869f0ff1cc0c0525838686bfc647539a058ddb1292ff1301343bd24ae",
+  "exit_code": 3,
+  "accepted": 19,
+  "matched_both": 16,
+  "expected_lines": 19,
+  "scope": "Autonomous CLI only. The initial read matched zero plan lines. Each saved configuration lists only exact matches in input order from one subsequent read. No line binding, login, policy decision or delivery to a collector was tested."
+}

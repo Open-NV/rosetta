@@ -234,6 +234,79 @@
       }
     }
   },
+  "iosxe-aaa-authenticated-fallback": {
+    "native_sha256": "f87ae988ba521099fd41b94a62dc65bbd69865660d42ebda1b726ad052ffc2cd",
+    "statements": 1,
+    "syntax_sha256": "bae639ecce21ae5854ed9a365ba2206af429a68e7b5dd6a63ceb0b59b731ff0a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "command-method-list": [
+            {
+              "kind": "authorization-commands",
+              "method": [
+                "group tacacs+",
+                "if-authenticated"
+              ],
+              "name": "PRIVILEGED",
+              "privilege-level": 15,
+              "profile": "iosxe"
+            }
+          ],
+          "group": [],
+          "server": []
+        }
+      }
+    }
+  },
+  "iosxe-aaa-authorization-disabled": {
+    "native_sha256": "a02a4248a4e52c1b9e847407ac0c338d671a1abc1bc7b69321533bb93cb54a27",
+    "statements": 1,
+    "syntax_sha256": "addb30b405ea1ea42cc25d742752b133912f7c9c67eb38228be443e1b78d16db",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "command-method-list": [
+            {
+              "kind": "authorization-commands",
+              "method": [
+                "none"
+              ],
+              "name": "default",
+              "privilege-level": 1,
+              "profile": "iosxe"
+            }
+          ],
+          "group": [],
+          "server": []
+        }
+      }
+    }
+  },
+  "iosxe-aaa-connection-start-stop": {
+    "native_sha256": "338966eaa665822e2fbe91b30946f4a0c6aa6d601272867a3f8986488c16e045",
+    "statements": 1,
+    "syntax_sha256": "88fcb398007c85b0b3a516953ce67f2b01245b3708cc9527ccb75a1d099030e0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "method-list": [
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-connection",
+              "method": [
+                "group tacacs+"
+              ],
+              "name": "REMOTE",
+              "profile": "iosxe"
+            }
+          ],
+          "server": []
+        }
+      }
+    }
+  },
   "iosxe-aaa-exec-authorization-list": {
     "native_sha256": "7b7acd955d58c53cab4ebf49ebf0e0e4781bf7f00d14671d8af3cc53b34b072a",
     "statements": 2,
@@ -250,6 +323,51 @@
                 "group tacacs+"
               ],
               "name": "LAB-EXEC",
+              "profile": "iosxe"
+            }
+          ],
+          "server": []
+        }
+      }
+    }
+  },
+  "iosxe-aaa-exec-default": {
+    "native_sha256": "5e5b70cd96a3611927a76865c240fdccfc2757fa86e7ef017b82c98f2dd8a132",
+    "statements": 1,
+    "syntax_sha256": "8304681d08215010f89fa274dc16a7de2716476744e1545e1dc9bc06c501d9f4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "method-list": [
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-exec",
+              "method": [
+                "group tacacs+"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": []
+        }
+      }
+    }
+  },
+  "iosxe-aaa-exec-disabled": {
+    "native_sha256": "77c4127858a1c584787a47764ec3256f7e682261e7da65c01a7bbf54af5a84ad",
+    "statements": 1,
+    "syntax_sha256": "d6be0653d27d55cba611e83278361245f644e5b3137c58d7e557e671c8cc8e65",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "method-list": [
+            {
+              "accounting-mode": "none",
+              "kind": "accounting-exec",
+              "name": "BYPASS",
               "profile": "iosxe"
             }
           ],
@@ -277,6 +395,353 @@
               "profile": "iosxe"
             }
           ],
+          "server": []
+        }
+      }
+    }
+  },
+  "iosxe-aaa-named-collector": {
+    "native_sha256": "08b4d8624e2314e40c10aba8553743183a8798f78dd41ae0a2d8fa06c3ed310c",
+    "statements": 4,
+    "syntax_sha256": "a6f1c118e73b461f434c37cc944474d831f91491a72ea3d743393ec5bd92fdeb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [
+            {
+              "member": [
+                "192.0.2.19"
+              ],
+              "name": "NORTH",
+              "protocol": "tacacs-plus"
+            }
+          ],
+          "method-list": [
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-exec",
+              "method": [
+                "group NORTH"
+              ],
+              "name": "AUDIT",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [
+            {
+              "address": "192.0.2.19",
+              "protocol": "tacacs-plus"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-aaa-named-command-local": {
+    "native_sha256": "15f6f9aed2c2fbf6ddebd92a59b503ca7d49f0f2df69d7ca2d345187270c153a",
+    "statements": 1,
+    "syntax_sha256": "730fca96abaa3612a1c2feb0488bdfd6adaf01c4c3d7164e5fac126b06b13710",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "command-method-list": [
+            {
+              "kind": "authorization-commands",
+              "method": [
+                "local"
+              ],
+              "name": "OPS",
+              "privilege-level": 5,
+              "profile": "iosxe"
+            }
+          ],
+          "group": [],
+          "server": []
+        }
+      }
+    }
+  },
+  "iosxe-aaa-network-broadcast": {
+    "native_sha256": "fe8efd6a7cea64f65b74bc56ac1f3ff1ffa37b855aca4bdf939a4e106a521cb8",
+    "statements": 1,
+    "syntax_sha256": "c44348af709399e12ba47da76a3e54a84be22322c41146bfc0defe0356d31757",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "method-list": [
+            {
+              "accounting-mode": "start-stop",
+              "broadcast": true,
+              "kind": "accounting-network",
+              "method": [
+                "group radius",
+                "group tacacs+"
+              ],
+              "name": "WAN",
+              "profile": "iosxe"
+            }
+          ],
+          "server": []
+        }
+      }
+    }
+  },
+  "iosxe-aaa-privilege-authorize-and-account": {
+    "native_sha256": "c49bb1a66487a946a9690fb8c4e619098c2be39d0b36dda6542240ae3df33448",
+    "statements": 3,
+    "syntax_sha256": "7138f2f0a4a3ec7dfabc236692f993e417ec8d8bbef419e09e4802b08aa10f06",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "command-method-list": [
+            {
+              "kind": "authorization-commands",
+              "method": [
+                "group tacacs+",
+                "local"
+              ],
+              "name": "OPS",
+              "privilege-level": 15,
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-commands",
+              "method": [
+                "group tacacs+"
+              ],
+              "name": "OPS",
+              "privilege-level": 15,
+              "profile": "iosxe"
+            }
+          ],
+          "enabled": true,
+          "group": [],
+          "server": []
+        }
+      }
+    }
+  },
+  "iosxe-aaa-privilege-commands": {
+    "native_sha256": "6ef30cbc02325d6854a66ad557591aa50bc90836b8a68471da35babdcbdb9108",
+    "statements": 3,
+    "syntax_sha256": "82e30887c004264c4f76ed570b0c757f115fbe7d0713dd092d34d6c568c8a6d7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "command-method-list": [
+            {
+              "accounting-mode": "stop-only",
+              "kind": "accounting-commands",
+              "method": [
+                "group tacacs+"
+              ],
+              "name": "OPS",
+              "privilege-level": 0,
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-commands",
+              "method": [
+                "group tacacs+"
+              ],
+              "name": "OPS",
+              "privilege-level": 5,
+              "profile": "iosxe"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-commands",
+              "method": [
+                "group radius"
+              ],
+              "name": "OPS",
+              "privilege-level": 15,
+              "profile": "iosxe"
+            }
+          ],
+          "group": [],
+          "server": []
+        }
+      }
+    }
+  },
+  "iosxe-aaa-privilege-disabled": {
+    "native_sha256": "1ff02f41f272b9a219b48d6e80ea0bd6ef87600603fd26a0f216587b7eb3b495",
+    "statements": 1,
+    "syntax_sha256": "3188c557df0f0d133e8896cb0d017e2fe4df9beb22a0c30f33845b6d6584dfd4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "command-method-list": [
+            {
+              "accounting-mode": "none",
+              "kind": "accounting-commands",
+              "name": "default",
+              "privilege-level": 1,
+              "profile": "iosxe"
+            }
+          ],
+          "group": [],
+          "server": []
+        }
+      }
+    }
+  },
+  "iosxe-aaa-privilege-zero": {
+    "native_sha256": "2b033481a1545df61b28836d12316b3c42722128b1b454e1e01ec44fd5998ec5",
+    "statements": 1,
+    "syntax_sha256": "440e08acff66046edcaf937008fbb3657721d298abd312d6cee886a0c8859f14",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "command-method-list": [
+            {
+              "kind": "authorization-commands",
+              "method": [
+                "group tacacs+",
+                "local"
+              ],
+              "name": "default",
+              "privilege-level": 0,
+              "profile": "iosxe"
+            }
+          ],
+          "group": [],
+          "server": []
+        }
+      }
+    }
+  },
+  "iosxe-aaa-sequential-groups": {
+    "native_sha256": "5a651639252e52735da26b988e3098d14ca88e411755499e63454c14b58a6ac1",
+    "statements": 1,
+    "syntax_sha256": "caa10dc835c0cd0324e763a4c7b5df316da837a3cd0edaeac58830c6ffe65e40",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "method-list": [
+            {
+              "accounting-mode": "stop-only",
+              "kind": "accounting-network",
+              "method": [
+                "group tacacs+",
+                "group radius"
+              ],
+              "name": "WAN",
+              "profile": "iosxe"
+            }
+          ],
+          "server": []
+        }
+      }
+    }
+  },
+  "iosxe-aaa-stop-only-session": {
+    "native_sha256": "ca67bc2ec0c2c142c759de2076e5b7583f1dd46046b9f09854cea9360b5ca5dd",
+    "statements": 1,
+    "syntax_sha256": "c30e01b442871a29061445ba43614f4a64393a7d066823a5f2c044c4a973588d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "method-list": [
+            {
+              "accounting-mode": "stop-only",
+              "kind": "accounting-exec",
+              "method": [
+                "group radius"
+              ],
+              "name": "AUDIT",
+              "profile": "iosxe"
+            }
+          ],
+          "server": []
+        }
+      }
+    }
+  },
+  "iosxe-aaa-system-start-stop": {
+    "native_sha256": "236808bf9d7a31ed051545160c73e0bfcb70c4e7d1ac0c0e39a5e08b4bc28180",
+    "statements": 1,
+    "syntax_sha256": "6e030ea6610904073df0afe9c8a71a206a754838d63c91d13f5241859f015864",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "method-list": [
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-system",
+              "method": [
+                "group tacacs+"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": []
+        }
+      }
+    }
+  },
+  "iosxe-aaa-system-stop-only": {
+    "native_sha256": "7fa7492562183e1ecbf938142b7cb84d5445c565458af888b81ba023146715cc",
+    "statements": 1,
+    "syntax_sha256": "6c529998a9e98c7be3bf12c1cb1e3d786b6f0d65aedd5ed2e0e34902372f2ebd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "method-list": [
+            {
+              "accounting-mode": "stop-only",
+              "kind": "accounting-system",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe"
+            }
+          ],
+          "server": []
+        }
+      }
+    }
+  },
+  "iosxe-aaa-two-levels": {
+    "native_sha256": "1ae2e67b5fec5c96e639c27c9ad5a7d6227c7dceb3100666814a7664c984babc",
+    "statements": 2,
+    "syntax_sha256": "55eb1ee3aeb54e13aaabefd9a7e2fb3e9d9bdd22c13a2396226d8ad1442aeebb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "command-method-list": [
+            {
+              "kind": "authorization-commands",
+              "method": [
+                "group tacacs+"
+              ],
+              "name": "VERIFY",
+              "privilege-level": 1,
+              "profile": "iosxe"
+            },
+            {
+              "kind": "authorization-commands",
+              "method": [
+                "group tacacs+",
+                "local"
+              ],
+              "name": "VERIFY",
+              "privilege-level": 15,
+              "profile": "iosxe"
+            }
+          ],
+          "group": [],
           "server": []
         }
       }
@@ -16834,6 +17299,212 @@
           "control": "smart-transport",
           "profile": "iosxe",
           "transport": "off"
+        }
+      }
+    }
+  },
+  "iosxe-snmp-view-exclusion-only": {
+    "native_sha256": "8a02789f33467093a139e4fd24e8044aea2a19a1ab718507466793d98d52410f",
+    "statements": 1,
+    "syntax_sha256": "71ec911125eaba1c310c7201006e61305379cc8ef50bae4b869616c27f18e353",
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-views": {
+          "profile": "iosxe",
+          "view-rule": [
+            {
+              "action": "exclude",
+              "name": "LAB-RESTRICT",
+              "subtree": "1.3.6.1.6.3.18"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-snmp-view-interfaces-and-system": {
+    "native_sha256": "ab0847e8ef25d6efda591f65b56c95cbcc9f2b9f7e25824eeceebcc7b49d8ae7",
+    "statements": 2,
+    "syntax_sha256": "294ff2115fb1948a12c0d544ce1a8b2422fe62a651ba286f2db5851ac2e1b6c3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-views": {
+          "profile": "iosxe",
+          "view-rule": [
+            {
+              "action": "include",
+              "name": "LAB-NOC",
+              "subtree": "system"
+            },
+            {
+              "action": "include",
+              "name": "LAB-NOC",
+              "subtree": "1.3.6.1.2.1.2.2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-snmp-view-numeric-child": {
+    "native_sha256": "6eec170aebaf6c94d43a5438c2b19ab534e8c3b23f8547d97d361057dd3332a7",
+    "statements": 2,
+    "syntax_sha256": "82721ee83a7559de28f9631d20400fcd9b7d635fb320956f236914c9075f39fe",
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-views": {
+          "profile": "iosxe",
+          "view-rule": [
+            {
+              "action": "include",
+              "name": "LAB-OID",
+              "subtree": "1.3.6.1.2.1.1"
+            },
+            {
+              "action": "exclude",
+              "name": "LAB-OID",
+              "subtree": "1.3.6.1.2.1.1.5"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-snmp-view-numeric-system": {
+    "native_sha256": "b3160d0f222910b76e26e0ea603de0d08d7d4515523870fc7ff66df336926a79",
+    "statements": 1,
+    "syntax_sha256": "21e7efc87381725ae15328d00604fd093b958e23dfa2c5e4ab8e588fcc7b8d0e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-views": {
+          "profile": "iosxe",
+          "view-rule": [
+            {
+              "action": "include",
+              "name": "LAB-OID",
+              "subtree": "1.3.6.1.2.1.1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-snmp-view-numeric-wildcard": {
+    "native_sha256": "9ea04aec42cfbdd8de8a8fd3b9017cb4e986883115ce2552b2550a02e5e63ef0",
+    "statements": 1,
+    "syntax_sha256": "1e0520c0d1968a453859dc02b072693934cda28d869b79ee2f958d89a33ea175",
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-views": {
+          "profile": "iosxe",
+          "view-rule": [
+            {
+              "action": "include",
+              "name": "LAB-MEMBER",
+              "subtree": "1.3.6.1.2.1.2.2.1.*.1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-snmp-view-sensitive-subtrees": {
+    "native_sha256": "6efdfcc514c047ded0e268c3de76d387214a65393007fc2f429cb4401018477a",
+    "statements": 4,
+    "syntax_sha256": "6d1312a71d5233da4b2f5e51ffdf6645aa90f426164b52a2e2443a39583d3451",
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-views": {
+          "profile": "iosxe",
+          "view-rule": [
+            {
+              "action": "include",
+              "name": "LAB-RO",
+              "subtree": "internet"
+            },
+            {
+              "action": "exclude",
+              "name": "LAB-RO",
+              "subtree": "1.3.6.1.6.3.15"
+            },
+            {
+              "action": "exclude",
+              "name": "LAB-RO",
+              "subtree": "1.3.6.1.6.3.16"
+            },
+            {
+              "action": "exclude",
+              "name": "LAB-RO",
+              "subtree": "1.3.6.1.6.3.18"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-snmp-view-separate-readers": {
+    "native_sha256": "01e389a91683e37b751489ef3ffab3f86549fdd87aa77522db0340076d9b36bb",
+    "statements": 2,
+    "syntax_sha256": "355adfe9f8c30c7da1bb129449344ca2d940372ce8e46f9ceb3a37a40b491130",
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-views": {
+          "profile": "iosxe",
+          "view-rule": [
+            {
+              "action": "include",
+              "name": "LAB-CORE",
+              "subtree": "system"
+            },
+            {
+              "action": "include",
+              "name": "LAB-OPS",
+              "subtree": "system"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-snmp-view-symbolic-wildcard": {
+    "native_sha256": "c3b35687662193b438493ee45bf982d6bd9d5d8cc2888ac08fedc51b5492a6ba",
+    "statements": 1,
+    "syntax_sha256": "1e208bc6caa097d25de0721d589bae0179dbf68e0acb01249fb5b6384687f528",
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-views": {
+          "profile": "iosxe",
+          "view-rule": [
+            {
+              "action": "include",
+              "name": "LAB-PORT",
+              "subtree": "ifEntry.*.1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-snmp-view-system-child": {
+    "native_sha256": "d21c104627f2e840597e32365f2348c50e4c4151cffe6dc9d1c6a6254680f0d9",
+    "statements": 2,
+    "syntax_sha256": "bb4cd0c8b7627ba2989966a9d5fbcebf35f20db30570dae0075e973d04313d62",
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-views": {
+          "profile": "iosxe",
+          "view-rule": [
+            {
+              "action": "include",
+              "name": "LAB-SYS",
+              "subtree": "system"
+            },
+            {
+              "action": "exclude",
+              "name": "LAB-SYS",
+              "subtree": "system.2"
+            }
+          ]
         }
       }
     }

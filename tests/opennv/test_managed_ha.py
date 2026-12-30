@@ -84,10 +84,28 @@ def test_multiple_independent_groups_and_vpn_ownership():
         )
 
 
-def test_scope_only_is_not_a_managed_data_object():
+def test_application_parent_scope_is_preserved_without_a_group():
     p = projection([("redundancy", ()), ("application redundancy", ("redundancy",))])
+    expected = {"profile": "iosxe_sdwan", "application-enabled": True}
+    assert p.data() == expected
+    assert render("iosxe_sdwan", expected) == "redundancy\n application redundancy\n !\n!\n"
+    validate(expected)
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        {"profile": "iosxe_sdwan", "application-enabled": False},
+        {
+            "profile": "iosxe_sdwan",
+            "application-enabled": True,
+            "group": [{"id": 1, "preempt": True}],
+        },
+    ],
+)
+def test_application_parent_flag_is_true_and_parent_only(data):
     with pytest.raises(ConfigError):
-        p.data()
+        validate(data)
 
 
 @pytest.mark.parametrize(
@@ -267,5 +285,8 @@ def test_empty_application_context_is_rejected_even_with_interface_rii():
     p.consume(stmt("redundancy"))
     p.consume(stmt("application redundancy", ("redundancy",)))
     p.consume(stmt("redundancy rii 350", ("interface GigabitEthernet7",)))
-    with pytest.raises(ConfigError):
-        p.data()
+    assert p.data() == {
+        "profile": "iosxe_sdwan",
+        "application-enabled": True,
+        "rii": [{"interface": "GigabitEthernet7", "id": 350}],
+    }

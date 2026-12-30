@@ -12,6 +12,7 @@ import re
 from collections import OrderedDict
 from ipaddress import ip_address
 
+from . import managed_smart_relay
 from .model import ConfigError
 from .native import inspect
 from .sdwan import is_service_vpn
@@ -326,12 +327,26 @@ def validate(model):
             raise ConfigError("Duplicate relay scope")
         seen.add(identity)
     global_cfg = model.get("global", {})
-    if not isinstance(global_cfg, dict) or set(global_cfg) - {"profile", "source-interface"}:
+    if not isinstance(global_cfg, dict) or set(global_cfg) - {
+        "profile",
+        "source-interface",
+        "smart-relay",
+    }:
         raise ConfigError("Unsupported relay global configuration")
-    if global_cfg:
-        if global_cfg.get("profile") not in {"iosxe", "nxos"}:
+    if "global" in model:
+        if not ({"source-interface", "smart-relay"} & global_cfg.keys()):
+            raise ConfigError("Missing DHCP relay global setting")
+        if global_cfg.get("profile") not in ("iosxe", "iosxe_sdwan", "nxos"):
             raise ConfigError("Global relay source interface is unsupported on this profile")
-        _interface_ref(global_cfg.get("source-interface"))
+        if "source-interface" in global_cfg:
+            if global_cfg.get("profile") not in {"iosxe", "nxos"}:
+                raise ConfigError("Global relay source interface is unsupported on this profile")
+            _interface_ref(global_cfg["source-interface"])
+        if "smart-relay" in global_cfg and (
+            global_cfg.get("profile") != "iosxe_sdwan"
+            or type(global_cfg["smart-relay"]) is not bool
+        ):
+            raise ConfigError("Global smart relay is managed IOS XE boolean state")
     return model
 
 
@@ -344,6 +359,7 @@ class RelayParser:
         self.active_interface = None
         self.interface_vrf = None
         self.global_source = None
+        self.smart_relay = None
         self.interface_sources = {}
         self.feature_dhcp = False
         self.vyos = {"listen-interface": [], "upstream-interface": [], "servers": []}
@@ -390,6 +406,15 @@ class RelayParser:
             if self.global_source:
                 raise ConfigError("Conflicting global DHCP relay source interface")
             self.global_source = _interface_ref(m[1])
+            return True
+        if (
+            not parents
+            and platform == "iosxe_sdwan"
+            and line in {"ip dhcp smart-relay", "no ip dhcp smart-relay"}
+        ):
+            if self.smart_relay is not None:
+                raise ConfigError("Duplicate or conflicting DHCP smart-relay command")
+            self.smart_relay = line == "ip dhcp smart-relay"
             return True
         if (
             not parents
@@ -663,8 +688,12 @@ class RelayParser:
                 if row["interface"] in self.interface_sources:
                     row["source-interface"] = self.interface_sources[row["interface"]]
         result = {"relay": rows}
-        if self.global_source:
-            result["global"] = {"profile": self.platform, "source-interface": self.global_source}
+        if self.global_source or self.smart_relay is not None:
+            result["global"] = {"profile": self.platform}
+            if self.global_source:
+                result["global"]["source-interface"] = self.global_source
+            if self.smart_relay is not None:
+                result["global"]["smart-relay"] = self.smart_relay
         return validate(result)
 
 
@@ -753,11 +782,16 @@ def render(platform, model):
             db["DHCPV4_RELAY"][row["interface"]] = fields
         return json.dumps(db, indent=2) + "\n"
     if model.get("global"):
-        source = model["global"]["source-interface"]
+        global_cfg = model["global"]
+        source = global_cfg.get("source-interface")
         if platform == "nxos":
-            lines.append(f"ip dhcp relay source-interface {source}")
+            if source:
+                lines.append(f"ip dhcp relay source-interface {source}")
         elif platform == "iosxe":
-            lines.append(f"ip dhcp-relay source-interface {source}")
+            if source:
+                lines.append(f"ip dhcp-relay source-interface {source}")
+        if "smart-relay" in global_cfg:
+            lines.append(managed_smart_relay.render(platform, global_cfg["smart-relay"]).rstrip())
     for row in rows:
         lines.append("interface " + row["interface"])
         if "interface-vrf" in row:

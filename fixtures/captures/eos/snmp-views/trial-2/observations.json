@@ -1,0 +1,233 @@
+{
+  "plan_sha256": "eb46ec2c4b292c5aaafdc63de14403dfc7c51f5902b0abfbb5104a0335607759",
+  "phases": {
+    "system_include": {
+      "commands": [
+        "snmp-server view LAB-SYS system include"
+      ],
+      "outcomes": [
+        "prompt"
+      ],
+      "immediate": {
+        "views": [],
+        "unknown": [
+          [
+            "other",
+            "included"
+          ]
+        ]
+      },
+      "repeat": {
+        "views": [],
+        "unknown": [
+          [
+            "other",
+            "included"
+          ]
+        ]
+      },
+      "matches_expected": false,
+      "stable": true
+    },
+    "system_exclude": {
+      "commands": [
+        "snmp-server view LAB-SYS system.2 exclude"
+      ],
+      "outcomes": [
+        "prompt"
+      ],
+      "immediate": {
+        "views": [],
+        "unknown": [
+          [
+            "other",
+            "included"
+          ],
+          [
+            "other",
+            "excluded"
+          ]
+        ]
+      },
+      "repeat": {
+        "views": [],
+        "unknown": [
+          [
+            "other",
+            "included"
+          ],
+          [
+            "other",
+            "excluded"
+          ]
+        ]
+      },
+      "matches_expected": false,
+      "stable": true
+    },
+    "oid_include": {
+      "commands": [
+        "snmp-server view LAB-OID 1.3.6.1.2.1.1 include"
+      ],
+      "outcomes": [
+        "prompt"
+      ],
+      "immediate": {
+        "views": [],
+        "unknown": [
+          [
+            "numeric",
+            "included"
+          ],
+          [
+            "other",
+            "included"
+          ],
+          [
+            "other",
+            "excluded"
+          ]
+        ]
+      },
+      "repeat": {
+        "views": [],
+        "unknown": [
+          [
+            "numeric",
+            "included"
+          ],
+          [
+            "other",
+            "included"
+          ],
+          [
+            "other",
+            "excluded"
+          ]
+        ]
+      },
+      "matches_expected": false,
+      "stable": true
+    },
+    "oid_exclude": {
+      "commands": [
+        "snmp-server view LAB-OID 1.3.6.1.2.1.1.5 exclude"
+      ],
+      "outcomes": [
+        "prompt"
+      ],
+      "immediate": {
+        "views": [],
+        "unknown": [
+          [
+            "numeric",
+            "included"
+          ],
+          [
+            "numeric",
+            "excluded"
+          ],
+          [
+            "other",
+            "included"
+          ],
+          [
+            "other",
+            "excluded"
+          ]
+        ]
+      },
+      "repeat": {
+        "views": [],
+        "unknown": [
+          [
+            "numeric",
+            "included"
+          ],
+          [
+            "numeric",
+            "excluded"
+          ],
+          [
+            "other",
+            "included"
+          ],
+          [
+            "other",
+            "excluded"
+          ]
+        ]
+      },
+      "matches_expected": false,
+      "stable": true
+    },
+    "oid_restore": {
+      "commands": [
+        "no snmp-server view LAB-OID 1.3.6.1.2.1.1.5"
+      ],
+      "outcomes": [
+        "prompt"
+      ],
+      "immediate": {
+        "views": [],
+        "unknown": [
+          [
+            "numeric",
+            "included"
+          ],
+          [
+            "other",
+            "included"
+          ],
+          [
+            "other",
+            "excluded"
+          ]
+        ]
+      },
+      "repeat": {
+        "views": [],
+        "unknown": [
+          [
+            "numeric",
+            "included"
+          ],
+          [
+            "other",
+            "included"
+          ],
+          [
+            "other",
+            "excluded"
+          ]
+        ]
+      },
+      "matches_expected": false,
+      "stable": true
+    },
+    "cleanup": {
+      "commands": [
+        "no snmp-server view LAB-SYS system.2",
+        "no snmp-server view LAB-SYS system",
+        "no snmp-server view LAB-OID 1.3.6.1.2.1.1"
+      ],
+      "outcomes": [
+        "prompt",
+        "prompt",
+        "prompt"
+      ],
+      "immediate": {
+        "views": []
+      },
+      "repeat": {
+        "views": []
+      },
+      "matches_expected": true,
+      "stable": true
+    }
+  },
+  "complete": true,
+  "baseline": {
+    "views": []
+  }
+}

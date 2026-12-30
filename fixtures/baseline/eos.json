@@ -15917,6 +15917,174 @@
       }
     }
   },
+  "eos-snmp-view-exclusion-only": {
+    "native_sha256": "eed5ed92f0a59c48338682757476762981b5929c236ec7a92d4f3347081b7f88",
+    "statements": 1,
+    "syntax_sha256": "f638e8f1245efdd6149ec0a03467e76b72845ce0e709e5bdc5970266e8d9b5aa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-views": {
+          "profile": "eos",
+          "view-rule": [
+            {
+              "action": "exclude",
+              "name": "LAB-RESTRICT",
+              "subtree": "1.3.6.1.6.3.18"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-snmp-view-interfaces-and-system": {
+    "native_sha256": "132a3de601958edaa7514a9e46fc1c2b30fd02bff329309a314fb69360d96e92",
+    "statements": 2,
+    "syntax_sha256": "8a163f689db8e80fb97ad2e6b07074aa91c594a73ceff32af2808073d308aa4a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-views": {
+          "profile": "eos",
+          "view-rule": [
+            {
+              "action": "include",
+              "name": "LAB-NOC",
+              "subtree": "system"
+            },
+            {
+              "action": "include",
+              "name": "LAB-NOC",
+              "subtree": "1.3.6.1.2.1.2.2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-snmp-view-numeric-child": {
+    "native_sha256": "ca9e9916381fd05c22d944b2057d7aa9ff80026310123c08a6013d69e1b6c9bc",
+    "statements": 2,
+    "syntax_sha256": "9d1c8a7d7b2b634f5d211c3a02b33373f60045d32f72817b4115cb6418a12335",
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-views": {
+          "profile": "eos",
+          "view-rule": [
+            {
+              "action": "include",
+              "name": "LAB-OID",
+              "subtree": "1.3.6.1.2.1.1"
+            },
+            {
+              "action": "exclude",
+              "name": "LAB-OID",
+              "subtree": "1.3.6.1.2.1.1.5"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-snmp-view-numeric-system": {
+    "native_sha256": "9a1e7c3ffd20a40a55ff7f6318fa46f0787e46202cfb5a4e4845918dfe0be46d",
+    "statements": 1,
+    "syntax_sha256": "4e7b62fc5f07fc47ae64075871e1c4047a515f69170d4088bcf3aee2281e1127",
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-views": {
+          "profile": "eos",
+          "view-rule": [
+            {
+              "action": "include",
+              "name": "LAB-OID",
+              "subtree": "1.3.6.1.2.1.1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-snmp-view-separate-readers": {
+    "native_sha256": "859cca200639a0c195b2d11d3e3bc47252a728e45e3102635c6d2fc91339ca74",
+    "statements": 2,
+    "syntax_sha256": "9bfebdff590bb3a6f9c55fa751baae5a61316e5f557c17e1bfa249deaa6c68dc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-views": {
+          "profile": "eos",
+          "view-rule": [
+            {
+              "action": "include",
+              "name": "LAB-CORE",
+              "subtree": "system"
+            },
+            {
+              "action": "include",
+              "name": "LAB-OPS",
+              "subtree": "system"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-snmp-view-system-child": {
+    "native_sha256": "970c2d7f4fa727ac626ef8908ad18df517d383255bd1cb3d8b332c79d3d21f1e",
+    "statements": 2,
+    "syntax_sha256": "8925b7060dda0115dbfb7afd3f1e9da9da42b5df67c133677ccf96e577ff9016",
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-views": {
+          "profile": "eos",
+          "view-rule": [
+            {
+              "action": "include",
+              "name": "LAB-SYS",
+              "subtree": "system"
+            },
+            {
+              "action": "exclude",
+              "name": "LAB-SYS",
+              "subtree": "system.2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-snmp-view-two-subtrees": {
+    "native_sha256": "54bf547d169ea3a34bf29f12da8884c0c428cb2bea44286e029e2efd9f782d70",
+    "statements": 4,
+    "syntax_sha256": "f50f972ee856a447c6551338e794e00629c0e780cfd2f85d7dddc6ff442f71a6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-views": {
+          "profile": "eos",
+          "view-rule": [
+            {
+              "action": "include",
+              "name": "LAB-SYS",
+              "subtree": "system"
+            },
+            {
+              "action": "exclude",
+              "name": "LAB-SYS",
+              "subtree": "system.2"
+            },
+            {
+              "action": "include",
+              "name": "LAB-OID",
+              "subtree": "1.3.6.1.2.1.1"
+            },
+            {
+              "action": "exclude",
+              "name": "LAB-OID",
+              "subtree": "1.3.6.1.2.1.1.5"
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-span-filtered-local-mirror": {
     "native_sha256": "8495109df8b24eaf9f9667487faf32d890dc96c38eaff7c0fec41a49894fc211",
     "statements": 5,

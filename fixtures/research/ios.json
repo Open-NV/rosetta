@@ -2826,5 +2826,187 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/command/reference/cr2960/cli1.html",
     "assumption": "Synthetic trunk-port context for the original static unicast entry. The allowed list includes its VLAN. Confirm VLAN existence, interface state, address ownership and forwarding intent on the target.",
     "native": "vlan 100\n!\ninterface GigabitEthernet0/1\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 100\n!\nmac address-table static 0200.0000.0010 vlan 100 interface GigabitEthernet0/1\n"
+  },
+  {
+    "id": "ios-aaa-privilege-zero",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-s/sec-usr-aaa-15-s-book/sec-config-auth.pdf",
+    "assumption": "Model level 0 independently from level 1. Confirm reachable TACACS+ and recovery privileges before activation. Classic IOS release and line bindings need review.",
+    "native": "aaa authorization commands 0 default group tacacs+ local\n"
+  },
+  {
+    "id": "ios-aaa-named-command-local",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-s/sec-usr-aaa-15-s-book/sec-config-auth.pdf",
+    "assumption": "Local database authorization at a custom privilege. Verify the line uses this named list and constrained users have explicit privileges. Classic IOS release and line bindings need review.",
+    "native": "aaa authorization commands 5 OPS local\n"
+  },
+  {
+    "id": "ios-aaa-authenticated-fallback",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-s/sec-usr-aaa-15-s-book/sec-config-auth.pdf",
+    "assumption": "The last method can allow commands after authentication if TACACS+ cannot answer. Check timeout and explicit denial separately. Classic IOS release and line bindings need review.",
+    "native": "aaa authorization commands 15 PRIVILEGED group tacacs+ if-authenticated\n"
+  },
+  {
+    "id": "ios-aaa-authorization-disabled",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-s/sec-usr-aaa-15-s-book/sec-config-auth.pdf",
+    "assumption": "Detect an explicit lack of command authorization for low privilege. Review any resulting exposure before using this fragment. Classic IOS release and line bindings need review.",
+    "native": "aaa authorization commands 1 default none\n"
+  },
+  {
+    "id": "ios-aaa-two-levels",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-s/sec-usr-aaa-15-s-book/sec-config-auth.pdf",
+    "assumption": "Same list name but separate levels and distinct fallback behavior. Verify the line selects both levels. Classic IOS release and line bindings need review.",
+    "native": "aaa authorization commands 1 VERIFY group tacacs+\naaa authorization commands 15 VERIFY group tacacs+ local\n"
+  },
+  {
+    "id": "ios-aaa-exec-default",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-e/sec-usr-aaa-15-e-book/sec-cfg-accountg.html",
+    "assumption": "Collect the beginning and end of EXEC sessions. Confirm server availability and receipt with a separate lab login. Classic IOS release and line bindings need review.",
+    "native": "aaa accounting exec default start-stop group tacacs+\n"
+  },
+  {
+    "id": "ios-aaa-stop-only-session",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-e/sec-usr-aaa-15-e-book/sec-cfg-accountg.html",
+    "assumption": "A named EXEC list sends only a final record. Verify stop handling on orderly and interrupted disconnects. Classic IOS release and line bindings need review.",
+    "native": "aaa accounting exec AUDIT stop-only group radius\n"
+  },
+  {
+    "id": "ios-aaa-sequential-groups",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-e/sec-usr-aaa-15-e-book/sec-cfg-accountg.html",
+    "assumption": "The order represents sequential groups. Confirm the type of Ethernet service generates network accounting events. Classic IOS release and line bindings need review.",
+    "native": "aaa accounting network WAN stop-only group tacacs+ group radius\n"
+  },
+  {
+    "id": "ios-aaa-network-broadcast",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-e/sec-usr-aaa-15-e-book/sec-cfg-accountg.html",
+    "assumption": "Check for delivery to both protocols and failover inside each group. The presence of a broadcast keyword does not prove delivery. Classic IOS release and line bindings need review.",
+    "native": "aaa accounting network WAN start-stop broadcast group radius group tacacs+\n"
+  },
+  {
+    "id": "ios-aaa-connection-start-stop",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-e/sec-usr-aaa-15-e-book/sec-cfg-accountg.html",
+    "assumption": "Outbound sessions use a separate scope from incoming EXEC sessions. Verify supported connection types before attaching the list. Classic IOS release and line bindings need review.",
+    "native": "aaa accounting connection REMOTE start-stop group tacacs+\n"
+  },
+  {
+    "id": "ios-aaa-system-start-stop",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-e/sec-usr-aaa-15-e-book/sec-cfg-accountg.html",
+    "assumption": "System events always use the default list. Review boot-time behavior when the server cannot answer. Classic IOS release and line bindings need review.",
+    "native": "aaa accounting system default start-stop group tacacs+\n"
+  },
+  {
+    "id": "ios-aaa-system-stop-only",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-e/sec-usr-aaa-15-e-book/sec-cfg-accountg.html",
+    "assumption": "Check actual record generation on the target release for this stop-only system list. No reboot is requested. Classic IOS release and line bindings need review.",
+    "native": "aaa accounting system default stop-only group radius\n"
+  },
+  {
+    "id": "ios-aaa-privilege-commands",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-e/sec-usr-aaa-15-e-book/sec-cfg-accountg.html",
+    "assumption": "Keep the same list name at three levels. Check each collector for the expected privilege and event type. Classic IOS release and line bindings need review.",
+    "native": "aaa accounting commands 0 OPS stop-only group tacacs+\naaa accounting commands 5 OPS start-stop group tacacs+\naaa accounting commands 15 OPS start-stop group radius\n"
+  },
+  {
+    "id": "ios-aaa-exec-disabled",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-e/sec-usr-aaa-15-e-book/sec-cfg-accountg.html",
+    "assumption": "Explicit accounting opt-out on a named list. Confirm that no policy requiring session records is violated. Classic IOS release and line bindings need review.",
+    "native": "aaa accounting exec BYPASS none\n"
+  },
+  {
+    "id": "ios-aaa-privilege-disabled",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-e/sec-usr-aaa-15-e-book/sec-cfg-accountg.html",
+    "assumption": "An explicit command accounting opt-out applies to one level only. Verify other privilege levels and audit policy independently. Classic IOS release and line bindings need review.",
+    "native": "aaa accounting commands 1 default none\n"
+  },
+  {
+    "id": "ios-aaa-privilege-authorize-and-account",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-e/sec-usr-aaa-15-e-book/sec-cfg-accountg.html",
+    "assumption": "A shared name has independent authorization and accounting identities. AAA activation changes access behavior. Verify the out-of-band recovery path first. Classic IOS release and line bindings need review.",
+    "native": "aaa new-model\naaa authorization commands 15 OPS group tacacs+ local\naaa accounting commands 15 OPS start-stop group tacacs+\n"
+  },
+  {
+    "id": "ios-aaa-named-collector",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-e/sec-usr-aaa-15-e-book/sec-cfg-accountg.html",
+    "assumption": "A locally defined group resolves the collector reference. Provision credentials separately and verify source routing and record delivery. Classic IOS release and line bindings need review.",
+    "native": "aaa new-model\naaa group server tacacs+ NORTH\n server 192.0.2.19\n!\naaa accounting exec AUDIT start-stop group NORTH\n"
+  },
+  {
+    "id": "ios-snmp-view-numeric-system",
+    "feature": "snmp-view",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.html",
+    "assumption": "Select the numerical system subtree independently of any local name mapping. Preserve the OID spelling. Confirm target MIB aliases, permissions and release before attaching this view.",
+    "native": "snmp-server view LAB-OID 1.3.6.1.2.1.1 included\n"
+  },
+  {
+    "id": "ios-snmp-view-separate-readers",
+    "feature": "snmp-view",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.html",
+    "assumption": "Independent names can select the same subtree. Check each group binding independently. Preserve the OID spelling. Confirm target MIB aliases, permissions and release before attaching this view.",
+    "native": "snmp-server view LAB-CORE system included\nsnmp-server view LAB-OPS system included\n"
+  },
+  {
+    "id": "ios-snmp-view-interfaces-and-system",
+    "feature": "snmp-view",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.html",
+    "assumption": "One view selects distinct system and interface subtrees. No polling or group definition is present. Preserve the OID spelling. Confirm target MIB aliases, permissions and release before attaching this view.",
+    "native": "snmp-server view LAB-NOC system included\nsnmp-server view LAB-NOC 1.3.6.1.2.1.2.2 included\n"
+  },
+  {
+    "id": "ios-snmp-view-system-child",
+    "feature": "snmp-view",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.html",
+    "assumption": "Start with the system branch and exclude the object identifier leaf. Confirm that independent rules remain visible. Preserve the OID spelling. Confirm target MIB aliases, permissions and release before attaching this view.",
+    "native": "snmp-server view LAB-SYS system included\nsnmp-server view LAB-SYS system.2 excluded\n"
+  },
+  {
+    "id": "ios-snmp-view-numeric-child",
+    "feature": "snmp-view",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.html",
+    "assumption": "Select the system branch by number and exclude the name subtree. Confirm a more specific exclusion is effective. Preserve the OID spelling. Confirm target MIB aliases, permissions and release before attaching this view.",
+    "native": "snmp-server view LAB-OID 1.3.6.1.2.1.1 included\nsnmp-server view LAB-OID 1.3.6.1.2.1.1.5 excluded\n"
+  },
+  {
+    "id": "ios-snmp-view-exclusion-only",
+    "feature": "snmp-view",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.html",
+    "assumption": "A single excluded branch cannot establish an accessible parent or effective permissions. Preserve the OID spelling. Confirm target MIB aliases, permissions and release before attaching this view.",
+    "native": "snmp-server view LAB-RESTRICT 1.3.6.1.6.3.18 excluded\n"
+  },
+  {
+    "id": "ios-snmp-view-numeric-wildcard",
+    "feature": "snmp-view",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.html",
+    "assumption": "The wildcard covers one subidentifier. Verify expansion against the selected agent and security model. Preserve the OID spelling. Confirm target MIB aliases, permissions and release before attaching this view.",
+    "native": "snmp-server view LAB-MEMBER 1.3.6.1.2.1.2.2.1.*.1 included\n"
+  },
+  {
+    "id": "ios-snmp-view-symbolic-wildcard",
+    "feature": "snmp-view",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.html",
+    "assumption": "Use the interface table entry and a single column wildcard for index 1. Verify that the interface index remains stable. Preserve the OID spelling. Confirm target MIB aliases, permissions and release before attaching this view.",
+    "native": "snmp-server view LAB-PORT ifEntry.*.1 included\n"
+  },
+  {
+    "id": "ios-snmp-view-sensitive-subtrees",
+    "feature": "snmp-view",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.html",
+    "assumption": "A broad root can interact with the release defaults for sensitive management subtrees. Review each exclusion and its intended authorization. Preserve the OID spelling. Confirm target MIB aliases, permissions and release before attaching this view.",
+    "native": "snmp-server view LAB-RO internet included\nsnmp-server view LAB-RO 1.3.6.1.6.3.15 excluded\nsnmp-server view LAB-RO 1.3.6.1.6.3.16 excluded\nsnmp-server view LAB-RO 1.3.6.1.6.3.18 excluded\n"
   }
 ]

@@ -247,7 +247,9 @@ Review [tracked static routes on IOS and IOS XE](docs/tracked-static-routes.md),
 - [Management services](docs/management.md) covers DNS, time, banners, SNMP metadata, syslog and LLDP.
 - [Offline scale checks](docs/scale.md) generate larger configurations and check each rendered statement.
 - [Local authorization](docs/local-access.md) covers offline privilege, role, task and operator-group fragments.
-- [AAA method lists](docs/aaa-method-lists.md) preserve method order, check dependencies and flag management access changes for review.
+- [SNMP views](docs/snmp-views.md) preserve numeric and symbolic subtree rules on IOS, autonomous and managed IOS XE, and EOS. [Eight cEOS phases](docs/snmp-views.md#what-the-isolated-eos-guest-returned) cover action spelling, exclusions and cleanup. Review effective access separately.
+- [AAA method lists](docs/aaa-method-lists.md#privilege-levels-and-accounting) distinguish all 16 Cisco privilege levels and preserve group order. [Two Catalyst 8000V captures](docs/aaa-method-lists.md#autonomous-catalyst-8000v-observations) expose differences in command accounting with RADIUS and disabled command accounting.
+- [Managed DHCP smart relay](docs/managed-smart-relay.md) verifies primary and secondary addresses on service VPN helper interfaces. [Managed firewall HA](docs/redundancy.md#managed-ios-xe-firewall-ha) records parent-only configurations and flags missing groups.
 - [Boot and provisioning settings](docs/boot-settings.md) covers local Cisco and EOS image selectors, console rates and Cisco 8000 Bootz configuration.
 - [AAA server configuration](docs/aaa-servers.md) covers RADIUS and TACACS+ endpoint identity, ordered groups, managed XE private members and VyOS commit checks. See the [isolated readbacks](docs/aaa-servers.md#reproduce-the-observations).
 - [VyOS NAT64 and CGNAT](docs/vyos-nat64-cgnat.md) cover translation pools and subscriber capacity. [VyOS base firewall filters](docs/vyos-firewall-base.md) cover IPv4 and IPv6 input and forwarding rules.

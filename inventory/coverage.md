@@ -6,12 +6,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [244](../fixtures/typed/ios.json) | [404](../fixtures/research/ios.json) | 393 | 0 | 148 |
-| iosxe | [276](../fixtures/typed/iosxe.json) | [520](../fixtures/research/iosxe.json) | 497 | 0 | 166 |
-| iosxe_sdwan | [271](../fixtures/typed/iosxe_sdwan.json) | [238](../fixtures/research/iosxe_sdwan.json) | 227 | 0 | 95 |
+| ios | [244](../fixtures/typed/ios.json) | [430](../fixtures/research/ios.json) | 421 | 0 | 150 |
+| iosxe | [276](../fixtures/typed/iosxe.json) | [546](../fixtures/research/iosxe.json) | 523 | 0 | 168 |
+| iosxe_sdwan | [271](../fixtures/typed/iosxe_sdwan.json) | [264](../fixtures/research/iosxe_sdwan.json) | 254 | 0 | 97 |
 | nxos | [236](../fixtures/typed/nxos.json) | [423](../fixtures/research/nxos.json) | 396 | 0 | 146 |
 | iosxr | [185](../fixtures/typed/iosxr.json) | [515](../fixtures/research/iosxr.json) | 440 | 52 | 140 |
-| eos | [213](../fixtures/typed/eos.json) | [505](../fixtures/research/eos.json) | 484 | 0 | 159 |
+| eos | [213](../fixtures/typed/eos.json) | [512](../fixtures/research/eos.json) | 491 | 0 | 160 |
 | sonic | [135](../fixtures/typed/sonic.json) | [531](../fixtures/research/sonic.json) | 528 | 0 | 181 |
 | vyos | [249](../fixtures/typed/vyos.json) | [584](../fixtures/research/vyos.json) | 573 | 0 | 174 |
 
@@ -134,7 +134,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-qos-police | policing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_plcshp/configuration/15-mt/qos-plcshp-15-mt-book/qos-plcshp-trfc-plc.html) |
 | ios-qos-shape | shaping-and-scheduling | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_plcshp/configuration/15-mt/qos-plcshp-15-mt-book.pdf#page=56) |
 | ios-syslog | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/m_sm_log_cg.html) |
-| ios-snmp-view | snmp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/m_nm_snmp_2960_cg.html) |
+| ios-snmp-view | snmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/m_nm_snmp_2960_cg.html) |
 | ios-netflow-export | netflow-and-ipfix | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fnetflow/configuration/15-mt/fnf-15-mt-book.html) |
 | ios-ip-sla-track | active-probes | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/dial/configuration/guide/15_0s/dia_15_0s_book/dia_rel_stc_rtg_bckup.pdf#page=13) |
 | ios-vrf-lite | vrf-and-route-leaking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-s/mp-l3-vpns-15-s-book/mp-multi-vrf-vrf-lite.html) |
@@ -168,7 +168,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-dmvpn-nhrp-mgre-base | dmvpn-and-nhrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_dmvpn/configuration/15-mt/sec-conn-dmvpn-15-mt-book/sec-conn-dmvpn-dmvpn.html) |
 | ios-zbf-lab-zone-policy | firewall | Typed | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/sec_data_zbf/configuration/15-1s/sec-zone-pol-fw.html) |
 | ios-management-aaa-session-auth | aaa-method-lists | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-mt/sec-usr-aaa-15-mt-book/sec-cfg-authentifcn.html) |
-| ios-tacacs-command-authorization-policy | tacacs | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-s/sec-usr-aaa-15-s-book/sec-config-auth.pdf) |
+| ios-tacacs-command-authorization-policy | tacacs | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-s/sec-usr-aaa-15-s-book/sec-config-auth.pdf) |
 | ios-l2vpn-vpls-vfi-peer | vpls | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l2_vpns/configuration/15-s/mp-l2-vpns-15-s-book/mp-vpls.pdf) |
 | ios-ipv6-dhcp-prefix-delegation | dhcpv6 | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-s/dhcp-15-s-book/ip6-dhcp-prefix.html) |
 | ios-netflow-v9-ingress-export | netflow-and-ipfix | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/netflow/configuration/15-mt/nf-15-mt-book/get-start-cfg-nflow.html) |
@@ -423,6 +423,32 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-ethernet-exit-bfd-dual | bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bfd/configuration/15-mt/irb-15-mt-book.pdf#page=41) |
 | ios-static-fdb-fragment-access | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/command/reference/cr2960/cli1.html) |
 | ios-static-fdb-fragment-trunk | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/command/reference/cr2960/cli1.html) |
+| ios-aaa-privilege-zero | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-s/sec-usr-aaa-15-s-book/sec-config-auth.pdf) |
+| ios-aaa-named-command-local | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-s/sec-usr-aaa-15-s-book/sec-config-auth.pdf) |
+| ios-aaa-authenticated-fallback | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-s/sec-usr-aaa-15-s-book/sec-config-auth.pdf) |
+| ios-aaa-authorization-disabled | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-s/sec-usr-aaa-15-s-book/sec-config-auth.pdf) |
+| ios-aaa-two-levels | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-s/sec-usr-aaa-15-s-book/sec-config-auth.pdf) |
+| ios-aaa-exec-default | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-e/sec-usr-aaa-15-e-book/sec-cfg-accountg.html) |
+| ios-aaa-stop-only-session | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-e/sec-usr-aaa-15-e-book/sec-cfg-accountg.html) |
+| ios-aaa-sequential-groups | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-e/sec-usr-aaa-15-e-book/sec-cfg-accountg.html) |
+| ios-aaa-network-broadcast | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-e/sec-usr-aaa-15-e-book/sec-cfg-accountg.html) |
+| ios-aaa-connection-start-stop | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-e/sec-usr-aaa-15-e-book/sec-cfg-accountg.html) |
+| ios-aaa-system-start-stop | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-e/sec-usr-aaa-15-e-book/sec-cfg-accountg.html) |
+| ios-aaa-system-stop-only | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-e/sec-usr-aaa-15-e-book/sec-cfg-accountg.html) |
+| ios-aaa-privilege-commands | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-e/sec-usr-aaa-15-e-book/sec-cfg-accountg.html) |
+| ios-aaa-exec-disabled | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-e/sec-usr-aaa-15-e-book/sec-cfg-accountg.html) |
+| ios-aaa-privilege-disabled | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-e/sec-usr-aaa-15-e-book/sec-cfg-accountg.html) |
+| ios-aaa-privilege-authorize-and-account | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-e/sec-usr-aaa-15-e-book/sec-cfg-accountg.html) |
+| ios-aaa-named-collector | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-e/sec-usr-aaa-15-e-book/sec-cfg-accountg.html) |
+| ios-snmp-view-numeric-system | snmp-view | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.html) |
+| ios-snmp-view-separate-readers | snmp-view | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.html) |
+| ios-snmp-view-interfaces-and-system | snmp-view | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.html) |
+| ios-snmp-view-system-child | snmp-view | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.html) |
+| ios-snmp-view-numeric-child | snmp-view | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.html) |
+| ios-snmp-view-exclusion-only | snmp-view | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.html) |
+| ios-snmp-view-numeric-wildcard | snmp-view | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.html) |
+| ios-snmp-view-symbolic-wildcard | snmp-view | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.html) |
+| ios-snmp-view-sensitive-subtrees | snmp-view | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s5.html) |
 
 ## iosxe
 
@@ -948,6 +974,32 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-ethernet-exit-bfd-dual | bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irb-bi-fwd-det-0-1.html) |
 | iosxe-static-fdb-fragment-access | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/vlan/b_1712_vlan_9300_cg.pdf#page=64) |
 | iosxe-static-fdb-fragment-trunk | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/vlan/b_1712_vlan_9300_cg.pdf#page=64) |
+| iosxe-aaa-privilege-zero | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-authorizatn-0.html) |
+| iosxe-aaa-named-command-local | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-authorizatn-0.html) |
+| iosxe-aaa-authenticated-fallback | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-authorizatn-0.html) |
+| iosxe-aaa-authorization-disabled | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-authorizatn-0.html) |
+| iosxe-aaa-two-levels | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-authorizatn-0.html) |
+| iosxe-aaa-exec-default | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-17/configuration_guide/sec/b_1717_sec_9600_cg/configuring_accounting.html) |
+| iosxe-aaa-stop-only-session | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-17/configuration_guide/sec/b_1717_sec_9600_cg/configuring_accounting.html) |
+| iosxe-aaa-sequential-groups | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-17/configuration_guide/sec/b_1717_sec_9600_cg/configuring_accounting.html) |
+| iosxe-aaa-network-broadcast | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/security-vpn/security-vpn/m_sec-cfg-accountg-0.html) |
+| iosxe-aaa-connection-start-stop | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-17/configuration_guide/sec/b_1717_sec_9600_cg/configuring_accounting.html) |
+| iosxe-aaa-system-start-stop | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-17/configuration_guide/sec/b_1717_sec_9600_cg/configuring_accounting.html) |
+| iosxe-aaa-system-stop-only | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-17/configuration_guide/sec/b_1717_sec_9600_cg/configuring_accounting.html) |
+| iosxe-aaa-privilege-commands | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-17/configuration_guide/sec/b_1717_sec_9600_cg/configuring_accounting.html) |
+| iosxe-aaa-exec-disabled | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-17/configuration_guide/sec/b_1717_sec_9600_cg/configuring_accounting.html) |
+| iosxe-aaa-privilege-disabled | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-17/configuration_guide/sec/b_1717_sec_9600_cg/configuring_accounting.html) |
+| iosxe-aaa-privilege-authorize-and-account | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-17/configuration_guide/sec/b_1717_sec_9600_cg/configuring_accounting.html) |
+| iosxe-aaa-named-collector | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-17/configuration_guide/sec/b_1717_sec_9600_cg/configuring_accounting.html) |
+| iosxe-snmp-view-numeric-system | snmp-view | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/configuration/xe-17-x/snmp-xe-17-book/nm-snmp-cfg-snmp-support.html) |
+| iosxe-snmp-view-separate-readers | snmp-view | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/configuration/xe-17-x/snmp-xe-17-book/nm-snmp-cfg-snmp-support.html) |
+| iosxe-snmp-view-interfaces-and-system | snmp-view | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/configuration/xe-17-x/snmp-xe-17-book/nm-snmp-cfg-snmp-support.html) |
+| iosxe-snmp-view-system-child | snmp-view | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/configuration/xe-17-x/snmp-xe-17-book/nm-snmp-cfg-snmp-support.html) |
+| iosxe-snmp-view-numeric-child | snmp-view | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/configuration/xe-17-x/snmp-xe-17-book/nm-snmp-cfg-snmp-support.html) |
+| iosxe-snmp-view-exclusion-only | snmp-view | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/configuration/xe-17-x/snmp-xe-17-book/nm-snmp-cfg-snmp-support.html) |
+| iosxe-snmp-view-numeric-wildcard | snmp-view | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/configuration/xe-17-x/snmp-xe-17-book/nm-snmp-cfg-snmp-support.html) |
+| iosxe-snmp-view-symbolic-wildcard | snmp-view | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/configuration/xe-17-x/snmp-xe-17-book/nm-snmp-cfg-snmp-support.html) |
+| iosxe-snmp-view-sensitive-subtrees | snmp-view | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/configuration/xe-17-x/snmp-xe-17-book/nm-snmp-cfg-snmp-support.html) |
 
 ## iosxe_sdwan
 
@@ -1021,7 +1073,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-rip-v2-interface-policy | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-rip-commands.html) |
 | iosxe-sdwan-aaa-named-local-login-list | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html) |
 | iosxe-sdwan-aaa-radius-fallback-list | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html) |
-| iosxe-sdwan-aaa-tacacs-login-and-accounting | aaa | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html) |
+| iosxe-sdwan-aaa-tacacs-login-and-accounting | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html) |
 | iosxe-sdwan-evc-name | qinq-and-evc | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-cfm-commands.html#GUID-55D456C5-68D3-468F-84F1-BB913E9F0122__GUID-040DB5A8-F109-4078-BF92-77255941C13C) |
 | iosxe-sdwan-cts-manual | trustsec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-cisco-trustsec.html#GUID-C7074D33-756F-460A-92EB-33D8997D8B88__GUID-D11E61C9-7B72-4CC3-A975-55736BCA90EC) |
 | iosxe-sdwan-pki-anchor | tls-and-trust | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-crypto-commands.html#GUID-0447E1FC-0851-4A3F-A727-8CAEEFB84A62__GUID-F0D2B53E-88E1-44F5-9BFC-BBB88534F4AD) |
@@ -1191,6 +1243,32 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-transport-encap-dual-weight | sdwan-transport | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html) |
 | iosxe-sdwan-transport-encap-mixed | sdwan-transport | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html) |
 | iosxe-sdwan-transport-encap-dual-boundary | sdwan-transport | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html) |
+| iosxe-sdwan-aaa-default-local-command | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html) |
+| iosxe-sdwan-aaa-tacacs-command | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html) |
+| iosxe-sdwan-aaa-command-policy-none | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html) |
+| iosxe-sdwan-aaa-command-two-levels | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html) |
+| iosxe-sdwan-aaa-exec-omitted-default | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html) |
+| iosxe-sdwan-aaa-network-default | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html) |
+| iosxe-sdwan-aaa-connection-omitted-default | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html) |
+| iosxe-sdwan-aaa-system-stop-only | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html) |
+| iosxe-sdwan-aaa-privilege-zero | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html) |
+| iosxe-sdwan-aaa-privilege-omitted-default | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html) |
+| iosxe-sdwan-aaa-two-collectors | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html) |
+| iosxe-sdwan-aaa-broadcast-logger | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html) |
+| iosxe-sdwan-aaa-named-collector | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html) |
+| iosxe-sdwan-aaa-two-policy-directions | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html) |
+| iosxe-sdwan-dhcp-smart-primary-and-secondary | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/ip-dhcp-smart-relay.html) |
+| iosxe-sdwan-dhcp-smart-explicit-off | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/ip-dhcp-smart-relay.html) |
+| iosxe-sdwan-dhcp-smart-multiple-pools | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/ip-dhcp-smart-relay.html) |
+| iosxe-sdwan-dhcp-smart-multiple-destinations | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/ip-dhcp-smart-relay.html) |
+| iosxe-sdwan-dhcp-smart-two-service-vpns | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/ip-dhcp-smart-relay.html) |
+| iosxe-sdwan-dhcp-smart-primary-only-off | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/ip-dhcp-smart-relay.html) |
+| iosxe-sdwan-snmp-view-numeric-system | snmp-view | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html) |
+| iosxe-sdwan-snmp-view-separate-readers | snmp-view | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html) |
+| iosxe-sdwan-snmp-view-interfaces-and-system | snmp-view | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html) |
+| iosxe-sdwan-snmp-view-numeric-wildcard | snmp-view | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html) |
+| iosxe-sdwan-snmp-view-symbolic-wildcard | snmp-view | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html) |
+| iosxe-sdwan-snmp-view-manager-tree | snmp-view | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html) |
 
 ## nxos
 
@@ -2649,6 +2727,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-bfd-static-tracked-readback | bfd | Typed | [Source](https://solidbe.nl/blog/techtalk/dynamisch-routeren-zonder-dynamische-protocollen-ospf-of-bgp/) |
 | eos-bfd-static-auto-readback | bfd | Typed | [Source](https://solidbe.nl/blog/techtalk/dynamisch-routeren-zonder-dynamische-protocollen-ospf-of-bgp/) |
 | eos-bfd-static-distance-readback | bfd | Typed | [Source](https://solidbe.nl/blog/techtalk/dynamisch-routeren-zonder-dynamische-protocollen-ospf-of-bgp/) |
+| eos-snmp-view-numeric-system | snmp-view | Typed | [Source](https://www.arista.com/en/um-eos/eos-snmp) |
+| eos-snmp-view-separate-readers | snmp-view | Typed | [Source](https://www.arista.com/en/um-eos/eos-snmp) |
+| eos-snmp-view-interfaces-and-system | snmp-view | Typed | [Source](https://www.arista.com/en/um-eos/eos-snmp) |
+| eos-snmp-view-system-child | snmp-view | Typed | [Source](https://www.arista.com/en/um-eos/eos-snmp) |
+| eos-snmp-view-numeric-child | snmp-view | Typed | [Source](https://www.arista.com/en/um-eos/eos-snmp) |
+| eos-snmp-view-exclusion-only | snmp-view | Typed | [Source](https://www.arista.com/en/um-eos/eos-snmp) |
+| eos-snmp-view-two-subtrees | snmp-view | Typed | [Source](https://www.arista.com/en/um-eos/eos-snmp) |
 
 ## sonic
 

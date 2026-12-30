@@ -1664,5 +1664,187 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html",
     "assumption": "Cisco Catalyst SD-WAN qualified CLI from 17.2.1v. Two distinct encapsulations share one Ethernet transport. Verify effective Manager preview, TLOC preference and forwarding on the target release. The example preserves explicit versus omitted weights.",
     "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation ipsec weight 1\n   encapsulation gre weight 255\n   color biz-internet\n   allow-service icmp\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-aaa-default-local-command",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html",
+    "assumption": "Verify the local privilege database and recovery path. A CLI definition cannot establish effective permissions. Assume an onboarded 17.12.1a or later cEdge. Confirm release and Manager CLI preview separately.",
+    "native": "aaa authorization commands 1 default local\n"
+  },
+  {
+    "id": "iosxe-sdwan-aaa-tacacs-command",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html",
+    "assumption": "Named command list with TACACS+ and local fallback. Verify the line attachment, timeout and explicit refusal behavior. Assume an onboarded 17.12.1a or later cEdge. Confirm release and Manager CLI preview separately.",
+    "native": "aaa authorization commands 15 OPS group tacacs+ local\n"
+  },
+  {
+    "id": "iosxe-sdwan-aaa-command-policy-none",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html",
+    "assumption": "An explicit authorization opt-out can permit commands. Confirm policy and custom privilege availability in the selected template. Assume an onboarded 17.12.1a or later cEdge. Confirm release and Manager CLI preview separately.",
+    "native": "aaa authorization commands 5 CONTRACT none\n"
+  },
+  {
+    "id": "iosxe-sdwan-aaa-command-two-levels",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html",
+    "assumption": "Same name at two privilege levels. Preview the two separate authorization entries. Assume an onboarded 17.12.1a or later cEdge. Confirm release and Manager CLI preview separately.",
+    "native": "aaa authorization commands 1 OPS group tacacs+\naaa authorization commands 15 OPS group tacacs+ local\n"
+  },
+  {
+    "id": "iosxe-sdwan-aaa-exec-omitted-default",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html",
+    "assumption": "The qualified CLI synopsis permits an omitted default keyword. Check whether the preview normalizes it. Assume an onboarded 17.12.1a or later cEdge. Confirm release and Manager CLI preview separately.",
+    "native": "aaa accounting exec stop-only group tacacs+\n"
+  },
+  {
+    "id": "iosxe-sdwan-aaa-network-default",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html",
+    "assumption": "The network scope was qualified in 17.5.1a. Verify which service events actually create records. Assume an onboarded 17.12.1a or later cEdge. Confirm release and Manager CLI preview separately.",
+    "native": "aaa accounting network default start-stop group radius\n"
+  },
+  {
+    "id": "iosxe-sdwan-aaa-connection-omitted-default",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html",
+    "assumption": "Check the outbound connection event type and how the device renders the implicit list name. Assume an onboarded 17.12.1a or later cEdge. Confirm release and Manager CLI preview separately.",
+    "native": "aaa accounting connection start-stop group tacacs+\n"
+  },
+  {
+    "id": "iosxe-sdwan-aaa-system-stop-only",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html",
+    "assumption": "System accounting has no line binding. Check startup reachability independently before rollout. Assume an onboarded 17.12.1a or later cEdge. Confirm release and Manager CLI preview separately.",
+    "native": "aaa accounting system default stop-only group radius\n"
+  },
+  {
+    "id": "iosxe-sdwan-aaa-privilege-zero",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html",
+    "assumption": "Privilege zero is part of the CLI range. Confirm the selected Manager workflow accepts the level. Assume an onboarded 17.12.1a or later cEdge. Confirm release and Manager CLI preview separately.",
+    "native": "aaa accounting commands 0 default stop-only group tacacs+\n"
+  },
+  {
+    "id": "iosxe-sdwan-aaa-privilege-omitted-default",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html",
+    "assumption": "Check the optional default keyword and records for privileged commands. Assume an onboarded 17.12.1a or later cEdge. Confirm release and Manager CLI preview separately.",
+    "native": "aaa accounting commands 15 start-stop group tacacs+\n"
+  },
+  {
+    "id": "iosxe-sdwan-aaa-two-collectors",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html",
+    "assumption": "Multiple groups require 17.10.1a or later. Verify sequential behavior separately from broadcast delivery. Assume an onboarded 17.12.1a or later cEdge. Confirm release and Manager CLI preview separately.",
+    "native": "aaa accounting exec default start-stop group tacacs+ group radius\n"
+  },
+  {
+    "id": "iosxe-sdwan-aaa-broadcast-logger",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html",
+    "assumption": "Cisco documents these keywords between the two groups in its multiple-group example. Check preview and both collectors before assigning delivery semantics. Assume an onboarded 17.12.1a or later cEdge. Confirm release and Manager CLI preview separately.",
+    "native": "aaa accounting commands 15 default start-stop group tacacs+ broadcast logger group radius\n"
+  },
+  {
+    "id": "iosxe-sdwan-aaa-named-collector",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html",
+    "assumption": "Group-private TACACS+ transport and explicit default EXEC accounting. Confirm the secret is provided through an independent workflow. Assume an onboarded 17.12.1a or later cEdge. Confirm release and Manager CLI preview separately.",
+    "native": "aaa group server tacacs+ AUDIT\n server-private 192.0.2.71 port 49 timeout 4\n!\naaa accounting exec default start-stop group AUDIT\n"
+  },
+  {
+    "id": "iosxe-sdwan-aaa-two-policy-directions",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html",
+    "assumption": "Authorization and command accounting use separate default lists. An authorization decision cannot prove record delivery. Assume an onboarded 17.12.1a or later cEdge. Confirm release and Manager CLI preview separately.",
+    "native": "aaa authorization commands 15 default group tacacs+ local\naaa accounting commands 15 default stop-only group tacacs+\n"
+  },
+  {
+    "id": "iosxe-sdwan-dhcp-smart-primary-and-secondary",
+    "feature": "dhcp-relay",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/ip-dhcp-smart-relay.html",
+    "assumption": "Observe the initial gateway address and the selected secondary after three unanswered retries. Assume DHCP service is enabled on a 17.13.1a or later edge with Manager 20.13.1 or later. Preview the service VPN and verify relay traffic.",
+    "native": "interface GigabitEthernet3\n vrf forwarding 25\n ip address 192.0.2.1 255.255.255.0\n ip address 198.51.100.1 255.255.255.0 secondary\n ip helper-address 203.0.113.53\nip dhcp smart-relay\n"
+  },
+  {
+    "id": "iosxe-sdwan-dhcp-smart-explicit-off",
+    "feature": "dhcp-relay",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/ip-dhcp-smart-relay.html",
+    "assumption": "Keep the same helper and secondary address while explicitly disabling retry-based gateway selection. Assume DHCP service is enabled on a 17.13.1a or later edge with Manager 20.13.1 or later. Preview the service VPN and verify relay traffic.",
+    "native": "interface GigabitEthernet3\n vrf forwarding 25\n ip address 192.0.2.1 255.255.255.0\n ip address 198.51.100.1 255.255.255.0 secondary\n ip helper-address 203.0.113.53\nno ip dhcp smart-relay\n"
+  },
+  {
+    "id": "iosxe-sdwan-dhcp-smart-multiple-pools",
+    "feature": "dhcp-relay",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/ip-dhcp-smart-relay.html",
+    "assumption": "Preserve both secondary networks in order. Verify the next gateway change after another three retries in service VPN 513. Assume DHCP service is enabled on a 17.13.1a or later edge with Manager 20.13.1 or later. Preview the service VPN and verify relay traffic.",
+    "native": "ip dhcp smart-relay\ninterface GigabitEthernet4\n vrf forwarding 513\n ip address 10.10.10.1 255.255.255.0\n ip address 10.10.20.1 255.255.255.0 secondary\n ip address 10.10.30.1 255.255.255.0 secondary\n ip helper-address 192.0.2.53\n"
+  },
+  {
+    "id": "iosxe-sdwan-dhcp-smart-multiple-destinations",
+    "feature": "dhcp-relay",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/ip-dhcp-smart-relay.html",
+    "assumption": "Helper destinations are independent of secondary addresses. Check offers and gateway selection at each server. Assume DHCP service is enabled on a 17.13.1a or later edge with Manager 20.13.1 or later. Preview the service VPN and verify relay traffic.",
+    "native": "interface GigabitEthernet2\n vrf forwarding 511\n ip address 10.20.40.1 255.255.255.0\n ip address 10.20.50.1 255.255.255.0 secondary\n ip helper-address 192.0.2.53\n ip helper-address 198.51.100.53\nip dhcp smart-relay\n"
+  },
+  {
+    "id": "iosxe-sdwan-dhcp-smart-two-service-vpns",
+    "feature": "dhcp-relay",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/ip-dhcp-smart-relay.html",
+    "assumption": "Global smart relay applies to two service interfaces. Confirm that gateway addresses stay within the matching service VPN. Assume DHCP service is enabled on a 17.13.1a or later edge with Manager 20.13.1 or later. Preview the service VPN and verify relay traffic.",
+    "native": "ip dhcp smart-relay\ninterface GigabitEthernet3\n vrf forwarding 25\n ip address 192.0.2.1 255.255.255.0\n ip address 198.51.100.1 255.255.255.0 secondary\n ip helper-address 203.0.113.53\n!\ninterface GigabitEthernet4\n vrf forwarding 30\n ip address 10.30.0.1 255.255.255.0\n ip address 10.30.1.1 255.255.255.0 secondary\n ip helper-address 203.0.113.54\n"
+  },
+  {
+    "id": "iosxe-sdwan-dhcp-smart-primary-only-off",
+    "feature": "dhcp-relay",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/ip-dhcp-smart-relay.html",
+    "assumption": "Explicitly disable cycling on a client segment without a secondary address and retain ordinary helper forwarding. Assume DHCP service is enabled on a 17.13.1a or later edge with Manager 20.13.1 or later. Preview the service VPN and verify relay traffic.",
+    "native": "interface GigabitEthernet3\n vrf forwarding 1\n ip address 192.0.2.1 255.255.255.0\n ip helper-address 203.0.113.2\nno ip dhcp smart-relay\n"
+  },
+  {
+    "id": "iosxe-sdwan-snmp-view-numeric-system",
+    "feature": "snmp-view",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html",
+    "assumption": "Select the numerical system subtree independently of any local name mapping. Qualified include-only CLI form. Verify Manager template, target security settings and effective OID access.",
+    "native": "snmp-server view LAB-OID 1.3.6.1.2.1.1 included\n"
+  },
+  {
+    "id": "iosxe-sdwan-snmp-view-separate-readers",
+    "feature": "snmp-view",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html",
+    "assumption": "Independent names can select the same subtree. Check each group binding independently. Qualified include-only CLI form. Verify Manager template, target security settings and effective OID access.",
+    "native": "snmp-server view LAB-CORE system included\nsnmp-server view LAB-OPS system included\n"
+  },
+  {
+    "id": "iosxe-sdwan-snmp-view-interfaces-and-system",
+    "feature": "snmp-view",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html",
+    "assumption": "One view selects distinct system and interface subtrees. No polling or group definition is present. Qualified include-only CLI form. Verify Manager template, target security settings and effective OID access.",
+    "native": "snmp-server view LAB-NOC system included\nsnmp-server view LAB-NOC 1.3.6.1.2.1.2.2 included\n"
+  },
+  {
+    "id": "iosxe-sdwan-snmp-view-numeric-wildcard",
+    "feature": "snmp-view",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html",
+    "assumption": "The wildcard covers one subidentifier. Verify expansion against the selected agent and security model. Qualified include-only CLI form. Verify Manager template, target security settings and effective OID access.",
+    "native": "snmp-server view LAB-MEMBER 1.3.6.1.2.1.2.2.1.*.1 included\n"
+  },
+  {
+    "id": "iosxe-sdwan-snmp-view-symbolic-wildcard",
+    "feature": "snmp-view",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html",
+    "assumption": "Use the interface table entry and a single column wildcard for index 1. Verify that the interface index remains stable. Qualified include-only CLI form. Verify Manager template, target security settings and effective OID access.",
+    "native": "snmp-server view LAB-PORT ifEntry.*.1 included\n"
+  },
+  {
+    "id": "iosxe-sdwan-snmp-view-manager-tree",
+    "feature": "snmp-view",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html",
+    "assumption": "The managed command reference qualifies this subtree selection from 17.2.1v. Review the breadth of the selection. Qualified include-only CLI form. Verify Manager template, target security settings and effective OID access.",
+    "native": "snmp-server view LAB-SITE 1.3.1 included\n"
   }
 ]

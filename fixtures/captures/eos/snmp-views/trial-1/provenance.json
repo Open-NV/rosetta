@@ -1,0 +1,29 @@
+{
+  "platform": "eos",
+  "version": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "container": {
+    "network": "none",
+    "cpu_limit": 1,
+    "memory_limit_bytes": 3221225472,
+    "mounts": 0
+  },
+  "trial": 1,
+  "started_utc": "2026-12-30T12:45:24Z",
+  "finished_utc": "2026-12-30T12:46:25Z",
+  "removed": true,
+  "runner_revision": "e6213ac978347e4097dd40db3969c72c5bd52513",
+  "runner_sha256": {
+    "lab/eos/run.sh": "9253aa70bee1d101521f94817686f2bc6e4788301bc8ba8fe8f2c31929bdfd53",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "7e76cacbbf2b9d5e5d29c63b9fd6a4c842273be6cead91f93fd403c5a4bd76f5",
+    "lab/eos/views/probe.py": "3ec54c093ee354d8df90cef1b4f8cecd2dccdc7730547ba38eb6a118b4fa20e5"
+  },
+  "artifact_sha256": {
+    "observations.json": "d71db8a4434a0a3f31230a695c566954a39150141e5290a288ae653b27bb4463"
+  },
+  "plan_sha256": "fbd0c7a377e62e95217dbaa1a06e06957ec7cef21d4cfdb601cacf8a8115aaa2",
+  "exit_status": 1,
+  "scope": "Incomplete. The first view declaration returned to the global prompt. The first read contained a LAB view outside the projection. No readback was retained or attributed to a specific rule."
+}

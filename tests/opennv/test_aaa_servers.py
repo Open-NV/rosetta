@@ -134,7 +134,7 @@ def test_research_radius_secret_placeholder_is_not_accepted():
             parse(platform, case["native"])
 
 
-def test_research_command_authorization_and_accounting_remain_outside_subset():
+def test_research_command_authorization_and_accounting_preserve_named_and_default_lists():
     cases = [
         ("ios", "ios-tacacs-command-authorization-policy"),
         ("iosxe_sdwan", "iosxe-sdwan-aaa-tacacs-login-and-accounting"),
@@ -142,8 +142,15 @@ def test_research_command_authorization_and_accounting_remain_outside_subset():
     for platform, case_id in cases:
         path = Path(__file__).parents[2] / "fixtures" / "research" / f"{platform}.json"
         row = next(case for case in json.loads(path.read_text()) if case["id"] == case_id)
-        with pytest.raises(ConfigError):
-            parse(platform, row["native"])
+        cfg = parse(platform, row["native"])
+        assert render(platform, cfg) == row["native"]
+        assert cfg.method_lists[-1].methods == ("group tacacs+",)
+        if platform == "ios":
+            assert cfg.method_lists[0].privilege_level == 5
+            assert cfg.method_lists[0].name == "LAB-COMMANDS"
+        else:
+            assert cfg.method_lists[-1].kind == "accounting-exec"
+            assert cfg.method_lists[-1].accounting_mode == "start-stop"
 
 
 @pytest.mark.parametrize(

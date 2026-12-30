@@ -2,7 +2,7 @@
 
 Use this profile to compare non-secret endpoint and server-group configuration. Rosetta preserves explicit settings and ordered group members. It rejects key material, including placeholders. Handle shared secrets outside the candidate. A successful round trip cannot establish authorization, reachability or a recovery path.
 
-The [method-list profile](aaa-method-lists.md) covers selected login and EXEC authorization policies as well as Catalyst wired RADIUS lists. Command accounting, line bindings and complete authorization policy remain open. Review the [deployment checks](../inventory/qualification.md) before using any fragment.
+The [method-list profile](aaa-method-lists.md) covers login, EXEC authorization, Catalyst wired RADIUS lists and selected Cisco [command authorization and accounting](aaa-method-lists.md#privilege-levels-and-accounting). Review line bindings and effective authorization separately. Review the [deployment checks](../inventory/qualification.md) before using any fragment.
 
 ## Supported profile coverage
 

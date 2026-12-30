@@ -155,15 +155,17 @@ class Projection:
     def data(self):
         if self.redundancy and not self.application:
             raise ConfigError("Managed redundancy context is incomplete")
-        if self.application and not self.groups:
-            raise ConfigError("Managed application redundancy has no modeled settings")
         if any(len(row) == 1 for row in self.groups.values()):
             raise ConfigError("Managed HA group has no settings")
-        if not self.groups and not self.riis:
+        if not self.groups and not self.riis and not self.application:
             return None
         value = {"profile": self.profile}
         if self.groups:
             value["group"] = [self.groups[key] for key in sorted(self.groups)]
+        elif self.application:
+            # The parent scope is a qualified command in its own right. Keep
+            # it explicit so it cannot be mistaken for a configured HA group.
+            value["application-enabled"] = True
         if self.riis:
             value["rii"] = list(self.riis)
         validate(value)
@@ -177,8 +179,14 @@ def validate(data):
         or data["profile"] not in PROFILES
     ):
         raise ConfigError("Invalid managed HA profile")
-    if data.keys() - {"profile", "group", "rii"} or not ({"group", "rii"} & data.keys()):
+    if data.keys() - {"profile", "group", "rii", "application-enabled"} or not (
+        {"group", "rii", "application-enabled"} & data.keys()
+    ):
         raise ConfigError("Unsupported or empty managed HA setting")
+    if "application-enabled" in data and (
+        data["application-enabled"] is not True or "group" in data
+    ):
+        raise ConfigError("Application scope must be explicit and parent-only")
     groups = data.get("group", [])
     if not isinstance(groups, list) or len(groups) > 2 or ("group" in data and not groups):
         raise ConfigError("Managed HA accepts at most two groups")
@@ -302,10 +310,10 @@ def render(profile, data):
     validate(data)
     if profile != data["profile"]:
         raise ConfigError("Managed HA configuration requires its original profile")
-    if not data.get("group"):
+    if not data.get("group") and data.get("application-enabled") is not True:
         return ""
     lines = ["redundancy", " application redundancy"]
-    for row in sorted(data["group"], key=lambda item: item["id"]):
+    for row in sorted(data.get("group", []), key=lambda item: item["id"]):
         lines.append(f"  group {row['id']}")
         base = "   "
         if row.get("preempt"):

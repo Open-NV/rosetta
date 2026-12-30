@@ -615,6 +615,204 @@
       }
     }
   },
+  "iosxe-sdwan-aaa-broadcast-logger": {
+    "native_sha256": "d6b8ae03702fa189199ff20ec6f97ab02d4e1f0c1fb2a55348edb2f0cd5bb1a2",
+    "statements": 1,
+    "syntax_sha256": "caa7ac4b09320e9dd6723bb5ae99458e889085d635efa50982b9d806df495db9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "command-method-list": [
+            {
+              "accounting-mode": "start-stop",
+              "broadcast-logger": true,
+              "kind": "accounting-commands",
+              "method": [
+                "group tacacs+",
+                "group radius"
+              ],
+              "name": "default",
+              "privilege-level": 15,
+              "profile": "iosxe_sdwan"
+            }
+          ],
+          "group": [],
+          "server": []
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-aaa-command-policy-none": {
+    "native_sha256": "62d33eb37e0be81f37757817e6ff13c0d6e847227ad120c18b43ae30ee7eb4d0",
+    "statements": 1,
+    "syntax_sha256": "8ced83edb0b1292cb3e90b3f9637ec3c913e205d5f5cf3333af2f88db2d69e61",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "command-method-list": [
+            {
+              "kind": "authorization-commands",
+              "method": [
+                "none"
+              ],
+              "name": "CONTRACT",
+              "privilege-level": 5,
+              "profile": "iosxe_sdwan"
+            }
+          ],
+          "group": [],
+          "server": []
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-aaa-command-two-levels": {
+    "native_sha256": "13671637df9155d943aaba7d57db5591b34a6fccf47f0ea3dce455c7fc4f713e",
+    "statements": 2,
+    "syntax_sha256": "b61a6faab89dc91100b9fbe5559be3bdd7025248e16df3deca838c0a70ec54e3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "command-method-list": [
+            {
+              "kind": "authorization-commands",
+              "method": [
+                "group tacacs+"
+              ],
+              "name": "OPS",
+              "privilege-level": 1,
+              "profile": "iosxe_sdwan"
+            },
+            {
+              "kind": "authorization-commands",
+              "method": [
+                "group tacacs+",
+                "local"
+              ],
+              "name": "OPS",
+              "privilege-level": 15,
+              "profile": "iosxe_sdwan"
+            }
+          ],
+          "group": [],
+          "server": []
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-aaa-connection-omitted-default": {
+    "native_sha256": "5f60bca572afa59308f737f48735d7608e0d3c8373bb5813c44286dae5b8d18a",
+    "statements": 1,
+    "syntax_sha256": "0a5beac54b70bfcc4d40daa34902946b3f4b64a5c7b119dfab96d56f93ecf265",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "method-list": [
+            {
+              "accounting-mode": "start-stop",
+              "implicit-default": true,
+              "kind": "accounting-connection",
+              "method": [
+                "group tacacs+"
+              ],
+              "name": "default",
+              "profile": "iosxe_sdwan"
+            }
+          ],
+          "server": []
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-aaa-default-local-command": {
+    "native_sha256": "6004a9bfd4f92731ef2b649ce200fbca69dfd2381377914f0e79e2ffdafd7d51",
+    "statements": 1,
+    "syntax_sha256": "640ebc69edcc7f9c104a8005d9aac4f14e4b038fa130073fee044320da8a2218",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "command-method-list": [
+            {
+              "kind": "authorization-commands",
+              "method": [
+                "local"
+              ],
+              "name": "default",
+              "privilege-level": 1,
+              "profile": "iosxe_sdwan"
+            }
+          ],
+          "group": [],
+          "server": []
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-aaa-exec-omitted-default": {
+    "native_sha256": "60a4e60998258184692c28f6ba3cff404725ecd7d7e4be65416d685400ebf93f",
+    "statements": 1,
+    "syntax_sha256": "9a51ce5206d8ea2b8319d29b1f43ab9a3c6189620ee30708006d9e5b197854a4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "method-list": [
+            {
+              "accounting-mode": "stop-only",
+              "implicit-default": true,
+              "kind": "accounting-exec",
+              "method": [
+                "group tacacs+"
+              ],
+              "name": "default",
+              "profile": "iosxe_sdwan"
+            }
+          ],
+          "server": []
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-aaa-named-collector": {
+    "native_sha256": "9a806de9178e0a3753f1b9e9739a14bdd913195fa1a2f1e549c50c2f7590a6e4",
+    "statements": 3,
+    "syntax_sha256": "7b99a6cb8f820c74f9e94150418d598c7dc88066b3f0d8be016c7b207ee1b2d8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "method-list": [
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-exec",
+              "method": [
+                "group AUDIT"
+              ],
+              "name": "default",
+              "profile": "iosxe_sdwan"
+            }
+          ],
+          "server": [],
+          "xe-tacacs": {
+            "profile": "iosxe_sdwan",
+            "server-group": [
+              {
+                "name": "AUDIT",
+                "private-server": [
+                  {
+                    "address": "192.0.2.71",
+                    "port": 49,
+                    "timeout": 4
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "iosxe-sdwan-aaa-named-local-login-list": {
     "native_sha256": "74fb1b281e4c6ad817c6eb834e8909570454ea633e17e2cc4c26f4624363318a",
     "statements": 1,
@@ -633,6 +831,81 @@
               "profile": "iosxe_sdwan"
             }
           ],
+          "server": []
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-aaa-network-default": {
+    "native_sha256": "0ff7cb15ef799af4fa876a96cabf4bd5d9e5470025a33d13efdf070da8ef6dc0",
+    "statements": 1,
+    "syntax_sha256": "cc2b23de6f800b44424532ef0494e6b8d05742edca7bae20d81ebac9bc01e0f8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "method-list": [
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-network",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe_sdwan"
+            }
+          ],
+          "server": []
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-aaa-privilege-omitted-default": {
+    "native_sha256": "6d8cf13dacc4b5ce6fcf2a654f3ead77c2d81269548724666e5455d951393e79",
+    "statements": 1,
+    "syntax_sha256": "376750968c61d53f587290e115097c352ff7516f98fa5c8d5d02219b980a40ed",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "command-method-list": [
+            {
+              "accounting-mode": "start-stop",
+              "implicit-default": true,
+              "kind": "accounting-commands",
+              "method": [
+                "group tacacs+"
+              ],
+              "name": "default",
+              "privilege-level": 15,
+              "profile": "iosxe_sdwan"
+            }
+          ],
+          "group": [],
+          "server": []
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-aaa-privilege-zero": {
+    "native_sha256": "d3a836c7b2699545e193a3aa52815a16ec501c14ac3c2475e7b7ebd55dbbea02",
+    "statements": 1,
+    "syntax_sha256": "e3044549d410356bd5044b61bfc0f27522716b666083fdc9a8a86c4e359524aa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "command-method-list": [
+            {
+              "accounting-mode": "stop-only",
+              "kind": "accounting-commands",
+              "method": [
+                "group tacacs+"
+              ],
+              "name": "default",
+              "privilege-level": 0,
+              "profile": "iosxe_sdwan"
+            }
+          ],
+          "group": [],
           "server": []
         }
       }
@@ -662,11 +935,147 @@
       }
     }
   },
+  "iosxe-sdwan-aaa-system-stop-only": {
+    "native_sha256": "7fa7492562183e1ecbf938142b7cb84d5445c565458af888b81ba023146715cc",
+    "statements": 1,
+    "syntax_sha256": "6c529998a9e98c7be3bf12c1cb1e3d786b6f0d65aedd5ed2e0e34902372f2ebd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "method-list": [
+            {
+              "accounting-mode": "stop-only",
+              "kind": "accounting-system",
+              "method": [
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe_sdwan"
+            }
+          ],
+          "server": []
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-aaa-tacacs-command": {
+    "native_sha256": "5004f7d3c10526b31982e0885adea1a7aa969c2e7d4c424ba13694b5aa85926f",
+    "statements": 1,
+    "syntax_sha256": "79ad0cf320d7768a4a90abeb30d663b22a1a6f96699217631133c84f195a0c95",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "command-method-list": [
+            {
+              "kind": "authorization-commands",
+              "method": [
+                "group tacacs+",
+                "local"
+              ],
+              "name": "OPS",
+              "privilege-level": 15,
+              "profile": "iosxe_sdwan"
+            }
+          ],
+          "group": [],
+          "server": []
+        }
+      }
+    }
+  },
   "iosxe-sdwan-aaa-tacacs-login-and-accounting": {
     "native_sha256": "978ab55708e3070c5cae0e4b45f4cc08f48c8f362777329eff07419766df30fe",
     "statements": 2,
     "syntax_sha256": "48291c17535fa84b7211cd592f241447091661fefab2bb01a3346cac168aff54",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-login",
+              "method": [
+                "group tacacs+",
+                "local"
+              ],
+              "name": "default",
+              "profile": "iosxe_sdwan"
+            },
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-exec",
+              "method": [
+                "group tacacs+"
+              ],
+              "name": "default",
+              "profile": "iosxe_sdwan"
+            }
+          ],
+          "server": []
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-aaa-two-collectors": {
+    "native_sha256": "23e57a669fe8946596732c13bb76816e8bb9c09e0d8db9b6844efd99f7575c24",
+    "statements": 1,
+    "syntax_sha256": "680b53c3f8ac779e32b7f84eb85eaa8d42391ada94cbdffc76081984c639be60",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "method-list": [
+            {
+              "accounting-mode": "start-stop",
+              "kind": "accounting-exec",
+              "method": [
+                "group tacacs+",
+                "group radius"
+              ],
+              "name": "default",
+              "profile": "iosxe_sdwan"
+            }
+          ],
+          "server": []
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-aaa-two-policy-directions": {
+    "native_sha256": "ae05e01d14ba71d2f018ad152ac7183bf4ae42ee58d2ecd5e05fb788d95b41c0",
+    "statements": 2,
+    "syntax_sha256": "47a2257a2a8e62d4f2108145d000260231d7da7fffe8fd390015bc548e514f5a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "command-method-list": [
+            {
+              "kind": "authorization-commands",
+              "method": [
+                "group tacacs+",
+                "local"
+              ],
+              "name": "default",
+              "privilege-level": 15,
+              "profile": "iosxe_sdwan"
+            },
+            {
+              "accounting-mode": "stop-only",
+              "kind": "accounting-commands",
+              "method": [
+                "group tacacs+"
+              ],
+              "name": "default",
+              "privilege-level": 15,
+              "profile": "iosxe_sdwan"
+            }
+          ],
+          "group": [],
+          "server": []
+        }
+      }
+    }
   },
   "iosxe-sdwan-addon-interface": {
     "native_sha256": "8b7c11683779292a745d4e0bc3ba2eb30eaad015688f44ec191e039fa5ad5a23",
@@ -1814,6 +2223,280 @@
             }
           ],
           "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-dhcp-smart-explicit-off": {
+    "native_sha256": "80c7c37f96a0a7912fc9e9f1ef685cc79cf336a3f5e3d4134c136eac07f82b4a",
+    "statements": 6,
+    "syntax_sha256": "1641f0047a68731e7de146547897a19fa4b385a62e4054d863f13ed14335230d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "global": {
+            "profile": "iosxe_sdwan",
+            "smart-relay": false
+          },
+          "relay": [
+            {
+              "family": "ipv4",
+              "interface": "GigabitEthernet3",
+              "interface-vrf": "25",
+              "kind": "udp-broadcast-helper",
+              "profile": "iosxe_sdwan",
+              "servers": [
+                "203.0.113.53"
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24",
+                  "198.51.100.1/24"
+                ],
+                "name": "GigabitEthernet3",
+                "vrf": "25"
+              },
+              "name": "GigabitEthernet3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-dhcp-smart-multiple-destinations": {
+    "native_sha256": "26692bcb6925b152ad1a9d571eeab1e3847bd2722298eba21e1d8ae0621a057b",
+    "statements": 7,
+    "syntax_sha256": "709d0af0d9ca24fbbda8a536acd4c9597c087c5a989edd3a18e2fb73a99f2c32",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "global": {
+            "profile": "iosxe_sdwan",
+            "smart-relay": true
+          },
+          "relay": [
+            {
+              "family": "ipv4",
+              "interface": "GigabitEthernet2",
+              "interface-vrf": "511",
+              "kind": "udp-broadcast-helper",
+              "profile": "iosxe_sdwan",
+              "servers": [
+                "192.0.2.53",
+                "198.51.100.53"
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "10.20.40.1/24",
+                  "10.20.50.1/24"
+                ],
+                "name": "GigabitEthernet2",
+                "vrf": "511"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-dhcp-smart-multiple-pools": {
+    "native_sha256": "4654a304e30e755802c7926f9125da340f20fab36ea17ff9290fb93065629c88",
+    "statements": 7,
+    "syntax_sha256": "793c7935800f042763b72644d14e1595f9477dee65090ac3ae4e1d8fe472ca27",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "global": {
+            "profile": "iosxe_sdwan",
+            "smart-relay": true
+          },
+          "relay": [
+            {
+              "family": "ipv4",
+              "interface": "GigabitEthernet4",
+              "interface-vrf": "513",
+              "kind": "udp-broadcast-helper",
+              "profile": "iosxe_sdwan",
+              "servers": [
+                "192.0.2.53"
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "10.10.10.1/24",
+                  "10.10.20.1/24",
+                  "10.10.30.1/24"
+                ],
+                "name": "GigabitEthernet4",
+                "vrf": "513"
+              },
+              "name": "GigabitEthernet4"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-dhcp-smart-primary-and-secondary": {
+    "native_sha256": "3a676ac920514df6d0270cd84391f79c82c0bd7b7f6bbc09673f26491ca42dad",
+    "statements": 6,
+    "syntax_sha256": "4dcfb6e70df196021c742a6e5d6a319382f2a137eedccd3e9ab86ec51e9cc9fe",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "global": {
+            "profile": "iosxe_sdwan",
+            "smart-relay": true
+          },
+          "relay": [
+            {
+              "family": "ipv4",
+              "interface": "GigabitEthernet3",
+              "interface-vrf": "25",
+              "kind": "udp-broadcast-helper",
+              "profile": "iosxe_sdwan",
+              "servers": [
+                "203.0.113.53"
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24",
+                  "198.51.100.1/24"
+                ],
+                "name": "GigabitEthernet3",
+                "vrf": "25"
+              },
+              "name": "GigabitEthernet3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-dhcp-smart-primary-only-off": {
+    "native_sha256": "d0d0bb9c8301506515f5d3896f970a980adaa42e88a305693cee6f440e226c1e",
+    "statements": 5,
+    "syntax_sha256": "dbeb1cc1ca6799690a1badb2e40fa51c4f36022f5b2af995990a357849b7ae18",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "global": {
+            "profile": "iosxe_sdwan",
+            "smart-relay": false
+          },
+          "relay": [
+            {
+              "family": "ipv4",
+              "interface": "GigabitEthernet3",
+              "interface-vrf": "1",
+              "kind": "udp-broadcast-helper",
+              "profile": "iosxe_sdwan",
+              "servers": [
+                "203.0.113.2"
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "GigabitEthernet3",
+                "vrf": "1"
+              },
+              "name": "GigabitEthernet3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-dhcp-smart-two-service-vpns": {
+    "native_sha256": "26d46cb47b0144ddf70c47729817b6b5efe6be114384818f8f73299c46e97e7c",
+    "statements": 11,
+    "syntax_sha256": "0299123ec3f4f3130f59e591b4c4957cf3e9a3d256714ce024de2e6bb8cdf551",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "global": {
+            "profile": "iosxe_sdwan",
+            "smart-relay": true
+          },
+          "relay": [
+            {
+              "family": "ipv4",
+              "interface": "GigabitEthernet3",
+              "interface-vrf": "25",
+              "kind": "udp-broadcast-helper",
+              "profile": "iosxe_sdwan",
+              "servers": [
+                "203.0.113.53"
+              ]
+            },
+            {
+              "family": "ipv4",
+              "interface": "GigabitEthernet4",
+              "interface-vrf": "30",
+              "kind": "udp-broadcast-helper",
+              "profile": "iosxe_sdwan",
+              "servers": [
+                "203.0.113.54"
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24",
+                  "198.51.100.1/24"
+                ],
+                "name": "GigabitEthernet3",
+                "vrf": "25"
+              },
+              "name": "GigabitEthernet3"
+            },
+            {
+              "config": {
+                "address": [
+                  "10.30.0.1/24",
+                  "10.30.1.1/24"
+                ],
+                "name": "GigabitEthernet4",
+                "vrf": "30"
+              },
+              "name": "GigabitEthernet4"
+            }
+          ]
         }
       }
     }
@@ -5439,6 +6122,130 @@
           "control": "smart-transport",
           "profile": "iosxe_sdwan",
           "transport": "off"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-snmp-view-interfaces-and-system": {
+    "native_sha256": "ab0847e8ef25d6efda591f65b56c95cbcc9f2b9f7e25824eeceebcc7b49d8ae7",
+    "statements": 2,
+    "syntax_sha256": "294ff2115fb1948a12c0d544ce1a8b2422fe62a651ba286f2db5851ac2e1b6c3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-views": {
+          "profile": "iosxe_sdwan",
+          "view-rule": [
+            {
+              "action": "include",
+              "name": "LAB-NOC",
+              "subtree": "system"
+            },
+            {
+              "action": "include",
+              "name": "LAB-NOC",
+              "subtree": "1.3.6.1.2.1.2.2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-snmp-view-manager-tree": {
+    "native_sha256": "bcacf7f505e75360a5ac8c9bc309c3d77c387609476f90411b4995d6982a4b7f",
+    "statements": 1,
+    "syntax_sha256": "88ac86b2be9e766a5376523f13c6f26a676e4f786a769a4caf0e3376306b334f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-views": {
+          "profile": "iosxe_sdwan",
+          "view-rule": [
+            {
+              "action": "include",
+              "name": "LAB-SITE",
+              "subtree": "1.3.1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-snmp-view-numeric-system": {
+    "native_sha256": "b3160d0f222910b76e26e0ea603de0d08d7d4515523870fc7ff66df336926a79",
+    "statements": 1,
+    "syntax_sha256": "21e7efc87381725ae15328d00604fd093b958e23dfa2c5e4ab8e588fcc7b8d0e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-views": {
+          "profile": "iosxe_sdwan",
+          "view-rule": [
+            {
+              "action": "include",
+              "name": "LAB-OID",
+              "subtree": "1.3.6.1.2.1.1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-snmp-view-numeric-wildcard": {
+    "native_sha256": "9ea04aec42cfbdd8de8a8fd3b9017cb4e986883115ce2552b2550a02e5e63ef0",
+    "statements": 1,
+    "syntax_sha256": "1e0520c0d1968a453859dc02b072693934cda28d869b79ee2f958d89a33ea175",
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-views": {
+          "profile": "iosxe_sdwan",
+          "view-rule": [
+            {
+              "action": "include",
+              "name": "LAB-MEMBER",
+              "subtree": "1.3.6.1.2.1.2.2.1.*.1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-snmp-view-separate-readers": {
+    "native_sha256": "01e389a91683e37b751489ef3ffab3f86549fdd87aa77522db0340076d9b36bb",
+    "statements": 2,
+    "syntax_sha256": "355adfe9f8c30c7da1bb129449344ca2d940372ce8e46f9ceb3a37a40b491130",
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-views": {
+          "profile": "iosxe_sdwan",
+          "view-rule": [
+            {
+              "action": "include",
+              "name": "LAB-CORE",
+              "subtree": "system"
+            },
+            {
+              "action": "include",
+              "name": "LAB-OPS",
+              "subtree": "system"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-snmp-view-symbolic-wildcard": {
+    "native_sha256": "c3b35687662193b438493ee45bf982d6bd9d5d8cc2888ac08fedc51b5492a6ba",
+    "statements": 1,
+    "syntax_sha256": "1e208bc6caa097d25de0721d589bae0179dbf68e0acb01249fb5b6384687f528",
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-views": {
+          "profile": "iosxe_sdwan",
+          "view-rule": [
+            {
+              "action": "include",
+              "name": "LAB-PORT",
+              "subtree": "ifEntry.*.1"
+            }
+          ]
         }
       }
     }

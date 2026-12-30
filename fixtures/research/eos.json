@@ -3533,5 +3533,54 @@
     "source": "https://solidbe.nl/blog/techtalk/dynamisch-routeren-zonder-dynamische-protocollen-ospf-of-bgp/",
     "assumption": "Scoped cEOSarm 4.35.8M trial 6 running configuration with explicit per-route BFD. Both no shutdown commands were omitted. Compare the request separately. Peer state and delivery counters are in the trial observations.",
     "native": "interface Ethernet2\n   no switchport\n   ip address 192.0.2.2/29\n   bfd interval 500 min-rx 500 multiplier 5\n   bfd static neighbor 192.0.2.1\ninterface Ethernet3\n   no switchport\n   ip address 203.0.113.1/24\nip routing\nip route 198.18.5.0/24 192.0.2.1 track bfd 25\nip route 198.51.100.0/24 192.0.2.1 track bfd 25\nip route 198.51.100.0/24 192.0.2.3 200\n"
+  },
+  {
+    "id": "eos-snmp-view-numeric-system",
+    "feature": "snmp-view",
+    "source": "https://www.arista.com/en/um-eos/eos-snmp",
+    "assumption": "Select the numerical system subtree independently of any local name mapping. Preserve the OID spelling. Confirm target MIB aliases, permissions and release before attaching this view.",
+    "native": "snmp-server view LAB-OID 1.3.6.1.2.1.1 include\n"
+  },
+  {
+    "id": "eos-snmp-view-separate-readers",
+    "feature": "snmp-view",
+    "source": "https://www.arista.com/en/um-eos/eos-snmp",
+    "assumption": "Independent names can select the same subtree. Check each group binding independently. Preserve the OID spelling. Confirm target MIB aliases, permissions and release before attaching this view.",
+    "native": "snmp-server view LAB-CORE system include\nsnmp-server view LAB-OPS system include\n"
+  },
+  {
+    "id": "eos-snmp-view-interfaces-and-system",
+    "feature": "snmp-view",
+    "source": "https://www.arista.com/en/um-eos/eos-snmp",
+    "assumption": "One view selects distinct system and interface subtrees. No polling or group definition is present. Preserve the OID spelling. Confirm target MIB aliases, permissions and release before attaching this view.",
+    "native": "snmp-server view LAB-NOC system include\nsnmp-server view LAB-NOC 1.3.6.1.2.1.2.2 include\n"
+  },
+  {
+    "id": "eos-snmp-view-system-child",
+    "feature": "snmp-view",
+    "source": "https://www.arista.com/en/um-eos/eos-snmp",
+    "assumption": "Start with the system branch and exclude the object identifier leaf. Confirm that independent rules remain visible. Preserve the OID spelling. Confirm target MIB aliases, permissions and release before attaching this view.",
+    "native": "snmp-server view LAB-SYS system include\nsnmp-server view LAB-SYS system.2 exclude\n"
+  },
+  {
+    "id": "eos-snmp-view-numeric-child",
+    "feature": "snmp-view",
+    "source": "https://www.arista.com/en/um-eos/eos-snmp",
+    "assumption": "Select the system branch by number and exclude the name subtree. Confirm a more specific exclusion is effective. Preserve the OID spelling. Confirm target MIB aliases, permissions and release before attaching this view.",
+    "native": "snmp-server view LAB-OID 1.3.6.1.2.1.1 include\nsnmp-server view LAB-OID 1.3.6.1.2.1.1.5 exclude\n"
+  },
+  {
+    "id": "eos-snmp-view-exclusion-only",
+    "feature": "snmp-view",
+    "source": "https://www.arista.com/en/um-eos/eos-snmp",
+    "assumption": "A single excluded branch cannot establish an accessible parent or effective permissions. Preserve the OID spelling. Confirm target MIB aliases, permissions and release before attaching this view.",
+    "native": "snmp-server view LAB-RESTRICT 1.3.6.1.6.3.18 exclude\n"
+  },
+  {
+    "id": "eos-snmp-view-two-subtrees",
+    "feature": "snmp-view",
+    "source": "https://www.arista.com/en/um-eos/eos-snmp",
+    "assumption": "A symbolic and a numeric view coexist with separate exclusions. The observation probe selects only these two names. Preserve the OID spelling. Confirm target MIB aliases, permissions and release before attaching this view.",
+    "native": "snmp-server view LAB-SYS system include\nsnmp-server view LAB-SYS system.2 exclude\nsnmp-server view LAB-OID 1.3.6.1.2.1.1 include\nsnmp-server view LAB-OID 1.3.6.1.2.1.1.5 exclude\n"
   }
 ]

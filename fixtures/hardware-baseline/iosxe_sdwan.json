@@ -665,7 +665,14 @@
     "native_sha256": "0b60cb0bba1db6a19066e956b5d251fb6f2cbf789079b5de8f3ea524c7600828",
     "statements": 2,
     "syntax_sha256": "787a9218bc1603322218a1ace90a0d4650ac15c45915788ba73e8d6e3c802a2c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "managed-ha": {
+          "application-enabled": true,
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
   },
   "iosxe-sdwan-ha-asymmetric-routing": {
     "native_sha256": "8d968f0d7e8973100e65fd42e2c62e77d3031fb135689cef8e499b28fcf9e850",

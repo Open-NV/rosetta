@@ -157,3 +157,9 @@ Run each variation separately after the previous guest is removed.
 
 Use the same checks for all three variants. A mismatch exits nonzero
 and keeps the bounded report for review.
+
+## Detached SNMP views
+
+With the lab slot empty, run `bash lab/eos/run.sh views` in a fresh private cache. The [fixed plan](views/probe.py) uses only two synthetic names. It starts with no matching entries, samples the running configuration twice after each change and checks final removal. It never binds a community, user or remote host. Keep the private session log out of source control.
+
+The [recorded results](../../docs/snmp-views.md#what-the-isolated-eos-guest-returned) include one incomplete attempt, one token classification and one eight-phase readback. The original input and observed spelling are both tested.

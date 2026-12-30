@@ -61,7 +61,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Syslog | V | [local-rejection 907](#source-907) · [local-readback 908](#source-908) · [local-mismatch 909](#source-909) · [local-readback 910](#source-910) · [local-mismatch 911](#source-911) · [local-readback 912](#source-912) · [local-readback 1119](#source-1119) · [local-readback 1120](#source-1120) | — | [Vector 8](../../fixtures/typed/eos.json#L4544) · [Strict 7](../../fixtures/research/eos.json#L185) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
-| SNMP | V | [local-readback 922](#source-922) | — | [Vector 2](../../fixtures/typed/eos.json#L1316) · [Strict 1](../../fixtures/research/eos.json#L353) | v2c/v3, views, groups, contexts, trap targets, informs and source |
+| SNMP | V | [local-readback 922](#source-922) · [local-incomplete 1330](#source-1330) · [local-mismatch 1331](#source-1331) · [local-readback 1332](#source-1332) | — | [Vector 2](../../fixtures/typed/eos.json#L1316) · [Strict 8](../../fixtures/research/eos.json#L353) | v2c/v3, views, groups, contexts, trap targets, informs and source |
 | NetFlow and IPFIX | P | — | — | [Strict 2](../../fixtures/research/eos.json#L1200) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | P | [local-readback 525](#source-525) | [Path](../schema/search.md#match-eos-sflow) | [Vector 3](../../fixtures/typed/eos.json#L3988) · [Strict 1](../../fixtures/research/eos.json#L192) | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | P | [local-incomplete 593](#source-593) · [local-mismatch 596](#source-596) · [local-readback 600](#source-600) | — | [Strict 3](../../fixtures/research/eos.json#L745) | Local, remote, tunnel session ID, filtering, truncation and replication |
@@ -2169,3 +2169,21 @@ Down selected only the untracked distance 200 path. Both primary routes at dista
 **local-software-forwarding** · [cEOSarm 4.35.8M distance packets trial 6](../../fixtures/captures/eos/bfd/static/trial-6/observations.json)
 
 All 16 floating requests returned through the backup and no single-path request exited after expiry. Both destinations returned all 16 probes via the primary after recovery.
+
+### Source 1330
+
+**local-incomplete** · [cEOSarm-lab 4.35.8M detached views trial 1](../../fixtures/captures/eos/snmp-views/trial-1/provenance.json)
+
+First read stopped on an unrecognized entry for the test view. No scoped readback was retained.
+
+### Source 1331
+
+**local-mismatch** · [cEOSarm-lab 4.35.8M detached views trial 2](../../fixtures/captures/eos/snmp-views/trial-2/observations.json)
+
+The input used include and exclude. The filter recognized the longer included and excluded tokens but could not attribute the subtrees. Both removal reads were empty.
+
+### Source 1332
+
+**local-readback** · [cEOSarm-lab 4.35.8M detached views trial 3](../../fixtures/captures/eos/snmp-views/trial-3/observations.json)
+
+Eight isolated phases with two stable reads per phase. Both action spellings were accepted and the guest returned included and excluded. Symbolic and numeric subtree spelling survived. Both views were removed. No effective MIB access tested.

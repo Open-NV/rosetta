@@ -35,9 +35,9 @@ Example links open the first case in each group. Vector includes independent exp
 | Management VRF | P | — | — | [Strict 1](../../fixtures/research/ios.json#L899) | Out-of-band address, IPv6, gateway, source selection and leakage |
 | Console and VTY | V | — | — | [Vector 3](../../fixtures/typed/ios.json#L3993) · [Strict 2](../../fixtures/research/ios.json#L906) | Line ranges, timeout, access-class, transport and terminal settings |
 | Local users and RBAC | V | — | — | [Strict 1](../../fixtures/research/ios.json#L913) | Privilege, groups, command roles, password references and SSH keys |
-| AAA method lists | V | [documented 2](#source-2) · [documented 953](#source-953) | — | [Strict 7](../../fixtures/research/ios.json#L920) | Login, exec, commands, accounting, named/default and fallback |
+| AAA method lists | V | [documented 2](#source-2) · [documented 953](#source-953) | — | [Strict 24](../../fixtures/research/ios.json#L920) | Login, exec, commands, accounting, named/default and fallback |
 | RADIUS | V | [documented 2](#source-2) | — | [Strict 5](../../fixtures/research/ios.json#L1907) · [Inspect 1](../../fixtures/research/ios.json#L143) | Servers, groups, ports, retransmit, source, VRF and failover |
-| TACACS+ | V | [documented 2](#source-2) | — | [Strict 2](../../fixtures/research/ios.json#L927) · [Inspect 1](../../fixtures/research/ios.json#L1046) | Endpoints, VRFs, ordered groups, deadtime and command authorization |
+| TACACS+ | V | [documented 2](#source-2) | — | [Strict 3](../../fixtures/research/ios.json#L927) | Endpoints, VRFs, ordered groups, deadtime and command authorization |
 | SSH | V | [documented 2](#source-2) | — | [Vector 1](../../fixtures/typed/ios.json#L1707) · [Strict 1](../../fixtures/research/ios.json#L353) | Version, client source interface and VRF, source filtering, idle timeout, host key references and algorithms |
 | TLS and trust | P | — | — | [Strict 1](../../fixtures/research/ios.json#L934) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | V | — | — | [Strict 2](../../fixtures/research/ios.json#L1123) | SCP, SFTP and TFTP source, VRF and permissions |
@@ -63,7 +63,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Syslog | V | [documented 2](#source-2) | — | [Vector 3](../../fixtures/typed/ios.json#L1720) · [Strict 6](../../fixtures/research/ios.json#L129) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
-| SNMP | V | [documented 2](#source-2) | — | [Vector 2](../../fixtures/typed/ios.json#L1553) · [Strict 2](../../fixtures/research/ios.json#L136) · [Inspect 1](../../fixtures/research/ios.json#L808) | v2c/v3, views, groups, contexts, trap targets, informs and source |
+| SNMP | V | [documented 2](#source-2) | — | [Vector 2](../../fixtures/typed/ios.json#L1553) · [Strict 12](../../fixtures/research/ios.json#L136) | v2c/v3, views, groups, contexts, trap targets, informs and source |
 | NetFlow and IPFIX | P | [documented 3](#source-3) | — | [Strict 5](../../fixtures/research/ios.json#L164) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | H | [caveat 427](#source-427) | — | [Strict 2](../../fixtures/research/ios.json#L1389) | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | X | [excluded 11](#source-11) | — | [Strict 1](../../fixtures/research/ios.json#L1536) · [Plan 1](../../fixtures/hardware/ios.json#L75) | Local, remote, tunnel session ID, filtering, truncation and replication |

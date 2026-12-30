@@ -1,0 +1,29 @@
+{
+  "platform": "eos",
+  "version": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "container": {
+    "network": "none",
+    "cpu_limit": 1,
+    "memory_limit_bytes": 3221225472,
+    "mounts": 0
+  },
+  "trial": 2,
+  "started_utc": "2026-12-30T12:47:00Z",
+  "finished_utc": "2026-12-30T12:48:26Z",
+  "removed": true,
+  "runner_revision": "66673092afe5d5c9c9d9af41e381188dec19872a",
+  "runner_sha256": {
+    "lab/eos/run.sh": "9253aa70bee1d101521f94817686f2bc6e4788301bc8ba8fe8f2c31929bdfd53",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "7e76cacbbf2b9d5e5d29c63b9fd6a4c842273be6cead91f93fd403c5a4bd76f5",
+    "lab/eos/views/probe.py": "c1c2bdacaa38116223f81b395853ef891be4a9bef400e31f581fea38dca5cb0d"
+  },
+  "artifact_sha256": {
+    "observations.json": "113176dacf74d900b40826ff0eb31ee19e549031370878e71a5ea39f059b96fc"
+  },
+  "plan_sha256": "eb46ec2c4b292c5aaafdc63de14403dfc7c51f5902b0abfbb5104a0335607759",
+  "exit_status": 3,
+  "scope": "Two unbound views on an isolated cEOSarm guest. No matching lines were exported. Only subtree token classes and literal action keywords were recognized. The returned action tokens were included and excluded. No selected entries remained after removal. No user, community, client access, MIB walk, delivery or startup persistence test."
+}

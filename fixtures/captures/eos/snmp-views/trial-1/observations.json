@@ -1,0 +1,17 @@
+{
+  "plan_sha256": "fbd0c7a377e62e95217dbaa1a06e06957ec7cef21d4cfdb601cacf8a8115aaa2",
+  "phases": {
+    "system_include": {
+      "commands": [
+        "snmp-server view LAB-SYS system include"
+      ],
+      "outcomes": [
+        "prompt"
+      ]
+    }
+  },
+  "complete": false,
+  "baseline": {
+    "views": []
+  }
+}

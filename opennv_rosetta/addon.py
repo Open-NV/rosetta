@@ -31,12 +31,16 @@ ROOT_MODES = (
     r"endpoint-tracker \S+",
 )
 GLOBAL_LEAVES = (
+    "aaa authentication login ",
+    "aaa authorization commands ",
+    "aaa accounting ",
     "ntp server ",
     "ip name-server ",
     "ip domain ",
     "ip domain-name ",
     "ip prefix-list ",
     "ipv6 prefix-list ",
+    "snmp-server view ",
     "snmp-server contact ",
     "snmp-server location ",
     "logging trap ",
@@ -52,7 +56,12 @@ def _opening(parents, line):
     if not parents:
         if any(re.fullmatch(pattern, line) for pattern in ROOT_MODES):
             return "exit"
-        if line not in {"cdp run", "no cdp run"} and not line.startswith(GLOBAL_LEAVES):
+        if line not in {
+            "cdp run",
+            "no cdp run",
+            "ip dhcp smart-relay",
+            "no ip dhcp smart-relay",
+        } and not line.startswith(GLOBAL_LEAVES):
             raise ConfigError("Unsupported top-level CLI add-on command")
     elif parents == ["redundancy"] and line == "application redundancy":
         return "exit"

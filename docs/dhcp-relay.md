@@ -2,6 +2,8 @@
 
 `opennv_rosetta.dhcp_relay` parses relay-only native fragments into an explicit profile-bound model and renders them back to the same platform. Its scope is deliberately narrow: unmodeled commands, incomplete service scopes, and cross-profile rendering fail with `ConfigError`.
 
+The public device parser combines managed IOS XE interface addresses and helpers with [global DHCP smart relay](managed-smart-relay.md). Use this path for secondary address checks.
+
 ## Relay kinds
 
 | Native profile | Model kind | Scope retained |

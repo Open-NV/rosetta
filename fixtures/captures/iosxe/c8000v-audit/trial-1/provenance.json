@@ -1,0 +1,42 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "trial": 1,
+  "candidate": "lab/c8000v/audit.cfg",
+  "started_utc": "2026-12-30T12:50:53Z",
+  "finished_utc": "2026-12-30T13:14:01Z",
+  "container_image_id": "sha256:823dcaf40413d8ec62f19bafbef6c350045484c3849e0941d6a82d4e6aff98a2",
+  "removed": true,
+  "runner_revision": "cd706a3ea3f429f9c0400a2b76758e11afc15373",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "ead32bfb4446ae858586debef6a4027535fbecb6af0b3e4380bcd113f1343400",
+    "lab/c8000v/run.sh": "a06378550b34b722061b51966bb982572f396747a6cf6c85e3a7377bf7eb8f5d",
+    "lab/c8000v/run-container.sh": "0ecb947562795ca87388a50655e6937f776c59c9ba29a95edbaafe6a11916296",
+    "lab/c8000v/run-c8000v.exp": "f95b0bc3cf08fb47286be393eb7565e904b85f5c7e5dd517df42915cb8614e8e",
+    "lab/c8000v/run-c8000v-te.exp": "27b8fe8ba94e2405d3fdbac509cd9752f6da143a61fbb9687e4bc0c49f57c777",
+    "lab/c8000v/run-c8000v-eogre.exp": "db0b150bb067b627289a9920b441265f240ebf02f6e376ef1a2beee6ed15b36b",
+    "lab/c8000v/run-c8000v-audit.exp": "03ba846b2dc003f3b97384a5e51f3b8c981a17430206df096ebc94e8da0a4f88",
+    "lab/c8000v/audit.cfg": "b604b0cfc70e263cf307c792cb72c2cdf21005a43ea03830dcc17bd4d862069d",
+    "lab/c8000v/replay_audit.py": "727a7abdd30f453c33dd351ebbf3a0a14b3791cafbde93817a8914bb2a2a056c"
+  },
+  "artifact_sha256": {
+    "observations.json": "58ab1a49c7a5d9fea3d0795f49cd7e44578841ce62f98c908c17719ed7ae65f4",
+    "selected-1.cfg": "626e2a3a74b77dbfe075d86b32987ab796dcd90048a25af5afde267e7ed8427b",
+    "selected-2.cfg": "626e2a3a74b77dbfe075d86b32987ab796dcd90048a25af5afde267e7ed8427b"
+  },
+  "projection_sha256": "6ea8d9ef6378b293c446ecafbe2c60cf8772697e4afffba95ba14350157d8073",
+  "exit_code": 3,
+  "matched_both": 12,
+  "expected_lines": 18,
+  "scope": "Autonomous CLI only. No target declarations in the baseline. Selected status categories and allowlisted global lines, sorted after activation, with an unclassified count for other lines in scope. No live login, collector, policy decision, community, SNMP binding, MIB access or save test."
+}

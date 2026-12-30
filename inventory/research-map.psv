@@ -3719,3 +3719,88 @@ vyos-static-ipv6-lookup-other-vrf|Static routes
 vyos-static-ipv6-interface-lookup-default|Static routes
 vyos-static-ipv6-table-isolation|Static routes
 vyos-static-ipv6-tracked-vrf|Static routes
+ios-aaa-privilege-zero|AAA method lists
+ios-aaa-named-command-local|AAA method lists
+ios-aaa-authenticated-fallback|AAA method lists
+ios-aaa-authorization-disabled|AAA method lists
+ios-aaa-two-levels|AAA method lists
+ios-aaa-exec-default|AAA method lists
+ios-aaa-stop-only-session|AAA method lists
+ios-aaa-sequential-groups|AAA method lists
+ios-aaa-network-broadcast|AAA method lists
+ios-aaa-connection-start-stop|AAA method lists
+ios-aaa-system-start-stop|AAA method lists
+ios-aaa-system-stop-only|AAA method lists
+ios-aaa-privilege-commands|AAA method lists
+ios-aaa-exec-disabled|AAA method lists
+ios-aaa-privilege-disabled|AAA method lists
+ios-aaa-privilege-authorize-and-account|AAA method lists
+ios-aaa-named-collector|AAA method lists
+ios-snmp-view-numeric-system|SNMP
+ios-snmp-view-separate-readers|SNMP
+ios-snmp-view-interfaces-and-system|SNMP
+ios-snmp-view-system-child|SNMP
+ios-snmp-view-numeric-child|SNMP
+ios-snmp-view-exclusion-only|SNMP
+ios-snmp-view-numeric-wildcard|SNMP
+ios-snmp-view-symbolic-wildcard|SNMP
+ios-snmp-view-sensitive-subtrees|SNMP
+iosxe-aaa-privilege-zero|AAA method lists
+iosxe-aaa-named-command-local|AAA method lists
+iosxe-aaa-authenticated-fallback|AAA method lists
+iosxe-aaa-authorization-disabled|AAA method lists
+iosxe-aaa-two-levels|AAA method lists
+iosxe-aaa-exec-default|AAA method lists
+iosxe-aaa-stop-only-session|AAA method lists
+iosxe-aaa-sequential-groups|AAA method lists
+iosxe-aaa-network-broadcast|AAA method lists
+iosxe-aaa-connection-start-stop|AAA method lists
+iosxe-aaa-system-start-stop|AAA method lists
+iosxe-aaa-system-stop-only|AAA method lists
+iosxe-aaa-privilege-commands|AAA method lists
+iosxe-aaa-exec-disabled|AAA method lists
+iosxe-aaa-privilege-disabled|AAA method lists
+iosxe-aaa-privilege-authorize-and-account|AAA method lists
+iosxe-aaa-named-collector|AAA method lists
+iosxe-snmp-view-numeric-system|SNMP
+iosxe-snmp-view-separate-readers|SNMP
+iosxe-snmp-view-interfaces-and-system|SNMP
+iosxe-snmp-view-system-child|SNMP
+iosxe-snmp-view-numeric-child|SNMP
+iosxe-snmp-view-exclusion-only|SNMP
+iosxe-snmp-view-numeric-wildcard|SNMP
+iosxe-snmp-view-symbolic-wildcard|SNMP
+iosxe-snmp-view-sensitive-subtrees|SNMP
+iosxe-sdwan-aaa-default-local-command|AAA method lists
+iosxe-sdwan-aaa-tacacs-command|AAA method lists
+iosxe-sdwan-aaa-command-policy-none|AAA method lists
+iosxe-sdwan-aaa-command-two-levels|AAA method lists
+iosxe-sdwan-aaa-exec-omitted-default|AAA method lists
+iosxe-sdwan-aaa-network-default|AAA method lists
+iosxe-sdwan-aaa-connection-omitted-default|AAA method lists
+iosxe-sdwan-aaa-system-stop-only|AAA method lists
+iosxe-sdwan-aaa-privilege-zero|AAA method lists
+iosxe-sdwan-aaa-privilege-omitted-default|AAA method lists
+iosxe-sdwan-aaa-two-collectors|AAA method lists
+iosxe-sdwan-aaa-broadcast-logger|AAA method lists
+iosxe-sdwan-aaa-named-collector|AAA method lists
+iosxe-sdwan-aaa-two-policy-directions|AAA method lists
+iosxe-sdwan-dhcp-smart-primary-and-secondary|DHCP relay
+iosxe-sdwan-dhcp-smart-explicit-off|DHCP relay
+iosxe-sdwan-dhcp-smart-multiple-pools|DHCP relay
+iosxe-sdwan-dhcp-smart-multiple-destinations|DHCP relay
+iosxe-sdwan-dhcp-smart-two-service-vpns|DHCP relay
+iosxe-sdwan-dhcp-smart-primary-only-off|DHCP relay
+iosxe-sdwan-snmp-view-numeric-system|SNMP
+iosxe-sdwan-snmp-view-separate-readers|SNMP
+iosxe-sdwan-snmp-view-interfaces-and-system|SNMP
+iosxe-sdwan-snmp-view-numeric-wildcard|SNMP
+iosxe-sdwan-snmp-view-symbolic-wildcard|SNMP
+iosxe-sdwan-snmp-view-manager-tree|SNMP
+eos-snmp-view-numeric-system|SNMP
+eos-snmp-view-separate-readers|SNMP
+eos-snmp-view-interfaces-and-system|SNMP
+eos-snmp-view-system-child|SNMP
+eos-snmp-view-numeric-child|SNMP
+eos-snmp-view-exclusion-only|SNMP
+eos-snmp-view-two-subtrees|SNMP

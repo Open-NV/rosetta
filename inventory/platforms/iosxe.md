@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 210 feature families, **170** have primary examples, **154** have strict offline cases and **63** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 210 feature families, **170** have primary examples, **154** have strict offline cases and **65** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -34,7 +34,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Management VRF | V | — | — | [Strict 1](../../fixtures/research/iosxe.json#L997) | Out-of-band address, IPv6, gateway, source selection and leakage |
 | Console and VTY | V | — | [Path](../schema/search.md#match-iosxe-console-and-vty) | [Vector 3](../../fixtures/typed/iosxe.json#L4506) · [Strict 4](../../fixtures/research/iosxe.json#L934) | Line ranges, timeout, access-class, transport and terminal settings |
 | Local users and RBAC | V | — | [Path](../schema/search.md#match-iosxe-local-users-and-rbac) | [Strict 1](../../fixtures/research/iosxe.json#L1018) | Privilege, groups, command roles, password references and SSH keys |
-| AAA method lists | V | [documented 954](#source-954) | [Path](../schema/search.md#match-iosxe-aaa-method-lists) | [Strict 7](../../fixtures/research/iosxe.json#L1025) | Login, exec, commands, accounting, named/default and fallback |
+| AAA method lists | V | [documented 954](#source-954) · [local-readback 1328](#source-1328) · [local-mismatch 1329](#source-1329) · [local-readback 1333](#source-1333) · [local-mismatch 1334](#source-1334) | [Path](../schema/search.md#match-iosxe-aaa-method-lists) | [Strict 24](../../fixtures/research/iosxe.json#L1025) | Login, exec, commands, accounting, named/default and fallback |
 | RADIUS | V | [local-incomplete 784](#source-784) · [local-rejection 785](#source-785) · [local-readback 791](#source-791) | [Path](../schema/search.md#match-iosxe-radius) | [Strict 5](../../fixtures/research/iosxe.json#L2299) · [Inspect 1](../../fixtures/research/iosxe.json#L101) | Servers, groups, ports, retransmit, source, VRF and failover |
 | TACACS+ | V | [local-incomplete 784](#source-784) · [local-rejection 785](#source-785) · [local-readback 791](#source-791) | [Path](../schema/search.md#match-iosxe-tacacs) | [Strict 4](../../fixtures/research/iosxe.json#L1039) | Endpoints, VRFs, ordered groups, deadtime and command authorization |
 | SSH | V | [local-mismatch 1141](#source-1141) · [local-mismatch 1182](#source-1182) | [Path](../schema/search.md#match-iosxe-ssh) | [Vector 1](../../fixtures/typed/iosxe.json#L1953) · [Strict 1](../../fixtures/research/iosxe.json#L339) | Version, client source interface and VRF, source filtering, idle timeout, host key references and algorithms |
@@ -62,7 +62,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Syslog | V | [local-readback 1140](#source-1140) · [local-readback 1181](#source-1181) | [Path](../schema/search.md#match-iosxe-syslog) | [Vector 3](../../fixtures/typed/iosxe.json#L1966) · [Strict 4](../../fixtures/research/iosxe.json#L157) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
-| SNMP | V | — | [Path](../schema/search.md#match-iosxe-snmp) | [Vector 2](../../fixtures/typed/iosxe.json#L1799) · [Strict 2](../../fixtures/research/iosxe.json#L346) · [Inspect 1](../../fixtures/research/iosxe.json#L150) | v2c/v3, views, groups, contexts, trap targets, informs and source |
+| SNMP | V | [local-readback 1335](#source-1335) | [Path](../schema/search.md#match-iosxe-snmp) | [Vector 2](../../fixtures/typed/iosxe.json#L1799) · [Strict 11](../../fixtures/research/iosxe.json#L346) · [Inspect 1](../../fixtures/research/iosxe.json#L150) | v2c/v3, views, groups, contexts, trap targets, informs and source |
 | NetFlow and IPFIX | P | — | [Path](../schema/search.md#match-iosxe-netflow-and-ipfix) | [Strict 5](../../fixtures/research/iosxe.json#L73) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | ? | [caveat 1033](#source-1033) | — | — | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | P | — | [Path](../schema/search.md#match-iosxe-span-and-erspan) | [Strict 3](../../fixtures/research/iosxe.json#L479) | Local, remote, tunnel session ID, filtering, truncation and replication |
@@ -1462,3 +1462,33 @@ Single-hop peer exchanged Up controls, became silent and restarted. The router e
 **local-software-forwarding** · [Catalyst 8000V 17.18.5 Ethernet static BFD trial 1](../../fixtures/captures/iosxe/c8000v-bfd-static/trial-1/provenance.json)
 
 All 16 paired requests and replies used the primary path per destination in each stable Up phase. When withdrawn the floating prefix used the backup 16 of 16 times and the protected-only target had zero egress. Both connected controls returned in every round.
+
+### Source 1328
+
+**local-readback** · [Catalyst 8000V 17.18.5 AAA lists trial 1](../../fixtures/captures/iosxe/c8000v-accounting/trial-1/observations.json)
+
+All 19 steps returned to configuration mode without a recognized rejection. Both projections retained 16 exact lines, including activation, login, EXEC, command authorization and selected accounting. No live AAA decision or collector test.
+
+### Source 1329
+
+**local-mismatch** · [Catalyst 8000V 17.18.5 AAA lists trial 1](../../fixtures/captures/iosxe/c8000v-accounting/trial-1/observations.json)
+
+Three command accounting inputs containing group radius had no exact line match in either read. An exact match filter cannot identify rewrites. Review the destinations and verify delivery separately.
+
+### Source 1333
+
+**local-readback** · [Catalyst 8000V 17.18.5 accounting controls](../../fixtures/captures/iosxe/c8000v-audit/trial-1/observations.json)
+
+Matched two TACACS+ command lists and all three EXEC controls in both reads, including EXEC with RADIUS, two-group broadcast and disabled EXEC accounting. No attached user or collector.
+
+### Source 1334
+
+**local-mismatch** · [Catalyst 8000V 17.18.5 accounting controls](../../fixtures/captures/iosxe/c8000v-audit/trial-1/observations.json)
+
+All 18 commands returned to the global prompt. Five command accounting lists with RADIUS and one explicit command accounting none were absent in both selected reads. No alternate global form matched the projection. Do not infer delivery or a cause.
+
+### Source 1335
+
+**local-readback** · [Catalyst 8000V 17.18.5 detached view controls](../../fixtures/captures/iosxe/c8000v-audit/trial-1/observations.json)
+
+Both scoped reads returned all six view lines with the original action and OID spellings, including symbolic and numeric wildcard forms. No users, community, agent access or effective permissions tested.

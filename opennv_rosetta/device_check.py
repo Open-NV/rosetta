@@ -799,6 +799,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             issues.add("stackwise-port-shutdown")
     if "managed-ha" in device:
         issues.add("sdwan-ha-manager-preview-and-peer-review-required")
+        if device["managed-ha"].get("application-enabled"):
+            issues.add("sdwan-ha-application-without-groups-review-required")
         if any(
             row.keys() & {"track", "track-enable"} for row in device["managed-ha"].get("group", [])
         ):
@@ -876,6 +878,12 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         issues.add("iosxr-app-hosting-linux-traffic-protection-review-required")
     if device.keys() & {"cisco-trustsec", "xr-trustsec"}:
         issues.add("trustsec-tag-and-enforcement-review-required")
+    if "snmp-views" in device:
+        issues.add("snmp-view-access-and-mib-review-required")
+        if profile == "iosxe_sdwan":
+            issues.add("sdwan-snmp-view-manager-review-required")
+        if any("*" in row["subtree"] for row in device["snmp-views"]["view-rule"]):
+            issues.add("snmp-view-wildcard-review-required")
     if "snmp-notifications" in device:
         issues.add("snmp-notification-delivery-review-required")
     if nat := device.get("vyos-nat"):
@@ -1070,6 +1078,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             issues.add("dhcp-subnet-id-review-required")
         if profile == "iosxe_sdwan":
             issues.add("dhcp-manager-delivery-review-required")
+    if "smart-relay" in device.get("dhcp-relay", {}).get("global", {}):
+        issues.add("sdwan-dhcp-smart-relay-retry-and-manager-review-required")
     if exports := device.get("sonic-redistribution"):
         issues.add("redistribution-route-export-review-required")
         if any("route-map" not in row for row in exports.get("redistribution", [])):
@@ -1494,10 +1504,35 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         or aaa.get("xr-radius")
     ):
         issues.add("aaa-external-credentials-review-required")
-    if aaa.get("enabled") or aaa.get("method-list"):
+    aaa_methods = [*aaa.get("method-list", []), *aaa.get("command-method-list", [])]
+    if aaa.get("enabled") or aaa_methods:
         # The profile cannot establish console recovery or live AAA policy.
         issues.add("aaa-access-review-required")
-        for row in aaa.get("method-list", []):
+        radius_methods = {"group radius"} | {
+            "group " + group["name"]
+            for group in aaa.get("group", [])
+            if group["protocol"] == "radius"
+        }
+        for row in aaa_methods:
+            commands = row["kind"] in {"accounting-commands", "authorization-commands"}
+            accounting = row["kind"].startswith("accounting-") and row["kind"] != "accounting-dot1x"
+            if commands:
+                issues.add("aaa-command-privilege-and-bindings-review-required")
+                if set(row.get("method", [])) & {"if-authenticated", "none"}:
+                    issues.add("aaa-command-authorization-fallback-review-required")
+            if accounting:
+                if commands and radius_methods.intersection(row.get("method", [])):
+                    issues.add("aaa-command-accounting-radius-support-review-required")
+                if row["kind"] == "accounting-system" and row["accounting-mode"] != "none":
+                    issues.add("aaa-system-accounting-startup-review-required")
+                if row["accounting-mode"] == "none":
+                    issues.add("aaa-accounting-disabled-review-required")
+                else:
+                    issues.add("aaa-accounting-delivery-review-required")
+                if row.get("broadcast") or row.get("broadcast-logger"):
+                    issues.add("aaa-accounting-broadcast-review-required")
+            if (commands or accounting) and row["profile"] == "iosxe_sdwan":
+                issues.add("aaa-sdwan-manager-preview-review-required")
             if row["kind"] in {"authentication-dot1x", "authorization-network", "accounting-dot1x"}:
                 if row["name"] != "default":
                     issues.add("wired-aaa-method-list-binding-review-required")

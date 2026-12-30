@@ -406,6 +406,10 @@ def validate(candidate):
             ],
         }
         dhcp_relay.validate(relay_model)
+        if "smart-relay" in relay.get("global", {}):
+            from . import managed_smart_relay
+
+            managed_smart_relay.validate(device)
         interfaces_by_name = {
             item["name"]: item["config"]
             for item in device.get("interfaces", {}).get("interface", [])

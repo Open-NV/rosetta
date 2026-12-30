@@ -1,7 +1,7 @@
 """Typed, non-secret RADIUS and TACACS+ server configuration subset.
 
 This module intentionally excludes local users, shared secrets, key-encryption
-controls, line bindings, general accounting and command authorization policy.
+controls, line bindings, live policy decisions and accounting delivery.
 """
 
 from __future__ import annotations
@@ -19,7 +19,16 @@ from .native import decode_json
 PROFILES = {"ios", "iosxe", "iosxe_sdwan", "iosxr", "nxos", "eos", "vyos", "sonic"}
 PROTOCOLS = {"radius", "tacacs+"}
 _WIRED_KINDS = {"authentication-dot1x", "authorization-network", "accounting-dot1x"}
-_METHOD_KINDS = _WIRED_KINDS | {"authentication-login", "authorization-exec"}
+_IOS = {"ios", "iosxe", "iosxe_sdwan"}
+_COMMAND_KINDS = {"authorization-commands", "accounting-commands"}
+_ACCOUNTING = {"accounting-" + k for k in ("exec", "network", "system", "connection", "commands")}
+_ACCOUNTING_MODES = ("start-stop", "stop-only", "none")
+_METHOD_KINDS = (
+    _WIRED_KINDS | _COMMAND_KINDS | _ACCOUNTING | {"authentication-login", "authorization-exec"}
+)
+_POLICY_COMMAND = re.compile(
+    r"aaa (authorization commands|accounting (?:commands|exec|network|connection|system)) (.+)"
+)
 _METHOD_COMMAND = re.compile(
     r"aaa (authentication login|authorization exec|authentication dot1x|authorization network|accounting dot1x) (\S+) (.+)"
 )
@@ -99,6 +108,137 @@ class MethodList:
     methods: tuple[str, ...]
     accounting_mode: str | None = None
     broadcast: bool | None = None
+    privilege_level: int | None = None
+    implicit_default: bool | None = None
+    broadcast_logger: bool | None = None
+
+    def candidate(self):
+        data = {"profile": self.profile, "kind": self.kind, "name": self.name}
+        if self.methods:
+            data["method"] = list(self.methods)
+        for key in (
+            "accounting_mode",
+            "broadcast",
+            "privilege_level",
+            "implicit_default",
+            "broadcast_logger",
+        ):
+            value = getattr(self, key)
+            if value is not None:
+                data[key.replace("_", "-")] = value
+        return data
+
+
+def _candidate_lists(rows):
+    result = {}
+    for row in rows:
+        key = "command-method-list" if row.kind in _COMMAND_KINDS else "method-list"
+        result.setdefault(key, []).append(row.candidate())
+    return result
+
+
+def _validate_policy(row, radius_groups):
+    command = row.kind in _COMMAND_KINDS
+    accounting = row.kind in _ACCOUNTING
+    managed = row.profile == "iosxe_sdwan"
+    if command:
+        if type(row.privilege_level) is not int or not 0 <= row.privilege_level <= 15:
+            _fail("Command methods require a privilege level from 0 to 15")
+    elif row.privilege_level is not None:
+        _fail("Unexpected AAA privilege level")
+    if row.implicit_default is not None and not (
+        accounting and managed and row.name == "default" and row.implicit_default is True
+    ):
+        _fail("Only managed default accounting can omit the list name")
+    if row.broadcast_logger is not None and not (
+        row.broadcast_logger is True
+        and managed
+        and row.kind == "accounting-commands"
+        and row.accounting_mode == "start-stop"
+        and len(row.methods) == 2
+    ):
+        _fail("Expected two managed command accounting groups for broadcast logger")
+    if row.kind == "accounting-dot1x":
+        if row.accounting_mode != "start-stop" or (
+            row.broadcast is not None and row.broadcast is not True
+        ):
+            _fail("Expected dot1x start-stop accounting with optional broadcast")
+    elif not accounting and (row.accounting_mode is not None or row.broadcast is not None):
+        _fail("Accounting options require an accounting list")
+    if not (command or accounting):
+        return
+    if row.profile not in _IOS:
+        _fail("Unsupported AAA policy profile")
+    if row.name.lower() in (*_ACCOUNTING_MODES, "broadcast", "group", "local", "if-authenticated"):
+        _fail("Ambiguous AAA list name")
+    if accounting:
+        if (managed or row.kind == "accounting-system") and row.name != "default":
+            _fail("This accounting scope requires the default list")
+        if row.accounting_mode not in _ACCOUNTING_MODES:
+            _fail("Unsupported accounting mode")
+        if row.accounting_mode == "none" and (managed or row.methods or row.broadcast is not None):
+            _fail("Disabled autonomous accounting accepts no destinations")
+        if row.broadcast is not None and (managed or row.broadcast is not True):
+            _fail("Broadcast requires autonomous accounting")
+        if any(not method.startswith("group ") for method in row.methods):
+            _fail("Accounting requires server groups")
+    else:
+        for index, method in enumerate(row.methods):
+            if method.startswith("group "):
+                if method == "group radius" or method[6:] in radius_groups:
+                    _fail("Command authorization requires TACACS+ server groups")
+            elif (
+                method not in ("local", "none", "if-authenticated")
+                or (managed and method == "if-authenticated")
+                or index != len(row.methods) - 1
+            ):
+                _fail("Unexpected command authorization fallback")
+
+
+def _parse_list(platform, match):
+    kind = match[1].replace(" ", "-")
+    privilege = implicit = mode = broadcast = logger = None
+    if match.re is _POLICY_COMMAND:
+        words = match[2].split()
+        if kind in _COMMAND_KINDS:
+            if not words or not re.fullmatch(r"[0-9]|1[0-5]", words[0]):
+                _fail("Invalid command privilege level")
+            privilege = int(words.pop(0))
+        if not words:
+            _fail("Missing AAA list")
+        if kind in _ACCOUNTING and words[0] in _ACCOUNTING_MODES:
+            name, implicit = "default", True
+        else:
+            name = words.pop(0)
+    else:
+        name, words = match[2], match[3].split()
+    if kind in _ACCOUNTING or kind == "accounting-dot1x":
+        if not words or words[0] not in _ACCOUNTING_MODES:
+            _fail("Missing accounting mode")
+        mode = words.pop(0)
+        if words and words[0] == "broadcast":
+            words.pop(0)
+            broadcast = True
+    if kind == "accounting-commands" and len(words) == 6 and words[2:4] == ["broadcast", "logger"]:
+        logger = True
+        del words[2:4]
+    methods = []
+    fields = iter(words)
+    for word in fields:
+        if word == "group":
+            group = next(fields, "")
+            if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.+-]{0,63}", group):
+                _fail("Invalid AAA method group")
+            methods.append("group " + group)
+        elif word == "local" or (
+            kind == "authorization-commands" and word in ("none", "if-authenticated")
+        ):
+            methods.append(word)
+        else:
+            _fail("Unsupported AAA method")
+    return MethodList(
+        platform, kind, name, tuple(methods), mode, broadcast, privilege, implicit, logger
+    )
 
 
 @dataclass(frozen=True)
@@ -141,27 +281,7 @@ class AAAConfig:
                 for row in self.groups
             ],
             **({"enabled": True} if self.enabled else {}),
-            **(
-                {
-                    "method-list": [
-                        {
-                            "profile": row.profile,
-                            "kind": row.kind,
-                            "name": row.name,
-                            "method": list(row.methods),
-                            **(
-                                {"accounting-mode": row.accounting_mode}
-                                if row.accounting_mode is not None
-                                else {}
-                            ),
-                            **({"broadcast": row.broadcast} if row.broadcast is not None else {}),
-                        }
-                        for row in self.method_lists
-                    ]
-                }
-                if self.method_lists
-                else {}
-            ),
+            **_candidate_lists(self.method_lists),
             **({"source-address": self.source_address} if self.source_address else {}),
             **({"vyos-login": deepcopy(self.vyos_login)} if self.vyos_login else {}),
             **({"eos-endpoints": deepcopy(self.eos_endpoints)} if self.eos_endpoints else {}),
@@ -361,20 +481,14 @@ def validate(config):
         maximum = 1 if row.profile == "nxos" else (None if row.profile == "eos" else 4)
         if (
             not isinstance(row.methods, tuple)
-            or not row.methods
+            or (not row.methods and not (row.kind in _ACCOUNTING and row.accounting_mode == "none"))
             or (maximum is not None and len(row.methods) > maximum)
             or any(not isinstance(method, str) for method in row.methods)
         ):
             _fail("Invalid AAA method order")
         if len(set(row.methods)) != len(row.methods):
             _fail("Duplicate AAA method")
-        if row.kind == "accounting-dot1x":
-            if row.accounting_mode != "start-stop" or (
-                row.broadcast is not None and row.broadcast is not True
-            ):
-                _fail("Expected dot1x start-stop accounting with optional broadcast")
-        elif row.accounting_mode is not None or row.broadcast is not None:
-            _fail("Accounting options require a dot1x accounting list")
+        _validate_policy(row, radius_groups)
         if row.kind in _WIRED_KINDS:
             if row.profile not in {"ios", "iosxe"}:
                 _fail("Wired AAA method lists require a Catalyst IOS or IOS XE profile")
@@ -403,7 +517,9 @@ def validate(config):
                 if method not in {"local", "radius", "ldap", "default"}:
                     _fail("Unsupported SONiC login method or missing external credentials")
                 continue
-            if method == "local":
+            if method == "local" or (
+                row.kind == "authorization-commands" and method in ("none", "if-authenticated")
+            ):
                 continue
             match = re.fullmatch(r"group ([A-Za-z0-9][A-Za-z0-9_.+-]{0,63})", method)
             if not match:
@@ -414,7 +530,7 @@ def validate(config):
                     _fail("AAA built-in group conflicts with a named group")
             elif group not in groups_by_name:
                 _fail("AAA method needs a unique named server group")
-        key = (row.profile, row.kind, row.name)
+        key = (row.profile, row.kind, row.privilege_level, row.name)
         if key in method_ids:
             _fail("Duplicate AAA method list")
         method_ids.add(key)
@@ -495,7 +611,13 @@ def from_data(data):
     if not isinstance(data.get("method_lists", []), (list, tuple)):
         _fail("Invalid AAA method-list collection")
     for row in data.get("method_lists", []):
-        if not isinstance(row, dict) or set(row) - {"accounting_mode", "broadcast"} != {
+        if not isinstance(row, dict) or set(row) - {
+            "accounting_mode",
+            "broadcast",
+            "privilege_level",
+            "implicit_default",
+            "broadcast_logger",
+        } != {
             "profile",
             "kind",
             "name",
@@ -514,6 +636,9 @@ def from_data(data):
                 tuple(row["methods"]),
                 row.get("accounting_mode"),
                 row.get("broadcast"),
+                row.get("privilege_level"),
+                row.get("implicit_default"),
+                row.get("broadcast_logger"),
             )
         )
     enabled = data.get("enabled", False)
@@ -639,7 +764,7 @@ def parse(platform, text):
     named_seen = set()
     explicit_named_members = set()
     enabled = False
-    method_lists: dict[tuple[str, str], MethodList] = {}
+    method_lists: dict[tuple[str, int | None, str], MethodList] = {}
     lines = text.splitlines()
     for raw in lines:
         line = raw.strip()
@@ -716,41 +841,13 @@ def parse(platform, text):
                     _fail("Duplicate or late AAA activation")
                 enabled = True
                 continue
-            match = _METHOD_COMMAND.fullmatch(line)
+            match = _METHOD_COMMAND.fullmatch(line) or _POLICY_COMMAND.fullmatch(line)
             if match:
-                kind = match[1].replace(" ", "-")
-                if kind == "authorization-exec" and platform == "nxos":
-                    _fail("NX-OS EXEC authorization is outside this subset")
-                words = match[3].split()
-                accounting_mode = None
-                broadcast = None
-                if kind == "accounting-dot1x":
-                    if not words or words.pop(0) != "start-stop":
-                        _fail("Expected dot1x start-stop accounting")
-                    accounting_mode = "start-stop"
-                    if words and words[0] == "broadcast":
-                        words.pop(0)
-                        broadcast = True
-                methods = []
-                index = 0
-                while index < len(words):
-                    if words[index] == "local":
-                        methods.append("local")
-                        index += 1
-                    elif words[index] == "group" and index + 1 < len(words):
-                        group = words[index + 1]
-                        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.+-]{0,63}", group):
-                            _fail("Invalid AAA method group")
-                        methods.append("group " + group)
-                        index += 2
-                    else:
-                        _fail("Unsupported AAA method")
-                key = (kind, match[2])
+                row = _parse_list(platform, match)
+                key = (row.kind, row.privilege_level, row.name)
                 if key in method_lists:
                     _fail("Duplicate AAA method list")
-                method_lists[key] = MethodList(
-                    platform, kind, match[2], tuple(methods), accounting_mode, broadcast
-                )
+                method_lists[key] = row
                 context = None
                 continue
             if re.match(r"aaa\s+(?:authentication|authorization|accounting)\b", line, re.I):
@@ -867,6 +964,8 @@ def is_statement(platform, statement):
         )
     ):
         return True
+    if platform in _IOS and _POLICY_COMMAND.fullmatch(line):
+        return True
     # XR owns its distinct dot1x authentication grammar in xr_mab.
     if platform in {"ios", "iosxe"} and _METHOD_COMMAND.fullmatch(line):
         return True
@@ -965,6 +1064,7 @@ def from_candidate(config):
             "group",
             "source-address",
             "method-list",
+            "command-method-list",
             "vyos-login",
             "eos-endpoints",
             "xe-tacacs",
@@ -977,6 +1077,7 @@ def from_candidate(config):
             "source-address",
             "enabled",
             "method-list",
+            "command-method-list",
             "vyos-login",
             "eos-endpoints",
             "xe-tacacs",
@@ -1010,17 +1111,40 @@ def from_candidate(config):
                 _fail("Invalid named AAA group members")
         if "enabled" in config and config["enabled"] is not True:
             _fail("Only explicit AAA activation is supported")
-        raw_methods = config.get("method-list", [])
-        if not isinstance(raw_methods, (list, tuple)) or any(
-            not isinstance(row, dict)
-            or set(row) - {"accounting-mode", "broadcast"} != {"profile", "kind", "name", "method"}
-            or ("broadcast" in row and row["broadcast"] is not True)
-            or ("accounting-mode" in row and row["accounting-mode"] != "start-stop")
-            for row in raw_methods
-        ):
-            _fail("Invalid AAA method-list candidate")
-        if any(not isinstance(row["method"], (list, tuple)) for row in raw_methods):
-            _fail("Invalid AAA method order")
+        raw_methods = []
+        for key in ("method-list", "command-method-list"):
+            rows = config.get(key, [])
+            command = key == "command-method-list"
+            required = {"profile", "kind", "name"}
+            if command:
+                required.add("privilege-level")
+            if not isinstance(rows, (list, tuple)):
+                _fail("Invalid AAA method-list collection")
+            for row in rows:
+                if (
+                    not isinstance(row, dict)
+                    or set(row)
+                    - {
+                        "accounting-mode",
+                        "broadcast",
+                        "implicit-default",
+                        "broadcast-logger",
+                        "method",
+                    }
+                    != required
+                    or ("method" in row) == (row.get("accounting-mode") == "none")
+                    or ("broadcast-logger" in row and row["broadcast-logger"] is not True)
+                    or not isinstance(row["kind"], str)
+                    or (row["kind"] in _COMMAND_KINDS) != command
+                    or not isinstance(row.get("method", []), (list, tuple))
+                    or ("broadcast" in row and row["broadcast"] is not True)
+                    or ("implicit-default" in row and row["implicit-default"] is not True)
+                    or (
+                        "accounting-mode" in row and row["accounting-mode"] not in _ACCOUNTING_MODES
+                    )
+                ):
+                    _fail("Invalid AAA method-list candidate")
+                raw_methods.append(row)
         config = {
             "servers": [
                 {
@@ -1058,6 +1182,9 @@ def from_candidate(config):
                     "methods": row.get("method", []),
                     "accounting_mode": row.get("accounting-mode"),
                     "broadcast": row.get("broadcast"),
+                    "privilege_level": row.get("privilege-level"),
+                    "implicit_default": row.get("implicit-default"),
+                    "broadcast_logger": row.get("broadcast-logger"),
                 }
                 for row in raw_methods
             ],
@@ -1249,10 +1376,18 @@ def render(platform, config):
                 _fail("Group VRF is unsupported on this profile")
             lines.append(f" use-vrf {g.vrf}")
     for row in cfg.method_lists:
-        words = ["aaa", row.kind.replace("-", " "), row.name]
+        words = ["aaa", row.kind.replace("-", " ")]
+        if row.privilege_level is not None:
+            words.append(str(row.privilege_level))
+        if not row.implicit_default:
+            words.append(row.name)
         if row.accounting_mode is not None:
             words.append(row.accounting_mode)
             if row.broadcast:
                 words.append("broadcast")
-        lines.append(" ".join([*words, *row.methods]))
+        if row.broadcast_logger:
+            words.extend([row.methods[0], "broadcast logger", row.methods[1]])
+        else:
+            words.extend(row.methods)
+        lines.append(" ".join(words))
     return "".join(line + "\n" for line in lines)

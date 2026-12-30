@@ -128,6 +128,13 @@ def test_invalid_input_and_malformed_config_fail_closed_without_values():
     assert result.issues == ("left-configuration-invalid-or-incomplete",)
 
 
+def test_application_parent_scope_is_not_a_working_pair():
+    parent_only = "redundancy\n application redundancy\n"
+    result = check_managed_ha_pair(parent_only, parent_only)
+    assert not result.passed_pair_checks
+    assert result.issues == ("left-configuration-invalid-or-incomplete",)
+
+
 @pytest.mark.parametrize("kind", ["control", "data"])
 def test_synchronization_interfaces_match(kind):
     other = RIGHT.replace(kind + " GigabitEthernet6", kind + " GigabitEthernet3")
