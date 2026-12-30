@@ -99,8 +99,17 @@ def commands(mode="bfd-static"):
             yield "global", "exit"
 
 
+def planned_route(value, mode):
+    """Recognize the alternate track/distance order only on the two fixed lab routes."""
+    if mode == "bfd-distance" and value in {
+        f"ip route {prefix} {PRIMARY} track bfd 25" for prefix in (SINGLE, FLOATING)
+    }:
+        return value.replace(" track bfd 25", " 25 track bfd")
+    return value
+
+
 def project(raw, mode="bfd-static"):
-    """Keep exact plan lines under their expected parent. Count unrecognized changes."""
+    """Retain the guest spelling. Count lines outside the fixed plan."""
     config = plan(mode)
     parent = ""
     selected = []
@@ -111,9 +120,30 @@ def project(raw, mode="bfd-static"):
             continue
         if not row[0].isspace():
             parent = value if value in config else ""
-            if parent or value in config[""]:
+            if parent or planned_route(value, mode) in config[""]:
                 selected.append(value)
             elif value.startswith("ip route "):
+                # Only the plan's tokens and known option names may reach the private log.
+                allowed = {
+                    "ip",
+                    "route",
+                    SINGLE,
+                    FLOATING,
+                    PRIMARY,
+                    BACKUP,
+                    "25",
+                    "200",
+                    "metric",
+                    "distance",
+                    "track",
+                    "bfd",
+                    "1",
+                }
+                print(
+                    "Unclassified route",
+                    [t if t in allowed else "other" for t in value.split()[:12]],
+                    flush=True,
+                )
                 other += 1
         elif parent:
             if value in config[parent]:
@@ -256,28 +286,55 @@ def validate(report):
     if packets["status"] != "passed":
         raise CampaignError("failed packet check")
     verify(packets["series"])
-    expected = (
-        [p for p in config if p]
-        + list(config[""])
-        + ["   " + cmd for p, lines in config.items() if p for cmd in lines if cmd != "no shutdown"]
-    )
+    if not packets["series"]["withdrawn"]["expired"]:
+        raise CampaignError("missing remote expiry diagnostic")
+    expected = {
+        (parent, line)
+        for parent, commands_ in config.items()
+        for line in commands_
+        if line != "no shutdown"
+    }
+    initial = report["initial"]["config"]
+    lines = initial["lines"]
+    if project("\n".join(lines), mode) != initial or initial["unexpected"]:
+        raise CampaignError("unexpected initial configuration")
+    # Identity includes the physical parent. Counting lines alone could match
+    # two copies of no switchport under one port while leaving the other empty.
+    parents = []
+    selected = []
+    parent = ""
+    for line in lines:
+        if line.startswith("interface "):
+            parents.append(line)
+            parent = line
+        elif line.startswith("   "):
+            selected.append((parent, line.strip()))
+        else:
+            parent = ""
+            selected.append((parent, planned_route(line, mode)))
+    if (
+        sorted(parents) != sorted(p for p in config if p)
+        or len(selected) != len(expected)
+        or set(selected) != expected
+    ):
+        raise CampaignError("initial scope mismatch")
     for name, reads in report["states"].items():
         if len(reads) != 2 or reads[0] != reads[1]:
             raise CampaignError("unstable readback")
         state = reads[0]
-        view = state["config"]
-        if (
-            sorted(expected) != sorted(view["lines"])
-            or project("\n".join(view["lines"]), mode) != view
-            or view["unexpected"]
-        ):
+        if state["config"] != initial:
             raise CampaignError("running configuration mismatch")
         up = PLAN[name][2] == "up"
         main = [PRIMARY + ("/25" if mode == "bfd-distance" else "/1")]
-        if state["neighbors"] != [PLAN[name][2]] or state["rib"] != {
-            "connected": True,
-            "static": {SINGLE: main if up else [], FLOATING: main if up else [BACKUP + "/200"]},
-        }:
+        if (
+            state["rib"]["connected"] is not True
+            or state["neighbors"] != [PLAN[name][2]]
+            or state["rib"]
+            != {
+                "connected": True,
+                "static": {SINGLE: main if up else [], FLOATING: main if up else [BACKUP + "/200"]},
+            }
+        ):
             raise CampaignError("control-plane mismatch")
 
 

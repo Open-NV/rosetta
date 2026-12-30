@@ -1,0 +1,27 @@
+{
+  "platform": "eos",
+  "version": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "trial": 4,
+  "started_utc": "2026-12-30T10:42:33Z",
+  "finished_utc": "2026-12-30T10:45:46Z",
+  "runner_revision": "9b9e814ca313c5a3f8904439881889ac9602f551",
+  "runner_sha256": {
+    "lab/eos/run.sh": "20db05eadf1c01ce16a069611862488a4dc512e65d29fa71fcb9da2df3f87d60",
+    "lab/eos/bfd/probe.py": "a590385fd53e0cf99c3ac27602c790c546dc5fe759d21163f357caf00824820e",
+    "lab/eos/bfd/ethernet.py": "7e23d3e396b8735a0c152d85a65dada9eb8d935197ec93df9ed7814896a2f55b",
+    "lab/eos/campaign/run.py": "7e76cacbbf2b9d5e5d29c63b9fd6a4c842273be6cead91f93fd403c5a4bd76f5",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/c8000v/bfd_path.py": "5d6bf9b677ce253d4f3650d431d39c8ebb38e84bdd1f92d112e9c8e4a156e318",
+    "lab/c8000v/bfd_wire.py": "f58119e8a12bd743848537050c887363e365b7fbfaef29dbaf8e78dbda9e176b",
+    "lab/c8000v/rip_peer.py": "572a9cf3042158fb67b57e985491b496f85bb1e12f69ca11c06279bd5a9e4f3d"
+  },
+  "removed": true,
+  "exit_code": 0,
+  "status": "observed",
+  "artifact_sha256": {
+    "observations.json": "67ad8e609c4274d96672fb49b7c65b235f9f840bc8423d931a1dd587900420c9"
+  },
+  "scope": "One isolated cEOSarm switch. Routed Ethernet2 faces both synthetic next hops and Ethernet3 faces the sender. One IPv4 static destination has a single next hop and one has a floating alternative at distance 200. Only BFD control transmission from the primary is interrupted. No hardware or physical link-loss qualification."
+}
