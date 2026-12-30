@@ -68,15 +68,30 @@ ERRORS = (
     "locked",
     "not running",
     "processing failure",
+    "command incomplete",
+    "ambiguous",
+    "not connected",
+    "refused",
+    "configuration is",
+    "permission denied",
+    "not found",
+    "failed",
+    "cannot",
+    "can't",
+    "deprecated",
+    "mgmtd",
+    "zebra",
+    "pbrd",
+    "%",
     "none",
 )
 
 
-def diagnosis(exc, children):
+def diagnosis(exc, lab):
     category = "other"
     output = ""
     if isinstance(exc, subprocess.CalledProcessError):
-        category = "nonzero"
+        category = "cli-output" if exc.returncode == 0 else "nonzero"
         output = ((exc.stdout or "") + (exc.stderr or "")).lower()
     elif isinstance(exc, subprocess.TimeoutExpired):
         category = "timeout"
@@ -88,7 +103,9 @@ def diagnosis(exc, children):
     return {
         "category": category,
         "marker": next((key for key in ERRORS[:-1] if key in output), "none"),
-        "frr_exited": [proc.poll() is not None for proc in children[-3:]],
+        "frr_exited": [proc.poll() is not None for proc in lab.children[-3:]],
+        "return_code": exc.returncode if isinstance(exc, subprocess.CalledProcessError) else None,
+        "policy_state": lab.policy_state(),
     }
 
 
@@ -379,6 +396,19 @@ class Lab:
         self.step = "policy-readback"
         return scoped_readback(self.vty("-c", "show running-config"), True)
 
+    def policy_state(self):
+        try:
+            text = self.vty("-c", "show running-config")
+            for flag in (True, False):
+                try:
+                    scoped_readback(text, flag)
+                    return "attached" if flag else "detached"
+                except ValueError:
+                    pass
+        except (ValueError, OSError, subprocess.SubprocessError):
+            pass
+        return "unknown"
+
     def withdraw(self):
         path = Path("/tmp/withdraw.conf")
         path.write_text(WITHDRAW, encoding="ascii")
@@ -434,7 +464,7 @@ if __name__ == "__main__":
     except Exception as exc:
         output = {"phase": "failed", "step": lab.step if lab.step in STEPS else "preflight"}
         if lab.step == "policy-withdraw":
-            output["diagnosis"] = diagnosis(exc, lab.children)
+            output["diagnosis"] = diagnosis(exc, lab)
     finally:
         lab.close()
     print(json.dumps(output))

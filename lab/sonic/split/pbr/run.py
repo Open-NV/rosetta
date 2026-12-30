@@ -15,7 +15,7 @@ from lab.sonic.split.pbr import guest
 from opennv_rosetta.frr_split import parse_frr_split, render_frr_split
 
 LABEL = "opennv.rosetta.sonic.pbr"
-WORKER_SHA = "709e438c4f75caab65d4c2b286b601ac3bb50dd2291141be73b9e00129752b5a"
+WORKER_SHA = "5b6aace01442ecb5861a5bd15d737c2ada12ab82424332817edddfc6a3f63f0c"
 BASE = Path(__file__).resolve().parent
 
 
@@ -74,12 +74,21 @@ def check(raw):
             require(
                 result.get("step") == "policy-withdraw"
                 and type(fields) is dict
-                and set(fields) == {"category", "marker", "frr_exited"}
+                and set(fields)
+                in (
+                    {"category", "marker", "frr_exited"},
+                    {"category", "marker", "frr_exited", "policy_state", "return_code"},
+                )
             )
             require(
-                fields["category"] in ("nonzero", "timeout", "system", "validation", "other")
+                fields["category"]
+                in ("cli-output", "nonzero", "timeout", "system", "validation", "other")
                 and fields["marker"] in guest.ERRORS
             )
+            if "policy_state" in fields:
+                value = fields["return_code"]
+                require(fields["policy_state"] in ("attached", "detached", "unknown"))
+                require(value is None or type(value) is int and -128 <= value <= 255)
             exited = fields["frr_exited"]
             require(
                 type(exited) is list
