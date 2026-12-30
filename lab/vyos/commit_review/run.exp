@@ -5,13 +5,21 @@ match_max -d 160000
 if {[gets stdin pass] < 1} { exit 2 }
 set record [open /scratch/observed.tsv {WRONLY CREAT EXCL} 0600]
 fconfigure $record -buffering line
-set src [open /review/candidate.set r]
+set plan [lindex $argv 0]
+set src [open /inputs/candidate.set r]
 set lines [split [string trim [read $src]] "\n"]
 close $src
-if {[llength $lines] != 10} { exit 2 }
+set lines [lsearch -all -inline -not -exact $lines ""]
+if {$plan eq "commit_review" && [llength $lines]==10} {
+    set groups {discard 0 0 revisions 0 0 ipv4 1 3 ipv6 4 6 srv6 9 9 snmp 7 8}
+    set peer 192.0.2.10
+} elseif {$plan eq "access_review" && [llength $lines]==12} {
+    set groups {history 0 0 operator 1 1 openvpn 2 9 wireguard 10 11}
+    set peer 198.51.100.20
+} else { exit 2 }
 spawn qemu-system-x86_64 -machine pc,accel=tcg -cpu qemu64 -smp 1 -m 2048 \
     -drive file=/inputs/live.iso,media=cdrom,readonly=on -boot order=d \
-    -display none -serial stdio -monitor none -no-reboot \
+    -display none -chardev stdio,id=console,signal=off -serial chardev:console -monitor none -no-reboot \
     -netdev hubport,id=net0,hubid=0 -device virtio-net-pci,netdev=net0
 set op {vyos@[^\r\n]+\$ *$}
 set cfg {vyos@[^\r\n]+# *$}
@@ -30,7 +38,7 @@ proc outcome {output} {
     if {[regexp -nocase {invalid (command|value)|value validation failed|set failed|configuration path .*not valid|commit failed|failed to commit|configuration error|error:|not a valid|could not commit} $output]} {
         return diagnostic
     }
-    if {[regexp -nocase {warning:|warning\b} $output]} { return warning }
+    if {[regexp -nocase {warning:|warning\M} $output]} { return warning }
     return prompt
 }
 proc required {cmd prompt} {
@@ -41,17 +49,24 @@ proc required {cmd prompt} {
 proc snapshot {tag} {
     global record op
     set text [required "show configuration commands" $op]
+    # The first selected line can follow a bracketed-paste CSI and a bare CR.
+    regsub -all {\x1b\[[0-?]*[ -/]*[@-~]} $text {} text
+    set text [string map [list "\r" "\n"] $text]
     set anchor 0
     set rows {}
+    set suspect 0
     foreach raw [split $text "\n"] {
         set line [string trim $raw]
         if {[string match "set system host-name *" $line]} { incr anchor }
-        if {[regexp {^set (system config-management commit-revisions|firewall ipv[46] input filter|service snmp (location|contact)|protocols static route6)( |$)} $line]} {
+        if {[regexp {^set (system config-management commit-revisions|firewall ipv[46] input filter|service snmp (location|contact)|protocols static route6|system login operator-group LAB-OPS|interfaces (wireguard wg23 (address|disable)|openvpn vtun20 (mode|protocol|local-port|server|tls (role|certificate|ca-certificate))))( |$)} $line]} {
             lappend rows $line
+        } elseif {[regexp {set (firewall ipv[46] input filter|system config-management commit-revisions|service snmp (location|contact)|protocols static route6|system login operator-group LAB-OPS|interfaces (wireguard wg23|openvpn vtun20))} $line]} {
+            incr suspect
         }
     }
     if {$anchor != 1} { puts stderr "Unframed readback"; exit 1 }
     puts $record "begin\t$tag"
+    for {set i 0} {$i < $suspect} {incr i} { puts $record "row\tunframed" }
     foreach row $rows { puts $record "row\t$row" }
     puts $record "end\t$tag"
 }
@@ -63,9 +78,10 @@ unset pass
 wait_for $op
 set timeout 140
 required "set terminal length 0" $op
+if {![regexp {2026\.12\.24-0014} [required "show version" $op]]} { puts stderr "Unexpected VyOS version"; exit 1 }
 required "stty cols 260" $op
 snapshot baseline
-foreach {stage first last} {discard 0 0 revisions 0 0 ipv4 1 3 ipv6 4 6 srv6 9 9 snmp 7 8} {
+foreach {stage first last} $groups {
     required configure $cfg
     set failed 0
     for {set idx $first} {$idx <= $last} {incr idx} {
@@ -87,7 +103,7 @@ foreach {stage first last} {discard 0 0 revisions 0 0 ipv4 1 3 ipv6 4 6 srv6 9 9
 }
 # Foreground only. No packets are generated or saved, and no payload is logged.
 set timeout 12
-send -- "monitor traffic interface eth0 filter 'icmp and host 192.0.2.10'\r"
+send -- "monitor traffic interface eth0 filter 'icmp and host $peer'\r"
 expect {
     -re {(?i)(listening on eth0|capturing on '?eth0)} { set state listening }
     -re $op { set state returned }

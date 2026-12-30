@@ -1,0 +1,15 @@
+set system config-management commit-revisions 30
+
+set system login operator-group LAB-OPS command-policy allow show
+
+set interfaces openvpn 'vtun20' mode 'server'
+set interfaces openvpn 'vtun20' protocol 'udp'
+set interfaces openvpn 'vtun20' local-port '1194'
+set interfaces openvpn 'vtun20' server subnet '10.23.0.0/24'
+set interfaces openvpn 'vtun20' server topology 'subnet'
+set interfaces openvpn 'vtun20' tls role 'passive'
+set interfaces openvpn 'vtun20' tls certificate 'lab-server-cert'
+set interfaces openvpn 'vtun20' tls ca-certificate 'lab-ca'
+
+set interfaces wireguard wg23 address '198.51.100.23/32'
+set interfaces wireguard wg23 disable

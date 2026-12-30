@@ -3,8 +3,13 @@ set -eu
 umask 077
 minisign -Vm /inputs/live.iso -x /inputs/live.iso.minisig \
     -P 'RWSIhkR/dkM2DSaBRniv/bbbAf8hmDqdbOEmgXkf1RxRoxzodgKcDyGq' >/dev/null
-sha256sum -c - <<'CHECK'
+case "$1" in
+    commit_review) expected=0d3d5d765ef4c24bd5891a4ef524cee11b60cfa623aa265ff911bb3ce4ff5ed3 ;;
+    access_review) expected=2bfe74c2809ed92564266bb09cf843bce9d1747c574d691bd26e761d523f4320 ;;
+    *) exit 2 ;;
+esac
+sha256sum -c - <<CHECK
 ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7  /inputs/live.iso
-0d3d5d765ef4c24bd5891a4ef524cee11b60cfa623aa265ff911bb3ce4ff5ed3  /review/candidate.set
+$expected  /inputs/candidate.set
 CHECK
-exec timeout --signal=TERM --kill-after=20s 22m expect -f /review/run.exp
+exec timeout --signal=TERM --kill-after=20s 22m expect -f /review/run.exp "$1"
