@@ -1,0 +1,124 @@
+# Inspect the complete running-config frame while retaining only flags needed
+# to protect the target interface. Raw lines stay inside the Expect process.
+rename te_line evc_original_te_line
+proc te_line {raw} {
+    global evc_scan_interface evc_scan_address evc_scan_service
+    regsub -all {\x1b\[[0-9;]*m} $raw "" line
+    regsub {[ \t]+$} $line "" line
+    if {![regexp {^[ \t]} $line]} {
+        set evc_scan_interface [expr {$line eq "interface GigabitEthernet1"}]
+    } elseif {$evc_scan_interface && [regexp {^ ([^ \t].*)$} $line -> child]} {
+        if {[regexp {^(ip address |ipv6 address )} $child]} { set evc_scan_address 1 }
+        if {[regexp {^service instance } $child]} { set evc_scan_service 1 }
+    }
+    evc_original_te_line $raw
+}
+
+proc evc_run {} {
+    global capture te_allow kind ancestors cmds evc_scan_address evc_scan_service evc_scan_interface
+    set ids [routing_plan [file join [file dirname [info script]] evc.psv]]
+    set rows {}
+    foreach id $ids { lappend rows [list $id $ancestors($id) $kind($id) $cmds($id)] }
+    set te_allow(|interface\ GigabitEthernet1) 1
+    set te_allow(|interface\ GigabitEthernet2) 1
+    set exec {ROSETTA-C8000V# *$}
+    set global_prompt {ROSETTA-C8000V\(config\)# *$}
+    set child_prompt {ROSETTA-C8000V\(config[-a-zA-Z0-9_]+\)# *$}
+    checked_command end $exec "leave EVC setup"
+    checked_command "terminal length 0" $exec "disable EVC readback pagination"
+    checked_command "terminal width 200" $exec "avoid EVC readback wrapping"
+    eogre_settle 30 EVC
+    set evc_scan_address 0
+    set evc_scan_service 0
+    set evc_scan_interface 0
+    set base [fixed_read baseline EVC {}]
+    if {$evc_scan_address || $evc_scan_service} {
+        puts stderr "C8000V stage: EVC target port has an address or existing service instance"
+        exit 1
+    }
+    foreach id $ids {
+        set present [routing_match $base $id]
+        if {$id in {interface no-ip}} { continue }
+        if {$present ne "absent"} {
+            puts stderr "C8000V stage: EVC candidate already present"
+            exit 1
+        }
+    }
+    set path "__exec__"
+    foreach id $ids {
+        if {$id eq "interface" && [routing_match $base $id] ne "absent"} {
+            set state($id) baseline
+            puts stderr "C8000V stage: EVC interface baseline"
+            continue
+        }
+        set state($id) skipped
+        set blocked 0
+        foreach ancestor $ancestors($id) {
+            if {$state($ancestor) ni {accepted baseline}} { set blocked 1; break }
+        }
+        if {$blocked} {
+            puts stderr "C8000V stage: EVC $id skipped"
+            continue
+        }
+        if {$id eq "no-ip" && [routing_match $base $id] ne "absent"} {
+            set state($id) baseline
+            puts stderr "C8000V stage: EVC no-ip baseline"
+            continue
+        }
+        if {$path ne $ancestors($id)} {
+            if {$path ne "__exec__"} { checked_command end $exec "close EVC context" }
+            checked_command "configure terminal" $global_prompt "enter EVC configuration"
+            set mode $global_prompt
+            foreach ancestor $ancestors($id) {
+                lassign [routing_mode $ancestor $mode] status mode
+                if {$status ne "accepted"} { error "EVC context could not be reentered" }
+            }
+            set path $ancestors($id)
+        }
+        if {$id eq "evc"} {
+            # This declaration has no children. A global prompt and a new
+            # submode are both safe because the next root starts from exec.
+            set accepted_prompt "($global_prompt|$child_prompt)"
+            set state($id) [lindex [handoff_command $cmds($id) $id $mode $accepted_prompt] 0]
+            set path "__reset__"
+        } elseif {$kind($id) eq "mode"} {
+            lassign [routing_mode $id $mode] state($id) mode
+            if {$state($id) eq "accepted"} { lappend path $id }
+        } elseif {$id eq "police"} {
+            set police_prompt "($mode|ROSETTA-C8000V\\(config-pmap-c-police\\)# *$)"
+            set state($id) [lindex [handoff_command $cmds($id) $id $mode $police_prompt] 0]
+        } else {
+            set state($id) [lindex [handoff_command $cmds($id) $id $mode $mode] 0]
+        }
+        puts stderr "C8000V stage: EVC $id $state($id)"
+    }
+    checked_command end $exec "close EVC declarations"
+    eogre_settle 60 EVC
+    set evc_scan_address 0
+    set evc_scan_service 0
+    set first [fixed_read first EVC {}]
+    if {$evc_scan_address} { error "EVC probe unexpectedly added an IP address" }
+    eogre_settle 10 EVC
+    set evc_scan_address 0
+    set evc_scan_service 0
+    set second [fixed_read repeat EVC {}]
+    if {$evc_scan_address} { error "EVC probe unexpectedly added an IP address" }
+    set output [open "$capture.part" {WRONLY CREAT EXCL} 0600]
+    foreach row $rows {
+        lassign $row id path entry_kind command
+        set b [routing_match $base $id]
+        set a [routing_match $first $id]
+        set r [routing_match $second $id]
+        if {$b eq "absent"} { set b absent } else { set b present }
+        if {$a eq "absent"} { set a absent } else { set a present }
+        if {$r eq "absent"} { set r absent } else { set r present }
+        if {$b ne "absent" && $id ni {interface no-ip}} { error "EVC baseline changed during probe" }
+        if {($a ne "absent" || $r ne "absent") && $state($id) ni {accepted baseline}} {
+            error "EVC readback appeared after a rejected command"
+        }
+        puts $output "$id|$state($id)|$b|$a|$r"
+    }
+    close $output
+    file rename "$capture.part" $capture
+    puts stderr "C8000V stage: EVC projection complete"
+}

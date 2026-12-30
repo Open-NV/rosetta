@@ -1,0 +1,13 @@
+evc|-|mode|ethernet evc evc1|
+class|-|mode|class-map match-any WAN-VOICE|
+match-cos|class|leaf|match cos 2|
+policy|-|mode|policy-map WAN-INGRESS|
+policy-class|policy|mode|class WAN-VOICE|
+police|policy-class|leaf|police 3000|
+interface|-|mode|interface GigabitEthernet1|
+no-ip|interface|leaf|no ip address|
+service-instance|interface|mode|service instance 333 ethernet evc1|
+encapsulation|service-instance|leaf|encapsulation dot1q 10|
+rewrite|service-instance|leaf|rewrite ingress tag translate 1-to-1 dot1q 300 symmetric|
+bridge-domain|service-instance|leaf|bridge-domain 1|
+service-policy|service-instance|leaf|service-policy input WAN-INGRESS|
