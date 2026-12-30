@@ -1,0 +1,42 @@
+{
+  "trial": 1,
+  "platform": "eos",
+  "version": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "started_utc": "2026-12-30T05:41:21Z",
+  "finished_utc": "2026-12-30T05:42:45Z",
+  "exit_status": 1,
+  "removed": true,
+  "container": {
+    "network": "none",
+    "cpu_limit": 1,
+    "memory_limit_bytes": 3221225472,
+    "mounts": 0
+  },
+  "runner_revision": "5e638bf0e7fe22d65f5e45970ef5ce78810b6d7a",
+  "runner_sha256": {
+    "lab/eos/run.sh": "db7b2ef76ed2fdeb870250edf82403f8d2fac76f26dc3a260fd1142de2122852",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "7e76cacbbf2b9d5e5d29c63b9fd6a4c842273be6cead91f93fd403c5a4bd76f5",
+    "lab/eos/peer/prepare.py": "31b70d5cd78d872070d31af94ed338aec1f40b5fd20251117d10973d051b8962",
+    "lab/eos/peer/invoke.py": "d2d5db1df3683302cb44de09cef3c57d6d284b6306ac20088e18d96d6fb7d3d4",
+    "lab/eos/rip/static_probe.py": "7e3238e431b7f7d40181bda9c1d6fa9d19257c83ced7af8beb10d571314556ef",
+    "lab/eos/rip/peer_worker.py": "8be93988b08cfa9419a1f3d178a40be5b3783e4aa99f33032e99e9208e299677",
+    "lab/eos/rip/invoke.py": "201a17442111348205370fd362f0ef55fe96660cc7d6018f05584ce9973da23f",
+    "lab/eos/rip/export/peer_worker.py": "1a8b0c779f0d372702f6dbfe90d625a3a07417b0fefc1a61ca4c4555f335c5fb",
+    "lab/eos/rip/export/run.py": "c3ed166b40a1423a5e30b177c71767783c76e8beb5fa4ded94a5593eaa45670b",
+    "lab/eos/rip/export/static-redistribution.cfg": "de4c4e831f4b74cd3f68fdcaa41e5f6c151b0cb0914cd5a9ad2f8d3a9a85887f"
+  },
+  "command": "bash lab/eos/run.sh rip-export",
+  "candidate_sha256": {
+    "static-redistribution.cfg": "de4c4e831f4b74cd3f68fdcaa41e5f6c151b0cb0914cd5a9ad2f8d3a9a85887f"
+  },
+  "artifact_sha256": {
+    "static-redistribution-export.json": "bf742c0e0faf80e40130400a69c97798dbaf6394fea5ca6f70fa7dfbb076f73c"
+  },
+  "scope": "One disposable cEOS guest with a private RIPv2 peer. Candidate lines are selected by exact ancestry. Interface no shutdown is an enable command and the connected route is checked separately. Only completed observation windows count. No hardware or forwarding claim.",
+  "peer_window_completed": false,
+  "forwarding_tested": false,
+  "startup_saved": false
+}

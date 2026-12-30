@@ -98,7 +98,56 @@ def readback(cli: CliAdapter, expected: list[str]) -> str:
     return actual
 
 
-def verify_static_routes(routes: dict) -> list[str]:
+def selected_routes(cid: str, report: dict, label: str) -> tuple[dict, dict]:
+    routes = read_table(cid)
+    result = peer.docker(
+        "exec",
+        cid,
+        "Cli",
+        "-p",
+        "15",
+        "-c",
+        "show ip route static | json",
+        capture_output=True,
+        text=True,
+        timeout=10,
+    )
+    if result.returncode:
+        raise ExportError("static_query_failed")
+    try:
+        static = json.loads(result.stdout)["vrfs"]["default"]["routes"]
+    except (KeyError, TypeError, ValueError):
+        raise ExportError("static_query_invalid") from None
+    if not isinstance(static, dict) or not isinstance(routes, dict):
+        raise ExportError("route_table_readback_invalid")
+    # The filtered RIB is authoritative for discard routes. Keep a bounded
+    # representation of the unfiltered protocol label for diagnostics.
+    known = {
+        "static",
+        "staticDrop",
+        "staticDiscard",
+        "staticBlackhole",
+        "drop",
+        "discard",
+        "blackhole",
+        "connected",
+        "RIP",
+    }
+
+    def protocol(prefix):
+        if prefix not in routes:
+            return "absent"
+        token = routes[prefix].get("routeType")
+        return token if token in known else "other"
+
+    report[label] = [
+        {"prefix": p, "route_type": protocol(p), "in_static_table": p in static}
+        for p in (*PREFIXES, report["denied_prefix"])
+    ]
+    return routes, static
+
+
+def verify_static_routes(routes: dict, static: dict) -> list[str]:
     if not isinstance(routes, dict):
         raise ExportError("route_table_readback_invalid")
     link = routes.get("192.0.2.100/30", {})
@@ -109,7 +158,13 @@ def verify_static_routes(routes: dict) -> list[str]:
     required = (*PREFIXES, "198.18.5.0/24")
     for prefix in required:
         row = routes.get(prefix)
-        if not isinstance(row, dict) or str(row.get("routeType", "")).lower() != "static":
+        if (
+            not isinstance(row, dict)
+            or not isinstance(static.get(prefix), dict)
+            or row.get("routeType") in {"connected", "RIP"}
+            or not row.get("routeType")
+            or row.get("routeType") != static[prefix].get("routeType")
+        ):
             raise ExportError("static_route_not_installed")
     return list(required)
 
@@ -235,7 +290,9 @@ def run(cid: str, evidence_dir: Path) -> int:
         report["config_readback_lines"] = expected
         for attempt in range(12):
             try:
-                report["installed_static_prefixes"] = verify_static_routes(read_table(cid))
+                report["installed_static_prefixes"] = verify_static_routes(
+                    *selected_routes(cid, report, "initial_route_state")
+                )
                 break
             except ExportError:
                 if attempt == 11:
@@ -315,10 +372,14 @@ def run(cid: str, evidence_dir: Path) -> int:
         )
         if not passed_observations(down_mask, live_mask, withdrawn_mask, poisons):
             raise ExportError("route_withdrawal_not_observed")
-        routes = read_table(cid)
+        routes, static = selected_routes(cid, report, "final_route_state")
         if (
             set(PREFIXES).intersection(routes)
-            or routes.get(report["denied_prefix"], {}).get("routeType") != "static"
+            or set(PREFIXES).intersection(static)
+            or report["denied_prefix"] not in static
+            or report["denied_prefix"] not in routes
+            or routes[report["denied_prefix"]].get("routeType")
+            != static[report["denied_prefix"]].get("routeType")
         ):
             raise ExportError("withdrawal_table_mismatch")
         report["denied_prefix_exported"] = False

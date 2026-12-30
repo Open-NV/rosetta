@@ -1,0 +1,39 @@
+{
+  "case_set_id": "eos-rip-static-export-behavior-v1",
+  "network_mode": "none",
+  "candidate_sha256": "de4c4e831f4b74cd3f68fdcaa41e5f6c151b0cb0914cd5a9ad2f8d3a9a85887f",
+  "prefix_order": [
+    "203.0.113.0/24",
+    "198.51.100.128/25"
+  ],
+  "denied_prefix": "198.18.5.0/24",
+  "raw_cli_retained": false,
+  "data_forwarding_asserted": false,
+  "observation_order": [],
+  "stages": [],
+  "missing_candidate_indices": [],
+  "config_readback_status": "matched_exact_scopes",
+  "config_readback_lines": [
+    "ip prefix-list RIP-EXPORT-24 seq 10 permit 203.0.113.0/24",
+    "ip prefix-list RIP-EXPORT-25 seq 10 permit 198.51.100.128/25",
+    "route-map RIP-EXPORT permit 10",
+    " match ip address prefix-list RIP-EXPORT-24",
+    "route-map RIP-EXPORT permit 20",
+    " match ip address prefix-list RIP-EXPORT-25",
+    "ip route 203.0.113.0/24 Null0",
+    "ip route 198.51.100.128/25 Null0",
+    "ip route 198.18.5.0/24 Null0",
+    "interface Ethernet1",
+    " no switchport",
+    " ip address 192.0.2.101/30",
+    "router rip",
+    " network 192.0.2.100/30",
+    " timers 10 45 65",
+    " redistribute static route-map RIP-EXPORT",
+    " shutdown"
+  ],
+  "status": "failed",
+  "failure_category": "static_route_not_installed",
+  "cleanup_verified": true,
+  "elapsed_seconds": 40.597
+}

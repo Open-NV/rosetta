@@ -57,10 +57,16 @@ def test_static_route_projection_requires_both_permitted_routes_and_the_denied_r
     table = {prefix: {"routeType": "static"} for prefix in expected}
 
     table["192.0.2.100/30"] = {"routeType": "connected", "vias": [{"interface": "Ethernet1"}]}
-    assert run.verify_static_routes(table) == list(expected)
+    filtered = {prefix: row.copy() for prefix, row in table.items()}
+    assert run.verify_static_routes(table, filtered) == list(expected)
+    with pytest.raises(run.ExportError, match="static_route_not_installed"):
+        run.verify_static_routes(table, {})
+    for prefix in expected:
+        filtered[prefix]["routeType"] = table[prefix]["routeType"] = "staticDrop"
+    assert run.verify_static_routes(table, filtered) == list(expected)
     table[expected[-1]]["routeType"] = "connected"
     with pytest.raises(run.ExportError, match="static_route_not_installed"):
-        run.verify_static_routes(table)
+        run.verify_static_routes(table, filtered)
 
 
 def test_readback_requires_exact_route_map_parent_scope():
